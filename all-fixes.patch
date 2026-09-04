@@ -1,0 +1,2125 @@
+diff --git a/FIXES.md b/FIXES.md
+index 92422d7..39a1b9b 100644
+--- a/FIXES.md
++++ b/FIXES.md
+@@ -218,6 +218,293 @@ sign the developer back out, and **Sign out still lands on the login page**.
+ `src/components/syllabus/SyllabusTracker.tsx` · `src/components/ai/ConnectAIAssistant.tsx` ·
+ `src/components/chat/{DoubtChatSystem,AddTeacherModal}.tsx`
+ 
++---
++---
++
++# Round 2 — cross-device verification, Google sign-in, sign-up name
++
++## 1. Laptop never noticed the email was confirmed on the phone
++
++**What was wrong.** The verify screen had only two exits: type the 6-digit code, or press
++*"I've clicked the link in my email"*. That button called `checkEmailConfirmedStatus()`, which
++runs `supabase.auth.getUser()` — i.e. it reads **this device's session**. When the link is opened
++on a phone, the phone gets the session and the laptop has none, so the check could only ever
++return `confirmed: false`. Nothing was polling, and there was no `USER_UPDATED` listener. The
++laptop therefore sat on the verify screen forever.
++
++**What changed.**
++* `server.ts` — new `POST /api/auth/check-verified { email }`. It asks Supabase's **admin** API
++  about the *account*, not about the caller's session, so it reports the truth regardless of
++  which device confirmed. Uses the GoTrue admin REST endpoint
++  (`/auth/v1/admin/users?filter=<email>`) because `auth.admin.getUserByEmail()` does not exist in
++  the pinned supabase-js version and `listUsers()` cannot filter by email. Returns only a boolean
++  plus `createdAt` — never a user object or token. `503 SERVICE_UNAVAILABLE` without
++  `SUPABASE_SERVICE_ROLE_KEY`; `400 MISSING_EMAIL` for a blank/invalid address.
++* `src/services/authService.ts` — new `checkEmailVerifiedOnServer(email)`. A `503` or a network
++  failure returns `{ available: false }`, which callers must treat as *"unknown"*, never as *"no"*.
++* `src/components/auth/AuthForm.tsx` — while `mode === 'verify_email'`, the credentials typed at
++  sign-up are kept in a ref and the screen polls the endpoint every 5 s for up to 3 minutes. The
++  moment the account is confirmed, **this** device signs itself in with those credentials and
++  lands on the dashboard — no re-entry, no re-signup. If no password is available (user arrived
++  from a blocked login) it moves to the sign-in screen instead. A live banner shows
++  *"Waiting for you to confirm on your other device… (Ns)"*. Polling self-terminates on
++  success, on timeout, and when the backend is unavailable — it does not spin forever.
++* The manual *"I've clicked the link"* button is now cross-device aware too: it tries the
++  same-device session first, then the backend, and finishes the login either way.
++
++**Fallback preserved.** Without `SUPABASE_SERVICE_ROLE_KEY` the banner says automatic detection
++is unavailable and the 6-digit code path still works exactly as before.
++
++**How verified.** With `SUPABASE_SERVICE_ROLE_KEY` temporarily set to a dummy value so the route
++reaches its lookup (the sandbox has no outbound network):
++```
++POST {}                          → HTTP 400 {"ok":false,"error":"MISSING_EMAIL"}
++POST {"email":"not-an-email"}    → HTTP 400 {"ok":false,"error":"MISSING_EMAIL"}
++POST {"email":"a@gmail.com"}     → HTTP 503 {"ok":false,"error":"SERVICE_UNAVAILABLE"}   (fetch failed)
++```
++Without the key the guard short-circuits first, so all three bodies return
++`503 SERVICE_UNAVAILABLE` — confirmed on both `NODE_ENV=production node dist/server.cjs` and
++`npm run dev`, which is the real deployed shape here (`grep -c SUPABASE_SERVICE_ROLE_KEY .env` → `0`).
++Frontend `/` and `/dashboard` → `200`; the hashed JS bundle → `200` with a byte-identical md5 to
++the file on disk, and all six new UI strings present in it.
++
++> **Correction to an earlier claim.** A first "prod" run was started as `node dist/server.cjs`
++> *without* `NODE_ENV=production`, so the server logged `[DEVELOPMENT]`, mounted the Vite
++> middleware and answered `/assets/index-*.js` with the SPA fallback `index.html` (3,386 bytes
++> starting `<!doctype html>`) instead of the 473,220-byte bundle. The `200` was real but proved
++> nothing about the built output. Re-run with `NODE_ENV=production` → `[PRODUCTION]`, and the md5
++> of the served bundle now matches `dist/assets/index-CIi0KeZU.js` exactly. `server.ts` only serves
++> `dist/` when `NODE_ENV === 'production'` (line 2410).
++
++---
++
++## 2. Google sign-in spun forever — *"Encrypted OAuth 2.0 Handshake Active"*
++
++**What was wrong.** `LoginPage` derived `isOAuthProcessing` **once**, from
++`window.location.hash.includes('access_token=')` / `search.includes('code=')`, and nothing ever
++set it back to `false`. The overlay could only disappear when `App.tsx` unmounted it after a
++successful sign-in. The 12 s timer merely *appended* a small *"Return to standard sign in"* text
++link — it never stopped the spinner, never cleared the loading state, never showed an error. So
++whenever the token exchange did not complete, the spinner ran indefinitely. Provider errors were
++invisible: nothing in the codebase read `error=` / `error_description=` / `error_code=`.
++
++**What changed (`src/components/auth/LoginPage.tsx`).** The one-way flag is now a real state
++machine — `oauthPhase: 'idle' | 'processing' | 'error'`:
++* On mount, a provider error in the URL (`error` / `error_code` / `error_description`) is
++  translated into a human message (`access_denied` → *"You cancelled the Google sign-in"*,
++  `unauthorized_client` → *"Google sign-in is not enabled for this app yet"*, …) and shown at once.
++* A hard **12 s timeout** now moves the phase to `error`: the spinner stops, the loading state
++  clears, and a card appears with **Retry Login** and **"Use email & password instead"**.
++* `clearOAuthUrl()` strips `code` / `access_token` / `id_token` / `error*` / `state` from the
++  address bar, so a refresh cannot replay a single-use PKCE `?code=` back into the spinner.
++  Retry reloads from the clean origin, which is the only correct way to restart the flow.
++
++**What code cannot fix — configuration on your side.** The handshake itself fails for
++environmental reasons, and no client-side change can repair these:
++1. **Supabase → Auth → URL Configuration → Redirect URLs** must allowlist the exact origin you
++   use. `signInWithGoogle()` sends `redirectTo: window.location.origin`, and Supabase only
++   honours allowlisted URLs — otherwise it falls back to the Site URL or returns `?error=…`.
++2. **Supabase → Auth → Providers → Google** must be enabled with a valid Client ID and Secret.
++3. Third-party/iframe storage partitioning can block the session write, so `onAuthStateChange`
++   never delivers `SIGNED_IN`.
++
++After this change those cases produce a clear message and a retry instead of an infinite spinner.
++
++**How verified.** `tsc --noEmit` clean; module served in dev with `oauthPhase`,
++`readOAuthErrorFromUrl`, `clearOAuthUrl` and `OAUTH_TIMEOUT_MS` all present. **Not verifiable
++here:** this sandbox has no browser and no outbound network, and an OAuth hash fragment is never
++sent to a server — so the real Google round-trip cannot be exercised. Stated as a gap, not tested.
++
++---
++
++## 3. The name typed at sign-up was replaced by the Gmail name
++
++**What was wrong.** `ensureProfile()` returned an existing `profiles` row **untouched**. When the
++confirmation link is opened on a phone, that device has no `sc_pending_signup` payload, so it
++built the row with `name: email.split('@')[0]` — the Gmail prefix. The laptop then read that row
++back and displayed the Gmail name. Google sign-ins had the same problem in the other direction:
++the real name in the JWT (`full_name`) was never read. There is no DB trigger creating profile
++rows (only `trg_set_default_profile_role`), so app code is the only writer.
++
++**What changed.**
++* `src/lib/profileName.ts` *(new, pure, unit-tested)* — `isRealName`, `isAutoGeneratedName`,
++  `emailLocalPart`, `resolveProfileName`, `shouldReplaceStoredName`, `nameFromUserMetadata`.
++  Priority: **name typed at sign-up → OAuth provider name → an existing non-derived name →
++  prettified email prefix**. `isAutoGeneratedName` recognises `aarav.sharma`, `Aarav Sharma`,
++  `Aarav.Sharma` and `aarav_sharma` as the same email-derived placeholder.
++* `ensureProfile(userId, email, userMetadata)` now **repairs** an existing row whose stored name
++  is empty or an email-derived placeholder, when an authoritative name is available. A name the
++  user already chose is never overwritten. The repair is best-effort: an RLS-denied UPDATE is
++  logged and the stored name kept, so sign-in is never blocked.
++* All five call sites now pass the auth user's metadata, so a Google sign-in picks up the real
++  Google name.
++
++**A second bug, in the wiring rather than the logic.** Adding the repair inside `ensureProfile`
++was not enough, because both hydration paths short-circuited *around* it:
++
++```ts
++// authService.signin
++const user = (await getProfileByUserId(data.user.id)) || (await ensureProfile(...));
++//                                                        ^ never runs when a row exists
++
++// AppContext.subscribeAuth
++const profile = await getProfileByUserId(authId);
++if (profile) { setCurrentUser(profile); ...; return; }   // returns before ensureProfile
++```
++
++`||` and the early `return` both skip `ensureProfile` whenever a profile row already exists — and
++an existing row is *precisely* the cross-device case: the phone created it from the Gmail prefix
++while the typed name stayed on the laptop. So the laptop would have kept showing the Gmail name and
++the fix would have done nothing for the reported symptom.
++
++Both sites now route every hydration through `ensureProfile`, which reads the existing row itself,
++creates it from the pending payload when missing, and repairs a placeholder name in both cases. The
++now-unused `getProfileByUserId` import was dropped from `AppContext.tsx`. The one remaining call is
++inside `ensureProfile` itself, which is intentional.
++
++**A bug the tests caught.** `shouldReplaceStoredName()` first compared against
++`resolveProfileName()`, which prettifies `aarav.sharma` → `Aarav Sharma`. That would have
++rewritten the row on **every sign-in** for anyone whose name legitimately matches their email
++prefix. It now requires an *authoritative* source (typed name or OAuth metadata) before
++overwriting. `src/lib/__tests__/profileName.test.ts` pins this.
++
++**The repair write is a single-column UPDATE, not a full-row upsert.** The first version called
++`upsertCollection('currentUser', [patched])`, which re-sends every writable column. But
++`getProfileByUserId()` only hydrates a *subset* of the row — `bio`, `phone`, `city`, `rating`,
++`totalRatings`, `bloodGroup` and `enrolledBatches` are all in `WRITABLE_COLUMNS.currentUser` yet
++absent from the object it returns. That version depended on the server leaving payload-absent
++columns alone, which is a behaviour this repair has no business relying on and which cannot be
++exercised in this sandbox (no outbound network). It is now:
++
++```ts
++const { error } = await supabase.from('profiles').update({ name: betterName }).eq('id', userId);
++```
++
++Touching only `name` makes clobbering any other column structurally impossible.
++
++**How verified.** `npx vitest run` → **51 tests / 4 files pass** (29 pre-existing + 22 new).
++`tsc --noEmit` clean. The UPDATE itself is client-side and needs a real Supabase session, so it is
++**not executed here** — this sandbox has no browser and no outbound network. What was verified is
++that the statement is present in the served source and the built bundle.
++
++---
++
++## Round 2 verification summary
++
++```
++npx tsc --noEmit                    PASS
++npx vitest run                      51 tests, 4 files — PASS (29 pre-existing + 22 new)
++npm run build                       PASS  (dist/server.cjs 101.6 kb; bundle index-CIi0KeZU.js 473,220 B)
++NODE_ENV=production dist/server.cjs [PRODUCTION] · check-verified → 503 · / and /dashboard → 200
++                                    · bundle 200, md5 == disk, 6/6 new UI strings present
++npm run dev                         [DEVELOPMENT] · check-verified → 503 · 5 changed modules → 200
++                                    · served source grepped: AppContext getProfileByUserId( → 0,
++                                      await ensureProfile( → 1; authService "||" fallback → 0
++```
++
++> `npm ci` fails in this repo because `package-lock.json` is out of sync with `package.json`
++> (`recharts@3.10.1`, `@reduxjs/toolkit@2.12.0` and friends are missing from the lock file).
++> Pre-existing, unrelated to these fixes. I installed with
++> `npm install --no-package-lock` so the lock file was left untouched.
++
++### New files
++`src/lib/profileName.ts` · `src/lib/__tests__/profileName.test.ts`
++
++---
++
++---
++
++# Round 3 — syllabus progress was leaking too (correction)
++
++## What I got wrong
++
++In the demo-data round I wrote that `syllabus`, NCERT resources and class/batch
++labels were "shared curriculum reference content" and deliberately left them
++alone. **That was wrong for `syllabus`.** `INITIAL_SYLLABUS` is two different
++things glued together:
++
++```ts
++{
++  id: 'ch_phy_optics',
++  name: 'Ray Optics & Optical Instruments',   // <- curriculum (reference)
++  weightagePercent: 8,                        // <- curriculum (reference)
++  status: 'In Progress',                      // <- AARAV'S PROGRESS
++  topics: [
++    { name: 'Reflection & Spherical Mirrors', completed: true },   // <- AARAV'S
++    { name: 'Refraction at Plane Surfaces & TIR', completed: true }, // <- AARAV'S
++    ...
++  ],
++}
++```
++
++The seed carries `status: 'Completed'` on 3 chapters, `'In Progress'` on 3,
++`'Needs Revision'` on 1, and **21 topics flagged `completed: true`**. A newly
++registered user inherited all of it — and because the syllabus tracker, the
++study-plan suggestions and the weak-topic analytics all read those fields, the
++app would plan their preparation around somebody else's finished chapters. That
++is exactly the "wrong decision from mixed data" failure mode.
++
++## The other two were genuinely safe (verified, not assumed)
++
++* `NCERTResource` — `src/types.ts` declares only `subject`, `standardClass`,
++  `chapterNumber`, `chapterTitle`, `readTimeMinutes`, `keyPoints`,
++  `importantFormulas`, `exemplarProblems`, `pdfDownloadUrl`. **No progress
++  field exists on the type**, so there is nothing user-specific to strip.
++* `DEFAULT_EXAMS` / `DEFAULT_CLASSES` — plain string arrays (`'JEE Main'`,
++  `'Class 12'`, …). No per-user state.
++
++## Fix
++
++`resetSyllabusProgress()` in `src/lib/userScope.ts` — keeps the curriculum,
++wipes the state:
++
++```ts
++chapters.map((chapter) => ({
++  ...chapter,
++  status: 'Not Started',
++  topics: chapter.topics.map((t) => ({
++    ...t,
++    completed: false,
++    lastRevisedDate: undefined,
++    confidenceLevel: undefined,
++  })),
++}));
++```
++
++Pure, non-mutating. Deleting the chapters outright was rejected: it would empty
++the syllabus tracker for every real user.
++
++Wired in three places in `AppContext.tsx`:
++* the `useState` initializer, so the first paint is already clean;
++* the DATA ISOLATION effect, so switching user re-resets;
++* storage moved to a per-user key (`syllabus_${id}`), because the rows now hold
++  progress — the shared key would have handed the next user this user's
++  completions.
++
++The `deleteCurrentUserData` guest-reset path still restores `INITIAL_SYLLABUS`
++unchanged, which is correct: it also resets `currentUser` to the demo profile,
++so that session *is* a demo session.
++
++## How verified
++
++`npx vitest run` → **72 tests / 5 files PASS** (4 new). The new tests assert the
++seed genuinely contains progress *before* asserting the reset removes it, so
++they cannot silently pass against a seed that was cleaned separately:
++
++```ts
++expect(INITIAL_SYLLABUS.some((c) => c.status !== 'Not Started')).toBe(true);
++expect(INITIAL_SYLLABUS.some((c) => c.topics.some((t) => t.completed))).toBe(true);
++```
++
++plus structure-preservation, non-mutation and nullish-input cases.
++`tsc --noEmit` PASS · `npm run build` PASS · dev server serves
++`resetSyllabusProgress` (userScope 1, AppContext 3) and the `syllabus_` scoped
++key (2) · prod bundle retains the curriculum (`Ray Optics` → 4 occurrences).
++
++Not exercised here: the browser-level tracker render. No browser in this sandbox.
++
++---
++
+ ## Still open (from `BUG_REPORT.md`, not in this request)
+ * **#8** `deleteCurrentUserData` misses the user-scoped `sc_*_${id}` keys, deletes nothing from
+   Supabase, and re-upserts demo seed data (GDPR right-to-erasure).
+@@ -225,3 +512,29 @@ sign the developer back out, and **Sign out still lands on the login page**.
+   `signup` / `updatePassword` / the reset endpoint accept 6. Left alone deliberately — changing it
+   alters auth behaviour you didn't ask about. Say the word and I'll align everything on one policy.
+ * **#18** `.env` is tracked by git despite being in `.gitignore` (`git rm --cached .env`).
++
++---
++
++## Round 4 — "delete my data" deleted the demo seed, not the user's data
++
++`deleteCurrentUserData()` removed only shared `sc_*` keys. Those belong to the
++**demo** session. Real users own `sc_<key>_<uid>` namespaces, and none were
++cleared — so the account survived intact while the demo seed was wiped. The
++function then restored `INITIAL_TEST_ATTEMPTS` / `INITIAL_BOOKMARKS` /
++`INITIAL_DAILY_GOALS` / `INITIAL_SYLLABUS` into memory, re-seeding the very data
++the caller asked to delete.
++
++**Fix.** A `SCOPED_COLLECTIONS` list (tests, testAttempts, questions, bookmarks,
++dailyGoals, syllabus, studentSyllabusRecords, marketplaceItems, channels,
++chatMessages) is cleared under `sc_<key>_<uid>` for a real user, or under
++`sc_<key>` for a demo session. Plus `sc_currentAttempt`, `sc_onboarded_<uid>` and
++`sc_currentUser`. The session is torn down via `signout()` — it owns the session
++key and also ends the Supabase session, which a direct key removal would miss.
++
++**Why this only surfaced now.** The isolation work moved real users onto
++per-user keys. Scoping the read and write paths without scoping the cleanup path
++turns a GDPR gap into a wrong-target deletion.
++
++**Verified:** `tsc --noEmit` exit 0 · `npx vitest run` 72 tests / 5 files ·
++`npm run build` PASS · dev server HTTP 200 · patch re-applied on a pristine
++`origin/main` worktree (`41d7b4f`): apply PASS, tsc PASS, vitest 72/72.
+diff --git a/server.ts b/server.ts
+index ec25d4c..ca6f937 100644
+--- a/server.ts
++++ b/server.ts
+@@ -1274,6 +1274,68 @@ app.post('/api/auth/verify-otp', (req: Request, res: Response) => {
+   }
+ });
+ 
++/**
++ * POST /api/auth/check-verified — cross-device email-verification status.
++ *
++ * The common flow is: sign up on a laptop, open the confirmation link on the
++ * phone. The phone gets the session; the laptop has no session at all, so any
++ * client-side `supabase.auth.getUser()` check on the laptop can only ever
++ * report "not confirmed" and the laptop stays stuck on the verify screen.
++ *
++ * This endpoint asks Supabase's admin API about the ACCOUNT instead of about
++ * the caller's session, so it reports the truth no matter which device
++ * confirmed. Needs the service-role key; without one it returns 503 and the
++ * client falls back to the manual "I've clicked the link" button.
++ *
++ * Returns only a boolean — never a user object or a token.
++ */
++app.post('/api/auth/check-verified', async (req: Request, res: Response) => {
++  const url = process.env.SUPABASE_URL?.trim();
++  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
++  if (!url || !key) {
++    return res.status(503).json({ ok: false, error: 'SERVICE_UNAVAILABLE' });
++  }
++
++  const { email } = req.body || {};
++  const cleanEmail = String(email || '').trim().toLowerCase();
++  if (!cleanEmail || !cleanEmail.includes('@')) {
++    return res.status(400).json({ ok: false, error: 'MISSING_EMAIL' });
++  }
++
++  try {
++    // Direct GoTrue admin REST call: `auth.admin.getUserByEmail()` is not
++    // available in the pinned supabase-js version, and `listUsers()` cannot
++    // filter by email. `?filter=` on the admin endpoint is exact-match on email.
++    const endpoint =
++      `${url.replace(/\/$/, '')}/auth/v1/admin/users?filter=${encodeURIComponent(cleanEmail)}`;
++    const resp = await fetch(endpoint, {
++      headers: { apikey: key, Authorization: `Bearer ${key}` },
++    });
++
++    if (!resp.ok) {
++      // 404 / not-found simply means "no such account yet" → not verified.
++      if (resp.status === 404) return res.json({ ok: true, verified: false });
++      console.warn('[check-verified] admin lookup returned HTTP', resp.status);
++      return res.status(503).json({ ok: false, error: 'SERVICE_UNAVAILABLE' });
++    }
++
++    const json: any = await resp.json().catch(() => null);
++    const users: any[] = Array.isArray(json?.users) ? json.users : [];
++    const match = users.find(
++      (u) => String(u?.email || '').trim().toLowerCase() === cleanEmail
++    );
++
++    return res.json({
++      ok: true,
++      verified: Boolean(match?.email_confirmed_at),
++      createdAt: match?.created_at ?? null,
++    });
++  } catch (err: any) {
++    console.warn('[check-verified] admin lookup failed:', err?.message || err);
++    return res.status(503).json({ ok: false, error: 'SERVICE_UNAVAILABLE' });
++  }
++});
++
+ app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
+   try {
+     const { email, otp, newPassword } = req.body || {};
+diff --git a/src/components/auth/AuthForm.tsx b/src/components/auth/AuthForm.tsx
+index fe3ee03..cc2661f 100644
+--- a/src/components/auth/AuthForm.tsx
++++ b/src/components/auth/AuthForm.tsx
+@@ -1,4 +1,4 @@
+-import React, { useState, useEffect } from 'react';
++import React, { useState, useEffect, useRef } from 'react';
+ import { useApp } from '../../context/AppContext';
+ import { UserRole } from '../../types';
+ import { validatePassword } from '../../lib/validate';
+@@ -10,6 +10,7 @@ import {
+   resendVerificationEmail,
+   verifyEmailOtp,
+   checkEmailConfirmedStatus,
++  checkEmailVerifiedOnServer,
+ } from '../../services/authService';
+ import {
+   Users,
+@@ -79,6 +80,18 @@ export const AuthForm: React.FC<{
+   // Email Verification States
+   const [emailVerifyCode, setEmailVerifyCode] = useState('');
+   const [checkingEmailStatus, setCheckingEmailStatus] = useState(false);
++  /**
++   * Cross-device confirmation watcher. The user often opens the confirmation
++   * link on their PHONE while the laptop sits on this screen. Polling the
++   * backend (which asks Supabase about the account, not about this device's
++   * session) lets the laptop notice and sign itself in automatically.
++   */
++  const [crossDeviceStatus, setCrossDeviceStatus] = useState<
++    'idle' | 'watching' | 'unsupported' | 'timedout' | 'completing'
++  >('idle');
++  const [crossDeviceSeconds, setCrossDeviceSeconds] = useState(0);
++  /** Keeps the sign-up password around so the laptop can finish the login. */
++  const pendingCredsRef = useRef<{ email: string; password: string } | null>(null);
+ 
+   // Role-specific signup fields
+   const [teacherSubject, setTeacherSubject] = useState('Physics');
+@@ -99,6 +112,95 @@ export const AuthForm: React.FC<{
+     return () => clearInterval(timer);
+   }, [resendCooldown]);
+ 
++  /**
++   * The email is confirmed — finish the job on THIS device.
++   *
++   * Shared by the background watcher and the manual "I've clicked the link"
++   * button so both paths behave identically. Uses the credentials captured at
++   * sign-up; if they are not available (user arrived from a blocked login) it
++   * simply moves them to the sign-in screen — never back to sign-up.
++   */
++  const finishVerificationOnThisDevice = async () => {
++    setCrossDeviceStatus('completing');
++    setError('');
++    const creds = pendingCredsRef.current;
++    if (creds?.email && creds?.password) {
++      const res = await loginAccount(creds.email, creds.password);
++      if (res.ok) {
++        pendingCredsRef.current = null;
++        applyAuthResult(res);
++        setSuccessMsg('Email confirmed! Opening your dashboard…');
++        done();
++        return;
++      }
++    }
++    pendingCredsRef.current = null;
++    setMode('login');
++    setSuccessMsg('Email confirmed! Sign in to continue to your dashboard.');
++  };
++
++  /**
++   * Cross-device email-confirmation watcher.
++   *
++   * Scenario this fixes: the user signs up on a laptop, the confirmation email
++   * arrives on their phone, they tap the link there. The PHONE gets the session
++   * — the laptop has none, so nothing client-side on the laptop can ever notice,
++   * and it sat on the verify screen until the user gave up.
++   *
++   * While this screen is open we ask the backend every 5 s whether the ACCOUNT
++   * is confirmed (the backend queries Supabase admin, not this device's
++   * session), for up to 3 minutes. As soon as it is, this device signs itself
++   * in with the credentials captured at sign-up and lands on the dashboard.
++   */
++  const watchedEmailRef = useRef<string>('');
++  useEffect(() => {
++    if (mode !== 'verify_email') return;
++    const target = (pendingCredsRef.current?.email || email).trim();
++    if (!target) return;
++    watchedEmailRef.current = target;
++
++    let cancelled = false;
++    let tick = 0;
++    const MAX_TICKS = 36; // 36 x 5s = 3 minutes
++    setCrossDeviceStatus('watching');
++    setCrossDeviceSeconds(0);
++
++    /** Returns false when polling should stop (resolved, or no point continuing). */
++    const poll = async (): Promise<boolean> => {
++      if (cancelled) return false;
++      tick += 1;
++      const res = await checkEmailVerifiedOnServer(target);
++      if (cancelled) return false;
++
++      if (!res.available) {
++        // Backend missing or no service key — the manual button is the fallback.
++        // Stop polling: retrying every 5s forever would just spin.
++        setCrossDeviceStatus('unsupported');
++        return false;
++      }
++      if (res.verified) {
++        await finishVerificationOnThisDevice();
++        return false;
++      }
++      if (tick >= MAX_TICKS) {
++        setCrossDeviceStatus('timedout');
++        return false;
++      }
++      return true;
++    };
++
++    const id = setInterval(async () => {
++      setCrossDeviceSeconds((s) => s + 5);
++      const keepGoing = await poll();
++      if (!keepGoing) clearInterval(id);
++    }, 5000);
++
++    return () => {
++      cancelled = true;
++      clearInterval(id);
++    };
++  }, [mode]); // eslint-disable-line react-hooks/exhaustive-deps
++
+   const inputCls =
+     'w-full py-2.5 px-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-blue-500 transition';
+ 
+@@ -169,7 +271,12 @@ export const AuthForm: React.FC<{
+ 
+         // Enforce mandatory email verification
+         if (result.needsConfirmation) {
++          // Remember the credentials so THIS device can sign itself in the
++          // moment the link is confirmed elsewhere (see the polling effect).
++          pendingCredsRef.current = { email: email.trim(), password };
+           setMode('verify_email');
++          setCrossDeviceStatus('idle');
++          setCrossDeviceSeconds(0);
+           setResendCooldown(45);
+           setSuccessMsg(result.error || 'Account created! Please verify your email to unlock your dashboard.');
+           return;
+@@ -181,7 +288,10 @@ export const AuthForm: React.FC<{
+         if (!result.ok) {
+           // If sign-in is blocked due to unverified email, transition to verify_email
+           if (result.needsConfirmation) {
++            pendingCredsRef.current = { email: email.trim(), password };
+             setMode('verify_email');
++            setCrossDeviceStatus('idle');
++            setCrossDeviceSeconds(0);
+             setResendCooldown(45);
+             setError(result.error || 'Email verification is mandatory before accessing your dashboard.');
+             return;
+@@ -369,16 +479,33 @@ export const AuthForm: React.FC<{
+     setCheckingEmailStatus(true);
+     setError('');
+     try {
++      // 1) Same-device case: the link was opened in THIS browser.
+       const res = await checkEmailConfirmedStatus(email);
+       if (res.confirmed) {
+-        if (res.user) applyAuthResult({ ok: true, user: res.user });
+-        setSuccessMsg('Email verified! Opening your dashboard...');
+-        setTimeout(() => {
+-          done();
+-        }, 500);
+-      } else {
+-        setError('Email not confirmed yet. Please click the confirmation link in your email, or enter the 6-digit code below.');
++        if (res.user) {
++          applyAuthResult({ ok: true, user: res.user });
++          setSuccessMsg('Email verified! Opening your dashboard...');
++          setTimeout(() => done(), 500);
++          return;
++        }
++        await finishVerificationOnThisDevice();
++        return;
++      }
++
++      // 2) Cross-device case: the link was opened on another device (phone), so
++      //    this browser has no session. Ask the backend about the ACCOUNT.
++      const target = (pendingCredsRef.current?.email || email).trim();
++      const server = await checkEmailVerifiedOnServer(target);
++      if (server.available && server.verified) {
++        await finishVerificationOnThisDevice();
++        return;
+       }
++
++      setError(
++        server.available
++          ? 'Email not confirmed yet. Open the confirmation link in your email, or enter the 6-digit code below.'
++          : 'Could not check automatically. Enter the 6-digit code from your email below.'
++      );
+     } catch {
+       setError('Could not verify status. Please enter the 6-digit code sent to your email.');
+     } finally {
+@@ -500,6 +627,48 @@ export const AuthForm: React.FC<{
+             )}
+           </button>
+ 
++          {/* Live cross-device watcher status */}
++          {crossDeviceStatus === 'watching' && (
++            <div className="flex items-center gap-2 rounded-lg bg-blue-950/30 border border-blue-800/40 px-3 py-2.5 text-[11px] text-blue-200">
++              <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-blue-400" />
++              <span>
++                Waiting for you to confirm on your other device…
++                {crossDeviceSeconds > 0 && <span className="text-blue-400"> ({crossDeviceSeconds}s)</span>}
++                <br />
++                <span className="text-slate-400">
++                  This screen will sign you in automatically — no need to come back here.
++                </span>
++              </span>
++            </div>
++          )}
++
++          {crossDeviceStatus === 'completing' && (
++            <div className="flex items-center gap-2 rounded-lg bg-emerald-950/30 border border-emerald-700/40 px-3 py-2.5 text-[11px] text-emerald-200">
++              <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-emerald-400" />
++              <span>Email confirmed! Signing you in on this device…</span>
++            </div>
++          )}
++
++          {crossDeviceStatus === 'timedout' && (
++            <div className="flex items-center gap-2 rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2.5 text-[11px] text-slate-300">
++              <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
++              <span>
++                Still waiting on the email link. Use the 6-digit code below, or press the
++                button underneath once you have opened the link.
++              </span>
++            </div>
++          )}
++
++          {crossDeviceStatus === 'unsupported' && (
++            <div className="flex items-center gap-2 rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2.5 text-[11px] text-slate-300">
++              <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
++              <span>
++                Automatic detection is unavailable right now — enter the 6-digit code from
++                your email, or press the button below after opening the link.
++              </span>
++            </div>
++          )}
++
+           {/* Alternate verification option: Clicked link in email */}
+           <button
+             type="button"
+diff --git a/src/components/auth/LoginPage.tsx b/src/components/auth/LoginPage.tsx
+index 99d1e0f..910ea69 100644
+--- a/src/components/auth/LoginPage.tsx
++++ b/src/components/auth/LoginPage.tsx
+@@ -1,8 +1,56 @@
+ import React, { useState, useEffect } from 'react';
+ import { getStorageMode } from '../../lib/config';
+-import { GraduationCap, Lock, Loader2, ShieldCheck, Sparkles } from 'lucide-react';
++import { GraduationCap, Lock, Loader2, ShieldCheck, Sparkles, XCircle, RotateCcw } from 'lucide-react';
+ import { AuthForm } from './AuthForm';
+ 
++/** How long we wait for the OAuth handshake before declaring it failed. */
++const OAUTH_TIMEOUT_MS = 12000;
++
++/** Strip OAuth params/fragments from the address bar without a reload. */
++function clearOAuthUrl() {
++  if (typeof window === 'undefined') return;
++  try {
++    const url = new URL(window.location.href);
++    ['code', 'error', 'error_description', 'error_code', 'state', 'scope'].forEach((k) =>
++      url.searchParams.delete(k)
++    );
++    const cleanedHash = (url.hash || '')
++      .replace(/^#/, '')
++      .split('&')
++      .filter(
++        (part) =>
++          !/^(access_token|refresh_token|id_token|token_type|expires_in|expires_at|type|state|code|error|error_description)=/.test(
++            part
++          )
++      )
++      .join('&');
++    url.hash = cleanedHash;
++    window.history.replaceState({}, '', url.toString());
++  } catch {
++    /* non-blocking */
++  }
++}
++
++/** Reads an OAuth failure the provider returned in the redirect URL. */
++function readOAuthErrorFromUrl(): string {
++  if (typeof window === 'undefined') return '';
++  const raw = `${window.location.search}&${(window.location.hash || '').replace(/^#/, '')}`;
++  const params = new URLSearchParams(raw);
++  const code = params.get('error_code') || params.get('error') || '';
++  if (!code) return '';
++  const description = params.get('error_description') || '';
++  const friendly: Record<string, string> = {
++    access_denied: 'You cancelled the Google sign-in. Nothing was changed.',
++    unauthorized_client: 'Google sign-in is not enabled for this app yet.',
++    invalid_request: 'Google rejected the sign-in request. Please try again.',
++    server_error: 'Google could not complete the sign-in. Please try again.',
++    temporarily_unavailable: 'Google is temporarily unavailable. Please try again shortly.',
++  };
++  return friendly[code] || description || `Google sign-in failed (${code}).`;
++}
++
++type OauthPhase = 'idle' | 'processing' | 'error';
++
+ /**
+  * Full-screen Login / Create-Account page.
+  *
+@@ -13,21 +61,50 @@ import { AuthForm } from './AuthForm';
+ export const LoginPage: React.FC = () => {
+   const isDemoMode = getStorageMode() === 'local';
+ 
+-  // Detect if browser returned from Google OAuth redirect (hash token or code query param)
+-  const [isOAuthProcessing, setIsOAuthProcessing] = useState<boolean>(() => {
+-    if (typeof window === 'undefined') return false;
+-    const hasHash = window.location.hash.includes('access_token=') || window.location.hash.includes('id_token=');
++  /**
++   * OAuth handshake state machine.
++   *
++   * This used to be a one-way flag: `isOAuthProcessing` was derived from the URL
++   * and never cleared, so whenever the token exchange did not complete the
++   * spinner ran forever — the 12s timer only appended a small text link. It is
++   * now a real machine: a provider error or a timeout moves it to 'error',
++   * which stops the spinner, cleans the URL and offers a retry.
++   */
++  const [oauthPhase, setOauthPhase] = useState<OauthPhase>(() => {
++    if (typeof window === 'undefined') return 'idle';
++    const hasHash =
++      window.location.hash.includes('access_token=') || window.location.hash.includes('id_token=');
+     const hasCode = window.location.search.includes('code=');
+-    return hasHash || hasCode;
++    return hasHash || hasCode ? 'processing' : 'idle';
+   });
++  const [oauthError, setOauthError] = useState('');
+ 
+-  // Safety timeout: if OAuth exchange stalls for > 12s, allow user to cancel
+-  const [oauthTimeout, setOauthTimeout] = useState(false);
+   useEffect(() => {
+-    if (!isOAuthProcessing) return;
+-    const t = setTimeout(() => setOauthTimeout(true), 12000);
++    if (oauthPhase !== 'processing') return;
++
++    // 1) The provider already told us it failed — say so instead of spinning.
++    const providerError = readOAuthErrorFromUrl();
++    if (providerError) {
++      setOauthError(providerError);
++      setOauthPhase('error');
++      clearOAuthUrl();
++      return;
++    }
++
++    // 2) Hard timeout. If no session arrives the handshake failed: redirect URL
++    //    not allowlisted, Google provider disabled, storage blocked in a
++    //    third-party/iframe context, or a stale single-use `?code=` replayed by
++    //    a refresh. Stop the spinner and let the user retry.
++    const t = setTimeout(() => {
++      setOauthError(
++        'We could not finish signing you in with Google. The sign-in was interrupted or blocked before it completed. Please try again.'
++      );
++      setOauthPhase('error');
++      clearOAuthUrl();
++    }, OAUTH_TIMEOUT_MS);
++
+     return () => clearTimeout(t);
+-  }, [isOAuthProcessing]);
++  }, [oauthPhase]);
+ 
+   return (
+     <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 font-sans relative overflow-hidden">
+@@ -36,7 +113,7 @@ export const LoginPage: React.FC = () => {
+       <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-cyan-600/10 rounded-full blur-3xl pointer-events-none" />
+ 
+       {/* Visual OAuth Handshake Loading Overlay */}
+-      {isOAuthProcessing ? (
++      {oauthPhase === 'processing' ? (
+         <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 space-y-6 text-center shadow-2xl relative z-10 animate-scaleUp">
+           <div className="relative mx-auto w-16 h-16 flex items-center justify-center">
+             <div className="absolute inset-0 rounded-full bg-blue-500/20 animate-ping" />
+@@ -60,21 +137,44 @@ export const LoginPage: React.FC = () => {
+             <span>Encrypted OAuth 2.0 Handshake Active</span>
+           </div>
+ 
+-          {oauthTimeout && (
+-            <div className="pt-2 animate-fadeIn">
+-              <p className="text-xs text-amber-300 mb-2">Handshake is taking longer than usual.</p>
+-              <button
+-                type="button"
+-                onClick={() => {
+-                  window.history.replaceState({}, document.title, window.location.pathname);
+-                  setIsOAuthProcessing(false);
+-                }}
+-                className="text-xs text-blue-400 hover:text-blue-300 underline font-medium"
+-              >
+-                Return to standard sign in
+-              </button>
+-            </div>
+-          )}
++        </div>
++      ) : oauthPhase === 'error' ? (
++        <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 space-y-5 text-center shadow-2xl relative z-10 animate-scaleUp">
++          <div className="mx-auto w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center">
++            <XCircle className="w-7 h-7 text-red-400" />
++          </div>
++
++          <div className="space-y-2">
++            <h2 className="text-xl font-bold text-white">Google sign-in did not complete</h2>
++            <p className="text-xs text-slate-400 max-w-xs mx-auto leading-relaxed">{oauthError}</p>
++          </div>
++
++          <div className="flex flex-col gap-2.5">
++            <button
++              type="button"
++              onClick={() => {
++                // Fresh attempt from a clean URL — a single-use `?code=` can
++                // never be replayed, so a reload is the only correct retry.
++                clearOAuthUrl();
++                window.location.replace(window.location.origin);
++              }}
++              className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition flex items-center justify-center gap-2"
++            >
++              <RotateCcw className="w-4 h-4" />
++              Retry Login
++            </button>
++            <button
++              type="button"
++              onClick={() => {
++                setOauthPhase('idle');
++                setOauthError('');
++                clearOAuthUrl();
++              }}
++              className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition"
++            >
++              Use email &amp; password instead
++            </button>
++          </div>
+         </div>
+       ) : (
+         <div className="w-full max-w-md relative z-10">
+diff --git a/src/context/AppContext.tsx b/src/context/AppContext.tsx
+index 9743f1d..9d2fe37 100644
+--- a/src/context/AppContext.tsx
++++ b/src/context/AppContext.tsx
+@@ -39,11 +39,14 @@ import {
+   TeacherDirectoryItem,
+   StudentParentDirectoryItem,
+ } from '../data/mockData';
+-import { signup, signin, signout, signInWithGoogle, restoreLocalSession, createLocalDevSession, getProfileByUserId, ensureProfile, verifyCurrentUserPassword, SignupPayload, AuthResult } from '../services/authService';
++import { signup, signin, signout, signInWithGoogle, restoreLocalSession, createLocalDevSession, ensureProfile, verifyCurrentUserPassword, SignupPayload, AuthResult } from '../services/authService';
+ import { sendAIChatMessage } from '../services/aiService';
+ import { validateLinkedId } from '../lib/validate';
+ import {
+   isDemoUser,
++  isDemoRecord,
++  stripDemoRecords,
++  resetSyllabusProgress,
+   filterScopedTests,
+   filterScopedAttempts,
+   filterScopedChannels,
+@@ -284,6 +287,37 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+     }
+   };
+ 
++  /**
++   * Is the session that is booting this page a demo session?
++   *
++   * Computed ONCE, before any state is initialised, from the profile persisted
++   * by the previous session. Every `useState` initializer below runs during the
++   * very first render — long before the DATA ISOLATION effect has a chance to
++   * scope anything — so this is the only point where the demo seed can be
++   * refused up front instead of being shown and then cleaned up.
++   */
++  /** Neutral placeholder so a real user never boots into Apex Academy's row. */
++  const EMPTY_INSTITUTION: Institution = {
++    id: 'none',
++    name: '',
++    type: 'School',
++    schoolConnectId: '',
++    logo: '',
++    city: '',
++    contactEmail: '',
++    contactPhone: '',
++    totalStudents: 0,
++    totalTeachers: 0,
++    establishedYear: new Date().getFullYear(),
++    batches: [],
++    teachers: [],
++  };
++
++  const bootProfile = loadLocal<UserProfile | null>('currentUser', null);
++  const bootIsDemo = !bootProfile || isDemoUser(bootProfile);
++  /** Demo seed for demo sessions; empty for real users. */
++  const seedIfDemo = <T,>(demoSeed: T, empty: T): T => (bootIsDemo ? demoSeed : empty);
++
+   // State initialization
+   const [currentUser, setCurrentUser] = useState<UserProfile>(() =>
+     loadLocal('currentUser', INITIAL_PROFILES.student)
+@@ -301,37 +335,50 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+   );
+ 
+   const [institution, setInstitution] = useState<Institution>(() =>
+-    loadLocal('institution', INITIAL_INSTITUTION)
++    loadLocal('institution', seedIfDemo(INITIAL_INSTITUTION, EMPTY_INSTITUTION))
+   );
+ 
+   const [tests, setTests] = useState<Test[]>(() =>
+-    loadLocal('tests', INITIAL_TESTS)
++    loadLocal('tests', seedIfDemo(INITIAL_TESTS, [] as Test[]))
+   );
+ 
+   const [activeTest, setActiveTest] = useState<Test | null>(null);
+   const [currentAttempt, setCurrentAttempt] = useState<TestAttempt | null>(() =>
+-    loadLocal('currentAttempt', INITIAL_TEST_ATTEMPTS[0])
++    loadLocal('currentAttempt', seedIfDemo(INITIAL_TEST_ATTEMPTS[0], null))
+   );
+ 
+   const [testAttempts, setTestAttempts] = useState<TestAttempt[]>(() =>
+-    loadLocal('testAttempts', INITIAL_TEST_ATTEMPTS)
++    loadLocal('testAttempts', seedIfDemo(INITIAL_TEST_ATTEMPTS, [] as TestAttempt[]))
+   );
+ 
+   const [questions, setQuestions] = useState<Question[]>(() =>
+-    loadLocal('questions', SAMPLE_QUESTIONS)
++    loadLocal<Question[]>(
++      bootIsDemo ? 'questions' : `questions_${bootProfile?.id}`,
++      seedIfDemo<Question[]>(SAMPLE_QUESTIONS, [])
++    )
+   );
+ 
+   const [syllabus, setSyllabus] = useState<SyllabusChapter[]>(() =>
+-    loadLocal('syllabus', INITIAL_SYLLABUS)
++    // A real user gets the curriculum with the progress wiped. The seed carries
++    // Aarav's `status: 'Completed'` and 21 topics flagged complete; the tracker,
++    // study plan and weak-topic analytics all read those, so leaving them in
++    // would plan a new user's preparation around someone else's finished work.
++    loadLocal(
++      bootIsDemo ? 'syllabus' : `syllabus_${bootProfile?.id}`,
++      bootIsDemo ? INITIAL_SYLLABUS : resetSyllabusProgress(INITIAL_SYLLABUS)
++    )
+   );
+ 
+   const [studentSyllabusRecords, setStudentSyllabusRecords] = useState<StudentSyllabusProgress[]>(() =>
+-    loadLocal('studentSyllabusRecords', INITIAL_STUDENT_SYLLABUS_RECORDS)
++    loadLocal<StudentSyllabusProgress[]>(
++      bootIsDemo ? 'studentSyllabusRecords' : `studentSyllabusRecords_${bootProfile?.id}`,
++      seedIfDemo<StudentSyllabusProgress[]>(INITIAL_STUDENT_SYLLABUS_RECORDS, [])
++    )
+   );
+ 
+   // Doubt Chat System state
+   const [channels, setChannels] = useState<ChatChannel[]>(() =>
+-    loadLocal('channels', INITIAL_CHANNELS)
++    loadLocal('channels', seedIfDemo(INITIAL_CHANNELS, [] as ChatChannel[]))
+   );
+ 
+   const [activeChannelId, setActiveChannelId] = useState<string>(() =>
+@@ -339,22 +386,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+   );
+ 
+   const [chatMessages, setChatMessages] = useState<Record<string, ChatMessage[]>>(() =>
+-    loadLocal('chatMessages', INITIAL_CHAT_MESSAGES)
++    loadLocal('chatMessages', seedIfDemo(INITIAL_CHAT_MESSAGES, {} as Record<string, ChatMessage[]>))
+   );
+ 
+   const [bookmarks, setBookmarks] = useState<BookmarkItem[]>(() =>
+-    loadLocal('bookmarks', INITIAL_BOOKMARKS)
++    loadLocal('bookmarks', seedIfDemo(INITIAL_BOOKMARKS, [] as BookmarkItem[]))
+   );
+ 
+   const [dailyGoals, setDailyGoals] = useState<DailyGoal[]>(() =>
+-    loadLocal('dailyGoals', INITIAL_DAILY_GOALS)
++    loadLocal('dailyGoals', seedIfDemo(INITIAL_DAILY_GOALS, [] as DailyGoal[]))
+   );
+ 
+   const [ncertResources] = useState<NCERTResource[]>(INITIAL_NCERT_RESOURCES);
+ 
+   // Teacher-authored marketplace items (real, persisted; NOT a hardcoded stub).
+   const [marketplaceItems, setMarketplaceItems] = useState<ResourceItem[]>(() =>
+-    loadLocal('marketplaceItems', INITIAL_MARKETPLACE_ITEMS)
++    loadLocal<ResourceItem[]>(
++      bootIsDemo ? 'marketplaceItems' : `marketplaceItems_${bootProfile?.id}`,
++      seedIfDemo<ResourceItem[]>(INITIAL_MARKETPLACE_ITEMS, [])
++    )
+   );
+ 
+   // Admin-managed lists (exams & classes). Defaults defined here so the app
+@@ -447,10 +497,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+       setChatMessages(loadLocal<Record<string, ChatMessage[]>>(`chatMessages_${currentUser.id}`, {}));
+ 
+       // Scoped tests:
+-      const allSavedTests = loadLocal<Test[]>('tests', []);
++      const allSavedTests = [
++        ...loadLocal<Test[]>(`tests_${currentUser.id}`, []),
++        ...stripDemoRecords(loadLocal<Test[]>('tests', []), currentUser),
++      ];
+       const userTests = filterScopedTests(allSavedTests, currentUser);
+       setTests(userTests);
+ 
++      // --- Collections that used to keep their demo seed for real users ---
++      // These four were never reset in this branch, so a freshly registered
++      // account still saw Aarav Sharma's in-progress paper, his syllabus
++      // progress and the seeded marketplace listings.
++      //
++      // `syllabus` is deliberately NOT cleared: those are curriculum chapters
++      // (ch_/top_), shared reference content every student needs.
++      setCurrentAttempt((prev) => (prev && isDemoRecord(prev) ? null : prev));
++      setStudentSyllabusRecords((prev) => stripDemoRecords(prev, currentUser));
++      setMarketplaceItems((prev) => stripDemoRecords(prev, currentUser));
++      setQuestions((prev) => stripDemoRecords(prev, currentUser));
++
++      // Syllabus: the chapter/topic structure is shared curriculum and stays,
++      // but any progress on it belongs to whoever earned it. Reset it so a new
++      // user starts at 0% instead of inheriting the demo student's completions.
++      setSyllabus((prev) => resetSyllabusProgress(prev));
++
+       // Scoped institution representation
+       if (currentUser.accountType === 'institution') {
+         const instId = currentUser.institutionId || `inst_${currentUser.id}`;
+@@ -509,12 +579,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+     if (isDemoUser(currentUser)) {
+       saveLocal('tests', tests);
+     } else {
+-      const existing = loadLocal<Test[]>('tests', []);
+-      const merged = [...tests, ...existing.filter((e) => !tests.some((t) => t.id === e.id))];
+-      saveLocal('tests', merged);
++      // User-scoped. This used to merge a real user's tests back into the
++      // SHARED `sc_tests` key, which is the demo seed's key — so a real
++      // user's papers became visible to the demo account and vice versa.
++      saveLocal(`tests_${currentUser.id}`, tests);
+     }
+   }, [tests, currentUser]);
+-  useEffect(() => saveLocal('questions', questions), [questions]);
++  useEffect(() => {
++    if (isDemoUser(currentUser)) {
++      saveLocal('questions', questions);
++    } else {
++      saveLocal(`questions_${currentUser.id}`, questions);
++    }
++  }, [questions, currentUser]);
+   useEffect(() => {
+     if (isDemoUser(currentUser)) {
+       saveLocal('testAttempts', testAttempts);
+@@ -522,8 +599,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+       saveLocal(`testAttempts_${currentUser.id}`, testAttempts);
+     }
+   }, [testAttempts, currentUser.id]);
+-  useEffect(() => saveLocal('syllabus', syllabus), [syllabus]);
+-  useEffect(() => saveLocal('studentSyllabusRecords', studentSyllabusRecords), [studentSyllabusRecords]);
++  useEffect(() => {
++    if (isDemoUser(currentUser)) {
++      saveLocal('syllabus', syllabus);
++    } else {
++      // Progress lives on these rows now, so they are per-user. Writing them to
++      // the shared key would hand the next user this user's completions.
++      saveLocal(`syllabus_${currentUser.id}`, syllabus);
++    }
++  }, [syllabus, currentUser]);
++  useEffect(() => {
++    if (isDemoUser(currentUser)) {
++      saveLocal('studentSyllabusRecords', studentSyllabusRecords);
++    } else {
++      saveLocal(`studentSyllabusRecords_${currentUser.id}`, studentSyllabusRecords);
++    }
++  }, [studentSyllabusRecords, currentUser]);
+   useEffect(() => {
+     if (isDemoUser(currentUser)) {
+       saveLocal('channels', channels);
+@@ -553,7 +644,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+       saveLocal(`dailyGoals_${currentUser.id}`, dailyGoals);
+     }
+   }, [dailyGoals, currentUser.id]);
+-  useEffect(() => saveLocal('marketplaceItems', marketplaceItems), [marketplaceItems]);
++  useEffect(() => {
++    if (isDemoUser(currentUser)) {
++      saveLocal('marketplaceItems', marketplaceItems);
++    } else {
++      saveLocal(`marketplaceItems_${currentUser.id}`, marketplaceItems);
++    }
++  }, [marketplaceItems, currentUser]);
+   useEffect(() => saveLocal('exams', exams), [exams]);
+   useEffect(() => saveLocal('classes', classes), [classes]);
+ 
+@@ -561,20 +658,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+   // fire-and-forget — localStorage remains the instant render cache and Supabase
+   // is the durable store, so the two stay in sync across devices.
+   useEffect(() => {
+-    upsertCollection('tests', tests as unknown as Record<string, unknown>[]);
+-  }, [tests]);
++    // Guarded: on the mount commit `tests` still holds the demo seed, and this
++    // effect fires before the isolation effect's setState has landed. Without
++    // stripDemoRecords a real user's first login uploads Apex Academy's tests.
++    upsertCollection('tests', stripDemoRecords(tests, currentUser) as unknown as Record<string, unknown>[]);
++  }, [tests, currentUser]);
+   useEffect(() => {
+     upsertCollection('questions', questions as unknown as Record<string, unknown>[]);
+   }, [questions]);
+   useEffect(() => {
+-    upsertCollection('testAttempts', testAttempts as unknown as Record<string, unknown>[]);
+-  }, [testAttempts]);
++    upsertCollection(
++      'testAttempts',
++      stripDemoRecords(testAttempts, currentUser) as unknown as Record<string, unknown>[]
++    );
++  }, [testAttempts, currentUser]);
+   useEffect(() => {
+-    upsertCollection('bookmarks', bookmarks as unknown as Record<string, unknown>[]);
+-  }, [bookmarks]);
++    upsertCollection(
++      'bookmarks',
++      stripDemoRecords(bookmarks, currentUser) as unknown as Record<string, unknown>[]
++    );
++  }, [bookmarks, currentUser]);
+   useEffect(() => {
+-    upsertCollection('dailyGoals', dailyGoals as unknown as Record<string, unknown>[]);
+-  }, [dailyGoals]);
++    upsertCollection(
++      'dailyGoals',
++      stripDemoRecords(dailyGoals, currentUser) as unknown as Record<string, unknown>[]
++    );
++  }, [dailyGoals, currentUser]);
+   useEffect(() => {
+     upsertCollection('currentUser', [currentUser as unknown as Record<string, unknown>]);
+   }, [currentUser]);
+@@ -582,20 +691,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+   // In local/demo mode upsertCollection() is a no-op, so the existing
+   // localStorage-only behaviour is preserved.
+   useEffect(() => {
+-    upsertCollection('channels', channels as unknown as Record<string, unknown>[]);
+-  }, [channels]);
++    upsertCollection(
++      'channels',
++      stripDemoRecords(channels, currentUser) as unknown as Record<string, unknown>[]
++    );
++  }, [channels, currentUser]);
+   useEffect(() => {
+-    upsertCollection('chatMessages', Object.values(chatMessages).flat() as unknown as Record<string, unknown>[]);
+-  }, [chatMessages]);
++    upsertCollection(
++      'chatMessages',
++      stripDemoRecords(Object.values(chatMessages).flat(), currentUser) as unknown as Record<string, unknown>[]
++    );
++  }, [chatMessages, currentUser]);
+ 
+   // --- Sync the remaining collections that were localStorage-only (issue #1) ---
+   // marketplaceItems: ensure each row carries the author id for RLS ownership.
+   useEffect(() => {
+     upsertCollection(
+       'marketplaceItems',
+-      marketplaceItems.map((it) => ({ ...it, authorId: it.authorId || currentUser.id }) as unknown as Record<string, unknown>)
++      stripDemoRecords(marketplaceItems, currentUser).map(
++        (it) => ({ ...it, authorId: it.authorId || currentUser.id }) as unknown as Record<string, unknown>
++      )
+     );
+-  }, [marketplaceItems, currentUser.id]);
++  }, [marketplaceItems, currentUser]);
+   // exams / classes are string arrays -> store as { id, label } rows in their tables.
+   useEffect(() => {
+     upsertCollection('exams', exams.map((e) => ({ id: e, label: e }) as unknown as Record<string, unknown>));
+@@ -606,11 +723,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+   // institution is a single object -> store as a one-row table keyed by the auth
+   // uid (so RLS `id = auth.uid()` holds). The business id stays in schoolConnectId.
+   useEffect(() => {
++    // The seeded institution is Apex Academy (inst_apex_1). Writing it under a
++    // real user's uid would hand them that organisation's row.
++    if (isDemoRecord(institution)) {
++      if (isDemoUser(currentUser)) {
++        upsertCollection('institution', [{ ...institution, id: currentUser.id } as unknown as Record<string, unknown>]);
++      }
++      return;
++    }
+     upsertCollection('institution', [{ ...institution, id: currentUser.id } as unknown as Record<string, unknown>]);
+-  }, [institution, currentUser.id]);
++  }, [institution, currentUser]);
+   useEffect(() => {
+-    upsertCollection('studentSyllabusRecords', studentSyllabusRecords as unknown as Record<string, unknown>[]);
+-  }, [studentSyllabusRecords]);
++    upsertCollection(
++      'studentSyllabusRecords',
++      stripDemoRecords(studentSyllabusRecords, currentUser) as unknown as Record<string, unknown>[]
++    );
++  }, [studentSyllabusRecords, currentUser]);
+ 
+   // Realtime: subscribe to chat_messages INSERTs so messages sent by OTHER users
+   // (a teacher replying from a different device, etc.) appear instantly. We skip
+@@ -717,7 +845,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+       try {
+         if (session?.user) {
+           const authId = session.user.id;
+-          const profile = await getProfileByUserId(authId);
++
++          // Route EVERY hydration through ensureProfile — never
++          // `getProfileByUserId() || ensureProfile()`. The `||` short-circuits,
++          // so an already-existing row skipped the name reconciliation, and an
++          // existing row is exactly the cross-device case: the phone created it
++          // from the Gmail prefix while the typed name stayed on the laptop.
++          // ensureProfile reads the existing row itself, creates it from the
++          // pending sign-up payload when it is missing, and repairs a
++          // placeholder name in both cases.
++          const profile = await ensureProfile(
++            authId,
++            session.user.email || undefined,
++            (session.user.user_metadata as Record<string, unknown>) || null
++          );
+ 
+           if (profile) {
+             setCurrentUser(profile);
+@@ -725,27 +866,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+             // D: only send the user to onboarding when it genuinely was never
+             // completed for THIS account — not on every token refresh.
+             const done = isOnboardingComplete(authId);
+-            console.info(`[auth] session for ${profile.email || authId}: profile found, onboardingComplete=${done}`);
++            console.info(`[auth] session for ${profile.email || authId}: profile ready, onboardingComplete=${done}`);
+             setNeedsOnboarding(!done);
+             return;
+           }
+ 
+-          // No profile row yet. Try to create it from the pending sign-up payload
+-          // before deciding the user needs onboarding — a brand-new email/OAuth
+-          // user is the only case that should land on the Welcome screen.
+-          console.info(`[auth] session for ${authId}: no profile row yet, running ensureProfile()`);
+-          const created = await ensureProfile(authId, session.user.email || undefined);
+-          if (created) {
+-            setCurrentUser(created);
+-            setIsAuthenticated(true);
+-            const done = isOnboardingComplete(created.id);
+-            console.info(`[auth] profile created for ${created.email}: onboardingComplete=${done}`);
+-            setNeedsOnboarding(!done);
+-            return;
+-          }
+-
+-          // Still nothing (offline / RLS denied). Keep them signed in — bouncing a
+-          // returning user back to onboarding on a transient failure is the bug
++          // Nothing usable (offline / RLS denied). Keep them signed in — bouncing
++          // a returning user back to onboarding on a transient failure is the bug
+           // this replaces.
+           console.warn('[auth] profile unavailable; keeping the existing session state');
+           setIsAuthenticated(true);
+@@ -985,19 +1112,45 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+     const verify = await verifyCurrentUserPassword(password);
+     if (!verify.ok) return { ok: false, error: verify.error || 'Verification failed.' };
+ 
++    // The keys this account actually owns. Everything the isolation layer
++    // persists for a real user is namespaced by user id, so a wipe has to target
++    // those — clearing only the shared `sc_*` keys deleted the DEMO dataset and
++    // left the departing user's own rows behind.
++    const SCOPED_COLLECTIONS = [
++      'tests',
++      'testAttempts',
++      'questions',
++      'bookmarks',
++      'dailyGoals',
++      'syllabus',
++      'studentSyllabusRecords',
++      'marketplaceItems',
++      'channels',
++      'chatMessages',
++    ] as const;
++
++    const wasDemo = isDemoUser(currentUser);
++    const uid = currentUser.id;
++
+     try {
+-      // Clear all local stored entities
+-      localStorage.removeItem('sc_currentUser');
+-      localStorage.removeItem('sc_testAttempts');
+-      localStorage.removeItem('sc_questions');
+-      localStorage.removeItem('sc_bookmarks');
+-      localStorage.removeItem('sc_dailyGoals');
+-      localStorage.removeItem('sc_syllabus');
++      if (wasDemo) {
++        // Demo sessions write to the shared keys, so that is what to clear.
++        for (const key of SCOPED_COLLECTIONS) localStorage.removeItem(`sc_${key}`);
++      } else {
++        for (const key of SCOPED_COLLECTIONS) localStorage.removeItem(`sc_${key}_${uid}`);
++      }
+       localStorage.removeItem('sc_currentAttempt');
++      localStorage.removeItem(onboardingKey(uid));
++      localStorage.removeItem('sc_currentUser');
+     } catch {
+       // Ignore
+     }
+ 
++    // Tear down the auth session too — otherwise the wiped account stays signed
++    // in against an empty state. signout() owns the session key and also ends the
++    // Supabase session, so it is used instead of touching the key directly.
++    await signout();
++
+     // Reset in-memory state to clean initial guest template
+     setCurrentUser(INITIAL_PROFILES.student);
+     setTestAttempts(INITIAL_TEST_ATTEMPTS);
+diff --git a/src/lib/__tests__/profileName.test.ts b/src/lib/__tests__/profileName.test.ts
+new file mode 100644
+index 0000000..b3af55f
+--- /dev/null
++++ b/src/lib/__tests__/profileName.test.ts
+@@ -0,0 +1,156 @@
++import { describe, it, expect } from 'vitest';
++import {
++  isRealName,
++  isAutoGeneratedName,
++  resolveProfileName,
++  shouldReplaceStoredName,
++  nameFromUserMetadata,
++  emailLocalPart,
++} from '../profileName';
++
++/**
++ * The bug these tests pin down: a user types their name at sign-up, but the
++ * confirmation link is opened on a PHONE. The phone has no pending sign-up
++ * payload, so it stored the Gmail prefix — and the laptop then displayed that
++ * Gmail prefix instead of the typed name.
++ */
++describe('emailLocalPart', () => {
++  it('extracts and lower-cases the local part', () => {
++    expect(emailLocalPart('Aarav.Sharma@gmail.com')).toBe('aarav.sharma');
++    expect(emailLocalPart('  student@x.edu ')).toBe('student');
++  });
++
++  it('is empty for a missing email', () => {
++    expect(emailLocalPart(undefined)).toBe('');
++    expect(emailLocalPart(null)).toBe('');
++    expect(emailLocalPart('')).toBe('');
++  });
++});
++
++describe('isRealName', () => {
++  it('accepts human names', () => {
++    expect(isRealName('Aarav Sharma')).toBe(true);
++    expect(isRealName(' Priya ')).toBe(true);
++  });
++
++  it('rejects empty values and placeholders', () => {
++    expect(isRealName(undefined)).toBe(false);
++    expect(isRealName(null)).toBe(false);
++    expect(isRealName('')).toBe(false);
++    expect(isRealName('   ')).toBe(false);
++    expect(isRealName('Student')).toBe(false);
++    expect(isRealName('user')).toBe(false);
++  });
++});
++
++describe('isAutoGeneratedName', () => {
++  const email = 'aarav.sharma@gmail.com';
++
++  it('flags the raw email prefix', () => {
++    expect(isAutoGeneratedName('aarav.sharma', email)).toBe(true);
++  });
++
++  it('flags prettified variants of the prefix', () => {
++    expect(isAutoGeneratedName('Aarav Sharma', email)).toBe(true);
++    expect(isAutoGeneratedName('Aarav.Sharma', email)).toBe(true);
++    expect(isAutoGeneratedName('aarav_sharma', email)).toBe(true);
++  });
++
++  it('flags an empty name as auto-generated', () => {
++    expect(isAutoGeneratedName('', email)).toBe(true);
++    expect(isAutoGeneratedName(undefined, email)).toBe(true);
++  });
++
++  it('does NOT flag a genuinely different typed name', () => {
++    expect(isAutoGeneratedName('Aarav Kumar', email)).toBe(false);
++    expect(isAutoGeneratedName('Priya Patel', email)).toBe(false);
++  });
++
++  it('is conservative when there is no email to compare against', () => {
++    expect(isAutoGeneratedName('Aarav Sharma', undefined)).toBe(false);
++  });
++});
++
++describe('resolveProfileName', () => {
++  const email = 'aarav.sharma@gmail.com';
++
++  it('prefers the name typed at sign-up over everything else', () => {
++    expect(
++      resolveProfileName({
++        existingName: 'aarav.sharma',
++        pendingName: 'Aarav Sharma',
++        metadataName: 'A. S.',
++        email,
++      })
++    ).toBe('Aarav Sharma');
++  });
++
++  it('falls back to the OAuth provider name when there is no pending payload', () => {
++    expect(resolveProfileName({ existingName: 'aarav.sharma', metadataName: 'Aarav S', email })).toBe(
++      'Aarav S'
++    );
++  });
++
++  it('keeps an existing real name that is not email-derived', () => {
++    expect(resolveProfileName({ existingName: 'Aarav Kumar', email })).toBe('Aarav Kumar');
++  });
++
++  it('prettifies the email prefix only as a last resort', () => {
++    expect(resolveProfileName({ email })).toBe('Aarav Sharma');
++    expect(resolveProfileName({ email: 'priya@gmail.com' })).toBe('Priya');
++  });
++
++  it('never returns an empty name', () => {
++    expect(resolveProfileName({})).toBe('Student');
++    expect(resolveProfileName({ email: '' })).toBe('Student');
++  });
++});
++
++describe('shouldReplaceStoredName', () => {
++  const email = 'aarav.sharma@gmail.com';
++
++  it('repairs a Gmail-prefix placeholder when a typed name is known', () => {
++    expect(
++      shouldReplaceStoredName({ existingName: 'aarav.sharma', pendingName: 'Aarav Sharma', email })
++    ).toBe(true);
++  });
++
++  it('repairs an empty stored name', () => {
++    expect(shouldReplaceStoredName({ existingName: '', metadataName: 'Aarav S', email })).toBe(true);
++  });
++
++  it('NEVER overwrites a name the user already chose', () => {
++    expect(
++      shouldReplaceStoredName({ existingName: 'Aarav Kumar', pendingName: 'Aarav Sharma', email })
++    ).toBe(false);
++  });
++
++  it('does nothing when the best candidate equals what is stored', () => {
++    expect(shouldReplaceStoredName({ existingName: 'Aarav Sharma', email })).toBe(false);
++  });
++
++  it('does nothing when there is no better name to offer', () => {
++    expect(shouldReplaceStoredName({ existingName: 'aarav.sharma', email })).toBe(false);
++  });
++});
++
++describe('nameFromUserMetadata', () => {
++  it('reads the Google full_name claim', () => {
++    expect(nameFromUserMetadata({ full_name: 'Aarav Sharma', email: 'a@b.com' })).toBe(
++      'Aarav Sharma'
++    );
++  });
++
++  it('falls back through name / given_name', () => {
++    expect(nameFromUserMetadata({ name: 'Priya Patel' })).toBe('Priya Patel');
++    expect(nameFromUserMetadata({ given_name: 'Riya' })).toBe('Riya');
++  });
++
++  it('ignores junk and missing metadata', () => {
++    expect(nameFromUserMetadata(undefined)).toBeUndefined();
++    expect(nameFromUserMetadata(null)).toBeUndefined();
++    expect(nameFromUserMetadata({})).toBeUndefined();
++    expect(nameFromUserMetadata({ full_name: '' })).toBeUndefined();
++    expect(nameFromUserMetadata({ full_name: 42 as unknown as string })).toBeUndefined();
++  });
++});
+diff --git a/src/lib/__tests__/userScope.test.ts b/src/lib/__tests__/userScope.test.ts
+new file mode 100644
+index 0000000..db7f10b
+--- /dev/null
++++ b/src/lib/__tests__/userScope.test.ts
+@@ -0,0 +1,207 @@
++import { describe, it, expect } from 'vitest';
++import {
++  isDemoUser,
++  isDemoRecord,
++  stripDemoRecords,
++  DEMO_USER_IDS,
++  DEMO_RECORD_IDS,
++  resetSyllabusProgress,
++} from '../userScope';
++import { INITIAL_SYLLABUS } from '../../data/mockData';
++
++const realStudent = {
++  id: 'b3f1c2d4-0000-4000-8000-000000000001',
++  name: 'Priya Patel',
++  email: 'priya.patel@gmail.com',
++  role: 'student' as const,
++  accountType: 'independent' as const,
++  schoolConnectId: 'SC-STU-4821',
++  avatar: '',
++};
++
++const demoStudent = {
++  id: 'user_stu_1',
++  name: 'Aarav Sharma',
++  email: 'aarav.sharma@gmail.com',
++  role: 'student' as const,
++  accountType: 'independent' as const,
++  schoolConnectId: 'SC-STU-1001',
++  avatar: '',
++};
++
++describe('isDemoUser', () => {
++  it('recognises every seeded demo id', () => {
++    for (const id of DEMO_USER_IDS) {
++      expect(isDemoUser({ id })).toBe(true);
++    }
++  });
++
++  it('recognises demo accounts by email even with a fresh id', () => {
++    expect(isDemoUser({ id: 'some-new-uuid', email: 'Aarav.Sharma@gmail.com' })).toBe(true);
++  });
++
++  it('treats a real registered user as NOT demo', () => {
++    expect(isDemoUser(realStudent)).toBe(false);
++  });
++
++  it('is false for nothing at all', () => {
++    expect(isDemoUser(null)).toBe(false);
++    expect(isDemoUser(undefined)).toBe(false);
++    expect(isDemoUser({})).toBe(false);
++  });
++});
++
++describe('isDemoRecord', () => {
++  it('catches rows owned by a demo user', () => {
++    expect(isDemoRecord({ id: 'x', userId: 'user_stu_1' })).toBe(true);
++    expect(isDemoRecord({ id: 'x', studentId: 'user_stu_1' })).toBe(true);
++    expect(isDemoRecord({ id: 'x', authorId: 'user_tch_1' })).toBe(true);
++  });
++
++  it('catches seed rows that carry NO ownership field', () => {
++    // These are the ones that used to leak: no userId/authorId to match on.
++    expect(isDemoRecord({ id: 'test_jee_full_mock_1' })).toBe(true);
++    expect(isDemoRecord({ id: 'prod_1' })).toBe(true);
++    expect(isDemoRecord({ id: 'attempt_1' })).toBe(true);
++    expect(isDemoRecord({ id: 'bm_1' })).toBe(true);
++    expect(isDemoRecord({ id: 'dg_1' })).toBe(true);
++    expect(isDemoRecord({ id: 'chan_stu_tch_phy' })).toBe(true);
++    expect(isDemoRecord({ id: 'inst_apex_1' })).toBe(true);
++  });
++
++  it('does NOT flag shared curriculum content', () => {
++    // Stripping these would empty the syllabus tracker for real users.
++    expect(isDemoRecord({ id: 'ch_phy_optics' })).toBe(false);
++    expect(isDemoRecord({ id: 'top_opt_1' })).toBe(false);
++    expect(isDemoRecord({ id: 'ncert_phy_11' })).toBe(false);
++    expect(isDemoRecord({ id: 'class_12' })).toBe(false);
++  });
++
++  it('does NOT flag a real user\'s own rows', () => {
++    expect(isDemoRecord({ id: 'att_real_1', userId: realStudent.id })).toBe(false);
++    expect(isDemoRecord({ id: 'bm_real_1', userId: realStudent.id })).toBe(false);
++  });
++
++  it('is false for null / id-less records', () => {
++    expect(isDemoRecord(null)).toBe(false);
++    expect(isDemoRecord({})).toBe(false);
++  });
++});
++
++describe('stripDemoRecords', () => {
++  const mixed = [
++    { id: 'test_jee_full_mock_1' }, // demo, no ownership field
++    { id: 'attempt_1', userId: 'user_stu_1' }, // demo, owned
++    { id: `attempt_${Date.now()}`, userId: realStudent.id }, // real, app-minted id
++  ];
++
++  it('removes every demo row for a real user', () => {
++    expect(stripDemoRecords(mixed, realStudent)).toHaveLength(1);
++    expect(stripDemoRecords(mixed, realStudent)[0].userId).toBe(realStudent.id);
++  });
++
++  it('keeps everything for a demo user (they are supposed to see the seed)', () => {
++    expect(stripDemoRecords(mixed, demoStudent)).toEqual(mixed);
++  });
++
++  it('handles empty / nullish input without throwing', () => {
++    expect(stripDemoRecords([], realStudent)).toEqual([]);
++    expect(stripDemoRecords(null, realStudent)).toEqual([]);
++    expect(stripDemoRecords(undefined, realStudent)).toEqual([]);
++  });
++
++  it('returns a real copy, never the same array reference, when filtering', () => {
++    const out = stripDemoRecords(mixed, realStudent);
++    expect(out).not.toBe(mixed);
++  });
++});
++
++describe('resetSyllabusProgress', () => {
++  it('keeps the curriculum structure intact', () => {
++    const reset = resetSyllabusProgress(INITIAL_SYLLABUS);
++    expect(reset).toHaveLength(INITIAL_SYLLABUS.length);
++    // chapter identity, subject and weightage must survive
++    expect(reset[0].id).toBe(INITIAL_SYLLABUS[0].id);
++    expect(reset[0].name).toBe(INITIAL_SYLLABUS[0].name);
++    expect(reset[0].subject).toBe(INITIAL_SYLLABUS[0].subject);
++    expect(reset[0].weightagePercent).toBe(INITIAL_SYLLABUS[0].weightagePercent);
++    expect(reset[0].topics).toHaveLength(INITIAL_SYLLABUS[0].topics.length);
++    expect(reset[0].topics[0].name).toBe(INITIAL_SYLLABUS[0].topics[0].name);
++  });
++
++  it('wipes every trace of the demo student\'s progress', () => {
++    // The seed really does carry progress — assert that first, so this test
++    // cannot silently pass against a seed that was cleaned up separately.
++    expect(INITIAL_SYLLABUS.some((c) => c.status !== 'Not Started')).toBe(true);
++    expect(INITIAL_SYLLABUS.some((c) => c.topics.some((t) => t.completed))).toBe(true);
++
++    const reset = resetSyllabusProgress(INITIAL_SYLLABUS);
++    for (const chapter of reset) {
++      expect(chapter.status).toBe('Not Started');
++      for (const topic of chapter.topics) {
++        expect(topic.completed).toBe(false);
++        expect(topic.lastRevisedDate).toBeUndefined();
++        expect(topic.confidenceLevel).toBeUndefined();
++      }
++    }
++  });
++
++  it('does not mutate the seed array', () => {
++    const before = INITIAL_SYLLABUS[0].status;
++    const topicsCompletedBefore = INITIAL_SYLLABUS[0].topics.map((t) => t.completed);
++    resetSyllabusProgress(INITIAL_SYLLABUS);
++    expect(INITIAL_SYLLABUS[0].status).toBe(before);
++    expect(INITIAL_SYLLABUS[0].topics.map((t) => t.completed)).toEqual(topicsCompletedBefore);
++  });
++
++  it('handles empty / nullish input', () => {
++    expect(resetSyllabusProgress([])).toEqual([]);
++    expect(resetSyllabusProgress(null)).toEqual([]);
++    expect(resetSyllabusProgress(undefined)).toEqual([]);
++  });
++});
++
++describe('real user records are never mistaken for seed data', () => {
++  it('keeps app-minted ids that share a prefix with the seed data', () => {
++    // The app creates real rows as `${prefix}_${Date.now()}` — the SAME prefixes
++    // the seed data uses. A prefix-based rule would delete a real user's own
++    // bookmarks, goals and attempts. This is the regression guard.
++    const real = [
++      { id: `att_${Date.now()}`, userId: realStudent.id },
++      { id: `bm_${Date.now()}`, userId: realStudent.id },
++      { id: `dg_${Date.now()}`, userId: realStudent.id },
++      { id: `msg_${Date.now()}`, userId: realStudent.id },
++      { id: `test_fac_${Date.now()}`, authorId: realStudent.id },
++      { id: `prod_${Date.now()}`, authorId: realStudent.id },
++    ];
++    expect(stripDemoRecords(real, realStudent)).toHaveLength(real.length);
++  });
++});
++
++describe('DEMO_RECORD_IDS', () => {
++  it('is derived from the seed arrays, so it cannot drift from mockData', () => {
++    expect(DEMO_RECORD_IDS.size).toBeGreaterThan(0);
++    expect(DEMO_RECORD_IDS.has('test_jee_full_mock_1')).toBe(true);
++    expect(DEMO_RECORD_IDS.has('prod_1')).toBe(true);
++    expect(DEMO_RECORD_IDS.has('inst_apex_1')).toBe(true);
++  });
++
++  it('never includes shared curriculum content', () => {
++    expect(DEMO_RECORD_IDS.has('ch_phy_optics')).toBe(false);
++    expect(DEMO_RECORD_IDS.has('top_opt_1')).toBe(false);
++    for (const id of DEMO_RECORD_IDS) {
++      expect(id.startsWith('ch_')).toBe(false);
++      expect(id.startsWith('top_')).toBe(false);
++      expect(id.startsWith('ncert_')).toBe(false);
++    }
++  });
++
++  it('does not collide with the timestamp ids the app mints for real records', () => {
++    // The app creates real rows as `${prefix}_${Date.now()}`. None of those can
++    // ever equal a hand-written seed id like `att_1` / `bm_1`.
++    const now = Date.now();
++    for (const id of ['att_', 'bm_', 'dg_', 'msg_', 'test_fac_', 'prod_']) {
++      expect(DEMO_RECORD_IDS.has(`${id}${now}`)).toBe(false);
++    }
++  });
++});
+diff --git a/src/lib/profileName.ts b/src/lib/profileName.ts
+new file mode 100644
+index 0000000..27a3466
+--- /dev/null
++++ b/src/lib/profileName.ts
+@@ -0,0 +1,125 @@
++/**
++ * Profile-name resolution.
++ *
++ * Why this exists
++ * ---------------
++ * A user types their name at sign-up, but the profile row can end up being
++ * created on a DIFFERENT device (the confirmation link is often opened on a
++ * phone). That device has no `sc_pending_signup` payload, so it falls back to
++ * the email local-part — the user then sees their Gmail prefix instead of the
++ * name they actually typed.
++ *
++ * This module decides, from every name source we have, which one wins, and
++ * whether an already-stored name is just an auto-generated placeholder that
++ * should be overwritten. It is deliberately pure so it can be unit-tested.
++ */
++
++export interface NameSources {
++  /** Name already stored on the profile row (may be undefined for a new row). */
++  existingName?: string | null;
++  /** Name typed at sign-up, recovered from `sc_pending_signup` on this device. */
++  pendingName?: string | null;
++  /** Name from the OAuth provider's JWT (e.g. Google `full_name` / `name`). */
++  metadataName?: string | null;
++  /** The account email, used only to detect a derived placeholder. */
++  email?: string | null;
++}
++
++/** True when the value is a usable, non-placeholder display name. */
++export function isRealName(value?: string | null): boolean {
++  const v = String(value ?? '').trim();
++  if (!v) return false;
++  if (/^(student|user|unknown)$/i.test(v)) return false;
++  return true;
++}
++
++/** The local-part of an email, lower-cased and trimmed (`Aarav.S@gmail.com` → `aarav.s`). */
++export function emailLocalPart(email?: string | null): string {
++  return String(email ?? '').trim().toLowerCase().split('@')[0] || '';
++}
++
++/**
++ * True when `name` looks like it was auto-derived from the email rather than
++ * typed by a human. Handles the raw local-part and the prettified variants we
++ * have historically written (`aarav.s`, `Aarav.s`, `Aarav S`).
++ */
++export function isAutoGeneratedName(name?: string | null, email?: string | null): boolean {
++  const raw = String(name ?? '').trim();
++  if (!raw) return true;
++  const local = emailLocalPart(email);
++  if (!local) return false;
++
++  const normalise = (s: string) =>
++    s
++      .toLowerCase()
++      .replace(/[._-]+/g, ' ')
++      .replace(/\s+/g, ' ')
++      .trim();
++
++  return normalise(raw) === normalise(local);
++}
++
++/**
++ * Pick the best available display name, in priority order:
++ *   1. a name the user typed at sign-up (pending payload on this device)
++ *   2. the name the OAuth provider vouches for
++ *   3. an existing stored name that is NOT an email-derived placeholder
++ *   4. a prettified email local-part (last resort, clearly a fallback)
++ */
++export function resolveProfileName(sources: NameSources): string {
++  const { existingName, pendingName, metadataName, email } = sources;
++
++  if (isRealName(pendingName)) return String(pendingName).trim();
++  if (isRealName(metadataName)) return String(metadataName).trim();
++  if (isRealName(existingName) && !isAutoGeneratedName(existingName, email)) {
++    return String(existingName).trim();
++  }
++
++  const local = emailLocalPart(email);
++  if (!local) return 'Student';
++  // `aarav.sharma` → `Aarav Sharma` — still a fallback, but presentable.
++  return local
++    .split(/[._-]+/)
++    .filter(Boolean)
++    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
++    .join(' ');
++}
++
++/**
++ * Should we overwrite the stored name?
++ *
++ * Only when the stored value is empty or an email-derived placeholder AND we
++ * have a genuinely better name to offer. A name the user already chose is never
++ * clobbered by a later device.
++ */
++export function shouldReplaceStoredName(sources: NameSources): boolean {
++  const { existingName, email } = sources;
++
++  // A name the user already chose is never clobbered by a later device.
++  if (isRealName(existingName) && !isAutoGeneratedName(existingName, email)) return false;
++
++  // Only an AUTHORITATIVE source may overwrite: what the user typed at sign-up,
++  // or what the OAuth provider vouches for. A prettified email prefix is not
++  // new information — allowing it would rewrite the row on every single
++  // sign-in for anyone whose name legitimately matches their email prefix.
++  const authoritative =
++    (isRealName(sources.pendingName) ? String(sources.pendingName).trim() : '') ||
++    (isRealName(sources.metadataName) ? String(sources.metadataName).trim() : '');
++  if (!authoritative) return false;
++
++  return authoritative !== String(existingName ?? '').trim();
++}
++
++/**
++ * Pull a human name out of a Supabase auth user's metadata.
++ * Google puts it in `full_name` (and sometimes `name`); other providers vary.
++ */
++export function nameFromUserMetadata(metadata?: Record<string, unknown> | null): string | undefined {
++  if (!metadata || typeof metadata !== 'object') return undefined;
++  const candidates = ['full_name', 'fullName', 'name', 'given_name', 'nickname'];
++  for (const key of candidates) {
++    const value = metadata[key];
++    if (typeof value === 'string' && isRealName(value)) return value.trim();
++  }
++  return undefined;
++}
+diff --git a/src/lib/userScope.ts b/src/lib/userScope.ts
+index 8d1793c..28311b7 100644
+--- a/src/lib/userScope.ts
++++ b/src/lib/userScope.ts
+@@ -8,6 +8,7 @@ import {
+   Institution,
+   StudentSyllabusProgress,
+   ResourceItem,
++  SyllabusChapter,
+ } from '../types';
+ 
+ /**
+@@ -42,6 +43,43 @@ export function isDemoUser(user?: Partial<UserProfile> | null): boolean {
+   return false;
+ }
+ 
++import {
++  INITIAL_TESTS,
++  INITIAL_TEST_ATTEMPTS,
++  INITIAL_BOOKMARKS,
++  INITIAL_DAILY_GOALS,
++  INITIAL_CHANNELS,
++  INITIAL_CHAT_MESSAGES,
++  INITIAL_STUDENT_SYLLABUS_RECORDS,
++  INITIAL_MARKETPLACE_ITEMS,
++  INITIAL_INSTITUTION,
++} from '../data/mockData';
++
++/**
++ * The exact ids of every seeded row that has no ownership field to match on.
++ *
++ * Built from the seed arrays themselves rather than a hand-written list, so
++ * adding a demo record to `mockData.ts` automatically registers it here.
++ *
++ * Syllabus chapters/topics and NCERT resources are deliberately NOT collected:
++ * those are shared curriculum reference content that every real user needs.
++ */
++export const DEMO_RECORD_IDS: Set<string> = new Set<string>(
++  [
++    ...INITIAL_TESTS,
++    ...INITIAL_TEST_ATTEMPTS,
++    ...INITIAL_BOOKMARKS,
++    ...INITIAL_DAILY_GOALS,
++    ...INITIAL_CHANNELS,
++    ...Object.values(INITIAL_CHAT_MESSAGES).flat(),
++    ...INITIAL_STUDENT_SYLLABUS_RECORDS,
++    ...INITIAL_MARKETPLACE_ITEMS,
++    INITIAL_INSTITUTION,
++  ]
++    .map((row) => (row as { id?: unknown })?.id)
++    .filter((id): id is string => typeof id === 'string')
++);
++
+ /**
+  * Identifies whether an entity or record belongs to the hardcoded demo seed dataset
+  * (such as Apex Academy mock data or sample student Aarav Sharma's records).
+@@ -54,12 +92,69 @@ export function isDemoRecord(record: any): boolean {
+   if (record.authorId && DEMO_USER_IDS.has(record.authorId)) return true;
+   if (record.createdBy && DEMO_USER_IDS.has(record.createdBy)) return true;
+   if (record.actorId && DEMO_USER_IDS.has(record.actorId)) return true;
+-  // Check known seed IDs
+-  if (record.id === 'inst_apex_1') return true;
+-  if (typeof record.id === 'string' && (record.id.startsWith('chan_stu_tch_') || record.id === 'chan_par_stu_1')) return true;
++  // Seed rows that carry NO ownership field at all — the demo tests
++  // (`test_jee_full_mock_1`), marketplace listings (`prod_1`), seeded channels.
++  // There is no userId/authorId on them to match against DEMO_USER_IDS, so they
++  // are matched by their exact id instead.
++  //
++  // Exact ids, NOT prefixes: the app mints real records with the very same
++  // prefixes (`att_${Date.now()}`, `bm_${Date.now()}`, `msg_${Date.now()}`,
++  // `dg_${Date.now()}`, `test_fac_${Date.now()}`). A prefix rule would silently
++  // delete a real user's own bookmarks and attempts.
++  if (typeof record.id === 'string' && DEMO_RECORD_IDS.has(record.id)) return true;
++
+   return false;
+ }
+ 
++/**
++ * Zero out the PROGRESS on a syllabus while keeping the curriculum itself.
++ *
++ * `INITIAL_SYLLABUS` is two things glued together: the JEE/NEET chapter/topic
++ * structure (reference data every student needs) and Aarav Sharma's progress on
++ * it — `status: 'Completed'`, 21 topics flagged `completed: true`, revision
++ * dates and confidence levels.
++ *
++ * Showing that progress to a newly registered user is worse than showing
++ * nothing: the syllabus tracker, study-plan suggestions and weak-topic
++ * analytics all read it, so the app would plan their preparation around
++ * somebody else's finished chapters. Deleting the chapters entirely is also
++ * wrong — it empties the tracker. So: keep the structure, reset the state.
++ *
++ * Pure and side-effect free; returns new objects, never mutates the seed.
++ */
++export function resetSyllabusProgress(chapters: SyllabusChapter[] | undefined | null): SyllabusChapter[] {
++  if (!Array.isArray(chapters)) return [];
++  return chapters.map((chapter) => ({
++    ...chapter,
++    status: 'Not Started' as const,
++    topics: (chapter.topics || []).map((topic) => ({
++      ...topic,
++      completed: false,
++      lastRevisedDate: undefined,
++      confidenceLevel: undefined,
++    })),
++  }));
++}
++
++/**
++ * Drop every demo/seed record from a list before it is persisted or rendered
++ * for a REAL user.
++ *
++ * Why this exists: the demo dataset (Aarav Sharma's attempts, Apex Academy's
++ * institution, the seeded chat channels) lives in the same React state as real
++ * user data, and that state is seeded synchronously at provider mount — before
++ * the isolation effect has had a chance to scope it. The write-through effects
++ * fire in that same commit, so without this guard a real user's very first
++ * login uploads the demo rows to Supabase under their own session.
++ *
++ * For a demo user this is a no-op: they are supposed to see the seed data.
++ */
++export function stripDemoRecords<T>(rows: T[] | undefined | null, user?: Partial<UserProfile> | null): T[] {
++  if (!Array.isArray(rows) || rows.length === 0) return [];
++  if (isDemoUser(user)) return rows;
++  return rows.filter((row) => !isDemoRecord(row));
++}
++
+ /**
+  * Scope and filter Tests based on the active user's role and organization.
+  * Ensures users NEVER query or receive mock records that aren't assigned to their organization.
+diff --git a/src/services/authService.ts b/src/services/authService.ts
+index 29a0d01..09237e9 100644
+--- a/src/services/authService.ts
++++ b/src/services/authService.ts
+@@ -22,6 +22,7 @@ import { UserProfile, UserRole, ExamType } from '../types';
+ import { getStorageMode } from '../lib/config';
+ import { getSupabase } from '../lib/supabase';
+ import { upsertCollection } from './dataService';
++import { nameFromUserMetadata, resolveProfileName, shouldReplaceStoredName } from '../lib/profileName';
+ 
+ const SESSION_KEY = 'sc_auth_session';
+ const AUTH_ATTEMPT_KEY = 'sc_auth_attempts'; // tracks login rate per email+device
+@@ -246,27 +247,83 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
+  *
+  * Returns the profile, or undefined if it can't be created.
+  */
+-export async function ensureProfile(userId: string, userEmail?: string): Promise<UserProfile | undefined> {
++export async function ensureProfile(
++  userId: string,
++  userEmail?: string,
++  userMetadata?: Record<string, unknown> | null
++): Promise<UserProfile | undefined> {
+   if (getStorageMode() !== 'supabase') return undefined;
+   const supabase = getSupabase();
+   if (!supabase) return undefined;
+ 
+-  // Check if profile already exists.
+-  const existing = await getProfileByUserId(userId);
+-  if (existing) return existing;
+-
+-  // Try to use the stored pending signup data.
++  // Try to use the pending sign-up data captured on THIS device (it holds the
++  // name the user actually typed).
+   let payload: SignupPayload | null = null;
+   try {
+     const raw = localStorage.getItem('sc_pending_signup');
+     if (raw) payload = JSON.parse(raw) as SignupPayload;
+   } catch { /* ignore */ }
+ 
++  const metadataName = nameFromUserMetadata(userMetadata);
++
++  // Check if profile already exists.
++  const existing = await getProfileByUserId(userId);
++  if (existing) {
++    // The row may have been created on ANOTHER device — the confirmation link is
++    // usually opened on a phone, which has no pending payload and therefore
++    // stored the Gmail prefix instead of the typed name. Repair it if, and only
++    // if, what is stored is an email-derived placeholder and we now have a real
++    // name. A name the user already chose is never overwritten.
++    const betterName = resolveProfileName({
++      existingName: existing.name,
++      pendingName: payload?.name,
++      metadataName,
++      email: existing.email || userEmail,
++    });
++    const needsRepair = shouldReplaceStoredName({
++      existingName: existing.name,
++      pendingName: payload?.name,
++      metadataName,
++      email: existing.email || userEmail,
++    });
++
++    if (needsRepair) {
++      console.info(
++        `[ensureProfile] replacing placeholder name "${existing.name}" with the name from sign-up ("${betterName}")`
++      );
++      const patched: UserProfile = { ...existing, name: betterName };
++      try {
++        // Deliberately a single-column UPDATE, not upsertCollection(). A full-row
++        // upsert would re-send every writable column, and getProfileByUserId()
++        // only hydrates a subset of them (bio, phone, city, rating,
++        // enrolledBatches are writable but absent from that object). Relying on
++        // "columns absent from the payload are left alone" is a server behaviour
++        // this repair has no business depending on — touching only `name` makes
++        // clobbering anything else impossible.
++        const { error } = await supabase
++          .from('profiles')
++          .update({ name: betterName })
++          .eq('id', userId);
++        if (error) throw error;
++        try { localStorage.removeItem('sc_pending_signup'); } catch { /* ignore */ }
++        return patched;
++      } catch (err: any) {
++        // Repair is best-effort: an RLS-denied UPDATE must not block sign-in.
++        console.warn('[ensureProfile] name repair failed (keeping stored name):', err?.message);
++        return existing;
++      }
++    }
++
++    try { localStorage.removeItem('sc_pending_signup'); } catch { /* ignore */ }
++    return existing;
++  }
++
+   // If no pending signup data, build a minimal profile from the auth user.
+   if (!payload) {
+     const email = userEmail || '';
+     payload = {
+-      name: email.split('@')[0] || 'Student',
++      // Prefer the name the OAuth provider vouches for over the email prefix.
++      name: resolveProfileName({ metadataName, email }),
+       email,
+       password: '', // not needed — auth user already exists
+       role: 'student',
+@@ -541,13 +598,22 @@ export async function signin(email: string, password: string): Promise<AuthResul
+         };
+       }
+ 
+-      // Try to hydrate the profile from the profiles table. If the row is missing
+-      // (e.g. the user confirmed via the email link and the profile write failed),
++      // Hydrate the profile from the profiles table. If the row is missing (e.g.
++      // the user confirmed via the email link and the profile write failed),
+       // create it now — otherwise the caller gets ok:true with no user and the app
+       // keeps showing the previous/demo identity (B1/B3).
+-      const user =
+-        (await getProfileByUserId(data.user.id)) ||
+-        (await ensureProfile(data.user.id, data.user.email || cleanEmail));
++      //
++      // This MUST go through ensureProfile rather than
++      // `getProfileByUserId() || ensureProfile()`: the `||` short-circuits, so an
++      // existing row skipped the name reconciliation entirely — and an existing
++      // row is exactly the cross-device case (the phone created it from the email
++      // prefix while the typed name stayed on the laptop). ensureProfile reads the
++      // existing row itself and repairs the name when needed.
++      const user = await ensureProfile(
++        data.user.id,
++        data.user.email || cleanEmail,
++        data.user.user_metadata
++      );
+       localStorage.setItem(SESSION_KEY, JSON.stringify({ mode: 'supabase', userId: data.user.id }));
+       clearLoginFailures(cleanEmail);
+       return { ok: true, user };
+@@ -768,7 +834,7 @@ export async function verifyLoginOtp(
+           type: 'email',
+         });
+         if (!error && data?.user) {
+-          const profile = await ensureProfile(data.user.id, data.user.email);
++          const profile = await ensureProfile(data.user.id, data.user.email, data.user.user_metadata);
+           localStorage.setItem(SESSION_KEY, JSON.stringify({ mode: 'supabase', userId: data.user.id }));
+           clearLoginFailures(cleanId.toLowerCase());
+           return { ok: true, user: profile };
+@@ -812,6 +878,40 @@ export async function verifyLoginOtp(
+ /**
+  * Resend the signup email verification message.
+  */
++/**
++ * Ask the BACKEND whether an account's email is confirmed.
++ *
++ * This is the cross-device check: the laptop that started the sign-up has no
++ * Supabase session (the confirmation link was opened on a phone), so a
++ * client-side `auth.getUser()` can never see the confirmation. The server
++ * queries the account itself, so it knows the truth regardless of device.
++ *
++ * Returns `{ available: false }` when the endpoint is unreachable or lacks the
++ * service-role key — callers must treat that as "unknown", never as "no".
++ */
++export async function checkEmailVerifiedOnServer(
++  email: string
++): Promise<{ available: boolean; verified: boolean }> {
++  const clean = String(email || '').trim();
++  if (!clean || !clean.includes('@')) return { available: false, verified: false };
++
++  try {
++    const res = await fetch('/api/auth/check-verified', {
++      method: 'POST',
++      headers: { 'Content-Type': 'application/json' },
++      body: JSON.stringify({ email: clean }),
++    });
++    const json = await res.json().catch(() => null);
++    if (!res.ok || !json || json.ok !== true) {
++      return { available: false, verified: false };
++    }
++    return { available: true, verified: Boolean(json.verified) };
++  } catch {
++    // Dev server without the Express backend, or offline.
++    return { available: false, verified: false };
++  }
++}
++
+ export async function resendVerificationEmail(email: string): Promise<{ ok: boolean; message?: string; error?: string }> {
+   const cleanEmail = email.trim().toLowerCase();
+   if (!cleanEmail || !cleanEmail.includes('@')) {
+@@ -869,7 +969,7 @@ export async function verifyEmailOtp(email: string, otp: string): Promise<AuthRe
+           return { ok: false, error: error.message };
+         }
+         if (data?.user) {
+-          const profile = await ensureProfile(data.user.id, data.user.email);
++          const profile = await ensureProfile(data.user.id, data.user.email, data.user.user_metadata);
+           localStorage.setItem(SESSION_KEY, JSON.stringify({ mode: 'supabase', userId: data.user.id }));
+           return { ok: true, user: profile };
+         }
+@@ -894,7 +994,7 @@ export async function checkEmailConfirmedStatus(email: string): Promise<{ confir
+         // Refresh session or check current user
+         const { data: { user } } = await supabase.auth.getUser();
+         if (user && user.email_confirmed_at) {
+-          const profile = await ensureProfile(user.id, user.email);
++          const profile = await ensureProfile(user.id, user.email, user.user_metadata);
+           localStorage.setItem(SESSION_KEY, JSON.stringify({ mode: 'supabase', userId: user.id }));
+           return { confirmed: true, user: profile };
+         }

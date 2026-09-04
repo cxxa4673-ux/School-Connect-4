@@ -1,0 +1,540 @@
+# School-Connect — Fix Log
+
+Branch `arena/01a0623b-school-connect-4` · 2026-09-02
+Companion to `BUG_REPORT.md` (the audit that found these).
+
+## Verification summary (what was actually run)
+
+| Command | Result |
+|---|---|
+| `npx tsc --noEmit` | **PASS** |
+| `npx vitest run` | **PASS** — 3 files, **29 tests** (was 14; +15 new) |
+| `npm run build` (vite + esbuild) | **PASS** |
+| `npm run dev` + curl (dev mode) | forgot-password / send-login-otp now **200** (were 500) |
+| `node dist/server.cjs` + curl (prod mode) | OTP no longer in responses; guessed OTP → **400** |
+
+Sandbox has no outbound internet (`curl https://google.com` → `000`), so anything that needs a
+live Supabase round-trip is marked **[needs live Supabase]** — the code path and its error
+contract were verified, the remote call itself could not be.
+
+---
+
+## A. Critical backend / data
+
+### A1 — `require()` inside an ESM project ✅
+`server.ts` now does a top-level `import { createClient as createSupabaseClient } from '@supabase/supabase-js'`.
+Audit: `grep -n "require(" server.ts` → the only hit was the one at line 1649; there are no others.
+
+**Verified (dev):** before → `[forgot-password] Error: ReferenceError: require is not defined`.
+After:
+```
+$ curl -X POST localhost:3000/api/auth/forgot-password -d '{"email":"student@gmail.com"}'
+{"ok":true,"emailSent":false,"message":"Reset code generated for student@gmail.com.","devOtp":"596496"}
+$ curl -X POST localhost:3000/api/auth/send-login-otp -d '{"identifier":"student@gmail.com","channel":"email"}'
+{"ok":true,"emailSent":false,...}
+```
+
+### A2 — Password reset never reset the password ✅
+New module `src/server/authCore.ts` holds the logic with injected deps; `server.ts` wires it to the
+Supabase Admin API (`auth.admin.listUsers` → `auth.admin.updateUserById`). The route now:
+1. validates the OTP (`consumeOtp`),
+2. resolves the auth user by email (404 if unknown),
+3. **writes the new password**, and only then
+4. burns the OTP, sends the confirmation email and answers success.
+If the write fails → `502` and the code stays valid for a retry. No service key → `503`, never a
+fake success.
+
+**Verified (unit, real shipped function):** `src/server/__tests__/authCore.test.ts` —
+*"lets the user log in with the NEW password (and not the old one)"* signs in with
+`BrandNew456` → `ok:true`, and with `OldPass123` → `ok:false`. Plus: replay rejected, wrong OTP
+leaves the password untouched, failed write keeps the code, unknown account → 404, expired code.
+
+**Verified (dev, no service key):**
+```
+$ curl -X POST localhost:3000/api/auth/reset-password -d '{"email":...,"otp":"123456","newPassword":"BrandNew456"}'
+http=503 {"ok":false,"error":"Password reset is unavailable: the server is missing SUPABASE_SERVICE_ROLE_KEY…"}
+```
+(Previously this answered `"Your password has been reset successfully!"` without doing anything.)
+
+### A3 — OTP login: takeover + data loss ✅
+**A3.1 leak.** `shouldExposeDevOtp({isProd, hasEmailProvider})` gates the debug echo: it is returned
+only when `!IS_PROD && !EMAIL_API_KEY`. In production we `console.error(undeliverableOtpWarning(...))`
+instead.
+
+**Verified (prod build):**
+```
+$ NODE_ENV=production node dist/server.cjs
+$ curl -X POST :3100/api/auth/forgot-password   → {"ok":true,...}            # no devOtp
+$ curl -X POST :3100/api/auth/send-login-otp    → {"ok":true,...}            # no devOtp
+$ curl -X POST :3100/api/auth/verify-login-otp -d '{"otp":"123456"}'
+http=400 {"ok":false,"error":"Invalid code. (4 attempts remaining)"}
+server log: [security] A login OTP was generated for victim@example.com but EMAIL_API_KEY is not
+            configured … The code is NOT returned in the response.
+```
+
+**A3.2 wrong account.** `resolveLoginUser()` looks the identifier up in `profiles` first
+(`getProfileByEmail` / `getProfileByPhone`), maps the row to the app's camelCase shape
+(`mapProfileRow`) and returns `{user, existing:true}`. A fresh profile is created only when nothing
+matches, and the response carries `newAccount` so the client can tell.
+
+**Verified (unit):** *"returns the stored profile (mapped to camelCase) when the email exists"* —
+`Priya@Gmail.com` → `id auth-uid-42, role teacher, schoolConnectId SC-TCH-3120`.
+**Verified (dev, no backend to match against):** `{"ok":true,...,"newAccount":true,
+"schoolConnectId":"SC-STU-3810"}` — note the ID is now 4 digits so `isValidIdFormat()` accepts it.
+**[needs live Supabase]** for the "matched an existing row" path end-to-end.
+
+### A4 — `tests` was missing four columns ✅
+* `supabase/migrations/013_tests_missing_columns.sql` — adds `questions jsonb`, `author_id text`,
+  `institution_id text`, `is_public boolean`, backfills pre-existing rows to public, indexes the two
+  scoping columns.
+* `dataService.ts` — `WRITABLE_COLUMNS.tests` now includes `questions, authorId, institutionId, isPublic`.
+* `CBTTestEngine.tsx` — `safeQuestions()` defends against `undefined` anyway, and a question-less
+  test renders "This test has no questions" instead of crashing.
+* `AppContext.createTest()` now stamps `authorId / authorName / institutionId / isPublic`, which is
+  what `filterScopedTests` reads — this is why real users saw zero tests.
+* Bonus found while fixing this: `created_by`/`updated_by` are `uuid REFERENCES auth.users(id)`, so
+  writing an app id like `user_stu_1` failed the whole upsert (22P02). `rowToDb` now only forwards
+  values that are actually UUIDs (`isUuid()`).
+
+**Verified:** `tsc` + build; the migration is idempotent SQL — **[needs live Supabase]** to apply.
+
+### A5 — Scoring returned a confidently wrong score ✅
+1. `getSupabaseRest()` now does what its comment says: `SUPABASE_SERVICE_ROLE_KEY` or `null`. The
+   anon-key fallback (and the hardcoded key) are gone. A missing key logs a startup notice.
+2. `/api/tests/:id/submit` answers a structured result on every path —
+   `503 BACKEND_NOT_CONFIGURED`, `503 ANSWER_KEY_UNAVAILABLE`, `404 NO_QUESTIONS`,
+   `500 EVALUATION_FAILED` — always with `evaluated:false` and a user-facing `message`.
+3. `CBTTestEngine` no longer fabricates a score. `canScoreLocally()` returns true only when this
+   client actually holds the answer key (demo/local mode); otherwise the attempt shows
+   *"We could not score this attempt"* + Retry, and `submittedRef` is released so a retry works.
+
+**Verified (dev):**
+```
+$ curl -X POST localhost:3000/api/tests/test_1/submit -d '{"responses":{}}'
+http=503 {"evaluated":false,"code":"BACKEND_NOT_CONFIGURED",
+          "message":"Server-side scoring needs SUPABASE_SERVICE_ROLE_KEY. Set it and retry."}
+```
+**[needs live Supabase]** for a scored round-trip.
+
+*Also fixed (from the audit, same area):* `recordAiTokenUsage` upserted a fixed daily id while
+migration 012 forbids UPDATE, so the per-user token cap never accumulated — it now inserts one row
+per call. And the two error middlewares were merged: the first answered without `next()`, making the
+Sentry handler dead code, so server errors were never reported.
+
+---
+
+## B. Onboarding / profile
+
+### B1 — Welcome screen showed `aarav.sharma@gmail.com` ✅
+Root cause: the verified profile was thrown away. `AuthForm` called `done()` and discarded the
+`user` returned by `verifyEmailOtp` / `verifyLoginOtp` / `checkEmailConfirmedStatus`, so
+`currentUser` stayed whatever was in localStorage (the demo profile).
+
+New `AppContext.applyAuthResult(result)` sets `currentUser` + `isAuthenticated` and is now called by
+all three paths. `registerAccount` also stores a provisional identity (real name/email, `SC-XXX-0000`
+placeholder id) during the `needsConfirmation` step, so the verify/Welcome screens are correct before
+a session exists. `signin()` falls back to `ensureProfile()` when the row is missing.
+
+`OnboardingPage` already renders `{currentUser.email}` — it was simply being handed the wrong user.
+
+### B2 — Independent Candidate class range ✅
+`OnboardingPage` builds `classOptions`: Class 6→12 first, plus any extra non-class options
+(Dropper / Graduate). Institution users keep their admin-configured batch list. `DEFAULT_CLASSES` in
+`AppContext` was extended to `Class 6 … Class 12, Dropper Batch, Graduate / Other`.
+
+### B3 — Sign-up name discarded / "Aarav Sharma" everywhere ✅
+The name was persisted by `buildProfile()` but never reached `currentUser` (see B1) — that is now
+fixed at the source. The hardcoded strings were replaced with real data:
+`ParentDashboard`, `Navbar`, `Sidebar`, `SyllabusTracker`, `ConnectAIAssistant` (×2),
+`DoubtChatSystem` → `AddTeacherModal`, `RoleSwitcherBottomSheet`, and the parent↔teacher channel
+creator in `AppContext`. New `childDisplayName` in context derives the child's name from
+`linkedChildIds` + the directories, falling back to `"your child"` / the user's own name.
+The AI greeting is built from `currentUser.name` / `targetExam` and no longer claims a fake
+"80% on your last mock test".
+
+---
+
+## C. Fake/seed data for new users ✅
+Two causes, both fixed:
+1. The account itself was wrong (B1/B3) — a new user was literally rendered as the demo profile,
+   so Aarav's attempts were theirs.
+2. Hardcoded stats. `StudentDashboard` now derives everything: `solvedPyqCount` and first-try
+   accuracy from `testAttempts`, and a real `currentStreakDays` from completed `dailyGoals` dates
+   (was literally `"6 Days"`, `"420"`, `"82% First-try accuracy"`, `"Best: 14 Days streak in July"`).
+   With no activity these read `0 Days` / "Complete a daily goal to start your streak" /
+   "No questions attempted yet".
+`PerformanceTrendsAnalytics` already had a "No Test Attempts Logged Yet" empty state; it now
+actually gets reached because the attempt list is the user's own.
+
+## D. Redirect loop back to onboarding ✅
+`needsOnboarding` was re-decided on **every** `onAuthStateChange` (token refresh, tab refocus,
+reconnect), and the `catch` branch set it to `true` — so any transient profile-fetch failure dumped
+an onboarded user back on the Welcome screen.
+
+Now: completion is persisted per account (`sc_onboarded_<userId>`, written by `completeOnboarding`
+and by `applyAuthResult`); a missing profile triggers `ensureProfile()` before concluding onboarding
+is needed; and failures only log. Logging added on every branch:
+```
+[auth] session for priya@gmail.com: profile found, onboardingComplete=true
+[auth] session for <uid>: no profile row yet, running ensureProfile()
+[auth] profile unavailable; keeping the existing session state
+[auth] no Supabase session (localSession=true)
+```
+
+## E. Layout & scroll
+* **E1** — `App.tsx` shell is now `h-screen overflow-hidden flex flex-col`; the row below the navbar
+  is `flex-1 min-h-0`, `<main>` owns `overflow-y-auto custom-scrollbar`, and the sidebar sizes with
+  `lg:h-full` (was `lg:h-[calc(100vh-3.5rem)] lg:sticky lg:top-14`). Three independent scroll
+  containers instead of one page scroll.
+* **E2** — the `max-w-[1400px]` cap was what stopped the panel from growing. It now lives on the
+  content and is lifted (`max-w-none`) when `isSidebarOpen` is false, so collapsing the sidebar
+  expands the panel; the chat view is uncapped and `h-full` (its old `h-[calc(100vh-64px)]` was 8px
+  off — the navbar is 56px).
+* **E3** — chat padding trimmed from `p-1.5 sm:p-3 lg:p-4` to `p-0 sm:p-1.5 lg:p-2`.
+
+**How verified:** `tsc` + `npm run build` pass and every touched module serves `200` from the dev
+server. There is no browser in this sandbox, so the pixel result is **not** visually confirmed —
+worth an eyeball in the preview.
+
+## Extra (your request) — dev opens without asking for login ✅
+`AppContext` auto-signs-in as the seeded demo student when `import.meta.env.DEV` is true:
+```
+[dev] auto-login as aarav.sharma@gmail.com — dev builds skip the login screen. Sign out to reach the login page.
+```
+It is statically compiled out of production builds, runs at most once per page load, and never
+overrides a real Supabase/local session. It writes a real local session
+(`authService.createLocalDevSession`) so the Supabase "no session" event on mount cannot immediately
+sign the developer back out, and **Sign out still lands on the login page**.
+
+---
+
+## Files touched
+`server.ts` · `src/server/authCore.ts` *(new)* · `src/server/__tests__/authCore.test.ts` *(new)* ·
+`supabase/migrations/013_tests_missing_columns.sql` *(new)* · `src/App.tsx` ·
+`src/context/AppContext.tsx` · `src/services/authService.ts` · `src/services/dataService.ts` ·
+`src/components/auth/AuthForm.tsx` · `src/components/auth/OnboardingPage.tsx` ·
+`src/components/test-engine/CBTTestEngine.tsx` · `src/components/dashboard/StudentDashboard.tsx` ·
+`src/components/dashboard/ParentDashboard.tsx` · `src/components/layout/{Navbar,Sidebar,RoleSwitcherBottomSheet}.tsx` ·
+`src/components/syllabus/SyllabusTracker.tsx` · `src/components/ai/ConnectAIAssistant.tsx` ·
+`src/components/chat/{DoubtChatSystem,AddTeacherModal}.tsx`
+
+---
+---
+
+# Round 2 — cross-device verification, Google sign-in, sign-up name
+
+## 1. Laptop never noticed the email was confirmed on the phone
+
+**What was wrong.** The verify screen had only two exits: type the 6-digit code, or press
+*"I've clicked the link in my email"*. That button called `checkEmailConfirmedStatus()`, which
+runs `supabase.auth.getUser()` — i.e. it reads **this device's session**. When the link is opened
+on a phone, the phone gets the session and the laptop has none, so the check could only ever
+return `confirmed: false`. Nothing was polling, and there was no `USER_UPDATED` listener. The
+laptop therefore sat on the verify screen forever.
+
+**What changed.**
+* `server.ts` — new `POST /api/auth/check-verified { email }`. It asks Supabase's **admin** API
+  about the *account*, not about the caller's session, so it reports the truth regardless of
+  which device confirmed. Uses the GoTrue admin REST endpoint
+  (`/auth/v1/admin/users?filter=<email>`) because `auth.admin.getUserByEmail()` does not exist in
+  the pinned supabase-js version and `listUsers()` cannot filter by email. Returns only a boolean
+  plus `createdAt` — never a user object or token. `503 SERVICE_UNAVAILABLE` without
+  `SUPABASE_SERVICE_ROLE_KEY`; `400 MISSING_EMAIL` for a blank/invalid address.
+* `src/services/authService.ts` — new `checkEmailVerifiedOnServer(email)`. A `503` or a network
+  failure returns `{ available: false }`, which callers must treat as *"unknown"*, never as *"no"*.
+* `src/components/auth/AuthForm.tsx` — while `mode === 'verify_email'`, the credentials typed at
+  sign-up are kept in a ref and the screen polls the endpoint every 5 s for up to 3 minutes. The
+  moment the account is confirmed, **this** device signs itself in with those credentials and
+  lands on the dashboard — no re-entry, no re-signup. If no password is available (user arrived
+  from a blocked login) it moves to the sign-in screen instead. A live banner shows
+  *"Waiting for you to confirm on your other device… (Ns)"*. Polling self-terminates on
+  success, on timeout, and when the backend is unavailable — it does not spin forever.
+* The manual *"I've clicked the link"* button is now cross-device aware too: it tries the
+  same-device session first, then the backend, and finishes the login either way.
+
+**Fallback preserved.** Without `SUPABASE_SERVICE_ROLE_KEY` the banner says automatic detection
+is unavailable and the 6-digit code path still works exactly as before.
+
+**How verified.** With `SUPABASE_SERVICE_ROLE_KEY` temporarily set to a dummy value so the route
+reaches its lookup (the sandbox has no outbound network):
+```
+POST {}                          → HTTP 400 {"ok":false,"error":"MISSING_EMAIL"}
+POST {"email":"not-an-email"}    → HTTP 400 {"ok":false,"error":"MISSING_EMAIL"}
+POST {"email":"a@gmail.com"}     → HTTP 503 {"ok":false,"error":"SERVICE_UNAVAILABLE"}   (fetch failed)
+```
+Without the key the guard short-circuits first, so all three bodies return
+`503 SERVICE_UNAVAILABLE` — confirmed on both `NODE_ENV=production node dist/server.cjs` and
+`npm run dev`, which is the real deployed shape here (`grep -c SUPABASE_SERVICE_ROLE_KEY .env` → `0`).
+Frontend `/` and `/dashboard` → `200`; the hashed JS bundle → `200` with a byte-identical md5 to
+the file on disk, and all six new UI strings present in it.
+
+> **Correction to an earlier claim.** A first "prod" run was started as `node dist/server.cjs`
+> *without* `NODE_ENV=production`, so the server logged `[DEVELOPMENT]`, mounted the Vite
+> middleware and answered `/assets/index-*.js` with the SPA fallback `index.html` (3,386 bytes
+> starting `<!doctype html>`) instead of the 473,220-byte bundle. The `200` was real but proved
+> nothing about the built output. Re-run with `NODE_ENV=production` → `[PRODUCTION]`, and the md5
+> of the served bundle now matches `dist/assets/index-CIi0KeZU.js` exactly. `server.ts` only serves
+> `dist/` when `NODE_ENV === 'production'` (line 2410).
+
+---
+
+## 2. Google sign-in spun forever — *"Encrypted OAuth 2.0 Handshake Active"*
+
+**What was wrong.** `LoginPage` derived `isOAuthProcessing` **once**, from
+`window.location.hash.includes('access_token=')` / `search.includes('code=')`, and nothing ever
+set it back to `false`. The overlay could only disappear when `App.tsx` unmounted it after a
+successful sign-in. The 12 s timer merely *appended* a small *"Return to standard sign in"* text
+link — it never stopped the spinner, never cleared the loading state, never showed an error. So
+whenever the token exchange did not complete, the spinner ran indefinitely. Provider errors were
+invisible: nothing in the codebase read `error=` / `error_description=` / `error_code=`.
+
+**What changed (`src/components/auth/LoginPage.tsx`).** The one-way flag is now a real state
+machine — `oauthPhase: 'idle' | 'processing' | 'error'`:
+* On mount, a provider error in the URL (`error` / `error_code` / `error_description`) is
+  translated into a human message (`access_denied` → *"You cancelled the Google sign-in"*,
+  `unauthorized_client` → *"Google sign-in is not enabled for this app yet"*, …) and shown at once.
+* A hard **12 s timeout** now moves the phase to `error`: the spinner stops, the loading state
+  clears, and a card appears with **Retry Login** and **"Use email & password instead"**.
+* `clearOAuthUrl()` strips `code` / `access_token` / `id_token` / `error*` / `state` from the
+  address bar, so a refresh cannot replay a single-use PKCE `?code=` back into the spinner.
+  Retry reloads from the clean origin, which is the only correct way to restart the flow.
+
+**What code cannot fix — configuration on your side.** The handshake itself fails for
+environmental reasons, and no client-side change can repair these:
+1. **Supabase → Auth → URL Configuration → Redirect URLs** must allowlist the exact origin you
+   use. `signInWithGoogle()` sends `redirectTo: window.location.origin`, and Supabase only
+   honours allowlisted URLs — otherwise it falls back to the Site URL or returns `?error=…`.
+2. **Supabase → Auth → Providers → Google** must be enabled with a valid Client ID and Secret.
+3. Third-party/iframe storage partitioning can block the session write, so `onAuthStateChange`
+   never delivers `SIGNED_IN`.
+
+After this change those cases produce a clear message and a retry instead of an infinite spinner.
+
+**How verified.** `tsc --noEmit` clean; module served in dev with `oauthPhase`,
+`readOAuthErrorFromUrl`, `clearOAuthUrl` and `OAUTH_TIMEOUT_MS` all present. **Not verifiable
+here:** this sandbox has no browser and no outbound network, and an OAuth hash fragment is never
+sent to a server — so the real Google round-trip cannot be exercised. Stated as a gap, not tested.
+
+---
+
+## 3. The name typed at sign-up was replaced by the Gmail name
+
+**What was wrong.** `ensureProfile()` returned an existing `profiles` row **untouched**. When the
+confirmation link is opened on a phone, that device has no `sc_pending_signup` payload, so it
+built the row with `name: email.split('@')[0]` — the Gmail prefix. The laptop then read that row
+back and displayed the Gmail name. Google sign-ins had the same problem in the other direction:
+the real name in the JWT (`full_name`) was never read. There is no DB trigger creating profile
+rows (only `trg_set_default_profile_role`), so app code is the only writer.
+
+**What changed.**
+* `src/lib/profileName.ts` *(new, pure, unit-tested)* — `isRealName`, `isAutoGeneratedName`,
+  `emailLocalPart`, `resolveProfileName`, `shouldReplaceStoredName`, `nameFromUserMetadata`.
+  Priority: **name typed at sign-up → OAuth provider name → an existing non-derived name →
+  prettified email prefix**. `isAutoGeneratedName` recognises `aarav.sharma`, `Aarav Sharma`,
+  `Aarav.Sharma` and `aarav_sharma` as the same email-derived placeholder.
+* `ensureProfile(userId, email, userMetadata)` now **repairs** an existing row whose stored name
+  is empty or an email-derived placeholder, when an authoritative name is available. A name the
+  user already chose is never overwritten. The repair is best-effort: an RLS-denied UPDATE is
+  logged and the stored name kept, so sign-in is never blocked.
+* All five call sites now pass the auth user's metadata, so a Google sign-in picks up the real
+  Google name.
+
+**A second bug, in the wiring rather than the logic.** Adding the repair inside `ensureProfile`
+was not enough, because both hydration paths short-circuited *around* it:
+
+```ts
+// authService.signin
+const user = (await getProfileByUserId(data.user.id)) || (await ensureProfile(...));
+//                                                        ^ never runs when a row exists
+
+// AppContext.subscribeAuth
+const profile = await getProfileByUserId(authId);
+if (profile) { setCurrentUser(profile); ...; return; }   // returns before ensureProfile
+```
+
+`||` and the early `return` both skip `ensureProfile` whenever a profile row already exists — and
+an existing row is *precisely* the cross-device case: the phone created it from the Gmail prefix
+while the typed name stayed on the laptop. So the laptop would have kept showing the Gmail name and
+the fix would have done nothing for the reported symptom.
+
+Both sites now route every hydration through `ensureProfile`, which reads the existing row itself,
+creates it from the pending payload when missing, and repairs a placeholder name in both cases. The
+now-unused `getProfileByUserId` import was dropped from `AppContext.tsx`. The one remaining call is
+inside `ensureProfile` itself, which is intentional.
+
+**A bug the tests caught.** `shouldReplaceStoredName()` first compared against
+`resolveProfileName()`, which prettifies `aarav.sharma` → `Aarav Sharma`. That would have
+rewritten the row on **every sign-in** for anyone whose name legitimately matches their email
+prefix. It now requires an *authoritative* source (typed name or OAuth metadata) before
+overwriting. `src/lib/__tests__/profileName.test.ts` pins this.
+
+**The repair write is a single-column UPDATE, not a full-row upsert.** The first version called
+`upsertCollection('currentUser', [patched])`, which re-sends every writable column. But
+`getProfileByUserId()` only hydrates a *subset* of the row — `bio`, `phone`, `city`, `rating`,
+`totalRatings`, `bloodGroup` and `enrolledBatches` are all in `WRITABLE_COLUMNS.currentUser` yet
+absent from the object it returns. That version depended on the server leaving payload-absent
+columns alone, which is a behaviour this repair has no business relying on and which cannot be
+exercised in this sandbox (no outbound network). It is now:
+
+```ts
+const { error } = await supabase.from('profiles').update({ name: betterName }).eq('id', userId);
+```
+
+Touching only `name` makes clobbering any other column structurally impossible.
+
+**How verified.** `npx vitest run` → **51 tests / 4 files pass** (29 pre-existing + 22 new).
+`tsc --noEmit` clean. The UPDATE itself is client-side and needs a real Supabase session, so it is
+**not executed here** — this sandbox has no browser and no outbound network. What was verified is
+that the statement is present in the served source and the built bundle.
+
+---
+
+## Round 2 verification summary
+
+```
+npx tsc --noEmit                    PASS
+npx vitest run                      51 tests, 4 files — PASS (29 pre-existing + 22 new)
+npm run build                       PASS  (dist/server.cjs 101.6 kb; bundle index-CIi0KeZU.js 473,220 B)
+NODE_ENV=production dist/server.cjs [PRODUCTION] · check-verified → 503 · / and /dashboard → 200
+                                    · bundle 200, md5 == disk, 6/6 new UI strings present
+npm run dev                         [DEVELOPMENT] · check-verified → 503 · 5 changed modules → 200
+                                    · served source grepped: AppContext getProfileByUserId( → 0,
+                                      await ensureProfile( → 1; authService "||" fallback → 0
+```
+
+> `npm ci` fails in this repo because `package-lock.json` is out of sync with `package.json`
+> (`recharts@3.10.1`, `@reduxjs/toolkit@2.12.0` and friends are missing from the lock file).
+> Pre-existing, unrelated to these fixes. I installed with
+> `npm install --no-package-lock` so the lock file was left untouched.
+
+### New files
+`src/lib/profileName.ts` · `src/lib/__tests__/profileName.test.ts`
+
+---
+
+---
+
+# Round 3 — syllabus progress was leaking too (correction)
+
+## What I got wrong
+
+In the demo-data round I wrote that `syllabus`, NCERT resources and class/batch
+labels were "shared curriculum reference content" and deliberately left them
+alone. **That was wrong for `syllabus`.** `INITIAL_SYLLABUS` is two different
+things glued together:
+
+```ts
+{
+  id: 'ch_phy_optics',
+  name: 'Ray Optics & Optical Instruments',   // <- curriculum (reference)
+  weightagePercent: 8,                        // <- curriculum (reference)
+  status: 'In Progress',                      // <- AARAV'S PROGRESS
+  topics: [
+    { name: 'Reflection & Spherical Mirrors', completed: true },   // <- AARAV'S
+    { name: 'Refraction at Plane Surfaces & TIR', completed: true }, // <- AARAV'S
+    ...
+  ],
+}
+```
+
+The seed carries `status: 'Completed'` on 3 chapters, `'In Progress'` on 3,
+`'Needs Revision'` on 1, and **21 topics flagged `completed: true`**. A newly
+registered user inherited all of it — and because the syllabus tracker, the
+study-plan suggestions and the weak-topic analytics all read those fields, the
+app would plan their preparation around somebody else's finished chapters. That
+is exactly the "wrong decision from mixed data" failure mode.
+
+## The other two were genuinely safe (verified, not assumed)
+
+* `NCERTResource` — `src/types.ts` declares only `subject`, `standardClass`,
+  `chapterNumber`, `chapterTitle`, `readTimeMinutes`, `keyPoints`,
+  `importantFormulas`, `exemplarProblems`, `pdfDownloadUrl`. **No progress
+  field exists on the type**, so there is nothing user-specific to strip.
+* `DEFAULT_EXAMS` / `DEFAULT_CLASSES` — plain string arrays (`'JEE Main'`,
+  `'Class 12'`, …). No per-user state.
+
+## Fix
+
+`resetSyllabusProgress()` in `src/lib/userScope.ts` — keeps the curriculum,
+wipes the state:
+
+```ts
+chapters.map((chapter) => ({
+  ...chapter,
+  status: 'Not Started',
+  topics: chapter.topics.map((t) => ({
+    ...t,
+    completed: false,
+    lastRevisedDate: undefined,
+    confidenceLevel: undefined,
+  })),
+}));
+```
+
+Pure, non-mutating. Deleting the chapters outright was rejected: it would empty
+the syllabus tracker for every real user.
+
+Wired in three places in `AppContext.tsx`:
+* the `useState` initializer, so the first paint is already clean;
+* the DATA ISOLATION effect, so switching user re-resets;
+* storage moved to a per-user key (`syllabus_${id}`), because the rows now hold
+  progress — the shared key would have handed the next user this user's
+  completions.
+
+The `deleteCurrentUserData` guest-reset path still restores `INITIAL_SYLLABUS`
+unchanged, which is correct: it also resets `currentUser` to the demo profile,
+so that session *is* a demo session.
+
+## How verified
+
+`npx vitest run` → **72 tests / 5 files PASS** (4 new). The new tests assert the
+seed genuinely contains progress *before* asserting the reset removes it, so
+they cannot silently pass against a seed that was cleaned separately:
+
+```ts
+expect(INITIAL_SYLLABUS.some((c) => c.status !== 'Not Started')).toBe(true);
+expect(INITIAL_SYLLABUS.some((c) => c.topics.some((t) => t.completed))).toBe(true);
+```
+
+plus structure-preservation, non-mutation and nullish-input cases.
+`tsc --noEmit` PASS · `npm run build` PASS · dev server serves
+`resetSyllabusProgress` (userScope 1, AppContext 3) and the `syllabus_` scoped
+key (2) · prod bundle retains the curriculum (`Ray Optics` → 4 occurrences).
+
+Not exercised here: the browser-level tracker render. No browser in this sandbox.
+
+---
+
+## Still open (from `BUG_REPORT.md`, not in this request)
+* **#8** `deleteCurrentUserData` misses the user-scoped `sc_*_${id}` keys, deletes nothing from
+  Supabase, and re-upserts demo seed data (GDPR right-to-erasure).
+* **#13** Password policy: `validatePassword` wants 8 chars + letter + digit, while
+  `signup` / `updatePassword` / the reset endpoint accept 6. Left alone deliberately — changing it
+  alters auth behaviour you didn't ask about. Say the word and I'll align everything on one policy.
+* **#18** `.env` is tracked by git despite being in `.gitignore` (`git rm --cached .env`).
+
+---
+
+## Round 4 — "delete my data" deleted the demo seed, not the user's data
+
+`deleteCurrentUserData()` removed only shared `sc_*` keys. Those belong to the
+**demo** session. Real users own `sc_<key>_<uid>` namespaces, and none were
+cleared — so the account survived intact while the demo seed was wiped. The
+function then restored `INITIAL_TEST_ATTEMPTS` / `INITIAL_BOOKMARKS` /
+`INITIAL_DAILY_GOALS` / `INITIAL_SYLLABUS` into memory, re-seeding the very data
+the caller asked to delete.
+
+**Fix.** A `SCOPED_COLLECTIONS` list (tests, testAttempts, questions, bookmarks,
+dailyGoals, syllabus, studentSyllabusRecords, marketplaceItems, channels,
+chatMessages) is cleared under `sc_<key>_<uid>` for a real user, or under
+`sc_<key>` for a demo session. Plus `sc_currentAttempt`, `sc_onboarded_<uid>` and
+`sc_currentUser`. The session is torn down via `signout()` — it owns the session
+key and also ends the Supabase session, which a direct key removal would miss.
+
+**Why this only surfaced now.** The isolation work moved real users onto
+per-user keys. Scoping the read and write paths without scoping the cleanup path
+turns a GDPR gap into a wrong-target deletion.
+
+**Verified:** `tsc --noEmit` exit 0 · `npx vitest run` 72 tests / 5 files ·
+`npm run build` PASS · dev server HTTP 200 · patch re-applied on a pristine
+`origin/main` worktree (`41d7b4f`): apply PASS, tsc PASS, vitest 72/72.

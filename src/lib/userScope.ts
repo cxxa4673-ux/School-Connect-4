@@ -1,0 +1,419 @@
+import {
+  UserProfile,
+  Test,
+  TestAttempt,
+  ChatChannel,
+  BookmarkItem,
+  DailyGoal,
+  Institution,
+  StudentSyllabusProgress,
+  ResourceItem,
+  SyllabusChapter,
+} from '../types';
+
+/**
+ * Known seed/demo user IDs and emails used solely for local sandbox testing.
+ * Any user registering or logging in with real credentials (via Supabase, Email/Password,
+ * or OTP) will NOT have one of these IDs, and is treated as a real user.
+ */
+export const DEMO_USER_IDS = new Set<string>([
+  'user_stu_1',
+  'user_par_1',
+  'user_tch_1',
+  'user_inst_1',
+  'user_google_demo',
+]);
+
+export const DEMO_EMAILS = new Set<string>([
+  'aarav.sharma@gmail.com',
+  'rajesh.sharma@corp.in',
+  'dr.vandana.rao@schoolconnect.edu',
+  'director@apexacademy.edu',
+  'student.google@schoolconnect.in',
+]);
+
+/**
+ * Returns true if the given user is a seeded demo profile for dev testing.
+ * Real users signed up via Supabase, custom email, or OTP return false.
+ */
+export function isDemoUser(user?: Partial<UserProfile> | null): boolean {
+  if (!user || !user.id) return false;
+  if (DEMO_USER_IDS.has(user.id)) return true;
+  if (user.email && DEMO_EMAILS.has(user.email.toLowerCase().trim())) return true;
+  return false;
+}
+
+import {
+  INITIAL_TESTS,
+  INITIAL_TEST_ATTEMPTS,
+  INITIAL_BOOKMARKS,
+  INITIAL_DAILY_GOALS,
+  INITIAL_CHANNELS,
+  INITIAL_CHAT_MESSAGES,
+  INITIAL_STUDENT_SYLLABUS_RECORDS,
+  INITIAL_MARKETPLACE_ITEMS,
+  INITIAL_INSTITUTION,
+} from '../data/mockData';
+
+/**
+ * The exact ids of every seeded row that has no ownership field to match on.
+ *
+ * Built from the seed arrays themselves rather than a hand-written list, so
+ * adding a demo record to `mockData.ts` automatically registers it here.
+ *
+ * Syllabus chapters/topics and NCERT resources are deliberately NOT collected:
+ * those are shared curriculum reference content that every real user needs.
+ */
+export const DEMO_RECORD_IDS: Set<string> = new Set<string>(
+  [
+    ...INITIAL_TESTS,
+    ...INITIAL_TEST_ATTEMPTS,
+    ...INITIAL_BOOKMARKS,
+    ...INITIAL_DAILY_GOALS,
+    ...INITIAL_CHANNELS,
+    ...Object.values(INITIAL_CHAT_MESSAGES).flat(),
+    ...INITIAL_STUDENT_SYLLABUS_RECORDS,
+    ...INITIAL_MARKETPLACE_ITEMS,
+    INITIAL_INSTITUTION,
+  ]
+    .map((row) => (row as { id?: unknown })?.id)
+    .filter((id): id is string => typeof id === 'string')
+);
+
+/**
+ * Identifies whether an entity or record belongs to the hardcoded demo seed dataset
+ * (such as Apex Academy mock data or sample student Aarav Sharma's records).
+ */
+export function isDemoRecord(record: any): boolean {
+  if (!record) return false;
+  // Check common user ID fields
+  if (record.userId && DEMO_USER_IDS.has(record.userId)) return true;
+  if (record.studentId && DEMO_USER_IDS.has(record.studentId)) return true;
+  if (record.authorId && DEMO_USER_IDS.has(record.authorId)) return true;
+  if (record.createdBy && DEMO_USER_IDS.has(record.createdBy)) return true;
+  if (record.actorId && DEMO_USER_IDS.has(record.actorId)) return true;
+  // Seed rows that carry NO ownership field at all — the demo tests
+  // (`test_jee_full_mock_1`), marketplace listings (`prod_1`), seeded channels.
+  // There is no userId/authorId on them to match against DEMO_USER_IDS, so they
+  // are matched by their exact id instead.
+  //
+  // Exact ids, NOT prefixes: the app mints real records with the very same
+  // prefixes (`att_${Date.now()}`, `bm_${Date.now()}`, `msg_${Date.now()}`,
+  // `dg_${Date.now()}`, `test_fac_${Date.now()}`). A prefix rule would silently
+  // delete a real user's own bookmarks and attempts.
+  if (typeof record.id === 'string' && DEMO_RECORD_IDS.has(record.id)) return true;
+
+  return false;
+}
+
+/**
+ * Zero out the PROGRESS on a syllabus while keeping the curriculum itself.
+ *
+ * `INITIAL_SYLLABUS` is two things glued together: the JEE/NEET chapter/topic
+ * structure (reference data every student needs) and Aarav Sharma's progress on
+ * it — `status: 'Completed'`, 21 topics flagged `completed: true`, revision
+ * dates and confidence levels.
+ *
+ * Showing that progress to a newly registered user is worse than showing
+ * nothing: the syllabus tracker, study-plan suggestions and weak-topic
+ * analytics all read it, so the app would plan their preparation around
+ * somebody else's finished chapters. Deleting the chapters entirely is also
+ * wrong — it empties the tracker. So: keep the structure, reset the state.
+ *
+ * Pure and side-effect free; returns new objects, never mutates the seed.
+ */
+export function resetSyllabusProgress(chapters: SyllabusChapter[] | undefined | null): SyllabusChapter[] {
+  if (!Array.isArray(chapters)) return [];
+  return chapters.map((chapter) => ({
+    ...chapter,
+    status: 'Not Started' as const,
+    topics: (chapter.topics || []).map((topic) => ({
+      ...topic,
+      completed: false,
+      lastRevisedDate: undefined,
+      confidenceLevel: undefined,
+    })),
+  }));
+}
+
+/**
+ * Drop every demo/seed record from a list before it is persisted or rendered
+ * for a REAL user.
+ *
+ * Why this exists: the demo dataset (Aarav Sharma's attempts, Apex Academy's
+ * institution, the seeded chat channels) lives in the same React state as real
+ * user data, and that state is seeded synchronously at provider mount — before
+ * the isolation effect has had a chance to scope it. The write-through effects
+ * fire in that same commit, so without this guard a real user's very first
+ * login uploads the demo rows to Supabase under their own session.
+ *
+ * For a demo user this is a no-op: they are supposed to see the seed data.
+ */
+export function stripDemoRecords<T>(rows: T[] | undefined | null, user?: Partial<UserProfile> | null): T[] {
+  if (!Array.isArray(rows) || rows.length === 0) return [];
+  if (isDemoUser(user)) return rows;
+  return rows.filter((row) => !isDemoRecord(row));
+}
+
+/**
+ * Scope and filter Tests based on the active user's role and organization.
+ * Ensures users NEVER query or receive mock records that aren't assigned to their organization.
+ */
+export function filterScopedTests(tests: Test[], user: UserProfile): Test[] {
+  if (!user || !user.id) return [];
+  const isDemo = isDemoUser(user);
+
+  return tests.filter((t) => {
+    // If the active user is not a demo user, never expose tests authored by demo seed users
+    if (!isDemo && t.authorId && DEMO_USER_IDS.has(t.authorId)) {
+      return false;
+    }
+
+    // Role: Institution Admin
+    if (user.role === 'institution_admin') {
+      const userInstId = user.institutionId || `inst_${user.id}`;
+      // Allow tests belonging to this institution or created by this admin
+      if (t.institutionId && t.institutionId === userInstId) return true;
+      if (t.authorId === user.id) return true;
+      return false;
+    }
+
+    // Role: Teacher
+    if (user.role === 'teacher') {
+      const userInstId = user.institutionId;
+      // Created by this teacher
+      if (t.authorId === user.id) return true;
+      // Assigned to teacher's institution
+      if (userInstId && t.institutionId === userInstId) return true;
+      // Public tests
+      if (t.isPublic && !t.institutionId) return true;
+      return false;
+    }
+
+    // Role: Student
+    if (user.role === 'student') {
+      if (user.accountType === 'institution') {
+        const userInstId = user.institutionId;
+        // Institutional student: can see tests from their specific institution OR public non-institutional tests
+        if (userInstId && t.institutionId === userInstId) return true;
+        if (t.isPublic && !t.institutionId) return true;
+        if (t.authorId === user.id) return true;
+        return false;
+      } else {
+        // Independent student: only see tests authored by themselves or verified public tests (not other orgs' internal tests)
+        if (t.authorId === user.id) return true;
+        if (t.isPublic && !t.institutionId) return true;
+        return false;
+      }
+    }
+
+    // Role: Parent
+    if (user.role === 'parent') {
+      // Parents see tests assigned to their child's enrolled institution or public tests
+      if (user.institutionId && t.institutionId === user.institutionId) return true;
+      if (t.isPublic && !t.institutionId) return true;
+      return false;
+    }
+
+    // Fallback: strictly author-owned or public
+    return t.authorId === user.id || (Boolean(t.isPublic) && !t.institutionId);
+  });
+}
+
+/**
+ * Scope and filter TestAttempts based on the user's role and organization.
+ */
+export function filterScopedAttempts(attempts: TestAttempt[], user: UserProfile): TestAttempt[] {
+  if (!user || !user.id) return [];
+  const isDemo = isDemoUser(user);
+
+  return attempts.filter((a) => {
+    // Non-demo users must never receive demo student attempts (e.g. Aarav Sharma's seed scores)
+    if (!isDemo && DEMO_USER_IDS.has(a.userId)) {
+      return false;
+    }
+
+    if (user.role === 'student') {
+      return a.userId === user.id;
+    }
+
+    if (user.role === 'parent') {
+      // Parents link children by School-Connect ID, so `linkedChildIds` holds
+      // codes like SC-STU-4821 while `userId` holds an internal id. Comparing
+      // them never matched, so every parent's "Child Tests" list stayed empty.
+      // Match on the attempt author's School-Connect ID instead.
+      if (user.linkedChildIds && user.linkedChildIds.length > 0) {
+        const authorScId = a.userSchoolConnectId?.trim().toUpperCase();
+        return (
+          // Direct hit on the code the parent linked.
+          (!!authorScId && user.linkedChildIds.some((c) => c.trim().toUpperCase() === authorScId)) ||
+          // Attempts written before the author code existed still resolve by id.
+          user.linkedChildIds.includes(a.userId)
+        );
+      }
+      return a.userId === user.id;
+    }
+
+    if (user.role === 'teacher' || user.role === 'institution_admin') {
+      // In demo mode, teacher/admin can inspect mock attempts
+      if (isDemo) return true;
+      // Real org teacher/admin: should only view attempts of students within their org or authored tests
+      return !DEMO_USER_IDS.has(a.userId);
+    }
+
+    return a.userId === user.id;
+  });
+}
+
+/**
+ * Scope and filter Chat Channels based on role and participant ID / organization.
+ */
+export function filterScopedChannels(channels: ChatChannel[], user: UserProfile): ChatChannel[] {
+  if (!user || !user.id) return [];
+  const isDemo = isDemoUser(user);
+
+  return channels.filter((ch) => {
+    // Non-demo users should never see demo channels
+    if (!isDemo && (isDemoRecord(ch) || ch.participantIds?.some((p) => DEMO_USER_IDS.has(p)))) {
+      return false;
+    }
+
+    if (user.role === 'student') {
+      return ch.participantIds?.includes(user.id) || ch.studentId === user.id;
+    }
+
+    if (user.role === 'teacher') {
+      return (
+        ch.participantIds?.includes(user.id) ||
+        ch.teacherId === user.id ||
+        (ch.type === 'class_group' && user.institutionId && !isDemoRecord(ch))
+      );
+    }
+
+    if (user.role === 'institution_admin') {
+      if (isDemo) return true;
+      // Admin sees non-demo channels belonging to their organization
+      return !ch.participantIds?.some((p) => DEMO_USER_IDS.has(p));
+    }
+
+    if (user.role === 'parent') {
+      return ch.participantIds?.includes(user.id) || ch.parentId === user.id;
+    }
+
+    return ch.participantIds?.includes(user.id);
+  });
+}
+
+/**
+ * Scope and filter Bookmarks for the active user.
+ */
+export function filterScopedBookmarks(bookmarks: BookmarkItem[], user: UserProfile): BookmarkItem[] {
+  if (!user || !user.id) return [];
+  const isDemo = isDemoUser(user);
+  return bookmarks.filter((b) => {
+    if (!isDemo && DEMO_USER_IDS.has(b.userId)) return false;
+    return b.userId === user.id;
+  });
+}
+
+/**
+ * Scope and filter Daily Goals for the active user.
+ */
+export function filterScopedDailyGoals(goals: DailyGoal[], user: UserProfile): DailyGoal[] {
+  if (!user || !user.id) return [];
+  const isDemo = isDemoUser(user);
+  return goals.filter((g) => {
+    if (!isDemo && DEMO_USER_IDS.has(g.userId)) return false;
+    return g.userId === user.id;
+  });
+}
+
+/**
+ * Scope and filter Student Syllabus Records for the active user's organization.
+ */
+export function filterScopedSyllabusRecords(
+  records: StudentSyllabusProgress[],
+  user: UserProfile
+): StudentSyllabusProgress[] {
+  if (!user || !user.id) return [];
+  const isDemo = isDemoUser(user);
+
+  return records.filter((r) => {
+    if (!isDemo && DEMO_USER_IDS.has(r.studentId)) return false;
+
+    if (user.role === 'student') {
+      return r.studentId === user.id;
+    }
+    if (user.role === 'parent') {
+      return user.linkedChildIds?.includes(r.schoolConnectId) || user.linkedChildIds?.includes(r.studentId);
+    }
+    if (user.role === 'teacher' || user.role === 'institution_admin') {
+      // In demo mode, show all demo student progress
+      if (isDemo) return true;
+      // In real mode, exclude demo students
+      return !DEMO_USER_IDS.has(r.studentId);
+    }
+    return r.studentId === user.id;
+  });
+}
+
+/**
+ * Scope and filter Marketplace Resources.
+ */
+export function filterScopedMarketplace(items: ResourceItem[], user: UserProfile): ResourceItem[] {
+  if (!user || !user.id) return [];
+  const isDemo = isDemoUser(user);
+  return items.filter((it) => {
+    if (!isDemo && it.authorId && DEMO_USER_IDS.has(it.authorId)) {
+      // Filter out demo teacher items for real production users
+      return false;
+    }
+    return true;
+  });
+}
+
+/**
+ * Build organization-scoped query filter options for backend database queries.
+ */
+export function getScopedQueryFilter(collection: string, user: UserProfile): Record<string, any> | undefined {
+  if (!user || !user.id) return undefined;
+  if (isDemoUser(user)) return undefined; // Demo users bypass to inspect demo records
+
+  const instId = user.institutionId;
+
+  switch (collection) {
+    case 'tests': {
+      if (user.role === 'institution_admin' && instId) {
+        return { institution_id: instId };
+      }
+      if (user.role === 'teacher') {
+        return instId ? { institution_id: instId } : { author_id: user.id };
+      }
+      if (user.role === 'student' && user.accountType === 'institution' && instId) {
+        return { institution_id: instId };
+      }
+      return undefined;
+    }
+    case 'testAttempts': {
+      if (user.role === 'student') {
+        return { user_id: user.id };
+      }
+      return undefined;
+    }
+    case 'dailyGoals': {
+      return { user_id: user.id };
+    }
+    case 'bookmarks': {
+      return { user_id: user.id };
+    }
+    case 'studentSyllabusRecords': {
+      if (user.role === 'student') {
+        return { student_id: user.id };
+      }
+      return undefined;
+    }
+    default:
+      return undefined;
+  }
+}
+

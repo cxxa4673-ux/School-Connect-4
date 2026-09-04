@@ -1,0 +1,1318 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { useApp } from '../../context/AppContext';
+import { sendAIChatMessage, ChatImagePayload } from '../../services/aiService';
+import { ExamType } from '../../types';
+import { CleanMessageContent } from '../../utils/cleanFormatter';
+import {
+  Sparkles,
+  X,
+  Bot,
+  User,
+  Plus,
+  ArrowUp,
+  Search,
+  Calendar,
+  MessageSquare,
+  ChevronDown,
+  ArrowLeft,
+  Volume2,
+  VolumeX,
+  Copy,
+  Check,
+  Mic,
+  MicOff,
+  RotateCcw,
+  CheckCircle2,
+  XCircle,
+  Award,
+  ChevronRight,
+  TrendingUp,
+  Image as ImageIcon,
+  Camera,
+  Maximize2,
+  Minimize2,
+  Trash2,
+  Zap,
+} from 'lucide-react';
+
+export const ConnectAIAssistant: React.FC = () => {
+  const {
+    isAIAssistantOpen,
+    setIsAIAssistantOpen,
+    isAILoading,
+    setIsAILoading,
+    aiMessages,
+    addAIMessage,
+    currentUser,
+    currentExam,
+    setCurrentExam,
+    currentView,
+    testAttempts,
+    launchAIBoosterPractice,
+    childDisplayName,
+  } = useApp();
+
+  const [inputMessage, setInputMessage] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
+  const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null);
+  const [isListening, setIsListening] = useState(false);
+  const [isExamDropdownOpen, setIsExamDropdownOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isFullChatView, setIsFullChatView] = useState(false);
+  const [isExpandedWidth, setIsExpandedWidth] = useState(false);
+
+  // Attached Image state for Vision / Multimodal Doubt Solving
+  const [attachedImage, setAttachedImage] = useState<ChatImagePayload | null>(null);
+  const [selectedPreviewImage, setSelectedPreviewImage] = useState<string | null>(null);
+
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const recognitionRef = useRef<any>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
+
+  const effectiveLoading = isLoading || isAILoading;
+
+  // Auto-switch to full chat view whenever AI loading is active or messages > 1
+  useEffect(() => {
+    if (isAILoading || aiMessages.length > 1) {
+      setIsFullChatView(true);
+    }
+  }, [isAILoading, aiMessages.length]);
+
+  // Greeting based on time
+  const getGreeting = () => {
+    const hour = new Date().getHours();
+    if (hour < 12) return 'Good Morning';
+    if (hour < 17) return 'Good Afternoon';
+    return 'Good Evening';
+  };
+
+  // Scroll to bottom when messages update
+  useEffect(() => {
+    if (isFullChatView || aiMessages.length > 0) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [aiMessages, isFullChatView, effectiveLoading]);
+
+  // Voice speech synthesis cleanup
+  useEffect(() => {
+    return () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
+  // Voice recognition setup
+  useEffect(() => {
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.lang = 'en-IN';
+
+      recognition.onresult = (event: any) => {
+        const transcript = event.results[0][0].transcript;
+        if (transcript) {
+          setInputMessage((prev) => (prev ? `${prev} ${transcript}` : transcript));
+        }
+        setIsListening(false);
+      };
+
+      recognition.onerror = () => setIsListening(false);
+      recognition.onend = () => setIsListening(false);
+
+      recognitionRef.current = recognition;
+    }
+  }, []);
+
+  const toggleVoiceInput = () => {
+    if (!recognitionRef.current) {
+      alert('Voice dictation is not supported on this browser. Please type your query.');
+      return;
+    }
+    if (isListening) {
+      recognitionRef.current.stop();
+      setIsListening(false);
+    } else {
+      try {
+        recognitionRef.current.start();
+        setIsListening(true);
+      } catch {
+        setIsListening(false);
+      }
+    }
+  };
+
+  // Process file upload (gallery or camera snap)
+  const handleImageFile = (file: File) => {
+    if (!file || !file.type.startsWith('image/')) {
+      alert('Please select an image file (PNG, JPG, WEBP).');
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      alert('Image size exceeds 10MB limit. Please upload a smaller photo.');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const result = e.target?.result as string;
+      if (result) {
+        setAttachedImage({
+          data: result,
+          mimeType: file.type || 'image/jpeg',
+          previewUrl: result,
+          fileName: file.name || 'Question_Image.png',
+        });
+        setIsFullChatView(true);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      handleImageFile(file);
+    }
+    e.target.value = '';
+  };
+
+  // Clipboard paste support (Ctrl+V / Cmd+V screenshot paste)
+  const handlePaste = (e: React.ClipboardEvent) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (let i = 0; i < items.length; i++) {
+      if (items[i].type.indexOf('image') !== -1) {
+        const file = items[i].getAsFile();
+        if (file) {
+          handleImageFile(file);
+          e.preventDefault();
+          break;
+        }
+      }
+    }
+  };
+
+  // Robust text-to-speech with fallback if speechSynthesis is unavailable.
+  const handleSpeakMessage = (msgId: string, text: string) => {
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+      alert('Voice playback is not supported on this browser/device.');
+      return;
+    }
+    if (speakingMsgId === msgId) {
+      window.speechSynthesis.cancel();
+      setSpeakingMsgId(null);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const cleanText = (text || '').replace(/[*_#`>]/g, '').replace(/\[.*?\]/g, '').replace(/\n+/g, '. ');
+
+    try {
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.rate = 1.0;
+      utterance.pitch = 1.0;
+      utterance.lang = 'en-IN';
+      const voices = window.speechSynthesis.getVoices();
+      const preferred = voices.find((v) => v.lang.startsWith('en')) || voices[0];
+      if (preferred) utterance.voice = preferred;
+      utterance.onend = () => setSpeakingMsgId(null);
+      utterance.onerror = () => setSpeakingMsgId(null);
+      setSpeakingMsgId(msgId);
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      setSpeakingMsgId(null);
+      alert('Voice playback failed on this device.');
+    }
+  };
+
+  // Robust clipboard copy with fallback for mobile / insecure contexts.
+  const handleCopyMessage = async (msgId: string, text: string) => {
+    const copyToClipboard = async (value: string): Promise<boolean> => {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(value);
+          return true;
+        } catch {
+          // fall through
+        }
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = value;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    };
+
+    const ok = await copyToClipboard(text || '');
+    setCopiedMsgId(msgId);
+    setTimeout(() => setCopiedMsgId(null), 2500);
+    if (!ok) {
+      alert('Could not copy automatically. Please long-press the text and copy manually.');
+    }
+  };
+
+  const handleSendMessage = async (textToSend?: string) => {
+    const text = (textToSend !== undefined ? textToSend : inputMessage).trim();
+    const imageToSend = attachedImage;
+
+    if ((!text && !imageToSend) || isLoading) return;
+
+    setIsFullChatView(true);
+    setIsExamDropdownOpen(false);
+
+    const userMsg = {
+      id: `msg_${Date.now()}`,
+      sender: 'user' as const,
+      text: text || (imageToSend ? 'Please analyze this question image and provide a step-by-step solution with the final answer.' : 'Help me prepare.'),
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      image: imageToSend
+        ? {
+            data: imageToSend.data,
+            mimeType: imageToSend.mimeType,
+            previewUrl: imageToSend.previewUrl,
+            fileName: imageToSend.fileName,
+          }
+        : undefined,
+    };
+
+    addAIMessage(userMsg);
+    if (textToSend === undefined) setInputMessage('');
+    setAttachedImage(null);
+    setIsLoading(true);
+
+    try {
+      const roleContext = {
+        userName: currentUser?.name,
+        childName: currentUser?.role === 'parent' ? childDisplayName : undefined,
+        batchName: currentUser?.role === 'teacher' ? 'Batch 12-A (Physics)' : (currentUser?.role === 'institution_admin' ? 'All Institute Batches' : undefined),
+        subject: currentUser?.subject || (currentUser?.role === 'teacher' ? 'Physics' : undefined),
+        standardClass: currentUser?.standardClass || 'Class 12',
+        accuracy: '80%',
+        weakTopics: ['Ray Optics Sign Convention', 'Rotational Dynamics Torques', 'Organic Reaction Mechanisms'],
+      };
+
+      const responseText = await sendAIChatMessage(
+        [...aiMessages.filter((m) => m.sender === 'user' || m.sender === 'ai'), userMsg],
+        currentUser.role,
+        currentExam,
+        currentUser.id,
+        imageToSend || undefined,
+        roleContext
+      );
+
+      const botMsg = {
+        id: `msg_bot_${Date.now()}`,
+        sender: 'ai' as const,
+        text: responseText,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      };
+      addAIMessage(botMsg);
+    } catch {
+      let fallbackText = `I have analyzed your ${currentExam} query. To excel, focus on targeted PYQs and review your incorrect test answers daily.`;
+      if (currentUser.role === 'parent') {
+        fallbackText = `I have logged your query regarding your child ${childDisplayName}'s ${currentExam} preparation. Their recent mock score is 240/300 with 80% accuracy. Encourage consistent sleep and focused revision.`;
+      } else if (currentUser.role === 'teacher') {
+        fallbackText = `I have recorded your query for Batch 12-A Physics. Class average accuracy is 72%. Would you like me to draft a 5-question remedial DPP?`;
+      }
+      const errorMsg = {
+        id: `msg_err_${Date.now()}`,
+        sender: 'ai' as const,
+        text: fallbackText,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      };
+      addAIMessage(errorMsg);
+    } finally {
+      setIsLoading(false);
+      setIsAILoading(false);
+    }
+  };
+
+  // Exam mistake analysis helper
+  const handleAnalyzeAttempt = (attempt: any) => {
+    setIsExamDropdownOpen(false);
+    setIsFullChatView(true);
+    launchAIBoosterPractice(attempt);
+  };
+
+  // Dynamic prompts based on selected exam & study context
+  const getPromptAssistList = () => {
+    // 1. PARENT ROLE PROMPTS
+    if (currentUser.role === 'parent') {
+      const child = childDisplayName || 'your child';
+      return [
+        `How is ${child} performing in recent ${currentExam} mock tests?`,
+        `Which subjects or chapters is ${child} losing marks in?`,
+        `How can I support ${child} during exam stress and anxiety?`,
+        `Is 80% accuracy good for securing a top rank in ${currentExam}?`,
+        `Check ${child}'s daily study hours and attendance consistency`,
+        `Should we schedule a doubt clearing session with the teacher?`,
+        `What is the best weekly revision and sleep routine for ${child}?`,
+      ];
+    }
+
+    // 2. TEACHER ROLE PROMPTS
+    if (currentUser.role === 'teacher') {
+      const batch = 'Batch 12-A';
+      const subj = currentUser.subject || 'Physics';
+      return [
+        `Analyze ${batch} ${subj} performance and weak chapters`,
+        `Create a 5-question numerical quiz on KVL & KCL with solutions`,
+        `Draft a remedial practice worksheet for students scoring below 60%`,
+        `Suggest a 45-minute interactive lesson plan for Ray Optics`,
+        `Generate 3 tricky conceptual MCQs for tomorrow's lecture`,
+        `Check syllabus completion pace for upcoming Term exam`,
+        `Draft a homework DPP on Rotational Dynamics`,
+      ];
+    }
+
+    // 3. INSTITUTION ADMIN PROMPTS
+    if (currentUser.role === 'institution_admin') {
+      return [
+        `Institution-wide mock test participation and average scores`,
+        `Identify at-risk batches needing academic intervention`,
+        `Faculty teaching load and doubt resolution rate summary`,
+        `Syllabus coverage status across Class 11 and 12 batches`,
+        `Schedule upcoming Sunday Full-Syllabus CBT Mega Mock`,
+        `Benchmark performance across physics and chemistry departments`,
+      ];
+    }
+
+    // 4. STUDENT ROLE PROMPTS (Target Exam Specific)
+    const defaultPrompts = [
+      `Make a 30-day study plan for ${currentExam}`,
+      'Solve this: 3x + 5 = 20 and explain step-by-step',
+      `How should I study for ${currentExam} while working or attending classes?`,
+      `What is the high-weightage syllabus for ${currentExam}?`,
+      `Give me a 10-question practice quiz on high-yield topics`,
+      'How to stay motivated and avoid silly negative marking errors?',
+      'Explain the shortcut formulas for fast numerical solving',
+    ];
+
+    if (currentExam === 'JEE Main' || currentExam === 'JEE Advanced') {
+      return [
+        'Make a 30-day revision plan for JEE Main 2026',
+        'Solve this: Find the limit as x->0 of (sin x - x)/x^3',
+        'Explain King property in Definite Integrals with example',
+        'Compare acidic strength order of substituted benzoic acids',
+        'Give step-by-step derivation of Carnot Engine efficiency',
+        'Analyze my mistakes in the recent physics mock test',
+      ];
+    } else if (currentExam === 'NEET UG') {
+      return [
+        'Make a 45-day Biology NCERT line-by-line revision strategy',
+        'Mnemonics to remember Plant Kingdom classification',
+        'High-yield Physics formula sheet for NEET',
+        'How to score 160+ in Chemistry for NEET 2026',
+        'Give a 10-question quiz on Genetics & Inheritance',
+        'Explain negative marking elimination techniques',
+      ];
+    } else if (currentExam === 'SSC CGL') {
+      return [
+        'Make a 30-day study plan for SSC CGL Tier 1',
+        'Solve this: A train 150m long passes a pole in 15 seconds. Speed?',
+        'Give me a 10-question quiz on Indian Polity & Constitution',
+        'High-frequency English idioms & vocabulary for SSC',
+        'Shortcut tricks for Quantitative Aptitude speed maths',
+        'How to score 45+ in General Awareness section',
+      ];
+    } else if (currentExam === 'UPSC CSE') {
+      return [
+        'How should I study for UPSC while working full time?',
+        'Give me a 10-question quiz on Indian Polity (Articles & Amendments)',
+        '3-step framework for mains answer writing on Environment',
+        'Current affairs revision schedule for UPSC Prelims',
+        'Summarize recent Supreme Court landmark judgments',
+        'How to improve CSAT reading comprehension speed',
+      ];
+    }
+    return defaultPrompts;
+  };
+
+  const availableExams: ExamType[] = [
+    'JEE Main',
+    'JEE Advanced',
+    'NEET UG',
+    'SSC CGL',
+    'UPSC CSE',
+    'CBSE Class 12',
+    'CBSE Class 10',
+    'NDA / CDS',
+  ];
+
+  // Hide the floating AI button whenever the user is already inside a chat view
+  // (teacher doubts, student/parent doubt chat, etc.) so it doesn't overlap
+  // the chat UI. When the AI assistant drawer itself is open, it's hidden too.
+  const isChatView = ['doubt-chat', 'chat', 'teacher-doubts'].includes(currentView);
+  const showFloatingButton = !isAIAssistantOpen && !isChatView;
+
+  return (
+    <>
+      {/* Hidden File and Camera Inputs for Multimodal Doubt Solving */}
+      <input
+        type="file"
+        ref={fileInputRef}
+        accept="image/*"
+        onChange={handleFileInputChange}
+        className="hidden"
+      />
+      <input
+        type="file"
+        ref={cameraInputRef}
+        accept="image/*"
+        capture="environment"
+        onChange={handleFileInputChange}
+        className="hidden"
+      />
+
+      {/* Image Lightbox / Zoom Modal */}
+      {selectedPreviewImage && (
+        <div
+          className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn"
+          onClick={() => setSelectedPreviewImage(null)}
+        >
+          <div className="relative max-w-4xl max-h-[90vh] bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+            <button
+              onClick={() => setSelectedPreviewImage(null)}
+              className="absolute top-3 right-3 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white z-10 transition cursor-pointer"
+              title="Close image"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <img
+              src={selectedPreviewImage}
+              alt="Expanded view"
+              className="max-w-full max-h-[85vh] object-contain mx-auto"
+            />
+            <div className="p-3 bg-slate-950/80 text-center text-xs text-slate-300">
+              📸 Question Image Preview · Analyzed by Connect AI Vision
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 1. PERSISTENT FLOATING TRIGGER BUTTON (VISIBLE IN ALL NON-CHAT MODES) */}
+      {showFloatingButton && (
+        <div className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 flex items-center gap-3 select-none pointer-events-auto">
+          <button
+            id="floating-gemini-ai-button"
+            onClick={() => setIsAIAssistantOpen(true)}
+            className="group relative flex items-center justify-center p-3 sm:p-3.5 lg:px-4 lg:py-3 rounded-full bg-gradient-to-r from-teal-500 via-cyan-600 to-blue-600 hover:from-teal-400 hover:via-cyan-500 hover:to-blue-500 text-white font-medium shadow-2xl shadow-cyan-600/50 hover:scale-110 active:scale-95 transition-all duration-200 border-2 border-white/40 cursor-pointer"
+            title="Open AI Mentor"
+            aria-label="Open AI Mentor"
+          >
+            {/* Glowing Pulse Ring */}
+            <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-teal-400 via-cyan-500 to-blue-500 opacity-60 blur-md group-hover:opacity-100 animate-pulse" />
+
+            <div className="relative flex items-center gap-2">
+              <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
+              </div>
+              <span className="hidden sm:inline font-bold tracking-tight text-xs text-white drop-shadow-sm">
+                AI Mentor
+              </span>
+              <span className="hidden md:inline text-[10px] px-1.5 py-0.5 rounded-full bg-black/30 border border-white/20 text-cyan-200 font-mono">
+                {currentExam}
+              </span>
+            </div>
+          </button>
+        </div>
+      )}
+
+      {/* 2. FULL AI MENTOR DRAWER / SCREEN (MATCHING SCREENSHOT AESTHETIC) */}
+      {isAIAssistantOpen && (
+        <>
+          {/* Backdrop for click outside */}
+          <div
+            id="gemini-ai-backdrop"
+            onClick={() => {
+              setIsAIAssistantOpen(false);
+              setIsExamDropdownOpen(false);
+            }}
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[55] transition-opacity duration-300 animate-fadeIn"
+            aria-hidden="true"
+          />
+
+          <div
+            id="ai-mentor-sheet"
+            onPaste={handlePaste}
+            className={`fixed inset-y-0 right-0 z-[60] bg-slate-50 dark:bg-slate-950 shadow-2xl flex flex-col justify-between select-none overflow-hidden transition-all duration-300 font-sans border-l border-slate-200 dark:border-slate-800 ${
+              isExpandedWidth
+                ? 'w-full sm:w-[680px] md:w-[760px] lg:w-[860px]'
+                : 'w-full sm:w-[480px] md:w-[520px] lg:w-[560px]'
+            }`}
+          >
+            {/* 1. TOP HEADER REGION */}
+            {!isFullChatView ? (
+              /* HOME / HUB HEADER WITH GRADIENT, GREETING, START CHAT & MASCOT */
+              <div className="relative bg-gradient-to-b from-[#168a9f] via-[#20a3ba] to-[#168a9f] text-white p-4 sm:p-5 pt-4 pb-6 rounded-b-[2rem] shadow-lg shrink-0">
+                
+                {/* Top Row: Role Pill Dropdown + Search + Calendar + Close */}
+                <div className="flex items-center justify-between gap-2 relative z-20">
+                  {/* Left: Role-aware Pill */}
+                  <div className="relative">
+                    <button
+                      onClick={() => setIsExamDropdownOpen(!isExamDropdownOpen)}
+                      className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-xs font-semibold shadow-sm border border-white/25 transition active:scale-95 cursor-pointer"
+                    >
+                      <span>
+                        {currentUser?.role === 'parent'
+                          ? 'My Child'
+                          : currentUser?.role === 'teacher'
+                          ? 'My Batches'
+                          : currentUser?.role === 'institution_admin'
+                          ? 'Campus View'
+                          : 'My Exams'}
+                      </span>
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isExamDropdownOpen ? 'rotate-180' : ''}`} />
+                    </button>
+
+                    {/* Role Dropdown Menu & Test History */}
+                    {isExamDropdownOpen && (
+                      <div className="absolute left-0 top-full mt-2 w-72 sm:w-80 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 p-3 z-50 animate-fadeIn space-y-3">
+                        <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+                          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white">
+                            <Award className="w-4 h-4 text-cyan-600" />
+                            <span>
+                              {currentUser?.role === 'parent'
+                                ? "Child's Test Performance & Growth"
+                                : currentUser?.role === 'teacher'
+                                ? 'Batch Performance & Tests'
+                                : currentUser?.role === 'institution_admin'
+                                ? 'Campus Mock Analytics'
+                                : 'Attempted Tests & Mistake Help'}
+                            </span>
+                          </div>
+                          <span className="text-[10px] bg-cyan-100 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 px-2 py-0.5 rounded-full font-mono font-semibold">
+                            {testAttempts.length} Tests
+                          </span>
+                        </div>
+
+                        {/* Attempted Tests List */}
+                        <div className="max-h-48 overflow-y-auto space-y-2 custom-scrollbar pr-1">
+                          {testAttempts.length > 0 ? (
+                            testAttempts.map((att) => {
+                              const total = att.totalQuestions || 30;
+                              const correct = att.correctAnswers;
+                              const incorrect = att.incorrectAnswers || (total - correct - (att.unattempted || 0));
+                              const accuracy = att.accuracy ?? Math.round((correct / (total || 1)) * 100);
+
+                              return (
+                                <div
+                                  key={att.id}
+                                  onClick={() => handleAnalyzeAttempt(att)}
+                                  className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 hover:bg-cyan-50 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 cursor-pointer transition group"
+                                >
+                                  <div className="flex items-center justify-between text-xs">
+                                    <span className="font-semibold text-slate-900 dark:text-white truncate max-w-[170px]">
+                                      {att.testTitle || 'Full Mock Test'}
+                                    </span>
+                                    <span className="font-bold text-cyan-600 dark:text-cyan-400">
+                                      {att.score} pts
+                                    </span>
+                                  </div>
+
+                                  <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
+                                    <div className="flex items-center gap-2">
+                                      <span className="flex items-center gap-0.5 text-emerald-600 dark:text-emerald-400">
+                                        <CheckCircle2 className="w-3 h-3" /> {correct}
+                                      </span>
+                                      <span className="flex items-center gap-0.5 text-rose-500">
+                                        <XCircle className="w-3 h-3" /> {incorrect}
+                                      </span>
+                                      <span>• {accuracy}%</span>
+                                    </div>
+                                    <span className="text-cyan-600 dark:text-cyan-400 font-medium group-hover:underline flex items-center gap-0.5 text-[10px]">
+                                      Analyze <ChevronRight className="w-2.5 h-2.5" />
+                                    </span>
+                                  </div>
+                                </div>
+                              );
+                            })
+                          ) : (
+                            <div className="p-4 text-center text-xs text-slate-500 dark:text-slate-400">
+                              <p>No tests attempted yet.</p>
+                              <p className="text-[10px] mt-1 text-cyan-600 dark:text-cyan-400">
+                                {currentUser?.role === 'parent'
+                                  ? 'Your child has not taken any tests recently.'
+                                  : 'Take a mock test in CBT Engine to get automated mistake analysis!'}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Switch Target Exam */}
+                        <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
+                            {currentUser?.role === 'parent' ? "Child's Target Exam:" : 'Change Target Exam:'}
+                          </span>
+                          <div className="grid grid-cols-2 gap-1.5">
+                            {availableExams.slice(0, 6).map((exam) => (
+                              <button
+                                key={exam}
+                                onClick={() => {
+                                  setCurrentExam(exam);
+                                  setIsExamDropdownOpen(false);
+                                }}
+                                className={`text-[11px] px-2 py-1 rounded-lg text-left truncate transition ${
+                                  currentExam === exam
+                                    ? 'bg-cyan-600 text-white font-bold'
+                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
+                                }`}
+                              >
+                                {exam}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Right: Search + Calendar with Red Dot + Close */}
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      onClick={() => setIsSearchOpen(!isSearchOpen)}
+                      className="p-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition active:scale-95"
+                      title="Search doubts"
+                    >
+                      <Search className="w-4 h-4" />
+                    </button>
+
+                    <div className="relative">
+                      <button
+                        onClick={() => {
+                          if (currentUser?.role === 'parent') {
+                            handleSendMessage(`What is ${childDisplayName}'s upcoming mock test calendar and daily revision schedule?`);
+                          } else if (currentUser?.role === 'teacher') {
+                            handleSendMessage("Show me the lecture and test schedule for Batch 12-A this week.");
+                          } else {
+                            handleSendMessage(`What is today's high-priority study schedule and upcoming mock tests for ${currentExam}?`);
+                          }
+                        }}
+                        className="p-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition active:scale-95"
+                        title="Daily Study Calendar"
+                      >
+                        <Calendar className="w-4 h-4" />
+                      </button>
+                      {/* Red Notification Dot */}
+                      <span className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-rose-500 border border-white" />
+                    </div>
+
+                    {/* Expand / Minimize Width Toggle (desktop) */}
+                    <button
+                      onClick={() => setIsExpandedWidth(!isExpandedWidth)}
+                      className="hidden sm:flex p-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition active:scale-95"
+                      title={isExpandedWidth ? 'Standard width' : 'Expand width'}
+                    >
+                      {isExpandedWidth ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+                    </button>
+
+                    <button
+                      onClick={() => setIsAIAssistantOpen(false)}
+                      className="p-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition active:scale-95 ml-0.5"
+                      title="Close"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Search Bar Input (if search toggled) */}
+                {isSearchOpen && (
+                  <div className="mt-3 animate-fadeIn">
+                    <input
+                      type="text"
+                      placeholder="Search past doubts or topics..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && searchQuery.trim()) {
+                          handleSendMessage(searchQuery);
+                          setIsSearchOpen(false);
+                        }
+                      }}
+                      className="w-full px-3.5 py-2 rounded-xl bg-white/90 text-slate-800 text-xs placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+                      autoFocus
+                    />
+                  </div>
+                )}
+
+                {/* HERO WHITE CARD: Role-aware Greeting + "+ Start Chat" + Mascot */}
+                <div className="mt-4 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-xl text-slate-800 dark:text-white flex items-center justify-between relative overflow-hidden border border-slate-100/50 dark:border-slate-800">
+                  <div className="space-y-3 z-10">
+                    <div>
+                      <h2 className="text-base sm:text-lg font-bold text-slate-800 dark:text-white">
+                        {getGreeting()},{' '}
+                        <span className="text-cyan-500 font-extrabold">
+                          {currentUser?.name
+                            ? currentUser.name.split(' ')[0]
+                            : currentUser?.role === 'parent'
+                            ? 'Parent'
+                            : currentUser?.role === 'teacher'
+                            ? 'Faculty'
+                            : 'Aspirant'}
+                        </span>
+                      </h2>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                        {currentUser?.role === 'parent'
+                          ? `Tracking ${childDisplayName}'s preparation for ${currentExam}`
+                          : currentUser?.role === 'teacher'
+                          ? `Managing ${currentUser?.subject || 'Physics'} for Batch 12-A`
+                          : currentUser?.role === 'institution_admin'
+                          ? `Campus Performance & Cohort Analytics`
+                          : `Ready for ${currentExam} 2026 preparation?`}
+                      </p>
+                    </div>
+
+                    <button
+                      onClick={() => {
+                        setIsFullChatView(true);
+                        if (aiMessages.length === 0) {
+                          if (currentUser?.role === 'parent') {
+                            handleSendMessage(`Hello Counselor! Please provide a performance overview for ${childDisplayName} in ${currentExam}.`);
+                          } else if (currentUser?.role === 'teacher') {
+                            handleSendMessage(`Hello Assistant! How is Batch 12-A progressing in ${currentUser?.subject || 'Physics'}?`);
+                          } else {
+                            handleSendMessage(`Hello Mentor! I am preparing for ${currentExam}. Guide me with today's high-yield study plan.`);
+                          }
+                        }
+                      }}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#35b8cf] hover:bg-[#2aa3b9] text-white text-xs font-bold shadow-md shadow-cyan-500/30 transition active:scale-95 cursor-pointer"
+                    >
+                      <Plus className="w-4 h-4 stroke-[3]" />
+                      <span>
+                        {currentUser?.role === 'parent'
+                          ? 'Ask Child Advisor'
+                          : currentUser?.role === 'teacher'
+                          ? 'Consult Faculty AI'
+                          : currentUser?.role === 'institution_admin'
+                          ? 'Open Admin AI'
+                          : 'Start Chat'}
+                      </span>
+                    </button>
+                  </div>
+
+                  {/* Illustrated Mascot */}
+                  <div className="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 flex items-center justify-center select-none pointer-events-none">
+                    <svg viewBox="0 0 160 160" className="w-full h-full drop-shadow-md">
+                      <rect x="25" y="45" width="48" height="75" rx="6" fill="#38bdf8" stroke="#0284c7" strokeWidth="3" />
+                      <rect x="73" y="45" width="48" height="75" rx="6" fill="#1e293b" stroke="#0f172a" strokeWidth="3" />
+                      <line x1="73" y1="45" x2="73" y2="120" stroke="#0284c7" strokeWidth="4" />
+                      
+                      <polygon points="75,8 140,28 75,44 10,28" fill="#1e293b" stroke="#0f172a" strokeWidth="2.5" />
+                      <rect x="58" y="30" width="34" height="12" rx="2" fill="#0f172a" />
+                      <circle cx="75" cy="26" r="3.5" fill="#fbbf24" />
+                      <path d="M75,26 Q115,28 115,48" stroke="#fbbf24" strokeWidth="2.5" fill="none" />
+                      <circle cx="115" cy="50" r="3" fill="#fbbf24" />
+
+                      <ellipse cx="44" cy="72" rx="3.5" ry="5.5" fill="#0f172a" />
+                      <ellipse cx="58" cy="72" rx="3.5" ry="5.5" fill="#0f172a" />
+                      <circle cx="45" cy="70" r="1.5" fill="#ffffff" />
+                      <circle cx="59" cy="70" r="1.5" fill="#ffffff" />
+                      <circle cx="36" cy="80" r="4" fill="#f472b6" opacity="0.6" />
+                      <circle cx="65" cy="80" r="4" fill="#f472b6" opacity="0.6" />
+                      <path d="M46,82 Q51,88 56,82" stroke="#0f172a" strokeWidth="2" fill="none" strokeLinecap="round" />
+
+                      <ellipse cx="90" cy="72" rx="3.5" ry="5.5" fill="#ffffff" />
+                      <ellipse cx="104" cy="72" rx="3.5" ry="5.5" fill="#ffffff" />
+                      <circle cx="91" cy="70" r="1.5" fill="#0f172a" />
+                      <circle cx="105" cy="70" r="1.5" fill="#0f172a" />
+                      <path d="M92,82 Q97,88 102,82" stroke="#ffffff" strokeWidth="2" fill="none" strokeLinecap="round" />
+
+                      <path d="M25,75 Q5,65 10,50 Q18,48 25,60" fill="#38bdf8" stroke="#0284c7" strokeWidth="2.5" />
+                      <circle cx="10" cy="50" r="5" fill="#38bdf8" stroke="#0284c7" strokeWidth="2" />
+
+                      <ellipse cx="48" cy="128" rx="8" ry="5" fill="#38bdf8" stroke="#0284c7" strokeWidth="2.5" />
+                      <ellipse cx="98" cy="128" rx="8" ry="5" fill="#38bdf8" stroke="#0284c7" strokeWidth="2.5" />
+                      <line x1="48" y1="120" x2="48" y2="128" stroke="#0284c7" strokeWidth="3" />
+                      <line x1="98" y1="120" x2="98" y2="128" stroke="#0284c7" strokeWidth="3" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              /* CLEAN DEDICATED TOP BAR DURING ACTIVE CHAT SESSION (MAX SPACE FOR CHAT) */
+              <div className="bg-gradient-to-r from-[#168a9f] via-[#20a3ba] to-[#168a9f] text-white p-3.5 px-4 flex items-center justify-between shadow-md shrink-0">
+                <div className="flex items-center gap-3">
+                  <button
+                    onClick={() => setIsFullChatView(false)}
+                    className="p-1.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition active:scale-95 flex items-center gap-1 text-xs font-semibold"
+                    title="Back to Hub"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                    <span className="hidden sm:inline">Hub</span>
+                  </button>
+
+                  <div className="flex items-center gap-2">
+                    <div className="relative">
+                      <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+                        <Bot className="w-4 h-4 text-amber-300" />
+                      </div>
+                      <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#168a9f]" />
+                    </div>
+
+                    <div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-xs font-bold tracking-tight">
+                          {currentUser?.role === 'parent'
+                            ? 'Parent Mirror AI'
+                            : currentUser?.role === 'teacher'
+                            ? 'Faculty AI Assistant'
+                            : currentUser?.role === 'institution_admin'
+                            ? 'Institutional AI'
+                            : 'AI Mentor'}
+                        </span>
+                        <span className="text-[10px] px-1.5 py-0.2 bg-black/25 rounded-full font-mono text-cyan-200">
+                          {currentUser?.role === 'parent'
+                            ? `Child: ${childDisplayName}`
+                            : currentUser?.role === 'teacher'
+                            ? 'Batch 12-A'
+                            : currentExam}
+                        </span>
+                      </div>
+                      <span className="text-[10px] text-cyan-100 block -mt-0.5">
+                        {currentUser?.role === 'parent'
+                          ? 'Academic & Well-being Advisor'
+                          : currentUser?.role === 'teacher'
+                          ? 'Pedagogy & Quiz Assistant'
+                          : currentUser?.role === 'institution_admin'
+                          ? 'Campus Operations'
+                          : 'Academic Assistant'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  {/* Expand / Minimize Width Toggle (desktop) */}
+                  <button
+                    onClick={() => setIsExpandedWidth(!isExpandedWidth)}
+                    className="hidden sm:flex p-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition active:scale-95"
+                    title={isExpandedWidth ? 'Standard width' : 'Expand width'}
+                  >
+                    {isExpandedWidth ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+                  </button>
+
+                  <button
+                    onClick={() => addAIMessage({ sender: 'system', text: '--- New Topic Started ---' })}
+                    className="p-2 rounded-full bg-white/20 hover:bg-white/30 text-white transition active:scale-95"
+                    title="New Topic"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                  </button>
+
+                  <button
+                    onClick={() => setIsAIAssistantOpen(false)}
+                    className="p-2 rounded-full bg-white/20 hover:bg-white/30 text-white transition active:scale-95"
+                    title="Close"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* MAIN CONTENT AREA */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar bg-slate-50 dark:bg-slate-950">
+
+              {/* IF IN ACTIVE FULL CHAT STREAM */}
+              {isFullChatView ? (
+                <div className="space-y-4 pt-1">
+                  {aiMessages.map((msg) => {
+                    const isUser = msg.sender === 'user';
+                    const isCopied = copiedMsgId === msg.id;
+                    const isSpeaking = speakingMsgId === msg.id;
+
+                    return (
+                      <div
+                        key={msg.id}
+                        className={`flex gap-2.5 text-xs leading-relaxed ${
+                          isUser ? 'flex-row-reverse' : 'flex-row'
+                        }`}
+                      >
+                        <div
+                          className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 shadow-sm ${
+                            isUser
+                              ? 'bg-cyan-600 text-white'
+                              : 'bg-gradient-to-tr from-cyan-600 to-blue-600 text-white'
+                          }`}
+                        >
+                          {isUser ? <User className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
+                        </div>
+
+                        <div
+                          className={`p-3.5 rounded-2xl max-w-[85%] space-y-2 shadow-sm ${
+                            isUser
+                              ? 'bg-[#20a3ba] text-white rounded-tr-none shadow-cyan-600/20'
+                              : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-tl-none'
+                          }`}
+                        >
+                          {/* Image Attachment inside Bubble if present */}
+                          {msg.image && (
+                            <div className="mb-2 rounded-xl overflow-hidden border border-white/30 dark:border-slate-700 bg-black/20 max-w-[260px]">
+                              <div
+                                className="relative group cursor-pointer"
+                                onClick={() => setSelectedPreviewImage(msg.image?.previewUrl || msg.image?.data || null)}
+                              >
+                                <img
+                                  src={msg.image.previewUrl || msg.image.data}
+                                  alt={msg.image.fileName || 'Question photo'}
+                                  className="w-full max-h-48 object-cover bg-slate-900/60 transition group-hover:opacity-90"
+                                />
+                                <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white">
+                                  <Maximize2 className="w-5 h-5 drop-shadow" />
+                                </div>
+                              </div>
+                              <div className="p-1.5 px-2.5 bg-black/50 text-[10px] text-white/90 flex items-center justify-between font-mono">
+                                <span className="truncate max-w-[150px]">📸 {msg.image.fileName || 'Question image'}</span>
+                                <span
+                                  className="text-[9px] text-cyan-200 underline cursor-pointer hover:text-white"
+                                  onClick={() => setSelectedPreviewImage(msg.image?.previewUrl || msg.image?.data || null)}
+                                >
+                                  Zoom
+                                </span>
+                              </div>
+                            </div>
+                          )}
+
+                          <div className="select-text font-normal leading-relaxed text-xs sm:text-sm">
+                            <CleanMessageContent text={msg.text} />
+                          </div>
+
+                          {!isUser && (
+                            <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-400">
+                              <span className="font-mono">{msg.timestamp}</span>
+                              <div className="flex items-center gap-2">
+                                <button
+                                  onClick={() => handleSpeakMessage(msg.id, msg.text)}
+                                  className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-cyan-600 transition"
+                                  title="Listen with voice"
+                                >
+                                  {isSpeaking ? <VolumeX className="w-3.5 h-3.5 text-cyan-600" /> : <Volume2 className="w-3.5 h-3.5" />}
+                                </button>
+                                <button
+                                  onClick={() => handleCopyMessage(msg.id, msg.text)}
+                                  className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-cyan-600 transition"
+                                  title="Copy text"
+                                >
+                                  {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                                </button>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+
+                  {effectiveLoading && (
+                    <div className="flex gap-2.5 text-xs">
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-cyan-600/30">
+                        <Sparkles className="w-4 h-4 animate-spin text-amber-300" />
+                      </div>
+                      <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-cyan-500/30 dark:border-cyan-500/30 text-slate-700 dark:text-slate-200 space-y-2 shadow-md max-w-[85%]">
+                        <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-1">
+                            <span className="w-2 h-2 rounded-full bg-cyan-500 animate-bounce" />
+                            <span className="w-2 h-2 rounded-full bg-indigo-500 animate-bounce delay-150" />
+                            <span className="w-2 h-2 rounded-full bg-purple-500 animate-bounce delay-300" />
+                          </div>
+                          <span className="font-bold text-xs text-cyan-600 dark:text-cyan-400">
+                            Connect AI Mentor Working...
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                          Scanning your test attempts, diagnosing question traps, and formulating your personalized teacher-level practice plan.
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  <div ref={messagesEndRef} />
+                </div>
+              ) : (
+                /* HOMEPAGE SECTIONS: MISTAKE CARD + PROMPT ASSIST + CHAT HISTORY */
+                <>
+                  {/* RECENT EXAM MISTAKE HELPER CARD (If tests exist) */}
+                  {testAttempts.length > 0 && (
+                    <div className="p-3.5 rounded-2xl bg-gradient-to-br from-cyan-500/10 via-blue-500/5 to-transparent border border-cyan-500/20 text-slate-800 dark:text-slate-100">
+                      <div className="flex items-center justify-between text-xs font-bold text-cyan-700 dark:text-cyan-300 mb-1.5">
+                        <div className="flex items-center gap-1.5">
+                          <TrendingUp className="w-4 h-4" />
+                          <span>
+                            {currentUser?.role === 'parent'
+                              ? `${childDisplayName}'s Last Test Analysis`
+                              : currentUser?.role === 'teacher'
+                              ? 'Batch 12-A Performance Diagnosis'
+                              : 'Last Attempted Test Analysis'}
+                          </span>
+                        </div>
+                        <span className="text-[10px] bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 px-2 py-0.5 rounded-full">
+                          Auto-Diagnose
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+                        {currentUser?.role === 'parent' ? (
+                          <>
+                            {childDisplayName} recently completed{' '}
+                            <strong className="text-slate-800 dark:text-slate-200">
+                              {testAttempts[testAttempts.length - 1].testTitle || 'Full Mock Test'}
+                            </strong>
+                            . Click to review mistake patterns and get guided advice to help them improve!
+                          </>
+                        ) : currentUser?.role === 'teacher' ? (
+                          <>
+                            Batch recently attempted{' '}
+                            <strong className="text-slate-800 dark:text-slate-200">
+                              {testAttempts[testAttempts.length - 1].testTitle || 'Full Mock Test'}
+                            </strong>
+                            . Click to analyze class error distribution and create targeted remedial questions!
+                          </>
+                        ) : (
+                          <>
+                            You recently completed{' '}
+                            <strong className="text-slate-800 dark:text-slate-200">
+                              {testAttempts[testAttempts.length - 1].testTitle || 'Full Mock Test'}
+                            </strong>
+                            . Click to get instant solutions and explanation for all incorrect questions!
+                          </>
+                        )}
+                      </p>
+                      <button
+                        onClick={() => handleAnalyzeAttempt(testAttempts[testAttempts.length - 1])}
+                        className="mt-2.5 w-full py-1.5 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-95 shadow-sm cursor-pointer"
+                      >
+                        <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                        <span>
+                          {currentUser?.role === 'parent'
+                            ? "Diagnose Child's Mistakes"
+                            : currentUser?.role === 'teacher'
+                            ? 'Diagnose Batch Weaknesses'
+                            : 'Diagnose My Mistakes & Improve'}
+                        </span>
+                      </button>
+                    </div>
+                  )}
+
+                  {/* PROMPT ASSIST SECTION (Exact Cyan Vertical Bar + Chips) */}
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-2">
+                      {/* Cyan bar | */}
+                      <div className="w-1 h-4 bg-[#20a3ba] rounded-full" />
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white tracking-tight">
+                        Prompt Assist
+                      </h3>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {getPromptAssistList().map((prompt, idx) => (
+                        <button
+                          key={idx}
+                          onClick={() => handleSendMessage(prompt)}
+                          className="text-[11px] sm:text-xs text-left px-3.5 py-2 rounded-full bg-[#f0f9fb] dark:bg-slate-900 text-[#168a9f] dark:text-cyan-300 hover:bg-[#e0f3f7] dark:hover:bg-slate-800 border border-[#d2eff5] dark:border-slate-800 font-medium transition active:scale-95 cursor-pointer flex items-center gap-1.5 group"
+                        >
+                          <span>{prompt}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* CHAT HISTORY SECTION (Exact Cyan Vertical Bar + View All + Empty State) */}
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        {/* Cyan bar | */}
+                        <div className="w-1 h-4 bg-[#20a3ba] rounded-full" />
+                        <h3 className="text-sm font-bold text-slate-100 tracking-tight">
+                          History
+                        </h3>
+                      </div>
+
+                      {aiMessages.length > 0 && (
+                        <button
+                          onClick={() => setIsFullChatView(true)}
+                          className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-0.5"
+                        >
+                          <span>View All</span>
+                          <span className="text-sm">→</span>
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Chat History Container Card */}
+                    <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-100 dark:border-slate-800 shadow-sm text-center">
+                      {aiMessages.length > 0 ? (
+                        <div className="space-y-2 text-left">
+                          {aiMessages.slice(-3).map((msg) => (
+                            <div
+                              key={msg.id}
+                              onClick={() => setIsFullChatView(true)}
+                              className="p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer transition flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 last:border-none"
+                            >
+                              <div className="flex items-center gap-2 overflow-hidden">
+                                <MessageSquare className="w-3.5 h-3.5 text-cyan-600 shrink-0" />
+                                <span className="text-xs text-slate-700 dark:text-slate-300 truncate font-medium max-w-[260px]">
+                                  {msg.text}
+                                </span>
+                              </div>
+                              <span className="text-[10px] text-slate-400 shrink-0 font-mono">
+                                {msg.timestamp}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="py-4 flex flex-col items-center justify-center space-y-2 text-slate-400 dark:text-slate-500">
+                          {/* Two speech bubbles icon matching screenshot */}
+                          <div className="relative">
+                            <MessageSquare className="w-8 h-8 text-slate-300 dark:text-slate-700" />
+                            <MessageSquare className="w-5 h-5 text-cyan-400 absolute -bottom-1 -right-1" />
+                          </div>
+                          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                            No recent chats yet
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+
+            {/* BOTTOM FLOATING INPUT / SEARCH PORTION (MATCHING SCREENSHOT ROUNDED DOCK) */}
+            <div className="p-3 sm:p-4 bg-transparent shrink-0 safe-area-pb pb-4 sm:pb-4 space-y-2">
+              {/* Attached Image Preview Chip if user chose a photo */}
+              {attachedImage && (
+                <div className="flex items-center gap-2 p-2 bg-white dark:bg-slate-900 rounded-2xl border border-cyan-500/40 shadow-lg animate-fadeIn">
+                  <div
+                    className="relative w-12 h-12 rounded-xl overflow-hidden bg-slate-800 shrink-0 cursor-pointer border border-cyan-500/30"
+                    onClick={() => setSelectedPreviewImage(attachedImage.previewUrl || attachedImage.data)}
+                  >
+                    <img
+                      src={attachedImage.previewUrl || attachedImage.data}
+                      alt="Selected upload"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-black/20 hover:bg-black/0 transition flex items-center justify-center">
+                      <Maximize2 className="w-3.5 h-3.5 text-white drop-shadow" />
+                    </div>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">
+                      {attachedImage.fileName || 'Question Photo'}
+                    </p>
+                    <p className="text-[10px] text-cyan-600 dark:text-cyan-400 font-medium flex items-center gap-1">
+                      <Sparkles className="w-3 h-3 text-cyan-500 animate-pulse" />
+                      Multimodal Vision analysis ready
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setAttachedImage(null)}
+                    className="p-1.5 rounded-full hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-400 hover:text-rose-500 transition cursor-pointer"
+                    title="Remove image"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+
+              <div className="bg-white dark:bg-slate-900 rounded-3xl p-1.5 sm:p-2 px-2.5 sm:px-3 shadow-xl border border-slate-200/80 dark:border-slate-800 flex items-center gap-1.5 sm:gap-2">
+                {/* Photo Upload from Gallery / Files */}
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-cyan-50 hover:text-cyan-600 dark:hover:bg-slate-700/80 dark:hover:text-cyan-400 flex items-center justify-center shrink-0 transition active:scale-95 border border-slate-200 dark:border-slate-700 cursor-pointer"
+                  title="Upload Question Photo (Gallery/Files)"
+                >
+                  <ImageIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-cyan-600 dark:text-cyan-400" />
+                </button>
+
+                {/* Camera Snap directly on mobile / tablet */}
+                <button
+                  type="button"
+                  onClick={() => cameraInputRef.current?.click()}
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-cyan-50 hover:text-cyan-600 dark:hover:bg-slate-700/80 dark:hover:text-cyan-400 flex items-center justify-center shrink-0 transition active:scale-95 border border-slate-200 dark:border-slate-700 cursor-pointer"
+                  title="Snap Question with Camera"
+                >
+                  <Camera className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-teal-600 dark:text-teal-400" />
+                </button>
+
+                {/* Text Input Field */}
+                <input
+                  type="text"
+                  placeholder={
+                    attachedImage
+                      ? 'Ask any question about this photo...'
+                      : currentUser?.role === 'parent'
+                      ? `Ask about ${childDisplayName}'s progress, scores, or guidance...`
+                      : currentUser?.role === 'teacher'
+                      ? 'Ask for quiz generation, batch analytics, or DPPs...'
+                      : currentUser?.role === 'institution_admin'
+                      ? 'Ask about institute performance, batches, or faculty...'
+                      : 'Ask anything or send question photo...'
+                  }
+                  value={inputMessage}
+                  onChange={(e) => setInputMessage(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && (inputMessage.trim() || attachedImage)) {
+                      handleSendMessage();
+                    }
+                  }}
+                  disabled={isLoading}
+                  className="flex-1 bg-transparent text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none px-1 min-w-0"
+                />
+
+                {/* Voice Mic Button */}
+                <button
+                  type="button"
+                  onClick={toggleVoiceInput}
+                  className={`p-1.5 sm:p-2 rounded-full transition cursor-pointer ${
+                    isListening
+                      ? 'bg-rose-500 text-white animate-pulse'
+                      : 'text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400'
+                  }`}
+                  title={isListening ? 'Listening... Speak now' : 'Voice Input'}
+                >
+                  {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                </button>
+
+                {/* Circular Up Arrow Send Button (↑) */}
+                <button
+                  type="button"
+                  onClick={() => handleSendMessage()}
+                  disabled={(!inputMessage.trim() && !attachedImage) || isLoading}
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#35b8cf] hover:bg-[#2aa3b9] disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 text-white flex items-center justify-center shrink-0 shadow-md shadow-cyan-500/30 transition active:scale-95 disabled:shadow-none cursor-pointer"
+                  title="Send"
+                >
+                  <ArrowUp className="w-4 h-4 stroke-[2.5]" />
+                </button>
+              </div>
+
+              {/* Fast Response Indicator */}
+              <div className="flex items-center justify-center gap-1.5 text-[10px] text-slate-400 dark:text-slate-500">
+                <Zap className="w-3 h-3 text-amber-400 fill-amber-400" />
+                <span>Ultra-Fast Gemini Flash · Multi-modal Image & Voice Enabled</span>
+              </div>
+            </div>
+
+          </div>
+        </>
+      )}
+    </>
+  );
+};

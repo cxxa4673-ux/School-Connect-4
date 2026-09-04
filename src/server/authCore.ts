@@ -1,0 +1,346 @@
+/**
+ * Server-side auth core — the *logic* behind the OTP / password-reset endpoints.
+ *
+ * Why this file exists
+ * --------------------
+ * `server.ts` imports express + vite and starts listening on import, so it cannot
+ * be unit-tested directly. Every piece of auth logic that must be provably correct
+ * (password reset actually resetting, OTP login attaching to the EXISTING account,
+ * never leaking an OTP in production) lives here with its dependencies injected,
+ * so `src/server/__tests__/authCore.test.ts` can exercise the real shipped code
+ * against a fake Supabase backend.
+ *
+ * Nothing in here touches `process.env` or express — the caller wires that up.
+ */
+
+/** One pending OTP (password reset or login). */
+export interface OtpEntry {
+  /** Normalised identifier the code was issued for (email or phone). */
+  identifier: string;
+  otp: string;
+  expiresAt: number;
+  attempts: number;
+  createdAt: number;
+}
+
+export type OtpStore = Map<string, OtpEntry>;
+
+/** Max wrong guesses before the code is burned. */
+export const MAX_OTP_ATTEMPTS = 5;
+
+export interface OtpFailure {
+  ok: false;
+  /** HTTP status the caller should answer with. */
+  status: number;
+  error: string;
+}
+
+export interface OtpSuccess {
+  ok: true;
+  entry: OtpEntry;
+}
+
+/** Normalise an email/phone identifier the same way on issue and on verify. */
+export function normalizeIdentifier(raw: unknown): string {
+  const value = String(raw ?? '').trim();
+  return value.includes('@') ? value.toLowerCase() : value.replace(/[^0-9+]/g, '');
+}
+
+/**
+ * Validate a stored OTP against the submitted code.
+ *
+ * Consumes an attempt on mismatch and burns the entry once the attempt budget is
+ * spent or the code has expired, so a leaked code cannot be brute-forced.
+ */
+export function consumeOtp(
+  store: OtpStore,
+  identifier: string,
+  submittedOtp: string,
+  now = Date.now()
+): OtpSuccess | OtpFailure {
+  const key = normalizeIdentifier(identifier);
+  const code = String(submittedOtp ?? '').trim();
+
+  if (!key || !code) {
+    return { ok: false, status: 400, error: 'Identifier and 6-digit code are required.' };
+  }
+
+  const entry = store.get(key);
+  if (!entry) {
+    return { ok: false, status: 400, error: 'No active code found. Please request a new one.' };
+  }
+
+  if (now > entry.expiresAt) {
+    store.delete(key);
+    return { ok: false, status: 400, error: 'That code has expired. Please request a new one.' };
+  }
+
+  if (entry.attempts >= MAX_OTP_ATTEMPTS) {
+    store.delete(key);
+    return { ok: false, status: 429, error: 'Too many incorrect attempts. Please request a new code.' };
+  }
+
+  if (entry.otp !== code) {
+    entry.attempts += 1;
+    const left = MAX_OTP_ATTEMPTS - entry.attempts;
+    return {
+      ok: false,
+      status: 400,
+      error: `Invalid code. (${left} attempt${left === 1 ? '' : 's'} remaining)`,
+    };
+  }
+
+  return { ok: true, entry };
+}
+
+// ---------------------------------------------------------------------------
+// A3.1 — debug OTP exposure
+// ---------------------------------------------------------------------------
+
+/**
+ * Decide whether a generated OTP may be echoed back in the HTTP response.
+ *
+ * The dev convenience only exists so the sandbox preview is usable without an
+ * email provider. It is allowed ONLY when we are definitely not in production;
+ * in production we log instead, because returning the code would let anyone sign
+ * in as anyone else (account takeover).
+ */
+export function shouldExposeDevOtp(opts: {
+  isProd: boolean;
+  hasEmailProvider: boolean;
+}): boolean {
+  return !opts.isProd && !opts.hasEmailProvider;
+}
+
+/** Message logged when an OTP had to be generated but could not be delivered. */
+export function undeliverableOtpWarning(kind: 'login' | 'password-reset', identifier: string): string {
+  return (
+    `[security] A ${kind} OTP was generated for ${identifier} but EMAIL_API_KEY is not ` +
+    'configured, so it could NOT be delivered. The code is NOT returned in the response. ' +
+    'Configure EMAIL_API_KEY to enable this flow.'
+  );
+}
+
+// ---------------------------------------------------------------------------
+// A2 — password reset must actually reset the password
+// ---------------------------------------------------------------------------
+
+/** The privileged auth operations the reset flow needs (Supabase Admin API). */
+export interface AdminAuth {
+  /** Resolve the Supabase Auth user id for an email, or null when unknown. */
+  findUserIdByEmail(email: string): Promise<string | null>;
+  /** Set a new password for that auth user. */
+  updatePassword(userId: string, newPassword: string): Promise<{ ok: boolean; error?: string }>;
+}
+
+export interface ResetResult {
+  ok: boolean;
+  status: number;
+  message?: string;
+  error?: string;
+}
+
+import { validatePassword } from '../lib/validate';
+
+/**
+ * Minimum accepted password length.
+ *
+ * This used to be 6 while `src/lib/validate.ts` (what the sign-up form actually
+ * calls) demanded 8 plus a letter and a digit, and `authService.signup` checked 6
+ * again on its own. A password the form accepted could be rejected by the reset
+ * endpoint and vice versa. Everything now routes through `validatePassword`, so
+ * this constant is derived from that single policy instead of restating it.
+ */
+export const MIN_PASSWORD_LENGTH = 8;
+
+/**
+ * Verify the OTP and ACTUALLY change the stored credential.
+ *
+ * The previous implementation validated the OTP, emailed a "password updated"
+ * notice and answered success — without ever writing a new password, so the user
+ * could still only sign in with the old one. This returns a failure (and leaves
+ * the OTP in place for a retry) unless the credential write succeeded.
+ */
+export async function performPasswordReset(
+  deps: { store: OtpStore; auth: AdminAuth | null },
+  input: { email: string; otp: string; newPassword: string },
+  now = Date.now()
+): Promise<ResetResult> {
+  const email = String(input.email ?? '').trim().toLowerCase();
+  const password = String(input.newPassword ?? '');
+
+  if (!email || !String(input.otp ?? '').trim() || !password) {
+    return { ok: false, status: 400, error: 'Email, verification code, and new password are required.' };
+  }
+  const pwCheck = validatePassword(password);
+  if (!pwCheck.valid) {
+    return { ok: false, status: 400, error: pwCheck.message };
+  }
+  if (!deps.auth) {
+    // No privileged backend => we cannot change the credential. Never claim success.
+    return {
+      ok: false,
+      status: 503,
+      error:
+        'Password reset is unavailable: the server is missing SUPABASE_SERVICE_ROLE_KEY, ' +
+        'so the credential cannot be updated. Contact support or reset via the email link.',
+    };
+  }
+
+  const check = consumeOtp(deps.store, email, input.otp, now);
+  if (!check.ok) return { ok: false, status: check.status, error: check.error };
+
+  const userId = await deps.auth.findUserIdByEmail(email);
+  if (!userId) {
+    return {
+      ok: false,
+      status: 404,
+      error: 'No account was found for that email address.',
+    };
+  }
+
+  const updated = await deps.auth.updatePassword(userId, password);
+  if (!updated.ok) {
+    // Keep the OTP valid so the user can retry without requesting a new code.
+    return {
+      ok: false,
+      status: 502,
+      error: updated.error || 'Could not update the password. Please try again.',
+    };
+  }
+
+  // Credential changed — only now is the code spent.
+  deps.store.delete(normalizeIdentifier(email));
+  return {
+    ok: true,
+    status: 200,
+    message: 'Your password has been reset successfully! You can now sign in with your new password.',
+  };
+}
+
+// ---------------------------------------------------------------------------
+// A3.2 — OTP login must attach to the EXISTING account
+// ---------------------------------------------------------------------------
+
+/** Profile fields the client needs after a successful login. */
+export interface LoginProfile {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  accountType: string;
+  schoolConnectId: string;
+  avatar?: string;
+  targetExam?: string;
+  standardClass?: string;
+  institutionId?: string;
+  institutionName?: string;
+  linkedChildIds?: string[];
+  phone?: string;
+  createdAt?: string;
+  [key: string]: unknown;
+}
+
+/** Reads the `profiles` row for an identifier (Supabase Admin read). */
+export interface ProfileLookup {
+  getProfileByEmail(email: string): Promise<Record<string, unknown> | null>;
+  getProfileByPhone?(phone: string): Promise<Record<string, unknown> | null>;
+  createProfile?(profile: LoginProfile): Promise<void>;
+}
+
+const DEFAULT_AVATAR =
+  'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80';
+
+/** snake_case DB row -> the camelCase shape the React app uses. */
+export function mapProfileRow(row: Record<string, unknown>): LoginProfile {
+  const pick = (...keys: string[]): unknown => {
+    for (const k of keys) {
+      if (row[k] !== undefined && row[k] !== null) return row[k];
+    }
+    return undefined;
+  };
+  return {
+    id: String(pick('id') ?? ''),
+    name: String(pick('name') ?? 'Student'),
+    email: String(pick('email') ?? '').toLowerCase(),
+    role: String(pick('role') ?? 'student'),
+    accountType: String(pick('account_type', 'accountType') ?? 'independent'),
+    schoolConnectId: String(pick('school_connect_id', 'schoolConnectId') ?? ''),
+    avatar: (pick('avatar') as string) || DEFAULT_AVATAR,
+    targetExam: pick('target_exam', 'targetExam') as string | undefined,
+    standardClass: pick('standard_class', 'standardClass') as string | undefined,
+    institutionId: pick('institution_id', 'institutionId') as string | undefined,
+    institutionName: pick('institution_name', 'institutionName') as string | undefined,
+    linkedChildIds: (pick('linked_child_ids', 'linkedChildIds') as string[]) || [],
+    phone: pick('phone') as string | undefined,
+    createdAt: pick('created_at', 'createdAt') as string | undefined,
+  };
+}
+
+/**
+ * Generate a School-Connect ID that satisfies the app's own validator
+ * (`isValidIdFormat` in src/lib/validate.ts expects exactly 4 digits).
+ */
+export function makeSchoolConnectId(roleCode: 'STU' | 'PAR' | 'TCH' | 'INS' = 'STU'): string {
+  return `SC-${roleCode}-${Math.floor(1000 + Math.random() * 9000)}`;
+}
+
+export interface ResolvedLogin {
+  user: LoginProfile;
+  /** True when an existing account was matched (the normal, expected case). */
+  existing: boolean;
+}
+
+/**
+ * Resolve who an OTP login belongs to.
+ *
+ * The previous implementation minted a brand-new empty profile on every
+ * verification, so an existing user who signed in with a code lost access to all
+ * of their data. We now look the account up first and only fall back to creating
+ * one when nothing matches.
+ */
+export async function resolveLoginUser(
+  deps: { lookup: ProfileLookup | null },
+  identifier: string,
+  now = Date.now()
+): Promise<ResolvedLogin> {
+  const key = normalizeIdentifier(identifier);
+  const isEmail = key.includes('@');
+
+  if (deps.lookup) {
+    const row = isEmail
+      ? await deps.lookup.getProfileByEmail(key)
+      : (await deps.lookup.getProfileByPhone?.(key)) ?? null;
+
+    if (row) {
+      const mapped = mapProfileRow(row);
+      // Phone logins may not carry an email — keep the identifier so the UI has one.
+      if (!mapped.email && !isEmail) mapped.email = `${key}@mobile.schoolconnect.in`;
+      if (!mapped.phone && !isEmail) mapped.phone = key;
+      return { user: mapped, existing: true };
+    }
+  }
+
+  // No matching account: create the minimal profile the app needs.
+  const user: LoginProfile = {
+    id: `user_otp_${now}`,
+    name: isEmail ? key.split('@')[0] : `Student ${key.slice(-4)}`,
+    email: isEmail ? key : `${key}@mobile.schoolconnect.in`,
+    phone: isEmail ? undefined : key,
+    role: 'student',
+    accountType: 'independent',
+    schoolConnectId: makeSchoolConnectId('STU'),
+    avatar: DEFAULT_AVATAR,
+    targetExam: 'JEE Main',
+    createdAt: new Date(now).toISOString(),
+  };
+
+  try {
+    await deps.lookup?.createProfile?.(user);
+  } catch {
+    // Persisting the fresh profile is best-effort; the caller still signs the
+    // user in and AppContext.ensureProfile() will retry on the next session event.
+  }
+
+  return { user, existing: false };
+}

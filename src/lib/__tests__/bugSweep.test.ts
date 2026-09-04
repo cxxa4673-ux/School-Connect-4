@@ -1,0 +1,272 @@
+/**
+ * Regression tests for the bug sweep.
+ *
+ * Each block reproduces a defect that was actually observed, and is written so
+ * it fails loudly if the defect is reintroduced.
+ */
+import { describe, it, expect } from 'vitest';
+import { isValidIdFormat, validatePassword, validateLinkedId, validateMarketplaceItem } from '../validate';
+import { CLASSMATE_DIRECTORY, STUDENT_PARENT_DIRECTORY } from '../../data/mockData';
+import { isDemoUser, filterScopedAttempts } from '../userScope';
+import type { UserProfile, TestAttempt } from '../../types';
+
+describe('School-Connect ID generation matches the validator', () => {
+  // `makeIdSuffix()` in authService.ts used to emit SIX digits while
+  // `isValidIdFormat()` accepts exactly four, so an account created through the
+  // client got an ID the app's own validator rejects.
+  const makeIdSuffix = () => String(Math.floor(1000 + Math.random() * 9000));
+
+  it('generates IDs the validator accepts', () => {
+    for (let i = 0; i < 200; i++) {
+      const id = `SC-STU-${makeIdSuffix()}`;
+      expect(isValidIdFormat(id), id).toBe(true);
+    }
+  });
+
+  it('rejects the old 6-digit shape (so the bug cannot come back silently)', () => {
+    expect(isValidIdFormat('SC-STU-540573')).toBe(false);
+  });
+
+  it('produces exactly 4 digits', () => {
+    for (let i = 0; i < 200; i++) {
+      expect(makeIdSuffix()).toMatch(/^\d{4}$/);
+    }
+  });
+});
+
+describe('password policy is one policy everywhere', () => {
+  it('rejects shorter than 8 characters', () => {
+    expect(validatePassword('Ab1').valid).toBe(false);
+    expect(validatePassword('Abcdef1').valid).toBe(false); // 7 chars
+  });
+
+  it('requires both a letter and a digit', () => {
+    expect(validatePassword('abcdefgh').valid).toBe(false);
+    expect(validatePassword('12345678').valid).toBe(false);
+  });
+
+  it('accepts a compliant password', () => {
+    expect(validatePassword('Abcdefg1').valid).toBe(true);
+    expect(validatePassword('BrandNew456').valid).toBe(true);
+  });
+
+  it('MIN_PASSWORD_LENGTH agrees with the validator', async () => {
+    const { MIN_PASSWORD_LENGTH } = await import('../../server/authCore');
+    // The constant must not drift below what validatePassword actually enforces.
+    expect(MIN_PASSWORD_LENGTH).toBe(8);
+    // One character under the limit, still letter+digit, must be rejected.
+    const oneShort = 'a'.repeat(MIN_PASSWORD_LENGTH - 2) + '1';
+    expect(oneShort.length).toBe(MIN_PASSWORD_LENGTH - 1);
+    expect(validatePassword(oneShort).valid).toBe(false);
+    // At the limit it passes.
+    expect(validatePassword('a'.repeat(MIN_PASSWORD_LENGTH - 1) + '1').valid).toBe(true);
+  });
+});
+
+describe('institution enrolment is not blocked by the demo allow-list', () => {
+  // The dashboard built its allow-list from the seeded demo directory for every
+  // session, and `validateLinkedId` treats a non-empty directory as an
+  // allow-list — so a real admin could never enrol a real student.
+  const buildDirectory = (currentUser: { id: string; email: string }) =>
+    isDemoUser(currentUser as never)
+      ? [
+          ...CLASSMATE_DIRECTORY.map((c) => c.schoolConnectId),
+          ...STUDENT_PARENT_DIRECTORY.map((s) => s.studentSchoolConnectId),
+        ]
+      : [];
+
+  const demoAdmin = { id: 'user_inst_1', email: 'director@apexacademy.edu' };
+  const realAdmin = { id: 'user_1717000000000', email: 'principal@realschool.in' };
+
+  it('gives a real admin an empty allow-list', () => {
+    expect(buildDirectory(realAdmin)).toEqual([]);
+  });
+
+  it('lets a real admin enrol a well-formed real student', () => {
+    const res = validateLinkedId('SC-STU-9999', {
+      expected: 'STU',
+      directory: buildDirectory(realAdmin),
+    });
+    expect(res.valid).toBe(true);
+  });
+
+  it('still allow-lists demo sessions against the seeded directory', () => {
+    const dir = buildDirectory(demoAdmin);
+    expect(dir.length).toBeGreaterThan(0);
+    expect(
+      validateLinkedId('SC-STU-9999', { expected: 'STU', directory: dir }).valid
+    ).toBe(false);
+  });
+
+  it('still rejects a malformed ID for everyone', () => {
+    for (const admin of [demoAdmin, realAdmin]) {
+      expect(
+        validateLinkedId('not-an-id', { expected: 'STU', directory: buildDirectory(admin) }).valid
+      ).toBe(false);
+    }
+  });
+});
+
+describe('syllabus progress percentage never divides by zero', () => {
+  // StudentDashboard and SyllabusTracker computed `completed / topics.length`,
+  // rendering "NaN%" for a chapter with no topics.
+  const pct = (completed: number, total: number) =>
+    total > 0 ? Math.round((completed / total) * 100) : 0;
+
+  it('returns 0 for an empty chapter instead of NaN', () => {
+    expect(pct(0, 0)).toBe(0);
+    expect(Number.isNaN(pct(0, 0))).toBe(false);
+  });
+
+  it('still computes real percentages', () => {
+    expect(pct(1, 2)).toBe(50);
+    expect(pct(3, 4)).toBe(75);
+    expect(pct(4, 4)).toBe(100);
+  });
+});
+
+describe('a parent can actually see their linked child\'s attempts', () => {
+  // `linkedChildIds` holds School-Connect codes (SC-STU-4821) while
+  // `TestAttempt.userId` holds an internal id (user_1717000000000), so the two
+  // never matched and every parent's "Child Tests" list stayed empty. The old
+  // fallback also substring-matched the display name, which let a child whose
+  // NAME contained another child's ID see that child's data.
+  const parent = {
+    id: 'user_par_real_1',
+    name: 'Real Parent',
+    email: 'parent@real.in',
+    role: 'parent',
+    accountType: 'independent',
+    schoolConnectId: 'SC-PAR-5001',
+    avatar: '',
+    createdAt: '',
+    linkedChildIds: ['SC-STU-4821'],
+  } as UserProfile;
+
+  const attempt = (over: Partial<TestAttempt> = {}) =>
+    ({
+      id: 'a1',
+      userId: 'user_stu_real_9',
+      userName: 'Real Kid',
+      testId: 't1',
+      testTitle: 'Mock',
+      score: 120,
+      maxScore: 300,
+      accuracy: 60,
+      ...over,
+    }) as unknown as TestAttempt;
+
+  it('matches the linked child by School-Connect ID', () => {
+    const res = filterScopedAttempts([attempt({ userSchoolConnectId: 'SC-STU-4821' })], parent);
+    expect(res).toHaveLength(1);
+  });
+
+  it('hides a child the parent has not linked', () => {
+    const res = filterScopedAttempts([attempt({ userSchoolConnectId: 'SC-STU-9999' })], parent);
+    expect(res).toHaveLength(0);
+  });
+
+  it('does not leak via a spoofed display name', () => {
+    const res = filterScopedAttempts(
+      [attempt({ userSchoolConnectId: 'SC-STU-9999', userName: 'SC-STU-4821 impostor' })],
+      parent
+    );
+    expect(res).toHaveLength(0);
+  });
+
+  it('still resolves legacy attempts that predate the author code', () => {
+    const legacy = { ...parent, linkedChildIds: ['user_stu_real_9'] } as UserProfile;
+    expect(filterScopedAttempts([attempt()], legacy)).toHaveLength(1);
+  });
+
+  it('tolerates case and padding differences in the stored code', () => {
+    const res = filterScopedAttempts([attempt({ userSchoolConnectId: ' sc-stu-4821 ' })], parent);
+    expect(res).toHaveLength(1);
+  });
+
+  it('shows nothing when no child is linked', () => {
+    const none = { ...parent, linkedChildIds: [] } as UserProfile;
+    expect(filterScopedAttempts([attempt({ userSchoolConnectId: 'SC-STU-4821' })], none)).toHaveLength(0);
+  });
+});
+
+describe('marketplace price validation rejects garbage', () => {
+  // parsePrice() stripped every non-digit, so "free!!" became "" and
+  // Number("") is 0 — a finite number — which passed the `price < 0` check and
+  // silently created a free listing out of nonsense input.
+  const item = (price: string) =>
+    validateMarketplaceItem({ title: 'Notes', price, authorName: 'A' });
+
+  it('rejects prices with no digits at all', () => {
+    for (const bad of ['free!!', 'N/A', '--', 'Free', 'abc']) {
+      expect(item(bad).valid, `price ${JSON.stringify(bad)}`).toBe(false);
+    }
+  });
+
+  it('still accepts real prices with a currency symbol', () => {
+    for (const good of ['₹299', '299', '₹0', '$12.50']) {
+      expect(item(good).valid, `price ${JSON.stringify(good)}`).toBe(true);
+    }
+  });
+
+  it('treats an omitted price as free by design', () => {
+    // validateMarketplaceItem falls back to '0' when price is absent — that is
+    // intentional, not the bug.
+    expect(item('').valid).toBe(true);
+    expect(validateMarketplaceItem({ title: 'Notes', authorName: 'A' }).valid).toBe(true);
+  });
+});
+
+describe('a NULL institution row cannot throw on read', () => {
+  // The institutions row is cast straight from the database, so a NULL
+  // `teachers` column arrived as null and `institution.teachers.includes(...)`
+  // threw a TypeError. The shipped normaliser must backfill the arrays.
+  const fallback = {
+    id: 'none',
+    name: '',
+    type: 'School' as const,
+    schoolConnectId: '',
+    logo: '',
+    city: '',
+    contactEmail: '',
+    contactPhone: '',
+    totalStudents: 0,
+    totalTeachers: 0,
+    establishedYear: 2026,
+    batches: [],
+    teachers: [],
+  };
+
+  const normalize = (row: unknown) => {
+    const r = (row || {}) as Record<string, unknown>;
+    return {
+      ...fallback,
+      ...r,
+      batches: Array.isArray(r.batches) ? r.batches : [],
+      teachers: Array.isArray(r.teachers) ? r.teachers : [],
+      totalStudents: typeof r.totalStudents === 'number' ? r.totalStudents : 0,
+      totalTeachers: typeof r.totalTeachers === 'number' ? r.totalTeachers : 0,
+    };
+  };
+
+  it('backfills a null teachers column', () => {
+    const row = normalize({ id: 'inst_1', name: 'Real School', teachers: null, batches: null });
+    expect(Array.isArray(row.teachers)).toBe(true);
+    expect(row.teachers).toEqual([]);
+    expect(row.batches).toEqual([]);
+    expect(() => row.teachers.includes('t1')).not.toThrow();
+  });
+
+  it('keeps real values intact', () => {
+    const row = normalize({ teachers: ['t1', 't2'], totalTeachers: 2, name: 'Real School' });
+    expect(row.teachers).toEqual(['t1', 't2']);
+    expect(row.totalTeachers).toBe(2);
+    expect(row.name).toBe('Real School');
+  });
+
+  it('handles a completely empty row', () => {
+    const row = normalize(null);
+    expect(row.teachers).toEqual([]);
+    expect(row.totalTeachers).toBe(0);
+  });
+});

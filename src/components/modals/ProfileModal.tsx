@@ -1,0 +1,1157 @@
+import React, { useEffect, useState } from 'react';
+import { useApp } from '../../context/AppContext';
+import { updatePassword } from '../../services/authService';
+import { todaysGoals } from '../../lib/dailyGoals';
+import type {
+  ExamType,
+  Institution,
+  ParentRelationship,
+  SubjectName,
+  UserProfile,
+} from '../../types';
+import {
+  User,
+  Copy,
+  CircleCheck as CheckCircle2,
+  Building2,
+  X,
+  Trash2,
+  ShieldCheck,
+  TriangleAlert as AlertTriangle,
+  KeyRound,
+  Eye,
+  EyeOff,
+  Loader2,
+  Pencil,
+  Save,
+  GraduationCap,
+  Users,
+  BookOpen,
+  Landmark,
+  Star,
+} from 'lucide-react';
+
+const SUBJECT_OPTIONS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
+const RELATIONSHIPS: ParentRelationship[] = ['Father', 'Mother', 'Guardian', 'Sibling', 'Other'];
+const DESIGNATIONS = ['Principal', 'Director', 'Coordinator', 'Administrator', 'Owner'];
+const ATTEMPT_YEARS = ['2026', '2027', '2028', '2029', '2030'];
+const INSTITUTION_TYPES: Institution['type'][] = ['School', 'Coaching Institute', 'Tuition Center'];
+
+/** `SC-INS-1234` — the shape every institution ID is issued in. */
+const INSTITUTION_ID_RE = /^SC-INS-\d{3,6}$/i;
+
+const labelCls = 'block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1';
+const inputCls =
+  'w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-blue-500';
+
+export const ProfileModal: React.FC = () => {
+  const {
+    isProfileModalOpen,
+    setIsProfileModalOpen,
+    currentUser,
+    updateUserProfile,
+    institution,
+    updateInstitution,
+    deleteCurrentUserData,
+    exams,
+    classes,
+    testAttempts,
+    dailyGoals,
+    marketplaceItems,
+    setCurrentView,
+  } = useApp();
+
+  // -------------------------------------------------------------------------
+  // EVERY hook must run on every render, in the same order. Three of these used
+  // to sit below the `if (!isProfileModalOpen) return null` guard, so opening the
+  // modal called 3 more hooks than the closed render did and React aborted with
+  // "Rendered more hooks than during the previous render" — the modal silently
+  // never appeared. Keep this block above the guard.
+  // -------------------------------------------------------------------------
+  const [copied, setCopied] = useState(false);
+  const [instCodeInput, setInstCodeInput] = useState('');
+  const [linkError, setLinkError] = useState('');
+  const [linkSuccess, setLinkSuccess] = useState(false);
+  const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
+  const [deletePassword, setDeletePassword] = useState('');
+  const [deleteError, setDeleteError] = useState('');
+  const [deleteLoading, setDeleteLoading] = useState(false);
+
+  // Change Password state
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
+  const [showPw, setShowPw] = useState(false);
+  const [pwLoading, setPwLoading] = useState(false);
+  const [pwError, setPwError] = useState('');
+  const [pwSuccess, setPwSuccess] = useState('');
+
+  // Editable profile draft + the admin's institution draft.
+  const [isEditing, setIsEditing] = useState(false);
+  const [draft, setDraft] = useState<UserProfile>(currentUser);
+  const [instDraft, setInstDraft] = useState<Institution>(institution);
+  const [savedFlash, setSavedFlash] = useState(false);
+
+  // Re-seed the drafts whenever the modal opens, so a stale draft from a
+  // previous open never overwrites newer state.
+  useEffect(() => {
+    if (!isProfileModalOpen) return;
+    setDraft(currentUser);
+    setInstDraft(institution);
+    setIsEditing(false);
+    setSavedFlash(false);
+  }, [isProfileModalOpen, currentUser, institution]);
+
+  // --- Derived, read-only summaries -----------------------------------------
+  // All computed from real data the account actually owns. Everything below is
+  // declared BEFORE the `return null` guard: adding a hook after it would make
+  // the closed render call fewer hooks than the open one and React would abort
+  // (that is the bug this file used to have).
+
+  /** Student academic snapshot, from this user's own attempts only. */
+  const academics = React.useMemo(() => {
+    const scored = testAttempts.filter((a) => (a.totalQuestions || 0) > 0);
+    const attempted = scored.reduce((n, a) => n + (a.attemptedQuestions || 0), 0);
+    const correct = scored.reduce((n, a) => n + (a.correctAnswers || 0), 0);
+    const percentiles = scored
+      .map((a) => Number(a.percentile))
+      .filter((p) => Number.isFinite(p) && p > 0);
+    return {
+      testsTaken: testAttempts.length,
+      accuracy: attempted > 0 ? Math.round((correct / attempted) * 100) : null,
+      bestPercentile: percentiles.length ? Math.max(...percentiles) : null,
+    };
+  }, [testAttempts]);
+
+  /** Today's goal progress — the same scoping the dashboard uses. */
+  const goalsToday = React.useMemo(() => todaysGoals(dailyGoals), [dailyGoals]);
+
+  /** Teacher marketplace footprint, from items they authored. */
+  const marketplace = React.useMemo(() => {
+    const mine = marketplaceItems.filter(
+      (m) => m.authorId === currentUser.id || m.authorName === currentUser.name
+    );
+    return {
+      uploaded: mine.length,
+      downloads: mine.reduce((n, m) => n + (m.downloads || 0), 0),
+    };
+  }, [marketplaceItems, currentUser.id, currentUser.name]);
+
+  if (!isProfileModalOpen) return null;
+
+  const role = currentUser.role;
+  const isAdmin = role === 'institution_admin';
+  const isTeacher = role === 'teacher';
+  const isParent = role === 'parent';
+
+  const set = <K extends keyof UserProfile>(key: K, value: UserProfile[K]) =>
+    setDraft((prev) => ({ ...prev, [key]: value }));
+
+  const handleCopyId = () => {
+    navigator.clipboard.writeText(currentUser.schoolConnectId);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const toggleSubject = (subject: SubjectName) => {
+    const current = draft.subjects || (draft.subject ? [draft.subject] : []);
+    const next = current.includes(subject)
+      ? current.filter((s) => s !== subject)
+      : [...current, subject];
+    setDraft((prev) => ({
+      ...prev,
+      subjects: next,
+      // The primary subject stays meaningful: first one taught.
+      subject: next[0],
+    }));
+  };
+
+  const handleSave = () => {
+    updateUserProfile(draft);
+    if (isAdmin) updateInstitution(instDraft);
+    setIsEditing(false);
+    setSavedFlash(true);
+    setTimeout(() => setSavedFlash(false), 2500);
+  };
+
+  /**
+   * Linking used to stamp a hardcoded "Apex Science Academy Kota" onto whoever
+   * typed any string at all. Now the code is validated and stored as the ID;
+   * the display name resolves from the institution record instead of being
+   * invented here.
+   */
+  const handleLinkInstitution = (e: React.FormEvent) => {
+    e.preventDefault();
+    setLinkError('');
+    const code = instCodeInput.trim().toUpperCase();
+    if (!INSTITUTION_ID_RE.test(code)) {
+      setLinkError('That does not look like a School-Connect institution ID (format: SC-INS-1234).');
+      return;
+    }
+    updateUserProfile({ institutionId: code });
+    setLinkSuccess(true);
+    setInstCodeInput('');
+    setTimeout(() => setLinkSuccess(false), 3000);
+  };
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPwError('');
+    setPwSuccess('');
+
+    if (newPassword.length < 6) {
+      setPwError('Password must be at least 6 characters long.');
+      return;
+    }
+    if (newPassword !== confirmNewPassword) {
+      setPwError('Passwords do not match.');
+      return;
+    }
+
+    setPwLoading(true);
+    try {
+      const res = await updatePassword(newPassword);
+      if (!res.ok) {
+        setPwError(res.error || 'Failed to update password.');
+      } else {
+        setPwSuccess('Password updated successfully!');
+        setNewPassword('');
+        setConfirmNewPassword('');
+        setTimeout(() => {
+          setIsChangingPassword(false);
+          setPwSuccess('');
+        }, 2000);
+      }
+    } finally {
+      setPwLoading(false);
+    }
+  };
+
+  const handleDeleteData = async () => {
+    setDeleteLoading(true);
+    setDeleteError('');
+    const result = await deleteCurrentUserData(deletePassword);
+    setDeleteLoading(false);
+    if (!result.ok) {
+      setDeleteError(result.error || 'Could not verify. Please try again.');
+      return;
+    }
+    setIsConfirmingDelete(false);
+    setIsProfileModalOpen(false);
+  };
+
+  const roleMeta: Record<UserProfile['role'], { icon: React.ReactNode; title: string }> = {
+    student: { icon: <GraduationCap className="w-4 h-4 text-blue-400" />, title: 'Student Details' },
+    parent: { icon: <Users className="w-4 h-4 text-emerald-400" />, title: 'Parent Details' },
+    teacher: { icon: <BookOpen className="w-4 h-4 text-violet-400" />, title: 'Teacher Details' },
+    institution_admin: {
+      icon: <Landmark className="w-4 h-4 text-amber-400" />,
+      title: 'Administrator Details',
+    },
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 select-none overflow-y-auto">
+      <div className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-5 shadow-2xl animate-scaleUp my-auto">
+        {/* Header */}
+        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="flex items-center gap-2">
+            <User className="w-5 h-5 text-blue-400" />
+            <h2 className="text-sm font-bold text-white">My School-Connect Profile</h2>
+          </div>
+          <button
+            onClick={() => setIsProfileModalOpen(false)}
+            className="p-1 rounded-lg text-slate-400 hover:text-white"
+            aria-label="Close profile"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* User Card */}
+        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-3.5">
+          <img
+            src={currentUser.avatar}
+            alt={currentUser.name}
+            className="w-14 h-14 rounded-full object-cover border-2 border-blue-500/50"
+          />
+          <div className="flex-1 min-w-0">
+            <h3 className="text-base font-bold text-white truncate">{currentUser.name}</h3>
+            <span className="text-xs text-blue-400 font-semibold capitalize block">
+              {currentUser.role.replace('_', ' ')}
+            </span>
+            {currentUser.email ? (
+              <a
+                href={`mailto:${currentUser.email}`}
+                className="text-[11px] text-slate-400 font-mono truncate block hover:text-cyan-300 transition"
+                title={`Email ${currentUser.email}`}
+              >
+                {currentUser.email}
+              </a>
+            ) : (
+              <span className="text-[11px] text-slate-500 font-mono truncate block">No email added</span>
+            )}
+          </div>
+          {!isEditing && (
+            <button
+              type="button"
+              onClick={() => setIsEditing(true)}
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold transition shrink-0"
+            >
+              <Pencil className="w-3 h-3" />
+              Edit
+            </button>
+          )}
+        </div>
+
+        {/* Unique School-Connect ID Display & Copy */}
+        <div className="p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/40 space-y-1.5">
+          <span className="text-[10px] font-bold text-blue-300 uppercase tracking-wider block">
+            Your Unique School-Connect ID (Share with Parents / Coaching):
+          </span>
+          <div className="flex items-center justify-between bg-slate-900 p-2 rounded-lg border border-slate-700">
+            <span className="font-mono font-bold text-sm text-emerald-400 tracking-wider">
+              {currentUser.schoolConnectId}
+            </span>
+            <button
+              onClick={handleCopyId}
+              className="flex items-center gap-1 px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition"
+            >
+              {copied ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Copied!' : 'Copy ID'}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* --------------------------------------------------------------- */}
+        {/* Role-specific profile — editable                                  */}
+        {/* --------------------------------------------------------------- */}
+        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
+              {roleMeta[role].icon}
+              <span>{roleMeta[role].title}</span>
+            </div>
+            {savedFlash && (
+              <span className="text-[11px] text-emerald-400 flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5" /> Saved
+              </span>
+            )}
+          </div>
+
+          {!isEditing ? (
+            /* ---- Read view ---- */
+            <>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs">
+              <ReadOnlyField label="Phone" value={currentUser.phone} />
+              <ReadOnlyField label="City" value={currentUser.city} />
+              <ReadOnlyField label="Blood Group" value={currentUser.bloodGroup} />
+
+              {role === 'student' && (
+                <>
+                  <ReadOnlyField label="Target Exam" value={currentUser.targetExam} />
+                  <ReadOnlyField label="Class" value={currentUser.standardClass} />
+                  <ReadOnlyField label="Attempt Year" value={currentUser.attemptYear} />
+                </>
+              )}
+
+              {isParent && (
+                <>
+                  <ReadOnlyField label="Relationship" value={currentUser.relationship} />
+                  <ReadOnlyField
+                    label="Linked Children"
+                    value={
+                      currentUser.linkedChildIds?.length
+                        ? `${currentUser.linkedChildIds.length} linked`
+                        : undefined
+                    }
+                  />
+                </>
+              )}
+
+              {isTeacher && (
+                <>
+                  <ReadOnlyField
+                    label="Subjects"
+                    value={
+                      currentUser.subjects?.length
+                        ? currentUser.subjects.join(', ')
+                        : currentUser.subject
+                    }
+                  />
+                  <ReadOnlyField label="Experience" value={currentUser.experience} />
+                  <ReadOnlyField label="Department" value={currentUser.department} />
+                  <ReadOnlyField label="Qualifications" value={currentUser.qualifications} />
+                  {currentUser.bio && (
+                    <div className="col-span-2">
+                      <span className={labelCls}>Bio</span>
+                      <p className="text-slate-300 leading-relaxed">{currentUser.bio}</p>
+                    </div>
+                  )}
+                </>
+              )}
+
+              {isAdmin && (
+                <>
+                  <ReadOnlyField label="Designation" value={currentUser.designation} />
+                  <ReadOnlyField label="Institution" value={institution?.name || undefined} />
+                  <ReadOnlyField label="Type" value={institution?.type} />
+                  <ReadOnlyField label="Established" value={institution?.establishedYear?.toString()} />
+                  <ReadOnlyField
+                    label="Students"
+                    value={institution?.totalStudents?.toString() ?? undefined}
+                  />
+                  <ReadOnlyField label="Batches" value={institution?.batches?.length?.toString()} />
+                </>
+              )}
+            </div>
+
+            /* ---- Derived, read-only summaries ---- */
+            <div className="mt-3 space-y-3">
+              {role === 'student' && (
+                <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                  <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                    Academic Snapshot
+                  </h4>
+                  <div className="grid grid-cols-3 gap-2 text-center">
+                    <div className="rounded-lg bg-slate-950/60 py-2">
+                      <div className="text-lg font-bold text-white">
+                        {academics.accuracy === null ? '—' : `${academics.accuracy}%`}
+                      </div>
+                      <div className="text-[10px] text-slate-500">Accuracy</div>
+                    </div>
+                    <div className="rounded-lg bg-slate-950/60 py-2">
+                      <div className="text-lg font-bold text-white">{academics.testsTaken}</div>
+                      <div className="text-[10px] text-slate-500">Tests</div>
+                    </div>
+                    <div className="rounded-lg bg-slate-950/60 py-2">
+                      <div className="text-lg font-bold text-white">
+                        {academics.bestPercentile === null ? '—' : academics.bestPercentile}
+                      </div>
+                      <div className="text-[10px] text-slate-500">Best %ile</div>
+                    </div>
+                  </div>
+                  <p className="mt-2 text-[10px] text-slate-500">
+                    Computed from your own attempts — nothing here is seeded or shared.
+                  </p>
+                </section>
+              )}
+
+              {role === 'student' && (
+                <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                  <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                    Today&apos;s Goals
+                  </h4>
+                  {goalsToday.length === 0 ? (
+                    <p className="text-xs text-slate-500">No goals set for today.</p>
+                  ) : (
+                    <div className="space-y-1.5">
+                      {goalsToday.map((g) => (
+                        <div key={g.id} className="flex items-center gap-2 text-xs">
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full shrink-0 ${
+                              g.isDone ? 'bg-emerald-400' : 'bg-slate-600'
+                            }`}
+                          />
+                          <span className={g.isDone ? 'text-slate-500 line-through' : 'text-slate-300'}>
+                            {g.title}
+                          </span>
+                        </div>
+                      ))}
+                      <p className="pt-1 text-[10px] text-slate-500">
+                        {goalsToday.filter((g) => g.isDone).length}/{goalsToday.length} done today
+                      </p>
+                    </div>
+                  )}
+                </section>
+              )}
+
+              {isParent && (
+                <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                  <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                    Linked Children
+                  </h4>
+                  {!currentUser.linkedChildIds?.length ? (
+                    <p className="text-xs text-slate-500">
+                      No linked children yet. Send a request with the child&apos;s School-Connect ID.
+                    </p>
+                  ) : (
+                    <div className="space-y-2">
+                      {currentUser.linkedChildIds.map((childId) => (
+                        <div
+                          key={childId}
+                          className="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 p-2.5"
+                        >
+                          <div className="min-w-0">
+                            <div className="truncate text-xs font-semibold text-white">
+                              {childId}
+                            </div>
+                            <div className="text-[10px] text-slate-500">School-Connect ID</div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setIsProfileModalOpen(false);
+                              setCurrentView('parent-reports');
+                            }}
+                            className="shrink-0 rounded-md border border-blue-500/40 px-2 py-1 text-[10px] font-semibold text-blue-300 hover:bg-blue-500/10"
+                          >
+                            View Full Report
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              )}
+
+              {isTeacher && (
+                <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                  <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                    Affiliation &amp; Marketplace
+                  </h4>
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
+                    <ReadOnlyField
+                      label="Institution"
+                      value={currentUser.institutionName || 'Independent'}
+                    />
+                    <ReadOnlyField label="Availability" value={currentUser.availability} />
+                    <ReadOnlyField label="Resources Uploaded" value={String(marketplace.uploaded)} />
+                    <ReadOnlyField label="Total Downloads" value={String(marketplace.downloads)} />
+                  </div>
+                </section>
+              )}
+            </div>
+            </>
+          ) : (
+            /* ---- Edit view ---- */
+            <div className="space-y-3 text-xs">
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className={labelCls}>Full Name</label>
+                  <input
+                    className={inputCls}
+                    value={draft.name}
+                    onChange={(e) => set('name', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className={labelCls}>Phone</label>
+                  <input
+                    className={inputCls}
+                    value={draft.phone || ''}
+                    onChange={(e) => set('phone', e.target.value)}
+                    placeholder="10-digit mobile"
+                  />
+                </div>
+                <div>
+                  <label className={labelCls}>City</label>
+                  <input
+                    className={inputCls}
+                    value={draft.city || ''}
+                    onChange={(e) => set('city', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className={labelCls}>Blood Group</label>
+                  <select
+                    className={inputCls}
+                    value={draft.bloodGroup || ''}
+                    onChange={(e) => set('bloodGroup', e.target.value)}
+                  >
+                    <option value="">Not set</option>
+                    {BLOOD_GROUPS.map((b) => (
+                      <option key={b} value={b}>
+                        {b}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {role === 'student' && (
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className={labelCls}>Target Exam</label>
+                    <select
+                      className={inputCls}
+                      value={draft.targetExam || ''}
+                      onChange={(e) => set('targetExam', e.target.value as ExamType)}
+                    >
+                      <option value="">Not set</option>
+                      {exams.map((ex) => (
+                        <option key={ex} value={ex}>
+                          {ex}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className={labelCls}>Class</label>
+                    <select
+                      className={inputCls}
+                      value={draft.standardClass || ''}
+                      onChange={(e) => set('standardClass', e.target.value)}
+                    >
+                      <option value="">Not set</option>
+                      {classes.map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="col-span-2">
+                    <label className={labelCls}>Attempt Year</label>
+                    <select
+                      className={inputCls}
+                      value={draft.attemptYear || ''}
+                      onChange={(e) => set('attemptYear', e.target.value)}
+                    >
+                      <option value="">Not set</option>
+                      {ATTEMPT_YEARS.map((y) => (
+                        <option key={y} value={y}>
+                          {y}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              )}
+
+              {isParent && (
+                <div>
+                  <label className={labelCls}>Relationship to Child</label>
+                  <select
+                    className={inputCls}
+                    value={draft.relationship || ''}
+                    onChange={(e) => set('relationship', e.target.value as ParentRelationship)}
+                  >
+                    <option value="">Not set</option>
+                    {RELATIONSHIPS.map((r) => (
+                      <option key={r} value={r}>
+                        {r}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              {isParent && (
+                <div>
+                  <label className={labelCls}>Notification Preferences</label>
+                  <div className="space-y-1.5">
+                    {([
+                      ['testScore', 'Test score published'],
+                      ['lowAttendance', 'Low attendance alert'],
+                      ['doubtRaised', 'Child raised a doubt'],
+                    ] as const).map(([key, text]) => {
+                      // Absent means "on", so accounts created before this field
+                      // existed keep getting every alert.
+                      const on = draft.notificationPrefs?.[key] !== false;
+                      return (
+                        <label
+                          key={key}
+                          className="flex cursor-pointer items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2"
+                        >
+                          <span className="text-slate-300">{text}</span>
+                          <input
+                            type="checkbox"
+                            className="h-4 w-4 accent-blue-500"
+                            checked={on}
+                            onChange={(e) =>
+                              setDraft((prev) => ({
+                                ...prev,
+                                notificationPrefs: {
+                                  ...prev.notificationPrefs,
+                                  [key]: e.target.checked,
+                                },
+                              }))
+                            }
+                          />
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {isTeacher && (
+                <div className="space-y-3">
+                  <div>
+                    <label className={labelCls}>Subjects You Teach</label>
+                    <div className="flex flex-wrap gap-1.5">
+                      {SUBJECT_OPTIONS.map((s) => {
+                        const active = (draft.subjects || (draft.subject ? [draft.subject] : [])).includes(s);
+                        return (
+                          <button
+                            key={s}
+                            type="button"
+                            onClick={() => toggleSubject(s)}
+                            className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition ${
+                              active
+                                ? 'bg-violet-600 border-violet-500 text-white'
+                                : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500'
+                            }`}
+                          >
+                            {s}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className={labelCls}>Experience</label>
+                      <input
+                        className={inputCls}
+                        value={draft.experience || ''}
+                        onChange={(e) => set('experience', e.target.value)}
+                        placeholder="e.g. 6 years, JEE Physics"
+                      />
+                    </div>
+                    <div>
+                      <label className={labelCls}>Department</label>
+                      <select
+                        className={inputCls}
+                        value={draft.department || ''}
+                        onChange={(e) => set('department', e.target.value as SubjectName)}
+                      >
+                        <option value="">Not set</option>
+                        {SUBJECT_OPTIONS.map((s) => (
+                          <option key={s} value={s}>
+                            {s}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label className={labelCls}>Qualifications</label>
+                    <input
+                      className={inputCls}
+                      value={draft.qualifications || ''}
+                      onChange={(e) => set('qualifications', e.target.value)}
+                      placeholder="e.g. M.Sc Physics, B.Ed"
+                    />
+                  </div>
+                  <div>
+                    <label className={labelCls}>Bio</label>
+                    <textarea
+                      className={`${inputCls} min-h-[72px] resize-y`}
+                      value={draft.bio || ''}
+                      onChange={(e) => set('bio', e.target.value)}
+                      placeholder="A short intro students and parents will see."
+                    />
+                  </div>
+                  <div>
+                    <label className={labelCls}>Availability / Office Hours</label>
+                    <input
+                      className={inputCls}
+                      value={draft.availability || ''}
+                      onChange={(e) => set('availability', e.target.value)}
+                      placeholder="e.g. Mon–Fri, 5:00–7:00 PM"
+                    />
+                    <p className="mt-1 text-[10px] text-slate-500">
+                      Shown to students so they know when to raise a doubt.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {isAdmin && (
+                <div className="space-y-3">
+                  <div>
+                    <label className={labelCls}>Your Designation</label>
+                    <select
+                      className={inputCls}
+                      value={draft.designation || ''}
+                      onChange={(e) => set('designation', e.target.value)}
+                    >
+                      <option value="">Not set</option>
+                      {DESIGNATIONS.map((d) => (
+                        <option key={d} value={d}>
+                          {d}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="pt-1 border-t border-slate-800">
+                    <span className="text-[10px] font-bold text-amber-300 uppercase tracking-wider block mb-2">
+                      Institution Record
+                    </span>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="col-span-2">
+                        <label className={labelCls}>Institution Name</label>
+                        <input
+                          className={inputCls}
+                          value={instDraft.name}
+                          onChange={(e) => setInstDraft((p) => ({ ...p, name: e.target.value }))}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Type</label>
+                        <select
+                          className={inputCls}
+                          value={instDraft.type}
+                          onChange={(e) =>
+                            setInstDraft((p) => ({ ...p, type: e.target.value as Institution['type'] }))
+                          }
+                        >
+                          {INSTITUTION_TYPES.map((t) => (
+                            <option key={t} value={t}>
+                              {t}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className={labelCls}>Institution ID</label>
+                        <input
+                          className={`${inputCls} font-mono`}
+                          value={instDraft.schoolConnectId}
+                          onChange={(e) =>
+                            setInstDraft((p) => ({ ...p, schoolConnectId: e.target.value.toUpperCase() }))
+                          }
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Logo URL</label>
+                        <input
+                          className={inputCls}
+                          value={instDraft.logo || ''}
+                          onChange={(e) => setInstDraft((p) => ({ ...p, logo: e.target.value }))}
+                          placeholder="https://…"
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Banner URL</label>
+                        <input
+                          className={inputCls}
+                          value={instDraft.banner || ''}
+                          onChange={(e) => setInstDraft((p) => ({ ...p, banner: e.target.value }))}
+                          placeholder="https://…"
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>City</label>
+                        <input
+                          className={inputCls}
+                          value={instDraft.city}
+                          onChange={(e) => setInstDraft((p) => ({ ...p, city: e.target.value }))}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Established Year</label>
+                        <input
+                          className={inputCls}
+                          type="number"
+                          value={instDraft.establishedYear || ''}
+                          onChange={(e) =>
+                            setInstDraft((p) => ({ ...p, establishedYear: Number(e.target.value) }))
+                          }
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Contact Email</label>
+                        <input
+                          className={inputCls}
+                          type="email"
+                          value={instDraft.contactEmail}
+                          onChange={(e) => setInstDraft((p) => ({ ...p, contactEmail: e.target.value }))}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Contact Phone</label>
+                        <input
+                          className={inputCls}
+                          value={instDraft.contactPhone}
+                          onChange={(e) => setInstDraft((p) => ({ ...p, contactPhone: e.target.value }))}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div className="flex items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={handleSave}
+                  className="px-3 py-1.5 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] transition flex items-center gap-1"
+                >
+                  <Save className="w-3 h-3" />
+                  Save Changes
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDraft(currentUser);
+                    setInstDraft(institution);
+                    setIsEditing(false);
+                  }}
+                  className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Teacher rating — read-only, awarded by others */}
+        {isTeacher && (
+          <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-xs">
+            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-[11px]">
+              <Star className="w-3.5 h-3.5 text-amber-400" />
+              <span>Rating from students &amp; parents</span>
+            </div>
+            <span className="text-amber-300 font-bold">
+              {currentUser.rating ? `${currentUser.rating.toFixed(1)} / 5` : 'No ratings yet'}
+              {currentUser.totalRatings ? (
+                <span className="text-slate-500 font-normal"> ({currentUser.totalRatings})</span>
+              ) : null}
+            </span>
+          </div>
+        )}
+
+        {/* Parent: linked children + pending requests */}
+        {isParent && (
+          <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
+            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-[11px]">
+              <Users className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Linked Children</span>
+            </div>
+            {currentUser.linkedChildIds?.length ? (
+              <ul className="space-y-1">
+                {currentUser.linkedChildIds.map((id) => (
+                  <li
+                    key={id}
+                    className="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 font-mono text-[11px] text-emerald-300"
+                  >
+                    {id}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-[11px] text-slate-500">
+                No child linked yet. Use your child&apos;s School-Connect ID to connect.
+              </p>
+            )}
+            {(currentUser.sentChildRequests?.length || currentUser.incomingChildRequests?.length) ? (
+              <p className="text-[11px] text-amber-300">
+                {currentUser.sentChildRequests?.length || 0} request(s) sent ·{' '}
+                {currentUser.incomingChildRequests?.length || 0} pending for you
+              </p>
+            ) : null}
+          </div>
+        )}
+
+        {/* Link Institution Code */}
+        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
+            <Building2 className="w-4 h-4 text-amber-400" />
+            <span>Institution / Coaching Affiliation</span>
+          </div>
+
+          {currentUser.institutionId ? (
+            <div className="p-2.5 rounded-lg bg-emerald-950/30 border border-emerald-500/30 text-xs text-emerald-300 space-y-1">
+              <p>
+                Linked to institution ID{' '}
+                <strong className="font-mono">{currentUser.institutionId}</strong>
+              </p>
+              {currentUser.institutionName ? (
+                <p>
+                  Name: <strong>{currentUser.institutionName}</strong>
+                </p>
+              ) : (
+                <p className="text-[11px] text-slate-400">
+                  The institution name appears here once the record is synced.
+                </p>
+              )}
+            </div>
+          ) : (
+            <form onSubmit={handleLinkInstitution} className="space-y-2 text-xs">
+              <p className="text-[11px] text-slate-400">
+                Enter your coaching or school ID (e.g. <code>SC-INS-9812</code>) to sync batch assignments.
+              </p>
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  placeholder="e.g. SC-INS-9812"
+                  value={instCodeInput}
+                  onChange={(e) => setInstCodeInput(e.target.value)}
+                  className="flex-1 p-2 rounded-lg bg-slate-800 border border-slate-700 text-white font-mono uppercase focus:outline-none focus:border-blue-500"
+                />
+                <button
+                  type="submit"
+                  className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold"
+                >
+                  Link
+                </button>
+              </div>
+              {linkError && <p className="text-[11px] text-rose-400">{linkError}</p>}
+            </form>
+          )}
+
+          {linkSuccess && (
+            <div className="text-[11px] text-emerald-400 flex items-center gap-1 mt-1">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>Institution ID linked.</span>
+            </div>
+          )}
+        </div>
+
+        {/* Account Security / Change Password Section */}
+        <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-[11px]">
+              <KeyRound className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Account Security &amp; Password</span>
+            </div>
+            {!isChangingPassword && (
+              <button
+                type="button"
+                onClick={() => setIsChangingPassword(true)}
+                className="text-[11px] text-cyan-400 hover:text-cyan-300 flex items-center gap-1 font-medium transition"
+              >
+                Change Password
+              </button>
+            )}
+          </div>
+
+          {isChangingPassword && (
+            <form onSubmit={handleChangePassword} className="space-y-2 pt-1">
+              <div className="relative">
+                <input
+                  type={showPw ? 'text' : 'password'}
+                  placeholder="New password (min 6 chars)"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  className="w-full py-2 px-3 pr-9 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPw(!showPw)}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
+                >
+                  {showPw ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                </button>
+              </div>
+
+              <input
+                type={showPw ? 'text' : 'password'}
+                placeholder="Confirm new password"
+                value={confirmNewPassword}
+                onChange={(e) => setConfirmNewPassword(e.target.value)}
+                className="w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                required
+              />
+
+              {pwError && <p className="text-rose-400 text-[11px]">{pwError}</p>}
+              {pwSuccess && <p className="text-emerald-400 text-[11px]">{pwSuccess}</p>}
+
+              <div className="flex items-center gap-2 pt-1">
+                <button
+                  type="submit"
+                  disabled={pwLoading}
+                  className="px-3 py-1.5 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[11px] transition flex items-center gap-1 disabled:opacity-60"
+                >
+                  {pwLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <CheckCircle2 className="w-3 h-3" />}
+                  Save Password
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsChangingPassword(false);
+                    setNewPassword('');
+                    setConfirmNewPassword('');
+                    setPwError('');
+                  }}
+                  className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+
+        {/* Privacy, GDPR & Account Data Erasure Section */}
+        <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-[11px]">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Privacy &amp; Right to Erasure (GDPR)</span>
+            </div>
+            {!isConfirmingDelete && (
+              <button
+                type="button"
+                onClick={() => setIsConfirmingDelete(true)}
+                className="text-[11px] text-red-400 hover:text-red-300 flex items-center gap-1 font-medium transition"
+              >
+                <Trash2 className="w-3 h-3" />
+                <span>Delete All My Data</span>
+              </button>
+            )}
+          </div>
+
+          {isConfirmingDelete && (
+            <div className="p-3 rounded-lg bg-red-950/40 border border-red-500/40 space-y-2 animate-fadeIn">
+              <div className="flex items-start gap-2 text-red-200 text-[11px]">
+                <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                <p>
+                  This will permanently wipe all test attempts, bookmarks, syllabus history, and account profile data from this device. Enter your current password to confirm.
+                </p>
+              </div>
+              <input
+                type="password"
+                value={deletePassword}
+                onChange={(e) => setDeletePassword(e.target.value)}
+                placeholder="Enter your password to confirm"
+                className="w-full py-2 px-3 rounded-md bg-slate-900 border border-red-500/40 text-slate-100 text-[11px] focus:outline-none focus:border-red-500 placeholder-slate-500"
+              />
+              {deleteError && <p className="text-red-300 text-[11px]">{deleteError}</p>}
+              <div className="flex items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={handleDeleteData}
+                  disabled={deleteLoading}
+                  className="px-3 py-1.5 rounded-md bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] transition disabled:opacity-50"
+                >
+                  {deleteLoading ? 'Verifying…' : 'Confirm Permanent Erasure'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsConfirmingDelete(false)}
+                  className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <button
+          onClick={() => setIsProfileModalOpen(false)}
+          className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition"
+        >
+          Close Profile
+        </button>
+      </div>
+    </div>
+  );
+};
+
+const ReadOnlyField: React.FC<{ label: string; value?: string | number }> = ({ label, value }) => (
+  <div>
+    <span className={labelCls}>{label}</span>
+    <p className="text-slate-200 truncate" title={value !== undefined ? String(value) : undefined}>
+      {value || <span className="text-slate-600">Not set</span>}
+    </p>
+  </div>
+);

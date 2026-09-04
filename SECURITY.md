@@ -1,0 +1,59 @@
+# Security Notes
+
+This document explains the security posture of School-Connect and the actions
+already taken (and still needed) to keep it safe. Read it before deploying.
+
+## What is already protected
+
+### Server (express) — `server.ts`
+- `x-powered-by` disabled (no server fingerprinting).
+- **TRACE / TRACK** methods blocked (Cross-Site Tracing).
+- **Sensitive-file deny-list**: blocks `.git`, `.env`, `.key`, `.pem`, `.crt`,
+  `.map` (source maps), `package-lock.json`, `server.*`, `Dockerfile`,
+  `.terraform`, and (in prod) `.ts/.tsx/.tsbuildinfo`.
+- **Prototype-pollution guard** on all JSON bodies.
+- **Rate limiting** (per-IP, in-memory) that evicts oldest entries instead of
+  wiping every user's budget on overflow.
+- **Security headers**: `nosniff`, `X-XSS-Protection`, `Referrer-Policy`,
+  `Permissions-Policy`, `Cache-Control: no-store` on `/api/*`, and HSTS in prod.
+- **Correlation IDs** on every response (traceability without leaking internals).
+- **Generic error responses** in prod (no stack traces / internals leaked).
+- **Gemini API key is server-side only** — never shipped to the browser.
+
+### Client
+- Env vars centralized in `src/lib/config.ts` (only `VITE_` vars reach the browser).
+- **Passwords never stored in localStorage** (demo mode keeps a safe flag only).
+- A global **ErrorBoundary** prevents blank white screens.
+- **School-Connect IDs are validated** (format + role + known directory) before
+  linking/enrolling, so a random ID is rejected.
+
+## Secrets / git hygiene
+- `.env` and all `.env.*` variants are **git-ignored**; only `.env.example` is
+  committed (with empty values).
+- Never commit a Supabase **service_role** key or a Gemini key. The browser only
+  ever sees the **anon** key.
+
+## Database (Supabase) & Row Level Security
+- Every table has **RLS enabled**.
+- The original demo migration allowed broad `anon`/`authenticated` access to
+  keep the single-tenant demo working out of the box. For production/multi-tenant
+  use, apply `supabase/migrations/003_tighten_rls.sql` so that **user-owned
+  tables only expose a user's own rows** (`auth.uid()`), while shared content
+  (tests, questions, syllabus) stays readable but write-restricted.
+
+## Still to do before production
+1. **Apply the RLS-tightening migration** (see above) to prevent cross-user access.
+2. **Require authentication** for all AI endpoints (add a server-side session check
+   so the Gemini quota can't be abused anonymously).
+3. **Real-time chat** and **file uploads** must use Supabase *Realtime* / *Storage*
+   with per-channel RLS — not anonymous localStorage writes.
+4. **Payments/billing** must be implemented server-side (Razorpay/Stripe) — never
+   in the browser.
+5. **Password policy**: enforce stronger requirements server-side (length,
+   complexity) and add email verification / OTP for real signups.
+6. **`service_role` / admin** operations must only run on the server with
+   appropriate authorization checks — never in client code.
+
+## Report a vulnerability
+Do not open a public issue with details of a live bug. Contact the repository
+owner privately.

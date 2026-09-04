@@ -1,0 +1,123 @@
+import React, { useState } from 'react';
+import { AudioLines, Image as ImageIcon, Languages, Loader2, Sparkles } from 'lucide-react';
+import { freeaiTts, freeaiImage, freeaiTranslate } from '../../services/freeaiService';
+
+// AI Tools — thin client UI over the server's free.ai proxies (/api/freeai/*).
+// The API key lives only on the server (.env); these call same-origin endpoints.
+
+const card = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
+const input =
+  'w-full bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent';
+const btn =
+  'inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl px-4 py-2.5 text-sm font-semibold shadow-lg shadow-blue-600/30 active:scale-95 disabled:opacity-50';
+
+export const AITools: React.FC = () => {
+  const [ttsText, setTtsText] = useState('Namaste! Main aapka AI study assistant hoon.');
+  const [ttsUrl, setTtsUrl] = useState<string | null>(null);
+  const [busyTts, setBusyTts] = useState(false);
+
+  const [imgPrompt, setImgPrompt] = useState('A serene study desk at sunrise');
+  const [imgUrl, setImgUrl] = useState<string | null>(null);
+  const [busyImg, setBusyImg] = useState(false);
+
+  const [trText, setTrText] = useState('Learning is a treasure that follows its owner everywhere.');
+  const [trTarget, setTrTarget] = useState('hi');
+  const [trOut, setTrOut] = useState<string | null>(null);
+  const [busyTr, setBusyTr] = useState(false);
+
+  const [error, setError] = useState<string | null>(null);
+
+  const runTts = async () => {
+    setError(null); setBusyTts(true);
+    try {
+      const blob = await freeaiTts(ttsText);
+      setTtsUrl((old) => { if (old) URL.revokeObjectURL(old); return URL.createObjectURL(blob); });
+    } catch (e) { setError(String((e as Error).message)); }
+    finally { setBusyTts(false); }
+  };
+
+  const runImg = async () => {
+    setError(null); setBusyImg(true); setImgUrl(null);
+    try {
+      const data = await freeaiImage(imgPrompt);
+      const url = data.url || data.images?.[0] || data.image || null;
+      setImgUrl(typeof url === 'string' ? url : null);
+      if (!url) setError('Provider se image URL nahi mila.');
+    } catch (e) { setError(String((e as Error).message)); }
+    finally { setBusyImg(false); }
+  };
+
+  const runTr = async () => {
+    setError(null); setBusyTr(true);
+    try {
+      const data = await freeaiTranslate(trText, trTarget);
+      setTrOut(data.translated || data.translation || data.text || JSON.stringify(data));
+    } catch (e) { setError(String((e as Error).message)); }
+    finally { setBusyTr(false); }
+  };
+
+  return (
+    <div className="space-y-6 max-w-7xl mx-auto pb-10">
+      <div>
+        <h1 className="text-2xl font-extrabold text-white flex items-center gap-2">
+          <Sparkles className="text-purple-400" /> AI Tools
+        </h1>
+        <p className="text-sm text-slate-400 mt-1">
+          Text-to-Speech, Image generation aur Translation — free.ai API se (key server par, .env me).
+        </p>
+      </div>
+
+      {error && (
+        <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-300 text-sm px-4 py-3">
+          {error}
+        </div>
+      )}
+
+      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {/* TTS */}
+        <div className={card}>
+          <h2 className="text-base font-bold text-white flex items-center gap-2">
+            <AudioLines className="text-cyan-400" /> Text-to-Speech
+          </h2>
+          <textarea className={`${input} mt-3`} rows={3} value={ttsText} onChange={(e) => setTtsText(e.target.value)} />
+          <button className={`${btn} mt-3`} onClick={runTts} disabled={busyTts || !ttsText.trim()}>
+            {busyTts ? <Loader2 className="animate-spin" /> : <AudioLines />} Sunen
+          </button>
+          {ttsUrl && <audio controls src={ttsUrl} className="w-full mt-3" />}
+        </div>
+
+        {/* Image */}
+        <div className={card}>
+          <h2 className="text-base font-bold text-white flex items-center gap-2">
+            <ImageIcon className="text-emerald-400" /> Image Generator
+          </h2>
+          <textarea className={`${input} mt-3`} rows={3} value={imgPrompt} onChange={(e) => setImgPrompt(e.target.value)} />
+          <button className={`${btn} mt-3`} onClick={runImg} disabled={busyImg || !imgPrompt.trim()}>
+            {busyImg ? <Loader2 className="animate-spin" /> : <ImageIcon />} Generate
+          </button>
+          {imgUrl && <img src={imgUrl} alt="Generated" className="rounded-xl mt-3 w-full object-cover" />}
+        </div>
+
+        {/* Translate */}
+        <div className={card}>
+          <h2 className="text-base font-bold text-white flex items-center gap-2">
+            <Languages className="text-amber-400" /> Translator
+          </h2>
+          <textarea className={`${input} mt-3`} rows={3} value={trText} onChange={(e) => setTrText(e.target.value)} />
+          <div className="flex gap-2 mt-3">
+            <select className={input} value={trTarget} onChange={(e) => setTrTarget(e.target.value)}>
+              <option value="hi">Hindi</option>
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+            </select>
+            <button className={btn} onClick={runTr} disabled={busyTr || !trText.trim()}>
+              {busyTr ? <Loader2 className="animate-spin" /> : <Languages />} Translate
+            </button>
+          </div>
+          {trOut && <p className="mt-3 text-sm text-slate-200 bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2">{trOut}</p>}
+        </div>
+      </div>
+    </div>
+  );
+};

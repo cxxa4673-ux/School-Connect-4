@@ -1,0 +1,2409 @@
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import {
+  UserProfile,
+  UserRole,
+  ExamType,
+  SubjectName,
+  Institution,
+  Question,
+  Test,
+  TestAttempt,
+  SyllabusChapter,
+  DailyGoal,
+  BookmarkItem,
+  NCERTResource,
+  AIChatMessage,
+  ChatChannel,
+  ChatMessage,
+  ChatAttachment,
+  StudentSyllabusProgress,
+  ResourceItem,
+} from '../types';
+import {
+  INITIAL_PROFILES,
+  INITIAL_INSTITUTION,
+  SAMPLE_QUESTIONS,
+  INITIAL_TESTS,
+  INITIAL_TEST_ATTEMPTS,
+  INITIAL_SYLLABUS,
+  INITIAL_DAILY_GOALS,
+  INITIAL_BOOKMARKS,
+  INITIAL_NCERT_RESOURCES,
+  INITIAL_MARKETPLACE_ITEMS,
+  INITIAL_CHANNELS,
+  INITIAL_CHAT_MESSAGES,
+  INITIAL_STUDENT_SYLLABUS_RECORDS,
+  CLASSMATE_DIRECTORY,
+  TEACHERS_DIRECTORY,
+  STUDENT_PARENT_DIRECTORY,
+  TeacherDirectoryItem,
+  StudentParentDirectoryItem,
+} from '../data/mockData';
+import { signup, signin, signout, signInWithGoogle, signInWithGithub, restoreLocalSession, createLocalDevSession, clearSession, ensureProfile, verifyCurrentUserPassword, revalidateSession, SignupPayload, AuthResult } from '../services/authService';
+import { VIEW_PARAM, syncViewToUrl, viewFromUrl } from '../lib/viewRoute';
+import { sendAIChatMessage } from '../services/aiService';
+import { validateLinkedId } from '../lib/validate';
+import {
+  isDemoUser,
+  isDemoRecord,
+  stripDemoRecords,
+  resetSyllabusProgress,
+  filterScopedTests,
+  filterScopedAttempts,
+  filterScopedChannels,
+  filterScopedBookmarks,
+  filterScopedDailyGoals,
+  filterScopedSyllabusRecords,
+  filterScopedMarketplace,
+  getScopedQueryFilter,
+} from '../lib/userScope';
+import { fetchCollection, fetchQuestionsSafe, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete } from '../services/dataService';
+import { subscribeToChatMessages, subscribeAuth } from '../lib/supabase';
+import { getStorageMode as getStorageModeFromConfig } from '../lib/config';
+import { trackEvent } from '../lib/analytics';
+
+/**
+ * Onboarding completion is persisted per user id (D).
+ *
+ * Without this, every Supabase `onAuthStateChange` event (token refresh, tab
+ * refocus, reconnect) re-ran the "do we have a profile?" check and could throw an
+ * already-onboarded user back to the Welcome screen.
+ */
+const onboardingKey = (userId: string) => `sc_onboarded_${userId}`;
+
+export function isOnboardingComplete(userId?: string): boolean {
+  if (!userId) return false;
+  try {
+    return localStorage.getItem(onboardingKey(userId)) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function markOnboardingComplete(userId?: string): void {
+  if (!userId) return;
+  try {
+    localStorage.setItem(onboardingKey(userId), '1');
+  } catch {
+    // ignore quota errors — worst case the user sees onboarding once more
+  }
+}
+
+export type AppView =
+  | 'dashboard'
+  | 'study'
+  | 'revise'
+  | 'pyq'
+  | 'test-series'
+  | 'cbt-engine'
+  | 'cbt-live'
+  | 'test-result'
+  | 'ncert'
+  | 'syllabus'
+  | 'doubt-chat'
+  | 'chat'
+  | 'history'
+  | 'bookmarks'
+  | 'daily-goals'
+  | 'tos'
+  | 'privacy'
+  | 'parent-mirror'
+  | 'parent-reports'
+  | 'parent-link'
+  | 'parent-tests'
+  | 'teacher-portal'
+  | 'teacher-batches'
+  | 'teacher-create-question'
+  | 'teacher-create-test'
+  | 'teacher-doubts'
+  | 'teacher-marketplace'
+  | 'student-marketplace'
+  | 'institution-portal'
+  | 'institution-batches'
+  | 'institution-students'
+  | 'institution-faculty'
+  | 'institution-tests'
+  | 'institution-settings'
+  | 'ai-tools';
+
+interface AppContextType {
+  // Navigation & View
+  currentView: AppView;
+  setCurrentView: (view: AppView) => void;
+
+  // User & Auth
+  currentUser: UserProfile;
+  setCurrentUser: (user: UserProfile) => void;
+  /** Name to show when a parent/teacher view refers to "the child" (B3). */
+  childDisplayName: string;
+  switchRole: (role: UserRole) => void;
+  updateUserProfile: (updates: Partial<UserProfile>) => void;
+  deleteCurrentUserData: (password?: string) => Promise<{ ok: boolean; error?: string }>;
+
+  // Auth (real via Supabase when configured; local demo fallback otherwise)
+  isAuthLoading: boolean;
+  isAuthenticated: boolean;
+  registerAccount: (payload: SignupPayload) => Promise<AuthResult>;
+  loginAccount: (email: string, password: string) => Promise<AuthResult>;
+  /** Push a successful AuthResult (password / Google / email code / login OTP) into app state. */
+  applyAuthResult: (result: AuthResult) => void;
+  loginWithGoogle: () => Promise<AuthResult>;
+  loginWithGithub: () => Promise<AuthResult>;
+  logoutAccount: () => Promise<void>;
+  /** True when the dev-only auto-login signed the developer in (never true in a prod build). */
+  isDevAutoLogin: boolean;
+  // Onboarding: true after a brand-new Google sign-in so the app asks role/class
+  // before dropping the user on a role-specific dashboard.
+  needsOnboarding: boolean;
+  completeOnboarding: (data: {
+    role: UserRole;
+    targetExam?: ExamType;
+    standardClass?: string;
+    name?: string;
+    subject?: SubjectName;
+    qualifications?: string;
+    experience?: string;
+    designation?: string;
+    institution?: {
+      name: string;
+      type: Institution['type'];
+      city: string;
+      contactEmail: string;
+      contactPhone: string;
+      establishedYear?: number;
+    };
+  }) => void;
+
+  isAuthModalOpen: boolean;
+  setIsAuthModalOpen: (open: boolean) => void;
+  isProfileModalOpen: boolean;
+  setIsProfileModalOpen: (open: boolean) => void;
+  isRoleSheetOpen: boolean;
+  setIsRoleSheetOpen: (open: boolean) => void;
+
+  // Exam Target
+  currentExam: ExamType;
+  setCurrentExam: (exam: ExamType) => void;
+
+  // Institutions & Relationships
+  institution: Institution;
+  updateInstitution: (updates: Partial<Institution>) => void;
+  linkChildById: (schoolConnectId: string) => boolean;
+  sendChildLinkRequest: (schoolConnectId: string) => { ok: boolean; message: string };
+  acceptChildLinkRequest: (requestId: string) => void;
+  rejectChildLinkRequest: (requestId: string) => void;
+  addStudentToInstitution: (studentId: string, batchId: string) => boolean;
+  addTeacherToInstitution: (teacherId: string) => boolean;
+
+  // Tests & CBT Engine
+  tests: Test[];
+  activeTest: Test | null;
+  startCBTTest: (test: Test) => void;
+  currentAttempt: TestAttempt | null;
+  submitTestAttempt: (attempt: TestAttempt) => void;
+  viewAttemptResult: (attempt: TestAttempt) => void;
+  testAttempts: TestAttempt[];
+
+  // PYQs & Questions
+  questions: Question[];
+  addNewQuestion: (question: Question) => void;
+
+  // Content creation (teacher / institution)
+  createTest: (test: Test) => void;
+  deleteTest: (testId: string) => void;
+  marketplaceItems: ResourceItem[];
+  addMarketplaceItem: (item: ResourceItem) => void;
+  removeMarketplaceItem: (itemId: string) => void;
+
+  // Admin-managed exams & classes (used in auth/onboarding dropdowns)
+  exams: ExamType[];
+  classes: string[];
+  addExam: (exam: string) => void;
+  removeExam: (exam: string) => void;
+  addClass: (cls: string) => void;
+  removeClass: (cls: string) => void;
+
+  // Syllabus Tracker & Student Records
+  syllabus: SyllabusChapter[];
+  studentSyllabusRecords: StudentSyllabusProgress[];
+  toggleTopicCompletion: (chapterId: string, topicId: string) => void;
+  updateChapterStatus: (chapterId: string, status: SyllabusChapter['status']) => void;
+  updateStudentSyllabusTopic: (studentId: string, chapterId: string, topicId: string) => void;
+
+  // Doubt Chat System & Communication Routing
+  channels: ChatChannel[];
+  activeChannelId: string;
+  setActiveChannelId: (id: string) => void;
+  chatMessages: Record<string, ChatMessage[]>;
+  sendMessage: (
+    channelId: string,
+    text: string,
+    attachments?: ChatAttachment[],
+    doubtMeta?: { isDoubt?: boolean; subject?: SubjectName; questionId?: string }
+  ) => void;
+  resolveDoubt: (channelId: string, messageId?: string) => void;
+  openChatWithTeacher: (subject: SubjectName, teacherName?: string, doubtText?: string, questionRef?: Question) => void;
+  openChatWithParent: () => void;
+  openClassGroupChat: (subject?: SubjectName) => void;
+  addPeerChatByUniqueId: (uniqueId: string) => { success: boolean; channelId?: string; message: string };
+  openChatWithClassmate: (channelId: string) => void;
+  openChatWithTeacherForParent: (teacher: TeacherDirectoryItem) => void;
+  openChatWithParentForTeacher: (item: StudentParentDirectoryItem) => void;
+  addTeacherChatByUniqueId: (uniqueId: string) => { success: boolean; channelId?: string; message: string };
+  addParentChatByUniqueId: (uniqueId: string) => { success: boolean; channelId?: string; message: string };
+
+  // Bookmarks
+  bookmarks: BookmarkItem[];
+  toggleBookmark: (question: Question, note?: string, tag?: string) => void;
+  isBookmarked: (questionId: string) => boolean;
+  removeBookmark: (bookmarkId: string) => void;
+
+  // Daily Goals
+  dailyGoals: DailyGoal[];
+  toggleGoal: (goalId: string) => void;
+  addDailyGoal: (goal: Omit<DailyGoal, 'id' | 'userId'>) => void;
+  deleteDailyGoal: (goalId: string) => void;
+
+  // NCERT Resources
+  ncertResources: NCERTResource[];
+
+  // Navigation Sidebar Toggle (3-line hamburger menu)
+  isSidebarOpen: boolean;
+  setIsSidebarOpen: (open: boolean | ((prev: boolean) => boolean)) => void;
+  toggleSidebar: () => void;
+
+  // Connect AI Assistant
+  isAIAssistantOpen: boolean;
+  setIsAIAssistantOpen: (open: boolean) => void;
+  aiMessages: AIChatMessage[];
+  addAIMessage: (msg: Omit<AIChatMessage, 'id' | 'timestamp'>) => void;
+  activeAIWeakness: string | null;
+  setActiveAIWeakness: (topic: string | null) => void;
+  triggerAIQuickPrompt: (promptText: string) => void;
+  isAILoading: boolean;
+  setIsAILoading: (loading: boolean) => void;
+  launchAIBoosterPractice: (attempt: any) => void;
+  launchAIFormulaSheet: (topic?: string) => void;
+}
+
+const AppContext = createContext<AppContextType | undefined>(undefined);
+
+/**
+ * Decide whether the only stored session at mount is the *seeded demo* profile
+ * (Aarav) while demo mode was NOT explicitly requested (?demo=1 or the per-tab
+ * flag). When true the caller clears it so the app opens on the clean login
+ * page instead of the stale demo dashboard.
+ *
+ * Real accounts are never cleared: `buildProfile()` assigns `user_<timestamp>`,
+ * which never collides with the demo's fixed id (`user_stu_1`).
+ */
+export function shouldClearStaleDemoOnMount(
+  restored: UserProfile | null,
+  wantsDemo: boolean
+): boolean {
+  return !!restored && restored.id === INITIAL_PROFILES.student.id && !wantsDemo;
+}
+
+/**
+ * Fill in the fields an `institutions` row may legitimately lack.
+ *
+ * The row is cast straight from the database, so a NULL `teachers`/`batches`
+ * column or a missing count arrives as `null`/`undefined` and the first
+ * `institution.teachers.includes(...)` throws a TypeError. Defaults keep the
+ * shape the rest of the app assumes.
+ */
+function normalizeInstitution(row: unknown, fallback: Institution): Institution {
+  const r = (row || {}) as Partial<Institution>;
+  return {
+    ...fallback,
+    ...r,
+    batches: Array.isArray(r.batches) ? r.batches : [],
+    teachers: Array.isArray(r.teachers) ? r.teachers : [],
+    totalStudents: typeof r.totalStudents === 'number' ? r.totalStudents : 0,
+    totalTeachers: typeof r.totalTeachers === 'number' ? r.totalTeachers : 0,
+    establishedYear:
+      typeof r.establishedYear === 'number' ? r.establishedYear : fallback.establishedYear,
+  };
+}
+
+/**
+ * Stable 32-bit string hash, used to derive a numeric School-Connect suffix
+ * from an account id so the same account always gets the same code.
+ */
+function hashCode(str: string): number {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = (Math.imul(31, h) + str.charCodeAt(i)) | 0;
+  }
+  return h;
+}
+
+export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  // Local persistence helpers
+  const loadLocal = <T,>(key: string, fallback: T): T => {
+    try {
+      const saved = localStorage.getItem(`sc_${key}`);
+      return saved ? JSON.parse(saved) : fallback;
+    } catch {
+      return fallback;
+    }
+  };
+
+  const saveLocal = (key: string, data: any) => {
+    try {
+      localStorage.setItem(`sc_${key}`, JSON.stringify(data));
+    } catch {
+      // Fail silently without exposing data to console
+    }
+  };
+
+  /**
+   * Is the session that is booting this page a demo session?
+   *
+   * Computed ONCE, before any state is initialised, from the profile persisted
+   * by the previous session. Every `useState` initializer below runs during the
+   * very first render — long before the DATA ISOLATION effect has a chance to
+   * scope anything — so this is the only point where the demo seed can be
+   * refused up front instead of being shown and then cleaned up.
+   */
+  /** Neutral placeholder so a real user never boots into Apex Academy's row. */
+  const EMPTY_INSTITUTION: Institution = {
+    id: 'none',
+    name: '',
+    type: 'School',
+    schoolConnectId: '',
+    logo: '',
+    city: '',
+    contactEmail: '',
+    contactPhone: '',
+    totalStudents: 0,
+    totalTeachers: 0,
+    establishedYear: new Date().getFullYear(),
+    batches: [],
+    teachers: [],
+  };
+
+  const bootProfile = loadLocal<UserProfile | null>('currentUser', null);
+  const bootIsDemo = !bootProfile || isDemoUser(bootProfile);
+  /** Demo seed for demo sessions; empty for real users. */
+  const seedIfDemo = <T,>(demoSeed: T, empty: T): T => (bootIsDemo ? demoSeed : empty);
+
+  // State initialization
+  const [currentUser, setCurrentUser] = useState<UserProfile>(() =>
+    loadLocal('currentUser', INITIAL_PROFILES.student)
+  );
+
+  // Session validation loading state (true while checking real tokens / stored session)
+  const [isAuthLoading, setIsAuthLoading] = useState<boolean>(true);
+
+  // Real authentication flag — true only after a successful sign-in / sign-up.
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => !!restoreLocalSession());
+
+  // Seed from the address bar so a refresh or a shared link lands on the right
+  // screen instead of always resetting to the dashboard.
+  const [currentView, setCurrentView] = useState<AppView>(() => viewFromUrl() ?? 'dashboard');
+  const [currentExam, setCurrentExam] = useState<ExamType>(() =>
+    loadLocal('currentExam', 'JEE Main')
+  );
+
+  const [institution, setInstitution] = useState<Institution>(() =>
+    loadLocal('institution', seedIfDemo(INITIAL_INSTITUTION, EMPTY_INSTITUTION))
+  );
+
+  const [tests, setTests] = useState<Test[]>(() =>
+    loadLocal('tests', seedIfDemo(INITIAL_TESTS, [] as Test[]))
+  );
+
+  const [activeTest, setActiveTest] = useState<Test | null>(null);
+  const [currentAttempt, setCurrentAttempt] = useState<TestAttempt | null>(() =>
+    loadLocal('currentAttempt', seedIfDemo(INITIAL_TEST_ATTEMPTS[0], null))
+  );
+
+  const [testAttempts, setTestAttempts] = useState<TestAttempt[]>(() =>
+    loadLocal('testAttempts', seedIfDemo(INITIAL_TEST_ATTEMPTS, [] as TestAttempt[]))
+  );
+
+  const [questions, setQuestions] = useState<Question[]>(() =>
+    loadLocal<Question[]>(
+      bootIsDemo ? 'questions' : `questions_${bootProfile?.id}`,
+      seedIfDemo<Question[]>(SAMPLE_QUESTIONS, [])
+    )
+  );
+
+  const [syllabus, setSyllabus] = useState<SyllabusChapter[]>(() =>
+    // A real user gets the curriculum with the progress wiped. The seed carries
+    // Aarav's `status: 'Completed'` and 21 topics flagged complete; the tracker,
+    // study plan and weak-topic analytics all read those, so leaving them in
+    // would plan a new user's preparation around someone else's finished work.
+    loadLocal(
+      bootIsDemo ? 'syllabus' : `syllabus_${bootProfile?.id}`,
+      bootIsDemo ? INITIAL_SYLLABUS : resetSyllabusProgress(INITIAL_SYLLABUS)
+    )
+  );
+
+  const [studentSyllabusRecords, setStudentSyllabusRecords] = useState<StudentSyllabusProgress[]>(() =>
+    loadLocal<StudentSyllabusProgress[]>(
+      bootIsDemo ? 'studentSyllabusRecords' : `studentSyllabusRecords_${bootProfile?.id}`,
+      seedIfDemo<StudentSyllabusProgress[]>(INITIAL_STUDENT_SYLLABUS_RECORDS, [])
+    )
+  );
+
+  // Doubt Chat System state
+  const [channels, setChannels] = useState<ChatChannel[]>(() =>
+    loadLocal('channels', seedIfDemo(INITIAL_CHANNELS, [] as ChatChannel[]))
+  );
+
+  const [activeChannelId, setActiveChannelId] = useState<string>(() =>
+    loadLocal('activeChannelId', 'chan_stu_tch_phy')
+  );
+
+  const [chatMessages, setChatMessages] = useState<Record<string, ChatMessage[]>>(() =>
+    loadLocal('chatMessages', seedIfDemo(INITIAL_CHAT_MESSAGES, {} as Record<string, ChatMessage[]>))
+  );
+
+  const [bookmarks, setBookmarks] = useState<BookmarkItem[]>(() =>
+    loadLocal('bookmarks', seedIfDemo(INITIAL_BOOKMARKS, [] as BookmarkItem[]))
+  );
+
+  const [dailyGoals, setDailyGoals] = useState<DailyGoal[]>(() =>
+    loadLocal('dailyGoals', seedIfDemo(INITIAL_DAILY_GOALS, [] as DailyGoal[]))
+  );
+
+  const [ncertResources] = useState<NCERTResource[]>(INITIAL_NCERT_RESOURCES);
+
+  // Teacher-authored marketplace items (real, persisted; NOT a hardcoded stub).
+  const [marketplaceItems, setMarketplaceItems] = useState<ResourceItem[]>(() =>
+    loadLocal<ResourceItem[]>(
+      bootIsDemo ? 'marketplaceItems' : `marketplaceItems_${bootProfile?.id}`,
+      seedIfDemo<ResourceItem[]>(INITIAL_MARKETPLACE_ITEMS, [])
+    )
+  );
+
+  // Admin-managed lists (exams & classes). Defaults defined here so the app
+  // works with no external config; admin can add/remove via Institution portal.
+  const DEFAULT_EXAMS: ExamType[] = ['JEE Main', 'JEE Advanced', 'NEET UG', 'SSC CGL', 'UPSC CSE', 'CBSE Class 12', 'CBSE Class 10', 'NDA / CDS'];
+  // B2: independent candidates study from Class 6 upwards, so the full 6–12 range
+  // must be selectable (institution batches keep whatever the admin configures).
+  const DEFAULT_CLASSES: string[] = [
+    'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12',
+    'Dropper Batch', 'Graduate / Other',
+  ];
+  const [exams, setExams] = useState<ExamType[]>(() => loadLocal('exams', DEFAULT_EXAMS));
+  const [classes, setClasses] = useState<string[]>(() => loadLocal('classes', DEFAULT_CLASSES));
+
+  const addExam = (exam: string) => {
+    const trimmed = exam.trim();
+    if (!trimmed) return;
+    setExams((prev) => (prev.includes(trimmed as ExamType) ? prev : [...prev, trimmed as ExamType]));
+  };
+  const removeExam = (exam: string) => {
+    setExams((prev) => prev.filter((e) => e !== exam));
+    logAdminAction('remove_exam', 'exam_options', exam, { label: exam }, undefined, currentUser.id, currentUser.role);
+  };
+  const addClass = (cls: string) => {
+    const trimmed = cls.trim();
+    if (!trimmed) return;
+    setClasses((prev) => (prev.includes(trimmed) ? prev : [...prev, trimmed]));
+  };
+  const removeClass = (cls: string) => {
+    setClasses((prev) => prev.filter((c) => c !== cls));
+    logAdminAction('remove_class', 'class_options', cls, { label: cls }, undefined, currentUser.id, currentUser.role);
+  };
+
+  // 3-Line Hamburger Menu Sidebar Toggle
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() => {
+    return loadLocal('isSidebarOpen', true);
+  });
+
+  const toggleSidebar = () => {
+    setIsSidebarOpen((prev) => !prev);
+  };
+
+  useEffect(() => saveLocal('isSidebarOpen', isSidebarOpen), [isSidebarOpen]);
+
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+  const [isRoleSheetOpen, setIsRoleSheetOpen] = useState(false);
+  const [isAIAssistantOpen, setIsAIAssistantOpen] = useState(false);
+  const [activeAIWeakness, setActiveAIWeakness] = useState<string | null>(null);
+  // Onboarding flag — true right after a fresh Google sign-in.
+  const [needsOnboarding, setNeedsOnboarding] = useState(false);
+  // Used by the AI assistant to show a "working..." state while it fetches a
+  // response. Triggered by booster-practice / formula-sheet quick actions.
+  const [isAILoading, setIsAILoading] = useState(false);
+
+  // B3/C: the greeting is built from the signed-in user, and it no longer claims a
+  // mock score/weakness the account may not have. Real performance data is added by
+  // the assistant once there is an actual attempt to talk about.
+  const [aiMessages, setAiMessages] = useState<AIChatMessage[]>(() => [
+    {
+      id: 'ai_msg_1',
+      sender: 'ai',
+      text: `Namaste ${currentUser.name?.split(' ')[0] || 'there'}! I am your Connect AI academic mentor, preparing you for ${currentUser.targetExam || 'your target exam'}. Would you like a 10-minute speed drill or a personalized formula cheat sheet?`,
+      timestamp: 'Just now',
+      suggestedActions: [
+        { label: 'Start 10-Min Speed Drill', action: 'START_AI_DRILL' },
+        { label: 'View 7-Day Spaced Repetition Plan', action: 'VIEW_REVISION' },
+      ],
+    },
+  ]);
+
+  // DATA ISOLATION: Distinguish between dev/demo accounts and real registered users.
+  // Real users must NEVER see Aarav Sharma's seeded attempts, bookmarks, or Apex Academy's internal data.
+  useEffect(() => {
+    const isDemo = isDemoUser(currentUser);
+    if (isDemo) {
+      setTestAttempts(loadLocal('testAttempts', INITIAL_TEST_ATTEMPTS));
+      setBookmarks(loadLocal('bookmarks', INITIAL_BOOKMARKS));
+      setDailyGoals(loadLocal('dailyGoals', INITIAL_DAILY_GOALS));
+      setChannels(loadLocal('channels', INITIAL_CHANNELS));
+      setChatMessages(loadLocal('chatMessages', INITIAL_CHAT_MESSAGES));
+      setTests(loadLocal('tests', INITIAL_TESTS));
+      setInstitution(loadLocal('institution', INITIAL_INSTITUTION));
+    } else {
+      // Real user: strictly isolate mock data!
+      setTestAttempts(loadLocal<TestAttempt[]>(`testAttempts_${currentUser.id}`, []));
+      setBookmarks(loadLocal<BookmarkItem[]>(`bookmarks_${currentUser.id}`, []));
+      setDailyGoals(loadLocal<DailyGoal[]>(`dailyGoals_${currentUser.id}`, []));
+      // A fresh account has no conversations. Load only what this user owns and
+      // drop any demo channel that might have leaked into the shared key.
+      const ownChannels = filterScopedChannels(
+        loadLocal<ChatChannel[]>(`channels_${currentUser.id}`, []),
+        currentUser
+      );
+      setChannels(ownChannels);
+      setChatMessages(loadLocal<Record<string, ChatMessage[]>>(`chatMessages_${currentUser.id}`, {}));
+      // Clear the preselected demo channel unless it is one this user actually
+      // owns, so a new account opens the chat on a clean empty state.
+      setActiveChannelId((prev) => (prev && ownChannels.some((c) => c.id === prev) ? prev : ''));
+
+      // Scoped tests:
+      const allSavedTests = [
+        ...loadLocal<Test[]>(`tests_${currentUser.id}`, []),
+        ...stripDemoRecords(loadLocal<Test[]>('tests', []), currentUser),
+      ];
+      const userTests = filterScopedTests(allSavedTests, currentUser);
+      setTests(userTests);
+
+      // --- Collections that used to keep their demo seed for real users ---
+      // These four were never reset in this branch, so a freshly registered
+      // account still saw Aarav Sharma's in-progress paper, his syllabus
+      // progress and the seeded marketplace listings.
+      //
+      // `syllabus` is deliberately NOT cleared: those are curriculum chapters
+      // (ch_/top_), shared reference content every student needs.
+      setCurrentAttempt((prev) => (prev && isDemoRecord(prev) ? null : prev));
+      setStudentSyllabusRecords((prev) => stripDemoRecords(prev, currentUser));
+      setMarketplaceItems((prev) => stripDemoRecords(prev, currentUser));
+      setQuestions((prev) => stripDemoRecords(prev, currentUser));
+
+      // Syllabus: the chapter/topic structure is shared curriculum and stays,
+      // but any progress on it belongs to whoever earned it. Reset it so a new
+      // user starts at 0% instead of inheriting the demo student's completions.
+      setSyllabus((prev) => resetSyllabusProgress(prev));
+
+      // Scoped institution representation
+      if (currentUser.accountType === 'institution') {
+        const instId = currentUser.institutionId || `inst_${currentUser.id}`;
+        setInstitution({
+          id: instId,
+          name: currentUser.institutionName || 'Enrolled School / Institution',
+          type: 'School',
+          // Was `SC-INS-${currentUser.id.slice(0,4)}`, which produced SC-INS-USER
+          // from a `user_...` id — a 4-letter token the ID validator rejects, and
+          // identical for every account. Issue a real numeric code instead.
+          schoolConnectId: `SC-INS-${String(
+            Math.abs(hashCode(currentUser.id)) % 9000 + 1000
+          )}`,
+          logo: 'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=150&auto=format&fit=crop&q=80',
+          city: currentUser.city || 'Academic Campus',
+          contactEmail: currentUser.email,
+          contactPhone: currentUser.phone || '+91 00000 00000',
+          totalStudents: 1,
+          totalTeachers: 1,
+          establishedYear: 2026,
+          batches: (currentUser.enrolledBatches || ['batch_default']).map((bId, idx) => ({
+            id: bId,
+            institutionId: instId,
+            name: `Batch ${idx + 1}`,
+            targetExam: currentUser.targetExam || 'JEE Main',
+            standardClass: currentUser.standardClass || 'Class 12',
+            teacherName: 'Assigned Faculty',
+            teacherId: 'tch_assigned',
+            studentCount: 1,
+            schedule: 'Mon - Fri 09:00 AM',
+          })),
+          teachers: [],
+        });
+      } else {
+        setInstitution({
+          id: 'indep',
+          name: 'Independent Candidate',
+          type: 'Coaching Institute',
+          // 'SC-INDEP-0001' used a 5-letter role token; isValidIdFormat() only
+          // accepts STU/PAR/TCH/INS, so this ID failed the app's own validator.
+          schoolConnectId: `SC-INS-${String(
+            Math.abs(hashCode(currentUser.id)) % 9000 + 1000
+          )}`,
+          logo: 'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=150&auto=format&fit=crop&q=80',
+          city: 'Independent',
+          contactEmail: currentUser.email,
+          contactPhone: currentUser.phone || '+91 00000 00000',
+          totalStudents: 1,
+          totalTeachers: 0,
+          establishedYear: 2026,
+          batches: [],
+          teachers: [],
+        });
+      }
+    }
+  }, [currentUser.id]);
+
+  // Sync to local storage (user-scoped for real users, shared keys for demo testing)
+  useEffect(() => saveLocal('currentUser', currentUser), [currentUser]);
+  useEffect(() => saveLocal('currentExam', currentExam), [currentExam]);
+  useEffect(() => {
+    if (isDemoUser(currentUser)) saveLocal('institution', institution);
+  }, [institution, currentUser]);
+  useEffect(() => {
+    if (isDemoUser(currentUser)) {
+      saveLocal('tests', tests);
+    } else {
+      // User-scoped. This used to merge a real user's tests back into the
+      // SHARED `sc_tests` key, which is the demo seed's key — so a real
+      // user's papers became visible to the demo account and vice versa.
+      saveLocal(`tests_${currentUser.id}`, tests);
+    }
+  }, [tests, currentUser]);
+  useEffect(() => {
+    if (isDemoUser(currentUser)) {
+      saveLocal('questions', questions);
+    } else {
+      saveLocal(`questions_${currentUser.id}`, questions);
+    }
+  }, [questions, currentUser]);
+  useEffect(() => {
+    if (isDemoUser(currentUser)) {
+      saveLocal('testAttempts', testAttempts);
+    } else {
+      saveLocal(`testAttempts_${currentUser.id}`, testAttempts);
+    }
+  }, [testAttempts, currentUser.id]);
+  useEffect(() => {
+    if (isDemoUser(currentUser)) {
+      saveLocal('syllabus', syllabus);
+    } else {
+      // Progress lives on these rows now, so they are per-user. Writing them to
+      // the shared key would hand the next user this user's completions.
+      saveLocal(`syllabus_${currentUser.id}`, syllabus);
+    }
+  }, [syllabus, currentUser]);
+  useEffect(() => {
+    if (isDemoUser(currentUser)) {
+      saveLocal('studentSyllabusRecords', studentSyllabusRecords);
+    } else {
+      saveLocal(`studentSyllabusRecords_${currentUser.id}`, studentSyllabusRecords);
+    }
+  }, [studentSyllabusRecords, currentUser]);
+  useEffect(() => {
+    if (isDemoUser(currentUser)) {
+      saveLocal('channels', channels);
+    } else {
+      saveLocal(`channels_${currentUser.id}`, channels);
+    }
+  }, [channels, currentUser.id]);
+  useEffect(() => saveLocal('activeChannelId', activeChannelId), [activeChannelId]);
+  useEffect(() => {
+    if (isDemoUser(currentUser)) {
+      saveLocal('chatMessages', chatMessages);
+    } else {
+      saveLocal(`chatMessages_${currentUser.id}`, chatMessages);
+    }
+  }, [chatMessages, currentUser.id]);
+  useEffect(() => {
+    if (isDemoUser(currentUser)) {
+      saveLocal('bookmarks', bookmarks);
+    } else {
+      saveLocal(`bookmarks_${currentUser.id}`, bookmarks);
+    }
+  }, [bookmarks, currentUser.id]);
+  useEffect(() => {
+    if (isDemoUser(currentUser)) {
+      saveLocal('dailyGoals', dailyGoals);
+    } else {
+      saveLocal(`dailyGoals_${currentUser.id}`, dailyGoals);
+    }
+  }, [dailyGoals, currentUser.id]);
+  useEffect(() => {
+    if (isDemoUser(currentUser)) {
+      saveLocal('marketplaceItems', marketplaceItems);
+    } else {
+      saveLocal(`marketplaceItems_${currentUser.id}`, marketplaceItems);
+    }
+  }, [marketplaceItems, currentUser]);
+  useEffect(() => saveLocal('exams', exams), [exams]);
+  useEffect(() => saveLocal('classes', classes), [classes]);
+
+  // Write-through to the real backend (Supabase) whenever data changes. These are
+  // fire-and-forget — localStorage remains the instant render cache and Supabase
+  // is the durable store, so the two stay in sync across devices.
+  useEffect(() => {
+    // Guarded: on the mount commit `tests` still holds the demo seed, and this
+    // effect fires before the isolation effect's setState has landed. Without
+    // stripDemoRecords a real user's first login uploads Apex Academy's tests.
+    upsertCollection('tests', stripDemoRecords(tests, currentUser) as unknown as Record<string, unknown>[]);
+  }, [tests, currentUser]);
+  useEffect(() => {
+    upsertCollection('questions', questions as unknown as Record<string, unknown>[]);
+  }, [questions]);
+  useEffect(() => {
+    upsertCollection(
+      'testAttempts',
+      stripDemoRecords(testAttempts, currentUser) as unknown as Record<string, unknown>[]
+    );
+  }, [testAttempts, currentUser]);
+  useEffect(() => {
+    upsertCollection(
+      'bookmarks',
+      stripDemoRecords(bookmarks, currentUser) as unknown as Record<string, unknown>[]
+    );
+  }, [bookmarks, currentUser]);
+  useEffect(() => {
+    upsertCollection(
+      'dailyGoals',
+      stripDemoRecords(dailyGoals, currentUser) as unknown as Record<string, unknown>[]
+    );
+  }, [dailyGoals, currentUser]);
+  useEffect(() => {
+    upsertCollection('currentUser', [currentUser as unknown as Record<string, unknown>]);
+  }, [currentUser]);
+  // Chat: write-through new messages & channels to Supabase (durable, cross-device).
+  // In local/demo mode upsertCollection() is a no-op, so the existing
+  // localStorage-only behaviour is preserved.
+  useEffect(() => {
+    upsertCollection(
+      'channels',
+      stripDemoRecords(channels, currentUser) as unknown as Record<string, unknown>[]
+    );
+  }, [channels, currentUser]);
+  useEffect(() => {
+    upsertCollection(
+      'chatMessages',
+      stripDemoRecords(Object.values(chatMessages).flat(), currentUser) as unknown as Record<string, unknown>[]
+    );
+  }, [chatMessages, currentUser]);
+
+  // --- Sync the remaining collections that were localStorage-only (issue #1) ---
+  // marketplaceItems: ensure each row carries the author id for RLS ownership.
+  useEffect(() => {
+    upsertCollection(
+      'marketplaceItems',
+      stripDemoRecords(marketplaceItems, currentUser).map(
+        (it) => ({ ...it, authorId: it.authorId || currentUser.id }) as unknown as Record<string, unknown>
+      )
+    );
+  }, [marketplaceItems, currentUser]);
+  // exams / classes are string arrays -> store as { id, label } rows in their tables.
+  useEffect(() => {
+    upsertCollection('exams', exams.map((e) => ({ id: e, label: e }) as unknown as Record<string, unknown>));
+  }, [exams]);
+  useEffect(() => {
+    upsertCollection('classes', classes.map((c) => ({ id: c, label: c }) as unknown as Record<string, unknown>));
+  }, [classes]);
+  // institution is a single object -> store as a one-row table keyed by the auth
+  // uid (so RLS `id = auth.uid()` holds). The business id stays in schoolConnectId.
+  useEffect(() => {
+    // The seeded institution is Apex Academy (inst_apex_1). Writing it under a
+    // real user's uid would hand them that organisation's row.
+    if (isDemoRecord(institution)) {
+      if (isDemoUser(currentUser)) {
+        upsertCollection('institution', [{ ...institution, id: currentUser.id } as unknown as Record<string, unknown>]);
+      }
+      return;
+    }
+    upsertCollection('institution', [{ ...institution, id: currentUser.id } as unknown as Record<string, unknown>]);
+  }, [institution, currentUser]);
+  useEffect(() => {
+    upsertCollection(
+      'studentSyllabusRecords',
+      stripDemoRecords(studentSyllabusRecords, currentUser) as unknown as Record<string, unknown>[]
+    );
+  }, [studentSyllabusRecords, currentUser]);
+
+  // Realtime: subscribe to chat_messages INSERTs so messages sent by OTHER users
+  // (a teacher replying from a different device, etc.) appear instantly. We skip
+  // our own rows because sendMessage already appended them optimistically — this
+  // avoids duplicate bubbles. Unsubscribed on unmount to prevent socket leaks.
+  const currentUserIdRef = useRef(currentUser.id);
+  useEffect(() => { currentUserIdRef.current = currentUser.id; }, [currentUser.id]);
+  useEffect(() => {
+    if (getStorageModeFromConfig() !== 'supabase') return;
+    const unsubscribe = subscribeToChatMessages((incoming) => {
+      if (incoming.senderId === currentUserIdRef.current) return;
+      setChatMessages((prev) => ({
+        ...prev,
+        [incoming.channelId]: [...(prev[incoming.channelId] || []), incoming],
+      }));
+      setChannels((prev) =>
+        prev.map((ch) =>
+          ch.id === incoming.channelId
+            ? { ...ch, lastMessage: incoming.text, lastMessageTime: incoming.timestamp }
+            : ch
+        )
+      );
+    });
+    return unsubscribe;
+  }, []);
+
+  // One-time and user-scoped hydration from the real backend (when Supabase is configured).
+  // Automatically scopes requests based on currentUser role and institutionId,
+  // ensuring real users never query or receive mock records or other organizations' private data.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const mode = getStorageModeFromConfig();
+      if (mode !== 'supabase') return;
+      const isDemo = isDemoUser(currentUser);
+      try {
+        const testFilter = getScopedQueryFilter('tests', currentUser);
+        const attemptFilter = getScopedQueryFilter('testAttempts', currentUser);
+        const ssrFilter = getScopedQueryFilter('studentSyllabusRecords', currentUser);
+
+        const [testsDb, questionsDb, attemptsDb, marketplaceDb, examsDb, classesDb, institutionDb, ssrDb] = await Promise.all([
+          fetchCollection('tests', testFilter),
+          fetchQuestionsSafe(),
+          fetchCollection('testAttempts', attemptFilter),
+          fetchCollection('marketplaceItems'),
+          fetchCollection('exams'),
+          fetchCollection('classes'),
+          fetchCollection('institution', !isDemo && currentUser.institutionId ? { id: currentUser.institutionId } : undefined),
+          fetchCollection('studentSyllabusRecords', ssrFilter),
+        ]);
+        if (cancelled) return;
+
+        if (isDemo) {
+          // Demo mode: load records if DB populated, otherwise preserve demo seed data
+          if (testsDb.length) setTests(testsDb as Test[]);
+          if (questionsDb.length) setQuestions(questionsDb as unknown as Question[]);
+          if (attemptsDb.length) setTestAttempts(attemptsDb as TestAttempt[]);
+          if (marketplaceDb.length) setMarketplaceItems(marketplaceDb as unknown as ResourceItem[]);
+          if (examsDb.length) setExams(examsDb.map((r: unknown) => (r as { label: string }).label) as ExamType[]);
+          if (classesDb.length) setClasses(classesDb.map((r: unknown) => (r as { label: string }).label));
+          if (institutionDb.length) setInstitution(normalizeInstitution(institutionDb[0], institution));
+          if (ssrDb.length) setStudentSyllabusRecords(ssrDb as StudentSyllabusProgress[]);
+        } else {
+          // Real user mode: strictly enforce role- and organization-scoped boundaries.
+          // Real users NEVER see Aarav Sharma's mock scores or external school assessments.
+          const scopedTests = filterScopedTests(testsDb as Test[], currentUser);
+          setTests(scopedTests);
+
+          if (questionsDb.length) setQuestions(questionsDb as unknown as Question[]);
+
+          const scopedAttempts = filterScopedAttempts(attemptsDb as TestAttempt[], currentUser);
+          setTestAttempts(scopedAttempts);
+
+          const scopedMarketplace = filterScopedMarketplace(marketplaceDb as unknown as ResourceItem[], currentUser);
+          setMarketplaceItems(scopedMarketplace);
+
+          if (examsDb.length) setExams(examsDb.map((r: unknown) => (r as { label: string }).label) as ExamType[]);
+          if (classesDb.length) setClasses(classesDb.map((r: unknown) => (r as { label: string }).label));
+
+          // Set real organization details if available from the backend
+          if (institutionDb.length && currentUser.institutionId) {
+            setInstitution(normalizeInstitution(institutionDb[0], institution));
+          }
+
+          const scopedSsr = filterScopedSyllabusRecords(ssrDb as StudentSyllabusProgress[], currentUser);
+          setStudentSyllabusRecords(scopedSsr);
+        }
+      } catch {
+        // Fall back gracefully to current scoped state
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser.id, currentUser.role, currentUser.institutionId, currentUser.accountType]);
+
+  // Live Supabase auth: react to sign-in / sign-out and the Google OAuth redirect
+  // callback so `isAuthenticated` + `currentUser` stay in sync with the real
+  // session. In demo/local mode (no Supabase) this is a no-op.
+  useEffect(() => {
+    let mounted = true;
+    const unsubscribe = subscribeAuth(async (session) => {
+      try {
+        if (session?.user) {
+          const authId = session.user.id;
+
+          // Route EVERY hydration through ensureProfile — never
+          // `getProfileByUserId() || ensureProfile()`. The `||` short-circuits,
+          // so an already-existing row skipped the name reconciliation, and an
+          // existing row is exactly the cross-device case: the phone created it
+          // from the Gmail prefix while the typed name stayed on the laptop.
+          // ensureProfile reads the existing row itself, creates it from the
+          // pending sign-up payload when it is missing, and repairs a
+          // placeholder name in both cases.
+          const profile = await ensureProfile(
+            authId,
+            session.user.email || undefined,
+            (session.user.user_metadata as Record<string, unknown>) || null
+          );
+
+          if (profile) {
+            setCurrentUser(profile);
+            setIsAuthenticated(true);
+            // D: only send the user to onboarding when it genuinely was never
+            // completed for THIS account — not on every token refresh.
+            const done = isOnboardingComplete(authId);
+            console.info(`[auth] session for ${profile.email || authId}: profile ready, onboardingComplete=${done}`);
+            setNeedsOnboarding(!done);
+            return;
+          }
+
+          // Nothing usable (offline / RLS denied). Keep them signed in — bouncing
+          // a returning user back to onboarding on a transient failure is the bug
+          // this replaces.
+          console.warn('[auth] profile unavailable; keeping the existing session state');
+          setIsAuthenticated(true);
+        } else {
+          // No Supabase session: fall back to the local/demo session, if any.
+          const localSess = restoreLocalSession();
+          console.info(`[auth] no Supabase session (localSession=${Boolean(localSess)})`);
+          setIsAuthenticated(!!localSess);
+          if (localSess) setCurrentUser(localSess);
+        }
+      } catch (err) {
+        // Never force onboarding because a network call failed — that is what sent
+        // already-onboarded users back to the Welcome screen (D).
+        console.warn('[auth] onAuthStateChange handler failed; leaving session state untouched:', err);
+      } finally {
+        if (mounted) {
+          setIsAuthLoading(false);
+        }
+      }
+    });
+
+    const timer = setTimeout(() => {
+      if (mounted) setIsAuthLoading(false);
+    }, 900);
+
+    return () => {
+      mounted = false;
+      clearTimeout(timer);
+      unsubscribe();
+    };
+  }, []);
+
+  // Server-side session revalidation (issue: "user deleted from Supabase but the
+  // app still shows them logged in").
+  //
+  // onAuthStateChange never fires for an account deletion, and getSession() only
+  // reads the cached JWT, so neither can notice. getUser() asks the server, so
+  // this polls it on mount and then once a minute — which also covers the
+  // "deleted in another tab" case, since every open tab runs its own poll.
+  //
+  // Runs only in Supabase mode; local/demo mode has no server to ask and
+  // revalidateSession() reports valid immediately there.
+  useEffect(() => {
+    let cancelled = false;
+
+    const check = async () => {
+      const { valid, reason } = await revalidateSession();
+      if (cancelled || valid) return;
+
+      console.warn(`[auth] server rejected the session (${reason}); signing out`);
+      await signout();
+      if (cancelled) return;
+
+      // Same reset logoutAccount() does, so no private data lingers on screen.
+      setIsAuthenticated(false);
+      setCurrentUser(INITIAL_PROFILES.student);
+      setNeedsOnboarding(false);
+      setCurrentView('dashboard');
+    };
+
+    check();
+    const id = setInterval(check, 60_000);
+
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
+  }, []);
+
+  // Keep the address bar in step with the current view so Back/Forward work.
+  //
+  // Navigation in this app is plain React state — setCurrentView() never touched
+  // the history stack, so every screen shared one single history entry. Back
+  // therefore either did nothing or left the app entirely. Each view change now
+  // pushes a real entry, and popstate drives the state back the other way.
+  const viewSyncedRef = useRef(false);
+  const suppressPushRef = useRef(false);
+
+  useEffect(() => {
+    // Consume the flag first, whatever else happens. Leaving it set would make
+    // the *next* user-driven navigation replace instead of push, silently
+    // swallowing a back step.
+    const fromPopState = suppressPushRef.current;
+    suppressPushRef.current = false;
+
+    if (syncViewToUrl(currentView, { replace: fromPopState || !viewSyncedRef.current })) {
+      viewSyncedRef.current = true;
+    }
+  }, [currentView]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const next = viewFromUrl();
+      if (!next) return;
+      suppressPushRef.current = true; // browser moved us; do not push again
+      setCurrentView(next);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // B3: the name to show when a parent/teacher screen refers to "the child".
+  // Derived from the linked child directory; falls back to the signed-in user so
+  // nothing renders a hardcoded demo name.
+  const childDisplayName = React.useMemo(() => {
+    const linkedId = currentUser.linkedChildIds?.[0];
+    if (linkedId) {
+      const fromDirectory =
+        STUDENT_PARENT_DIRECTORY.find((s) => s.studentSchoolConnectId === linkedId)?.studentName ||
+        CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === linkedId)?.name;
+      if (fromDirectory) return fromDirectory;
+    }
+    return currentUser.role === 'parent' ? 'your child' : currentUser.name;
+  }, [currentUser.linkedChildIds, currentUser.name, currentUser.role]);
+
+  // -------------------------------------------------------------------------
+  // DEV-ONLY auto-login.
+  //
+  // `npm run dev` opens straight on the dashboard with the seeded demo student —
+  // no credentials to type. It is compiled out of production builds because
+  // `import.meta.env.DEV` is statically false there, and it runs at most once per
+  // page load so logging out still lands you on the login page.
+  // -------------------------------------------------------------------------
+  const [isDevAutoLogin, setIsDevAutoLogin] = useState(false);
+  const devAutoLoginDoneRef = useRef(false);
+  useEffect(() => {
+    if (devAutoLoginDoneRef.current) return;
+    devAutoLoginDoneRef.current = true;
+
+    const wantsDemo =
+      new URLSearchParams(window.location.search).get('demo') === '1' ||
+      sessionStorage.getItem('sc_dev_demo') === '1';
+
+    const restored = restoreLocalSession();
+
+    // If the only stored session is the seeded demo profile (Aarav) and demo
+    // mode was NOT explicitly requested, drop it. This is what made the site
+    // open straight on the demo dashboard and made real logins fail with "No
+    // matching demo account" — the stale demo session occupied the session key.
+    // A real sign-up never uses this id (buildProfile uses `user_<timestamp>`),
+    // so genuine accounts are untouched.
+    if (shouldClearStaleDemoOnMount(restored, wantsDemo)) {
+      clearSession();
+      setIsAuthenticated(false);
+      setCurrentUser(INITIAL_PROFILES.student);
+      setIsAuthLoading(false);
+      return;
+    }
+
+    // A real session — or an explicitly requested demo session — always wins.
+    if (restored) return;
+
+    // No stored session. Beyond this point we are in DEV demo territory only.
+    if (!import.meta.env.DEV) return;
+    if (!wantsDemo) {
+      setIsAuthLoading(false);
+      return;
+    }
+
+    const devProfile = INITIAL_PROFILES.student;
+    // Persist it as a real local session so the Supabase "no session" event that
+    // fires on mount cannot immediately sign the developer back out.
+    createLocalDevSession(devProfile);
+    markOnboardingComplete(devProfile.id);
+    console.info(
+      `[dev] auto-login as ${devProfile.email} — demo mode (?demo=1). ` +
+      'Sign out to reach the login page.'
+    );
+    setCurrentUser(devProfile);
+    setNeedsOnboarding(false);
+    setIsAuthenticated(true);
+    setIsDevAutoLogin(true);
+    setIsAuthLoading(false);
+  }, []);
+
+  // Switch role helper
+  const switchRole = (role: UserRole) => {
+    // Role switching is a DEMO/LOCAL-only convenience. In Supabase (real) mode a
+    // user's role comes from their authenticated profile, so never let a stray
+    // trigger impersonate another role here (defense-in-depth on top of the UI gate).
+    // BOTH must hold: local/demo mode AND a development build. In a production
+    // build import.meta.env.DEV is false, so switchRole is a no-op even if
+    // Supabase is not configured — a deployed site can never change a user's role.
+    if (getStorageModeFromConfig() !== 'local' || !import.meta.env.DEV) return;
+    if (INITIAL_PROFILES[role]) {
+      setCurrentUser(INITIAL_PROFILES[role]);
+      // Demo preset = immediate access (no credentials needed in demo mode).
+      setIsAuthenticated(true);
+      // Adjust view if needed
+      if (role === 'parent') setCurrentView('parent-mirror');
+      else if (role === 'institution_admin') setCurrentView('institution-portal');
+      else if (role === 'teacher') setCurrentView('teacher-portal');
+      else setCurrentView('dashboard');
+    }
+  };
+
+  const updateUserProfile = (updates: Partial<UserProfile>) => {
+    setCurrentUser((prev) => ({ ...prev, ...updates }));
+  };
+
+  // --- Auth handlers (Supabase when configured, local demo otherwise) ---
+
+  /**
+   * Apply a successful auth result to app state (B1/B3).
+   *
+   * Every sign-in path (password, Google, email-verification code, login OTP)
+   * returns the real profile — it must land in `currentUser`, otherwise the app
+   * keeps rendering whatever was in localStorage (the demo "Aarav Sharma"
+   * profile) and the Welcome screen shows the wrong email.
+   */
+  const applyAuthResult = (result: AuthResult): void => {
+    if (!result.ok || !result.user) return;
+    const profile = result.user;
+    console.info(`[auth] applying profile ${profile.email || profile.id} (role=${profile.role})`);
+    setCurrentUser(profile);
+    setIsAuthenticated(true);
+    // A returning user with a completed profile never sees onboarding again (D).
+    if (profile.role && profile.schoolConnectId) {
+      markOnboardingComplete(profile.id);
+      setNeedsOnboarding(false);
+    }
+  };
+
+  const registerAccount = async (payload: SignupPayload): Promise<AuthResult> => {
+    const result = await signup(payload);
+
+    if (result.ok && result.user) {
+      applyAuthResult(result);
+      markOnboardingComplete(result.user.id);
+      trackEvent('signup', { role: result.user.role });
+      return result;
+    }
+
+    // Email confirmation required: there is no session (and no profile row) yet,
+    // but the verification / onboarding screens must already show the identity the
+    // user just typed — not the demo profile (B1/B3).
+    if (result.ok && result.needsConfirmation) {
+      const roleCode =
+        payload.role === 'parent' ? 'PAR' : payload.role === 'teacher' ? 'TCH'
+          : payload.role === 'institution_admin' ? 'INS' : 'STU';
+      setCurrentUser((prev) => ({
+        ...prev,
+        id: `pending_${payload.email.toLowerCase()}`,
+        name: payload.name.trim(),
+        email: payload.email.trim().toLowerCase(),
+        role: payload.role,
+        accountType: payload.accountType,
+        targetExam: (payload.targetExam || prev.targetExam) as ExamType,
+        institutionName: payload.institutionName,
+        schoolConnectId: `SC-${roleCode}-0000`,
+      }));
+      setIsAuthenticated(false);
+      trackEvent('signup', { role: payload.role, confirmed: false });
+    }
+
+    return result;
+  };
+
+  const loginAccount = async (email: string, password: string): Promise<AuthResult> => {
+    const result = await signin(email, password);
+    if (result.ok && result.user) {
+      applyAuthResult(result);
+      trackEvent('login', { method: 'email', role: result.user.role });
+    }
+    return result;
+  };
+
+  const loginWithGoogle = async (): Promise<AuthResult> => {
+    const result = await signInWithGoogle();
+    if (result.ok && result.user) {
+      applyAuthResult(result);
+      // Ask role/class before showing a dashboard — but only if this account has
+      // not completed onboarding before (D).
+      if (!isOnboardingComplete(result.user.id)) {
+        setNeedsOnboarding(true);
+      }
+      setCurrentView('dashboard');
+      trackEvent('login', { method: 'google' });
+    }
+    return result;
+  };
+
+  const loginWithGithub = async (): Promise<AuthResult> => {
+    const result = await signInWithGithub();
+    if (result.ok && result.user) {
+      applyAuthResult(result);
+      if (!isOnboardingComplete(result.user.id)) {
+        setNeedsOnboarding(true);
+      }
+      setCurrentView('dashboard');
+      trackEvent('login', { method: 'github' });
+    }
+    return result;
+  };
+
+  // Finish onboarding after Google sign-in: persist the chosen role/class and
+  // route to the matching dashboard.
+  const completeOnboarding = (data: {
+    role: UserRole;
+    targetExam?: ExamType;
+    standardClass?: string;
+    name?: string;
+    subject?: SubjectName;
+    qualifications?: string;
+    experience?: string;
+    designation?: string;
+    /** Institution-admin onboarding: the institution record they run. */
+    institution?: {
+      name: string;
+      type: Institution['type'];
+      city: string;
+      contactEmail: string;
+      contactPhone: string;
+      establishedYear?: number;
+    };
+  }) => {
+    const roleCode = data.role === 'parent' ? 'PAR' : data.role === 'teacher' ? 'TCH' : data.role === 'institution_admin' ? 'INS' : 'STU';
+    // 4 digits, matching isValidIdFormat() in src/lib/validate.ts.
+    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+    setCurrentUser((prev) => {
+      // D: remember that this account finished onboarding, so a later token
+      // refresh cannot bounce it back to the Welcome screen.
+      markOnboardingComplete(prev.id);
+      return {
+        ...prev,
+        name: data.name?.trim() || prev.name,
+        role: data.role,
+        accountType: data.role === 'institution_admin' ? 'institution' : prev.accountType || 'independent',
+        targetExam: data.targetExam || prev.targetExam,
+        standardClass: data.standardClass || prev.standardClass,
+        subject: data.subject || prev.subject,
+        qualifications: data.qualifications?.trim() || prev.qualifications,
+        experience: data.experience?.trim() || prev.experience,
+        designation: data.designation?.trim() || prev.designation,
+        // Never keep the 0000 placeholder from a pending sign-up.
+        schoolConnectId:
+          !prev.schoolConnectId || prev.schoolConnectId.endsWith('-0000')
+            ? `SC-${roleCode}-${randomSuffix}`
+            : prev.schoolConnectId,
+      };
+    });
+    // Institution admins own an institution record. Without this the portal
+    // opens on the shared demo institution (or the empty placeholder), so the
+    // admin could not actually run their own organisation.
+    if (data.role === 'institution_admin' && data.institution?.name?.trim()) {
+      setInstitution((prev) => ({
+        ...prev,
+        name: data.institution!.name.trim(),
+        type: data.institution!.type,
+        schoolConnectId:
+          prev.schoolConnectId && prev.schoolConnectId !== EMPTY_INSTITUTION.schoolConnectId
+            ? prev.schoolConnectId
+            : `SC-INS-${randomSuffix}`,
+        city: data.institution!.city.trim(),
+        contactEmail: data.institution!.contactEmail.trim(),
+        contactPhone: data.institution!.contactPhone.trim(),
+        establishedYear: data.institution!.establishedYear || prev.establishedYear,
+      }));
+    }
+
+    setNeedsOnboarding(false);
+    if (data.role === 'parent') setCurrentView('parent-mirror');
+    else if (data.role === 'teacher') setCurrentView('teacher-portal');
+    else if (data.role === 'institution_admin') setCurrentView('institution-portal');
+    else setCurrentView('dashboard');
+  };
+
+  const logoutAccount = async (): Promise<void> => {
+    await signout();
+    // Drop the opt-in demo flag so sign-out returns to the clean login page.
+    sessionStorage.removeItem('sc_dev_demo');
+    setIsAuthenticated(false);
+    // Reset to the default guest template so no private data lingers on screen.
+    setCurrentUser(INITIAL_PROFILES.student);
+    setCurrentView('dashboard');
+  };
+
+  // Complete User Account & Data Deletion Flow (Privacy & Right to Erasure)
+  const deleteCurrentUserData = async (password?: string): Promise<{ ok: boolean; error?: string }> => {
+    // Re-authentication: require the current password in Supabase mode before any
+    // destructive data wipe (issue #5). Local/demo mode has no server password to
+    // check so it proceeds directly.
+    if (password === undefined) {
+      return { ok: false, error: 'Please confirm your password to delete your data.' };
+    }
+    const verify = await verifyCurrentUserPassword(password);
+    if (!verify.ok) return { ok: false, error: verify.error || 'Verification failed.' };
+
+    // The keys this account actually owns. Everything the isolation layer
+    // persists for a real user is namespaced by user id, so a wipe has to target
+    // those — clearing only the shared `sc_*` keys deleted the DEMO dataset and
+    // left the departing user's own rows behind.
+    const SCOPED_COLLECTIONS = [
+      'tests',
+      'testAttempts',
+      'questions',
+      'bookmarks',
+      'dailyGoals',
+      'syllabus',
+      'studentSyllabusRecords',
+      'marketplaceItems',
+      'channels',
+      'chatMessages',
+    ] as const;
+
+    const wasDemo = isDemoUser(currentUser);
+    const uid = currentUser.id;
+
+    try {
+      if (wasDemo) {
+        // Demo sessions write to the shared keys, so that is what to clear.
+        for (const key of SCOPED_COLLECTIONS) localStorage.removeItem(`sc_${key}`);
+      } else {
+        for (const key of SCOPED_COLLECTIONS) localStorage.removeItem(`sc_${key}_${uid}`);
+      }
+      localStorage.removeItem('sc_currentAttempt');
+      localStorage.removeItem(onboardingKey(uid));
+      localStorage.removeItem('sc_currentUser');
+    } catch {
+      // Ignore
+    }
+
+    // Tear down the auth session too — otherwise the wiped account stays signed
+    // in against an empty state. signout() owns the session key and also ends the
+    // Supabase session, so it is used instead of touching the key directly.
+    await signout();
+
+    // Reset in-memory state to clean initial guest template
+    setCurrentUser(INITIAL_PROFILES.student);
+    setTestAttempts(INITIAL_TEST_ATTEMPTS);
+    setBookmarks(INITIAL_BOOKMARKS);
+    setDailyGoals(INITIAL_DAILY_GOALS);
+    setSyllabus(INITIAL_SYLLABUS);
+    setCurrentAttempt(null);
+    setCurrentView('dashboard');
+    return { ok: true };
+  };
+
+  const updateInstitution = (updates: Partial<Institution>) => {
+    setInstitution((prev) => ({ ...prev, ...updates }));
+  };
+
+  // Unique ID Linking
+  // Validates the ID before linking. A parent may only link a real student ID
+  // (format check + known-directory check in demo mode). This prevents a user
+  // from blindly accepting any random string as a valid "child."
+  const linkChildById = (schoolConnectId: string): boolean => {
+    const knownStudentIds = [
+      ...CLASSMATE_DIRECTORY.map((c) => c.schoolConnectId),
+      ...STUDENT_PARENT_DIRECTORY.map((s) => s.studentSchoolConnectId),
+    ];
+    const check = validateLinkedId(schoolConnectId, { expected: 'STU', directory: knownStudentIds });
+    if (!check.valid) return false;
+
+    const cleanId = schoolConnectId.trim().toUpperCase();
+    if (!currentUser.linkedChildIds) {
+      updateUserProfile({ linkedChildIds: [cleanId] });
+      return true;
+    }
+    if (!currentUser.linkedChildIds.includes(cleanId)) {
+      updateUserProfile({ linkedChildIds: [...currentUser.linkedChildIds, cleanId] });
+      return true;
+    }
+    return false;
+  };
+
+  // Parent sends a child-link REQUEST (not a direct link). It becomes pending
+  // until the student accepts it, so a parent can't silently read a child's data.
+  const sendChildLinkRequest = (schoolConnectId: string): { ok: boolean; message: string } => {
+    const cleanId = schoolConnectId.trim().toUpperCase();
+    const check = validateLinkedId(cleanId, { expected: 'STU' });
+    if (!check.valid) return { ok: false, message: check.message };
+    if (cleanId === currentUser.schoolConnectId) return { ok: false, message: 'You cannot add your own ID.' };
+
+    const existing = currentUser.sentChildRequests?.find((r) => r.childId === cleanId);
+    if (existing) return { ok: false, message: 'Request already sent. Waiting for the student to accept.' };
+    if (currentUser.linkedChildIds?.includes(cleanId)) return { ok: false, message: 'This child is already linked.' };
+
+    const req = { id: `req_${Date.now()}`, childId: cleanId, requestedAt: new Date().toISOString() };
+    updateUserProfile({
+      sentChildRequests: [...(currentUser.sentChildRequests || []), req],
+    });
+    return { ok: true, message: `Link request sent to ${cleanId}. They will appear once the student accepts.` };
+  };
+
+  // Student accepts a parent's incoming request → mark the parent as linked.
+  const acceptChildLinkRequest = (requestId: string): void => {
+    const req = currentUser.incomingChildRequests?.find((r) => r.id === requestId);
+    if (!req) return;
+    const parentId = req.parentId;
+    setCurrentUser((prev) => ({
+      ...prev,
+      incomingChildRequests: (prev.incomingChildRequests || []).filter((r) => r.id !== requestId),
+      linkedChildIds: prev.linkedChildIds ? [...prev.linkedChildIds, parentId].filter(Boolean) : [parentId].filter(Boolean),
+    }));
+  };
+
+  // Student rejects a parent's request.
+  const rejectChildLinkRequest = (requestId: string): void => {
+    setCurrentUser((prev) => ({
+      ...prev,
+      incomingChildRequests: (prev.incomingChildRequests || []).filter((r) => r.id !== requestId),
+    }));
+  };
+
+  const addStudentToInstitution = (_studentId: string, batchId: string): boolean => {
+    setInstitution((prev) => {
+      const updatedBatches = prev.batches.map((b) =>
+        b.id === batchId ? { ...b, studentCount: b.studentCount + 1 } : b
+      );
+      return {
+        ...prev,
+        totalStudents: prev.totalStudents + 1,
+        batches: updatedBatches,
+      };
+    });
+    return true;
+  };
+
+  const addTeacherToInstitution = (teacherId: string): boolean => {
+    // `teachers` can still be null on a row hydrated before normalisation, so
+    // read it defensively instead of throwing on `.includes`.
+    const current = Array.isArray(institution.teachers) ? institution.teachers : [];
+    if (!current.includes(teacherId)) {
+      setInstitution((prev) => {
+        const prevTeachers = Array.isArray(prev.teachers) ? prev.teachers : [];
+        return {
+          ...prev,
+          totalTeachers: prevTeachers.length + 1,
+          teachers: [...prevTeachers, teacherId],
+        };
+      });
+      return true;
+    }
+    return false;
+  };
+
+  // Test Actions
+  const startCBTTest = (test: Test) => {
+    setActiveTest(test);
+    setCurrentView('cbt-engine');
+  };
+
+  const submitTestAttempt = (attempt: TestAttempt) => {
+    setTestAttempts((prev) => [attempt, ...prev]);
+    setCurrentAttempt(attempt);
+    setActiveTest(null);
+    setCurrentView('test-result');
+    trackEvent('test_submit', { testId: attempt.testId, score: attempt.score });
+  };
+
+  const viewAttemptResult = (attempt: TestAttempt) => {
+    setCurrentAttempt(attempt);
+    setCurrentView('test-result');
+  };
+
+  const addNewQuestion = (q: Question) => {
+    setQuestions((prev) => [q, ...prev]);
+  };
+
+  // Create a new test (teacher/institution). Adds to the shared test list so it
+  // appears in the Test Series, is takeable in the CBT engine, and flows into
+  // attempt/report data. Persists via the existing `tests` effect.
+  const createTest = (test: Test) => {
+    // A4: author / institution / visibility must be set here — `filterScopedTests`
+    // reads exactly these fields, and since migration 013 they survive the trip to
+    // Supabase. Without them a freshly created test vanished from the Test Series.
+    const owned: Test = {
+      ...test,
+      authorId: test.authorId || currentUser.id,
+      authorName: test.authorName || currentUser.name,
+      institutionId: test.institutionId ?? currentUser.institutionId,
+      // Independent authors publish to everyone; institution authors stay scoped
+      // to their institution_id.
+      isPublic: test.isPublic ?? !currentUser.institutionId,
+    };
+    setTests((prev) => [owned, ...prev]);
+  };
+
+  // Remove a test from the list (used by owners of authored tests). Ownership
+  // check: only the author (or an institution admin) may delete it. The real
+  // enforcement lives in the DB RLS; this is a client-side guard + UX.
+  const deleteTest = (testId: string) => {
+    const target = tests.find((t) => t.id === testId);
+    if (!target) return;
+    const isOwner =
+      target.authorName === currentUser.name ||
+      target.authorId === currentUser.id ||
+      currentUser.role === 'institution_admin';
+    if (!isOwner) return;
+    // Soft-delete in Supabase mode (row kept, hidden via deleted_at) so an
+    // accidental delete can be restored. Local/demo mode uses simple filter.
+    if (supportsSoftDelete('tests')) softDeleteRow('tests', testId);
+    setTests((prev) => prev.filter((t) => t.id !== testId));
+    const before = { title: target.title, authorId: target.authorId };
+    logAdminAction('delete_test', 'tests', testId, before, undefined, currentUser.id, currentUser.role);
+  };
+
+  // Market place: add a teacher-authored resource (real, persisted).
+  const addMarketplaceItem = (item: ResourceItem) => {
+    setMarketplaceItems((prev) => [{ ...item, authorId: item.authorId || currentUser.id }, ...prev]);
+  };
+
+  // Market place: remove a teacher-authored resource. Ownership: only the author
+  // may delete (or an institution admin). Real enforcement via RLS author_id.
+  const removeMarketplaceItem = (itemId: string) => {
+    const target = marketplaceItems.find((i) => i.id === itemId);
+    if (!target) return;
+    const isOwner =
+      !target.authorId ||
+      target.authorId === currentUser.id ||
+      currentUser.role === 'institution_admin';
+    if (!isOwner) return;
+    if (supportsSoftDelete('marketplaceItems')) softDeleteRow('marketplaceItems', itemId);
+    setMarketplaceItems((prev) => prev.filter((i) => i.id !== itemId));
+    const before = { title: target.title, price: target.price, authorId: target.authorId };
+    logAdminAction('remove_marketplace_item', 'marketplace_items', itemId, before, undefined, currentUser.id, currentUser.role);
+  };
+
+  // Syllabus Actions
+  const toggleTopicCompletion = (chapterId: string, topicId: string) => {
+    setSyllabus((prev) =>
+      prev.map((ch) => {
+        if (ch.id !== chapterId) return ch;
+        const updatedTopics = ch.topics.map((t) =>
+          t.id === topicId ? { ...t, completed: !t.completed } : t
+        );
+        const completedCount = updatedTopics.filter((t) => t.completed).length;
+        let newStatus: SyllabusChapter['status'] = 'In Progress';
+        if (completedCount === 0) newStatus = 'Not Started';
+        else if (completedCount === updatedTopics.length) newStatus = 'Completed';
+
+        return {
+          ...ch,
+          topics: updatedTopics,
+          status: newStatus,
+        };
+      })
+    );
+
+    // Also sync to studentSyllabusRecords for the current student
+    setStudentSyllabusRecords((prev) =>
+      prev.map((record) => {
+        if (record.studentId !== currentUser.id) return record;
+        const updatedChapters = record.chapters.map((ch) => {
+          if (ch.id !== chapterId) return ch;
+          const updatedTopics = ch.topics.map((t) =>
+            t.id === topicId ? { ...t, completed: !t.completed } : t
+          );
+          const completedCount = updatedTopics.filter((t) => t.completed).length;
+          let newStatus: SyllabusChapter['status'] = 'In Progress';
+          if (completedCount === 0) newStatus = 'Not Started';
+          else if (completedCount === updatedTopics.length) newStatus = 'Completed';
+
+          return { ...ch, topics: updatedTopics, status: newStatus };
+        });
+
+        // Recalculate subject progress
+        const targetChapter = updatedChapters.find((c) => c.id === chapterId);
+        const subject = targetChapter?.subject || 'Physics';
+        const subChapters = updatedChapters.filter((c) => c.subject === subject);
+        const totalTopics = subChapters.reduce((acc, c) => acc + c.topics.length, 0);
+        const completedTopics = subChapters.reduce(
+          (acc, c) => acc + c.topics.filter((t) => t.completed).length,
+          0
+        );
+        const percentage = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
+
+        return {
+          ...record,
+          chapters: updatedChapters,
+          subjectProgress: {
+            ...record.subjectProgress,
+            [subject]: {
+              totalTopics,
+              completedTopics,
+              percentage,
+              needsRevisionCount: record.subjectProgress[subject]?.needsRevisionCount || 0,
+              lastActiveDate: 'Just now',
+            },
+          },
+        };
+      })
+    );
+  };
+
+  const updateStudentSyllabusTopic = (studentId: string, chapterId: string, topicId: string) => {
+    setStudentSyllabusRecords((prev) =>
+      prev.map((record) => {
+        if (record.studentId !== studentId) return record;
+        const updatedChapters = record.chapters.map((ch) => {
+          if (ch.id !== chapterId) return ch;
+          const updatedTopics = ch.topics.map((t) =>
+            t.id === topicId ? { ...t, completed: !t.completed } : t
+          );
+          const completedCount = updatedTopics.filter((t) => t.completed).length;
+          let newStatus: SyllabusChapter['status'] = 'In Progress';
+          if (completedCount === 0) newStatus = 'Not Started';
+          else if (completedCount === updatedTopics.length) newStatus = 'Completed';
+
+          return { ...ch, topics: updatedTopics, status: newStatus };
+        });
+
+        const targetChapter = updatedChapters.find((c) => c.id === chapterId);
+        const subject = targetChapter?.subject || 'Physics';
+        const subChapters = updatedChapters.filter((c) => c.subject === subject);
+        const totalTopics = subChapters.reduce((acc, c) => acc + c.topics.length, 0);
+        const completedTopics = subChapters.reduce(
+          (acc, c) => acc + c.topics.filter((t) => t.completed).length,
+          0
+        );
+        const percentage = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
+
+        return {
+          ...record,
+          chapters: updatedChapters,
+          subjectProgress: {
+            ...record.subjectProgress,
+            [subject]: {
+              totalTopics,
+              completedTopics,
+              percentage,
+              needsRevisionCount: record.subjectProgress[subject]?.needsRevisionCount || 0,
+              lastActiveDate: 'Just now',
+            },
+          },
+        };
+      })
+    );
+  };
+
+  const updateChapterStatus = (chapterId: string, status: SyllabusChapter['status']) => {
+    setSyllabus((prev) =>
+      prev.map((ch) => (ch.id === chapterId ? { ...ch, status } : ch))
+    );
+  };
+
+  // Doubt Chat System Actions
+  const sendMessage = (
+    channelId: string,
+    text: string,
+    attachments?: ChatAttachment[],
+    doubtMeta?: { isDoubt?: boolean; subject?: SubjectName; questionId?: string }
+  ) => {
+    const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const newMsg: ChatMessage = {
+      id: `msg_${Date.now()}_${Math.random().toString(36).substr(2, 4)}`,
+      channelId,
+      senderId: currentUser.id,
+      senderName: currentUser.name,
+      senderRole: currentUser.role,
+      senderAvatar: currentUser.avatar,
+      text,
+      timestamp: timeStr,
+      attachments,
+      isDoubt: doubtMeta?.isDoubt,
+      subject: doubtMeta?.subject,
+      questionId: doubtMeta?.questionId,
+    };
+
+    setChatMessages((prev) => ({
+      ...prev,
+      [channelId]: [...(prev[channelId] || []), newMsg],
+    }));
+
+    const previewSnippet = text || (attachments?.[0]?.title ? `📎 ${attachments[0].title}` : 'Sent an attachment');
+
+    setChannels((prev) =>
+      prev.map((ch) =>
+        ch.id === channelId
+          ? {
+              ...ch,
+              lastMessage: previewSnippet,
+              lastMessageTime: timeStr,
+              isResolved: doubtMeta?.isDoubt ? false : ch.isResolved,
+            }
+          : ch
+      )
+    );
+
+    // Realistic Real-Time Auto-Response Simulator for Instant Feedback.
+    // DEMO/LOCAL-ONLY: never script a fake reply in Supabase (real) mode —
+    // there the other real user answers instead.
+    const targetChannel = channels.find((c) => c.id === channelId);
+    if (targetChannel && currentUser.role === 'student' && getStorageModeFromConfig() === 'local') {
+      setTimeout(() => {
+        let replyText = '';
+        let replySender = 'Dr. Vandana Rao';
+        let replyRole: UserRole = 'teacher';
+        let replyAvatar = 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80';
+
+        if (targetChannel.type === 'student_parent') {
+          replySender = 'Rajesh Sharma (Papa)';
+          replyRole = 'parent';
+          replyAvatar = 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80';
+          replyText = 'Received, beta! Keep focusing on concepts and remember to take short breaks between study sessions.';
+        } else if (targetChannel.type === 'student_teacher') {
+          if (targetChannel.subject === 'Chemistry') {
+            replySender = 'Prof. Alok Mukherjee';
+            replyAvatar = 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=150&auto=format&fit=crop&q=80';
+            replyText = 'Got your doubt! Review the step-by-step reaction intermediate mechanism. I’ll also review this in tomorrow’s class.';
+          } else if (targetChannel.subject === 'Mathematics') {
+            replySender = 'Er. Tarun Bansal';
+            replyAvatar = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80';
+            replyText = 'Checked! Remember to apply symmetry properties when bounds are -a to a.';
+          } else {
+            replyText = 'Good question! Always pay close attention to optical medium refractive indices and sign conventions in Ray Optics.';
+          }
+        } else if (targetChannel.type === 'class_group') {
+          replySender = targetChannel.moderatorName || 'Dr. Vandana Rao';
+          replyRole = 'teacher';
+          replyText = 'Thanks for bringing this up in the class group. Everyone please review chapter NCERT exemplar problem 3 as well.';
+        }
+
+        if (replyText) {
+          const autoMsg: ChatMessage = {
+            id: `msg_auto_${Date.now()}`,
+            channelId,
+            senderId: targetChannel.type === 'student_parent' ? 'user_par_1' : 'user_tch_1',
+            senderName: replySender,
+            senderRole: replyRole,
+            senderAvatar: replyAvatar,
+            text: replyText,
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          };
+
+          setChatMessages((prev) => ({
+            ...prev,
+            [channelId]: [...(prev[channelId] || []), autoMsg],
+          }));
+
+          setChannels((prev) =>
+            prev.map((ch) =>
+              ch.id === channelId
+                ? {
+                    ...ch,
+                    lastMessage: replyText,
+                    lastMessageTime: 'Just now',
+                  }
+                : ch
+            )
+          );
+        }
+      }, 1400);
+    }
+  };
+
+  const resolveDoubt = (channelId: string, messageId?: string) => {
+    setChannels((prev) =>
+      prev.map((ch) => (ch.id === channelId ? { ...ch, isResolved: true } : ch))
+    );
+
+    if (messageId) {
+      setChatMessages((prev) => ({
+        ...prev,
+        [channelId]: (prev[channelId] || []).map((m) =>
+          m.id === messageId ? { ...m, isResolved: true } : m
+        ),
+      }));
+    }
+  };
+
+  const openChatWithTeacher = (
+    subject: SubjectName,
+    _teacherName?: string,
+    doubtText?: string,
+    questionRef?: Question
+  ) => {
+    // Find matching teacher channel
+    let chan = channels.find(
+      (c) => c.type === 'student_teacher' && c.subject === subject
+    );
+
+    if (!chan) {
+      // Fallback to first student_teacher channel
+      chan = channels.find((c) => c.type === 'student_teacher') || channels[0];
+    }
+
+    if (chan) {
+      setActiveChannelId(chan.id);
+      setCurrentView('doubt-chat');
+
+      if (doubtText || questionRef) {
+        const attachments: ChatAttachment[] = questionRef
+          ? [
+              {
+                id: `att_${Date.now()}`,
+                type: 'question_ref',
+                title: `Question Ref: ${questionRef.chapter} (${questionRef.examType} ${questionRef.year})`,
+                content: questionRef.questionText,
+              },
+            ]
+          : [];
+
+        sendMessage(
+          chan.id,
+          doubtText || `Sir/Ma'am, I need clarification on this question from ${subject}.`,
+          attachments,
+          { isDoubt: true, subject, questionId: questionRef?.id }
+        );
+      }
+    }
+  };
+
+  const openChatWithParent = () => {
+    const chan = channels.find((c) => c.type === 'student_parent');
+    if (chan) {
+      setActiveChannelId(chan.id);
+      setCurrentView('doubt-chat');
+    }
+  };
+
+  const openClassGroupChat = (subject: SubjectName = 'Physics') => {
+    const chan =
+      channels.find((c) => c.type === 'class_group' && c.subject === subject) ||
+      channels.find((c) => c.type === 'class_group') ||
+      channels[0];
+    if (chan) {
+      setActiveChannelId(chan.id);
+      setCurrentView('doubt-chat');
+    }
+  };
+
+  const openChatWithClassmate = (channelId: string) => {
+    setActiveChannelId(channelId);
+    setCurrentView('doubt-chat');
+  };
+
+  const addPeerChatByUniqueId = (uniqueIdInput: string): { success: boolean; channelId?: string; message: string } => {
+    const cleanId = uniqueIdInput.trim().toUpperCase();
+    if (!cleanId) {
+      return { success: false, message: 'Please enter a valid School-Connect Unique ID.' };
+    }
+
+    if (cleanId === currentUser.schoolConnectId) {
+      return { success: false, message: 'You cannot initiate a chat with your own Unique ID.' };
+    }
+
+    // Check if channel already exists
+    const existing = channels.find(
+      (c) =>
+        c.type === 'peer_student' &&
+        (c.peerSchoolConnectId === cleanId || c.participantSchoolConnectIds?.includes(cleanId))
+    );
+
+    if (existing) {
+      setActiveChannelId(existing.id);
+      setCurrentView('doubt-chat');
+      return { success: true, channelId: existing.id, message: `Chat with ${existing.title} opened.` };
+    }
+
+    // Lookup in known classmate directory
+    const foundClassmate = CLASSMATE_DIRECTORY.find((cm) => cm.schoolConnectId === cleanId);
+
+    const peerName = foundClassmate?.name || `Student (${cleanId})`;
+    const peerAvatar =
+      foundClassmate?.avatar ||
+      `https://api.dicebear.com/7.x/bottts/svg?seed=${cleanId}`;
+    const peerSubtitle = foundClassmate
+      ? `Classmate • ${cleanId} (${foundClassmate.standardClass})`
+      : `Classmate • ${cleanId} (Apex Science Academy)`;
+
+    const newChannelId = `chan_peer_${Date.now()}`;
+    const newPeerChannel: ChatChannel = {
+      id: newChannelId,
+      type: 'peer_student',
+      title: peerName,
+      subtitle: peerSubtitle,
+      peerSchoolConnectId: cleanId,
+      participantIds: [currentUser.id, foundClassmate?.id || `user_${cleanId}`],
+      participantSchoolConnectIds: [currentUser.schoolConnectId, cleanId],
+      avatar: peerAvatar,
+      lastMessage: 'Chat initiated. Say hello!',
+      lastMessageTime: 'Just now',
+      unreadCount: 0,
+      isOnline: foundClassmate?.status === 'Online',
+    };
+
+    const initialMsg: ChatMessage = {
+      id: `msg_init_${Date.now()}`,
+      channelId: newChannelId,
+      senderId: currentUser.id,
+      senderName: currentUser.name,
+      senderRole: currentUser.role,
+      senderAvatar: currentUser.avatar,
+      text: `👋 Hi! I added you via School-Connect Unique ID (${cleanId}). Let’s share notes and discuss doubts!`,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    };
+
+    setChannels((prev) => [newPeerChannel, ...prev]);
+    setChatMessages((prev) => ({
+      ...prev,
+      [newChannelId]: [initialMsg],
+    }));
+
+    setActiveChannelId(newChannelId);
+    setCurrentView('doubt-chat');
+
+    return {
+      success: true,
+      channelId: newChannelId,
+      message: `Connected with ${peerName} (${cleanId})!`,
+    };
+  };
+
+  const openChatWithTeacherForParent = (teacher: TeacherDirectoryItem) => {
+    // Look for existing parent-teacher channel
+    const existing = channels.find(
+      (c) =>
+        c.type === 'parent_teacher' &&
+        (c.teacherId === teacher.id ||
+          c.teacherName === teacher.name ||
+          c.participantSchoolConnectIds?.includes(teacher.schoolConnectId))
+    );
+
+    if (existing) {
+      setActiveChannelId(existing.id);
+      setCurrentView('doubt-chat');
+      return;
+    }
+
+    // Create new parent-to-teacher channel
+    const newChanId = `chan_par_tch_${Date.now()}`;
+    const newChannel: ChatChannel = {
+      id: newChanId,
+      type: 'parent_teacher',
+      title: `${teacher.name} (${teacher.subject})`,
+      subtitle: `${teacher.subject} Teacher of ${childDisplayName}`,
+      subject: teacher.subject,
+      teacherName: teacher.name,
+      teacherId: teacher.id,
+      studentName: childDisplayName,
+      studentId: currentUser.linkedChildIds?.[0] || 'unknown_student',
+      parentName: currentUser.name,
+      parentId: currentUser.id,
+      standardClass: 'Class 12 - Section A',
+      classId: 'class_12_a',
+      batchName: 'JEE 2026 Pinnacle Alpha',
+      participantIds: [currentUser.id, teacher.id],
+      participantSchoolConnectIds: [currentUser.schoolConnectId, teacher.schoolConnectId],
+      avatar: teacher.avatar,
+      lastMessage: 'Direct parent-faculty channel connected.',
+      lastMessageTime: 'Just now',
+      unreadCount: 0,
+      isOnline: teacher.status === 'Online',
+    };
+
+    const initialMsg: ChatMessage = {
+      id: `msg_pt_init_${Date.now()}`,
+      channelId: newChanId,
+      senderId: currentUser.id,
+      senderName: currentUser.name,
+      senderRole: 'parent',
+      senderAvatar: currentUser.avatar,
+      text: `Namaste ${teacher.name}, I am ${currentUser.name} (Parent of ${childDisplayName}). Connecting with you regarding ${childDisplayName}’s academic progress and performance in ${teacher.subject}.`,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    };
+
+    setChannels((prev) => [newChannel, ...prev]);
+    setChatMessages((prev) => ({
+      ...prev,
+      [newChanId]: [initialMsg],
+    }));
+
+    setActiveChannelId(newChanId);
+    setCurrentView('doubt-chat');
+  };
+
+  const openChatWithParentForTeacher = (item: StudentParentDirectoryItem) => {
+    // Look for existing channel with this parent
+    const existing = channels.find(
+      (c) =>
+        c.type === 'parent_teacher' &&
+        (c.parentId === item.parentId ||
+          c.participantSchoolConnectIds?.includes(item.parentSchoolConnectId) ||
+          c.studentId === item.studentId)
+    );
+
+    if (existing) {
+      setActiveChannelId(existing.id);
+      setCurrentView('doubt-chat');
+      return;
+    }
+
+    const newChanId = `chan_tch_par_${Date.now()}`;
+    const newChannel: ChatChannel = {
+      id: newChanId,
+      type: 'parent_teacher',
+      title: `${item.parentName} (${item.parentRelation})`,
+      subtitle: `${item.parentRelation} of ${item.studentName} • ${item.standardClass} (${item.rollNo})`,
+      subject: 'Physics',
+      teacherName: currentUser.name,
+      teacherId: currentUser.id,
+      studentName: item.studentName,
+      studentId: item.studentId,
+      parentName: item.parentName,
+      parentId: item.parentId,
+      standardClass: item.standardClass,
+      classId: item.classId,
+      batchName: item.batchName,
+      participantIds: [currentUser.id, item.parentId],
+      participantSchoolConnectIds: [currentUser.schoolConnectId, item.parentSchoolConnectId],
+      avatar: item.parentAvatar,
+      lastMessage: `Connected with parent of ${item.studentName}.`,
+      lastMessageTime: 'Just now',
+      unreadCount: 0,
+      isOnline: item.status === 'Online',
+    };
+
+    const initialMsg: ChatMessage = {
+      id: `msg_tp_init_${Date.now()}`,
+      channelId: newChanId,
+      senderId: currentUser.id,
+      senderName: currentUser.name,
+      senderRole: 'teacher',
+      senderAvatar: currentUser.avatar,
+      text: `Namaste ${item.parentName}, I am ${currentUser.name} (Faculty at Apex Academy). Reaching out regarding ${item.studentName}’s class attendance and performance.`,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    };
+
+    setChannels((prev) => [newChannel, ...prev]);
+    setChatMessages((prev) => ({
+      ...prev,
+      [newChanId]: [initialMsg],
+    }));
+
+    setActiveChannelId(newChanId);
+    setCurrentView('doubt-chat');
+  };
+
+  const addTeacherChatByUniqueId = (uniqueIdInput: string): { success: boolean; channelId?: string; message: string } => {
+    const cleanId = uniqueIdInput.trim().toUpperCase();
+    if (!cleanId) {
+      return { success: false, message: 'Please enter a valid Teacher School-Connect ID.' };
+    }
+
+    const foundTeacher = TEACHERS_DIRECTORY.find((t) => t.schoolConnectId === cleanId);
+    if (foundTeacher) {
+      openChatWithTeacherForParent(foundTeacher);
+      return {
+        success: true,
+        message: `Connected with ${foundTeacher.name} (${foundTeacher.subject} Faculty)!`,
+      };
+    }
+
+    // Generic Teacher fallback
+    const genericTeacher: TeacherDirectoryItem = {
+      id: `user_tch_${cleanId}`,
+      name: `Faculty (${cleanId})`,
+      subject: 'Physics',
+      schoolConnectId: cleanId,
+      qualifications: 'School Faculty',
+      experience: 'Faculty',
+      avatar: `https://api.dicebear.com/7.x/bottts/svg?seed=${cleanId}`,
+      rating: 4.8,
+      totalReviews: 24,
+      bio: 'Assigned faculty member at Apex Science Academy',
+      assignedChildName: childDisplayName,
+      status: 'Online',
+    };
+    openChatWithTeacherForParent(genericTeacher);
+    return {
+      success: true,
+      message: `Connected with faculty (${cleanId})!`,
+    };
+  };
+
+  const addParentChatByUniqueId = (uniqueIdInput: string): { success: boolean; channelId?: string; message: string } => {
+    const cleanId = uniqueIdInput.trim().toUpperCase();
+    if (!cleanId) {
+      return { success: false, message: 'Please enter a valid Parent/Student School-Connect ID.' };
+    }
+
+    const foundItem = STUDENT_PARENT_DIRECTORY.find(
+      (sp) => sp.parentSchoolConnectId === cleanId || sp.studentSchoolConnectId === cleanId
+    );
+
+    if (foundItem) {
+      openChatWithParentForTeacher(foundItem);
+      return {
+        success: true,
+        message: `Connected with ${foundItem.parentName} (Parent of ${foundItem.studentName})!`,
+      };
+    }
+
+    const genericItem: StudentParentDirectoryItem = {
+      id: `sp_${cleanId}`,
+      studentId: `stu_${cleanId}`,
+      studentName: `Student (${cleanId})`,
+      studentAvatar: `https://api.dicebear.com/7.x/bottts/svg?seed=${cleanId}`,
+      studentSchoolConnectId: cleanId,
+      parentId: `par_${cleanId}`,
+      parentName: `Parent (${cleanId})`,
+      parentAvatar: `https://api.dicebear.com/7.x/bottts/svg?seed=${cleanId}_par`,
+      parentSchoolConnectId: cleanId,
+      parentRelation: 'Guardian',
+      parentPhone: '',
+      standardClass: 'Class 12 - Section A',
+      classId: 'class_12_a',
+      batchName: 'Apex Science Academy',
+      rollNo: 'Roll #--',
+      status: 'Online',
+    };
+    openChatWithParentForTeacher(genericItem);
+    return {
+      success: true,
+      message: `Connected with Parent (${cleanId})!`,
+    };
+  };
+
+  // Bookmarks
+  const toggleBookmark = (question: Question, note: string = '', tag: string = 'Important') => {
+    setBookmarks((prev) => {
+      const existing = prev.find((b) => b.questionId === question.id);
+      if (existing) {
+        return prev.filter((b) => b.questionId !== question.id);
+      } else {
+        const newBm: BookmarkItem = {
+          id: `bm_${Date.now()}`,
+          userId: currentUser.id,
+          questionId: question.id,
+          question,
+          note,
+          tag,
+          savedAt: new Date().toISOString().split('T')[0],
+        };
+        return [newBm, ...prev];
+      }
+    });
+  };
+
+  const isBookmarked = (questionId: string) => {
+    return bookmarks.some((b) => b.questionId === questionId);
+  };
+
+  const removeBookmark = (bookmarkId: string) => {
+    setBookmarks((prev) => prev.filter((b) => b.id !== bookmarkId));
+  };
+
+  // Daily Goals
+  const toggleGoal = (goalId: string) => {
+    setDailyGoals((prev) =>
+      prev.map((g) => {
+        if (g.id === goalId) {
+          const isDone = !g.isDone;
+          return {
+            ...g,
+            isDone,
+            completedCount: isDone ? g.targetCount : Math.max(0, g.completedCount - 1),
+          };
+        }
+        return g;
+      })
+    );
+  };
+
+  const addDailyGoal = (goal: Omit<DailyGoal, 'id' | 'userId'>) => {
+    const newGoal: DailyGoal = {
+      ...goal,
+      id: `dg_${Date.now()}`,
+      userId: currentUser.id,
+    };
+    setDailyGoals((prev) => [newGoal, ...prev]);
+  };
+
+  const deleteDailyGoal = (goalId: string) => {
+    setDailyGoals((prev) => prev.filter((g) => g.id !== goalId));
+  };
+
+  // AI Chat
+  const addAIMessage = (msg: Omit<AIChatMessage, 'id' | 'timestamp'>) => {
+    const newMsg: AIChatMessage = {
+      ...msg,
+      id: `msg_${Date.now()}`,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    };
+    setAiMessages((prev) => [...prev, newMsg]);
+  };
+
+  // POST the prompt to the server-side AI (full history so it keeps context) and
+  // append the assistant reply. Used by every quick-prompt / booster / formula
+  // button so they ALWAYS produce a real response (previously they only added the
+  // user message and never got an answer).
+  const runAIAssistant = async (promptText: string) => {
+    const userMsg: Omit<AIChatMessage, 'id' | 'timestamp'> = { sender: 'user', text: promptText };
+    addAIMessage(userMsg);
+    setIsAILoading(true);
+    try {
+      const reply = await sendAIChatMessage(
+        [...aiMessages.filter((m) => m.sender === 'user' || m.sender === 'ai'), { ...userMsg, id: `msg_${Date.now()}`, timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) } as AIChatMessage],
+        currentUser.role,
+        currentExam,
+        currentUser.id
+      );
+      addAIMessage({ sender: 'ai', text: reply });
+    } catch {
+      addAIMessage({
+        sender: 'ai',
+        text: `Here's a quick take on "${promptText}". Tell me the subject & chapter and I'll go deeper with a derivation, a shortcut, and the common pitfall.`,
+      });
+    } finally {
+      setIsAILoading(false);
+    }
+  };
+
+  const triggerAIQuickPrompt = (promptText: string) => {
+    setIsAIAssistantOpen(true);
+    // Fire-and-forget — the reply is appended when it resolves.
+    runAIAssistant(promptText);
+  };
+
+  // Launch a targeted "booster practice" analysis for a given test attempt.
+  const launchAIBoosterPractice = (attempt: any) => {
+    setIsAIAssistantOpen(true);
+    const testTitle = attempt?.testTitle || 'Mock Test';
+    const prompt =
+      `Analyze my performance in "${testTitle}" for ${currentExam}. ` +
+      `I scored ${attempt?.score ?? '?'} with ${attempt?.correctAnswers ?? 0} correct. ` +
+      `Give me targeted booster practice and a mistake-revision plan for my weak topics.`;
+    runAIAssistant(prompt);
+  };
+
+  // Launch a "formula sheet" request for a topic (or the current exam).
+  const launchAIFormulaSheet = (topic?: string) => {
+    setIsAIAssistantOpen(true);
+    const prompt = `Give me a compact formula sheet / cheat sheet for ${topic || currentExam} covering all high-yield formulas with their conditions.`;
+    runAIAssistant(prompt);
+  };
+
+  return (
+    <AppContext.Provider
+      value={{
+        currentView,
+        setCurrentView,
+        currentUser,
+        setCurrentUser,
+        childDisplayName,
+        switchRole,
+        updateUserProfile,
+        deleteCurrentUserData,
+        isAuthLoading,
+        isAuthenticated,
+        registerAccount,
+        loginAccount,
+        applyAuthResult,
+        loginWithGoogle,
+        loginWithGithub,
+        logoutAccount,
+        isDevAutoLogin,
+        needsOnboarding,
+        completeOnboarding,
+        isAuthModalOpen,
+        setIsAuthModalOpen,
+        isProfileModalOpen,
+        setIsProfileModalOpen,
+        isRoleSheetOpen,
+        setIsRoleSheetOpen,
+        currentExam,
+        setCurrentExam,
+        institution,
+        updateInstitution,
+        linkChildById,
+        sendChildLinkRequest,
+        acceptChildLinkRequest,
+        rejectChildLinkRequest,
+        addStudentToInstitution,
+        addTeacherToInstitution,
+        tests,
+        activeTest,
+        startCBTTest,
+        currentAttempt,
+        submitTestAttempt,
+        viewAttemptResult,
+        testAttempts,
+        questions,
+        addNewQuestion,
+        createTest,
+        deleteTest,
+        marketplaceItems,
+        addMarketplaceItem,
+        removeMarketplaceItem,
+        exams,
+        classes,
+        addExam,
+        removeExam,
+        addClass,
+        removeClass,
+        syllabus,
+        studentSyllabusRecords,
+        toggleTopicCompletion,
+        updateChapterStatus,
+        updateStudentSyllabusTopic,
+        channels,
+        activeChannelId,
+        setActiveChannelId,
+        chatMessages,
+        sendMessage,
+        resolveDoubt,
+        openChatWithTeacher,
+        openChatWithParent,
+        openClassGroupChat,
+        addPeerChatByUniqueId,
+        openChatWithClassmate,
+        openChatWithTeacherForParent,
+        openChatWithParentForTeacher,
+        addTeacherChatByUniqueId,
+        addParentChatByUniqueId,
+        bookmarks,
+        toggleBookmark,
+        isBookmarked,
+        removeBookmark,
+        dailyGoals,
+        toggleGoal,
+        addDailyGoal,
+        deleteDailyGoal,
+        ncertResources,
+        isSidebarOpen,
+        setIsSidebarOpen,
+        toggleSidebar,
+        isAIAssistantOpen,
+        setIsAIAssistantOpen,
+        aiMessages,
+        addAIMessage,
+        activeAIWeakness,
+        setActiveAIWeakness,
+        triggerAIQuickPrompt,
+        isAILoading,
+        setIsAILoading,
+        launchAIBoosterPractice,
+        launchAIFormulaSheet,
+      }}
+    >
+      {children}
+    </AppContext.Provider>
+  );
+};
+
+export const useApp = () => {
+  const context = useContext(AppContext);
+  if (!context) {
+    throw new Error('useApp must be used within an AppProvider');
+  }
+  return context;
+};

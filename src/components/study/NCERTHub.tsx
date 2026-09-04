@@ -1,0 +1,546 @@
+import React, { useState } from 'react';
+import { useApp } from '../../context/AppContext';
+import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, ChevronRight, Bookmark } from 'lucide-react';
+
+interface NCERTChapterData {
+  id: string;
+  title: string;
+  subject: 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology';
+  classLevel: 'Class 12' | 'Class 11';
+  keyLinesCount: number;
+  exemplarCount: number;
+  aiTrapWarning: string;
+  readSnippet: string;
+  highYieldPoints: string[];
+  exemplarProblems: {
+    question: string;
+    answer: string;
+    explanation: string;
+  }[];
+}
+
+export const NCERTHub: React.FC = () => {
+  const { triggerAIQuickPrompt } = useApp();
+
+  const [selectedClass, setSelectedClass] = useState<'Class 12' | 'Class 11'>('Class 12');
+  const [selectedSubject, setSelectedSubject] = useState<'Physics' | 'Chemistry' | 'Mathematics' | 'Biology'>('Physics');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeReadingChapter, setActiveReadingChapter] = useState<NCERTChapterData | null>(null);
+
+  const ncertChapters: NCERTChapterData[] = [
+    // Class 12 Physics
+    {
+      id: 'ncert_12_phy_1',
+      title: 'Ray Optics and Optical Instruments (Chapter 9)',
+      subject: 'Physics',
+      classLevel: 'Class 12',
+      keyLinesCount: 38,
+      exemplarCount: 16,
+      aiTrapWarning: 'Sign convention in Lens Maker equation & total internal reflection critical angle derivations are frequent NTA traps.',
+      readSnippet: 'Light travels along a straight line in a homogeneous transparent medium. Refraction at spherical surfaces connects object distance u, image distance v, and radii of curvature R.',
+      highYieldPoints: [
+        'Lens Maker Formula: 1/f = (μ_lens/μ_med - 1)(1/R₁ - 1/R₂). Remember to take signs of R₁ and R₂ according to incident light direction.',
+        'Total Internal Reflection condition: Light must travel from denser to rarer medium and angle of incidence i > critical angle C, where sin C = 1/μ.',
+        'Magnifying power of Compound Microscope at normal adjustment: m = -(v₀/u₀) × (D/f_e). For relaxed eye: m = -(v₀/u₀) × (D/f_e).',
+        'Refracting Telescope: Tube length L = f₀ + f_e, and Angular magnification m = -f₀ / f_e.',
+      ],
+      exemplarProblems: [
+        {
+          question: 'A convex lens of focal length 20 cm in air is immersed in water (μ = 4/3). Find its new focal length (μ_glass = 3/2).',
+          answer: '80 cm (converging)',
+          explanation: 'In air: 1/20 = (1.5 - 1)(1/R₁ - 1/R₂) = 0.5 K. In water: 1/f_w = (1.5 / 1.333 - 1) K = (1/8) K. Therefore f_w = 4 × 20 = 80 cm.',
+        },
+      ],
+    },
+    {
+      id: 'ncert_12_phy_2',
+      title: 'Electrostatic Potential and Capacitance (Chapter 2)',
+      subject: 'Physics',
+      classLevel: 'Class 12',
+      keyLinesCount: 34,
+      exemplarCount: 18,
+      aiTrapWarning: 'Dielectric insertion with battery connected vs disconnected cases change Energy and Potential differently.',
+      readSnippet: 'Electric potential at any point is the work done by external agent in bringing unit positive charge from infinity to that point without acceleration.',
+      highYieldPoints: [
+        'Potential due to electric dipole on axial line: V = kp / r²; on equatorial line: V = 0.',
+        'Capacitance with dielectric slab of thickness t: C = ε₀A / (d - t + t/K).',
+        'When battery is disconnected: Charge Q remains constant, Voltage V decreases by K, Energy U decreases by K.',
+        'When battery remains connected: Voltage V remains constant, Charge Q increases by K, Energy U increases by K.',
+      ],
+      exemplarProblems: [
+        {
+          question: 'A parallel plate capacitor is charged and then disconnected from battery. What happens to capacitance and stored energy when plates are pulled apart?',
+          answer: 'Capacitance decreases, Stored energy increases.',
+          explanation: 'Since battery is disconnected, Q is constant. C = ε₀A/d decreases as d increases. Stored Energy U = Q²/(2C) increases because work is done against attractive electrostatic forces.',
+        },
+      ],
+    },
+    {
+      id: 'ncert_12_phy_3',
+      title: 'Current Electricity & Kirchhoff’s Rules (Chapter 3)',
+      subject: 'Physics',
+      classLevel: 'Class 12',
+      keyLinesCount: 30,
+      exemplarCount: 15,
+      aiTrapWarning: 'Temperature coefficient of resistance (alpha) is positive for conductors and negative for semiconductors.',
+      readSnippet: 'Electric current across an area is the net rate of flow of charge. Drift velocity v_d = -eEτ/m relates macroscopic current to microscopic carrier motion.',
+      highYieldPoints: [
+        'Current density equation: J = n e v_d = σ E.',
+        'Wheatstone Bridge balanced condition: P/Q = R/S; no current through galvanometer.',
+        'Kirchhoff’s 1st Law (Junction Law) expresses conservation of Charge. 2nd Law (Loop Law) expresses conservation of Energy.',
+      ],
+      exemplarProblems: [
+        {
+          question: 'If a wire is stretched to double its original length, by how much does its resistance change?',
+          answer: 'Increases by 4 times (400%).',
+          explanation: 'Volume V = A × L is constant. Doubling length halves area (A’ = A/2). R’ = ρ(2L)/(A/2) = 4 R.',
+        },
+      ],
+    },
+
+    // Class 12 Chemistry
+    {
+      id: 'ncert_12_chem_1',
+      title: 'Aldehydes, Ketones and Carboxylic Acids (Chapter 12)',
+      subject: 'Chemistry',
+      classLevel: 'Class 12',
+      keyLinesCount: 45,
+      exemplarCount: 22,
+      aiTrapWarning: 'Nucleophilic addition-elimination mechanism with ammonia derivatives and Aldol condensation vs Cannizzaro distinction.',
+      readSnippet: 'Carbonyl compounds undergo nucleophilic addition reactions due to electrophilic carbonyl carbon. Alpha-hydrogens are acidic due to resonance stabilization of enolate ion.',
+      highYieldPoints: [
+        'Aldehydes with α-H undergo Aldol condensation in dilute NaOH; aldehydes without α-H undergo Cannizzaro reaction in 50% conc. NaOH.',
+        'Tollens reagent tests both aliphatic and aromatic aldehydes; Fehling reagent tests only aliphatic aldehydes.',
+        'Clemmensen reduction (Zn-Hg / conc. HCl) and Wolff-Kishner reduction (NH₂NH₂ / KOH / ethylene glycol) convert C=O into CH₂.',
+      ],
+      exemplarProblems: [
+        {
+          question: 'Why is Benzaldehyde less reactive than Propanal towards nucleophilic addition?',
+          answer: 'Resonance donation of phenyl ring reduces electrophilicity of carbonyl carbon.',
+          explanation: 'The +R resonance effect of phenyl ring disperses positive charge on carbonyl carbon, making it less attractive to incoming nucleophiles compared to aliphatic propanal.',
+        },
+      ],
+    },
+    {
+      id: 'ncert_12_chem_2',
+      title: 'Coordination Compounds & Crystal Field Theory (Chapter 9)',
+      subject: 'Chemistry',
+      classLevel: 'Class 12',
+      keyLinesCount: 36,
+      exemplarCount: 19,
+      aiTrapWarning: 'Spectrochemical series order (I⁻ < Br⁻ < S²⁻ < Cl⁻ < NO₃⁻ < F⁻ < OH⁻ < C₂O₄²⁻ < H₂O < NCS⁻ < EDTA⁴⁻ < NH₃ < en < CN⁻ < CO).',
+      readSnippet: 'Werner’s coordination theory distinguishes primary ionizable valency from secondary non-ionizable directional valency.',
+      highYieldPoints: [
+        'Crystal Field Splitting in Octahedral complexes: eg orbitals go up (+0.6 Δ₀), t₂g orbitals go down (-0.4 Δ₀).',
+        'Strong field ligands (CN⁻, CO, en) cause pairing (Δ₀ > P, low spin). Weak field ligands (halides, H₂O) keep electrons unpaired (Δ₀ < P, high spin).',
+        'Magnetic moment μ = √(n(n+2)) Bohr Magnetons, where n is number of unpaired electrons.',
+      ],
+      exemplarProblems: [
+        {
+          question: 'Calculate the spin-only magnetic moment of [Fe(CN)₆]³⁻.',
+          answer: '1.73 BM (1 unpaired electron).',
+          explanation: 'Fe³⁺ has 3d⁵ configuration. CN⁻ is strong field ligand causing pairing into t₂g⁵ eg⁰. n = 1 unpaired electron, so μ = √(1×3) = √3 = 1.73 BM.',
+        },
+      ],
+    },
+
+    // Class 12 Mathematics
+    {
+      id: 'ncert_12_math_1',
+      title: 'Integrals & Definite Integral Properties (Chapter 7)',
+      subject: 'Mathematics',
+      classLevel: 'Class 12',
+      keyLinesCount: 28,
+      exemplarCount: 20,
+      aiTrapWarning: 'King property ∫[a,b] f(x) dx = ∫[a,b] f(a+b-x) dx and Leibniz rule for differentiation under integral sign.',
+      readSnippet: 'Integration is the inverse process of differentiation. Definite integrals represent the signed area under a curve.',
+      highYieldPoints: [
+        'King Rule: ∫[a,b] f(x)dx = ∫[a,b] f(a+b-x)dx.',
+        '∫[0, π/2] (sin^n x / (sin^n x + cos^n x)) dx = π/4 for any power n.',
+        'Integration by Parts: ∫ u v dx = u ∫ v dx - ∫ (u’ ∫ v dx) dx. Remember ILATE priority.',
+      ],
+      exemplarProblems: [
+        {
+          question: 'Evaluate ∫[0 to π/2] (ln(tan x)) dx.',
+          answer: '0',
+          explanation: 'Apply King property: I = ∫[0 to π/2] ln(tan(π/2 - x)) dx = ∫[0 to π/2] ln(cot x) dx = -I. Thus 2I = 0 ⇒ I = 0.',
+        },
+      ],
+    },
+
+    // Class 12 Biology
+    {
+      id: 'ncert_12_bio_1',
+      title: 'Principles of Inheritance and Variation (Chapter 5)',
+      subject: 'Biology',
+      classLevel: 'Class 12',
+      keyLinesCount: 42,
+      exemplarCount: 24,
+      aiTrapWarning: 'Exceptions to Mendelian laws: Incomplete dominance in Antirrhinum (1:2:1) and Co-dominance in ABO blood grouping.',
+      readSnippet: 'Genetics deals with the inheritance, as well as the variation of characters from parents to offspring. Mendel conducted hybridisation experiments on garden peas for 7 years.',
+      highYieldPoints: [
+        'Dihybrid test cross ratio = 1:1:1:1. Dihybrid phenotypic ratio = 9:3:3:1.',
+        'Morgan’s Drosophila experiment demonstrated linkage and recombination on X-chromosome.',
+        'Pedigree analysis: Sickle-cell anemia is autosomal recessive; Hemophilia is X-linked recessive.',
+      ],
+      exemplarProblems: [
+        {
+          question: 'In human ABO blood group system, how many genotypes and phenotypes are possible?',
+          answer: '6 genotypes and 4 phenotypes.',
+          explanation: 'Alleles are Iᴬ, Iᴮ, and i. Genotypes: IᴬIᴬ, Iᴬi, IᴮIᴮ, Iᴮi, IᴬIᴮ, ii (total 6). Phenotypes: A, B, AB, O (total 4).',
+        },
+      ],
+    },
+
+    // Class 11 Physics
+    {
+      id: 'ncert_11_phy_1',
+      title: 'Laws of Motion & Friction (Chapter 5)',
+      subject: 'Physics',
+      classLevel: 'Class 11',
+      keyLinesCount: 32,
+      exemplarCount: 16,
+      aiTrapWarning: 'Static friction is self-adjusting with maximum value f_s(max) = μ_s N. Kinetic friction f_k = μ_k N is constant.',
+      readSnippet: 'Newton’s second law states that the rate of change of momentum of a body is directly proportional to the applied force and takes place in the direction in which the force acts.',
+      highYieldPoints: [
+        'Impulse J = F_avg × Δt = Δp (change in linear momentum).',
+        'Banking of circular roads: tan θ = v² / (R g) for optimum frictionless speed.',
+        'Apparent weight of a person in an elevator: Accelerating up: W = m(g + a); Accelerating down: W = m(g - a).',
+      ],
+      exemplarProblems: [
+        {
+          question: 'A block of mass 2 kg rests on a floor with μ_s = 0.4. If horizontal force of 5 N is applied, find the friction force (g=10 m/s²).',
+          answer: '5 N (static)',
+          explanation: 'Max static friction f_s(max) = 0.4 × 2 × 10 = 8 N. Applied force (5 N) < 8 N, so block does not move and friction self-adjusts to exactly 5 N.',
+        },
+      ],
+    },
+    {
+      id: 'ncert_11_phy_2',
+      title: 'Work, Energy and Power & Collisions (Chapter 6)',
+      subject: 'Physics',
+      classLevel: 'Class 11',
+      keyLinesCount: 29,
+      exemplarCount: 14,
+      aiTrapWarning: 'Work done by conservative forces along a closed loop is zero. Kinetic energy is not conserved in inelastic collisions.',
+      readSnippet: 'Work-Energy theorem states that the change in kinetic energy of a particle is equal to the net work done on it by all forces.',
+      highYieldPoints: [
+        'Work done W = ∫ F · dr. Conservative force F = -dU/dr.',
+        'Coefficient of restitution e = (v₂ - v₁) / (u₁ - u₂). For perfectly elastic e = 1, perfectly inelastic e = 0.',
+        'Power P = dW/dt = F · v.',
+      ],
+      exemplarProblems: [
+        {
+          question: 'A mass m moving at velocity v collides elastically with an identical stationary mass m. What are their velocities after collision?',
+          answer: 'First mass comes to rest (0), second mass moves with velocity v.',
+          explanation: 'In 1D elastic collision of equal masses, velocities are completely exchanged.',
+        },
+      ],
+    },
+
+    // Class 11 Chemistry
+    {
+      id: 'ncert_11_chem_1',
+      title: 'Chemical Bonding and Molecular Structure (Chapter 4)',
+      subject: 'Chemistry',
+      classLevel: 'Class 11',
+      keyLinesCount: 40,
+      exemplarCount: 20,
+      aiTrapWarning: 'VSEPR bond angles (e.g. NH₃ is 107°, H₂O is 104.5° due to lone pair-lone pair repulsions) and MOT bond orders.',
+      readSnippet: 'Attractive forces which hold various constituents together in different chemical species are called chemical bonds.',
+      highYieldPoints: [
+        'VSEPR repulsion order: Lone Pair - Lone Pair > Lone Pair - Bond Pair > Bond Pair - Bond Pair.',
+        'Molecular Orbital Theory: For ≤ 14 electrons (e.g., N₂), π(2px)=π(2py) is lower in energy than σ(2pz). For > 14 electrons (e.g., O₂), σ(2pz) is lower.',
+        'Bond Order = 1/2 (N_b - N_a). O₂ is paramagnetic due to 2 unpaired electrons in π* antibonding orbitals.',
+      ],
+      exemplarProblems: [
+        {
+          question: 'What is the hybridization and molecular geometry of XeF₄?',
+          answer: 'sp³d² hybridization, Square Planar geometry.',
+          explanation: 'Xe has 8 valence electrons + 4 F bonds = 12 electrons (6 electron pairs: 4 bond pairs + 2 lone pairs). Octahedral electron geometry with axial lone pairs gives a square planar shape.',
+        },
+      ],
+    },
+
+    // Class 11 Mathematics
+    {
+      id: 'ncert_11_math_1',
+      title: 'Trigonometric Functions & General Solutions (Chapter 3)',
+      subject: 'Mathematics',
+      classLevel: 'Class 11',
+      keyLinesCount: 30,
+      exemplarCount: 18,
+      aiTrapWarning: 'Quadrant signs: ASTC rule (All, Sin, Tan, Cos) and transformation formulas sin A + sin B = 2 sin((A+B)/2) cos((A-B)/2).',
+      readSnippet: 'Trigonometric functions are periodic functions. Angles measured in radians correspond to arc length divided by radius.',
+      highYieldPoints: [
+        'cos(A ± B) = cos A cos B ∓ sin A sin B.',
+        'sin 2A = 2 sin A cos A = 2 tan A / (1 + tan² A).',
+        'cos 2A = cos² A - sin² A = 2 cos² A - 1 = 1 - 2 sin² A = (1 - tan² A)/(1 + tan² A).',
+      ],
+      exemplarProblems: [
+        {
+          question: 'Find the maximum and minimum value of 3 sin x + 4 cos x + 5.',
+          answer: 'Max = 10, Min = 0',
+          explanation: 'The expression a sin x + b cos x has range [-√(a²+b²), √(a²+b²)] = [-5, 5]. Adding 5 gives range [0, 10].',
+        },
+      ],
+    },
+
+    // Class 11 Biology
+    {
+      id: 'ncert_11_bio_1',
+      title: 'Cell: The Unit of Life & Cell Cycle (Chapter 8 & 10)',
+      subject: 'Biology',
+      classLevel: 'Class 11',
+      keyLinesCount: 44,
+      exemplarCount: 22,
+      aiTrapWarning: 'Difference between Mitosis Metaphase (chromosomes align on single plate) and Meiosis I Metaphase I (homologous pairs align on double plate).',
+      readSnippet: 'Cell is the fundamental structural and functional unit of all living organisms. Rudolf Virchow explained Omnis cellula-e cellula.',
+      highYieldPoints: [
+        'Singer & Nicolson Fluid Mosaic Model: Lipids arranged in bilayer with quasi-fluid nature.',
+        'Meiosis Prophase I stages: Leptotene → Zygotene (synapsis) → Pachytene (crossing over via recombinase) → Diplotene (chiasmata) → Diakinesis.',
+        'DNA replication occurs exclusively during S-phase of Interphase.',
+      ],
+      exemplarProblems: [
+        {
+          question: 'In which stage of meiosis does crossing over take place?',
+          answer: 'Pachytene stage of Prophase I.',
+          explanation: 'Crossing over is the exchange of genetic material between non-sister chromatids of homologous chromosomes facilitated by the enzyme recombinase during Pachytene.',
+        },
+      ],
+    },
+  ];
+
+  const filteredChapters = ncertChapters.filter((c) => {
+    if (c.classLevel !== selectedClass) return false;
+    if (c.subject !== selectedSubject) return false;
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      return (
+        c.title.toLowerCase().includes(q) ||
+        c.aiTrapWarning.toLowerCase().includes(q) ||
+        c.readSnippet.toLowerCase().includes(q)
+      );
+    }
+    return true;
+  });
+
+  return (
+    <div className="space-y-6 max-w-7xl mx-auto pb-10">
+      {/* Header */}
+      <div className="p-5 rounded-xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              NCERT Textbook & Exemplar Hub
+            </span>
+            <span className="text-xs text-slate-400 font-mono">100% NTA & CBSE Syllabus Aligned</span>
+          </div>
+          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
+            Line-by-Line NCERT Highlights & Exemplars
+          </h1>
+          <p className="text-xs text-slate-300">
+            Crucial NCERT textbook lines, boxed diagrams, solved examples, and direct exam-trap diagnostics.
+          </p>
+        </div>
+
+        <button
+          onClick={() => triggerAIQuickPrompt('Explain NCERT Chapter 9 Ray Optics line-by-line summary and critical formulas for NEET/JEE.')}
+          className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition"
+        >
+          <Sparkles className="w-4 h-4 text-emerald-200" />
+          <span>Ask AI for NCERT Line Summary</span>
+        </button>
+      </div>
+
+      {/* Select Class, Subject & Search */}
+      <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3 shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs font-semibold">
+            <button
+              onClick={() => setSelectedClass('Class 12')}
+              className={`px-3 py-1.5 rounded-lg transition ${
+                selectedClass === 'Class 12' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              Class 12 NCERT
+            </button>
+            <button
+              onClick={() => setSelectedClass('Class 11')}
+              className={`px-3 py-1.5 rounded-lg transition ${
+                selectedClass === 'Class 11' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              Class 11 NCERT
+            </button>
+          </div>
+
+          <div className="relative w-full sm:w-64">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              placeholder="Search NCERT chapters & traps..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+            />
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-lg border border-slate-700 text-xs overflow-x-auto custom-scrollbar">
+          {(['Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => (
+            <button
+              key={sub}
+              onClick={() => setSelectedSubject(sub)}
+              className={`px-3 py-1 rounded transition whitespace-nowrap ${
+                selectedSubject === sub ? 'bg-slate-700 text-emerald-300 font-bold' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              {sub}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Chapters Cards */}
+      {filteredChapters.length === 0 ? (
+        <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
+          <BookOpen className="w-8 h-8 text-slate-600 mx-auto" />
+          <p className="text-slate-300 text-sm font-semibold">No chapters found for this filter.</p>
+          <p className="text-slate-500 text-xs">Try selecting a different subject, class level, or clearing your search.</p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {filteredChapters.map((ch) => (
+            <div
+              key={ch.id}
+              className="p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition flex flex-col justify-between space-y-4 shadow-sm"
+            >
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
+                    {ch.subject} • {ch.classLevel}
+                  </span>
+                  <span className="text-xs font-mono text-slate-400">
+                    {ch.keyLinesCount} High-Yield Lines
+                  </span>
+                </div>
+
+                <h3 className="text-sm font-bold text-white leading-snug">{ch.title}</h3>
+
+                <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300 italic">
+                  "{ch.readSnippet}"
+                </div>
+
+                <div className="p-2.5 rounded-lg bg-amber-950/30 border border-amber-500/30 text-xs text-amber-200">
+                  <strong>NCERT Exam Trap: </strong>
+                  {ch.aiTrapWarning}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-3 border-t border-slate-800 text-xs">
+                <span className="text-slate-400 font-mono">{ch.exemplarCount} Exemplar Problems</span>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setActiveReadingChapter(ch)}
+                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition flex items-center gap-1"
+                  >
+                    <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Read Theory</span>
+                  </button>
+                  <button
+                    onClick={() => triggerAIQuickPrompt(`Generate 5 NCERT Exemplar type questions with detailed solutions for ${ch.title}`)}
+                    className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition"
+                  >
+                    Solve Exemplar with AI
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Reader Modal */}
+      {activeReadingChapter && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-5 shadow-2xl max-h-[85vh] overflow-y-auto animate-scaleUp">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div>
+                <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
+                  {activeReadingChapter.subject} • {activeReadingChapter.classLevel}
+                </span>
+                <h2 className="text-base sm:text-lg font-bold text-white mt-0.5">
+                  {activeReadingChapter.title}
+                </h2>
+              </div>
+              <button
+                onClick={() => setActiveReadingChapter(null)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* High Yield Key Concepts */}
+            <div className="space-y-3">
+              <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wide flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <span>Line-by-Line Key Highlights & Formulae</span>
+              </h4>
+              <div className="space-y-2">
+                {activeReadingChapter.highYieldPoints.map((pt, idx) => (
+                  <div key={idx} className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 leading-relaxed flex items-start gap-2.5">
+                    <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center shrink-0 text-[11px]">
+                      {idx + 1}
+                    </span>
+                    <span>{pt}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Exemplar Section */}
+            {activeReadingChapter.exemplarProblems.length > 0 && (
+              <div className="space-y-3 pt-2 border-t border-slate-800">
+                <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wide flex items-center gap-2">
+                  <Bookmark className="w-4 h-4 text-amber-400" />
+                  <span>Curated NCERT Exemplar Problem</span>
+                </h4>
+                {activeReadingChapter.exemplarProblems.map((prob, idx) => (
+                  <div key={idx} className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
+                    <p className="font-semibold text-white">{prob.question}</p>
+                    <div className="p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-500/40 text-emerald-200">
+                      <strong>Answer: </strong> {prob.answer}
+                    </div>
+                    <p className="text-slate-300 leading-relaxed text-[11px]"><strong className="text-slate-200">Explanation: </strong>{prob.explanation}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Modal Footer Actions */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-800">
+              <button
+                onClick={() => {
+                  triggerAIQuickPrompt(`Give me a detailed 10-minute revision note for ${activeReadingChapter.title} with 3 practice problems.`);
+                  setActiveReadingChapter(null);
+                }}
+                className="w-full sm:w-auto px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition flex items-center justify-center gap-1.5"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Ask Connect AI for Full Chapter Notes</span>
+              </button>
+              <button
+                onClick={() => setActiveReadingChapter(null)}
+                className="w-full sm:w-auto px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

@@ -1,0 +1,1469 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { useApp } from '../../context/AppContext';
+import { UserRole } from '../../types';
+import { validatePassword } from '../../lib/validate';
+import {
+  requestPasswordReset,
+  confirmPasswordReset,
+  requestLoginOtp,
+  verifyLoginOtp,
+  resendVerificationEmail,
+  verifyEmailOtp,
+  checkEmailConfirmedStatus,
+  checkEmailVerifiedOnServer,
+  setRememberMe,
+} from '../../services/authService';
+import {
+  Users,
+  Building2,
+  Lock,
+  Mail,
+  ArrowRight,
+  Loader2,
+  Hash,
+  KeyRound,
+  Eye,
+  EyeOff,
+  CheckCircle2,
+  ArrowLeft,
+  RotateCcw,
+  ShieldCheck,
+  Sparkles,
+  Smartphone,
+  ExternalLink,
+} from 'lucide-react';
+
+/**
+ * Single shared Login / Sign-up / Password Recovery / OTP Login / Email Verification form.
+ *
+ * Used by BOTH the full-screen LoginPage and the AuthModal.
+ * Supports:
+ *   - Create Account (with independent/institution + role selection)
+ *   - Sign In (with email & password + brute-force protection)
+ *   - Mandatory Email Verification flow (blocks unverified users)
+ *   - OTP-based Login Mechanism (via Email or SMS)
+ *   - Forgot Password (real 6-digit OTP email generation & recovery)
+ *   - Session validation and error states
+ */
+export const AuthForm: React.FC<{
+  onSuccess?: () => void;
+  compact?: boolean;
+}> = ({ onSuccess, compact }) => {
+  const { registerAccount, loginAccount, loginWithGoogle, sendChildLinkRequest, applyAuthResult } = useApp();
+
+  type AuthMode = 'login' | 'signup' | 'forgot' | 'reset' | 'otp_login' | 'verify_email';
+  const [mode, setMode] = useState<AuthMode>('signup');
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const [entryType, setEntryType] = useState<'independent' | 'institution'>('independent');
+  const [selectedRole, setSelectedRole] = useState<UserRole>('student');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRemember] = useState(true);
+  const [targetExam, setTargetExam] = useState<'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12'>('JEE Main');
+
+  // Password Recovery States
+  const [otp, setOtp] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
+  const [devOtp, setDevOtp] = useState<string | null>(null);
+  const [resendCooldown, setResendCooldown] = useState(0);
+  const [successMsg, setSuccessMsg] = useState('');
+
+  // OTP Login States (Email or SMS)
+  const [otpChannel, setOtpChannel] = useState<'email' | 'phone'>('email');
+  const [otpIdentifier, setOtpIdentifier] = useState('');
+  const [otpLoginCode, setOtpLoginCode] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
+  const [devLoginOtp, setDevLoginOtp] = useState<string | null>(null);
+
+  // Email Verification States
+  const [emailVerifyCode, setEmailVerifyCode] = useState('');
+  const [checkingEmailStatus, setCheckingEmailStatus] = useState(false);
+  /**
+   * Cross-device confirmation watcher. The user often opens the confirmation
+   * link on their PHONE while the laptop sits on this screen. Polling the
+   * backend (which asks Supabase about the account, not about this device's
+   * session) lets the laptop notice and sign itself in automatically.
+   */
+  const [crossDeviceStatus, setCrossDeviceStatus] = useState<
+    'idle' | 'watching' | 'unsupported' | 'timedout' | 'completing'
+  >('idle');
+  const [crossDeviceSeconds, setCrossDeviceSeconds] = useState(0);
+  /** Keeps the sign-up password around so the laptop can finish the login. */
+  const pendingCredsRef = useRef<{ email: string; password: string } | null>(null);
+
+  // Role-specific signup fields
+  const [teacherSubject, setTeacherSubject] = useState('Physics');
+  const [teacherQual, setTeacherQual] = useState('');
+  const [teacherExp, setTeacherExp] = useState('');
+  const [parentChildId, setParentChildId] = useState('');
+  const [parentMsg, setParentMsg] = useState('');
+  const [instName, setInstName] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  // Resend OTP countdown timer
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = setInterval(() => {
+      setResendCooldown((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [resendCooldown]);
+
+  /**
+   * The email is confirmed — finish the job on THIS device.
+   *
+   * Shared by the background watcher and the manual "I've clicked the link"
+   * button so both paths behave identically. Uses the credentials captured at
+   * sign-up; if they are not available (user arrived from a blocked login) it
+   * simply moves them to the sign-in screen — never back to sign-up.
+   */
+  const finishVerificationOnThisDevice = async () => {
+    setCrossDeviceStatus('completing');
+    setError('');
+    const creds = pendingCredsRef.current;
+    if (creds?.email && creds?.password) {
+      const res = await loginAccount(creds.email, creds.password);
+      if (res.ok) {
+        pendingCredsRef.current = null;
+        applyAuthResult(res);
+        setSuccessMsg('Email confirmed! Opening your dashboard…');
+        done();
+        return;
+      }
+    }
+    pendingCredsRef.current = null;
+    setMode('login');
+    setSuccessMsg('Email confirmed! Sign in to continue to your dashboard.');
+  };
+
+  /**
+   * Cross-device email-confirmation watcher.
+   *
+   * Scenario this fixes: the user signs up on a laptop, the confirmation email
+   * arrives on their phone, they tap the link there. The PHONE gets the session
+   * — the laptop has none, so nothing client-side on the laptop can ever notice,
+   * and it sat on the verify screen until the user gave up.
+   *
+   * While this screen is open we ask the backend every 5 s whether the ACCOUNT
+   * is confirmed (the backend queries Supabase admin, not this device's
+   * session), for up to 3 minutes. As soon as it is, this device signs itself
+   * in with the credentials captured at sign-up and lands on the dashboard.
+   */
+  const watchedEmailRef = useRef<string>('');
+  useEffect(() => {
+    if (mode !== 'verify_email') return;
+    const target = (pendingCredsRef.current?.email || email).trim();
+    if (!target) return;
+    watchedEmailRef.current = target;
+
+    let cancelled = false;
+    let tick = 0;
+    const MAX_TICKS = 36; // 36 x 5s = 3 minutes
+    setCrossDeviceStatus('watching');
+    setCrossDeviceSeconds(0);
+
+    /** Returns false when polling should stop (resolved, or no point continuing). */
+    const poll = async (): Promise<boolean> => {
+      if (cancelled) return false;
+      tick += 1;
+      const res = await checkEmailVerifiedOnServer(target);
+      if (cancelled) return false;
+
+      if (!res.available) {
+        // Backend missing or no service key — the manual button is the fallback.
+        // Stop polling: retrying every 5s forever would just spin.
+        setCrossDeviceStatus('unsupported');
+        return false;
+      }
+      if (res.verified) {
+        await finishVerificationOnThisDevice();
+        return false;
+      }
+      if (tick >= MAX_TICKS) {
+        setCrossDeviceStatus('timedout');
+        return false;
+      }
+      return true;
+    };
+
+    const id = setInterval(async () => {
+      setCrossDeviceSeconds((s) => s + 5);
+      const keepGoing = await poll();
+      if (!keepGoing) clearInterval(id);
+    }, 5000);
+
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
+  }, [mode]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const inputCls =
+    'w-full py-2.5 px-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-blue-500 transition';
+
+  const resetForm = () => {
+    setError('');
+    setSuccessMsg('');
+    setPassword('');
+    setConfirm('');
+    setOtp('');
+    setNewPassword('');
+    setConfirmNewPassword('');
+    setDevOtp(null);
+    setDevLoginOtp(null);
+    setOtpSent(false);
+    setOtpLoginCode('');
+    setEmailVerifyCode('');
+  };
+
+  const done = () => {
+    resetForm();
+    onSuccess?.();
+  };
+
+  // 1. Submit Sign-In or Sign-Up
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setSuccessMsg('');
+
+    if (!email.trim()) return setError('Please enter your email.');
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setError('Please enter a valid email address.');
+    const pwCheck = validatePassword(password);
+    if (!pwCheck.valid) return setError(pwCheck.message);
+
+    if (mode === 'signup') {
+      if (!name.trim()) return setError('Please enter your full name.');
+      if (password !== confirm) return setError('Passwords do not match.');
+
+      // Role-specific validation
+      if (selectedRole === 'teacher') {
+        if (!teacherQual.trim()) return setError('Please enter your qualifications.');
+        if (!teacherExp.trim()) return setError('Please enter your experience.');
+      }
+      if (selectedRole === 'parent' && parentChildId.trim()) {
+        const res = sendChildLinkRequest(parentChildId);
+        setParentMsg(res.message);
+        if (!res.ok) { setError(res.message); return; }
+      }
+    }
+
+    setLoading(true);
+    try {
+      if (mode === 'signup') {
+        const result = await registerAccount({
+          name: name.trim(),
+          email: email.trim(),
+          password,
+          role: selectedRole,
+          accountType: entryType,
+          targetExam,
+          institutionName: entryType === 'institution' ? instName.trim() : undefined,
+        });
+
+        if (!result.ok) {
+          setError(result.error || 'Something went wrong. Please try again.');
+          return;
+        }
+
+        // Enforce mandatory email verification
+        if (result.needsConfirmation) {
+          // Remember the credentials so THIS device can sign itself in the
+          // moment the link is confirmed elsewhere (see the polling effect).
+          pendingCredsRef.current = { email: email.trim(), password };
+          setMode('verify_email');
+          setCrossDeviceStatus('idle');
+          setCrossDeviceSeconds(0);
+          setResendCooldown(45);
+          setSuccessMsg(result.error || 'Account created! Please verify your email to unlock your dashboard.');
+          return;
+        }
+        done();
+      } else {
+        setRememberMe(rememberMe);
+        const result = await loginAccount(email.trim(), password);
+
+        if (!result.ok) {
+          // If sign-in is blocked due to unverified email, transition to verify_email
+          if (result.needsConfirmation) {
+            pendingCredsRef.current = { email: email.trim(), password };
+            setMode('verify_email');
+            setCrossDeviceStatus('idle');
+            setCrossDeviceSeconds(0);
+            setResendCooldown(45);
+            setError(result.error || 'Email verification is mandatory before accessing your dashboard.');
+            return;
+          }
+          setError(result.error || 'Something went wrong. Please try again.');
+          return;
+        }
+        done();
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 2. Request Password Reset (Send OTP)
+  const handleRequestReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setSuccessMsg('');
+
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail) return setError('Please enter your registered email address.');
+    if (!/^\S+@\S+\.\S+$/.test(cleanEmail)) return setError('Please enter a valid email address.');
+
+    setLoading(true);
+    try {
+      const res = await requestPasswordReset(cleanEmail);
+      if (!res.ok) {
+        setError(res.error || 'Could not send reset code.');
+        return;
+      }
+
+      setSuccessMsg(res.message || `A verification code has been sent to ${cleanEmail}.`);
+      if (res.devOtp) {
+        setDevOtp(res.devOtp);
+      }
+      setResendCooldown(45);
+      setMode('reset');
+    } catch (err: any) {
+      setError(err?.message || 'Failed to request password reset.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 3. Confirm Password Reset (Verify OTP & Set New Password)
+  const handleConfirmReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setSuccessMsg('');
+
+    const cleanEmail = email.trim().toLowerCase();
+    const cleanOtp = otp.trim();
+
+    if (!cleanOtp) return setError('Please enter the 6-digit verification code.');
+    if (cleanOtp.length < 6) return setError('The code must be 6 digits.');
+    if (!newPassword) return setError('Please enter your new password.');
+    if (newPassword.length < 6) return setError('Password must be at least 6 characters.');
+    if (newPassword !== confirmNewPassword) return setError('Passwords do not match.');
+
+    setLoading(true);
+    try {
+      const res = await confirmPasswordReset(cleanEmail, cleanOtp, newPassword);
+      if (!res.ok) {
+        setError(res.error || 'Failed to reset password.');
+        return;
+      }
+
+      setSuccessMsg('Your password has been reset successfully! Please sign in with your new password.');
+      setPassword(newPassword);
+      setTimeout(() => {
+        setMode('login');
+        setSuccessMsg('Password updated! Sign in with your new password below.');
+      }, 1800);
+    } catch (err: any) {
+      setError(err?.message || 'Failed to complete reset.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 4. Request Login OTP (SMS or Email)
+  const handleSendLoginOtp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setSuccessMsg('');
+
+    const id = otpIdentifier.trim();
+    if (!id) {
+      return setError(otpChannel === 'email' ? 'Please enter your email address.' : 'Please enter your 10-digit mobile number.');
+    }
+
+    setLoading(true);
+    try {
+      const res = await requestLoginOtp(id, otpChannel);
+      if (!res.ok) {
+        setError(res.error || 'Failed to send login code.');
+        return;
+      }
+
+      setOtpSent(true);
+      setResendCooldown(45);
+      setSuccessMsg(res.message || 'Login code dispatched successfully.');
+      if (res.devOtp) {
+        setDevLoginOtp(res.devOtp);
+      }
+    } catch (err: any) {
+      setError(err?.message || 'Could not send login code.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 5. Verify Login OTP and sign in
+  const handleVerifyLoginOtp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setSuccessMsg('');
+
+    const id = otpIdentifier.trim();
+    const code = otpLoginCode.trim();
+    if (!code || code.length < 6) {
+      return setError('Please enter the full 6-digit login code.');
+    }
+
+    setRememberMe(rememberMe);
+    setLoading(true);
+    try {
+      const res = await verifyLoginOtp(id, code, otpChannel);
+      if (!res.ok) {
+        setError(res.error || 'Invalid or expired login code.');
+        return;
+      }
+
+      // A3.2/B1: sign in as the account the server matched (not a fresh profile).
+      applyAuthResult(res);
+
+      setSuccessMsg('Authentication verified! Loading your dashboard...');
+      setTimeout(() => {
+        done();
+      }, 400);
+    } catch (err: any) {
+      setError(err?.message || 'Verification failed.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // 6. Verify Email OTP (Mandatory Verification)
+  const handleVerifyEmail = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setSuccessMsg('');
+
+    const cleanEmail = email.trim().toLowerCase();
+    const code = emailVerifyCode.trim();
+    if (!code || code.length < 6) {
+      return setError('Please enter the 6-digit confirmation code from your email.');
+    }
+
+    setLoading(true);
+    try {
+      const res = await verifyEmailOtp(cleanEmail, code);
+      if (!res.ok) {
+        setError(res.error || 'Invalid confirmation code. Please check your email or resend code.');
+        return;
+      }
+
+      // B1/B3: the verified profile must become the app's current user, otherwise
+      // the Welcome screen (and every dashboard) keeps showing the demo identity.
+      applyAuthResult(res);
+
+      setSuccessMsg('Email successfully verified! Redirecting to dashboard...');
+      setTimeout(() => {
+        done();
+      }, 600);
+    } catch (err: any) {
+      setError(err?.message || 'Verification failed.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Check if email link was clicked
+  const handleCheckEmailLinkConfirmed = async () => {
+    setCheckingEmailStatus(true);
+    setError('');
+    try {
+      // 1) Same-device case: the link was opened in THIS browser.
+      const res = await checkEmailConfirmedStatus(email);
+      if (res.confirmed) {
+        if (res.user) {
+          applyAuthResult({ ok: true, user: res.user });
+          setSuccessMsg('Email verified! Opening your dashboard...');
+          setTimeout(() => done(), 500);
+          return;
+        }
+        await finishVerificationOnThisDevice();
+        return;
+      }
+
+      // 2) Cross-device case: the link was opened on another device (phone), so
+      //    this browser has no session. Ask the backend about the ACCOUNT.
+      const target = (pendingCredsRef.current?.email || email).trim();
+      const server = await checkEmailVerifiedOnServer(target);
+      if (server.available && server.verified) {
+        await finishVerificationOnThisDevice();
+        return;
+      }
+
+      setError(
+        server.available
+          ? 'Email not confirmed yet. Open the confirmation link in your email, or enter the 6-digit code below.'
+          : 'Could not check automatically. Enter the 6-digit code from your email below.'
+      );
+    } catch {
+      setError('Could not verify status. Please enter the 6-digit code sent to your email.');
+    } finally {
+      setCheckingEmailStatus(false);
+    }
+  };
+
+  // Resend verification email
+  const handleResendVerification = async () => {
+    if (resendCooldown > 0) return;
+    setError('');
+    setLoading(true);
+    try {
+      const res = await resendVerificationEmail(email);
+      setResendCooldown(45);
+      setSuccessMsg(res.message || `Verification instructions resent to ${email}.`);
+    } catch (err: any) {
+      setError(err?.message || 'Could not resend email.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setGoogleLoading(true);
+    setRememberMe(rememberMe);
+    setError('');
+    try {
+      const result = await loginWithGoogle();
+      if (!result.ok && result.error) setError(result.error);
+      else done();
+    } finally {
+      setGoogleLoading(false);
+    }
+  };
+
+  const wrapCls = compact ? 'space-y-3 text-sm' : 'space-y-3 text-sm';
+
+  // =========================================================================
+  // VIEW: MANDATORY EMAIL VERIFICATION STEP
+  // =========================================================================
+  if (mode === 'verify_email') {
+    return (
+      <div className="space-y-4 animate-fadeIn">
+        <div className="flex items-center gap-2 pb-1 border-b border-slate-800">
+          <button
+            type="button"
+            onClick={() => { resetForm(); setMode('login'); }}
+            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+            title="Back to Sign In"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </button>
+          <div>
+            <h2 className="text-base font-bold text-white flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              Verify Your Email
+            </h2>
+            <p className="text-xs text-slate-400 truncate max-w-[240px]">
+              Mandatory security verification for {email}
+            </p>
+          </div>
+        </div>
+
+        <div className="p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/30 text-blue-200 text-xs space-y-2">
+          <div className="flex items-start gap-2">
+            <Mail className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+            <p className="leading-relaxed">
+              We dispatched a verification code and link to <strong>{email}</strong>. Please confirm your email address before accessing your student/teacher portal.
+            </p>
+          </div>
+        </div>
+
+        <form onSubmit={handleVerifyEmail} className={wrapCls}>
+          <div>
+            <label className="block text-slate-400 mb-1 text-xs">Enter 6-Digit Email Code</label>
+            <div className="relative">
+              <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="123456"
+                value={emailVerifyCode}
+                maxLength={6}
+                onChange={(e) => setEmailVerifyCode(e.target.value.replace(/\D/g, ''))}
+                className={inputCls + ' pl-9 font-mono tracking-widest text-center text-base font-bold'}
+                autoFocus
+                required
+              />
+            </div>
+          </div>
+
+          {error && (
+            <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
+              {error}
+            </div>
+          )}
+
+          {successMsg && (
+            <div className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>{successMsg}</span>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-md shadow-emerald-600/30 transition flex items-center justify-center gap-2 disabled:opacity-60"
+          >
+            {loading ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                Verifying code…
+              </>
+            ) : (
+              <>
+                <ShieldCheck className="w-4 h-4" />
+                <span>Verify &amp; Unlock Dashboard</span>
+              </>
+            )}
+          </button>
+
+          {/* Live cross-device watcher status */}
+          {crossDeviceStatus === 'watching' && (
+            <div className="flex items-center gap-2 rounded-lg bg-blue-950/30 border border-blue-800/40 px-3 py-2.5 text-[11px] text-blue-200">
+              <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-blue-400" />
+              <span>
+                Waiting for you to confirm on your other device…
+                {crossDeviceSeconds > 0 && <span className="text-blue-400"> ({crossDeviceSeconds}s)</span>}
+                <br />
+                <span className="text-slate-400">
+                  This screen will sign you in automatically — no need to come back here.
+                </span>
+              </span>
+            </div>
+          )}
+
+          {crossDeviceStatus === 'completing' && (
+            <div className="flex items-center gap-2 rounded-lg bg-emerald-950/30 border border-emerald-700/40 px-3 py-2.5 text-[11px] text-emerald-200">
+              <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin text-emerald-400" />
+              <span>Email confirmed! Signing you in on this device…</span>
+            </div>
+          )}
+
+          {crossDeviceStatus === 'timedout' && (
+            <div className="flex items-center gap-2 rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2.5 text-[11px] text-slate-300">
+              <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+              <span>
+                Still waiting on the email link. Use the 6-digit code below, or press the
+                button underneath once you have opened the link.
+              </span>
+            </div>
+          )}
+
+          {crossDeviceStatus === 'unsupported' && (
+            <div className="flex items-center gap-2 rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2.5 text-[11px] text-slate-300">
+              <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+              <span>
+                Automatic detection is unavailable right now — enter the 6-digit code from
+                your email, or press the button below after opening the link.
+              </span>
+            </div>
+          )}
+
+          {/* Alternate verification option: Clicked link in email */}
+          <button
+            type="button"
+            disabled={checkingEmailStatus}
+            onClick={handleCheckEmailLinkConfirmed}
+            className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition flex items-center justify-center gap-1.5"
+          >
+            {checkingEmailStatus ? (
+              <>
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-400" />
+                <span>Checking confirmation status…</span>
+              </>
+            ) : (
+              <>
+                <ExternalLink className="w-3.5 h-3.5 text-blue-400" />
+                <span>I've clicked the link in my email</span>
+              </>
+            )}
+          </button>
+
+          <div className="flex items-center justify-between text-xs pt-2">
+            <button
+              type="button"
+              disabled={resendCooldown > 0 || loading}
+              onClick={handleResendVerification}
+              className="text-slate-400 hover:text-cyan-400 transition flex items-center gap-1 disabled:opacity-50"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              {resendCooldown > 0 ? `Resend email in ${resendCooldown}s` : 'Resend Verification Email'}
+            </button>
+            <button
+              type="button"
+              onClick={() => { resetForm(); setMode('login'); }}
+              className="text-blue-400 hover:underline"
+            >
+              Sign in with another account
+            </button>
+          </div>
+        </form>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // VIEW: OTP-BASED LOGIN (SMS or Email)
+  // =========================================================================
+  if (mode === 'otp_login') {
+    return (
+      <div className="space-y-4 animate-fadeIn">
+        <div className="flex items-center gap-2 pb-1 border-b border-slate-800">
+          <button
+            type="button"
+            onClick={() => { resetForm(); setMode('login'); }}
+            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+            title="Back to Password Sign In"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </button>
+          <div>
+            <h2 className="text-base font-bold text-white flex items-center gap-1.5">
+              <Smartphone className="w-4 h-4 text-cyan-400" />
+              Sign In with OTP
+            </h2>
+            <p className="text-xs text-slate-400">Passwordless fast authentication</p>
+          </div>
+        </div>
+
+        {/* Channel selector (Email vs SMS) */}
+        {!otpSent && (
+          <div className="grid grid-cols-2 gap-2 bg-slate-800 p-1 rounded-xl text-xs font-semibold">
+            <button
+              type="button"
+              onClick={() => { setOtpChannel('email'); setOtpIdentifier(''); }}
+              className={`py-2 rounded-lg flex items-center justify-center gap-1.5 transition ${
+                otpChannel === 'email' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Mail className="w-3.5 h-3.5" />
+              <span>Email OTP</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => { setOtpChannel('phone'); setOtpIdentifier(''); }}
+              className={`py-2 rounded-lg flex items-center justify-center gap-1.5 transition ${
+                otpChannel === 'phone' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Smartphone className="w-3.5 h-3.5" />
+              <span>Mobile / SMS OTP</span>
+            </button>
+          </div>
+        )}
+
+        {/* Sandbox Dev Code Auto-fill */}
+        {devLoginOtp && (
+          <div className="p-2.5 rounded-xl bg-cyan-950/40 border border-cyan-500/40 text-cyan-200 text-xs flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-cyan-400 shrink-0" />
+              <span>
+                Dev OTP: <strong className="font-mono text-sm tracking-widest text-white">{devLoginOtp}</strong>
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOtpLoginCode(devLoginOtp)}
+              className="px-2 py-1 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[10px] transition"
+            >
+              Auto-fill
+            </button>
+          </div>
+        )}
+
+        {!otpSent ? (
+          <form onSubmit={handleSendLoginOtp} className={wrapCls}>
+            <div>
+              <label className="block text-slate-400 mb-1 text-xs">
+                {otpChannel === 'email' ? 'Registered Email Address' : '10-Digit Mobile Number'}
+              </label>
+              <div className="relative">
+                {otpChannel === 'email' ? (
+                  <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                ) : (
+                  <Smartphone className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                )}
+                <input
+                  type={otpChannel === 'email' ? 'email' : 'tel'}
+                  placeholder={otpChannel === 'email' ? 'name@school.edu' : '9876543210'}
+                  value={otpIdentifier}
+                  onChange={(e) => setOtpIdentifier(e.target.value)}
+                  className={inputCls + ' pl-9'}
+                  autoFocus
+                  required
+                />
+              </div>
+            </div>
+
+            {error && (
+              <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
+                {error}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-bold text-sm shadow-md shadow-blue-600/30 transition flex items-center justify-center gap-2 disabled:opacity-60"
+            >
+              {loading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Sending login code…
+                </>
+              ) : (
+                <>
+                  <span>Send One-Time Code</span>
+                  <ArrowRight className="w-4 h-4" />
+                </>
+              )}
+            </button>
+
+            <div className="text-center pt-1">
+              <button
+                type="button"
+                onClick={() => { resetForm(); setMode('login'); }}
+                className="text-xs text-slate-400 hover:text-slate-200 transition"
+              >
+                Prefer password? <span className="text-blue-400 font-semibold">Sign in with password</span>
+              </button>
+            </div>
+          </form>
+        ) : (
+          <form onSubmit={handleVerifyLoginOtp} className={wrapCls}>
+            <div className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/60 text-slate-300 text-xs flex items-center justify-between">
+              <span className="truncate max-w-[220px]">Code sent to <strong>{otpIdentifier}</strong></span>
+              <button
+                type="button"
+                onClick={() => { setOtpSent(false); setOtpLoginCode(''); }}
+                className="text-cyan-400 hover:underline text-[11px]"
+              >
+                Change
+              </button>
+            </div>
+
+            <div>
+              <label className="block text-slate-400 mb-1 text-xs">6-Digit One-Time Code</label>
+              <div className="relative">
+                <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  placeholder="123456"
+                  value={otpLoginCode}
+                  maxLength={6}
+                  onChange={(e) => setOtpLoginCode(e.target.value.replace(/\D/g, ''))}
+                  className={inputCls + ' pl-9 font-mono tracking-widest text-center text-base font-bold'}
+                  autoFocus
+                  required
+                />
+              </div>
+            </div>
+
+            {error && (
+              <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
+                {error}
+              </div>
+            )}
+
+            {successMsg && (
+              <div className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>{successMsg}</span>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-bold text-sm shadow-md shadow-blue-600/30 transition flex items-center justify-center gap-2 disabled:opacity-60"
+            >
+              {loading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Verifying code…
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>Verify Code &amp; Sign In</span>
+                </>
+              )}
+            </button>
+
+            <div className="flex items-center justify-between text-xs pt-1">
+              <button
+                type="button"
+                disabled={resendCooldown > 0 || loading}
+                onClick={handleSendLoginOtp}
+                className="text-slate-400 hover:text-cyan-400 transition flex items-center gap-1 disabled:opacity-50"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                {resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'Resend Code'}
+              </button>
+              <button
+                type="button"
+                onClick={() => { resetForm(); setMode('login'); }}
+                className="text-blue-400 hover:underline"
+              >
+                Back to Sign In
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // VIEW: FORGOT PASSWORD (Enter Email)
+  // =========================================================================
+  if (mode === 'forgot') {
+    return (
+      <div className="space-y-4 animate-fadeIn">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => { resetForm(); setMode('login'); }}
+            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+            title="Back to Sign In"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </button>
+          <div>
+            <h2 className="text-base font-bold text-white flex items-center gap-1.5">
+              <KeyRound className="w-4 h-4 text-cyan-400" />
+              Reset Password
+            </h2>
+            <p className="text-xs text-slate-400">We'll send a 6-digit verification code to your email</p>
+          </div>
+        </div>
+
+        <form onSubmit={handleRequestReset} className={wrapCls}>
+          <div className="relative">
+            <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="email"
+              placeholder="Enter your registered email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={inputCls + ' pl-9'}
+              autoFocus
+              required
+            />
+          </div>
+
+          {error && (
+            <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
+              {error}
+            </div>
+          )}
+
+          {successMsg && (
+            <div className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>{successMsg}</span>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-bold text-sm shadow-md shadow-blue-600/30 transition flex items-center justify-center gap-2 disabled:opacity-60"
+          >
+            {loading ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                Sending verification code…
+              </>
+            ) : (
+              <>
+                <span>Send Reset Code</span>
+                <ArrowRight className="w-4 h-4" />
+              </>
+            )}
+          </button>
+
+          <div className="text-center pt-1">
+            <button
+              type="button"
+              onClick={() => { resetForm(); setMode('login'); }}
+              className="text-xs text-slate-400 hover:text-slate-200 transition"
+            >
+              Remember your password? <span className="text-blue-400 font-semibold">Sign In</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // VIEW: VERIFY RESET OTP & SET NEW PASSWORD
+  // =========================================================================
+  if (mode === 'reset') {
+    return (
+      <div className="space-y-4 animate-fadeIn">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setMode('forgot')}
+              className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+              title="Change email"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </button>
+            <div>
+              <h2 className="text-base font-bold text-white flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                Set New Password
+              </h2>
+              <p className="text-[11px] text-slate-400 truncate max-w-[220px]">For {email}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setMode('forgot')}
+            className="text-[11px] text-cyan-400 hover:underline"
+          >
+            Change Email
+          </button>
+        </div>
+
+        {/* Sandbox Dev OTP Helper */}
+        {devOtp && (
+          <div className="p-2.5 rounded-xl bg-cyan-950/40 border border-cyan-500/40 text-cyan-200 text-xs flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-cyan-400 shrink-0" />
+              <span>
+                Verification Code: <strong className="font-mono text-sm tracking-widest text-white">{devOtp}</strong>
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOtp(devOtp)}
+              className="px-2 py-1 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[10px] transition"
+            >
+              Auto-fill
+            </button>
+          </div>
+        )}
+
+        <form onSubmit={handleConfirmReset} className={wrapCls}>
+          <div>
+            <label className="block text-slate-400 mb-1 text-xs">6-Digit Verification Code</label>
+            <div className="relative">
+              <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="123456"
+                value={otp}
+                maxLength={6}
+                onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
+                className={inputCls + ' pl-9 font-mono tracking-widest text-center text-base font-bold'}
+                autoFocus
+                required
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-slate-400 mb-1 text-xs">New Password</label>
+            <div className="relative">
+              <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type={showPassword ? 'text' : 'password'}
+                placeholder="New password (min 6 characters)"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                className={inputCls + ' pl-9 pr-10'}
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-slate-400 mb-1 text-xs">Confirm New Password</label>
+            <input
+              type={showPassword ? 'text' : 'password'}
+              placeholder="Confirm new password"
+              value={confirmNewPassword}
+              onChange={(e) => setConfirmNewPassword(e.target.value)}
+              className={inputCls}
+              required
+            />
+          </div>
+
+          {error && (
+            <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
+              {error}
+            </div>
+          )}
+
+          {successMsg && (
+            <div className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>{successMsg}</span>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-md shadow-emerald-600/30 transition flex items-center justify-center gap-2 disabled:opacity-60"
+          >
+            {loading ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                Updating password…
+              </>
+            ) : (
+              <>
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Save New Password &amp; Sign In</span>
+              </>
+            )}
+          </button>
+
+          <div className="flex items-center justify-between text-xs pt-1">
+            <button
+              type="button"
+              disabled={resendCooldown > 0 || loading}
+              onClick={handleRequestReset}
+              className="text-slate-400 hover:text-cyan-400 transition flex items-center gap-1 disabled:opacity-50"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              {resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'Resend Code'}
+            </button>
+            <button
+              type="button"
+              onClick={() => { resetForm(); setMode('login'); }}
+              className="text-blue-400 hover:underline"
+            >
+              Back to Sign In
+            </button>
+          </div>
+        </form>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // VIEW: MAIN SIGN IN & CREATE ACCOUNT
+  // =========================================================================
+  return (
+    <>
+      {/* Continue with Google */}
+      <button
+        type="button"
+        onClick={handleGoogleSignIn}
+        disabled={googleLoading}
+        className="w-full py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-sm font-bold flex items-center justify-center gap-2 border border-slate-200 transition disabled:opacity-60 shadow-sm"
+      >
+        {googleLoading ? (
+          <>
+            <Loader2 className="w-4 h-4 animate-spin" />
+            Redirecting to Google…
+          </>
+        ) : (
+          <>
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
+              <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+              <path fill="#4CAF50" d="M24 44c5.4 0 10.3-2.2 13.8-5.6l-6.4-5.4c-2.1 1.7-4.8 2.7-7.4 2.7-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.6 39.6 16.2 44 24 44z"/>
+              <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.5l6.4 5.4C37.1 39.6 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/>
+            </svg>
+            Continue with Google
+          </>
+        )}
+      </button>
+
+      {/* Divider */}
+      <div className="flex items-center gap-3 text-[11px] text-slate-500">
+        <span className="flex-1 h-px bg-slate-800" />
+        or
+        <span className="flex-1 h-px bg-slate-800" />
+      </div>
+
+      {/* Login / Sign up toggle */}
+      <div className="grid grid-cols-2 gap-2 bg-slate-800 p-1 rounded-xl text-xs font-bold">
+        <button
+          type="button"
+          onClick={() => { setError(''); setSuccessMsg(''); setMode('signup'); }}
+          className={`py-2 rounded-lg transition ${mode === 'signup' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+        >
+          Create Account
+        </button>
+        <button
+          type="button"
+          onClick={() => { setError(''); setSuccessMsg(''); setMode('login'); }}
+          className={`py-2 rounded-lg transition ${mode === 'login' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+        >
+          Sign In
+        </button>
+      </div>
+
+      {/* Form */}
+      <form onSubmit={handleSubmit} className={wrapCls}>
+        {mode === 'signup' && (
+          <>
+            {/* Entry type */}
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setEntryType('independent')}
+                className={`py-2 rounded-xl border text-xs transition ${
+                  entryType === 'independent' ? 'bg-blue-600/20 border-blue-500 text-white font-bold' : 'bg-slate-800 border-slate-700 text-slate-400'
+                }`}
+              >
+                <Users className="w-4 h-4 mx-auto mb-1 text-blue-400" />
+                <span className="block font-bold">Independent</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setEntryType('institution')}
+                className={`py-2 rounded-xl border text-xs transition ${
+                  entryType === 'institution' ? 'bg-amber-600/20 border-amber-500 text-white font-bold' : 'bg-slate-800 border-slate-700 text-slate-400'
+                }`}
+              >
+                <Building2 className="w-4 h-4 mx-auto mb-1 text-amber-400" />
+                <span className="block font-bold">Institution</span>
+              </button>
+            </div>
+
+            {entryType === 'independent' ? (
+              <div>
+                <label className="block text-slate-400 mb-1 text-xs">Your Role</label>
+                <div className="grid grid-cols-3 gap-2">
+                  {(['student', 'parent', 'teacher'] as const).map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => setSelectedRole(r)}
+                      className={`py-2 rounded-lg border capitalize font-semibold text-xs transition ${
+                        selectedRole === r ? 'bg-blue-600 border-blue-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-400'
+                      }`}
+                    >
+                      {r}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <input
+                type="text"
+                placeholder="Institution Name (e.g. Delhi Public School)"
+                value={instName}
+                onChange={(e) => setInstName(e.target.value)}
+                className={inputCls}
+                required
+              />
+            )}
+
+            {entryType === 'independent' && (
+              <input
+                type="text"
+                placeholder="Full Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className={inputCls}
+                autoComplete="name"
+                required
+              />
+            )}
+
+            {/* Student: target exam */}
+            {entryType === 'independent' && selectedRole === 'student' && (
+              <select value={targetExam} onChange={(e: any) => setTargetExam(e.target.value)} className={inputCls}>
+                <option value="JEE Main">JEE Main (Engineering)</option>
+                <option value="JEE Advanced">JEE Advanced (IIT)</option>
+                <option value="NEET UG">NEET UG (Medical)</option>
+                <option value="CBSE Class 12">CBSE Class 12 Boards</option>
+              </select>
+            )}
+
+            {/* Teacher: subject, qualifications, experience */}
+            {entryType === 'independent' && selectedRole === 'teacher' && (
+              <>
+                <select value={teacherSubject} onChange={(e) => setTeacherSubject(e.target.value)} className={inputCls}>
+                  <option value="Physics">Physics</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Biology">Biology</option>
+                </select>
+                <input type="text" placeholder="Qualifications (e.g. M.Sc Physics, B.Ed)" value={teacherQual} onChange={(e) => setTeacherQual(e.target.value)} className={inputCls} />
+                <input type="text" placeholder="Experience (e.g. 6 years teaching JEE)" value={teacherExp} onChange={(e) => setTeacherExp(e.target.value)} className={inputCls} />
+              </>
+            )}
+
+            {/* Parent: add child by unique ID (link request) */}
+            {entryType === 'independent' && selectedRole === 'parent' && (
+              <div className="space-y-1.5">
+                <div className="relative">
+                  <Hash className="w-4 h-4 text-emerald-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    placeholder="Add child by ID (e.g. SC-STU-4821)"
+                    value={parentChildId}
+                    onChange={(e) => setParentChildId(e.target.value)}
+                    className={inputCls + ' pl-9'}
+                  />
+                </div>
+                <p className="text-[10px] text-slate-500">A link request is sent — your child appears once they accept.</p>
+                {parentMsg && <p className={`text-[11px] ${parentMsg.toLowerCase().includes('sent') ? 'text-emerald-300' : 'text-amber-300'}`}>{parentMsg}</p>}
+              </div>
+            )}
+          </>
+        )}
+
+        {/* Shared credentials */}
+        <div className="relative">
+          <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="email"
+            placeholder="Email address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className={inputCls + ' pl-9'}
+            autoComplete="email"
+            required
+          />
+        </div>
+
+        <div className="relative">
+          <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type={showPassword ? 'text' : 'password'}
+            placeholder="Password (min 6 chars)"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className={inputCls + ' pl-9 pr-10'}
+            autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+            required
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
+          >
+            {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+          </button>
+        </div>
+
+        {/* Action options for Sign-In mode */}
+        {mode === 'login' && (
+          <label className="flex items-center gap-2 text-xs text-slate-300 select-none">
+            <input
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(e) => setRemember(e.target.checked)}
+              className="h-4 w-4 rounded accent-blue-600"
+            />
+            Remember me on this device
+          </label>
+        )}
+
+        {mode === 'login' && (
+          <div className="flex items-center justify-between text-xs">
+            <button
+              type="button"
+              onClick={() => { resetForm(); setMode('otp_login'); }}
+              className="text-cyan-400 hover:text-cyan-300 transition font-semibold flex items-center gap-1"
+            >
+              <Smartphone className="w-3.5 h-3.5" />
+              <span>Login with OTP</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => { setError(''); setSuccessMsg(''); setMode('forgot'); }}
+              className="text-slate-400 hover:text-slate-200 transition font-medium flex items-center gap-1"
+            >
+              <KeyRound className="w-3.5 h-3.5" />
+              <span>Forgot password?</span>
+            </button>
+          </div>
+        )}
+
+        {mode === 'signup' && (
+          <input
+            type={showPassword ? 'text' : 'password'}
+            placeholder="Confirm password"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            className={inputCls}
+            autoComplete="new-password"
+            required
+          />
+        )}
+
+        {/* Error */}
+        {error && (
+          <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
+            {error}
+          </div>
+        )}
+
+        {/* Success */}
+        {successMsg && (
+          <div className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>{successMsg}</span>
+          </div>
+        )}
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-md shadow-blue-600/30 transition flex items-center justify-center gap-2 disabled:opacity-60"
+        >
+          {loading ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin" />
+              {mode === 'signup' ? 'Creating account…' : 'Signing in…'}
+            </>
+          ) : (
+            <>
+              <span>{mode === 'signup' ? 'Create Account' : 'Sign In'}</span>
+              <ArrowRight className="w-4 h-4" />
+            </>
+          )}
+        </button>
+
+        {mode === 'login' && (
+          <div className="pt-1 text-center">
+            <button
+              type="button"
+              onClick={() => { resetForm(); setMode('otp_login'); }}
+              className="text-xs text-slate-400 hover:text-slate-200 transition inline-flex items-center gap-1.5"
+            >
+              <Smartphone className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Don't want to type your password? <strong>Use SMS or Email OTP</strong></span>
+            </button>
+          </div>
+        )}
+      </form>
+    </>
+  );
+};

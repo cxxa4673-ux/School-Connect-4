@@ -1,0 +1,320 @@
+/**
+ * @vitest-environment jsdom
+ */
+import React from 'react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import type { UserProfile } from '../../types';
+
+// The modal pulls everything from AppContext. We stub the hook rather than
+// booting the whole provider so the test targets ProfileModal itself.
+const state = vi.hoisted(() => ({
+  isOpen: false,
+  currentUser: null as unknown as UserProfile,
+  setIsProfileModalOpen: vi.fn(),
+  setCurrentUser: vi.fn(),
+  updateUserProfile: vi.fn(),
+  updateInstitution: vi.fn(),
+  deleteCurrentUserData: vi.fn(),
+  institution: {
+    id: 'none',
+    name: '',
+    type: 'School' as const,
+    schoolConnectId: '',
+    logo: '',
+    city: '',
+    contactEmail: '',
+    contactPhone: '',
+    totalStudents: 0,
+    totalTeachers: 0,
+    establishedYear: 2026,
+    batches: [],
+    teachers: [],
+  },
+  exams: ['JEE Main' as const, 'NEET UG' as const],
+  classes: ['Class 11', 'Class 12'],
+  // Read-only data the derived summary cards are computed from.
+  testAttempts: [] as any[],
+  dailyGoals: [] as any[],
+  marketplaceItems: [] as any[],
+  setCurrentView: vi.fn(),
+  // Extra fields the real Navbar pulls from the same context. They exist so the
+  // trigger test below can mount Navbar itself rather than a stand-in button.
+  isAuthenticated: true,
+  isSidebarOpen: true,
+  isAIAssistantOpen: false,
+  currentExam: 'JEE Main' as const,
+  childDisplayName: 'Riya Verma',
+  switchRole: vi.fn(),
+  setCurrentExam: vi.fn(),
+  setIsSidebarOpen: vi.fn(),
+  toggleSidebar: vi.fn(),
+  setIsAIAssistantOpen: vi.fn(),
+  setIsAuthModalOpen: vi.fn(),
+  setIsRoleSheetOpen: vi.fn(),
+  logoutAccount: vi.fn(async () => {}),
+}));
+
+vi.mock('../../context/AppContext', () => ({
+  useApp: () => ({
+    isProfileModalOpen: state.isOpen,
+    setIsProfileModalOpen: state.setIsProfileModalOpen,
+    currentUser: state.currentUser,
+    setCurrentUser: state.setCurrentUser,
+    updateUserProfile: state.updateUserProfile,
+    updateInstitution: state.updateInstitution,
+    institution: state.institution,
+    deleteCurrentUserData: state.deleteCurrentUserData,
+    exams: state.exams,
+    classes: state.classes,
+    testAttempts: state.testAttempts,
+    dailyGoals: state.dailyGoals,
+    marketplaceItems: state.marketplaceItems,
+    setCurrentView: state.setCurrentView,
+    isAuthenticated: state.isAuthenticated,
+    isSidebarOpen: state.isSidebarOpen,
+    isAIAssistantOpen: state.isAIAssistantOpen,
+    currentExam: state.currentExam,
+    childDisplayName: state.childDisplayName,
+    switchRole: state.switchRole,
+    setCurrentExam: state.setCurrentExam,
+    setIsSidebarOpen: state.setIsSidebarOpen,
+    toggleSidebar: state.toggleSidebar,
+    setIsAIAssistantOpen: state.setIsAIAssistantOpen,
+    setIsAuthModalOpen: state.setIsAuthModalOpen,
+    setIsRoleSheetOpen: state.setIsRoleSheetOpen,
+    logoutAccount: state.logoutAccount,
+  }),
+}));
+
+// Navbar reads the storage mode to decide what to render; keep it deterministic.
+vi.mock('../../lib/config', () => ({
+  getStorageMode: () => 'local',
+  isSupabaseConfigured: () => false,
+  getSupabaseUrl: () => '',
+  getSupabaseAnonKey: () => '',
+}));
+
+vi.mock('../../services/authService', () => ({
+  updatePassword: vi.fn(async () => ({ ok: true })),
+}));
+
+import { ProfileModal } from '../../components/modals/ProfileModal';
+import { Navbar } from '../../components/layout/Navbar';
+
+const makeUser = (over: Partial<UserProfile> = {}): UserProfile => ({
+  id: 'u_real_1',
+  name: 'Riya Verma',
+  email: 'riya.verma@gmail.com',
+  role: 'student',
+  accountType: 'independent',
+  schoolConnectId: 'SC-STU-4821',
+  avatar: 'https://example.com/a.png',
+  createdAt: '2026-01-01T00:00:00.000Z',
+  ...over,
+});
+
+describe('ProfileModal', () => {
+  beforeEach(() => {
+    cleanup();
+    state.isOpen = false;
+    state.currentUser = makeUser();
+    state.setIsProfileModalOpen = vi.fn();
+    state.setCurrentUser = vi.fn();
+    state.updateUserProfile = vi.fn();
+    state.updateInstitution = vi.fn();
+    state.deleteCurrentUserData = vi.fn(async () => ({ ok: true }));
+    vi.clearAllMocks();
+  });
+
+  it('renders nothing while closed', () => {
+    const { container } = render(<ProfileModal />);
+    expect(container.firstChild).toBeNull();
+  });
+
+  it('opens without crashing when isProfileModalOpen flips to true', () => {
+    // This is the regression: hooks declared after the `if (!open) return null`
+    // guard meant the closed render called fewer hooks than the open one, and
+    // React aborted with "Rendered more hooks than during the previous render".
+    const { rerender } = render(<ProfileModal />);
+    state.isOpen = true;
+    expect(() => rerender(<ProfileModal />)).not.toThrow();
+    expect(screen.getByText('My School-Connect Profile')).toBeTruthy();
+  });
+
+  it('shows the signed-in user identity, not a seeded demo user', () => {
+    state.isOpen = true;
+    render(<ProfileModal />);
+    expect(screen.getByText('Riya Verma')).toBeTruthy();
+    expect(screen.getByText('riya.verma@gmail.com')).toBeTruthy();
+    expect(screen.getByText('SC-STU-4821')).toBeTruthy();
+  });
+
+  it('rejects a malformed institution code instead of linking it', () => {
+    state.isOpen = true;
+    render(<ProfileModal />);
+    const input = screen.getByPlaceholderText(/SC-INS/i);
+    fireEvent.change(input, { target: { value: 'garbage' } });
+    fireEvent.submit(input.closest('form')!);
+    expect(state.updateUserProfile).not.toHaveBeenCalled();
+    expect(screen.getByText(/does not look like a School-Connect institution ID/i)).toBeTruthy();
+  });
+
+  it('does not hardcode a demo institution name when linking', () => {
+    // `handleLinkInstitution` used to stamp "Apex Science Academy Kota" onto
+    // whoever typed any code at all.
+    state.isOpen = true;
+    render(<ProfileModal />);
+    const input = screen.getByPlaceholderText(/SC-INS/i);
+    fireEvent.change(input, { target: { value: 'SC-INS-7777' } });
+    fireEvent.submit(input.closest('form')!);
+    const arg = state.updateUserProfile.mock.calls[0][0];
+    // The ID is stored; no institution name is invented.
+    expect(arg.institutionId).toBe('SC-INS-7777');
+    expect(arg.institutionName).toBeUndefined();
+  });
+
+  // Regression for "the profile button does nothing when I click it".
+  //
+  // The old tests mounted ProfileModal on its own and flipped the flag by hand,
+  // so they never proved the *wiring* — that the Navbar trigger's
+  // setIsProfileModalOpen and the modal's isProfileModalOpen read the same
+  // state. These mount the real Navbar next to the real modal and click the
+  // actual avatar button.
+  describe('Navbar trigger opens the modal', () => {
+    /** Lets the mocked setter drive real React state so a click re-renders. */
+    let pushOpen: (v: boolean) => void = () => {};
+
+    function Harness() {
+      const [open, setOpen] = React.useState(false);
+      pushOpen = setOpen;
+      state.isOpen = open; // both components read this during the same render
+      return (
+        <>
+          <Navbar />
+          <ProfileModal />
+        </>
+      );
+    }
+
+    const roles: Array<UserProfile['role']> = ['student', 'parent', 'teacher', 'institution_admin'];
+
+    beforeEach(() => {
+      // A spy that also drives real state, so we can assert the call *and* the
+      // resulting render.
+      state.setIsProfileModalOpen = vi.fn((v: boolean) => pushOpen(v)) as any;
+    });
+
+    it.each(roles)('opens for role: %s', (role) => {
+      state.currentUser = makeUser({ role });
+      render(<Harness />);
+
+      // Closed first — proves the assertion below is not trivially true.
+      expect(screen.queryByText('My School-Connect Profile')).toBeNull();
+
+      fireEvent.click(screen.getByTitle('Edit Profile'));
+
+      expect(screen.getByText('My School-Connect Profile')).toBeTruthy();
+      expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(true);
+    });
+
+    it('shows the clicked user identity, not a leftover demo profile', () => {
+      state.currentUser = makeUser({ role: 'teacher', name: 'Dr. Meera Iyer' });
+      render(<Harness />);
+      fireEvent.click(screen.getByTitle('Edit Profile'));
+      expect(screen.getByText('Dr. Meera Iyer')).toBeTruthy();
+      expect(screen.queryByText('Aarav Sharma')).toBeNull();
+    });
+  });
+
+  // ---- Newly added per-role fields (item 2) ----
+  describe('role-specific fields', () => {
+    const openFor = (role: UserProfile['role'], over: Partial<UserProfile> = {}) => {
+      state.currentUser = makeUser({ role, ...over });
+      state.isOpen = true;
+      return render(<ProfileModal />);
+    };
+
+    beforeEach(() => {
+      state.testAttempts = [];
+      state.dailyGoals = [];
+      state.marketplaceItems = [];
+    });
+
+    it('student: academic snapshot is computed from real attempts', () => {
+      // 10 attempted / 7 correct = 70%; second attempt raises best percentile.
+      state.testAttempts = [
+        { totalQuestions: 10, attemptedQuestions: 10, correctAnswers: 7, percentile: 81 },
+        { totalQuestions: 10, attemptedQuestions: 10, correctAnswers: 9, percentile: 94 },
+      ] as any[];
+      openFor('student');
+      expect(screen.getByText('Academic Snapshot')).toBeTruthy();
+      // accuracy is over ALL attempted questions: (7+9)/(10+10) = 80%
+      expect(screen.getByText('80%')).toBeTruthy();
+      expect(screen.getByText('94')).toBeTruthy();
+      expect(screen.getByText('2')).toBeTruthy(); // tests taken
+    });
+
+    it('student: shows an empty state rather than invented numbers', () => {
+      state.testAttempts = [];
+      openFor('student');
+      expect(screen.getByText('No goals set for today.')).toBeTruthy();
+    });
+
+    it('parent: notification prefs default to ON and toggle into the saved draft', () => {
+      openFor('parent');
+      fireEvent.click(screen.getByText('Edit'));
+      const boxes = screen.getAllByRole('checkbox');
+      // Absent prefs must read as enabled, not disabled.
+      expect(boxes.length).toBeGreaterThanOrEqual(3);
+      boxes.forEach((b) => expect((b as HTMLInputElement).checked).toBe(true));
+
+      fireEvent.click(boxes[0]);
+      fireEvent.click(screen.getByText('Save Changes'));
+
+      const saved = state.updateUserProfile.mock.calls.at(-1)?.[0];
+      expect(saved?.notificationPrefs).toMatchObject({ testScore: false });
+    });
+
+    it('teacher: availability is editable and saved', () => {
+      openFor('teacher');
+      fireEvent.click(screen.getByText('Edit'));
+      const input = screen.getByPlaceholderText(/Mon–Fri, 5:00–7:00 PM/);
+      fireEvent.change(input, { target: { value: 'Sat–Sun, 10 AM–1 PM' } });
+      fireEvent.click(screen.getByText('Save Changes'));
+      expect(state.updateUserProfile.mock.calls.at(-1)?.[0]?.availability).toBe('Sat–Sun, 10 AM–1 PM');
+    });
+
+    it('teacher: no institution reads as "Independent", not blank', () => {
+      openFor('teacher');
+      expect(screen.getByText('Independent')).toBeTruthy();
+    });
+
+    it('admin: banner is editable and written through updateInstitution', () => {
+      openFor('institution_admin');
+      fireEvent.click(screen.getByText('Edit'));
+      const banner = screen.getAllByPlaceholderText('https://…');
+      // [0] logo, [1] banner
+      fireEvent.change(banner[1], { target: { value: 'https://cdn.example.com/banner.jpg' } });
+      fireEvent.click(screen.getByText('Save Changes'));
+      const inst = state.updateInstitution.mock.calls.at(-1)?.[0];
+      expect(inst?.banner).toBe('https://cdn.example.com/banner.jpg');
+    });
+  });
+
+  // A profile field that is missing from this allow-list updates local state
+  // only — it looks saved, then disappears on reload for Supabase accounts.
+  describe('profile fields are actually persistable', () => {
+    it('every field the modal edits is in WRITABLE_COLUMNS.currentUser', async () => {
+      const { WRITABLE_COLUMNS } = await import('../../services/dataService');
+      const allowed = new Set(WRITABLE_COLUMNS.currentUser);
+      for (const field of [
+        'attemptYear', 'relationship', 'designation', 'subjects', 'bio',
+        'availability', 'notificationPrefs', 'phone', 'city',
+        'linkedChildIds', 'sentChildRequests', 'incomingChildRequests',
+      ]) {
+        expect(allowed.has(field), `${field} is not persistable`).toBe(true);
+      }
+    });
+  });
+});

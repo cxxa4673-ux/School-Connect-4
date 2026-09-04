@@ -1,0 +1,48 @@
+import type { DailyGoal } from '../types';
+
+/**
+ * Local-date key (YYYY-MM-DD) for a Date.
+ *
+ * Deliberately local, not UTC: `toISOString().slice(0, 10)` rolls over at the
+ * UTC midnight, so an Indian user's "today" goals would vanish for 5.5 hours
+ * every evening.
+ */
+export function localDayKey(d: Date = new Date()): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+/** The day key a goal was created for, normalised to YYYY-MM-DD. */
+export function goalDayKey(goal: DailyGoal): string {
+  return String(goal.date || '').slice(0, 10);
+}
+
+/**
+ * Goals belonging to today.
+ *
+ * `DailyGoal.date` was always written but never read, so the tracker counted
+ * every goal ever created — a week-old "Solve 20 PYQs" still sat in today's
+ * progress bar as unfinished. A goal with no date is treated as today's rather
+ * than dropped, so nothing the user created disappears.
+ */
+export function todaysGoals(goals: DailyGoal[], today = localDayKey()): DailyGoal[] {
+  if (!Array.isArray(goals)) return [];
+  return goals.filter((g) => !g.date || goalDayKey(g) === today);
+}
+
+/** Completed / total for today, as a 0-100 percentage that is never NaN. */
+export function todayGoalProgress(goals: DailyGoal[], today = localDayKey()): {
+  done: number;
+  total: number;
+  pct: number;
+} {
+  const list = todaysGoals(goals, today);
+  const done = list.filter((g) => g.isDone).length;
+  return {
+    done,
+    total: list.length,
+    pct: list.length > 0 ? Math.round((done / list.length) * 100) : 0,
+  };
+}

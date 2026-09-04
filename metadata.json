@@ -1,0 +1,10 @@
+{
+  "name": "Remix school-connect-4",
+  "description": "Imported from GitHub: kartik2685/school-connect-4",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

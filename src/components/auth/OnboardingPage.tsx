@@ -1,0 +1,399 @@
+import React, { useState } from 'react';
+import { useApp } from '../../context/AppContext';
+import { UserRole, ExamType, SubjectName, Institution } from '../../types';
+import {
+  GraduationCap,
+  Users,
+  Building2,
+  ArrowRight,
+  ArrowLeft,
+  Loader2,
+  Sparkles,
+  User as UserIcon,
+  Hash,
+} from 'lucide-react';
+
+/**
+ * Onboarding page shown right after a Google sign-in.
+ *
+ * Google OAuth returns name/email but NOT the app role. This screen asks for the
+ * role and a couple of important study fields before routing to the right portal,
+ * so every new Google user lands on the correct dashboard.
+ *
+ * Presented as a 3-step wizard with a progress-dot indicator:
+ *   Step 1 — Name + Role
+ *   Step 2 — Role-specific details (exam/class, teacher creds, child link, institution)
+ *   Step 3 — Review + finish
+ */
+export const OnboardingPage: React.FC = () => {
+  const { completeOnboarding, currentUser, exams, classes, sendChildLinkRequest } = useApp();
+
+  const [role, setRole] = useState<UserRole>('student');
+  const [targetExam, setTargetExam] = useState<ExamType>('JEE Main');
+  const [standardClass, setStandardClass] = useState('Class 12');
+  const [name, setName] = useState(currentUser.name || '');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  // Wizard step (1..3)
+  const [step, setStep] = useState(1);
+  const TOTAL_STEPS = 3;
+
+  // Teacher-specific
+  const [teacherSubject, setTeacherSubject] = useState<SubjectName>('Physics');
+  const [teacherQual, setTeacherQual] = useState('');
+  const [teacherExp, setTeacherExp] = useState('');
+
+  // Parent-specific: add child by unique ID (creates a LINK REQUEST)
+  const [parentChildId, setParentChildId] = useState('');
+  const [parentMsg, setParentMsg] = useState('');
+
+  // Institution-admin specific.
+  const [instName, setInstName] = useState('');
+  const [instType, setInstType] = useState<Institution['type']>('School');
+  const [instCity, setInstCity] = useState('');
+  const [instEmail, setInstEmail] = useState('');
+  const [instPhone, setInstPhone] = useState('');
+  const [instYear, setInstYear] = useState('');
+  const [designation, setDesignation] = useState('Principal');
+
+  const next = () => {
+    setError('');
+    if (step === 1) {
+      if (!name.trim()) return setError('Please enter your name.');
+      setStep(2);
+    } else if (step === 2) {
+      if (role === 'teacher') {
+        if (!teacherQual.trim()) return setError('Please enter your qualifications.');
+        if (!teacherExp.trim()) return setError('Please enter your experience.');
+      }
+      if (role === 'institution_admin') {
+        if (!instName.trim()) return setError('Please enter your institution name.');
+        if (!instCity.trim()) return setError('Please enter the institution city.');
+        if (!instEmail.trim()) return setError('Please enter a contact email for the institution.');
+      }
+      setStep(3);
+    }
+  };
+  const back = () => {
+    setError('');
+    setStep((s) => Math.max(1, s - 1));
+  };
+
+  const handleFinish = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return setError('Please enter your name.');
+
+    if (role === 'teacher') {
+      if (!teacherQual.trim()) return setError('Please enter your qualifications.');
+      if (!teacherExp.trim()) return setError('Please enter your experience.');
+    }
+    if (role === 'institution_admin') {
+      if (!instName.trim()) return setError('Please enter your institution name.');
+      if (!instCity.trim()) return setError('Please enter the institution city.');
+      if (!instEmail.trim()) return setError('Please enter a contact email for the institution.');
+    }
+    if (role === 'parent' && parentChildId.trim()) {
+      const res = sendChildLinkRequest(parentChildId);
+      setParentMsg(res.message);
+      if (!res.ok) { setError(res.message); return; }
+    }
+
+    setLoading(true);
+    setTimeout(() => {
+      completeOnboarding({
+        role,
+        targetExam: role === 'student' ? targetExam : undefined,
+        standardClass: role === 'student' ? standardClass : undefined,
+        name: name.trim(),
+        subject: role === 'teacher' ? teacherSubject : undefined,
+        qualifications: role === 'teacher' ? teacherQual.trim() : undefined,
+        experience: role === 'teacher' ? teacherExp.trim() : undefined,
+        designation: role === 'institution_admin' ? designation : undefined,
+        institution:
+          role === 'institution_admin'
+            ? {
+                name: instName.trim(),
+                type: instType,
+                city: instCity.trim(),
+                contactEmail: instEmail.trim(),
+                contactPhone: instPhone.trim(),
+                establishedYear: instYear ? Number(instYear) : undefined,
+              }
+            : undefined,
+      });
+      setLoading(false);
+    }, 350);
+  };
+
+  const CLASS_6_TO_12 = ['Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12'];
+  const classOptions = React.useMemo(() => {
+    if (currentUser.accountType === 'institution') return classes;
+    const extras = classes.filter((c) => !CLASS_6_TO_12.includes(c));
+    return [...CLASS_6_TO_12, ...extras];
+  }, [classes, currentUser.accountType]);
+
+  const inputCls =
+    'w-full py-2.5 px-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-blue-500';
+
+  const roleCards: { id: UserRole; icon: React.ReactNode; title: string; desc: string; color: string }[] = [
+    { id: 'student', icon: <GraduationCap className="w-6 h-6" />, title: 'Student', desc: 'Prepare for exams, PYQs, tests', color: 'text-blue-400' },
+    { id: 'parent', icon: <Users className="w-6 h-6" />, title: 'Parent', desc: 'Monitor child progress & reports', color: 'text-emerald-400' },
+    { id: 'teacher', icon: <UserIcon className="w-6 h-6" />, title: 'Teacher', desc: 'Create tests, answer doubts', color: 'text-purple-400' },
+    { id: 'institution_admin', icon: <Building2 className="w-6 h-6" />, title: 'Institution', desc: 'Manage batches & students', color: 'text-amber-400' },
+  ];
+
+  const roleTitle = roleCards.find((r) => r.id === role)?.title || 'Student';
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 font-sans">
+      <div className="w-full max-w-lg">
+        {/* Header */}
+        <div className="text-center mb-6">
+          <div className="mx-auto w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-cyan-500/30 mb-3">
+            <Sparkles className="w-7 h-7 text-white" />
+          </div>
+          <h1 className="text-2xl font-bold text-white">Welcome to School-Connect!</h1>
+          <p className="text-sm text-slate-400 mt-1">Let's set up your profile so we can show the right dashboard.</p>
+          <p className="text-[11px] text-slate-500 mt-2">
+            Signed in as <span className="text-cyan-300">{currentUser.email}</span>
+          </p>
+        </div>
+
+        {/* Card */}
+        <form onSubmit={handleFinish} className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-2xl">
+          {/* Progress dots */}
+          <div className="flex items-center justify-center gap-2" aria-label={`Step ${step} of ${TOTAL_STEPS}`}>
+            {Array.from({ length: TOTAL_STEPS }, (_, i) => i + 1).map((s) => (
+              <span
+                key={s}
+                className={`h-2.5 rounded-full transition-all duration-300 ${
+                  step === s ? 'w-7 bg-blue-500' : step > s ? 'w-2.5 bg-blue-400/60' : 'w-2.5 bg-slate-700'
+                }`}
+              />
+            ))}
+          </div>
+          <p className="text-center text-[11px] uppercase tracking-wide text-slate-500">
+            Step {step} of {TOTAL_STEPS}
+          </p>
+
+          {/* STEP 1: Name + Role */}
+          {step === 1 && (
+            <>
+              <div>
+                <label className="block text-slate-400 mb-1 text-xs font-semibold">Your Name</label>
+                <input
+                  type="text"
+                  placeholder="e.g. Aarav Sharma"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className={inputCls}
+                  autoFocus
+                />
+              </div>
+
+              <div>
+                <label className="block text-slate-400 mb-2 text-xs font-semibold">Select your role</label>
+                <div className="grid grid-cols-2 gap-2.5">
+                  {roleCards.map((r) => (
+                    <button
+                      key={r.id}
+                      type="button"
+                      onClick={() => setRole(r.id)}
+                      className={`p-3 rounded-xl border text-left transition ${
+                        role === r.id ? 'bg-blue-600/20 border-blue-500 ring-1 ring-blue-500' : 'bg-slate-800 border-slate-700 hover:border-slate-600'
+                      }`}
+                    >
+                      <div className={`mb-1.5 ${r.color}`}>{r.icon}</div>
+                      <span className="block font-bold text-white text-sm">{r.title}</span>
+                      <span className="text-[10px] text-slate-400">{r.desc}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+
+          {/* STEP 2: Role-specific details */}
+          {step === 2 && (
+            <>
+              {role === 'student' && (
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-slate-400 mb-1 text-xs font-semibold">Target Exam</label>
+                    <select value={targetExam} onChange={(e: any) => setTargetExam(e.target.value)} className={inputCls}>
+                      {exams.map((ex) => (<option key={ex} value={ex}>{ex}</option>))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-slate-400 mb-1 text-xs font-semibold">Class / Standard</label>
+                    <select value={standardClass} onChange={(e) => setStandardClass(e.target.value)} className={inputCls}>
+                      {classOptions.map((c) => (<option key={c} value={c}>{c}</option>))}
+                    </select>
+                  </div>
+                </div>
+              )}
+
+              {role === 'teacher' && (
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-slate-400 mb-1 text-xs font-semibold">Subject</label>
+                    <select value={teacherSubject} onChange={(e: any) => setTeacherSubject(e.target.value)} className={inputCls}>
+                      {(['Physics', 'Chemistry', 'Mathematics', 'Biology'] as SubjectName[]).map((s) => (<option key={s} value={s}>{s}</option>))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-slate-400 mb-1 text-xs font-semibold">Qualifications</label>
+                    <input type="text" placeholder="e.g. M.Sc Physics, B.Ed" value={teacherQual} onChange={(e) => setTeacherQual(e.target.value)} className={inputCls} />
+                  </div>
+                  <div>
+                    <label className="block text-slate-400 mb-1 text-xs font-semibold">Experience</label>
+                    <input type="text" placeholder="e.g. 6 years teaching JEE Physics" value={teacherExp} onChange={(e) => setTeacherExp(e.target.value)} className={inputCls} />
+                  </div>
+                </div>
+              )}
+
+              {role === 'parent' && (
+                <div className="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30">
+                  <label className="block text-emerald-300 mb-1.5 text-xs font-semibold flex items-center gap-1.5">
+                    <Hash className="w-3.5 h-3.5" /> Add your child (by School-Connect ID)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. SC-STU-4821"
+                    value={parentChildId}
+                    onChange={(e) => setParentChildId(e.target.value)}
+                    className={inputCls}
+                  />
+                  <p className="text-[10px] text-emerald-200/70 mt-1.5">
+                    A link request will be sent. Your child will appear once they accept it. (Optional)
+                  </p>
+                  {parentMsg && (
+                    <p className={`text-[11px] mt-1.5 ${parentMsg.toLowerCase().includes('sent') ? 'text-emerald-300' : 'text-amber-300'}`}>
+                      {parentMsg}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {role === 'institution_admin' && (
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-slate-400 mb-1 text-xs font-semibold">Institution Name</label>
+                    <input type="text" placeholder="e.g. Apex Science Academy" value={instName} onChange={(e) => setInstName(e.target.value)} className={inputCls} />
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label className="block text-slate-400 mb-1 text-xs font-semibold">Type</label>
+                      <select value={instType} onChange={(e) => setInstType(e.target.value as Institution['type'])} className={inputCls}>
+                        <option value="School">School</option>
+                        <option value="Coaching Institute">Coaching Institute</option>
+                        <option value="Tuition Center">Tuition Center</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-slate-400 mb-1 text-xs font-semibold">City</label>
+                      <input type="text" placeholder="e.g. Kota" value={instCity} onChange={(e) => setInstCity(e.target.value)} className={inputCls} />
+                    </div>
+                    <div>
+                      <label className="block text-slate-400 mb-1 text-xs font-semibold">Contact Email</label>
+                      <input type="email" placeholder="office@institution.in" value={instEmail} onChange={(e) => setInstEmail(e.target.value)} className={inputCls} />
+                    </div>
+                    <div>
+                      <label className="block text-slate-400 mb-1 text-xs font-semibold">Contact Phone</label>
+                      <input type="tel" placeholder="e.g. 9876543210" value={instPhone} onChange={(e) => setInstPhone(e.target.value)} className={inputCls} />
+                    </div>
+                    <div>
+                      <label className="block text-slate-400 mb-1 text-xs font-semibold">Established Year</label>
+                      <input type="number" placeholder="e.g. 2005" value={instYear} onChange={(e) => setInstYear(e.target.value)} className={inputCls} />
+                    </div>
+                    <div>
+                      <label className="block text-slate-400 mb-1 text-xs font-semibold">Your Designation</label>
+                      <select value={designation} onChange={(e) => setDesignation(e.target.value)} className={inputCls}>
+                        {['Principal', 'Director', 'Coordinator', 'Administrator', 'Owner'].map((d) => (
+                          <option key={d} value={d}>{d}</option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+
+          {/* STEP 3: Review */}
+          {step === 3 && (
+            <div className="space-y-2 rounded-xl bg-slate-800/60 border border-slate-700 p-4 text-sm">
+              <div className="flex justify-between"><span className="text-slate-400">Name</span><span className="text-white font-semibold">{name || '—'}</span></div>
+              <div className="flex justify-between"><span className="text-slate-400">Role</span><span className="text-white font-semibold">{roleTitle}</span></div>
+              {role === 'student' && (
+                <>
+                  <div className="flex justify-between"><span className="text-slate-400">Target Exam</span><span className="text-white">{targetExam}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-400">Class</span><span className="text-white">{standardClass}</span></div>
+                </>
+              )}
+              {role === 'teacher' && (
+                <div className="flex justify-between"><span className="text-slate-400">Subject</span><span className="text-white">{teacherSubject}</span></div>
+              )}
+              {role === 'institution_admin' && (
+                <div className="flex justify-between"><span className="text-slate-400">Institution</span><span className="text-white">{instName || '—'}</span></div>
+              )}
+              <p className="text-[11px] text-slate-500 pt-1">Review your details, then finish to open your dashboard.</p>
+            </div>
+          )}
+
+          {error && <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">{error}</div>}
+
+          {step < 3 ? (
+            <div className="flex gap-2">
+              {step > 1 && (
+                <button
+                  type="button"
+                  onClick={back}
+                  className="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold border border-slate-700 transition flex items-center justify-center gap-1.5"
+                >
+                  <ArrowLeft className="w-4 h-4" /> Back
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={next}
+                className="flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-md shadow-blue-600/30 transition flex items-center justify-center gap-2"
+              >
+                <span>Next</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={back}
+                className="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold border border-slate-700 transition flex items-center justify-center gap-1.5"
+              >
+                <ArrowLeft className="w-4 h-4" /> Back
+              </button>
+              <button
+                type="submit"
+                disabled={loading}
+                className="flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-md shadow-blue-600/30 transition flex items-center justify-center gap-2 disabled:opacity-60"
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Setting up…
+                  </>
+                ) : (
+                  <>
+                    <span>Continue to {role === 'parent' ? 'Parent Mirror' : role === 'teacher' ? 'Teacher Portal' : role === 'institution_admin' ? 'Institution Portal' : 'Dashboard'}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </div>
+          )}
+        </form>
+      </div>
+    </div>
+  );
+};
