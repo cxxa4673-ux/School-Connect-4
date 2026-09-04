@@ -555,6 +555,35 @@ const sanitizeArray = (input: any, maxItems = 50, itemMaxLength = 500): string[]
     .slice(0, maxItems);
 };
 
+/**
+ * Parse a Gemini JSON-mode response robustly.
+ *
+ * Even with `responseMimeType: 'application/json'` the model occasionally wraps
+ * the payload in ```json fences or leaves a trailing comma. A naive
+ * `JSON.parse(response.text)` throws in those cases and the route silently
+ * downgraded to the built-in fallback — so a correctly configured API key still
+ * looked "broken". This strips fences and trailing commas before parsing.
+ */
+const parseAiJson = (text: string | undefined | null): Record<string, any> => {
+  let raw = String(text ?? '').trim();
+  if (!raw) return {};
+
+  // Strip a markdown code fence if present.
+  const fence = raw.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+  if (fence) raw = fence[1].trim();
+
+  // Remove trailing commas (before a closing } or ]) that JSON rejects.
+  raw = raw.replace(/,\s*([}\]])/g, '$1');
+
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch (err) {
+    console.warn('[parseAiJson] could not parse model output:', String(text ?? '').slice(0, 300));
+    return {};
+  }
+};
+
 // ---------------------------------------------------------------------------
 // REAL linear-equation solver (single variable).
 // Solves "ax + b = c" style problems step-by-step WITHOUT needing Gemini, so
@@ -1074,6 +1103,20 @@ app.get('/api/health', (req: Request, res: Response) => {
     environment: IS_PROD ? 'production' : 'development',
     timestamp: new Date().toISOString(),
     correlationId: (req as any).correlationId,
+    ai: {
+      configured: Boolean(process.env.GEMINI_API_KEY),
+      model: GEMINI_MODEL,
+    },
+  });
+});
+
+// 6a. AI status — lets the client / Settings verify that a real API key is
+// wired up and which model will actually answer (rather than the fallback).
+app.get('/api/ai/status', (_req: Request, res: Response) => {
+  res.json({
+    configured: Boolean(process.env.GEMINI_API_KEY),
+    model: GEMINI_MODEL,
+    freeaiConfigured: Boolean(process.env.FREEAI_API_KEY),
   });
 });
 
@@ -2496,7 +2539,8 @@ Teacher Assistant Guidelines:
 2. Generate high-yield classroom questions, Daily Practice Problems (DPPs), diagnostic quizzes with full pedagogical solution keys, and common student traps clearly marked.
 3. Provide insightful batch analytics: highlight error patterns, concept confusion, and differentiated strategies for struggling vs top students.
 4. If an image is provided: extract the question, solve it thoroughly, highlight student failure points, and suggest 2 similar variant questions for classroom practice.
-5. Maintain a professional, academic, and structured educator tone.`;
+5. Format every formula and equation in LaTeX (inline $...$ or display $$...$$) — fractions, roots, integrals, units and chemical equations must all use LaTeX.
+6. Maintain a professional, academic, and structured educator tone.`;
 
           roleSuggestedActions = [
             { label: 'Create Practice DPP / Quiz', action: 'OPEN_CREATE_TEST' },
@@ -2530,7 +2574,7 @@ Key Objectives:
    - Give a structured step-by-step solution.
    - Highlight the correct option (A/B/C/D) or numerical answer in **bold**.
    - Include any high-yield shortcut trick or exam pitfall to avoid.
-3. Format equations cleanly using standard text/markdown notation.
+3. Format EVERY formula and equation in LaTeX: use single dollar signs for inline math (e.g. $F = ma$) and double dollar signs for a display equation on its own line (e.g. $$E = mc^2$$). Never use $ for currency. Always use LaTeX for fractions (\\frac), roots (\\sqrt), exponents (x^2), integrals (\\int), and chemistry notation.
 4. Keep explanations crisp, fast, and structured (under 300 words unless full derivation requested).`;
 
           roleSuggestedActions = [
@@ -2689,6 +2733,8 @@ Score: ${score}/${maxScore} (${accuracy}% accuracy)
 Subject breakdown: ${JSON.stringify(subjectScores)}
 Incorrect Questions Data: ${JSON.stringify(incorrectDetails)}
 
+Use LaTeX between single dollar signs ($...$) for any formulas in the string fields.
+
 Provide a structured JSON response with:
 1. "weakTopics": list of 3-4 specific micro-topics where student lost marks.
 2. "strengths": list of 2-3 topics with high accuracy.
@@ -2704,9 +2750,10 @@ Provide a structured JSON response with:
       },
     });
 
-    const parsed = JSON.parse(response.text || '{}');
+    const parsed = parseAiJson(response.text);
     res.json(parsed);
-  } catch {
+  } catch (err) {
+    console.warn('[weakness-analysis] Gemini call failed:', err);
     res.json({
       weakTopics: ['Ray Optics (Curved surfaces)', 'Thermodynamic work integrals', 'Definite Integrals'],
       strengths: ['Electrostatics', 'Periodic Table', 'Coordinate Geometry'],
@@ -2757,8 +2804,9 @@ Output valid JSON with structure:
       config: { responseMimeType: 'application/json' },
     });
 
-    res.json(JSON.parse(response.text || '{}'));
-  } catch {
+    res.json(parseAiJson(response.text));
+  } catch (err) {
+    console.warn('[smart-revision] Gemini call failed:', err);
     res.json({
       days: [
         { day: 'Day 1 (Today)', subject: 'Physics', topic: 'Ray Optics - Lens Maker Formula & Prism', timeEstimate: '45 mins', taskType: 'PYQ Drill (15 Questions)' },
@@ -2818,8 +2866,9 @@ Return valid JSON with keys:
       config: { responseMimeType: 'application/json' },
     });
 
-    res.json(JSON.parse(response.text || '{}'));
-  } catch {
+    res.json(parseAiJson(response.text));
+  } catch (err) {
+    console.warn('[progress-report] Gemini call failed:', err);
     res.json({
       reportTitle: `Weekly Progress Guard Report: Student`,
       generatedDate: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
@@ -2873,6 +2922,8 @@ Question: ${questionText}
 Options: ${JSON.stringify(options)}
 Correct Answer: Option ${correctOption + 1} (${options[correctOption] || ''})
 
+Use LaTeX between single dollar signs ($...$) for every formula, equation, unit and chemical symbol in the string fields.
+
 Provide JSON:
 {
   "conceptTitle": string,
@@ -2888,8 +2939,9 @@ Provide JSON:
       config: { responseMimeType: 'application/json' },
     });
 
-    res.json(JSON.parse(response.text || '{}'));
-  } catch {
+    res.json(parseAiJson(response.text));
+  } catch (err) {
+    console.warn('[explain-question] Gemini call failed:', err);
     res.json({
       conceptTitle: `${subject} - Core Concept`,
       intuition: 'Apply fundamental definition and substitute standard values.',
