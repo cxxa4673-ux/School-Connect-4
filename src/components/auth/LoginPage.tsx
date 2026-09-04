@@ -198,15 +198,16 @@ export const LoginPage: React.FC = () => {
             <AuthForm onSuccess={() => {}} />
           </div>
 
-          {import.meta.env.DEV && (
-            <button
-              type="button"
-              onClick={() => { sessionStorage.setItem('sc_dev_demo', '1'); window.location.reload(); }}
-              className="w-full mt-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition"
-            >
-              Explore with demo data (dev only)
-            </button>
-          )}
+          {/* ✨ Quick demo entry — opens the animated dashboards with sample data.
+              Works in dev and on the hosted preview (no real backend/account needed). */}
+          <button
+            type="button"
+            onClick={() => { sessionStorage.setItem('sc_dev_demo', '1'); window.location.href = '/?demo=1'; }}
+            className="w-full mt-3 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold border border-blue-400/40 shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            Explore demo dashboards (Student · Parent · Teacher · Admin)
+          </button>
 
           <p className="text-center text-[11px] text-slate-600 mt-4">
             © {new Date().getFullYear()} School-Connect · Secure Academic CBT Platform
