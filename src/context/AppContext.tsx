@@ -1456,7 +1456,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCurrentUser((prev) => ({
       ...prev,
       incomingChildRequests: (prev.incomingChildRequests || []).filter((r) => r.id !== requestId),
-      linkedChildIds: prev.linkedChildIds ? [...prev.linkedChildIds, parentId].filter(Boolean) : [parentId].filter(Boolean),
+      linkedChildIds: prev.linkedChildIds
+        ? [...prev.linkedChildIds, parentId].filter((x): x is string => typeof x === 'string')
+        : [parentId].filter((x): x is string => typeof x === 'string'),
     }));
   };
 

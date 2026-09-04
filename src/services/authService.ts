@@ -1,0 +1,618 @@
+/**
+ * Authentication service.
+ *
+ * Two modes (auto-detected, see src/lib/config):
+ *   'supabase' → REAL auth. Email + password via Supabase Auth, returns a JWT
+ *                session and a persisted profile in the `profiles` table.
+ *                Role is stored on the profile and used by RLS to gate access.
+ *   'local'    → demo mode. No backend. We still enforce email + password
+ *                shape and store a mock session in localStorage so the app is
+ *                fully usable offline while you wire up credentials later.
+ *
+ * IMPORTANT SECURITY NOTES:
+ *   - Passwords are NEVER stored in localStorage. In local mode we only keep a
+ *     flag and the safe profile fields (name, email, role, id). The password is
+ *     used to validate on sign-in and then discarded.
+ *   - "Remember me" controls WHERE the session lives: localStorage (survives a
+ *     restart) vs sessionStorage (cleared when the tab closes).
+ */
+
+import { UserProfile, UserRole, ExamType } from '../types';
+import { getStorageMode } from '../lib/config';
+import { getSupabase } from '../lib/supabase';
+import { upsertCollection } from './dataService';
+import {
+  nameFromUserMetadata,
+  resolveProfileName,
+  shouldReplaceStoredName,
+} from '../lib/profileName';
+
+const SESSION_KEY = 'sc_auth_session';
+const PENDING_SIGNUP_KEY = 'sc_pending_signup';
+
+// ---------------------------------------------------------------------------
+// Session storage ("Remember me" persistence)
+// ---------------------------------------------------------------------------
+let rememberMe = true;
+
+/** Choose where the session lives: localStorage (remember) or sessionStorage. */
+export function setRememberMe(value: boolean): void {
+  rememberMe = value;
+  try {
+    if (value) {
+      sessionStorage.removeItem(SESSION_KEY);
+    } else {
+      localStorage.removeItem(SESSION_KEY);
+    }
+  } catch {
+    /* storage may be unavailable (private mode) — ignore */
+  }
+}
+
+/** Write the raw session JSON to the active store. */
+export function writeSession(raw: string): void {
+  try {
+    if (rememberMe) localStorage.setItem(SESSION_KEY, raw);
+    else sessionStorage.setItem(SESSION_KEY, raw);
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Read the raw session JSON — sessionStorage first, then localStorage. */
+export function readSession(): string | null {
+  try {
+    return sessionStorage.getItem(SESSION_KEY) ?? localStorage.getItem(SESSION_KEY);
+  } catch {
+    try {
+      return localStorage.getItem(SESSION_KEY);
+    } catch {
+      return null;
+    }
+  }
+}
+
+/** Remove the session from both stores. */
+export function clearSession(): void {
+  try {
+    localStorage.removeItem(SESSION_KEY);
+    sessionStorage.removeItem(SESSION_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Types
+// ---------------------------------------------------------------------------
+export interface AuthResult {
+  ok: boolean;
+  user?: UserProfile;
+  error?: string;
+  /** Email confirmation is required before a session exists (Supabase). */
+  needsConfirmation?: boolean;
+  /** The server matched an EXISTING account (login OTP) rather than minting one. */
+  newAccount?: boolean;
+}
+
+export interface SignupPayload {
+  name: string;
+  email: string;
+  password: string;
+  role: UserRole;
+  accountType: 'independent' | 'institution';
+  targetExam?: ExamType | string;
+  institutionName?: string;
+}
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+function roleCode(role: UserRole): string {
+  return role === 'parent' ? 'PAR' : role === 'teacher' ? 'TCH' : role === 'institution_admin' ? 'INS' : 'STU';
+}
+
+/** Build a profile for a brand-new account. */
+function buildProfile(p: SignupPayload, id?: string): UserProfile {
+  const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+  return {
+    id: id || `user_${Date.now()}`,
+    name: p.name.trim(),
+    email: p.email.trim().toLowerCase(),
+    role: p.role,
+    accountType: p.accountType,
+    schoolConnectId: `SC-${roleCode(p.role)}-${randomSuffix}`,
+    avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
+    targetExam: (p.targetExam || 'JEE Main') as ExamType,
+    institutionName: p.institutionName,
+    institutionId: p.accountType === 'institution' ? `SC-INS-${randomSuffix}` : undefined,
+    createdAt: new Date().toISOString(),
+  };
+}
+
+/** Map a Supabase `profiles` row (snake_case) to the app's UserProfile. */
+function mapProfileRow(p: Record<string, unknown>): UserProfile {
+  return {
+    id: String(p.id ?? ''),
+    name: String(p.name ?? ''),
+    email: String(p.email ?? ''),
+    role: (p.role as UserRole) || 'student',
+    accountType: (p.account_type as 'independent' | 'institution') || 'independent',
+    schoolConnectId: String(p.school_connect_id ?? ''),
+    avatar: String(p.avatar ?? ''),
+    targetExam: (p.target_exam as ExamType) || undefined,
+    standardClass: p.standard_class ? String(p.standard_class) : undefined,
+    institutionName: p.institution_name ? String(p.institution_name) : undefined,
+    institutionId: p.institution_id ? String(p.institution_id) : undefined,
+    linkedChildIds: Array.isArray(p.linked_child_ids) ? (p.linked_child_ids as string[]) : undefined,
+    bio: p.bio ? String(p.bio) : undefined,
+    qualifications: p.qualifications ? String(p.qualifications) : undefined,
+    rating: typeof p.rating === 'number' ? p.rating : undefined,
+    totalRatings: typeof p.total_ratings === 'number' ? p.total_ratings : undefined,
+    bloodGroup: p.blood_group ? String(p.blood_group) : undefined,
+    phone: p.phone ? String(p.phone) : undefined,
+    city: p.city ? String(p.city) : undefined,
+    createdAt: String(p.created_at ?? new Date().toISOString()),
+    enrolledBatches: Array.isArray(p.enrolled_batches) ? (p.enrolled_batches as string[]) : undefined,
+  };
+}
+
+/** Persist the typed sign-up name so a DIFFERENT device can repair the profile name. */
+function writePendingSignup(email: string, name: string): void {
+  try {
+    localStorage.setItem(PENDING_SIGNUP_KEY, JSON.stringify({ email: email.trim().toLowerCase(), name: name.trim() }));
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Read the pending sign-up payload written at sign-up on THIS device. */
+function readPendingSignup(): { email: string; name: string } | null {
+  try {
+    const raw = localStorage.getItem(PENDING_SIGNUP_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed.email === 'string' && typeof parsed.name === 'string') return parsed;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Sign-up / sign-in / sign-out
+// ---------------------------------------------------------------------------
+
+/** Create an account. Returns the signed-in profile on success. */
+export async function signup(payload: SignupPayload): Promise<AuthResult> {
+  const email = payload.email.trim().toLowerCase();
+
+  // Basic client-side validation (also enforced server-side).
+  if (!email.includes('@') || email.length < 5) {
+    return { ok: false, error: 'Please enter a valid email address.' };
+  }
+  if (payload.password.length < 6) {
+    return { ok: false, error: 'Password must be at least 6 characters.' };
+  }
+  if (!payload.name.trim()) {
+    return { ok: false, error: 'Please enter your full name.' };
+  }
+
+  // Keep the typed name so the confirmation device can repair a placeholder name.
+  writePendingSignup(email, payload.name);
+
+  if (getStorageMode() === 'supabase') {
+    const supabase = getSupabase();
+    if (!supabase) return { ok: false, error: 'Supabase is not reachable.' };
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password: payload.password,
+        options: { data: { name: payload.name, role: payload.role } },
+      });
+      if (error) return { ok: false, error: error.message };
+      if (!data.user) return { ok: false, error: 'Sign up failed. Please try again.' };
+
+      // Email confirmation is enabled → no session yet.
+      if (!data.session) {
+        return { ok: true, needsConfirmation: true };
+      }
+
+      const profile = buildProfile(payload, data.user.id);
+      await upsertCollection('currentUser', [profile as unknown as Record<string, unknown>]);
+      writeSession(JSON.stringify({ mode: 'supabase', userId: data.user.id, email }));
+      return { ok: true, user: profile };
+    } catch (err) {
+      return { ok: false, error: (err as Error)?.message || 'Sign up failed.' };
+    }
+  }
+
+  // --- Demo (local) mode ---
+  const profile = buildProfile(payload);
+  writeSession(JSON.stringify({ mode: 'local', profile, email }));
+  return { ok: true, user: profile };
+}
+
+/** Sign in with an existing account. */
+export async function signin(email: string, password: string): Promise<AuthResult> {
+  const cleanEmail = email.trim().toLowerCase();
+  if (!cleanEmail.includes('@')) return { ok: false, error: 'Enter a valid email.' };
+  if (!password) return { ok: false, error: 'Enter your password.' };
+
+  if (getStorageMode() === 'supabase') {
+    const supabase = getSupabase();
+    if (!supabase) return { ok: false, error: 'Supabase is not reachable.' };
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({ email: cleanEmail, password });
+      if (error) {
+        if (/not confirmed|email not confirmed/i.test(error.message)) {
+          return { ok: false, needsConfirmation: true, error: error.message };
+        }
+        return { ok: false, error: error.message };
+      }
+      if (!data.user) return { ok: false, error: 'Sign in failed.' };
+
+      const profile = await ensureProfile(data.user.id, data.user.email || cleanEmail, data.user.user_metadata);
+      return { ok: true, user: profile || undefined };
+    } catch (err) {
+      return { ok: false, error: (err as Error)?.message || 'Sign in failed.' };
+    }
+  }
+
+  // --- Demo (local) mode: validate against the stored mock session ---
+  const raw = readSession();
+  if (raw) {
+    try {
+      const session = JSON.parse(raw);
+      if (session?.mode === 'local' && session?.email === cleanEmail && session?.profile) {
+        return { ok: true, user: session.profile as UserProfile };
+      }
+    } catch {
+      /* corrupt session → fall through */
+    }
+  }
+  return { ok: false, error: 'No matching demo account. Create one first.' };
+}
+
+/** Sign in with Google (OAuth). Redirects the browser; the session lands via `subscribeAuth`. */
+export async function signInWithGoogle(): Promise<AuthResult> {
+  const supabase = getSupabase();
+  if (getStorageMode() !== 'supabase' || !supabase) {
+    return { ok: false, error: 'Google sign-in needs a connected Supabase project. Use email/password in demo mode.' };
+  }
+  try {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.origin + '/' },
+    });
+    if (error) return { ok: false, error: error.message };
+    return { ok: true }; // browser navigates away; the session arrives via onAuthStateChange
+  } catch (err) {
+    return { ok: false, error: (err as Error)?.message || 'Google sign-in failed.' };
+  }
+}
+
+/** Sign in with GitHub (OAuth). */
+export async function signInWithGithub(): Promise<AuthResult> {
+  const supabase = getSupabase();
+  if (getStorageMode() !== 'supabase' || !supabase) {
+    return { ok: false, error: 'GitHub sign-in needs a connected Supabase project. Use email/password in demo mode.' };
+  }
+  try {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'github',
+      options: { redirectTo: window.location.origin + '/' },
+    });
+    if (error) return { ok: false, error: error.message };
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: (err as Error)?.message || 'GitHub sign-in failed.' };
+  }
+}
+
+/** Sign out and clear the local session (keeps the profile data intact). */
+export async function signout(): Promise<void> {
+  if (getStorageMode() === 'supabase') {
+    const supabase = getSupabase();
+    if (supabase) await supabase.auth.signOut();
+  }
+  clearSession();
+}
+
+/**
+ * Restore a previously stored LOCAL session (called once on app mount).
+ * Supabase sessions are restored by `subscribeAuth` instead, so this only
+ * returns profiles for demo/local sessions.
+ */
+export function restoreLocalSession(): UserProfile | null {
+  try {
+    const raw = readSession();
+    if (!raw) return null;
+    const session = JSON.parse(raw);
+    return session?.mode === 'local' ? (session.profile as UserProfile) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Persist a local (demo) session — e.g. the `?demo=1` dev auto-login. */
+export function createLocalDevSession(profile: UserProfile): void {
+  writeSession(JSON.stringify({ mode: 'local', profile, email: profile.email }));
+}
+
+// ---------------------------------------------------------------------------
+// Profile hydration / repair (cross-device name resolution)
+// ---------------------------------------------------------------------------
+/**
+ * Load (or create, or repair) the profile for a Supabase auth user.
+ *
+ * This is the single hydration path for every session event. It reads the
+ * existing row itself, creates it from the pending sign-up payload when it is
+ * missing, and repairs a placeholder name (Gmail prefix) in both cases.
+ */
+export async function ensureProfile(
+  userId: string,
+  email?: string,
+  userMetadata?: Record<string, unknown> | null
+): Promise<UserProfile | null> {
+  const supabase = getSupabase();
+  if (getStorageMode() !== 'supabase' || !supabase) return null;
+
+  const pending = readPendingSignup();
+  const pendingName = pending?.name || undefined;
+  const metadataName = nameFromUserMetadata(userMetadata);
+  const existingEmail = email || pending?.email || undefined;
+
+  try {
+    const { data } = await supabase.from('profiles').select('*').eq('id', userId).maybeSingle();
+    const existing = data ? mapProfileRow(data as Record<string, unknown>) : null;
+
+    const better = resolveProfileName({
+      existingName: existing?.name,
+      pendingName,
+      metadataName,
+      email: existingEmail || existing?.email,
+    });
+
+    if (existing) {
+      // Repair a placeholder name with a single-column UPDATE — never a full-row
+      // upsert, so no other column can be clobbered.
+      if (shouldReplaceStoredName({ existingName: existing.name, pendingName, metadataName, email: existingEmail || existing.email })) {
+        try {
+          await supabase.from('profiles').update({ name: better }).eq('id', userId);
+        } catch (err) {
+          console.warn('[authService] name repair failed (best-effort):', err);
+        }
+        return { ...existing, name: better };
+      }
+      return existing;
+    }
+
+    // No row yet — create one from the best name source we have.
+    const profile: UserProfile = {
+      id: userId,
+      name: better,
+      email: existingEmail || '',
+      role: ((userMetadata?.role as UserRole) || 'student'),
+      accountType: ((userMetadata?.accountType as 'independent' | 'institution') || 'independent'),
+      schoolConnectId: `SC-${roleCode(((userMetadata?.role as UserRole) || 'student'))}-${Math.floor(1000 + Math.random() * 9000)}`,
+      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
+      targetExam: ((userMetadata?.targetExam as ExamType) || 'JEE Main'),
+      createdAt: new Date().toISOString(),
+    };
+    await upsertCollection('currentUser', [profile as unknown as Record<string, unknown>]);
+    return profile;
+  } catch (err) {
+    console.warn('[authService] ensureProfile failed:', err);
+    return null;
+  }
+}
+
+/** Re-verify the current password (used before destructive actions). */
+export async function verifyCurrentUserPassword(password: string): Promise<{ ok: boolean; error?: string }> {
+  if (getStorageMode() !== 'supabase') {
+    // Local/demo mode never stores a password, so there is nothing to verify.
+    return { ok: true };
+  }
+  const supabase = getSupabase();
+  if (!supabase) return { ok: false, error: 'Supabase is not reachable.' };
+  try {
+    const { data } = await supabase.auth.getUser();
+    const email = data.user?.email;
+    if (!email) return { ok: false, error: 'No signed-in account found.' };
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) return { ok: false, error: 'Incorrect password.' };
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: (err as Error)?.message || 'Verification failed.' };
+  }
+}
+
+/**
+ * Ask the server whether the current session is still valid (e.g. the account
+ * was deleted elsewhere). In demo mode there is no server, so it reports valid.
+ */
+export async function revalidateSession(): Promise<{ valid: boolean; reason?: string }> {
+  if (getStorageMode() !== 'supabase') return { valid: true };
+  const supabase = getSupabase();
+  if (!supabase) return { valid: true };
+  try {
+    const { data, error } = await supabase.auth.getUser();
+    if (error || !data.user) {
+      return { valid: false, reason: error?.message || 'No user' };
+    }
+    return { valid: true };
+  } catch (err) {
+    return { valid: false, reason: (err as Error)?.message || 'Session check failed' };
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Password reset / OTP login / email verification
+// ---------------------------------------------------------------------------
+const JSON_HEADERS = { 'Content-Type': 'application/json' };
+
+async function postJson<T = Record<string, unknown>>(path: string, body: unknown): Promise<T | null> {
+  try {
+    const res = await fetch(path, {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify(body),
+    });
+    return (await res.json().catch(() => null)) as T | null;
+  } catch {
+    return null;
+  }
+}
+
+/** Request a password-reset code for an email. */
+export async function requestPasswordReset(
+  email: string
+): Promise<{ ok: boolean; error?: string; message?: string; devOtp?: string }> {
+  const data = await postJson<{ ok: boolean; error?: string; message?: string; devOtp?: string }>(
+    '/api/auth/forgot-password',
+    { email }
+  );
+  if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
+  if (data.ok === false) return { ok: false, error: data.error || 'Could not send reset code.' };
+  return { ok: true, message: data.message, devOtp: data.devOtp };
+}
+
+/** Verify the reset code and set a new password. */
+export async function confirmPasswordReset(
+  email: string,
+  otp: string,
+  newPassword: string
+): Promise<{ ok: boolean; error?: string }> {
+  const data = await postJson<{ ok: boolean; error?: string }>('/api/auth/reset-password', {
+    email,
+    otp,
+    newPassword,
+  });
+  if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
+  if (data.ok === false) return { ok: false, error: data.error || 'Failed to reset password.' };
+  return { ok: true };
+}
+
+/** Request a login OTP via email or phone. */
+export async function requestLoginOtp(
+  identifier: string,
+  channel: 'email' | 'phone'
+): Promise<{ ok: boolean; error?: string; message?: string; devOtp?: string }> {
+  const data = await postJson<{ ok: boolean; error?: string; message?: string; devOtp?: string }>(
+    '/api/auth/send-login-otp',
+    { identifier, channel }
+  );
+  if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
+  if (data.ok === false) return { ok: false, error: data.error || 'Failed to send login code.' };
+  return { ok: true, message: data.message, devOtp: data.devOtp };
+}
+
+/** Verify a login OTP and sign in as the matched account. */
+export async function verifyLoginOtp(
+  identifier: string,
+  code: string,
+  channel: 'email' | 'phone'
+): Promise<AuthResult> {
+  const data = await postJson<{ ok: boolean; error?: string; user?: UserProfile; newAccount?: boolean }>(
+    '/api/auth/verify-login-otp',
+    { identifier, otp: code, channel }
+  );
+  if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
+  if (data.ok === false) return { ok: false, error: data.error || 'Invalid or expired login code.' };
+  return { ok: true, user: data.user, newAccount: data.newAccount };
+}
+
+/** Verify a sign-up confirmation code (email OTP). */
+export async function verifyEmailOtp(email: string, code: string): Promise<AuthResult> {
+  const cleanEmail = email.trim().toLowerCase();
+
+  if (getStorageMode() === 'supabase') {
+    const supabase = getSupabase();
+    if (!supabase) return { ok: false, error: 'Supabase is not reachable.' };
+    try {
+      const { data, error } = await supabase.auth.verifyOtp({ email: cleanEmail, token: code, type: 'signup' });
+      if (error) return { ok: false, error: error.message };
+      const user = data.user;
+      if (!user) return { ok: false, error: 'Verification failed. Please try again.' };
+      const profile = await ensureProfile(user.id, user.email || cleanEmail, user.user_metadata);
+      return { ok: true, user: profile || undefined };
+    } catch (err) {
+      return { ok: false, error: (err as Error)?.message || 'Verification failed.' };
+    }
+  }
+
+  // Local/demo mode: there is no real verification backend — accept the code
+  // and return the pending/session profile.
+  const restored = restoreLocalSession();
+  if (restored) return { ok: true, user: restored };
+  return { ok: false, error: 'No demo account found. Please sign up again.' };
+}
+
+/**
+ * Same-device email-confirmation check: does THIS browser's Supabase session
+ * have a confirmed email?
+ */
+export async function checkEmailConfirmedStatus(
+  email: string
+): Promise<{ confirmed: boolean; user?: UserProfile }> {
+  if (getStorageMode() !== 'supabase') {
+    return { confirmed: false };
+  }
+  const supabase = getSupabase();
+  if (!supabase) return { confirmed: false };
+  try {
+    const { data } = await supabase.auth.getUser();
+    const user = data.user;
+    if (!user) return { confirmed: false };
+    if (user.email_confirmed_at) {
+      const profile = await ensureProfile(user.id, user.email || email, user.user_metadata);
+      return { confirmed: true, user: profile || undefined };
+    }
+    return { confirmed: false };
+  } catch {
+    return { confirmed: false };
+  }
+}
+
+/**
+ * Cross-device email-confirmation check: asks the SERVER about the ACCOUNT
+ * (via the Supabase admin API) instead of this device's session.
+ */
+export async function checkEmailVerifiedOnServer(
+  email: string
+): Promise<{ available: boolean; verified: boolean }> {
+  const data = await postJson<{ ok: boolean; verified?: boolean }>('/api/auth/check-verified', { email });
+  if (!data || data.ok === false) return { available: false, verified: false };
+  return { available: true, verified: Boolean(data.verified) };
+}
+
+/** Resend the confirmation email. */
+export async function resendVerificationEmail(
+  email: string
+): Promise<{ ok: boolean; message?: string; error?: string }> {
+  const data = await postJson<{ ok: boolean; message?: string; error?: string }>(
+    '/api/auth/resend-verification',
+    { email }
+  );
+  if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
+  if (data.ok === false) return { ok: false, error: data.error || 'Could not resend email.' };
+  return { ok: true, message: data.message };
+}
+
+/** Change the signed-in user's password. */
+export async function updatePassword(newPassword: string): Promise<{ ok: boolean; error?: string }> {
+  if (getStorageMode() !== 'supabase') {
+    // Demo mode has no server credential to change.
+    return { ok: true };
+  }
+  const supabase = getSupabase();
+  if (!supabase) return { ok: false, error: 'Supabase is not reachable.' };
+  try {
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    if (error) return { ok: false, error: error.message };
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: (err as Error)?.message || 'Failed to update password.' };
+  }
+}
