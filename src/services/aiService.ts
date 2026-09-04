@@ -155,3 +155,63 @@ export async function getWeaknessAnalysis(
   });
   return data;
 }
+
+// ---------------------------------------------------------------------------
+// Simple one-shot helpers (`askAI` / `generateStudyHelp` / `solveDoubt`).
+//
+// These keep the same public API shape as the old browser-side service, but
+// they call the SERVER's `/api/ai/chat` instead of talking to Google directly.
+// Two reasons the browser-side version was removed:
+//   1. `VITE_GEMINI_API_KEY` ships inside the JS bundle, so anyone can copy the
+//      key from DevTools and drain your Gemini billing.
+//   2. `gemini-pro` is a retired model — it now returns 404. The server uses
+//      `GEMINI_MODEL` (default `gemini-3.7-flash`) via `@google/genai`.
+// ---------------------------------------------------------------------------
+
+export interface AIResponse {
+  text: string;
+  error?: string;
+  source?: 'gemini' | 'freeai' | 'fallback';
+}
+
+/** One-shot question → answer through the server-side AI. */
+export async function askAI(
+  prompt: string,
+  opts?: { role?: UserRole; exam?: ExamType; userId?: string }
+): Promise<AIResponse> {
+  try {
+    const message: AIChatMessage = {
+      id: `msg_ai_${Date.now()}`,
+      sender: 'user',
+      text: prompt,
+      timestamp: new Date().toISOString(),
+    };
+    const reply = await sendAIChatMessage(
+      [message],
+      opts?.role || 'student',
+      opts?.exam || 'JEE Main',
+      opts?.userId || ''
+    );
+    return { text: reply };
+  } catch (error) {
+    console.error('AI Service Error:', error);
+    return {
+      text: 'Sorry, AI service is temporarily unavailable.',
+      error: String(error),
+    };
+  }
+}
+
+/** Short study help for a topic (Hinglish, examples, under 200 words). */
+export async function generateStudyHelp(topic: string, subject: string): Promise<AIResponse> {
+  const prompt = `You are a helpful tutor. Explain ${topic} for ${subject} subject in simple Hindi and English mix. Keep it under 200 words and use examples.`;
+  return askAI(prompt);
+}
+
+/** Answer a student doubt with a clear step-by-step explanation. */
+export async function solveDoubt(question: string): Promise<AIResponse> {
+  const prompt = `You are a study helper. Answer this student doubt in simple language with examples:\n\nQuestion: ${question}\n\nGive a clear, step-by-step answer in under 300 words.`;
+  return askAI(prompt);
+}
+
+export default { askAI, generateStudyHelp, solveDoubt, sendAIChatMessage };
