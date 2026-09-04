@@ -4,6 +4,7 @@ import * as Sentry from '@sentry/react';
 import App from './App.tsx';
 import {ErrorBoundary} from './components/layout/ErrorBoundary.tsx';
 import {initAnalytics} from './lib/analytics';
+import {AuthProvider} from './context/AuthContext';  // ✅ ADDED - Auth ke liye
 import './index.css';
 
 // Initialise product analytics (no-op unless VITE_ANALYTICS_KEY is configured).
@@ -24,7 +25,10 @@ if (sentryDsn) {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
-      <App />
+      {/* ✅ AuthProvider wrap kiya - taaki pura app ko auth state mile */}
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </ErrorBoundary>
   </StrictMode>,
 );
