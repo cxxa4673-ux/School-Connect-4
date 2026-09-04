@@ -1,40 +1,273 @@
-import {BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
-import {AuthGuard} from './components/AuthGuard';
-import {Login} from './pages/Login';
-import {Signup} from './pages/Signup';
-import {Home} from './pages/Home';
-import {Navbar} from './components/Navbar';
-import {Toaster} from 'sonner';
+/**
+ * School-Connect application shell.
+ *
+ * Single-state router (no react-router): AppContext exposes `currentView` /
+ * `setCurrentView`, kept in sync with the address bar (see lib/viewRoute.ts).
+ * Views are lazy-loaded and cross-fade through an <AnimatePresence> wrapper so
+ * switching dashboards/sections feels smooth rather than snapping.
+ */
+import React, { Suspense, lazy } from 'react';
+import { AppProvider, useApp } from './context/AppContext';
+// ✨ Animation: AnimatePresence drives smooth fade transitions between views (spec #8)
+import { AnimatePresence } from 'motion/react';
+import { PageTransition } from './components/ui/animations';
 
-function App() {
-  return (
-    <BrowserRouter>
-      {/* Toast notifications ke liye */}
-      <Toaster position="top-center" richColors />
-      
-      {/* Navbar har page pe dikhega */}
-      <Navbar />
-      
-      <Routes>
-        {/* Public routes (bina login ke bhi accessible) */}
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-        
-        {/* Protected routes (sirf login ke baad hi accessible) */}
-        <Route
-          path="/"
-          element={
-            <AuthGuard>
-              <Home />
-            </AuthGuard>
+import { Navbar } from './components/layout/Navbar';
+import { Sidebar } from './components/layout/Sidebar';
+import { MobileBottomNavigation } from './components/layout/MobileBottomNavigation';
+import { AuthModal } from './components/modals/AuthModal';
+import { ProfileModal } from './components/modals/ProfileModal';
+import { RoleSwitcherBottomSheet } from './components/layout/RoleSwitcherBottomSheet';
+import { LoginPage } from './components/auth/LoginPage';
+import { OnboardingPage } from './components/auth/OnboardingPage';
+import { LegalPage } from './components/layout/LegalPages';
+import { NotFoundView } from './components/layout/NotFoundView';
+
+// Heavy / infrequently-visited views are lazy-loaded to keep the initial bundle lean.
+const StudentDashboard = lazy(() =>
+  import('./components/dashboard/StudentDashboard').then((m) => ({ default: m.StudentDashboard }))
+);
+const ParentDashboard = lazy(() =>
+  import('./components/dashboard/ParentDashboard').then((m) => ({ default: m.ParentDashboard }))
+);
+const TeacherDashboard = lazy(() =>
+  import('./components/dashboard/TeacherDashboard').then((m) => ({ default: m.TeacherDashboard }))
+);
+const InstitutionDashboard = lazy(() =>
+  import('./components/dashboard/InstitutionDashboard').then((m) => ({ default: m.InstitutionDashboard }))
+);
+const StudyHub = lazy(() => import('./components/study/StudyHub').then((m) => ({ default: m.StudyHub })));
+const RevisionHub = lazy(() =>
+  import('./components/study/RevisionHub').then((m) => ({ default: m.RevisionHub }))
+);
+const NCERTHub = lazy(() => import('./components/study/NCERTHub').then((m) => ({ default: m.NCERTHub })));
+const PYQExplorer = lazy(() => import('./components/pyq/PYQExplorer').then((m) => ({ default: m.PYQExplorer })));
+const TestSeriesList = lazy(() =>
+  import('./components/test-engine/TestSeriesList').then((m) => ({ default: m.TestSeriesList }))
+);
+const CBTTestEngine = lazy(() =>
+  import('./components/test-engine/CBTTestEngine').then((m) => ({ default: m.CBTTestEngine }))
+);
+const TestResultView = lazy(() =>
+  import('./components/test-engine/TestResultView').then((m) => ({ default: m.TestResultView }))
+);
+const SyllabusTracker = lazy(() =>
+  import('./components/syllabus/SyllabusTracker').then((m) => ({ default: m.SyllabusTracker }))
+);
+const DoubtChatSystem = lazy(() =>
+  import('./components/chat/DoubtChatSystem').then((m) => ({ default: m.DoubtChatSystem }))
+);
+const TestHistoryView = lazy(() =>
+  import('./components/history/TestHistoryView').then((m) => ({ default: m.TestHistoryView }))
+);
+const BookmarksView = lazy(() =>
+  import('./components/bookmarks/BookmarksView').then((m) => ({ default: m.BookmarksView }))
+);
+const DailyGoalsTracker = lazy(() =>
+  import('./components/goals/DailyGoalsTracker').then((m) => ({ default: m.DailyGoalsTracker }))
+);
+const StudentMarketplaceView = lazy(() =>
+  import('./components/marketplace/StudentMarketplaceView').then((m) => ({ default: m.StudentMarketplaceView }))
+);
+const AITools = lazy(() => import('./components/ai/AITools').then((m) => ({ default: m.AITools })));
+const ConnectAIAssistant = lazy(() =>
+  import('./components/ai/ConnectAIAssistant').then((m) => ({ default: m.ConnectAIAssistant }))
+);
+
+/** Centered spinner shown while a lazy view loads. */
+const ViewFallback: React.FC = () => (
+  <div className="flex items-center justify-center py-24">
+    <div className="h-10 w-10 animate-spin rounded-full border-2 border-slate-700 border-t-blue-400" />
+  </div>
+);
+
+/**
+ * Maps the current AppView (and the active role) to the lazy component that
+ * should fill the main content area. Called unconditionally (hooks rule).
+ */
+const useActiveViewElement = (): React.ReactNode => {
+  const { currentView } = useApp();
+
+  // Role-home aliases: parent / teacher / institution land in their own portal.
+  switch (currentView) {
+    // ----- Student -----
+    case 'dashboard':
+      return <StudentDashboard />;
+    case 'study':
+      return <StudyHub />;
+    case 'revise':
+      return <RevisionHub />;
+    case 'ncert':
+      return <NCERTHub />;
+    case 'pyq':
+      return <PYQExplorer />;
+    case 'test-series':
+      return <TestSeriesList />;
+    case 'student-marketplace':
+      return <StudentMarketplaceView />;
+    case 'cbt-engine':
+    case 'cbt-live':
+      return <CBTTestEngine />;
+    case 'test-result':
+      return <TestResultView />;
+    case 'syllabus':
+      return <SyllabusTracker />;
+    case 'doubt-chat':
+    case 'chat':
+      return <DoubtChatSystem />;
+    case 'history':
+      return <TestHistoryView />;
+    case 'bookmarks':
+      return <BookmarksView />;
+    case 'daily-goals':
+      return <DailyGoalsTracker />;
+    case 'ai-tools':
+      return <AITools />;
+    // ----- Legal -----
+    case 'tos':
+      return <LegalPage kind="terms" />;
+    case 'privacy':
+      return <LegalPage kind="privacy" />;
+    // ----- Parent portal (tabbed dashboard) -----
+    case 'parent-mirror':
+    case 'parent-reports':
+    case 'parent-link':
+    case 'parent-tests':
+      return (
+        <ParentDashboard
+          initialTab={
+            currentView === 'parent-reports'
+              ? 'reports'
+              : currentView === 'parent-link'
+              ? 'link'
+              : currentView === 'parent-tests'
+              ? 'tests'
+              : 'overview'
           }
         />
-        
-        {/* Koi bhi galat URL ho toh home pe bhej do */}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
+      );
+    // ----- Teacher portal (tabbed dashboard) -----
+    case 'teacher-portal':
+    case 'teacher-batches':
+    case 'teacher-create-question':
+    case 'teacher-create-test':
+    case 'teacher-doubts':
+    case 'teacher-marketplace':
+      return (
+        <TeacherDashboard
+          initialTab={
+            currentView === 'teacher-batches'
+              ? 'batches'
+              : currentView === 'teacher-create-question'
+              ? 'create-question'
+              : currentView === 'teacher-create-test'
+              ? 'create-test'
+              : currentView === 'teacher-doubts'
+              ? 'doubts'
+              : currentView === 'teacher-marketplace'
+              ? 'marketplace'
+              : 'overview'
+          }
+        />
+      );
+    // ----- Institution portal (tabbed dashboard) -----
+    case 'institution-portal':
+    case 'institution-batches':
+    case 'institution-students':
+    case 'institution-faculty':
+    case 'institution-tests':
+    case 'institution-settings':
+      return (
+        <InstitutionDashboard
+          initialTab={
+            currentView === 'institution-students'
+              ? 'students'
+              : currentView === 'institution-faculty'
+              ? 'faculty'
+              : currentView === 'institution-tests'
+              ? 'tests'
+              : currentView === 'institution-settings'
+              ? 'settings'
+              : 'batches'
+          }
+        />
+      );
+    default:
+      return <NotFoundView />;
+  }
+};
+
+/** Views where the floating AI assistant is intentionally not mounted. */
+const NO_ASSISTANT_VIEWS = new Set(['doubt-chat', 'chat', 'teacher-doubts', 'cbt-engine', 'cbt-live']);
+
+/**
+ * The authenticated app: navbar + sidebar shell around the active view.
+ * The whole content area is wrapped in <AnimatePresence> so view changes
+ * cross-fade smoothly (spec #8).
+ */
+const AppShell: React.FC = () => {
+  const { currentView, isAuthLoading, isAuthenticated, needsOnboarding } = useApp();
+  // Resolved unconditionally so hook order never changes between renders.
+  const activeView = useActiveViewElement();
+
+  // Full-screen gates take over the whole window (no sidebar/navbar chrome).
+  if (isAuthLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-950">
+        <div className="h-12 w-12 animate-spin rounded-full border-2 border-slate-700 border-t-blue-400" />
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <LoginPage />;
+  }
+
+  if (needsOnboarding) {
+    return <OnboardingPage />;
+  }
+
+  const showAssistant = !NO_ASSISTANT_VIEWS.has(currentView);
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+      {/* ✨ Animation: navbar slides down from top on load (0.6s) */}
+      <Navbar />
+
+      <div className="flex flex-1 min-h-0">
+        <Sidebar />
+
+        <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10">
+          {/* ✨ Animation: AnimatePresence cross-fade between views/dashboards (spec #8) */}
+          <AnimatePresence mode="wait">
+            <PageTransition key={currentView}>
+              <Suspense fallback={<ViewFallback />}>{activeView}</Suspense>
+            </PageTransition>
+          </AnimatePresence>
+        </main>
+      </div>
+
+      {/* Mobile bottom tab bar */}
+      <MobileBottomNavigation />
+
+      {/* Global overlays */}
+      <AuthModal />
+      <ProfileModal />
+      <RoleSwitcherBottomSheet />
+      {showAssistant && (
+        <Suspense fallback={null}>
+          <ConnectAIAssistant />
+        </Suspense>
+      )}
+    </div>
+  );
+};
+
+/** Root component — wraps everything in the single global AppProvider. */
+export default function App() {
+  return (
+    <AppProvider>
+      <AppShell />
+    </AppProvider>
   );
 }
-
-export default App;

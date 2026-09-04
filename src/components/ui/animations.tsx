@@ -1,0 +1,292 @@
+/**
+ * Shared motion/animation primitives for School-Connect.
+ *
+ * Every reusable animation in the app lives here so dashboards, cards, lists
+ * and buttons share the same premium, spring-based feel. Built on the new
+ * `motion/react` package (NOT the legacy `framer-motion` import).
+ */
+
+import React from 'react';
+// ✨ Animation library: motion/react (the new Framer Motion package name)
+import { motion, AnimatePresence, type HTMLMotionProps, type Variants } from 'motion/react';
+import confetti from 'canvas-confetti';
+
+/* ------------------------------------------------------------------ *
+ * Shared spring / tween presets (semantic names, reused everywhere)
+ * ------------------------------------------------------------------ */
+
+// ✨ Animation: page load — fade in + slide up, 0.5s (spec #1)
+export const pageLoadTransition = { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const };
+
+// ✨ Animation: button spring — stiffness 400 gives a snappy hover/tap pop (spec #2)
+export const buttonSpring = { type: 'spring' as const, stiffness: 400, damping: 22, mass: 0.8 };
+
+// ✨ Animation: card hover lift spring — stiffness 300 for a soft, premium float (spec #3)
+export const cardSpring = { type: 'spring' as const, stiffness: 300, damping: 24 };
+
+// ✨ Animation: streak counter spring — stiffness 200 for a playful number pop (spec #5)
+export const streakSpring = { type: 'spring' as const, stiffness: 200, damping: 14 };
+
+// ✨ Animation: navbar slide-down — 0.6s entrance (spec #7)
+export const navbarSlideDuration = 0.6;
+
+/* ------------------------------------------------------------------ *
+ * 1. PAGE LOAD — fade in + slide up wrapper (spec #1)
+ * ------------------------------------------------------------------ */
+
+/**
+ * ✨ Animation: PageLoadFade — dashboard content fades in and slides up
+ * smoothly on mount (opacity 0→1, y 24→0, 0.5s). Wrap any role dashboard's
+ * root content in this.
+ */
+export const PageLoadFade: React.FC<{ children: React.ReactNode; className?: string }> = ({
+  children,
+  className,
+}) => (
+  <motion.div
+    className={className}
+    initial={{ opacity: 0, y: 24 }} // ✨ Animation: start transparent & 24px lower
+    animate={{ opacity: 1, y: 0 }} // ✨ Animation: settle to natural position
+    transition={pageLoadTransition}
+  >
+    {children}
+  </motion.div>
+);
+
+/* ------------------------------------------------------------------ *
+ * 2. BUTTON — hover scale 1.05 / tap scale 0.95, spring 400 (spec #2)
+ * ------------------------------------------------------------------ */
+
+interface AnimatedButtonProps extends HTMLMotionProps<'button'> {
+  children: React.ReactNode;
+}
+
+/**
+ * ✨ Animation: AnimatedButton — scales UP to 1.05x on hover and DOWN to
+ * 0.95x on tap/click with a stiffness-400 spring. Drop-in replacement for a
+ * plain <button>; all native props (onClick, disabled, type, aria-*) pass
+ * straight through.
+ */
+export const AnimatedButton: React.FC<AnimatedButtonProps> = ({ children, className, ...rest }) => (
+  <motion.button
+    className={className}
+    whileHover={{ scale: 1.05 }} // ✨ Animation: hover grow
+    whileTap={{ scale: 0.95 }} // ✨ Animation: press shrink
+    transition={buttonSpring} // ✨ Animation: spring stiffness 400
+    {...rest}
+  >
+    {children}
+  </motion.button>
+);
+
+/* ------------------------------------------------------------------ *
+ * 3. CARD — hover lift y:-8 + deeper shadow, spring 300 (spec #3)
+ * ------------------------------------------------------------------ */
+
+interface AnimatedCardProps extends HTMLMotionProps<'div'> {
+  children: React.ReactNode;
+  /** Lift amount in px on hover (defaults to the spec's -8). */
+  lift?: number;
+}
+
+/**
+ * ✨ Animation: AnimatedCard — floats UP 8px on hover while its shadow
+ * deepens, on a stiffness-300 spring. Use for stats cards, goal cards,
+ * exam cards and test cards.
+ */
+export const AnimatedCard: React.FC<AnimatedCardProps> = ({
+  children,
+  className,
+  lift = -8,
+  ...rest
+}) => (
+  <motion.div
+    className={className}
+    initial={{ boxShadow: '0 1px 3px rgba(0,0,0,0.25)' }}
+    whileHover={{
+      y: lift, // ✨ Animation: lift up -8px
+      scale: 1.01, // ✨ Animation: subtle grow
+      boxShadow: '0 18px 38px -12px rgba(0,0,0,0.55)', // ✨ Animation: shadow deepens while hovering
+    }}
+    whileTap={{ scale: 0.99 }} // ✨ Animation: gentle press feedback
+    transition={cardSpring} // ✨ Animation: spring stiffness 300
+    {...rest}
+  >
+    {children}
+  </motion.div>
+);
+
+/* ------------------------------------------------------------------ *
+ * 4. STAGGER LIST — items slide in from left, 0.1s apart (spec #4)
+ * ------------------------------------------------------------------ */
+
+// ✨ Animation: parent container staggers each child by 0.1s
+export const staggerContainerVariants: Variants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1, delayChildren: 0.05 }, // ✨ Animation: 0.1s delay between items
+  },
+};
+
+// ✨ Animation: each item slides in from the left (x: -20)
+export const staggerItemVariants: Variants = {
+  hidden: { opacity: 0, x: -20 }, // ✨ Animation: start 20px to the left, invisible
+  show: {
+    opacity: 1,
+    x: 0,
+    transition: { type: 'spring', stiffness: 260, damping: 24 },
+  },
+  exit: { opacity: 0, x: -20, transition: { duration: 0.15 } },
+};
+
+/**
+ * ✨ Animation: StaggerList — wraps a collection; its <StaggerItem> children
+ * appear one-by-one, sliding in from the left with 0.1s between each.
+ */
+export const StaggerList: React.FC<{ children: React.ReactNode; className?: string }> = ({
+  children,
+  className,
+}) => (
+  <motion.div
+    className={className}
+    variants={staggerContainerVariants}
+    initial="hidden"
+    animate="show"
+  >
+    {children}
+  </motion.div>
+);
+
+/**
+ * ✨ Animation: StaggerItem — a single row of a StaggerList. Slides in from
+ * the left (x: -20) when its turn in the 0.1s stagger comes. Accepts all the
+ * usual div props (onClick, key, aria-*, etc.) so it can wrap a clickable row.
+ */
+export const StaggerItem: React.FC<HTMLMotionProps<'div'>> = ({ children, className, ...rest }) => (
+  <motion.div className={className} variants={staggerItemVariants} layout {...rest}>
+    {children}
+  </motion.div>
+);
+
+/* ------------------------------------------------------------------ *
+ * 5. STREAK COUNTER — springy spin/scale when the number changes (spec #5)
+ * ------------------------------------------------------------------ */
+
+/**
+ * ✨ Animation: StreakCounter — whenever `value` changes, the 🔥 counter
+ * pops with a scale + spin keyframe on a stiffness-200 spring.
+ */
+export const StreakCounter: React.FC<
+  HTMLMotionProps<'span'> & { value: number }
+> = ({ value, className, children, ...rest }) => (
+  <motion.span
+    className={className}
+    key={value} // ✨ Animation: remount on value change retriggers the pop
+    initial={{ scale: 0.6, rotate: -12 }} // ✨ Animation: start small & tilted
+    animate={{ scale: 1, rotate: 0 }} // ✨ Animation: spin/scale back to rest
+    transition={streakSpring} // ✨ Animation: spring stiffness 200
+    style={{ display: 'inline-block' }}
+    {...rest}
+  >
+    {children ?? value}
+  </motion.span>
+);
+
+/* ------------------------------------------------------------------ *
+ * 6. GOAL COMPLETE CONFETTI — 100 particles, spread 70, origin y 0.6 (spec #6)
+ * ------------------------------------------------------------------ */
+
+/**
+ * ✨ Animation: fireGoalConfetti — celebratory burst fired the moment a
+ * daily goal is completed. 100 particles, 70° spread, originating at 60%
+ * of the viewport height, with a 2-second animation duration.
+ */
+export const fireGoalConfetti = (): void => {
+  try {
+    // A short side burst plus the central fan keeps the celebration alive for
+    // the full 2 seconds while honouring the exact spec (100 / 70 / y 0.6).
+    confetti({
+      particleCount: 100, // ✨ Animation: 100 confetti particles
+      spread: 70, // ✨ Animation: 70° fan spread
+      origin: { y: 0.6 }, // ✨ Animation: burst originates at 60% viewport height
+      startVelocity: 42,
+      ticks: 120, // ✨ Animation: ~2 second particle lifetime
+      scalar: 1.1,
+      colors: ['#38bdf8', '#a78bfa', '#34d399', '#fbbf24', '#f472b6', '#60a5fa'],
+      disableForReducedMotion: true,
+    });
+    // Gentle delayed sparkle so the on-screen celebration lasts ~2 seconds.
+    window.setTimeout(() => {
+      confetti({
+        particleCount: 40,
+        angle: 60,
+        spread: 55,
+        origin: { x: 0, y: 0.7 },
+        ticks: 90,
+        colors: ['#38bdf8', '#a78bfa', '#34d399', '#fbbf24'],
+        disableForReducedMotion: true,
+      });
+      confetti({
+        particleCount: 40,
+        angle: 120,
+        spread: 55,
+        origin: { x: 1, y: 0.7 },
+        ticks: 90,
+        colors: ['#f472b6', '#60a5fa', '#34d399', '#fbbf24'],
+        disableForReducedMotion: true,
+      });
+    }, 350);
+  } catch {
+    /* confetti is decorative — never break a goal completion for it */
+  }
+};
+
+/* ------------------------------------------------------------------ *
+ * 7. NAVBAR — slide down from the top on page load, 0.6s (spec #7)
+ * ------------------------------------------------------------------ */
+
+/**
+ * ✨ Animation: NavbarSlideDown — the top navbar slides down from above
+ * (y: -100% → 0) over 0.6 seconds when the app first loads.
+ */
+export const NavbarSlideDown: React.FC<{ children: React.ReactNode; className?: string }> = ({
+  children,
+  className,
+}) => (
+  <motion.div
+    className={className}
+    initial={{ y: '-100%', opacity: 0 }} // ✨ Animation: start hidden above the viewport
+    animate={{ y: 0, opacity: 1 }} // ✨ Animation: slide down into place
+    transition={{ duration: navbarSlideDuration, ease: [0.22, 1, 0.36, 1] }}
+  >
+    {children}
+  </motion.div>
+);
+
+/* ------------------------------------------------------------------ *
+ * 8. SMOOTH PAGE TRANSITIONS — AnimatePresence fade between views (spec #8)
+ * ------------------------------------------------------------------ */
+
+/** Re-export so views can build enter/exit transitions from one place. */
+export { AnimatePresence };
+
+/**
+ * ✨ Animation: PageTransition — fades (and lightly slides) a view in/out.
+ * Pair with <AnimatePresence mode="wait"> keyed by the current view so
+ * switching dashboards/views cross-fades smoothly instead of snapping.
+ */
+export const PageTransition: React.FC<{ children: React.ReactNode; className?: string }> = ({
+  children,
+  className,
+}) => (
+  <motion.div
+    className={className}
+    initial={{ opacity: 0, y: 12 }} // ✨ Animation: entering view fades + rises
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: -8 }} // ✨ Animation: leaving view fades + lifts
+    transition={{ duration: 0.35, ease: 'easeOut' }}
+  >
+    {children}
+  </motion.div>
+);

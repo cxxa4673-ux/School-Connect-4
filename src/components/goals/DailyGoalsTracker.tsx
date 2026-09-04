@@ -3,6 +3,15 @@ import { useApp } from '../../context/AppContext';
 import { todaysGoals, todayGoalProgress } from '../../lib/dailyGoals';
 import { DailyGoal } from '../../types';
 import { Plus, Flame, CircleCheck as CheckCircle2, Trash2 } from 'lucide-react';
+// ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists, streak pop, confetti)
+import {
+  PageLoadFade,
+  AnimatedButton,
+  StaggerList,
+  StaggerItem,
+  StreakCounter,
+  fireGoalConfetti,
+} from '../ui/animations';
 
 export const DailyGoalsTracker: React.FC = () => {
   const { dailyGoals, toggleGoal, addDailyGoal, deleteDailyGoal, currentUser } = useApp();
@@ -38,7 +47,33 @@ export const DailyGoalsTracker: React.FC = () => {
   const visibleGoals = todaysGoals(dailyGoals);
   const { done: completedGoalsCount, pct: progressPct } = todayGoalProgress(dailyGoals);
 
+  /** Consecutive days (ending today or yesterday) with a completed daily goal. */
+  const currentStreakDays = (() => {
+    const doneDays = new Set(
+      dailyGoals.filter((g) => g.isDone && g.date).map((g) => String(g.date).slice(0, 10))
+    );
+    if (doneDays.size === 0) return 0;
+    const dayKey = (d: Date) => d.toISOString().slice(0, 10);
+    let streak = 0;
+    const cursor = new Date();
+    if (!doneDays.has(dayKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+    while (doneDays.has(dayKey(cursor))) {
+      streak += 1;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    return streak;
+  })();
+
+  // ✨ Animation: completing a goal fires the 100-particle confetti burst, then toggles state
+  const handleToggleGoal = (goalId: string) => {
+    const goal = dailyGoals.find((g) => g.id === goalId);
+    if (goal && !goal.isDone) fireGoalConfetti();
+    toggleGoal(goalId);
+  };
+
   return (
+    // ✨ Animation: page load — fade in + slide up (0.5s)
+    <PageLoadFade>
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Banner */}
       <div className="p-5 rounded-xl bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -58,25 +93,37 @@ export const DailyGoalsTracker: React.FC = () => {
           </p>
         </div>
 
-        <button
+        {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95, stiffness 400) */}
+        <AnimatedButton
           onClick={() => setIsAdding(!isAdding)}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md transition"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md"
         >
           <Plus className="w-4 h-4" />
           <span>{isAdding ? 'Close Goal Creator' : 'Add New Daily Goal'}</span>
-        </button>
+        </AnimatedButton>
       </div>
 
       {/* Progress Bar & Streak Card */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {/* ✨ Animation: streak card lifts on hover (spring 300) */}
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
-            <Flame className="w-6 h-6 fill-amber-400" />
+            {/* ✨ Animation: 🔥 flame pops (scale+spin, spring 200) when the streak changes */}
+            <StreakCounter value={currentStreakDays}>
+              <Flame className="w-6 h-6 fill-amber-400" />
+            </StreakCounter>
           </div>
           <div>
             <span className="text-xs text-slate-400">Current Study Streak</span>
-            <div className="text-xl font-black text-white">6 Days in a Row</div>
-            <span className="text-[10px] text-emerald-400 font-semibold">+1.5 hrs logged today</span>
+            {/* ✨ Animation: streak number spins/scales on change (spring stiffness 200) */}
+            <div className="text-xl font-black text-white">
+              <StreakCounter value={currentStreakDays}>
+                {currentStreakDays} Day{currentStreakDays === 1 ? '' : 's'} in a Row
+              </StreakCounter>
+            </div>
+            <span className="text-[10px] text-emerald-400 font-semibold">
+              {completedGoalsCount > 0 ? `${completedGoalsCount} goal${completedGoalsCount === 1 ? '' : 's'} done today` : 'Complete a goal today'}
+            </span>
           </div>
         </div>
 
@@ -150,21 +197,23 @@ export const DailyGoalsTracker: React.FC = () => {
             </div>
           </div>
 
-          <button
+          {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
+          <AnimatedButton
             type="submit"
-            className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition"
+            className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs"
           >
             Save Target
-          </button>
+          </AnimatedButton>
         </form>
       )}
 
       {/* Goals List */}
-      <div className="space-y-3">
+      {/* ✨ Animation: goals stagger in one-by-one (0.1s, slide from left); completing one fires confetti */}
+      <StaggerList className="space-y-3">
         {visibleGoals.map((goal) => (
-          <div
+          <StaggerItem
             key={goal.id}
-            onClick={() => toggleGoal(goal.id)}
+            onClick={() => handleToggleGoal(goal.id)}
             className={`p-4 rounded-xl border flex items-center justify-between cursor-pointer transition ${
               goal.isDone
                 ? 'bg-slate-900/60 border-slate-800 text-slate-500'
@@ -196,21 +245,23 @@ export const DailyGoalsTracker: React.FC = () => {
               <span className="text-xs px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300 font-medium">
                 {goal.category}
               </span>
-              <button
+              {/* ✨ Animation: spring icon button (hover 1.05 / tap 0.95) */}
+              <AnimatedButton
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   deleteDailyGoal(goal.id);
                 }}
-                className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800/80 transition"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800/80"
                 title="Delete Goal"
               >
                 <Trash2 className="w-3.5 h-3.5" />
-              </button>
+              </AnimatedButton>
             </div>
-          </div>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerList>
     </div>
+    </PageLoadFade>
   );
 };

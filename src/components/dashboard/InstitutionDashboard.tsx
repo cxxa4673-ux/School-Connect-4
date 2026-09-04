@@ -6,6 +6,17 @@ import { STUDENT_PARENT_DIRECTORY, CLASSMATE_DIRECTORY } from '../../data/mockDa
 import { isDemoUser } from '../../lib/userScope';
 import { ExamClassManager } from '../admin/ExamClassManager';
 import { fetchCollection } from '../../services/dataService';
+// ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
+import {
+  PageLoadFade,
+  AnimatedButton,
+  AnimatedCard,
+  StaggerList,
+  StaggerItem,
+  staggerItemVariants,
+} from '../ui/animations';
+// ✨ Animation: motion for <motion.tr> staggered table rows
+import { motion } from 'motion/react';
 
 interface AuditEntry {
   id: string;
@@ -164,6 +175,8 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   const visibleFaculty = isDemoUser(currentUser) ? facultyProfiles : [];
 
   return (
+    // ✨ Animation: page load — fade in + slide up (0.5s)
+    <PageLoadFade>
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Institution Banner */}
       <div className="p-5 rounded-xl bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -196,13 +209,14 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
         </div>
 
         <div className="flex items-center gap-2 w-full md:w-auto">
-          <button
+          {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95, stiffness 400) */}
+          <AnimatedButton
             onClick={() => setShowCreateBatch((v) => !v)}
-            className="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs shadow-md transition"
+            className="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs shadow-md"
           >
             <Plus className="w-4 h-4" />
             <span>{showCreateBatch ? 'Cancel' : 'Create New Batch'}</span>
-          </button>
+          </AnimatedButton>
         </div>
       </div>
 
@@ -249,9 +263,10 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               />
             </div>
           </div>
-          <button type="submit" className="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs">
+          {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
+          <AnimatedButton type="submit" className="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs">
             Create Batch
-          </button>
+          </AnimatedButton>
         </form>
       )}
 
@@ -293,12 +308,13 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               </option>
             ))}
           </select>
-          <button
+          {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
+          <AnimatedButton
             type="submit"
-            className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shrink-0 transition"
+            className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shrink-0"
           >
             Enroll Student
-          </button>
+          </AnimatedButton>
         </form>
       </div>
 
@@ -317,56 +333,50 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
 
       {/* Tabs: Batches | Students | Faculty Showcase | CBT Exams */}
       <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-xs font-semibold overflow-x-auto">
-        <button
+        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+        <AnimatedButton
           onClick={() => setActiveTab('batches')}
-          className={`px-3.5 py-1.5 rounded-lg transition ${
-            activeTab === 'batches' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
-          }`}
+          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'batches' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           Active Batches ({institution.batches.length})
-        </button>
-        <button
+        </AnimatedButton>
+        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+        <AnimatedButton
           onClick={() => setActiveTab('students')}
-          className={`px-3.5 py-1.5 rounded-lg transition ${
-            activeTab === 'students' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
-          }`}
+          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'students' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           Enrolled Students ({institution.totalStudents})
-        </button>
-        <button
+        </AnimatedButton>
+        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+        <AnimatedButton
           onClick={() => setActiveTab('faculty')}
-          className={`px-3.5 py-1.5 rounded-lg transition ${
-            activeTab === 'faculty' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
-          }`}
+          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'faculty' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           Showcase Faculty ({visibleFaculty.length})
-        </button>
-        <button
+        </AnimatedButton>
+        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+        <AnimatedButton
           onClick={() => setActiveTab('tests')}
-          className={`px-3.5 py-1.5 rounded-lg transition ${
-            activeTab === 'tests' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
-          }`}
+          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'tests' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           Institute CBT Exams & Ranks
-        </button>
-        <button
+        </AnimatedButton>
+        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+        <AnimatedButton
           onClick={() => setActiveTab('settings')}
-          className={`px-3.5 py-1.5 rounded-lg transition ${
-            activeTab === 'settings' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
-          }`}
+          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'settings' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           <Settings className="w-3.5 h-3.5 inline mr-1" />
           Exams & Classes
-        </button>
-        <button
+        </AnimatedButton>
+        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+        <AnimatedButton
           onClick={() => setActiveTab('audit')}
-          className={`px-3.5 py-1.5 rounded-lg transition ${
-            activeTab === 'audit' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
-          }`}
+          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'audit' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           <History className="w-3.5 h-3.5 inline mr-1" />
           Activity Log
-        </button>
+        </AnimatedButton>
       </div>
 
       {/* Tab: Activity Log (admin audit trail) */}
@@ -379,12 +389,13 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 Records of destructive/sensitive actions (delete test, remove item, remove exam/class). Append-only.
               </p>
             </div>
-            <button
+            {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
+            <AnimatedButton
               onClick={() => setActiveTab('audit')}
               className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold"
             >
               Refresh
-            </button>
+            </AnimatedButton>
           </div>
 
           {auditLoading ? (
@@ -394,9 +405,10 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               No admin actions have been logged yet. Actions appear here once Supabase is configured.
             </div>
           ) : (
-            <div className="space-y-2">
+            // ✨ Animation: audit entries stagger in one-by-one (0.1s, slide from left)
+            <StaggerList className="space-y-2">
               {auditLogs.map((entry) => (
-                <div key={entry.id} className="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-3 text-xs">
+                <StaggerItem key={entry.id} className="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-3 text-xs">
                   <div className="min-w-0">
                     <span className="font-bold text-white">{entry.action || 'action'}</span>
                     <span className="text-slate-400"> on {entry.targetTable} → {entry.targetId}</span>
@@ -404,9 +416,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                   <div className="text-slate-500 shrink-0 font-mono">
                     {entry.actorRole || '?'} · {entry.createdAt ? new Date(entry.createdAt).toLocaleString() : ''}
                   </div>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerList>
           )}
         </div>
       )}
@@ -424,17 +436,20 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               <Award className="w-4 h-4 text-amber-400" />
               <span>Institutional Mock Test Series & Batch Leaderboard</span>
             </h2>
-            <button
+            {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
+            <AnimatedButton
               onClick={() => setCurrentView('test-series')}
               className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold"
             >
               + Schedule Institute Test
-            </button>
+            </AnimatedButton>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* ✨ Animation: exam/test cards stagger in + lift on hover (spring 300) */}
+          <StaggerList className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {tests.slice(0, 2).map((t) => (
-              <div key={t.id} className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+              <StaggerItem key={t.id}>
+              <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
                 <div className="flex items-start justify-between">
                   <div>
                     <span className="text-[10px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-semibold border border-blue-500/30">
@@ -462,24 +477,28 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
 
                 <div className="flex items-center justify-between pt-1 text-xs">
                   <span className="text-slate-400 font-mono text-[11px]">Duration: {t.durationMinutes} mins</span>
-                  <button
+                  {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
+                  <AnimatedButton
                     onClick={() => setCurrentView('history')}
                     className="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-blue-300 text-xs font-medium"
                   >
                     View Rank List & Analytics
-                  </button>
+                  </AnimatedButton>
                 </div>
-              </div>
+              </AnimatedCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerList>
         </div>
       )}
 
       {/* Tab 1: Active Batches */}
+      {/* ✨ Animation: batch cards stagger in 0.1s apart + lift on hover */}
       {activeTab === 'batches' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {institution.batches.map((batch) => (
-            <div key={batch.id} className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+            <StaggerItem key={batch.id}>
+            <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
               <div className="flex items-start justify-between">
                 <div>
                   <span className="text-[10px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-semibold border border-blue-500/30">
@@ -501,22 +520,24 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               </div>
 
               <div className="flex items-center gap-2 pt-2">
-                <button
+                {/* ✨ Animation: spring action buttons (hover 1.05 / tap 0.95) */}
+                <AnimatedButton
                   onClick={() => setCurrentView('test-series')}
-                  className="flex-1 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition"
+                  className="flex-1 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200"
                 >
                   Assign CBT Test
-                </button>
-                <button
+                </AnimatedButton>
+                <AnimatedButton
                   onClick={() => setCurrentView('history')}
-                  className="py-1.5 px-2.5 rounded bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 text-xs font-semibold transition"
+                  className="py-1.5 px-2.5 rounded bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 text-xs font-semibold"
                 >
                   Report
-                </button>
+                </AnimatedButton>
               </div>
-            </div>
+            </AnimatedCard>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerList>
       )}
 
       {/* Tab 2: Enrolled Students */}
@@ -533,9 +554,17 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 <th className="py-2.5 px-3">Actions</th>
               </tr>
             </thead>
+            {/* ✨ Animation: student rows stagger in one-by-one (0.1s, slide from left) */}
             <tbody className="divide-y divide-slate-800/60">
-              {visibleStudents.map((stu) => (
-                <tr key={stu.id} className="hover:bg-slate-800/40 transition">
+              {visibleStudents.map((stu, idx) => (
+                <motion.tr
+                  key={stu.id}
+                  variants={staggerItemVariants}
+                  initial="hidden"
+                  animate="show"
+                  transition={{ delay: idx * 0.1 }}
+                  className="hover:bg-slate-800/40 transition"
+                >
                   <td className="py-3 px-3">
                     <div className="font-bold text-white">{stu.name}</div>
                     <div className="text-[10px] text-blue-400 font-mono">{stu.id}</div>
@@ -545,14 +574,15 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                   <td className="py-3 px-3 font-mono text-purple-400">{stu.percentile}</td>
                   <td className="py-3 px-3 text-slate-300">{stu.attendance}</td>
                   <td className="py-3 px-3">
-                    <button
+                    {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
+                    <AnimatedButton
                       onClick={() => setCurrentView('syllabus')}
                       className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-blue-300"
                     >
                       View Progress
-                    </button>
+                    </AnimatedButton>
                   </td>
-                </tr>
+                </motion.tr>
               ))}
             </tbody>
           </table>
@@ -560,10 +590,12 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       )}
 
       {/* Tab 3: Faculty Showcase */}
+      {/* ✨ Animation: faculty cards stagger in + lift on hover */}
       {activeTab === 'faculty' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {visibleFaculty.map((fac) => (
-            <div key={fac.id} className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+            <StaggerItem key={fac.id}>
+            <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
               <div className="flex items-center gap-3">
                 <img src={fac.avatar} alt={fac.name} className="w-12 h-12 rounded-full object-cover border border-purple-500/40" />
                 <div>
@@ -590,10 +622,12 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                   Verified Faculty
                 </span>
               </div>
-            </div>
+            </AnimatedCard>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerList>
       )}
     </div>
+    </PageLoadFade>
   );
 };

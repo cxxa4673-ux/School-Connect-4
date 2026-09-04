@@ -17,6 +17,9 @@ import {
   Menu,
   LogOut,
 } from 'lucide-react';
+// ✨ Animation: motion/react + navbar slide-down + spring buttons (spec #2 & #7)
+import { motion } from 'motion/react';
+import { navbarSlideDuration, StreakCounter, AnimatedButton } from '../ui/animations';
 
 export const Navbar: React.FC = () => {
   const {
@@ -133,7 +136,13 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-slate-900 border-b border-slate-800 text-slate-100 shadow-md">
+    // ✨ Animation: navbar slides down from the top on page load (y: -100% → 0, 0.6s)
+    <motion.header
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: navbarSlideDuration, ease: [0.22, 1, 0.36, 1] }}
+      className="sticky top-0 z-40 bg-slate-900 border-b border-slate-800 text-slate-100 shadow-md"
+    >
       <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 h-14 flex items-center justify-between gap-2">
         {/* Brand & 3-Line Menu Toggle */}
         <div className="flex items-center gap-2.5 sm:gap-3">
@@ -285,8 +294,13 @@ export const Navbar: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300">
-              <Flame className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-              <span className="font-semibold">{streakDays}-Day Streak</span>
+              {/* ✨ Animation: 🔥 + streak number pop (scale+spin, spring 200) when the streak changes */}
+              <StreakCounter value={streakDays}>
+                <Flame className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+              </StreakCounter>
+              <span className="font-semibold">
+                <StreakCounter value={streakDays}>{streakDays}-Day Streak</StreakCounter>
+              </span>
             </div>
           </div>
         )}
@@ -294,9 +308,10 @@ export const Navbar: React.FC = () => {
         {/* Right: Unique School-Connect ID, AI Assistant, Role Switcher, Profile */}
         <div className="flex items-center gap-2">
           {/* Unique School-Connect ID Pill */}
-          <button
+          {/* ✨ Animation: spring ID pill button (hover 1.05 / tap 0.95, stiffness 400) */}
+          <AnimatedButton
             onClick={copyConnectId}
-            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-blue-500/30 text-xs font-mono text-blue-300 transition group"
+            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-blue-500/30 text-xs font-mono text-blue-300 group"
             title="Click to copy your unique School-Connect ID for Parents or Institutions"
           >
             <span className="text-[10px] text-slate-400">ID:</span>
@@ -306,12 +321,13 @@ export const Navbar: React.FC = () => {
             ) : (
               <Copy className="w-3 h-3 text-slate-400 group-hover:text-blue-300" />
             )}
-          </button>
+          </AnimatedButton>
 
           {/* Proactive Connect AI Tutor Button (Navbar on Desktop, bottom bar on Mobile) */}
-          <button
+          {/* ✨ Animation: spring Connect AI button (hover 1.05 / tap 0.95) */}
+          <AnimatedButton
             onClick={() => setIsAIAssistantOpen(!isAIAssistantOpen)}
-            className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border transition ${
+            className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border ${
               isAIAssistantOpen
                 ? 'bg-blue-600 border-blue-500 text-white shadow-lg shadow-blue-500/20'
                 : 'bg-gradient-to-r from-blue-900/50 to-indigo-900/50 border-blue-500/40 text-blue-200 hover:border-blue-400'
@@ -319,7 +335,7 @@ export const Navbar: React.FC = () => {
           >
             <Sparkles className="w-3.5 h-3.5 text-blue-300 animate-pulse" />
             <span className="font-semibold">Connect AI</span>
-          </button>
+          </AnimatedButton>
 
           {/* Role Switcher Dropdown — demo/local + DEV build ONLY. Hidden in
               production ALWAYS (import.meta.env.DEV is false at build time), so
@@ -388,9 +404,10 @@ export const Navbar: React.FC = () => {
           )}
 
           {/* User Profile Avatar / Modal Trigger */}
-          <button
+          {/* ✨ Animation: spring avatar button (hover 1.05 / tap 0.95) */}
+          <AnimatedButton
             onClick={() => setIsProfileModalOpen(true)}
-            className="flex items-center gap-2 p-1 pl-1.5 rounded-md hover:bg-slate-800 transition border border-transparent hover:border-slate-700"
+            className="flex items-center gap-2 p-1 pl-1.5 rounded-md hover:bg-slate-800 border border-transparent hover:border-slate-700"
             title="Edit Profile"
           >
             <img
@@ -400,21 +417,22 @@ export const Navbar: React.FC = () => {
               decoding="async"
               className="w-7 h-7 shrink-0 rounded-full object-cover border border-blue-500/50"
             />
-          </button>
+          </AnimatedButton>
 
           {/* Sign Out (only for real, authenticated accounts) */}
           {isAuthenticated && (
-            <button
+            /* ✨ Animation: spring sign-out button (hover 1.05 / tap 0.95) */
+            <AnimatedButton
               onClick={() => logoutAccount()}
-              className="p-1.5 rounded-md text-slate-500 hover:text-rose-400 hover:bg-slate-800 transition border border-transparent hover:border-slate-700"
+              className="p-1.5 rounded-md text-slate-500 hover:text-rose-400 hover:bg-slate-800 border border-transparent hover:border-slate-700"
               title="Sign Out"
               aria-label="Sign Out"
             >
               <LogOut className="w-4 h-4" />
-            </button>
+            </AnimatedButton>
           )}
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 };
