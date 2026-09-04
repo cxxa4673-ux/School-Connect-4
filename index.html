@@ -49,24 +49,45 @@
       </div>
     </noscript>
     <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
-    <!-- Failsafe: surface any module-evaluation / runtime error on-screen instead of a blank page -->
+    <!-- Failsafe: surface a MODULE-LOAD error (app never mounts) instead of a blank page.
+         It only acts while the boot loader is still on screen. Once React mounts it
+         removes #boot-loader, and from then on render errors are handled by the React
+         ErrorBoundary — while ordinary resource noise (a failed avatar image, font,
+         chunk prefetch, etc.) MUST NOT overwrite the running app. Resource 'error'
+         events for <img>/<link>/<script> tags bubble up to window, so without this
+         gate one blocked image would wrongly show "App failed to load". -->
     <script>
-      window.addEventListener('error', function (e) {
+      function appHasMounted() {
+        // main.tsx removes #boot-loader once createRoot(...).render() has run.
+        return !document.getElementById('boot-loader');
+      }
+      function showFatal(msg) {
         var root = document.getElementById('root');
         var boot = document.getElementById('boot-loader');
         if (boot) boot.style.display = 'none';
-        var msg = (e && (e.message || (e.error && e.error.message))) || 'Unknown error';
-        if (root) {
-          root.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;background:#020617;font-family:system-ui,sans-serif">'
-            + '<div style="max-width:640px;background:#1e293b;border:1px solid #475569;border-radius:12px;padding:1.5rem;color:#e2e8f0">'
-            + '<h2 style="margin:0 0 .5rem;font-size:16px;color:#f87171">⚠️ App failed to load</h2>'
-            + '<pre style="white-space:pre-wrap;word-break:break-word;font-size:12px;color:#cbd5e1;margin:0">' + String(msg).slice(0, 800) + '</pre>'
-            + '</div></div>';
-        }
+        if (!root) return;
+        root.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;background:#020617;font-family:system-ui,sans-serif">'
+          + '<div style="max-width:640px;background:#1e293b;border:1px solid #475569;border-radius:12px;padding:1.5rem;color:#e2e8f0">'
+          + '<h2 style="margin:0 0 .5rem;font-size:16px;color:#f87171">⚠️ App failed to load</h2>'
+          + '<pre style="white-space:pre-wrap;word-break:break-word;font-size:12px;color:#cbd5e1;margin:0 0 1rem">' + String(msg).slice(0, 800) + '</pre>'
+          + '<button onclick="location.reload()" style="cursor:pointer;border:0;border-radius:8px;padding:.55rem 1rem;background:#2563eb;color:#fff;font-weight:700;font-size:13px">Reload</button>'
+          + '</div></div>';
+      }
+      window.addEventListener('error', function (e) {
+        // After React owns the screen, only its ErrorBoundary should react — ignore.
+        if (appHasMounted()) return;
+        // Before mount, ignore non-fatal resource noise (images/fonts/media). A real
+        // module-load failure leaves the boot loader up, which is the fatal case.
+        var t = e && e.target;
+        var isResource = t && t !== window && t.nodeType === 1 && /^(IMG|LINK|SOURCE|AUDIO|VIDEO)$/.test(t.tagName);
+        if (isResource && !(e && e.error)) return;
+        var msg = (e && (e.message || (e.error && e.error.message))) || 'The app module could not be loaded. Check your connection and reload.';
+        showFatal(msg);
       });
       window.addEventListener('unhandledrejection', function (e) {
+        if (appHasMounted()) return; // post-mount rejections are handled in-app
         var m = e && e.reason && (e.reason.message || e.reason);
-        if (m) window.dispatchEvent(new ErrorEvent('error', { message: 'Promise: ' + m }));
+        if (m) showFatal('Promise: ' + m);
       });
     </script>
     <script type="module" src="/src/main.tsx"></script>
