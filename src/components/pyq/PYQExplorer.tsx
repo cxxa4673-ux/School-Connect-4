@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, SubjectName } from '../../types';
 import { explainQuestionAI, QuestionExplanationResponse } from '../../services/aiService';
+import { RichText } from '../../utils/mathRenderer';
 import { Search, CircleCheck as CheckCircle2, Circle as XCircle, Bookmark, Sparkles, BookOpen } from 'lucide-react';
 
 export const PYQExplorer: React.FC = () => {
@@ -295,7 +296,7 @@ export const PYQExplorer: React.FC = () => {
                   </div>
 
                   <div className="whitespace-pre-line leading-relaxed font-sans text-slate-200">
-                    {q.explanation}
+                    <RichText text={q.explanation} />
                   </div>
 
                   {aiExp && (
@@ -304,12 +305,12 @@ export const PYQExplorer: React.FC = () => {
                         <Sparkles className="w-3.5 h-3.5 text-blue-400" />
                         <span>Connect AI Intuition & Shortcut Trick</span>
                       </div>
-                      <p className="text-slate-300 font-medium">{aiExp.intuition}</p>
+                      <p className="text-slate-300 font-medium"><RichText text={aiExp.intuition} /></p>
                       <div className="text-amber-300 font-mono text-[11px] bg-slate-900 p-2 rounded border border-slate-800">
-                        <strong>Shortcut Trick:</strong> {aiExp.shortcutTrick}
+                        <strong>Shortcut Trick:</strong> <RichText text={aiExp.shortcutTrick} />
                       </div>
                       <div className="text-rose-300 text-[11px]">
-                        <strong>Common Pitfall:</strong> {aiExp.commonPitfall}
+                        <strong>Common Pitfall:</strong> <RichText text={aiExp.commonPitfall} />
                       </div>
                     </div>
                   )}
