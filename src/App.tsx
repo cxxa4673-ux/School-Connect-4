@@ -202,8 +202,12 @@ const NO_ASSISTANT_VIEWS = new Set(['doubt-chat', 'chat', 'teacher-doubts', 'cbt
 
 /**
  * The authenticated app: navbar + sidebar shell around the active view.
- * The whole content area is wrapped in <AnimatePresence> so view changes
- * cross-fade smoothly (spec #8).
+ * Switching views cross-fades smoothly via AnimatePresence (spec #8).
+ *
+ * Structure note: the lazy <Suspense> boundary lives INSIDE the keyed
+ * <PageTransition> (a motion element), so while a lazy chunk loads the spinner
+ * is the child of the animating element — the area can never sit at opacity:0
+ * with nothing in it (the failure mode of wrapping Suspense in AnimatePresence).
  */
 const AppShell: React.FC = () => {
   const { currentView, isAuthLoading, isAuthenticated, needsOnboarding } = useApp();
@@ -238,7 +242,7 @@ const AppShell: React.FC = () => {
         <Sidebar />
 
         <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10">
-          {/* ✨ Animation: AnimatePresence cross-fade between views/dashboards (spec #8) */}
+          {/* ✨ Animation: AnimatePresence cross-fades between dashboards/views; Suspense is inside the keyed transition so a loading chunk always shows a spinner, never a blank area */}
           <AnimatePresence mode="wait">
             <PageTransition key={currentView}>
               <Suspense fallback={<ViewFallback />}>{activeView}</Suspense>

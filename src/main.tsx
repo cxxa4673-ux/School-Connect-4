@@ -22,6 +22,10 @@ if (sentryDsn) {
   });
 }
 
+// Remove the static HTML boot loader once React is ready to paint.
+const bootLoader = document.getElementById('boot-loader');
+if (bootLoader) bootLoader.remove();
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
