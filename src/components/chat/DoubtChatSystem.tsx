@@ -346,7 +346,7 @@ export const DoubtChatSystem: React.FC = () => {
         if (blob.size > 0) {
           const file = new File([blob], 'voice_note.webm', { type: blob.type || 'audio/webm' });
           const up = await uploadChatFile(file);
-          if (up) mediaUrl = up.url;
+          if (up && up.url) mediaUrl = up.url;
         }
 
         const audioAttachment: ChatAttachment = {

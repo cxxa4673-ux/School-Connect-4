@@ -332,7 +332,7 @@ export const SyllabusTracker: React.FC = () => {
   // 3. TEACHER VIEW (Enrolled Students & Subject Tracking)
   // ==========================================
   if (currentUser.role === 'teacher') {
-    const teacherSubject: SubjectName = currentUser.department || 'Physics';
+    const teacherSubject = (currentUser.department || 'Physics') as SubjectName;
 
     const enrolledRecords = studentSyllabusRecords.filter((rec) => {
       if (teacherSearch) {

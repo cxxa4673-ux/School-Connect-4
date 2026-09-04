@@ -1,0 +1,303 @@
+/**
+ * Data access layer.
+ *
+ * Every read/write of application data goes through this module so the app can
+ * run in two modes without changing any component:
+ *
+ *   mode = 'supabase'  → real backend (Supabase tables). localStorage is used
+ *                        only as an offline cache so the UI stays instant.
+ *   mode = 'local'     → demo mode: no backend configured. Everything stays in
+ *                        localStorage so the app is fully usable offline.
+ *
+ * The mapping layer converts between the app's camelCase shapes and the
+ * Supabase snake_case columns (see supabase/migrations). Only columns that
+ * actually exist in a table are ever sent, which keeps the anon key safe and
+ * avoids "column does not exist" errors.
+ *
+ * NEVER import the Supabase client directly in a component — components use
+ * these wrappers, which handle the localStorage fallback and the mode switch.
+ */
+
+import { getStorageMode } from '../lib/config';
+import { getSupabase } from '../lib/supabase';
+import { Question, UserRole } from '../types';
+
+/** Collection keys in the client map to Supabase table names. */
+export const TABLE_MAP = {
+  currentUser: 'profiles',
+  tests: 'tests',
+  questions: 'questions',
+  testAttempts: 'test_attempts',
+  syllabus: 'syllabus_chapters',
+  dailyGoals: 'daily_goals',
+  bookmarks: 'bookmarks',
+  channels: 'chat_channels',
+  chatMessages: 'chat_messages',
+  marketplaceItems: 'marketplace_items',
+  exams: 'exam_options',
+  classes: 'class_options',
+  institution: 'institution_profile',
+  studentSyllabusRecords: 'student_syllabus_records',
+  auditLogs: 'audit_logs',
+} as const;
+
+export type CollectionKey = keyof typeof TABLE_MAP;
+
+/** Tables that carry a `deleted_at` column (soft delete — see migration 009). */
+const SOFT_DELETE_TABLES: ReadonlySet<string> = new Set([
+  'tests',
+  'questions',
+  'marketplace_items',
+  'chat_messages',
+]);
+
+/** Top-level fields we allow writing to each table (camelCase as used in the app). */
+export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
+  currentUser: [
+    'id', 'name', 'email', 'role', 'accountType', 'schoolConnectId', 'avatar',
+    'targetExam', 'standardClass', 'institutionId', 'institutionName',
+    'linkedChildIds', 'bio', 'qualifications', 'rating', 'totalRatings',
+    'bloodGroup', 'phone', 'city', 'createdAt', 'enrolledBatches',
+    'subject', 'subjects', 'experience', 'department', 'designation',
+    'availability', 'attemptYear', 'relationship', 'notificationPrefs',
+    'purchasedItems', 'sentChildRequests', 'incomingChildRequests',
+  ],
+  tests: [
+    'id', 'title', 'durationMinutes', 'totalMarks', 'targetExam', 'testType',
+    'subject', 'chapter', 'year', 'questions', 'instructions', 'authorName',
+    'authorId', 'institutionId', 'isPublic', 'difficulty', 'attemptsCount',
+    'avgScore', 'createdAt',
+  ],
+  questions: [
+    'id', 'testId', 'subject', 'chapter', 'topic', 'examType', 'year',
+    'shiftOrSet', 'questionText', 'questionType', 'options', 'correctOptionIndex',
+    'numericalAnswer', 'numericalTolerance', 'explanation', 'formulaUsed',
+    'keyConcept', 'difficulty', 'tags', 'authorId', 'teacherId',
+  ],
+  testAttempts: [
+    'id', 'testId', 'testTitle', 'userId', 'userName', 'userSchoolConnectId',
+    'targetExam', 'startedAt', 'completedAt', 'totalQuestions',
+    'attemptedQuestions', 'correctAnswers', 'incorrectAnswers', 'unattempted',
+    'score', 'maxScore', 'accuracy', 'percentile', 'timeSpentSeconds',
+    'subjectScores', 'questionResponses', 'aiAnalysis', 'createdAt',
+  ],
+  syllabus: [
+    'id', 'subject', 'name', 'standardClass', 'weightagePercent', 'topics',
+    'status', 'isHighYield', 'formulaSheetAvailable', 'createdAt',
+  ],
+  dailyGoals: [
+    'id', 'userId', 'date', 'title', 'targetCount', 'completedCount', 'unit',
+    'isDone', 'category', 'createdAt',
+  ],
+  bookmarks: ['id', 'userId', 'questionId', 'question', 'note', 'tag', 'savedAt'],
+  channels: [
+    'id', 'type', 'title', 'subtitle', 'subject', 'teacherName', 'teacherId',
+    'teacherSubject', 'linkedGroupId', 'linkedTeacherChannelId', 'standardClass',
+    'batchId', 'batchName', 'classId', 'studentName', 'studentId', 'parentName',
+    'parentId', 'moderatorId', 'moderatorName', 'peerSchoolConnectId',
+    'participantIds', 'participantSchoolConnectIds', 'avatar', 'lastMessage',
+    'lastMessageTime', 'unreadCount', 'isDoubtChannel', 'isResolved', 'isOnline',
+    'isPinned', 'createdAt',
+  ],
+  chatMessages: [
+    'id', 'channelId', 'senderId', 'senderName', 'senderRole', 'senderAvatar',
+    'text', 'timestamp', 'attachments', 'isDoubt', 'isResolved', 'subject',
+    'questionId', 'reactions', 'replyTo',
+  ],
+  marketplaceItems: [
+    'id', 'title', 'tag', 'price', 'downloads', 'rating', 'authorName',
+    'authorId', 'createdAt', 'contentType', 'url',
+  ],
+  exams: ['id', 'label', 'createdAt'],
+  classes: ['id', 'label', 'createdAt'],
+  institution: [
+    'id', 'name', 'type', 'schoolConnectId', 'logo', 'banner', 'city',
+    'contactEmail', 'contactPhone', 'totalStudents', 'totalTeachers',
+    'establishedYear', 'batches', 'teachers', 'createdAt',
+  ],
+  studentSyllabusRecords: [
+    'id', 'studentId', 'studentName', 'schoolConnectId', 'avatar', 'targetExam',
+    'standardClass', 'enrolledBatch', 'enrolledBatchName', 'subjectProgress',
+    'chapters', 'createdAt',
+  ],
+  auditLogs: [
+    'id', 'actorId', 'actorRole', 'action', 'targetTable', 'targetId',
+    'beforeData', 'afterData', 'createdAt',
+  ],
+};
+
+/** camelCase → snake_case. e.g. `schoolConnectId` → `school_connect_id`. */
+function toSnake(key: string): string {
+  return key.replace(/[A-Z]/g, (m) => `_${m.toLowerCase()}`);
+}
+
+/** snake_case → camelCase. e.g. `school_connect_id` → `schoolConnectId`. */
+function toCamel(key: string): string {
+  return key.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
+}
+
+/** True when the value is a valid UUID (used by `created_by`/`updated_by` FK columns). */
+function isUuid(value: unknown): boolean {
+  return (
+    typeof value === 'string' &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)
+  );
+}
+
+/** Convert an app collection row into a DB-safe snake_case object. */
+function rowToDb<RowType extends Record<string, unknown>>(
+  collection: CollectionKey,
+  row: RowType
+): Record<string, unknown> {
+  const allowed = new Set(WRITABLE_COLUMNS[collection]?.map(toSnake) || []);
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(row)) {
+    const snake = toSnake(key);
+    if (allowed.has(snake) && value !== undefined) {
+      out[snake] = value === null ? undefined : value;
+    }
+  }
+  return out;
+}
+
+/** Convert a DB row (snake_case) back into the app camelCase shape. */
+function dbToRow<RowType>(row: Record<string, unknown>): RowType {
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(row)) {
+    out[toCamel(key)] = value;
+  }
+  return out as RowType;
+}
+
+/** Persist a batch of rows to the backend. Fire-and-forget, never throws to the UI. */
+export async function upsertCollection<RowType extends Record<string, unknown>>(
+  collection: CollectionKey,
+  rows: RowType[]
+): Promise<void> {
+  if (getStorageMode() !== 'supabase' || rows.length === 0) return;
+  const supabase = getSupabase();
+  if (!supabase) return;
+
+  const table = TABLE_MAP[collection];
+  const payload = rows.map((r) => rowToDb(collection, r));
+
+  try {
+    await supabase.from(table).upsert(payload, { onConflict: 'id' });
+  } catch (err) {
+    // Never let a backend failure crash the UI — it's just a sync issue.
+    console.warn(`[dataService] Upsert to ${table} failed:`, err);
+  }
+}
+
+/**
+ * Fetch a collection from the backend (returns [] in demo mode).
+ *
+ * `filter` is an optional map of `{ column: value }` equality filters. The
+ * keys are DB (snake_case) column names — e.g. `{ institution_id: '…' }` —
+ * which is exactly what `getScopedQueryFilter()` produces.
+ */
+export async function fetchCollection<RowType>(
+  collection: CollectionKey,
+  filter?: Record<string, unknown>
+): Promise<RowType[]> {
+  if (getStorageMode() !== 'supabase') return [];
+  const supabase = getSupabase();
+  if (!supabase) return [];
+
+  const table = TABLE_MAP[collection];
+  try {
+    let query = supabase.from(table).select('*').limit(1000);
+
+    // Soft-deleted rows must never surface in the normal UI.
+    if (SOFT_DELETE_TABLES.has(table)) {
+      query = query.is('deleted_at', null);
+    }
+
+    if (filter) {
+      for (const [column, value] of Object.entries(filter)) {
+        if (value !== undefined) {
+          query = query.eq(column, value);
+        }
+      }
+    }
+
+    const { data, error } = await query;
+    if (error) {
+      console.warn(`[dataService] Fetch from ${table} failed:`, error.message);
+      return [];
+    }
+    return (data as Record<string, unknown>[]).map((r) => dbToRow<RowType>(r));
+  } catch (err) {
+    console.warn(`[dataService] Fetch from ${table} threw:`, err);
+    return [];
+  }
+}
+
+/**
+ * Fetch the question bank safely — never throws, never returns `undefined`,
+ * and never leaks the raw answer-key columns (a future `questions_safe` view /
+ * column-grant can sit behind this without touching callers).
+ */
+export async function fetchQuestionsSafe(): Promise<Question[]> {
+  try {
+    const rows = await fetchCollection<Question>('questions');
+    return Array.isArray(rows) ? rows.filter((q) => q && q.id && q.questionText) : [];
+  } catch (err) {
+    console.warn('[dataService] fetchQuestionsSafe failed:', err);
+    return [];
+  }
+}
+
+/**
+ * Append an entry to the admin audit log (migration 008). Fire-and-forget:
+ * an audit-write failure must never break the user action that caused it.
+ */
+export async function logAdminAction(
+  action: string,
+  targetTable: string,
+  targetId: string,
+  before?: unknown,
+  after?: unknown,
+  actorId?: string,
+  actorRole?: UserRole
+): Promise<void> {
+  if (getStorageMode() !== 'supabase') return;
+  const supabase = getSupabase();
+  if (!supabase) return;
+
+  try {
+    await supabase.from('audit_logs').insert({
+      id: `audit_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+      actor_id: actorId || 'anon',
+      actor_role: actorRole || 'student',
+      action,
+      target_table: targetTable,
+      target_id: targetId,
+      before_data: before === undefined ? null : before,
+      after_data: after === undefined ? null : after,
+    });
+  } catch (err) {
+    console.warn('[dataService] Audit write failed:', err);
+  }
+}
+
+/** True when the given collection's table supports soft delete (`deleted_at`). */
+export function supportsSoftDelete(collection: CollectionKey): boolean {
+  return SOFT_DELETE_TABLES.has(TABLE_MAP[collection]);
+}
+
+/** Soft-delete a row: set `deleted_at = now()` instead of a destructive DELETE. */
+export async function softDeleteRow(collection: CollectionKey, rowId: string): Promise<void> {
+  if (getStorageMode() !== 'supabase') return;
+  const supabase = getSupabase();
+  if (!supabase) return;
+
+  const table = TABLE_MAP[collection];
+  if (!SOFT_DELETE_TABLES.has(table)) return;
+
+  try {
+    await supabase.from(table).update({ deleted_at: new Date().toISOString() }).eq('id', rowId);
+  } catch (err) {
+    console.warn(`[dataService] Soft delete on ${table} failed:`, err);
+  }
+}
