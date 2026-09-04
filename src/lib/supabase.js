@@ -12,11 +12,20 @@ if (!supabaseUrl || !supabaseAnonKey) {
   )
 }
 
-// Supabase client export kar rahe hain - pure app mein import hoga
-export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+// Supabase client bana rahe hain
+const supabaseClient = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
     persistSession: true,        // User login yaad rakhega (refresh pe logout nahi hoga)
     autoRefreshToken: true,      // Token automatically refresh hoga
     detectSessionInUrl: true     // Email verification links handle karega
   }
 })
+
+// ✅ Naye code ke liye - direct import
+export const supabase = supabaseClient
+
+// ✅ Purane code ke liye - function export (dataService.ts ke liye)
+export const getSupabase = () => supabaseClient
+
+// Default export bhi rakhte hain (flexibility ke liye)
+export default supabaseClient
