@@ -17,6 +17,7 @@ import {
   Menu,
   LogOut,
 } from 'lucide-react';
+import { avatarSrc } from '../../lib/avatar';
 
 export const Navbar: React.FC = () => {
   const {
@@ -394,7 +395,7 @@ export const Navbar: React.FC = () => {
             title="Edit Profile"
           >
             <img
-              src={currentUser.avatar}
+              src={avatarSrc(currentUser.avatar)}
               alt={currentUser.name}
               loading="lazy"
               decoding="async"

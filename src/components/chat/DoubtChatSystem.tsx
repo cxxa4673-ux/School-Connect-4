@@ -15,6 +15,7 @@ import {
   StudentParentDirectoryItem,
 } from '../../data/mockData';
 import { isDemoUser } from '../../lib/userScope';
+import { avatarSrc } from '../../lib/avatar';
 
 export const DoubtChatSystem: React.FC = () => {
   const {
@@ -630,7 +631,7 @@ export const DoubtChatSystem: React.FC = () => {
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="relative shrink-0 self-start hidden md:block">
                 <img
-                  src={currentUser.avatar}
+                  src={avatarSrc(currentUser.avatar)}
                   alt={currentUser.name}
                   className="w-9 h-9 shrink-0 rounded-full object-cover border-2 border-indigo-500"
                   referrerPolicy="no-referrer"
@@ -998,7 +999,7 @@ export const DoubtChatSystem: React.FC = () => {
                     {/* Avatar */}
                     <div className="relative shrink-0 self-start hidden md:block">
                       <img
-                        src={channel.avatar}
+                        src={avatarSrc(channel.avatar)}
                         alt={channel.title}
                         className="w-12 h-12 shrink-0 rounded-full object-cover border border-slate-700 shadow-sm"
                         referrerPolicy="no-referrer"
@@ -1087,7 +1088,7 @@ export const DoubtChatSystem: React.FC = () => {
 
                   <div className="relative shrink-0 self-start hidden md:block">
                     <img
-                      src={activeChannel.avatar}
+                      src={avatarSrc(activeChannel.avatar)}
                       alt={activeChannel.title}
                       className="w-10 h-10 shrink-0 rounded-full object-cover border border-slate-700"
                       referrerPolicy="no-referrer"
@@ -1908,7 +1909,7 @@ export const DoubtChatSystem: React.FC = () => {
             <div className="space-y-2">
               <div className="relative w-24 h-24 mx-auto">
                 <img
-                  src={activeCall.avatar}
+                  src={avatarSrc(activeCall.avatar)}
                   alt={activeCall.name}
                   className="hidden md:block w-24 h-24 shrink-0 rounded-full object-cover border-4 border-indigo-500 shadow-2xl mx-auto"
                   referrerPolicy="no-referrer"

@@ -3,6 +3,7 @@ import { useApp, AppView } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { todaysGoals } from '../../lib/dailyGoals';
 import { LayoutDashboard, BookOpen, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Activity, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings, Network, BarChart3, UserPlus, MessagesSquare } from 'lucide-react';
+import { avatarSrc } from '../../lib/avatar';
 
 interface NavItem {
   id: AppView;
@@ -261,7 +262,7 @@ export const Sidebar: React.FC = () => {
             title="Edit Profile"
           >
             <div className="w-9 h-9 rounded-full overflow-hidden bg-slate-700 shrink-0 border border-cyan-400/40 group-hover:border-cyan-400 transition">
-              <img src={currentUser.avatar} alt={currentUser.name} className="w-full h-full object-cover" />
+              <img src={avatarSrc(currentUser.avatar)} alt={currentUser.name} className="w-full h-full object-cover" />
             </div>
             <div className="flex flex-col min-w-0 flex-1">
               <span className="text-xs font-bold text-white truncate group-hover:text-cyan-300 transition-colors">{currentUser.name}</span>

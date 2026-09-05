@@ -17,15 +17,19 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+// Components import auth through authService, so that is where this hook reads
+// them too. `sendPhoneOTP` / `verifyPhoneOTP` are the names on its public
+// surface; they re-export the implementations below without wrapping them, so
+// there is still exactly one place where a reCAPTCHA verifier is built.
 import {
   activePhoneProvider,
   initRecaptcha,
-  resetPhoneOtpFlow,
-  sendSmsOtp,
-  verifySmsOtp,
+  resetRecaptcha,
+  sendPhoneOTP,
+  verifyPhoneOTP,
   type PhoneOtpProvider,
   type PhoneOtpVerifyResult,
-} from '../services/phoneAuthService';
+} from '../services/authService';
 
 export type PhoneOtpStatus = 'idle' | 'sending' | 'sent' | 'verifying' | 'signed-in' | 'error';
 
@@ -126,7 +130,7 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
   }, [cooldownSec]);
 
   // An abandoned attempt must not leave a live challenge behind.
-  useEffect(() => () => resetPhoneOtpFlow(), []);
+  useEffect(() => () => resetRecaptcha(), []);
 
   const safeSet = useCallback(<T,>(setter: (value: T) => void, value: T) => {
     if (mountedRef.current) setter(value);
@@ -149,7 +153,7 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
     setError('');
     setMessage('');
     safeSet(setStatus, 'sending');
-    const res = await sendSmsOtp(phoneRef.current);
+    const res = await sendPhoneOTP(phoneRef.current);
     if (res.ok) {
       safeSet(setStatus, 'sent');
       safeSet(setMessage, res.message || 'Code sent.');
@@ -168,7 +172,7 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
     if (statusRef.current === 'verifying') return;
     setError('');
     safeSet(setStatus, 'verifying');
-    const res = await verifySmsOtp(codeRef.current);
+    const res = await verifyPhoneOTP(codeRef.current);
     if (res.ok) {
       safeSet(setStatus, 'signed-in');
       safeSet(setMessage, res.user ? `Welcome back, ${res.user.name || 'there'}.` : 'Phone number verified.');
@@ -182,7 +186,7 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
   }, [safeSet]);
 
   const reset = useCallback(() => {
-    resetPhoneOtpFlow();
+    resetRecaptcha();
     safeSet(setStatus, 'idle');
     safeSet(setCode, '');
     safeSet(setMessage, '');

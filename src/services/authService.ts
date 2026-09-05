@@ -10,9 +10,13 @@
  *                fully usable offline while you wire up credentials later.
  *
  * IMPORTANT SECURITY NOTES:
- *   - Passwords are NEVER stored in localStorage. In local mode we only keep a
- *     flag and the safe profile fields (name, email, role, id). The password is
- *     used to validate on sign-in and then discarded.
+ *   - Passwords are NEVER stored in plaintext, in either mode. In Supabase mode
+ *     the credential lives server-side and this file only ever sees a JWT. In
+ *     demo mode the sign-up password is reduced to a salted digest in
+ *     `localStorage['sc_demo_accounts']` so that logging out does not delete your
+ *     account (see DEMO_ACCOUNTS_KEY). That registry is a convenience for a
+ *     backend-less demo, not a security boundary — it is why demo mode can never
+ *     be promoted to production.
  *   - "Remember me" controls WHERE the session lives: localStorage (survives a
  *     restart) vs sessionStorage (cleared when the tab closes).
  */
@@ -113,6 +117,152 @@ function roleCode(role: UserRole): string {
   return role === 'parent' ? 'PAR' : role === 'teacher' ? 'TCH' : role === 'institution_admin' ? 'INS' : 'STU';
 }
 
+// ---------------------------------------------------------------------------
+// Demo-mode account registry
+// ---------------------------------------------------------------------------
+//
+// Before this existed, `signin()` in demo mode could only ever match the session
+// that was already in storage — so signing up, then signing out (or opening the
+// app with a non-remembered session) left you with "No matching demo account.
+// Create one first." and no way back in. Accounts created in demo mode are now
+// remembered locally, with a salted digest instead of the password itself.
+//
+// This is deliberately NOT a real KDF: it is a browser-only demo, and anything
+// an attacker can read from this origin's localStorage is already theirs. The
+// rule that matters is the one the rest of this file follows — never write the
+// raw password anywhere.
+const DEMO_ACCOUNTS_KEY = 'sc_demo_accounts';
+
+interface DemoAccountRecord {
+  profile: UserProfile;
+  salt: string;
+  hash: string;
+  algo: 'sha256' | 'fnv1a-1000';
+  updatedAt: string;
+}
+
+function readDemoAccounts(): Record<string, DemoAccountRecord> {
+  try {
+    const raw = localStorage.getItem(DEMO_ACCOUNTS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const out: Record<string, DemoAccountRecord> = {};
+    for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
+      const rec = value as Partial<DemoAccountRecord> | null;
+      if (rec && typeof rec.hash === 'string' && typeof rec.salt === 'string' && rec.profile) {
+        out[key] = {
+          profile: rec.profile as UserProfile,
+          salt: rec.salt,
+          hash: rec.hash,
+          algo: rec.algo === 'sha256' ? 'sha256' : 'fnv1a-1000',
+          updatedAt: typeof rec.updatedAt === 'string' ? rec.updatedAt : '',
+        };
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+function writeDemoAccounts(accounts: Record<string, DemoAccountRecord>): boolean {
+  try {
+    localStorage.setItem(DEMO_ACCOUNTS_KEY, JSON.stringify(accounts));
+    return true;
+  } catch {
+    // Private mode / quota. The profile still works for this session; the
+    // account simply will not survive a sign-out, exactly as before.
+    return false;
+  }
+}
+
+function randomSalt(): string {
+  const bytes = new Uint8Array(16);
+  const c = (globalThis as { crypto?: Crypto }).crypto;
+  if (c && typeof c.getRandomValues === 'function') c.getRandomValues(bytes);
+  else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** Two 32-bit FNV-1a lanes, iterated — the fallback when WebCrypto is absent (jsdom, older Safari). */
+function fnv1aRounds(seed: string, rounds = 1000): string {
+  let h1 = 0x811c9dc5;
+  let h2 = 0x01000193;
+  let text = seed;
+  for (let round = 0; round < rounds; round++) {
+    for (let i = 0; i < text.length; i++) {
+      h1 = (Math.imul(h1 ^ text.charCodeAt(i), 0x01000193)) >>> 0;
+      h2 = (Math.imul(h2 + text.charCodeAt(i), 0x85ebca6b) ^ (h2 >>> 13)) >>> 0;
+    }
+    text = (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16);
+  }
+  return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+}
+
+async function deriveDemoHash(algo: DemoAccountRecord['algo'], password: string, salt: string): Promise<string> {
+  if (algo === 'sha256') {
+    const subtle = (globalThis as { crypto?: Crypto }).crypto?.subtle;
+    if (subtle?.digest) {
+      try {
+        const data = new TextEncoder().encode(`${salt}:${password}`);
+        const digest = await subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+      } catch {
+        /* fall through to the synchronous digest */
+      }
+    }
+  }
+  return fnv1aRounds(`${salt}:${password}`);
+}
+
+/** Remember (or re-hash on password change) a demo-mode account. */
+async function saveDemoAccount(
+  email: string,
+  profile: UserProfile,
+  password: string,
+  existing?: DemoAccountRecord
+): Promise<void> {
+  const accounts = readDemoAccounts();
+  const algo: DemoAccountRecord['algo'] = existing?.algo ?? ((globalThis as { crypto?: Crypto }).crypto?.subtle ? 'sha256' : 'fnv1a-1000');
+  const salt = existing?.salt ?? randomSalt();
+  accounts[email] = {
+    profile,
+    salt,
+    hash: await deriveDemoHash(algo, password, salt),
+    algo,
+    updatedAt: new Date().toISOString(),
+  };
+  writeDemoAccounts(accounts);
+}
+
+/** Return the record whose stored digest matches `password`, else null. */
+async function findDemoAccount(email: string, password: string): Promise<DemoAccountRecord | null> {
+  const record = readDemoAccounts()[email];
+  if (!record) return null;
+  const candidate = await deriveDemoHash(record.algo, password, record.salt);
+  // Not constant-time; in a browser-only demo there is no oracle to race.
+  return candidate === record.hash ? record : null;
+}
+
+/** The email of the currently stored demo session, if any. */
+function readSessionEmail(): string {
+  const raw = readSession();
+  if (!raw) return '';
+  try {
+    const session = JSON.parse(raw);
+    return typeof session?.email === 'string' ? session.email.trim().toLowerCase() : '';
+  } catch {
+    return '';
+  }
+}
+
+/** True when the demo registry already holds this email (used to reject duplicates). */
+export function demoAccountExists(email: string): boolean {
+  return Boolean(readDemoAccounts()[email.trim().toLowerCase()]);
+}
+
+/** Build a profile for a brand-new account. */
 /** Build a profile for a brand-new account. */
 function buildProfile(p: SignupPayload, id?: string): UserProfile {
   const randomSuffix = Math.floor(1000 + Math.random() * 9000);
@@ -229,7 +379,11 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
   }
 
   // --- Demo (local) mode ---
+  if (demoAccountExists(email)) {
+    return { ok: false, error: 'An account with this email already exists. Sign in instead.' };
+  }
   const profile = buildProfile(payload);
+  await saveDemoAccount(email, profile, payload.password);
   writeSession(JSON.stringify({ mode: 'local', profile, email }));
   return { ok: true, user: profile };
 }
@@ -260,13 +414,45 @@ export async function signin(email: string, password: string): Promise<AuthResul
     }
   }
 
-  // --- Demo (local) mode: validate against the stored mock session ---
+  // --- Demo (local) mode: verify against the local registry, then the session ---
+  const record = await findDemoAccount(cleanEmail, password);
+  if (record) {
+    // Keep the persisted profile fresh (name/role edits survive a sign-out).
+    const sessionRaw = readSession();
+    if (sessionRaw) {
+      try {
+        const session = JSON.parse(sessionRaw);
+        if (session?.mode === 'local' && session?.profile?.id === record.profile.id) {
+          await saveDemoAccount(cleanEmail, session.profile as UserProfile, password, record);
+          writeSession(JSON.stringify({ ...session, email: cleanEmail }));
+          return { ok: true, user: session.profile as UserProfile };
+        }
+      } catch {
+        /* fall through to the stored profile */
+      }
+    }
+    writeSession(JSON.stringify({ mode: 'local', profile: record.profile, email: cleanEmail }));
+    return { ok: true, user: record.profile };
+  }
+
+  // A registered account must produce the right password. Without this guard the
+  // session check below would accept ANY password for an email that merely
+  // happens to be remembered in storage.
+  if (demoAccountExists(cleanEmail)) {
+    return { ok: false, error: 'Incorrect password for this account.' };
+  }
+
+  // Legacy demo accounts (created before the local registry existed) can still be
+  // recovered from the session their own sign-up wrote.
   const raw = readSession();
   if (raw) {
     try {
       const session = JSON.parse(raw);
       if (session?.mode === 'local' && session?.email === cleanEmail && session?.profile) {
-        return { ok: true, user: session.profile as UserProfile };
+        const profile = session.profile as UserProfile;
+        // Re-register so the next sign-out is not the last chance to get back in.
+        await saveDemoAccount(cleanEmail, profile, password);
+        return { ok: true, user: profile };
       }
     } catch {
       /* corrupt session → fall through */
@@ -604,7 +790,16 @@ export async function resendVerificationEmail(
 /** Change the signed-in user's password. */
 export async function updatePassword(newPassword: string): Promise<{ ok: boolean; error?: string }> {
   if (getStorageMode() !== 'supabase') {
-    // Demo mode has no server credential to change.
+    // No server credential, but the local registry holds a digest — rotate it so
+    // a "changed" password is not silently ignored on the next sign-in.
+    const email = readSessionEmail();
+    if (email && newPassword) {
+      const accounts = readDemoAccounts();
+      const record = accounts[email];
+      if (record) {
+        await saveDemoAccount(email, record.profile, newPassword, record);
+      }
+    }
     return { ok: true };
   }
   const supabase = getSupabase();
@@ -816,5 +1011,14 @@ export {
   verifySmsOtp as verifyPhoneOTP,
   resetPhoneOtpFlow as resetRecaptcha,
   activePhoneProvider,
+  isPhoneOtpUsable,
+  phoneOtpPendingFor,
   normalizePhoneE164,
+  setPhoneOtpProviderPreference,
+} from './phoneAuthService';
+export type {
+  PhoneOtpProvider,
+  PhoneOtpSendResult,
+  PhoneOtpVerifyResult,
+  NormalizedPhone,
 } from './phoneAuthService';

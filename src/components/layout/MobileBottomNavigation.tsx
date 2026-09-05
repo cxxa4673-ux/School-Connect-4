@@ -2,6 +2,7 @@ import React from 'react';
 import { useApp, AppView } from '../../context/AppContext';
 import { getStorageMode } from '../../lib/config';
 import { LayoutDashboard, BookOpen, Sparkles, Users, GraduationCap, Building2, MessageCircle } from 'lucide-react';
+import { avatarSrc } from '../../lib/avatar';
 
 export const MobileBottomNavigation: React.FC = () => {
   const {
@@ -136,7 +137,7 @@ export const MobileBottomNavigation: React.FC = () => {
       >
         <div className="relative flex items-center justify-center shrink-0">
           <img
-            src={currentUser.avatar}
+            src={avatarSrc(currentUser.avatar)}
             alt={currentUser.name}
             className="w-5 h-5 shrink-0 rounded-full object-cover border border-cyan-500/50"
           />
