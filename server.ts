@@ -1364,6 +1364,25 @@ async function sendEmail(to: string, subject: string, body: string): Promise<boo
       });
       return true;
     }
+    if (provider === 'brevo') {
+      // Brevo (formerly Sendinblue) transactional email API.
+      const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: {
+          accept: 'application/json',
+          'api-key': apiKey,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({
+          sender: { name: fromName, email: from },
+          to: [{ email: to }],
+          subject,
+          htmlContent: body,
+          textContent: body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+        }),
+      });
+      return res.ok;
+    }
     // Default / resend / postmark-style single-email providers use the same shape.
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
