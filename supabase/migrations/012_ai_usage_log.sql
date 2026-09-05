@@ -8,7 +8,7 @@ limit. This table records daily token usage per user so the server can enforce a
 per-user daily token cap.
 
 ## RLS
-- INSERT: any authenticated user may log their own usage (actor_id = auth.uid()).
+- INSERT: any authenticated user may log their own usage (actor_id = auth.uid()::text).
 - SELECT: only the owner (their own rows) or an institution_admin.
 - UPDATE/DELETE: not allowed (append-only usage counters).
 
@@ -30,22 +30,26 @@ ALTER TABLE ai_usage_log ENABLE ROW LEVEL SECURITY;
 
 -- INSERT: own user_id only (no impersonating another user's usage).
 DROP POLICY IF EXISTS "ai_usage_insert_own" ON ai_usage_log;
+DROP POLICY IF EXISTS "ai_usage_insert_own" ON ai_usage_log;
 CREATE POLICY "ai_usage_insert_own" ON ai_usage_log FOR INSERT
-  TO authenticated WITH CHECK (user_id = auth.uid());
+  TO authenticated WITH CHECK (user_id = auth.uid()::text);
 
 -- SELECT: owner or institution_admin.
+DROP POLICY IF EXISTS "ai_usage_select_own_or_admin" ON ai_usage_log;
 DROP POLICY IF EXISTS "ai_usage_select_own_or_admin" ON ai_usage_log;
 CREATE POLICY "ai_usage_select_own_or_admin" ON ai_usage_log FOR SELECT
   TO authenticated
   USING (
-    user_id = auth.uid()
-    OR (SELECT role FROM profiles WHERE id = auth.uid()) = 'institution_admin'
+    user_id = auth.uid()::text
+    OR (SELECT role FROM profiles WHERE id = auth.uid()::text) = 'institution_admin'
   );
 
 -- Append-only: no UPDATE / DELETE.
 DROP POLICY IF EXISTS "ai_usage_no_update" ON ai_usage_log;
+DROP POLICY IF EXISTS "ai_usage_no_update" ON ai_usage_log;
 CREATE POLICY "ai_usage_no_update" ON ai_usage_log FOR UPDATE
   TO authenticated USING (false) WITH CHECK (false);
+DROP POLICY IF EXISTS "ai_usage_no_delete" ON ai_usage_log;
 DROP POLICY IF EXISTS "ai_usage_no_delete" ON ai_usage_log;
 CREATE POLICY "ai_usage_no_delete" ON ai_usage_log FOR DELETE
   TO authenticated USING (false);

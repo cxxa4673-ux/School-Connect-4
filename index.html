@@ -10,12 +10,11 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('sc_theme');
-          var prefersLight =
-            window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          var theme = saved === 'light' || saved === 'dark'
-            ? saved
-            : (prefersLight ? 'light' : 'dark');
+          var saved = localStorage.getItem('sc_theme_v2');
+          // Dark-first: only an explicit saved choice (made via the in-app
+          // toggle) applies. An OS "light" preference must not drop a first
+          // visitor into the remapped light theme (see ThemeContext.tsx).
+          var theme = saved === 'light' ? 'light' : 'dark';
           var root = document.documentElement;
           root.classList.add(theme);
           root.style.colorScheme = theme;

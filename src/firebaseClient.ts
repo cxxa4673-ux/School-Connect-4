@@ -130,21 +130,44 @@ export async function loadFirebaseAuth(): Promise<FirebaseAuthModule> {
  * `containerId` is the element Firebase renders the invisible challenge into —
  * it MUST exist in the DOM before construction, so PhoneOtpForm mounts
  * `<div id="recaptcha-container" />` and only then calls send().
+ *
+ * IMPORTANT: the wrapper must expose the whole ApplicationVerifier surface,
+ * not just `clear()`. The SDK's phone flow (a) asserts `verifier.type ===
+ * 'recaptcha'` before sending, (b) pulls the token via `verify(action)`, and
+ * (c) UNCONDITIONALLY calls `verifier?._reset()` in its finally block (a
+ * private method of the real RecaptchaVerifier, present in v9+). Missing
+ * members turn every send into "verifier._reset is not a function" and mask
+ * the underlying error — so every member is delegated.
  */
 function wrapRecaptchaVerifier(
   Ctor: new (...args: never[]) => unknown,
   auth: unknown
 ): new (container: string | HTMLElement, parameters: Record<string, unknown>, app: unknown) => FirebaseRecaptchaVerifier {
   return class BoundRecaptchaVerifier {
-    private inner: { clear(): void };
+    private inner: {
+      clear(): void;
+      type: string;
+      verify(action?: string, isReauthEnabled?: boolean): Promise<string>;
+      _reset?(): void;
+    };
 
     constructor(container: string | HTMLElement, parameters: Record<string, unknown>) {
       try {
-        this.inner = new Ctor(auth as never, container as never, parameters as never) as { clear(): void };
+        this.inner = new Ctor(auth as never, container as never, parameters as never) as BoundRecaptchaVerifier['inner'];
       } catch {
         // Older signature (container, options, app).
-        this.inner = new Ctor(container as never, parameters as never, auth as never) as { clear(): void };
+        this.inner = new Ctor(container as never, parameters as never, auth as never) as BoundRecaptchaVerifier['inner'];
       }
+    }
+
+    /** The SDK asserts `verifier.type === 'recaptcha'` before it will send. */
+    get type(): string {
+      return this.inner.type;
+    }
+
+    /** Token fetch — e.g. `verify('sendVerificationCode')` in the phone flow. */
+    verify(action?: string, isReauthEnabled?: boolean): Promise<string> {
+      return this.inner.verify(action, isReauthEnabled);
     }
 
     clear(): void {
@@ -152,6 +175,16 @@ function wrapRecaptchaVerifier(
         this.inner.clear();
       } catch {
         /* already cleared */
+      }
+    }
+
+    /** Called by the SDK in its finally block; falls back to clear(). */
+    _reset(): void {
+      try {
+        if (typeof this.inner._reset === 'function') this.inner._reset();
+        else this.clear();
+      } catch {
+        /* already consumed */
       }
     }
   };

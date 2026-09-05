@@ -377,11 +377,11 @@ export const Navbar: React.FC = () => {
             </AnimatePresence>
           </button>
 
-          {/* Role Switcher Dropdown — DEMO only. Shown in local/demo mode, in
-              dev builds, OR when the visitor explicitly launched the demo
-              (?demo=1 / "Explore demo"), so the hosted preview can browse every
-              role dashboard. Matches switchRole() enforcement exactly. */}
-          {isDemoSessionActive() && (
+          {/* Role Switcher — for demo/dev sessions (local mode, dev builds,
+              ?demo=1) so the hosted preview can browse every role dashboard,
+              AND for real institution admins. Matches switchRole()
+              enforcement exactly. */}
+          {(isDemoSessionActive() || currentUser.role === 'institution_admin') && (
           <div className="relative">
             <button
               onClick={handleRoleButtonClick}

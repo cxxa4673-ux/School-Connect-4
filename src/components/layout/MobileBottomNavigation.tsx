@@ -1,6 +1,5 @@
 import React from 'react';
 import { useApp, AppView } from '../../context/AppContext';
-import { isDemoSessionActive } from '../../lib/config';
 import { LayoutDashboard, BookOpen, Sparkles, Users, GraduationCap, Building2, MessageCircle } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 
@@ -10,7 +9,7 @@ export const MobileBottomNavigation: React.FC = () => {
     setCurrentView,
     currentUser,
     setIsAIAssistantOpen,
-    setIsRoleSheetOpen,
+    setIsProfileModalOpen,
   } = useApp();
 
   // If in active full CBT test simulation mode, hide the bottom bar for 100% focus
@@ -129,10 +128,12 @@ export const MobileBottomNavigation: React.FC = () => {
         <span className="text-[10px] tracking-tight mt-1">Chat</span>
       </button>
 
-      {/* 5. PROFILE & ROLE SWITCHER TAB (role-switch only in demo/local mode) */}
+      {/* 5. PROFILE TAB — opens the real profile (view/edit, sign out, and the
+          role switch for admins / dev sessions lives INSIDE the profile, not
+          here — regular users must never see role switching on a tap. */}
       <button
         id="mobile-nav-profile-tab"
-        onClick={() => { if (isDemoSessionActive()) setIsRoleSheetOpen(true); }}
+        onClick={() => setIsProfileModalOpen(true)}
         className="flex flex-col items-center justify-center py-1 px-2 rounded-2xl transition-all duration-200 min-w-[56px] min-h-[44px] active:scale-95 relative cursor-pointer text-slate-400 hover:text-slate-200"
       >
         <div className="relative flex items-center justify-center shrink-0">

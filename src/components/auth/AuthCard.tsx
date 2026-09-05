@@ -138,6 +138,15 @@ export const AuthCard: React.FC = () => {
 
   const handleGoogle = async () => {
     clearMessages();
+    // Demo mode has no Supabase project, so the OAuth redirect can never
+    // complete. Say so calmly and point at the flows that DO work here,
+    // instead of firing a red error after the click.
+    if (getStorageMode() === 'local') {
+      setNotice(
+        'Google login is off in demo mode — it needs a Supabase project (VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY in .env, and the Google provider enabled in the Supabase dashboard). Your mobile number or email below works fully right now.'
+      );
+      return;
+    }
     setBusy('google');
     const res = await loginWithGoogle();
     setBusy('');
@@ -266,6 +275,14 @@ export const AuthCard: React.FC = () => {
         )}
         Continue with Google
       </button>
+
+      {/* Demo-mode heads-up so the button is never a dead-end without context. */}
+      {getStorageMode() === 'local' && (
+        <p className="text-[10px] leading-relaxed text-slate-500">
+          Demo mode — Google login turns on once this deployment is connected to a Supabase
+          project. Mobile OTP and email sign-in below work fully right now.
+        </p>
+      )}
 
       {/* or divider */}
       <div className="flex items-center gap-3" aria-hidden="true">
@@ -580,7 +597,15 @@ export const AuthCard: React.FC = () => {
           {devCode && getStorageMode() === 'local' && (
             <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
               <span>Demo inbox — no real email is sent here. Your code:</span>
-              <strong className="font-mono tracking-[0.3em] text-sm shrink-0 text-amber-100">{devCode}</strong>
+              <button
+                type="button"
+                onClick={() => setConfirmCode(devCode)}
+                title="Tap to fill the code"
+                aria-label={`Fill in the demo code ${devCode}`}
+                className="font-mono tracking-[0.3em] text-sm font-bold shrink-0 text-amber-100 hover:text-white"
+              >
+                {devCode}
+              </button>
             </div>
           )}
           <div>

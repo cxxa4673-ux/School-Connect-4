@@ -1255,10 +1255,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Switch role helper
   const switchRole = (role: UserRole) => {
     // Role switching is a DEMO convenience (a real Supabase account's role comes
-    // from its authenticated profile). The exact rule lives in isDemoSessionActive
-    // so the UI gates (Navbar dropdown, mobile profile tab) and this enforcement
-    // never disagree.
-    if (!isDemoSessionActive()) return;
+    // from its authenticated profile) — allowed in demo/dev sessions, and also
+    // for real institution admins, who legitimately own that control. The exact
+    // rule is mirrored by the UI gates (Navbar role button, ProfileModal
+    // "Switch Role") so they never disagree.
+    if (!isDemoSessionActive() && currentUser.role !== 'institution_admin') return;
     if (INITIAL_PROFILES[role]) {
       setCurrentUser(INITIAL_PROFILES[role]);
       // Demo preset = immediate access (no credentials needed in demo mode).

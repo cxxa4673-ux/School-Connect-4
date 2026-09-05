@@ -420,7 +420,12 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
       const { data, error } = await supabase.auth.signUp({
         email,
         password: payload.password,
-        options: { data: { name: payload.name, role: payload.role } },
+        options: {
+          data: { name: payload.name, role: payload.role },
+          // The confirm link returns to THIS app's origin (preview or live
+          // Vercel domain alike) instead of only the configured Site URL.
+          emailRedirectTo: window.location.origin + '/',
+        },
       });
       if (error) return { ok: false, error: error.message };
       if (!data.user) return { ok: false, error: 'Sign up failed. Please try again.' };
@@ -542,7 +547,11 @@ export async function signin(email: string, password: string): Promise<AuthResul
 export async function signInWithGoogle(): Promise<AuthResult> {
   const supabase = getSupabase();
   if (getStorageMode() !== 'supabase' || !supabase) {
-    return { ok: false, error: 'Google sign-in needs a connected Supabase project. Use email/password in demo mode.' };
+    return {
+      ok: false,
+      error:
+        'Google sign-in needs a connected Supabase project — set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env, then enable the Google provider in the Supabase dashboard. In demo mode, sign in with your mobile number or email instead.',
+    };
   }
   try {
     const { error } = await supabase.auth.signInWithOAuth({
@@ -560,7 +569,11 @@ export async function signInWithGoogle(): Promise<AuthResult> {
 export async function signInWithGithub(): Promise<AuthResult> {
   const supabase = getSupabase();
   if (getStorageMode() !== 'supabase' || !supabase) {
-    return { ok: false, error: 'GitHub sign-in needs a connected Supabase project. Use email/password in demo mode.' };
+    return {
+      ok: false,
+      error:
+        'GitHub sign-in needs a connected Supabase project — set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env, then enable the GitHub provider in the Supabase dashboard. In demo mode, sign in with your mobile number or email instead.',
+    };
   }
   try {
     const { error } = await supabase.auth.signInWithOAuth({
@@ -774,7 +787,7 @@ export async function requestLoginOtp(
     try {
       const { error } = await supabase.auth.signInWithOtp({
         email,
-        options: { shouldCreateUser: true },
+        options: { shouldCreateUser: true, emailRedirectTo: window.location.origin + '/' },
       });
       if (error) return { ok: false, error: error.message };
       return { ok: true, message: 'A 6-digit login code has been sent to your email.' };
@@ -1231,6 +1244,8 @@ export async function signUpWithEmail(
         target_exam: input.targetExam,
         institution_name: input.institutionName,
       },
+      // Confirm link comes back to this app's origin, not just the Site URL.
+      emailRedirectTo: window.location.origin + '/',
     },
   });
   if (error) {

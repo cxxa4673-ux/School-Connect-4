@@ -11,6 +11,9 @@ import { ThemeProvider } from '../../context/ThemeContext';
 // booting the whole provider so the test targets ProfileModal itself.
 const state = vi.hoisted(() => ({
   isOpen: false,
+  // Drives the mocked isDemoSessionActive() so tests can cover both the
+  // demo/dev gate and the real-admin gate for role switching.
+  demoActive: true,
   currentUser: null as unknown as UserProfile,
   setIsProfileModalOpen: vi.fn(),
   setCurrentUser: vi.fn(),
@@ -88,13 +91,14 @@ vi.mock('../../context/AppContext', () => ({
   }),
 }));
 
-// Navbar reads the storage mode to decide what to render; keep it deterministic.
+// Navbar + ProfileModal read the storage mode to decide what to render;
+// keep it deterministic (demo flag is flip-able via state.demoActive).
 vi.mock('../../lib/config', () => ({
   getStorageMode: () => 'local',
   isSupabaseConfigured: () => false,
   getSupabaseUrl: () => '',
   getSupabaseAnonKey: () => '',
-  isDemoSessionActive: () => true,
+  isDemoSessionActive: () => state.demoActive,
 }));
 
 vi.mock('../../services/authService', () => ({
@@ -120,6 +124,7 @@ describe('ProfileModal', () => {
   beforeEach(() => {
     cleanup();
     state.isOpen = false;
+    state.demoActive = true;
     state.currentUser = makeUser();
     state.setIsProfileModalOpen = vi.fn();
     state.setCurrentUser = vi.fn();
@@ -304,6 +309,55 @@ describe('ProfileModal', () => {
       fireEvent.click(screen.getByText('Save Changes'));
       const inst = state.updateInstitution.mock.calls.at(-1)?.[0];
       expect(inst?.banner).toBe('https://cdn.example.com/banner.jpg');
+    });
+  });
+
+  // ---- Account actions: Sign Out for everyone, Switch Role for admin/dev ----
+  describe('account actions', () => {
+    beforeEach(() => {
+      state.testAttempts = [];
+      state.dailyGoals = [];
+      state.marketplaceItems = [];
+    });
+
+    const openFor = (role: UserProfile['role']) => {
+      state.currentUser = makeUser({ role });
+      state.isOpen = true;
+      return render(<ProfileModal />);
+    };
+
+    it('shows Sign Out to a regular student and calls logoutAccount', () => {
+      openFor('student');
+      fireEvent.click(screen.getByText('Sign Out'));
+      expect(state.logoutAccount).toHaveBeenCalledTimes(1);
+    });
+
+    it('shows Switch Role to a student in a demo/dev session', () => {
+      state.demoActive = true;
+      openFor('student');
+      expect(screen.getByText('Switch Role')).toBeTruthy();
+    });
+
+    it('hides Switch Role from a student in a real (non-demo) session', () => {
+      state.demoActive = false;
+      openFor('student');
+      expect(screen.queryByText('Switch Role')).toBeNull();
+      // Sign Out stays available either way.
+      expect(screen.getByText('Sign Out')).toBeTruthy();
+    });
+
+    it('shows Switch Role to a real admin even without demo mode', () => {
+      state.demoActive = false;
+      openFor('institution_admin');
+      expect(screen.getByText('Switch Role')).toBeTruthy();
+    });
+
+    it('Switch Role closes the profile and opens the role sheet', () => {
+      state.demoActive = true;
+      openFor('institution_admin');
+      fireEvent.click(screen.getByText('Switch Role'));
+      expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(false);
+      expect(state.setIsRoleSheetOpen).toHaveBeenCalledWith(true);
     });
   });
 

@@ -18,8 +18,8 @@ exist at all). They now hold real, per-user records, so they need tables.
 
 ## Security
 RLS is enabled everywhere. Personal tables (flashcards, mind_maps,
-study_sessions) are owner-only once a session exists — `user_id = auth.uid()` —
-with an `OR auth.uid() IS NULL` escape so the Supabase-configured-but-anonymous
+study_sessions) are owner-only once a session exists — `user_id = auth.uid()::text` —
+with an `OR auth.uid()::text IS NULL` escape so the Supabase-configured-but-anonymous
 demo the app supports keeps working. Shared tables (forum, groups, friends) must
 be readable across accounts by design, so SELECT is open to `anon` and
 `authenticated`; writes stay narrow (a friend row is only visible to its two
@@ -53,10 +53,11 @@ CREATE TABLE IF NOT EXISTS flashcards (
 
 ALTER TABLE flashcards ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "flashcards_owner" ON flashcards;
+DROP POLICY IF EXISTS "flashcards_owner" ON flashcards;
 CREATE POLICY "flashcards_owner" ON flashcards FOR ALL
   TO anon, authenticated
-  USING (user_id = auth.uid() OR auth.uid() IS NULL)
-  WITH CHECK (user_id = auth.uid() OR auth.uid() IS NULL);
+  USING (user_id = auth.uid()::text OR auth.uid()::text IS NULL)
+  WITH CHECK (user_id = auth.uid()::text OR auth.uid()::text IS NULL);
 CREATE INDEX IF NOT EXISTS idx_flashcards_user_deck ON flashcards(user_id, deck);
 CREATE INDEX IF NOT EXISTS idx_flashcards_due ON flashcards(user_id, due_at);
 
@@ -75,10 +76,11 @@ CREATE TABLE IF NOT EXISTS mind_maps (
 
 ALTER TABLE mind_maps ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "mind_maps_owner" ON mind_maps;
+DROP POLICY IF EXISTS "mind_maps_owner" ON mind_maps;
 CREATE POLICY "mind_maps_owner" ON mind_maps FOR ALL
   TO anon, authenticated
-  USING (user_id = auth.uid() OR auth.uid() IS NULL)
-  WITH CHECK (user_id = auth.uid() OR auth.uid() IS NULL);
+  USING (user_id = auth.uid()::text OR auth.uid()::text IS NULL)
+  WITH CHECK (user_id = auth.uid()::text OR auth.uid()::text IS NULL);
 CREATE INDEX IF NOT EXISTS idx_mind_maps_user ON mind_maps(user_id);
 
 -- ------------------------------------------------------------ STUDY SESSIONS
@@ -99,10 +101,11 @@ CREATE TABLE IF NOT EXISTS study_sessions (
 
 ALTER TABLE study_sessions ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "study_sessions_owner" ON study_sessions;
+DROP POLICY IF EXISTS "study_sessions_owner" ON study_sessions;
 CREATE POLICY "study_sessions_owner" ON study_sessions FOR ALL
   TO anon, authenticated
-  USING (user_id = auth.uid() OR auth.uid() IS NULL)
-  WITH CHECK (user_id = auth.uid() OR auth.uid() IS NULL);
+  USING (user_id = auth.uid()::text OR auth.uid()::text IS NULL)
+  WITH CHECK (user_id = auth.uid()::text OR auth.uid()::text IS NULL);
 CREATE INDEX IF NOT EXISTS idx_study_sessions_user_day ON study_sessions(user_id, day);
 
 -- ------------------------------------------------------------ FRIENDS
@@ -127,17 +130,21 @@ CREATE TABLE IF NOT EXISTS study_friends (
 
 ALTER TABLE study_friends ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "study_friends_participants" ON study_friends;
+DROP POLICY IF EXISTS "study_friends_participants" ON study_friends;
 CREATE POLICY "study_friends_participants" ON study_friends FOR SELECT
   TO anon, authenticated USING (true);
+DROP POLICY IF EXISTS "study_friends_write_either_side" ON study_friends;
 DROP POLICY IF EXISTS "study_friends_write_either_side" ON study_friends;
 CREATE POLICY "study_friends_write_either_side" ON study_friends FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 DROP POLICY IF EXISTS "study_friends_update_either_side" ON study_friends;
+DROP POLICY IF EXISTS "study_friends_update_either_side" ON study_friends;
 CREATE POLICY "study_friends_update_either_side" ON study_friends FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 DROP POLICY IF EXISTS "study_friends_delete_own" ON study_friends;
+DROP POLICY IF EXISTS "study_friends_delete_own" ON study_friends;
 CREATE POLICY "study_friends_delete_own" ON study_friends FOR DELETE
-  TO anon, authenticated USING (user_id = auth.uid() OR friend_id = auth.uid() OR auth.uid() IS NULL);
+  TO anon, authenticated USING (user_id = auth.uid()::text OR friend_id = auth.uid()::text OR auth.uid()::text IS NULL);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_study_friends_pair ON study_friends(user_id, friend_school_connect_id);
 CREATE INDEX IF NOT EXISTS idx_study_friends_inbox ON study_friends(friend_id, status);
 
@@ -159,6 +166,7 @@ CREATE TABLE IF NOT EXISTS study_groups (
 );
 
 ALTER TABLE study_groups ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "study_groups_all" ON study_groups;
 DROP POLICY IF EXISTS "study_groups_all" ON study_groups;
 CREATE POLICY "study_groups_all" ON study_groups FOR ALL
   TO anon, authenticated USING (true) WITH CHECK (true);
@@ -186,18 +194,22 @@ CREATE TABLE IF NOT EXISTS forum_threads (
 
 ALTER TABLE forum_threads ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "forum_threads_read_all" ON forum_threads;
+DROP POLICY IF EXISTS "forum_threads_read_all" ON forum_threads;
 CREATE POLICY "forum_threads_read_all" ON forum_threads FOR SELECT
   TO anon, authenticated USING (true);
+DROP POLICY IF EXISTS "forum_threads_insert_own" ON forum_threads;
 DROP POLICY IF EXISTS "forum_threads_insert_own" ON forum_threads;
 CREATE POLICY "forum_threads_insert_own" ON forum_threads FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 -- A thread may be edited by its author (or to record votes/views from any
 -- participant), and deleted only by its author.
 DROP POLICY IF EXISTS "forum_threads_update" ON forum_threads;
+DROP POLICY IF EXISTS "forum_threads_update" ON forum_threads;
 CREATE POLICY "forum_threads_update" ON forum_threads FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 DROP POLICY IF EXISTS "forum_threads_delete_author" ON forum_threads;
+DROP POLICY IF EXISTS "forum_threads_delete_author" ON forum_threads;
 CREATE POLICY "forum_threads_delete_author" ON forum_threads FOR DELETE
-  TO anon, authenticated USING (user_id = auth.uid() OR auth.uid() IS NULL);
+  TO anon, authenticated USING (user_id = auth.uid()::text OR auth.uid()::text IS NULL);
 CREATE INDEX IF NOT EXISTS idx_forum_threads_created ON forum_threads(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_forum_threads_category ON forum_threads(category);

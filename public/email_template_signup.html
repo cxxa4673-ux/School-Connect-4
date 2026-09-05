@@ -1,0 +1,83 @@
+<!-- ============================================================
+     SCHOOL-CONNECT — "Confirm signup" email template
+     How to use:
+       1. Select ALL of this file (Ctrl+A) and copy (Ctrl+C)
+       2. Supabase -> Authentication -> Email Templates
+          -> "Confirm signup" -> switch to "source" tab
+       3. Paste everything, Save, check Preview
+     Variables: {{ .Token }} = 6-digit code, {{ .ConfirmationURL }} =
+     link, {{ .Email }} = user's email
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm your email — School-Connect</title>
+</head>
+<body style="margin:0; padding:0; background-color:#f4f6f8; font-family:Arial, Helvetica, sans-serif; color:#1f2937;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f6f8; padding:24px 0;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px; width:100%; background-color:#ffffff; border:1px solid #e5e7eb; border-radius:12px;">
+
+          <tr>
+            <td align="center" style="padding:28px 24px 20px 24px; border-bottom:1px solid #eef1f4;">
+              <div style="font-size:22px; font-weight:bold; color:#111827;">School-Connect</div>
+              <div style="font-size:13px; color:#6b7280; margin-top:4px;">CBT &amp; AI Academic Platform</div>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:28px 32px 8px 32px;">
+              <p style="margin:0 0 12px 0; font-size:15px; line-height:1.6;">Hi there,</p>
+              <p style="margin:0; font-size:15px; line-height:1.6;">
+                You recently created an account at <strong>School-Connect</strong> using
+                <strong>{{ .Email }}</strong>. To finish setting up your account,
+                please confirm your email address using the code below:
+              </p>
+            </td>
+          </tr>
+
+          <tr>
+            <td align="center" style="padding:16px 32px 20px 32px;">
+              <div style="display:inline-block; background-color:#f3f4f6; border:1px dashed #9ca3af; border-radius:10px; padding:14px 28px;">
+                <div style="font-size:12px; color:#6b7280; margin-bottom:6px; letter-spacing:1px;">YOUR CONFIRMATION CODE</div>
+                <div style="font-size:32px; font-weight:bold; letter-spacing:8px; color:#111827; font-family:'Courier New', Courier, monospace;">{{ .Token }}</div>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td align="center" style="padding:0 32px 24px 32px;">
+              <p style="margin:0 0 12px 0; font-size:14px; color:#6b7280;">Prefer to confirm in one step? Use this link instead:</p>
+              <a href="{{ .ConfirmationURL }}" style="display:inline-block; background-color:#2563eb; color:#ffffff; font-size:15px; font-weight:bold; text-decoration:none; padding:12px 28px; border-radius:8px;">Confirm Email Address</a>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 32px 28px 32px;">
+              <div style="background-color:#f9fafb; border-left:4px solid #2563eb; padding:12px 16px; border-radius:6px;">
+                <p style="margin:0; font-size:13px; line-height:1.6; color:#4b5563;">
+                  <strong>For your security:</strong> This code is valid for a limited time and can only be used once.
+                  If you did not create this account, you can safely ignore this email.
+                </p>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td align="center" style="padding:20px 24px; border-top:1px solid #eef1f4; background-color:#f9fafb;">
+              <p style="margin:0; font-size:12px; color:#9ca3af; line-height:1.6;">
+                School-Connect &mdash; CBT &amp; AI Academic Ecosystem<br>
+                This is an automated message. Please do not reply to this email.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

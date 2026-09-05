@@ -21,6 +21,15 @@ succeeds.
 
 DO $$
 BEGIN
+  -- Idempotency: skip when the constraint was already applied on a previous run.
+  IF EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'unique_school_connect_id' AND conrelid = 'public.profiles'::regclass
+  ) THEN
+    RAISE NOTICE 'SKIP UNIQUE(school_connect_id): constraint already exists.';
+    RETURN;
+  END IF;
+
   -- Check for duplicate school_connect_id values (excluding empty).
   IF EXISTS (
     SELECT 1 FROM profiles
