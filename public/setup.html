@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>School-Connect — Real Login Setup Checklist</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #0b1220; color: #e2e8f0; line-height: 1.55; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 80px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 30px 0 10px; color: #7dd3fc; }
+  .sub { color: #94a3b8; font-size: 13px; margin-bottom: 18px; }
+  .card { background: #111a2e; border: 1px solid #1e293b; border-radius: 12px; padding: 14px 16px; margin: 10px 0; }
+  .card.warn { border-color: #7c2d12; background: #1c1007; }
+  .card.ok { border-color: #14532d; background: #07120b; }
+  .step { display: flex; gap: 10px; margin: 8px 0; font-size: 14px; }
+  .n { flex: 0 0 22px; height: 22px; border-radius: 50%; background: #1d4ed8; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: #0b1220; border: 1px solid #1e293b; border-radius: 6px; padding: 1px 6px; color: #a5b4fc; word-break: break-all; }
+  a { color: #7dd3fc; }
+  .copy { cursor: pointer; user-select: all; }
+  .big { font-size: 13px; padding: 8px 10px; margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td { padding: 6px 8px; border-bottom: 1px solid #1e293b; vertical-align: top; }
+  td:first-child { white-space: nowrap; color: #94a3b8; width: 240px; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .pill.done { background: #14532d; color: #bbf7d0; }
+  .pill.todo { background: #7c2d12; color: #fecaca; }
+  .pill.next { background: #1e3a8a; color: #bfdbfe; }
+  hr { border: 0; border-top: 1px solid #1e293b; margin: 26px 0; }
+  .small { font-size: 12px; color: #94a3b8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>School-Connect — Real Login Setup <span class="pill todo">Aapke 6 steps bache</span></h1>
+  <div class="sub">Ye page aapke live preview par chalta hai. Har step ke saath exact values pre-filled hain. Complete hone par login page par "demo mode" notice gayab ho jayega.</div>
+
+  <h2>Kya-kya ho chuka hai <span class="pill done">DONE</span></h2>
+  <div class="card ok">
+    ✅ App ab <b>real Supabase mode</b> me hai (aapka project <code>igntipwjfzrcyvzikjql</code> connect)
+    ✅ Login/Signup code: email + password, <b>6-digit email OTP</b>, <b>Google OAuth</b>, <b>Firebase SMS OTP</b>, Brevo emails — sab code me ready
+    ✅ SQL setup file <b>test ki hui</b> hai (451 statements + RLS security test)
+    ✅ Production build verified
+  </div>
+
+  <h2>STEP 1 — Database: pehle RESET, phir SETUP <span class="pill next">AB YE KARO</span></h2>
+  <div class="card warn">
+    <div class="step"><div class="n">1</div><div><b>Pehle ye zaroor karna hai:</b> aapke project me purane schema ki tables hain (<code>teachers</code>, <code>subscriptions</code>, purani <code>profiles</code>/<code>test_attempts</code>). Isi liye <code>column "user_id" does not exist</code> aa raha hai. Naya setup purani tables ko skip kar deta hai — isliye pehle reset.</div></div>
+    <div class="step"><div class="n">2</div><div>Preview ke address bar me kholo: <code class="big copy">/reset_public.sql?v=5</code> → poora select (Ctrl+A) → copy (Ctrl+C)</div></div>
+    <div class="step"><div class="n">3</div><div>Supabase Dashboard → <b>SQL Editor</b> → <b>New query</b> → paste → <b>Run</b> (6 statements green honi chahiye)</div></div>
+    <div class="step"><div class="n">4</div><div>Ab address bar me: <code class="big copy">/dashboard_setup.sql?v=5</code> → poora select → copy</div></div>
+    <div class="step"><div class="n">5</div><div>SQL Editor me <b>dobara New query</b> → paste → <b>Run</b> (451 statements green honi chahiye — 2-3 minute lag sakte hain)</div></div>
+    <div class="step"><div class="n">6</div><div><b>Bata do "check karo"</b> — main remote se verify kar dunga ki saari tables ban gayi. ✅</div></div>
+  </div>
+
+  <h2>STEP 2 — Supabase Auth settings <span class="pill todo">~10 min</span></h2>
+  <div class="card">
+    <table>
+      <tr><td>Auth → <b>URL Configuration</b></td><td><b>Site URL</b> = aapki Vercel URL · <b>Redirect URLs</b> = aapki Vercel URL (aur <code>https://aapki-site.vercel.app/**</code>) — <i>Google login ke liye must</i></td></tr>
+      <tr><td>Auth → <b>Providers → Email</b></td><td><b>Enable Email: ON</b> · <b>Confirm email: ON</b></td></tr>
+      <tr><td>Auth → <b>Email Templates → "Confirm signup"</b></td><td>Edit → body me line add karo: <code class="copy">Your 6-digit confirmation code: {code}</code> → Save <i>(yahi aapka email OTP verification hai)</i></td></tr>
+      <tr><td>Auth → <b>Email Templates → "magic link"</b></td><td>Isme bhi <code>{code}</code> wali line add karo</td></tr>
+      <tr><td>Auth → <b>SMTP Settings</b> (Brevo)</td><td>Server <code>smtp-relay.brevo.com</code> · Port <code>587</code> · User = aapka Brevo account email · Password = Brevo SMTP key · From = aapka verified sender</td></tr>
+      <tr><td>Auth → <b>Providers → Google</b></td><td><b>Enable</b> + Client ID/Secret (STEP 3 se aayenge) → Save</td></tr>
+    </table>
+  </div>
+
+  <h2>STEP 3 — Google Cloud (Google button) <span class="pill todo">~5 min</span></h2>
+  <div class="card">
+    <div class="step"><div class="n">1</div><div><a href="https://console.cloud.google.com/apis/credentials">console.cloud.google.com/apis/credentials</a> kholo, project select/banao</div></div>
+    <div class="step"><div class="n">2</div><div><b>CREATE CREDENTIALS → OAuth client ID</b> → Application type: <b>Web application</b></div></div>
+    <div class="step"><div class="n">3</div><div><b>Authorized JavaScript origins</b>: <code class="copy">https://aapki-site.vercel.app</code> (aapki asli Vercel URL)</div></div>
+    <div class="step"><div class="n">4</div><div><b>Authorized redirect URI</b>: <code class="big copy">https://igntipwjfzrcyvzikjql.supabase.co/auth/v1/callback</code> (exact ye hi, copy karo)</div></div>
+    <div class="step"><div class="n">5</div><div>Client ID + Secret copy karke STEP 2 me Google provider me paste karo</div></div>
+  </div>
+
+  <h2>STEP 4 — Firebase (real SMS) <span class="pill todo">~5 min</span></h2>
+  <div class="card">
+    <div class="step"><div class="n">1</div><div><a href="https://console.firebase.google.com">console.firebase.google.com</a> → Add project</div></div>
+    <div class="step"><div class="n">2</div><div><b>Build → Authentication → Sign-in method → Phone → Enable</b></div></div>
+    <div class="step"><div class="n">3</div><div><b>Authentication → Settings → Authorized domains</b> → aapki Vercel domain add karo <i>(bina iske SMS nahi aayega!)</i></div></div>
+    <div class="step"><div class="n">4</div><div><b>Project settings (⚙️) → General → Your apps → Web app</b> → register → 6 config values note karo (neeche Vercel list me)</div></div>
+  </div>
+
+  <h2>STEP 5 — Vercel environment variables <span class="pill todo">~5 min</span></h2>
+  <div class="card">
+    Vercel Dashboard → aapka project → <b>Settings → Environment Variables</b> → <b>Production</b> (same Preview + Development me bhi) → ye sab add karo → <b>Redeploy</b>:
+    <table>
+      <tr><td>VITE_SUPABASE_URL</td><td class="mono">https://igntipwjfzrcyvzikjql.supabase.co</td></tr>
+      <tr><td>VITE_SUPABASE_ANON_KEY</td><td class="mono copy">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlnbnRpcHdqZnpyY3l2emlranFsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1MTQwMTgsImV4cCI6MjEwNDA5MDAxOH0.cK1LTQu2lw2w8EbP2rS2MRG-icmDJOcMQNxrrK8gvNY</td></tr>
+      <tr><td>SUPABASE_URL</td><td class="mono">https://igntipwjfzrcyvzikjql.supabase.co</td></tr>
+      <tr><td>SUPABASE_ANON_KEY</td><td>(upar wala same anon key)</td></tr>
+      <tr><td>SUPABASE_SERVICE_ROLE_KEY</td><td class="mono">sb_secret_... <i>(Supabase → Project Settings → API keys — SIRF VERCEL ME DAALO, chat/commit nahi)</i></td></tr>
+      <tr><td>SUPABASE_STORAGE_BUCKET</td><td class="mono">uploads</td></tr>
+      <tr><td>EMAIL_PROVIDER</td><td class="mono">brevo</td></tr>
+      <tr><td>EMAIL_API_KEY</td><td class="mono">xkeysib-... <i>(Brevo → SMTP &amp; API → API Keys → v3, "Send email" permission)</i></td></tr>
+      <tr><td>EMAIL_FROM_EMAIL</td><td class="mono">aapka verified Brevo sender</td></tr>
+      <tr><td>EMAIL_FROM_NAME</td><td class="mono">School-Connect</td></tr>
+      <tr><td>VITE_FIREBASE_API_KEY</td><td class="mono">... (Firebase web config se)</td></tr>
+      <tr><td>VITE_FIREBASE_AUTH_DOMAIN</td><td class="mono">...-firebaseapp.com</td></tr>
+      <tr><td>VITE_FIREBASE_PROJECT_ID</td><td class="mono">...</td></tr>
+      <tr><td>VITE_FIREBASE_STORAGE_BUCKET</td><td class="mono">...</td></tr>
+      <tr><td>VITE_FIREBASE_MESSAGING_SENDER_ID</td><td class="mono">...</td></tr>
+      <tr><td>VITE_FIREBASE_APP_ID</td><td class="mono">...</td></tr>
+      <tr><td>FIREBASE_PROJECT_ID</td><td>(VITE_FIREBASE_PROJECT_ID jaisa hi)</td></tr>
+      <tr><td>REDIS_URL <i>(recommended)</i></td><td class="mono">redis://... <i>(Upstash free tier — Vercel serverless me OTP consistency ke liye)</i></td></tr>
+    </table>
+  </div>
+
+  <h2>STEP 6 — Test karo (users ka experience) <span class="pill todo">~5 min</span></h2>
+  <div class="card">
+    <div class="step"><div class="n">1</div><div><b>Email OTP signup</b>: Gmail + password se Create Account → aapke Gmail me Brevo ki email → <b>6-digit code</b> → Confirm &amp; continue → dashboard</div></div>
+    <div class="step"><div class="n">2</div><div><b>SMS OTP</b>: naya number → Send code → asli SMS (Firebase) → code → dashboard</div></div>
+    <div class="step"><div class="n">3</div><div><b>Google</b>: Continue with Google → popup → dashboard</div></div>
+    <div class="step"><div class="n">4</div><div><b>Forgot password</b>: Brevo me reset code → naya password → sign in</div></div>
+  </div>
+
+  <hr />
+  <div class="small">Kisi step pe atke toh screenshot bhejo — wahi se aage badhenge. Values copy karne ke liye unhe click karo.</div>
+</div>
+</body>
+</html>
