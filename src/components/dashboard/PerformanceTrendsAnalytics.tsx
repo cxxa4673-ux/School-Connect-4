@@ -12,6 +12,11 @@ import {
   Legend,
   BarChart,
   Bar,
+  RadarChart,
+  PolarGrid,
+  PolarAngleAxis,
+  PolarRadiusAxis,
+  Radar,
 } from 'recharts';
 import {
   TrendingUp,
@@ -146,6 +151,63 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
       totalTests: filteredAttempts.length,
     };
   }, [filteredAttempts]);
+
+  // Subject mastery: average accuracy per subject across all attempts (0–100),
+  // derived from the REAL subjectScores on each attempt. Powers the radar chart.
+  const subjectMastery = useMemo(() => {
+    const subjects = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+    return subjects
+      .map((subject) => {
+        let correct = 0;
+        let attempted = 0;
+        for (const att of activeAttempts) {
+          const s = att.subjectScores?.[subject as keyof typeof att.subjectScores] as
+            | { correct?: number; attempted?: number }
+            | undefined;
+          if (s && (s.attempted || 0) > 0) {
+            correct += s.correct || 0;
+            attempted += s.attempted || 0;
+          }
+        }
+        return {
+          subject,
+          accuracy: attempted > 0 ? Math.round((correct / attempted) * 100) : 0,
+          hasData: attempted > 0,
+        };
+      })
+      .filter((s) => s.hasData);
+  }, [activeAttempts]);
+
+  // Smart, data-driven insights (only from real numbers — no invented advice).
+  const insights = useMemo(() => {
+    const list: { tone: 'good' | 'warn' | 'info'; text: string }[] = [];
+    if (filteredAttempts.length === 0) return list;
+
+    const acc = aggregateStats.avgAccuracy;
+    if (aggregateStats.growthRate >= 10) {
+      list.push({ tone: 'good', text: `Strong upward trend — your score grew ${aggregateStats.growthRate}% across this window. Keep the same revision rhythm.` });
+    } else if (aggregateStats.growthRate <= -10) {
+      list.push({ tone: 'warn', text: `Score dipped ${Math.abs(aggregateStats.growthRate)}% recently. Review your last test's mistakes before the next mock.` });
+    } else {
+      list.push({ tone: 'info', text: 'Performance is holding steady. Push for a breakthrough with timed booster drills on your weakest subject.' });
+    }
+
+    if (subjectMastery.length > 0) {
+      const weakest = [...subjectMastery].sort((a, b) => a.accuracy - b.accuracy)[0];
+      const strongest = [...subjectMastery].sort((a, b) => b.accuracy - a.accuracy)[0];
+      if (weakest && weakest.accuracy < 65) {
+        list.push({ tone: 'warn', text: `${weakest.subject} is your weakest subject at ${weakest.accuracy}% accuracy. Prioritise it in this week's plan.` });
+      }
+      if (strongest && strongest.accuracy >= 75) {
+        list.push({ tone: 'good', text: `${strongest.subject} is your strength at ${strongest.accuracy}% — maintain it with light, spaced revision.` });
+      }
+    }
+
+    if (acc > 0 && acc < 50) {
+      list.push({ tone: 'warn', text: `Average accuracy is ${acc}%. Focus on concept clarity over attempting more questions.` });
+    }
+    return list;
+  }, [filteredAttempts.length, aggregateStats, subjectMastery]);
 
   // Custom high-contrast tooltip
   const CustomTooltip = ({ active, payload }: any) => {
@@ -566,6 +628,104 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
           </ResponsiveContainer>
         )}
       </div>
+
+      {/* Subject mastery radar + AI insights (only when there is real data) */}
+      {chartData.length > 0 && subjectMastery.length > 0 && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
+          {/* Radar: per-subject accuracy */}
+          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+            <div className="flex items-center gap-2 mb-1">
+              <Award className="w-4 h-4 text-cyan-400" />
+              <h3 className="text-xs font-bold text-white uppercase tracking-wide">
+                Subject Mastery
+              </h3>
+            </div>
+            <p className="text-[11px] text-slate-400 mb-1">Average accuracy by subject across your tests.</p>
+            <div className="w-full h-56">
+              <ResponsiveContainer width="100%" height="100%">
+                <RadarChart data={subjectMastery} outerRadius="72%">
+                  <PolarGrid stroke="#334155" />
+                  <PolarAngleAxis dataKey="subject" tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                  <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
+                  <Radar
+                    name="Accuracy %"
+                    dataKey="accuracy"
+                    stroke="#06b6d4"
+                    fill="#06b6d4"
+                    fillOpacity={0.35}
+                    strokeWidth={2}
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      background: '#0f172a',
+                      border: '1px solid #334155',
+                      borderRadius: 10,
+                      fontSize: 12,
+                    }}
+                    formatter={(v: any) => [`${v}%`, 'Accuracy']}
+                  />
+                </RadarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          {/* Smart insights */}
+          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+            <div className="flex items-center gap-2 mb-3">
+              <Sparkles className="w-4 h-4 text-amber-400" />
+              <h3 className="text-xs font-bold text-white uppercase tracking-wide">
+                Smart Insights
+              </h3>
+            </div>
+            <div className="space-y-2.5">
+              {insights.map((ins, i) => (
+                <div
+                  key={i}
+                  className={`flex items-start gap-2.5 p-2.5 rounded-lg border text-[11px] leading-relaxed ${
+                    ins.tone === 'good'
+                      ? 'bg-emerald-950/30 border-emerald-500/25 text-emerald-200'
+                      : ins.tone === 'warn'
+                      ? 'bg-amber-950/30 border-amber-500/25 text-amber-200'
+                      : 'bg-blue-950/30 border-blue-500/25 text-blue-200'
+                  }`}
+                >
+                  {ins.tone === 'good' ? (
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                  ) : ins.tone === 'warn' ? (
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  ) : (
+                    <Zap className="w-4 h-4 shrink-0 mt-0.5" />
+                  )}
+                  <span>{ins.text}</span>
+                </div>
+              ))}
+              {insights.length === 0 && (
+                <p className="text-[11px] text-slate-400">Take a couple more tests to unlock tailored insights.</p>
+              )}
+
+              {/* Quick consistency stats */}
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-800">
+                <div className="text-center">
+                  <div className="text-sm font-black text-cyan-300 font-mono">{chartData.length}</div>
+                  <div className="text-[9px] text-slate-500 uppercase">tests</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-sm font-black text-emerald-300 font-mono">
+                    {chartData.reduce((s, d) => s + d.correct, 0)}
+                  </div>
+                  <div className="text-[9px] text-slate-500 uppercase">correct</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-sm font-black text-amber-300 font-mono">
+                    {Math.round(chartData.reduce((s, d) => s + d.timeSpentMin, 0) / Math.max(1, chartData.length))}
+                  </div>
+                  <div className="text-[9px] text-slate-500 uppercase">avg min/test</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Footer hint & quick actions */}
       {chartData.length > 0 && (

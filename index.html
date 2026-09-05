@@ -5,6 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>School-Connect | CBT & AI Academic Ecosystem</title>
 
+    <!-- No-flash theme: set light/dark class BEFORE first paint to avoid a flash
+         of the wrong palette. Kept in sync with src/context/ThemeContext.tsx. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sc_theme');
+          var prefersLight =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (prefersLight ? 'light' : 'dark');
+          var root = document.documentElement;
+          root.classList.add(theme);
+          root.style.colorScheme = theme;
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+
     <!-- Primary meta -->
     <meta name="description" content="School-Connect is an all-in-one exam prep ecosystem: NTA-standard CBT mock test engine, 15,000+ PYQ bank, Connect AI weakness tracker, spaced revision planner, syllabus tracker, and separate Student, Parent, Teacher & Institution portals." />
     <meta name="keywords" content="JEE, NEET, CBT mock test, previous year questions, PYQ bank, exam prep, AI tutor, syllabus tracker, school connect, education platform" />
@@ -37,12 +57,59 @@
     <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2338bdf8'><path d='M12 2L1 7l11 5 9-4.09V17h2V7L12 2z'/></svg>" />
   </head>
   <body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-slate-950">
+    <!-- Visible boot state (sibling of #root) so a slow module graph is never a blank page; removed once React mounts -->
+    <div id="boot-loader" style="min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#020617;color:#94a3b8;font-family:system-ui,sans-serif">
+      <div style="width:40px;height:40px;border:3px solid #334155;border-top-color:#38bdf8;border-radius:50%;animation:spin 0.8s linear infinite"></div>
+      <p style="font-size:13px;letter-spacing:.04em">Loading School-Connect…</p>
+    </div>
     <div id="root"></div>
     <noscript>
       <div style="color:#e2e8f0;font-family:sans-serif;padding:2rem;text-align:center">
         School-Connect requires JavaScript to run. Please enable JavaScript in your browser.
       </div>
     </noscript>
+    <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+    <!-- Failsafe: surface a MODULE-LOAD error (app never mounts) instead of a blank page.
+         It only acts while the boot loader is still on screen. Once React mounts it
+         removes #boot-loader, and from then on render errors are handled by the React
+         ErrorBoundary — while ordinary resource noise (a failed avatar image, font,
+         chunk prefetch, etc.) MUST NOT overwrite the running app. Resource 'error'
+         events for <img>/<link>/<script> tags bubble up to window, so without this
+         gate one blocked image would wrongly show "App failed to load". -->
+    <script>
+      function appHasMounted() {
+        // main.tsx removes #boot-loader once createRoot(...).render() has run.
+        return !document.getElementById('boot-loader');
+      }
+      function showFatal(msg) {
+        var root = document.getElementById('root');
+        var boot = document.getElementById('boot-loader');
+        if (boot) boot.style.display = 'none';
+        if (!root) return;
+        root.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;background:#020617;font-family:system-ui,sans-serif">'
+          + '<div style="max-width:640px;background:#1e293b;border:1px solid #475569;border-radius:12px;padding:1.5rem;color:#e2e8f0">'
+          + '<h2 style="margin:0 0 .5rem;font-size:16px;color:#f87171">⚠️ App failed to load</h2>'
+          + '<pre style="white-space:pre-wrap;word-break:break-word;font-size:12px;color:#cbd5e1;margin:0 0 1rem">' + String(msg).slice(0, 800) + '</pre>'
+          + '<button onclick="location.reload()" style="cursor:pointer;border:0;border-radius:8px;padding:.55rem 1rem;background:#2563eb;color:#fff;font-weight:700;font-size:13px">Reload</button>'
+          + '</div></div>';
+      }
+      window.addEventListener('error', function (e) {
+        // After React owns the screen, only its ErrorBoundary should react — ignore.
+        if (appHasMounted()) return;
+        // Before mount, ignore non-fatal resource noise (images/fonts/media). A real
+        // module-load failure leaves the boot loader up, which is the fatal case.
+        var t = e && e.target;
+        var isResource = t && t !== window && t.nodeType === 1 && /^(IMG|LINK|SOURCE|AUDIO|VIDEO)$/.test(t.tagName);
+        if (isResource && !(e && e.error)) return;
+        var msg = (e && (e.message || (e.error && e.error.message))) || 'The app module could not be loaded. Check your connection and reload.';
+        showFatal(msg);
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        if (appHasMounted()) return; // post-mount rejections are handled in-app
+        var m = e && e.reason && (e.reason.message || e.reason);
+        if (m) showFatal('Promise: ' + m);
+      });
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

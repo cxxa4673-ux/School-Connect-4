@@ -63,3 +63,27 @@ export const getStorageBucket = (): string =>
  */
 export const getStorageMode = (): 'supabase' | 'local' =>
   isSupabaseConfigured() ? 'supabase' : 'local';
+
+/**
+ * True when role switching / demo-only affordances should be available.
+ *
+ * Role switching is a DEMO convenience (a real Supabase account's role comes
+ * from its authenticated profile). It is enabled in any of these cases:
+ *   - local/demo data mode (no backend configured), OR
+ *   - a development build (import.meta.env.DEV), OR
+ *   - the visitor explicitly launched the demo (?demo=1 / "Explore demo"),
+ *     flagged per-tab in sessionStorage so the hosted preview can let a
+ *     visitor browse every role dashboard without a live backend.
+ *
+ * Keep this in lock-step with switchRole() in context/AppContext.tsx — this
+ * decides whether the control is shown, switchRole() enforces it.
+ */
+export const isDemoSessionActive = (): boolean => {
+  if (getStorageMode() === 'local') return true;
+  if (import.meta.env?.DEV) return true;
+  try {
+    return typeof window !== 'undefined' && sessionStorage.getItem('sc_dev_demo') === '1';
+  } catch {
+    return false;
+  }
+};

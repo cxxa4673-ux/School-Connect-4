@@ -1,11 +1,15 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { ArrowRight } from 'lucide-react';
+// ✨ Animation: page fade, spring buttons, lift cards, stagger list
+import { PageLoadFade, AnimatedButton, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 
 export const TestHistoryView: React.FC = () => {
   const { testAttempts, viewAttemptResult, setCurrentView } = useApp();
 
   return (
+    // ✨ Animation: page load — fade in + slide up (0.5s)
+    <PageLoadFade>
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Banner */}
       <div className="p-5 rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 border border-slate-800 text-white shadow-lg flex items-center justify-between">
@@ -23,30 +27,33 @@ export const TestHistoryView: React.FC = () => {
           </p>
         </div>
 
-        <button
+        {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95, stiffness 400) */}
+        <AnimatedButton
           onClick={() => setCurrentView('test-series')}
-          className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition"
+          className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md"
         >
           Take New Test
-        </button>
+        </AnimatedButton>
       </div>
 
       {testAttempts.length === 0 ? (
         <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-3">
           <p className="text-slate-400 text-xs">You haven't completed any tests yet.</p>
-          <button
+          {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
+          <AnimatedButton
             onClick={() => setCurrentView('test-series')}
             className="px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold"
           >
             Explore Test Series
-          </button>
+          </AnimatedButton>
         </div>
       ) : (
-        <div className="space-y-4">
+        // ✨ Animation: result scorecards stagger in one-by-one (0.1s) + lift on hover
+        <StaggerList className="space-y-4">
           {testAttempts.map((attempt) => (
-            <div
-              key={attempt.id}
-              className="p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm"
+            <StaggerItem key={attempt.id}>
+            <AnimatedCard
+              className="p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
@@ -84,18 +91,21 @@ export const TestHistoryView: React.FC = () => {
                   <span className="text-[11px] text-slate-400 font-mono">{Math.round(attempt.timeSpentSeconds / 60)} min spent</span>
                 </div>
 
-                <button
+                {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
+                <AnimatedButton
                   onClick={() => viewAttemptResult(attempt)}
-                  className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition shrink-0"
+                  className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 shrink-0"
                 >
                   <span>Scorecard</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                </AnimatedButton>
               </div>
-            </div>
+            </AnimatedCard>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerList>
       )}
     </div>
+    </PageLoadFade>
   );
 };

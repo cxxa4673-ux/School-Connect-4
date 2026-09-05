@@ -1364,6 +1364,25 @@ async function sendEmail(to: string, subject: string, body: string): Promise<boo
       });
       return true;
     }
+    if (provider === 'brevo') {
+      // Brevo (formerly Sendinblue) transactional email API.
+      const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: {
+          accept: 'application/json',
+          'api-key': apiKey,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({
+          sender: { name: fromName, email: from },
+          to: [{ email: to }],
+          subject,
+          htmlContent: body,
+          textContent: body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+        }),
+      });
+      return res.ok;
+    }
     // Default / resend / postmark-style single-email providers use the same shape.
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -1463,6 +1482,97 @@ function getProfileLookup(): ProfileLookup | null {
       if (error) console.warn('[profileLookup] createProfile failed:', error.message);
     },
   };
+}
+
+/**
+ * SECURE PASSWORDLESS SESSION (replaces the insecure "dummyPassword" approach).
+ *
+ * After the emailed OTP has been verified on the server, this mints a
+ * Supabase auth session for the user — WITHOUT any predictable/derivable
+ * password. It uses the service-role key (server-only, never shipped to the
+ * browser) and Supabase's official admin APIs:
+ *
+ *   1. If the auth user doesn't exist, create them with a 256-bit random
+ *      password (email already verified — the OTP just proved ownership).
+ *   2. Generate a single-use Magic Link via `admin.generateLink`.
+ *   3. Return the link's `hashed_token` (a random, one-time, expiring token —
+ *      NOT derivable from the email) to the client, which exchanges it with
+ *      `supabase.auth.verifyOtp({ tokenHash, type: 'magiclink' })` to get a
+ *      real, persistent Supabase session.
+ *
+ * Returns `null` when Supabase isn't configured (local/demo mode) or when the
+ * identifier is a phone number — the caller then falls back to the app session.
+ */
+async function mintSupabaseSession(
+  email: string
+): Promise<{ tokenHash: string; redirectTo: string } | null> {
+  const supabase = getSupabaseRest();
+  if (!supabase) return null;
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  if (!cleanEmail.includes('@')) return null;
+
+  try {
+    // 1. Ensure an auth user exists (find by email, else create).
+    let userId: string | null = null;
+    {
+      const PAGE = 1000;
+      for (let page = 0; page < 50; page++) {
+        const { data, error } = await (supabase.auth.admin as any).listUsers({
+          page,
+          perPage: PAGE,
+        });
+        if (error) {
+          console.warn('[mintSession] listUsers failed:', error.message);
+          break;
+        }
+        const users = (data?.users || []) as any[];
+        const match = users.find(
+          (u) => String(u?.email || '').toLowerCase() === cleanEmail
+        );
+        if (match) {
+          userId = match.id;
+          break;
+        }
+        if (users.length < PAGE) break;
+      }
+    }
+
+    if (!userId) {
+      // New user: create with a cryptographically random password they never
+      // see, and mark the email as already confirmed (OTP verified ownership).
+      const randomPassword = crypto.randomBytes(32).toString('base64url');
+      const { data: created, error: createErr } = await (
+        supabase.auth.admin as any
+      ).createUser({
+        email: cleanEmail,
+        password: randomPassword,
+        email_confirm: true,
+      });
+      if (createErr) {
+        console.warn('[mintSession] createUser failed:', createErr.message);
+        return null;
+      }
+      userId = created?.id;
+    }
+
+    // 2. Mint a single-use magic link token.
+    const { data: link, error: linkErr } = await (
+      supabase.auth.admin as any
+    ).generateLink({
+      type: 'magiclink',
+      email: cleanEmail,
+      options: { redirectTo: '/' },
+    });
+    if (linkErr || !link?.hashed_token) {
+      console.warn('[mintSession] generateLink failed:', linkErr?.message);
+      return null;
+    }
+
+    return { tokenHash: link.hashed_token, redirectTo: '/' };
+  } catch (err: any) {
+    console.warn('[mintSession] error:', err?.message || err);
+    return null;
+  }
 }
 
 /** True when a transactional email provider is configured. */
@@ -1856,11 +1966,22 @@ app.post('/api/auth/verify-login-otp', async (req: Request, res: Response) => {
       );
     }
 
+    // SECURE SESSION: when Supabase is configured, mint a single-use magic-link
+    // token so the client can establish a real Supabase auth session. No
+    // predictable/dummy password is ever used. Null in local/demo mode.
+    const isEmail = String(cleanIdentifier).includes('@');
+    const supabaseSession = isEmail
+      ? await mintSupabaseSession(cleanIdentifier)
+      : null;
+
     res.json({
       ok: true,
       message: resolved.existing ? 'Login successful.' : 'Login successful. Welcome — your new account is ready.',
       user: resolved.user,
       newAccount: !resolved.existing,
+      // One-time token the client exchanges via supabase.auth.verifyOtp.
+      supabaseTokenHash: supabaseSession?.tokenHash ?? null,
+      supabaseRedirectTo: supabaseSession?.redirectTo ?? null,
     });
   } catch (err: any) {
     console.error('[verify-login-otp] Error:', err);

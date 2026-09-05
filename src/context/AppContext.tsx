@@ -59,7 +59,7 @@ import {
 } from '../lib/userScope';
 import { fetchCollection, fetchQuestionsSafe, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete } from '../services/dataService';
 import { subscribeToChatMessages, subscribeAuth } from '../lib/supabase';
-import { getStorageMode as getStorageModeFromConfig } from '../lib/config';
+import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive } from '../lib/config';
 import { trackEvent } from '../lib/analytics';
 
 /**
@@ -970,6 +970,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // No Supabase session: fall back to the local/demo session, if any.
           const localSess = restoreLocalSession();
           console.info(`[auth] no Supabase session (localSession=${Boolean(localSess)})`);
+          // The explicit demo (?demo=1 / "Explore demo" button) lives entirely
+          // in localStorage. Supabase legitimately reports "no session" for it,
+          // so this null event must NOT sign the demo visitor out — the local
+          // demo session below keeps them authenticated.
           setIsAuthenticated(!!localSess);
           if (localSess) setCurrentUser(localSess);
         }
@@ -1009,8 +1013,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     let cancelled = false;
 
     const check = async () => {
+      // The local demo session (?demo=1 / "Explore demo") lives entirely in
+      // localStorage and has NO Supabase token. Asking the Supabase server to
+      // validate it always returns "Auth session missing", which used to sign
+      // the demo visitor straight back out to the login page. Skip the server
+      // poll whenever the current session is the local/demo one.
+      if (restoreLocalSession()) return;
+
       const { valid, reason } = await revalidateSession();
       if (cancelled || valid) return;
+      // A local/demo session may have appeared while the server check was in
+      // flight (e.g. the ?demo=1 auto-login on this same tick). Re-check so we
+      // never sign that freshly-created demo session out.
+      if (restoreLocalSession()) return;
 
       console.warn(`[auth] server rejected the session (${reason}); signing out`);
       await signout();
@@ -1113,10 +1128,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     // A real session — or an explicitly requested demo session — always wins.
-    if (restored) return;
+    // (We deliberately do NOT return on Supabase mode for an explicit demo
+    // request: the preview environment ships with a sample Supabase project
+    // that can't create accounts, so the ?demo=1 escape hatch must still open
+    // the demo dashboards rather than trapping the visitor on the login page.)
+    if (restored && !(getStorageModeFromConfig() === 'supabase' && wantsDemo)) {
+      // No demo override and a session is present: nothing else to do, but
+      // still make sure the loading gate clears (the auth effect normally does).
+      setIsAuthLoading(false);
+      return;
+    }
 
-    // No stored session. Beyond this point we are in DEV demo territory only.
-    if (!import.meta.env.DEV) return;
+    // No stored session (or an explicit demo request). Beyond this point we
+    // set up the seeded demo session. This is available in development always,
+    // and in production when explicitly requested via ?demo=1 / the demo button
+    // so the hosted preview can showcase the dashboards without a real backend.
     if (!wantsDemo) {
       setIsAuthLoading(false);
       return;
@@ -1140,13 +1166,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Switch role helper
   const switchRole = (role: UserRole) => {
-    // Role switching is a DEMO/LOCAL-only convenience. In Supabase (real) mode a
-    // user's role comes from their authenticated profile, so never let a stray
-    // trigger impersonate another role here (defense-in-depth on top of the UI gate).
-    // BOTH must hold: local/demo mode AND a development build. In a production
-    // build import.meta.env.DEV is false, so switchRole is a no-op even if
-    // Supabase is not configured — a deployed site can never change a user's role.
-    if (getStorageModeFromConfig() !== 'local' || !import.meta.env.DEV) return;
+    // Role switching is a DEMO convenience (a real Supabase account's role comes
+    // from its authenticated profile). The exact rule lives in isDemoSessionActive
+    // so the UI gates (Navbar dropdown, mobile profile tab) and this enforcement
+    // never disagree.
+    if (!isDemoSessionActive()) return;
     if (INITIAL_PROFILES[role]) {
       setCurrentUser(INITIAL_PROFILES[role]);
       // Demo preset = immediate access (no credentials needed in demo mode).
