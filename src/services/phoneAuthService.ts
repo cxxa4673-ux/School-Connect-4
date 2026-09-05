@@ -1,0 +1,382 @@
+/**
+ * Phone / SMS OTP sign-in, with two interchangeable providers:
+ *
+ *   'supabase'  Supabase's own phone provider: signInWithOtp({ phone }) +
+ *               verifyOtp({ phone, token, type: 'sms' }). Produces a REAL
+ *               Supabase session, so RLS, Realtime and every dataService call
+ *               work exactly as they do for a password login. Preferred.
+ *
+ *   'firebase'  Firebase Phone Auth (invisible reCAPTCHA + Firebase SMS), then
+ *               the Firebase ID token is handed to OUR server, which verifies it
+ *               and returns the app session. Used when SMS must go through
+ *               Firebase (e.g. an Indian DLT-registered sender, or free Firebase
+ *               SMS quota) instead of a Twilio number in Supabase.
+ *
+ * ── What this deliberately does NOT do ──────────────────────────────────────
+ * A common snippet for this flow "syncs" Firebase with Supabase by signing in to
+ * a synthetic account whose email is built from the phone number and whose
+ * "password" is a fixed prefix plus the Firebase UID. That is not a sync, it is a
+ * back door: Firebase UIDs are not secret (they appear in ID tokens, REST
+ * responses and analytics exports), so anyone who learns one UID can compute that
+ * password and sign in as that user — and whoever registers a phone number first
+ * owns the synthetic account forever.
+ *
+ * So: no password is ever derived in the browser, no phantom internal-email
+ * accounts are created, and the Firebase ID token (short-lived, signed,
+ * single-purpose) is the only thing handed over — to our server, where the
+ * signature is actually verified.
+ *
+ * ── Session state ──────────────────────────────────────────────────────────
+ * The verifier/confirmation live in module scope, not `window`. `window.*`
+ * globals survive component unmounts and StrictMode remounts, which leaves a
+ * consumed reCAPTCHA verifier attached to a destroyed DOM node — Firebase then
+ * fails every later attempt with `auth/argument-error` until a hard reload.
+ * `resetPhoneOtpFlow()` is the explicit, testable way to drop that state.
+ */
+
+import { getStorageMode, isFirebaseConfigured, isSupabaseConfigured } from '../lib/config';
+import { getSupabase } from '../lib/supabase';
+import type { AuthResult } from './authService';
+import { ensureProfile } from './authService';
+import { loadFirebaseAuth, type FirebaseConfirmationResult, type FirebaseRecaptchaVerifier } from '../firebaseClient';
+
+export type PhoneOtpProvider = 'supabase' | 'firebase';
+
+export interface PhoneOtpSendResult {
+  ok: boolean;
+  provider?: PhoneOtpProvider;
+  message?: string;
+  error?: string;
+  /** The provider the app tried is not usable here (e.g. SMS not enabled in the
+   *  Supabase dashboard). The UI offers the other provider when available. */
+  providerUnavailable?: boolean;
+  /** Supabase confirmed the address but requires the code before a session exists. */
+  needsCode?: boolean;
+  /** The E.164 number the code was actually sent to (what the UI should echo). */
+  sentTo?: string;
+}
+
+export interface PhoneOtpVerifyResult extends AuthResult {
+  provider?: PhoneOtpProvider;
+  /** True when the account had to be created while verifying. */
+  newAccount?: boolean;
+}
+
+// ---------------------------------------------------------------------------
+// Phone number handling
+// ---------------------------------------------------------------------------
+
+/**
+ * Normalise to E.164 (`+919876543210`). Firebase and Supabase both reject
+ * anything else, and the two failure modes users actually hit are a bare
+ * 10-digit Indian number and spaces/dashes copied from a contact card.
+ */
+export type NormalizedPhone = { ok: true; value: string } | { ok: false; error: string };
+
+export function normalizePhoneE164(raw: string, defaultCountryCode = '+91'): NormalizedPhone {
+  const cleaned = String(raw || '').replace(/[\s\-().]/g, '');
+  if (!cleaned) return { ok: false, error: 'Enter your mobile number.' };
+
+  let candidate = cleaned;
+  if (candidate.startsWith('00')) candidate = `+${candidate.slice(2)}`;
+  if (!candidate.startsWith('+')) {
+    // Bare national digits: assume the default country, never a silent guess
+    // when the user already typed a '+'-less international form with a country
+    // code that does not match (they must type '+', that is the only safe rule).
+    if (/^\d{10}$/.test(candidate)) candidate = `${defaultCountryCode}${candidate}`;
+    else return { ok: false, error: 'Include the country code, e.g. +91 98765 43210.' };
+  }
+
+  if (!/^\+\d{8,15}$/.test(candidate)) {
+    return { ok: false, error: 'That does not look like a valid international mobile number.' };
+  }
+  return { ok: true, value: candidate };
+}
+
+// ---------------------------------------------------------------------------
+// Provider selection
+// ---------------------------------------------------------------------------
+
+/**
+ * Which provider to use. Supabase wins when configured, because it yields a
+ * real Supabase session (the app's data layer is Supabase-first); Firebase is
+ * the fallback for Firebase-delivered SMS. `null` means phone sign-in is not
+ * wired up on this deployment at all — the UI must say so rather than pretend.
+ */
+export function activePhoneProvider(): PhoneOtpProvider | null {
+  if (getStorageMode() === 'supabase' && isSupabaseConfigured()) return 'supabase';
+  if (isFirebaseConfigured()) return 'firebase';
+  return null;
+}
+
+/** Forced provider (a settings toggle can pin Firebase even with Supabase on). */
+let forcedProvider: PhoneOtpProvider | 'auto' = 'auto';
+export function setPhoneOtpProviderPreference(pref: PhoneOtpProvider | 'auto'): void {
+  forcedProvider = pref;
+}
+export function resolvePhoneProvider(): PhoneOtpProvider | null {
+  if (forcedProvider === 'supabase' && isSupabaseConfigured()) return 'supabase';
+  if (forcedProvider === 'firebase' && isFirebaseConfigured()) return 'firebase';
+  return activePhoneProvider();
+}
+
+// ---------------------------------------------------------------------------
+// Module-scoped flow state
+// ---------------------------------------------------------------------------
+
+let verifier: FirebaseRecaptchaVerifier | null = null;
+let verifierLoading: Promise<FirebaseRecaptchaVerifier> | null = null;
+let confirmation: FirebaseConfirmationResult | null = null;
+/** The number a code is pending for; also the value verify() must be called with. */
+let pendingPhone: string | null = null;
+
+/**
+ * Create (once) the invisible reCAPTCHA verifier Firebase needs before it will
+ * text anything. Kept module-level and REUSED by sendSmsOtp: constructing a
+ * second verifier for the same container is the classic `auth/argument-error`,
+ * and a consumed verifier cannot be reused either — which is why every failure
+ * path in this file calls resetPhoneOtpFlow().
+ *
+ * `containerId` must point at an element that is ALREADY in the document.
+ */
+export async function initRecaptcha(containerId = 'recaptcha-container'): Promise<FirebaseRecaptchaVerifier> {
+  if (verifier) return verifier;
+  if (verifierLoading) return verifierLoading;
+
+  verifierLoading = (async () => {
+    const fb = await loadFirebaseAuth();
+    if (typeof document !== 'undefined' && !document.getElementById(containerId)) {
+      const el = document.createElement('div');
+      el.id = containerId;
+      el.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(el);
+    }
+    verifier = new fb.RecaptchaVerifierCtor(
+      containerId,
+      { size: 'invisible', callback: () => undefined },
+      fb.auth
+    );
+    return verifier;
+  })().catch((err: unknown) => {
+    verifierLoading = null;
+    verifier = null;
+    throw err instanceof Error ? err : new Error(String(err));
+  });
+
+  return verifierLoading;
+}
+
+/**
+ * Throw away everything about the in-flight attempt.
+ *
+ * The verifier MUST be cleared and rebuilt before a retry: a reCAPTCHA token is
+ * single-use, so reusing it makes every subsequent send fail with
+ * `auth/argument-error`. Call this on error, on unmount, and on "use a
+ * different number".
+ */
+export function resetPhoneOtpFlow(): void {
+  try {
+    verifier?.clear();
+  } catch {
+    /* already consumed */
+  }
+  verifier = null;
+  verifierLoading = null;
+  confirmation = null;
+  pendingPhone = null;
+}
+
+/** Test seam: drop all module state between cases. */
+export function __resetPhoneAuthForTests(): void {
+  resetPhoneOtpFlow();
+}
+
+/** Read-only view for the UI: the number a code is pending for, or null. */
+export function phoneOtpPendingFor(): string | null {
+  return pendingPhone;
+}
+
+// ---------------------------------------------------------------------------
+// Send
+// ---------------------------------------------------------------------------
+
+/** Ask the active provider for an SMS code. */
+export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> {
+  const phone = normalizePhoneE164(rawPhone);
+  if (!phone.ok) return { ok: false, error: phone.error };
+
+  const provider = resolvePhoneProvider();
+  if (!provider) {
+    return {
+      ok: false,
+      providerUnavailable: true,
+      error:
+        'SMS sign-in is not configured on this deployment. Enable Supabase Phone auth (Dashboard → Authentication → Providers → Phone, plus a Twilio or MessageBird account), ' +
+        "or add VITE_FIREBASE_* to .env and turn on the Phone sign-in method in the Firebase console.",
+    };
+  }
+
+  if (provider === 'supabase') {
+    const supabase = getSupabase();
+    if (!supabase) return { ok: false, providerUnavailable: true, error: 'Supabase client unavailable.' };
+    try {
+      // Supabase creates the account if the number is new — no separate signup call.
+      // No `channel` option: with `phone` set, supabase-js always uses SMS
+      // (email OTP is the `{ email }` variant of the same call).
+      const { error } = await supabase.auth.signInWithOtp({ phone: phone.value });
+      if (error) {
+        const notEnabled = /phone provider|not enabled|disabled/i.test(error.message || '');
+        return {
+          ok: false,
+          provider,
+          providerUnavailable: notEnabled,
+          error: notEnabled
+            ? 'Supabase rejected the request because the Phone provider is switched off. Enable it in Dashboard → Authentication → Providers → Phone and add an SMS sender.'
+            : error.message,
+        };
+      }
+      pendingPhone = phone.value;
+      return {
+        ok: true,
+        provider,
+        needsCode: true,
+        sentTo: phone.value,
+        message: `A 6-digit code is on its way to ${phone.value}. It expires in 10 minutes.`,
+      };
+    } catch (err) {
+      return { ok: false, provider, error: readable(err, 'Could not send the SMS code.') };
+    }
+  }
+
+  // --- Firebase ---
+  try {
+    const fb = await loadFirebaseAuth();
+    const built = await initRecaptcha();
+    confirmation = await fb.signInWithPhoneNumber(fb.auth, phone.value, built);
+    pendingPhone = phone.value;
+    return {
+      ok: true,
+      provider,
+      needsCode: true,
+      sentTo: phone.value,
+      message: `OTP sent to ${phone.value} — enter the 6-digit code below.`,
+    };
+  } catch (err) {
+    // A failed send consumes the reCAPTCHA token; reset so the retry can work.
+    resetPhoneOtpFlow();
+    const msg = readable(err, 'Could not send the SMS code.');
+    return { ok: false, provider, error: firebaseHint(msg) };
+  }
+}
+
+function readable(err: unknown, fallback: string): string {
+  const raw = err instanceof Error ? err.message : String(err || '');
+  return raw ? raw : fallback;
+}
+
+/** Translate the Firebase error codes that developers actually see into fixes. */
+function firebaseHint(message: string): string {
+  if (/argument-error|invalid-argument/i.test(message)) {
+    return `${message} — usually the reCAPTCHA container #recaptcha-container was missing or the verifier was already used. Press "Send again" (it rebuilds the verifier).`;
+  }
+  if (/too-many-requests/i.test(message)) {
+    return 'Too many codes requested for this number. Firebase locks the number for a while — wait a few minutes.';
+  }
+  if (/invalid-api-key|auth\/configuration-not-found|api-key-not-valid/i.test(message)) {
+    return 'Firebase rejected this build\'s API key. Check VITE_FIREBASE_API_KEY and that Phone is an enabled sign-in method.';
+  }
+  return message;
+}
+
+// ---------------------------------------------------------------------------
+// Verify
+// ---------------------------------------------------------------------------
+
+/** Verify the code the user typed and complete sign-in. */
+export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> {
+  const digits = String(code || '').replace(/\D/g, '');
+  if (digits.length !== 6) return { ok: false, error: 'Enter the full 6-digit code.' };
+
+  const provider = resolvePhoneProvider();
+  if (!provider) return { ok: false, error: 'SMS sign-in is not configured on this deployment.' };
+  if (!pendingPhone) return { ok: false, error: 'No code is pending. Request one first.' };
+  const phone = pendingPhone;
+
+  if (provider === 'supabase') {
+    const supabase = getSupabase();
+    if (!supabase) return { ok: false, provider, error: 'Supabase client unavailable.' };
+    try {
+      const { data, error } = await supabase.auth.verifyOtp({ phone, token: digits, type: 'sms' });
+      if (error) {
+        // Keep the pending number so a mistyped code can be retried, but drop a
+        // definitively expired challenge (the user must request a new SMS).
+        if (/expired/i.test(error.message || '')) pendingPhone = null;
+        return { ok: false, provider, error: error.message };
+      }
+      if (!data.session || !data.user) {
+        return { ok: false, provider, error: 'Supabase accepted the code but returned no session.' };
+      }
+
+      // Same hydration path as a password login: the profiles row is created or
+      // read by the shared helper, so a phone account is not a second-class user.
+      const profile = await ensureProfile(
+        data.user.id,
+        data.user.email || undefined,
+        (data.user.user_metadata as Record<string, unknown>) || null
+      );
+      pendingPhone = null;
+      return {
+        ok: true,
+        provider,
+        user: profile || undefined,
+        error: profile ? undefined : 'Signed in, but the profile could not be loaded (offline or RLS denied).',
+      };
+    } catch (err) {
+      return { ok: false, provider, error: readable(err, 'Verification failed.') };
+    }
+  }
+
+  // --- Firebase: confirm the code, then exchange the ID token server-side ---
+  if (!confirmation) {
+    resetPhoneOtpFlow();
+    return { ok: false, provider, error: 'The SMS challenge expired. Request a new code.' };
+  }
+  try {
+    const cred = await confirmation.confirm(digits);
+    const firebaseUser = cred?.user;
+    if (!firebaseUser?.phoneNumber) {
+      resetPhoneOtpFlow();
+      return { ok: false, provider, error: 'Firebase returned no phone number for this sign-in.' };
+    }
+    // The ID token is short-lived and signature-checked server-side; it is the
+    // only credential that leaves this browser.
+    const idToken = await firebaseUser.getIdToken();
+
+    const res = await fetch('/api/auth/phone-session', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken }),
+    });
+    const payload = (await res.json().catch(() => null)) as
+      | { ok?: boolean; error?: string; user?: AuthResult['user']; newAccount?: boolean; message?: string }
+      | null;
+
+    if (!res.ok || !payload || payload.ok === false) {
+      return {
+        ok: false,
+        provider,
+        error: payload?.error || `The server could not open a session (HTTP ${res.status}).`,
+      };
+    }
+
+    resetPhoneOtpFlow();
+    return { ok: true, provider, user: payload.user, newAccount: payload.newAccount };
+  } catch (err) {
+    // A wrong code must NOT drop the challenge (the user may retry within the
+    // Firebase session); anything else is unrecoverable, so reset.
+    const msg = readable(err, 'Verification failed.');
+    if (!/invalid-verification-code|code-does-not-match|confirm/i.test(msg)) resetPhoneOtpFlow();
+    return { ok: false, provider, error: firebaseHint(msg) };
+  }
+}

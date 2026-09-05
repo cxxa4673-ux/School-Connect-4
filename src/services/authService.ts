@@ -17,6 +17,7 @@
  *     restart) vs sessionStorage (cleared when the tab closes).
  */
 
+import type { Session, User } from '@supabase/supabase-js';
 import { UserProfile, UserRole, ExamType } from '../types';
 import { getStorageMode } from '../lib/config';
 import { getSupabase } from '../lib/supabase';
@@ -616,3 +617,121 @@ export async function updatePassword(newPassword: string): Promise<{ ok: boolean
     return { ok: false, error: (err as Error)?.message || 'Failed to update password.' };
   }
 }
+
+
+// ---------------------------------------------------------------------------
+// Typed helper API for auth components (email + password, and phone OTP)
+// ---------------------------------------------------------------------------
+//
+// `signup` / `signin` above are the app-facing flows: they validate, persist the
+// profile row, honour "remember me", and translate Supabase errors into UI text.
+// The helpers below are the thin, strictly-typed primitives those flows (and any
+// new component) sit on, so nothing has to reach into `getSupabase()` directly.
+//
+// Deliberate choices:
+//   - They THROW a typed AuthError instead of returning `{data, error}`, so a
+//     forgotten error check becomes an unhandled rejection the console shows,
+//     rather than a silent `undefined.session`.
+//   - They never invent a credential. There is no "password built by prefixing
+//     the public Firebase UID" derivation anywhere in this repo: a UID is
+//     public-ish data (ID tokens, REST responses, analytics exports), so such a
+//     password is a back door that lets anyone sign in as anyone. Phone sign-in
+//     goes through src/services/phoneAuthService.ts, which exchanges a
+//     short-lived, signature-verified ID token instead. The guard test in
+//     src/lib/__tests__/bugSweep.test.ts fails the build if that pattern returns.
+
+export interface SupabaseAuthData {
+  session: Session | null;
+  user: User | null;
+  /** True when the provider created the account but a confirmation step is due. */
+  needsEmailConfirmation: boolean;
+}
+
+/** Auth failure with the UI-relevant flags already parsed out of the message. */
+export class AuthError extends Error {
+  readonly code: string;
+  readonly needsConfirmation: boolean;
+
+  constructor(message: string, opts: { code?: string; needsConfirmation?: boolean } = {}) {
+    super(message);
+    this.name = 'AuthError';
+    this.code = opts.code || 'auth/error';
+    this.needsConfirmation = Boolean(opts.needsConfirmation);
+  }
+}
+
+function requireSupabaseForPasswordAuth(): NonNullable<ReturnType<typeof getSupabase>> {
+  const client = getSupabase();
+  if (!client) {
+    throw new AuthError(
+      'Supabase is not configured, so email + password accounts cannot be created. ' +
+        'Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env, or keep using the demo account flow.',
+      { code: 'auth/not-configured' }
+    );
+  }
+  return client;
+}
+
+/**
+ * Create an email + password account.
+ *
+ * With "Confirm email" on (the default, and what the flow here assumes), Supabase
+ * returns a user but NO session until the link/OTP is confirmed — that state is
+ * reported as `needsEmailConfirmation` rather than being treated as a sign-in.
+ */
+export async function signUpWithEmail(
+  email: string,
+  password: string,
+  options: { name?: string; role?: UserRole } = {}
+): Promise<SupabaseAuthData> {
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  if (!cleanEmail.includes('@')) throw new AuthError('Enter a valid email address.', { code: 'auth/invalid-email' });
+  if (password.length < 6) throw new AuthError('Password must be at least 6 characters.', { code: 'auth/weak-password' });
+
+  const client = requireSupabaseForPasswordAuth();
+  const { data, error } = await client.auth.signUp({
+    email: cleanEmail,
+    password,
+    options: { data: { name: options.name, role: options.role } },
+  });
+  if (error) {
+    throw new AuthError(error.message, {
+      code: error.name || 'auth/signup-failed',
+      needsConfirmation: /confirm/i.test(error.message || ''),
+    });
+  }
+  return { session: data.session ?? null, user: data.user ?? null, needsEmailConfirmation: !data.session };
+}
+
+/** Sign in with an existing email + password account, and hydrate the app profile. */
+export async function loginWithEmailPassword(email: string, password: string): Promise<SupabaseAuthData> {
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  if (!cleanEmail.includes('@')) throw new AuthError('Enter a valid email address.', { code: 'auth/invalid-email' });
+  if (!password) throw new AuthError('Enter your password.', { code: 'auth/missing-password' });
+
+  const client = requireSupabaseForPasswordAuth();
+  const { data, error } = await client.auth.signInWithPassword({ email: cleanEmail, password });
+  if (error) {
+    const needsConfirmation = /not confirmed|verify your email/i.test(error.message || '');
+    throw new AuthError(error.message, { code: error.name || 'auth/invalid-login', needsConfirmation });
+  }
+  if (!data.user) throw new AuthError('Sign in returned no user.', { code: 'auth/user-missing' });
+
+  // The profile row is what the app actually renders; create/repair it here so a
+  // password login and a phone login land in the same place.
+  await ensureProfile(data.user.id, data.user.email || cleanEmail, (data.user.user_metadata as Record<string, unknown>) || null);
+
+  return { session: data.session ?? null, user: data.user, needsEmailConfirmation: false };
+}
+
+// --- Phone / SMS OTP -------------------------------------------------------
+// Re-exported under the names the components use, so there is exactly ONE
+// implementation of the OTP flow (in phoneAuthService) and one place to fix it.
+export {
+  initRecaptcha,
+  sendSmsOtp as sendPhoneOTP,
+  verifySmsOtp as verifyPhoneOTP,
+  resetPhoneOtpFlow as resetRecaptcha,
+  activePhoneProvider,
+  normalizePhoneE164,
+} from './phoneAuthService';

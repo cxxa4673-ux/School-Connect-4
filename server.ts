@@ -25,6 +25,7 @@ import {
   type OtpEntry,
   type ProfileLookup,
 } from './src/server/authCore';
+import { verifyFirebaseIdToken } from './src/server/firebaseAuth';
 import helmet from 'helmet';
 import {
   ApiError,
@@ -1734,6 +1735,91 @@ setInterval(() => {
 }, 5 * 60 * 1000);
 
 // 1. Send Login OTP (Email or Phone/SMS)
+/**
+ * Can this server text a message? Only with a Twilio account wired up; Firebase
+ * phone auth does NOT need this (the browser talks to Firebase directly and the
+ * server only verifies the resulting ID token).
+ */
+function smsProviderConfigured(): boolean {
+  return Boolean(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && process.env.TWILIO_FROM);
+}
+
+/**
+ * Firebase phone sign-in → app session.
+ *
+ * The client sends ONLY the Firebase ID token it just earned from the SMS code.
+ * This verifies the signature and claims (see src/server/firebaseAuth.ts) and
+ * resolves the matching profile, so the browser never holds — or derives — a
+ * password for the account. It replaces the circulating
+ * pattern of signing in to Supabase with a synthetic internal-email account and a
+ * "password" built from the public Firebase UID: that is a back door, because the
+ * UID is not secret.
+ */
+const phoneSessionLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 8, // 8 exchanges per minute per IP: an OTP exchange is not a login-brute target
+  standardHeaders: true,
+  legacyHeaders: false,
+  validate: {
+    trustProxy: false,
+    xForwardedForHeader: false,
+    forwardedHeader: false,
+  },
+  message: { ok: false, error: 'Too many phone sign-in attempts. Wait a minute.' },
+});
+
+app.post('/api/auth/phone-session', phoneSessionLimiter, async (req: Request, res: Response) => {
+  try {
+    const projectId = String(process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID || '').trim();
+    if (!projectId) {
+      // A deployment gap, not a bad token: 503 keeps it distinguishable in logs
+      // and in the UI ("this build cannot do phone sign-in yet").
+      return res.status(503).json({
+        ok: false,
+        error:
+          'Phone sign-in is not enabled on this server. Set FIREBASE_PROJECT_ID (the Firebase project id) in .env and restart, or enable Supabase Auth → Providers → Phone.',
+      });
+    }
+
+    const outcome = await verifyFirebaseIdToken(req.body?.idToken, { projectId });
+    if (!outcome.ok) {
+      return res.status(401).json({ ok: false, error: outcome.error });
+    }
+
+    const phone = String(outcome.claims.phone_number || '');
+    const resolved = await resolveLoginUser({ lookup: getProfileLookup() }, phone);
+
+    // An account found by email may not carry a phone yet. Stamp it with a
+    // single-column update — a full-row upsert here could clobber columns this
+    // request knows nothing about.
+    if (resolved.existing && resolved.user.id) {
+      const supabase = getSupabaseRest();
+      if (supabase) {
+        try {
+          await supabase.from('profiles').update({ phone }).eq('id', resolved.user.id).is('phone', null);
+        } catch {
+          /* best effort: the login still succeeds, the column is cosmetic */
+        }
+      }
+    }
+
+    console.info(`[auth] phone sign-in for ${resolved.user.id} (${resolved.existing ? 'existing' : 'new'} profile)`);
+    res.json({
+      ok: true,
+      provider: 'firebase',
+      verifiedPhone: phone,
+      user: resolved.user,
+      newAccount: !resolved.existing,
+      message: resolved.existing
+        ? 'Phone number verified. Welcome back.'
+        : 'Phone number verified — a new account has been created for it.',
+    });
+  } catch (err: any) {
+    console.error('[phone-session] Error:', err);
+    res.status(500).json({ ok: false, error: 'Could not open a session from that phone sign-in.' });
+  }
+});
+
 app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
   try {
     const { identifier, channel = 'email' } = req.body || {};
@@ -1817,13 +1903,41 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
       }
     }
 
+    // FIX: the phone branch used to answer `ok:true` with "an SMS login code has
+    // been dispatched" even though this server has no SMS sender at all — the UI
+    // then waited for a code that would never arrive. Delivery capability is now
+    // checked, and the answer says what actually happened.
+    if (!isEmail && !smsProviderConfigured()) {
+      // In development the code is still generated (and echoed once, via devOtp)
+      // so the flow can be exercised; in production there is nothing to hand out.
+      if (IS_PROD) {
+        loginOtpStore.delete(cleanIdentifier);
+        return res.status(503).json({
+          ok: false,
+          error:
+            'This server cannot send SMS. Use Supabase phone auth (Dashboard → Authentication → Providers → Phone + a Twilio/MessageBird sender) or Firebase phone auth (VITE_FIREBASE_* + FIREBASE_PROJECT_ID), which delivers the code directly to the device.',
+        });
+      }
+      return res.json({
+        ok: true,
+        emailSent: false,
+        smsSent: false,
+        channel: 'phone',
+        message:
+          'No SMS sender is configured, so nothing was texted. This is the development code — on a real deployment the code comes from Supabase or Firebase phone auth.',
+        devOtp: devOtpForResponse('login', cleanIdentifier, otp),
+      });
+    }
+
     res.json({
       ok: true,
       emailSent: sent,
       channel: isEmail ? 'email' : 'phone',
       message: isEmail
-        ? `A 6-digit login code has been sent to ${cleanIdentifier}.`
-        : `A 6-digit SMS login code has been dispatched to ${cleanIdentifier}.`,
+        ? sent
+          ? `A 6-digit login code has been sent to ${cleanIdentifier}.`
+          : `No email provider is configured (EMAIL_API_KEY), so nothing was actually sent to ${cleanIdentifier}.`
+        : `A 6-digit code was sent to ${cleanIdentifier} via the configured SMS sender.`,
       // FIX (A3.1): dev-only, never in production — see devOtpForResponse().
       devOtp: devOtpForResponse('login', cleanIdentifier, otp),
     });
