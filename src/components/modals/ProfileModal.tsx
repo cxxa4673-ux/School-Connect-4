@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { isDemoSessionActive } from '../../lib/config';
 import {
   confirmContactLink,
   sendContactLinkCode,
@@ -35,6 +36,8 @@ import {
   Mail,
   Smartphone,
   Star,
+  LogOut,
+  Sparkles,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 
@@ -67,6 +70,8 @@ export const ProfileModal: React.FC = () => {
     dailyGoals,
     marketplaceItems,
     setCurrentView,
+    setIsRoleSheetOpen,
+    logoutAccount,
   } = useApp();
 
   // -------------------------------------------------------------------------
@@ -1325,12 +1330,39 @@ export const ProfileModal: React.FC = () => {
           )}
         </div>
 
-        <button
-          onClick={() => setIsProfileModalOpen(false)}
-          className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition"
-        >
-          Close Profile
-        </button>
+        {/* Account actions -------------------------------------------------
+            Sign Out: real sign-out, available to every signed-in user.
+            Switch Role: ONLY for institution admins or demo/dev sessions —
+            the same rule switchRole() enforces. Regular users never see it. */}
+        <div className="space-y-2 pt-1 border-t border-slate-800">
+          {(isAdmin || isDemoSessionActive()) && (
+            <button
+              type="button"
+              onClick={() => {
+                setIsProfileModalOpen(false);
+                setIsRoleSheetOpen(true);
+              }}
+              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
+              Switch Role
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => void logoutAccount()}
+            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 border border-rose-500/40 text-rose-300 text-xs font-semibold transition"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            Sign Out
+          </button>
+          <button
+            onClick={() => setIsProfileModalOpen(false)}
+            className="w-full py-2 rounded-lg text-slate-500 hover:text-slate-300 text-[11px] font-medium transition"
+          >
+            Close Profile
+          </button>
+        </div>
       </div>
     </div>
   );
