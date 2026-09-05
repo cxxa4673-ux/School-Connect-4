@@ -312,7 +312,10 @@ interface AppContextType {
   launchAIFormulaSheet: (topic?: string) => void;
 }
 
-const AppContext = createContext<AppContextType | undefined>(undefined);
+// Exported so a component that may be mounted WITHOUT the provider (the
+// standalone auth card, a preview, a test harness) can read the session
+// opportunistically instead of crashing on `useApp()`.
+export const AppContext = createContext<AppContextType | undefined>(undefined);
 
 /**
  * Decide whether the only stored session at mount is the *seeded demo* profile
@@ -2743,3 +2746,6 @@ export const useApp = () => {
   }
   return context;
 };
+
+/** Like `useApp()`, but returns `undefined` outside the provider instead of throwing. */
+export const useOptionalApp = () => useContext(AppContext);

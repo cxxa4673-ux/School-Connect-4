@@ -3,6 +3,10 @@ import { getStorageMode } from '../../lib/config';
 import { GraduationCap, Lock, Loader2, ShieldCheck, Sparkles, XCircle, RotateCcw } from 'lucide-react';
 import { AuthForm } from './AuthForm';
 import { AuthTabs } from './AuthTabs';
+// The standalone tabbed card from the spec lives at `src/components/AuthForm.tsx`.
+// Aliased on import because this file already has an `AuthForm` — two components of
+// that name in one module would be unreadable, not a conflict.
+import StandaloneAuthForm from '../AuthForm';
 
 /** How long we wait for the OAuth handshake before declaring it failed. */
 const OAUTH_TIMEOUT_MS = 12000;
@@ -59,16 +63,16 @@ type OauthPhase = 'idle' | 'processing' | 'error';
  * Includes an explicit visual loading indicator for OAuth handshakes (Google sign-in)
  * so users have crystal-clear feedback while tokens are exchanged.
  */
-type AuthLayout = 'tabs' | 'full';
+type AuthLayout = 'tabs' | 'full' | 'standalone';
 const LAYOUT_KEY = 'sc_auth_layout';
 
 /** `?auth=tabs|full` wins over the remembered choice, which wins over tabs. */
 function readAuthLayout(): AuthLayout {
   try {
     const fromUrl = new URLSearchParams(window.location.search).get('auth');
-    if (fromUrl === 'full' || fromUrl === 'tabs') return fromUrl;
+    if (fromUrl === 'full' || fromUrl === 'tabs' || fromUrl === 'standalone') return fromUrl;
     const stored = localStorage.getItem(LAYOUT_KEY);
-    if (stored === 'full' || stored === 'tabs') return stored;
+    if (stored === 'full' || stored === 'tabs' || stored === 'standalone') return stored;
   } catch {
     /* private mode or no window during SSR — the default is fine */
   }
@@ -220,36 +224,52 @@ export const LoginPage: React.FC = () => {
           </div>
 
           {/* Card with the auth form.
-              Two layouts share one page: the tabbed quick form (email + password
-              or a mobile OTP) and the full form (Google, institution enrolment,
-              password recovery, role onboarding). The choice is remembered, so an
-              institute admin who always needs the full form is not sent back to
-              the tabs on every visit, and `?auth=full` works as a shareable link. */}
-          <div className="bg-slate-900/90 backdrop-blur border border-slate-800 rounded-2xl p-5 space-y-4 shadow-2xl">
-            {layout === 'tabs' ? (
-              <>
-                <AuthTabs onSuccess={() => {}} onMoreOptions={() => chooseLayout('full')} />
-                <button
-                  type="button"
-                  onClick={() => chooseLayout('full')}
-                  className="w-full text-[11px] text-slate-500 hover:text-slate-300 transition"
-                >
-                  Institution code, Google sign-in or password reset
-                </button>
-              </>
-            ) : (
-              <>
-                <AuthForm onSuccess={() => {}} />
-                <button
-                  type="button"
-                  onClick={() => chooseLayout('tabs')}
-                  className="w-full text-[11px] text-slate-500 hover:text-slate-300 transition"
-                >
-                  Back to the quick email / mobile-OTP form
-                </button>
-              </>
-            )}
-          </div>
+              Three layouts share this page: the tabbed quick form, the full form
+              (Google, institution enrolment, password recovery, role onboarding), and
+              `standalone` — the two-tab card from the auth spec at
+              `src/components/AuthForm.tsx`. That one brings its own card chrome, so it
+              is deliberately NOT wrapped in a second bordered box. The choice is
+              remembered, so an institute admin who always needs the full form is not
+              sent back to the tabs on every visit, and `?auth=standalone` works as a
+              shareable link. */}
+          {layout === 'standalone' ? (
+            <>
+              <StandaloneAuthForm />
+              <button
+                type="button"
+                onClick={() => chooseLayout('tabs')}
+                className="w-full mt-3 text-[11px] text-slate-500 hover:text-slate-300 transition"
+              >
+                Back to the app sign-in (Google, institution code, password reset)
+              </button>
+            </>
+          ) : (
+            <div className="bg-slate-900/90 backdrop-blur border border-slate-800 rounded-2xl p-5 space-y-4 shadow-2xl">
+              {layout === 'tabs' ? (
+                <>
+                  <AuthTabs onSuccess={() => {}} onMoreOptions={() => chooseLayout('full')} />
+                  <button
+                    type="button"
+                    onClick={() => chooseLayout('full')}
+                    className="w-full text-[11px] text-slate-500 hover:text-slate-300 transition"
+                  >
+                    Institution code, Google sign-in or password reset
+                  </button>
+                </>
+              ) : (
+                <>
+                  <AuthForm onSuccess={() => {}} />
+                  <button
+                    type="button"
+                    onClick={() => chooseLayout('tabs')}
+                    className="w-full text-[11px] text-slate-500 hover:text-slate-300 transition"
+                  >
+                    Back to the quick email / mobile-OTP form
+                  </button>
+                </>
+              )}
+            </div>
+          )}
 
           {import.meta.env.DEV && (
             <button
