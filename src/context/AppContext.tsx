@@ -1264,7 +1264,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const applyAuthResult = (result: AuthResult): void => {
     if (!result.ok || !result.user) return;
     const profile = result.user;
-    console.info(`[auth] applying profile ${profile.email || profile.id} (role=${profile.role})`);
+    if (import.meta.env.DEV) {
+      // Dev-only: this line writes the signed-in user's email to the console,
+      // which is fine on a laptop and not fine on a shared lab machine.
+      console.info(`[auth] applying profile ${profile.email || profile.id} (role=${profile.role})`);
+    }
     setCurrentUser(profile);
     setIsAuthenticated(true);
     // A returning user with a completed profile never sees onboarding again (D).
