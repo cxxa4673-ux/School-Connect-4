@@ -514,12 +514,41 @@ export async function verifyLoginOtp(
   code: string,
   channel: 'email' | 'phone'
 ): Promise<AuthResult> {
-  const data = await postJson<{ ok: boolean; error?: string; user?: UserProfile; newAccount?: boolean }>(
-    '/api/auth/verify-login-otp',
-    { identifier, otp: code, channel }
-  );
+  const data = await postJson<{
+    ok: boolean;
+    error?: string;
+    user?: UserProfile;
+    newAccount?: boolean;
+    // Single-use magic-link token minted by the server (only present when
+    // Supabase is configured) to establish a real, persistent Supabase session.
+    supabaseTokenHash?: string | null;
+    supabaseRedirectTo?: string | null;
+  }>('/api/auth/verify-login-otp', { identifier, otp: code, channel });
+
   if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
   if (data.ok === false) return { ok: false, error: data.error || 'Invalid or expired login code.' };
+
+  // Exchange the server-minted, single-use token for a real Supabase session.
+  // This is the secure replacement for "signInWithPassword with a dummy
+  // password": the token is random, one-time, and never derivable from email.
+  // Non-blocking — the app session still works if Supabase isn't configured.
+  if (data.supabaseTokenHash && getStorageMode() === 'supabase') {
+    const supabase = getSupabase();
+    if (supabase) {
+      try {
+        const { error: verifyErr } = await supabase.auth.verifyOtp({
+          token_hash: data.supabaseTokenHash,
+          type: 'magiclink',
+        });
+        if (verifyErr) {
+          console.warn('[auth] Supabase session exchange failed:', verifyErr.message);
+        }
+      } catch (err) {
+        console.warn('[auth] Supabase session exchange error:', (err as Error)?.message);
+      }
+    }
+  }
+
   return { ok: true, user: data.user, newAccount: data.newAccount };
 }
 
