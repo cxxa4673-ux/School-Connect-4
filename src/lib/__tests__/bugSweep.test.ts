@@ -397,3 +397,83 @@ describe('endpoints never report success for work that did not happen', () => {
     expect(anonFn.slice(0, anonFn.indexOf('\n}\n'))).not.toContain('SERVICE_ROLE');
   });
 });
+
+/**
+ * The app must be deployable on a host that owns the listening socket.
+ *
+ * Three separate defects each broke a real deployment target, and none of them
+ * shows up while `npm run dev` works fine — which is exactly why they are pinned
+ * here rather than left to a failed deploy.
+ */
+describe('the server can be hosted by a platform, not just `npm start`', () => {
+  const read = (file: string) => {
+    const fs = require('node:fs') as typeof import('node:fs');
+    const path = require('node:path') as typeof import('node:path');
+    return fs.readFileSync(path.join(process.cwd(), file), 'utf8') as string;
+  };
+  const server = () => read('server.ts');
+
+  it('does not import vite at module scope', () => {
+    const text = server();
+    // `npm run build` bundles with --packages=external, so a top-level import
+    // emitted a literal require("vite") into dist/server.cjs. vite is a
+    // devDependency, so the Docker runtime stage (npm ci --omit=dev) died with
+    // MODULE_NOT_FOUND on boot. It is imported dynamically, via a variable
+    // specifier, only on the dev branch.
+    expect(text).not.toMatch(/^import\s.*from\s+['"]vite['"]/m);
+    expect(text).toContain("const viteModule = 'vite';");
+    expect(text).toContain('await import(viteModule)');
+  });
+
+  it('exports the app and only binds a port when started directly', () => {
+    const text = server();
+    expect(text).toContain('export default app;');
+    // Importing the module must never call listen() — Vercel owns the socket.
+    expect(text).toContain('const invokedDirectly');
+    expect(text).toContain("process.env.VERCEL === '1'");
+    expect(text).toContain('if (invokedDirectly) {');
+    expect(text).not.toMatch(/^startServer\(\);/m);
+  });
+
+  it('unrefs every module-scope interval so a serverless request can finish', () => {
+    const text = server();
+    // An un-unref'd interval holds the event loop open forever. Harmless on a
+    // long-running server; on a serverless host the platform waits for the loop
+    // to drain, so the response is never reported as complete.
+    const intervals = text.match(/^setInterval\([\s\S]*?\}, [0-9 *]+\);?(\.unref\(\))?;/gm) || [];
+    expect(intervals.length).toBeGreaterThan(0);
+    for (const block of intervals) {
+      expect(block.endsWith('.unref();'), `interval not unref'd:\n${block.slice(0, 120)}`).toBe(true);
+    }
+  });
+
+  it('ships a Vercel entry and config that agree with each other', () => {
+    const fs = require('node:fs') as typeof import('node:fs');
+    const path = require('node:path') as typeof import('node:path');
+    const entryPath = path.join(process.cwd(), 'api/index.ts');
+    expect(fs.existsSync(entryPath)).toBe(true);
+    expect(fs.readFileSync(entryPath, 'utf8')).toContain("import app from '../server';");
+
+    const vercel = JSON.parse(read('vercel.json')) as {
+      buildCommand?: string;
+      outputDirectory?: string;
+      rewrites?: Array<{ source: string; destination: string }>;
+    };
+    expect(vercel.buildCommand).toBe('npm run build:vercel');
+    expect(vercel.outputDirectory).toBe('dist');
+    // /api/* must reach the function; everything else must fall through to the SPA.
+    const sources = (vercel.rewrites || []).map((r) => r.source);
+    expect(sources).toContain('/api/(.*)');
+    expect(sources.some((s) => s.includes('index.html') || s.startsWith('/((?!api/'))).toBe(true);
+
+    // The build script the config names must actually exist.
+    const pkg = JSON.parse(read('package.json')) as { scripts?: Record<string, string> };
+    expect(pkg.scripts?.['build:vercel']).toBeTruthy();
+  });
+
+  it('warns instead of silently corrupting OTP state on a multi-instance host', () => {
+    const text = server();
+    expect(text).toContain("process.env.VERCEL === '1' && !envValue('REDIS_URL')");
+    expect(text).toContain('intermittently reject a');
+  });
+});

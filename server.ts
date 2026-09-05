@@ -10,7 +10,14 @@ import dotenv from 'dotenv';
 import * as Sentry from '@sentry/node';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { createClient as createSupabaseClient, type SupabaseClient } from '@supabase/supabase-js';
-import { createServer as createViteServer } from 'vite';
+// NOTE: `vite` is imported DYNAMICALLY inside startServer() (dev only), never
+// here. Two reasons, both of which bit us:
+//   1. `npm run build` bundles with `--packages=external`, so a top-level import
+//      left a literal `require("vite")` in dist/server.cjs — and vite is a
+//      devDependency, so the Docker runtime stage (`npm ci --omit=dev`) booted
+//      straight into MODULE_NOT_FOUND.
+//   2. A serverless entry (api/index.ts) would otherwise pull the entire Vite
+//      dev server into the deployed function bundle.
 import multer from 'multer';
 import {
   consumeOtp,
@@ -147,6 +154,25 @@ if (!envValue('SUPABASE_SERVICE_ROLE_KEY')) {
     '[Config Notice] SUPABASE_SERVICE_ROLE_KEY is not set. Server-side test scoring ' +
     '(/api/tests/:id/submit), password reset (/api/auth/reset-password) and OTP account ' +
     'lookup will return an explicit 503 until it is configured.'
+  );
+}
+
+// 9d. SERVERLESS STATE: the OTP stores, rate limiters and job queue live in this
+//     process. A long-running server (`npm start`, Docker) has exactly one, so
+//     they are fine. A serverless host runs many instances, and the code minted
+//     by one is invisible to the instance that verifies it — the user types a
+//     correct code and is told it is wrong, intermittently. Warn loudly instead
+//     of letting that surface as a mystery bug.
+//     Stateless routes are unaffected: Firebase phone sign-in
+//     (/api/auth/phone-session) verifies a signed ID token and needs no store,
+//     and the Supabase email-OTP path runs entirely in the browser.
+if (process.env.VERCEL === '1' && !envValue('REDIS_URL')) {
+  console.warn(
+    '[Config Notice] Running serverless without REDIS_URL. The login/reset OTP stores are ' +
+    'per-instance, so /api/auth/send-login-otp, /api/auth/verify-login-otp, ' +
+    '/api/auth/forgot-password and /api/auth/reset-password will intermittently reject a ' +
+    'correct code. Set REDIS_URL (e.g. Upstash) to make them shared. Firebase phone sign-in ' +
+    'and Supabase email OTP do not need it.'
   );
 }
 
@@ -1634,6 +1660,11 @@ function devOtpForResponse(kind: 'login' | 'password-reset', identifier: string,
 const resetOtpStore = new Map<string, OtpEntry>();
 
 // Periodic cleanup of expired OTPs
+// `.unref()` matters: an un-unref'd interval keeps the Node event loop alive
+// forever. On a long-running server that is invisible, but on a serverless host
+// the platform waits for the loop to drain before freezing the function, so the
+// request would never be reported as finished. Expiry is also enforced at read
+// time (`consumeOtp`), so this sweep is only housekeeping.
 setInterval(() => {
   const now = Date.now();
   for (const [email, entry] of resetOtpStore.entries()) {
@@ -1641,7 +1672,7 @@ setInterval(() => {
       resetOtpStore.delete(email);
     }
   }
-}, 5 * 60 * 1000);
+}, 5 * 60 * 1000).unref();
 
 app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
   try {
@@ -1879,6 +1910,7 @@ type LoginOtpEntry = OtpEntry & { channel: 'email' | 'phone' };
 const loginOtpStore = new Map<string, LoginOtpEntry>();
 
 // Periodic cleanup of expired login OTPs
+// `.unref()` — see the note on the reset-OTP sweep above.
 setInterval(() => {
   const now = Date.now();
   for (const [key, entry] of loginOtpStore.entries()) {
@@ -1886,7 +1918,7 @@ setInterval(() => {
       loginOtpStore.delete(key);
     }
   }
-}, 5 * 60 * 1000);
+}, 5 * 60 * 1000).unref();
 
 // 1. Send Login OTP (Email or Phone/SMS)
 /**
@@ -3733,6 +3765,12 @@ app.use(
 // 14. Vite middleware & Static Serving Setup
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
+    // Dynamic, and via a VARIABLE specifier so no bundler can statically trace
+    // it. Vercel's nft would otherwise pull the entire Vite dev server into the
+    // deployed function (vite is a devDependency and is never needed at runtime,
+    // because NODE_ENV is production on a serverless host).
+    const viteModule = 'vite';
+    const { createServer: createViteServer } = await import(viteModule);
     const vite = await createViteServer({
       server: { middlewareMode: true, allowedHosts: true, host: '0.0.0.0' },
       appType: 'spa',
@@ -3751,4 +3789,27 @@ async function startServer() {
   });
 }
 
-startServer();
+/**
+ * The Express app, exported so a platform that owns the listening socket
+ * (Vercel's `api/index.ts`, or any serverless/PaaS adapter) can mount it
+ * instead of this file binding a port. Static assets and the SPA catch-all are
+ * added inside `startServer()` only — a host like Vercel serves those itself
+ * and routes just `/api/*` here.
+ */
+export default app;
+
+/**
+ * Bind a port only when this file was started directly (`npm run dev`,
+ * `npm start`). Importing it must not listen: on Vercel the platform invokes
+ * the exported handler and a stray `listen()` throws or hangs the cold start.
+ */
+const invokedDirectly = (() => {
+  // Vercel sets VERCEL=1 for every function invocation and owns the socket.
+  if (process.env.VERCEL === '1') return false;
+  const entry = process.argv[1] || '';
+  return /(^|\/)server\.(ts|cjs|js|mjs)$/.test(entry);
+})();
+
+if (invokedDirectly) {
+  void startServer();
+}
