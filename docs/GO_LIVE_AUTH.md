@@ -80,7 +80,7 @@ pehli baar student role ke saath).
    karo (`aapki-site.vercel.app`) — *bina iske Firebase "origin not authorized"
    error deta hai*
 4. **Project settings (⚙️) → General → Your apps → Web app (`</>`)** → register →
-   jo config dikhe uske 6 values copy karo (neechे Vercel list me)
+   karo (neeche Vercel list me)
 
 Code auto-detect karta hai: Supabase Phone (Twilio) off hai aur Firebase
 configured hai → **SMS Firebase se hi jayega** (reCAPTCHA bot-check ke saath).
