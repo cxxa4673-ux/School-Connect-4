@@ -114,6 +114,12 @@ describe('standalone AuthForm — email tab', () => {
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'Str0ng!passw0rd' } });
     fireEvent.click(screen.getByRole('button', { name: /^Sign Up$/ }));
 
+    // No dashboard yet: the confirmation gate appears, with the demo inbox code.
+    await waitFor(() => expect(screen.getByTitle('Tap to fill the code')).toBeTruthy(), { timeout: 15000 });
+    expect(document.body.textContent).toMatch(/Demo inbox/);
+    fireEvent.click(screen.getByTitle('Tap to fill the code'));
+    fireEvent.click(screen.getByRole('button', { name: /Confirm & continue/i }));
+
     await waitFor(() => expect(document.body.textContent).not.toMatch(GATE), { timeout: 15000 });
     const { readSession } = await import('../../services/authService');
     const raw = readSession();
@@ -130,6 +136,9 @@ describe('standalone AuthForm — email tab', () => {
     fireEvent.change(screen.getByLabelText('Email Address'), { target: { value: 'wrongpw@example.com' } });
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'Str0ng!passw0rd' } });
     fireEvent.click(screen.getByRole('button', { name: /^Sign Up$/ }));
+    await waitFor(() => expect(screen.getByTitle('Tap to fill the code')).toBeTruthy(), { timeout: 15000 });
+    fireEvent.click(screen.getByTitle('Tap to fill the code'));
+    fireEvent.click(screen.getByRole('button', { name: /Confirm & continue/i }));
     await waitFor(() => expect(document.body.textContent).not.toMatch(GATE), { timeout: 15000 });
     cleanup();
     localStorage.removeItem('sc_auth_session');
@@ -166,13 +175,19 @@ describe('standalone AuthForm — email tab', () => {
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'Str0ng!passw0rd' } });
     fireEvent.click(screen.getByRole('button', { name: /^Sign Up$/ }));
 
-    await waitFor(() => expect(seen).toHaveLength(1));
-    const status = screen.getByRole('status');
-    expect(status.textContent).toMatch(/check your email/i);
-    expect(status.textContent).not.toMatch(/dashboard/i);
-    expect((seen[0] as { email?: string }).email).toBe('bare@example.com');
-    // …and the session was still written, so a refresh in the app finds it.
+    // The gate: no onSuccess, no session — just the confirmation step with the
+    // demo inbox code. Completing it hands the profile to onSuccess and writes
+    // the session, exactly what a bare host needs to close its modal.
+    await waitFor(() => expect(screen.getByTitle('Tap to fill the code')).toBeTruthy(), { timeout: 15000 });
+    expect(seen).toHaveLength(0);
     const { readSession } = await import('../../services/authService');
+    expect(readSession()).toBeNull();
+
+    fireEvent.click(screen.getByTitle('Tap to fill the code'));
+    fireEvent.click(screen.getByRole('button', { name: /Confirm & continue/i }));
+
+    await waitFor(() => expect(seen).toHaveLength(1));
+    expect((seen[0] as { email?: string }).email).toBe('bare@example.com');
     expect(readSession()).toContain('bare@example.com');
   }, 40000);
 

@@ -107,7 +107,7 @@ describe('split-screen login page — email & password path', () => {
     expect(screen.getByRole('button', { name: /^Enter$/ })).toBeTruthy();
   }, 40000);
 
-  it('creates an account through the card and gets past the login gate', async () => {
+  it('creates an account, gates it behind the 6-digit code, then enters', async () => {
     await bootApp();
 
     await waitFor(() => expect(document.body.textContent).toMatch(/Student Login/i), { timeout: 15000 });
@@ -118,7 +118,23 @@ describe('split-screen login page — email & password path', () => {
     fireEvent.change(screen.getAllByLabelText('Password')[0], { target: { value: 'Str0ng!passw0rd' } });
     fireEvent.click(screen.getByRole('button', { name: /Create account/i }));
 
-    // Signed in for real: a session exists, and the shell replaces the card.
+    // NO dashboard yet: the confirmation step replaces the form, and the demo
+    // inbox chip shows the issued code (local mode has no real mailbox).
+    await waitFor(() => expect(document.body.textContent).toMatch(/Confirm your email/i), { timeout: 15000 });
+    expect(document.body.textContent).toMatch(/Demo inbox/);
+    const code = screen.getByText(/^\d{6}$/).textContent as string;
+
+    // A wrong code is refused and keeps the gate shut.
+    fireEvent.change(screen.getByLabelText('6-digit code'), { target: { value: '000000' } });
+    fireEvent.click(screen.getByRole('button', { name: /Confirm & continue/i }));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/Incorrect confirmation code/i), {
+      timeout: 15000,
+    });
+
+    // The issued code confirms the account: session written, shell replaces card.
+    fireEvent.change(screen.getByLabelText('6-digit code'), { target: { value: code } });
+    fireEvent.click(screen.getByRole('button', { name: /Confirm & continue/i }));
+
     await waitFor(
       async () => {
         const { readSession } = await import('../../services/authService');
@@ -135,13 +151,18 @@ describe('split-screen login page — email & password path', () => {
   }, 40000);
 
   it('can sign the same account back in', async () => {
-    // First create it through the UI, then boot again and log in.
+    // First create it through the UI (including the confirmation gate), then
+    // boot again and log in.
     await bootApp();
     fireEvent.click(await screen.findByRole('button', { name: /New here\? Create account/i }, { timeout: 15000 }));
     fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Rohan Das' } });
     fireEvent.change(screen.getAllByLabelText('Email')[0], { target: { value: 'rohan@example.com' } });
     fireEvent.change(screen.getAllByLabelText('Password')[0], { target: { value: 'Str0ng!passw0rd' } });
     fireEvent.click(screen.getByRole('button', { name: /Create account/i }));
+    await waitFor(() => expect(document.body.textContent).toMatch(/Confirm your email/i), { timeout: 15000 });
+    const code = screen.getByText(/^\d{6}$/).textContent as string;
+    fireEvent.change(screen.getByLabelText('6-digit code'), { target: { value: code } });
+    fireEvent.click(screen.getByRole('button', { name: /Confirm & continue/i }));
     await waitFor(() => expect(document.body.textContent).not.toMatch(/Student Login/i), { timeout: 15000 });
     cleanup();
 

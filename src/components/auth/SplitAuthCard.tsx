@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { UserRole } from '../../types';
+import { getStorageMode } from '../../lib/config';
 import { validatePassword } from '../../lib/validate';
 import {
   confirmPasswordReset,
@@ -86,6 +87,8 @@ export const SplitAuthCard: React.FC = () => {
 
   // confirm-email step
   const [confirmCode, setConfirmCode] = useState('');
+  /** Demo inbox: the issued code, shown only in local mode (no real mailbox). */
+  const [devCode, setDevCode] = useState('');
 
   // forgot password step
   const [resetSent, setResetSent] = useState(false);
@@ -163,6 +166,7 @@ export const SplitAuthCard: React.FC = () => {
     setBusy('');
     if (res.ok && res.needsConfirmation) {
       setNotice('Account created. Confirm your email to continue — enter the 6-digit code.');
+      setDevCode(res.devOtp || '');
       setView('confirm');
       return;
     }
@@ -192,8 +196,12 @@ export const SplitAuthCard: React.FC = () => {
     setBusy('form');
     const res = await resendVerificationEmail(email.trim().toLowerCase());
     setBusy('');
-    if (res.ok) setNotice(res.message || 'Confirmation email sent again.');
-    else setError(res.error || 'Could not resend the email.');
+    if (res.ok) {
+      if (res.devOtp) setDevCode(res.devOtp);
+      setNotice(res.message || 'Confirmation email sent again.');
+    } else {
+      setError(res.error || 'Could not resend the email.');
+    }
   };
 
   // ----------------------------------------------------- forgot password ---
@@ -525,6 +533,12 @@ export const SplitAuthCard: React.FC = () => {
       {/* ---------------------------------------------------------- confirm */}
       {view === 'confirm' && (
         <form onSubmit={handleConfirm} className="mt-5 space-y-4">
+          {devCode && getStorageMode() === 'local' && (
+            <div className="p-3 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs flex items-center justify-between gap-2">
+              <span>Demo inbox — no real email is sent here. Your confirmation code:</span>
+              <strong className="font-mono tracking-[0.3em] text-sm shrink-0">{devCode}</strong>
+            </div>
+          )}
           <div>
             <label htmlFor="split-confirm-code" className={labelCls}>
               6-digit code

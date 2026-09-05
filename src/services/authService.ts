@@ -98,6 +98,12 @@ export interface AuthResult {
   needsConfirmation?: boolean;
   /** The server matched an EXISTING account (login OTP) rather than minting one. */
   newAccount?: boolean;
+  /**
+   * Demo/local mode ONLY: the confirmation code itself, so the UI can show a
+   * "demo inbox" chip (there is no real mailbox without an email provider).
+   * Never set in supabase mode.
+   */
+  devOtp?: string;
 }
 
 export interface SignupPayload {
@@ -139,6 +145,12 @@ interface DemoAccountRecord {
   hash: string;
   algo: 'sha256' | 'fnv1a-1000';
   updatedAt: string;
+  /**
+   * Email-confirmation gate. Accounts created before the gate existed (and
+   * any record lacking the field) are treated as confirmed so nobody gets
+   * locked out of an account they already use.
+   */
+  confirmed: boolean;
 }
 
 function readDemoAccounts(): Record<string, DemoAccountRecord> {
@@ -157,6 +169,7 @@ function readDemoAccounts(): Record<string, DemoAccountRecord> {
           hash: rec.hash,
           algo: rec.algo === 'sha256' ? 'sha256' : 'fnv1a-1000',
           updatedAt: typeof rec.updatedAt === 'string' ? rec.updatedAt : '',
+          confirmed: rec.confirmed !== false,
         };
       }
     }
@@ -221,7 +234,8 @@ async function saveDemoAccount(
   email: string,
   profile: UserProfile,
   password: string,
-  existing?: DemoAccountRecord
+  existing?: DemoAccountRecord,
+  confirmed?: boolean
 ): Promise<void> {
   const accounts = readDemoAccounts();
   const algo: DemoAccountRecord['algo'] = existing?.algo ?? ((globalThis as { crypto?: Crypto }).crypto?.subtle ? 'sha256' : 'fnv1a-1000');
@@ -232,8 +246,65 @@ async function saveDemoAccount(
     hash: await deriveDemoHash(algo, password, salt),
     algo,
     updatedAt: new Date().toISOString(),
+    confirmed: confirmed ?? existing?.confirmed ?? true,
   };
   writeDemoAccounts(accounts);
+}
+
+// ---------------------------------------------------------------------------
+// Local-mode email confirmation
+// ---------------------------------------------------------------------------
+//
+// Demo mode has no mailbox, but "account created → straight to the dashboard"
+// taught users that confirmation is decorative. Local sign-up therefore mints
+// a real 6-digit code exactly like Supabase's "Confirm email": no session is
+// written until `verifyEmailOtp` accepts the code. The code is surfaced in the
+// UI as a "demo inbox" chip (same convention as the server's devOtp for
+// password resets) because there is genuinely no email to deliver it.
+
+const PENDING_CONFIRM_KEY = 'sc_pending_confirmation';
+const CONFIRM_CODE_TTL_MS = 10 * 60 * 1000;
+const CONFIRM_MAX_ATTEMPTS = 5;
+
+interface PendingConfirmation {
+  code: string;
+  expiresAt: number;
+  attempts: number;
+}
+
+function readPendingConfirmations(): Record<string, PendingConfirmation> {
+  try {
+    const raw = localStorage.getItem(PENDING_CONFIRM_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const out: Record<string, PendingConfirmation> = {};
+    for (const [key, value] of Object.entries(parsed as Record<string, Partial<PendingConfirmation>>)) {
+      if (value && typeof value.code === 'string' && typeof value.expiresAt === 'number') {
+        out[key] = { code: value.code, expiresAt: value.expiresAt, attempts: Number(value.attempts) || 0 };
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+function writePendingConfirmations(map: Record<string, PendingConfirmation>): void {
+  try {
+    localStorage.setItem(PENDING_CONFIRM_KEY, JSON.stringify(map));
+  } catch {
+    /* private mode: the code still lives in memory for this call chain */
+  }
+}
+
+/** Mint (or re-mint) a 6-digit confirmation code for a local-mode account. */
+function issueLocalConfirmationCode(email: string): string {
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  const map = readPendingConfirmations();
+  map[email] = { code, expiresAt: Date.now() + CONFIRM_CODE_TTL_MS, attempts: 0 };
+  writePendingConfirmations(map);
+  return code;
 }
 
 /** Return the record whose stored digest matches `password`, else null. */
@@ -379,13 +450,19 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
   }
 
   // --- Demo (local) mode ---
-  if (demoAccountExists(email)) {
+  // Confirmation is mandatory here too: the account is stored UNconfirmed and
+  // NO session is written — the dashboard stays locked until verifyEmailOtp
+  // accepts the 6-digit code, mirroring Supabase's "Confirm email" behaviour.
+  const existing = readDemoAccounts()[email];
+  if (existing && existing.confirmed) {
     return { ok: false, error: 'An account with this email already exists. Sign in instead.' };
   }
+  // An unconfirmed account may re-sign-up (same as Supabase letting you retry):
+  // the record is refreshed and a fresh code is minted.
   const profile = buildProfile(payload);
-  await saveDemoAccount(email, profile, payload.password);
-  writeSession(JSON.stringify({ mode: 'local', profile, email }));
-  return { ok: true, user: profile };
+  await saveDemoAccount(email, profile, payload.password, existing, false);
+  const code = issueLocalConfirmationCode(email);
+  return { ok: true, needsConfirmation: true, devOtp: code };
 }
 
 /** Sign in with an existing account. */
@@ -415,6 +492,16 @@ export async function signin(email: string, password: string): Promise<AuthResul
   }
 
   // --- Demo (local) mode: verify against the local registry, then the session ---
+  // Unconfirmed accounts cannot sign in — the confirmation gate applies to the
+  // password path too, exactly like Supabase's "Email not confirmed" error.
+  const registryRecord = readDemoAccounts()[cleanEmail];
+  if (registryRecord && !registryRecord.confirmed) {
+    return {
+      ok: false,
+      needsConfirmation: true,
+      error: 'This account is not confirmed yet. Enter the 6-digit code we sent to unlock it.',
+    };
+  }
   const record = await findDemoAccount(cleanEmail, password);
   if (record) {
     // Keep the persisted profile fresh (name/role edits survive a sign-out).
@@ -807,11 +894,59 @@ export async function verifyEmailOtp(email: string, code: string): Promise<AuthR
     }
   }
 
-  // Local/demo mode: there is no real verification backend — accept the code
-  // and return the pending/session profile.
-  const restored = restoreLocalSession();
-  if (restored) return { ok: true, user: restored };
-  return { ok: false, error: 'No demo account found. Please sign up again.' };
+  // Local/demo mode: validate the code minted at sign-up (or by a resend).
+  // A wrong code is rejected, an expired code is rejected, five wrong tries
+  // invalidate it — and ONLY a correct code writes the session and confirms
+  // the account. The dashboard gate is real here, not decorative.
+  const pendingMap = readPendingConfirmations();
+  const pending = pendingMap[cleanEmail];
+  const accounts = readDemoAccounts();
+  const record = accounts[cleanEmail];
+
+  if (!pending) {
+    // Already confirmed (legacy account or re-verification): the password is
+    // the only way in — a code was never (or no longer) requested.
+    if (record && record.confirmed) {
+      const restored = restoreLocalSession();
+      if (restored && restored.email === cleanEmail) return { ok: true, user: restored };
+      return { ok: false, error: 'This account is already confirmed — sign in with your password.' };
+    }
+    return {
+      ok: false,
+      error: 'No confirmation code was requested for this account. Use "Send the code again".',
+    };
+  }
+
+  if (Date.now() > pending.expiresAt) {
+    delete pendingMap[cleanEmail];
+    writePendingConfirmations(pendingMap);
+    return { ok: false, error: 'That code has expired. Use "Send the code again" for a fresh one.' };
+  }
+
+  if (pending.code !== code.trim()) {
+    pending.attempts += 1;
+    if (pending.attempts >= CONFIRM_MAX_ATTEMPTS) {
+      delete pendingMap[cleanEmail];
+      writePendingConfirmations(pendingMap);
+      return {
+        ok: false,
+        error: 'Too many incorrect attempts. Use "Send the code again" for a fresh code.',
+      };
+    }
+    writePendingConfirmations(pendingMap);
+    return { ok: false, error: 'Incorrect confirmation code. Check the 6 digits and try again.' };
+  }
+
+  // Correct code: confirm the account, drop the pending code, write the session.
+  delete pendingMap[cleanEmail];
+  writePendingConfirmations(pendingMap);
+  if (!record) {
+    return { ok: false, error: 'Account not found. Please sign up again.' };
+  }
+  accounts[cleanEmail] = { ...record, confirmed: true };
+  writeDemoAccounts(accounts);
+  writeSession(JSON.stringify({ mode: 'local', profile: record.profile, email: cleanEmail }));
+  return { ok: true, user: record.profile };
 }
 
 /**
@@ -855,7 +990,25 @@ export async function checkEmailVerifiedOnServer(
 /** Resend the confirmation email. */
 export async function resendVerificationEmail(
   email: string
-): Promise<{ ok: boolean; message?: string; error?: string }> {
+): Promise<{ ok: boolean; message?: string; error?: string; devOtp?: string }> {
+  const cleanEmail = email.trim().toLowerCase();
+
+  // Local/demo mode: no mailbox exists — mint a fresh code and surface it as
+  // the demo inbox chip instead of pretending an email was dispatched.
+  if (getStorageMode() !== 'supabase') {
+    const record = readDemoAccounts()[cleanEmail];
+    if (!record) return { ok: false, error: 'No account found for this email.' };
+    if (record.confirmed) {
+      return { ok: true, message: 'This account is already confirmed — just sign in.' };
+    }
+    const code = issueLocalConfirmationCode(cleanEmail);
+    return {
+      ok: true,
+      message: `A new confirmation code was issued for ${cleanEmail}.`,
+      devOtp: code,
+    };
+  }
+
   const data = await postJson<{ ok: boolean; message?: string; error?: string }>(
     '/api/auth/resend-verification',
     { email }
@@ -924,6 +1077,8 @@ export interface SupabaseAuthData {
    * auth identity. Callers should pass it to `applyAuthResult`.
    */
   profile?: UserProfile;
+  /** Demo/local mode only: the confirmation code for the "demo inbox" chip. */
+  devOtp?: string;
 }
 
 /** Everything the create-account form can carry, so the helper is usable alone. */
@@ -1001,6 +1156,7 @@ export async function signUpWithEmail(
       user: null,
       profile: res.user,
       needsEmailConfirmation: Boolean(res.needsConfirmation),
+      devOtp: res.devOtp,
     };
   }
 
