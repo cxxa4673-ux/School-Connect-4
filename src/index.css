@@ -190,6 +190,40 @@ html.light
   color: #fff;
 }
 
+/* Interactive states: `hover:text-white` is correct only when the hover
+   FILL is still dark/medium in light mode (solid accent 600-800,
+   slate-500/600, black, custom hex). On the remapped light fills
+   (slate-50/100/700-950, white) the hovered text must turn dark or it
+   vanishes mid-hover (sidebar items, icon buttons, filter chips). */
+html.light [class*="hover:text-white"]:hover {
+  color: #1e293b;
+}
+html.light
+  :is(
+    [class*="hover:bg-emerald-600"], [class*="hover:bg-emerald-700"], [class*="hover:bg-emerald-800"],
+    [class*="hover:bg-green-600"], [class*="hover:bg-green-700"], [class*="hover:bg-green-800"],
+    [class*="hover:bg-teal-600"], [class*="hover:bg-teal-700"], [class*="hover:bg-teal-800"],
+    [class*="hover:bg-cyan-600"], [class*="hover:bg-cyan-700"], [class*="hover:bg-cyan-800"],
+    [class*="hover:bg-sky-600"], [class*="hover:bg-sky-700"], [class*="hover:bg-sky-800"],
+    [class*="hover:bg-blue-600"], [class*="hover:bg-blue-700"], [class*="hover:bg-blue-800"],
+    [class*="hover:bg-indigo-600"], [class*="hover:bg-indigo-700"], [class*="hover:bg-indigo-800"],
+    [class*="hover:bg-violet-600"], [class*="hover:bg-violet-700"], [class*="hover:bg-violet-800"],
+    [class*="hover:bg-purple-600"], [class*="hover:bg-purple-700"], [class*="hover:bg-purple-800"],
+    [class*="hover:bg-fuchsia-600"], [class*="hover:bg-fuchsia-700"], [class*="hover:bg-fuchsia-800"],
+    [class*="hover:bg-pink-600"], [class*="hover:bg-pink-700"], [class*="hover:bg-pink-800"],
+    [class*="hover:bg-rose-600"], [class*="hover:bg-rose-700"], [class*="hover:bg-rose-800"],
+    [class*="hover:bg-red-600"], [class*="hover:bg-red-700"], [class*="hover:bg-red-800"],
+    [class*="hover:bg-orange-600"], [class*="hover:bg-orange-700"], [class*="hover:bg-orange-800"],
+    [class*="hover:bg-amber-600"], [class*="hover:bg-amber-700"], [class*="hover:bg-amber-800"],
+    [class*="hover:bg-yellow-600"], [class*="hover:bg-yellow-700"], [class*="hover:bg-yellow-800"],
+    [class*="hover:bg-lime-600"], [class*="hover:bg-lime-700"], [class*="hover:bg-lime-800"],
+    [class*="hover:bg-slate-500"], [class*="hover:bg-slate-600"],
+    [class*="hover:bg-black"],
+    [class*="hover:bg-[#"]
+  )[class*="hover:text-white"]:hover {
+  color: #fff;
+}
+
 /* Light-mode contrast fix, part 2 — "light chips" and light-first markup.
  * Two patterns the palette remap above cannot handle (it inverts colours
  * without knowing whether a class is used for a fill or for text):
