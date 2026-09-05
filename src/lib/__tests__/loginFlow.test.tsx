@@ -2,6 +2,7 @@
  * @vitest-environment jsdom
  */
 import React from 'react';
+import { ThemeProvider } from '../../context/ThemeContext';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor, act, cleanup } from '@testing-library/react';
 
@@ -48,7 +49,11 @@ const bootApp = async () => {
   const App = (await import('../../App')).default;
   let utils!: ReturnType<typeof render>;
   await act(async () => {
-    utils = render(<App />);
+    utils = render(
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
+    );
   });
   return utils;
 };

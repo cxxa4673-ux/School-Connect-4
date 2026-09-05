@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Play, Search } from 'lucide-react';
+// ✨ Animation: page fade, spring buttons, lift cards, stagger list
+import { PageLoadFade, AnimatedButton, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 
 export const TestSeriesList: React.FC = () => {
   const { tests, startCBTTest } = useApp();
@@ -18,6 +20,8 @@ export const TestSeriesList: React.FC = () => {
   });
 
   return (
+    // ✨ Animation: page load — fade in + slide up (0.5s)
+    <PageLoadFade>
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Banner */}
       <div className="p-5 rounded-xl bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950 border border-blue-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -37,34 +41,36 @@ export const TestSeriesList: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
+          {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95, stiffness 400) */}
+          <AnimatedButton
             onClick={() => {
               const fullMock = tests.find((t) => t.testType === 'Full Mock') || tests[0];
               startCBTTest(fullMock);
             }}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-600/30 transition"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-600/30"
           >
             <Play className="w-4 h-4 fill-white" />
             <span>Launch Quick Mock Test</span>
-          </button>
+          </AnimatedButton>
         </div>
       </div>
 
       {/* Filter & Search Bar */}
       <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-xs">
+          {/* ✨ Animation: spring filter chips (hover 1.05 / tap 0.95) */}
           {(['All', 'Full Mock', 'Chapter Test', 'PYQ Paper', 'AI Booster'] as const).map((type) => (
-            <button
+            <AnimatedButton
               key={type}
               onClick={() => setSelectedType(type)}
-              className={`px-3 py-1.5 rounded-lg transition font-medium ${
+              className={`px-3 py-1.5 rounded-lg font-medium ${
                 selectedType === type
                   ? 'bg-blue-600 text-white font-bold shadow-sm'
                   : 'bg-slate-800 text-slate-400 hover:text-slate-200'
               }`}
             >
               {type}
-            </button>
+            </AnimatedButton>
           ))}
         </div>
 
@@ -81,13 +87,14 @@ export const TestSeriesList: React.FC = () => {
       </div>
 
       {/* Test Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {/* ✨ Animation: test cards stagger in one-by-one + lift on hover (spring 300) */}
+      <StaggerList className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredTests.map((test) => {
           const isAIBooster = test.testType === 'AI Booster';
           return (
-            <div
-              key={test.id}
-              className={`p-5 rounded-xl border flex flex-col justify-between space-y-4 transition ${
+            <StaggerItem key={test.id} className="h-full">
+            <AnimatedCard
+              className={`p-5 rounded-xl border flex flex-col justify-between space-y-4 h-full ${
                 isAIBooster
                   ? 'bg-gradient-to-br from-amber-950/30 to-slate-900 border-amber-500/40 hover:border-amber-500/60'
                   : 'bg-slate-900 border-slate-800 hover:border-slate-700'
@@ -130,9 +137,10 @@ export const TestSeriesList: React.FC = () => {
                   </div>
                 </div>
 
-                <button
+                {/* ✨ Animation: spring start button (hover 1.05 / tap 0.95) */}
+                <AnimatedButton
                   onClick={() => startCBTTest(test)}
-                  className={`w-full py-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-2 shadow-md transition ${
+                  className={`w-full py-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-2 shadow-md ${
                     isAIBooster
                       ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/20'
                       : 'bg-blue-600 hover:bg-blue-500 text-white shadow-blue-600/30'
@@ -140,12 +148,14 @@ export const TestSeriesList: React.FC = () => {
                 >
                   <Play className={`w-3.5 h-3.5 ${isAIBooster ? 'fill-slate-950' : 'fill-white'}`} />
                   <span>Start CBT Test</span>
-                </button>
+                </AnimatedButton>
               </div>
-            </div>
+            </AnimatedCard>
+            </StaggerItem>
           );
         })}
-      </div>
+      </StaggerList>
     </div>
+    </PageLoadFade>
   );
 };

@@ -2,6 +2,7 @@
  * @vitest-environment jsdom
  */
 import React from 'react';
+import { ThemeProvider } from '../../context/ThemeContext';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor, act, cleanup } from '@testing-library/react';
 
@@ -40,7 +41,11 @@ vi.mock('../../services/phoneAuthService', () => ({
 const boot = async () => {
   const App = (await import('../../App')).default;
   await act(async () => {
-    render(<App />);
+    render(
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
+    );
   });
 };
 

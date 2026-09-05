@@ -1,5 +1,59 @@
 @import "tailwindcss";
 
+/* Theme system ----------------------------------------------------------- *
+ * Tailwind v4: make `dark:` match a `.dark` class on <html> instead of the
+ * OS preference. The app is dark-first (it always carries .dark unless the
+ * user chooses light), so the handful of components authored with light
+ * markup + `dark:` variants render their dark styles correctly. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* App-level defaults. <html> always gets either .dark or .light. */
+:root {
+  color-scheme: dark;
+}
+html.light {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+/* Light mode -------------------------------------------------------------- *
+ * The app's surfaces/borders/text are built on the Tailwind `slate` scale
+ * (e.g. bg-slate-950, text-slate-100, border-slate-800). Rather than rewriting
+ * every component for light mode, we REMAP the slate palette under `.light` so
+ * the existing classes invert: deep backgrounds become light, bright text
+ * becomes dark. Dark mode (.dark) keeps Tailwind's default slate untouched.
+ *
+ * Rationale: the app uses slate as the near-exclusive neutral surface colour,
+ * so this single remap flips every card, border and text consistently.
+ */
+html.light {
+  /* Surfaces: map deep darks -> light backgrounds */
+  --color-slate-950: #f8fafc; /* app background */
+  --color-slate-900: #ffffff; /* cards / panels */
+  --color-slate-850: #f1f5f9; /* raised fills */
+  --color-slate-800: #e2e8f0; /* borders / inputs */
+  --color-slate-750: #e8eef5; /* subtle fills */
+  --color-slate-700: #cbd5e1; /* stronger borders */
+  /* Text: map light greys -> dark greys (inverted scale) */
+  --color-slate-100: #1e293b; /* primary text */
+  --color-slate-200: #334155; /* strong secondary text */
+  --color-slate-300: #475569; /* body secondary text */
+  --color-slate-400: #64748b; /* muted text / placeholders */
+  --color-slate-500: #64748b; /* captions */
+  --color-slate-600: #94a3b8; /* disabled / faint */
+}
+
+/* Smooth theme switching — colour/background only, never transforms (so the
+   motion/react animations are unaffected). */
+html.theme-ready,
+html.theme-ready * {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 220ms;
+  transition-timing-function: ease;
+}
+
 @layer utilities {
   /* Custom thin scrollbar */
   .custom-scrollbar::-webkit-scrollbar {
@@ -7,14 +61,24 @@
     height: 6px;
   }
   .custom-scrollbar::-webkit-scrollbar-track {
-    background: #0f172a;
+    background: #0f172a; /* dark mode track */
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #334155;
+    background: #334155; /* dark mode thumb */
     border-radius: 9999px;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
     background: #475569;
+  }
+  /* Light mode scrollbar */
+  html.light .custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  html.light .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+  }
+  html.light .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
   }
 
   /* Safe area padding for mobile notches and bottom home indicators */

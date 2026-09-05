@@ -5,6 +5,7 @@ import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import type { UserProfile } from '../../types';
+import { ThemeProvider } from '../../context/ThemeContext';
 
 // The modal pulls everything from AppContext. We stub the hook rather than
 // booting the whole provider so the test targets ProfileModal itself.
@@ -93,6 +94,7 @@ vi.mock('../../lib/config', () => ({
   isSupabaseConfigured: () => false,
   getSupabaseUrl: () => '',
   getSupabaseAnonKey: () => '',
+  isDemoSessionActive: () => true,
 }));
 
 vi.mock('../../services/authService', () => ({
@@ -191,7 +193,9 @@ describe('ProfileModal', () => {
       state.isOpen = open; // both components read this during the same render
       return (
         <>
-          <Navbar />
+          <ThemeProvider>
+            <Navbar />
+          </ThemeProvider>
           <ProfileModal />
         </>
       );

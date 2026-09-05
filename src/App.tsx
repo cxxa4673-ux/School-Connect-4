@@ -1,98 +1,124 @@
+/**
+ * School-Connect application shell.
+ *
+ * Single-state router (no react-router): AppContext exposes `currentView` /
+ * `setCurrentView`, kept in sync with the address bar (see lib/viewRoute.ts).
+ * Views are lazy-loaded and cross-fade through an <AnimatePresence> wrapper so
+ * switching dashboards/sections feels smooth rather than snapping.
+ */
 import React, { Suspense, lazy } from 'react';
-import { AppProvider, useApp, AppView } from './context/AppContext';
+import { AppProvider, useApp } from './context/AppContext';
+// Study layer (flashcards / mind maps / sessions / goals) lives in its own
+// provider so a dashboard mount never waits on it.
 import { StudyProvider } from './context/StudyContext';
+// ✨ Animation: AnimatePresence drives smooth fade transitions between views (spec #8)
+import { AnimatePresence } from 'motion/react';
+import { PageTransition } from './components/ui/animations';
+
 import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
 import { MobileBottomNavigation } from './components/layout/MobileBottomNavigation';
-import { ErrorBoundary } from './components/layout/ErrorBoundary';
+import { AuthModal } from './components/modals/AuthModal';
+import { ProfileModal } from './components/modals/ProfileModal';
+import { RoleSwitcherBottomSheet } from './components/layout/RoleSwitcherBottomSheet';
+import { LoginPage } from './components/auth/LoginPage';
+import { OnboardingPage } from './components/auth/OnboardingPage';
+import { LegalPage } from './components/layout/LegalPages';
+import { NotFoundView } from './components/layout/NotFoundView';
 
-/**
- * Application router.
- *
- * There is no react-router here: the whole app is a single page whose screen is
- * chosen by `currentView` in AppContext (and mirrored to `?view=` in the address
- * bar so Back/forward and refresh work — see `src/lib/viewRoute.ts`).
- *
- * Everything below the shell is lazy-loaded, so the dashboard's first paint does
- * not wait for the CBT engine, recharts, the marketplace or the AI panel.
- */
-
-const LoginPage = React.lazy(() => import('./components/auth/LoginPage').then((m) => ({ default: m.LoginPage })));
-const OnboardingPage = React.lazy(() => import('./components/auth/OnboardingPage').then((m) => ({ default: m.OnboardingPage })));
-
-const StudentDashboard = React.lazy(() => import('./components/dashboard/StudentDashboard').then((m) => ({ default: m.StudentDashboard })));
-const ParentDashboard = React.lazy(() => import('./components/dashboard/ParentDashboard').then((m) => ({ default: m.ParentDashboard })));
-const TeacherDashboard = React.lazy(() => import('./components/dashboard/TeacherDashboard').then((m) => ({ default: m.TeacherDashboard })));
-const InstitutionDashboard = React.lazy(() => import('./components/dashboard/InstitutionDashboard').then((m) => ({ default: m.InstitutionDashboard })));
-
-const StudyHub = React.lazy(() => import('./components/study/StudyHub').then((m) => ({ default: m.StudyHub })));
-const RevisionHub = React.lazy(() => import('./components/study/RevisionHub').then((m) => ({ default: m.RevisionHub })));
-const NCERTHub = React.lazy(() => import('./components/study/NCERTHub').then((m) => ({ default: m.NCERTHub })));
-const MindMapView = React.lazy(() => import('./components/mindmap/MindMapView').then((m) => ({ default: m.MindMapView })));
-
-const StudyAnalyticsView = React.lazy(() => import('./components/analytics/StudyAnalyticsView').then((m) => ({ default: m.StudyAnalyticsView })));
-const FriendsView = React.lazy(() => import('./components/social/FriendsView').then((m) => ({ default: m.FriendsView })));
-const StudyGroupsView = React.lazy(() => import('./components/social/StudyGroupsView').then((m) => ({ default: m.StudyGroupsView })));
-const ForumView = React.lazy(() => import('./components/forum/ForumView').then((m) => ({ default: m.ForumView })));
-
-const PYQExplorer = React.lazy(() => import('./components/pyq/PYQExplorer').then((m) => ({ default: m.PYQExplorer })));
-const TestSeriesList = React.lazy(() => import('./components/test-engine/TestSeriesList').then((m) => ({ default: m.TestSeriesList })));
-const CBTTestEngine = React.lazy(() => import('./components/test-engine/CBTTestEngine').then((m) => ({ default: m.CBTTestEngine })));
-const TestResultView = React.lazy(() => import('./components/test-engine/TestResultView').then((m) => ({ default: m.TestResultView })));
-const SyllabusTracker = React.lazy(() => import('./components/syllabus/SyllabusTracker').then((m) => ({ default: m.SyllabusTracker })));
-const DoubtChatSystem = React.lazy(() => import('./components/chat/DoubtChatSystem').then((m) => ({ default: m.DoubtChatSystem })));
-const TestHistoryView = React.lazy(() => import('./components/history/TestHistoryView').then((m) => ({ default: m.TestHistoryView })));
-const BookmarksView = React.lazy(() => import('./components/bookmarks/BookmarksView').then((m) => ({ default: m.BookmarksView })));
-const DailyGoalsTracker = React.lazy(() => import('./components/goals/DailyGoalsTracker').then((m) => ({ default: m.DailyGoalsTracker })));
-const StudentMarketplaceView = React.lazy(() => import('./components/marketplace/StudentMarketplaceView').then((m) => ({ default: m.StudentMarketplaceView })));
-const AITools = React.lazy(() => import('./components/ai/AITools').then((m) => ({ default: m.AITools })));
-const ConnectAIAssistant = React.lazy(() => import('./components/ai/ConnectAIAssistant').then((m) => ({ default: m.ConnectAIAssistant })));
-const LegalPage = React.lazy(() => import('./components/layout/LegalPages').then((m) => ({ default: m.LegalPage })));
-const NotFoundView = React.lazy(() => import('./components/layout/NotFoundView').then((m) => ({ default: m.NotFoundView })));
-
-const AuthModal = React.lazy(() => import('./components/modals/AuthModal').then((m) => ({ default: m.AuthModal })));
-const ProfileModal = React.lazy(() => import('./components/modals/ProfileModal').then((m) => ({ default: m.ProfileModal })));
-const RoleSwitcherBottomSheet = React.lazy(() =>
-  import('./components/layout/RoleSwitcherBottomSheet').then((m) => ({ default: m.RoleSwitcherBottomSheet }))
+// Heavy / infrequently-visited views are lazy-loaded to keep the initial bundle lean.
+const StudentDashboard = lazy(() =>
+  import('./components/dashboard/StudentDashboard').then((m) => ({ default: m.StudentDashboard }))
+);
+const ParentDashboard = lazy(() =>
+  import('./components/dashboard/ParentDashboard').then((m) => ({ default: m.ParentDashboard }))
+);
+const TeacherDashboard = lazy(() =>
+  import('./components/dashboard/TeacherDashboard').then((m) => ({ default: m.TeacherDashboard }))
+);
+const InstitutionDashboard = lazy(() =>
+  import('./components/dashboard/InstitutionDashboard').then((m) => ({ default: m.InstitutionDashboard }))
+);
+const StudyHub = lazy(() => import('./components/study/StudyHub').then((m) => ({ default: m.StudyHub })));
+const RevisionHub = lazy(() =>
+  import('./components/study/RevisionHub').then((m) => ({ default: m.RevisionHub }))
+);
+const NCERTHub = lazy(() => import('./components/study/NCERTHub').then((m) => ({ default: m.NCERTHub })));
+const PYQExplorer = lazy(() => import('./components/pyq/PYQExplorer').then((m) => ({ default: m.PYQExplorer })));
+const TestSeriesList = lazy(() =>
+  import('./components/test-engine/TestSeriesList').then((m) => ({ default: m.TestSeriesList }))
+);
+const CBTTestEngine = lazy(() =>
+  import('./components/test-engine/CBTTestEngine').then((m) => ({ default: m.CBTTestEngine }))
+);
+const TestResultView = lazy(() =>
+  import('./components/test-engine/TestResultView').then((m) => ({ default: m.TestResultView }))
+);
+const SyllabusTracker = lazy(() =>
+  import('./components/syllabus/SyllabusTracker').then((m) => ({ default: m.SyllabusTracker }))
+);
+const DoubtChatSystem = lazy(() =>
+  import('./components/chat/DoubtChatSystem').then((m) => ({ default: m.DoubtChatSystem }))
+);
+const TestHistoryView = lazy(() =>
+  import('./components/history/TestHistoryView').then((m) => ({ default: m.TestHistoryView }))
+);
+const BookmarksView = lazy(() =>
+  import('./components/bookmarks/BookmarksView').then((m) => ({ default: m.BookmarksView }))
+);
+const DailyGoalsTracker = lazy(() =>
+  import('./components/goals/DailyGoalsTracker').then((m) => ({ default: m.DailyGoalsTracker }))
+);
+const StudentMarketplaceView = lazy(() =>
+  import('./components/marketplace/StudentMarketplaceView').then((m) => ({ default: m.StudentMarketplaceView }))
+);
+const AITools = lazy(() => import('./components/ai/AITools').then((m) => ({ default: m.AITools })));
+const MindMapView = lazy(() => import('./components/mindmap/MindMapView').then((m) => ({ default: m.MindMapView })));
+const StudyAnalyticsView = lazy(() =>
+  import('./components/analytics/StudyAnalyticsView').then((m) => ({ default: m.StudyAnalyticsView }))
+);
+const FriendsView = lazy(() =>
+  import('./components/social/FriendsView').then((m) => ({ default: m.FriendsView }))
+);
+const StudyGroupsView = lazy(() =>
+  import('./components/social/StudyGroupsView').then((m) => ({ default: m.StudyGroupsView }))
+);
+const ForumView = lazy(() => import('./components/forum/ForumView').then((m) => ({ default: m.ForumView })));
+const ConnectAIAssistant = lazy(() =>
+  import('./components/ai/ConnectAIAssistant').then((m) => ({ default: m.ConnectAIAssistant }))
 );
 
-/** Skeleton that matches the shell's proportions, so nothing jumps while chunking. */
+/** Centered spinner shown while a lazy view loads. */
 const ViewFallback: React.FC = () => (
-  <div className="space-y-4 max-w-7xl mx-auto" role="status" aria-live="polite">
-    <div className="h-24 rounded-xl bg-slate-800/60 animate-pulse" />
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div className="h-32 rounded-xl bg-slate-800/50 animate-pulse" />
-      <div className="h-32 rounded-xl bg-slate-800/40 animate-pulse" />
-      <div className="h-32 rounded-xl bg-slate-800/30 animate-pulse" />
-    </div>
-    <span className="sr-only">Loading screen…</span>
+  <div className="flex items-center justify-center py-24">
+    <div className="h-10 w-10 animate-spin rounded-full border-2 border-slate-700 border-t-blue-400" />
   </div>
 );
 
 /**
- * One switch, every view. Kept as a map of view → element so a new screen is a
- * single line here plus its entry in the Sidebar.
+ * Maps the current AppView (and the active role) to the lazy component that
+ * should fill the main content area. Called unconditionally (hooks rule).
  */
-function renderView(view: AppView, role: string): React.ReactNode {
-  switch (view) {
-    // ---- Student core ----
+const useActiveViewElement = (): React.ReactNode => {
+  const { currentView } = useApp();
+
+  // Role-home aliases: parent / teacher / institution land in their own portal.
+  switch (currentView) {
+    // ----- Student -----
     case 'dashboard':
-      if (role === 'parent') return <ParentDashboard initialTab="overview" />;
-      if (role === 'teacher') return <TeacherDashboard initialTab="overview" />;
-      if (role === 'institution_admin') return <InstitutionDashboard initialTab="batches" />;
       return <StudentDashboard />;
     case 'study':
       return <StudyHub />;
     case 'revise':
       return <RevisionHub />;
-    case 'mind-maps':
-      return <MindMapView />;
     case 'ncert':
       return <NCERTHub />;
     case 'pyq':
       return <PYQExplorer />;
     case 'test-series':
       return <TestSeriesList />;
+    case 'student-marketplace':
+      return <StudentMarketplaceView />;
     case 'cbt-engine':
     case 'cbt-live':
       return <CBTTestEngine />;
@@ -100,158 +126,173 @@ function renderView(view: AppView, role: string): React.ReactNode {
       return <TestResultView />;
     case 'syllabus':
       return <SyllabusTracker />;
+    case 'doubt-chat':
+    case 'chat':
+      return <DoubtChatSystem />;
     case 'history':
       return <TestHistoryView />;
     case 'bookmarks':
       return <BookmarksView />;
     case 'daily-goals':
       return <DailyGoalsTracker />;
-    case 'analytics':
-      return <StudyAnalyticsView />;
-    case 'student-marketplace':
-      return <StudentMarketplaceView />;
     case 'ai-tools':
       return <AITools />;
-
-    // ---- Communication ----
-    case 'doubt-chat':
-    case 'chat':
-      return <DoubtChatSystem />;
+    // ----- Study layer & community (added with the 12-feature build-out) -----
+    case 'mind-maps':
+      return <MindMapView />;
+    case 'analytics':
+      return <StudyAnalyticsView />;
     case 'friends':
       return <FriendsView />;
     case 'study-groups':
       return <StudyGroupsView />;
     case 'forum':
       return <ForumView />;
-
-    // ---- Parent ----
-    case 'parent-mirror':
-      return <ParentDashboard initialTab="overview" />;
-    case 'parent-reports':
-      return <ParentDashboard initialTab="reports" />;
-    case 'parent-link':
-      return <ParentDashboard initialTab="link" />;
-    case 'parent-tests':
-      return <ParentDashboard initialTab="tests" />;
-
-    // ---- Teacher ----
-    case 'teacher-portal':
-      return <TeacherDashboard initialTab="overview" />;
-    case 'teacher-batches':
-      return <TeacherDashboard initialTab="batches" />;
-    case 'teacher-create-question':
-      return <TeacherDashboard initialTab="create-question" />;
-    case 'teacher-create-test':
-      return <TeacherDashboard initialTab="create-test" />;
-    case 'teacher-doubts':
-      return <TeacherDashboard initialTab="doubts" />;
-    case 'teacher-marketplace':
-      return <TeacherDashboard initialTab="marketplace" />;
-
-    // ---- Institution admin ----
-    case 'institution-portal':
-      return <InstitutionDashboard initialTab="batches" />;
-    case 'institution-batches':
-      return <InstitutionDashboard initialTab="batches" />;
-    case 'institution-students':
-      return <InstitutionDashboard initialTab="students" />;
-    case 'institution-faculty':
-      return <InstitutionDashboard initialTab="faculty" />;
-    case 'institution-tests':
-      return <InstitutionDashboard initialTab="tests" />;
-    case 'institution-settings':
-      return <InstitutionDashboard initialTab="settings" />;
-
-    // ---- Static ----
+    // ----- Legal -----
     case 'tos':
       return <LegalPage kind="terms" />;
     case 'privacy':
       return <LegalPage kind="privacy" />;
-
+    // ----- Parent portal (tabbed dashboard) -----
+    case 'parent-mirror':
+    case 'parent-reports':
+    case 'parent-link':
+    case 'parent-tests':
+      return (
+        <ParentDashboard
+          initialTab={
+            currentView === 'parent-reports'
+              ? 'reports'
+              : currentView === 'parent-link'
+              ? 'link'
+              : currentView === 'parent-tests'
+              ? 'tests'
+              : 'overview'
+          }
+        />
+      );
+    // ----- Teacher portal (tabbed dashboard) -----
+    case 'teacher-portal':
+    case 'teacher-batches':
+    case 'teacher-create-question':
+    case 'teacher-create-test':
+    case 'teacher-doubts':
+    case 'teacher-marketplace':
+      return (
+        <TeacherDashboard
+          initialTab={
+            currentView === 'teacher-batches'
+              ? 'batches'
+              : currentView === 'teacher-create-question'
+              ? 'create-question'
+              : currentView === 'teacher-create-test'
+              ? 'create-test'
+              : currentView === 'teacher-doubts'
+              ? 'doubts'
+              : currentView === 'teacher-marketplace'
+              ? 'marketplace'
+              : 'overview'
+          }
+        />
+      );
+    // ----- Institution portal (tabbed dashboard) -----
+    case 'institution-portal':
+    case 'institution-batches':
+    case 'institution-students':
+    case 'institution-faculty':
+    case 'institution-tests':
+    case 'institution-settings':
+      return (
+        <InstitutionDashboard
+          initialTab={
+            currentView === 'institution-students'
+              ? 'students'
+              : currentView === 'institution-faculty'
+              ? 'faculty'
+              : currentView === 'institution-tests'
+              ? 'tests'
+              : currentView === 'institution-settings'
+              ? 'settings'
+              : 'batches'
+          }
+        />
+      );
     default:
       return <NotFoundView />;
   }
-}
+};
 
-/** Views where the floating AI bot must not overlap the conversation. */
-const CHAT_VIEWS: string[] = ['doubt-chat', 'chat', 'teacher-doubts'];
+/** Views where the floating AI assistant is intentionally not mounted. */
+const NO_ASSISTANT_VIEWS = new Set(['doubt-chat', 'chat', 'teacher-doubts', 'cbt-engine', 'cbt-live']);
 
-function AppShell() {
-  const { currentView, currentUser, isAuthenticated, isAuthLoading, needsOnboarding, activeTest } = useApp();
+/**
+ * The authenticated app: navbar + sidebar shell around the active view.
+ * Switching views cross-fades smoothly via AnimatePresence (spec #8).
+ *
+ * Structure note: the lazy <Suspense> boundary lives INSIDE the keyed
+ * <PageTransition> (a motion element), so while a lazy chunk loads the spinner
+ * is the child of the animating element — the area can never sit at opacity:0
+ * with nothing in it (the failure mode of wrapping Suspense in AnimatePresence).
+ */
+const AppShell: React.FC = () => {
+  const { currentView, isAuthLoading, isAuthenticated, needsOnboarding } = useApp();
+  // Resolved unconditionally so hook order never changes between renders.
+  const activeView = useActiveViewElement();
 
-  // First paint after a refresh must not flash the login screen while the
-  // stored session is being restored.
+  // Full-screen gates take over the whole window (no sidebar/navbar chrome).
   if (isAuthLoading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center gap-4">
-        <div className="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black text-sm shadow-lg shadow-blue-600/40 animate-pulse">
-          SC
-        </div>
-        <div className="flex items-center gap-2 text-slate-400 text-xs font-medium">
-          <span className="w-3.5 h-3.5 rounded-full border-2 border-slate-600 border-t-blue-400 animate-spin" />
-          Restoring your School-Connect session…
-        </div>
+      <div className="min-h-screen flex items-center justify-center bg-slate-950">
+        <div className="h-12 w-12 animate-spin rounded-full border-2 border-slate-700 border-t-blue-400" />
       </div>
     );
   }
 
   if (!isAuthenticated) {
-    return (
-      <Suspense fallback={<ViewFallback />}>
-        <ErrorBoundary>
-          <LoginPage />
-          <AuthModal />
-        </ErrorBoundary>
-      </Suspense>
-    );
+    return <LoginPage />;
   }
 
   if (needsOnboarding) {
-    return (
-      <Suspense fallback={<ViewFallback />}>
-        <ErrorBoundary>
-          <OnboardingPage />
-        </ErrorBoundary>
-      </Suspense>
-    );
+    return <OnboardingPage />;
   }
 
-  // A live CBT attempt owns the viewport: no sidebar, no nav chrome, no bot.
-  const inLiveExam = (currentView === 'cbt-engine' || currentView === 'cbt-live') && !!activeTest;
+  const showAssistant = !NO_ASSISTANT_VIEWS.has(currentView);
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-slate-950 text-slate-200 font-sans antialiased select-none">
-      {!inLiveExam && <Navbar />}
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+      {/* ✨ Animation: navbar slides down from top on load (0.6s) */}
+      <Navbar />
 
-      <div className="flex flex-1 overflow-hidden min-h-0">
-        {!inLiveExam && <Sidebar />}
+      <div className="flex flex-1 min-h-0">
+        <Sidebar />
 
-        <main
-          id="main-content-area"
-          className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden custom-scrollbar bg-slate-950"
-          aria-live="polite"
-        >
-          <div className={`w-full ${inLiveExam ? '' : 'p-3 sm:p-5 lg:p-6'} ${inLiveExam ? '' : 'pb-24 md:pb-8'}`}>
-            <ErrorBoundary>
-              <Suspense fallback={<ViewFallback />}>{renderView(currentView, currentUser.role)}</Suspense>
-            </ErrorBoundary>
-          </div>
+        <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10">
+          {/* ✨ Animation: AnimatePresence cross-fades between dashboards/views; Suspense is inside the keyed transition so a loading chunk always shows a spinner, never a blank area */}
+          <AnimatePresence mode="wait">
+            <PageTransition key={currentView}>
+              <Suspense fallback={<ViewFallback />}>{activeView}</Suspense>
+            </PageTransition>
+          </AnimatePresence>
         </main>
       </div>
 
-      {!inLiveExam && <MobileBottomNavigation />}
+      {/* Mobile bottom tab bar */}
+      <MobileBottomNavigation />
 
       {/* Global overlays */}
-      <Suspense fallback={null}>
-        {!inLiveExam && !CHAT_VIEWS.includes(currentView) && <ConnectAIAssistant />}
-        <ProfileModal />
-        <RoleSwitcherBottomSheet />
-        <AuthModal />
-      </Suspense>
+      <AuthModal />
+      <ProfileModal />
+      <RoleSwitcherBottomSheet />
+      {showAssistant && (
+        <Suspense fallback={null}>
+          <ConnectAIAssistant />
+        </Suspense>
+      )}
     </div>
   );
-}
+};
 
+/** Root component — wraps everything in the single global AppProvider. */
 export default function App() {
   return (
     <AppProvider>

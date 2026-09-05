@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { TestAttempt } from '../../types';
-import { CircleCheck as CheckCircle2, Circle as XCircle, TriangleAlert as AlertTriangle, Sparkles, RotateCcw, BookOpen, ArrowRight, MessageSquare, Circle as HelpCircle } from 'lucide-react';
+import { CircleCheck as CheckCircle2, Circle as XCircle, TriangleAlert as AlertTriangle, Sparkles, RotateCcw, BookOpen, ArrowRight, MessageSquare, Circle as HelpCircle, MessageCircle } from 'lucide-react';
+import { shareToWhatsApp } from '../../utils/whatsappShare';
+import { exportTestResults } from '../../utils/pdfExport';
 
 export const TestResultView: React.FC = () => {
-  const { testAttempts, currentAttempt, tests, startCBTTest, setCurrentView, triggerAIQuickPrompt, openChatWithTeacher } = useApp();
+  const { testAttempts, currentAttempt, tests, startCBTTest, setCurrentView, triggerAIQuickPrompt, openChatWithTeacher, currentUser } = useApp();
 
   const [filterSubject, setFilterSubject] = useState<string>('All');
   const [filterStatus, setFilterStatus] = useState<'All' | 'Correct' | 'Incorrect' | 'Unattempted'>('All');
@@ -81,6 +83,35 @@ export const TestResultView: React.FC = () => {
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Retake Test</span>
+            </button>
+            {/* Share result on WhatsApp */}
+            <button
+              onClick={() =>
+                shareToWhatsApp({
+                  type: 'test_result',
+                  studentName: currentUser?.name || 'Student',
+                  data: {
+                    subject: latestAttempt.targetExam,
+                    testTitle: latestAttempt.testTitle,
+                    score: latestAttempt.score,
+                    maxScore: latestAttempt.maxScore,
+                    accuracy: latestAttempt.accuracy,
+                    percentile: latestAttempt.percentile ?? 'N/A',
+                  },
+                })
+              }
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-md transition"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              <span>Share</span>
+            </button>
+            {/* Download PDF scorecard */}
+            <button
+              onClick={() => exportTestResults(latestAttempt, currentUser?.name || 'Student')}
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
+            >
+              <MessageSquare className="w-3.5 h-3.5" />
+              <span>PDF</span>
             </button>
             <button
               onClick={() => setCurrentView('test-series')}

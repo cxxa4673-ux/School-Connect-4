@@ -2,6 +2,7 @@
  * @vitest-environment jsdom
  */
 import React from 'react';
+import { ThemeProvider } from '../../context/ThemeContext';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor, cleanup, act } from '@testing-library/react';
 
@@ -49,7 +50,11 @@ const boot = async () => {
   const App = (await import('../../App')).default;
   let utils!: ReturnType<typeof render>;
   await act(async () => {
-    utils = render(<App />);
+    utils = render(
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
+    );
   });
   return utils;
 };
@@ -98,7 +103,11 @@ describe('App boot (demo session, real providers)', () => {
     localStorage.clear();
     const App = (await import('../../App')).default;
     await act(async () => {
-      render(<App />);
+      render(
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
+    );
     });
     await waitFor(() => expect(document.body.textContent).toMatch(/Sign in|Log in|Welcome/i), { timeout: 12000 });
     expect(document.body.textContent).not.toMatch(/Bookmark Queue/i);

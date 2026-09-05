@@ -1,9 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
-import { useStudy } from '../../context/StudyContext';
 import { sendAIChatMessage, ChatImagePayload } from '../../services/aiService';
-import { AIChatMessage, ExamType } from '../../types';
-import { learnerAiContext } from '../../lib/studyKit';
+import { ExamType } from '../../types';
 import { CleanMessageContent } from '../../utils/cleanFormatter';
 import {
   Sparkles,
@@ -35,8 +33,8 @@ import {
   Minimize2,
   Trash2,
   Zap,
-  Layers,
 } from 'lucide-react';
+import { learnerAiContext } from '../../lib/studyKit';
 
 export const ConnectAIAssistant: React.FC = () => {
   const {
@@ -53,31 +51,7 @@ export const ConnectAIAssistant: React.FC = () => {
     testAttempts,
     launchAIBoosterPractice,
     childDisplayName,
-    clearAiChat,
   } = useApp();
-  const { addFlashcard } = useStudy();
-
-  // Turning an answer you actually needed into a spaced-repetition card, so the
-  // chat stops being a place you read once and forget.
-  const [cardToast, setCardToast] = useState<string | null>(null);
-  const saveAnswerAsCard = (idx: number, answer: AIChatMessage) => {
-    const asked = [...aiMessages.slice(0, idx)].reverse().find((m) => m.sender === 'user');
-    const back = answer.text.replace(/[*`#>]/g, '').trim();
-    if (!asked || back.length < 30) {
-      setCardToast('Not enough content to make a useful card yet.');
-      window.setTimeout(() => setCardToast(null), 2600);
-      return;
-    }
-    const created = addFlashcard({
-      front: asked.text.trim().slice(0, 600),
-      back: back.slice(0, 2000),
-      deck: 'AI Tutor Saves',
-      subject: 'General',
-      difficulty: 'High Yield',
-    });
-    setCardToast(created ? `Saved to the “${created.deck}” deck — it is scheduled for revision.` : 'Could not save (deck limit or duplicate).');
-    window.setTimeout(() => setCardToast(null), 2600);
-  };
 
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -93,6 +67,18 @@ export const ConnectAIAssistant: React.FC = () => {
   // Attached Image state for Vision / Multimodal Doubt Solving
   const [attachedImage, setAttachedImage] = useState<ChatImagePayload | null>(null);
   const [selectedPreviewImage, setSelectedPreviewImage] = useState<string | null>(null);
+  // "New Topic" resets the VISIBLE conversation. aiMessages lives in the shared
+  // context (used for AI memory), so we record how many messages were present at
+  // the last reset and render only the messages added since.
+  const [threadStartCount, setThreadStartCount] = useState(0);
+  const startNewTopic = () => {
+    setThreadStartCount(aiMessages.length);
+    setIsFullChatView(false); // back to the hub with a fresh greeting
+    setInputMessage('');
+    setAttachedImage(null);
+    setSearchQuery('');
+    setIsSearchOpen(false);
+  };
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<any>(null);
@@ -101,12 +87,16 @@ export const ConnectAIAssistant: React.FC = () => {
 
   const effectiveLoading = isLoading || isAILoading;
 
-  // Auto-switch to full chat view whenever AI loading is active or messages > 1
+  // Only the messages from the current topic (after the last "New Topic").
+  const visibleMessages = aiMessages.slice(Math.max(0, threadStartCount));
+
+  // Auto-switch to full chat view when a reply is being generated or this topic
+  // already has an exchange (a user message beyond the initial greeting).
   useEffect(() => {
-    if (isAILoading || aiMessages.length > 1) {
+    if (isAILoading || visibleMessages.some((m) => m.sender === 'user')) {
       setIsFullChatView(true);
     }
-  }, [isAILoading, aiMessages.length]);
+  }, [isAILoading, visibleMessages.length, threadStartCount]);
 
   // Greeting based on time
   const getGreeting = () => {
@@ -322,25 +312,55 @@ export const ConnectAIAssistant: React.FC = () => {
     setIsLoading(true);
 
     try {
-      // Only facts this account actually has. This block used to ship a fixed
-      // `accuracy: '80%'` plus three invented weak topics for EVERY user, which
-      // the model then echoed back as if it had read the student's record.
-      const learner = learnerAiContext(testAttempts || []);
+      // Build role context from the user's REAL data, not hardcoded numbers.
+      // A brand-new user (no attempts) gets an empty picture, so the mentor can't
+      // invent an 80% accuracy or a "weak" topic that doesn't exist.
+      const realAttempts = testAttempts || [];
+      const totalAttempted = realAttempts.reduce(
+        (s, a) => s + (a.correctAnswers || 0) + (a.incorrectAnswers || 0),
+        0
+      );
+      const totalCorrect = realAttempts.reduce((s, a) => s + (a.correctAnswers || 0), 0);
+      const realAccuracy =
+        totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : null;
+      const lastAttempt = realAttempts[0];
+      // One shared derivation for every screen: averages across ALL attempts, and
+      // weak topics from the questions actually got wrong (src/lib/studyKit).
+      // A per-component version here only read the newest row's subject scores
+      // and called them "weak topics", which is a different claim.
+      const learner = learnerAiContext(realAttempts);
+      const weakSubjects: string[] = learner.weakTopics.length ? learner.weakTopics : learner.weakSubjects;
+
       const roleContext = {
         userName: currentUser?.name,
         childName: currentUser?.role === 'parent' ? childDisplayName : undefined,
+        // `subject`, `standardClass` and batch names are sent only when the
+        // profile actually carries them. `|| 'Physics'` and `|| 'Class 12'` used
+        // to sit here, and every reply then repeated them as if on file.
         batchName:
           currentUser?.role === 'teacher'
-            ? currentUser.enrolledBatches?.[0] || undefined
+            ? currentUser?.subject
+              ? `My ${currentUser.subject} batches`
+              : 'My batches'
             : currentUser?.role === 'institution_admin'
             ? 'All Institute Batches'
             : undefined,
         subject: currentUser?.subject || undefined,
         standardClass: currentUser?.standardClass || undefined,
-        attemptsCount: learner.attemptsCount,
-        accuracy: learner.avgAccuracyPct != null ? `${learner.avgAccuracyPct}%` : undefined,
+        // Real numbers (null/omitted when there is no data yet — never fabricated).
+        testsCompleted: learner.attemptsCount,
+        accuracy:
+          learner.avgAccuracyPct != null
+            ? `${learner.avgAccuracyPct}%`
+            : realAccuracy === null
+            ? 'no tests taken yet'
+            : `${realAccuracy}%`,
+        lastTest: lastAttempt
+          ? `${lastAttempt.testTitle || 'Recent mock'} — ${lastAttempt.score}/${lastAttempt.maxScore || '?'}`
+          : 'none yet',
         lastScorePct: learner.lastScorePct ?? undefined,
-        weakTopics: learner.weakTopics.length ? learner.weakTopics : learner.weakSubjects.length ? learner.weakSubjects : undefined,
+        weakTopics:
+          weakSubjects.length > 0 ? weakSubjects : ['no weak-topic data yet — take a mock test to diagnose'],
       };
 
       const responseText = await sendAIChatMessage(
@@ -360,15 +380,19 @@ export const ConnectAIAssistant: React.FC = () => {
       };
       addAIMessage(botMsg);
     } catch (err) {
-      // The old behaviour here invented an answer — including a fake "240/300
-      // with 80% accuracy" for parents — whenever the request failed. A number
-      // nobody measured must never be shown as a report, so the failure is
-      // reported as a failure instead.
+      // Honest, role-aware offline fallback — never invent a score or accuracy,
+      // and say *why* the call failed instead of a generic "try again".
       const why = String((err as Error)?.message || 'the AI service did not respond').slice(0, 160);
+      let fallbackText = `I'm having trouble reaching the AI service right now (${why}), but I can still guide you for ${currentExam}. Try: (1) review your last mock's incorrect questions topic-by-topic, (2) spend 20 minutes on spaced revision of those topics, and (3) attempt a short booster test. Tap "Diagnose My Mistakes" above once you've taken a mock.`;
+      if (currentUser.role === 'parent') {
+        fallbackText = `I couldn't reach the AI service just now (${why}). Once back online I can analyse ${childDisplayName}'s recent ${currentExam} tests and pinpoint weak chapters. In the meantime, encourage consistent revision and adequate sleep — steady daily practice beats last-minute cramming.`;
+      } else if (currentUser.role === 'teacher') {
+        fallbackText = `The AI service is temporarily unreachable (${why}). When it's back I can draft remedial DPPs and analyse batch weak spots from real attempt data. Meanwhile, consider a short revision quiz on the topic your students struggled with most.`;
+      }
       const errorMsg = {
         id: `msg_err_${Date.now()}`,
         sender: 'ai' as const,
-        text: `I could not answer that — ${why}. Nothing has been invented in its place. Send it again, or check that the server has GEMINI_API_KEY or FREEAI_API_KEY set in .env and was restarted. For an explanation right now, post it in a doubt channel and a teacher will pick it up.`,
+        text: fallbackText,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
       addAIMessage(errorMsg);
@@ -403,13 +427,14 @@ export const ConnectAIAssistant: React.FC = () => {
 
     // 2. TEACHER ROLE PROMPTS
     if (currentUser.role === 'teacher') {
-      const batch = 'Batch 12-A';
-      const subj = currentUser.subject || 'Physics';
+      // No invented batch: there is no batch record on a teacher profile, so the
+      // prompt asks about "my batch" and the model is told nothing false.
+      const subj = currentUser.subject || 'your subject';
       return [
-        `Analyze ${batch} ${subj} performance and weak chapters`,
+        `Analyze my batch's ${subj} performance and weak chapters`,
         `Create a 5-question numerical quiz on KVL & KCL with solutions`,
         `Draft a remedial practice worksheet for students scoring below 60%`,
-        `Suggest a 45-minute interactive lesson plan for Ray Optics`,
+        `Suggest a 45-minute interactive lesson plan for a topic my students struggled with`,
         `Generate 3 tricky conceptual MCQs for tomorrow's lecture`,
         `Check syllabus completion pace for upcoming Term exam`,
         `Draft a homework DPP on Rotational Dynamics`,
@@ -489,6 +514,36 @@ export const ConnectAIAssistant: React.FC = () => {
     'CBSE Class 10',
     'NDA / CDS',
   ];
+
+  // High-value one-tap actions shown above the input (role-aware).
+  const getQuickActions = (): { label: string; prompt: string }[] => {
+    if (currentUser?.role === 'parent') {
+      return [
+        { label: '📊 Progress overview', prompt: `Give me a concise overview of ${childDisplayName}'s ${currentExam} preparation and one thing to focus on this week.` },
+        { label: '💡 How to support', prompt: `What are 3 practical ways I can support ${childDisplayName} during the final ${currentExam} prep phase?` },
+        { label: '🧘 Stress & routine', prompt: `Suggest a healthy daily routine and stress-management tips for an exam-going student.` },
+      ];
+    }
+    if (currentUser?.role === 'teacher') {
+      return [
+        { label: '📝 5-question quiz', prompt: `Create a 5-question ${currentUser?.subject || 'current'} MCQ quiz with answer key${currentUser?.standardClass ? ` for ${currentUser.standardClass}` : ''}.` },
+        { label: '📋 Remedial DPP', prompt: `Draft a short remedial practice worksheet (DPP) for students scoring below 60%.` },
+        { label: '🎓 Lesson plan', prompt: `Give a 45-minute interactive lesson plan for a difficult ${currentUser?.subject || 'chosen'} topic.` },
+      ];
+    }
+    if (currentUser?.role === 'institution_admin') {
+      return [
+        { label: '🏫 Campus summary', prompt: 'Summarize institution-wide mock participation and average performance, and flag at-risk batches.' },
+        { label: '📅 Schedule mock', prompt: 'Help me schedule and announce a Sunday full-syllabus CBT mega mock.' },
+        { label: '👩‍🏫 Faculty load', prompt: 'What metrics should I track to balance faculty teaching load and doubt-resolution time?' },
+      ];
+    }
+    return [
+      { label: '🗓️ Study plan', prompt: `Make a focused 7-day study plan for ${currentExam} prioritising my weak areas.` },
+      { label: '📝 Quiz me', prompt: `Give me a 5-question ${currentExam} practice quiz on a high-weightage topic with answers at the end.` },
+      { label: '⚡ Formula sheet', prompt: `Give a compact high-yield formula sheet for ${currentExam} with the trickiest conditions noted.` },
+    ];
+  };
 
   // Hide the floating AI button whenever the user is already inside a chat view
   // (teacher doubts, student/parent doubt chat, etc.) so it doesn't overlap
@@ -735,7 +790,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           if (currentUser?.role === 'parent') {
                             handleSendMessage(`What is ${childDisplayName}'s upcoming mock test calendar and daily revision schedule?`);
                           } else if (currentUser?.role === 'teacher') {
-                            handleSendMessage("Show me the lecture and test schedule for Batch 12-A this week.");
+                            handleSendMessage('Show me this week\'s lecture and test schedule for my batch.');
                           } else {
                             handleSendMessage(`What is today's high-priority study schedule and upcoming mock tests for ${currentExam}?`);
                           }
@@ -808,7 +863,9 @@ export const ConnectAIAssistant: React.FC = () => {
                         {currentUser?.role === 'parent'
                           ? `Tracking ${childDisplayName}'s preparation for ${currentExam}`
                           : currentUser?.role === 'teacher'
-                          ? `Managing ${currentUser?.subject || 'Physics'} for Batch 12-A`
+                          ? currentUser?.subject
+                            ? `Managing ${currentUser.subject}`
+                            : 'Faculty workspace'
                           : currentUser?.role === 'institution_admin'
                           ? `Campus Performance & Cohort Analytics`
                           : `Ready for ${currentExam} 2026 preparation?`}
@@ -818,11 +875,15 @@ export const ConnectAIAssistant: React.FC = () => {
                     <button
                       onClick={() => {
                         setIsFullChatView(true);
-                        if (aiMessages.length === 0) {
+                        if (visibleMessages.length === 0) {
                           if (currentUser?.role === 'parent') {
                             handleSendMessage(`Hello Counselor! Please provide a performance overview for ${childDisplayName} in ${currentExam}.`);
                           } else if (currentUser?.role === 'teacher') {
-                            handleSendMessage(`Hello Assistant! How is Batch 12-A progressing in ${currentUser?.subject || 'Physics'}?`);
+                            handleSendMessage(
+                              `Hello Assistant! How is my batch progressing${
+                                currentUser?.subject ? ` in ${currentUser.subject}` : ''
+                              }?`
+                            );
                           } else {
                             handleSendMessage(`Hello Mentor! I am preparing for ${currentExam}. Guide me with today's high-yield study plan.`);
                           }
@@ -917,7 +978,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           {currentUser?.role === 'parent'
                             ? `Child: ${childDisplayName}`
                             : currentUser?.role === 'teacher'
-                            ? 'Batch 12-A'
+                            ? 'My batches'
                             : currentExam}
                         </span>
                       </div>
@@ -945,9 +1006,9 @@ export const ConnectAIAssistant: React.FC = () => {
                   </button>
 
                   <button
-                    onClick={() => addAIMessage({ sender: 'system', text: '--- New Topic Started ---' })}
+                    onClick={startNewTopic}
                     className="p-2 rounded-full bg-white/20 hover:bg-white/30 text-white transition active:scale-95"
-                    title="New Topic"
+                    title="New topic (clear this conversation)"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                   </button>
@@ -965,16 +1026,11 @@ export const ConnectAIAssistant: React.FC = () => {
 
             {/* MAIN CONTENT AREA */}
             <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar bg-slate-50 dark:bg-slate-950">
-              {cardToast && (
-                <div className="sticky top-0 z-20 mx-auto w-fit px-3 py-1.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold shadow-lg">
-                  {cardToast}
-                </div>
-              )}
 
               {/* IF IN ACTIVE FULL CHAT STREAM */}
               {isFullChatView ? (
                 <div className="space-y-4 pt-1">
-                  {aiMessages.map((msg, msgIdx) => {
+                  {visibleMessages.map((msg) => {
                     const isUser = msg.sender === 'user';
                     const isCopied = copiedMsgId === msg.id;
                     const isSpeaking = speakingMsgId === msg.id;
@@ -1053,13 +1109,6 @@ export const ConnectAIAssistant: React.FC = () => {
                                 >
                                   {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                                 </button>
-                                <button
-                                  onClick={() => saveAnswerAsCard(msgIdx, msg)}
-                                  className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-emerald-600 transition"
-                                  title="Turn this answer into a flashcard"
-                                >
-                                  <Layers className="w-3.5 h-3.5" />
-                                </button>
                               </div>
                             </div>
                           )}
@@ -1106,7 +1155,7 @@ export const ConnectAIAssistant: React.FC = () => {
                             {currentUser?.role === 'parent'
                               ? `${childDisplayName}'s Last Test Analysis`
                               : currentUser?.role === 'teacher'
-                              ? 'Batch 12-A Performance Diagnosis'
+                              ? 'Batch Performance Diagnosis'
                               : 'Last Attempted Test Analysis'}
                           </span>
                         </div>
@@ -1189,21 +1238,9 @@ export const ConnectAIAssistant: React.FC = () => {
                         <h3 className="text-sm font-bold text-slate-100 tracking-tight">
                           History
                         </h3>
-                        {aiMessages.length > 1 && (
-                          <button
-                            onClick={() => {
-                              if (window.confirm('Clear this AI conversation? Your saved flashcards are not touched.')) clearAiChat();
-                            }}
-                            className="text-xs font-semibold text-slate-400 hover:text-rose-500 flex items-center gap-1"
-                            title="Start a fresh conversation"
-                          >
-                            <Trash2 className="w-3 h-3" />
-                            <span>Clear</span>
-                          </button>
-                        )}
                       </div>
 
-                      {aiMessages.length > 1 && (
+                      {visibleMessages.length > 0 && (
                         <button
                           onClick={() => setIsFullChatView(true)}
                           className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-0.5"
@@ -1216,9 +1253,9 @@ export const ConnectAIAssistant: React.FC = () => {
 
                     {/* Chat History Container Card */}
                     <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-100 dark:border-slate-800 shadow-sm text-center">
-                      {aiMessages.length > 1 ? (
+                      {visibleMessages.length > 0 ? (
                         <div className="space-y-2 text-left">
-                          {aiMessages.slice(1).slice(-3).map((msg) => (
+                          {visibleMessages.slice(-3).map((msg) => (
                             <div
                               key={msg.id}
                               onClick={() => setIsFullChatView(true)}
@@ -1256,6 +1293,22 @@ export const ConnectAIAssistant: React.FC = () => {
 
             {/* BOTTOM FLOATING INPUT / SEARCH PORTION (MATCHING SCREENSHOT ROUNDED DOCK) */}
             <div className="p-3 sm:p-4 bg-transparent shrink-0 safe-area-pb pb-4 sm:pb-4 space-y-2">
+              {/* Role-aware one-tap quick actions */}
+              {!isFullChatView && (
+                <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1">
+                  {getQuickActions().map((a) => (
+                    <button
+                      key={a.label}
+                      type="button"
+                      onClick={() => handleSendMessage(a.prompt)}
+                      className="shrink-0 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-slate-700 hover:bg-cyan-50 dark:hover:bg-slate-800 transition active:scale-95 cursor-pointer whitespace-nowrap"
+                    >
+                      {a.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {/* Attached Image Preview Chip if user chose a photo */}
               {attachedImage && (
                 <div className="flex items-center gap-2 p-2 bg-white dark:bg-slate-900 rounded-2xl border border-cyan-500/40 shadow-lg animate-fadeIn">

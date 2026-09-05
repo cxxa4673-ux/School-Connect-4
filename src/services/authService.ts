@@ -686,6 +686,27 @@ export async function requestLoginOtp(
   identifier: string,
   channel: 'email' | 'phone'
 ): Promise<{ ok: boolean; error?: string; message?: string; devOtp?: string }> {
+  // ── Native Supabase Email OTP (official, secure passwordless flow) ──────────
+  // Uses Supabase's built-in email service (no Brevo/Resend key needed). A new
+  // user is auto-created on first verify, so this works for BOTH login & signup.
+  if (channel === 'email' && getStorageMode() === 'supabase') {
+    const supabase = getSupabase();
+    if (!supabase) return { ok: false, error: 'Supabase is not reachable.' };
+    const email = identifier.trim().toLowerCase();
+    if (!email.includes('@')) return { ok: false, error: 'Please enter a valid email address.' };
+    try {
+      const { error } = await supabase.auth.signInWithOtp({
+        email,
+        options: { shouldCreateUser: true },
+      });
+      if (error) return { ok: false, error: error.message };
+      return { ok: true, message: 'A 6-digit login code has been sent to your email.' };
+    } catch (err) {
+      return { ok: false, error: (err as Error)?.message || 'Failed to send login code.' };
+    }
+  }
+
+  // ── Fallback: server-side OTP (phone channel, or local/demo mode) ───────────
   const data = await postJson<{ ok: boolean; error?: string; message?: string; devOtp?: string }>(
     '/api/auth/send-login-otp',
     { identifier, channel }
@@ -701,12 +722,69 @@ export async function verifyLoginOtp(
   code: string,
   channel: 'email' | 'phone'
 ): Promise<AuthResult> {
-  const data = await postJson<{ ok: boolean; error?: string; user?: UserProfile; newAccount?: boolean }>(
-    '/api/auth/verify-login-otp',
-    { identifier, otp: code, channel }
-  );
+  // ── Native Supabase Email OTP verification ──────────────────────────────────
+  // type: 'email' verifies the signInWithOtp code and returns a real session.
+  if (channel === 'email' && getStorageMode() === 'supabase') {
+    const supabase = getSupabase();
+    if (!supabase) return { ok: false, error: 'Supabase is not reachable.' };
+    const email = identifier.trim().toLowerCase();
+    try {
+      const { data, error } = await supabase.auth.verifyOtp({
+        email,
+        token: code.trim(),
+        type: 'email',
+      });
+      if (error) return { ok: false, error: error.message || 'Invalid or expired login code.' };
+      if (!data.user) return { ok: false, error: 'Verification failed. Please try again.' };
+
+      // Ensure a profiles row exists for the signed-in (possibly brand-new) user.
+      const profile = await ensureProfile(
+        data.user.id,
+        data.user.email || email,
+        data.user.user_metadata
+      );
+      return { ok: true, user: profile || undefined };
+    } catch (err) {
+      return { ok: false, error: (err as Error)?.message || 'Verification failed.' };
+    }
+  }
+
+  // ── Fallback: server-side OTP (phone channel, or local/demo mode) ───────────
+  const data = await postJson<{
+    ok: boolean;
+    error?: string;
+    user?: UserProfile;
+    newAccount?: boolean;
+    // Single-use magic-link token minted by the server (only present when
+    // Supabase is configured) to establish a real, persistent Supabase session.
+    supabaseTokenHash?: string | null;
+    supabaseRedirectTo?: string | null;
+  }>('/api/auth/verify-login-otp', { identifier, otp: code, channel });
+
   if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
   if (data.ok === false) return { ok: false, error: data.error || 'Invalid or expired login code.' };
+
+  // Exchange the server-minted, single-use token for a real Supabase session.
+  // This is the secure replacement for "signInWithPassword with a dummy
+  // password": the token is random, one-time, and never derivable from email.
+  // Non-blocking — the app session still works if Supabase isn't configured.
+  if (data.supabaseTokenHash && getStorageMode() === 'supabase') {
+    const supabase = getSupabase();
+    if (supabase) {
+      try {
+        const { error: verifyErr } = await supabase.auth.verifyOtp({
+          token_hash: data.supabaseTokenHash,
+          type: 'magiclink',
+        });
+        if (verifyErr) {
+          console.warn('[auth] Supabase session exchange failed:', verifyErr.message);
+        }
+      } catch (err) {
+        console.warn('[auth] Supabase session exchange error:', (err as Error)?.message);
+      }
+    }
+  }
+
   return { ok: true, user: data.user, newAccount: data.newAccount };
 }
 

@@ -4,6 +4,14 @@ import { Question, Test, ResourceItem } from '../../types';
 import { validateMarketplaceItem, validateQuestion } from '../../lib/validate';
 import { Plus, Star, CircleCheck as CheckCircle2, Circle as HelpCircle, Sparkles, Award } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
+// ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
+import {
+  PageLoadFade,
+  AnimatedButton,
+  AnimatedCard,
+  StaggerList,
+  StaggerItem,
+} from '../ui/animations';
 
 interface TeacherDashboardProps {
   initialTab?: 'overview' | 'batches' | 'create-question' | 'create-test' | 'marketplace' | 'doubts';
@@ -193,6 +201,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
   };
 
   return (
+    // ✨ Animation: page load — fade in + slide up (0.5s)
+    <PageLoadFade>
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Teacher Profile Banner */}
       <div className="p-5 rounded-xl bg-gradient-to-r from-purple-950/60 via-slate-900 to-slate-900 border border-purple-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -226,66 +236,61 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             </div>
             <span className="text-[10px] text-slate-400">0 Verified Student Reviews</span>
           </div>
-          <button
+          {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95, stiffness 400) */}
+          <AnimatedButton
             onClick={() => setActiveTab('create-question')}
-            className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md transition"
+            className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md"
           >
             <Plus className="w-4 h-4" />
             <span>Create Question / Test</span>
-          </button>
+          </AnimatedButton>
         </div>
       </div>
 
       {/* Tabs */}
       <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-xs font-semibold overflow-x-auto">
-        <button
+        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+        <AnimatedButton
           onClick={() => setActiveTab('overview')}
-          className={`px-3.5 py-1.5 rounded-lg transition ${
-            activeTab === 'overview' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'
-          }`}
+          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'overview' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           Faculty Overview
-        </button>
-        <button
+        </AnimatedButton>
+        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+        <AnimatedButton
           onClick={() => setActiveTab('batches')}
-          className={`px-3.5 py-1.5 rounded-lg transition ${
-            activeTab === 'batches' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'
-          }`}
+          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'batches' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           My Batches & Students
-        </button>
-        <button
+        </AnimatedButton>
+        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+        <AnimatedButton
           onClick={() => setActiveTab('create-question')}
-          className={`px-3.5 py-1.5 rounded-lg transition ${
-            activeTab === 'create-question' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'
-          }`}
+          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'create-question' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           + Add Question / PYQ
-        </button>
-        <button
+        </AnimatedButton>
+        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+        <AnimatedButton
           onClick={() => setActiveTab('create-test')}
-          className={`px-3.5 py-1.5 rounded-lg transition ${
-            activeTab === 'create-test' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'
-          }`}
+          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'create-test' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           + Create Test
-        </button>
-        <button
+        </AnimatedButton>
+        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+        <AnimatedButton
           onClick={() => setActiveTab('doubts')}
-          className={`px-3.5 py-1.5 rounded-lg transition ${
-            activeTab === 'doubts' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'
-          }`}
+          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'doubts' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           Student Doubts Queue (1)
-        </button>
-        <button
+        </AnimatedButton>
+        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+        <AnimatedButton
           onClick={() => setActiveTab('marketplace')}
-          className={`px-3.5 py-1.5 rounded-lg transition ${
-            activeTab === 'marketplace' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'
-          }`}
+          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'marketplace' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           Content Marketplace (Freemium)
-        </button>
+        </AnimatedButton>
       </div>
 
       {/* Tab: Batches */}
@@ -298,9 +303,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             <span className="text-xs text-purple-400 font-semibold">Apex Science Academy</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* ✨ Animation: batch cards stagger in 0.1s apart + lift on hover (spring 300) */}
+          <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {institution.batches.map((batch) => (
-              <div key={batch.id} className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+              <StaggerItem key={batch.id}>
+              <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
                 <div className="flex items-start justify-between">
                   <div>
                     <span className="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold border border-purple-500/30">
@@ -322,22 +329,24 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                 </div>
 
                 <div className="flex items-center gap-2 pt-2">
-                  <button
+                  {/* ✨ Animation: spring action buttons (hover 1.05 / tap 0.95) */}
+                  <AnimatedButton
                     onClick={() => setCurrentView('test-series')}
-                    className="flex-1 py-1.5 rounded bg-purple-600 hover:bg-purple-500 text-xs font-semibold text-white transition"
+                    className="flex-1 py-1.5 rounded bg-purple-600 hover:bg-purple-500 text-xs font-semibold text-white"
                   >
                     Assign Practice Drill
-                  </button>
-                  <button
+                  </AnimatedButton>
+                  <AnimatedButton
                     onClick={() => setCurrentView('teacher-batches')}
-                    className="py-1.5 px-2.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition"
+                    className="py-1.5 px-2.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs"
                   >
                     Student Roster
-                  </button>
+                  </AnimatedButton>
                 </div>
-              </div>
+              </AnimatedCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerList>
         </div>
       )}
 
@@ -374,24 +383,25 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                   Connect AI auto-drafted solution available
                 </span>
                 <div className="flex items-center gap-2">
-                  <button
+                  {/* ✨ Animation: spring action buttons (hover 1.05 / tap 0.95) */}
+                  <AnimatedButton
                     onClick={() => {
                       setActiveChannelId('chan_stu_tch_phy');
                       setCurrentView('doubt-chat');
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 text-xs font-semibold flex items-center gap-1 transition active:scale-95"
+                    className="px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 text-xs font-semibold flex items-center gap-1"
                   >
                     <span>Open 1-on-1 Chat</span>
-                  </button>
-                  <button
+                  </AnimatedButton>
+                  <AnimatedButton
                     onClick={() => {
                       setActiveChannelId('chan_stu_tch_phy');
                       setCurrentView('doubt-chat');
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shadow transition active:scale-95"
+                    className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shadow"
                   >
                     Reply in Doubt Router
-                  </button>
+                  </AnimatedButton>
                 </div>
               </div>
             </div>
@@ -401,8 +411,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
 
       {/* Tab 1: Overview */}
       {activeTab === 'overview' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+        // ✨ Animation: overview cards stagger in + lift on hover
+        <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <StaggerItem>
+          <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
             <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wide flex items-center gap-2">
               <Award className="w-4 h-4 text-purple-400" />
               <span>Teaching Stats</span>
@@ -421,9 +433,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                 <span className="font-bold text-blue-400">{institution.name}</span>
               </div>
             </div>
-          </div>
+          </AnimatedCard>
+          </StaggerItem>
 
-          <div className="md:col-span-2 p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+          <StaggerItem className="md:col-span-2">
+          <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3 h-full">
             <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wide flex items-center gap-2">
               <HelpCircle className="w-4 h-4 text-amber-400" />
               <span>Recent Student Doubts Queue</span>
@@ -439,19 +453,21 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                     "Ma'am, in Lens Maker formula with plano-convex lens, why does R2 become infinity when the flat surface is on the right?"
                   </p>
                 </div>
-                <button
+                {/* ✨ Animation: spring reply button (hover 1.05 / tap 0.95) */}
+                <AnimatedButton
                   onClick={() => {
                     setActiveChannelId('chan_stu_tch_phy');
                     setCurrentView('doubt-chat');
                   }}
-                  className="px-2.5 py-1 rounded bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-semibold shrink-0 transition active:scale-95"
+                  className="px-2.5 py-1 rounded bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-semibold shrink-0"
                 >
                   Reply
-                </button>
+                </AnimatedButton>
               </div>
             </div>
-          </div>
-        </div>
+          </AnimatedCard>
+          </StaggerItem>
+        </StaggerList>
       )}
 
       {/* Tab 2: Create Question Form */}
@@ -674,12 +690,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
               />
             </div>
 
-            <button
+            {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
+            <AnimatedButton
               type="submit"
-              className="px-5 py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md transition"
+              className="px-5 py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md"
             >
               Publish to Question Bank
-            </button>
+            </AnimatedButton>
           </form>
         </div>
       )}
@@ -786,9 +803,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
               </div>
             </div>
 
-            <button type="submit" className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs">
+            {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
+            <AnimatedButton type="submit" className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs">
               Publish Test to Test Series
-            </button>
+            </AnimatedButton>
           </form>
         </div>
       )}
@@ -800,12 +818,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             <h2 className="text-sm font-bold text-white uppercase tracking-wide">
               Your Freemium Study Materials & Courses
             </h2>
-            <button
+            {/* ✨ Animation: spring toggle button (hover 1.05 / tap 0.95) */}
+            <AnimatedButton
               onClick={() => setShowAddResource((v) => !v)}
               className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold"
             >
               {showAddResource ? 'Cancel' : '+ Add New Resource'}
-            </button>
+            </AnimatedButton>
           </div>
 
           {/* Add resource form (real, functional) */}
@@ -858,15 +877,18 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                   </select>
                 </div>
               </div>
-              <button type="submit" className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold">
+              {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
+              <AnimatedButton type="submit" className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold">
                 Publish Resource
-              </button>
+              </AnimatedButton>
             </form>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* ✨ Animation: resource cards stagger in + lift on hover (spring 300) */}
+          <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {marketplaceItems.map((item) => (
-              <div key={item.id} className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+              <StaggerItem key={item.id}>
+              <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
                 <div className="flex items-start justify-between">
                   <span className="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold border border-purple-500/30">
                     {item.tag}
@@ -886,22 +908,25 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                     {item.rating}
                   </span>
                 </div>
-                <button
+                {/* ✨ Animation: spring remove button (hover 1.05 / tap 0.95) */}
+                <AnimatedButton
                   onClick={() => removeMarketplaceItem(item.id)}
                   className="w-full py-1.5 rounded-md bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-rose-300 text-[11px] font-semibold"
                 >
                   Remove
-                </button>
-              </div>
+                </AnimatedButton>
+              </AnimatedCard>
+              </StaggerItem>
             ))}
             {marketplaceItems.length === 0 && (
               <p className="col-span-3 text-slate-500 text-xs">
                 No resources yet. Click "+ Add New Resource" to publish your first one.
               </p>
             )}
-          </div>
+          </StaggerList>
         </div>
       )}
     </div>
+    </PageLoadFade>
   );
 };

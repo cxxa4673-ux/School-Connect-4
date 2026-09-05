@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { getStorageMode } from '../../lib/config';
-import { GraduationCap, Lock, Loader2, ShieldCheck, Sparkles, XCircle, RotateCcw } from 'lucide-react';
+import { GraduationCap, Lock, Loader2, ShieldCheck, Sparkles, XCircle, RotateCcw, Sun, Moon } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import { useTheme } from '../../context/ThemeContext';
 import { AuthForm } from './AuthForm';
 import { AuthTabs } from './AuthTabs';
 // The standalone tabbed card from the spec lives at `src/components/AuthForm.tsx`.
@@ -81,6 +83,8 @@ function readAuthLayout(): AuthLayout {
 
 export const LoginPage: React.FC = () => {
   const isDemoMode = getStorageMode() === 'local';
+  const { theme, toggleTheme } = useTheme();
+
   const [layout, setLayout] = useState<AuthLayout>(readAuthLayout);
   const chooseLayout = (next: AuthLayout) => {
     setLayout(next);
@@ -138,6 +142,27 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 font-sans relative overflow-hidden">
+      {/* Theme toggle (sun/moon) — available even before login */}
+      <button
+        type="button"
+        onClick={toggleTheme}
+        aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        className="absolute top-4 right-4 z-20 flex items-center justify-center w-10 h-10 rounded-full bg-slate-900/80 border border-slate-700 text-slate-200 hover:bg-slate-800 transition"
+      >
+        <AnimatePresence mode="wait" initial={false}>
+          {theme === 'dark' ? (
+            <motion.span key="moon" initial={{ rotate: -90, scale: 0.4, opacity: 0 }} animate={{ rotate: 0, scale: 1, opacity: 1 }} exit={{ rotate: 90, scale: 0.4, opacity: 0 }} transition={{ type: 'spring', stiffness: 400, damping: 22 }}>
+              <Moon className="w-5 h-5 text-indigo-300" />
+            </motion.span>
+          ) : (
+            <motion.span key="sun" initial={{ rotate: 90, scale: 0.4, opacity: 0 }} animate={{ rotate: 0, scale: 1, opacity: 1 }} exit={{ rotate: -90, scale: 0.4, opacity: 0 }} transition={{ type: 'spring', stiffness: 400, damping: 22 }}>
+              <Sun className="w-5 h-5 text-amber-500" />
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </button>
+
       {/* Background glow accents */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-cyan-600/10 rounded-full blur-3xl pointer-events-none" />
@@ -271,15 +296,16 @@ export const LoginPage: React.FC = () => {
             </div>
           )}
 
-          {import.meta.env.DEV && (
-            <button
-              type="button"
-              onClick={() => { sessionStorage.setItem('sc_dev_demo', '1'); window.location.reload(); }}
-              className="w-full mt-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition"
-            >
-              Explore with demo data (dev only)
-            </button>
-          )}
+          {/* ✨ Quick demo entry — opens the animated dashboards with sample data.
+              Works in dev and on the hosted preview (no real backend/account needed). */}
+          <button
+            type="button"
+            onClick={() => { sessionStorage.setItem('sc_dev_demo', '1'); window.location.href = '/?demo=1'; }}
+            className="w-full mt-3 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold border border-blue-400/40 shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            Explore demo dashboards (Student · Parent · Teacher · Admin)
+          </button>
 
           <p className="text-center text-[11px] text-slate-600 mt-4">
             © {new Date().getFullYear()} School-Connect · Secure Academic CBT Platform
