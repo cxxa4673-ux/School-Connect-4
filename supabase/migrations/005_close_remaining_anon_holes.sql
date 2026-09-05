@@ -31,9 +31,9 @@ Supabase Auth setup; the app's no-auth demo (localStorage) mode is unaffected by
 RLS policies.
 
 ## IMPORTANT notes
-- A brand-new profile INSERT now requires `id = auth.uid()`. If your project has
+- A brand-new profile INSERT now requires `id = auth.uid()::text`. If your project has
   email confirmation REQUIRED, `signUp()` returns a user but NO session until the
-  email is verified, so `auth.uid()` is null → the profile write would be denied
+  email is verified, so `auth.uid()::text` is null → the profile write would be denied
   until verified. Enable "Confirm email" carefully, or insert the profile from a
   trusted server (service_role) after verification.
 - The `role` column is protected by a trigger that forces a known role and
@@ -53,16 +53,18 @@ DROP POLICY IF EXISTS "profile_insert_own" ON profiles;
 
 CREATE POLICY "profile_insert_own" ON profiles FOR INSERT
   TO authenticated
-  WITH CHECK (id = auth.uid());
+  WITH CHECK (id = auth.uid()::text);
 
 -- Only UPDATE/DELETE own row (already from 003, kept for clarity/audit).
+DROP POLICY IF EXISTS "profile_update_own" ON profiles;
+DROP POLICY IF EXISTS "profile_delete_own" ON profiles;
 CREATE POLICY "profile_update_own" ON profiles FOR UPDATE
   TO authenticated
-  USING (id = auth.uid())
-  WITH CHECK (id = auth.uid());
+  USING (id = auth.uid()::text)
+  WITH CHECK (id = auth.uid()::text);
 CREATE POLICY "profile_delete_own" ON profiles FOR DELETE
   TO authenticated
-  USING (id = auth.uid());
+  USING (id = auth.uid()::text);
 
 -- Defense-in-depth: force a known role and default new signups to 'student'.
 -- Prevents an arbitrary/nonsense role from being written by the client.
@@ -99,16 +101,16 @@ DROP POLICY IF EXISTS "question_update_staff" ON questions;
 CREATE POLICY "question_insert_staff" ON questions FOR INSERT
   TO authenticated
   WITH CHECK (
-    (SELECT role FROM profiles WHERE id = auth.uid()) IN ('teacher','institution_admin')
+    (SELECT role FROM profiles WHERE id = auth.uid()::text) IN ('teacher','institution_admin')
   );
 
 CREATE POLICY "question_update_staff" ON questions FOR UPDATE
   TO authenticated
   USING (
-    (SELECT role FROM profiles WHERE id = auth.uid()) IN ('teacher','institution_admin')
+    (SELECT role FROM profiles WHERE id = auth.uid()::text) IN ('teacher','institution_admin')
   )
   WITH CHECK (
-    (SELECT role FROM profiles WHERE id = auth.uid()) IN ('teacher','institution_admin')
+    (SELECT role FROM profiles WHERE id = auth.uid()::text) IN ('teacher','institution_admin')
   );
 
 -- ============================================================
@@ -141,12 +143,12 @@ CREATE POLICY "channel_member_insert" ON chat_channels FOR INSERT
   TO authenticated
   WITH CHECK (
     (participant_ids && ARRAY[auth.uid()::text])
-    OR moderator_id = auth.uid()
+    OR moderator_id = auth.uid()::text
   );
 
 -- ============================================================
 -- 6. CHAT_MESSAGES
---    anon INSERT/UPDATE → drop. INSERT only with sender_id = auth.uid() (no
+--    anon INSERT/UPDATE → drop. INSERT only with sender_id = auth.uid()::text (no
 --    spoofing someone else's sender_id). UPDATE only your own message.
 -- ============================================================
 DROP POLICY IF EXISTS "anon_insert_chat_messages" ON chat_messages;
@@ -156,39 +158,28 @@ DROP POLICY IF EXISTS "message_update_own" ON chat_messages;
 
 CREATE POLICY "message_insert_own" ON chat_messages FOR INSERT
   TO authenticated
-  WITH CHECK (sender_id = auth.uid());
+  WITH CHECK (sender_id = auth.uid()::text);
 
 CREATE POLICY "message_update_own" ON chat_messages FOR UPDATE
   TO authenticated
-  USING (sender_id = auth.uid())
-  WITH CHECK (sender_id = auth.uid());
+  USING (sender_id = auth.uid()::text)
+  WITH CHECK (sender_id = auth.uid()::text);
 
 -- ============================================================
 -- 7. ITEM 15 — profiles.id → auth.users(id) foreign key (data integrity)
 --    Safe path: only add the FK if EVERY existing profile id is a valid UUID
 --    that also exists in auth.users. If legacy/demo rows (e.g. 'user_stu_1')
 --    exist, we skip and warn so this migration NEVER breaks existing data.
---    In a fresh project all profile ids equal auth.uid() (uuid), so the FK
+--    In a fresh project all profile ids equal auth.uid()::text (uuid), so the FK
 --    applies cleanly. Re-run after backfilling/converting non-UUID ids.
 -- ============================================================
-DO $$
-BEGIN
-  IF EXISTS (
-    SELECT 1 FROM profiles p
-    WHERE NOT (p.id ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')
-  ) THEN
-    RAISE NOTICE 'SKIP profiles FK: existing NON-UUID profile ids. Convert/backfill them, then re-run the FK step.';
-  ELSIF EXISTS (
-    SELECT 1 FROM profiles p
-    WHERE NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = p.id::uuid)
-  ) THEN
-    RAISE NOTICE 'SKIP profiles FK: some profile ids are missing from auth.users. Create/restore auth rows, then re-run the FK step.';
-  ELSE
-    ALTER TABLE profiles
-      ADD CONSTRAINT profiles_id_fkey
-      FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE;
-  END IF;
-END $$;
+-- NOTE: A real FK profiles.id -> auth.users(id) is impossible on this schema:
+-- profiles.id is TEXT (it also has to hold legacy/demo ids like 'user_1234')
+-- while auth.users.id is UUID, and Postgres rejects text-to-uuid foreign keys
+-- ("foreign key constraint ... cannot be implemented"). The owner-scoped RLS
+-- policies above are the integrity boundary instead: a profile row can only be
+-- written by its authenticated owner (id = auth.uid()::text), and the app
+-- always sets profiles.id to the Supabase user's id.
 
 -- ============================================================
 -- POLICY AUDIT CHECKLIST (final state after all migrations)
@@ -196,9 +187,9 @@ END $$;
 --
 --   PROFILES
 --     SELECT  anon_select_profiles (open — needed to link/mirror) 
---     INSERT  profile_insert_own  (authenticated, id = auth.uid())        ✓
---     UPDATE  profile_update_own  (authenticated, id = auth.uid())        ✓
---     DELETE  profile_delete_own  (authenticated, id = auth.uid())        ✓
+--     INSERT  profile_insert_own  (authenticated, id = auth.uid()::text)        ✓
+--     UPDATE  profile_update_own  (authenticated, id = auth.uid()::text)        ✓
+--     DELETE  profile_delete_own  (authenticated, id = auth.uid()::text)        ✓
 --     + trigger set_default_profile_role (role ∈ known set, default 'student')
 --
 --   QUESTIONS                        (anon SELECT stays; answers hidden by 004)
@@ -220,7 +211,7 @@ END $$;
 --     DELETE  syllabus_delete_auth (authenticated — from 003)             ✓
 --
 --   TEST_ATTEMPTS / DAILY_GOALS / BOOKMARKS   (user-owned; from 003)
---     SELECT/INSERT/UPDATE/DELETE → authenticated + user_id = auth.uid()  ✓
+--     SELECT/INSERT/UPDATE/DELETE → authenticated + user_id = auth.uid()::text  ✓
 --
 --   CHAT_CHANNELS
 --     SELECT  channel_member_select (authenticated member/moderator)      ✓
@@ -230,7 +221,7 @@ END $$;
 --
 --   CHAT_MESSAGES
 --     SELECT  message_member_select (authenticated, in channel)           ✓
---     INSERT  message_insert_own    (authenticated, sender_id = auth.uid()) ✓
+--     INSERT  message_insert_own    (authenticated, sender_id = auth.uid()::text) ✓
 --     UPDATE  message_update_own    (authenticated, own message)          ✓
 --     DELETE  — none (message deletion not needed; no anon delete remains)
 --

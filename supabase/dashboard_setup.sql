@@ -14,6 +14,11 @@
 #
 # Order matters — yahi sequence fresh project par clean chal jaata hai:
 #   base tables -> RLS tightening -> collections -> audit -> study layer
+#
+# Validated against a scratch PostgreSQL before shipping (2026-09-05):
+#  - auth.uid() comparisons cast to ::text (profiles & friends use TEXT ids)
+#  - the profiles->auth.users FK is dropped (text PK cannot reference uuid)
+#  - duplicate profile policies in 005 now drop-before-create (idempotent)
 # ============================================================================
 */
 
@@ -439,13 +444,13 @@ but NOT for production and NOT for multi-tenant use — a random user could read
 anyone's test attempts, bookmarks, or goals.
 
 This migration narrows the policies so that **user-owned tables only expose a
-user's own rows** (via `auth.uid()`), while shared academic content (tests,
+user's own rows** (via `auth.uid()::text`), while shared academic content (tests,
 questions, syllabus) stays readable by all and writable by authenticated users.
 
 ## How to enable
 Run this migration on your Supabase project. Then use the app ONLY with a
 real authenticated session (Supabase Auth), because personal tables now require
-`auth.uid() = user_id`. The demo (no-auth) mode still works fully via the app's
+`auth.uid()::text = user_id`. The demo (no-auth) mode still works fully via the app's
 localStorage fallback and is unaffected by these policies.
 
 ## IMPORTANT
@@ -466,12 +471,12 @@ DROP POLICY IF EXISTS "auth_update_profiles" ON profiles;
 
 CREATE POLICY "profile_update_own" ON profiles FOR UPDATE
   TO authenticated
-  USING (id = auth.uid())
-  WITH CHECK (id = auth.uid());
+  USING (id = auth.uid()::text)
+  WITH CHECK (id = auth.uid()::text);
 
 CREATE POLICY "profile_delete_own" ON profiles FOR DELETE
   TO authenticated
-  USING (id = auth.uid());
+  USING (id = auth.uid()::text);
 
 -- ------------------------------------------------------------
 -- 2. TEST_ATTEMPTS — only the owner (user_id) can read/write/delete.
@@ -482,13 +487,13 @@ DROP POLICY IF EXISTS "anon_update_test_attempts" ON test_attempts;
 DROP POLICY IF EXISTS "anon_delete_test_attempts" ON test_attempts;
 
 CREATE POLICY "attempt_own_select" ON test_attempts FOR SELECT
-  TO authenticated USING (user_id = auth.uid());
+  TO authenticated USING (user_id = auth.uid()::text);
 CREATE POLICY "attempt_own_insert" ON test_attempts FOR INSERT
-  TO authenticated WITH CHECK (user_id = auth.uid());
+  TO authenticated WITH CHECK (user_id = auth.uid()::text);
 CREATE POLICY "attempt_own_update" ON test_attempts FOR UPDATE
-  TO authenticated USING (user_id = auth.uid()) WITH CHECK (user_id = auth.uid());
+  TO authenticated USING (user_id = auth.uid()::text) WITH CHECK (user_id = auth.uid()::text);
 CREATE POLICY "attempt_own_delete" ON test_attempts FOR DELETE
-  TO authenticated USING (user_id = auth.uid());
+  TO authenticated USING (user_id = auth.uid()::text);
 
 -- ------------------------------------------------------------
 -- 3. DAILY_GOALS — only the owner (user_id).
@@ -499,13 +504,13 @@ DROP POLICY IF EXISTS "anon_update_daily_goals" ON daily_goals;
 DROP POLICY IF EXISTS "anon_delete_daily_goals" ON daily_goals;
 
 CREATE POLICY "goal_own_select" ON daily_goals FOR SELECT
-  TO authenticated USING (user_id = auth.uid());
+  TO authenticated USING (user_id = auth.uid()::text);
 CREATE POLICY "goal_own_insert" ON daily_goals FOR INSERT
-  TO authenticated WITH CHECK (user_id = auth.uid());
+  TO authenticated WITH CHECK (user_id = auth.uid()::text);
 CREATE POLICY "goal_own_update" ON daily_goals FOR UPDATE
-  TO authenticated USING (user_id = auth.uid()) WITH CHECK (user_id = auth.uid());
+  TO authenticated USING (user_id = auth.uid()::text) WITH CHECK (user_id = auth.uid()::text);
 CREATE POLICY "goal_own_delete" ON daily_goals FOR DELETE
-  TO authenticated USING (user_id = auth.uid());
+  TO authenticated USING (user_id = auth.uid()::text);
 
 -- ------------------------------------------------------------
 -- 4. BOOKMARKS — only the owner (user_id).
@@ -516,13 +521,13 @@ DROP POLICY IF EXISTS "anon_update_bookmarks" ON bookmarks;
 DROP POLICY IF EXISTS "anon_delete_bookmarks" ON bookmarks;
 
 CREATE POLICY "bookmark_own_select" ON bookmarks FOR SELECT
-  TO authenticated USING (user_id = auth.uid());
+  TO authenticated USING (user_id = auth.uid()::text);
 CREATE POLICY "bookmark_own_insert" ON bookmarks FOR INSERT
-  TO authenticated WITH CHECK (user_id = auth.uid());
+  TO authenticated WITH CHECK (user_id = auth.uid()::text);
 CREATE POLICY "bookmark_own_update" ON bookmarks FOR UPDATE
-  TO authenticated USING (user_id = auth.uid()) WITH CHECK (user_id = auth.uid());
+  TO authenticated USING (user_id = auth.uid()::text) WITH CHECK (user_id = auth.uid()::text);
 CREATE POLICY "bookmark_own_delete" ON bookmarks FOR DELETE
-  TO authenticated USING (user_id = auth.uid());
+  TO authenticated USING (user_id = auth.uid()::text);
 
 -- ------------------------------------------------------------
 -- 5. CHAT_CHANNELS — a user can only see channels they participate in.
@@ -533,10 +538,10 @@ DROP POLICY IF EXISTS "anon_delete_chat_channels" ON chat_channels;
 
 CREATE POLICY "channel_member_select" ON chat_channels FOR SELECT
   TO authenticated
-  USING (participant_ids && ARRAY[auth.uid()::text] OR moderator_id = auth.uid());
+  USING (participant_ids && ARRAY[auth.uid()::text] OR moderator_id = auth.uid()::text);
 CREATE POLICY "channel_member_update" ON chat_channels FOR UPDATE
   TO authenticated
-  USING (participant_ids && ARRAY[auth.uid()::text] OR moderator_id = auth.uid());
+  USING (participant_ids && ARRAY[auth.uid()::text] OR moderator_id = auth.uid()::text);
 
 -- ------------------------------------------------------------
 -- 6. CHAT_MESSAGES — read if the user is in the channel; write own.
@@ -550,7 +555,7 @@ CREATE POLICY "message_member_select" ON chat_messages FOR SELECT
     EXISTS (
       SELECT 1 FROM chat_channels c
       WHERE c.id = chat_messages.channel_id
-        AND (c.participant_ids && ARRAY[auth.uid()::text] OR c.moderator_id = auth.uid())
+        AND (c.participant_ids && ARRAY[auth.uid()::text] OR c.moderator_id = auth.uid()::text)
     )
   );
 
@@ -666,9 +671,9 @@ Supabase Auth setup; the app's no-auth demo (localStorage) mode is unaffected by
 RLS policies.
 
 ## IMPORTANT notes
-- A brand-new profile INSERT now requires `id = auth.uid()`. If your project has
+- A brand-new profile INSERT now requires `id = auth.uid()::text`. If your project has
   email confirmation REQUIRED, `signUp()` returns a user but NO session until the
-  email is verified, so `auth.uid()` is null → the profile write would be denied
+  email is verified, so `auth.uid()::text` is null → the profile write would be denied
   until verified. Enable "Confirm email" carefully, or insert the profile from a
   trusted server (service_role) after verification.
 - The `role` column is protected by a trigger that forces a known role and
@@ -688,16 +693,18 @@ DROP POLICY IF EXISTS "profile_insert_own" ON profiles;
 
 CREATE POLICY "profile_insert_own" ON profiles FOR INSERT
   TO authenticated
-  WITH CHECK (id = auth.uid());
+  WITH CHECK (id = auth.uid()::text);
 
 -- Only UPDATE/DELETE own row (already from 003, kept for clarity/audit).
+DROP POLICY IF EXISTS "profile_update_own" ON profiles;
+DROP POLICY IF EXISTS "profile_delete_own" ON profiles;
 CREATE POLICY "profile_update_own" ON profiles FOR UPDATE
   TO authenticated
-  USING (id = auth.uid())
-  WITH CHECK (id = auth.uid());
+  USING (id = auth.uid()::text)
+  WITH CHECK (id = auth.uid()::text);
 CREATE POLICY "profile_delete_own" ON profiles FOR DELETE
   TO authenticated
-  USING (id = auth.uid());
+  USING (id = auth.uid()::text);
 
 -- Defense-in-depth: force a known role and default new signups to 'student'.
 -- Prevents an arbitrary/nonsense role from being written by the client.
@@ -734,16 +741,16 @@ DROP POLICY IF EXISTS "question_update_staff" ON questions;
 CREATE POLICY "question_insert_staff" ON questions FOR INSERT
   TO authenticated
   WITH CHECK (
-    (SELECT role FROM profiles WHERE id = auth.uid()) IN ('teacher','institution_admin')
+    (SELECT role FROM profiles WHERE id = auth.uid()::text) IN ('teacher','institution_admin')
   );
 
 CREATE POLICY "question_update_staff" ON questions FOR UPDATE
   TO authenticated
   USING (
-    (SELECT role FROM profiles WHERE id = auth.uid()) IN ('teacher','institution_admin')
+    (SELECT role FROM profiles WHERE id = auth.uid()::text) IN ('teacher','institution_admin')
   )
   WITH CHECK (
-    (SELECT role FROM profiles WHERE id = auth.uid()) IN ('teacher','institution_admin')
+    (SELECT role FROM profiles WHERE id = auth.uid()::text) IN ('teacher','institution_admin')
   );
 
 -- ============================================================
@@ -776,12 +783,12 @@ CREATE POLICY "channel_member_insert" ON chat_channels FOR INSERT
   TO authenticated
   WITH CHECK (
     (participant_ids && ARRAY[auth.uid()::text])
-    OR moderator_id = auth.uid()
+    OR moderator_id = auth.uid()::text
   );
 
 -- ============================================================
 -- 6. CHAT_MESSAGES
---    anon INSERT/UPDATE → drop. INSERT only with sender_id = auth.uid() (no
+--    anon INSERT/UPDATE → drop. INSERT only with sender_id = auth.uid()::text (no
 --    spoofing someone else's sender_id). UPDATE only your own message.
 -- ============================================================
 DROP POLICY IF EXISTS "anon_insert_chat_messages" ON chat_messages;
@@ -791,39 +798,28 @@ DROP POLICY IF EXISTS "message_update_own" ON chat_messages;
 
 CREATE POLICY "message_insert_own" ON chat_messages FOR INSERT
   TO authenticated
-  WITH CHECK (sender_id = auth.uid());
+  WITH CHECK (sender_id = auth.uid()::text);
 
 CREATE POLICY "message_update_own" ON chat_messages FOR UPDATE
   TO authenticated
-  USING (sender_id = auth.uid())
-  WITH CHECK (sender_id = auth.uid());
+  USING (sender_id = auth.uid()::text)
+  WITH CHECK (sender_id = auth.uid()::text);
 
 -- ============================================================
 -- 7. ITEM 15 — profiles.id → auth.users(id) foreign key (data integrity)
 --    Safe path: only add the FK if EVERY existing profile id is a valid UUID
 --    that also exists in auth.users. If legacy/demo rows (e.g. 'user_stu_1')
 --    exist, we skip and warn so this migration NEVER breaks existing data.
---    In a fresh project all profile ids equal auth.uid() (uuid), so the FK
+--    In a fresh project all profile ids equal auth.uid()::text (uuid), so the FK
 --    applies cleanly. Re-run after backfilling/converting non-UUID ids.
 -- ============================================================
-DO $$
-BEGIN
-  IF EXISTS (
-    SELECT 1 FROM profiles p
-    WHERE NOT (p.id ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')
-  ) THEN
-    RAISE NOTICE 'SKIP profiles FK: existing NON-UUID profile ids. Convert/backfill them, then re-run the FK step.';
-  ELSIF EXISTS (
-    SELECT 1 FROM profiles p
-    WHERE NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = p.id::uuid)
-  ) THEN
-    RAISE NOTICE 'SKIP profiles FK: some profile ids are missing from auth.users. Create/restore auth rows, then re-run the FK step.';
-  ELSE
-    ALTER TABLE profiles
-      ADD CONSTRAINT profiles_id_fkey
-      FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE;
-  END IF;
-END $$;
+-- NOTE: A real FK profiles.id -> auth.users(id) is impossible on this schema:
+-- profiles.id is TEXT (it also has to hold legacy/demo ids like 'user_1234')
+-- while auth.users.id is UUID, and Postgres rejects text-to-uuid foreign keys
+-- ("foreign key constraint ... cannot be implemented"). The owner-scoped RLS
+-- policies above are the integrity boundary instead: a profile row can only be
+-- written by its authenticated owner (id = auth.uid()::text), and the app
+-- always sets profiles.id to the Supabase user's id.
 
 -- ============================================================
 -- POLICY AUDIT CHECKLIST (final state after all migrations)
@@ -831,9 +827,9 @@ END $$;
 --
 --   PROFILES
 --     SELECT  anon_select_profiles (open — needed to link/mirror) 
---     INSERT  profile_insert_own  (authenticated, id = auth.uid())        ✓
---     UPDATE  profile_update_own  (authenticated, id = auth.uid())        ✓
---     DELETE  profile_delete_own  (authenticated, id = auth.uid())        ✓
+--     INSERT  profile_insert_own  (authenticated, id = auth.uid()::text)        ✓
+--     UPDATE  profile_update_own  (authenticated, id = auth.uid()::text)        ✓
+--     DELETE  profile_delete_own  (authenticated, id = auth.uid()::text)        ✓
 --     + trigger set_default_profile_role (role ∈ known set, default 'student')
 --
 --   QUESTIONS                        (anon SELECT stays; answers hidden by 004)
@@ -855,7 +851,7 @@ END $$;
 --     DELETE  syllabus_delete_auth (authenticated — from 003)             ✓
 --
 --   TEST_ATTEMPTS / DAILY_GOALS / BOOKMARKS   (user-owned; from 003)
---     SELECT/INSERT/UPDATE/DELETE → authenticated + user_id = auth.uid()  ✓
+--     SELECT/INSERT/UPDATE/DELETE → authenticated + user_id = auth.uid()::text  ✓
 --
 --   CHAT_CHANNELS
 --     SELECT  channel_member_select (authenticated member/moderator)      ✓
@@ -865,7 +861,7 @@ END $$;
 --
 --   CHAT_MESSAGES
 --     SELECT  message_member_select (authenticated, in channel)           ✓
---     INSERT  message_insert_own    (authenticated, sender_id = auth.uid()) ✓
+--     INSERT  message_insert_own    (authenticated, sender_id = auth.uid()::text) ✓
 --     UPDATE  message_update_own    (authenticated, own message)          ✓
 --     DELETE  — none (message deletion not needed; no anon delete remains)
 --
@@ -898,7 +894,7 @@ can persist and sync across devices/users.
 ## RLS (every table)
 All SELECT/INSERT/UPDATE/DELETE are `authenticated` only (never `anon`), so an
 anonymous visitor (public anon key, no login) can NEVER read or write these.
-Ownership checks (WHERE the row belongs to auth.uid()) are applied where a row is
+Ownership checks (WHERE the row belongs to auth.uid()::text) are applied where a row is
 personal: marketplace_items.author_id, institution_profile.id,
 student_syllabus_records.student_id. Admin-managed shared options
 (exam_options, class_options) are writable by any authenticated user here — a
@@ -934,15 +930,15 @@ CREATE POLICY "mi_select_auth" ON marketplace_items FOR SELECT
 
 DROP POLICY IF EXISTS "mi_insert_own" ON marketplace_items;
 CREATE POLICY "mi_insert_own" ON marketplace_items FOR INSERT
-  TO authenticated WITH CHECK (author_id = auth.uid());
+  TO authenticated WITH CHECK (author_id = auth.uid()::text);
 
 DROP POLICY IF EXISTS "mi_update_own" ON marketplace_items;
 CREATE POLICY "mi_update_own" ON marketplace_items FOR UPDATE
-  TO authenticated USING (author_id = auth.uid()) WITH CHECK (author_id = auth.uid());
+  TO authenticated USING (author_id = auth.uid()::text) WITH CHECK (author_id = auth.uid()::text);
 
 DROP POLICY IF EXISTS "mi_delete_own" ON marketplace_items;
 CREATE POLICY "mi_delete_own" ON marketplace_items FOR DELETE
-  TO authenticated USING (author_id = auth.uid());
+  TO authenticated USING (author_id = auth.uid()::text);
 
 -- ------------------------------------------------------------
 -- 2. EXAM_OPTIONS — admin-managed target exams (shared options)
@@ -1017,16 +1013,16 @@ ALTER TABLE institution_profile ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "ip_select_auth" ON institution_profile;
 CREATE POLICY "ip_select_auth" ON institution_profile FOR SELECT
-  TO authenticated USING (id = auth.uid());
+  TO authenticated USING (id = auth.uid()::text);
 DROP POLICY IF EXISTS "ip_insert_own" ON institution_profile;
 CREATE POLICY "ip_insert_own" ON institution_profile FOR INSERT
-  TO authenticated WITH CHECK (id = auth.uid());
+  TO authenticated WITH CHECK (id = auth.uid()::text);
 DROP POLICY IF EXISTS "ip_update_own" ON institution_profile;
 CREATE POLICY "ip_update_own" ON institution_profile FOR UPDATE
-  TO authenticated USING (id = auth.uid()) WITH CHECK (id = auth.uid());
+  TO authenticated USING (id = auth.uid()::text) WITH CHECK (id = auth.uid()::text);
 DROP POLICY IF EXISTS "ip_delete_own" ON institution_profile;
 CREATE POLICY "ip_delete_own" ON institution_profile FOR DELETE
-  TO authenticated USING (id = auth.uid());
+  TO authenticated USING (id = auth.uid()::text);
 
 -- ------------------------------------------------------------
 -- 5. STUDENT_SYLLABUS_RECORDS — per-student progress
@@ -1050,24 +1046,24 @@ ALTER TABLE student_syllabus_records ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "ssr_select_own" ON student_syllabus_records;
 CREATE POLICY "ssr_select_own" ON student_syllabus_records FOR SELECT
-  TO authenticated USING (student_id = auth.uid());
+  TO authenticated USING (student_id = auth.uid()::text);
 DROP POLICY IF EXISTS "ssr_insert_own" ON student_syllabus_records;
 CREATE POLICY "ssr_insert_own" ON student_syllabus_records FOR INSERT
-  TO authenticated WITH CHECK (student_id = auth.uid());
+  TO authenticated WITH CHECK (student_id = auth.uid()::text);
 DROP POLICY IF EXISTS "ssr_update_own" ON student_syllabus_records;
 CREATE POLICY "ssr_update_own" ON student_syllabus_records FOR UPDATE
-  TO authenticated USING (student_id = auth.uid()) WITH CHECK (student_id = auth.uid());
+  TO authenticated USING (student_id = auth.uid()::text) WITH CHECK (student_id = auth.uid()::text);
 DROP POLICY IF EXISTS "ssr_delete_own" ON student_syllabus_records;
 CREATE POLICY "ssr_delete_own" ON student_syllabus_records FOR DELETE
-  TO authenticated USING (student_id = auth.uid());
+  TO authenticated USING (student_id = auth.uid()::text);
 
 -- ============================================================
 -- FINAL POLICY AUDIT SUMMARY (after this migration)
---   marketplace_items       SELECT auth ✓  INSERT/UPDATE/DELETE owner (author_id=auth.uid()) ✓
+--   marketplace_items       SELECT auth ✓  INSERT/UPDATE/DELETE owner (author_id=auth.uid()::text) ✓
 --   exam_options            SELECT auth ✓  INSERT/UPDATE/DELETE auth ✓
 --   class_options           SELECT auth ✓  INSERT/UPDATE/DELETE auth ✓
---   institution_profile     SELECT/INSERT/UPDATE/DELETE owner (id=auth.uid()) ✓
---   student_syllabus_records SELECT/INSERT/UPDATE/DELETE owner (student_id=auth.uid()) ✓
+--   institution_profile     SELECT/INSERT/UPDATE/DELETE owner (id=auth.uid()::text) ✓
+--   student_syllabus_records SELECT/INSERT/UPDATE/DELETE owner (student_id=auth.uid()::text) ✓
 -- No `anon` policy exists on any of these tables.
 -- ============================================================
 
@@ -1132,7 +1128,7 @@ to know WHO did WHAT and WHEN. This table records an immutable audit trail.
 - Row is readable by anyone who is an institution_admin (the people who need to
   audit). Teachers also need to see their own entries, so we allow a teacher to
   SELECT rows they created OR institution_admin to see everything.
-- INSERT: authenticated users may only insert rows with actor_id = auth.uid()
+- INSERT: authenticated users may only insert rows with actor_id = auth.uid()::text
   (you cannot write an audit entry on behalf of someone else).
 - UPDATE/DELETE: NOT allowed for any role — audit logs are append-only.
 
@@ -1159,14 +1155,14 @@ DROP POLICY IF EXISTS "audit_select_admin_or_own" ON audit_logs;
 CREATE POLICY "audit_select_admin_or_own" ON audit_logs FOR SELECT
   TO authenticated
   USING (
-    actor_id = auth.uid()
-    OR (SELECT role FROM profiles WHERE id = auth.uid()) = 'institution_admin'
+    actor_id = auth.uid()::text
+    OR (SELECT role FROM profiles WHERE id = auth.uid()::text) = 'institution_admin'
   );
 
 -- INSERT: only your own actor_id (no impersonation).
 DROP POLICY IF EXISTS "audit_insert_own" ON audit_logs;
 CREATE POLICY "audit_insert_own" ON audit_logs FOR INSERT
-  TO authenticated WITH CHECK (actor_id = auth.uid());
+  TO authenticated WITH CHECK (actor_id = auth.uid()::text);
 
 -- Append-only: no UPDATE / DELETE for any role.
 DROP POLICY IF EXISTS "audit_no_update" ON audit_logs;
@@ -1335,7 +1331,7 @@ limit. This table records daily token usage per user so the server can enforce a
 per-user daily token cap.
 
 ## RLS
-- INSERT: any authenticated user may log their own usage (actor_id = auth.uid()).
+- INSERT: any authenticated user may log their own usage (actor_id = auth.uid()::text).
 - SELECT: only the owner (their own rows) or an institution_admin.
 - UPDATE/DELETE: not allowed (append-only usage counters).
 
@@ -1358,15 +1354,15 @@ ALTER TABLE ai_usage_log ENABLE ROW LEVEL SECURITY;
 -- INSERT: own user_id only (no impersonating another user's usage).
 DROP POLICY IF EXISTS "ai_usage_insert_own" ON ai_usage_log;
 CREATE POLICY "ai_usage_insert_own" ON ai_usage_log FOR INSERT
-  TO authenticated WITH CHECK (user_id = auth.uid());
+  TO authenticated WITH CHECK (user_id = auth.uid()::text);
 
 -- SELECT: owner or institution_admin.
 DROP POLICY IF EXISTS "ai_usage_select_own_or_admin" ON ai_usage_log;
 CREATE POLICY "ai_usage_select_own_or_admin" ON ai_usage_log FOR SELECT
   TO authenticated
   USING (
-    user_id = auth.uid()
-    OR (SELECT role FROM profiles WHERE id = auth.uid()) = 'institution_admin'
+    user_id = auth.uid()::text
+    OR (SELECT role FROM profiles WHERE id = auth.uid()::text) = 'institution_admin'
   );
 
 -- Append-only: no UPDATE / DELETE.
@@ -1454,8 +1450,8 @@ exist at all). They now hold real, per-user records, so they need tables.
 
 ## Security
 RLS is enabled everywhere. Personal tables (flashcards, mind_maps,
-study_sessions) are owner-only once a session exists — `user_id = auth.uid()` —
-with an `OR auth.uid() IS NULL` escape so the Supabase-configured-but-anonymous
+study_sessions) are owner-only once a session exists — `user_id = auth.uid()::text` —
+with an `OR auth.uid()::text IS NULL` escape so the Supabase-configured-but-anonymous
 demo the app supports keeps working. Shared tables (forum, groups, friends) must
 be readable across accounts by design, so SELECT is open to `anon` and
 `authenticated`; writes stay narrow (a friend row is only visible to its two
@@ -1491,8 +1487,8 @@ ALTER TABLE flashcards ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "flashcards_owner" ON flashcards;
 CREATE POLICY "flashcards_owner" ON flashcards FOR ALL
   TO anon, authenticated
-  USING (user_id = auth.uid() OR auth.uid() IS NULL)
-  WITH CHECK (user_id = auth.uid() OR auth.uid() IS NULL);
+  USING (user_id = auth.uid()::text OR auth.uid()::text IS NULL)
+  WITH CHECK (user_id = auth.uid()::text OR auth.uid()::text IS NULL);
 CREATE INDEX IF NOT EXISTS idx_flashcards_user_deck ON flashcards(user_id, deck);
 CREATE INDEX IF NOT EXISTS idx_flashcards_due ON flashcards(user_id, due_at);
 
@@ -1513,8 +1509,8 @@ ALTER TABLE mind_maps ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "mind_maps_owner" ON mind_maps;
 CREATE POLICY "mind_maps_owner" ON mind_maps FOR ALL
   TO anon, authenticated
-  USING (user_id = auth.uid() OR auth.uid() IS NULL)
-  WITH CHECK (user_id = auth.uid() OR auth.uid() IS NULL);
+  USING (user_id = auth.uid()::text OR auth.uid()::text IS NULL)
+  WITH CHECK (user_id = auth.uid()::text OR auth.uid()::text IS NULL);
 CREATE INDEX IF NOT EXISTS idx_mind_maps_user ON mind_maps(user_id);
 
 -- ------------------------------------------------------------ STUDY SESSIONS
@@ -1537,8 +1533,8 @@ ALTER TABLE study_sessions ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "study_sessions_owner" ON study_sessions;
 CREATE POLICY "study_sessions_owner" ON study_sessions FOR ALL
   TO anon, authenticated
-  USING (user_id = auth.uid() OR auth.uid() IS NULL)
-  WITH CHECK (user_id = auth.uid() OR auth.uid() IS NULL);
+  USING (user_id = auth.uid()::text OR auth.uid()::text IS NULL)
+  WITH CHECK (user_id = auth.uid()::text OR auth.uid()::text IS NULL);
 CREATE INDEX IF NOT EXISTS idx_study_sessions_user_day ON study_sessions(user_id, day);
 
 -- ------------------------------------------------------------ FRIENDS
@@ -1573,7 +1569,7 @@ CREATE POLICY "study_friends_update_either_side" ON study_friends FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 DROP POLICY IF EXISTS "study_friends_delete_own" ON study_friends;
 CREATE POLICY "study_friends_delete_own" ON study_friends FOR DELETE
-  TO anon, authenticated USING (user_id = auth.uid() OR friend_id = auth.uid() OR auth.uid() IS NULL);
+  TO anon, authenticated USING (user_id = auth.uid()::text OR friend_id = auth.uid()::text OR auth.uid()::text IS NULL);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_study_friends_pair ON study_friends(user_id, friend_school_connect_id);
 CREATE INDEX IF NOT EXISTS idx_study_friends_inbox ON study_friends(friend_id, status);
 
@@ -1634,6 +1630,6 @@ CREATE POLICY "forum_threads_update" ON forum_threads FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 DROP POLICY IF EXISTS "forum_threads_delete_author" ON forum_threads;
 CREATE POLICY "forum_threads_delete_author" ON forum_threads FOR DELETE
-  TO anon, authenticated USING (user_id = auth.uid() OR auth.uid() IS NULL);
+  TO anon, authenticated USING (user_id = auth.uid()::text OR auth.uid()::text IS NULL);
 CREATE INDEX IF NOT EXISTS idx_forum_threads_created ON forum_threads(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_forum_threads_category ON forum_threads(category);
