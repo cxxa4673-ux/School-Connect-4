@@ -10,6 +10,12 @@
 /* App-level defaults. <html> always gets either .dark or .light. */
 :root {
   color-scheme: dark;
+  /* In-between slate steps used for hover fills (bg-slate-850 / bg-slate-750).
+     They were only defined under .light, so in dark mode the var resolved to
+     nothing and the hover state silently vanished. Dark values live here;
+     the .light block below overrides them. */
+  --color-slate-850: #172135;
+  --color-slate-750: #293850;
 }
 html.light {
   color-scheme: light;
@@ -43,6 +49,68 @@ html.light {
   --color-slate-400: #64748b; /* muted text / placeholders */
   --color-slate-500: #64748b; /* captions */
   --color-slate-600: #94a3b8; /* disabled / faint */
+}
+
+/* Light-mode contrast fix ------------------------------------------------- *
+ * The .light remap above turns every slate surface (cards, chips, the page
+ * background) light — but `text-white` is NOT part of the slate scale, so it
+ * stayed white and disappeared against the now-white surfaces (invisible
+ * headings, labels and icon glyphs). Flip it to the dark primary text colour
+ * under .light, EXCEPT where the element itself — or an ancestor — carries a
+ * saturated background (primary buttons, gradient CTAs, chat bubbles, icon
+ * chips, media overlays): white is correct there in both themes.
+ */
+html.light [class*="text-white"] {
+  color: #1e293b;
+}
+html.light
+  :is(
+    [class*="bg-blue-"],
+    [class*="bg-cyan-"],
+    [class*="bg-indigo-"],
+    [class*="bg-purple-"],
+    [class*="bg-pink-"],
+    [class*="bg-rose-"],
+    [class*="bg-red-"],
+    [class*="bg-emerald-"],
+    [class*="bg-green-"],
+    [class*="bg-amber-"],
+    [class*="bg-orange-"],
+    [class*="bg-yellow-"],
+    [class*="bg-teal-"],
+    [class*="bg-violet-"],
+    [class*="bg-fuchsia-"],
+    [class*="bg-lime-"],
+    [class*="bg-sky-"],
+    [class*="from-"],
+    [class*="bg-black"],
+    [class*="bg-[#"]
+  )
+  [class*="text-white"],
+html.light
+  :is(
+    [class*="bg-blue-"],
+    [class*="bg-cyan-"],
+    [class*="bg-indigo-"],
+    [class*="bg-purple-"],
+    [class*="bg-pink-"],
+    [class*="bg-rose-"],
+    [class*="bg-red-"],
+    [class*="bg-emerald-"],
+    [class*="bg-green-"],
+    [class*="bg-amber-"],
+    [class*="bg-orange-"],
+    [class*="bg-yellow-"],
+    [class*="bg-teal-"],
+    [class*="bg-violet-"],
+    [class*="bg-fuchsia-"],
+    [class*="bg-lime-"],
+    [class*="bg-sky-"],
+    [class*="from-"],
+    [class*="bg-black"],
+    [class*="bg-[#"]
+  )[class*="text-white"] {
+  color: #fff;
 }
 
 /* Smooth theme switching — colour/background only, never transforms (so the

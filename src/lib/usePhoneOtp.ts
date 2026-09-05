@@ -53,6 +53,8 @@ export interface PhoneOtpController {
   error: string;
   /** The normalised number a code is pending for (display, not the raw input). */
   sentTo: string;
+  /** Demo/local mode only: the minted code for the "demo inbox" chip. */
+  devOtp: string;
   isBusy: boolean;
   cooldownSec: number;
   canSubmitCode: boolean;
@@ -73,6 +75,7 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
   const [error, setError] = useState('');
   const [cooldownSec, setCooldownSec] = useState(0);
   const [sentTo, setSentTo] = useState('');
+  const [devOtp, setDevOtp] = useState('');
 
   const provider = activePhoneProvider();
   const busy = status === 'sending' || status === 'verifying';
@@ -160,11 +163,13 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
       // Echo the number the provider was actually given (E.164), not whatever
       // spacing the user typed.
       safeSet(setSentTo, res.sentTo || '');
+      safeSet(setDevOtp, res.devOtp || '');
       safeSet(setCooldownSec, resendAfter);
       return;
     }
     safeSet(setStatus, 'error');
     safeSet(setError, res.error || 'Could not send the code.');
+    safeSet(setDevOtp, '');
     safeSet(setCooldownSec, 0);
   }, [resendAfter, safeSet]);
 
@@ -192,6 +197,7 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
     safeSet(setMessage, '');
     safeSet(setError, '');
     safeSet(setSentTo, '');
+    safeSet(setDevOtp, '');
     safeSet(setCooldownSec, 0);
   }, [safeSet]);
 
@@ -205,6 +211,7 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
     message,
     error,
     sentTo,
+    devOtp,
     isBusy: busy,
     cooldownSec,
     canSubmitCode: code.replace(/\D/g, '').length === 6 && !busy,

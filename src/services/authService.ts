@@ -25,6 +25,8 @@ import type { Session, User } from '@supabase/supabase-js';
 import { UserProfile, UserRole, ExamType } from '../types';
 import { getStorageMode } from '../lib/config';
 import { getSupabase } from '../lib/supabase';
+import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
+import { normalizePhoneE164 } from './phoneAuthService';
 import { upsertCollection } from './dataService';
 import {
   nameFromUserMetadata,
@@ -98,6 +100,12 @@ export interface AuthResult {
   needsConfirmation?: boolean;
   /** The server matched an EXISTING account (login OTP) rather than minting one. */
   newAccount?: boolean;
+  /**
+   * Demo/local mode ONLY: the confirmation code itself, so the UI can show a
+   * "demo inbox" chip (there is no real mailbox without an email provider).
+   * Never set in supabase mode.
+   */
+  devOtp?: string;
 }
 
 export interface SignupPayload {
@@ -139,6 +147,12 @@ interface DemoAccountRecord {
   hash: string;
   algo: 'sha256' | 'fnv1a-1000';
   updatedAt: string;
+  /**
+   * Email-confirmation gate. Accounts created before the gate existed (and
+   * any record lacking the field) are treated as confirmed so nobody gets
+   * locked out of an account they already use.
+   */
+  confirmed: boolean;
 }
 
 function readDemoAccounts(): Record<string, DemoAccountRecord> {
@@ -157,6 +171,7 @@ function readDemoAccounts(): Record<string, DemoAccountRecord> {
           hash: rec.hash,
           algo: rec.algo === 'sha256' ? 'sha256' : 'fnv1a-1000',
           updatedAt: typeof rec.updatedAt === 'string' ? rec.updatedAt : '',
+          confirmed: rec.confirmed !== false,
         };
       }
     }
@@ -221,7 +236,8 @@ async function saveDemoAccount(
   email: string,
   profile: UserProfile,
   password: string,
-  existing?: DemoAccountRecord
+  existing?: DemoAccountRecord,
+  confirmed?: boolean
 ): Promise<void> {
   const accounts = readDemoAccounts();
   const algo: DemoAccountRecord['algo'] = existing?.algo ?? ((globalThis as { crypto?: Crypto }).crypto?.subtle ? 'sha256' : 'fnv1a-1000');
@@ -232,8 +248,30 @@ async function saveDemoAccount(
     hash: await deriveDemoHash(algo, password, salt),
     algo,
     updatedAt: new Date().toISOString(),
+    confirmed: confirmed ?? existing?.confirmed ?? true,
   };
   writeDemoAccounts(accounts);
+}
+
+// ---------------------------------------------------------------------------
+// Local-mode email confirmation
+// ---------------------------------------------------------------------------
+//
+// Demo mode has no mailbox, but "account created → straight to the dashboard"
+// taught users that confirmation is decorative. Local sign-up therefore mints
+// a real 6-digit code exactly like Supabase's "Confirm email": no session is
+// written until `verifyEmailOtp` accepts the code. The code is surfaced in the
+// UI as a "demo inbox" chip (same convention as the server's devOtp for
+// password resets) because there is genuinely no email to deliver it.
+//
+// The code store itself lives in src/lib/localOtp.ts, shared with the demo
+// SMS fallback (phoneAuthService) and profile contact-linking below.
+
+const confirmKey = (email: string) => `confirm:${email}`;
+
+/** Mint (or re-mint) a 6-digit confirmation code for a local-mode account. */
+function issueLocalConfirmationCode(email: string): string {
+  return issueLocalCode(confirmKey(email));
 }
 
 /** Return the record whose stored digest matches `password`, else null. */
@@ -243,6 +281,29 @@ async function findDemoAccount(email: string, password: string): Promise<DemoAcc
   const candidate = await deriveDemoHash(record.algo, password, record.salt);
   // Not constant-time; in a browser-only demo there is no oracle to race.
   return candidate === record.hash ? record : null;
+}
+
+/** Registry entry for a phone-created local account (no password). */
+export function rememberLocalPhoneAccount(profile: UserProfile): void {
+  const accounts = readDemoAccounts();
+  const key = `phone:${(profile.phone || '').replace(/\D/g, '')}`;
+  accounts[key] = {
+    profile,
+    salt: '',
+    hash: '',
+    algo: 'fnv1a-1000',
+    updatedAt: new Date().toISOString(),
+    confirmed: true,
+  };
+  writeDemoAccounts(accounts);
+}
+
+/** The demo-registry record for a phone number, if a local account owns it. */
+export function findLocalPhoneAccount(phone: string): { key: string; profile: UserProfile } | null {
+  const n = normalizePhoneE164(phone);
+  const key = `phone:${(n.ok ? n.value : phone).replace(/\D/g, '')}`;
+  const rec = readDemoAccounts()[key];
+  return rec ? { key, profile: rec.profile } : null;
 }
 
 /** The email of the currently stored demo session, if any. */
@@ -379,13 +440,19 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
   }
 
   // --- Demo (local) mode ---
-  if (demoAccountExists(email)) {
+  // Confirmation is mandatory here too: the account is stored UNconfirmed and
+  // NO session is written — the dashboard stays locked until verifyEmailOtp
+  // accepts the 6-digit code, mirroring Supabase's "Confirm email" behaviour.
+  const existing = readDemoAccounts()[email];
+  if (existing && existing.confirmed) {
     return { ok: false, error: 'An account with this email already exists. Sign in instead.' };
   }
+  // An unconfirmed account may re-sign-up (same as Supabase letting you retry):
+  // the record is refreshed and a fresh code is minted.
   const profile = buildProfile(payload);
-  await saveDemoAccount(email, profile, payload.password);
-  writeSession(JSON.stringify({ mode: 'local', profile, email }));
-  return { ok: true, user: profile };
+  await saveDemoAccount(email, profile, payload.password, existing, false);
+  const code = issueLocalConfirmationCode(email);
+  return { ok: true, needsConfirmation: true, devOtp: code };
 }
 
 /** Sign in with an existing account. */
@@ -415,6 +482,16 @@ export async function signin(email: string, password: string): Promise<AuthResul
   }
 
   // --- Demo (local) mode: verify against the local registry, then the session ---
+  // Unconfirmed accounts cannot sign in — the confirmation gate applies to the
+  // password path too, exactly like Supabase's "Email not confirmed" error.
+  const registryRecord = readDemoAccounts()[cleanEmail];
+  if (registryRecord && !registryRecord.confirmed) {
+    return {
+      ok: false,
+      needsConfirmation: true,
+      error: 'This account is not confirmed yet. Enter the 6-digit code we sent to unlock it.',
+    };
+  }
   const record = await findDemoAccount(cleanEmail, password);
   if (record) {
     // Keep the persisted profile fresh (name/role edits survive a sign-out).
@@ -807,11 +884,33 @@ export async function verifyEmailOtp(email: string, code: string): Promise<AuthR
     }
   }
 
-  // Local/demo mode: there is no real verification backend — accept the code
-  // and return the pending/session profile.
-  const restored = restoreLocalSession();
-  if (restored) return { ok: true, user: restored };
-  return { ok: false, error: 'No demo account found. Please sign up again.' };
+  // Local/demo mode: validate the code minted at sign-up (or by a resend).
+  // A wrong code is rejected, an expired code is rejected, five wrong tries
+  // invalidate it — and ONLY a correct code writes the session and confirms
+  // the account. The dashboard gate is real here, not decorative.
+  const accounts = readDemoAccounts();
+  const record = accounts[cleanEmail];
+
+  const verdict = checkLocalCode(confirmKey(cleanEmail), code);
+  if (!verdict.ok) {
+    // Already confirmed (legacy account or re-verification): the password is
+    // the only way in — a code was never (or no longer) requested.
+    if (record && record.confirmed && /No code was requested/i.test(verdict.error)) {
+      const restored = restoreLocalSession();
+      if (restored && restored.email === cleanEmail) return { ok: true, user: restored };
+      return { ok: false, error: 'This account is already confirmed — sign in with your password.' };
+    }
+    return { ok: false, error: verdict.error };
+  }
+
+  // Correct code: confirm the account and write the session.
+  if (!record) {
+    return { ok: false, error: 'Account not found. Please sign up again.' };
+  }
+  accounts[cleanEmail] = { ...record, confirmed: true };
+  writeDemoAccounts(accounts);
+  writeSession(JSON.stringify({ mode: 'local', profile: record.profile, email: cleanEmail }));
+  return { ok: true, user: record.profile };
 }
 
 /**
@@ -855,7 +954,25 @@ export async function checkEmailVerifiedOnServer(
 /** Resend the confirmation email. */
 export async function resendVerificationEmail(
   email: string
-): Promise<{ ok: boolean; message?: string; error?: string }> {
+): Promise<{ ok: boolean; message?: string; error?: string; devOtp?: string }> {
+  const cleanEmail = email.trim().toLowerCase();
+
+  // Local/demo mode: no mailbox exists — mint a fresh code and surface it as
+  // the demo inbox chip instead of pretending an email was dispatched.
+  if (getStorageMode() !== 'supabase') {
+    const record = readDemoAccounts()[cleanEmail];
+    if (!record) return { ok: false, error: 'No account found for this email.' };
+    if (record.confirmed) {
+      return { ok: true, message: 'This account is already confirmed — just sign in.' };
+    }
+    const code = issueLocalConfirmationCode(cleanEmail);
+    return {
+      ok: true,
+      message: `A new confirmation code was issued for ${cleanEmail}.`,
+      devOtp: code,
+    };
+  }
+
   const data = await postJson<{ ok: boolean; message?: string; error?: string }>(
     '/api/auth/resend-verification',
     { email }
@@ -863,6 +980,99 @@ export async function resendVerificationEmail(
   if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
   if (data.ok === false) return { ok: false, error: data.error || 'Could not resend email.' };
   return { ok: true, message: data.message };
+}
+
+// ---------------------------------------------------------------------------
+// Contact linking — add the missing email / phone to a signed-in profile
+// ---------------------------------------------------------------------------
+//
+// An account created with an email can later attach a mobile number, and a
+// phone-created account can later attach an email. Both go through the same
+// real code gate (localOtp): the value is only written to the profile after
+// the 6-digit code is accepted, so nobody can attach a number/mailbox they do
+// not hold. Demo/local mode only — with a Supabase backend the mailbox and
+// SMS providers own verification and this returns an explicit notice.
+
+const linkKey = (kind: 'email' | 'phone', value: string) => `link:${kind}:${value}`;
+
+function normalizeLinkValue(kind: 'email' | 'phone', raw: string): { ok: true; value: string } | { ok: false; error: string } {
+  if (kind === 'email') {
+    const value = raw.trim().toLowerCase();
+    if (!value.includes('@') || value.length < 5) return { ok: false, error: 'Enter a valid email address.' };
+    return { ok: true, value };
+  }
+  const n = normalizePhoneE164(raw);
+  if (!n.ok) return { ok: false, error: n.error };
+  return { ok: true, value: n.value };
+}
+
+export interface LinkResult {
+  ok: boolean;
+  error?: string;
+  /** Demo inbox code (local mode only — there is no real mailbox/SMS). */
+  devOtp?: string;
+  /** The profile with the newly attached contact. */
+  user?: UserProfile;
+}
+
+/** Issue a verification code for attaching a contact to the signed-in profile. */
+export async function sendContactLinkCode(kind: 'email' | 'phone', raw: string): Promise<LinkResult> {
+  if (getStorageMode() !== 'local') {
+    return { ok: false, error: 'Contact linking runs on demo deployments; on Supabase use the provider dashboard.' };
+  }
+  const n = normalizeLinkValue(kind, raw);
+  if (!n.ok) return { ok: false, error: n.error };
+  if (kind === 'email' && readDemoAccounts()[n.value]) {
+    return { ok: false, error: 'That email already belongs to an account — sign in with it instead.' };
+  }
+  return { ok: true, devOtp: issueLocalCode(linkKey(kind, n.value)) };
+}
+
+/** Validate the code and attach the contact to the signed-in profile. */
+export async function confirmContactLink(kind: 'email' | 'phone', raw: string, code: string): Promise<LinkResult> {
+  if (getStorageMode() !== 'local') {
+    return { ok: false, error: 'Contact linking runs on demo deployments; on Supabase use the provider dashboard.' };
+  }
+  const n = normalizeLinkValue(kind, raw);
+  if (!n.ok) return { ok: false, error: n.error };
+
+  const verdict = checkLocalCode(linkKey(kind, n.value), code);
+  if (!verdict.ok) return { ok: false, error: verdict.error };
+
+  const rawSession = readSession();
+  const session = ((): { mode?: string; profile?: UserProfile; email?: string } | null => {
+    try {
+      return rawSession ? (JSON.parse(rawSession) as { mode?: string; profile?: UserProfile; email?: string }) : null;
+    } catch {
+      return null;
+    }
+  })();
+  if (!session || session.mode !== 'local' || !session.profile) {
+    return { ok: false, error: 'Sign in first, then add your contact details.' };
+  }
+
+  const profile: UserProfile = { ...session.profile };
+  const accounts = readDemoAccounts();
+  const registryKey = session.email || '';
+
+  if (kind === 'email') {
+    profile.email = n.value;
+    // Phone-created accounts live under `phone:<digits>`; the email becomes the key.
+    if (registryKey && accounts[registryKey]) {
+      accounts[n.value] = { ...accounts[registryKey], profile, confirmed: true };
+      if (registryKey !== n.value) delete accounts[registryKey];
+      writeDemoAccounts(accounts);
+    }
+    writeSession(JSON.stringify({ ...session, profile, email: n.value }));
+  } else {
+    profile.phone = n.value;
+    if (registryKey && accounts[registryKey]) {
+      accounts[registryKey] = { ...accounts[registryKey], profile };
+      writeDemoAccounts(accounts);
+    }
+    writeSession(JSON.stringify({ ...session, profile }));
+  }
+  return { ok: true, user: profile };
 }
 
 /** Change the signed-in user's password. */
@@ -924,6 +1134,8 @@ export interface SupabaseAuthData {
    * auth identity. Callers should pass it to `applyAuthResult`.
    */
   profile?: UserProfile;
+  /** Demo/local mode only: the confirmation code for the "demo inbox" chip. */
+  devOtp?: string;
 }
 
 /** Everything the create-account form can carry, so the helper is usable alone. */
@@ -1001,6 +1213,7 @@ export async function signUpWithEmail(
       user: null,
       profile: res.user,
       needsEmailConfirmation: Boolean(res.needsConfirmation),
+      devOtp: res.devOtp,
     };
   }
 

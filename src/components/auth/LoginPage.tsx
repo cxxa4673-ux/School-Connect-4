@@ -1,13 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { getStorageMode } from '../../lib/config';
-import { GraduationCap, Lock, Loader2, ShieldCheck, Sparkles, XCircle, RotateCcw, Sun, Moon } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
-import { useTheme } from '../../context/ThemeContext';
-import { AuthForm } from './AuthForm';
-import { AuthTabs } from './AuthTabs';
-// The standalone tabbed card from the spec lives at `src/components/AuthForm.tsx`.
-// Aliased on import because this file already has an `AuthForm` — two components of
-// that name in one module would be unreadable, not a conflict.
+import { GraduationCap, Loader2, RotateCcw, ShieldCheck, Sparkles, XCircle } from 'lucide-react';
+import { AuthCard } from './AuthCard';
+// The standalone two-tab spec card stays reachable behind an explicit opt-in
+// (`?auth=standalone` or a stored choice); everyone else gets the dark card.
 import StandaloneAuthForm from '../AuthForm';
 
 /** How long we wait for the OAuth handshake before declaring it failed. */
@@ -58,51 +53,29 @@ function readOAuthErrorFromUrl(): string {
 
 type OauthPhase = 'idle' | 'processing' | 'error';
 
-/**
- * Full-screen Login / Create-Account page.
- *
- * Shown whenever the user is NOT authenticated (App.tsx gates on isAuthenticated).
- * Includes an explicit visual loading indicator for OAuth handshakes (Google sign-in)
- * so users have crystal-clear feedback while tokens are exchanged.
- */
-type AuthLayout = 'tabs' | 'full' | 'standalone';
-const LAYOUT_KEY = 'sc_auth_layout';
-
-/** `?auth=tabs|full` wins over the remembered choice, which wins over tabs. */
-function readAuthLayout(): AuthLayout {
+/** Explicit opt-in to the old spec card; the dark card is the default. */
+function readStandaloneOptIn(): boolean {
   try {
-    const fromUrl = new URLSearchParams(window.location.search).get('auth');
-    if (fromUrl === 'full' || fromUrl === 'tabs' || fromUrl === 'standalone') return fromUrl;
-    const stored = localStorage.getItem(LAYOUT_KEY);
-    if (stored === 'full' || stored === 'tabs' || stored === 'standalone') return stored;
+    if (new URLSearchParams(window.location.search).get('auth') === 'standalone') return true;
+    return localStorage.getItem('sc_auth_layout') === 'standalone';
   } catch {
-    /* private mode or no window during SSR — the default is fine */
+    return false;
   }
-  return 'tabs';
 }
 
+/**
+ * Full-screen Login / Create-Account page — centred brand heading over one
+ * dark card (Google → or → Create Account/Sign In → role & entry toggles →
+ * auto-detecting email-or-mobile field). Slate-based classes keep it inside
+ * the app's light/dark remap like every other screen.
+ */
 export const LoginPage: React.FC = () => {
-  const isDemoMode = getStorageMode() === 'local';
-  const { theme, toggleTheme } = useTheme();
-
-  const [layout, setLayout] = useState<AuthLayout>(readAuthLayout);
-  const chooseLayout = (next: AuthLayout) => {
-    setLayout(next);
-    try {
-      localStorage.setItem(LAYOUT_KEY, next);
-    } catch {
-      /* remembering the layout is a convenience, not a requirement */
-    }
-  };
+  const [standalone] = useState(readStandaloneOptIn);
 
   /**
-   * OAuth handshake state machine.
-   *
-   * This used to be a one-way flag: `isOAuthProcessing` was derived from the URL
-   * and never cleared, so whenever the token exchange did not complete the
-   * spinner ran forever — the 12s timer only appended a small text link. It is
-   * now a real machine: a provider error or a timeout moves it to 'error',
-   * which stops the spinner, cleans the URL and offers a retry.
+   * OAuth handshake state machine: a provider error or the hard timeout moves
+   * it to 'error', which stops the spinner, cleans the URL and offers a retry
+   * — a single-use `?code=` can never be replayed by a refresh.
    */
   const [oauthPhase, setOauthPhase] = useState<OauthPhase>(() => {
     if (typeof window === 'undefined') return 'idle';
@@ -116,7 +89,6 @@ export const LoginPage: React.FC = () => {
   useEffect(() => {
     if (oauthPhase !== 'processing') return;
 
-    // 1) The provider already told us it failed — say so instead of spinning.
     const providerError = readOAuthErrorFromUrl();
     if (providerError) {
       setOauthError(providerError);
@@ -125,10 +97,6 @@ export const LoginPage: React.FC = () => {
       return;
     }
 
-    // 2) Hard timeout. If no session arrives the handshake failed: redirect URL
-    //    not allowlisted, Google provider disabled, storage blocked in a
-    //    third-party/iframe context, or a stale single-use `?code=` replayed by
-    //    a refresh. Stop the spinner and let the user retry.
     const t = setTimeout(() => {
       setOauthError(
         'We could not finish signing you in with Google. The sign-in was interrupted or blocked before it completed. Please try again.'
@@ -141,33 +109,17 @@ export const LoginPage: React.FC = () => {
   }, [oauthPhase]);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 font-sans relative overflow-hidden">
-      {/* Theme toggle (sun/moon) — available even before login */}
-      <button
-        type="button"
-        onClick={toggleTheme}
-        aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-        title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-        className="absolute top-4 right-4 z-20 flex items-center justify-center w-10 h-10 rounded-full bg-slate-900/80 border border-slate-700 text-slate-200 hover:bg-slate-800 transition"
-      >
-        <AnimatePresence mode="wait" initial={false}>
-          {theme === 'dark' ? (
-            <motion.span key="moon" initial={{ rotate: -90, scale: 0.4, opacity: 0 }} animate={{ rotate: 0, scale: 1, opacity: 1 }} exit={{ rotate: 90, scale: 0.4, opacity: 0 }} transition={{ type: 'spring', stiffness: 400, damping: 22 }}>
-              <Moon className="w-5 h-5 text-indigo-300" />
-            </motion.span>
-          ) : (
-            <motion.span key="sun" initial={{ rotate: 90, scale: 0.4, opacity: 0 }} animate={{ rotate: 0, scale: 1, opacity: 1 }} exit={{ rotate: -90, scale: 0.4, opacity: 0 }} transition={{ type: 'spring', stiffness: 400, damping: 22 }}>
-              <Sun className="w-5 h-5 text-amber-500" />
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </button>
-
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6 font-sans relative overflow-hidden">
       {/* Background glow accents */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-cyan-600/10 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Visual OAuth Handshake Loading Overlay */}
+      {/* Brand header */}
+      <div className="text-center mb-6 relative z-10">
+        <h1 className="text-3xl font-extrabold text-slate-100 tracking-tight">School-Connect</h1>
+        <p className="text-sm text-slate-400 mt-1.5">CBT &amp; AI Academic Ecosystem</p>
+      </div>
+
       {oauthPhase === 'processing' ? (
         <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 space-y-6 text-center shadow-2xl relative z-10 animate-scaleUp">
           <div className="relative mx-auto w-16 h-16 flex items-center justify-center">
@@ -176,9 +128,8 @@ export const LoginPage: React.FC = () => {
               <Loader2 className="w-7 h-7 text-white animate-spin" />
             </div>
           </div>
-
           <div className="space-y-2">
-            <h2 className="text-xl font-bold text-white flex items-center justify-center gap-2">
+            <h2 className="text-xl font-bold text-slate-100 flex items-center justify-center gap-2">
               <Sparkles className="w-5 h-5 text-amber-400" />
               Completing Google Sign-In
             </h2>
@@ -186,30 +137,24 @@ export const LoginPage: React.FC = () => {
               Validating your Google security handshake and preparing your customized academic dashboard...
             </p>
           </div>
-
           <div className="py-2.5 px-4 rounded-xl bg-slate-800/60 border border-slate-700/50 flex items-center justify-center gap-2 text-xs text-slate-300">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <span>Encrypted OAuth 2.0 Handshake Active</span>
           </div>
-
         </div>
       ) : oauthPhase === 'error' ? (
         <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 space-y-5 text-center shadow-2xl relative z-10 animate-scaleUp">
           <div className="mx-auto w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center">
             <XCircle className="w-7 h-7 text-red-400" />
           </div>
-
           <div className="space-y-2">
-            <h2 className="text-xl font-bold text-white">Google sign-in did not complete</h2>
+            <h2 className="text-xl font-bold text-slate-100">Google sign-in did not complete</h2>
             <p className="text-xs text-slate-400 max-w-xs mx-auto leading-relaxed">{oauthError}</p>
           </div>
-
           <div className="flex flex-col gap-2.5">
             <button
               type="button"
               onClick={() => {
-                // Fresh attempt from a clean URL — a single-use `?code=` can
-                // never be replayed, so a reload is the only correct retry.
                 clearOAuthUrl();
                 window.location.replace(window.location.origin);
               }}
@@ -231,87 +176,35 @@ export const LoginPage: React.FC = () => {
             </button>
           </div>
         </div>
-      ) : (
+      ) : standalone ? (
         <div className="w-full max-w-md relative z-10">
-          {/* Brand Header */}
-          <div className="text-center mb-6">
-            <div className="mx-auto w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-cyan-500/30 mb-3">
-              <GraduationCap className="w-7 h-7 text-white" />
-            </div>
-            <h1 className="text-2xl font-bold text-white tracking-tight">School-Connect</h1>
-            <p className="text-sm text-slate-400 mt-1">CBT &amp; AI Academic Ecosystem</p>
-            {!isDemoMode && (
-              <p className="text-[11px] text-slate-500 mt-2 flex items-center justify-center gap-1.5">
-                <Lock className="w-3 h-3 text-emerald-400" />
-                <span>Verified Supabase Cloud Authentication</span>
-              </p>
-            )}
+          <StandaloneAuthForm />
+        </div>
+      ) : (
+        <div className="w-full max-w-md bg-slate-900/90 backdrop-blur border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl relative z-10 animate-scaleUp">
+          <div className="flex items-center justify-center gap-2 mb-4 lg:hidden">
+            <GraduationCap className="w-5 h-5 text-blue-400" />
           </div>
-
-          {/* Card with the auth form.
-              Three layouts share this page: the tabbed quick form, the full form
-              (Google, institution enrolment, password recovery, role onboarding), and
-              `standalone` — the two-tab card from the auth spec at
-              `src/components/AuthForm.tsx`. That one brings its own card chrome, so it
-              is deliberately NOT wrapped in a second bordered box. The choice is
-              remembered, so an institute admin who always needs the full form is not
-              sent back to the tabs on every visit, and `?auth=standalone` works as a
-              shareable link. */}
-          {layout === 'standalone' ? (
-            <>
-              <StandaloneAuthForm />
-              <button
-                type="button"
-                onClick={() => chooseLayout('tabs')}
-                className="w-full mt-3 text-[11px] text-slate-500 hover:text-slate-300 transition"
-              >
-                Back to the app sign-in (Google, institution code, password reset)
-              </button>
-            </>
-          ) : (
-            <div className="bg-slate-900/90 backdrop-blur border border-slate-800 rounded-2xl p-5 space-y-4 shadow-2xl">
-              {layout === 'tabs' ? (
-                <>
-                  <AuthTabs onSuccess={() => {}} onMoreOptions={() => chooseLayout('full')} />
-                  <button
-                    type="button"
-                    onClick={() => chooseLayout('full')}
-                    className="w-full text-[11px] text-slate-500 hover:text-slate-300 transition"
-                  >
-                    Institution code, Google sign-in or password reset
-                  </button>
-                </>
-              ) : (
-                <>
-                  <AuthForm onSuccess={() => {}} />
-                  <button
-                    type="button"
-                    onClick={() => chooseLayout('tabs')}
-                    className="w-full text-[11px] text-slate-500 hover:text-slate-300 transition"
-                  >
-                    Back to the quick email / mobile-OTP form
-                  </button>
-                </>
-              )}
-            </div>
-          )}
-
-          {/* ✨ Quick demo entry — opens the animated dashboards with sample data.
-              Works in dev and on the hosted preview (no real backend/account needed). */}
-          <button
-            type="button"
-            onClick={() => { sessionStorage.setItem('sc_dev_demo', '1'); window.location.href = '/?demo=1'; }}
-            className="w-full mt-3 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold border border-blue-400/40 shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2"
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            Explore demo dashboards (Student · Parent · Teacher · Admin)
-          </button>
-
-          <p className="text-center text-[11px] text-slate-600 mt-4">
-            © {new Date().getFullYear()} School-Connect · Secure Academic CBT Platform
-          </p>
+          <AuthCard />
         </div>
       )}
+
+      {/* Quiet demo entry for reviewers — no account needed. */}
+      <button
+        type="button"
+        onClick={() => {
+          sessionStorage.setItem('sc_dev_demo', '1');
+          window.location.href = '/?demo=1';
+        }}
+        className="mt-4 text-[11px] font-semibold text-slate-500 hover:text-slate-300 transition inline-flex items-center gap-1.5 relative z-10"
+      >
+        <Sparkles className="w-3.5 h-3.5" />
+        Just exploring? Preview the demo dashboards
+      </button>
+
+      <p className="text-center text-[11px] text-slate-600 mt-2 relative z-10">
+        © {new Date().getFullYear()} School-Connect · Secure Academic CBT Platform
+      </p>
     </div>
   );
 };

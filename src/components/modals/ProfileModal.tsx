@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { updatePassword } from '../../services/authService';
+import {
+  confirmContactLink,
+  sendContactLinkCode,
+  updatePassword,
+} from '../../services/authService';
 import { todaysGoals } from '../../lib/dailyGoals';
 import type {
   ExamType,
@@ -28,6 +32,8 @@ import {
   Users,
   BookOpen,
   Landmark,
+  Mail,
+  Smartphone,
   Star,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
@@ -87,6 +93,55 @@ export const ProfileModal: React.FC = () => {
   const [pwLoading, setPwLoading] = useState(false);
   const [pwError, setPwError] = useState('');
   const [pwSuccess, setPwSuccess] = useState('');
+
+  // Contact linking (add missing email / mobile, verified by a 6-digit code)
+  const [linkKind, setLinkKind] = useState<'' | 'email' | 'phone'>('');
+  const [linkStage, setLinkStage] = useState<'value' | 'code'>('value');
+  const [linkValue, setLinkValue] = useState('');
+  const [linkCode, setLinkCode] = useState('');
+  const [linkDev, setLinkDev] = useState('');
+  const [linkBusy, setLinkBusy] = useState(false);
+  const [linkErr, setLinkErr] = useState('');
+  const [linkOk, setLinkOk] = useState('');
+
+  const startLink = (kind: 'email' | 'phone') => {
+    setLinkKind(kind);
+    setLinkStage('value');
+    setLinkValue('');
+    setLinkCode('');
+    setLinkDev('');
+    setLinkErr('');
+    setLinkOk('');
+  };
+
+  const sendLink = async () => {
+    if (!linkKind) return;
+    setLinkBusy(true);
+    setLinkErr('');
+    const res = await sendContactLinkCode(linkKind, linkValue);
+    setLinkBusy(false);
+    if (res.ok) {
+      setLinkDev(res.devOtp || '');
+      setLinkStage('code');
+    } else {
+      setLinkErr(res.error || 'Could not send a code.');
+    }
+  };
+
+  const confirmLink = async () => {
+    if (!linkKind) return;
+    setLinkBusy(true);
+    setLinkErr('');
+    const res = await confirmContactLink(linkKind, linkValue, linkCode);
+    setLinkBusy(false);
+    if (res.ok && res.user) {
+      updateUserProfile({ email: res.user.email, phone: res.user.phone });
+      setLinkOk(linkKind === 'email' ? 'Email address added to your profile.' : 'Mobile number added to your profile.');
+      setLinkKind('');
+    } else {
+      setLinkErr(res.error || 'Verification failed.');
+    }
+  };
 
   // Editable profile draft + the admin's institution draft.
   const [isEditing, setIsEditing] = useState(false);
@@ -323,6 +378,139 @@ export const ProfileModal: React.FC = () => {
               <span>{copied ? 'Copied!' : 'Copy ID'}</span>
             </button>
           </div>
+        </div>
+
+        {/* --------------------------------------------------------------- */}
+        {/* Contact details — attach the missing email / mobile number        */}
+        {/* --------------------------------------------------------------- */}
+        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
+            <Smartphone className="w-4 h-4 text-cyan-400" />
+            <span>Contact details</span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs">
+            <div>
+              <span className={labelCls}>Email</span>
+              {currentUser.email ? (
+                <p className="text-slate-200 font-mono truncate">{currentUser.email}</p>
+              ) : (
+                <p className="text-slate-500">Not added yet</p>
+              )}
+            </div>
+            <div>
+              <span className={labelCls}>Mobile</span>
+              {currentUser.phone ? (
+                <p className="text-slate-200 font-mono truncate">{currentUser.phone}</p>
+              ) : (
+                <p className="text-slate-500">Not added yet</p>
+              )}
+            </div>
+          </div>
+
+          {linkOk && (
+            <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-[11px] flex items-center gap-2">
+              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+              {linkOk}
+            </div>
+          )}
+
+          {!linkKind && (
+            <div className="flex flex-wrap gap-2">
+              {!currentUser.email && (
+                <button
+                  type="button"
+                  onClick={() => startLink('email')}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-semibold transition"
+                >
+                  <Mail className="w-3.5 h-3.5 text-blue-400" />
+                  Add email address
+                </button>
+              )}
+              {!currentUser.phone && (
+                <button
+                  type="button"
+                  onClick={() => startLink('phone')}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-semibold transition"
+                >
+                  <Smartphone className="w-3.5 h-3.5 text-cyan-400" />
+                  Add mobile number
+                </button>
+              )}
+            </div>
+          )}
+
+          {linkKind && (
+            <div className="space-y-2">
+              {linkDev && linkStage === 'code' && (
+                <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-[11px] flex items-center justify-between gap-2">
+                  <span>Demo inbox — no real {linkKind === 'email' ? 'email' : 'SMS'} is sent. Your code:</span>
+                  <button
+                    type="button"
+                    title="Tap to fill the code"
+                    onClick={() => setLinkCode(linkDev)}
+                    className="font-mono tracking-[0.3em] text-sm font-bold text-amber-100 hover:text-white shrink-0"
+                  >
+                    {linkDev}
+                  </button>
+                </div>
+              )}
+
+              {linkStage === 'value' ? (
+                <div className="flex gap-2">
+                  <input
+                    aria-label={linkKind === 'email' ? 'Email to add' : 'Mobile number to add'}
+                    type="text"
+                    placeholder={linkKind === 'email' ? 'you@school.edu' : '+91 98765 43210'}
+                    value={linkValue}
+                    onChange={(e) => setLinkValue(e.target.value)}
+                    className={inputCls}
+                  />
+                  <button
+                    type="button"
+                    onClick={sendLink}
+                    disabled={linkBusy || !linkValue.trim()}
+                    className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold transition disabled:opacity-60 shrink-0"
+                  >
+                    Send code
+                  </button>
+                </div>
+              ) : (
+                <div className="flex gap-2">
+                  <input
+                    aria-label="6-digit verification code"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    placeholder="6-digit code"
+                    value={linkCode}
+                    onChange={(e) => setLinkCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    className={`${inputCls} font-mono tracking-[0.3em] text-center`}
+                  />
+                  <button
+                    type="button"
+                    onClick={confirmLink}
+                    disabled={linkBusy || linkCode.length !== 6}
+                    className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold transition disabled:opacity-60 shrink-0"
+                  >
+                    Confirm
+                  </button>
+                </div>
+              )}
+
+              {linkErr && (
+                <p className="text-[11px] text-rose-300">{linkErr}</p>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setLinkKind('')}
+                className="text-[11px] text-slate-500 hover:text-slate-300 transition"
+              >
+                Cancel
+              </button>
+            </div>
+          )}
         </div>
 
         {/* --------------------------------------------------------------- */}

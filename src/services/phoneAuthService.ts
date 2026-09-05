@@ -36,11 +36,13 @@
 
 import { getStorageMode, isFirebaseConfigured, isSupabaseConfigured } from '../lib/config';
 import { getSupabase } from '../lib/supabase';
+import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
 import type { AuthResult } from './authService';
-import { ensureProfile } from './authService';
+import { ensureProfile, findLocalPhoneAccount, rememberLocalPhoneAccount, writeSession } from './authService';
+import type { UserProfile } from '../types';
 import { loadFirebaseAuth, type FirebaseConfirmationResult, type FirebaseRecaptchaVerifier } from '../firebaseClient';
 
-export type PhoneOtpProvider = 'supabase' | 'firebase';
+export type PhoneOtpProvider = 'supabase' | 'firebase' | 'local';
 
 export interface PhoneOtpSendResult {
   ok: boolean;
@@ -54,6 +56,8 @@ export interface PhoneOtpSendResult {
   needsCode?: boolean;
   /** The E.164 number the code was actually sent to (what the UI should echo). */
   sentTo?: string;
+  /** Demo/local mode only: the code itself, for the "demo inbox" chip. */
+  devOtp?: string;
 }
 
 export interface PhoneOtpVerifyResult extends AuthResult {
@@ -215,6 +219,23 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
 
   const provider = resolvePhoneProvider();
   if (!provider) {
+    // Demo/local deployments usually have no SMS sender. Auto-detect sign-in
+    // promises "type a number → get an account", so local mode falls back to a
+    // locally minted 6-digit code shown in the demo inbox chip — the gate is
+    // still real (verifySmsOtp validates it), only the delivery is simulated.
+    if (getStorageMode() === 'local') {
+      pendingPhone = phone.value;
+      confirmation = null;
+      const code = issueLocalCode(`sms:${phone.value}`);
+      return {
+        ok: true,
+        provider: 'local',
+        needsCode: true,
+        sentTo: phone.value,
+        devOtp: code,
+        message: `Demo SMS — no real text is sent here. Your code for ${phone.value} is shown on the card.`,
+      };
+    }
     return {
       ok: false,
       providerUnavailable: true,
@@ -306,7 +327,40 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
   if (digits.length !== 6) return { ok: false, error: 'Enter the full 6-digit code.' };
 
   const provider = resolvePhoneProvider();
-  if (!provider) return { ok: false, error: 'SMS sign-in is not configured on this deployment.' };
+  if (!provider) {
+    // Local demo fallback (mirror of sendSmsOtp's minted code): validate the
+    // code, then either sign the number back in or create its account.
+    if (getStorageMode() === 'local' && pendingPhone) {
+      const phone = pendingPhone;
+      const verdict = checkLocalCode(`sms:${phone}`, digits);
+      if (!verdict.ok) return { ok: false, provider: 'local', error: verdict.error };
+      pendingPhone = null;
+
+      const existing = findLocalPhoneAccount(phone);
+      if (existing) {
+        writeSession(JSON.stringify({ mode: 'local', profile: existing.profile, email: existing.key }));
+        return { ok: true, provider: 'local', user: existing.profile, newAccount: false };
+      }
+
+      const digitsOnly = phone.replace(/\D/g, '');
+      const profile: UserProfile = {
+        id: `user_phone_${Date.now()}`,
+        name: `Student ${digitsOnly.slice(-4)}`,
+        email: '',
+        phone,
+        role: 'student',
+        accountType: 'independent',
+        schoolConnectId: `SC-STU-${Math.floor(1000 + Math.random() * 9000)}`,
+        avatar: '',
+        targetExam: 'JEE Main',
+        createdAt: new Date().toISOString(),
+      };
+      rememberLocalPhoneAccount(profile);
+      writeSession(JSON.stringify({ mode: 'local', profile, email: `phone:${digitsOnly}` }));
+      return { ok: true, provider: 'local', user: profile, newAccount: true };
+    }
+    return { ok: false, error: 'SMS sign-in is not configured on this deployment.' };
+  }
   if (!pendingPhone) return { ok: false, error: 'No code is pending. Request one first.' };
   const phone = pendingPhone;
 

@@ -1,14 +1,26 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Loader2, Mail, ShieldAlert, ShieldCheck, Smartphone } from 'lucide-react';
+import {
+  ArrowRight,
+  KeyRound,
+  Loader2,
+  Mail,
+  RotateCcw,
+  ShieldAlert,
+  ShieldCheck,
+  Smartphone,
+} from 'lucide-react';
 import { useOptionalApp } from '../context/AppContext';
 import {
   AuthError,
   isPhoneOtpUsable,
   loginWithEmailPassword,
+  resendVerificationEmail,
   sendPhoneOTP,
   signUpWithEmail,
+  verifyEmailOtp,
   verifyPhoneOTP,
 } from '../services/authService';
+import { getStorageMode } from '../lib/config';
 import type { UserProfile } from '../types';
 
 /**
@@ -83,6 +95,11 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
   const [otpSent, setOtpSent] = useState(false);
   const [sentTo, setSentTo] = useState('');
 
+  // Email confirmation step (mandatory before any session exists)
+  const [confirmFor, setConfirmFor] = useState<string | null>(null);
+  const [confirmCode, setConfirmCode] = useState('');
+  const [devCode, setDevCode] = useState('');
+
   // UI state
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -138,11 +155,12 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
         if (!name.trim()) throw new AuthError('Enter your full name.', { code: 'auth/missing-name' });
         const data = await signUpWithEmail(email, password, { name: name.trim(), role: 'student' });
         if (data.needsEmailConfirmation) {
-          // Not signed in: Supabase's "Confirm email" is on, so the mailbox has
-          // the link and there is no session yet. Saying "success" here would put
-          // a dashboard in front of an unverified address.
-          write(setSuccessMsg, 'Account created. Confirm the link in your email, then sign in.');
-          write(setIsLogin, true);
+          // Not signed in: the mailbox has the code/link and there is no session
+          // yet. Saying "success" here would put a dashboard in front of an
+          // unverified address — move to the confirmation step instead.
+          write(setConfirmFor, email.trim().toLowerCase());
+          write(setDevCode, data.devOtp || '');
+          write(setSuccessMsg, 'Account created. Enter the 6-digit confirmation code to unlock your dashboard.');
         } else {
           finish(data.profile, 'Signup successful! Please check your email for confirmation link.');
         }
@@ -151,7 +169,49 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
       const message = err instanceof Error ? err.message : isLogin ? 'Sign in failed.' : 'Sign up failed.';
       write(setError, message);
       if (err instanceof AuthError && err.needsConfirmation) {
-        write(setSuccessMsg, 'That address is registered but not confirmed yet. Confirm it, then sign in.');
+        write(setConfirmFor, email.trim().toLowerCase());
+        write(setSuccessMsg, 'That address is registered but not confirmed yet. Enter the 6-digit code to unlock it.');
+      }
+    } finally {
+      write(setLoading, false);
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Email confirmation — mandatory before a session exists
+  // -------------------------------------------------------------------------
+  async function handleConfirmEmail(e: React.FormEvent) {
+    e.preventDefault();
+    if (!confirmFor) return;
+    setLoading(true);
+    setError(null);
+    setSuccessMsg(null);
+    try {
+      const res = await verifyEmailOtp(confirmFor, confirmCode.trim());
+      if (!res.ok) {
+        write(setError, res.error || 'That code was not accepted.');
+        return;
+      }
+      write(setConfirmFor, null);
+      finish(res.user, 'Email confirmed and logged in successfully!');
+    } catch (err) {
+      write(setError, err instanceof Error ? err.message : 'Verification failed.');
+    } finally {
+      write(setLoading, false);
+    }
+  }
+
+  async function handleResendConfirmation() {
+    if (!confirmFor) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await resendVerificationEmail(confirmFor);
+      if (res.ok) {
+        if (res.devOtp) write(setDevCode, res.devOtp);
+        write(setSuccessMsg, res.message || 'Confirmation code sent again.');
+      } else {
+        write(setError, res.error || 'Could not resend the code.');
       }
     } finally {
       write(setLoading, false);
@@ -269,8 +329,77 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
         })}
       </div>
 
+      {/* Email confirmation step — the gate between "account created" and a session */}
+      {authType === 'email' && confirmFor && (
+        <form onSubmit={handleConfirmEmail} className="space-y-4">
+          {devCode && getStorageMode() === 'local' && (
+            <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
+              <span>Demo inbox — no real email is sent here. Your code:</span>
+              <button
+                type="button"
+                onClick={() => setConfirmCode(devCode)}
+                title="Tap to fill the code"
+                className="font-mono tracking-[0.3em] text-sm font-bold shrink-0 hover:text-white"
+              >
+                {devCode}
+              </button>
+            </div>
+          )}
+          <div>
+            <label className={labelCls} htmlFor="auth-confirm-code">
+              6-digit code for {confirmFor}
+            </label>
+            <input
+              id="auth-confirm-code"
+              type="text"
+              required
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              value={confirmCode}
+              onChange={(e) => setConfirmCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              className={`${inputCls} tracking-widest text-center text-lg font-mono`}
+              placeholder="123456"
+            />
+          </div>
+          <button type="submit" disabled={loading || confirmCode.length !== 6} aria-busy={loading} className={submitCls}>
+            {loading ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                Checking…
+              </>
+            ) : (
+              'Confirm & continue'
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={handleResendConfirmation}
+            disabled={loading}
+            className="w-full text-[11px] text-slate-500 hover:text-slate-300 transition flex items-center justify-center gap-1.5"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            Send the code again
+          </button>
+          <div className="text-center">
+            <button
+              type="button"
+              onClick={() => {
+                setConfirmFor(null);
+                setConfirmCode('');
+                setError(null);
+                setSuccessMsg(null);
+              }}
+              className="text-sm text-blue-400 hover:text-blue-300 transition"
+            >
+              Back to sign in
+            </button>
+          </div>
+        </form>
+      )}
+
       {/* Email / Password Form */}
-      {authType === 'email' && (
+      {authType === 'email' && !confirmFor && (
         <form onSubmit={handleEmailAuth} role="tabpanel" id="auth-panel-email" aria-labelledby="auth-tab-email" className="space-y-4">
           {!isLogin && (
             <div>

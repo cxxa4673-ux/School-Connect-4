@@ -1,0 +1,709 @@
+import React, { useState } from 'react';
+import {
+  Building2,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  GraduationCap,
+  KeyRound,
+  Loader2,
+  Lock,
+  Mail,
+  RotateCcw,
+  ShieldAlert,
+  Smartphone,
+  User,
+  Users,
+} from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import { UserRole, ExamType } from '../../types';
+import { getStorageMode } from '../../lib/config';
+import { validatePassword } from '../../lib/validate';
+import {
+  confirmPasswordReset,
+  requestPasswordReset,
+  resendVerificationEmail,
+  setRememberMe,
+  verifyEmailOtp,
+} from '../../services/authService';
+import { PhoneOtpForm } from './PhoneOtpForm';
+
+/**
+ * The auth card (screenshot design): one dark card that handles everything.
+ *
+ *   - "Continue with Google" (the ONLY social button — no Apple/Facebook).
+ *   - Create Account / Sign In toggle.
+ *   - Independent / Institution + Your Role + exam (create-account only).
+ *   - ONE identifier field that AUTO-DETECTS the method: type an email and the
+ *     email+password flow appears; type a mobile number and the flow switches
+ *     to SMS OTP (an unknown number becomes an account on verify).
+ *   - Email sign-ups stay gated behind the 6-digit confirmation code.
+ *
+ * Classes ride on the slate scale on purpose, so the app's light theme remap
+ * flips this card consistently with every other screen.
+ */
+
+type Mode = 'signin' | 'signup';
+type View = 'form' | 'forgot' | 'confirm';
+type Kind = 'email' | 'phone' | null;
+
+const ROLES: { value: UserRole; label: string }[] = [
+  { value: 'student', label: 'Student' },
+  { value: 'parent', label: 'Parent' },
+  { value: 'teacher', label: 'Teacher' },
+];
+
+const EXAMS: ExamType[] = ['JEE Main', 'JEE Advanced', 'NEET UG', 'CBSE Class 12'];
+
+/** What is the user typing — an email, a mobile number, or not enough yet? */
+function detectKind(raw: string): Kind {
+  const t = raw.trim();
+  if (!t) return null;
+  if (t.includes('@')) return 'email';
+  const digits = t.replace(/[^\d+]/g, '');
+  if (/^\+?\d{10,15}$/.test(digits)) return 'phone';
+  return null;
+}
+
+const inputCls =
+  'w-full bg-slate-800/80 border border-slate-700 rounded-xl pl-10 pr-10 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/60 transition';
+const labelCls = 'block text-[11px] font-semibold text-slate-400 mb-1';
+const toggleBase = 'py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2';
+
+export const AuthCard: React.FC = () => {
+  const { loginAccount, registerAccount, loginWithGoogle, applyAuthResult } = useApp();
+
+  const [mode, setMode] = useState<Mode>('signup');
+  const [view, setView] = useState<View>('form');
+  const [entryType, setEntryType] = useState<'independent' | 'institution'>('independent');
+  const [role, setRole] = useState<UserRole>('student');
+  const [targetExam, setTargetExam] = useState<ExamType>('JEE Main');
+  const [institutionName, setInstitutionName] = useState('');
+  const [name, setName] = useState('');
+
+  // The single auto-detecting identifier field.
+  const [identifier, setIdentifier] = useState('');
+  const kind: Kind = detectKind(identifier);
+
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+
+  // confirm-email step
+  const [confirmCode, setConfirmCode] = useState('');
+  const [devCode, setDevCode] = useState('');
+
+  // forgot password step
+  const [resetSent, setResetSent] = useState(false);
+  const [resetCode, setResetCode] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+
+  const [busy, setBusy] = useState<'' | 'form' | 'google'>('');
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+
+  const strength = validatePassword(password);
+  const effectiveRole: UserRole = entryType === 'institution' ? 'institution_admin' : role;
+
+  const clearMessages = () => {
+    setError('');
+    setNotice('');
+  };
+
+  const switchMode = (next: Mode) => {
+    setMode(next);
+    setView('form');
+    clearMessages();
+  };
+
+  // ---------------------------------------------------------------- login --
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    clearMessages();
+    setBusy('form');
+    const res = await loginAccount(identifier.trim(), password);
+    setBusy('');
+    if (res.ok) {
+      setNotice('Signed in — opening your dashboard…');
+      return;
+    }
+    if (res.needsConfirmation) {
+      setNotice('That email is registered but not confirmed yet. Enter the 6-digit code we sent.');
+      setDevCode('');
+      setView('confirm');
+      return;
+    }
+    setError(res.error || 'Sign in failed.');
+  };
+
+  const handleGoogle = async () => {
+    clearMessages();
+    setBusy('google');
+    const res = await loginWithGoogle();
+    setBusy('');
+    if (!res.ok && res.error) setError(res.error);
+  };
+
+  // --------------------------------------------------------------- signup --
+  const handleSignup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    clearMessages();
+    if (!name.trim()) {
+      setError('Enter your full name.');
+      return;
+    }
+    if (mode === 'signup' && password !== confirm) {
+      setError('Passwords do not match.');
+      return;
+    }
+    setBusy('form');
+    const res = await registerAccount({
+      name: name.trim(),
+      email: identifier.trim(),
+      password,
+      role: effectiveRole,
+      accountType: entryType,
+      institutionName: entryType === 'institution' ? institutionName.trim() || undefined : undefined,
+      targetExam,
+    });
+    setBusy('');
+    if (res.ok && res.needsConfirmation) {
+      setNotice('Account created. Confirm your email to continue — enter the 6-digit code.');
+      setDevCode(res.devOtp || '');
+      setView('confirm');
+      return;
+    }
+    if (res.ok) {
+      setNotice('Account created — welcome to School-Connect!');
+      return;
+    }
+    setError(res.error || 'Could not create the account.');
+  };
+
+  // ------------------------------------------------- email confirmation ----
+  const handleConfirm = async (e: React.FormEvent) => {
+    e.preventDefault();
+    clearMessages();
+    setBusy('form');
+    const res = await verifyEmailOtp(identifier.trim().toLowerCase(), confirmCode.trim());
+    setBusy('');
+    if (res.ok) {
+      applyAuthResult(res);
+      setNotice('Email confirmed! Opening your dashboard…');
+      return;
+    }
+    setError(res.error || 'That code was not accepted.');
+  };
+
+  const handleResendConfirmation = async () => {
+    setBusy('form');
+    const res = await resendVerificationEmail(identifier.trim().toLowerCase());
+    setBusy('');
+    if (res.ok) {
+      if (res.devOtp) setDevCode(res.devOtp);
+      setNotice(res.message || 'Confirmation code sent again.');
+    } else {
+      setError(res.error || 'Could not resend the code.');
+    }
+  };
+
+  // ----------------------------------------------------- forgot password ---
+  const handleRequestReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    clearMessages();
+    setBusy('form');
+    const res = await requestPasswordReset(identifier.trim().toLowerCase());
+    setBusy('');
+    if (res.ok) {
+      setResetSent(true);
+      setNotice(res.message || 'A 6-digit reset code is on its way to your inbox.');
+    } else {
+      setError(res.error || 'Could not send a reset code.');
+    }
+  };
+
+  const handleReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    clearMessages();
+    if (newPassword.length < 6) {
+      setError('The new password needs at least 6 characters.');
+      return;
+    }
+    setBusy('form');
+    const res = await confirmPasswordReset(identifier.trim().toLowerCase(), resetCode.trim(), newPassword);
+    setBusy('');
+    if (res.ok) {
+      setPassword('');
+      setResetCode('');
+      setNewPassword('');
+      setView('form');
+      setMode('signin');
+      setNotice('Password updated. Sign in with your new password.');
+      return;
+    }
+    setError(res.error || 'Failed to reset the password.');
+  };
+
+  // ----------------------------------------------------------------- UI ----
+  return (
+    <div className="w-full space-y-4">
+      {/* Social row — Google only. */}
+      <button
+        type="button"
+        onClick={handleGoogle}
+        disabled={busy !== ''}
+        className="w-full flex items-center justify-center gap-2.5 py-3 rounded-xl bg-slate-50 hover:bg-white text-slate-800 text-sm font-bold shadow-md transition disabled:opacity-60"
+      >
+        {busy === 'google' ? (
+          <Loader2 className="w-4 h-4 animate-spin" />
+        ) : (
+          <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.86c2.26-2.09 3.58-5.16 3.58-8.81Z" />
+            <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.86-3c-1.08.72-2.45 1.15-4.08 1.15-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A11.99 11.99 0 0 0 12 24Z" />
+            <path fill="#FBBC05" d="M5.27 14.28a7.2 7.2 0 0 1 0-4.56V6.63H1.29a12 12 0 0 0 0 10.74l3.98-3.09Z" />
+            <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.6 4.58 1.79l3.44-3.44C17.95 1.19 15.23 0 12 0A11.99 11.99 0 0 0 1.29 6.63l3.98 3.09C6.22 6.88 8.87 4.77 12 4.77Z" />
+          </svg>
+        )}
+        Continue with Google
+      </button>
+
+      {/* or divider */}
+      <div className="flex items-center gap-3" aria-hidden="true">
+        <span className="h-px flex-1 bg-slate-700/70" />
+        <span className="text-[11px] font-semibold text-slate-500">or</span>
+        <span className="h-px flex-1 bg-slate-700/70" />
+      </div>
+
+      {/* One message strip at a time. */}
+      {error && (
+        <div role="alert" aria-live="assertive" className="p-3 bg-rose-500/10 border border-rose-500/40 text-rose-300 rounded-lg text-xs flex items-start gap-2">
+          <ShieldAlert className="w-4 h-4 shrink-0 mt-px text-rose-400" />
+          <span>{error}</span>
+        </div>
+      )}
+      {!error && notice && (
+        <div role="status" aria-live="polite" className="p-3 bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 rounded-lg text-xs flex items-start gap-2">
+          <CheckCircle2 className="w-4 h-4 shrink-0 mt-px text-emerald-400" />
+          <span>{notice}</span>
+        </div>
+      )}
+
+      {/* ------------------------------------------------------ form view --- */}
+      {view === 'form' && kind === 'phone' && (
+        <>
+          {/* Create Account / Sign In (phone: OTP decides, mode kept for copy) */}
+          <div className="grid grid-cols-2 gap-2" role="tablist" aria-label="Sign in or create account">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'signup'}
+              onClick={() => switchMode('signup')}
+              className={`${toggleBase} ${mode === 'signup' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'bg-slate-800 text-slate-400 hover:text-slate-200'}`}
+            >
+              Create Account
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'signin'}
+              onClick={() => switchMode('signin')}
+              className={`${toggleBase} ${mode === 'signin' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'bg-slate-800 text-slate-400 hover:text-slate-200'}`}
+            >
+              Sign In
+            </button>
+          </div>
+
+          {/* Auto-detecting identifier */}
+          <div>
+            <div className="relative">
+              <Smartphone className="w-4 h-4 text-cyan-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                aria-label="Email or mobile number"
+                type="text"
+                required
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="Email or mobile number"
+                value={identifier}
+                onChange={(e) => {
+                  setIdentifier(e.target.value);
+                  clearMessages();
+                }}
+                className={inputCls}
+              />
+            </div>
+            <p className="text-[11px] text-slate-500 mt-1">
+              {mode === 'signup'
+                ? 'Mobile number detected — verify the SMS code and your student account is created.'
+                : 'Mobile number detected — sign in with a one-time SMS code.'}
+            </p>
+          </div>
+
+          <PhoneOtpForm key={identifier.trim()} variant="dark" initialPhone={identifier.trim()} />
+        </>
+      )}
+
+      {view === 'form' && kind !== 'phone' && (
+        <form onSubmit={mode === 'signup' ? handleSignup : handleLogin} className="space-y-4">
+          {/* Create Account / Sign In */}
+          <div className="grid grid-cols-2 gap-2" role="tablist" aria-label="Sign in or create account">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'signup'}
+              onClick={() => switchMode('signup')}
+              className={`${toggleBase} ${mode === 'signup' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'bg-slate-800 text-slate-400 hover:text-slate-200'}`}
+            >
+              Create Account
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'signin'}
+              onClick={() => switchMode('signin')}
+              className={`${toggleBase} ${mode === 'signin' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'bg-slate-800 text-slate-400 hover:text-slate-200'}`}
+            >
+              Sign In
+            </button>
+          </div>
+
+          {mode === 'signup' && (
+            <>
+              {/* Independent / Institution */}
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setEntryType('independent')}
+                  className={`py-3 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition ${
+                    entryType === 'independent'
+                      ? 'border-blue-500/70 bg-blue-600/15 text-slate-100'
+                      : 'border-slate-700 bg-slate-800/60 text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  <Users className={`w-4 h-4 ${entryType === 'independent' ? 'text-blue-400' : 'text-slate-500'}`} />
+                  Independent
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEntryType('institution')}
+                  className={`py-3 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition ${
+                    entryType === 'institution'
+                      ? 'border-blue-500/70 bg-blue-600/15 text-slate-100'
+                      : 'border-slate-700 bg-slate-800/60 text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  <Building2 className="w-4 h-4 text-amber-400" />
+                  Institution
+                </button>
+              </div>
+
+              {/* Your Role */}
+              {entryType === 'independent' ? (
+                <div>
+                  <span className={labelCls}>Your Role</span>
+                  <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Your role">
+                    {ROLES.map((r) => (
+                      <button
+                        key={r.value}
+                        type="button"
+                        role="radio"
+                        aria-checked={role === r.value}
+                        onClick={() => setRole(r.value)}
+                        className={`py-2 rounded-lg text-xs font-bold border transition ${
+                          role === r.value
+                            ? 'bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-600/30'
+                            : 'bg-slate-800/60 border-slate-700 text-slate-400 hover:text-slate-200'
+                        }`}
+                      >
+                        {r.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <label className={labelCls} htmlFor="ac-inst">
+                    Institution name
+                  </label>
+                  <input
+                    id="ac-inst"
+                    type="text"
+                    required
+                    placeholder="Sunrise Coaching Academy"
+                    value={institutionName}
+                    onChange={(e) => setInstitutionName(e.target.value)}
+                    className={`${inputCls} pl-3`}
+                  />
+                </div>
+              )}
+
+              {/* Full name */}
+              <div>
+                <input
+                  aria-label="Full Name"
+                  type="text"
+                  required
+                  autoComplete="name"
+                  placeholder="Full Name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className={`${inputCls} pl-3`}
+                />
+              </div>
+
+              {/* Exam (students) */}
+              {entryType === 'independent' && role === 'student' && (
+                <div>
+                  <select
+                    aria-label="Target exam"
+                    value={targetExam}
+                    onChange={(e) => setTargetExam(e.target.value as ExamType)}
+                    className="w-full bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                  >
+                    {EXAMS.map((ex) => (
+                      <option key={ex} value={ex}>
+                        {ex}
+                        {ex === 'JEE Main' ? ' (Engineering)' : ''}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </>
+          )}
+
+          {/* Auto-detecting identifier */}
+          <div>
+            <div className="relative">
+              <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                aria-label="Email or mobile number"
+                type="text"
+                required
+                inputMode="email"
+                autoComplete="username"
+                placeholder="Email or mobile number"
+                value={identifier}
+                onChange={(e) => {
+                  setIdentifier(e.target.value);
+                  clearMessages();
+                }}
+                className={inputCls}
+              />
+            </div>
+            <p className="text-[11px] text-slate-500 mt-1">
+              {kind === 'email'
+                ? 'Email detected — continue with your password.'
+                : 'Type your email for password sign-in, or a mobile number for an SMS code.'}
+            </p>
+          </div>
+
+          {/* Password (both modes) */}
+          <div>
+            <div className="relative">
+              <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                aria-label={mode === 'signup' ? 'Password (min 6 chars)' : 'Password'}
+                type={showPassword ? 'text' : 'password'}
+                required
+                minLength={6}
+                autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                placeholder={mode === 'signup' ? 'Password (min 6 chars)' : 'Password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className={inputCls}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-slate-500 hover:text-slate-300 hover:bg-slate-700/60 transition"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+            {mode === 'signup' && (
+              <p className={`text-[11px] mt-1 ${password && !strength.valid ? 'text-amber-300' : 'text-slate-500'}`}>
+                {password ? (strength.valid ? 'Strong enough.' : strength.message) : 'At least 6 characters.'}
+              </p>
+            )}
+          </div>
+
+          {/* Confirm password (signup) */}
+          {mode === 'signup' && (
+            <div className="relative">
+              <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                aria-label="Confirm password"
+                type={showPassword ? 'text' : 'password'}
+                required
+                minLength={6}
+                autoComplete="new-password"
+                placeholder="Confirm password"
+                value={confirm}
+                onChange={(e) => setConfirm(e.target.value)}
+                className={inputCls}
+              />
+            </div>
+          )}
+
+          {mode === 'signin' && (
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => {
+                  setView('forgot');
+                  setResetSent(false);
+                  clearMessages();
+                }}
+                className="text-[11px] text-blue-400 hover:text-blue-300 hover:underline transition"
+              >
+                Forgot password?
+              </button>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={busy !== ''}
+            className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shadow-lg shadow-blue-600/30 transition active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2"
+          >
+            {busy === 'form' ? <Loader2 className="w-4 h-4 animate-spin" /> : <User className="w-4 h-4" />}
+            {mode === 'signup' ? 'Create Account' : 'Sign In'}
+          </button>
+        </form>
+      )}
+
+      {/* ------------------------------------------------------ confirm ----- */}
+      {view === 'confirm' && (
+        <form onSubmit={handleConfirm} className="space-y-4">
+          {devCode && getStorageMode() === 'local' && (
+            <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
+              <span>Demo inbox — no real email is sent here. Your code:</span>
+              <strong className="font-mono tracking-[0.3em] text-sm shrink-0 text-amber-100">{devCode}</strong>
+            </div>
+          )}
+          <div>
+            <label className={labelCls} htmlFor="ac-confirm-code">
+              6-digit code for {identifier.trim()}
+            </label>
+            <div className="relative">
+              <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                id="ac-confirm-code"
+                type="text"
+                required
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                placeholder="123456"
+                value={confirmCode}
+                onChange={(e) => setConfirmCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                className={`${inputCls} font-mono tracking-[0.4em] text-center font-bold`}
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={busy !== '' || confirmCode.length !== 6}
+            className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shadow-lg shadow-blue-600/30 transition disabled:opacity-60 flex items-center justify-center gap-2"
+          >
+            {busy === 'form' ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+            Confirm &amp; continue
+          </button>
+
+          <button
+            type="button"
+            onClick={handleResendConfirmation}
+            disabled={busy !== ''}
+            className="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[11px] font-semibold transition disabled:opacity-60 flex items-center justify-center gap-1.5"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            Send the code again
+          </button>
+
+          <div className="text-center">
+            <button type="button" onClick={() => setView('form')} className="text-[11px] text-blue-400 hover:text-blue-300 hover:underline transition">
+              Back to sign in
+            </button>
+          </div>
+        </form>
+      )}
+
+      {/* ------------------------------------------------------ forgot ------ */}
+      {view === 'forgot' && (
+        <>
+          {!resetSent ? (
+            <form onSubmit={handleRequestReset} className="space-y-4">
+              <div className="relative">
+                <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  aria-label="Email"
+                  type="email"
+                  required
+                  autoComplete="username"
+                  placeholder="Email address"
+                  value={identifier}
+                  onChange={(e) => setIdentifier(e.target.value)}
+                  className={inputCls}
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={busy !== ''}
+                className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shadow-lg shadow-blue-600/30 transition disabled:opacity-60"
+              >
+                Send reset code
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleReset} className="space-y-4">
+              <div className="relative">
+                <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  aria-label="6-digit code"
+                  type="text"
+                  required
+                  inputMode="numeric"
+                  maxLength={6}
+                  placeholder="6-digit code"
+                  value={resetCode}
+                  onChange={(e) => setResetCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  className={`${inputCls} font-mono tracking-[0.4em] text-center font-bold`}
+                />
+              </div>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  aria-label="New password"
+                  type="password"
+                  required
+                  minLength={6}
+                  placeholder="New password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  className={inputCls}
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={busy !== ''}
+                className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shadow-lg shadow-blue-600/30 transition disabled:opacity-60"
+              >
+                Set new password
+              </button>
+            </form>
+          )}
+          <div className="text-center">
+            <button type="button" onClick={() => setView('form')} className="text-[11px] text-blue-400 hover:text-blue-300 hover:underline transition">
+              Back to sign in
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
+export default AuthCard;

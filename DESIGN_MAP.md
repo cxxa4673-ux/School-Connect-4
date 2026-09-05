@@ -148,19 +148,24 @@ The app is **dark by default**: base background `#0f172a` (slate-900).
 
 ---
 
-## 6. Auth — Split-Screen Login (the design you approved)
+## 6. Auth — Dark Single-Card Login (the approved design)
 
-Two-column card on a soft purple/indigo canvas:
-- **Left:** flat illustration "student at desk" + floating checkmark cards, purple-blue background. *(Generate an ORIGINAL illustration — do not use the watermarked stock image.)*
-- **Right:** white/ivory card:
-  - Heading `Student Login` (bold, indigo) + subtitle "Hey, enter your details to sign in".
-  - Social row: **Google** (wired to existing OAuth) + Apple/Facebook (disabled until OAuth apps exist).
-  - `OR` divider.
-  - Fields: **Email**, **Password** (labels must be correct, not "Name"), eye toggle, mail icon.
-  - Row: `Remember me` checkbox + `Forgot password?` link.
-  - Full-width **Enter** primary button.
-  - Role selector as small tabs above heading (Student / Parent / Teacher / Institution).
-- Responsive: stacks vertically on mobile (illustration hidden or on top).
+Centred brand heading ("School-Connect" / "CBT & AI Academic Ecosystem") over one
+dark slate card on the app background:
+- **Social row: Google ONLY** ("Continue with Google", white button). No Apple/Facebook.
+- `or` divider, then **Create Account / Sign In** toggle (active = blue-600).
+- Create Account extras: **Independent / Institution** cards, **Your Role**
+  pills (Student / Parent / Teacher), Full Name, exam select (students),
+  institution name (institution entry).
+- ONE **auto-detecting identifier field** ("Email or mobile number"): an `@`
+  routes to the email+password flow (password + confirm on signup); a phone
+  number hands over to the SMS OTP flow (`PhoneOtpForm`), which creates an
+  account for unknown numbers. Local/demo deployments mint a demo-inbox code
+  when no SMS provider is configured.
+- Email sign-ups stay gated behind the 6-digit confirmation code (demo inbox
+  chip shows the code in local mode). Sign In offers `Forgot password?`.
+- Slate-based classes, so the light theme remap flips the card with the app.
+- `?auth=standalone` still serves the older two-tab spec card.
 
 **Onboarding** (`OnboardingPage.tsx`): after signup — collect display name, role, class/exam, (optional) institution; step wizard with progress dots.
 

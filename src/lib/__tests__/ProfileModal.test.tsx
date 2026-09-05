@@ -148,7 +148,8 @@ describe('ProfileModal', () => {
     state.isOpen = true;
     render(<ProfileModal />);
     expect(screen.getByText('Riya Verma')).toBeTruthy();
-    expect(screen.getByText('riya.verma@gmail.com')).toBeTruthy();
+    // The email renders in the header AND in the new Contact details section.
+    expect(screen.getAllByText('riya.verma@gmail.com').length).toBeGreaterThan(0);
     expect(screen.getByText('SC-STU-4821')).toBeTruthy();
   });
 

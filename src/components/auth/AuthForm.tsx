@@ -282,6 +282,7 @@ export const AuthForm: React.FC<{
           // Remember the credentials so THIS device can sign itself in the
           // moment the link is confirmed elsewhere (see the polling effect).
           pendingCredsRef.current = { email: email.trim(), password };
+          if (result.devOtp) setDevOtp(result.devOtp);
           setMode('verify_email');
           setCrossDeviceStatus('idle');
           setCrossDeviceSeconds(0);
@@ -298,6 +299,7 @@ export const AuthForm: React.FC<{
           // If sign-in is blocked due to unverified email, transition to verify_email
           if (result.needsConfirmation) {
             pendingCredsRef.current = { email: email.trim(), password };
+            if (result.devOtp) setDevOtp(result.devOtp);
             setMode('verify_email');
             setCrossDeviceStatus('idle');
             setCrossDeviceSeconds(0);
@@ -531,6 +533,7 @@ export const AuthForm: React.FC<{
     try {
       const res = await resendVerificationEmail(email);
       setResendCooldown(45);
+      if (res.devOtp) setDevOtp(res.devOtp);
       setSuccessMsg(res.message || `Verification instructions resent to ${email}.`);
     } catch (err: any) {
       setError(err?.message || 'Could not resend email.');
@@ -588,6 +591,20 @@ export const AuthForm: React.FC<{
             </p>
           </div>
         </div>
+
+        {devOtp && (
+          <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs flex items-center justify-between gap-2">
+            <span>Demo inbox — no real email is sent here. Your code:</span>
+            <button
+              type="button"
+              onClick={() => setEmailVerifyCode(devOtp)}
+              title="Tap to fill the code"
+              className="font-mono tracking-[0.3em] text-sm font-bold text-amber-100 hover:text-white shrink-0"
+            >
+              {devOtp}
+            </button>
+          </div>
+        )}
 
         <form onSubmit={handleVerifyEmail} className={wrapCls}>
           <div>
