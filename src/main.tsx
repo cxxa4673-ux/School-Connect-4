@@ -5,13 +5,17 @@ import App from './App.tsx';
 import {ErrorBoundary} from './components/layout/ErrorBoundary.tsx';
 import {initAnalytics} from './lib/analytics';
 import './index.css';
+import { configuredValue } from './lib/envValue';
 
 // Initialise product analytics (no-op unless VITE_ANALYTICS_KEY is configured).
 initAnalytics();
 
 // Initialise Sentry error tracking when a DSN is configured (public key, safe for
 // the browser). Guarded so it's a no-op in local dev / without a DSN.
-const sentryDsn = (import.meta.env.VITE_SENTRY_DSN as string | undefined)?.trim();
+// `configuredValue` (the same rule the auth config uses): a DSN line left as
+// `your_sentry_dsn` must not make the app initialise a reporter pointed at
+// nothing.
+const sentryDsn = configuredValue(import.meta.env.VITE_SENTRY_DSN as string | undefined);
 if (sentryDsn) {
   Sentry.init({
     dsn: sentryDsn,

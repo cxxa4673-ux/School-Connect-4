@@ -24,7 +24,7 @@ describe('configuredValue', () => {
   it('accepts values that look like real config', () => {
     expect(configuredValue('https://abcdef123456.supabase.co')).toBe('https://abcdef123456.supabase.co');
     expect(configuredValue('  sb_publishable_AbC-123_x  ')).toBe('sb_publishable_AbC-123_x');
-    expect(configuredValue('AIzaSyD-9oTq3rXz1mNb2LpK7JhG4fE5d6c7b8a')).toBe('AIzaSyD-9oTq3rXz1mNb2LpK7JhG4fE5d6c7b8a');
+    expect(configuredValue('fake-api-key-1234567890abcdefghij')).toBe('fake-api-key-1234567890abcdefghij');
     expect(configuredValue('1:1234567890:web:abc123def')).toBe('1:1234567890:web:abc123def');
     expect(configuredValue('my-project.appspot.com')).toBe('my-project.appspot.com');
   });
@@ -97,14 +97,14 @@ describe('client config treats placeholders as unset', () => {
   });
 
   it('picks up a complete Firebase web config, and rejects an incomplete one', () => {
-    set('VITE_FIREBASE_API_KEY', 'AIzaSyD-9oTq3rXz1mNb2LpK7JhG4fE5d6c7b8a');
-    set('VITE_FIREBASE_AUTH_DOMAIN', 'school-connect-4.firebaseapp.com');
-    set('VITE_FIREBASE_PROJECT_ID', 'school-connect-4');
-    set('VITE_FIREBASE_STORAGE_BUCKET', 'school-connect-4.appspot.com');
+    set('VITE_FIREBASE_API_KEY', 'fake-api-key-1234567890abcdefghij');
+    set('VITE_FIREBASE_AUTH_DOMAIN', 'demo-app.firebaseapp.com');
+    set('VITE_FIREBASE_PROJECT_ID', 'demo-app');
+    set('VITE_FIREBASE_STORAGE_BUCKET', 'demo-app.appspot.com');
     set('VITE_FIREBASE_MESSAGING_SENDER_ID', '123456789012');
-    set('VITE_FIREBASE_APP_ID', '1:123456789012:web:abc123def456');
+    set('VITE_FIREBASE_APP_ID', '1:420000000000:web:deadbeef');
     expect(isFirebaseConfigured()).toBe(true);
-    expect(getFirebaseConfig()).toMatchObject({ projectId: 'school-connect-4' });
+    expect(getFirebaseConfig()).toMatchObject({ projectId: 'demo-app' });
 
     // Any single missing field switches the whole provider off, rather than
     // letting Firebase reject the build with `auth/invalid-api-key`.

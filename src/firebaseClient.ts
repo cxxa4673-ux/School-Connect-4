@@ -16,6 +16,9 @@
  *    it out of the entry bundle (only loaded when the user opens the phone
  *    sign-in panel) and keeps an unconfigured build renderable.
  *
+ *    `import.meta.env.VITE_FIREBASE_*` is typed (see src/vite-env.d.ts), and read
+ *    here through `getFirebaseConfig()` so placeholder text never counts as a key.
+ *
  * 3. ONE app instance. `initializeApp()` called twice with the same name throws
  *    `app/duplicate-app`; StrictMode double-renders and hot reloads would hit
  *    that. Everything below goes through the memoised loader.
@@ -23,9 +26,10 @@
 
 import { getFirebaseConfig, getFirebaseProjectId, isFirebaseConfigured } from './lib/config';
 
-/** Minimal surface of firebase/auth that this app needs, typed structurally so
- *  this module can be imported (and unit-tested) without the SDK present. */
 /**
+ * The minimal surface of `firebase/auth` this app needs, typed structurally so
+ * this module (and its tests) can be imported with the SDK absent.
+ *
  * A verifier is opaque to us — Firebase owns it. It must be `clear()`-ed and
  * rebuilt after a failed send, because a consumed reCAPTCHA token cannot be
  * reused for a second `signInWithPhoneNumber` call.
@@ -34,6 +38,7 @@ export interface FirebaseRecaptchaVerifier {
   clear(): void;
 }
 
+/** The pieces of the SDK the phone flow touches — nothing else is exposed. */
 export interface FirebaseAuthModule {
   auth: unknown;
   RecaptchaVerifierCtor: new (
@@ -49,10 +54,11 @@ export interface FirebaseAuthModule {
 }
 
 export interface FirebaseConfirmationResult {
-  confirm(verificationCode: string): Promise<{ user: { uid: string; phoneNumber?: string | null; getIdToken(forceRefresh?: boolean): Promise<string> } }>;
+  /** `smsCode` is what the user typed; `user` exists only once Firebase accepted it. */
+  confirm(verificationCode: string): Promise<{
+    user: { uid: string; phoneNumber?: string | null; getIdToken(forceRefresh?: boolean): Promise<string> };
+  }>;
 }
-
-
 
 /** True when all six Firebase web config values are present. */
 export const isFirebaseAvailable = (): boolean => isFirebaseConfigured();
