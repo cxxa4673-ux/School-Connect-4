@@ -51,6 +51,7 @@ DROP POLICY IF EXISTS "anon_update_profiles" ON profiles;           -- safe to r
 DROP POLICY IF EXISTS "auth_insert_profiles" ON profiles;           -- for idempotency
 DROP POLICY IF EXISTS "profile_insert_own" ON profiles;
 
+DROP POLICY IF EXISTS "profile_insert_own" ON profiles;
 CREATE POLICY "profile_insert_own" ON profiles FOR INSERT
   TO authenticated
   WITH CHECK (id = auth.uid()::text);
@@ -58,10 +59,12 @@ CREATE POLICY "profile_insert_own" ON profiles FOR INSERT
 -- Only UPDATE/DELETE own row (already from 003, kept for clarity/audit).
 DROP POLICY IF EXISTS "profile_update_own" ON profiles;
 DROP POLICY IF EXISTS "profile_delete_own" ON profiles;
+DROP POLICY IF EXISTS "profile_update_own" ON profiles;
 CREATE POLICY "profile_update_own" ON profiles FOR UPDATE
   TO authenticated
   USING (id = auth.uid()::text)
   WITH CHECK (id = auth.uid()::text);
+DROP POLICY IF EXISTS "profile_delete_own" ON profiles;
 CREATE POLICY "profile_delete_own" ON profiles FOR DELETE
   TO authenticated
   USING (id = auth.uid()::text);
@@ -82,6 +85,7 @@ END;
 $$;
 
 DROP TRIGGER IF EXISTS trg_set_default_profile_role ON profiles;
+DROP TRIGGER IF EXISTS trg_set_default_profile_role ON profiles;
 CREATE TRIGGER trg_set_default_profile_role
   BEFORE INSERT OR UPDATE ON profiles
   FOR EACH ROW EXECUTE FUNCTION public.set_default_profile_role();
@@ -98,12 +102,14 @@ DROP POLICY IF EXISTS "question_update_staff" ON questions;
 
 -- Role is read from the app's own `profiles` table (more reliable than the JWT
 -- claim, because the app stores the chosen role there during onboarding/signup).
+DROP POLICY IF EXISTS "question_insert_staff" ON questions;
 CREATE POLICY "question_insert_staff" ON questions FOR INSERT
   TO authenticated
   WITH CHECK (
     (SELECT role FROM profiles WHERE id = auth.uid()::text) IN ('teacher','institution_admin')
   );
 
+DROP POLICY IF EXISTS "question_update_staff" ON questions;
 CREATE POLICY "question_update_staff" ON questions FOR UPDATE
   TO authenticated
   USING (
@@ -119,6 +125,7 @@ CREATE POLICY "question_update_staff" ON questions FOR UPDATE
 -- ============================================================
 DROP POLICY IF EXISTS "anon_insert_tests" ON tests;
 DROP POLICY IF EXISTS "test_insert_auth" ON tests;
+DROP POLICY IF EXISTS "test_insert_auth" ON tests;
 CREATE POLICY "test_insert_auth" ON tests FOR INSERT
   TO authenticated WITH CHECK (true);
 
@@ -127,6 +134,7 @@ CREATE POLICY "test_insert_auth" ON tests FOR INSERT
 --    anon INSERT → drop. Authenticated users may add content.
 -- ============================================================
 DROP POLICY IF EXISTS "anon_insert_syllabus" ON syllabus_chapters;
+DROP POLICY IF EXISTS "syllabus_insert_auth" ON syllabus_chapters;
 DROP POLICY IF EXISTS "syllabus_insert_auth" ON syllabus_chapters;
 CREATE POLICY "syllabus_insert_auth" ON syllabus_chapters FOR INSERT
   TO authenticated WITH CHECK (true);
@@ -138,6 +146,7 @@ CREATE POLICY "syllabus_insert_auth" ON syllabus_chapters FOR INSERT
 --    people's identities).
 -- ============================================================
 DROP POLICY IF EXISTS "anon_insert_chat_channels" ON chat_channels;
+DROP POLICY IF EXISTS "channel_member_insert" ON chat_channels;
 DROP POLICY IF EXISTS "channel_member_insert" ON chat_channels;
 CREATE POLICY "channel_member_insert" ON chat_channels FOR INSERT
   TO authenticated
@@ -156,10 +165,12 @@ DROP POLICY IF EXISTS "anon_update_chat_messages" ON chat_messages;
 DROP POLICY IF EXISTS "message_insert_own" ON chat_messages;
 DROP POLICY IF EXISTS "message_update_own" ON chat_messages;
 
+DROP POLICY IF EXISTS "message_insert_own" ON chat_messages;
 CREATE POLICY "message_insert_own" ON chat_messages FOR INSERT
   TO authenticated
   WITH CHECK (sender_id = auth.uid()::text);
 
+DROP POLICY IF EXISTS "message_update_own" ON chat_messages;
 CREATE POLICY "message_update_own" ON chat_messages FOR UPDATE
   TO authenticated
   USING (sender_id = auth.uid()::text)

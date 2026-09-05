@@ -30,10 +30,12 @@ ALTER TABLE ai_usage_log ENABLE ROW LEVEL SECURITY;
 
 -- INSERT: own user_id only (no impersonating another user's usage).
 DROP POLICY IF EXISTS "ai_usage_insert_own" ON ai_usage_log;
+DROP POLICY IF EXISTS "ai_usage_insert_own" ON ai_usage_log;
 CREATE POLICY "ai_usage_insert_own" ON ai_usage_log FOR INSERT
   TO authenticated WITH CHECK (user_id = auth.uid()::text);
 
 -- SELECT: owner or institution_admin.
+DROP POLICY IF EXISTS "ai_usage_select_own_or_admin" ON ai_usage_log;
 DROP POLICY IF EXISTS "ai_usage_select_own_or_admin" ON ai_usage_log;
 CREATE POLICY "ai_usage_select_own_or_admin" ON ai_usage_log FOR SELECT
   TO authenticated
@@ -44,8 +46,10 @@ CREATE POLICY "ai_usage_select_own_or_admin" ON ai_usage_log FOR SELECT
 
 -- Append-only: no UPDATE / DELETE.
 DROP POLICY IF EXISTS "ai_usage_no_update" ON ai_usage_log;
+DROP POLICY IF EXISTS "ai_usage_no_update" ON ai_usage_log;
 CREATE POLICY "ai_usage_no_update" ON ai_usage_log FOR UPDATE
   TO authenticated USING (false) WITH CHECK (false);
+DROP POLICY IF EXISTS "ai_usage_no_delete" ON ai_usage_log;
 DROP POLICY IF EXISTS "ai_usage_no_delete" ON ai_usage_log;
 CREATE POLICY "ai_usage_no_delete" ON ai_usage_log FOR DELETE
   TO authenticated USING (false);

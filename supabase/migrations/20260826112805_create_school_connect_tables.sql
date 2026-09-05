@@ -55,17 +55,21 @@ CREATE TABLE IF NOT EXISTS profiles (
 ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_profiles" ON profiles;
+DROP POLICY IF EXISTS "anon_select_profiles" ON profiles;
 CREATE POLICY "anon_select_profiles" ON profiles FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_profiles" ON profiles;
 DROP POLICY IF EXISTS "anon_insert_profiles" ON profiles;
 CREATE POLICY "anon_insert_profiles" ON profiles FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_profiles" ON profiles;
+DROP POLICY IF EXISTS "anon_update_profiles" ON profiles;
 CREATE POLICY "anon_update_profiles" ON profiles FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_profiles" ON profiles;
 DROP POLICY IF EXISTS "anon_delete_profiles" ON profiles;
 CREATE POLICY "anon_delete_profiles" ON profiles FOR DELETE
   TO anon, authenticated USING (true);
@@ -94,17 +98,21 @@ CREATE TABLE IF NOT EXISTS tests (
 ALTER TABLE tests ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_tests" ON tests;
+DROP POLICY IF EXISTS "anon_select_tests" ON tests;
 CREATE POLICY "anon_select_tests" ON tests FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_tests" ON tests;
 DROP POLICY IF EXISTS "anon_insert_tests" ON tests;
 CREATE POLICY "anon_insert_tests" ON tests FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_tests" ON tests;
+DROP POLICY IF EXISTS "anon_update_tests" ON tests;
 CREATE POLICY "anon_update_tests" ON tests FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_tests" ON tests;
 DROP POLICY IF EXISTS "anon_delete_tests" ON tests;
 CREATE POLICY "anon_delete_tests" ON tests FOR DELETE
   TO anon, authenticated USING (true);
@@ -137,17 +145,21 @@ CREATE TABLE IF NOT EXISTS questions (
 ALTER TABLE questions ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_questions" ON questions;
+DROP POLICY IF EXISTS "anon_select_questions" ON questions;
 CREATE POLICY "anon_select_questions" ON questions FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_questions" ON questions;
 DROP POLICY IF EXISTS "anon_insert_questions" ON questions;
 CREATE POLICY "anon_insert_questions" ON questions FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_questions" ON questions;
+DROP POLICY IF EXISTS "anon_update_questions" ON questions;
 CREATE POLICY "anon_update_questions" ON questions FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_questions" ON questions;
 DROP POLICY IF EXISTS "anon_delete_questions" ON questions;
 CREATE POLICY "anon_delete_questions" ON questions FOR DELETE
   TO anon, authenticated USING (true);
@@ -185,17 +197,21 @@ CREATE TABLE IF NOT EXISTS test_attempts (
 ALTER TABLE test_attempts ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_test_attempts" ON test_attempts;
+DROP POLICY IF EXISTS "anon_select_test_attempts" ON test_attempts;
 CREATE POLICY "anon_select_test_attempts" ON test_attempts FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_test_attempts" ON test_attempts;
 DROP POLICY IF EXISTS "anon_insert_test_attempts" ON test_attempts;
 CREATE POLICY "anon_insert_test_attempts" ON test_attempts FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_test_attempts" ON test_attempts;
+DROP POLICY IF EXISTS "anon_update_test_attempts" ON test_attempts;
 CREATE POLICY "anon_update_test_attempts" ON test_attempts FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_test_attempts" ON test_attempts;
 DROP POLICY IF EXISTS "anon_delete_test_attempts" ON test_attempts;
 CREATE POLICY "anon_delete_test_attempts" ON test_attempts FOR DELETE
   TO anon, authenticated USING (true);
@@ -222,17 +238,21 @@ CREATE TABLE IF NOT EXISTS syllabus_chapters (
 ALTER TABLE syllabus_chapters ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_syllabus" ON syllabus_chapters;
+DROP POLICY IF EXISTS "anon_select_syllabus" ON syllabus_chapters;
 CREATE POLICY "anon_select_syllabus" ON syllabus_chapters FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_syllabus" ON syllabus_chapters;
 DROP POLICY IF EXISTS "anon_insert_syllabus" ON syllabus_chapters;
 CREATE POLICY "anon_insert_syllabus" ON syllabus_chapters FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_syllabus" ON syllabus_chapters;
+DROP POLICY IF EXISTS "anon_update_syllabus" ON syllabus_chapters;
 CREATE POLICY "anon_update_syllabus" ON syllabus_chapters FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_syllabus" ON syllabus_chapters;
 DROP POLICY IF EXISTS "anon_delete_syllabus" ON syllabus_chapters;
 CREATE POLICY "anon_delete_syllabus" ON syllabus_chapters FOR DELETE
   TO anon, authenticated USING (true);
@@ -256,17 +276,21 @@ CREATE TABLE IF NOT EXISTS daily_goals (
 ALTER TABLE daily_goals ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_daily_goals" ON daily_goals;
+DROP POLICY IF EXISTS "anon_select_daily_goals" ON daily_goals;
 CREATE POLICY "anon_select_daily_goals" ON daily_goals FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_daily_goals" ON daily_goals;
 DROP POLICY IF EXISTS "anon_insert_daily_goals" ON daily_goals;
 CREATE POLICY "anon_insert_daily_goals" ON daily_goals FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_daily_goals" ON daily_goals;
+DROP POLICY IF EXISTS "anon_update_daily_goals" ON daily_goals;
 CREATE POLICY "anon_update_daily_goals" ON daily_goals FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_daily_goals" ON daily_goals;
 DROP POLICY IF EXISTS "anon_delete_daily_goals" ON daily_goals;
 CREATE POLICY "anon_delete_daily_goals" ON daily_goals FOR DELETE
   TO anon, authenticated USING (true);
@@ -289,17 +313,21 @@ CREATE TABLE IF NOT EXISTS bookmarks (
 ALTER TABLE bookmarks ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_bookmarks" ON bookmarks;
+DROP POLICY IF EXISTS "anon_select_bookmarks" ON bookmarks;
 CREATE POLICY "anon_select_bookmarks" ON bookmarks FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_bookmarks" ON bookmarks;
 DROP POLICY IF EXISTS "anon_insert_bookmarks" ON bookmarks;
 CREATE POLICY "anon_insert_bookmarks" ON bookmarks FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_bookmarks" ON bookmarks;
+DROP POLICY IF EXISTS "anon_update_bookmarks" ON bookmarks;
 CREATE POLICY "anon_update_bookmarks" ON bookmarks FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_bookmarks" ON bookmarks;
 DROP POLICY IF EXISTS "anon_delete_bookmarks" ON bookmarks;
 CREATE POLICY "anon_delete_bookmarks" ON bookmarks FOR DELETE
   TO anon, authenticated USING (true);
@@ -347,17 +375,21 @@ CREATE TABLE IF NOT EXISTS chat_channels (
 ALTER TABLE chat_channels ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_chat_channels" ON chat_channels;
+DROP POLICY IF EXISTS "anon_select_chat_channels" ON chat_channels;
 CREATE POLICY "anon_select_chat_channels" ON chat_channels FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_chat_channels" ON chat_channels;
 DROP POLICY IF EXISTS "anon_insert_chat_channels" ON chat_channels;
 CREATE POLICY "anon_insert_chat_channels" ON chat_channels FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_chat_channels" ON chat_channels;
+DROP POLICY IF EXISTS "anon_update_chat_channels" ON chat_channels;
 CREATE POLICY "anon_update_chat_channels" ON chat_channels FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_chat_channels" ON chat_channels;
 DROP POLICY IF EXISTS "anon_delete_chat_channels" ON chat_channels;
 CREATE POLICY "anon_delete_chat_channels" ON chat_channels FOR DELETE
   TO anon, authenticated USING (true);
@@ -386,17 +418,21 @@ CREATE TABLE IF NOT EXISTS chat_messages (
 ALTER TABLE chat_messages ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_chat_messages" ON chat_messages;
+DROP POLICY IF EXISTS "anon_select_chat_messages" ON chat_messages;
 CREATE POLICY "anon_select_chat_messages" ON chat_messages FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_chat_messages" ON chat_messages;
 DROP POLICY IF EXISTS "anon_insert_chat_messages" ON chat_messages;
 CREATE POLICY "anon_insert_chat_messages" ON chat_messages FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_chat_messages" ON chat_messages;
+DROP POLICY IF EXISTS "anon_update_chat_messages" ON chat_messages;
 CREATE POLICY "anon_update_chat_messages" ON chat_messages FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_chat_messages" ON chat_messages;
 DROP POLICY IF EXISTS "anon_delete_chat_messages" ON chat_messages;
 CREATE POLICY "anon_delete_chat_messages" ON chat_messages FOR DELETE
   TO anon, authenticated USING (true);

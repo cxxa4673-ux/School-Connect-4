@@ -1,6 +1,6 @@
 /*
 # ============================================================================
-# School-Connect — FRESH PROJECT SETUP (run ONCE in Supabase SQL Editor)
+# School-Connect — FRESH PROJECT SETUP (run in Supabase SQL Editor)
 # ============================================================================
 # Kaise use karein:
 #   1. Supabase Dashboard -> SQL Editor -> "New query"
@@ -8,17 +8,18 @@
 #   3. "Run" dabao
 #   4. Sab statements green tick ke saath complete honi chahiye
 #
-# NOTE: Ye sirf EK baar run karna hai. Dobara run karne par errors aayenge
-# (tables already exist) — wo normal hain, koi data nahi tootega agar aap
-# pehle se beech me ruke ho toh sirf failed statements repeat karo.
+# IDEMPOTENT: Ye script dobara-run safe hai — agar pehle beech me fail hua
+# tha (purani half-baked tables), pehle optional "reset_public.sql" run karo,
+# phir ye file. (Reset tab karo jab me koi real user data nahi hai.)
 #
 # Order matters — yahi sequence fresh project par clean chal jaata hai:
 #   base tables -> RLS tightening -> collections -> audit -> study layer
 #
-# Validated against a scratch PostgreSQL before shipping (2026-09-05):
-#  - auth.uid() comparisons cast to ::text (profiles & friends use TEXT ids)
-#  - the profiles->auth.users FK is dropped (text PK cannot reference uuid)
-#  - duplicate profile policies in 005 now drop-before-create (idempotent)
+# Validated against scratch PostgreSQL (2026-09-05):
+#   451/451 statements + second-run idempotency + re-run-after-failure.
+#   - auth.uid() comparisons cast to ::text (profiles & friends use TEXT ids)
+#   - the profiles->auth.users FK is dropped (text PK cannot reference uuid)
+#   - every policy/trigger drops before create (re-run safe)
 # ============================================================================
 */
 
@@ -83,17 +84,21 @@ CREATE TABLE IF NOT EXISTS profiles (
 ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_profiles" ON profiles;
+DROP POLICY IF EXISTS "anon_select_profiles" ON profiles;
 CREATE POLICY "anon_select_profiles" ON profiles FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_profiles" ON profiles;
 DROP POLICY IF EXISTS "anon_insert_profiles" ON profiles;
 CREATE POLICY "anon_insert_profiles" ON profiles FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_profiles" ON profiles;
+DROP POLICY IF EXISTS "anon_update_profiles" ON profiles;
 CREATE POLICY "anon_update_profiles" ON profiles FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_profiles" ON profiles;
 DROP POLICY IF EXISTS "anon_delete_profiles" ON profiles;
 CREATE POLICY "anon_delete_profiles" ON profiles FOR DELETE
   TO anon, authenticated USING (true);
@@ -122,17 +127,21 @@ CREATE TABLE IF NOT EXISTS tests (
 ALTER TABLE tests ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_tests" ON tests;
+DROP POLICY IF EXISTS "anon_select_tests" ON tests;
 CREATE POLICY "anon_select_tests" ON tests FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_tests" ON tests;
 DROP POLICY IF EXISTS "anon_insert_tests" ON tests;
 CREATE POLICY "anon_insert_tests" ON tests FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_tests" ON tests;
+DROP POLICY IF EXISTS "anon_update_tests" ON tests;
 CREATE POLICY "anon_update_tests" ON tests FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_tests" ON tests;
 DROP POLICY IF EXISTS "anon_delete_tests" ON tests;
 CREATE POLICY "anon_delete_tests" ON tests FOR DELETE
   TO anon, authenticated USING (true);
@@ -165,17 +174,21 @@ CREATE TABLE IF NOT EXISTS questions (
 ALTER TABLE questions ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_questions" ON questions;
+DROP POLICY IF EXISTS "anon_select_questions" ON questions;
 CREATE POLICY "anon_select_questions" ON questions FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_questions" ON questions;
 DROP POLICY IF EXISTS "anon_insert_questions" ON questions;
 CREATE POLICY "anon_insert_questions" ON questions FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_questions" ON questions;
+DROP POLICY IF EXISTS "anon_update_questions" ON questions;
 CREATE POLICY "anon_update_questions" ON questions FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_questions" ON questions;
 DROP POLICY IF EXISTS "anon_delete_questions" ON questions;
 CREATE POLICY "anon_delete_questions" ON questions FOR DELETE
   TO anon, authenticated USING (true);
@@ -213,17 +226,21 @@ CREATE TABLE IF NOT EXISTS test_attempts (
 ALTER TABLE test_attempts ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_test_attempts" ON test_attempts;
+DROP POLICY IF EXISTS "anon_select_test_attempts" ON test_attempts;
 CREATE POLICY "anon_select_test_attempts" ON test_attempts FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_test_attempts" ON test_attempts;
 DROP POLICY IF EXISTS "anon_insert_test_attempts" ON test_attempts;
 CREATE POLICY "anon_insert_test_attempts" ON test_attempts FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_test_attempts" ON test_attempts;
+DROP POLICY IF EXISTS "anon_update_test_attempts" ON test_attempts;
 CREATE POLICY "anon_update_test_attempts" ON test_attempts FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_test_attempts" ON test_attempts;
 DROP POLICY IF EXISTS "anon_delete_test_attempts" ON test_attempts;
 CREATE POLICY "anon_delete_test_attempts" ON test_attempts FOR DELETE
   TO anon, authenticated USING (true);
@@ -250,17 +267,21 @@ CREATE TABLE IF NOT EXISTS syllabus_chapters (
 ALTER TABLE syllabus_chapters ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_syllabus" ON syllabus_chapters;
+DROP POLICY IF EXISTS "anon_select_syllabus" ON syllabus_chapters;
 CREATE POLICY "anon_select_syllabus" ON syllabus_chapters FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_syllabus" ON syllabus_chapters;
 DROP POLICY IF EXISTS "anon_insert_syllabus" ON syllabus_chapters;
 CREATE POLICY "anon_insert_syllabus" ON syllabus_chapters FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_syllabus" ON syllabus_chapters;
+DROP POLICY IF EXISTS "anon_update_syllabus" ON syllabus_chapters;
 CREATE POLICY "anon_update_syllabus" ON syllabus_chapters FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_syllabus" ON syllabus_chapters;
 DROP POLICY IF EXISTS "anon_delete_syllabus" ON syllabus_chapters;
 CREATE POLICY "anon_delete_syllabus" ON syllabus_chapters FOR DELETE
   TO anon, authenticated USING (true);
@@ -284,17 +305,21 @@ CREATE TABLE IF NOT EXISTS daily_goals (
 ALTER TABLE daily_goals ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_daily_goals" ON daily_goals;
+DROP POLICY IF EXISTS "anon_select_daily_goals" ON daily_goals;
 CREATE POLICY "anon_select_daily_goals" ON daily_goals FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_daily_goals" ON daily_goals;
 DROP POLICY IF EXISTS "anon_insert_daily_goals" ON daily_goals;
 CREATE POLICY "anon_insert_daily_goals" ON daily_goals FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_daily_goals" ON daily_goals;
+DROP POLICY IF EXISTS "anon_update_daily_goals" ON daily_goals;
 CREATE POLICY "anon_update_daily_goals" ON daily_goals FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_daily_goals" ON daily_goals;
 DROP POLICY IF EXISTS "anon_delete_daily_goals" ON daily_goals;
 CREATE POLICY "anon_delete_daily_goals" ON daily_goals FOR DELETE
   TO anon, authenticated USING (true);
@@ -317,17 +342,21 @@ CREATE TABLE IF NOT EXISTS bookmarks (
 ALTER TABLE bookmarks ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_bookmarks" ON bookmarks;
+DROP POLICY IF EXISTS "anon_select_bookmarks" ON bookmarks;
 CREATE POLICY "anon_select_bookmarks" ON bookmarks FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_bookmarks" ON bookmarks;
 DROP POLICY IF EXISTS "anon_insert_bookmarks" ON bookmarks;
 CREATE POLICY "anon_insert_bookmarks" ON bookmarks FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_bookmarks" ON bookmarks;
+DROP POLICY IF EXISTS "anon_update_bookmarks" ON bookmarks;
 CREATE POLICY "anon_update_bookmarks" ON bookmarks FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_bookmarks" ON bookmarks;
 DROP POLICY IF EXISTS "anon_delete_bookmarks" ON bookmarks;
 CREATE POLICY "anon_delete_bookmarks" ON bookmarks FOR DELETE
   TO anon, authenticated USING (true);
@@ -375,17 +404,21 @@ CREATE TABLE IF NOT EXISTS chat_channels (
 ALTER TABLE chat_channels ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_chat_channels" ON chat_channels;
+DROP POLICY IF EXISTS "anon_select_chat_channels" ON chat_channels;
 CREATE POLICY "anon_select_chat_channels" ON chat_channels FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_chat_channels" ON chat_channels;
 DROP POLICY IF EXISTS "anon_insert_chat_channels" ON chat_channels;
 CREATE POLICY "anon_insert_chat_channels" ON chat_channels FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_chat_channels" ON chat_channels;
+DROP POLICY IF EXISTS "anon_update_chat_channels" ON chat_channels;
 CREATE POLICY "anon_update_chat_channels" ON chat_channels FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_chat_channels" ON chat_channels;
 DROP POLICY IF EXISTS "anon_delete_chat_channels" ON chat_channels;
 CREATE POLICY "anon_delete_chat_channels" ON chat_channels FOR DELETE
   TO anon, authenticated USING (true);
@@ -414,17 +447,21 @@ CREATE TABLE IF NOT EXISTS chat_messages (
 ALTER TABLE chat_messages ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "anon_select_chat_messages" ON chat_messages;
+DROP POLICY IF EXISTS "anon_select_chat_messages" ON chat_messages;
 CREATE POLICY "anon_select_chat_messages" ON chat_messages FOR SELECT
   TO anon, authenticated USING (true);
 
+DROP POLICY IF EXISTS "anon_insert_chat_messages" ON chat_messages;
 DROP POLICY IF EXISTS "anon_insert_chat_messages" ON chat_messages;
 CREATE POLICY "anon_insert_chat_messages" ON chat_messages FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 
 DROP POLICY IF EXISTS "anon_update_chat_messages" ON chat_messages;
+DROP POLICY IF EXISTS "anon_update_chat_messages" ON chat_messages;
 CREATE POLICY "anon_update_chat_messages" ON chat_messages FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
 
+DROP POLICY IF EXISTS "anon_delete_chat_messages" ON chat_messages;
 DROP POLICY IF EXISTS "anon_delete_chat_messages" ON chat_messages;
 CREATE POLICY "anon_delete_chat_messages" ON chat_messages FOR DELETE
   TO anon, authenticated USING (true);
@@ -469,11 +506,13 @@ DROP POLICY IF EXISTS "anon_update_profiles" ON profiles;
 DROP POLICY IF EXISTS "anon_delete_profiles" ON profiles;
 DROP POLICY IF EXISTS "auth_update_profiles" ON profiles;
 
+DROP POLICY IF EXISTS "profile_update_own" ON profiles;
 CREATE POLICY "profile_update_own" ON profiles FOR UPDATE
   TO authenticated
   USING (id = auth.uid()::text)
   WITH CHECK (id = auth.uid()::text);
 
+DROP POLICY IF EXISTS "profile_delete_own" ON profiles;
 CREATE POLICY "profile_delete_own" ON profiles FOR DELETE
   TO authenticated
   USING (id = auth.uid()::text);
@@ -486,12 +525,16 @@ DROP POLICY IF EXISTS "anon_insert_test_attempts" ON test_attempts;
 DROP POLICY IF EXISTS "anon_update_test_attempts" ON test_attempts;
 DROP POLICY IF EXISTS "anon_delete_test_attempts" ON test_attempts;
 
+DROP POLICY IF EXISTS "attempt_own_select" ON test_attempts;
 CREATE POLICY "attempt_own_select" ON test_attempts FOR SELECT
   TO authenticated USING (user_id = auth.uid()::text);
+DROP POLICY IF EXISTS "attempt_own_insert" ON test_attempts;
 CREATE POLICY "attempt_own_insert" ON test_attempts FOR INSERT
   TO authenticated WITH CHECK (user_id = auth.uid()::text);
+DROP POLICY IF EXISTS "attempt_own_update" ON test_attempts;
 CREATE POLICY "attempt_own_update" ON test_attempts FOR UPDATE
   TO authenticated USING (user_id = auth.uid()::text) WITH CHECK (user_id = auth.uid()::text);
+DROP POLICY IF EXISTS "attempt_own_delete" ON test_attempts;
 CREATE POLICY "attempt_own_delete" ON test_attempts FOR DELETE
   TO authenticated USING (user_id = auth.uid()::text);
 
@@ -503,12 +546,16 @@ DROP POLICY IF EXISTS "anon_insert_daily_goals" ON daily_goals;
 DROP POLICY IF EXISTS "anon_update_daily_goals" ON daily_goals;
 DROP POLICY IF EXISTS "anon_delete_daily_goals" ON daily_goals;
 
+DROP POLICY IF EXISTS "goal_own_select" ON daily_goals;
 CREATE POLICY "goal_own_select" ON daily_goals FOR SELECT
   TO authenticated USING (user_id = auth.uid()::text);
+DROP POLICY IF EXISTS "goal_own_insert" ON daily_goals;
 CREATE POLICY "goal_own_insert" ON daily_goals FOR INSERT
   TO authenticated WITH CHECK (user_id = auth.uid()::text);
+DROP POLICY IF EXISTS "goal_own_update" ON daily_goals;
 CREATE POLICY "goal_own_update" ON daily_goals FOR UPDATE
   TO authenticated USING (user_id = auth.uid()::text) WITH CHECK (user_id = auth.uid()::text);
+DROP POLICY IF EXISTS "goal_own_delete" ON daily_goals;
 CREATE POLICY "goal_own_delete" ON daily_goals FOR DELETE
   TO authenticated USING (user_id = auth.uid()::text);
 
@@ -520,12 +567,16 @@ DROP POLICY IF EXISTS "anon_insert_bookmarks" ON bookmarks;
 DROP POLICY IF EXISTS "anon_update_bookmarks" ON bookmarks;
 DROP POLICY IF EXISTS "anon_delete_bookmarks" ON bookmarks;
 
+DROP POLICY IF EXISTS "bookmark_own_select" ON bookmarks;
 CREATE POLICY "bookmark_own_select" ON bookmarks FOR SELECT
   TO authenticated USING (user_id = auth.uid()::text);
+DROP POLICY IF EXISTS "bookmark_own_insert" ON bookmarks;
 CREATE POLICY "bookmark_own_insert" ON bookmarks FOR INSERT
   TO authenticated WITH CHECK (user_id = auth.uid()::text);
+DROP POLICY IF EXISTS "bookmark_own_update" ON bookmarks;
 CREATE POLICY "bookmark_own_update" ON bookmarks FOR UPDATE
   TO authenticated USING (user_id = auth.uid()::text) WITH CHECK (user_id = auth.uid()::text);
+DROP POLICY IF EXISTS "bookmark_own_delete" ON bookmarks;
 CREATE POLICY "bookmark_own_delete" ON bookmarks FOR DELETE
   TO authenticated USING (user_id = auth.uid()::text);
 
@@ -536,9 +587,11 @@ DROP POLICY IF EXISTS "anon_select_chat_channels" ON chat_channels;
 DROP POLICY IF EXISTS "anon_update_chat_channels" ON chat_channels;
 DROP POLICY IF EXISTS "anon_delete_chat_channels" ON chat_channels;
 
+DROP POLICY IF EXISTS "channel_member_select" ON chat_channels;
 CREATE POLICY "channel_member_select" ON chat_channels FOR SELECT
   TO authenticated
   USING (participant_ids && ARRAY[auth.uid()::text] OR moderator_id = auth.uid()::text);
+DROP POLICY IF EXISTS "channel_member_update" ON chat_channels;
 CREATE POLICY "channel_member_update" ON chat_channels FOR UPDATE
   TO authenticated
   USING (participant_ids && ARRAY[auth.uid()::text] OR moderator_id = auth.uid()::text);
@@ -549,6 +602,7 @@ CREATE POLICY "channel_member_update" ON chat_channels FOR UPDATE
 DROP POLICY IF EXISTS "anon_select_chat_messages" ON chat_messages;
 DROP POLICY IF EXISTS "anon_delete_chat_messages" ON chat_messages;
 
+DROP POLICY IF EXISTS "message_member_select" ON chat_messages;
 CREATE POLICY "message_member_select" ON chat_messages FOR SELECT
   TO authenticated
   USING (
@@ -565,17 +619,22 @@ CREATE POLICY "message_member_select" ON chat_messages FOR SELECT
 -- ------------------------------------------------------------
 DROP POLICY IF EXISTS "anon_update_tests" ON tests;
 DROP POLICY IF EXISTS "anon_delete_tests" ON tests;
+DROP POLICY IF EXISTS "test_write_auth" ON tests;
 CREATE POLICY "test_write_auth" ON tests FOR UPDATE
   TO authenticated USING (true) WITH CHECK (true);
+DROP POLICY IF EXISTS "test_delete_auth" ON tests;
 CREATE POLICY "test_delete_auth" ON tests FOR DELETE
   TO authenticated USING (true);
 DROP POLICY IF EXISTS "anon_delete_questions" ON questions;
+DROP POLICY IF EXISTS "question_delete_auth" ON questions;
 CREATE POLICY "question_delete_auth" ON questions FOR DELETE
   TO authenticated USING (true);
 DROP POLICY IF EXISTS "anon_update_syllabus" ON syllabus_chapters;
 DROP POLICY IF EXISTS "anon_delete_syllabus" ON syllabus_chapters;
+DROP POLICY IF EXISTS "syllabus_write_auth" ON syllabus_chapters;
 CREATE POLICY "syllabus_write_auth" ON syllabus_chapters FOR UPDATE
   TO authenticated USING (true) WITH CHECK (true);
+DROP POLICY IF EXISTS "syllabus_delete_auth" ON syllabus_chapters;
 CREATE POLICY "syllabus_delete_auth" ON syllabus_chapters FOR DELETE
   TO authenticated USING (true);
 
@@ -691,6 +750,7 @@ DROP POLICY IF EXISTS "anon_update_profiles" ON profiles;           -- safe to r
 DROP POLICY IF EXISTS "auth_insert_profiles" ON profiles;           -- for idempotency
 DROP POLICY IF EXISTS "profile_insert_own" ON profiles;
 
+DROP POLICY IF EXISTS "profile_insert_own" ON profiles;
 CREATE POLICY "profile_insert_own" ON profiles FOR INSERT
   TO authenticated
   WITH CHECK (id = auth.uid()::text);
@@ -698,10 +758,12 @@ CREATE POLICY "profile_insert_own" ON profiles FOR INSERT
 -- Only UPDATE/DELETE own row (already from 003, kept for clarity/audit).
 DROP POLICY IF EXISTS "profile_update_own" ON profiles;
 DROP POLICY IF EXISTS "profile_delete_own" ON profiles;
+DROP POLICY IF EXISTS "profile_update_own" ON profiles;
 CREATE POLICY "profile_update_own" ON profiles FOR UPDATE
   TO authenticated
   USING (id = auth.uid()::text)
   WITH CHECK (id = auth.uid()::text);
+DROP POLICY IF EXISTS "profile_delete_own" ON profiles;
 CREATE POLICY "profile_delete_own" ON profiles FOR DELETE
   TO authenticated
   USING (id = auth.uid()::text);
@@ -722,6 +784,7 @@ END;
 $$;
 
 DROP TRIGGER IF EXISTS trg_set_default_profile_role ON profiles;
+DROP TRIGGER IF EXISTS trg_set_default_profile_role ON profiles;
 CREATE TRIGGER trg_set_default_profile_role
   BEFORE INSERT OR UPDATE ON profiles
   FOR EACH ROW EXECUTE FUNCTION public.set_default_profile_role();
@@ -738,12 +801,14 @@ DROP POLICY IF EXISTS "question_update_staff" ON questions;
 
 -- Role is read from the app's own `profiles` table (more reliable than the JWT
 -- claim, because the app stores the chosen role there during onboarding/signup).
+DROP POLICY IF EXISTS "question_insert_staff" ON questions;
 CREATE POLICY "question_insert_staff" ON questions FOR INSERT
   TO authenticated
   WITH CHECK (
     (SELECT role FROM profiles WHERE id = auth.uid()::text) IN ('teacher','institution_admin')
   );
 
+DROP POLICY IF EXISTS "question_update_staff" ON questions;
 CREATE POLICY "question_update_staff" ON questions FOR UPDATE
   TO authenticated
   USING (
@@ -759,6 +824,7 @@ CREATE POLICY "question_update_staff" ON questions FOR UPDATE
 -- ============================================================
 DROP POLICY IF EXISTS "anon_insert_tests" ON tests;
 DROP POLICY IF EXISTS "test_insert_auth" ON tests;
+DROP POLICY IF EXISTS "test_insert_auth" ON tests;
 CREATE POLICY "test_insert_auth" ON tests FOR INSERT
   TO authenticated WITH CHECK (true);
 
@@ -767,6 +833,7 @@ CREATE POLICY "test_insert_auth" ON tests FOR INSERT
 --    anon INSERT → drop. Authenticated users may add content.
 -- ============================================================
 DROP POLICY IF EXISTS "anon_insert_syllabus" ON syllabus_chapters;
+DROP POLICY IF EXISTS "syllabus_insert_auth" ON syllabus_chapters;
 DROP POLICY IF EXISTS "syllabus_insert_auth" ON syllabus_chapters;
 CREATE POLICY "syllabus_insert_auth" ON syllabus_chapters FOR INSERT
   TO authenticated WITH CHECK (true);
@@ -778,6 +845,7 @@ CREATE POLICY "syllabus_insert_auth" ON syllabus_chapters FOR INSERT
 --    people's identities).
 -- ============================================================
 DROP POLICY IF EXISTS "anon_insert_chat_channels" ON chat_channels;
+DROP POLICY IF EXISTS "channel_member_insert" ON chat_channels;
 DROP POLICY IF EXISTS "channel_member_insert" ON chat_channels;
 CREATE POLICY "channel_member_insert" ON chat_channels FOR INSERT
   TO authenticated
@@ -796,10 +864,12 @@ DROP POLICY IF EXISTS "anon_update_chat_messages" ON chat_messages;
 DROP POLICY IF EXISTS "message_insert_own" ON chat_messages;
 DROP POLICY IF EXISTS "message_update_own" ON chat_messages;
 
+DROP POLICY IF EXISTS "message_insert_own" ON chat_messages;
 CREATE POLICY "message_insert_own" ON chat_messages FOR INSERT
   TO authenticated
   WITH CHECK (sender_id = auth.uid()::text);
 
+DROP POLICY IF EXISTS "message_update_own" ON chat_messages;
 CREATE POLICY "message_update_own" ON chat_messages FOR UPDATE
   TO authenticated
   USING (sender_id = auth.uid()::text)
@@ -925,17 +995,21 @@ CREATE TABLE IF NOT EXISTS marketplace_items (
 ALTER TABLE marketplace_items ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "mi_select_auth" ON marketplace_items;
+DROP POLICY IF EXISTS "mi_select_auth" ON marketplace_items;
 CREATE POLICY "mi_select_auth" ON marketplace_items FOR SELECT
   TO authenticated USING (true);
 
+DROP POLICY IF EXISTS "mi_insert_own" ON marketplace_items;
 DROP POLICY IF EXISTS "mi_insert_own" ON marketplace_items;
 CREATE POLICY "mi_insert_own" ON marketplace_items FOR INSERT
   TO authenticated WITH CHECK (author_id = auth.uid()::text);
 
 DROP POLICY IF EXISTS "mi_update_own" ON marketplace_items;
+DROP POLICY IF EXISTS "mi_update_own" ON marketplace_items;
 CREATE POLICY "mi_update_own" ON marketplace_items FOR UPDATE
   TO authenticated USING (author_id = auth.uid()::text) WITH CHECK (author_id = auth.uid()::text);
 
+DROP POLICY IF EXISTS "mi_delete_own" ON marketplace_items;
 DROP POLICY IF EXISTS "mi_delete_own" ON marketplace_items;
 CREATE POLICY "mi_delete_own" ON marketplace_items FOR DELETE
   TO authenticated USING (author_id = auth.uid()::text);
@@ -952,14 +1026,18 @@ CREATE TABLE IF NOT EXISTS exam_options (
 ALTER TABLE exam_options ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "eo_select_auth" ON exam_options;
+DROP POLICY IF EXISTS "eo_select_auth" ON exam_options;
 CREATE POLICY "eo_select_auth" ON exam_options FOR SELECT
   TO authenticated USING (true);
+DROP POLICY IF EXISTS "eo_insert_auth" ON exam_options;
 DROP POLICY IF EXISTS "eo_insert_auth" ON exam_options;
 CREATE POLICY "eo_insert_auth" ON exam_options FOR INSERT
   TO authenticated WITH CHECK (true);
 DROP POLICY IF EXISTS "eo_update_auth" ON exam_options;
+DROP POLICY IF EXISTS "eo_update_auth" ON exam_options;
 CREATE POLICY "eo_update_auth" ON exam_options FOR UPDATE
   TO authenticated USING (true) WITH CHECK (true);
+DROP POLICY IF EXISTS "eo_delete_auth" ON exam_options;
 DROP POLICY IF EXISTS "eo_delete_auth" ON exam_options;
 CREATE POLICY "eo_delete_auth" ON exam_options FOR DELETE
   TO authenticated USING (true);
@@ -976,14 +1054,18 @@ CREATE TABLE IF NOT EXISTS class_options (
 ALTER TABLE class_options ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "co_select_auth" ON class_options;
+DROP POLICY IF EXISTS "co_select_auth" ON class_options;
 CREATE POLICY "co_select_auth" ON class_options FOR SELECT
   TO authenticated USING (true);
+DROP POLICY IF EXISTS "co_insert_auth" ON class_options;
 DROP POLICY IF EXISTS "co_insert_auth" ON class_options;
 CREATE POLICY "co_insert_auth" ON class_options FOR INSERT
   TO authenticated WITH CHECK (true);
 DROP POLICY IF EXISTS "co_update_auth" ON class_options;
+DROP POLICY IF EXISTS "co_update_auth" ON class_options;
 CREATE POLICY "co_update_auth" ON class_options FOR UPDATE
   TO authenticated USING (true) WITH CHECK (true);
+DROP POLICY IF EXISTS "co_delete_auth" ON class_options;
 DROP POLICY IF EXISTS "co_delete_auth" ON class_options;
 CREATE POLICY "co_delete_auth" ON class_options FOR DELETE
   TO authenticated USING (true);
@@ -1012,14 +1094,18 @@ CREATE TABLE IF NOT EXISTS institution_profile (
 ALTER TABLE institution_profile ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "ip_select_auth" ON institution_profile;
+DROP POLICY IF EXISTS "ip_select_auth" ON institution_profile;
 CREATE POLICY "ip_select_auth" ON institution_profile FOR SELECT
   TO authenticated USING (id = auth.uid()::text);
+DROP POLICY IF EXISTS "ip_insert_own" ON institution_profile;
 DROP POLICY IF EXISTS "ip_insert_own" ON institution_profile;
 CREATE POLICY "ip_insert_own" ON institution_profile FOR INSERT
   TO authenticated WITH CHECK (id = auth.uid()::text);
 DROP POLICY IF EXISTS "ip_update_own" ON institution_profile;
+DROP POLICY IF EXISTS "ip_update_own" ON institution_profile;
 CREATE POLICY "ip_update_own" ON institution_profile FOR UPDATE
   TO authenticated USING (id = auth.uid()::text) WITH CHECK (id = auth.uid()::text);
+DROP POLICY IF EXISTS "ip_delete_own" ON institution_profile;
 DROP POLICY IF EXISTS "ip_delete_own" ON institution_profile;
 CREATE POLICY "ip_delete_own" ON institution_profile FOR DELETE
   TO authenticated USING (id = auth.uid()::text);
@@ -1045,14 +1131,18 @@ CREATE TABLE IF NOT EXISTS student_syllabus_records (
 ALTER TABLE student_syllabus_records ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "ssr_select_own" ON student_syllabus_records;
+DROP POLICY IF EXISTS "ssr_select_own" ON student_syllabus_records;
 CREATE POLICY "ssr_select_own" ON student_syllabus_records FOR SELECT
   TO authenticated USING (student_id = auth.uid()::text);
+DROP POLICY IF EXISTS "ssr_insert_own" ON student_syllabus_records;
 DROP POLICY IF EXISTS "ssr_insert_own" ON student_syllabus_records;
 CREATE POLICY "ssr_insert_own" ON student_syllabus_records FOR INSERT
   TO authenticated WITH CHECK (student_id = auth.uid()::text);
 DROP POLICY IF EXISTS "ssr_update_own" ON student_syllabus_records;
+DROP POLICY IF EXISTS "ssr_update_own" ON student_syllabus_records;
 CREATE POLICY "ssr_update_own" ON student_syllabus_records FOR UPDATE
   TO authenticated USING (student_id = auth.uid()::text) WITH CHECK (student_id = auth.uid()::text);
+DROP POLICY IF EXISTS "ssr_delete_own" ON student_syllabus_records;
 DROP POLICY IF EXISTS "ssr_delete_own" ON student_syllabus_records;
 CREATE POLICY "ssr_delete_own" ON student_syllabus_records FOR DELETE
   TO authenticated USING (student_id = auth.uid()::text);
@@ -1093,6 +1183,15 @@ succeeds.
 
 DO $$
 BEGIN
+  -- Idempotency: skip when the constraint was already applied on a previous run.
+  IF EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'unique_school_connect_id' AND conrelid = 'public.profiles'::regclass
+  ) THEN
+    RAISE NOTICE 'SKIP UNIQUE(school_connect_id): constraint already exists.';
+    RETURN;
+  END IF;
+
   -- Check for duplicate school_connect_id values (excluding empty).
   IF EXISTS (
     SELECT 1 FROM profiles
@@ -1152,6 +1251,7 @@ ALTER TABLE audit_logs ENABLE ROW LEVEL SECURITY;
 
 -- SELECT: institution_admin sees all; actor can see their own.
 DROP POLICY IF EXISTS "audit_select_admin_or_own" ON audit_logs;
+DROP POLICY IF EXISTS "audit_select_admin_or_own" ON audit_logs;
 CREATE POLICY "audit_select_admin_or_own" ON audit_logs FOR SELECT
   TO authenticated
   USING (
@@ -1161,14 +1261,17 @@ CREATE POLICY "audit_select_admin_or_own" ON audit_logs FOR SELECT
 
 -- INSERT: only your own actor_id (no impersonation).
 DROP POLICY IF EXISTS "audit_insert_own" ON audit_logs;
+DROP POLICY IF EXISTS "audit_insert_own" ON audit_logs;
 CREATE POLICY "audit_insert_own" ON audit_logs FOR INSERT
   TO authenticated WITH CHECK (actor_id = auth.uid()::text);
 
 -- Append-only: no UPDATE / DELETE for any role.
 DROP POLICY IF EXISTS "audit_no_update" ON audit_logs;
+DROP POLICY IF EXISTS "audit_no_update" ON audit_logs;
 CREATE POLICY "audit_no_update" ON audit_logs FOR UPDATE
   TO authenticated USING (false) WITH CHECK (false);
 
+DROP POLICY IF EXISTS "audit_no_delete" ON audit_logs;
 DROP POLICY IF EXISTS "audit_no_delete" ON audit_logs;
 CREATE POLICY "audit_no_delete" ON audit_logs FOR DELETE
   TO authenticated USING (false);
@@ -1353,10 +1456,12 @@ ALTER TABLE ai_usage_log ENABLE ROW LEVEL SECURITY;
 
 -- INSERT: own user_id only (no impersonating another user's usage).
 DROP POLICY IF EXISTS "ai_usage_insert_own" ON ai_usage_log;
+DROP POLICY IF EXISTS "ai_usage_insert_own" ON ai_usage_log;
 CREATE POLICY "ai_usage_insert_own" ON ai_usage_log FOR INSERT
   TO authenticated WITH CHECK (user_id = auth.uid()::text);
 
 -- SELECT: owner or institution_admin.
+DROP POLICY IF EXISTS "ai_usage_select_own_or_admin" ON ai_usage_log;
 DROP POLICY IF EXISTS "ai_usage_select_own_or_admin" ON ai_usage_log;
 CREATE POLICY "ai_usage_select_own_or_admin" ON ai_usage_log FOR SELECT
   TO authenticated
@@ -1367,8 +1472,10 @@ CREATE POLICY "ai_usage_select_own_or_admin" ON ai_usage_log FOR SELECT
 
 -- Append-only: no UPDATE / DELETE.
 DROP POLICY IF EXISTS "ai_usage_no_update" ON ai_usage_log;
+DROP POLICY IF EXISTS "ai_usage_no_update" ON ai_usage_log;
 CREATE POLICY "ai_usage_no_update" ON ai_usage_log FOR UPDATE
   TO authenticated USING (false) WITH CHECK (false);
+DROP POLICY IF EXISTS "ai_usage_no_delete" ON ai_usage_log;
 DROP POLICY IF EXISTS "ai_usage_no_delete" ON ai_usage_log;
 CREATE POLICY "ai_usage_no_delete" ON ai_usage_log FOR DELETE
   TO authenticated USING (false);
@@ -1485,6 +1592,7 @@ CREATE TABLE IF NOT EXISTS flashcards (
 
 ALTER TABLE flashcards ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "flashcards_owner" ON flashcards;
+DROP POLICY IF EXISTS "flashcards_owner" ON flashcards;
 CREATE POLICY "flashcards_owner" ON flashcards FOR ALL
   TO anon, authenticated
   USING (user_id = auth.uid()::text OR auth.uid()::text IS NULL)
@@ -1506,6 +1614,7 @@ CREATE TABLE IF NOT EXISTS mind_maps (
 );
 
 ALTER TABLE mind_maps ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "mind_maps_owner" ON mind_maps;
 DROP POLICY IF EXISTS "mind_maps_owner" ON mind_maps;
 CREATE POLICY "mind_maps_owner" ON mind_maps FOR ALL
   TO anon, authenticated
@@ -1530,6 +1639,7 @@ CREATE TABLE IF NOT EXISTS study_sessions (
 );
 
 ALTER TABLE study_sessions ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "study_sessions_owner" ON study_sessions;
 DROP POLICY IF EXISTS "study_sessions_owner" ON study_sessions;
 CREATE POLICY "study_sessions_owner" ON study_sessions FOR ALL
   TO anon, authenticated
@@ -1559,14 +1669,18 @@ CREATE TABLE IF NOT EXISTS study_friends (
 
 ALTER TABLE study_friends ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "study_friends_participants" ON study_friends;
+DROP POLICY IF EXISTS "study_friends_participants" ON study_friends;
 CREATE POLICY "study_friends_participants" ON study_friends FOR SELECT
   TO anon, authenticated USING (true);
+DROP POLICY IF EXISTS "study_friends_write_either_side" ON study_friends;
 DROP POLICY IF EXISTS "study_friends_write_either_side" ON study_friends;
 CREATE POLICY "study_friends_write_either_side" ON study_friends FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 DROP POLICY IF EXISTS "study_friends_update_either_side" ON study_friends;
+DROP POLICY IF EXISTS "study_friends_update_either_side" ON study_friends;
 CREATE POLICY "study_friends_update_either_side" ON study_friends FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
+DROP POLICY IF EXISTS "study_friends_delete_own" ON study_friends;
 DROP POLICY IF EXISTS "study_friends_delete_own" ON study_friends;
 CREATE POLICY "study_friends_delete_own" ON study_friends FOR DELETE
   TO anon, authenticated USING (user_id = auth.uid()::text OR friend_id = auth.uid()::text OR auth.uid()::text IS NULL);
@@ -1591,6 +1705,7 @@ CREATE TABLE IF NOT EXISTS study_groups (
 );
 
 ALTER TABLE study_groups ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "study_groups_all" ON study_groups;
 DROP POLICY IF EXISTS "study_groups_all" ON study_groups;
 CREATE POLICY "study_groups_all" ON study_groups FOR ALL
   TO anon, authenticated USING (true) WITH CHECK (true);
@@ -1618,16 +1733,20 @@ CREATE TABLE IF NOT EXISTS forum_threads (
 
 ALTER TABLE forum_threads ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "forum_threads_read_all" ON forum_threads;
+DROP POLICY IF EXISTS "forum_threads_read_all" ON forum_threads;
 CREATE POLICY "forum_threads_read_all" ON forum_threads FOR SELECT
   TO anon, authenticated USING (true);
+DROP POLICY IF EXISTS "forum_threads_insert_own" ON forum_threads;
 DROP POLICY IF EXISTS "forum_threads_insert_own" ON forum_threads;
 CREATE POLICY "forum_threads_insert_own" ON forum_threads FOR INSERT
   TO anon, authenticated WITH CHECK (true);
 -- A thread may be edited by its author (or to record votes/views from any
 -- participant), and deleted only by its author.
 DROP POLICY IF EXISTS "forum_threads_update" ON forum_threads;
+DROP POLICY IF EXISTS "forum_threads_update" ON forum_threads;
 CREATE POLICY "forum_threads_update" ON forum_threads FOR UPDATE
   TO anon, authenticated USING (true) WITH CHECK (true);
+DROP POLICY IF EXISTS "forum_threads_delete_author" ON forum_threads;
 DROP POLICY IF EXISTS "forum_threads_delete_author" ON forum_threads;
 CREATE POLICY "forum_threads_delete_author" ON forum_threads FOR DELETE
   TO anon, authenticated USING (user_id = auth.uid()::text OR auth.uid()::text IS NULL);

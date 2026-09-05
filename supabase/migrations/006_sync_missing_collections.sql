@@ -51,17 +51,21 @@ CREATE TABLE IF NOT EXISTS marketplace_items (
 ALTER TABLE marketplace_items ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "mi_select_auth" ON marketplace_items;
+DROP POLICY IF EXISTS "mi_select_auth" ON marketplace_items;
 CREATE POLICY "mi_select_auth" ON marketplace_items FOR SELECT
   TO authenticated USING (true);
 
+DROP POLICY IF EXISTS "mi_insert_own" ON marketplace_items;
 DROP POLICY IF EXISTS "mi_insert_own" ON marketplace_items;
 CREATE POLICY "mi_insert_own" ON marketplace_items FOR INSERT
   TO authenticated WITH CHECK (author_id = auth.uid()::text);
 
 DROP POLICY IF EXISTS "mi_update_own" ON marketplace_items;
+DROP POLICY IF EXISTS "mi_update_own" ON marketplace_items;
 CREATE POLICY "mi_update_own" ON marketplace_items FOR UPDATE
   TO authenticated USING (author_id = auth.uid()::text) WITH CHECK (author_id = auth.uid()::text);
 
+DROP POLICY IF EXISTS "mi_delete_own" ON marketplace_items;
 DROP POLICY IF EXISTS "mi_delete_own" ON marketplace_items;
 CREATE POLICY "mi_delete_own" ON marketplace_items FOR DELETE
   TO authenticated USING (author_id = auth.uid()::text);
@@ -78,14 +82,18 @@ CREATE TABLE IF NOT EXISTS exam_options (
 ALTER TABLE exam_options ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "eo_select_auth" ON exam_options;
+DROP POLICY IF EXISTS "eo_select_auth" ON exam_options;
 CREATE POLICY "eo_select_auth" ON exam_options FOR SELECT
   TO authenticated USING (true);
+DROP POLICY IF EXISTS "eo_insert_auth" ON exam_options;
 DROP POLICY IF EXISTS "eo_insert_auth" ON exam_options;
 CREATE POLICY "eo_insert_auth" ON exam_options FOR INSERT
   TO authenticated WITH CHECK (true);
 DROP POLICY IF EXISTS "eo_update_auth" ON exam_options;
+DROP POLICY IF EXISTS "eo_update_auth" ON exam_options;
 CREATE POLICY "eo_update_auth" ON exam_options FOR UPDATE
   TO authenticated USING (true) WITH CHECK (true);
+DROP POLICY IF EXISTS "eo_delete_auth" ON exam_options;
 DROP POLICY IF EXISTS "eo_delete_auth" ON exam_options;
 CREATE POLICY "eo_delete_auth" ON exam_options FOR DELETE
   TO authenticated USING (true);
@@ -102,14 +110,18 @@ CREATE TABLE IF NOT EXISTS class_options (
 ALTER TABLE class_options ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "co_select_auth" ON class_options;
+DROP POLICY IF EXISTS "co_select_auth" ON class_options;
 CREATE POLICY "co_select_auth" ON class_options FOR SELECT
   TO authenticated USING (true);
+DROP POLICY IF EXISTS "co_insert_auth" ON class_options;
 DROP POLICY IF EXISTS "co_insert_auth" ON class_options;
 CREATE POLICY "co_insert_auth" ON class_options FOR INSERT
   TO authenticated WITH CHECK (true);
 DROP POLICY IF EXISTS "co_update_auth" ON class_options;
+DROP POLICY IF EXISTS "co_update_auth" ON class_options;
 CREATE POLICY "co_update_auth" ON class_options FOR UPDATE
   TO authenticated USING (true) WITH CHECK (true);
+DROP POLICY IF EXISTS "co_delete_auth" ON class_options;
 DROP POLICY IF EXISTS "co_delete_auth" ON class_options;
 CREATE POLICY "co_delete_auth" ON class_options FOR DELETE
   TO authenticated USING (true);
@@ -138,14 +150,18 @@ CREATE TABLE IF NOT EXISTS institution_profile (
 ALTER TABLE institution_profile ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "ip_select_auth" ON institution_profile;
+DROP POLICY IF EXISTS "ip_select_auth" ON institution_profile;
 CREATE POLICY "ip_select_auth" ON institution_profile FOR SELECT
   TO authenticated USING (id = auth.uid()::text);
+DROP POLICY IF EXISTS "ip_insert_own" ON institution_profile;
 DROP POLICY IF EXISTS "ip_insert_own" ON institution_profile;
 CREATE POLICY "ip_insert_own" ON institution_profile FOR INSERT
   TO authenticated WITH CHECK (id = auth.uid()::text);
 DROP POLICY IF EXISTS "ip_update_own" ON institution_profile;
+DROP POLICY IF EXISTS "ip_update_own" ON institution_profile;
 CREATE POLICY "ip_update_own" ON institution_profile FOR UPDATE
   TO authenticated USING (id = auth.uid()::text) WITH CHECK (id = auth.uid()::text);
+DROP POLICY IF EXISTS "ip_delete_own" ON institution_profile;
 DROP POLICY IF EXISTS "ip_delete_own" ON institution_profile;
 CREATE POLICY "ip_delete_own" ON institution_profile FOR DELETE
   TO authenticated USING (id = auth.uid()::text);
@@ -171,14 +187,18 @@ CREATE TABLE IF NOT EXISTS student_syllabus_records (
 ALTER TABLE student_syllabus_records ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "ssr_select_own" ON student_syllabus_records;
+DROP POLICY IF EXISTS "ssr_select_own" ON student_syllabus_records;
 CREATE POLICY "ssr_select_own" ON student_syllabus_records FOR SELECT
   TO authenticated USING (student_id = auth.uid()::text);
+DROP POLICY IF EXISTS "ssr_insert_own" ON student_syllabus_records;
 DROP POLICY IF EXISTS "ssr_insert_own" ON student_syllabus_records;
 CREATE POLICY "ssr_insert_own" ON student_syllabus_records FOR INSERT
   TO authenticated WITH CHECK (student_id = auth.uid()::text);
 DROP POLICY IF EXISTS "ssr_update_own" ON student_syllabus_records;
+DROP POLICY IF EXISTS "ssr_update_own" ON student_syllabus_records;
 CREATE POLICY "ssr_update_own" ON student_syllabus_records FOR UPDATE
   TO authenticated USING (student_id = auth.uid()::text) WITH CHECK (student_id = auth.uid()::text);
+DROP POLICY IF EXISTS "ssr_delete_own" ON student_syllabus_records;
 DROP POLICY IF EXISTS "ssr_delete_own" ON student_syllabus_records;
 CREATE POLICY "ssr_delete_own" ON student_syllabus_records FOR DELETE
   TO authenticated USING (student_id = auth.uid()::text);

@@ -35,6 +35,7 @@ ALTER TABLE audit_logs ENABLE ROW LEVEL SECURITY;
 
 -- SELECT: institution_admin sees all; actor can see their own.
 DROP POLICY IF EXISTS "audit_select_admin_or_own" ON audit_logs;
+DROP POLICY IF EXISTS "audit_select_admin_or_own" ON audit_logs;
 CREATE POLICY "audit_select_admin_or_own" ON audit_logs FOR SELECT
   TO authenticated
   USING (
@@ -44,14 +45,17 @@ CREATE POLICY "audit_select_admin_or_own" ON audit_logs FOR SELECT
 
 -- INSERT: only your own actor_id (no impersonation).
 DROP POLICY IF EXISTS "audit_insert_own" ON audit_logs;
+DROP POLICY IF EXISTS "audit_insert_own" ON audit_logs;
 CREATE POLICY "audit_insert_own" ON audit_logs FOR INSERT
   TO authenticated WITH CHECK (actor_id = auth.uid()::text);
 
 -- Append-only: no UPDATE / DELETE for any role.
 DROP POLICY IF EXISTS "audit_no_update" ON audit_logs;
+DROP POLICY IF EXISTS "audit_no_update" ON audit_logs;
 CREATE POLICY "audit_no_update" ON audit_logs FOR UPDATE
   TO authenticated USING (false) WITH CHECK (false);
 
+DROP POLICY IF EXISTS "audit_no_delete" ON audit_logs;
 DROP POLICY IF EXISTS "audit_no_delete" ON audit_logs;
 CREATE POLICY "audit_no_delete" ON audit_logs FOR DELETE
   TO authenticated USING (false);
