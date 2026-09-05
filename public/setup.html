@@ -45,14 +45,15 @@
     ✅ Production build verified
   </div>
 
-  <h2>STEP 1 — Database: pehle RESET, phir SETUP <span class="pill next">AB YE KARO</span></h2>
+  <h2>STEP 1 — Database: 4 parts (1 → 2 → 3 → 4 order me) <span class="pill next">AB YE KARO</span></h2>
   <div class="card warn">
-    <div class="step"><div class="n">1</div><div><b>Pehle ye zaroor karna hai:</b> aapke project me purane schema ki tables hain (<code>teachers</code>, <code>subscriptions</code>, purani <code>profiles</code>/<code>test_attempts</code>). Isi liye <code>column "user_id" does not exist</code> aa raha hai. Naya setup purani tables ko skip kar deta hai — isliye pehle reset.</div></div>
-    <div class="step"><div class="n">2</div><div>Preview ke address bar me kholo: <code class="big copy">/reset_public.sql?v=5</code> → poora select (Ctrl+A) → copy (Ctrl+C)</div></div>
-    <div class="step"><div class="n">3</div><div>Supabase Dashboard → <b>SQL Editor</b> → <b>New query</b> → paste → <b>Run</b> (6 statements green honi chahiye)</div></div>
-    <div class="step"><div class="n">4</div><div>Ab address bar me: <code class="big copy">/dashboard_setup.sql?v=5</code> → poora select → copy</div></div>
-    <div class="step"><div class="n">5</div><div>SQL Editor me <b>dobara New query</b> → paste → <b>Run</b> (451 statements green honi chahiye — 2-3 minute lag sakte hain)</div></div>
-    <div class="step"><div class="n">6</div><div><b>Bata do "check karo"</b> — main remote se verify kar dunga ki saari tables ban gayi. ✅</div></div>
+    <div class="step"><div class="n">1</div><div><b>Note:</b> aapke project me pehle purane schema ki tables thi — reset se wo hatai hain. Ab naye tables banane hain. Purani 70KB file ki paste cut ho sakti thi, isliye ab <b>4 chhote parts</b> hain — har ek alag "New query" me run karo.</div></div>
+    <div class="step"><div class="n">2</div><div>Preview me kholo: <code class="big copy">/setup_part1.sql?v=6</code> → poora select (Ctrl+A) → copy → Supabase <b>SQL Editor → New query</b> → paste → <b>Run</b> (Success)</div></div>
+    <div class="step"><div class="n">3</div><div>Phir: <code class="big copy">/setup_part2.sql?v=6</code> → copy → <b>New query</b> → paste → <b>Run</b> (Success)</div></div>
+    <div class="step"><div class="n">4</div><div>Phir: <code class="big copy">/setup_part3.sql?v=6</code> → copy → <b>New query</b> → paste → <b>Run</b> (Success)</div></div>
+    <div class="step"><div class="n">5</div><div>Aakhri: <code class="big copy">/setup_part4.sql?v=6</code> → copy → <b>New query</b> → paste → <b>Run</b> (Success)</div></div>
+    <div class="step"><div class="n">6</div><div><b>Verify karna?</b> SQL Editor me ye chhota query chalao: <code class="copy">SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY 1;</code> — 23 tables ka list aayega. Screenshot/number bhej dena.</div></div>
+    <div class="step"><div class="n">7</div><div><b>Bata do "check karo"</b> — main remote se verify kar lunga ki saari tables + policies sahi hain. ✅</div></div>
   </div>
 
   <h2>STEP 2 — Supabase Auth settings <span class="pill todo">~10 min</span></h2>
