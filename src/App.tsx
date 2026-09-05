@@ -8,6 +8,9 @@
  */
 import React, { Suspense, lazy } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
+// Study layer (flashcards / mind maps / sessions / goals) lives in its own
+// provider so a dashboard mount never waits on it.
+import { StudyProvider } from './context/StudyContext';
 // ✨ Animation: AnimatePresence drives smooth fade transitions between views (spec #8)
 import { AnimatePresence } from 'motion/react';
 import { PageTransition } from './components/ui/animations';
@@ -70,6 +73,17 @@ const StudentMarketplaceView = lazy(() =>
   import('./components/marketplace/StudentMarketplaceView').then((m) => ({ default: m.StudentMarketplaceView }))
 );
 const AITools = lazy(() => import('./components/ai/AITools').then((m) => ({ default: m.AITools })));
+const MindMapView = lazy(() => import('./components/mindmap/MindMapView').then((m) => ({ default: m.MindMapView })));
+const StudyAnalyticsView = lazy(() =>
+  import('./components/analytics/StudyAnalyticsView').then((m) => ({ default: m.StudyAnalyticsView }))
+);
+const FriendsView = lazy(() =>
+  import('./components/social/FriendsView').then((m) => ({ default: m.FriendsView }))
+);
+const StudyGroupsView = lazy(() =>
+  import('./components/social/StudyGroupsView').then((m) => ({ default: m.StudyGroupsView }))
+);
+const ForumView = lazy(() => import('./components/forum/ForumView').then((m) => ({ default: m.ForumView })));
 const ConnectAIAssistant = lazy(() =>
   import('./components/ai/ConnectAIAssistant').then((m) => ({ default: m.ConnectAIAssistant }))
 );
@@ -123,6 +137,17 @@ const useActiveViewElement = (): React.ReactNode => {
       return <DailyGoalsTracker />;
     case 'ai-tools':
       return <AITools />;
+    // ----- Study layer & community (added with the 12-feature build-out) -----
+    case 'mind-maps':
+      return <MindMapView />;
+    case 'analytics':
+      return <StudyAnalyticsView />;
+    case 'friends':
+      return <FriendsView />;
+    case 'study-groups':
+      return <StudyGroupsView />;
+    case 'forum':
+      return <ForumView />;
     // ----- Legal -----
     case 'tos':
       return <LegalPage kind="terms" />;
@@ -271,7 +296,9 @@ const AppShell: React.FC = () => {
 export default function App() {
   return (
     <AppProvider>
-      <AppShell />
+      <StudyProvider>
+        <AppShell />
+      </StudyProvider>
     </AppProvider>
   );
 }

@@ -305,6 +305,11 @@ export const PYQExplorer: React.FC = () => {
                         <Sparkles className="w-3.5 h-3.5 text-blue-400" />
                         <span>Connect AI Intuition & Shortcut Trick</span>
                       </div>
+                      {aiExp.note && (
+                        <p className="text-[11px] text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded p-2">
+                          {aiExp.note}
+                        </p>
+                      )}
                       <p className="text-slate-300 font-medium"><RichText text={aiExp.intuition} /></p>
                       <div className="text-amber-300 font-mono text-[11px] bg-slate-900 p-2 rounded border border-slate-800">
                         <strong>Shortcut Trick:</strong> <RichText text={aiExp.shortcutTrick} />

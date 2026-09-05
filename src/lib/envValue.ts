@@ -1,0 +1,36 @@
+/**
+ * One rule for "is this environment variable actually configured?"
+ *
+ * Shared by the browser config (`src/lib/config.ts`) and `server.ts` on purpose:
+ * the two must never disagree about what counts as set, or the client will
+ * switch out of demo mode while the server still thinks it is in it.
+ *
+ * A value that still carries tutorial placeholder text (`your_supabase_url`,
+ * `changeme`, `<paste me>`) is a to-do, not a configuration. Treating it as real
+ * produces the worst failure mode there is: the app believes a backend exists,
+ * routes every request at a URL that is not one, and reports a network/provider
+ * error for what was really a paste that never happened. So placeholders are
+ * read as unset, which lands the app in the honest state — demo mode locally, an
+ * explicit "not configured" 503 on the server.
+ *
+ * Real values are never filtered: Supabase URLs are `https://…`, keys are
+ * `eyJ…`/`sb_…`, Firebase ids are alphanumeric plus `-`, `_`, `:` and `.`.
+ */
+
+const PLACEHOLDER_TEXT =
+  /^(?:your[_-]|paste[_-]?|changeme|change[_-]?me|replace[_-]?me|placeholder|sample|dummy|todo|fixme|tbd|none|null|undefined|n\/a|x+|<)/i;
+
+/** The trimmed value, or '' when it is missing, blank, quoted, or a placeholder. */
+export const configuredValue = (raw?: string | null): string => {
+  const value = String(raw ?? '').trim();
+  if (!value) return '';
+  // Quotes, angle brackets, braces or whitespace mean it was never a credential.
+  if (/[\s"'`<>{}]/.test(value)) return '';
+  return PLACEHOLDER_TEXT.test(value) ? '' : value;
+};
+
+/** Read `process.env` through the same rule. Safe to import in the browser (returns ''). */
+export const envValue = (name: string): string =>
+  typeof process === 'undefined' || !process.env
+    ? ''
+    : configuredValue(process.env[name] as string | undefined);

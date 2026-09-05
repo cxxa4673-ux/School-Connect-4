@@ -4,6 +4,11 @@ import { GraduationCap, Lock, Loader2, ShieldCheck, Sparkles, XCircle, RotateCcw
 import { motion, AnimatePresence } from 'motion/react';
 import { useTheme } from '../../context/ThemeContext';
 import { AuthForm } from './AuthForm';
+import { AuthTabs } from './AuthTabs';
+// The standalone tabbed card from the spec lives at `src/components/AuthForm.tsx`.
+// Aliased on import because this file already has an `AuthForm` — two components of
+// that name in one module would be unreadable, not a conflict.
+import StandaloneAuthForm from '../AuthForm';
 
 /** How long we wait for the OAuth handshake before declaring it failed. */
 const OAUTH_TIMEOUT_MS = 12000;
@@ -60,9 +65,35 @@ type OauthPhase = 'idle' | 'processing' | 'error';
  * Includes an explicit visual loading indicator for OAuth handshakes (Google sign-in)
  * so users have crystal-clear feedback while tokens are exchanged.
  */
+type AuthLayout = 'tabs' | 'full' | 'standalone';
+const LAYOUT_KEY = 'sc_auth_layout';
+
+/** `?auth=tabs|full` wins over the remembered choice, which wins over tabs. */
+function readAuthLayout(): AuthLayout {
+  try {
+    const fromUrl = new URLSearchParams(window.location.search).get('auth');
+    if (fromUrl === 'full' || fromUrl === 'tabs' || fromUrl === 'standalone') return fromUrl;
+    const stored = localStorage.getItem(LAYOUT_KEY);
+    if (stored === 'full' || stored === 'tabs' || stored === 'standalone') return stored;
+  } catch {
+    /* private mode or no window during SSR — the default is fine */
+  }
+  return 'tabs';
+}
+
 export const LoginPage: React.FC = () => {
   const isDemoMode = getStorageMode() === 'local';
   const { theme, toggleTheme } = useTheme();
+
+  const [layout, setLayout] = useState<AuthLayout>(readAuthLayout);
+  const chooseLayout = (next: AuthLayout) => {
+    setLayout(next);
+    try {
+      localStorage.setItem(LAYOUT_KEY, next);
+    } catch {
+      /* remembering the layout is a convenience, not a requirement */
+    }
+  };
 
   /**
    * OAuth handshake state machine.
@@ -217,10 +248,53 @@ export const LoginPage: React.FC = () => {
             )}
           </div>
 
-          {/* Card with shared form */}
-          <div className="bg-slate-900/90 backdrop-blur border border-slate-800 rounded-2xl p-5 space-y-4 shadow-2xl">
-            <AuthForm onSuccess={() => {}} />
-          </div>
+          {/* Card with the auth form.
+              Three layouts share this page: the tabbed quick form, the full form
+              (Google, institution enrolment, password recovery, role onboarding), and
+              `standalone` — the two-tab card from the auth spec at
+              `src/components/AuthForm.tsx`. That one brings its own card chrome, so it
+              is deliberately NOT wrapped in a second bordered box. The choice is
+              remembered, so an institute admin who always needs the full form is not
+              sent back to the tabs on every visit, and `?auth=standalone` works as a
+              shareable link. */}
+          {layout === 'standalone' ? (
+            <>
+              <StandaloneAuthForm />
+              <button
+                type="button"
+                onClick={() => chooseLayout('tabs')}
+                className="w-full mt-3 text-[11px] text-slate-500 hover:text-slate-300 transition"
+              >
+                Back to the app sign-in (Google, institution code, password reset)
+              </button>
+            </>
+          ) : (
+            <div className="bg-slate-900/90 backdrop-blur border border-slate-800 rounded-2xl p-5 space-y-4 shadow-2xl">
+              {layout === 'tabs' ? (
+                <>
+                  <AuthTabs onSuccess={() => {}} onMoreOptions={() => chooseLayout('full')} />
+                  <button
+                    type="button"
+                    onClick={() => chooseLayout('full')}
+                    className="w-full text-[11px] text-slate-500 hover:text-slate-300 transition"
+                  >
+                    Institution code, Google sign-in or password reset
+                  </button>
+                </>
+              ) : (
+                <>
+                  <AuthForm onSuccess={() => {}} />
+                  <button
+                    type="button"
+                    onClick={() => chooseLayout('tabs')}
+                    className="w-full text-[11px] text-slate-500 hover:text-slate-300 transition"
+                  >
+                    Back to the quick email / mobile-OTP form
+                  </button>
+                </>
+              )}
+            </div>
+          )}
 
           {/* ✨ Quick demo entry — opens the animated dashboards with sample data.
               Works in dev and on the hosted preview (no real backend/account needed). */}

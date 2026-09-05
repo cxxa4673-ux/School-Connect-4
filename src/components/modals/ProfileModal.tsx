@@ -30,6 +30,7 @@ import {
   Landmark,
   Star,
 } from 'lucide-react';
+import { avatarSrc } from '../../lib/avatar';
 
 const SUBJECT_OPTIONS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
@@ -272,7 +273,7 @@ export const ProfileModal: React.FC = () => {
         {/* User Card */}
         <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-3.5">
           <img
-            src={currentUser.avatar}
+            src={avatarSrc(currentUser.avatar)}
             alt={currentUser.name}
             className="w-14 h-14 rounded-full object-cover border-2 border-blue-500/50"
           />

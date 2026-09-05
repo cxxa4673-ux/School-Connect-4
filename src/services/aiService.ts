@@ -30,6 +30,12 @@ export interface QuestionExplanationResponse {
   stepByStepSolution: string[];
   shortcutTrick: string;
   commonPitfall: string;
+  /**
+   * Present when the server could not really solve this question (no AI provider
+   * configured) and returned general technique instead — the UI shows it so the
+   * student does not read boilerplate as a worked solution.
+   */
+  note?: string;
 }
 
 export interface WeaknessAnalysis {
@@ -214,4 +220,74 @@ export async function solveDoubt(question: string): Promise<AIResponse> {
   return askAI(prompt);
 }
 
-export default { askAI, generateStudyHelp, solveDoubt, sendAIChatMessage };
+/* --------------------------------------------------------------------------
+ * Study-content generation (Flashcard Studio + Mind Map editor).
+ * Server route: POST /api/ai/study-content
+ * ------------------------------------------------------------------------ */
+
+export interface GeneratedFlashcard {
+  front: string;
+  back: string;
+  formula?: string;
+  difficulty: 'High Yield' | 'Frequently Asked' | 'Tricky Concept';
+}
+
+export interface GeneratedMindNode {
+  label: string;
+  children?: GeneratedMindNode[];
+}
+
+export interface StudyContentResult {
+  ok: boolean;
+  source?: 'gemini' | 'freeai';
+  /** Present when ok=false — `no-provider` means "add an API key to .env". */
+  reason?: string;
+  error?: string;
+  flashcards: GeneratedFlashcard[];
+  mindmap: { title: string; nodes: GeneratedMindNode[] } | null;
+}
+
+/**
+ * Ask the server to build flashcards and/or a mind-map tree for one topic.
+ * Never throws: a missing provider or a network failure comes back as
+ * `{ ok: false }` so the caller can show a real explanation instead of a
+ * spinner that hangs forever.
+ */
+export async function generateStudyContent(input: {
+  topic: string;
+  subject?: string;
+  examType?: string;
+  count?: number;
+  kind?: 'flashcards' | 'mindmap' | 'both';
+}): Promise<StudyContentResult> {
+  const empty: StudyContentResult = { ok: false, flashcards: [], mindmap: null };
+  try {
+    const res = await fetch('/api/ai/study-content', {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify({
+        topic: input.topic.slice(0, 160),
+        subject: input.subject || 'Physics',
+        examType: input.examType || 'JEE Main',
+        count: input.count ?? 8,
+        kind: input.kind || 'both',
+      }),
+    });
+    const data = (await res.json().catch(() => null)) as Partial<StudyContentResult> | null;
+    if (!res.ok || !data) return { ...empty, error: `AI request failed (${res.status})` };
+    const cards = Array.isArray(data.flashcards) ? data.flashcards : [];
+    const map = data.mindmap && Array.isArray(data.mindmap.nodes) ? data.mindmap : null;
+    return {
+      ok: Boolean(data.ok) && (cards.length > 0 || !!map),
+      source: data.source,
+      reason: data.reason,
+      error: data.error,
+      flashcards: cards,
+      mindmap: map,
+    };
+  } catch (err) {
+    return { ...empty, error: String((err as Error)?.message || err) };
+  }
+}
+
+export default { askAI, generateStudyHelp, solveDoubt, sendAIChatMessage, generateStudyContent };

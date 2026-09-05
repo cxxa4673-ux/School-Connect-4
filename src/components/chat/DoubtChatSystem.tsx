@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { SubjectName, ChatChannelType, ChatAttachment } from '../../types';
-import { Search, Send, Paperclip, CheckCheck, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, PhoneCall, VideoOff, MicOff, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, MessageSquare } from 'lucide-react';
+import { Search, Send, Paperclip, CheckCheck, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, PhoneCall, VideoOff, MicOff, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, MessageSquare } from 'lucide-react';
 import { AudioPlayerBubble } from './AudioPlayerBubble';
 import { MediaLightboxModal } from './MediaLightboxModal';
 import { uploadChatFile, validateUploadFile } from '../../services/uploadService';
@@ -15,6 +15,7 @@ import {
   StudentParentDirectoryItem,
 } from '../../data/mockData';
 import { isDemoUser } from '../../lib/userScope';
+import { avatarSrc } from '../../lib/avatar';
 
 export const DoubtChatSystem: React.FC = () => {
   const {
@@ -31,6 +32,12 @@ export const DoubtChatSystem: React.FC = () => {
     addTeacherChatByUniqueId,
     addParentChatByUniqueId,
     childDisplayName,
+    toggleMessageReaction,
+    editChatMessage,
+    deleteChatMessage,
+    markChannelRead,
+    notifyTyping,
+    typingPeers,
   } = useApp();
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -81,7 +88,8 @@ export const DoubtChatSystem: React.FC = () => {
 
   // Emoji picker toggle
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
-  const [messageReactions, setMessageReactions] = useState<Record<string, string[]>>({});
+  // In-place edit of your own last message.
+  const [editingMessage, setEditingMessage] = useState<{ id: string; text: string } | null>(null);
 
   // Mobile navigation view toggle
   const [mobileChatView, setMobileChatView] = useState<'list' | 'chat'>('list');
@@ -548,15 +556,21 @@ export const DoubtChatSystem: React.FC = () => {
     setInputText((prev) => prev + emoji);
   };
 
+  /**
+   * Reactions used to live in component state, so every 👍 disappeared on a
+   * refresh and nobody else saw it. They are stored on the message now.
+   */
   const handleAddReaction = (messageId: string, emoji: string) => {
-    setMessageReactions((prev) => {
-      const current = prev[messageId] || [];
-      if (current.includes(emoji)) {
-        return { ...prev, [messageId]: current.filter((e) => e !== emoji) };
-      }
-      return { ...prev, [messageId]: [...current, emoji] };
-    });
+    if (!activeChannel) return;
+    toggleMessageReaction(activeChannel.id, messageId, emoji);
   };
+
+  // Opening a conversation is how you read it: clear the badge and remember the
+  // point from which messages are "new".
+  useEffect(() => {
+    if (activeChannel?.id) markChannelRead(activeChannel.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeChannel?.id]);
 
   const getChannelBadge = (type: ChatChannelType, subject?: SubjectName, _standardClass?: string) => {
     switch (type) {
@@ -617,7 +631,7 @@ export const DoubtChatSystem: React.FC = () => {
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="relative shrink-0 self-start hidden md:block">
                 <img
-                  src={currentUser.avatar}
+                  src={avatarSrc(currentUser.avatar)}
                   alt={currentUser.name}
                   className="w-9 h-9 shrink-0 rounded-full object-cover border-2 border-indigo-500"
                   referrerPolicy="no-referrer"
@@ -985,7 +999,7 @@ export const DoubtChatSystem: React.FC = () => {
                     {/* Avatar */}
                     <div className="relative shrink-0 self-start hidden md:block">
                       <img
-                        src={channel.avatar}
+                        src={avatarSrc(channel.avatar)}
                         alt={channel.title}
                         className="w-12 h-12 shrink-0 rounded-full object-cover border border-slate-700 shadow-sm"
                         referrerPolicy="no-referrer"
@@ -1074,7 +1088,7 @@ export const DoubtChatSystem: React.FC = () => {
 
                   <div className="relative shrink-0 self-start hidden md:block">
                     <img
-                      src={activeChannel.avatar}
+                      src={avatarSrc(activeChannel.avatar)}
                       alt={activeChannel.title}
                       className="w-10 h-10 shrink-0 rounded-full object-cover border border-slate-700"
                       referrerPolicy="no-referrer"
@@ -1191,7 +1205,9 @@ export const DoubtChatSystem: React.FC = () => {
 
                 {currentMessages.map((msg) => {
                   const isMine = msg.senderId === currentUser.id;
-                  const reactions = messageReactions[msg.id] || [];
+                  const reactions = Object.entries(msg.reactions || {})
+                    .filter(([, who]) => (who || []).length > 0)
+                    .map(([emoji, who]) => ({ emoji, count: who.length, mine: who.includes(currentUser.id) }));
 
                   return (
                     <div
@@ -1227,10 +1243,49 @@ export const DoubtChatSystem: React.FC = () => {
                           }`}
                         >
                           {/* Text message */}
-                          {msg.text && <p className="whitespace-pre-line text-[13px]">{msg.text}</p>}
+                          {msg.isDeleted ? (
+                            <p className="whitespace-pre-line text-[13px] italic text-slate-400/90">
+                              This message was deleted.
+                            </p>
+                          ) : editingMessage?.id === msg.id ? (
+                            <div className="space-y-1.5 py-0.5">
+                              <input
+                                autoFocus
+                                value={editingMessage.text}
+                                onChange={(e) => setEditingMessage({ id: msg.id, text: e.target.value })}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' && editingMessage.text.trim()) {
+                                    editChatMessage(activeChannel!.id, msg.id, editingMessage.text.trim());
+                                    setEditingMessage(null);
+                                  }
+                                  if (e.key === 'Escape') setEditingMessage(null);
+                                }}
+                                className="w-full text-[13px] px-2 py-1.5 rounded-lg bg-slate-950 border border-indigo-500/50 text-white focus:outline-none"
+                              />
+                              <div className="flex items-center justify-end gap-1.5 text-[10px]">
+                                <button type="button" onClick={() => setEditingMessage(null)} className="text-slate-300 hover:text-white font-bold">
+                                  Cancel
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={!editingMessage.text.trim()}
+                                  onClick={() => {
+                                    if (!activeChannel) return;
+                                    editChatMessage(activeChannel.id, msg.id, editingMessage.text.trim());
+                                    setEditingMessage(null);
+                                  }}
+                                  className="px-2 py-0.5 rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white font-bold"
+                                >
+                                  Save
+                                </button>
+                              </div>
+                            </div>
+                          ) : (
+                            msg.text && <p className="whitespace-pre-line text-[13px]">{msg.text}</p>
+                          )}
 
-                          {/* Render Multimedia Attachments */}
-                          {msg.attachments && msg.attachments.length > 0 && (
+                          {/* Render Multimedia Attachments (a recalled message keeps nothing) */}
+                          {!msg.isDeleted && msg.attachments && msg.attachments.length > 0 && (
                             <div className="mt-2.5 space-y-2 border-t border-white/15 pt-2">
                               {msg.attachments.map((att) => {
                                 // 1. Audio Note
@@ -1376,11 +1431,38 @@ export const DoubtChatSystem: React.FC = () => {
                             }`}
                           >
                             <span>{msg.timestamp}</span>
-                            {isMine && <CheckCheck className="w-3 h-3 text-sky-300" />}
+                            {msg.isEdited && <span className="italic opacity-80">(edited)</span>}
+                            {isMine && !msg.isDeleted && (
+                              <span className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity ml-1">
+                                {msg.text && (
+                                  <button type="button" title="Edit message" onClick={() => setEditingMessage({ id: msg.id, text: msg.text })} className="p-0.5 rounded hover:bg-white/15">
+                                    <Edit3 className="w-3 h-3" />
+                                  </button>
+                                )}
+                                <button type="button" title="Delete message" onClick={() => activeChannel && deleteChatMessage(activeChannel.id, msg.id)} className="p-0.5 rounded hover:bg-rose-500/25 text-rose-200">
+                                  <Trash2 className="w-3 h-3" />
+                                </button>
+                              </span>
+                            )}
+                            {isMine &&
+                              (currentMessages.some(
+                                (m) =>
+                                  m.senderId !== currentUser.id &&
+                                  new Date(m.sentAtIso || 0).getTime() > new Date(msg.sentAtIso || 0).getTime()
+                              ) ? (
+                                <span title="Seen by the other side">
+                                  <CheckCheck className="w-3 h-3 text-sky-300" />
+                                </span>
+                              ) : (
+                                <span title="Sent — no reply yet in this thread">
+                                  <Check className="w-3 h-3 text-slate-400" />
+                                </span>
+                              ))}
                           </div>
                         </div>
 
-                        {/* Floating Quick Reaction Trigger */}
+                        {/* Floating Quick Reaction Trigger (not on a recalled message) */}
+                        {!msg.isDeleted && (
                         <div
                           className={`opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 px-1 ${
                             isMine ? 'justify-end' : 'justify-start'
@@ -1397,6 +1479,7 @@ export const DoubtChatSystem: React.FC = () => {
                             </button>
                           ))}
                         </div>
+                        )}
 
                         {/* Display Reactions */}
                         {reactions.length > 0 && (
@@ -1405,12 +1488,15 @@ export const DoubtChatSystem: React.FC = () => {
                               isMine ? 'justify-end' : 'justify-start'
                             }`}
                           >
-                            {reactions.map((r, idx) => (
+                            {reactions.map((r) => (
                               <span
-                                key={idx}
-                                className="text-[10px] bg-slate-800 border border-slate-700 px-1.5 py-0.2 rounded-full shadow-xs"
+                                key={r.emoji}
+                                title={`${r.count} reaction${r.count === 1 ? '' : 's'}`}
+                                className={`text-[10px] px-1.5 py-0.2 rounded-full shadow-xs border ${
+                                  r.mine ? 'bg-indigo-600/25 border-indigo-500/50 text-indigo-200' : 'bg-slate-800 border-slate-700 text-slate-200'
+                                }`}
                               >
-                                {r}
+                                {r.emoji} {r.count > 1 ? r.count : ''}
                               </span>
                             ))}
                           </div>
@@ -1421,6 +1507,25 @@ export const DoubtChatSystem: React.FC = () => {
                 })}
                 <div ref={messagesEndRef} />
               </div>
+
+              {/* Live typing presence (BroadcastChannel + Supabase Realtime) */}
+              {activeChannel && (typingPeers[activeChannel.id] || []).length > 0 && (
+                <div className="px-4 py-1.5 flex items-center gap-2 text-[10px] text-slate-400 border-t border-slate-800/80 bg-slate-950/60">
+                  <span className="flex items-end gap-0.5">
+                    <span className="w-1 h-1 rounded-full bg-indigo-400 animate-bounce" />
+                    <span className="w-1 h-1 rounded-full bg-indigo-400 animate-bounce [animation-delay:120ms]" />
+                    <span className="w-1 h-1 rounded-full bg-indigo-400 animate-bounce [animation-delay:240ms]" />
+                  </span>
+                  <span>
+                    {(() => {
+                      const peers = typingPeers[activeChannel.id] || [];
+                      if (peers.length === 1) return `${peers[0].name} is typing…`;
+                      if (peers.length === 2) return `${peers[0].name} and ${peers[1].name} are typing…`;
+                      return `${peers.length} people are typing…`;
+                    })()}
+                  </span>
+                </div>
+              )}
 
               {/* ================= INPUT FOOTER (WhatsApp / Insta Style) ================= */}
               <div className="p-3 bg-slate-950 border-t border-slate-800 relative z-20 shrink-0">
@@ -1508,7 +1613,10 @@ export const DoubtChatSystem: React.FC = () => {
                       type="text"
                       placeholder="Type a doubt, question, or message..."
                       value={inputText}
-                      onChange={(e) => setInputText(e.target.value)}
+                      onChange={(e) => {
+                        setInputText(e.target.value);
+                        if (activeChannel && e.target.value) notifyTyping(activeChannel.id);
+                      }}
                       className="flex-1 py-2.5 px-4 bg-slate-900 border border-slate-800 rounded-full text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
                     />
 
@@ -1801,7 +1909,7 @@ export const DoubtChatSystem: React.FC = () => {
             <div className="space-y-2">
               <div className="relative w-24 h-24 mx-auto">
                 <img
-                  src={activeCall.avatar}
+                  src={avatarSrc(activeCall.avatar)}
                   alt={activeCall.name}
                   className="hidden md:block w-24 h-24 shrink-0 rounded-full object-cover border-4 border-indigo-500 shadow-2xl mx-auto"
                   referrerPolicy="no-referrer"

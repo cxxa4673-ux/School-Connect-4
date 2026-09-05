@@ -63,10 +63,14 @@ export function subscribeToChatMessages(
       { event: 'INSERT', schema: 'public', table: 'chat_messages' },
       (payload) => {
         const mapped = snakeToCamelRow(payload.new as Record<string, unknown>) as unknown as ChatMessage;
-        // DB timestamps are ISO strings; format them the same way local messages do.
+        // DB timestamps are ISO strings; format them the same way local messages
+        // do. Guarded because a row written by an older client may hold the
+        // display string ("10:34 AM") instead, which is not parseable.
         if (mapped.timestamp) {
-          mapped.timestamp = new Date(mapped.timestamp)
-            .toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          const parsed = new Date(mapped.timestamp);
+          if (!Number.isNaN(parsed.getTime())) {
+            mapped.timestamp = parsed.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          }
         }
         onInsert(mapped);
       }
@@ -75,6 +79,67 @@ export function subscribeToChatMessages(
 
   return () => {
     supabase.removeChannel(channel);
+  };
+}
+
+export interface TypingPeer {
+  channelId: string;
+  userId: string;
+  name: string;
+  at: number;
+}
+
+/**
+ * Ephemeral "typing…" presence over Supabase Realtime broadcast.
+ *
+ * Broadcast is deliberately used instead of a table: a typing indicator is a
+ * few hundred bytes of state nobody should ever read back, and it must not be
+ * written into `chat_messages`. Returns null when Supabase is not configured,
+ * so callers stay mode-agnostic.
+ */
+export function createTypingPresence(opts: {
+  userId: string;
+  name: string;
+  onPeer: (peer: TypingPeer) => void;
+}): { publish: (channelId: string, name?: string) => void; close: () => void } | null {
+  const supabase = getSupabase();
+  if (!supabase) return null;
+
+  const channel = supabase.channel('sc_typing_presence', {
+    config: { broadcast: { self: false } },
+  });
+
+  channel.on('broadcast', { event: 'typing' }, ({ payload }) => {
+    if (!payload || typeof payload !== 'object') return;
+    const peer = payload as TypingPeer;
+    if (peer.userId === opts.userId) return;
+    opts.onPeer(peer);
+  });
+
+  const subscription = channel.subscribe();
+
+  return {
+    publish: (channelId: string, name?: string) => {
+      try {
+        void channel.send({
+          type: 'broadcast',
+          event: 'typing',
+          payload: { channelId, userId: opts.userId, name: name || opts.name, at: Date.now() },
+        });
+      } catch {
+        /* presence is cosmetic — never surface a failure to the user */
+      }
+    },
+    close: () => {
+      try {
+        void supabase.removeChannel(channel);
+        if (subscription && typeof (subscription as any).unsubscribe === 'function') {
+          (subscription as any).unsubscribe();
+        }
+      } catch {
+        /* already removed */
+      }
+    },
   };
 }
 

@@ -270,3 +270,53 @@ describe('a NULL institution row cannot throw on read', () => {
     expect(row.totalTeachers).toBe(0);
   });
 });
+
+describe('phone sign-in never derives a credential in the browser', () => {
+  // The widely-copied "Firebase OTP → Supabase" snippet signs the user in with a
+  // password it builds from the Firebase UID:
+  //     email    = `${phone}@phoneuser.internal`
+  //     password = `SecuredPhoneAuth_${firebaseUser.uid}`
+  // A Firebase UID is not a secret (it is in ID tokens, REST responses and
+  // analytics exports), so anyone holding one can compute that password and sign
+  // in as that user — and the first person to register a phone number owns the
+  // synthetic account forever. This app exchanges the short-lived,
+  // signature-verified ID token on the server instead. If anybody reintroduces the
+  // derivation, this test fails before review does.
+  const files = [
+    'src/services/authService.ts',
+    'src/services/phoneAuthService.ts',
+    'src/firebaseClient.ts',
+    'src/supabaseClient.ts',
+    'src/components/auth/PhoneOtpForm.tsx',
+    'src/lib/usePhoneOtp.ts',
+    'server.ts',
+  ];
+
+  const forbidden: Array<[RegExp, string]> = [
+    [/SecuredPhoneAuth/, 'UID-derived password'],
+    [/phoneuser\.internal/, 'synthetic phone accounts'],
+    [/password\s*[:=]\s*[`'\"`]\s*\$\{|password\s*[:=]\s*`/, 'a password literal built in client code'],
+  ];
+
+  it('contains none of the forbidden derivations', () => {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const fs = require('node:fs') as typeof import('node:fs');
+    const path = require('node:path') as typeof import('node:path');
+    for (const file of files) {
+      const text = fs.readFileSync(path.join(process.cwd(), file), 'utf8');
+      for (const [pattern, label] of forbidden) {
+        expect(pattern.test(text), `${label} found in ${file}`).toBe(false);
+      }
+    }
+  });
+
+  it('keeps credential exchange on the server', () => {
+    const fs = require('node:fs') as typeof import('node:fs');
+    const path = require('node:path') as typeof import('node:path');
+    const client = fs.readFileSync(path.join(process.cwd(), 'src/services/phoneAuthService.ts'), 'utf8');
+    expect(client).toContain('/api/auth/phone-session');
+    expect(client).toContain('getIdToken');
+    // Only the token is posted — no email, no password, no account creation call.
+    expect(client).not.toContain('signUp({');
+  });
+});

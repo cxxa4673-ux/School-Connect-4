@@ -3,6 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { Question, Test, ResourceItem } from '../../types';
 import { validateMarketplaceItem, validateQuestion } from '../../lib/validate';
 import { Plus, Star, CircleCheck as CheckCircle2, Circle as HelpCircle, Sparkles, Award } from 'lucide-react';
+import { avatarSrc } from '../../lib/avatar';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
 import {
   PageLoadFade,
@@ -207,7 +208,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       <div className="p-5 rounded-xl bg-gradient-to-r from-purple-950/60 via-slate-900 to-slate-900 border border-purple-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <img
-            src={currentUser.avatar}
+            src={avatarSrc(currentUser.avatar)}
             alt={currentUser.name}
             className="w-14 h-14 rounded-xl object-cover border border-purple-400/50"
           />

@@ -19,6 +19,7 @@ import {
   Sun,
   Moon,
 } from 'lucide-react';
+import { avatarSrc } from '../../lib/avatar';
 // ✨ Animation: motion/react + navbar slide-down + spring buttons (spec #2 & #7)
 import { motion, AnimatePresence } from 'motion/react';
 import { navbarSlideDuration, StreakCounter, AnimatedButton } from '../ui/animations';
@@ -451,7 +452,7 @@ export const Navbar: React.FC = () => {
             title="Edit Profile"
           >
             <img
-              src={currentUser.avatar}
+              src={avatarSrc(currentUser.avatar)}
               alt={currentUser.name}
               loading="lazy"
               decoding="async"

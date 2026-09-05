@@ -20,6 +20,8 @@
  *     is enforced by RLS policies on the server (see supabase/migrations).
  */
 
+import { configuredValue } from './envValue';
+
 /** True when a real Supabase project has been wired up. */
 export const isSupabaseConfigured = (): boolean =>
   Boolean(getSupabaseUrl() && getSupabaseAnonKey());
@@ -29,32 +31,76 @@ export const getSupabaseUrl = (): string => {
   // No hardcoded fallback. One used to sit here, which made
   // isSupabaseConfigured() permanently true, so getStorageMode() could never
   // return 'local' and clearing .env still did not give you demo mode.
-  const raw = (import.meta.env?.VITE_SUPABASE_URL as string | undefined)?.trim() || '';
+  const raw = configuredValue(import.meta.env?.VITE_SUPABASE_URL as string | undefined);
   if (!raw) return '';
   return raw.replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
 };
 
 /** Supabase anon/publishable key. */
 export const getSupabaseAnonKey = (): string =>
-  // Same reason: no baked-in key.
-  (import.meta.env?.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() || '';
+  // Same reason: no baked-in key, and no placeholder accepted as one.
+  configuredValue(import.meta.env?.VITE_SUPABASE_ANON_KEY as string | undefined);
 
 /**
  * Browser-safe analytics key (PostHog / GA4 / Plausible), or ''.
  */
-export const getAnalyticsKey = (): string =>
-  (import.meta.env?.VITE_ANALYTICS_KEY as string | undefined)?.trim() || '';
+export const getAnalyticsKey = (): string => readEnv('VITE_ANALYTICS_KEY');
 
 /** Analytics provider label ('posthog' | 'ga4' | 'plausible' | 'none'). */
 export const getAnalyticsProvider = (): string =>
-  (import.meta.env?.VITE_ANALYTICS_PROVIDER as string | undefined)?.trim() || 'none';
+  configuredValue(import.meta.env?.VITE_ANALYTICS_PROVIDER as string | undefined) || 'none';
 
 /** True if a browser-facing analytics key is configured. */
 export const isAnalyticsConfigured = (): boolean => Boolean(getAnalyticsKey());
 
+// ---------------------------------------------------------------------------
+// Firebase (phone / SMS OTP provider)
+//
+// All six values below are PUBLIC browser config — the Firebase web API key is
+// not a secret (it identifies the project; access control is Firebase's own
+// security rules + App Check). They are read from VITE_ vars for exactly one
+// reason: the same build must work with no Firebase project attached, and
+// importing a hardcoded config would ship one tenant's project inside the JS
+// bundle for every tenant.
+// ---------------------------------------------------------------------------
+
+export { configuredValue } from './envValue';
+
+export interface FirebaseClientConfig {
+  apiKey: string;
+  authDomain: string;
+  projectId: string;
+  storageBucket: string;
+  messagingSenderId: string;
+  appId: string;
+}
+
+const readEnv = (key: string): string =>
+  configuredValue(import.meta.env?.[key] as string | undefined);
+
+/** The Firebase web config, or null when any required field is missing. */
+export const getFirebaseConfig = (): FirebaseClientConfig | null => {
+  const cfg: FirebaseClientConfig = {
+    apiKey: readEnv('VITE_FIREBASE_API_KEY'),
+    authDomain: readEnv('VITE_FIREBASE_AUTH_DOMAIN'),
+    projectId: readEnv('VITE_FIREBASE_PROJECT_ID'),
+    storageBucket: readEnv('VITE_FIREBASE_STORAGE_BUCKET'),
+    messagingSenderId: readEnv('VITE_FIREBASE_MESSAGING_SENDER_ID'),
+    appId: readEnv('VITE_FIREBASE_APP_ID'),
+  };
+  const complete = Object.values(cfg).every((v) => Boolean(v));
+  return complete ? cfg : null;
+};
+
+/** True when Firebase phone auth can be used from this build. */
+export const isFirebaseConfigured = (): boolean => getFirebaseConfig() !== null;
+
+/** Project id only — the server needs it to verify Firebase ID tokens. */
+export const getFirebaseProjectId = (): string => readEnv('VITE_FIREBASE_PROJECT_ID');
+
 /** Supabase storage bucket name for uploads (default 'uploads'). */
 export const getStorageBucket = (): string =>
-  (import.meta.env?.VITE_SUPABASE_STORAGE_BUCKET as string | undefined)?.trim() || 'uploads';
+  readEnv('VITE_SUPABASE_STORAGE_BUCKET') || 'uploads';
 
 /**
  * Storage mode for the data layer.

@@ -1,0 +1,215 @@
+/**
+ * Phone-OTP state machine for the auth forms.
+ *
+ * Why a hook instead of letting each form juggle flags: this flow has six
+ * distinct in-flight states (captcha → SMS → code entry → provider verify →
+ * session exchange) and every one of them needs its own spinner, its own
+ * "disable the button" rule, and its own recovery path. Getting that wrong is
+ * how you end up with a permanently disabled "Send code" button after one
+ * expired OTP, or two concurrent `signInWithPhoneNumber` calls (which Firebase
+ * rejects with `auth/argument-error` because the reCAPTCHA token is single-use).
+ *
+ * Guarantees this hook provides:
+ *   - one in-flight action at a time (`sending` / `verifying` are mutually exclusive)
+ *   - resend cooldown driven by a single interval that is always cleaned up
+ *   - `error` is always a human sentence; `rawError` keeps the provider code
+ *   - `reset()` clears code + error and drops the provider-side challenge
+ */
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+// Components import auth through authService, so that is where this hook reads
+// them too. `sendPhoneOTP` / `verifyPhoneOTP` are the names on its public
+// surface; they re-export the implementations below without wrapping them, so
+// there is still exactly one place where a reCAPTCHA verifier is built.
+import {
+  activePhoneProvider,
+  initRecaptcha,
+  resetRecaptcha,
+  sendPhoneOTP,
+  verifyPhoneOTP,
+  type PhoneOtpProvider,
+  type PhoneOtpVerifyResult,
+} from '../services/authService';
+
+export type PhoneOtpStatus = 'idle' | 'sending' | 'sent' | 'verifying' | 'signed-in' | 'error';
+
+export interface UsePhoneOtpOptions {
+  /** Pre-fill (e.g. the number on the student's profile). */
+  initialPhone?: string;
+  defaultCountryCode?: string;
+  /** Seconds before a resend is allowed. 30s matches both providers' own limits. */
+  resendAfterSec?: number;
+  onSuccess?: (result: PhoneOtpVerifyResult) => void | Promise<void>;
+}
+
+export interface PhoneOtpController {
+  status: PhoneOtpStatus;
+  provider: PhoneOtpProvider | null;
+  phone: string;
+  setPhone: (value: string) => void;
+  code: string;
+  setCode: (value: string) => void;
+  message: string;
+  error: string;
+  /** The normalised number a code is pending for (display, not the raw input). */
+  sentTo: string;
+  isBusy: boolean;
+  cooldownSec: number;
+  canSubmitCode: boolean;
+  send: () => Promise<void>;
+  verify: () => Promise<void>;
+  reset: () => void;
+}
+
+const RESEND_SECONDS = 30;
+
+export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
+  const resendAfter = opts.resendAfterSec ?? RESEND_SECONDS;
+
+  const [status, setStatus] = useState<PhoneOtpStatus>('idle');
+  const [phone, setPhoneState] = useState(String(opts.initialPhone || ''));
+  const [code, setCode] = useState('');
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [cooldownSec, setCooldownSec] = useState(0);
+  const [sentTo, setSentTo] = useState('');
+
+  const provider = activePhoneProvider();
+  const busy = status === 'sending' || status === 'verifying';
+
+  // Latest values for callbacks that outlive a render (the interval, the
+  // promise continuation). Never read state from a closure you keep alive.
+  const phoneRef = useRef(phone);
+  const codeRef = useRef(code);
+  const statusRef = useRef(status);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const mountedRef = useRef(true);
+  phoneRef.current = phone;
+  codeRef.current = code;
+  statusRef.current = status;
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  // Keep the latest callback in a ref: `verify` must not be recreated whenever
+  // the parent passes a new inline `onSuccess`, which would otherwise churn the
+  // memoised callback identity on every keystroke.
+  const onSuccessRef = useRef(opts.onSuccess);
+  onSuccessRef.current = opts.onSuccess;
+
+  // The invisible reCAPTCHA element must exist before Firebase will send, and
+  // constructing it is cheap; do it once when a Firebase provider is in play.
+  useEffect(() => {
+    if (provider !== 'firebase') return;
+    void (async () => {
+      try {
+        await initRecaptcha();
+      } catch {
+        /* surfaced on Send, where the user can act on it */
+      }
+    })();
+  }, [provider]);
+
+  // A single interval for the cooldown, cleared on unmount so a StrictMode
+  // remount cannot leave two timers decrementing the same counter.
+  useEffect(() => {
+    if (cooldownSec <= 0) return;
+    timerRef.current = setInterval(() => {
+      setCooldownSec((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, [cooldownSec]);
+
+  // An abandoned attempt must not leave a live challenge behind.
+  useEffect(() => () => resetRecaptcha(), []);
+
+  const safeSet = useCallback(<T,>(setter: (value: T) => void, value: T) => {
+    if (mountedRef.current) setter(value);
+  }, []);
+
+  const setPhone = useCallback((value: string) => {
+    // Accept what is typed, digits and '+' only — the display keeps the
+    // separators readable, the normaliser strips them at send time.
+    const cleaned = value.replace(/[^\d+\s-]/g, '');
+    safeSet(setPhoneState, cleaned);
+    // A changed number invalidates any code already on its way.
+    if (statusRef.current === 'sent') {
+      safeSet(setStatus, 'idle');
+      safeSet(setMessage, '');
+    }
+  }, [safeSet]);
+
+  const send = useCallback(async () => {
+    if (statusRef.current === 'sending') return;
+    setError('');
+    setMessage('');
+    safeSet(setStatus, 'sending');
+    const res = await sendPhoneOTP(phoneRef.current);
+    if (res.ok) {
+      safeSet(setStatus, 'sent');
+      safeSet(setMessage, res.message || 'Code sent.');
+      // Echo the number the provider was actually given (E.164), not whatever
+      // spacing the user typed.
+      safeSet(setSentTo, res.sentTo || '');
+      safeSet(setCooldownSec, resendAfter);
+      return;
+    }
+    safeSet(setStatus, 'error');
+    safeSet(setError, res.error || 'Could not send the code.');
+    safeSet(setCooldownSec, 0);
+  }, [resendAfter, safeSet]);
+
+  const verify = useCallback(async () => {
+    if (statusRef.current === 'verifying') return;
+    setError('');
+    safeSet(setStatus, 'verifying');
+    const res = await verifyPhoneOTP(codeRef.current);
+    if (res.ok) {
+      safeSet(setStatus, 'signed-in');
+      safeSet(setMessage, res.user ? `Welcome back, ${res.user.name || 'there'}.` : 'Phone number verified.');
+      await onSuccessRef.current?.(res);
+      return;
+    }
+    // A wrong code keeps the challenge alive (the provider allows a retry);
+    // anything else drops the user back to the phone step.
+    safeSet(setStatus, res.error && /full 6-digit|expired|pending/i.test(res.error) ? 'sent' : 'error');
+    safeSet(setError, res.error || 'Verification failed.');
+  }, [safeSet]);
+
+  const reset = useCallback(() => {
+    resetRecaptcha();
+    safeSet(setStatus, 'idle');
+    safeSet(setCode, '');
+    safeSet(setMessage, '');
+    safeSet(setError, '');
+    safeSet(setSentTo, '');
+    safeSet(setCooldownSec, 0);
+  }, [safeSet]);
+
+  return {
+    status,
+    provider,
+    phone,
+    setPhone,
+    code,
+    setCode,
+    message,
+    error,
+    sentTo,
+    isBusy: busy,
+    cooldownSec,
+    canSubmitCode: code.replace(/\D/g, '').length === 6 && !busy,
+    send,
+    verify,
+    reset,
+  };
+}

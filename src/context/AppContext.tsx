@@ -58,7 +58,7 @@ import {
   getScopedQueryFilter,
 } from '../lib/userScope';
 import { fetchCollection, fetchQuestionsSafe, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete } from '../services/dataService';
-import { subscribeToChatMessages, subscribeAuth } from '../lib/supabase';
+import { subscribeToChatMessages, subscribeAuth, createTypingPresence } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive } from '../lib/config';
 import { trackEvent } from '../lib/analytics';
 
@@ -124,7 +124,12 @@ export type AppView =
   | 'institution-faculty'
   | 'institution-tests'
   | 'institution-settings'
-  | 'ai-tools';
+  | 'ai-tools'
+  | 'mind-maps'
+  | 'analytics'
+  | 'friends'
+  | 'study-groups'
+  | 'forum';
 
 interface AppContextType {
   // Navigation & View
@@ -251,10 +256,29 @@ interface AppContextType {
   openChatWithParentForTeacher: (item: StudentParentDirectoryItem) => void;
   addTeacherChatByUniqueId: (uniqueId: string) => { success: boolean; channelId?: string; message: string };
   addParentChatByUniqueId: (uniqueId: string) => { success: boolean; channelId?: string; message: string };
+  /**
+   * Register a channel the app has just created (a study group, a friend DM).
+   * Insert-or-focus, never a duplicate — `openGroupChat` may be clicked twice.
+   */
+  addChannel: (channel: ChatChannel) => void;
+  /** Edit your own message in place (the bubble gains an "edited" marker). */
+  editChatMessage: (channelId: string, messageId: string, text: string) => void;
+  /** Soft-delete your own message: everyone keeps the bubble, nobody keeps the text. */
+  deleteChatMessage: (channelId: string, messageId: string) => void;
+  /** Persisted emoji reaction (was component-local state, so it vanished on refresh). */
+  toggleMessageReaction: (channelId: string, messageId: string, emoji: string) => void;
+  /** Clear the badge and remember where this account read up to. */
+  markChannelRead: (channelId: string) => void;
+  /** Ephemeral "X is typing…" signal for a channel. */
+  notifyTyping: (channelId: string) => void;
+  /** channelId → peers typing right now (same browser via BroadcastChannel, cross-device via Supabase Realtime). */
+  typingPeers: Record<string, { name: string; at: number }[]>;
 
   // Bookmarks
   bookmarks: BookmarkItem[];
   toggleBookmark: (question: Question, note?: string, tag?: string) => void;
+  /** Patch the note/tag on an existing bookmark (the queue is editable now). */
+  updateBookmark: (bookmarkId: string, patch: { note?: string; tag?: string }) => void;
   isBookmarked: (questionId: string) => boolean;
   removeBookmark: (bookmarkId: string) => void;
 
@@ -277,6 +301,8 @@ interface AppContextType {
   setIsAIAssistantOpen: (open: boolean) => void;
   aiMessages: AIChatMessage[];
   addAIMessage: (msg: Omit<AIChatMessage, 'id' | 'timestamp'>) => void;
+  /** Forget the persisted conversation and start from the greeting again. */
+  clearAiChat: () => void;
   activeAIWeakness: string | null;
   setActiveAIWeakness: (topic: string | null) => void;
   triggerAIQuickPrompt: (promptText: string) => void;
@@ -286,7 +312,10 @@ interface AppContextType {
   launchAIFormulaSheet: (topic?: string) => void;
 }
 
-const AppContext = createContext<AppContextType | undefined>(undefined);
+// Exported so a component that may be mounted WITHOUT the provider (the
+// standalone auth card, a preview, a test harness) can read the session
+// opportunistically instead of crashing on `useApp()`.
+export const AppContext = createContext<AppContextType | undefined>(undefined);
 
 /**
  * Decide whether the only stored session at mount is the *seeded demo* profile
@@ -535,18 +564,54 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // B3/C: the greeting is built from the signed-in user, and it no longer claims a
   // mock score/weakness the account may not have. Real performance data is added by
   // the assistant once there is an actual attempt to talk about.
-  const [aiMessages, setAiMessages] = useState<AIChatMessage[]>(() => [
-    {
-      id: 'ai_msg_1',
-      sender: 'ai',
-      text: `Namaste ${currentUser.name?.split(' ')[0] || 'there'}! I am your Connect AI academic mentor, preparing you for ${currentUser.targetExam || 'your target exam'}. Would you like a 10-minute speed drill or a personalized formula cheat sheet?`,
-      timestamp: 'Just now',
-      suggestedActions: [
-        { label: 'Start 10-Min Speed Drill', action: 'START_AI_DRILL' },
-        { label: 'View 7-Day Spaced Repetition Plan', action: 'VIEW_REVISION' },
-      ],
-    },
-  ]);
+  /**
+   * The greeting is rebuilt on every boot (so the name and target exam inside it
+   * are always current) and is deliberately NOT part of the persisted history.
+   */
+  const makeAiGreeting = (): AIChatMessage => ({
+    id: 'ai_msg_1',
+    sender: 'ai',
+    text: `Namaste ${currentUser.name?.split(' ')[0] || 'there'}! I am your Connect AI academic mentor, preparing you for ${currentUser.targetExam || 'your target exam'}. Would you like a 10-minute speed drill or a personalized formula cheat sheet?`,
+    timestamp: 'Just now',
+    suggestedActions: [
+      { label: 'Start 10-Min Speed Drill', action: 'START_AI_DRILL' },
+      { label: 'View 7-Day Spaced Repetition Plan', action: 'VIEW_REVISION' },
+    ],
+  });
+
+  const aiHistoryKey = `aiChat_${currentUser.id}`;
+
+  // Conversation history used to be pure component state: closing the drawer was
+  // fine, but a refresh wiped everything. It is now persisted per user (never
+  // across accounts) with blob object-URLs dropped, since those die with the tab.
+  const [aiMessages, setAiMessages] = useState<AIChatMessage[]>(() => {
+    const saved = loadLocal<AIChatMessage[]>(aiHistoryKey, []);
+    const restored = (Array.isArray(saved) ? saved : [])
+      .filter((m) => m && typeof m.text === 'string' && (m.sender === 'user' || m.sender === 'ai'))
+      .slice(-60)
+      .map((m) => ({ ...m, image: m.image && m.image.data && !String(m.image.data).startsWith('blob:') ? m.image : undefined }));
+    return [makeAiGreeting(), ...restored];
+  });
+
+  useEffect(() => {
+    if (aiMessages.length <= 1) {
+      saveLocal(aiHistoryKey, []);
+      return;
+    }
+    saveLocal(
+      aiHistoryKey,
+      aiMessages
+        .slice(1)
+        .slice(-60)
+        .map((m) => ({ ...m, image: m.image && m.image.data && !String(m.image.data).startsWith('blob:') ? m.image : undefined }))
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aiMessages, aiHistoryKey]);
+
+  const clearAiChat = () => {
+    setAiMessages([makeAiGreeting()]);
+    saveLocal(aiHistoryKey, []);
+  };
 
   // DATA ISOLATION: Distinguish between dev/demo accounts and real registered users.
   // Real users must NEVER see Aarav Sharma's seeded attempts, bookmarks, or Apex Academy's internal data.
@@ -847,13 +912,36 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setChannels((prev) =>
         prev.map((ch) =>
           ch.id === incoming.channelId
-            ? { ...ch, lastMessage: incoming.text, lastMessageTime: incoming.timestamp }
+            ? {
+                ...ch,
+                lastMessage: incoming.text,
+                lastMessageTime: incoming.timestamp,
+                // Counted before: an inbound message never moved the badge.
+                unreadCount: ch.id === activeChannelIdRef.current ? ch.unreadCount : (ch.unreadCount || 0) + 1,
+              }
             : ch
         )
       );
     });
     return unsubscribe;
   }, []);
+
+  // Typing presence over Realtime broadcast (ephemeral — never stored).
+  useEffect(() => {
+    if (getStorageModeFromConfig() !== 'supabase') return;
+    const presence = createTypingPresence({
+      userId: currentUser.id,
+      name: currentUser.name || 'Someone',
+      onPeer: (peer) => applyRemoteTyping(peer),
+    });
+    if (!presence) return;
+    liveTypingPublishRef.current = (channelId: string, name: string) => presence.publish(channelId, name);
+    return () => {
+      liveTypingPublishRef.current = null;
+      presence.close();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser.id]);
 
   // One-time and user-scoped hydration from the real backend (when Supabase is configured).
   // Automatically scopes requests based on currentUser role and institutionId,
@@ -1200,7 +1288,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const applyAuthResult = (result: AuthResult): void => {
     if (!result.ok || !result.user) return;
     const profile = result.user;
-    console.info(`[auth] applying profile ${profile.email || profile.id} (role=${profile.role})`);
+    if (import.meta.env.DEV) {
+      // Dev-only: this line writes the signed-in user's email to the console,
+      // which is fine on a laptop and not fine on a shared lab machine.
+      console.info(`[auth] applying profile ${profile.email || profile.id} (role=${profile.role})`);
+    }
     setCurrentUser(profile);
     setIsAuthenticated(true);
     // A returning user with a completed profile never sees onboarding again (D).
@@ -1726,6 +1818,72 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
   };
 
+  // ---------------------------------------------------------------------------
+  // Live-chat transport.
+  //
+  // `liveBusRef` mirrors chat traffic between tabs of the same browser (local /
+  // demo mode — no server involved). `liveTypingPublishRef` is filled in by the
+  // Supabase Realtime presence effect below, so the same call sites work in both
+  // modes without any component knowing which mode it is in.
+  // ---------------------------------------------------------------------------
+  const liveBusRef = useRef<BroadcastChannel | null>(null);
+  const liveTypingPublishRef = useRef<((channelId: string, name: string) => void) | null>(null);
+  const activeChannelIdRef = useRef<string>('');
+  useEffect(() => {
+    activeChannelIdRef.current = activeChannelId;
+  }, [activeChannelId]);
+
+  // Always-current transcript for building AI request history. Reading
+  // `aiMessages` inside an async handler captures the render it started in, which
+  // silently drops the messages that arrived since.
+  const aiMessagesRef = useRef<AIChatMessage[]>(aiMessages);
+  useEffect(() => {
+    aiMessagesRef.current = aiMessages;
+  }, [aiMessages]);
+
+  const postLiveEvent = (payload: Record<string, unknown>) => {
+    try {
+      liveBusRef.current?.postMessage(payload);
+    } catch {
+      /* BroadcastChannel unavailable (older Safari) — the app is simply not multi-tab live */
+    }
+  };
+
+  useEffect(() => {
+    if (typeof BroadcastChannel === 'undefined') return;
+    const bus = new BroadcastChannel('sc_live_chat');
+    liveBusRef.current = bus;
+    bus.onmessage = (event: MessageEvent) => {
+      const data = event?.data as any;
+      if (!data || typeof data !== 'object') return;
+      switch (data.type) {
+        case 'message':
+          applyRemoteMessage(data.message as ChatMessage);
+          break;
+        case 'typing':
+          applyRemoteTyping(data as any);
+          break;
+        case 'edit':
+          applyRemotePatch(data.channelId, data.messageId, { text: data.text, isEdited: true });
+          break;
+        case 'recall':
+          applyRemotePatch(data.channelId, data.messageId, { isDeleted: true, text: '', attachments: undefined });
+          break;
+        default:
+          break;
+      }
+    };
+    return () => {
+      try {
+        bus.close();
+      } catch {
+        /* already closed */
+      }
+      liveBusRef.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser.id]);
+
   // Doubt Chat System Actions
   const sendMessage = (
     channelId: string,
@@ -1743,6 +1901,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       senderAvatar: currentUser.avatar,
       text,
       timestamp: timeStr,
+      sentAtIso: new Date().toISOString(),
       attachments,
       isDoubt: doubtMeta?.isDoubt,
       subject: doubtMeta?.subject,
@@ -1753,6 +1912,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       ...prev,
       [channelId]: [...(prev[channelId] || []), newMsg],
     }));
+
+    // Multi-tab / multi-device mirror, and reading is implicit in typing.
+    postLiveEvent({ type: 'message', message: newMsg });
+    setChannels((prev) =>
+      prev.map((ch) =>
+        ch.id === channelId ? { ...ch, unreadCount: 0, lastReadAt: new Date().toISOString() } : ch
+      )
+    );
 
     const previewSnippet = text || (attachments?.[0]?.title ? `📎 ${attachments[0].title}` : 'Sent an attachment');
 
@@ -1838,7 +2005,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const resolveDoubt = (channelId: string, messageId?: string) => {
     setChannels((prev) =>
-      prev.map((ch) => (ch.id === channelId ? { ...ch, isResolved: true } : ch))
+      // A single resolved doubt must not close the whole thread when the caller
+      // passed a messageId — only mark the channel resolved for a channel-level
+      // resolve.
+      prev.map((ch) => (ch.id === channelId && !messageId ? { ...ch, isResolved: true } : ch))
     );
 
     if (messageId) {
@@ -1850,6 +2020,161 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }));
     }
   };
+
+  // ---------------------------------------------------------------------------
+  // Live-chat polish: channel creation, message edit/recall, reactions, read
+  // state and typing presence.
+  //
+  // Transport: Supabase mode streams INSERTs over Realtime (below). Local mode
+  // has no server, so tabs of the same browser are treated as separate devices
+  // and mirrored over a BroadcastChannel — same-origin only, nothing leaves the
+  // machine, and it is a genuine multi-tab live demo.
+  // ---------------------------------------------------------------------------
+
+  const addChannel = (channel: ChatChannel) => {
+    setChannels((prev) => (prev.some((c) => c.id === channel.id) ? prev : [channel, ...prev]));
+  };
+
+  const editChatMessage = (channelId: string, messageId: string, text: string) => {
+    const body = text.trim().slice(0, 4000);
+    if (!body) return;
+    const patchMessages = (rows: ChatMessage[] | undefined) =>
+      (rows || []).map((m) => (m.id === messageId && m.senderId === currentUser.id ? { ...m, text: body, isEdited: true } : m));
+    setChatMessages((prev) => ({ ...prev, [channelId]: patchMessages(prev[channelId]) }));
+    setChannels((prev) =>
+      prev.map((ch) =>
+        ch.id === channelId && (ch.lastMessage || '').startsWith(body.slice(0, 24))
+          ? { ...ch, lastMessage: body }
+          : ch
+      )
+    );
+    postLiveEvent({ type: 'edit', channelId, messageId, text: body });
+  };
+
+  const deleteChatMessage = (channelId: string, messageId: string) => {
+    const patchMessages = (rows: ChatMessage[] | undefined) =>
+      (rows || []).map((m) =>
+        m.id === messageId && m.senderId === currentUser.id
+          ? { ...m, isDeleted: true, text: '', attachments: undefined, isDoubt: false }
+          : m
+      );
+    setChatMessages((prev) => ({ ...prev, [channelId]: patchMessages(prev[channelId]) }));
+    setChannels((prev) =>
+      prev.map((ch) => (ch.lastMessage && ch.id === channelId ? { ...ch, lastMessage: '🚫 Message deleted' } : ch))
+    );
+    postLiveEvent({ type: 'recall', channelId, messageId });
+  };
+
+  const toggleMessageReaction = (channelId: string, messageId: string, emoji: string) => {
+    const me = currentUser.id;
+    setChatMessages((prev) => ({
+      ...prev,
+      [channelId]: (prev[channelId] || []).map((m) => {
+        if (m.id !== messageId) return m;
+        const who = new Set(m.reactions?.[emoji] || []);
+        if (who.has(me)) who.delete(me);
+        else who.add(me);
+        const reactions = { ...(m.reactions || {}) };
+        if (who.size) reactions[emoji] = Array.from(who);
+        else delete reactions[emoji];
+        return { ...m, reactions };
+      }),
+    }));
+    postLiveEvent({ type: 'react', channelId, messageId, emoji, userId: me });
+  };
+
+  const markChannelRead = (channelId: string) => {
+    setChannels((prev) => {
+      const target = prev.find((c) => c.id === channelId);
+      if (!target) return prev;
+      if (!target.unreadCount && target.lastReadAt) return prev; // nothing to clear
+      return prev.map((c) =>
+        c.id === channelId ? { ...c, unreadCount: 0, lastReadAt: new Date().toISOString() } : c
+      );
+    });
+  };
+
+  const [typingPeers, setTypingPeers] = useState<Record<string, { name: string; at: number }[]>>({});
+  const typingPulseRef = useRef<Record<string, number>>({});
+
+  const publishTyping = (channelId: string) => {
+    const name = currentUser.name || 'Someone';
+    postLiveEvent({ type: 'typing', channelId, userId: currentUser.id, name, at: Date.now() });
+    if (liveTypingPublishRef.current) liveTypingPublishRef.current(channelId, name);
+  };
+
+  /** Throttled: at most one signal per 2.5 s per channel, so typing is not a flood. */
+  const notifyTyping = (channelId: string) => {
+    const last = typingPulseRef.current[channelId] || 0;
+    const now = Date.now();
+    if (now - last < 2500) return;
+    typingPulseRef.current[channelId] = now;
+    publishTyping(channelId);
+  };
+
+  // Drop typing markers nobody has refreshed in the last 5 seconds.
+  //
+  // Deliberately mounted once rather than re-created whenever `typingPeers`
+  // changes: with the old dependency list every inbound pulse tore the interval
+  // down and started a fresh one, so a steadily-typing peer could keep the stale
+  // "…" marker alive far longer than the intended five seconds.
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      const cutoff = Date.now() - 5000;
+      setTypingPeers((prev) => {
+        if (Object.keys(prev).length === 0) return prev;
+        let changed = false;
+        const next: Record<string, { name: string; at: number }[]> = {};
+        for (const [channelId, peers] of Object.entries(prev)) {
+          const live = peers.filter((peer) => peer.at > cutoff);
+          if (live.length !== peers.length) changed = true;
+          if (live.length) next[channelId] = live;
+        }
+        return changed ? next : prev;
+      });
+    }, 2500);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const applyRemoteTyping = (payload: { channelId: string; userId: string; name: string; at: number }) => {
+    if (!payload?.channelId || payload.userId === currentUser.id) return;
+    setTypingPeers((prev) => ({
+      ...prev,
+      [payload.channelId]: [
+        ...(prev[payload.channelId] || []).filter((peer) => peer.name !== payload.name),
+        { name: payload.name, at: payload.at || Date.now() },
+      ],
+    }));
+  };
+
+  const applyRemoteMessage = (incoming: ChatMessage) => {
+    if (!incoming?.id || incoming.senderId === currentUser.id) return;
+    setChatMessages((prev) => {
+      if ((prev[incoming.channelId] || []).some((m) => m.id === incoming.id)) return prev;
+      return { ...prev, [incoming.channelId]: [...(prev[incoming.channelId] || []), incoming] };
+    });
+    setChannels((prev) =>
+      prev.map((ch) =>
+        ch.id === incoming.channelId
+          ? {
+              ...ch,
+              lastMessage: incoming.text || '📎 Attachment',
+              lastMessageTime: incoming.timestamp,
+              // A message you are not looking at is an unread message.
+              unreadCount: ch.id === activeChannelIdRef.current ? ch.unreadCount : (ch.unreadCount || 0) + 1,
+            }
+          : ch
+      )
+    );
+  };
+
+  const applyRemotePatch = (channelId: string, messageId: string, patch: Partial<ChatMessage>) => {
+    setChatMessages((prev) => ({
+      ...prev,
+      [channelId]: (prev[channelId] || []).map((m) => (m.id === messageId ? { ...m, ...patch } : m)),
+    }));
+  };
+
 
   const openChatWithTeacher = (
     subject: SubjectName,
@@ -2200,6 +2525,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   // Bookmarks
+  const updateBookmark = (bookmarkId: string, patch: { note?: string; tag?: string }) => {
+    setBookmarks((prev) =>
+      prev.map((b) => (b.id === bookmarkId ? { ...b, ...(patch.note !== undefined ? { note: patch.note } : {}), ...(patch.tag ? { tag: patch.tag } : {}) } : b))
+    );
+  };
+
   const toggleBookmark = (question: Question, note: string = '', tag: string = 'Important') => {
     setBookmarks((prev) => {
       const existing = prev.find((b) => b.questionId === question.id);
@@ -2278,16 +2609,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setIsAILoading(true);
     try {
       const reply = await sendAIChatMessage(
-        [...aiMessages.filter((m) => m.sender === 'user' || m.sender === 'ai'), { ...userMsg, id: `msg_${Date.now()}`, timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) } as AIChatMessage],
+        [...aiMessagesRef.current.filter((m) => m.sender === 'user' || m.sender === 'ai'), { ...userMsg, id: `msg_${Date.now()}`, timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) } as AIChatMessage],
         currentUser.role,
         currentExam,
         currentUser.id
       );
       addAIMessage({ sender: 'ai', text: reply });
-    } catch {
+    } catch (err) {
+      // Honest failure, not a made-up "quick take" dressed up as an answer.
+      const why = String((err as Error)?.message || 'the AI service did not respond').slice(0, 160);
       addAIMessage({
         sender: 'ai',
-        text: `Here's a quick take on "${promptText}". Tell me the subject & chapter and I'll go deeper with a derivation, a shortcut, and the common pitfall.`,
+        text: `That request did not go through — ${why}. Ask again, or set GEMINI_API_KEY / FREEAI_API_KEY in .env and restart the server.`,
       });
     } finally {
       setIsAILoading(false);
@@ -2395,9 +2728,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         openChatWithTeacherForParent,
         openChatWithParentForTeacher,
         addTeacherChatByUniqueId,
-        addParentChatByUniqueId,
+        addParentChatByUniqueId,        addChannel,
+        editChatMessage,
+        deleteChatMessage,
+        toggleMessageReaction,
+        markChannelRead,
+        notifyTyping,
+        typingPeers,
         bookmarks,
         toggleBookmark,
+        updateBookmark,
         isBookmarked,
         removeBookmark,
         dailyGoals,
@@ -2411,6 +2751,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         isAIAssistantOpen,
         setIsAIAssistantOpen,
         aiMessages,
+        clearAiChat,
         addAIMessage,
         activeAIWeakness,
         setActiveAIWeakness,
@@ -2433,3 +2774,6 @@ export const useApp = () => {
   }
   return context;
 };
+
+/** Like `useApp()`, but returns `undefined` outside the provider instead of throwing. */
+export const useOptionalApp = () => useContext(AppContext);

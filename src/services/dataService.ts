@@ -39,6 +39,12 @@ export const TABLE_MAP = {
   institution: 'institution_profile',
   studentSyllabusRecords: 'student_syllabus_records',
   auditLogs: 'audit_logs',
+  flashcards: 'flashcards',
+  mindMaps: 'mind_maps',
+  studySessions: 'study_sessions',
+  friends: 'study_friends',
+  studyGroups: 'study_groups',
+  forumThreads: 'forum_threads',
 } as const;
 
 export type CollectionKey = keyof typeof TABLE_MAP;
@@ -97,12 +103,12 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'parentId', 'moderatorId', 'moderatorName', 'peerSchoolConnectId',
     'participantIds', 'participantSchoolConnectIds', 'avatar', 'lastMessage',
     'lastMessageTime', 'unreadCount', 'isDoubtChannel', 'isResolved', 'isOnline',
-    'isPinned', 'createdAt',
+    'isPinned', 'lastReadAt', 'createdAt',
   ],
   chatMessages: [
     'id', 'channelId', 'senderId', 'senderName', 'senderRole', 'senderAvatar',
     'text', 'timestamp', 'attachments', 'isDoubt', 'isResolved', 'subject',
-    'questionId', 'reactions', 'replyTo',
+    'questionId', 'reactions', 'replyTo', 'sentAtIso', 'isEdited', 'isDeleted',
   ],
   marketplaceItems: [
     'id', 'title', 'tag', 'price', 'downloads', 'rating', 'authorName',
@@ -123,6 +129,33 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
   auditLogs: [
     'id', 'actorId', 'actorRole', 'action', 'targetTable', 'targetId',
     'beforeData', 'afterData', 'createdAt',
+  ],
+  flashcards: [
+    'id', 'userId', 'deck', 'subject', 'front', 'back', 'formula', 'examTag',
+    'difficulty', 'isPublic', 'dueAt', 'intervalDays', 'repetitions', 'ease',
+    'lapses', 'lastReviewedAt', 'mastered', 'sourceQuestionId', 'createdAt',
+  ],
+  mindMaps: [
+    'id', 'userId', 'title', 'subject', 'chapter', 'nodes', 'isPublic',
+    'createdAt', 'updatedAt',
+  ],
+  studySessions: [
+    'id', 'userId', 'day', 'startHour', 'weekday', 'minutes', 'subject',
+    'topic', 'source', 'startedAt',
+  ],
+  friends: [
+    'id', 'userId', 'friendId', 'friendName', 'friendSchoolConnectId',
+    'friendRole', 'friendAvatar', 'status', 'requestedAt', 'since',
+    'todayMinutes', 'streakDays', 'channelId',
+  ],
+  studyGroups: [
+    'id', 'userId', 'name', 'subject', 'description', 'joinCode', 'isPrivate',
+    'memberIds', 'members', 'announcements', 'channelId', 'targetExam', 'createdAt',
+  ],
+  forumThreads: [
+    'id', 'userId', 'title', 'body', 'category', 'tags', 'authorName',
+    'authorRole', 'authorAvatar', 'createdAt', 'upvotes', 'views', 'isPinned',
+    'isResolved', 'replies',
   ],
 };
 
@@ -186,6 +219,43 @@ export async function upsertCollection<RowType extends Record<string, unknown>>(
   } catch (err) {
     // Never let a backend failure crash the UI — it's just a sync issue.
     console.warn(`[dataService] Upsert to ${table} failed:`, err);
+  }
+}
+
+/**
+ * Look up one account by its public School-Connect ID.
+ *
+ * Used by the friends system (resolve `SC-STU-1234` before sending a request) and
+ * by any "link by ID" flow. `profiles` is world-readable by policy (migration
+ * 003 keeps SELECT open while UPDATE stays owner-only), so this is a profile card,
+ * not private data: only the fields the UI shows are returned. Null in local mode,
+ * where there is no directory to query.
+ */
+export async function findProfileBySchoolConnectId(
+  schoolConnectId: string
+): Promise<{ id: string; name: string; role: string; avatar: string; standardClass?: string; institutionName?: string } | null> {
+  const supabase = getSupabase();
+  if (getStorageMode() !== 'supabase' || !supabase) return null;
+  const clean = String(schoolConnectId || '').trim().toUpperCase();
+  if (!clean) return null;
+  try {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('id, name, role, avatar, standard_class, institution_name')
+      .eq('school_connect_id', clean)
+      .limit(1);
+    if (error || !data?.length) return null;
+    const row = data[0] as Record<string, unknown>;
+    return {
+      id: String(row.id),
+      name: String(row.name || 'Student'),
+      role: String(row.role || 'student'),
+      avatar: String(row.avatar || ''),
+      standardClass: (row.standard_class as string) || undefined,
+      institutionName: (row.institution_name as string) || undefined,
+    };
+  } catch {
+    return null;
   }
 }
 
@@ -284,6 +354,29 @@ export async function logAdminAction(
 /** True when the given collection's table supports soft delete (`deleted_at`). */
 export function supportsSoftDelete(collection: CollectionKey): boolean {
   return SOFT_DELETE_TABLES.has(TABLE_MAP[collection]);
+}
+
+/**
+ * Hard-delete a single row by id.
+ *
+ * `softDeleteRow` only works on tables carrying a `deleted_at` column, and the six
+ * study tables (migration 014) do not have one. Without this, deleting a flashcard,
+ * mind map, session, group or thread edited only the local copy — the row was still
+ * in Postgres and reappeared on the next load. Row-level security (owner-only
+ * DELETE, or either-participant for friendships) keeps it from touching other
+ * accounts' data.
+ */
+export async function deleteRow(collection: CollectionKey, rowId: string): Promise<void> {
+  if (getStorageMode() !== 'supabase' || !rowId) return;
+  const supabase = getSupabase();
+  if (!supabase) return;
+
+  const table = TABLE_MAP[collection];
+  try {
+    await supabase.from(table).delete().eq('id', rowId);
+  } catch (err) {
+    console.warn(`[dataService] Delete from ${table} failed:`, err);
+  }
 }
 
 /** Soft-delete a row: set `deleted_at = now()` instead of a destructive DELETE. */

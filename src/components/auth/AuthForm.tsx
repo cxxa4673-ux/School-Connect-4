@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
+import { PhoneOtpForm } from './PhoneOtpForm';
+import { activePhoneProvider } from '../../services/phoneAuthService';
 import { UserRole } from '../../types';
 import { validatePassword } from '../../lib/validate';
 import {
@@ -202,6 +204,10 @@ export const AuthForm: React.FC<{
       clearInterval(id);
     };
   }, [mode]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Null when neither Supabase Phone nor Firebase is configured, in which case
+  // the panel below is not rendered and the server-side demo flow is used.
+  const phoneProvider = activePhoneProvider();
 
   const inputCls =
     'w-full py-2.5 px-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-blue-500 transition';
@@ -721,6 +727,56 @@ export const AuthForm: React.FC<{
   // VIEW: OTP-BASED LOGIN (SMS or Email)
   // =========================================================================
   if (mode === 'otp_login') {
+    // A real SMS provider means the provider sends and verifies the code, so the
+    // shared (server-generated, dev-code) form below does not apply. PhoneOtpForm
+    // owns that flow, including the invisible reCAPTCHA container Firebase needs.
+    if (otpChannel === 'phone' && phoneProvider) {
+      return (
+        <div className="space-y-4 animate-fadeIn">
+          <div className="flex items-center gap-2 pb-1 border-b border-slate-800">
+            <button
+              type="button"
+              onClick={() => { resetForm(); setMode('login'); }}
+              className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+              title="Back to Password Sign In"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </button>
+            <div>
+              <h2 className="text-base font-bold text-white flex items-center gap-1.5">
+                <Smartphone className="w-4 h-4 text-cyan-400" />
+                Sign In with Mobile OTP
+              </h2>
+              <p className="text-xs text-slate-400">
+                A 6-digit code, sent by {phoneProvider === 'supabase' ? 'Supabase' : 'Firebase'} — no password to reset
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 bg-slate-800 p-1 rounded-xl text-xs font-semibold">
+            <button
+              type="button"
+              onClick={() => { setOtpChannel('email'); setOtpIdentifier(''); }}
+              className="py-2 rounded-lg flex items-center justify-center gap-1.5 text-slate-400 hover:text-slate-200 transition"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              <span>Email OTP</span>
+            </button>
+            <button
+              type="button"
+              aria-current="true"
+              className="py-2 rounded-lg flex items-center justify-center gap-1.5 bg-blue-600 text-white font-bold"
+            >
+              <Smartphone className="w-3.5 h-3.5" />
+              <span>Mobile / SMS OTP</span>
+            </button>
+          </div>
+
+          <PhoneOtpForm compact initialPhone={otpIdentifier} onSuccess={() => done()} />
+        </div>
+      );
+    }
+
     return (
       <div className="space-y-4 animate-fadeIn">
         <div className="flex items-center gap-2 pb-1 border-b border-slate-800">

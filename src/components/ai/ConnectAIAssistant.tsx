@@ -34,6 +34,7 @@ import {
   Trash2,
   Zap,
 } from 'lucide-react';
+import { learnerAiContext } from '../../lib/studyKit';
 
 export const ConnectAIAssistant: React.FC = () => {
   const {
@@ -323,40 +324,41 @@ export const ConnectAIAssistant: React.FC = () => {
       const realAccuracy =
         totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : null;
       const lastAttempt = realAttempts[0];
-
-      // Weak subjects derived from the latest attempt's own subject scores.
-      const weakSubjects: string[] = [];
-      const subjectScores = lastAttempt?.subjectScores;
-      if (subjectScores) {
-        const rows = Object.entries(subjectScores)
-          .map(([subj, s]: [string, any]) => ({
-            subj,
-            acc: s && s.attempted > 0 ? s.correct / s.attempted : 1,
-          }))
-          .filter((r) => r.acc < 0.75)
-          .sort((a, b) => a.acc - b.acc)
-          .slice(0, 3)
-          .map((r) => `${r.subj} (${Math.round(r.acc * 100)}% accuracy)`);
-        weakSubjects.push(...rows);
-      }
+      // One shared derivation for every screen: averages across ALL attempts, and
+      // weak topics from the questions actually got wrong (src/lib/studyKit).
+      // A per-component version here only read the newest row's subject scores
+      // and called them "weak topics", which is a different claim.
+      const learner = learnerAiContext(realAttempts);
+      const weakSubjects: string[] = learner.weakTopics.length ? learner.weakTopics : learner.weakSubjects;
 
       const roleContext = {
         userName: currentUser?.name,
         childName: currentUser?.role === 'parent' ? childDisplayName : undefined,
+        // `subject`, `standardClass` and batch names are sent only when the
+        // profile actually carries them. `|| 'Physics'` and `|| 'Class 12'` used
+        // to sit here, and every reply then repeated them as if on file.
         batchName:
           currentUser?.role === 'teacher'
-            ? `My ${currentUser?.subject || 'subject'} batches`
+            ? currentUser?.subject
+              ? `My ${currentUser.subject} batches`
+              : 'My batches'
             : currentUser?.role === 'institution_admin'
             ? 'All Institute Batches'
             : undefined,
-        subject: currentUser?.subject || (currentUser?.role === 'teacher' ? 'Physics' : undefined),
-        standardClass: currentUser?.standardClass || 'Class 12',
+        subject: currentUser?.subject || undefined,
+        standardClass: currentUser?.standardClass || undefined,
         // Real numbers (null/omitted when there is no data yet — never fabricated).
-        testsCompleted: realAttempts.length,
-        accuracy: realAccuracy === null ? 'no tests taken yet' : `${realAccuracy}%`,
+        testsCompleted: learner.attemptsCount,
+        accuracy:
+          learner.avgAccuracyPct != null
+            ? `${learner.avgAccuracyPct}%`
+            : realAccuracy === null
+            ? 'no tests taken yet'
+            : `${realAccuracy}%`,
         lastTest: lastAttempt
           ? `${lastAttempt.testTitle || 'Recent mock'} — ${lastAttempt.score}/${lastAttempt.maxScore || '?'}`
           : 'none yet',
+        lastScorePct: learner.lastScorePct ?? undefined,
         weakTopics:
           weakSubjects.length > 0 ? weakSubjects : ['no weak-topic data yet — take a mock test to diagnose'],
       };
@@ -377,13 +379,15 @@ export const ConnectAIAssistant: React.FC = () => {
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
       addAIMessage(botMsg);
-    } catch {
-      // Honest, role-aware offline fallback — never invent a score or accuracy.
-      let fallbackText = `I'm having trouble reaching the AI service right now, but I can still guide you for ${currentExam}. Try: (1) review your last mock's incorrect questions topic-by-topic, (2) spend 20 minutes on spaced revision of those topics, and (3) attempt a short booster test. Tap "Diagnose My Mistakes" above once you've taken a mock.`;
+    } catch (err) {
+      // Honest, role-aware offline fallback — never invent a score or accuracy,
+      // and say *why* the call failed instead of a generic "try again".
+      const why = String((err as Error)?.message || 'the AI service did not respond').slice(0, 160);
+      let fallbackText = `I'm having trouble reaching the AI service right now (${why}), but I can still guide you for ${currentExam}. Try: (1) review your last mock's incorrect questions topic-by-topic, (2) spend 20 minutes on spaced revision of those topics, and (3) attempt a short booster test. Tap "Diagnose My Mistakes" above once you've taken a mock.`;
       if (currentUser.role === 'parent') {
-        fallbackText = `I couldn't reach the AI service just now. Once back online I can analyse ${childDisplayName}'s recent ${currentExam} tests and pinpoint weak chapters. In the meantime, encourage consistent revision and adequate sleep — steady daily practice beats last-minute cramming.`;
+        fallbackText = `I couldn't reach the AI service just now (${why}). Once back online I can analyse ${childDisplayName}'s recent ${currentExam} tests and pinpoint weak chapters. In the meantime, encourage consistent revision and adequate sleep — steady daily practice beats last-minute cramming.`;
       } else if (currentUser.role === 'teacher') {
-        fallbackText = `The AI service is temporarily unreachable. When it's back I can draft remedial DPPs and analyse batch weak spots from real attempt data. Meanwhile, consider a short revision quiz on the topic your students struggled with most.`;
+        fallbackText = `The AI service is temporarily unreachable (${why}). When it's back I can draft remedial DPPs and analyse batch weak spots from real attempt data. Meanwhile, consider a short revision quiz on the topic your students struggled with most.`;
       }
       const errorMsg = {
         id: `msg_err_${Date.now()}`,
@@ -423,13 +427,14 @@ export const ConnectAIAssistant: React.FC = () => {
 
     // 2. TEACHER ROLE PROMPTS
     if (currentUser.role === 'teacher') {
-      const batch = 'Batch 12-A';
-      const subj = currentUser.subject || 'Physics';
+      // No invented batch: there is no batch record on a teacher profile, so the
+      // prompt asks about "my batch" and the model is told nothing false.
+      const subj = currentUser.subject || 'your subject';
       return [
-        `Analyze ${batch} ${subj} performance and weak chapters`,
+        `Analyze my batch's ${subj} performance and weak chapters`,
         `Create a 5-question numerical quiz on KVL & KCL with solutions`,
         `Draft a remedial practice worksheet for students scoring below 60%`,
-        `Suggest a 45-minute interactive lesson plan for Ray Optics`,
+        `Suggest a 45-minute interactive lesson plan for a topic my students struggled with`,
         `Generate 3 tricky conceptual MCQs for tomorrow's lecture`,
         `Check syllabus completion pace for upcoming Term exam`,
         `Draft a homework DPP on Rotational Dynamics`,
@@ -521,9 +526,9 @@ export const ConnectAIAssistant: React.FC = () => {
     }
     if (currentUser?.role === 'teacher') {
       return [
-        { label: '📝 5-question quiz', prompt: `Create a 5-question ${currentUser?.subject || 'Physics'} MCQ quiz with answer key for Class 12.` },
+        { label: '📝 5-question quiz', prompt: `Create a 5-question ${currentUser?.subject || 'current'} MCQ quiz with answer key${currentUser?.standardClass ? ` for ${currentUser.standardClass}` : ''}.` },
         { label: '📋 Remedial DPP', prompt: `Draft a short remedial practice worksheet (DPP) for students scoring below 60%.` },
-        { label: '🎓 Lesson plan', prompt: `Give a 45-minute interactive lesson plan for a difficult ${currentUser?.subject || 'Physics'} topic.` },
+        { label: '🎓 Lesson plan', prompt: `Give a 45-minute interactive lesson plan for a difficult ${currentUser?.subject || 'chosen'} topic.` },
       ];
     }
     if (currentUser?.role === 'institution_admin') {
@@ -785,7 +790,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           if (currentUser?.role === 'parent') {
                             handleSendMessage(`What is ${childDisplayName}'s upcoming mock test calendar and daily revision schedule?`);
                           } else if (currentUser?.role === 'teacher') {
-                            handleSendMessage("Show me the lecture and test schedule for Batch 12-A this week.");
+                            handleSendMessage('Show me this week\'s lecture and test schedule for my batch.');
                           } else {
                             handleSendMessage(`What is today's high-priority study schedule and upcoming mock tests for ${currentExam}?`);
                           }
@@ -858,7 +863,9 @@ export const ConnectAIAssistant: React.FC = () => {
                         {currentUser?.role === 'parent'
                           ? `Tracking ${childDisplayName}'s preparation for ${currentExam}`
                           : currentUser?.role === 'teacher'
-                          ? `Managing ${currentUser?.subject || 'Physics'} for Batch 12-A`
+                          ? currentUser?.subject
+                            ? `Managing ${currentUser.subject}`
+                            : 'Faculty workspace'
                           : currentUser?.role === 'institution_admin'
                           ? `Campus Performance & Cohort Analytics`
                           : `Ready for ${currentExam} 2026 preparation?`}
@@ -872,7 +879,11 @@ export const ConnectAIAssistant: React.FC = () => {
                           if (currentUser?.role === 'parent') {
                             handleSendMessage(`Hello Counselor! Please provide a performance overview for ${childDisplayName} in ${currentExam}.`);
                           } else if (currentUser?.role === 'teacher') {
-                            handleSendMessage(`Hello Assistant! How is Batch 12-A progressing in ${currentUser?.subject || 'Physics'}?`);
+                            handleSendMessage(
+                              `Hello Assistant! How is my batch progressing${
+                                currentUser?.subject ? ` in ${currentUser.subject}` : ''
+                              }?`
+                            );
                           } else {
                             handleSendMessage(`Hello Mentor! I am preparing for ${currentExam}. Guide me with today's high-yield study plan.`);
                           }
@@ -967,7 +978,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           {currentUser?.role === 'parent'
                             ? `Child: ${childDisplayName}`
                             : currentUser?.role === 'teacher'
-                            ? 'Batch 12-A'
+                            ? 'My batches'
                             : currentExam}
                         </span>
                       </div>
@@ -1144,7 +1155,7 @@ export const ConnectAIAssistant: React.FC = () => {
                             {currentUser?.role === 'parent'
                               ? `${childDisplayName}'s Last Test Analysis`
                               : currentUser?.role === 'teacher'
-                              ? 'Batch 12-A Performance Diagnosis'
+                              ? 'Batch Performance Diagnosis'
                               : 'Last Attempted Test Analysis'}
                           </span>
                         </div>
