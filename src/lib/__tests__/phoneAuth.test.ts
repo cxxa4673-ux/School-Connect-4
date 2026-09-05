@@ -20,6 +20,8 @@ const config = vi.hoisted(() => ({
   supabase: false,
   firebase: false,
   storageMode: 'local' as 'local' | 'supabase',
+  /** What `supabase.auth.signInWithOtp` resolves to for the next call. */
+  supabaseOtp: { error: null as { message: string } | null },
 }));
 
 vi.mock('../../lib/config', () => ({
@@ -41,7 +43,18 @@ vi.mock('../../lib/config', () => ({
 
 // The Supabase client, only for the provider-selection assertions.
 vi.mock('../../lib/supabase', () => ({
-  getSupabase: () => (config.supabase ? { auth: { signInWithOtp: vi.fn(), verifyOtp: vi.fn() } } : null),
+  getSupabase: () =>
+    config.supabase
+      ? {
+          auth: {
+            // Resolves to `config.supabaseOtp` so a test can simulate the
+            // "Phone provider is switched off" rejection this project actually
+            // returns (its /auth/v1/settings has "phone": false).
+            signInWithOtp: vi.fn(async () => ({ ...config.supabaseOtp })),
+            verifyOtp: vi.fn(async () => ({ data: null, error: { message: 'not used' } })),
+          },
+        }
+      : null,
 }));
 
 // `ensureProfile` hits the network in the real app; the phone path only needs
@@ -114,10 +127,12 @@ beforeEach(() => {
   config.supabase = false;
   config.firebase = false;
   config.storageMode = 'local';
+  config.supabaseOtp = { error: null };
   firebaseState.constructed = 0;
   firebaseState.cleared = 0;
   firebaseState.sendError = null;
   firebaseState.confirmError = null;
+  firebaseState.lastPhone = '';
   __resetPhoneAuthForTests();
   fetchMock.mockReset();
   vi.stubGlobal('fetch', fetchMock);
@@ -171,6 +186,102 @@ describe('provider selection', () => {
     // No network call, no half-started flow.
     expect(fetchMock).not.toHaveBeenCalled();
     expect(phoneOtpPendingFor()).toBeNull();
+  });
+});
+
+/**
+ * `activePhoneProvider()` prefers Supabase whenever the project is configured,
+ * but that preference says nothing about whether the Phone provider is switched
+ * ON in the dashboard (Supabase needs a paid Twilio/MessageBird sender; Firebase
+ * does not). The live project used by this repo has `"phone": false`, so without
+ * this fallthrough every SMS sign-in ended in a dead end even though a fully
+ * configured Firebase project was sitting right there.
+ */
+describe('Supabase → Firebase fallthrough when SMS is off', () => {
+  const phoneProviderOff = () => {
+    config.supabase = true;
+    config.storageMode = 'supabase';
+    config.supabaseOtp = { error: { message: 'Phone provider is not enabled' } };
+  };
+
+  it('texts via Firebase instead of dead-ending when Supabase Phone is off', async () => {
+    phoneProviderOff();
+    config.firebase = true;
+
+    expect(activePhoneProvider()).toBe('supabase'); // still the stated preference
+    const res = await sendSmsOtp('9876543210');
+
+    expect(res.ok).toBe(true);
+    expect(res.provider).toBe('firebase'); // but the code went out over Firebase
+    expect(firebaseState.lastPhone).toBe('+919876543210');
+    expect(phoneOtpPendingFor()).toBe('+919876543210');
+  });
+
+  it('verifies the fallen-back code with Firebase, not Supabase', async () => {
+    phoneProviderOff();
+    config.firebase = true;
+    fetchMock.mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ ok: true, user: { id: 'u1', name: 'A', role: 'student' } }),
+    } as never);
+
+    await sendSmsOtp('9876543210');
+    const res = await verifySmsOtp('654321');
+
+    expect(res.ok).toBe(true);
+    expect(res.provider).toBe('firebase');
+    // The Firebase path posts the ID token; Supabase's verifyOtp was never used.
+    const [url] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe('/api/auth/phone-session');
+  });
+
+  it('still reports the dashboard fix when there is no Firebase to fall back to', async () => {
+    phoneProviderOff();
+    config.firebase = false;
+
+    const res = await sendSmsOtp('9876543210');
+    expect(res.ok).toBe(false);
+    expect(res.providerUnavailable).toBe(true);
+    expect(String(res.error)).toMatch(/Phone provider is switched off/);
+    expect(phoneOtpPendingFor()).toBeNull();
+  });
+
+  it('recognises the snake_case error code GoTrue also returns', async () => {
+    // GoTrue reports a disabled Phone provider as prose on some versions and as
+    // `phone_provider_not_enabled` / `sms_provider_not_enabled` on others. Both
+    // must trigger the Firebase fallback, or the user gets a dead end.
+    for (const message of [
+      'Phone provider is not enabled',
+      'phone_provider_not_enabled',
+      'sms_provider_not_enabled',
+      'Phone sign in is disabled',
+    ]) {
+      config.supabase = true;
+      config.storageMode = 'supabase';
+      config.firebase = true;
+      config.supabaseOtp = { error: { message } };
+      firebaseState.lastPhone = '';
+      __resetPhoneAuthForTests();
+
+      const res = await sendSmsOtp('9876543210');
+      expect(res.ok, message).toBe(true);
+      expect(res.provider, message).toBe('firebase');
+      expect(firebaseState.lastPhone, message).toBe('+919876543210');
+    }
+  });
+
+  it('leaves a non-"not enabled" Supabase error alone instead of silently switching', async () => {
+    phoneProviderOff();
+    config.firebase = true;
+    config.supabaseOtp = { error: { message: 'For security purposes, you can only request this after 60 seconds.' } };
+
+    const res = await sendSmsOtp('9876543210');
+    expect(res.ok).toBe(false);
+    expect(res.providerUnavailable).toBe(false);
+    expect(String(res.error)).toMatch(/after 60 seconds/);
+    // Firebase was never reached — a rate limit is not a configuration problem.
+    expect(firebaseState.lastPhone).toBe('');
   });
 });
 

@@ -10,7 +10,14 @@ import dotenv from 'dotenv';
 import * as Sentry from '@sentry/node';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { createClient as createSupabaseClient, type SupabaseClient } from '@supabase/supabase-js';
-import { createServer as createViteServer } from 'vite';
+// NOTE: `vite` is imported DYNAMICALLY inside startServer() (dev only), never
+// here. Two reasons, both of which bit us:
+//   1. `npm run build` bundles with `--packages=external`, so a top-level import
+//      left a literal `require("vite")` in dist/server.cjs — and vite is a
+//      devDependency, so the Docker runtime stage (`npm ci --omit=dev`) booted
+//      straight into MODULE_NOT_FOUND.
+//   2. A serverless entry (api/index.ts) would otherwise pull the entire Vite
+//      dev server into the deployed function bundle.
 import multer from 'multer';
 import {
   consumeOtp,
@@ -147,6 +154,25 @@ if (!envValue('SUPABASE_SERVICE_ROLE_KEY')) {
     '[Config Notice] SUPABASE_SERVICE_ROLE_KEY is not set. Server-side test scoring ' +
     '(/api/tests/:id/submit), password reset (/api/auth/reset-password) and OTP account ' +
     'lookup will return an explicit 503 until it is configured.'
+  );
+}
+
+// 9d. SERVERLESS STATE: the OTP stores, rate limiters and job queue live in this
+//     process. A long-running server (`npm start`, Docker) has exactly one, so
+//     they are fine. A serverless host runs many instances, and the code minted
+//     by one is invisible to the instance that verifies it — the user types a
+//     correct code and is told it is wrong, intermittently. Warn loudly instead
+//     of letting that surface as a mystery bug.
+//     Stateless routes are unaffected: Firebase phone sign-in
+//     (/api/auth/phone-session) verifies a signed ID token and needs no store,
+//     and the Supabase email-OTP path runs entirely in the browser.
+if (process.env.VERCEL === '1' && !envValue('REDIS_URL')) {
+  console.warn(
+    '[Config Notice] Running serverless without REDIS_URL. The login/reset OTP stores are ' +
+    'per-instance, so /api/auth/send-login-otp, /api/auth/verify-login-otp, ' +
+    '/api/auth/forgot-password and /api/auth/reset-password will intermittently reject a ' +
+    'correct code. Set REDIS_URL (e.g. Upstash) to make them shared. Firebase phone sign-in ' +
+    'and Supabase email OTP do not need it.'
   );
 }
 
@@ -1352,16 +1378,39 @@ app.post('/api/dev-login', (req: Request, res: Response) => {
 //     from its own project settings (email templates). This helper is for custom
 //     transactional emails (e.g. marketplace purchase receipts).
 // ---------------------------------------------------------------------------
-async function sendEmail(to: string, subject: string, body: string): Promise<boolean> {
+/**
+ * Why this is not a plain boolean: "the email did not go out" has two very
+ * different causes, and collapsing them into `false` produced a message that
+ * sent people hunting for a missing EMAIL_API_KEY when the key was set and the
+ * provider had actually REJECTED the send (bad key, unverified sender, network).
+ * `reason` keeps the two apart so the caller can say which one happened.
+ */
+export type EmailSendResult =
+  | { ok: true }
+  | { ok: false; reason: 'no-provider' | 'failed'; detail?: string };
+
+async function sendEmail(to: string, subject: string, body: string): Promise<EmailSendResult> {
   const provider = (envValue('EMAIL_PROVIDER') || 'resend').toLowerCase();
   const apiKey = envValue('EMAIL_API_KEY');
   const from = process.env.EMAIL_FROM_EMAIL || 'no-reply@schoolconnect.example.com';
   const fromName = process.env.EMAIL_FROM_NAME || 'School-Connect';
-  if (!apiKey || !to) return false;
+  if (!apiKey || !to) return { ok: false, reason: 'no-provider' };
+
+  /** Collapse a provider rejection into one line worth showing to a developer.
+   *  `globalThis.Response` because the bare `Response` name in this file is
+   *  Express's response type, not the fetch one. */
+  const rejected = async (label: string, res: globalThis.Response): Promise<EmailSendResult> => {
+    const text = await res.text().catch(() => '');
+    return {
+      ok: false,
+      reason: 'failed',
+      detail: `${label} HTTP ${res.status}${text ? ` — ${text.slice(0, 200)}` : ''}`,
+    };
+  };
 
   try {
     if (provider === 'sendgrid') {
-      await fetch('https://api.sendgrid.com/v3/mail/send', {
+      const res = await fetch('https://api.sendgrid.com/v3/mail/send', {
         method: 'POST',
         headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1371,7 +1420,9 @@ async function sendEmail(to: string, subject: string, body: string): Promise<boo
           content: [{ type: 'text/html', value: body }],
         }),
       });
-      return true;
+      // This branch used to `return true` without looking at the response, so a
+      // 401 from a wrong key was reported to the user as a successful send.
+      return res.ok ? { ok: true } : await rejected('sendgrid', res);
     }
     if (provider === 'brevo') {
       // Brevo (formerly Sendinblue) transactional email API.
@@ -1390,7 +1441,7 @@ async function sendEmail(to: string, subject: string, body: string): Promise<boo
           textContent: body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
         }),
       });
-      return res.ok;
+      return res.ok ? { ok: true } : await rejected('brevo', res);
     }
     // Default / resend / postmark-style single-email providers use the same shape.
     const res = await fetch('https://api.resend.com/emails', {
@@ -1398,10 +1449,10 @@ async function sendEmail(to: string, subject: string, body: string): Promise<boo
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ from: `${fromName} <${from}>`, to, subject, html: body }),
     });
-    return res.ok;
+    return res.ok ? { ok: true } : await rejected('resend', res);
   } catch (err) {
     console.warn('[email] sendEmail failed:', err);
-    return false;
+    return { ok: false, reason: 'failed', detail: (err as Error)?.message || 'network error' };
   }
 }
 
@@ -1609,6 +1660,11 @@ function devOtpForResponse(kind: 'login' | 'password-reset', identifier: string,
 const resetOtpStore = new Map<string, OtpEntry>();
 
 // Periodic cleanup of expired OTPs
+// `.unref()` matters: an un-unref'd interval keeps the Node event loop alive
+// forever. On a long-running server that is invisible, but on a serverless host
+// the platform waits for the loop to drain before freezing the function, so the
+// request would never be reported as finished. Expiry is also enforced at read
+// time (`consumeOtp`), so this sweep is only housekeeping.
 setInterval(() => {
   const now = Date.now();
   for (const [email, entry] of resetOtpStore.entries()) {
@@ -1616,7 +1672,7 @@ setInterval(() => {
       resetOtpStore.delete(email);
     }
   }
-}, 5 * 60 * 1000);
+}, 5 * 60 * 1000).unref();
 
 app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
   try {
@@ -1684,7 +1740,8 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
       </div>
     `;
 
-    const emailSent = await sendEmail(cleanEmail, subject, html);
+    const emailResult = await sendEmail(cleanEmail, subject, html);
+    const emailSent = emailResult.ok;
 
     // If Supabase REST is available, trigger resetPasswordForEmail as well
     const supabase = getSupabaseRest();
@@ -1696,6 +1753,23 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
       }
     }
 
+    // In development the code is echoed back (devOtpForResponse), so the flow is
+    // still exercisable. In production nothing can be handed out, so claiming
+    // `ok: true` here left the user waiting for an email that was never sent and
+    // with no way to learn why. Answer with the truth instead.
+    const devOtp = devOtpForResponse('password-reset', cleanEmail, otp);
+    if (!emailSent && !devOtp) {
+      resetOtpStore.delete(cleanEmail);
+      return res.status(503).json({
+        ok: false,
+        emailSent: false,
+        error:
+          emailResult.reason === 'no-provider'
+            ? 'This server has no email provider configured (EMAIL_API_KEY), so a reset code cannot be delivered. Ask an administrator to configure one.'
+            : `The email provider was configured but the send failed (${emailResult.detail || 'unknown error'}), so no reset code was delivered. Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`,
+      });
+    }
+
     res.json({
       ok: true,
       emailSent,
@@ -1703,7 +1777,7 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
         ? `A 6-digit password reset code has been emailed to ${cleanEmail}.`
         : `Reset code generated for ${cleanEmail}.`,
       // FIX (A3.1): dev-only, never in production — see devOtpForResponse().
-      devOtp: devOtpForResponse('password-reset', cleanEmail, otp),
+      devOtp,
     });
   } catch (err: any) {
     console.error('[forgot-password] Error:', err);
@@ -1836,6 +1910,7 @@ type LoginOtpEntry = OtpEntry & { channel: 'email' | 'phone' };
 const loginOtpStore = new Map<string, LoginOtpEntry>();
 
 // Periodic cleanup of expired login OTPs
+// `.unref()` — see the note on the reset-OTP sweep above.
 setInterval(() => {
   const now = Date.now();
   for (const [key, entry] of loginOtpStore.entries()) {
@@ -1843,7 +1918,7 @@ setInterval(() => {
       loginOtpStore.delete(key);
     }
   }
-}, 5 * 60 * 1000);
+}, 5 * 60 * 1000).unref();
 
 // 1. Send Login OTP (Email or Phone/SMS)
 /**
@@ -1974,6 +2049,9 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
     });
 
     let sent = false;
+    /** Set when a provider was configured but the send still failed, so the
+     *  response can say WHY instead of blaming a missing env var. */
+    let emailFailure: string | null = null;
     if (isEmail) {
       const subject = `School-Connect · Your Login Code: ${otp}`;
       const html = `
@@ -2001,18 +2079,22 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
           </p>
         </div>
       `;
-      sent = await sendEmail(cleanIdentifier, subject, html);
-    }
-
-    // Try Supabase OTP as well if available
-    const supabase = getSupabaseRest();
-    if (supabase && isEmail) {
-      try {
-        await (supabase.auth as any)?.signInWithOtp?.({ email: cleanIdentifier });
-      } catch {
-        // Non-blocking
+      const emailResult = await sendEmail(cleanIdentifier, subject, html);
+      sent = emailResult.ok;
+      if (!emailResult.ok && emailResult.reason === 'failed') {
+        emailFailure = emailResult.detail || 'the provider rejected the request';
       }
     }
+
+    // NOTE: this used to ALSO call `supabase.auth.signInWithOtp({ email })`
+    // "if available". That was a bug, not a redundancy: this handler already
+    // minted its OWN 6-digit code (stored in `loginOtpStore`) and mailed it, so
+    // the user received a SECOND message carrying a DIFFERENT code from
+    // Supabase — and `/api/auth/verify-login-otp` only ever accepts the one in
+    // `loginOtpStore`. The Supabase code was therefore a dead end that also
+    // burned Supabase's per-address rate limit. (Clients running in Supabase
+    // mode never reach this endpoint for email at all — they call
+    // `supabase.auth.signInWithOtp` directly from the browser.)
 
     // FIX: the phone branch used to answer `ok:true` with "an SMS login code has
     // been dispatched" even though this server has no SMS sender at all — the UI
@@ -2040,6 +2122,24 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
       });
     }
 
+    // Same rule as /api/auth/forgot-password: if the code reached nobody and
+    // cannot be handed back as a dev code either, this is a failure, not an
+    // `ok: true` with an apologetic message. Answering success here moved the UI
+    // on to the code-entry step, where the user waited for a code that no
+    // delivery path had produced.
+    const loginDevOtp = devOtpForResponse('login', cleanIdentifier, otp);
+    if (isEmail && !sent && !loginDevOtp) {
+      loginOtpStore.delete(cleanIdentifier);
+      return res.status(503).json({
+        ok: false,
+        emailSent: false,
+        channel: 'email',
+        error: emailFailure
+          ? `The email provider was configured but the send failed (${emailFailure}), so no login code was delivered. Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`
+          : 'This server has no email provider configured (EMAIL_API_KEY), so a login code cannot be delivered.',
+      });
+    }
+
     res.json({
       ok: true,
       emailSent: sent,
@@ -2047,10 +2147,12 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
       message: isEmail
         ? sent
           ? `A 6-digit login code has been sent to ${cleanIdentifier}.`
-          : `No email provider is configured (EMAIL_API_KEY), so nothing was actually sent to ${cleanIdentifier}.`
+          : emailFailure
+            ? `The email provider was configured but the send failed (${emailFailure}), so nothing reached ${cleanIdentifier}. Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`
+            : `No email provider is configured (EMAIL_API_KEY), so nothing was actually sent to ${cleanIdentifier}.`
         : `A 6-digit code was sent to ${cleanIdentifier} via the configured SMS sender.`,
       // FIX (A3.1): dev-only, never in production — see devOtpForResponse().
-      devOtp: devOtpForResponse('login', cleanIdentifier, otp),
+      devOtp: loginDevOtp,
     });
   } catch (err: any) {
     console.error('[send-login-otp] Error:', err);
@@ -2121,12 +2223,36 @@ app.post('/api/auth/resend-verification', async (req: Request, res: Response) =>
     }
 
     const supabase = getSupabaseRest();
+    let resendError = '';
     if (supabase) {
       try {
-        await (supabase.auth as any)?.resend?.({ type: 'signup', email: cleanEmail });
+        const r = await (supabase.auth as any)?.resend?.({ type: 'signup', email: cleanEmail });
+        // supabase-js reports a failed resend as `{ error }`, not a throw, so
+        // swallowing only the exception meant a rejected resend (rate limit,
+        // unknown address) was still reported to the user as delivered.
+        if (r?.error) resendError = String(r.error.message || r.error);
       } catch (err: any) {
+        resendError = String(err?.message || err);
         console.warn('[resend-verification] Supabase resend error:', err?.message);
       }
+    }
+
+    // Without the privileged client nothing was sent at all, and the old
+    // unconditional "Verification instructions sent to …" sent people to an
+    // inbox that was always empty.
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        error:
+          'This server cannot resend verification emails: SUPABASE_SERVICE_ROLE_KEY is not configured. ' +
+          'Sign up again to receive a fresh code, or ask an administrator to configure the key.',
+      });
+    }
+    if (resendError) {
+      return res.status(502).json({
+        ok: false,
+        error: `Supabase refused to resend the verification email: ${resendError}`,
+      });
     }
 
     res.json({
@@ -2187,12 +2313,19 @@ const ANSWER_COLUMNS_REMOVED = 'id,test_id,subject,chapter,topic,exam_type,year,
 app.post('/api/tests/:testId/start', async (req: Request, res: Response) => {
   try {
     const testId = sanitizeString(req.params.testId, 120);
-    const supabase = getSupabaseRest();
+    // Public metadata only, so the anon key is enough (see getSupabaseAnonRest).
+    // Falling back to the privileged client keeps this working on deployments
+    // that only set SUPABASE_SERVICE_ROLE_KEY.
+    const supabase = getSupabaseAnonRest() || getSupabaseRest();
     if (!supabase) {
       return res.status(503).json({
         error: 'Backend not configured',
         code: 'BACKEND_NOT_CONFIGURED',
-        message: 'Supabase is not configured. Run in demo mode instead.',
+        // This used to read "Supabase is not configured", which was simply false
+        // on a deployment that had a project URL and anon key but no secret key —
+        // the exact configuration a public, read-only route like this one needs.
+        message:
+          'No Supabase credentials on the server. Set SUPABASE_URL + SUPABASE_ANON_KEY (or SUPABASE_SERVICE_ROLE_KEY) to serve real tests, or run in demo mode instead.',
       });
     }
     // Fetch the test metadata (no answers).
@@ -2399,6 +2532,32 @@ export function hasPrivilegedBackend(): boolean {
   return Boolean(envValue('SUPABASE_SERVICE_ROLE_KEY'));
 }
 
+/**
+ * Read-only client on the ANON key, for endpoints that serve nothing the
+ * database does not already publish to anon/authenticated.
+ *
+ * Why this exists separately from getSupabaseRest(): that one requires
+ * SUPABASE_SERVICE_ROLE_KEY, so an endpoint that used it was switched off
+ * entirely on any deployment without the secret key — even when every column it
+ * reads is covered by a public RLS policy. /api/tests/:id/start is exactly that
+ * case: `tests` has `anon_select_tests ... USING (true)`, and migration 004
+ * grants anon SELECT on precisely the non-answer columns this route selects
+ * (`ANSWER_COLUMNS_REMOVED`), keeping correct_option_index / numerical_answer /
+ * explanation server-side only.
+ *
+ * Never use this for the answer key or any privileged write — use
+ * getSupabaseRest() for those, and let them 503 honestly when the secret key is
+ * absent.
+ */
+export function getSupabaseAnonRest(): SupabaseClient | null {
+  const anonKey = envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY');
+  if (!anonKey) return null;
+  const rawUrl = envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL');
+  const url = rawUrl.trim().replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
+  if (!url) return null;
+  return createSupabaseClient(url, anonKey, { auth: { persistSession: false } });
+}
+
 // =============================================================================
 // CORE BACKEND FEATURES — auth resolver (RBAC), cache, uploads, paginated data.
 // Pure logic lives in src/server/core.ts (unit-tested); this is only wiring.
@@ -2596,9 +2755,17 @@ app.post(
 // retries with backoff (3 attempts); swap in BullMQ behind the same interface
 // when running multiple instances — see src/server/queue.ts.
 jobQueue.register('send-email', async (payload: { email: string; subject: string; html: string }) => {
-  const sent = await sendEmail(payload.email, payload.subject, payload.html);
-  // Throw on provider failure so the queue retries with backoff.
-  if (!sent) throw new Error('email provider unavailable or not configured');
+  const result = await sendEmail(payload.email, payload.subject, payload.html);
+  // Throw on provider failure so the queue retries with backoff. A missing
+  // provider is a configuration error, so retrying cannot help — say which one
+  // it was instead of blaming both at once.
+  if (!result.ok) {
+    throw new Error(
+      result.reason === 'no-provider'
+        ? 'no email provider configured (EMAIL_API_KEY is unset)'
+        : `email provider rejected the send: ${result.detail || 'unknown error'}`
+    );
+  }
 });
 
 jobQueue.register(
@@ -3598,6 +3765,12 @@ app.use(
 // 14. Vite middleware & Static Serving Setup
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
+    // Dynamic, and via a VARIABLE specifier so no bundler can statically trace
+    // it. Vercel's nft would otherwise pull the entire Vite dev server into the
+    // deployed function (vite is a devDependency and is never needed at runtime,
+    // because NODE_ENV is production on a serverless host).
+    const viteModule = 'vite';
+    const { createServer: createViteServer } = await import(viteModule);
     const vite = await createViteServer({
       server: { middlewareMode: true, allowedHosts: true, host: '0.0.0.0' },
       appType: 'spa',
@@ -3616,4 +3789,27 @@ async function startServer() {
   });
 }
 
-startServer();
+/**
+ * The Express app, exported so a platform that owns the listening socket
+ * (Vercel's `api/index.ts`, or any serverless/PaaS adapter) can mount it
+ * instead of this file binding a port. Static assets and the SPA catch-all are
+ * added inside `startServer()` only — a host like Vercel serves those itself
+ * and routes just `/api/*` here.
+ */
+export default app;
+
+/**
+ * Bind a port only when this file was started directly (`npm run dev`,
+ * `npm start`). Importing it must not listen: on Vercel the platform invokes
+ * the exported handler and a stray `listen()` throws or hangs the cold start.
+ */
+const invokedDirectly = (() => {
+  // Vercel sets VERCEL=1 for every function invocation and owns the socket.
+  if (process.env.VERCEL === '1') return false;
+  const entry = process.argv[1] || '';
+  return /(^|\/)server\.(ts|cjs|js|mjs)$/.test(entry);
+})();
+
+if (invokedDirectly) {
+  void startServer();
+}

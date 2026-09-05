@@ -320,3 +320,160 @@ describe('phone sign-in never derives a credential in the browser', () => {
     expect(client).not.toContain('signUp({');
   });
 });
+
+/**
+ * "Never claim success for work that did not happen."
+ *
+ * Four endpoints answered `ok: true` (or a delivery message) while the thing
+ * they describe had silently not occurred. Each one produced the same user
+ * experience — waiting for a code or an email that was never sent, with nothing
+ * on screen explaining why — so they are pinned together here.
+ */
+describe('endpoints never report success for work that did not happen', () => {
+  const read = (file: string) => {
+    const fs = require('node:fs') as typeof import('node:fs');
+    const path = require('node:path') as typeof import('node:path');
+    return fs.readFileSync(path.join(process.cwd(), file), 'utf8') as string;
+  };
+  const server = () => read('server.ts');
+
+  it('sendEmail distinguishes "no provider" from "provider rejected the send"', () => {
+    const text = server();
+    // A boolean return collapsed the two, so a bad key was reported as "no
+    // provider configured" and a wrong-provider key looked like a missing one.
+    expect(text).toMatch(/reason: 'no-provider' \| 'failed'/);
+    expect(text).toContain("if (!apiKey || !to) return { ok: false, reason: 'no-provider' };");
+    // The sendgrid branch used to `return true` without reading the response,
+    // reporting a 401 as a successful send.
+    expect(text).toContain("return res.ok ? { ok: true } : await rejected('sendgrid', res);");
+  });
+
+  it('login OTP says which failure happened', () => {
+    const text = server();
+    expect(text).toContain('The email provider was configured but the send failed');
+    expect(text).toContain('No email provider is configured (EMAIL_API_KEY)');
+  });
+
+  it('login OTP is a 503, not ok:true, when no code could reach anyone', () => {
+    const text = server();
+    // Answering `ok: true` moved the UI to the code-entry step, where the user
+    // waited for a code no delivery path had produced.
+    expect(text).toContain('if (isEmail && !sent && !loginDevOtp) {');
+    expect(text).toContain('so no login code was delivered');
+  });
+
+  it('forgot-password cannot claim a reset code was delivered when it was not', () => {
+    const text = server();
+    // In production no devOtp is exposed, so a failed send must be a 503 rather
+    // than `ok: true` — otherwise the user waits for an email that never comes.
+    expect(text).toContain('if (!emailSent && !devOtp) {');
+    expect(text).toMatch(/resetOtpStore\.delete\(cleanEmail\);\s*\n\s*return res\.status\(503\)/);
+  });
+
+  it('resend-verification cannot say "sent" when no client existed to send it', () => {
+    const text = server();
+    expect(text).toContain('This server cannot resend verification emails');
+    // supabase-js reports a rejected resend as { error }, not a throw.
+    expect(text).toContain('if (r?.error) resendError = String(r.error.message || r.error);');
+    expect(text).toContain('if (resendError) {');
+  });
+
+  it('a public read endpoint is not gated behind the secret key', () => {
+    const text = server();
+    // /api/tests/:id/start reads only columns RLS already publishes to anon, so
+    // requiring SUPABASE_SERVICE_ROLE_KEY switched it off for no reason — and it
+    // then claimed "Supabase is not configured" on a project that was.
+    expect(text).toContain('getSupabaseAnonRest() || getSupabaseRest()');
+    expect(text).toContain('No Supabase credentials on the server.');
+    expect(text).not.toContain("message: 'Supabase is not configured. Run in demo mode instead.',");
+  });
+
+  it('the anon client never becomes the privileged one', () => {
+    const text = server();
+    // Guard the guard: the anon helper must read only anon-class keys, or the
+    // "read-only public data" client would quietly bypass RLS.
+    const anonFn = text.slice(text.indexOf('export function getSupabaseAnonRest'));
+    expect(anonFn).toContain("envValue('SUPABASE_ANON_KEY')");
+    expect(anonFn.slice(0, anonFn.indexOf('\n}\n'))).not.toContain('SERVICE_ROLE');
+  });
+});
+
+/**
+ * The app must be deployable on a host that owns the listening socket.
+ *
+ * Three separate defects each broke a real deployment target, and none of them
+ * shows up while `npm run dev` works fine — which is exactly why they are pinned
+ * here rather than left to a failed deploy.
+ */
+describe('the server can be hosted by a platform, not just `npm start`', () => {
+  const read = (file: string) => {
+    const fs = require('node:fs') as typeof import('node:fs');
+    const path = require('node:path') as typeof import('node:path');
+    return fs.readFileSync(path.join(process.cwd(), file), 'utf8') as string;
+  };
+  const server = () => read('server.ts');
+
+  it('does not import vite at module scope', () => {
+    const text = server();
+    // `npm run build` bundles with --packages=external, so a top-level import
+    // emitted a literal require("vite") into dist/server.cjs. vite is a
+    // devDependency, so the Docker runtime stage (npm ci --omit=dev) died with
+    // MODULE_NOT_FOUND on boot. It is imported dynamically, via a variable
+    // specifier, only on the dev branch.
+    expect(text).not.toMatch(/^import\s.*from\s+['"]vite['"]/m);
+    expect(text).toContain("const viteModule = 'vite';");
+    expect(text).toContain('await import(viteModule)');
+  });
+
+  it('exports the app and only binds a port when started directly', () => {
+    const text = server();
+    expect(text).toContain('export default app;');
+    // Importing the module must never call listen() — Vercel owns the socket.
+    expect(text).toContain('const invokedDirectly');
+    expect(text).toContain("process.env.VERCEL === '1'");
+    expect(text).toContain('if (invokedDirectly) {');
+    expect(text).not.toMatch(/^startServer\(\);/m);
+  });
+
+  it('unrefs every module-scope interval so a serverless request can finish', () => {
+    const text = server();
+    // An un-unref'd interval holds the event loop open forever. Harmless on a
+    // long-running server; on a serverless host the platform waits for the loop
+    // to drain, so the response is never reported as complete.
+    const intervals = text.match(/^setInterval\([\s\S]*?\}, [0-9 *]+\);?(\.unref\(\))?;/gm) || [];
+    expect(intervals.length).toBeGreaterThan(0);
+    for (const block of intervals) {
+      expect(block.endsWith('.unref();'), `interval not unref'd:\n${block.slice(0, 120)}`).toBe(true);
+    }
+  });
+
+  it('ships a Vercel entry and config that agree with each other', () => {
+    const fs = require('node:fs') as typeof import('node:fs');
+    const path = require('node:path') as typeof import('node:path');
+    const entryPath = path.join(process.cwd(), 'api/index.ts');
+    expect(fs.existsSync(entryPath)).toBe(true);
+    expect(fs.readFileSync(entryPath, 'utf8')).toContain("import app from '../server';");
+
+    const vercel = JSON.parse(read('vercel.json')) as {
+      buildCommand?: string;
+      outputDirectory?: string;
+      rewrites?: Array<{ source: string; destination: string }>;
+    };
+    expect(vercel.buildCommand).toBe('npm run build:vercel');
+    expect(vercel.outputDirectory).toBe('dist');
+    // /api/* must reach the function; everything else must fall through to the SPA.
+    const sources = (vercel.rewrites || []).map((r) => r.source);
+    expect(sources).toContain('/api/(.*)');
+    expect(sources.some((s) => s.includes('index.html') || s.startsWith('/((?!api/'))).toBe(true);
+
+    // The build script the config names must actually exist.
+    const pkg = JSON.parse(read('package.json')) as { scripts?: Record<string, string> };
+    expect(pkg.scripts?.['build:vercel']).toBeTruthy();
+  });
+
+  it('warns instead of silently corrupting OTP state on a multi-instance host', () => {
+    const text = server();
+    expect(text).toContain("process.env.VERCEL === '1' && !envValue('REDIS_URL')");
+    expect(text).toContain('intermittently reject a');
+  });
+});

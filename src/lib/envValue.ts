@@ -17,8 +17,18 @@
  * `eyJ…`/`sb_…`, Firebase ids are alphanumeric plus `-`, `_`, `:` and `.`.
  */
 
+/**
+ * Note on `x{3,}$`: this used to be `x+`, which matches ANY value that merely
+ * STARTS with the letter x — so every Brevo credential was read as unfilled
+ * template text and silently discarded (`xkeysib-…` is the Brevo API key format,
+ * `xsmtpsib-…` its SMTP password). The consequence was invisible: `hasEmailProvider()`
+ * reported false, `sendEmail()` returned false without a single network call, and
+ * every login OTP "sent" to an email address simply never left the server. The
+ * pattern is now anchored to the end and requires three x's, so it still catches
+ * `xxx` / `xxxxxxxx` filler but leaves real keys alone.
+ */
 const PLACEHOLDER_TEXT =
-  /^(?:your[_-]|paste[_-]?|changeme|change[_-]?me|replace[_-]?me|placeholder|sample|dummy|todo|fixme|tbd|none|null|undefined|n\/a|x+|<)/i;
+  /^(?:your[_-]|paste[_-]?|changeme|change[_-]?me|replace[_-]?me|placeholder|sample|dummy|todo|fixme|tbd|none|null|undefined|n\/a|x{3,}$|<)/i;
 
 /** The trimmed value, or '' when it is missing, blank, quoted, or a placeholder. */
 export const configuredValue = (raw?: string | null): string => {
