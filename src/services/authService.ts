@@ -645,6 +645,21 @@ export interface SupabaseAuthData {
   user: User | null;
   /** True when the provider created the account but a confirmation step is due. */
   needsEmailConfirmation: boolean;
+  /**
+   * The app's own profile row, when one could be read or created. Components need
+   * THIS (name, role, schoolConnectId) to render a dashboard; `user` is the raw
+   * auth identity. Callers should pass it to `applyAuthResult`.
+   */
+  profile?: UserProfile;
+}
+
+/** Everything the create-account form can carry, so the helper is usable alone. */
+export interface SignUpInput {
+  name?: string;
+  role?: UserRole;
+  accountType?: 'independent' | 'institution';
+  targetExam?: ExamType | string;
+  institutionName?: string;
 }
 
 /** Auth failure with the UI-relevant flags already parsed out of the message. */
@@ -678,21 +693,59 @@ function requireSupabaseForPasswordAuth(): NonNullable<ReturnType<typeof getSupa
  * With "Confirm email" on (the default, and what the flow here assumes), Supabase
  * returns a user but NO session until the link/OTP is confirmed — that state is
  * reported as `needsEmailConfirmation` rather than being treated as a sign-in.
+ *
+ * Mode-aware on purpose: with no Supabase project configured it delegates to the
+ * app's demo-mode `signup`, so a component can call ONE function and work on a
+ * developer's machine, on preview, and in production. A helper that only works
+ * once keys exist gets bypassed, and the bypass is where bugs live.
  */
 export async function signUpWithEmail(
   email: string,
   password: string,
-  options: { name?: string; role?: UserRole } = {}
+  input: SignUpInput = {}
 ): Promise<SupabaseAuthData> {
   const cleanEmail = String(email || '').trim().toLowerCase();
   if (!cleanEmail.includes('@')) throw new AuthError('Enter a valid email address.', { code: 'auth/invalid-email' });
+
+  if (getStorageMode() !== 'supabase') {
+    const res = await signup({
+      name: input.name || '',
+      email: cleanEmail,
+      password,
+      role: input.role || 'student',
+      accountType: input.accountType || 'independent',
+      targetExam: input.targetExam,
+      institutionName: input.institutionName,
+    });
+    if (!res.ok) {
+      throw new AuthError(res.error || 'Sign up failed.', {
+        code: 'auth/signup-failed',
+        needsConfirmation: Boolean(res.needsConfirmation),
+      });
+    }
+    return {
+      session: null,
+      user: null,
+      profile: res.user,
+      needsEmailConfirmation: Boolean(res.needsConfirmation),
+    };
+  }
+
   if (password.length < 6) throw new AuthError('Password must be at least 6 characters.', { code: 'auth/weak-password' });
 
   const client = requireSupabaseForPasswordAuth();
   const { data, error } = await client.auth.signUp({
     email: cleanEmail,
     password,
-    options: { data: { name: options.name, role: options.role } },
+    options: {
+      data: {
+        name: input.name,
+        role: input.role,
+        account_type: input.accountType,
+        target_exam: input.targetExam,
+        institution_name: input.institutionName,
+      },
+    },
   });
   if (error) {
     throw new AuthError(error.message, {
@@ -700,14 +753,40 @@ export async function signUpWithEmail(
       needsConfirmation: /confirm/i.test(error.message || ''),
     });
   }
-  return { session: data.session ?? null, user: data.user ?? null, needsEmailConfirmation: !data.session };
+
+  // No session yet means the mailbox has a link in it — do NOT create a profile
+  // row for an identity that has not been proven.
+  if (!data.session || !data.user) {
+    return { session: null, user: data.user ?? null, needsEmailConfirmation: true };
+  }
+
+  const profile = await ensureProfile(
+    data.user.id,
+    data.user.email || cleanEmail,
+    (data.user.user_metadata as Record<string, unknown>) || null
+  );
+  return { session: data.session, user: data.user, profile: profile || undefined, needsEmailConfirmation: false };
 }
 
-/** Sign in with an existing email + password account, and hydrate the app profile. */
+/**
+ * Sign in with an existing email + password account, and hydrate the app profile.
+ * Mode-aware for the same reason as `signUpWithEmail`.
+ */
 export async function loginWithEmailPassword(email: string, password: string): Promise<SupabaseAuthData> {
   const cleanEmail = String(email || '').trim().toLowerCase();
   if (!cleanEmail.includes('@')) throw new AuthError('Enter a valid email address.', { code: 'auth/invalid-email' });
   if (!password) throw new AuthError('Enter your password.', { code: 'auth/missing-password' });
+
+  if (getStorageMode() !== 'supabase') {
+    const res = await signin(cleanEmail, password);
+    if (!res.ok) {
+      throw new AuthError(res.error || 'Sign in failed.', {
+        code: 'auth/invalid-login',
+        needsConfirmation: Boolean(res.needsConfirmation),
+      });
+    }
+    return { session: null, user: null, profile: res.user, needsEmailConfirmation: false };
+  }
 
   const client = requireSupabaseForPasswordAuth();
   const { data, error } = await client.auth.signInWithPassword({ email: cleanEmail, password });
@@ -719,9 +798,13 @@ export async function loginWithEmailPassword(email: string, password: string): P
 
   // The profile row is what the app actually renders; create/repair it here so a
   // password login and a phone login land in the same place.
-  await ensureProfile(data.user.id, data.user.email || cleanEmail, (data.user.user_metadata as Record<string, unknown>) || null);
+  const profile = await ensureProfile(
+    data.user.id,
+    data.user.email || cleanEmail,
+    (data.user.user_metadata as Record<string, unknown>) || null
+  );
 
-  return { session: data.session ?? null, user: data.user, needsEmailConfirmation: false };
+  return { session: data.session ?? null, user: data.user, profile: profile || undefined, needsEmailConfirmation: false };
 }
 
 // --- Phone / SMS OTP -------------------------------------------------------

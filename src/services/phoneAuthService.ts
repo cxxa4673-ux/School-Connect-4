@@ -109,6 +109,14 @@ export function activePhoneProvider(): PhoneOtpProvider | null {
   return null;
 }
 
+/**
+ * Can this deployment text a code at all? Components use this to decide whether
+ * to offer the phone tab, rather than showing a form that can only fail.
+ */
+export function isPhoneOtpUsable(): boolean {
+  return activePhoneProvider() !== null;
+}
+
 /** Forced provider (a settings toggle can pin Firebase even with Supabase on). */
 let forcedProvider: PhoneOtpProvider | 'auto' = 'auto';
 export function setPhoneOtpProviderPreference(pref: PhoneOtpProvider | 'auto'): void {
