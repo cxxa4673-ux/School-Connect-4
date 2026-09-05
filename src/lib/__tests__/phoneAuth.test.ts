@@ -160,6 +160,10 @@ describe('provider selection', () => {
   });
 
   it('says so plainly when nothing can send an SMS', async () => {
+    // A real-backend deployment without any SMS provider still gets the plain
+    // configuration error. (Local/demo mode intentionally falls back to a
+    // demo-inbox code instead — covered in contactLink.test.ts.)
+    config.storageMode = 'supabase';
     const res = await sendSmsOtp('9876543210');
     expect(res.ok).toBe(false);
     expect(res.providerUnavailable).toBe(true);

@@ -25,6 +25,8 @@ import type { Session, User } from '@supabase/supabase-js';
 import { UserProfile, UserRole, ExamType } from '../types';
 import { getStorageMode } from '../lib/config';
 import { getSupabase } from '../lib/supabase';
+import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
+import { normalizePhoneE164 } from './phoneAuthService';
 import { upsertCollection } from './dataService';
 import {
   nameFromUserMetadata,
@@ -261,50 +263,15 @@ async function saveDemoAccount(
 // written until `verifyEmailOtp` accepts the code. The code is surfaced in the
 // UI as a "demo inbox" chip (same convention as the server's devOtp for
 // password resets) because there is genuinely no email to deliver it.
+//
+// The code store itself lives in src/lib/localOtp.ts, shared with the demo
+// SMS fallback (phoneAuthService) and profile contact-linking below.
 
-const PENDING_CONFIRM_KEY = 'sc_pending_confirmation';
-const CONFIRM_CODE_TTL_MS = 10 * 60 * 1000;
-const CONFIRM_MAX_ATTEMPTS = 5;
-
-interface PendingConfirmation {
-  code: string;
-  expiresAt: number;
-  attempts: number;
-}
-
-function readPendingConfirmations(): Record<string, PendingConfirmation> {
-  try {
-    const raw = localStorage.getItem(PENDING_CONFIRM_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw) as unknown;
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
-    const out: Record<string, PendingConfirmation> = {};
-    for (const [key, value] of Object.entries(parsed as Record<string, Partial<PendingConfirmation>>)) {
-      if (value && typeof value.code === 'string' && typeof value.expiresAt === 'number') {
-        out[key] = { code: value.code, expiresAt: value.expiresAt, attempts: Number(value.attempts) || 0 };
-      }
-    }
-    return out;
-  } catch {
-    return {};
-  }
-}
-
-function writePendingConfirmations(map: Record<string, PendingConfirmation>): void {
-  try {
-    localStorage.setItem(PENDING_CONFIRM_KEY, JSON.stringify(map));
-  } catch {
-    /* private mode: the code still lives in memory for this call chain */
-  }
-}
+const confirmKey = (email: string) => `confirm:${email}`;
 
 /** Mint (or re-mint) a 6-digit confirmation code for a local-mode account. */
 function issueLocalConfirmationCode(email: string): string {
-  const code = String(Math.floor(100000 + Math.random() * 900000));
-  const map = readPendingConfirmations();
-  map[email] = { code, expiresAt: Date.now() + CONFIRM_CODE_TTL_MS, attempts: 0 };
-  writePendingConfirmations(map);
-  return code;
+  return issueLocalCode(confirmKey(email));
 }
 
 /** Return the record whose stored digest matches `password`, else null. */
@@ -314,6 +281,29 @@ async function findDemoAccount(email: string, password: string): Promise<DemoAcc
   const candidate = await deriveDemoHash(record.algo, password, record.salt);
   // Not constant-time; in a browser-only demo there is no oracle to race.
   return candidate === record.hash ? record : null;
+}
+
+/** Registry entry for a phone-created local account (no password). */
+export function rememberLocalPhoneAccount(profile: UserProfile): void {
+  const accounts = readDemoAccounts();
+  const key = `phone:${(profile.phone || '').replace(/\D/g, '')}`;
+  accounts[key] = {
+    profile,
+    salt: '',
+    hash: '',
+    algo: 'fnv1a-1000',
+    updatedAt: new Date().toISOString(),
+    confirmed: true,
+  };
+  writeDemoAccounts(accounts);
+}
+
+/** The demo-registry record for a phone number, if a local account owns it. */
+export function findLocalPhoneAccount(phone: string): { key: string; profile: UserProfile } | null {
+  const n = normalizePhoneE164(phone);
+  const key = `phone:${(n.ok ? n.value : phone).replace(/\D/g, '')}`;
+  const rec = readDemoAccounts()[key];
+  return rec ? { key, profile: rec.profile } : null;
 }
 
 /** The email of the currently stored demo session, if any. */
@@ -898,48 +888,22 @@ export async function verifyEmailOtp(email: string, code: string): Promise<AuthR
   // A wrong code is rejected, an expired code is rejected, five wrong tries
   // invalidate it — and ONLY a correct code writes the session and confirms
   // the account. The dashboard gate is real here, not decorative.
-  const pendingMap = readPendingConfirmations();
-  const pending = pendingMap[cleanEmail];
   const accounts = readDemoAccounts();
   const record = accounts[cleanEmail];
 
-  if (!pending) {
+  const verdict = checkLocalCode(confirmKey(cleanEmail), code);
+  if (!verdict.ok) {
     // Already confirmed (legacy account or re-verification): the password is
     // the only way in — a code was never (or no longer) requested.
-    if (record && record.confirmed) {
+    if (record && record.confirmed && /No code was requested/i.test(verdict.error)) {
       const restored = restoreLocalSession();
       if (restored && restored.email === cleanEmail) return { ok: true, user: restored };
       return { ok: false, error: 'This account is already confirmed — sign in with your password.' };
     }
-    return {
-      ok: false,
-      error: 'No confirmation code was requested for this account. Use "Send the code again".',
-    };
+    return { ok: false, error: verdict.error };
   }
 
-  if (Date.now() > pending.expiresAt) {
-    delete pendingMap[cleanEmail];
-    writePendingConfirmations(pendingMap);
-    return { ok: false, error: 'That code has expired. Use "Send the code again" for a fresh one.' };
-  }
-
-  if (pending.code !== code.trim()) {
-    pending.attempts += 1;
-    if (pending.attempts >= CONFIRM_MAX_ATTEMPTS) {
-      delete pendingMap[cleanEmail];
-      writePendingConfirmations(pendingMap);
-      return {
-        ok: false,
-        error: 'Too many incorrect attempts. Use "Send the code again" for a fresh code.',
-      };
-    }
-    writePendingConfirmations(pendingMap);
-    return { ok: false, error: 'Incorrect confirmation code. Check the 6 digits and try again.' };
-  }
-
-  // Correct code: confirm the account, drop the pending code, write the session.
-  delete pendingMap[cleanEmail];
-  writePendingConfirmations(pendingMap);
+  // Correct code: confirm the account and write the session.
   if (!record) {
     return { ok: false, error: 'Account not found. Please sign up again.' };
   }
@@ -1016,6 +980,99 @@ export async function resendVerificationEmail(
   if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
   if (data.ok === false) return { ok: false, error: data.error || 'Could not resend email.' };
   return { ok: true, message: data.message };
+}
+
+// ---------------------------------------------------------------------------
+// Contact linking — add the missing email / phone to a signed-in profile
+// ---------------------------------------------------------------------------
+//
+// An account created with an email can later attach a mobile number, and a
+// phone-created account can later attach an email. Both go through the same
+// real code gate (localOtp): the value is only written to the profile after
+// the 6-digit code is accepted, so nobody can attach a number/mailbox they do
+// not hold. Demo/local mode only — with a Supabase backend the mailbox and
+// SMS providers own verification and this returns an explicit notice.
+
+const linkKey = (kind: 'email' | 'phone', value: string) => `link:${kind}:${value}`;
+
+function normalizeLinkValue(kind: 'email' | 'phone', raw: string): { ok: true; value: string } | { ok: false; error: string } {
+  if (kind === 'email') {
+    const value = raw.trim().toLowerCase();
+    if (!value.includes('@') || value.length < 5) return { ok: false, error: 'Enter a valid email address.' };
+    return { ok: true, value };
+  }
+  const n = normalizePhoneE164(raw);
+  if (!n.ok) return { ok: false, error: n.error };
+  return { ok: true, value: n.value };
+}
+
+export interface LinkResult {
+  ok: boolean;
+  error?: string;
+  /** Demo inbox code (local mode only — there is no real mailbox/SMS). */
+  devOtp?: string;
+  /** The profile with the newly attached contact. */
+  user?: UserProfile;
+}
+
+/** Issue a verification code for attaching a contact to the signed-in profile. */
+export async function sendContactLinkCode(kind: 'email' | 'phone', raw: string): Promise<LinkResult> {
+  if (getStorageMode() !== 'local') {
+    return { ok: false, error: 'Contact linking runs on demo deployments; on Supabase use the provider dashboard.' };
+  }
+  const n = normalizeLinkValue(kind, raw);
+  if (!n.ok) return { ok: false, error: n.error };
+  if (kind === 'email' && readDemoAccounts()[n.value]) {
+    return { ok: false, error: 'That email already belongs to an account — sign in with it instead.' };
+  }
+  return { ok: true, devOtp: issueLocalCode(linkKey(kind, n.value)) };
+}
+
+/** Validate the code and attach the contact to the signed-in profile. */
+export async function confirmContactLink(kind: 'email' | 'phone', raw: string, code: string): Promise<LinkResult> {
+  if (getStorageMode() !== 'local') {
+    return { ok: false, error: 'Contact linking runs on demo deployments; on Supabase use the provider dashboard.' };
+  }
+  const n = normalizeLinkValue(kind, raw);
+  if (!n.ok) return { ok: false, error: n.error };
+
+  const verdict = checkLocalCode(linkKey(kind, n.value), code);
+  if (!verdict.ok) return { ok: false, error: verdict.error };
+
+  const rawSession = readSession();
+  const session = ((): { mode?: string; profile?: UserProfile; email?: string } | null => {
+    try {
+      return rawSession ? (JSON.parse(rawSession) as { mode?: string; profile?: UserProfile; email?: string }) : null;
+    } catch {
+      return null;
+    }
+  })();
+  if (!session || session.mode !== 'local' || !session.profile) {
+    return { ok: false, error: 'Sign in first, then add your contact details.' };
+  }
+
+  const profile: UserProfile = { ...session.profile };
+  const accounts = readDemoAccounts();
+  const registryKey = session.email || '';
+
+  if (kind === 'email') {
+    profile.email = n.value;
+    // Phone-created accounts live under `phone:<digits>`; the email becomes the key.
+    if (registryKey && accounts[registryKey]) {
+      accounts[n.value] = { ...accounts[registryKey], profile, confirmed: true };
+      if (registryKey !== n.value) delete accounts[registryKey];
+      writeDemoAccounts(accounts);
+    }
+    writeSession(JSON.stringify({ ...session, profile, email: n.value }));
+  } else {
+    profile.phone = n.value;
+    if (registryKey && accounts[registryKey]) {
+      accounts[registryKey] = { ...accounts[registryKey], profile };
+      writeDemoAccounts(accounts);
+    }
+    writeSession(JSON.stringify({ ...session, profile }));
+  }
+  return { ok: true, user: profile };
 }
 
 /** Change the signed-in user's password. */

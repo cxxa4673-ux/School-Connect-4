@@ -129,7 +129,7 @@ describe('demo-mode accounts survive a sign-out', () => {
     expect(localStorage.getItem('sc_auth_session')).toBeNull();
     // …and the session written after confirmation stays password-free.
     const pending = JSON.parse(localStorage.getItem('sc_pending_confirmation') as string);
-    await confirm('noleak@example.com', pending['noleak@example.com'].code);
+    await confirm('noleak@example.com', pending['confirm:noleak@example.com'].code);
     expect(localStorage.getItem('sc_auth_session')).not.toContain(PASSWORD);
   });
 
@@ -175,7 +175,7 @@ describe('email confirmation gate (local mode)', () => {
 
     // Age the pending code artificially.
     const map = JSON.parse(localStorage.getItem('sc_pending_confirmation') as string);
-    map['expiry@example.com'].expiresAt = Date.now() - 1000;
+    map['confirm:expiry@example.com'].expiresAt = Date.now() - 1000;
     localStorage.setItem('sc_pending_confirmation', JSON.stringify(map));
     const expired = await confirm('expiry@example.com', res.devOtp as string);
     expect(expired.ok).toBe(false);

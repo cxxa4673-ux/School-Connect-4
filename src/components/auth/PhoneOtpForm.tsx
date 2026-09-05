@@ -106,6 +106,8 @@ export const PhoneOtpForm: React.FC<{
       ? 'Supabase SMS'
       : otp.provider === 'firebase'
       ? 'Firebase SMS · reCAPTCHA'
+      : otp.provider === 'local'
+      ? 'Demo SMS · local inbox'
       : 'No SMS provider';
 
   const handleSend = async (e: React.FormEvent) => {
@@ -140,6 +142,19 @@ export const PhoneOtpForm: React.FC<{
           </button>
         )}
       </div>
+
+      {otp.devOtp && (
+        <div
+          className={
+            variant === 'light'
+              ? 'p-3 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs flex items-center justify-between gap-2'
+              : 'p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2'
+          }
+        >
+          <span>Demo inbox — no real SMS is sent here. Your code:</span>
+          <strong className={`font-mono tracking-[0.3em] text-sm shrink-0 ${variant === 'light' ? '' : 'text-amber-100'}`}>{otp.devOtp}</strong>
+        </div>
+      )}
 
       {stage === 'phone' ? (
         <form onSubmit={handleSend} className="space-y-3">

@@ -1,19 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import {
-  BookOpen,
-  GraduationCap,
-  Loader2,
-  RotateCcw,
-  ShieldCheck,
-  Sparkles,
-  Target,
-  XCircle,
-} from 'lucide-react';
-import { SplitAuthCard } from './SplitAuthCard';
-// The standalone two-tab card from the auth spec lives at `src/components/AuthForm.tsx`.
-// It stays reachable behind an explicit opt-in (`?auth=standalone` or a stored
-// choice) so the spec component and its tests keep running through the real
-// app gate — the approved split-screen design below is the default for everyone else.
+import { GraduationCap, Loader2, RotateCcw, ShieldCheck, Sparkles, XCircle } from 'lucide-react';
+import { AuthCard } from './AuthCard';
+// The standalone two-tab spec card stays reachable behind an explicit opt-in
+// (`?auth=standalone` or a stored choice); everyone else gets the dark card.
 import StandaloneAuthForm from '../AuthForm';
 
 /** How long we wait for the OAuth handshake before declaring it failed. */
@@ -64,17 +53,7 @@ function readOAuthErrorFromUrl(): string {
 
 type OauthPhase = 'idle' | 'processing' | 'error';
 
-/**
- * Full-screen Login / Create-Account page — the approved split-screen design:
- * a two-column card on a soft indigo canvas. Left: the flat "student at desk"
- * illustration on its purple canvas with the brand line. Right: the ivory
- * auth card (role pills, social row, Email/Password, Remember me, Enter).
- *
- * The page carries a fixed light palette in BOTH themes (that is the approved
- * look), so nothing here rides on the slate remap — no theme bugs by design.
- * Stacks to a single column on mobile, illustration hidden.
- */
-/** Explicit opt-in to the old spec card; the split design is the default. */
+/** Explicit opt-in to the old spec card; the dark card is the default. */
 function readStandaloneOptIn(): boolean {
   try {
     if (new URLSearchParams(window.location.search).get('auth') === 'standalone') return true;
@@ -84,15 +63,19 @@ function readStandaloneOptIn(): boolean {
   }
 }
 
+/**
+ * Full-screen Login / Create-Account page — centred brand heading over one
+ * dark card (Google → or → Create Account/Sign In → role & entry toggles →
+ * auto-detecting email-or-mobile field). Slate-based classes keep it inside
+ * the app's light/dark remap like every other screen.
+ */
 export const LoginPage: React.FC = () => {
   const [standalone] = useState(readStandaloneOptIn);
 
   /**
-   * OAuth handshake state machine.
-   *
-   * A provider error or the hard timeout moves it to 'error', which stops the
-   * spinner, cleans the URL and offers a retry — a single-use `?code=` can
-   * never be replayed by a refresh.
+   * OAuth handshake state machine: a provider error or the hard timeout moves
+   * it to 'error', which stops the spinner, cleans the URL and offers a retry
+   * — a single-use `?code=` can never be replayed by a refresh.
    */
   const [oauthPhase, setOauthPhase] = useState<OauthPhase>(() => {
     if (typeof window === 'undefined') return 'idle';
@@ -106,7 +89,6 @@ export const LoginPage: React.FC = () => {
   useEffect(() => {
     if (oauthPhase !== 'processing') return;
 
-    // 1) The provider already told us it failed — say so instead of spinning.
     const providerError = readOAuthErrorFromUrl();
     if (providerError) {
       setOauthError(providerError);
@@ -115,8 +97,6 @@ export const LoginPage: React.FC = () => {
       return;
     }
 
-    // 2) Hard timeout: redirect URL not allowlisted, provider disabled, storage
-    //    blocked in a third-party/iframe context, or a stale single-use code.
     const t = setTimeout(() => {
       setOauthError(
         'We could not finish signing you in with Google. The sign-in was interrupted or blocked before it completed. Please try again.'
@@ -129,44 +109,48 @@ export const LoginPage: React.FC = () => {
   }, [oauthPhase]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#eef0fc] via-[#f2f0fd] to-[#e9e7fa] flex flex-col items-center justify-center p-4 sm:p-6 font-sans">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6 font-sans relative overflow-hidden">
+      {/* Background glow accents */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-cyan-600/10 rounded-full blur-3xl pointer-events-none" />
+
+      {/* Brand header */}
+      <div className="text-center mb-6 relative z-10">
+        <h1 className="text-3xl font-extrabold text-slate-100 tracking-tight">School-Connect</h1>
+        <p className="text-sm text-slate-400 mt-1.5">CBT &amp; AI Academic Ecosystem</p>
+      </div>
+
       {oauthPhase === 'processing' ? (
-        /* ------------ OAuth handshake overlay (ivory card) ------------ */
-        <div className="w-full max-w-md bg-white rounded-3xl p-8 space-y-6 text-center shadow-2xl shadow-indigo-300/40 border border-white/70 animate-scaleUp">
+        <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 space-y-6 text-center shadow-2xl relative z-10 animate-scaleUp">
           <div className="relative mx-auto w-16 h-16 flex items-center justify-center">
-            <div className="absolute inset-0 rounded-full bg-indigo-500/20 animate-ping" />
-            <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+            <div className="absolute inset-0 rounded-full bg-blue-500/20 animate-ping" />
+            <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
               <Loader2 className="w-7 h-7 text-white animate-spin" />
             </div>
           </div>
-
           <div className="space-y-2">
-            <h2 className="text-xl font-bold text-slate-800 flex items-center justify-center gap-2">
-              <Sparkles className="w-5 h-5 text-amber-500" />
+            <h2 className="text-xl font-bold text-slate-100 flex items-center justify-center gap-2">
+              <Sparkles className="w-5 h-5 text-amber-400" />
               Completing Google Sign-In
             </h2>
-            <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
+            <p className="text-xs text-slate-400 max-w-xs mx-auto leading-relaxed">
               Validating your Google security handshake and preparing your customized academic dashboard...
             </p>
           </div>
-
-          <div className="py-2.5 px-4 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center gap-2 text-xs text-slate-600">
-            <ShieldCheck className="w-4 h-4 text-emerald-500" />
+          <div className="py-2.5 px-4 rounded-xl bg-slate-800/60 border border-slate-700/50 flex items-center justify-center gap-2 text-xs text-slate-300">
+            <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <span>Encrypted OAuth 2.0 Handshake Active</span>
           </div>
         </div>
       ) : oauthPhase === 'error' ? (
-        /* ---------------- OAuth failure overlay (ivory card) ---------------- */
-        <div className="w-full max-w-md bg-white rounded-3xl p-8 space-y-5 text-center shadow-2xl shadow-indigo-300/40 border border-white/70 animate-scaleUp">
-          <div className="mx-auto w-14 h-14 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center">
-            <XCircle className="w-7 h-7 text-rose-500" />
+        <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 space-y-5 text-center shadow-2xl relative z-10 animate-scaleUp">
+          <div className="mx-auto w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center">
+            <XCircle className="w-7 h-7 text-red-400" />
           </div>
-
           <div className="space-y-2">
-            <h2 className="text-xl font-bold text-slate-800">Google sign-in did not complete</h2>
-            <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">{oauthError}</p>
+            <h2 className="text-xl font-bold text-slate-100">Google sign-in did not complete</h2>
+            <p className="text-xs text-slate-400 max-w-xs mx-auto leading-relaxed">{oauthError}</p>
           </div>
-
           <div className="flex flex-col gap-2.5">
             <button
               type="button"
@@ -174,7 +158,7 @@ export const LoginPage: React.FC = () => {
                 clearOAuthUrl();
                 window.location.replace(window.location.origin);
               }}
-              className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition flex items-center justify-center gap-2"
             >
               <RotateCcw className="w-4 h-4" />
               Retry Login
@@ -186,69 +170,22 @@ export const LoginPage: React.FC = () => {
                 setOauthError('');
                 clearOAuthUrl();
               }}
-              className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold border border-slate-200 transition"
+              className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition"
             >
               Use email &amp; password instead
             </button>
           </div>
         </div>
       ) : standalone ? (
-        /* -------- spec card opt-in (?auth=standalone) — dark chrome -------- */
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-md relative z-10">
           <StandaloneAuthForm />
         </div>
       ) : (
-        /* --------------------- the approved split card --------------------- */
-        <div className="w-full max-w-4xl grid lg:grid-cols-[1.05fr_1fr] rounded-3xl overflow-hidden shadow-2xl shadow-indigo-300/50 border border-white/70 bg-white animate-scaleUp">
-          {/* Left — illustration panel (hidden on mobile) */}
-          <div className="hidden lg:flex flex-col bg-[#443b87] p-8 relative">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center">
-                <GraduationCap className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <p className="text-white font-extrabold tracking-tight leading-none">School-Connect</p>
-                <p className="text-[11px] text-indigo-200 mt-0.5">CBT &amp; AI Academic Ecosystem</p>
-              </div>
-            </div>
-
-            <img
-              src="/login-illustration.png"
-              alt="A student studying at a desk with a laptop, surrounded by books and progress cards"
-              className="flex-1 w-full object-contain my-4"
-            />
-
-            <div className="space-y-2">
-              {[
-                { icon: Target, text: 'NTA-standard CBT mock tests & 15,000+ PYQs' },
-                { icon: Sparkles, text: 'Connect AI weakness tracker & revision planner' },
-                { icon: BookOpen, text: 'Separate Student, Parent, Teacher & Institution portals' },
-              ].map(({ icon: Icon, text }) => (
-                <div key={text} className="flex items-center gap-2 text-[12px] text-indigo-100">
-                  <span className="w-6 h-6 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
-                    <Icon className="w-3.5 h-3.5 text-amber-300" />
-                  </span>
-                  {text}
-                </div>
-              ))}
-            </div>
+        <div className="w-full max-w-md bg-slate-900/90 backdrop-blur border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl relative z-10 animate-scaleUp">
+          <div className="flex items-center justify-center gap-2 mb-4 lg:hidden">
+            <GraduationCap className="w-5 h-5 text-blue-400" />
           </div>
-
-          {/* Right — ivory auth card */}
-          <div className="bg-white p-6 sm:p-8">
-            {/* Mobile-only brand row (the left panel is hidden) */}
-            <div className="lg:hidden flex items-center gap-2.5 mb-5">
-              <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center shadow-md shadow-indigo-600/30">
-                <GraduationCap className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <p className="text-slate-800 font-extrabold tracking-tight leading-none">School-Connect</p>
-                <p className="text-[11px] text-slate-500 mt-0.5">CBT &amp; AI Academic Ecosystem</p>
-              </div>
-            </div>
-
-            <SplitAuthCard />
-          </div>
+          <AuthCard />
         </div>
       )}
 
@@ -259,13 +196,13 @@ export const LoginPage: React.FC = () => {
           sessionStorage.setItem('sc_dev_demo', '1');
           window.location.href = '/?demo=1';
         }}
-        className="mt-4 text-[11px] font-semibold text-indigo-900/50 hover:text-indigo-800 transition inline-flex items-center gap-1.5"
+        className="mt-4 text-[11px] font-semibold text-slate-500 hover:text-slate-300 transition inline-flex items-center gap-1.5 relative z-10"
       >
         <Sparkles className="w-3.5 h-3.5" />
         Just exploring? Preview the demo dashboards
       </button>
 
-      <p className="text-center text-[11px] text-indigo-900/40 mt-2">
+      <p className="text-center text-[11px] text-slate-600 mt-2 relative z-10">
         © {new Date().getFullYear()} School-Connect · Secure Academic CBT Platform
       </p>
     </div>
