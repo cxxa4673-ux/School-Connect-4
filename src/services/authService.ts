@@ -499,6 +499,27 @@ export async function requestLoginOtp(
   identifier: string,
   channel: 'email' | 'phone'
 ): Promise<{ ok: boolean; error?: string; message?: string; devOtp?: string }> {
+  // ── Native Supabase Email OTP (official, secure passwordless flow) ──────────
+  // Uses Supabase's built-in email service (no Brevo/Resend key needed). A new
+  // user is auto-created on first verify, so this works for BOTH login & signup.
+  if (channel === 'email' && getStorageMode() === 'supabase') {
+    const supabase = getSupabase();
+    if (!supabase) return { ok: false, error: 'Supabase is not reachable.' };
+    const email = identifier.trim().toLowerCase();
+    if (!email.includes('@')) return { ok: false, error: 'Please enter a valid email address.' };
+    try {
+      const { error } = await supabase.auth.signInWithOtp({
+        email,
+        options: { shouldCreateUser: true },
+      });
+      if (error) return { ok: false, error: error.message };
+      return { ok: true, message: 'A 6-digit login code has been sent to your email.' };
+    } catch (err) {
+      return { ok: false, error: (err as Error)?.message || 'Failed to send login code.' };
+    }
+  }
+
+  // ── Fallback: server-side OTP (phone channel, or local/demo mode) ───────────
   const data = await postJson<{ ok: boolean; error?: string; message?: string; devOtp?: string }>(
     '/api/auth/send-login-otp',
     { identifier, channel }
@@ -514,6 +535,34 @@ export async function verifyLoginOtp(
   code: string,
   channel: 'email' | 'phone'
 ): Promise<AuthResult> {
+  // ── Native Supabase Email OTP verification ──────────────────────────────────
+  // type: 'email' verifies the signInWithOtp code and returns a real session.
+  if (channel === 'email' && getStorageMode() === 'supabase') {
+    const supabase = getSupabase();
+    if (!supabase) return { ok: false, error: 'Supabase is not reachable.' };
+    const email = identifier.trim().toLowerCase();
+    try {
+      const { data, error } = await supabase.auth.verifyOtp({
+        email,
+        token: code.trim(),
+        type: 'email',
+      });
+      if (error) return { ok: false, error: error.message || 'Invalid or expired login code.' };
+      if (!data.user) return { ok: false, error: 'Verification failed. Please try again.' };
+
+      // Ensure a profiles row exists for the signed-in (possibly brand-new) user.
+      const profile = await ensureProfile(
+        data.user.id,
+        data.user.email || email,
+        data.user.user_metadata
+      );
+      return { ok: true, user: profile || undefined };
+    } catch (err) {
+      return { ok: false, error: (err as Error)?.message || 'Verification failed.' };
+    }
+  }
+
+  // ── Fallback: server-side OTP (phone channel, or local/demo mode) ───────────
   const data = await postJson<{
     ok: boolean;
     error?: string;
