@@ -20,6 +20,8 @@
  *     is enforced by RLS policies on the server (see supabase/migrations).
  */
 
+import { configuredValue } from './envValue';
+
 /** True when a real Supabase project has been wired up. */
 export const isSupabaseConfigured = (): boolean =>
   Boolean(getSupabaseUrl() && getSupabaseAnonKey());
@@ -29,25 +31,24 @@ export const getSupabaseUrl = (): string => {
   // No hardcoded fallback. One used to sit here, which made
   // isSupabaseConfigured() permanently true, so getStorageMode() could never
   // return 'local' and clearing .env still did not give you demo mode.
-  const raw = (import.meta.env?.VITE_SUPABASE_URL as string | undefined)?.trim() || '';
+  const raw = configuredValue(import.meta.env?.VITE_SUPABASE_URL as string | undefined);
   if (!raw) return '';
   return raw.replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
 };
 
 /** Supabase anon/publishable key. */
 export const getSupabaseAnonKey = (): string =>
-  // Same reason: no baked-in key.
-  (import.meta.env?.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() || '';
+  // Same reason: no baked-in key, and no placeholder accepted as one.
+  configuredValue(import.meta.env?.VITE_SUPABASE_ANON_KEY as string | undefined);
 
 /**
  * Browser-safe analytics key (PostHog / GA4 / Plausible), or ''.
  */
-export const getAnalyticsKey = (): string =>
-  (import.meta.env?.VITE_ANALYTICS_KEY as string | undefined)?.trim() || '';
+export const getAnalyticsKey = (): string => readEnv('VITE_ANALYTICS_KEY');
 
 /** Analytics provider label ('posthog' | 'ga4' | 'plausible' | 'none'). */
 export const getAnalyticsProvider = (): string =>
-  (import.meta.env?.VITE_ANALYTICS_PROVIDER as string | undefined)?.trim() || 'none';
+  configuredValue(import.meta.env?.VITE_ANALYTICS_PROVIDER as string | undefined) || 'none';
 
 /** True if a browser-facing analytics key is configured. */
 export const isAnalyticsConfigured = (): boolean => Boolean(getAnalyticsKey());
@@ -63,6 +64,8 @@ export const isAnalyticsConfigured = (): boolean => Boolean(getAnalyticsKey());
 // bundle for every tenant.
 // ---------------------------------------------------------------------------
 
+export { configuredValue } from './envValue';
+
 export interface FirebaseClientConfig {
   apiKey: string;
   authDomain: string;
@@ -73,7 +76,7 @@ export interface FirebaseClientConfig {
 }
 
 const readEnv = (key: string): string =>
-  ((import.meta.env?.[key] as string | undefined) || '').trim();
+  configuredValue(import.meta.env?.[key] as string | undefined);
 
 /** The Firebase web config, or null when any required field is missing. */
 export const getFirebaseConfig = (): FirebaseClientConfig | null => {
@@ -97,7 +100,7 @@ export const getFirebaseProjectId = (): string => readEnv('VITE_FIREBASE_PROJECT
 
 /** Supabase storage bucket name for uploads (default 'uploads'). */
 export const getStorageBucket = (): string =>
-  (import.meta.env?.VITE_SUPABASE_STORAGE_BUCKET as string | undefined)?.trim() || 'uploads';
+  readEnv('VITE_SUPABASE_STORAGE_BUCKET') || 'uploads';
 
 /**
  * Storage mode for the data layer.

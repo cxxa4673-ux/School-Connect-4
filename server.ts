@@ -26,6 +26,7 @@ import {
   type ProfileLookup,
 } from './src/server/authCore';
 import { verifyFirebaseIdToken } from './src/server/firebaseAuth';
+import { envValue } from './src/lib/envValue';
 import helmet from 'helmet';
 import {
   ApiError,
@@ -78,7 +79,7 @@ const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.7-flash';
 // general AI chat is served by free.ai, and the /api/freeai/* proxies (tts,
 // image, translate) are enabled. The key lives ONLY on the server (env var);
 // it is never sent to the browser.
-const FREEAI_API_KEY = process.env.FREEAI_API_KEY || '';
+const FREEAI_API_KEY = envValue('FREEAI_API_KEY') || '';
 const FREEAI_BASE = 'https://api.free.ai';
 
 async function freeaiFetch(path: string, body: unknown) {
@@ -125,13 +126,13 @@ app.use(
 app.disable('x-powered-by');
 
 // 2. Critical Environment Variable Check
-if (!process.env.GEMINI_API_KEY) {
+if (!envValue('GEMINI_API_KEY')) {
   console.info("[Security Notice] GEMINI_API_KEY is not set. AI endpoints answer from the data this app has recorded, and say so when a number is not on file — they never invent one.");
 }
 
 // 9b. SECURITY: warn loudly if the browser-exposed VITE_GEMINI_API_KEY is set in
 //     production — it ships in the JS bundle and is publicly visible.
-if (IS_PROD && process.env.VITE_GEMINI_API_KEY) {
+if (IS_PROD && envValue('VITE_GEMINI_API_KEY')) {
   console.warn(
     'WARNING: VITE_GEMINI_API_KEY is set in production — this key will be publicly ' +
     'exposed in the browser bundle. Remove it and rely on server-side GEMINI_API_KEY instead.'
@@ -141,7 +142,7 @@ if (IS_PROD && process.env.VITE_GEMINI_API_KEY) {
 // 9c. SECURITY/CONFIG: server-side scoring, password reset and OTP account lookup
 //     all need the privileged Supabase key. Warn loudly when it is absent so the
 //     operator knows those endpoints will answer 503 instead of silently failing.
-if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+if (!envValue('SUPABASE_SERVICE_ROLE_KEY')) {
   console.warn(
     '[Config Notice] SUPABASE_SERVICE_ROLE_KEY is not set. Server-side test scoring ' +
     '(/api/tests/:id/submit), password reset (/api/auth/reset-password) and OTP account ' +
@@ -361,7 +362,7 @@ app.post('/api/freeai/translate', async (req: Request, res: Response) => {
 
 // 9. Initialize Google GenAI client lazily & securely
 const getAIClient = () => {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = envValue('GEMINI_API_KEY');
   if (!apiKey) return null;
   return new GoogleGenAI({
     apiKey,
@@ -1112,7 +1113,7 @@ app.get('/api/health', (req: Request, res: Response) => {
     timestamp: new Date().toISOString(),
     correlationId: (req as any).correlationId,
     ai: {
-      configured: Boolean(process.env.GEMINI_API_KEY),
+      configured: Boolean(envValue('GEMINI_API_KEY')),
       model: GEMINI_MODEL,
     },
   });
@@ -1122,9 +1123,9 @@ app.get('/api/health', (req: Request, res: Response) => {
 // wired up and which model will actually answer (rather than the fallback).
 app.get('/api/ai/status', (_req: Request, res: Response) => {
   res.json({
-    configured: Boolean(process.env.GEMINI_API_KEY),
+    configured: Boolean(envValue('GEMINI_API_KEY')),
     model: GEMINI_MODEL,
-    freeaiConfigured: Boolean(process.env.FREEAI_API_KEY),
+    freeaiConfigured: Boolean(envValue('FREEAI_API_KEY')),
   });
 });
 
@@ -1313,8 +1314,8 @@ app.post('/api/dev-login', (req: Request, res: Response) => {
   if (IS_PROD) {
     return res.status(404).json({ error: 'Not Found', message: 'Resource not available.' });
   }
-  const devEmail = process.env.DEV_TEST_EMAIL;
-  const devPassword = process.env.DEV_TEST_PASSWORD;
+  const devEmail = envValue('DEV_TEST_EMAIL');
+  const devPassword = envValue('DEV_TEST_PASSWORD');
   if (!devEmail || !devPassword) {
     return res.status(404).json({ error: 'Not Found', message: 'Dev login not configured on this server.' });
   }
@@ -1352,8 +1353,8 @@ app.post('/api/dev-login', (req: Request, res: Response) => {
 //     transactional emails (e.g. marketplace purchase receipts).
 // ---------------------------------------------------------------------------
 async function sendEmail(to: string, subject: string, body: string): Promise<boolean> {
-  const provider = (process.env.EMAIL_PROVIDER || 'resend').toLowerCase();
-  const apiKey = process.env.EMAIL_API_KEY;
+  const provider = (envValue('EMAIL_PROVIDER') || 'resend').toLowerCase();
+  const apiKey = envValue('EMAIL_API_KEY');
   const from = process.env.EMAIL_FROM_EMAIL || 'no-reply@schoolconnect.example.com';
   const fromName = process.env.EMAIL_FROM_NAME || 'School-Connect';
   if (!apiKey || !to) return false;
@@ -1474,7 +1475,7 @@ function getProfileLookup(): ProfileLookup | null {
 }
 
 /** True when a transactional email provider is configured. */
-const hasEmailProvider = (): boolean => Boolean(process.env.EMAIL_API_KEY);
+const hasEmailProvider = (): boolean => Boolean(envValue('EMAIL_API_KEY'));
 
 /**
  * FIX (A3.1): the generated OTP is only echoed back in a NON-production build with
@@ -1633,8 +1634,8 @@ app.post('/api/auth/verify-otp', (req: Request, res: Response) => {
  * Returns only a boolean — never a user object or a token.
  */
 app.post('/api/auth/check-verified', async (req: Request, res: Response) => {
-  const url = process.env.SUPABASE_URL?.trim();
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  const url = envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL');
+  const key = envValue('SUPABASE_SERVICE_ROLE_KEY');
   if (!url || !key) {
     return res.status(503).json({ ok: false, error: 'SERVICE_UNAVAILABLE' });
   }
@@ -1741,7 +1742,7 @@ setInterval(() => {
  * server only verifies the resulting ID token).
  */
 function smsProviderConfigured(): boolean {
-  return Boolean(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && process.env.TWILIO_FROM);
+  return Boolean(envValue('TWILIO_ACCOUNT_SID') && envValue('TWILIO_AUTH_TOKEN') && envValue('TWILIO_FROM'));
 }
 
 /**
@@ -1770,7 +1771,7 @@ const phoneSessionLimiter = rateLimit({
 
 app.post('/api/auth/phone-session', phoneSessionLimiter, async (req: Request, res: Response) => {
   try {
-    const projectId = String(process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID || '').trim();
+    const projectId = envValue('FIREBASE_PROJECT_ID') || envValue('VITE_FIREBASE_PROJECT_ID');
     if (!projectId) {
       // A deployment gap, not a bad token: 503 keeps it distinguishable in logs
       // and in the UI ("this build cannot do phone sign-in yet").
@@ -2256,13 +2257,16 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
 // contradicting this comment — every privileged call then failed with a 401/403
 // from PostgREST and the route answered a bare 500. It now returns null, and each
 // caller turns that into an explicit, actionable error response.
-const DEFAULT_SUPABASE_URL = 'https://cfnoyukgonpapqyotwuz.supabase.co';
-
 export function getSupabaseRest(): SupabaseClient | null {
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const serviceKey = envValue('SUPABASE_SERVICE_ROLE_KEY');
   if (!serviceKey) return null;
 
-  const rawUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || DEFAULT_SUPABASE_URL;
+  // No default project. There used to be a hardcoded `https://cfnoyukgonpapqyotwuz
+  // .supabase.co` here — a specific tenant's project baked into the codebase — so a
+  // deployment that forgot SUPABASE_URL would have happily written this tenant's
+  // data into someone else's database using this tenant's service key. An unset URL
+  // now means null, which every caller already reports as an explicit 503.
+  const rawUrl = envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL');
   const url = rawUrl.trim().replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
   if (!url) return null;
 
@@ -2271,7 +2275,7 @@ export function getSupabaseRest(): SupabaseClient | null {
 
 /** True when the privileged backend calls (scoring, password reset) can work. */
 export function hasPrivilegedBackend(): boolean {
-  return Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
+  return Boolean(envValue('SUPABASE_SERVICE_ROLE_KEY'));
 }
 
 // =============================================================================
@@ -2284,7 +2288,7 @@ export function hasPrivilegedBackend(): boolean {
 // interface is backed by Redis so multiple server instances share one cache.
 // ioredis is loaded lazily via require() so it stays an optional dependency.
 let kvStore: import('./src/server/core').KVStore = new MemoryKVStore(500);
-const REDIS_URL = process.env.REDIS_URL?.trim();
+const REDIS_URL = envValue('REDIS_URL');
 if (REDIS_URL) {
   try {
     // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -2311,9 +2315,9 @@ if (REDIS_URL) {
 const authUserCache = new MemoryKVStore(1000);
 
 async function resolveSupabaseUser(token: string): Promise<AuthedUser | null> {
-  const rawUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '';
+  const rawUrl = envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL') || '';
   const url = rawUrl.trim().replace(/\/+$/, '');
-  const anonKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || '';
+  const anonKey = envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY') || '';
   if (!url || !anonKey) return null; // auth API not configured → reject
 
   const cacheKey = `auth:${crypto.createHash('sha256').update(token).digest('hex')}`;
@@ -2407,8 +2411,10 @@ app.post(
       const file = (req as any).file as Express.Multer.File | undefined;
       if (!file) throw ApiError.badRequest('Attach a file in the "file" field (multipart/form-data).');
 
-      const url = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
-      const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+      // Same precedence as `getSupabaseRest()`: a deployment that only set the
+      // VITE_ var should not find uploads mysteriously disabled.
+      const url = (envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL')).replace(/\/+$/, '');
+      const key = envValue('SUPABASE_SERVICE_ROLE_KEY');
       const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'uploads';
       if (!url || !key) {
         throw ApiError.serviceUnavailable('Uploads need SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY.');
