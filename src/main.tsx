@@ -11,6 +11,16 @@ import './index.css';
 // Initialise product analytics (no-op unless VITE_ANALYTICS_KEY is configured).
 initAnalytics();
 
+// Register the (push-ready) service worker. Safe no-op if unsupported; the app's
+// reminders otherwise use in-page/local notifications (notificationService).
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      /* SW registration is optional (e.g. blocked in some iframes) — ignore */
+    });
+  });
+}
+
 // Initialise Sentry error tracking when a DSN is configured (public key, safe for
 // the browser). Guarded so it's a no-op in local dev / without a DSN.
 const sentryDsn = (import.meta.env.VITE_SENTRY_DSN as string | undefined)?.trim();

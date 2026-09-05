@@ -1,10 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { todaysGoals } from '../../lib/dailyGoals';
 import { useSEOMeta } from '../../lib/seo';
-import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, ChartBar as BarChart3, Calendar, FileText, ChevronRight, UsersRound as UsersRoundIcon } from 'lucide-react';
+import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, ChartBar as BarChart3, Calendar, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle } from 'lucide-react';
 import { PerformanceTrendsAnalytics } from './PerformanceTrendsAnalytics';
 import { HeatmapCalendar } from '../ui/HeatmapCalendar';
+import { ExportButton } from '../ui/ExportButton';
+import { StudyTimer } from '../study/StudyTimer';
+import { DailyChallenges } from './DailyChallenges';
+import { NotificationSettings } from '../settings/NotificationSettings';
+import { shareToWhatsApp } from '../../utils/whatsappShare';
+import { notificationService } from '../../services/notificationService';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists, streak pop, confetti)
 import {
   PageLoadFade,
@@ -129,6 +135,21 @@ export const StudentDashboard: React.FC = () => {
   // Named "today" but previously counted every goal ever completed.
   const activeGoalsToday = todaysGoals(dailyGoals).filter((g) => g.isDone).length;
 
+  // Scheduled local reminders (20:00 goal reminder, 22:00 streak warning,
+  // 09:00 daily challenge). Runs on mount and every minute; each fires once/day.
+  useEffect(() => {
+    const run = () =>
+      notificationService.runScheduledChecks(
+        currentUser.name?.split(' ')[0] || 'Student',
+        currentStreakDays,
+        activeGoalsToday > 0
+      );
+    run();
+    const id = setInterval(run, 60_000);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentStreakDays, activeGoalsToday, currentUser.name]);
+
   const mockTest = tests.find((t) => t.testType === 'Full Mock') || tests[0];
   const aiBoosterTest = tests.find((t) => t.testType === 'AI Booster') || tests[1] || tests[0];
 
@@ -229,6 +250,28 @@ export const StudentDashboard: React.FC = () => {
             <span>Solve PYQs</span>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
           </AnimatedButton>
+          {/* WhatsApp share progress */}
+          <AnimatedButton
+            onClick={() =>
+              shareToWhatsApp({
+                type: 'progress',
+                studentName: currentUser.name,
+                data: {
+                  syllabusPercent,
+                  totalTests: testAttempts.length,
+                  avgAccuracy: firstTryAccuracy ?? '--',
+                  streakDays: currentStreakDays,
+                },
+              })
+            }
+            className="flex items-center justify-center p-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition"
+            title="Share my progress on WhatsApp"
+            aria-label="Share progress on WhatsApp"
+          >
+            <MessageCircle className="w-4 h-4" />
+          </AnimatedButton>
+          {/* PDF export dropdown */}
+          <ExportButton />
         </div>
       </div>
 
@@ -574,8 +617,14 @@ export const StudentDashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Column: Syllabus Snapshot & Spaced Repetition Queue */}
+        {/* Right Column: Pomodoro Timer, Daily Challenges, Syllabus & Repetition */}
         <div className="space-y-6">
+          {/* Pomodoro Focus Timer */}
+          <StudyTimer />
+
+          {/* Daily Challenges with XP/coins */}
+          <DailyChallenges />
+
           {/* Syllabus Progress Snapshot */}
           <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div className="flex items-center justify-between mb-3">
@@ -661,6 +710,9 @@ export const StudentDashboard: React.FC = () => {
               </div>
             </div>
           </div>
+
+          {/* Notification preferences (reminders, quiet hours, test alert) */}
+          <NotificationSettings />
         </div>
       </div>
     </div>
