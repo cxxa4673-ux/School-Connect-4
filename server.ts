@@ -16,7 +16,7 @@ import { createClient as createSupabaseClient, type SupabaseClient } from '@supa
 //      left a literal `require("vite")` in dist/server.cjs — and vite is a
 //      devDependency, so the Docker runtime stage (`npm ci --omit=dev`) booted
 //      straight into MODULE_NOT_FOUND.
-//   2. A serverless entry (api/index.ts) would otherwise pull the entire Vite
+//   2. A serverless entry (api/index.cjs) would otherwise pull the entire Vite
 //      dev server into the deployed function bundle.
 import multer from 'multer';
 import {
@@ -3791,7 +3791,7 @@ async function startServer() {
 
 /**
  * The Express app, exported so a platform that owns the listening socket
- * (Vercel's `api/index.ts`, or any serverless/PaaS adapter) can mount it
+ * (Vercel's `api/index.cjs`, or any serverless/PaaS adapter) can mount it
  * instead of this file binding a port. Static assets and the SPA catch-all are
  * added inside `startServer()` only — a host like Vercel serves those itself
  * and routes just `/api/*` here.
