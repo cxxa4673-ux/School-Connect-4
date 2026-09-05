@@ -4,6 +4,7 @@ import { todaysGoals } from '../../lib/dailyGoals';
 import { useSEOMeta } from '../../lib/seo';
 import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, ChartBar as BarChart3, Calendar, FileText, ChevronRight, UsersRound as UsersRoundIcon } from 'lucide-react';
 import { PerformanceTrendsAnalytics } from './PerformanceTrendsAnalytics';
+import { HeatmapCalendar } from '../ui/HeatmapCalendar';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists, streak pop, confetti)
 import {
   PageLoadFade,
@@ -393,6 +394,9 @@ export const StudentDashboard: React.FC = () => {
 
       {/* Recharts-Powered Performance Trends Analytics (Supabase-integrated) */}
       <PerformanceTrendsAnalytics />
+
+      {/* Study-consistency heatmap built from the student's real goals + test activity */}
+      <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={20} />
 
       {/* Horizontal Scrolling Chips for Quick Subject Focus */}
       {/* ✨ Animation: chip row staggers in 0.1s apart; each chip springs on hover/tap */}

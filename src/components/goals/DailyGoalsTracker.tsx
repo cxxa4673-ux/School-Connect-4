@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { todaysGoals, todayGoalProgress } from '../../lib/dailyGoals';
 import { DailyGoal } from '../../types';
+import { HeatmapCalendar } from '../ui/HeatmapCalendar';
 import { Plus, Flame, CircleCheck as CheckCircle2, Trash2 } from 'lucide-react';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists, streak pop, confetti)
 import {
@@ -14,7 +15,7 @@ import {
 } from '../ui/animations';
 
 export const DailyGoalsTracker: React.FC = () => {
-  const { dailyGoals, toggleGoal, addDailyGoal, deleteDailyGoal, currentUser } = useApp();
+  const { dailyGoals, toggleGoal, addDailyGoal, deleteDailyGoal, currentUser, testAttempts } = useApp();
 
   const [title, setTitle] = useState('');
   const [targetCount, setTargetCount] = useState(20);
@@ -142,6 +143,9 @@ export const DailyGoalsTracker: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Study-consistency heatmap built from real goals + test activity */}
+      <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={24} />
 
       {/* New Goal Creator Form */}
       {isAdding && (

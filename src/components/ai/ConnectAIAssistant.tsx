@@ -66,6 +66,18 @@ export const ConnectAIAssistant: React.FC = () => {
   // Attached Image state for Vision / Multimodal Doubt Solving
   const [attachedImage, setAttachedImage] = useState<ChatImagePayload | null>(null);
   const [selectedPreviewImage, setSelectedPreviewImage] = useState<string | null>(null);
+  // "New Topic" resets the VISIBLE conversation. aiMessages lives in the shared
+  // context (used for AI memory), so we record how many messages were present at
+  // the last reset and render only the messages added since.
+  const [threadStartCount, setThreadStartCount] = useState(0);
+  const startNewTopic = () => {
+    setThreadStartCount(aiMessages.length);
+    setIsFullChatView(false); // back to the hub with a fresh greeting
+    setInputMessage('');
+    setAttachedImage(null);
+    setSearchQuery('');
+    setIsSearchOpen(false);
+  };
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<any>(null);
@@ -74,12 +86,16 @@ export const ConnectAIAssistant: React.FC = () => {
 
   const effectiveLoading = isLoading || isAILoading;
 
-  // Auto-switch to full chat view whenever AI loading is active or messages > 1
+  // Only the messages from the current topic (after the last "New Topic").
+  const visibleMessages = aiMessages.slice(Math.max(0, threadStartCount));
+
+  // Auto-switch to full chat view when a reply is being generated or this topic
+  // already has an exchange (a user message beyond the initial greeting).
   useEffect(() => {
-    if (isAILoading || aiMessages.length > 1) {
+    if (isAILoading || visibleMessages.some((m) => m.sender === 'user')) {
       setIsFullChatView(true);
     }
-  }, [isAILoading, aiMessages.length]);
+  }, [isAILoading, visibleMessages.length, threadStartCount]);
 
   // Greeting based on time
   const getGreeting = () => {
@@ -295,14 +311,54 @@ export const ConnectAIAssistant: React.FC = () => {
     setIsLoading(true);
 
     try {
+      // Build role context from the user's REAL data, not hardcoded numbers.
+      // A brand-new user (no attempts) gets an empty picture, so the mentor can't
+      // invent an 80% accuracy or a "weak" topic that doesn't exist.
+      const realAttempts = testAttempts || [];
+      const totalAttempted = realAttempts.reduce(
+        (s, a) => s + (a.correctAnswers || 0) + (a.incorrectAnswers || 0),
+        0
+      );
+      const totalCorrect = realAttempts.reduce((s, a) => s + (a.correctAnswers || 0), 0);
+      const realAccuracy =
+        totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : null;
+      const lastAttempt = realAttempts[0];
+
+      // Weak subjects derived from the latest attempt's own subject scores.
+      const weakSubjects: string[] = [];
+      const subjectScores = lastAttempt?.subjectScores;
+      if (subjectScores) {
+        const rows = Object.entries(subjectScores)
+          .map(([subj, s]: [string, any]) => ({
+            subj,
+            acc: s && s.attempted > 0 ? s.correct / s.attempted : 1,
+          }))
+          .filter((r) => r.acc < 0.75)
+          .sort((a, b) => a.acc - b.acc)
+          .slice(0, 3)
+          .map((r) => `${r.subj} (${Math.round(r.acc * 100)}% accuracy)`);
+        weakSubjects.push(...rows);
+      }
+
       const roleContext = {
         userName: currentUser?.name,
         childName: currentUser?.role === 'parent' ? childDisplayName : undefined,
-        batchName: currentUser?.role === 'teacher' ? 'Batch 12-A (Physics)' : (currentUser?.role === 'institution_admin' ? 'All Institute Batches' : undefined),
+        batchName:
+          currentUser?.role === 'teacher'
+            ? `My ${currentUser?.subject || 'subject'} batches`
+            : currentUser?.role === 'institution_admin'
+            ? 'All Institute Batches'
+            : undefined,
         subject: currentUser?.subject || (currentUser?.role === 'teacher' ? 'Physics' : undefined),
         standardClass: currentUser?.standardClass || 'Class 12',
-        accuracy: '80%',
-        weakTopics: ['Ray Optics Sign Convention', 'Rotational Dynamics Torques', 'Organic Reaction Mechanisms'],
+        // Real numbers (null/omitted when there is no data yet — never fabricated).
+        testsCompleted: realAttempts.length,
+        accuracy: realAccuracy === null ? 'no tests taken yet' : `${realAccuracy}%`,
+        lastTest: lastAttempt
+          ? `${lastAttempt.testTitle || 'Recent mock'} — ${lastAttempt.score}/${lastAttempt.maxScore || '?'}`
+          : 'none yet',
+        weakTopics:
+          weakSubjects.length > 0 ? weakSubjects : ['no weak-topic data yet — take a mock test to diagnose'],
       };
 
       const responseText = await sendAIChatMessage(
@@ -322,11 +378,12 @@ export const ConnectAIAssistant: React.FC = () => {
       };
       addAIMessage(botMsg);
     } catch {
-      let fallbackText = `I have analyzed your ${currentExam} query. To excel, focus on targeted PYQs and review your incorrect test answers daily.`;
+      // Honest, role-aware offline fallback — never invent a score or accuracy.
+      let fallbackText = `I'm having trouble reaching the AI service right now, but I can still guide you for ${currentExam}. Try: (1) review your last mock's incorrect questions topic-by-topic, (2) spend 20 minutes on spaced revision of those topics, and (3) attempt a short booster test. Tap "Diagnose My Mistakes" above once you've taken a mock.`;
       if (currentUser.role === 'parent') {
-        fallbackText = `I have logged your query regarding your child ${childDisplayName}'s ${currentExam} preparation. Their recent mock score is 240/300 with 80% accuracy. Encourage consistent sleep and focused revision.`;
+        fallbackText = `I couldn't reach the AI service just now. Once back online I can analyse ${childDisplayName}'s recent ${currentExam} tests and pinpoint weak chapters. In the meantime, encourage consistent revision and adequate sleep — steady daily practice beats last-minute cramming.`;
       } else if (currentUser.role === 'teacher') {
-        fallbackText = `I have recorded your query for Batch 12-A Physics. Class average accuracy is 72%. Would you like me to draft a 5-question remedial DPP?`;
+        fallbackText = `The AI service is temporarily unreachable. When it's back I can draft remedial DPPs and analyse batch weak spots from real attempt data. Meanwhile, consider a short revision quiz on the topic your students struggled with most.`;
       }
       const errorMsg = {
         id: `msg_err_${Date.now()}`,
@@ -452,6 +509,36 @@ export const ConnectAIAssistant: React.FC = () => {
     'CBSE Class 10',
     'NDA / CDS',
   ];
+
+  // High-value one-tap actions shown above the input (role-aware).
+  const getQuickActions = (): { label: string; prompt: string }[] => {
+    if (currentUser?.role === 'parent') {
+      return [
+        { label: '📊 Progress overview', prompt: `Give me a concise overview of ${childDisplayName}'s ${currentExam} preparation and one thing to focus on this week.` },
+        { label: '💡 How to support', prompt: `What are 3 practical ways I can support ${childDisplayName} during the final ${currentExam} prep phase?` },
+        { label: '🧘 Stress & routine', prompt: `Suggest a healthy daily routine and stress-management tips for an exam-going student.` },
+      ];
+    }
+    if (currentUser?.role === 'teacher') {
+      return [
+        { label: '📝 5-question quiz', prompt: `Create a 5-question ${currentUser?.subject || 'Physics'} MCQ quiz with answer key for Class 12.` },
+        { label: '📋 Remedial DPP', prompt: `Draft a short remedial practice worksheet (DPP) for students scoring below 60%.` },
+        { label: '🎓 Lesson plan', prompt: `Give a 45-minute interactive lesson plan for a difficult ${currentUser?.subject || 'Physics'} topic.` },
+      ];
+    }
+    if (currentUser?.role === 'institution_admin') {
+      return [
+        { label: '🏫 Campus summary', prompt: 'Summarize institution-wide mock participation and average performance, and flag at-risk batches.' },
+        { label: '📅 Schedule mock', prompt: 'Help me schedule and announce a Sunday full-syllabus CBT mega mock.' },
+        { label: '👩‍🏫 Faculty load', prompt: 'What metrics should I track to balance faculty teaching load and doubt-resolution time?' },
+      ];
+    }
+    return [
+      { label: '🗓️ Study plan', prompt: `Make a focused 7-day study plan for ${currentExam} prioritising my weak areas.` },
+      { label: '📝 Quiz me', prompt: `Give me a 5-question ${currentExam} practice quiz on a high-weightage topic with answers at the end.` },
+      { label: '⚡ Formula sheet', prompt: `Give a compact high-yield formula sheet for ${currentExam} with the trickiest conditions noted.` },
+    ];
+  };
 
   // Hide the floating AI button whenever the user is already inside a chat view
   // (teacher doubts, student/parent doubt chat, etc.) so it doesn't overlap
@@ -781,7 +868,7 @@ export const ConnectAIAssistant: React.FC = () => {
                     <button
                       onClick={() => {
                         setIsFullChatView(true);
-                        if (aiMessages.length === 0) {
+                        if (visibleMessages.length === 0) {
                           if (currentUser?.role === 'parent') {
                             handleSendMessage(`Hello Counselor! Please provide a performance overview for ${childDisplayName} in ${currentExam}.`);
                           } else if (currentUser?.role === 'teacher') {
@@ -908,9 +995,9 @@ export const ConnectAIAssistant: React.FC = () => {
                   </button>
 
                   <button
-                    onClick={() => addAIMessage({ sender: 'system', text: '--- New Topic Started ---' })}
+                    onClick={startNewTopic}
                     className="p-2 rounded-full bg-white/20 hover:bg-white/30 text-white transition active:scale-95"
-                    title="New Topic"
+                    title="New topic (clear this conversation)"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                   </button>
@@ -932,7 +1019,7 @@ export const ConnectAIAssistant: React.FC = () => {
               {/* IF IN ACTIVE FULL CHAT STREAM */}
               {isFullChatView ? (
                 <div className="space-y-4 pt-1">
-                  {aiMessages.map((msg) => {
+                  {visibleMessages.map((msg) => {
                     const isUser = msg.sender === 'user';
                     const isCopied = copiedMsgId === msg.id;
                     const isSpeaking = speakingMsgId === msg.id;
@@ -1142,7 +1229,7 @@ export const ConnectAIAssistant: React.FC = () => {
                         </h3>
                       </div>
 
-                      {aiMessages.length > 0 && (
+                      {visibleMessages.length > 0 && (
                         <button
                           onClick={() => setIsFullChatView(true)}
                           className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-0.5"
@@ -1155,9 +1242,9 @@ export const ConnectAIAssistant: React.FC = () => {
 
                     {/* Chat History Container Card */}
                     <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-100 dark:border-slate-800 shadow-sm text-center">
-                      {aiMessages.length > 0 ? (
+                      {visibleMessages.length > 0 ? (
                         <div className="space-y-2 text-left">
-                          {aiMessages.slice(-3).map((msg) => (
+                          {visibleMessages.slice(-3).map((msg) => (
                             <div
                               key={msg.id}
                               onClick={() => setIsFullChatView(true)}
@@ -1195,6 +1282,22 @@ export const ConnectAIAssistant: React.FC = () => {
 
             {/* BOTTOM FLOATING INPUT / SEARCH PORTION (MATCHING SCREENSHOT ROUNDED DOCK) */}
             <div className="p-3 sm:p-4 bg-transparent shrink-0 safe-area-pb pb-4 sm:pb-4 space-y-2">
+              {/* Role-aware one-tap quick actions */}
+              {!isFullChatView && (
+                <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1">
+                  {getQuickActions().map((a) => (
+                    <button
+                      key={a.label}
+                      type="button"
+                      onClick={() => handleSendMessage(a.prompt)}
+                      className="shrink-0 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-slate-700 hover:bg-cyan-50 dark:hover:bg-slate-800 transition active:scale-95 cursor-pointer whitespace-nowrap"
+                    >
+                      {a.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {/* Attached Image Preview Chip if user chose a photo */}
               {attachedImage && (
                 <div className="flex items-center gap-2 p-2 bg-white dark:bg-slate-900 rounded-2xl border border-cyan-500/40 shadow-lg animate-fadeIn">
