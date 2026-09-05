@@ -35,20 +35,23 @@ html.dark {
  * so this single remap flips every card, border and text consistently.
  */
 html.light {
-  /* Surfaces: map deep darks -> light backgrounds */
-  --color-slate-950: #f8fafc; /* app background */
+  /* Surfaces: a GREY canvas with WHITE cards — near-white-on-near-white is
+     what made light mode read as "pura white". The page background must be
+     clearly darker than the card fill so every panel, input and chip gets a
+     visible edge without relying on hairline borders alone. */
+  --color-slate-950: #dfe6ef; /* app background (grey canvas) */
   --color-slate-900: #ffffff; /* cards / panels */
-  --color-slate-850: #f1f5f9; /* raised fills */
-  --color-slate-800: #e2e8f0; /* borders / inputs */
-  --color-slate-750: #e8eef5; /* subtle fills */
-  --color-slate-700: #cbd5e1; /* stronger borders */
-  /* Text: map light greys -> dark greys (inverted scale) */
-  --color-slate-100: #1e293b; /* primary text */
-  --color-slate-200: #334155; /* strong secondary text */
-  --color-slate-300: #475569; /* body secondary text */
-  --color-slate-400: #64748b; /* muted text / placeholders */
-  --color-slate-500: #64748b; /* captions */
-  --color-slate-600: #94a3b8; /* disabled / faint */
+  --color-slate-850: #f1f5f9; /* raised fills / hovers on cards */
+  --color-slate-800: #d9e2ec; /* borders / input fills */
+  --color-slate-750: #cdd9e5; /* subtle fills */
+  --color-slate-700: #a9bacc; /* stronger borders */
+  /* Text: darker than before — light mode lives or dies on text contrast. */
+  --color-slate-100: #0f172a; /* primary text */
+  --color-slate-200: #1e293b; /* strong secondary text */
+  --color-slate-300: #334155; /* body secondary text */
+  --color-slate-400: #4b5b70; /* muted text / placeholders */
+  --color-slate-500: #526175; /* captions */
+  --color-slate-600: #6b7a8f; /* disabled / faint */
 }
 
 /* Light-mode contrast fix ------------------------------------------------- *
