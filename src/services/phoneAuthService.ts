@@ -289,7 +289,15 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
       // (email OTP is the `{ email }` variant of the same call).
       const { error } = await supabase.auth.signInWithOtp({ phone: phone.value });
       if (error) {
-        const notEnabled = /phone provider|not enabled|disabled/i.test(error.message || '');
+        // GoTrue reports a switched-off Phone provider both as prose ("Phone
+        // provider is not enabled") and as a snake_case error code
+        // (`phone_provider_not_enabled`, `sms_provider_not_enabled`). The old
+        // pattern only matched the prose form, so the code form fell through to
+        // the generic error branch and the Firebase fallback below never ran.
+        // Normalising underscores first covers both.
+        const normalizedMsg = (error.message || '').replace(/_/g, ' ');
+        const notEnabled =
+          /phone provider|sms provider|phone sign ?in|not enabled|disabled/i.test(normalizedMsg);
         // `activePhoneProvider()` prefers Supabase whenever the project is
         // configured, but that preference says nothing about whether SMS is
         // actually switched ON in the dashboard: Supabase needs a paid

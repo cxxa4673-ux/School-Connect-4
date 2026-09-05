@@ -247,6 +247,30 @@ describe('Supabase → Firebase fallthrough when SMS is off', () => {
     expect(phoneOtpPendingFor()).toBeNull();
   });
 
+  it('recognises the snake_case error code GoTrue also returns', async () => {
+    // GoTrue reports a disabled Phone provider as prose on some versions and as
+    // `phone_provider_not_enabled` / `sms_provider_not_enabled` on others. Both
+    // must trigger the Firebase fallback, or the user gets a dead end.
+    for (const message of [
+      'Phone provider is not enabled',
+      'phone_provider_not_enabled',
+      'sms_provider_not_enabled',
+      'Phone sign in is disabled',
+    ]) {
+      config.supabase = true;
+      config.storageMode = 'supabase';
+      config.firebase = true;
+      config.supabaseOtp = { error: { message } };
+      firebaseState.lastPhone = '';
+      __resetPhoneAuthForTests();
+
+      const res = await sendSmsOtp('9876543210');
+      expect(res.ok, message).toBe(true);
+      expect(res.provider, message).toBe('firebase');
+      expect(firebaseState.lastPhone, message).toBe('+919876543210');
+    }
+  });
+
   it('leaves a non-"not enabled" Supabase error alone instead of silently switching', async () => {
     phoneProviderOff();
     config.firebase = true;
