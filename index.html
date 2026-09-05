@@ -5,6 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>School-Connect | CBT & AI Academic Ecosystem</title>
 
+    <!-- No-flash theme: set light/dark class BEFORE first paint to avoid a flash
+         of the wrong palette. Kept in sync with src/context/ThemeContext.tsx. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sc_theme');
+          var prefersLight =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (prefersLight ? 'light' : 'dark');
+          var root = document.documentElement;
+          root.classList.add(theme);
+          root.style.colorScheme = theme;
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+
     <!-- Primary meta -->
     <meta name="description" content="School-Connect is an all-in-one exam prep ecosystem: NTA-standard CBT mock test engine, 15,000+ PYQ bank, Connect AI weakness tracker, spaced revision planner, syllabus tracker, and separate Student, Parent, Teacher & Institution portals." />
     <meta name="keywords" content="JEE, NEET, CBT mock test, previous year questions, PYQ bank, exam prep, AI tutor, syllabus tracker, school connect, education platform" />

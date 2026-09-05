@@ -16,12 +16,16 @@ import {
   Flame,
   Menu,
   LogOut,
+  Sun,
+  Moon,
 } from 'lucide-react';
 // ✨ Animation: motion/react + navbar slide-down + spring buttons (spec #2 & #7)
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { navbarSlideDuration, StreakCounter, AnimatedButton } from '../ui/animations';
+import { useTheme } from '../../context/ThemeContext';
 
 export const Navbar: React.FC = () => {
+  const { theme, toggleTheme } = useTheme();
   const {
     currentUser,
     switchRole,
@@ -336,6 +340,41 @@ export const Navbar: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5 text-blue-300 animate-pulse" />
             <span className="font-semibold">Connect AI</span>
           </AnimatedButton>
+
+          {/* Dark / Light mode toggle — animated sun/moon swap (Feature: theme) */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="relative flex items-center justify-center w-9 h-9 min-h-[38px] rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition overflow-hidden"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {theme === 'dark' ? (
+                <motion.span
+                  key="moon"
+                  initial={{ rotate: -90, scale: 0.4, opacity: 0 }}
+                  animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                  exit={{ rotate: 90, scale: 0.4, opacity: 0 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+                  className="flex items-center justify-center"
+                >
+                  <Moon className="w-4 h-4 text-indigo-300" />
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="sun"
+                  initial={{ rotate: 90, scale: 0.4, opacity: 0 }}
+                  animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                  exit={{ rotate: -90, scale: 0.4, opacity: 0 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+                  className="flex items-center justify-center"
+                >
+                  <Sun className="w-4 h-4 text-amber-500" />
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </button>
 
           {/* Role Switcher Dropdown — DEMO only. Shown in local/demo mode, in
               dev builds, OR when the visitor explicitly launched the demo

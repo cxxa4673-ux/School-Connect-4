@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import * as Sentry from '@sentry/react';
 import App from './App.tsx';
 import {ErrorBoundary} from './components/layout/ErrorBoundary.tsx';
+import {ThemeProvider} from './context/ThemeContext.tsx';
 import {initAnalytics} from './lib/analytics';
 // ✅ Single global provider (auth + data + navigation) — see context/AppContext.tsx
 import './index.css';
@@ -28,9 +29,12 @@ if (bootLoader) bootLoader.remove();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ErrorBoundary>
-      {/* AppProvider lives inside App.tsx so the whole shell shares one state tree */}
-      <App />
-    </ErrorBoundary>
+    {/* ThemeProvider outermost so every screen (incl. login) can read the theme */}
+    <ThemeProvider>
+      <ErrorBoundary>
+        {/* AppProvider lives inside App.tsx so the whole shell shares one state tree */}
+        <App />
+      </ErrorBoundary>
+    </ThemeProvider>
   </StrictMode>,
 );
