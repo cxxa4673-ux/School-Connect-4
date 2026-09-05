@@ -450,13 +450,14 @@ describe('the server can be hosted by a platform, not just `npm start`', () => {
   it('ships a Vercel entry and config that agree with each other', () => {
     const fs = require('node:fs') as typeof import('node:fs');
     const path = require('node:path') as typeof import('node:path');
-    const entryPath = path.join(process.cwd(), 'api/index.cjs');
+    const entryPath = path.join(process.cwd(), 'api/index.mjs');
     expect(fs.existsSync(entryPath)).toBe(true);
-    // The entry must REQUIRE the pre-built server bundle by literal path.
-    // The old `import app from '../server'` (ESM, "type": "module") was left
-    // unresolved by Vercel's bundler and crashed every request with
-    // ERR_MODULE_NOT_FOUND: Cannot find module '/var/task/server'.
-    expect(fs.readFileSync(entryPath, 'utf8')).toContain("require('../server-build/server.cjs')");
+    // The entry must IMPORT the pre-built server bundle by explicit
+    // extension-bearing path. Two earlier shapes both failed on Vercel:
+    // `import app from '../server'` (extensionless, left unresolved by the
+    // builder → ERR_MODULE_NOT_FOUND at cold start) and `api/index.cjs`
+    // (not a recognised function extension → build error).
+    expect(fs.readFileSync(entryPath, 'utf8')).toContain("import mod from '../server-build/server.cjs'");
 
     const vercel = JSON.parse(read('vercel.json')) as {
       buildCommand?: string;
@@ -465,8 +466,8 @@ describe('the server can be hosted by a platform, not just `npm start`', () => {
     };
     expect(vercel.buildCommand).toBe('npm run build:vercel');
     expect(vercel.outputDirectory).toBe('dist');
-    // The function config must point at the CJS entry that ships the bundle.
-    expect(Object.keys((vercel as { functions?: Record<string, unknown> }).functions || {})).toContain('api/index.cjs');
+    // The function config must point at the ESM entry that ships the bundle.
+    expect(Object.keys((vercel as { functions?: Record<string, unknown> }).functions || {})).toContain('api/index.mjs');
     // /api/* must reach the function; everything else must fall through to the SPA.
     const sources = (vercel.rewrites || []).map((r) => r.source);
     expect(sources).toContain('/api/(.*)');
