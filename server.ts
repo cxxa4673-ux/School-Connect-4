@@ -1352,16 +1352,39 @@ app.post('/api/dev-login', (req: Request, res: Response) => {
 //     from its own project settings (email templates). This helper is for custom
 //     transactional emails (e.g. marketplace purchase receipts).
 // ---------------------------------------------------------------------------
-async function sendEmail(to: string, subject: string, body: string): Promise<boolean> {
+/**
+ * Why this is not a plain boolean: "the email did not go out" has two very
+ * different causes, and collapsing them into `false` produced a message that
+ * sent people hunting for a missing EMAIL_API_KEY when the key was set and the
+ * provider had actually REJECTED the send (bad key, unverified sender, network).
+ * `reason` keeps the two apart so the caller can say which one happened.
+ */
+export type EmailSendResult =
+  | { ok: true }
+  | { ok: false; reason: 'no-provider' | 'failed'; detail?: string };
+
+async function sendEmail(to: string, subject: string, body: string): Promise<EmailSendResult> {
   const provider = (envValue('EMAIL_PROVIDER') || 'resend').toLowerCase();
   const apiKey = envValue('EMAIL_API_KEY');
   const from = process.env.EMAIL_FROM_EMAIL || 'no-reply@schoolconnect.example.com';
   const fromName = process.env.EMAIL_FROM_NAME || 'School-Connect';
-  if (!apiKey || !to) return false;
+  if (!apiKey || !to) return { ok: false, reason: 'no-provider' };
+
+  /** Collapse a provider rejection into one line worth showing to a developer.
+   *  `globalThis.Response` because the bare `Response` name in this file is
+   *  Express's response type, not the fetch one. */
+  const rejected = async (label: string, res: globalThis.Response): Promise<EmailSendResult> => {
+    const text = await res.text().catch(() => '');
+    return {
+      ok: false,
+      reason: 'failed',
+      detail: `${label} HTTP ${res.status}${text ? ` — ${text.slice(0, 200)}` : ''}`,
+    };
+  };
 
   try {
     if (provider === 'sendgrid') {
-      await fetch('https://api.sendgrid.com/v3/mail/send', {
+      const res = await fetch('https://api.sendgrid.com/v3/mail/send', {
         method: 'POST',
         headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1371,7 +1394,9 @@ async function sendEmail(to: string, subject: string, body: string): Promise<boo
           content: [{ type: 'text/html', value: body }],
         }),
       });
-      return true;
+      // This branch used to `return true` without looking at the response, so a
+      // 401 from a wrong key was reported to the user as a successful send.
+      return res.ok ? { ok: true } : await rejected('sendgrid', res);
     }
     if (provider === 'brevo') {
       // Brevo (formerly Sendinblue) transactional email API.
@@ -1390,7 +1415,7 @@ async function sendEmail(to: string, subject: string, body: string): Promise<boo
           textContent: body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
         }),
       });
-      return res.ok;
+      return res.ok ? { ok: true } : await rejected('brevo', res);
     }
     // Default / resend / postmark-style single-email providers use the same shape.
     const res = await fetch('https://api.resend.com/emails', {
@@ -1398,10 +1423,10 @@ async function sendEmail(to: string, subject: string, body: string): Promise<boo
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ from: `${fromName} <${from}>`, to, subject, html: body }),
     });
-    return res.ok;
+    return res.ok ? { ok: true } : await rejected('resend', res);
   } catch (err) {
     console.warn('[email] sendEmail failed:', err);
-    return false;
+    return { ok: false, reason: 'failed', detail: (err as Error)?.message || 'network error' };
   }
 }
 
@@ -1684,7 +1709,7 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
       </div>
     `;
 
-    const emailSent = await sendEmail(cleanEmail, subject, html);
+    const emailSent = (await sendEmail(cleanEmail, subject, html)).ok;
 
     // If Supabase REST is available, trigger resetPasswordForEmail as well
     const supabase = getSupabaseRest();
@@ -1974,6 +1999,9 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
     });
 
     let sent = false;
+    /** Set when a provider was configured but the send still failed, so the
+     *  response can say WHY instead of blaming a missing env var. */
+    let emailFailure: string | null = null;
     if (isEmail) {
       const subject = `School-Connect · Your Login Code: ${otp}`;
       const html = `
@@ -2001,18 +2029,22 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
           </p>
         </div>
       `;
-      sent = await sendEmail(cleanIdentifier, subject, html);
-    }
-
-    // Try Supabase OTP as well if available
-    const supabase = getSupabaseRest();
-    if (supabase && isEmail) {
-      try {
-        await (supabase.auth as any)?.signInWithOtp?.({ email: cleanIdentifier });
-      } catch {
-        // Non-blocking
+      const emailResult = await sendEmail(cleanIdentifier, subject, html);
+      sent = emailResult.ok;
+      if (!emailResult.ok && emailResult.reason === 'failed') {
+        emailFailure = emailResult.detail || 'the provider rejected the request';
       }
     }
+
+    // NOTE: this used to ALSO call `supabase.auth.signInWithOtp({ email })`
+    // "if available". That was a bug, not a redundancy: this handler already
+    // minted its OWN 6-digit code (stored in `loginOtpStore`) and mailed it, so
+    // the user received a SECOND message carrying a DIFFERENT code from
+    // Supabase — and `/api/auth/verify-login-otp` only ever accepts the one in
+    // `loginOtpStore`. The Supabase code was therefore a dead end that also
+    // burned Supabase's per-address rate limit. (Clients running in Supabase
+    // mode never reach this endpoint for email at all — they call
+    // `supabase.auth.signInWithOtp` directly from the browser.)
 
     // FIX: the phone branch used to answer `ok:true` with "an SMS login code has
     // been dispatched" even though this server has no SMS sender at all — the UI
@@ -2044,10 +2076,18 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
       ok: true,
       emailSent: sent,
       channel: isEmail ? 'email' : 'phone',
+      // Three honest outcomes, not one blanket "not configured": the code was
+      // delivered, no provider is configured at all, or a provider WAS
+      // configured and rejected/failed the send. The last one used to be
+      // reported as the second, which sent people looking for a missing
+      // EMAIL_API_KEY when the real problem was a bad key or an unverified
+      // EMAIL_FROM_EMAIL sender.
       message: isEmail
         ? sent
           ? `A 6-digit login code has been sent to ${cleanIdentifier}.`
-          : `No email provider is configured (EMAIL_API_KEY), so nothing was actually sent to ${cleanIdentifier}.`
+          : emailFailure
+            ? `The email provider was configured but the send failed (${emailFailure}), so nothing reached ${cleanIdentifier}. Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`
+            : `No email provider is configured (EMAIL_API_KEY), so nothing was actually sent to ${cleanIdentifier}.`
         : `A 6-digit code was sent to ${cleanIdentifier} via the configured SMS sender.`,
       // FIX (A3.1): dev-only, never in production — see devOtpForResponse().
       devOtp: devOtpForResponse('login', cleanIdentifier, otp),
@@ -2596,9 +2636,17 @@ app.post(
 // retries with backoff (3 attempts); swap in BullMQ behind the same interface
 // when running multiple instances — see src/server/queue.ts.
 jobQueue.register('send-email', async (payload: { email: string; subject: string; html: string }) => {
-  const sent = await sendEmail(payload.email, payload.subject, payload.html);
-  // Throw on provider failure so the queue retries with backoff.
-  if (!sent) throw new Error('email provider unavailable or not configured');
+  const result = await sendEmail(payload.email, payload.subject, payload.html);
+  // Throw on provider failure so the queue retries with backoff. A missing
+  // provider is a configuration error, so retrying cannot help — say which one
+  // it was instead of blaming both at once.
+  if (!result.ok) {
+    throw new Error(
+      result.reason === 'no-provider'
+        ? 'no email provider configured (EMAIL_API_KEY is unset)'
+        : `email provider rejected the send: ${result.detail || 'unknown error'}`
+    );
+  }
 });
 
 jobQueue.register(

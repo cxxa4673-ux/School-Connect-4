@@ -141,6 +141,16 @@ let verifierLoading: Promise<FirebaseRecaptchaVerifier> | null = null;
 let confirmation: FirebaseConfirmationResult | null = null;
 /** The number a code is pending for; also the value verify() must be called with. */
 let pendingPhone: string | null = null;
+/**
+ * The provider that ACTUALLY sent the pending code, or null when none is pending.
+ *
+ * Verification must follow this rather than re-running `resolvePhoneProvider()`:
+ * `sendSmsOtp` can fall back from Supabase to Firebase at send time (see the
+ * "Phone provider is switched off" branch), and a Firebase code handed to
+ * `supabase.auth.verifyOtp` can never match. Pinning the provider that did the
+ * sending keeps send and verify on the same channel.
+ */
+let sentVia: PhoneOtpProvider | null = null;
 
 /**
  * Create (once) the invisible reCAPTCHA verifier Firebase needs before it will
@@ -196,6 +206,7 @@ export function resetPhoneOtpFlow(): void {
   verifierLoading = null;
   confirmation = null;
   pendingPhone = null;
+  sentVia = null;
 }
 
 /** Test seam: drop all module state between cases. */
@@ -245,6 +256,30 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
     };
   }
 
+  // --- Firebase send, shared by the normal 'firebase' path and the fallthrough
+  //     below when Supabase's Phone provider turns out to be switched off. ---
+  const sendViaFirebase = async (): Promise<PhoneOtpSendResult> => {
+    try {
+      const fb = await loadFirebaseAuth();
+      const built = await initRecaptcha();
+      confirmation = await fb.signInWithPhoneNumber(fb.auth, phone.value, built);
+      pendingPhone = phone.value;
+      sentVia = 'firebase';
+      return {
+        ok: true,
+        provider: 'firebase',
+        needsCode: true,
+        sentTo: phone.value,
+        message: `OTP sent to ${phone.value} — enter the 6-digit code below.`,
+      };
+    } catch (err) {
+      // A failed send consumes the reCAPTCHA token; reset so the retry can work.
+      resetPhoneOtpFlow();
+      const msg = readable(err, 'Could not send the SMS code.');
+      return { ok: false, provider: 'firebase', error: firebaseHint(msg) };
+    }
+  };
+
   if (provider === 'supabase') {
     const supabase = getSupabase();
     if (!supabase) return { ok: false, providerUnavailable: true, error: 'Supabase client unavailable.' };
@@ -255,6 +290,15 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
       const { error } = await supabase.auth.signInWithOtp({ phone: phone.value });
       if (error) {
         const notEnabled = /phone provider|not enabled|disabled/i.test(error.message || '');
+        // `activePhoneProvider()` prefers Supabase whenever the project is
+        // configured, but that preference says nothing about whether SMS is
+        // actually switched ON in the dashboard: Supabase needs a paid
+        // Twilio/MessageBird sender, Firebase does not. So when the project has
+        // Phone off and this deployment also has Firebase wired up, fall through
+        // to Firebase instead of handing the user a dead end they cannot act on.
+        if (notEnabled && isFirebaseConfigured()) {
+          return await sendViaFirebase();
+        }
         return {
           ok: false,
           provider,
@@ -265,6 +309,7 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
         };
       }
       pendingPhone = phone.value;
+      sentVia = 'supabase';
       return {
         ok: true,
         provider,
@@ -278,24 +323,7 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
   }
 
   // --- Firebase ---
-  try {
-    const fb = await loadFirebaseAuth();
-    const built = await initRecaptcha();
-    confirmation = await fb.signInWithPhoneNumber(fb.auth, phone.value, built);
-    pendingPhone = phone.value;
-    return {
-      ok: true,
-      provider,
-      needsCode: true,
-      sentTo: phone.value,
-      message: `OTP sent to ${phone.value} — enter the 6-digit code below.`,
-    };
-  } catch (err) {
-    // A failed send consumes the reCAPTCHA token; reset so the retry can work.
-    resetPhoneOtpFlow();
-    const msg = readable(err, 'Could not send the SMS code.');
-    return { ok: false, provider, error: firebaseHint(msg) };
-  }
+  return await sendViaFirebase();
 }
 
 function readable(err: unknown, fallback: string): string {
@@ -326,7 +354,11 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
   const digits = String(code || '').replace(/\D/g, '');
   if (digits.length !== 6) return { ok: false, error: 'Enter the full 6-digit code.' };
 
-  const provider = resolvePhoneProvider();
+  // Verify against the provider that ACTUALLY sent the pending code, not against
+  // whatever the preference resolves to now: `sendSmsOtp` can fall back from
+  // Supabase to Firebase at send time, and a Firebase code handed to
+  // `supabase.auth.verifyOtp` can never match.
+  const provider = sentVia ?? resolvePhoneProvider();
   if (!provider) {
     // Local demo fallback (mirror of sendSmsOtp's minted code): validate the
     // code, then either sign the number back in or create its account.
@@ -372,7 +404,10 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
       if (error) {
         // Keep the pending number so a mistyped code can be retried, but drop a
         // definitively expired challenge (the user must request a new SMS).
-        if (/expired/i.test(error.message || '')) pendingPhone = null;
+        if (/expired/i.test(error.message || '')) {
+          pendingPhone = null;
+          sentVia = null;
+        }
         return { ok: false, provider, error: error.message };
       }
       if (!data.session || !data.user) {
@@ -387,6 +422,7 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
         (data.user.user_metadata as Record<string, unknown>) || null
       );
       pendingPhone = null;
+      sentVia = null;
       return {
         ok: true,
         provider,

@@ -29,6 +29,27 @@ describe('configuredValue', () => {
     expect(configuredValue('my-project.appspot.com')).toBe('my-project.appspot.com');
   });
 
+  /**
+   * Regression: the filler pattern used to be `x+`, which matches any value
+   * merely STARTING with 'x'. Brevo issues API keys as `xkeysib-…` and SMTP
+   * passwords as `xsmtpsib-…`, so both were read as template text and dropped —
+   * the app then reported "no email provider is configured" and every login OTP
+   * email silently never left the server.
+   */
+  it('accepts real Brevo credentials that happen to start with x', () => {
+    expect(configuredValue('xkeysib-e06ed1a452235dd6ab7d9a65e00e4c23f4c187-gtFieJu1')).toBe(
+      'xkeysib-e06ed1a452235dd6ab7d9a65e00e4c23f4c187-gtFieJu1'
+    );
+    expect(configuredValue('xsmtpsib-e06ed1a452235dd6ab7d9a65e00e4c23-siXaV6A1')).toBe(
+      'xsmtpsib-e06ed1a452235dd6ab7d9a65e00e4c23-siXaV6A1'
+    );
+  });
+
+  it('still reads x-only filler as unset', () => {
+    expect(configuredValue('xxx')).toBe('');
+    expect(configuredValue('xxxxxxxx')).toBe('');
+  });
+
   it('reads unfilled template text as unset', () => {
     for (const value of [
       'your_supabase_url',
