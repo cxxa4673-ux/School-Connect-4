@@ -35,24 +35,61 @@ html.dark {
  * so this single remap flips every card, border and text consistently.
  */
 html.light {
-  /* Surfaces: a GREY canvas with WHITE cards — near-white-on-near-white is
-     what made light mode read as "pura white". The page background must be
-     clearly darker than the card fill so every panel, input and chip gets a
-     visible edge without relying on hairline borders alone. */
-  --color-slate-950: #dfe6ef; /* app background (grey canvas) */
-  --color-slate-900: #ffffff; /* cards / panels */
-  --color-slate-850: #f1f5f9; /* raised fills / hovers on cards */
-  --color-slate-800: #d9e2ec; /* borders / input fills */
-  --color-slate-750: #cdd9e5; /* subtle fills */
-  --color-slate-700: #a9bacc; /* stronger borders */
-  /* Text: darker than before — light mode lives or dies on text contrast. */
-  --color-slate-100: #0f172a; /* primary text */
-  --color-slate-200: #1e293b; /* strong secondary text */
-  --color-slate-300: #334155; /* body secondary text */
-  --color-slate-400: #4b5b70; /* muted text / placeholders */
-  --color-slate-500: #526175; /* captions */
-  --color-slate-600: #6b7a8f; /* disabled / faint */
+  /* Surfaces: grey canvas → white cards → light-grey insets. Only the
+     surface scale (950→700) is remapped. 100→500 keep their REAL light
+     values because the app is written both dark-first (text-slate-100) and
+     light-first (bg-slate-100 dark:bg-slate-800) — light-first fills must
+     stay light. */
+  --color-slate-950: #dce4ee; /* app background — clearly grey canvas */
+  --color-slate-900: #ffffff; /* primary cards / panels */
+  --color-slate-850: #f4f7fa; /* raised fills */
+  --color-slate-800: #e4ebf3; /* inset fills, inputs, hairline borders */
+  --color-slate-750: #d2dce8; /* stronger hairline */
+  --color-slate-700: #b4c3d5; /* visible borders, filled chips */
+
+  /* Accent families: dark-mode "dark tint" boxes (bg-emerald-950/40 with
+     text-emerald-300 — status/alert containers) become LIGHT tints:
+     the fill maps to the F-50 tint and the light text authored for the
+     dark box maps to the dark F-700/F-800 counterpart. Solid accent fills
+     500→800 (buttons, badges, icon chips) are untouched — they read well
+     on white in both themes. */
+  --color-emerald-950: #ecfdf5; --color-emerald-900: #ecfdf5; --color-emerald-300: #047857; --color-emerald-200: #065f46;
+  --color-green-950:   #f0fdf4; --color-green-900:   #f0fdf4; --color-green-300:   #15803d; --color-green-200:   #166534;
+  --color-teal-950:    #f0fdfa; --color-teal-900:    #f0fdfa; --color-teal-300:    #0f766e; --color-teal-200:    #115e59;
+  --color-cyan-950:    #ecfeff; --color-cyan-900:    #ecfeff; --color-cyan-300:    #0e7490; --color-cyan-200:    #155e75;
+  --color-sky-950:     #f0f9ff; --color-sky-900:     #f0f9ff; --color-sky-300:     #0369a1; --color-sky-200:     #075985;
+  --color-blue-950:    #eff6ff; --color-blue-900:    #eff6ff; --color-blue-300:    #1d4ed8; --color-blue-200:    #1e40af;
+  --color-indigo-950:  #eef2ff; --color-indigo-900:  #eef2ff; --color-indigo-300:  #4338ca; --color-indigo-200:  #3730a3;
+  --color-violet-950:  #f5f3ff; --color-violet-900:  #f5f3ff; --color-violet-300:  #6d28d9; --color-violet-200:  #5b21b6;
+  --color-purple-950:  #faf5ff; --color-purple-900:  #faf5ff; --color-purple-300:  #7e22ce; --color-purple-200:  #6b21a8;
+  --color-fuchsia-950: #fdf4ff; --color-fuchsia-900: #fdf4ff; --color-fuchsia-300: #a21caf; --color-fuchsia-200: #86198f;
+  --color-pink-950:    #fdf2f8; --color-pink-900:    #fdf2f8; --color-pink-300:    #be185d; --color-pink-200:    #9d174d;
+  --color-rose-950:    #fff1f2; --color-rose-900:    #fff1f2; --color-rose-300:    #be123c; --color-rose-200:    #9f1239;
+  --color-red-950:     #fef2f2; --color-red-900:     #fef2f2; --color-red-300:     #b91c1c; --color-red-200:     #991b1b;
+  --color-orange-950:  #fff7ed; --color-orange-900:  #fff7ed; --color-orange-300:  #c2410c; --color-orange-200:  #9a3412;
+  --color-amber-950:   #fffbeb; --color-amber-900:   #fffbeb; --color-amber-300:   #b45309; --color-amber-200:   #92400e;
+  --color-yellow-950:  #fefce8; --color-yellow-900:  #fefce8; --color-yellow-300:  #a16207; --color-yellow-200:  #854d0e;
+  --color-lime-950:    #f7fee7; --color-lime-900:    #f7fee7; --color-lime-300:    #4d7c0f; --color-lime-200:    #3f6212;
 }
+
+/* Light-mode text ramp — targeted at the TEXT classes only, so light-first
+   fills like bg-slate-100 are never touched. (slate-500/600 already resolve
+   to readable #64748b / #475569 in light mode, so they need no override.) */
+html.light [class*="text-slate-100"] { color: #0f172a; }
+html.light [class*="text-slate-200"] { color: #1e293b; }
+html.light [class*="text-slate-300"] { color: #334155; }
+html.light [class*="text-slate-400"] { color: #47566b; }
+
+/* Light-mode shadows: softer, larger and slate-tinted — Tailwind's default
+   black shadows look harsh on a light UI. Coloured shadows
+   (shadow-blue-500/30 …) keep their colour: they flow through
+   --tw-shadow-color. */
+html.light .shadow-xs  { --tw-shadow: 0 1px 1px 0 var(--tw-shadow-color, rgb(15 23 42 / 0.05)); }
+html.light .shadow-sm  { --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(15 23 42 / 0.06)); }
+html.light .shadow-md  { --tw-shadow: 0 4px 8px -2px var(--tw-shadow-color, rgb(15 23 42 / 0.08)), 0 2px 4px -2px var(--tw-shadow-color, rgb(15 23 42 / 0.05)); }
+html.light .shadow-lg  { --tw-shadow: 0 12px 20px -4px var(--tw-shadow-color, rgb(15 23 42 / 0.10)), 0 4px 8px -4px var(--tw-shadow-color, rgb(15 23 42 / 0.06)); }
+html.light .shadow-xl  { --tw-shadow: 0 16px 28px -6px var(--tw-shadow-color, rgb(15 23 42 / 0.12)), 0 6px 12px -6px var(--tw-shadow-color, rgb(15 23 42 / 0.07)); }
+html.light .shadow-2xl { --tw-shadow: 0 24px 36px -8px var(--tw-shadow-color, rgb(15 23 42 / 0.14)), 0 8px 16px -8px var(--tw-shadow-color, rgb(15 23 42 / 0.08)); }
 
 /* Light-mode contrast fix ------------------------------------------------- *
  * The .light remap above turns every slate surface (cards, chips, the page
@@ -66,50 +103,87 @@ html.light {
 html.light [class*="text-white"] {
   color: #1e293b;
 }
+/* White text stays white ONLY on fills that are still genuinely dark/medium
+   in light mode: solid accent fills 600–800 (buttons, badges), vivid
+   gradients (from-*-400/500/600), black and custom dark hex backgrounds.
+   Everything else — including the remapped light tints (F-950/F-900) and
+   the white/grey slate surfaces — gets dark text from the rule above. */
 html.light
   :is(
-    [class*="bg-blue-"],
-    [class*="bg-cyan-"],
-    [class*="bg-indigo-"],
-    [class*="bg-purple-"],
-    [class*="bg-pink-"],
-    [class*="bg-rose-"],
-    [class*="bg-red-"],
-    [class*="bg-emerald-"],
-    [class*="bg-green-"],
-    [class*="bg-amber-"],
-    [class*="bg-orange-"],
-    [class*="bg-yellow-"],
-    [class*="bg-teal-"],
-    [class*="bg-violet-"],
-    [class*="bg-fuchsia-"],
-    [class*="bg-lime-"],
-    [class*="bg-sky-"],
-    [class*="from-"],
+    [class*="bg-emerald-600"], [class*="bg-emerald-700"], [class*="bg-emerald-800"],
+    [class*="bg-green-600"], [class*="bg-green-700"], [class*="bg-green-800"],
+    [class*="bg-teal-600"], [class*="bg-teal-700"], [class*="bg-teal-800"],
+    [class*="bg-cyan-600"], [class*="bg-cyan-700"], [class*="bg-cyan-800"],
+    [class*="bg-sky-600"], [class*="bg-sky-700"], [class*="bg-sky-800"],
+    [class*="bg-blue-600"], [class*="bg-blue-700"], [class*="bg-blue-800"],
+    [class*="bg-indigo-600"], [class*="bg-indigo-700"], [class*="bg-indigo-800"],
+    [class*="bg-violet-600"], [class*="bg-violet-700"], [class*="bg-violet-800"],
+    [class*="bg-purple-600"], [class*="bg-purple-700"], [class*="bg-purple-800"],
+    [class*="bg-fuchsia-600"], [class*="bg-fuchsia-700"], [class*="bg-fuchsia-800"],
+    [class*="bg-pink-600"], [class*="bg-pink-700"], [class*="bg-pink-800"],
+    [class*="bg-rose-600"], [class*="bg-rose-700"], [class*="bg-rose-800"],
+    [class*="bg-red-600"], [class*="bg-red-700"], [class*="bg-red-800"],
+    [class*="bg-orange-600"], [class*="bg-orange-700"], [class*="bg-orange-800"],
+    [class*="bg-amber-600"], [class*="bg-amber-700"], [class*="bg-amber-800"],
+    [class*="bg-yellow-600"], [class*="bg-yellow-700"], [class*="bg-yellow-800"],
+    [class*="bg-lime-600"], [class*="bg-lime-700"], [class*="bg-lime-800"],
+    [class*="from-emerald-400"], [class*="from-emerald-500"], [class*="from-emerald-600"],
+    [class*="from-green-400"], [class*="from-green-500"], [class*="from-green-600"],
+    [class*="from-teal-400"], [class*="from-teal-500"], [class*="from-teal-600"],
+    [class*="from-cyan-400"], [class*="from-cyan-500"], [class*="from-cyan-600"],
+    [class*="from-sky-400"], [class*="from-sky-500"], [class*="from-sky-600"],
+    [class*="from-blue-400"], [class*="from-blue-500"], [class*="from-blue-600"],
+    [class*="from-indigo-400"], [class*="from-indigo-500"], [class*="from-indigo-600"],
+    [class*="from-violet-400"], [class*="from-violet-500"], [class*="from-violet-600"],
+    [class*="from-purple-400"], [class*="from-purple-500"], [class*="from-purple-600"],
+    [class*="from-fuchsia-400"], [class*="from-fuchsia-500"], [class*="from-fuchsia-600"],
+    [class*="from-pink-400"], [class*="from-pink-500"], [class*="from-pink-600"],
+    [class*="from-rose-400"], [class*="from-rose-500"], [class*="from-rose-600"],
+    [class*="from-red-400"], [class*="from-red-500"], [class*="from-red-600"],
+    [class*="from-orange-400"], [class*="from-orange-500"], [class*="from-orange-600"],
+    [class*="from-amber-400"], [class*="from-amber-500"], [class*="from-amber-600"],
+    [class*="from-yellow-400"], [class*="from-yellow-500"], [class*="from-yellow-600"],
+    [class*="from-lime-400"], [class*="from-lime-500"], [class*="from-lime-600"],
     [class*="bg-black"],
     [class*="bg-[#"]
   )
   [class*="text-white"],
 html.light
   :is(
-    [class*="bg-blue-"],
-    [class*="bg-cyan-"],
-    [class*="bg-indigo-"],
-    [class*="bg-purple-"],
-    [class*="bg-pink-"],
-    [class*="bg-rose-"],
-    [class*="bg-red-"],
-    [class*="bg-emerald-"],
-    [class*="bg-green-"],
-    [class*="bg-amber-"],
-    [class*="bg-orange-"],
-    [class*="bg-yellow-"],
-    [class*="bg-teal-"],
-    [class*="bg-violet-"],
-    [class*="bg-fuchsia-"],
-    [class*="bg-lime-"],
-    [class*="bg-sky-"],
-    [class*="from-"],
+    [class*="bg-emerald-600"], [class*="bg-emerald-700"], [class*="bg-emerald-800"],
+    [class*="bg-green-600"], [class*="bg-green-700"], [class*="bg-green-800"],
+    [class*="bg-teal-600"], [class*="bg-teal-700"], [class*="bg-teal-800"],
+    [class*="bg-cyan-600"], [class*="bg-cyan-700"], [class*="bg-cyan-800"],
+    [class*="bg-sky-600"], [class*="bg-sky-700"], [class*="bg-sky-800"],
+    [class*="bg-blue-600"], [class*="bg-blue-700"], [class*="bg-blue-800"],
+    [class*="bg-indigo-600"], [class*="bg-indigo-700"], [class*="bg-indigo-800"],
+    [class*="bg-violet-600"], [class*="bg-violet-700"], [class*="bg-violet-800"],
+    [class*="bg-purple-600"], [class*="bg-purple-700"], [class*="bg-purple-800"],
+    [class*="bg-fuchsia-600"], [class*="bg-fuchsia-700"], [class*="bg-fuchsia-800"],
+    [class*="bg-pink-600"], [class*="bg-pink-700"], [class*="bg-pink-800"],
+    [class*="bg-rose-600"], [class*="bg-rose-700"], [class*="bg-rose-800"],
+    [class*="bg-red-600"], [class*="bg-red-700"], [class*="bg-red-800"],
+    [class*="bg-orange-600"], [class*="bg-orange-700"], [class*="bg-orange-800"],
+    [class*="bg-amber-600"], [class*="bg-amber-700"], [class*="bg-amber-800"],
+    [class*="bg-yellow-600"], [class*="bg-yellow-700"], [class*="bg-yellow-800"],
+    [class*="bg-lime-600"], [class*="bg-lime-700"], [class*="bg-lime-800"],
+    [class*="from-emerald-400"], [class*="from-emerald-500"], [class*="from-emerald-600"],
+    [class*="from-green-400"], [class*="from-green-500"], [class*="from-green-600"],
+    [class*="from-teal-400"], [class*="from-teal-500"], [class*="from-teal-600"],
+    [class*="from-cyan-400"], [class*="from-cyan-500"], [class*="from-cyan-600"],
+    [class*="from-sky-400"], [class*="from-sky-500"], [class*="from-sky-600"],
+    [class*="from-blue-400"], [class*="from-blue-500"], [class*="from-blue-600"],
+    [class*="from-indigo-400"], [class*="from-indigo-500"], [class*="from-indigo-600"],
+    [class*="from-violet-400"], [class*="from-violet-500"], [class*="from-violet-600"],
+    [class*="from-purple-400"], [class*="from-purple-500"], [class*="from-purple-600"],
+    [class*="from-fuchsia-400"], [class*="from-fuchsia-500"], [class*="from-fuchsia-600"],
+    [class*="from-pink-400"], [class*="from-pink-500"], [class*="from-pink-600"],
+    [class*="from-rose-400"], [class*="from-rose-500"], [class*="from-rose-600"],
+    [class*="from-red-400"], [class*="from-red-500"], [class*="from-red-600"],
+    [class*="from-orange-400"], [class*="from-orange-500"], [class*="from-orange-600"],
+    [class*="from-amber-400"], [class*="from-amber-500"], [class*="from-amber-600"],
+    [class*="from-yellow-400"], [class*="from-yellow-500"], [class*="from-yellow-600"],
+    [class*="from-lime-400"], [class*="from-lime-500"], [class*="from-lime-600"],
     [class*="bg-black"],
     [class*="bg-[#"]
   )[class*="text-white"] {
@@ -149,12 +223,9 @@ html.light [class*="text-slate-900"][class*="dark:text-white"] {
 html.light [class*="text-slate-800"][class*="dark:text-white"] {
   color: #334155;
 }
-/* Dark-on-hover fills (hover:bg-slate-100 remaps to a dark surface in light
-   mode) need light text while hovered, or the label vanishes mid-hover. */
-html.light [class*="hover:bg-slate-100"]:hover,
-html.light [class*="hover:bg-slate-200"]:hover {
-  color: #f8fafc;
-}
+/* Note: no hover:text rule is needed for hover:bg-slate-100/200 — in light
+   mode those hover fills STAY light (slate-100/200 are not remapped), so the
+   element's normal dark text remains correct. */
 
 /* Smooth theme switching — colour/background only, never transforms (so the
    motion/react animations are unaffected). */
@@ -181,15 +252,15 @@ html.theme-ready * {
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
     background: #475569;
   }
-  /* Light mode scrollbar */
+  /* Light mode scrollbar (matches the light-theme palette) */
   html.light .custom-scrollbar::-webkit-scrollbar-track {
-    background: #f1f5f9;
+    background: #eef2f7;
   }
   html.light .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
+    background: #b4c3d5;
   }
   html.light .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
+    background: #8fa3ba;
   }
 
   /* Safe area padding for mobile notches and bottom home indicators */
