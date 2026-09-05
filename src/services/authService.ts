@@ -420,7 +420,12 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
       const { data, error } = await supabase.auth.signUp({
         email,
         password: payload.password,
-        options: { data: { name: payload.name, role: payload.role } },
+        options: {
+          data: { name: payload.name, role: payload.role },
+          // The confirm link returns to THIS app's origin (preview or live
+          // Vercel domain alike) instead of only the configured Site URL.
+          emailRedirectTo: window.location.origin + '/',
+        },
       });
       if (error) return { ok: false, error: error.message };
       if (!data.user) return { ok: false, error: 'Sign up failed. Please try again.' };
@@ -782,7 +787,7 @@ export async function requestLoginOtp(
     try {
       const { error } = await supabase.auth.signInWithOtp({
         email,
-        options: { shouldCreateUser: true },
+        options: { shouldCreateUser: true, emailRedirectTo: window.location.origin + '/' },
       });
       if (error) return { ok: false, error: error.message };
       return { ok: true, message: 'A 6-digit login code has been sent to your email.' };
@@ -1239,6 +1244,8 @@ export async function signUpWithEmail(
         target_exam: input.targetExam,
         institution_name: input.institutionName,
       },
+      // Confirm link comes back to this app's origin, not just the Site URL.
+      emailRedirectTo: window.location.origin + '/',
     },
   });
   if (error) {
