@@ -31,16 +31,18 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-const STORAGE_KEY = 'sc_theme';
+const STORAGE_KEY = 'sc_theme_v2'; // v2: v1 may hold an AUTO-detected 'light' the user never chose
 
-/** Resolve the initial theme: saved preference → system preference → dark. */
+/** Resolve the initial theme: saved preference → dark. */
 function getInitialTheme(): Theme {
   if (typeof window === 'undefined') return 'dark';
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
-    // Auto-detect the OS preference on first ever visit.
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    // The app is designed dark-first; the light palette is a remap with known
+    // rough edges, so an OS "light" preference must NOT silently drop a first
+    // visitor into it. Only an explicit in-app toggle switches themes.
+    return 'dark';
   } catch {
     return 'dark';
   }

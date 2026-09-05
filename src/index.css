@@ -113,6 +113,46 @@ html.light
   color: #fff;
 }
 
+/* Light-mode contrast fix, part 2 — "light chips" and light-first markup.
+ * Two patterns the palette remap above cannot handle (it inverts colours
+ * without knowing whether a class is used for a fill or for text):
+ *
+ *   1. Dark-mode light chips: a near-white fill (bg-slate-50 / bg-white)
+ *      carrying dark text (text-slate-800/900) — e.g. the "Continue with
+ *      Google" button. The remap turns that text light grey/white, so the
+ *      chip becomes white-on-white and the button vanishes.
+ *   2. Light-first components written as `text-slate-900 dark:text-white`.
+ *      In light mode the base class should be dark text, but the remap maps
+ *      slate-900 to white — invisible headings in the AI panel and modals.
+ *
+ * Both are fixed by forcing dark text where a light fill or an explicit
+ * dark-variant is present.
+ */
+html.light
+  :is([class*="bg-slate-50"], [class*="bg-white"], [class*="bg-[#fff"], [class*="bg-[#f8fafc"]):is(
+    [class*="text-slate-800"],
+    [class*="text-slate-900"]
+  ),
+html.light
+  :is([class*="bg-slate-50"], [class*="bg-white"], [class*="bg-[#fff"], [class*="bg-[#f8fafc"]):is(
+    [class*="text-slate-800"],
+    [class*="text-slate-900"]
+  ) * {
+  color: #1e293b;
+}
+html.light [class*="text-slate-900"][class*="dark:text-white"] {
+  color: #1e293b;
+}
+html.light [class*="text-slate-800"][class*="dark:text-white"] {
+  color: #334155;
+}
+/* Dark-on-hover fills (hover:bg-slate-100 remaps to a dark surface in light
+   mode) need light text while hovered, or the label vanishes mid-hover. */
+html.light [class*="hover:bg-slate-100"]:hover,
+html.light [class*="hover:bg-slate-200"]:hover {
+  color: #f8fafc;
+}
+
 /* Smooth theme switching — colour/background only, never transforms (so the
    motion/react animations are unaffected). */
 html.theme-ready,
