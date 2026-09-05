@@ -22,19 +22,24 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// Initialise Sentry error tracking when a DSN is configured (public key, safe for
-// the browser). Guarded so it's a no-op in local dev / without a DSN.
-// `configuredValue` (the same rule the auth config uses): a DSN left as
-// `your_sentry_dsn` must not initialise a reporter pointed at nothing.
-const sentryDsn = configuredValue(import.meta.env.VITE_SENTRY_DSN as string | undefined);
-if (sentryDsn) {
-  Sentry.init({
-    dsn: sentryDsn,
-    tracesSampleRate: 0.2,
-    replaysSessionSampleRate: 0.1,
-    replaysOnErrorSampleRate: 1.0,
-  });
-}
+// Sentry DSNs identify a project rather than authorize access, so this browser
+// fallback is safe to ship. A deployment can still override it with
+// VITE_SENTRY_DSN to direct staging/preview errors to another Sentry project.
+const sentryDsn =
+  configuredValue(import.meta.env.VITE_SENTRY_DSN as string | undefined) ||
+  'https://f9474384e51d2c47f584c48325f39fba@o4512032504741888.ingest.us.sentry.io/4512032535805952';
+
+Sentry.init({
+  dsn: sentryDsn,
+  dataCollection: {
+    // To disable sending user data and HTTP bodies, uncomment the lines below.
+    // userInfo: false,
+    // httpBodies: [],
+  },
+  tracesSampleRate: 0.2,
+  replaysSessionSampleRate: 0.1,
+  replaysOnErrorSampleRate: 1.0,
+});
 
 // Remove the static HTML boot loader once React is ready to paint.
 const bootLoader = document.getElementById('boot-loader');
