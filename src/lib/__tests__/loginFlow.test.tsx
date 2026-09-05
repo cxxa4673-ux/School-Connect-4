@@ -7,14 +7,13 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor, act, cleanup } from '@testing-library/react';
 
 /**
- * The manual smoke test, automated.
+ * The manual smoke test, automated — for the split-screen login design.
  *
- * The instructions for this feature ended with "run npm run dev, create an
- * account with email/password, then send and verify an OTP" — which is exactly
- * the part a reviewer cannot fake by reading the diff. So this file drives the
- * real `<App />` (real providers, real gate on `isAuthenticated`) through both
- * paths of the tabbed card and asserts the app actually changes state:
- *   - signup in demo mode writes a session and the login card disappears;
+ * Drives the real `<App />` (real providers, real gate on `isAuthenticated`)
+ * through the paths of the ivory auth card and asserts the app actually
+ * changes state:
+ *   - signup writes a session and the login card disappears;
+ *   - the same account can sign back in with Email + Enter;
  *   - a verified phone code signs the user in the same way.
  *
  * `authService` is NOT mocked, so nothing here passes because a stub said so.
@@ -82,18 +81,41 @@ const PHONE_PROFILE = {
   createdAt: new Date().toISOString(),
 };
 
-describe('login page — email & password path', () => {
-  it('creates an account through the tabs card and gets past the login gate', async () => {
+describe('split-screen login page — email & password path', () => {
+  it('renders the approved design: role pills, social row and labelled fields', async () => {
     await bootApp();
 
-    // The tabbed card, not the full form, is what the page opens with.
-    await waitFor(() => expect(document.body.textContent).toMatch(/School-Connect access/i), { timeout: 15000 });
-    expect(screen.queryByRole('tab', { name: /Mobile OTP/i })).toBeTruthy();
+    await waitFor(() => expect(document.body.textContent).toMatch(/Student Login/i), { timeout: 15000 });
 
-    fireEvent.click(screen.getByRole('tab', { name: /Create account/i }));
+    // Role selector pills above the heading.
+    expect(screen.getByRole('tab', { name: 'Student' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Parent' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Teacher' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Institution' })).toBeTruthy();
+
+    // Social row: Google live, Apple/Facebook present but disabled.
+    const google = screen.getByRole('button', { name: /Google/i });
+    expect((google as HTMLButtonElement).disabled).toBe(false);
+    expect((screen.getByRole('button', { name: /Apple/i }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole('button', { name: /Facebook/i }) as HTMLButtonElement).disabled).toBe(true);
+
+    // Correct field labels (the old bug showed "Name" instead of "Email").
+    expect(screen.getByLabelText('Email')).toBeTruthy();
+    expect(screen.getByLabelText('Password')).toBeTruthy();
+    expect(screen.getByLabelText('Remember me')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Forgot password/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Enter$/ })).toBeTruthy();
+  }, 40000);
+
+  it('creates an account through the card and gets past the login gate', async () => {
+    await bootApp();
+
+    await waitFor(() => expect(document.body.textContent).toMatch(/Student Login/i), { timeout: 15000 });
+    fireEvent.click(screen.getByRole('button', { name: /New here\? Create account/i }));
+
     fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Isha Verma' } });
-    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'isha@example.com' } });
-    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'Str0ng!passw0rd' } });
+    fireEvent.change(screen.getAllByLabelText('Email')[0], { target: { value: 'isha@example.com' } });
+    fireEvent.change(screen.getAllByLabelText('Password')[0], { target: { value: 'Str0ng!passw0rd' } });
     fireEvent.click(screen.getByRole('button', { name: /Create account/i }));
 
     // Signed in for real: a session exists, and the shell replaces the card.
@@ -108,46 +130,46 @@ describe('login page — email & password path', () => {
       },
       { timeout: 15000 }
     );
-    await waitFor(() => expect(document.body.textContent).not.toMatch(/School-Connect access/i), { timeout: 15000 });
+    await waitFor(() => expect(document.body.textContent).not.toMatch(/Student Login/i), { timeout: 15000 });
     expect(document.body.textContent).not.toMatch(/Something went wrong/i);
   }, 40000);
 
   it('can sign the same account back in', async () => {
     // First create it through the UI, then boot again and log in.
     await bootApp();
-    fireEvent.click(await screen.findByRole('tab', { name: /Create account/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /New here\? Create account/i }, { timeout: 15000 }));
     fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Rohan Das' } });
-    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'rohan@example.com' } });
-    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'Str0ng!passw0rd' } });
+    fireEvent.change(screen.getAllByLabelText('Email')[0], { target: { value: 'rohan@example.com' } });
+    fireEvent.change(screen.getAllByLabelText('Password')[0], { target: { value: 'Str0ng!passw0rd' } });
     fireEvent.click(screen.getByRole('button', { name: /Create account/i }));
-    await waitFor(() => expect(document.body.textContent).not.toMatch(/School-Connect access/i), { timeout: 15000 });
+    await waitFor(() => expect(document.body.textContent).not.toMatch(/Student Login/i), { timeout: 15000 });
     cleanup();
 
     // A fresh browser, not a fresh component: the remembered session is exactly
-    // why a second boot would skip the login card. Drop the session only — the
-    // demo user store lives in localStorage too, and clearing it would delete
-    // the very account we are about to sign back into.
+    // why a second boot would skip the login card. Drop the session only —
+    // the demo user store lives in localStorage too, and clearing it would
+    // delete the very account we are about to sign back into.
     localStorage.removeItem('sc_auth_session');
     sessionStorage.removeItem('sc_auth_session');
 
     await bootApp();
-    await waitFor(() => expect(document.body.textContent).toMatch(/School-Connect access/i), { timeout: 15000 });
+    await waitFor(() => expect(document.body.textContent).toMatch(/Student Login/i), { timeout: 15000 });
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'rohan@example.com' } });
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'Str0ng!passw0rd' } });
-    fireEvent.click(screen.getByRole('button', { name: /Sign in/i }));
-    await waitFor(() => expect(document.body.textContent).not.toMatch(/School-Connect access/i), { timeout: 15000 });
+    fireEvent.click(screen.getByRole('button', { name: /^Enter$/ }));
+    await waitFor(() => expect(document.body.textContent).not.toMatch(/Student Login/i), { timeout: 15000 });
   }, 60000);
 });
 
-describe('login page — mobile OTP path', () => {
+describe('split-screen login page — mobile OTP path', () => {
   it('sends a code, shows the input only afterwards, and signs in on verify', async () => {
     sms.send.mockResolvedValue({ ok: true, message: 'OTP sent.', sentTo: '+919876543210' });
     sms.verify.mockResolvedValue({ ok: true, provider: 'firebase', user: PHONE_PROFILE });
 
     await bootApp();
-    await waitFor(() => expect(document.body.textContent).toMatch(/School-Connect access/i), { timeout: 15000 });
+    await waitFor(() => expect(document.body.textContent).toMatch(/Student Login/i), { timeout: 15000 });
 
-    fireEvent.click(screen.getByRole('tab', { name: /Mobile OTP/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Mobile OTP/i }));
     const number = await screen.findByLabelText('Mobile number', {}, { timeout: 15000 });
 
     // Firebase renders its invisible challenge into this node; without it the
@@ -171,7 +193,7 @@ describe('login page — mobile OTP path', () => {
     await waitFor(() => expect(sms.verify).toHaveBeenCalledWith('000000'));
 
     // The card is gone: AppContext accepted the profile and let the app in.
-    await waitFor(() => expect(document.body.textContent).not.toMatch(/School-Connect access/i), { timeout: 15000 });
+    await waitFor(() => expect(document.body.textContent).not.toMatch(/Student Login/i), { timeout: 15000 });
     expect(document.body.textContent).not.toMatch(/Something went wrong/i);
 
     // This profile has no avatar, which used to render <img src=""> in the app
@@ -187,8 +209,11 @@ describe('login page — mobile OTP path', () => {
     });
 
     await bootApp();
-    fireEvent.click(await screen.findByRole('tab', { name: /Mobile OTP/i }, { timeout: 15000 }));
-    fireEvent.change(await screen.findByLabelText('Mobile number'), { target: { value: '9876543210' } });
+    await waitFor(() => expect(document.body.textContent).toMatch(/Student Login/i), { timeout: 15000 });
+    fireEvent.click(screen.getByRole('button', { name: /Mobile OTP/i }));
+    fireEvent.change(await screen.findByLabelText('Mobile number', {}, { timeout: 15000 }), {
+      target: { value: '9876543210' },
+    });
     fireEvent.click(screen.getByRole('button', { name: /Send one-time code/i }));
 
     const alert = await screen.findByRole('alert');

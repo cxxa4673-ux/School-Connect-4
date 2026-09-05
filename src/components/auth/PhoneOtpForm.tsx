@@ -31,10 +31,47 @@ import {
  *     flipping back to enabled.
  */
 
-const inputCls =
-  'w-full bg-slate-800 border border-slate-700 rounded-lg py-2.5 px-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/60 transition';
-
 const COUNTRY_CODES = ['+91', '+1', '+44', '+61', '+971', '+65'];
+
+/**
+ * Two skins: `dark` for the in-app surfaces (AuthForm / AuthModal on slate
+ * cards) and `light` for the ivory split-screen login card, whose palette is
+ * fixed by the approved auth design and does not follow the theme toggle.
+ */
+type PhoneOtpVariant = 'dark' | 'light';
+
+function classesFor(variant: PhoneOtpVariant) {
+  const light = variant === 'light';
+  return {
+    input: light
+      ? 'w-full bg-slate-50 border border-slate-200 rounded-lg py-2.5 px-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/60 transition'
+      : 'w-full bg-slate-800 border border-slate-700 rounded-lg py-2.5 px-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/60 transition',
+    label: light ? 'block text-slate-500 mb-1 text-xs font-medium' : 'block text-slate-400 mb-1 text-xs',
+    chip: light
+      ? 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-1 rounded bg-slate-100 border border-slate-200 text-slate-600'
+      : 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300',
+    back: light ? 'text-[11px] text-slate-500 hover:text-slate-700 flex items-center gap-1' : 'text-[11px] text-slate-400 hover:text-slate-200 flex items-center gap-1',
+    strip: light
+      ? 'p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-600 text-xs flex items-center justify-between gap-2'
+      : 'p-2 rounded-lg bg-slate-800/80 border border-slate-700/60 text-slate-300 text-xs flex items-center justify-between gap-2',
+    error: light
+      ? 'py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-600 text-xs'
+      : 'py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs',
+    status: light
+      ? 'py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-700 text-xs flex items-center gap-2'
+      : 'py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2',
+    hint: light ? 'text-[11px] text-slate-500 mt-1' : 'text-[11px] text-slate-500 mt-1',
+    link: light ? 'text-indigo-600 hover:underline text-[11px] shrink-0' : 'text-cyan-400 hover:underline text-[11px] shrink-0',
+    select: light
+      ? 'bg-slate-50 border border-slate-200 rounded-lg px-2 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40'
+      : 'bg-slate-800 border border-slate-700 rounded-lg px-2 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500/40',
+    icon: light ? 'text-slate-400' : 'text-slate-500',
+    foot: light ? 'flex items-center justify-between text-[11px] text-slate-500' : 'flex items-center justify-between text-[11px] text-slate-400',
+    resend: light
+      ? 'flex items-center gap-1 text-indigo-600 hover:underline disabled:text-slate-400 disabled:no-underline'
+      : 'flex items-center gap-1 text-cyan-400 hover:underline disabled:text-slate-500 disabled:no-underline',
+  };
+}
 
 export const PhoneOtpForm: React.FC<{
   /** Called after the session is applied, so the parent can close/redirect. */
@@ -42,7 +79,9 @@ export const PhoneOtpForm: React.FC<{
   onBack?: () => void;
   initialPhone?: string;
   compact?: boolean;
-}> = ({ onSuccess, onBack, initialPhone, compact }) => {
+  variant?: PhoneOtpVariant;
+}> = ({ onSuccess, onBack, initialPhone, compact, variant = 'dark' }) => {
+  const c = classesFor(variant);
   const { applyAuthResult } = useApp();
 
   // The hook owns the state machine; this component only maps it to controls.
@@ -86,7 +125,7 @@ export const PhoneOtpForm: React.FC<{
       <div id="recaptcha-container" aria-hidden="true" className="hidden" />
 
       <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300">
+        <span className={c.chip}>
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
           {providerLabel}
         </span>
@@ -94,7 +133,7 @@ export const PhoneOtpForm: React.FC<{
           <button
             type="button"
             onClick={onBack}
-            className="text-[11px] text-slate-400 hover:text-slate-200 flex items-center gap-1"
+            className={c.back}
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Other ways to sign in
@@ -105,7 +144,7 @@ export const PhoneOtpForm: React.FC<{
       {stage === 'phone' ? (
         <form onSubmit={handleSend} className="space-y-3">
           <div>
-            <label htmlFor="phone-otp-number" className="block text-slate-400 mb-1 text-xs">
+            <label htmlFor="phone-otp-number" className={c.label}>
               Mobile number
             </label>
             <div className="flex gap-2">
@@ -113,7 +152,7 @@ export const PhoneOtpForm: React.FC<{
                 aria-label="Country code"
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
-                className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                className={c.select}
               >
                 {COUNTRY_CODES.map((cc) => (
                   <option key={cc} value={cc}>
@@ -122,7 +161,7 @@ export const PhoneOtpForm: React.FC<{
                 ))}
               </select>
               <div className="relative flex-1">
-                <Smartphone className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Smartphone className={`w-4 h-4 ${c.icon} absolute left-3 top-1/2 -translate-y-1/2`} />
                 <input
                   id="phone-otp-number"
                   type="tel"
@@ -132,7 +171,7 @@ export const PhoneOtpForm: React.FC<{
                   value={otp.phone}
                   onChange={(e) => otp.setPhone(e.target.value)}
                   onBlur={() => setTouched(true)}
-                  className={`${inputCls} pl-9`}
+                  className={`${c.input} pl-9`}
                   aria-invalid={touched && Boolean(otp.error) ? 'true' : 'false'}
                   aria-describedby={otp.error ? 'phone-otp-error' : undefined}
                   autoFocus={!compact}
@@ -140,7 +179,7 @@ export const PhoneOtpForm: React.FC<{
                 />
               </div>
             </div>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className={c.hint}>
               We text a 6-digit code. The number is only used to sign you in — an unknown number
               creates an account for it.
             </p>
@@ -150,7 +189,7 @@ export const PhoneOtpForm: React.FC<{
             <div
               id="phone-otp-error"
               role="alert"
-              className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs"
+              className={c.error}
             >
               {otp.error}
             </div>
@@ -176,25 +215,25 @@ export const PhoneOtpForm: React.FC<{
         </form>
       ) : (
         <form onSubmit={handleVerify} className="space-y-3">
-          <div className="p-2 rounded-lg bg-slate-800/80 border border-slate-700/60 text-slate-300 text-xs flex items-center justify-between gap-2">
+          <div className={c.strip}>
             <span className="truncate">
               Code sent to <strong>{otp.sentTo || (otp.phone.startsWith('+') ? otp.phone : `${country}${otp.phone.replace(/\D/g, '')}`)}</strong>
             </span>
             <button
               type="button"
               onClick={otp.reset}
-              className="text-cyan-400 hover:underline text-[11px] shrink-0"
+              className={c.link}
             >
               Use a different number
             </button>
           </div>
 
           <div>
-            <label htmlFor="phone-otp-code" className="block text-slate-400 mb-1 text-xs">
+            <label htmlFor="phone-otp-code" className={c.label}>
               6-digit code
             </label>
             <div className="relative">
-              <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <KeyRound className={`w-4 h-4 ${c.icon} absolute left-3 top-1/2 -translate-y-1/2`} />
               <input
                 id="phone-otp-code"
                 type="text"
@@ -204,7 +243,7 @@ export const PhoneOtpForm: React.FC<{
                 placeholder="••••••"
                 value={otp.code}
                 onChange={(e) => otp.setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                className={`${inputCls} pl-9 font-mono tracking-[0.5em] text-center text-base font-bold`}
+                className={`${c.input} pl-9 font-mono tracking-[0.5em] text-center text-base font-bold`}
                 aria-describedby={otp.error ? 'phone-otp-code-error' : undefined}
                 autoFocus
                 required
@@ -216,7 +255,7 @@ export const PhoneOtpForm: React.FC<{
             <div
               id="phone-otp-code-error"
               role="alert"
-              className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs"
+              className={c.error}
             >
               {otp.error}
             </div>
@@ -225,7 +264,7 @@ export const PhoneOtpForm: React.FC<{
           {otp.status === 'signed-in' && (
             <div
               role="status"
-              className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2"
+              className={c.status}
             >
               <CheckCircle2 className="w-4 h-4" />
               {otp.message}
@@ -247,12 +286,12 @@ export const PhoneOtpForm: React.FC<{
             )}
           </button>
 
-          <div className="flex items-center justify-between text-[11px] text-slate-400">
+          <div className={c.foot}>
             <button
               type="button"
               onClick={() => void otp.send()}
               disabled={otp.isBusy || otp.cooldownSec > 0}
-              className="flex items-center gap-1 text-cyan-400 hover:underline disabled:text-slate-500 disabled:no-underline"
+              className={c.resend}
             >
               <RotateCcw className="w-3.5 h-3.5" />
               {otp.cooldownSec > 0 ? `Resend code in ${otp.cooldownSec}s` : 'Resend code'}
