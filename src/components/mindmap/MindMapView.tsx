@@ -173,15 +173,20 @@ export const MindMapView: React.FC = () => {
       return;
     }
     setIsGenerating(true);
-    const res = await generateMindMapWithAI(topic, active?.subject || 'Physics');
-    setIsGenerating(false);
-    if (!res.ok) {
-      setToast({ kind: 'err', text: res.message });
-      return;
+    try {
+      const res = await generateMindMapWithAI(topic, active?.subject || 'Physics');
+      if (!res.ok) {
+        setToast({ kind: 'err', text: res.message });
+        return;
+      }
+      if (res.mapId) setActiveId(res.mapId);
+      setAiTopic('');
+      setToast({ kind: 'ok', text: res.message });
+    } finally {
+      // Without this the spinner would outlive the request and the button stays
+      // disabled for the rest of the session if generation ever throws.
+      setIsGenerating(false);
     }
-    if (res.mapId) setActiveId(res.mapId);
-    setAiTopic('');
-    setToast({ kind: 'ok', text: res.message });
   };
 
   return (

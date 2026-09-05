@@ -61,6 +61,7 @@ export const StudyAnalyticsView: React.FC = () => {
   const [tick, setTick] = useState(0);
   const [manual, setManual] = useState({ minutes: '45', subject: 'Physics', topic: '' });
   const [timerForm, setTimerForm] = useState({ minutes: 25, subject: 'Physics', topic: '' });
+  const [flash, setFlash] = useState<string | null>(null);
   const tickRef = useRef<number | null>(null);
 
   // The timer must not re-render the whole app every second — this view's local
@@ -198,6 +199,12 @@ export const StudyAnalyticsView: React.FC = () => {
           );
         })}
       </div>
+
+      {flash && (
+        <div className="px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/40 text-emerald-200 text-sm">
+          {flash}
+        </div>
+      )}
 
       {/* Tabs */}
       <div className="flex items-center gap-1.5 bg-slate-900/80 p-1 rounded-xl border border-slate-800 text-xs overflow-x-auto custom-scrollbar">
@@ -452,7 +459,13 @@ export const StudyAnalyticsView: React.FC = () => {
                     className="inline-flex items-center gap-2 flex-1 justify-center bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl px-4 py-2.5 text-sm font-semibold active:scale-95 transition"
                     onClick={() => {
                       const mins = stopFocus();
-                      if (mins > 0) setTab('overview');
+                      if (mins > 0) {
+                        setTab('overview');
+                        setFlash(`${mins} minute${mins === 1 ? '' : 's'} logged — see today's column in the heatmap.`);
+                      } else {
+                        setFlash('Nothing to log — the timer never started, or ran under a minute.');
+                      }
+                      window.setTimeout(() => setFlash(null), 4000);
                     }}
                   >
                     <Square className="w-4 h-4" /> Stop &amp; log

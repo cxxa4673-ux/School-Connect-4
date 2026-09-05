@@ -9,6 +9,7 @@ import {
   sortThreads,
   studyQueue,
   isDue,
+  learnerAiContext,
 } from '../studyKit';
 import { edgePath, layoutRadialTree, nodeSize, ringRadius } from '../mindMapLayout';
 import type { Flashcard, ForumThread, MindMapNode, StudySession } from '../../types';
@@ -253,5 +254,50 @@ describe('mindMapLayout', () => {
     expect(nodeSize('Ray Optics', 0).w).toBeGreaterThan(nodeSize('Lens', 1).w);
     expect(nodeSize('x'.repeat(400), 2).w).toBeLessThanOrEqual(210);
     expect(edgePath({ x: 0, y: 0 }, { x: 100, y: 50 })).toMatch(/^M 0 0 Q .* 100 50$/);
+  });
+});
+
+describe('learnerAiContext', () => {
+  it('reports no facts rather than made-up ones when nothing was attempted', () => {
+    const ctx = learnerAiContext([]);
+    expect(ctx.attemptsCount).toBe(0);
+    expect(ctx.avgAccuracyPct).toBeNull();
+    expect(ctx.lastScorePct).toBeNull();
+    expect(ctx.weakTopics).toEqual([]);
+    expect(ctx.weakSubjects).toEqual([]);
+  });
+
+  it('averages accuracy and reads the newest attempt first', () => {
+    const ctx = learnerAiContext([
+      { id: 'a1', accuracy: 40, createdAt: '2026-01-05T10:00:00Z', score: 100, maxScore: 300 },
+      { id: 'a2', accuracy: 80, createdAt: '2026-01-06T10:00:00Z', score: 270, maxScore: 300 },
+    ] as never);
+    expect(ctx.attemptsCount).toBe(2);
+    expect(ctx.avgAccuracyPct).toBe(60);
+    expect(ctx.lastScorePct).toBe(90);
+  });
+
+  it('names the subjects with the fewest correct answers, and skips full-marks attempts', () => {
+    const ctx = learnerAiContext([
+      {
+        id: 'a1',
+        accuracy: 60,
+        createdAt: '2026-01-05T10:00:00Z',
+        subjectScores: {
+          Physics: { attempted: 10, correct: 4 },
+          Chemistry: { attempted: 10, correct: 10 },
+          Mathematics: { attempted: 10, correct: 6 },
+        },
+        incorrectDetails: [
+          { subject: 'Physics', chapter: 'Ray Optics', topic: 'Sign convention' },
+          { subject: 'Physics', chapter: 'Ray Optics', topic: 'Sign convention' },
+          { subject: 'Mathematics', chapter: 'Integrals', topic: 'King property' },
+        ],
+      },
+    ] as never);
+    expect(ctx.weakSubjects).toEqual(['Physics']);
+    expect(ctx.weakTopics[0]).toContain('Ray Optics');
+    expect(ctx.weakTopics[0]).toContain('2 wrong');
+    expect(ctx.weakTopics[0]).toContain('Physics');
   });
 });

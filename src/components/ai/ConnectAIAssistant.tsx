@@ -3,6 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { sendAIChatMessage, ChatImagePayload } from '../../services/aiService';
 import { AIChatMessage, ExamType } from '../../types';
+import { learnerAiContext } from '../../lib/studyKit';
 import { CleanMessageContent } from '../../utils/cleanFormatter';
 import {
   Sparkles,
@@ -321,14 +322,25 @@ export const ConnectAIAssistant: React.FC = () => {
     setIsLoading(true);
 
     try {
+      // Only facts this account actually has. This block used to ship a fixed
+      // `accuracy: '80%'` plus three invented weak topics for EVERY user, which
+      // the model then echoed back as if it had read the student's record.
+      const learner = learnerAiContext(testAttempts || []);
       const roleContext = {
         userName: currentUser?.name,
         childName: currentUser?.role === 'parent' ? childDisplayName : undefined,
-        batchName: currentUser?.role === 'teacher' ? 'Batch 12-A (Physics)' : (currentUser?.role === 'institution_admin' ? 'All Institute Batches' : undefined),
-        subject: currentUser?.subject || (currentUser?.role === 'teacher' ? 'Physics' : undefined),
-        standardClass: currentUser?.standardClass || 'Class 12',
-        accuracy: '80%',
-        weakTopics: ['Ray Optics Sign Convention', 'Rotational Dynamics Torques', 'Organic Reaction Mechanisms'],
+        batchName:
+          currentUser?.role === 'teacher'
+            ? currentUser.enrolledBatches?.[0] || undefined
+            : currentUser?.role === 'institution_admin'
+            ? 'All Institute Batches'
+            : undefined,
+        subject: currentUser?.subject || undefined,
+        standardClass: currentUser?.standardClass || undefined,
+        attemptsCount: learner.attemptsCount,
+        accuracy: learner.avgAccuracyPct != null ? `${learner.avgAccuracyPct}%` : undefined,
+        lastScorePct: learner.lastScorePct ?? undefined,
+        weakTopics: learner.weakTopics.length ? learner.weakTopics : learner.weakSubjects.length ? learner.weakSubjects : undefined,
       };
 
       const responseText = await sendAIChatMessage(
@@ -347,17 +359,16 @@ export const ConnectAIAssistant: React.FC = () => {
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
       addAIMessage(botMsg);
-    } catch {
-      let fallbackText = `I have analyzed your ${currentExam} query. To excel, focus on targeted PYQs and review your incorrect test answers daily.`;
-      if (currentUser.role === 'parent') {
-        fallbackText = `I have logged your query regarding your child ${childDisplayName}'s ${currentExam} preparation. Their recent mock score is 240/300 with 80% accuracy. Encourage consistent sleep and focused revision.`;
-      } else if (currentUser.role === 'teacher') {
-        fallbackText = `I have recorded your query for Batch 12-A Physics. Class average accuracy is 72%. Would you like me to draft a 5-question remedial DPP?`;
-      }
+    } catch (err) {
+      // The old behaviour here invented an answer — including a fake "240/300
+      // with 80% accuracy" for parents — whenever the request failed. A number
+      // nobody measured must never be shown as a report, so the failure is
+      // reported as a failure instead.
+      const why = String((err as Error)?.message || 'the AI service did not respond').slice(0, 160);
       const errorMsg = {
         id: `msg_err_${Date.now()}`,
         sender: 'ai' as const,
-        text: fallbackText,
+        text: `I could not answer that — ${why}. Nothing has been invented in its place. Send it again, or check that the server has GEMINI_API_KEY or FREEAI_API_KEY set in .env and was restarted. For an explanation right now, post it in a doubt channel and a teacher will pick it up.`,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
       addAIMessage(errorMsg);

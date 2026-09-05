@@ -85,6 +85,7 @@ export const FlashcardStudio: React.FC = () => {
   const [aiTopic, setAiTopic] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [toast, setToast] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  const [nextReview, setNextReview] = useState<string | null>(null);
   const frontRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
@@ -120,7 +121,18 @@ export const FlashcardStudio: React.FC = () => {
 
   const grade = (key: ReviewGrade) => {
     if (!current) return;
-    reviewFlashcard(current.id, key);
+    const res = reviewFlashcard(current.id, key);
+    if (!res) {
+      setToast({ kind: 'err', text: 'That card is gone — it was deleted from another tab.' });
+      setIndex(0);
+      return;
+    }
+    // Say what actually happened, using the schedule the store returned.
+    setNextReview(
+      key === 'again'
+        ? 'Retesting in 10 minutes.'
+        : `Back in ${res.intervalDays === 1 ? '1 day' : `${res.intervalDays} days`} (ease ${(current.ease || 2.5).toFixed(2)}).`
+    );
     if (key !== 'again') setSessionStats((s) => ({ done: s.done + 1, correct: s.correct + (key === 'hard' ? 0 : 1) }));
     setFlipped(false);
     setIndex((i) => (queue.length <= 1 ? 0 : i + 1 >= queue.length ? 0 : i + 1));
@@ -172,7 +184,7 @@ export const FlashcardStudio: React.FC = () => {
         difficulty: draft.difficulty,
       });
       if (!created) {
-        setToast({ kind: 'err', text: 'Deck limit reached (500 cards).' });
+        setToast({ kind: 'err', text: 'That is 500 cards in total — delete a few before adding more.' });
         return;
       }
       setToast({ kind: 'ok', text: `Saved to “${created.deck}”.` });
@@ -480,6 +492,9 @@ export const FlashcardStudio: React.FC = () => {
                 </div>
               )}
 
+              {nextReview && (
+                <p className="text-[11px] text-center text-emerald-300 font-semibold">{nextReview}</p>
+              )}
               <p className="text-[10px] text-slate-500 text-center">
                 Space = flip • 1/2/3/4 = Again/Hard/Good/Easy • U = undo. Cards you grade “Good” return in {current.intervalDays || 1} day
                 {current.intervalDays === 1 ? '' : 's'} at ease {current.ease.toFixed(2)}.
@@ -504,10 +519,13 @@ export const FlashcardStudio: React.FC = () => {
               disabled={isGenerating || !aiTopic.trim()}
               onClick={async () => {
                 setIsGenerating(true);
-                const res = await generateCardsWithAI(aiTopic.trim(), draft.subject, aiTopic.trim());
-                setIsGenerating(false);
-                setToast({ kind: res.ok ? 'ok' : 'err', text: res.message });
-                if (res.ok) setAiTopic('');
+                try {
+                  const res = await generateCardsWithAI(aiTopic.trim(), draft.subject, aiTopic.trim());
+                  setToast({ kind: res.ok ? 'ok' : 'err', text: res.message });
+                  if (res.ok) setAiTopic('');
+                } finally {
+                  setIsGenerating(false);
+                }
               }}
             >
               {isGenerating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}

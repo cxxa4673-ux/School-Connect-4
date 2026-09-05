@@ -14,7 +14,7 @@ import type {
   UserRole,
 } from '../types';
 import { useApp } from './AppContext';
-import { fetchCollection, upsertCollection, findProfileBySchoolConnectId } from '../services/dataService';
+import { deleteRow, fetchCollection, upsertCollection, findProfileBySchoolConnectId } from '../services/dataService';
 import { CLASSMATE_DIRECTORY } from '../data/mockData';
 import { getStorageMode } from '../lib/config';
 import { isDemoUser, stripDemoRecords } from '../lib/userScope';
@@ -46,7 +46,7 @@ import {
  * can be uploaded, so nobody's data is seeded into somebody else's.
  */
 
-const MAX_CARDS_PER_DECK = 500;
+const MAX_CARDS_TOTAL = 500;
 const MAX_MAPS = 60;
 const MAX_SESSIONS_KEPT = 1200;
 
@@ -78,7 +78,8 @@ interface StudyContextType {
   }) => Flashcard | null;
   updateFlashcard: (id: string, patch: Partial<Flashcard>) => void;
   deleteFlashcard: (id: string) => void;
-  reviewFlashcard: (id: string, grade: ReviewGrade) => void;
+  /** `null` when the id is unknown; otherwise the scheduling the card just got. */
+  reviewFlashcard: (id: string, grade: ReviewGrade) => { intervalDays: number; dueAt: string } | null;
   undoLastReview: () => boolean;
   canUndo: boolean;
   toggleMastered: (id: string) => void;
@@ -243,7 +244,11 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [flashcards, setFlashcards] = useState<Flashcard[]>(() =>
     loadLocal<Flashcard[]>(storageKey('flashcards'), seedCards())
   );
-  const [undoStack, setUndoStack] = useState<{ id: string; snapshot: Flashcard }[]>([]);
+  // Undo snapshots live in a ref, and `canUndo` is the only piece React renders
+  // from them. A review has to be undoable from the very next keystroke, i.e.
+  // before a re-render, so this cannot be plain state.
+  const undoRef = useRef<{ id: string; snapshot: Flashcard }[]>([]);
+  const [canUndo, setCanUndo] = useState(false);
 
   // ------------------------------------------------------------------ Mind maps
   const seedMaps = useCallback((): MindMap[] => {
@@ -277,7 +282,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // ------------------------------------------------------------ Time tracking
   const [studySessions, setStudySessions] = useState<StudySession[]>(() => loadLocal<StudySession[]>(storageKey('studySessions'), []));
   const [focus, setFocus] = useState<FocusState>(() => {
-    const stored = loadLocal<FocusState | null>('focusTimer', null);
+    const stored = loadLocal<FocusState | null>(isDemoUser(currentUser) ? 'focusTimer' : `focusTimer_${currentUser.id}`, null);
     // A timer that was running when the tab closed is resumed, not silently lost.
     return stored && stored.status !== 'idle' ? stored : IDLE_FOCUS;
   });
@@ -291,6 +296,50 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // -------------------------------------------------------------------- Forum
   const [forumThreads, setForumThreads] = useState<ForumThread[]>(() => loadLocal<ForumThread[]>(storageKey('forumThreads'), []));
 
+  // A hydration or an account switch can replace a bucket wholesale; re-sync the
+  // mirrors so the next action reads what is really on screen.
+  useEffect(() => {
+    flashcardsRef.current = flashcards;
+  }, [flashcards]);
+  useEffect(() => {
+    sessionsRef.current = studySessions;
+  }, [studySessions]);
+  useEffect(() => {
+    focusRef.current = focus;
+  }, [focus]);
+
+  /**
+   * `flashcardsRef` / `sessionsRef` / `focusRef` mirror the three buckets that
+   * actions both read and write, and every write goes through the `commit*`
+   * helpers below so the ref is current inside the same tick.
+   *
+   * Why not just read `prev` inside a `setState` updater? Because an updater runs
+   * during the render that follows the event, so anything a caller wants to
+   * RETURN (the created card, "was it a duplicate?", minutes banked) is still
+   * unset at the time it is read. Under React's batching that made
+   * `addFlashcard()`/`importQuestionAsCard()` report failure for cards they had
+   * actually saved, `undoLastReview()` answer `false` while `canUndo` was true,
+   * and `stopFocus()` hand back 0 minutes after logging a real session. It also
+   * put one `setState` inside another updater, which StrictMode double-invokes —
+   * that is how a single review could push two undo entries and a stopped timer
+   * could log its session twice.
+   */
+  const flashcardsRef = useRef<Flashcard[]>(flashcards);
+  const sessionsRef = useRef<StudySession[]>(studySessions);
+  const focusRef = useRef<FocusState>(focus);
+  const commitCards = useCallback((next: Flashcard[]) => {
+    flashcardsRef.current = next;
+    setFlashcards(next);
+  }, []);
+  const commitSessions = useCallback((next: StudySession[]) => {
+    sessionsRef.current = next.slice(0, MAX_SESSIONS_KEPT);
+    setStudySessions(sessionsRef.current);
+  }, []);
+  const commitFocus = useCallback((next: FocusState) => {
+    focusRef.current = next;
+    setFocus(next);
+  }, []);
+
   // --------------------------------------------------- write-through to local
   useEffect(() => saveLocal(storageKey('flashcards'), stripDemoRecords(flashcards, currentUser)), [flashcards, storageKey, currentUser, saveLocal]);
   useEffect(() => saveLocal(storageKey('mindMaps'), stripDemoRecords(mindMaps, currentUser)), [mindMaps, storageKey, currentUser, saveLocal]);
@@ -298,7 +347,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => saveLocal(storageKey('friends'), friendRows), [friendRows, storageKey, saveLocal]);
   useEffect(() => saveLocal(storageKey('studyGroups'), stripDemoRecords(studyGroups, currentUser)), [studyGroups, storageKey, currentUser, saveLocal]);
   useEffect(() => saveLocal(storageKey('forumThreads'), stripDemoRecords(forumThreads, currentUser)), [forumThreads, storageKey, currentUser, saveLocal]);
-  useEffect(() => saveLocal('focusTimer', focus), [focus, saveLocal]);
+  useEffect(() => saveLocal(storageKey('focusTimer'), focus), [focus, storageKey, saveLocal]);
 
   // ------------------------------------------------ write-through to Supabase
   useEffect(() => {
@@ -313,12 +362,23 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     upsertCollection('friends', friendRows as unknown as Record<string, unknown>[]);
   }, [friendRows, currentUser]);
+  // Both of these collections hold rows owned by OTHER accounts (a class group I
+  // joined, a thread I only replied to). Writing the whole list back re-upserted
+  // every one of those with whatever copy this device happened to have cached,
+  // which could overwrite a newer edit by their real owner. Only rows this
+  // account may legitimately speak for are sent.
   useEffect(() => {
-    upsertCollection('studyGroups', stripDemoRecords(studyGroups, currentUser) as unknown as Record<string, unknown>[]);
-  }, [studyGroups, currentUser]);
+    const writable = stripDemoRecords(studyGroups, currentUser).filter(
+      (g) => g.userId === uid || (g.memberIds || []).includes(uid)
+    );
+    upsertCollection('studyGroups', writable as unknown as Record<string, unknown>[]);
+  }, [studyGroups, currentUser, uid]);
   useEffect(() => {
-    upsertCollection('forumThreads', stripDemoRecords(forumThreads, currentUser) as unknown as Record<string, unknown>[]);
-  }, [forumThreads, currentUser]);
+    const writable = stripDemoRecords(forumThreads, currentUser).filter(
+      (t) => t.userId === uid || (t.replies || []).some((r) => r.authorId === uid) || (t.upvotes || []).includes(uid)
+    );
+    upsertCollection('forumThreads', writable as unknown as Record<string, unknown>[]);
+  }, [forumThreads, currentUser, uid]);
 
   // ------------------------------------------------------------- hydration
   const hydratedFor = useRef<string>('');
@@ -384,7 +444,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setFriendRows(loadLocal<FriendEntry[]>(k('friends'), []));
     setStudyGroups(loadLocal<StudyGroup[]>(k('studyGroups'), []));
     setForumThreads(loadLocal<ForumThread[]>(k('forumThreads'), []));
-    setUndoStack([]);
+    undoRef.current = [];
+    setCanUndo(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uid]);
 
@@ -395,135 +456,151 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const front = (input.front || '').trim();
       const back = (input.back || '').trim();
       if (!front || !back) return null;
-      let created: Flashcard | null = null;
-      setFlashcards((prev) => {
-        if (prev.length >= MAX_CARDS_PER_DECK) return prev;
-        created = {
-          id: rid('fc'),
-          userId: uid,
-          deck: (input.deck || 'General').trim().slice(0, 60) || 'General',
-          subject: input.subject || 'General',
-          front: front.slice(0, 600),
-          back: back.slice(0, 2000),
-          formula: input.formula?.slice(0, 300) || undefined,
-          examTag: currentExam,
-          difficulty: input.difficulty || 'High Yield',
-          dueAt: null,
-          intervalDays: 0,
-          repetitions: 0,
-          ease: 2.5,
-          lapses: 0,
-          mastered: false,
-          createdAt: nowIso(),
-        };
-        return [created, ...prev];
-      });
+      const prev = flashcardsRef.current;
+      if (prev.length >= MAX_CARDS_TOTAL) return null;
+      const created: Flashcard = {
+        id: rid('fc'),
+        userId: uid,
+        deck: (input.deck || 'General').trim().slice(0, 60) || 'General',
+        subject: input.subject || 'General',
+        front: front.slice(0, 600),
+        back: back.slice(0, 2000),
+        formula: input.formula?.slice(0, 300) || undefined,
+        examTag: currentExam,
+        difficulty: input.difficulty || 'High Yield',
+        dueAt: null,
+        intervalDays: 0,
+        repetitions: 0,
+        ease: 2.5,
+        lapses: 0,
+        mastered: false,
+        createdAt: nowIso(),
+      };
+      commitCards([created, ...prev]);
       return created;
     },
-    [uid, currentExam]
+    [uid, currentExam, commitCards]
   );
 
-  const updateFlashcard = useCallback((id: string, patch: Partial<Flashcard>) => {
-    setFlashcards((prev) => prev.map((c) => (c.id === id ? { ...c, ...patch, id: c.id, userId: c.userId } : c)));
-  }, []);
+  const updateFlashcard = useCallback(
+    (id: string, patch: Partial<Flashcard>) => {
+      commitCards(flashcardsRef.current.map((c) => (c.id === id ? { ...c, ...patch, id: c.id, userId: c.userId } : c)));
+    },
+    [commitCards]
+  );
 
-  const deleteFlashcard = useCallback((id: string) => {
-    setFlashcards((prev) => prev.filter((c) => c.id !== id));
-  }, []);
+  const deleteFlashcard = useCallback(
+    (id: string) => {
+      commitCards(flashcardsRef.current.filter((c) => c.id !== id));
+      // The study tables have no `deleted_at`, so removing a row locally is not
+      // enough: it would be re-read from Postgres on the next load.
+      void deleteRow('flashcards', id);
+    },
+    [commitCards]
+  );
 
+  /**
+   * Grade a card. Returns the scheduling it was given, so callers can show a
+   * truthful "next review in X days" instead of a guess.
+   */
   const reviewFlashcard = useCallback(
-    (id: string, grade: ReviewGrade) => {
-      setFlashcards((prev) => {
-        const target = prev.find((c) => c.id === id);
-        if (!target) return prev;
-        setUndoStack((s) => [{ id, snapshot: target }, ...s].slice(0, 20));
-        const next = scheduleCard(target, grade);
-        return prev.map((c) => (c.id === id ? { ...c, ...next } : c));
-      });
-      // Reviewing is studying: log the effort so the heatmap is not a lie.
+    (id: string, grade: ReviewGrade): { intervalDays: number; dueAt: string } | null => {
+      const prev = flashcardsRef.current;
+      const target = prev.find((c) => c.id === id);
+      if (!target) return null;
+      const next = scheduleCard(target, grade);
+      commitCards(prev.map((c) => (c.id === id ? { ...c, ...next } : c)));
+      undoRef.current = [{ id, snapshot: target }, ...undoRef.current].slice(0, 20);
+      setCanUndo(true);
+
+      // Reviewing is studying: log the effort so the heatmap is not a lie. One
+      // 5-minute block per window, not one per card.
       if (grade !== 'again') {
-        setStudySessions((prev) => {
-          const last = prev.find((s) => s.source === 'revision' && s.day === dayKey() && Date.now() - new Date(s.startedAt).getTime() < 5 * 60_000);
-          if (last) return prev; // one 5-minute granularity block, not one per card
-          return [
+        const recent = sessionsRef.current.some(
+          (sess) => sess.source === 'revision' && sess.day === dayKey() && Date.now() - new Date(sess.startedAt).getTime() < 5 * 60_000
+        );
+        if (!recent) {
+          const at = new Date();
+          commitSessions([
             {
               id: rid('ss'),
               userId: uid,
-              day: dayKey(),
-              startHour: new Date().getHours(),
-              weekday: new Date().getDay(),
+              day: dayKey(at),
+              startHour: at.getHours(),
+              weekday: at.getDay(),
               minutes: 5,
               subject: 'General',
               topic: 'Flashcard revision',
               source: 'revision',
-              startedAt: nowIso(),
+              startedAt: at.toISOString(),
             },
-            ...prev,
-          ];
-        });
+            ...sessionsRef.current,
+          ]);
+        }
       }
+      return { intervalDays: next.intervalDays, dueAt: next.dueAt };
     },
-    [uid]
+    [uid, commitCards, commitSessions]
   );
 
   const undoLastReview = useCallback(() => {
-    let undone = false;
-    setUndoStack((stack) => {
-      const [head, ...rest] = stack;
-      if (head) {
-        setFlashcards((prev) => prev.map((c) => (c.id === head.id ? head.snapshot : c)));
-        undone = true;
-      }
-      return rest;
-    });
-    return undone;
-  }, []);
+    const [head, ...rest] = undoRef.current;
+    if (!head) return false;
+    undoRef.current = rest;
+    setCanUndo(rest.length > 0);
+    commitCards(flashcardsRef.current.map((c) => (c.id === head.id ? head.snapshot : c)));
+    return true;
+  }, [commitCards]);
 
-  const toggleMastered = useCallback((id: string) => {
-    setFlashcards((prev) => prev.map((c) => (c.id === id ? { ...c, mastered: !c.mastered } : c)));
-  }, []);
+  const toggleMastered = useCallback(
+    (id: string) => commitCards(flashcardsRef.current.map((c) => (c.id === id ? { ...c, mastered: !c.mastered } : c))),
+    [commitCards]
+  );
 
   const resetScheduling = useCallback(() => {
-    setFlashcards((prev) =>
-      prev.map((c) => ({ ...c, dueAt: null, intervalDays: 0, repetitions: 0, ease: 2.5, lapses: 0, mastered: false }))
+    commitCards(
+      flashcardsRef.current.map((c) => ({ ...c, dueAt: null, intervalDays: 0, repetitions: 0, ease: 2.5, lapses: 0, mastered: false }))
     );
-    setUndoStack([]);
-  }, []);
+    undoRef.current = [];
+    setCanUndo(false);
+  }, [commitCards]);
 
+  /**
+   * Turn a bookmarked PYQ into a card. `false` means "you already have it" — the
+   * answer has to be decided here, not after a re-render, because the bookmark
+   * queue counts the return value to report how many cards it just made.
+   */
   const importQuestionAsCard = useCallback(
     (question: Question, deck?: string) => {
       if (!question?.id) return false;
-      let added = false;
-      setFlashcards((prev) => {
-        if (prev.some((c) => c.sourceQuestionId === question.id)) return prev;
-        added = true;
-        const correct = question.options?.[question.correctOptionIndex] ?? '';
-        return [
-          {
-            id: rid('fc'),
-            userId: uid,
-            deck: deck || question.chapter || 'PYQ Bookmarks',
-            subject: (question.subject as Flashcard['subject']) || 'General',
-            front: question.questionText.slice(0, 600),
-            back: `Correct option: ${correct}\n\n${(question.explanation || '').slice(0, 1500)}`,
-            formula: question.formulaUsed?.slice(0, 300),
-            examTag: `${question.examType} ${question.year}`,
-            difficulty: question.difficulty === 'Easy' ? 'Frequently Asked' : question.difficulty === 'Medium' ? 'High Yield' : 'Tricky Concept',
-            dueAt: null,
-            intervalDays: 0,
-            repetitions: 0,
-            ease: 2.5,
-            lapses: 0,
-            mastered: false,
-            sourceQuestionId: question.id,
-            createdAt: nowIso(),
-          },
-          ...prev,
-        ];
-      });
-      return added;
+      const prev = flashcardsRef.current;
+      if (prev.some((c) => c.sourceQuestionId === question.id)) return false;
+      if (prev.length >= MAX_CARDS_TOTAL) return false;
+      const correct = question.options?.[question.correctOptionIndex] ?? '';
+      const created: Flashcard = {
+        id: rid('fc'),
+        userId: uid,
+        deck: deck || question.chapter || 'PYQ Bookmarks',
+        subject: (question.subject as Flashcard['subject']) || 'General',
+        front: question.questionText.slice(0, 600),
+        back: `Correct option: ${correct}\n\n${(question.explanation || '').slice(0, 1500)}`,
+        formula: question.formulaUsed?.slice(0, 300),
+        examTag: `${question.examType} ${question.year}`,
+        difficulty:
+          question.difficulty === 'Easy' ? 'Frequently Asked' : question.difficulty === 'Medium' ? 'High Yield' : 'Tricky Concept',
+        dueAt: null,
+        intervalDays: 0,
+        repetitions: 0,
+        ease: 2.5,
+        lapses: 0,
+        mastered: false,
+        sourceQuestionId: question.id,
+        createdAt: nowIso(),
+      };
+      commitCards([created, ...prev]);
+      return true;
     },
-    [uid]
+    [uid, commitCards]
   );
 
   const generateCardsWithAI = useCallback<StudyContextType['generateCardsWithAI']>(
@@ -553,7 +630,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
       return { ok: true, added, message: added ? `Added ${added} card${added === 1 ? '' : 's'} to ${deck || topic}.` : 'No usable cards in that response.' };
     },
-    [addFlashcard, currentExam]
+    [addFlashcard, currentExam, commitCards]
   );
 
   /* ======================= MIND MAP ACTIONS ======================= */
@@ -580,7 +657,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const touchMap = (map: MindMap): MindMap => ({ ...map, updatedAt: nowIso() });
 
-  const deleteMindMap = useCallback((id: string) => setMindMaps((prev) => prev.filter((m) => m.id !== id)), []);
+  const deleteMindMap = useCallback((id: string) => {
+    setMindMaps((prev) => prev.filter((m) => m.id !== id));
+    void deleteRow('mindMaps', id);
+  }, []);
 
   const renameMindMap = useCallback((id: string, title: string) => {
     const t = title.trim().slice(0, 90);
@@ -688,84 +768,98 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const minutes = Math.round(Number(input.minutes) || 0);
       if (minutes <= 0) return;
       const at = input.at || new Date();
-      setStudySessions((prev) =>
-        [
+      commitSessions([
+        {
+          id: rid('ss'),
+          userId: uid,
+          day: dayKey(at),
+          startHour: at.getHours(),
+          weekday: at.getDay(),
+          minutes: Math.min(minutes, 600),
+          subject: input.subject || 'General',
+          topic: (input.topic || '').slice(0, 120) || 'Focus session',
+          source: input.source || 'manual',
+          startedAt: at.toISOString(),
+        },
+        ...sessionsRef.current,
+      ]);
+    },
+    [uid, commitSessions]
+  );
+
+  const deleteSession = useCallback(
+    (id: string) => {
+      commitSessions(sessionsRef.current.filter((s) => s.id !== id));
+      void deleteRow('studySessions', id);
+    },
+    [commitSessions]
+  );
+
+  const startFocus = useCallback(
+    (input: { minutes: number; topic: string; subject?: Flashcard['subject'] }) => {
+      commitFocus({
+        status: 'running',
+        startedAt: Date.now(),
+        elapsedBeforePause: 0,
+        targetMinutes: Math.min(Math.max(Math.round(input.minutes) || 25, 1), 240),
+        topic: (input.topic || '').slice(0, 120) || 'Focus session',
+        subject: input.subject || 'General',
+      });
+    },
+    [commitFocus]
+  );
+
+  const pauseFocus = useCallback(() => {
+    const prev = focusRef.current;
+    if (prev.status !== 'running') return;
+    commitFocus({
+      ...prev,
+      status: 'paused',
+      elapsedBeforePause: prev.elapsedBeforePause + Math.floor((Date.now() - (prev.startedAt || Date.now())) / 1000),
+      startedAt: null,
+    });
+  }, [commitFocus]);
+
+  const resumeFocus = useCallback(() => {
+    const prev = focusRef.current;
+    if (prev.status === 'paused') commitFocus({ ...prev, status: 'running', startedAt: Date.now() });
+  }, [commitFocus]);
+
+  /**
+   * Stop the clock, bank the elapsed time as a study session, return minutes.
+   * The return value is what the UI says out loud ("Logged 47 minutes"), so it is
+   * computed here rather than left to a render that has not happened yet.
+   */
+  const stopFocus = useCallback(
+    (opts?: { discard?: boolean }) => {
+      const prev = focusRef.current;
+      const live =
+        prev.status === 'running'
+          ? prev.elapsedBeforePause + Math.floor((Date.now() - (prev.startedAt || Date.now())) / 1000)
+          : prev.elapsedBeforePause;
+      const minutes = Math.round(live / 60);
+      if (!opts?.discard && minutes > 0) {
+        const at = new Date();
+        commitSessions([
           {
             id: rid('ss'),
             userId: uid,
             day: dayKey(at),
             startHour: at.getHours(),
             weekday: at.getDay(),
-            minutes: Math.min(minutes, 600),
-            subject: input.subject || 'General',
-            topic: (input.topic || '').slice(0, 120) || 'Focus session',
-            source: input.source || 'manual',
+            minutes,
+            subject: prev.subject || 'General',
+            topic: prev.topic || 'Focus session',
+            source: 'focus-timer',
             startedAt: at.toISOString(),
           },
-          ...prev,
-        ].slice(0, MAX_SESSIONS_KEPT)
-      );
-    },
-    [uid]
-  );
-
-  const deleteSession = useCallback((id: string) => setStudySessions((prev) => prev.filter((s) => s.id !== id)), []);
-
-  const startFocus = useCallback((input: { minutes: number; topic: string; subject?: Flashcard['subject'] }) => {
-    setFocus({
-      status: 'running',
-      startedAt: Date.now(),
-      elapsedBeforePause: 0,
-      targetMinutes: Math.min(Math.max(Math.round(input.minutes) || 25, 1), 240),
-      topic: (input.topic || '').slice(0, 120) || 'Focus session',
-      subject: input.subject || 'General',
-    });
-  }, []);
-
-  const pauseFocus = useCallback(() => {
-    setFocus((prev) =>
-      prev.status !== 'running'
-        ? prev
-        : { ...prev, status: 'paused', elapsedBeforePause: prev.elapsedBeforePause + Math.floor((Date.now() - (prev.startedAt || Date.now())) / 1000), startedAt: null }
-    );
-  }, []);
-
-  const resumeFocus = useCallback(() => {
-    setFocus((prev) => (prev.status === 'paused' ? { ...prev, status: 'running', startedAt: Date.now() } : prev));
-  }, []);
-
-  /** Stop the clock, bank the elapsed time as a study session, return minutes. */
-  const stopFocus = useCallback(
-    (opts?: { discard?: boolean }) => {
-      let minutes = 0;
-      setFocus((prev) => {
-        const live = prev.status === 'running' ? prev.elapsedBeforePause + Math.floor((Date.now() - (prev.startedAt || Date.now())) / 1000) : prev.elapsedBeforePause;
-        minutes = Math.round(live / 60);
-        if (!opts?.discard && minutes > 0) {
-          const at = new Date();
-          setStudySessions((rows) =>
-            [
-              {
-                id: rid('ss'),
-                userId: uid,
-                day: dayKey(at),
-                startHour: at.getHours(),
-                weekday: at.getDay(),
-                minutes,
-                subject: prev.subject || 'General',
-                topic: prev.topic || 'Focus session',
-                source: 'focus-timer' as const,
-                startedAt: at.toISOString(),
-              },
-              ...rows,
-            ].slice(0, MAX_SESSIONS_KEPT)
-          );
-        }
-        return IDLE_FOCUS;
-      });
+          ...sessionsRef.current,
+        ]);
+      }
+      commitFocus(IDLE_FOCUS);
       return minutes;
     },
-    [uid]
+    [uid, commitFocus, commitSessions]
   );
 
   // CBT attempts are already timed — surface them as sessions without storing
@@ -875,51 +969,56 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [currentUser, friendRows, uid]
   );
 
-  const acceptFriendRequest = useCallback(
+  const acceptFriendRequest = useCallback((rowId: string) => {
+    const row = friendRows.find((r) => r.id === rowId);
+    if (!row) return;
+    setFriendRows((prev) => prev.map((r) => (r.id === rowId ? { ...r, status: 'friends', since: nowIso() } : r)));
+
+    // Tell the requester their offer was accepted (mirrored row, best effort).
+    void upsertCollection('friends', [
+      {
+        id: makeFriendRowId(row.friendId, uid),
+        userId: row.friendId,
+        friendId: uid,
+        friendName: currentUser.name || 'Classmate',
+        friendSchoolConnectId: currentUser.schoolConnectId || '',
+        friendRole: currentUser.role,
+        friendAvatar: currentUser.avatar,
+        status: 'friends',
+        requestedAt: row.requestedAt,
+        since: nowIso(),
+      } as unknown as Record<string, unknown>,
+    ]);
+
+    // Opening the peer channel here means "friends" and "chat" are one system,
+    // not two lists that never meet.
+    const link = addPeerChatByUniqueId(row.friendSchoolConnectId);
+    if (link?.channelId) {
+      setFriendRows((prev) => prev.map((r) => (r.id === rowId ? { ...r, channelId: link.channelId } : r)));
+    }
+  }, [addPeerChatByUniqueId, currentUser, friendRows, uid]);
+
+  // A friendship is stored as two mirrored rows, one per side. Dropping only the
+  // row in front of me left the other side listing me as a friend — and because
+  // hydration also reads rows where I am the *target*, my own removal would undo
+  // itself on the next load. So both sides go together.
+  const dropFriendPair = useCallback(
     (rowId: string) => {
-      let acceptedCode = '';
-      let acceptedRow: FriendEntry | undefined;
+      const row = friendRows.find((r) => r.id === rowId);
       setFriendRows((prev) =>
-        prev.map((r) => {
-          if (r.id !== rowId) return r;
-          acceptedCode = r.friendSchoolConnectId;
-          acceptedRow = r;
-          return { ...r, status: 'friends', since: nowIso() };
-        })
+        prev.filter((r) => r.id !== rowId && !(row && r.userId === row.friendId && r.friendId === uid))
       );
-      if (acceptedRow) {
-        // Tell the requester their offer was accepted (mirrored row, best effort).
-        const mirrorId = makeFriendRowId(acceptedRow.friendId, uid);
-        void upsertCollection('friends', [
-          {
-            id: mirrorId,
-            userId: acceptedRow.friendId,
-            friendId: uid,
-            friendName: currentUser.name || 'Classmate',
-            friendSchoolConnectId: currentUser.schoolConnectId || '',
-            friendRole: currentUser.role,
-            friendAvatar: currentUser.avatar,
-            status: 'friends',
-            requestedAt: acceptedRow.requestedAt,
-            since: nowIso(),
-          } as unknown as Record<string, unknown>,
-        ]);
-      }
-      // Opening the peer channel here means "friends" and "chat" are one system,
-      // not two lists that never meet.
-      if (acceptedCode) {
-        const link = addPeerChatByUniqueId(acceptedCode);
-        if (link?.channelId) {
-          setFriendRows((prev) => prev.map((r) => (r.id === rowId ? { ...r, channelId: link.channelId } : r)));
-        }
+      if (row) {
+        void deleteRow('friends', row.id);
+        void deleteRow('friends', makeFriendRowId(row.friendId, uid));
       }
     },
-    [addPeerChatByUniqueId, currentUser, uid]
+    [friendRows, uid]
   );
 
-  const declineFriendRequest = useCallback((rowId: string) => setFriendRows((prev) => prev.filter((r) => r.id !== rowId)), []);
+  const declineFriendRequest = useCallback((rowId: string) => dropFriendPair(rowId), [dropFriendPair]);
 
-  const removeFriend = useCallback((rowId: string) => setFriendRows((prev) => prev.filter((r) => r.id !== rowId)), []);
+  const removeFriend = useCallback((rowId: string) => dropFriendPair(rowId), [dropFriendPair]);
 
   const messageFriend = useCallback<StudyContextType['messageFriend']>(
     async (rowId) => {
@@ -1010,7 +1109,16 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [uid]
   );
 
-  const deleteGroup = useCallback((groupId: string) => setStudyGroups((prev) => prev.filter((g) => g.id !== groupId)), []);
+  const deleteGroup = useCallback(
+    (groupId: string) => {
+      const group = studyGroups.find((g) => g.id === groupId);
+      // Anyone may drop a group from their own list; only its owner may delete the
+      // row, so the remote write is guarded instead of blindly attempted.
+      setStudyGroups((prev) => prev.filter((g) => g.id !== groupId));
+      if (group && group.userId === uid) void deleteRow('studyGroups', groupId);
+    },
+    [studyGroups, uid]
+  );
 
   const postGroupAnnouncement = useCallback(
     (groupId: string, text: string) => {
@@ -1151,8 +1259,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [uid]);
 
   const deleteThread = useCallback((threadId: string) => {
+    const thread = forumThreads.find((t) => t.id === threadId);
     setForumThreads((prev) => prev.filter((t) => t.id !== threadId || t.userId !== uid));
-  }, [uid]);
+    if (thread && thread.userId === uid) void deleteRow('forumThreads', threadId);
+  }, [forumThreads, uid]);
 
   const viewedToday = useRef<Set<string>>(new Set());
   const registerThreadView = useCallback((threadId: string) => {
@@ -1191,7 +1301,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       deleteFlashcard,
       reviewFlashcard,
       undoLastReview,
-      canUndo: undoStack.length > 0,
+      canUndo,
       toggleMastered,
       resetScheduling,
       importQuestionAsCard,
@@ -1240,7 +1350,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }),
     [
       flashcards, decks, dueCount, addFlashcard, updateFlashcard, deleteFlashcard, reviewFlashcard, undoLastReview,
-      undoStack.length, toggleMastered, resetScheduling, importQuestionAsCard, generateCardsWithAI, mindMaps, createMindMap,
+      canUndo,
+      toggleMastered, resetScheduling, importQuestionAsCard, generateCardsWithAI, mindMaps, createMindMap,
       deleteMindMap, renameMindMap, addMindMapNode, updateMindMapNode, deleteMindMapNode, generateMindMapWithAI, studySessions,
       allSessions, logSession, deleteSession, focus, startFocus, pauseFocus, resumeFocus, stopFocus, friendRows, friends,
       incomingRequests, outgoingRequests, sendFriendRequest, acceptFriendRequest, declineFriendRequest, removeFriend,

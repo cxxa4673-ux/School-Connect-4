@@ -356,6 +356,29 @@ export function supportsSoftDelete(collection: CollectionKey): boolean {
   return SOFT_DELETE_TABLES.has(TABLE_MAP[collection]);
 }
 
+/**
+ * Hard-delete a single row by id.
+ *
+ * `softDeleteRow` only works on tables carrying a `deleted_at` column, and the six
+ * study tables (migration 014) do not have one. Without this, deleting a flashcard,
+ * mind map, session, group or thread edited only the local copy — the row was still
+ * in Postgres and reappeared on the next load. Row-level security (owner-only
+ * DELETE, or either-participant for friendships) keeps it from touching other
+ * accounts' data.
+ */
+export async function deleteRow(collection: CollectionKey, rowId: string): Promise<void> {
+  if (getStorageMode() !== 'supabase' || !rowId) return;
+  const supabase = getSupabase();
+  if (!supabase) return;
+
+  const table = TABLE_MAP[collection];
+  try {
+    await supabase.from(table).delete().eq('id', rowId);
+  } catch (err) {
+    console.warn(`[dataService] Delete from ${table} failed:`, err);
+  }
+}
+
 /** Soft-delete a row: set `deleted_at = now()` instead of a destructive DELETE. */
 export async function softDeleteRow(collection: CollectionKey, rowId: string): Promise<void> {
   if (getStorageMode() !== 'supabase') return;

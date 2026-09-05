@@ -125,7 +125,7 @@ app.disable('x-powered-by');
 
 // 2. Critical Environment Variable Check
 if (!process.env.GEMINI_API_KEY) {
-  console.info('[Security Notice] GEMINI_API_KEY is not set. Intelligent built-in pedagogical fallbacks will be used for AI endpoints.');
+  console.info("[Security Notice] GEMINI_API_KEY is not set. AI endpoints answer from the data this app has recorded, and say so when a number is not on file — they never invent one.");
 }
 
 // 9b. SECURITY: warn loudly if the browser-exposed VITE_GEMINI_API_KEY is set in
@@ -687,10 +687,15 @@ const fallbackRoleReply = (rawMessage: string, context: Record<string, any> = {}
   const q = String(rawMessage || '').toLowerCase();
   const role = String(context.role || 'student').toLowerCase();
   const exam = String(context.targetExam || 'JEE Main');
-  const childName = String(context.childName || 'Aarav');
-  const batchName = String(context.batchName || 'Batch 12-A (Physics)');
-  const teacherSubject = String(context.subject || 'Physics');
-  const accuracy = String(context.accuracy || '80%');
+  // No invented identities or statistics. This reply is what the user sees when
+  // no AI provider is configured, so it has zero access to anyone's records —
+  // it used to name "Aarav", "Batch 12-A (Physics)", "80% accuracy" and a
+  // "240/300" score for whoever happened to be signed in, which is data nobody
+  // measured. Anything unknown is said to be unknown.
+  const childName = context.childName ? String(context.childName) : 'your child';
+  const batchName = context.batchName ? String(context.batchName) : 'your batch';
+  const teacherSubject = context.subject ? String(context.subject) : 'your subject';
+  const accuracy = context.accuracy != null && context.accuracy !== '' ? String(context.accuracy) : null;
 
   const has = (...words: string[]) => words.some((w) => q.includes(w));
 
@@ -700,12 +705,13 @@ const fallbackRoleReply = (rawMessage: string, context: Record<string, any> = {}
   if (role === 'parent') {
     if (has('score', 'mark', 'performance', 'how is', 'performing', 'result', 'test', 'accuracy', 'progress', 'rank', 'percentile')) {
       return {
-        reply: `Namaste! Here is a summary of **${childName}'s** current academic standing for **${exam} 2026**:\n\n` +
-          `• **Overall Mock Accuracy**: ${accuracy} (Consistent top quartile across recent CBT tests).\n` +
-          `• **Latest Test Score**: 240 / 300 in Full Syllabus Mock Test.\n` +
-          `• **Strong Core Areas**: Mechanics (Kinematics & Work-Energy) and Differential Calculus.\n` +
-          `• **Areas Needing Attention**: Ray Optics sign conventions and Organic Reaction Mechanisms.\n\n` +
-          `**Counselor Advice**: ${childName} has strong conceptual foundation. Rather than increasing study hours, focusing on error-log revision twice a week will easily boost scores into the 99th percentile!`,
+        reply:
+          `Namaste. I cannot report **${childName}'s** numbers from here — no AI provider is connected on this server, and this fallback is not given the account's test records, so anything I quoted would be invented.\n\n` +
+          `The real figures live in: **Parent Dashboard → Report Card** (score, accuracy, percentile per attempt) and **Study Analytics** (time actually logged, heatmap, weak subjects).\n\n` +
+          (accuracy
+            ? `What I *can* see from the context passed with your message: latest recorded accuracy is **${accuracy}** and there ${context.attemptsCount ? `${Number(context.attemptsCount) === 1 ? 'is 1 attempt' : `have been ${context.attemptsCount} attempts`}` : 'is no attempt count available'}. Read that against the report card, not against a guess.\n\n`
+            : `No accuracy figure came with your request, which usually means no test has been attempted yet — that is a real answer, not a missing one.\n\n`) +
+          `**What to ask ${childName} instead of "how many marks"**: which questions they got wrong and why. Error-log review twice a week moves scores more than extra hours do — that part is general advice, not a measurement of your child.`,
         suggestedActions: [
           { label: "View Detailed Report Card", action: 'OPEN_PARENT_REPORTS' },
           { label: 'Weekly Study Routine Tips', action: 'OPEN_PARENT_TIPS' },
@@ -716,9 +722,10 @@ const fallbackRoleReply = (rawMessage: string, context: Record<string, any> = {}
 
     if (has('weak', 'struggle', 'lost marks', 'optics', 'physics', 'chemistry', 'math', 'error', 'mistake', 'doubt')) {
       return {
-        reply: `Based on **${childName}'s** recent test diagnostics:\n\n` +
-          `1. **Ray Optics**: ${childName} understands the mirror and lens formulas well, but loses marks on Cartesian sign convention (+/- signs for focal length & image distance).\n` +
-          `2. **Organic Chemistry**: Reaction conditions in Aldehydes & Ketones need one more round of flashcard recall.\n\n` +
+        reply: `I have not been given **${childName}'s** diagnostics in this mode, so I will not name chapters I have not seen. Open **Report Card → weak topics** (and **Study Analytics → Patterns** for the time split) for the measured list.\n\n` +
+          `What generally separates the top scorers in these two areas, if it turns out they are the issue:\n` +
+          `1. **Ray Optics**: writing the sign convention on the rough page for every single question, not in the head.\n` +
+          `2. **Organic Chemistry**: recalling reaction conditions as flashcards, since conditions are pure memory and scoring.\n\n` +
           `**How you can support at home**:\n` +
           `• Encourage ${childName} to use the built-in *AI Booster Practice* for 15 minutes daily.\n` +
           `• Avoid asking for test marks immediately after tests; discuss where the learning happened instead.`,
@@ -732,7 +739,7 @@ const fallbackRoleReply = (rawMessage: string, context: Record<string, any> = {}
     if (has('stress', 'pressure', 'anxious', 'nervous', 'sleep', 'routine', 'hours', 'attendance', 'motivation', 'help at home')) {
       return {
         reply: `**Parenting Guidelines for Exam Wellbeing & Motivation**:\n\n` +
-          `• **Consistent Routine**: ${childName} logs an average of 5.5 productive study hours per day with 94% test attendance.\n` +
+          `• **Consistent Routine**: I have no logged-hours figure for ${childName} in this mode — the real number is in Study Analytics (heatmap + daily minutes). What matters regardless is a fixed start time and a real break every 50 minutes.\n` +
           `• **Stress Relievers**: Ensure at least 7 hours of uninterrupted sleep. Brain memory consolidation for complex formulas occurs during deep sleep cycles.\n` +
           `• **Avoid Peer Comparisons**: Focus on ${childName}'s own week-over-week accuracy improvement rather than coaching ranks.\n` +
           `• **Nutritious Breaks**: Suggest 10-minute hydration and walk breaks between 50-minute study blocks.`,
@@ -757,7 +764,7 @@ const fallbackRoleReply = (rawMessage: string, context: Record<string, any> = {}
 
     return {
       reply: `Regarding your query about **${childName}**:\n\n` +
-        `• **Current Status**: Enrolled in Class 12 preparing for **${exam}** with strong consistency.\n` +
+        `• **Current Status**: no attendance or consistency data is available to me in this mode, so I am not going to characterise it.\n` +
         `• **Latest Accuracy**: ${accuracy} with active daily goal tracking.\n` +
         `• **Recommended Action**: Encourage steady revision of previously attempted mock tests in the CBT engine.\n\n` +
         `Feel free to ask for detailed chapter-wise analytics or suggestions on how to support ${childName}'s preparation at home.`,
@@ -858,8 +865,8 @@ const fallbackRoleReply = (rawMessage: string, context: Record<string, any> = {}
     }
 
     return {
-      reply: `Here are the faculty tools and insights for **${batchName}** (${teacherSubject}):\n\n` +
-        `• **Class Analytics**: 38 students enrolled with 72% average test accuracy.\n` +
+      reply: `Here are the faculty tools for **${batchName}** (${teacherSubject}):\n\n` +
+        `• **Class Analytics**: enrollment and accuracy are not passed into this mode, so open the Teacher dashboard for the real counts — I am not inventing a class average.\n` +
         `• **Teaching Assistant Tools**: Ask me to draft exam questions, explain common student error patterns, or design 45-minute lesson plans.\n\n` +
         `Tell me the chapter or concept you'd like to prepare for your batch!`,
       suggestedActions: [
@@ -2412,12 +2419,34 @@ app.post('/api/ai/chat', async (req: Request, res: Response) => {
     const targetExam = sanitizeString(rawContext.targetExam || 'JEE Main', 50);
     const role = sanitizeString(rawContext.role || 'student', 30).toLowerCase();
     const userName = sanitizeString(rawContext.userName || '', 100);
-    const childName = sanitizeString(rawContext.childName || 'Aarav Sharma', 100);
-    const batchName = sanitizeString(rawContext.batchName || 'Batch 12-A', 100);
-    const subject = sanitizeString(rawContext.subject || 'Physics', 50);
-    const standardClass = sanitizeString(rawContext.standardClass || 'Class 12', 50);
-    const accuracy = sanitizeString(rawContext.accuracy || '74%', 20);
+    // These used to fall back to a specific demo family ("Aarav Sharma",
+    // "Batch 12-A", "74%" accuracy) — so a real parent's conversation was
+    // addressed to somebody else's child, and the model treated the invented
+    // number as measured. Unknown now stays unknown.
+    const childName = sanitizeString(rawContext.childName || '', 100);
+    const batchName = sanitizeString(rawContext.batchName || '', 100);
+    const subject = sanitizeString(rawContext.subject || '', 50);
+    const standardClass = sanitizeString(rawContext.standardClass || '', 50);
+    const accuracy = sanitizeString(rawContext.accuracy || '', 20);
+    const attemptsCount = Number(rawContext.attemptsCount) || 0;
+    const lastScorePct = Number.isFinite(Number(rawContext.lastScorePct)) && rawContext.lastScorePct != null ? Number(rawContext.lastScorePct) : null;
     const weakTopics = sanitizeArray(rawContext.weakTopics, 10, 100);
+
+    const childLabel = childName || 'your child';
+    const batchLabel = batchName || 'the batch on file';
+    const subjectLabel = subject || 'the subject on file';
+    const classLabel = standardClass || 'the grade on file';
+    // Only lines the client actually measured. The instruction below then forbids
+    // the model from filling the gaps with invented figures.
+    const knownData = [
+      accuracy ? `- Reported accuracy: ${accuracy}` : null,
+      attemptsCount ? `- Attempts on record: ${attemptsCount}` : null,
+      lastScorePct != null ? `- Latest attempt: ${lastScorePct}% of that paper's maximum` : null,
+      weakTopics.length ? `- Weak topics flagged by past analysis: ${weakTopics.join(', ')}` : null,
+    ].filter(Boolean) as string[];
+    const dataBlock = knownData.length
+      ? `Recorded data supplied by the app (the only figures you may cite):\n${knownData.join('\n')}`
+      : 'Recorded data supplied by the app: NONE. This account has no attempts analysed here.';
 
     const fullRoleContext = {
       role,
@@ -2428,6 +2457,8 @@ app.post('/api/ai/chat', async (req: Request, res: Response) => {
       targetExam,
       standardClass,
       accuracy,
+      attemptsCount,
+      lastScorePct,
       weakTopics,
     };
 
@@ -2456,7 +2487,28 @@ app.post('/api/ai/chat', async (req: Request, res: Response) => {
 
     const guard = await aiGuard(
       'chat',
-      { message, targetExam, role, standardClass, weakTopics, history: rawHistory.slice(-2), imageSig: imagePreviewSignature },
+      {
+        // The reply is written FOR a specific person — it can name their child,
+        // their batch and their recorded accuracy. Keying the 5-minute cache on
+        // the question alone meant two users asking the same sentence were served
+        // each other's cached answer, so identity and every personal field now
+        // belong in the key.
+        userId: userId || 'anon',
+        message,
+        targetExam,
+        role,
+        standardClass,
+        userName,
+        childName,
+        batchName,
+        subject,
+        accuracy,
+        attemptsCount,
+        lastScorePct,
+        weakTopics,
+        history: rawHistory.slice(-2),
+        imageSig: imagePreviewSignature,
+      },
       (req.ip || 'anon'), // req.ip can be undefined; default to 'anon'
       async () => {
         const ai = getAIClient();
@@ -2501,15 +2553,13 @@ app.post('/api/ai/chat', async (req: Request, res: Response) => {
 
         if (role === 'parent') {
           systemInstruction = `You are "Connect AI Parent-Mirror Counselor", an empathetic, expert educational advisor for parents on the School-Connect education platform.
-You are conversing with the parent of ${childName || 'Aarav Sharma'} (Grade: ${standardClass || 'Class 12'}, preparing for ${targetExam || 'JEE Main'}).
+You are conversing with the parent of ${childLabel} (Grade: ${classLabel}, preparing for ${targetExam}).
 
 Child Context & Performance Data:
-- Child Name: ${childName || 'Aarav Sharma'}
-- Target Exam: ${targetExam || 'JEE Main'}
-- Current Mock Accuracy: ${accuracy || '80%'}
-- Recent Test Score: 240 / 300 in Full Mock Test (Top quartile)
-- Weak Topics Flagged: ${(weakTopics.length ? weakTopics : ['Ray Optics Cartesian Sign Convention', 'Organic Reaction Conditions']).join(', ')}
-- Daily Study Consistency: 5.5 hours/day, 94% test attendance
+- Target Exam: ${targetExam}
+${dataBlock}
+
+Hard rule: never state a score, rank, percentile, quartile, attendance rate or study-hours figure that is not listed above. If the data is absent, tell the parent plainly that the record has no such measurement yet and point them to Report Card / Study Analytics, where the real numbers are.
 
 Parent Communication Guidelines:
 1. Address the parent with warmth, professional reassurance, and utmost clarity.
@@ -2525,19 +2575,19 @@ Parent Communication Guidelines:
           ];
         } else if (role === 'teacher') {
           systemInstruction = `You are "Connect AI Faculty & Pedagogy Assistant", an expert academic teaching assistant for educators on the School-Connect platform.
-You are assisting ${userName || 'Dr. Vandana Rao'}, Subject Teacher in ${subject || 'Physics'} managing ${batchName || 'Batch 12-A'} (Target: ${targetExam || 'JEE Main'}).
+You are assisting ${userName || 'the signed-in faculty member'}, a Subject Teacher in ${subjectLabel} managing ${batchLabel} (Target: ${targetExam}).
 
 Teacher & Batch Context:
-- Faculty Subject: ${subject || 'Physics'}
-- Managed Batch: ${batchName || 'Batch 12-A (Class 12 Advanced)'}
-- Enrolled Students: 38 active students
-- Batch Average Accuracy: 72%
-- Common Misconceptions / Weak Chapters: ${(weakTopics.length ? weakTopics : ['Kirchhoff Current/Voltage Laws', 'Rotational Dynamics Torques', 'Ray Optics Lens Combinations']).join(', ')}
+- Faculty Subject: ${subjectLabel}
+- Managed Batch: ${batchLabel}
+${dataBlock}
+
+No class-wide statistics are supplied here: enrollment counts and batch averages live in the Teacher dashboard, and this conversation is not given those rows. Do not invent a class size, an average accuracy, or a misconception list.
 
 Teacher Assistant Guidelines:
 1. Act as a co-teacher, curriculum planner, and assessment builder.
 2. Generate high-yield classroom questions, Daily Practice Problems (DPPs), diagnostic quizzes with full pedagogical solution keys, and common student traps clearly marked.
-3. Provide insightful batch analytics: highlight error patterns, concept confusion, and differentiated strategies for struggling vs top students.
+3. Where batch analytics would help, say which dashboard holds the numbers and reason about patterns only from what is listed above.
 4. If an image is provided: extract the question, solve it thoroughly, highlight student failure points, and suggest 2 similar variant questions for classroom practice.
 5. Format every formula and equation in LaTeX (inline $...$ or display $$...$$) — fractions, roots, integrals, units and chemical equations must all use LaTeX.
 6. Maintain a professional, academic, and structured educator tone.`;
@@ -2561,10 +2611,10 @@ You assist ${userName || 'Director S. K. Verma'} with campus-wide academic opera
           systemInstruction = `You are "Connect AI", an ultra-fast, expert personal academic mentor and doubt-solving tutor on the School-Connect education ecosystem.
 You help students preparing for competitive exams like JEE Main, JEE Advanced, NEET UG, and CBSE Boards (Classes 11 & 12).
 Student Context:
-- Student Name: ${userName || 'Aarav'}
+- Student Name: ${userName || 'the signed-in student'}
 - Target Exam: ${targetExam}
 - Standard: ${standardClass}
-- Weak Topics Flagged: ${(weakTopics.length ? weakTopics : ['Ray Optics', 'Rotational Motion', 'Organic Reaction Mechanisms']).join(', ')}
+${dataBlock}
 - Accuracy: ${accuracy}
 
 Key Objectives:
@@ -2695,6 +2745,78 @@ Key Objectives:
   }
 });
 
+// ---------------------------------------------------------------------------
+// Local (offline) weakness diagnostic.
+//
+// `/api/ai/weakness-analysis` used to answer with a fixed script of invented
+// findings whenever Gemini was unavailable — "3 mistakes were due to incorrect
+// sign conventions", "2.4 min/question", "+15-20 marks" — about a real student
+// who had just taken a real test. This computes the same shape of answer from
+// the attempt that was actually submitted, so it is useful without being a lie.
+// Anything the attempt does not contain is reported as absent.
+// ---------------------------------------------------------------------------
+type IncorrectDetail = { subject?: string; chapter?: string; topic?: string; timeSpent?: number };
+
+const localWeaknessAnalysis = (input: {
+  score: number;
+  maxScore: number;
+  accuracy: number;
+  subjectScores: Record<string, { attempted?: number; correct?: number; score?: number; total?: number }>;
+  incorrectDetails: IncorrectDetail[];
+  timeSpentSeconds?: number;
+  totalQuestions?: number;
+}) => {
+  const tally = new Map<string, number>();
+  const slowest = new Map<string, number>();
+  for (const q of input.incorrectDetails) {
+    const key = [q.chapter, q.topic].filter(Boolean).join(' — ') || q.subject || 'Unlabelled questions';
+    tally.set(key, (tally.get(key) || 0) + 1);
+    const spent = Number(q.timeSpent) || 0;
+    if (spent > (slowest.get(key) || 0)) slowest.set(key, spent);
+  }
+  const weakTopics = Array.from(tally.entries())
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4)
+    .map(([topic, count]) => `${topic} (${count} wrong)`);
+
+  const strengths: string[] = [];
+  for (const [subject, row] of Object.entries(input.subjectScores || {})) {
+    const attempted = Number(row?.attempted) || 0;
+    const correct = Number(row?.correct) || 0;
+    if (attempted >= 3 && correct / attempted >= 0.75) {
+      strengths.push(`${subject}: ${correct}/${attempted} correct`);
+    }
+  }
+
+  const hasTime = Number(input.timeSpentSeconds) > 0 && Number(input.totalQuestions) > 0;
+  const perQuestionMin = hasTime ? input.timeSpentSeconds! / input.totalQuestions! / 60 : null;
+
+  const recommendation = weakTopics.length
+    ? `${input.incorrectDetails.length} question(s) were wrong or forced, spread over ${tally.size} topic(s). The densest cluster is ${Array.from(tally.entries()).sort((a, b) => b[1] - a[1])[0][0]} — clear that one first, then re-attempt this paper's filter.`
+    : input.incorrectDetails.length === 0 && input.maxScore > 0 && input.score >= input.maxScore
+    ? 'Nothing was marked wrong in this attempt, so there is no weak topic to name. Keep the cadence and raise difficulty instead.'
+    : 'This attempt did not record per-question detail, so no topic-level weakness can be named. The chapters can be rebuilt once the attempt stores question-wise results.';
+
+  const speedInsight = perQuestionMin
+    ? `${perQuestionMin.toFixed(1)} min/question across ${input.totalQuestions} questions. JEE Main allows ~1.8 min/question, so ${perQuestionMin > 1.8 ? 'the pace is the constraint, not the content' : 'pace is inside the exam budget — push accuracy next'}.`
+    : 'No timing data was recorded for this attempt, so speed cannot be diagnosed honestly.';
+
+  return {
+    scorePct: input.maxScore > 0 ? Math.round((input.score / input.maxScore) * 100) : null,
+    accuracyPct: input.accuracy || null,
+    weakTopics,
+    strengths,
+    recommendation,
+    speedInsight,
+    suggestedRevisionQueue: Array.from(tally.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([topic]) => topic),
+    slowestTopic: slowest.size ? Array.from(slowest.entries()).sort((a, b) => b[1] - a[1])[0][0] : null,
+    source: 'local' as const,
+  };
+};
+
 // 8. Proactive Weakness Analysis endpoint
 app.post('/api/ai/weakness-analysis', async (req: Request, res: Response) => {
   try {
@@ -2717,14 +2839,19 @@ app.post('/api/ai/weakness-analysis', async (req: Request, res: Response) => {
 
     const ai = getAIClient();
 
+    // No Gemini key: answer from the attempt itself instead of a scripted fiction.
     if (!ai) {
-      return res.json({
-        weakTopics: ['Ray Optics (Focal length & sign convention)', 'Thermodynamics (Adiabatic PV curve calculations)', 'Definite Integrals (King Property application)'],
-        strengths: ['Electrostatics & Gauss Law', 'Chemical Bonding', 'Matrices & Determinants'],
-        recommendation: 'Your speed in Physics was 2.4 min/question (optimal is 1.8 min). In Ray Optics, 3 mistakes were due to incorrect sign conventions in refraction at curved surfaces. Revise NCERT Chapter 9 derivations.',
-        speedInsight: 'Spent 14 mins on 2 tough math questions. In real exam, skip to single-line chemistry questions first.',
-        suggestedRevisionQueue: ['Ray Optics (Sign Convention & Lens Maker)', 'Definite Integrals (Properties 1 to 4)', 'Aldehydes & Ketones (Cannizzaro & Aldol mechanisms)'],
-      });
+      return res.json(
+        localWeaknessAnalysis({
+          score,
+          maxScore,
+          accuracy,
+          subjectScores,
+          incorrectDetails,
+          timeSpentSeconds: Number(rawAttempt.timeSpentSeconds) || undefined,
+          totalQuestions: Number(rawAttempt.totalQuestions) || undefined,
+        })
+      );
     }
 
     const prompt = `Analyze this student's exam attempt data and provide a high-precision weakness diagnostic:
@@ -2742,24 +2869,50 @@ Provide a structured JSON response with:
 4. "speedInsight": actionable time-management advice.
 5. "suggestedRevisionQueue": list of 3 high-yield topics to revise in the next 7 days.`;
 
-    const response = await ai.models.generateContent({
-      model: GEMINI_MODEL,
-      contents: prompt,
-      config: {
-        responseMimeType: 'application/json',
-      },
-    });
+    try {
+      const response = await ai.models.generateContent({
+        model: GEMINI_MODEL,
+        contents: prompt,
+        config: {
+          responseMimeType: 'application/json',
+        },
+      });
 
-    const parsed = parseAiJson(response.text);
-    res.json(parsed);
+      const parsed = parseAiJson(response.text) || {};
+      res.json({
+        weakTopics: Array.isArray(parsed.weakTopics) ? parsed.weakTopics : [],
+        strengths: Array.isArray(parsed.strengths) ? parsed.strengths : [],
+        recommendation: String(parsed.recommendation || 'Gemini returned no diagnosis text.'),
+        speedInsight: String(parsed.speedInsight || ''),
+        suggestedRevisionQueue: Array.isArray(parsed.suggestedRevisionQueue) ? parsed.suggestedRevisionQueue : [],
+        source: 'gemini',
+      });
+    } catch (err) {
+      console.warn('[weakness-analysis] Gemini call failed:', err);
+      // Same rule as the no-key path: fall back to the numbers the attempt
+      // actually recorded, never to a scripted diagnosis.
+      res.json(
+        localWeaknessAnalysis({
+          score,
+          maxScore,
+          accuracy,
+          subjectScores,
+          incorrectDetails,
+          timeSpentSeconds: Number(rawAttempt.timeSpentSeconds) || undefined,
+          totalQuestions: Number(rawAttempt.totalQuestions) || undefined,
+        })
+      );
+    }
   } catch (err) {
-    console.warn('[weakness-analysis] Gemini call failed:', err);
+    // Bad payload / unexpected error: say so instead of producing a diagnosis.
+    console.warn('[weakness-analysis] request failed:', err);
     res.json({
-      weakTopics: ['Ray Optics (Curved surfaces)', 'Thermodynamic work integrals', 'Definite Integrals'],
-      strengths: ['Electrostatics', 'Periodic Table', 'Coordinate Geometry'],
-      recommendation: 'Targeted revision in Optics formula applications will immediately boost your Physics score by 15-20 marks.',
-      speedInsight: 'Prioritize quick chemistry theory questions in the first 25 minutes of the test.',
-      suggestedRevisionQueue: ['Ray Optics Formula Sheet', 'Thermodynamics PV diagrams', 'Integration Properties'],
+      weakTopics: [],
+      strengths: [],
+      recommendation: 'The analysis could not run on the data sent, so there is nothing to report.',
+      speedInsight: '',
+      suggestedRevisionQueue: [],
+      source: 'unavailable',
     });
   }
 });
@@ -2774,22 +2927,11 @@ app.post('/api/ai/smart-revision', async (req: Request, res: Response) => {
     const ai = getAIClient();
 
     if (!ai) {
-      return res.json({
-        days: [
-          { day: 'Day 1 (Today)', subject: 'Physics', topic: 'Ray Optics - Lens Maker Formula & Prism', timeEstimate: '45 mins', taskType: 'PYQ Drill (15 Questions)' },
-          { day: 'Day 2', subject: 'Chemistry', topic: 'Aldehydes, Ketones & Carboxylic Acids', timeEstimate: '40 mins', taskType: 'NCERT In-text + Exemplar' },
-          { day: 'Day 3', subject: 'Mathematics', topic: 'Definite Integrals & King Property', timeEstimate: '50 mins', taskType: 'Targeted Practice' },
-          { day: 'Day 4', subject: 'Physics', topic: 'Thermodynamics & Carnot Engine', timeEstimate: '40 mins', taskType: 'Formula Revision & 10 PYQs' },
-          { day: 'Day 5', subject: 'Chemistry', topic: 'Coordination Compounds (CFT & Isomerism)', timeEstimate: '35 mins', taskType: 'High-Yield Flashcards' },
-          { day: 'Day 6', subject: 'Mathematics', topic: 'Vector & 3D Geometry (Shortest Distance)', timeEstimate: '45 mins', taskType: 'Speed Drill' },
-          { day: 'Day 7', subject: 'All', topic: 'Full Week 7-Day Spaced Repetition Mock Test', timeEstimate: '60 mins', taskType: 'Adaptive AI Test' },
-        ],
-        aiTip: 'Spaced repetition after 24 hours, 7 days, and 21 days converts short-term test memory into permanent retrieval during 3-hour CBT exams.',
-      });
+      return res.json(buildRevisionWeek(weakTopics, targetExam));
     }
 
     const prompt = `Generate a personalized 7-Day Spaced Repetition Revision Plan for a ${targetExam} student.
-Weak areas identified: ${(weakTopics.length ? weakTopics : ['Ray Optics', 'Definite Integrals', 'Organic Mechanisms']).join(', ')}
+Weak areas identified: ${weakTopics.length ? weakTopics.join(', ') : 'NONE — no weak topic has been recorded for this account. Say plainly that this is a general plan; do not invent one.'}
 Output valid JSON with structure:
 {
   "days": [
@@ -2798,29 +2940,70 @@ Output valid JSON with structure:
   "aiTip": "..."
 }`;
 
-    const response = await ai.models.generateContent({
-      model: GEMINI_MODEL,
-      contents: prompt,
-      config: { responseMimeType: 'application/json' },
-    });
-
-    res.json(parseAiJson(response.text));
+    try {
+      const response = await ai.models.generateContent({
+        model: GEMINI_MODEL,
+        contents: prompt,
+        config: { responseMimeType: 'application/json' },
+      });
+      res.json(parseAiJson(response.text));
+    } catch (err) {
+      console.warn('[smart-revision] Gemini call failed:', err);
+      // Fall back to the data-derived week, labelled as such.
+      res.json({ ...buildRevisionWeek(weakTopics, targetExam), source: 'local' });
+    }
   } catch (err) {
-    console.warn('[smart-revision] Gemini call failed:', err);
-    res.json({
-      days: [
-        { day: 'Day 1 (Today)', subject: 'Physics', topic: 'Ray Optics - Lens Maker Formula & Prism', timeEstimate: '45 mins', taskType: 'PYQ Drill (15 Questions)' },
-        { day: 'Day 2', subject: 'Chemistry', topic: 'Aldehydes, Ketones & Carboxylic Acids', timeEstimate: '40 mins', taskType: 'NCERT In-text + Exemplar' },
-        { day: 'Day 3', subject: 'Mathematics', topic: 'Definite Integrals & King Property', timeEstimate: '50 mins', taskType: 'Targeted Practice' },
-        { day: 'Day 4', subject: 'Physics', topic: 'Thermodynamics & Carnot Engine', timeEstimate: '40 mins', taskType: 'Formula Revision & 10 PYQs' },
-        { day: 'Day 5', subject: 'Chemistry', topic: 'Coordination Compounds (CFT & Isomerism)', timeEstimate: '35 mins', taskType: 'High-Yield Flashcards' },
-        { day: 'Day 6', subject: 'Mathematics', topic: 'Vector & 3D Geometry (Shortest Distance)', timeEstimate: '45 mins', taskType: 'Speed Drill' },
-        { day: 'Day 7', subject: 'All', topic: 'Full Week 7-Day Spaced Repetition Mock Test', timeEstimate: '60 mins', taskType: 'Adaptive AI Test' },
-      ],
-      aiTip: 'Spaced repetition after 24 hours, 7 days, and 21 days converts short-term test memory into permanent retrieval during 3-hour CBT exams.',
-    });
+    console.warn('[smart-revision] request failed:', err);
+    res.status(500).json({ error: 'Could not build a revision plan from the data sent.' });
   }
 });
+
+/**
+ * 7-day revision schedule built from what is actually known.
+ *
+ * The offline fallback used to hand back one hardcoded week of topics (Ray Optics,
+ * Aldehydes, Definite Integrals…) for every student on the platform, under a
+ * heading that called it a personalised plan. Now: if the caller supplied weak
+ * topics, they are what gets scheduled; otherwise the plan is a deliberately
+ * general rotation and says so.
+ */
+const buildRevisionWeek = (weakTopics: string[], targetExam: string) => {
+  const taskByKind = [
+    'PYQ Drill (15 Questions)',
+    'NCERT In-text + Exemplar',
+    'Targeted Practice',
+    'Formula Revision & 10 PYQs',
+    'High-Yield Flashcards',
+    'Speed Drill',
+  ];
+  const subjects = ['Physics', 'Chemistry', 'Mathematics'];
+  const focus = weakTopics.length ? weakTopics : subjects;
+  const personalised = weakTopics.length > 0;
+
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const topic = personalised
+      ? focus[i % focus.length]
+      : `General revision: rotate your own weakest chapter in ${subjects[i % 3]}`;
+    return {
+      day: i === 0 ? 'Day 1 (Today)' : `Day ${i + 1}`,
+      subject: personalised ? 'As flagged' : subjects[i % 3],
+      topic,
+      timeEstimate: i === 6 ? '60 mins' : `${40 + (i % 3) * 5} mins`,
+      taskType: i === 6 ? 'Full-length mixed test under exam timing' : taskByKind[i % taskByKind.length],
+    };
+  });
+
+  return {
+    days,
+    aiTip: personalised
+      ? `Spacing the flagged topics across the week — and revisiting each one 24 hours and 7 days later — beats re-reading it once for a ${targetExam} paper.`
+      : `No weak topics have been recorded for this account yet (finish a CBT attempt and open its analysis), so this is a general ${targetExam} rotation rather than a targeted plan.`,
+    personalised,
+    note: personalised
+      ? `Scheduled from ${weakTopics.length} flagged topic(s).`
+      : 'General plan: no weak-topic data was supplied with this request.',
+  };
+};
 
 // 9b. Study-content generator — flashcards + a mind map for one topic.
 //
@@ -2939,6 +3122,88 @@ ${subject} concept from the ${examType} syllabus (formulae, laws, named reaction
   }
 });
 
+/**
+ * Offline progress report, computed from the rows the client already has.
+ *
+ * This endpoint renders a report a parent reads about their child, so the previous
+ * canned text ("14.5 hours of practice", "accuracy improved 68% to 76%", "98%
+ * consistency", "On-track for 99+ Percentile") was the most damaging fabrication
+ * in the app: none of it came from the request, and the same paragraph was returned
+ * to every account. Every figure below is derived from `testHistory` /
+ * `syllabusProgress`, and anything absent is written as absent.
+ */
+const localProgressReport = (input: {
+  studentName: string;
+  testHistory: any[];
+  syllabusProgress: Record<string, any>;
+}) => {
+  const name = input.studentName && input.studentName !== 'Student' ? input.studentName : 'This student';
+  const attempts = input.testHistory.filter((a) => a && typeof a === 'object');
+  const accs = attempts
+    .map((a) => Number(a.accuracy))
+    .filter((n) => Number.isFinite(n));
+  const scores = attempts
+    .map((a) => ({ score: Number(a.score) || 0, max: Number(a.maxScore) || 0 }))
+    .filter((r) => r.max > 0)
+    .map((r) => Math.round((r.score / r.max) * 100));
+  const avgAcc = accs.length ? Math.round(accs.reduce((x, y) => x + y, 0) / accs.length) : null;
+  const trend = scores.length >= 2 ? scores[scores.length - 1] - scores[scores.length - 2] : null;
+  const best = scores.length ? Math.max(...scores) : null;
+
+  const progressValues = Object.values(input.syllabusProgress || {})
+    .map((v: any) => Number(typeof v === 'object' ? v?.status ?? v?.pct : v))
+    .filter((n) => Number.isFinite(n));
+  const completedCount = progressValues.filter((n) => n >= 100 || n === 2).length;
+
+  const subjectRows = attempts
+    .flatMap((a) => Object.entries((a?.subjectScores as Record<string, any>) || {}))
+    .map(([subject, row]: any) => ({ subject, attempted: Number(row?.attempted) || 0, correct: Number(row?.correct) || 0 }));
+  const bySubject = new Map<string, { attempted: number; correct: number }>();
+  for (const r of subjectRows) {
+    const prev = bySubject.get(r.subject) || { attempted: 0, correct: 0 };
+    bySubject.set(r.subject, { attempted: prev.attempted + r.attempted, correct: prev.correct + r.correct });
+  }
+  const rated = Array.from(bySubject.entries())
+    .filter(([, v]) => v.attempted > 0)
+    .map(([subject, v]) => ({ subject, pct: Math.round((v.correct / v.attempted) * 100), ...v }))
+    .sort((a, b) => b.pct - a.pct);
+
+  const keyStrengths = rated.length
+    ? rated.filter((r) => r.pct >= 70).slice(0, 3).map((r) => `${r.subject}: ${r.correct}/${r.attempted} correct across recorded attempts (${r.pct}%)`)
+    : [];
+  const areasNeedingSupport = rated.length
+    ? rated.filter((r) => r.pct < 70).slice(0, 3).map((r) => `${r.subject}: ${r.correct}/${r.attempted} correct (${r.pct}%)`)
+    : [];
+
+  return {
+    reportTitle: `Progress report from recorded attempts: ${name}`,
+    generatedDate: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+    executiveSummary: attempts.length
+      ? `${name} has ${attempts.length} test attempt(s) on record${avgAcc != null ? `, averaging ${avgAcc}% accuracy` : ''}${
+          best != null ? `, with the best single paper at ${best}% of its maximum` : ''
+        }${trend != null ? `, and the most recent attempt moved ${trend >= 0 ? 'up' : 'down'} ${Math.abs(trend)} point(s) versus the one before it` : ''}.`
+      : `${name} has no test attempts recorded yet, so there is nothing to summarise. This report will fill itself in once the first CBT is submitted.`,
+    attendanceAndEffort:
+      'Attendance is not part of the data sent to this endpoint, so no attendance figure is included here.',
+    keyStrengths: keyStrengths.length ? keyStrengths : ['No subject-level data recorded yet.'],
+    areasNeedingSupport: areasNeedingSupport.length
+      ? areasNeedingSupport
+      : rated.length
+      ? ['Every recorded subject is at or above 70% — raise question difficulty rather than revising the same material.']
+      : ['No per-subject breakdown was recorded for these attempts.'],
+    parentActionableAdvice: attempts.length
+      ? 'Ask which specific questions went wrong rather than what the score was; the subject split above shows where a short daily review would pay off.'
+      : 'Set up a fixed daily study slot and finish one test attempt; advice is generic until there is data to react to.',
+    institutionRating: avgAcc != null
+      ? `${avgAcc}% mean accuracy over ${attempts.length} attempt(s) — derived from recorded tests only, not a rank`
+      : 'Not rated: no attempts on record',
+    syllabusNote: progressValues.length
+      ? `${completedCount} of ${progressValues.length} tracked syllabus item(s) marked complete`
+      : 'No syllabus tracker entries were supplied',
+    source: 'local',
+  };
+};
+
 // 10. Parent / Institution Progress Guard Report
 app.post('/api/ai/progress-report', async (req: Request, res: Response) => {
   try {
@@ -2950,16 +3215,7 @@ app.post('/api/ai/progress-report', async (req: Request, res: Response) => {
     const ai = getAIClient();
 
     if (!ai) {
-      return res.json({
-        reportTitle: `Weekly Progress Guard Report: ${studentName}`,
-        generatedDate: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-        executiveSummary: `${studentName} demonstrated solid dedication this week, logging 14.5 hours of active CBT practice across 6 mock tests and completing 42 PYQs. Overall accuracy improved from 68% to 76%.`,
-        attendanceAndEffort: '98% consistency with 6 consecutive days meeting the 2-hour daily study goal.',
-        keyStrengths: ['Consistent performance in Mathematics (82% accuracy)', 'Fast question picking in Physical Chemistry'],
-        areasNeedingSupport: ['Physics Ray Optics sign conventions (score dropped by 12% in optics section)', 'Needs to revise Class 11 Mechanics formulas before next weekend assessment'],
-        parentActionableAdvice: 'Encourage student to do a calm 30-minute formula review before sleeping, and avoid back-to-back late night CBT simulations.',
-        institutionRating: 'A (On-track for 99+ Percentile with targeted optics revision)',
-      });
+      return res.json(localProgressReport({ studentName, testHistory, syllabusProgress }));
     }
 
     const prompt = `You are the AI Academic Counselor on School-Connect.
@@ -2977,25 +3233,21 @@ Return valid JSON with keys:
 - "parentActionableAdvice"
 - "institutionRating"`;
 
-    const response = await ai.models.generateContent({
-      model: GEMINI_MODEL,
-      contents: prompt,
-      config: { responseMimeType: 'application/json' },
-    });
-
-    res.json(parseAiJson(response.text));
+    try {
+      const response = await ai.models.generateContent({
+        model: GEMINI_MODEL,
+        contents: prompt,
+        config: { responseMimeType: 'application/json' },
+      });
+      res.json(parseAiJson(response.text));
+    } catch (err) {
+      console.warn('[progress-report] Gemini call failed:', err);
+      // Same honesty rule as the no-key path: derive from the rows, never narrate.
+      res.json(localProgressReport({ studentName, testHistory, syllabusProgress }));
+    }
   } catch (err) {
-    console.warn('[progress-report] Gemini call failed:', err);
-    res.json({
-      reportTitle: `Weekly Progress Guard Report: Student`,
-      generatedDate: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-      executiveSummary: `Student demonstrated solid dedication this week with continuous CBT mock test practice and formula drills.`,
-      attendanceAndEffort: '98% study consistency.',
-      keyStrengths: ['Consistent performance in Core Subjects', 'Active PYQ completion'],
-      areasNeedingSupport: ['High yield formula memorization and negative marking control'],
-      parentActionableAdvice: 'Maintain regular revision cycles after each mock test attempt.',
-      institutionRating: 'A (Active Learner)',
-    });
+    console.warn('[progress-report] request failed:', err);
+    res.status(500).json({ error: 'Could not build the progress report from the data sent.' });
   }
 });
 
@@ -3021,6 +3273,7 @@ app.post('/api/ai/explain-question', async (req: Request, res: Response) => {
     if (!ai) {
       return res.json({
         conceptTitle: `${subject} - ${chapter}`,
+        note: 'No AI provider is configured on this server (set GEMINI_API_KEY or FREEAI_API_KEY in .env and restart), so this is general exam technique — not a worked solution of your question.',
         intuition: 'This question tests direct physical reasoning coupled with dimensional sanity checking and boundary condition application.',
         stepByStepSolution: [
           'Step 1: Identify the given values and standard SI units.',

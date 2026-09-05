@@ -30,6 +30,12 @@ export interface QuestionExplanationResponse {
   stepByStepSolution: string[];
   shortcutTrick: string;
   commonPitfall: string;
+  /**
+   * Present when the server could not really solve this question (no AI provider
+   * configured) and returned general technique instead — the UI shows it so the
+   * student does not read boilerplate as a worked solution.
+   */
+  note?: string;
 }
 
 export interface WeaknessAnalysis {

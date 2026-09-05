@@ -2082,25 +2082,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   // Drop typing markers nobody has refreshed in the last 5 seconds.
+  //
+  // Deliberately mounted once rather than re-created whenever `typingPeers`
+  // changes: with the old dependency list every inbound pulse tore the interval
+  // down and started a fresh one, so a steadily-typing peer could keep the stale
+  // "…" marker alive far longer than the intended five seconds.
   useEffect(() => {
-    const ids = Object.keys(typingPeers);
-    if (ids.length === 0) return;
     const timer = window.setInterval(() => {
       const cutoff = Date.now() - 5000;
       setTypingPeers((prev) => {
+        if (Object.keys(prev).length === 0) return prev;
         let changed = false;
         const next: Record<string, { name: string; at: number }[]> = {};
         for (const [channelId, peers] of Object.entries(prev)) {
           const live = peers.filter((peer) => peer.at > cutoff);
           if (live.length !== peers.length) changed = true;
           if (live.length) next[channelId] = live;
-          else changed = true;
         }
         return changed ? next : prev;
       });
     }, 2500);
     return () => window.clearInterval(timer);
-  }, [typingPeers]);
+  }, []);
 
   const applyRemoteTyping = (payload: { channelId: string; userId: string; name: string; at: number }) => {
     if (!payload?.channelId || payload.userId === currentUser.id) return;
@@ -2581,10 +2584,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         currentUser.id
       );
       addAIMessage({ sender: 'ai', text: reply });
-    } catch {
+    } catch (err) {
+      // Honest failure, not a made-up "quick take" dressed up as an answer.
+      const why = String((err as Error)?.message || 'the AI service did not respond').slice(0, 160);
       addAIMessage({
         sender: 'ai',
-        text: `Here's a quick take on "${promptText}". Tell me the subject & chapter and I'll go deeper with a derivation, a shortcut, and the common pitfall.`,
+        text: `That request did not go through — ${why}. Ask again, or set GEMINI_API_KEY / FREEAI_API_KEY in .env and restart the server.`,
       });
     } finally {
       setIsAILoading(false);

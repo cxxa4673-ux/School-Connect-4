@@ -112,18 +112,29 @@ export const FriendsView: React.FC = () => {
   const isDemoAccount = currentUser.id === 'user_stu_1';
 
   const submitRequest = async () => {
+    if (busy) return; // one lookup at a time, or two clicks make two rows
     setBusy(true);
-    const res = await sendFriendRequest(idInput, nameInput);
-    setBusy(false);
-    setFeedback({ kind: res.ok ? 'ok' : 'err', text: res.message });
-    if (res.ok) {
-      setIdInput('');
-      setNameInput('');
+    try {
+      const res = await sendFriendRequest(idInput, nameInput);
+      setFeedback({ kind: res.ok ? 'ok' : 'err', text: res.message });
+      if (res.ok) {
+        setIdInput('');
+        setNameInput('');
+      }
+    } catch (err) {
+      setFeedback({ kind: 'err', text: `Could not check that ID: ${(err as Error)?.message || 'unexpected error'}` });
+    } finally {
+      setBusy(false);
     }
   };
 
   const startPact = async (rowId: string) => {
-    const channelId = await messageFriend(rowId);
+    let channelId: string | null = null;
+    try {
+      channelId = await messageFriend(rowId);
+    } catch {
+      channelId = null;
+    }
     const row = friendRows.find((r) => r.id === rowId);
     if (!channelId || !row) {
       setFeedback({ kind: 'err', text: 'Could not open the chat channel for this friend. Try Message first.' });
@@ -453,8 +464,12 @@ export const FriendsView: React.FC = () => {
                   <button
                     className="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition"
                     onClick={async () => {
-                      const res = await sendFriendRequest(cm.schoolConnectId, cm.name);
-                      setFeedback({ kind: res.ok ? 'ok' : 'err', text: res.message });
+                      try {
+                        const res = await sendFriendRequest(cm.schoolConnectId, cm.name);
+                        setFeedback({ kind: res.ok ? 'ok' : 'err', text: res.message });
+                      } catch {
+                        setFeedback({ kind: 'err', text: 'The directory lookup failed. Try again in a moment.' });
+                      }
                     }}
                   >
                     Add

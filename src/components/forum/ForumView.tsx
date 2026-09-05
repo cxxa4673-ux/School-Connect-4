@@ -91,7 +91,10 @@ export const ForumView: React.FC = () => {
   };
 
   const askInChat = (thread: ForumThread) => {
-    const channel = channels[0];
+    // This used to post into `channels[0]`, i.e. whichever conversation happened to
+    // sort first — quite often a private parent or 1:1 teacher chat. A question
+    // asked "to the class" must only ever land in a class channel.
+    const channel = channels.find((c) => c.type === 'class_group') || null;
     if (!channel) {
       setCurrentView('doubt-chat');
       return;

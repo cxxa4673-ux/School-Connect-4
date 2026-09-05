@@ -1283,8 +1283,8 @@ export const DoubtChatSystem: React.FC = () => {
                             msg.text && <p className="whitespace-pre-line text-[13px]">{msg.text}</p>
                           )}
 
-                          {/* Render Multimedia Attachments */}
-                          {msg.attachments && msg.attachments.length > 0 && (
+                          {/* Render Multimedia Attachments (a recalled message keeps nothing) */}
+                          {!msg.isDeleted && msg.attachments && msg.attachments.length > 0 && (
                             <div className="mt-2.5 space-y-2 border-t border-white/15 pt-2">
                               {msg.attachments.map((att) => {
                                 // 1. Audio Note
@@ -1460,7 +1460,8 @@ export const DoubtChatSystem: React.FC = () => {
                           </div>
                         </div>
 
-                        {/* Floating Quick Reaction Trigger */}
+                        {/* Floating Quick Reaction Trigger (not on a recalled message) */}
+                        {!msg.isDeleted && (
                         <div
                           className={`opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 px-1 ${
                             isMine ? 'justify-end' : 'justify-start'
@@ -1477,6 +1478,7 @@ export const DoubtChatSystem: React.FC = () => {
                             </button>
                           ))}
                         </div>
+                        )}
 
                         {/* Display Reactions */}
                         {reactions.length > 0 && (

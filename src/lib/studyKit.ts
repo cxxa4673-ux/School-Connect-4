@@ -377,6 +377,90 @@ export function analyzeStudyPatterns(
   };
 }
 
+/* ------------------------------------------------------------------ *
+ * AI context, derived instead of invented
+ * ------------------------------------------------------------------ */
+
+export interface LearnerAiContext {
+  attemptsCount: number;
+  /** Mean of the recorded accuracies, or null when nothing has been attempted. */
+  avgAccuracyPct: number | null;
+  /** Latest attempt as a percentage of its maximum, or null. */
+  lastScorePct: number | null;
+  /** Subjects with >= 3 attempted questions and under 60% correct. */
+  weakSubjects: string[];
+  /** Topics the AI analysis already flagged on a past attempt. */
+  weakTopics: string[];
+}
+
+/**
+ * Summarise what this account has ACTUALLY done, for the AI tutor's context.
+ *
+ * The assistant used to send a hardcoded `accuracy: '80%'` and a fixed weak-topic
+ * list for every user, and — worse — print invented scores ("their mock score is
+ * 240/300") whenever a request failed. Everything here is computed from stored
+ * attempts, and anything unknown stays null so the caller can say "no data yet".
+ */
+export function learnerAiContext(attempts: TestAttempt[] = []): LearnerAiContext {
+  const rows = (Array.isArray(attempts) ? attempts : []).filter((a) => a && typeof a === 'object');
+  if (rows.length === 0) {
+    return { attemptsCount: 0, avgAccuracyPct: null, lastScorePct: null, weakSubjects: [], weakTopics: [] };
+  }
+
+  const accuracies = rows.map((a) => Number(a.accuracy)).filter((n) => Number.isFinite(n) && n >= 0);
+  const stamp = (a: TestAttempt) =>
+    new Date((a as any).completedAt || (a as any).createdAt || 0).getTime() || 0;
+  const newest = [...rows].sort((a, b) => stamp(b) - stamp(a))[0];
+  const lastScorePct =
+    newest && Number(newest.maxScore) > 0
+      ? Math.round((Number(newest.score) / Number(newest.maxScore)) * 100)
+      : null;
+
+  const bySubject = new Map<string, { attempted: number; correct: number }>();
+  for (const a of rows) {
+    for (const [subject, row] of Object.entries(a.subjectScores || {})) {
+      const cur = bySubject.get(subject) || { attempted: 0, correct: 0 };
+      cur.attempted += Number((row as any)?.attempted) || 0;
+      cur.correct += Number((row as any)?.correct) || 0;
+      bySubject.set(subject, cur);
+    }
+  }
+  const weakSubjects = Array.from(bySubject.entries())
+    .filter(([, v]) => v.attempted >= 3 && v.correct / v.attempted < 0.6)
+    .sort((a, b) => a[1].correct / a[1].attempted - b[1].correct / b[1].attempted)
+    .map(([subject]) => subject);
+
+  // Count the questions that were actually got wrong, by chapter/topic.
+  const tally = new Map<string, number>();
+  for (const a of rows) {
+    for (const row of ((a as any).incorrectDetails || []) as Array<Record<string, unknown>>) {
+      if (!row || typeof row !== 'object') continue;
+      const named =
+        [row.chapter, row.topic].filter(Boolean).join(' · ') || 'Unlabelled questions';
+      const label = `${row.subject ? `${row.subject} — ` : ''}${named}`;
+      tally.set(label, (tally.get(label) || 0) + 1);
+    }
+  }
+  const counted = Array.from(tally.entries())
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6)
+    .map(([label, n]) => `${label} (${n} wrong)`);
+  const weakTopics = (counted.length
+    ? counted
+    : Array.from(new Set(rows.flatMap((a) => a.aiAnalysis?.weakTopics || [])))
+  ).slice(0, 6);
+
+  return {
+    attemptsCount: rows.length,
+    avgAccuracyPct: accuracies.length
+      ? Math.round(accuracies.reduce((x, y) => x + y, 0) / accuracies.length)
+      : null,
+    lastScorePct,
+    weakSubjects,
+    weakTopics,
+  };
+}
+
 export function formatHour(hour: number): string {
   const h = ((hour % 24) + 24) % 24;
   const suffix = h < 12 ? 'AM' : 'PM';
