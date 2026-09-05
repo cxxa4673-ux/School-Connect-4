@@ -1709,7 +1709,8 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
       </div>
     `;
 
-    const emailSent = (await sendEmail(cleanEmail, subject, html)).ok;
+    const emailResult = await sendEmail(cleanEmail, subject, html);
+    const emailSent = emailResult.ok;
 
     // If Supabase REST is available, trigger resetPasswordForEmail as well
     const supabase = getSupabaseRest();
@@ -1721,6 +1722,23 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
       }
     }
 
+    // In development the code is echoed back (devOtpForResponse), so the flow is
+    // still exercisable. In production nothing can be handed out, so claiming
+    // `ok: true` here left the user waiting for an email that was never sent and
+    // with no way to learn why. Answer with the truth instead.
+    const devOtp = devOtpForResponse('password-reset', cleanEmail, otp);
+    if (!emailSent && !devOtp) {
+      resetOtpStore.delete(cleanEmail);
+      return res.status(503).json({
+        ok: false,
+        emailSent: false,
+        error:
+          emailResult.reason === 'no-provider'
+            ? 'This server has no email provider configured (EMAIL_API_KEY), so a reset code cannot be delivered. Ask an administrator to configure one.'
+            : `The email provider was configured but the send failed (${emailResult.detail || 'unknown error'}), so no reset code was delivered. Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`,
+      });
+    }
+
     res.json({
       ok: true,
       emailSent,
@@ -1728,7 +1746,7 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
         ? `A 6-digit password reset code has been emailed to ${cleanEmail}.`
         : `Reset code generated for ${cleanEmail}.`,
       // FIX (A3.1): dev-only, never in production — see devOtpForResponse().
-      devOtp: devOtpForResponse('password-reset', cleanEmail, otp),
+      devOtp,
     });
   } catch (err: any) {
     console.error('[forgot-password] Error:', err);
@@ -2072,16 +2090,28 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
       });
     }
 
+    // Same rule as /api/auth/forgot-password: if the code reached nobody and
+    // cannot be handed back as a dev code either, this is a failure, not an
+    // `ok: true` with an apologetic message. Answering success here moved the UI
+    // on to the code-entry step, where the user waited for a code that no
+    // delivery path had produced.
+    const loginDevOtp = devOtpForResponse('login', cleanIdentifier, otp);
+    if (isEmail && !sent && !loginDevOtp) {
+      loginOtpStore.delete(cleanIdentifier);
+      return res.status(503).json({
+        ok: false,
+        emailSent: false,
+        channel: 'email',
+        error: emailFailure
+          ? `The email provider was configured but the send failed (${emailFailure}), so no login code was delivered. Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`
+          : 'This server has no email provider configured (EMAIL_API_KEY), so a login code cannot be delivered.',
+      });
+    }
+
     res.json({
       ok: true,
       emailSent: sent,
       channel: isEmail ? 'email' : 'phone',
-      // Three honest outcomes, not one blanket "not configured": the code was
-      // delivered, no provider is configured at all, or a provider WAS
-      // configured and rejected/failed the send. The last one used to be
-      // reported as the second, which sent people looking for a missing
-      // EMAIL_API_KEY when the real problem was a bad key or an unverified
-      // EMAIL_FROM_EMAIL sender.
       message: isEmail
         ? sent
           ? `A 6-digit login code has been sent to ${cleanIdentifier}.`
@@ -2090,7 +2120,7 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
             : `No email provider is configured (EMAIL_API_KEY), so nothing was actually sent to ${cleanIdentifier}.`
         : `A 6-digit code was sent to ${cleanIdentifier} via the configured SMS sender.`,
       // FIX (A3.1): dev-only, never in production — see devOtpForResponse().
-      devOtp: devOtpForResponse('login', cleanIdentifier, otp),
+      devOtp: loginDevOtp,
     });
   } catch (err: any) {
     console.error('[send-login-otp] Error:', err);
@@ -2161,12 +2191,36 @@ app.post('/api/auth/resend-verification', async (req: Request, res: Response) =>
     }
 
     const supabase = getSupabaseRest();
+    let resendError = '';
     if (supabase) {
       try {
-        await (supabase.auth as any)?.resend?.({ type: 'signup', email: cleanEmail });
+        const r = await (supabase.auth as any)?.resend?.({ type: 'signup', email: cleanEmail });
+        // supabase-js reports a failed resend as `{ error }`, not a throw, so
+        // swallowing only the exception meant a rejected resend (rate limit,
+        // unknown address) was still reported to the user as delivered.
+        if (r?.error) resendError = String(r.error.message || r.error);
       } catch (err: any) {
+        resendError = String(err?.message || err);
         console.warn('[resend-verification] Supabase resend error:', err?.message);
       }
+    }
+
+    // Without the privileged client nothing was sent at all, and the old
+    // unconditional "Verification instructions sent to …" sent people to an
+    // inbox that was always empty.
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        error:
+          'This server cannot resend verification emails: SUPABASE_SERVICE_ROLE_KEY is not configured. ' +
+          'Sign up again to receive a fresh code, or ask an administrator to configure the key.',
+      });
+    }
+    if (resendError) {
+      return res.status(502).json({
+        ok: false,
+        error: `Supabase refused to resend the verification email: ${resendError}`,
+      });
     }
 
     res.json({
@@ -2227,12 +2281,19 @@ const ANSWER_COLUMNS_REMOVED = 'id,test_id,subject,chapter,topic,exam_type,year,
 app.post('/api/tests/:testId/start', async (req: Request, res: Response) => {
   try {
     const testId = sanitizeString(req.params.testId, 120);
-    const supabase = getSupabaseRest();
+    // Public metadata only, so the anon key is enough (see getSupabaseAnonRest).
+    // Falling back to the privileged client keeps this working on deployments
+    // that only set SUPABASE_SERVICE_ROLE_KEY.
+    const supabase = getSupabaseAnonRest() || getSupabaseRest();
     if (!supabase) {
       return res.status(503).json({
         error: 'Backend not configured',
         code: 'BACKEND_NOT_CONFIGURED',
-        message: 'Supabase is not configured. Run in demo mode instead.',
+        // This used to read "Supabase is not configured", which was simply false
+        // on a deployment that had a project URL and anon key but no secret key —
+        // the exact configuration a public, read-only route like this one needs.
+        message:
+          'No Supabase credentials on the server. Set SUPABASE_URL + SUPABASE_ANON_KEY (or SUPABASE_SERVICE_ROLE_KEY) to serve real tests, or run in demo mode instead.',
       });
     }
     // Fetch the test metadata (no answers).
@@ -2437,6 +2498,32 @@ export function getSupabaseRest(): SupabaseClient | null {
 /** True when the privileged backend calls (scoring, password reset) can work. */
 export function hasPrivilegedBackend(): boolean {
   return Boolean(envValue('SUPABASE_SERVICE_ROLE_KEY'));
+}
+
+/**
+ * Read-only client on the ANON key, for endpoints that serve nothing the
+ * database does not already publish to anon/authenticated.
+ *
+ * Why this exists separately from getSupabaseRest(): that one requires
+ * SUPABASE_SERVICE_ROLE_KEY, so an endpoint that used it was switched off
+ * entirely on any deployment without the secret key — even when every column it
+ * reads is covered by a public RLS policy. /api/tests/:id/start is exactly that
+ * case: `tests` has `anon_select_tests ... USING (true)`, and migration 004
+ * grants anon SELECT on precisely the non-answer columns this route selects
+ * (`ANSWER_COLUMNS_REMOVED`), keeping correct_option_index / numerical_answer /
+ * explanation server-side only.
+ *
+ * Never use this for the answer key or any privileged write — use
+ * getSupabaseRest() for those, and let them 503 honestly when the secret key is
+ * absent.
+ */
+export function getSupabaseAnonRest(): SupabaseClient | null {
+  const anonKey = envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY');
+  if (!anonKey) return null;
+  const rawUrl = envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL');
+  const url = rawUrl.trim().replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
+  if (!url) return null;
+  return createSupabaseClient(url, anonKey, { auth: { persistSession: false } });
 }
 
 // =============================================================================
