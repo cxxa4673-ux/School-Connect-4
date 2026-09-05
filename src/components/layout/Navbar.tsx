@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { getStorageMode } from '../../lib/config';
+import { isDemoSessionActive } from '../../lib/config';
 import { ExamType, UserRole } from '../../types';
 import {
   GraduationCap,
@@ -337,10 +337,11 @@ export const Navbar: React.FC = () => {
             <span className="font-semibold">Connect AI</span>
           </AnimatedButton>
 
-          {/* Role Switcher Dropdown — demo/local + DEV build ONLY. Hidden in
-              production ALWAYS (import.meta.env.DEV is false at build time), so
-              a deployed site never shows it even without Supabase configured. */}
-          {getStorageMode() === 'local' && import.meta.env.DEV && (
+          {/* Role Switcher Dropdown — DEMO only. Shown in local/demo mode, in
+              dev builds, OR when the visitor explicitly launched the demo
+              (?demo=1 / "Explore demo"), so the hosted preview can browse every
+              role dashboard. Matches switchRole() enforcement exactly. */}
+          {isDemoSessionActive() && (
           <div className="relative">
             <button
               onClick={handleRoleButtonClick}

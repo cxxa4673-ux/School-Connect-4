@@ -59,7 +59,7 @@ import {
 } from '../lib/userScope';
 import { fetchCollection, fetchQuestionsSafe, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete } from '../services/dataService';
 import { subscribeToChatMessages, subscribeAuth } from '../lib/supabase';
-import { getStorageMode as getStorageModeFromConfig } from '../lib/config';
+import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive } from '../lib/config';
 import { trackEvent } from '../lib/analytics';
 
 /**
@@ -1167,13 +1167,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Switch role helper
   const switchRole = (role: UserRole) => {
     // Role switching is a DEMO convenience (a real Supabase account's role comes
-    // from its authenticated profile). It is enabled in local/demo mode, in dev
-    // builds, OR whenever the user explicitly launched the demo via the
-    // ?demo=1 / "Explore demo" button — the last one lets the hosted preview
-    // showcase every role dashboard without a live backend.
-    const demoMode = getStorageModeFromConfig() === 'local';
-    const demoRequested = sessionStorage.getItem('sc_dev_demo') === '1';
-    if (!demoMode && !import.meta.env.DEV && !demoRequested) return;
+    // from its authenticated profile). The exact rule lives in isDemoSessionActive
+    // so the UI gates (Navbar dropdown, mobile profile tab) and this enforcement
+    // never disagree.
+    if (!isDemoSessionActive()) return;
     if (INITIAL_PROFILES[role]) {
       setCurrentUser(INITIAL_PROFILES[role]);
       // Demo preset = immediate access (no credentials needed in demo mode).

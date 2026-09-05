@@ -93,6 +93,7 @@ vi.mock('../../lib/config', () => ({
   isSupabaseConfigured: () => false,
   getSupabaseUrl: () => '',
   getSupabaseAnonKey: () => '',
+  isDemoSessionActive: () => true,
 }));
 
 vi.mock('../../services/authService', () => ({

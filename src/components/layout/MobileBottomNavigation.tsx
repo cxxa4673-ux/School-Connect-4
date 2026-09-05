@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp, AppView } from '../../context/AppContext';
-import { getStorageMode } from '../../lib/config';
+import { isDemoSessionActive } from '../../lib/config';
 import { LayoutDashboard, BookOpen, Sparkles, Users, GraduationCap, Building2, MessageCircle } from 'lucide-react';
 
 export const MobileBottomNavigation: React.FC = () => {
@@ -131,7 +131,7 @@ export const MobileBottomNavigation: React.FC = () => {
       {/* 5. PROFILE & ROLE SWITCHER TAB (role-switch only in demo/local mode) */}
       <button
         id="mobile-nav-profile-tab"
-        onClick={() => { if (getStorageMode() === 'local' && import.meta.env.DEV) setIsRoleSheetOpen(true); }}
+        onClick={() => { if (isDemoSessionActive()) setIsRoleSheetOpen(true); }}
         className="flex flex-col items-center justify-center py-1 px-2 rounded-2xl transition-all duration-200 min-w-[56px] min-h-[44px] active:scale-95 relative cursor-pointer text-slate-400 hover:text-slate-200"
       >
         <div className="relative flex items-center justify-center shrink-0">
