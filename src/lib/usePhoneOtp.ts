@@ -30,6 +30,7 @@ import {
   type PhoneOtpProvider,
   type PhoneOtpVerifyResult,
 } from '../services/authService';
+import { getStorageMode } from './config';
 
 export type PhoneOtpStatus = 'idle' | 'sending' | 'sent' | 'verifying' | 'signed-in' | 'error';
 
@@ -77,7 +78,7 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
   const [sentTo, setSentTo] = useState('');
   const [devOtp, setDevOtp] = useState('');
 
-  const provider = activePhoneProvider();
+  const provider = activePhoneProvider() ?? (getStorageMode() === 'local' ? 'local' : null);
   const busy = status === 'sending' || status === 'verifying';
 
   // Latest values for callbacks that outlive a render (the interval, the

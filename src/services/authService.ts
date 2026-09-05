@@ -542,7 +542,11 @@ export async function signin(email: string, password: string): Promise<AuthResul
 export async function signInWithGoogle(): Promise<AuthResult> {
   const supabase = getSupabase();
   if (getStorageMode() !== 'supabase' || !supabase) {
-    return { ok: false, error: 'Google sign-in needs a connected Supabase project. Use email/password in demo mode.' };
+    return {
+      ok: false,
+      error:
+        'Google sign-in needs a connected Supabase project — set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env, then enable the Google provider in the Supabase dashboard. In demo mode, sign in with your mobile number or email instead.',
+    };
   }
   try {
     const { error } = await supabase.auth.signInWithOAuth({
@@ -560,7 +564,11 @@ export async function signInWithGoogle(): Promise<AuthResult> {
 export async function signInWithGithub(): Promise<AuthResult> {
   const supabase = getSupabase();
   if (getStorageMode() !== 'supabase' || !supabase) {
-    return { ok: false, error: 'GitHub sign-in needs a connected Supabase project. Use email/password in demo mode.' };
+    return {
+      ok: false,
+      error:
+        'GitHub sign-in needs a connected Supabase project — set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env, then enable the GitHub provider in the Supabase dashboard. In demo mode, sign in with your mobile number or email instead.',
+    };
   }
   try {
     const { error } = await supabase.auth.signInWithOAuth({

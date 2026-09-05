@@ -152,7 +152,15 @@ export const PhoneOtpForm: React.FC<{
           }
         >
           <span>Demo inbox — no real SMS is sent here. Your code:</span>
-          <strong className={`font-mono tracking-[0.3em] text-sm shrink-0 ${variant === 'light' ? '' : 'text-amber-100'}`}>{otp.devOtp}</strong>
+          <button
+            type="button"
+            onClick={() => otp.setCode(otp.devOtp)}
+            title="Tap to fill the code"
+            aria-label={`Fill in the demo code ${otp.devOtp}`}
+            className={`font-mono tracking-[0.3em] text-sm font-bold shrink-0 ${variant === 'light' ? 'hover:text-indigo-900' : 'text-amber-100 hover:text-white'}`}
+          >
+            {otp.devOtp}
+          </button>
         </div>
       )}
 
