@@ -1,7 +1,8 @@
 import React from 'react';
 import { useApp, AppView } from '../../context/AppContext';
+import { useStudy } from '../../context/StudyContext';
 import { todaysGoals } from '../../lib/dailyGoals';
-import { LayoutDashboard, BookOpen, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Activity, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings } from 'lucide-react';
+import { LayoutDashboard, BookOpen, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Activity, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings, Network, BarChart3, UserPlus, MessagesSquare } from 'lucide-react';
 
 interface NavItem {
   id: AppView;
@@ -28,6 +29,10 @@ export const Sidebar: React.FC = () => {
     channels,
     childDisplayName,
   } = useApp();
+
+  // Study-layer badges come from the real saved data (decks, maps, requests,
+  // groups, unanswered threads) — never a fixed string.
+  const { dueCount, mindMaps, incomingRequests, studyGroups, forumThreads } = useStudy();
 
   // Pending goals for TODAY only — older unfinished goals are not today's debt.
   const activeGoalsCount = todaysGoals(dailyGoals).filter((g) => !g.isDone).length;
@@ -80,7 +85,8 @@ export const Sidebar: React.FC = () => {
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'doubt-chat', label: 'Chat', icon: HelpCircle },
     { id: 'syllabus', label: 'Syllabus Tracker', icon: MapPin, badge: syllabusBadge, badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
-    { id: 'revise', label: 'Revise & Flashcards', icon: RotateCcw, badge: 'High Yield', badgeColor: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30' },
+    { id: 'revise', label: 'Revise & Flashcards', icon: RotateCcw, badge: dueCount > 0 ? `${dueCount} due` : 'Up to date', badgeColor: dueCount > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'mind-maps', label: 'Mind Maps', icon: Network, badge: mindMaps.length > 0 ? mindMaps.length : undefined },
     { id: 'study', label: 'Study', icon: BookOpen },
     { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion, badge: '2025 Live', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'test-series', label: 'Test Series & CBT Engine', icon: Timer, badge: 'CBT Mode', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
@@ -90,8 +96,15 @@ export const Sidebar: React.FC = () => {
     { id: 'student-marketplace', label: 'Browse Study Materials', icon: ShoppingBag, badge: 'New', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
   ];
 
+  const studentCommunityItems: NavItem[] = [
+    { id: 'friends', label: 'Friends', icon: UserPlus, badge: incomingRequests.length > 0 ? `${incomingRequests.length} new` : undefined, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'study-groups', label: 'Study Groups', icon: Users, badge: studyGroups.length > 0 ? studyGroups.length : undefined },
+    { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare, badge: forumThreads.length > 0 ? forumThreads.length : 'Start one' },
+  ];
+
   const studentToolsItems: NavItem[] = [
     { id: 'daily-goals', label: 'Daily Goals', icon: CheckSquare, badge: activeGoalsCount > 0 ? `${activeGoalsCount} Left` : 'Done', badgeColor: activeGoalsCount > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'analytics', label: 'Study Analytics', icon: BarChart3, badge: 'Heatmap', badgeColor: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' },
     { id: 'dashboard', label: 'Preparation Tracker', icon: Activity },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
   ];
@@ -105,6 +118,8 @@ export const Sidebar: React.FC = () => {
     { id: 'parent-tests', label: 'CBT Test Scorecards', icon: Award, badge: totalAttempts },
     { id: 'parent-link', label: 'Linked Child Accounts', icon: Link2, badge: currentUser.linkedChildIds?.length || 1 },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
+    { id: 'study-groups', label: 'Study Groups', icon: Users },
+    { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare },
   ];
 
   // Teacher Role Navigation Items
@@ -116,6 +131,8 @@ export const Sidebar: React.FC = () => {
     { id: 'teacher-create-question', label: '+ Add Question / PYQ', icon: FilePlus },
     { id: 'teacher-create-test', label: '+ Compose Test', icon: Timer },
     { id: 'teacher-marketplace', label: 'Content Marketplace', icon: ShoppingBag, badge: marketplaceBadge, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'study-groups', label: 'Study Groups', icon: Users, badge: studyGroups.length > 0 ? studyGroups.length : undefined },
+    { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare, badge: forumThreads.length > 0 ? forumThreads.length : undefined },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
   ];
 
@@ -278,6 +295,14 @@ export const Sidebar: React.FC = () => {
               </div>
               {renderNavList(studentToolsItems, 'blue')}
             </div>
+
+            <div className="space-y-1">
+              <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+                <span>Community</span>
+                <Users className="w-3 h-3 text-slate-500" />
+              </div>
+              {renderNavList(studentCommunityItems, 'blue')}
+            </div>
           </>
         )}
 
@@ -324,7 +349,17 @@ export const Sidebar: React.FC = () => {
               <span>AI Progress Guard</span>
             </div>
             <p className="text-[11px] text-slate-400 leading-snug">
-              Weak topic detected: <strong className="text-slate-200">Ray Optics</strong>. 7-day spaced repetition is queued.
+              {dueCount > 0 ? (
+                <>
+                  <strong className="text-slate-200">{dueCount} flashcard{dueCount === 1 ? '' : 's'}</strong> due for review today.
+                </>
+              ) : activeGoalsCount > 0 ? (
+                <>
+                  <strong className="text-slate-200">{activeGoalsCount} goal{activeGoalsCount === 1 ? '' : 's'}</strong> still open today.
+                </>
+              ) : (
+                <>Revision queue is clear — finish a test to generate new weak-topic cards.</>
+              )}
             </p>
           </div>
         )}

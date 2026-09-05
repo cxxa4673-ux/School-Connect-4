@@ -43,6 +43,17 @@ vi.mock('../../context/AppContext', () => ({
   useApp: () => ({ ...state }),
 }));
 
+// Sidebar reads study-layer badges (due cards, maps, requests, groups, threads).
+vi.mock('../../context/StudyContext', () => ({
+  useStudy: () => ({
+    dueCount: 0,
+    mindMaps: [],
+    incomingRequests: [],
+    studyGroups: [],
+    forumThreads: [],
+  }),
+}));
+
 import { Sidebar } from '../../components/layout/Sidebar';
 
 const user: UserProfile = {

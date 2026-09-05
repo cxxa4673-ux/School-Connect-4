@@ -1,95 +1,398 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { Bookmark, Trash2, Sparkles } from 'lucide-react';
+import { useStudy } from '../../context/StudyContext';
+import type { BookmarkItem, Question, Test } from '../../types';
 import { SubjectName } from '../../types';
+import {
+  Bookmark,
+  Trash2,
+  Sparkles,
+  Search,
+  Tag,
+  StickyNote,
+  Layers,
+  Timer,
+  Download,
+  Check,
+  X,
+  Filter,
+} from 'lucide-react';
+
+/**
+ * Bookmarks — from a flat list to a workable review queue.
+ *
+ * The view already read real saved questions, but you could only filter by
+ * subject and remove. This adds search, tags, saved notes you can edit in place,
+ * sorting, bulk selection with CSV export, one-click "make this a flashcard",
+ * and "practise these" which builds a real CBT test out of the bookmarked
+ * questions instead of leaving you to re-find them.
+ */
+
+type SortKey = 'newest' | 'oldest' | 'subject' | 'year';
+
+const inputCls =
+  'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500';
 
 export const BookmarksView: React.FC = () => {
-  const { bookmarks, toggleBookmark, triggerAIQuickPrompt, setCurrentView } = useApp();
+  const { bookmarks, toggleBookmark, updateBookmark, createTest, startCBTTest, triggerAIQuickPrompt, setCurrentView, currentUser, currentExam } = useApp();
+  const { importQuestionAsCard } = useStudy();
 
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
   const [showSolution, setShowSolution] = useState<{ [qId: string]: boolean }>({});
+  const [query, setQuery] = useState('');
+  const [tagFilter, setTagFilter] = useState<string | 'All'>('All');
+  const [sort, setSort] = useState<SortKey>('newest');
+  const [noteDraft, setNoteDraft] = useState<{ id: string; text: string } | null>(null);
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
+  const [toast, setToast] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
 
-  const filteredBookmarks = bookmarks.filter((b) => {
-    if (selectedSubject !== 'All' && b.question.subject !== selectedSubject) return false;
-    return true;
-  });
+  const tags = useMemo(() => {
+    const set = new Set<string>();
+    bookmarks.forEach((b) => b.tag && set.add(b.tag));
+    return Array.from(set).sort();
+  }, [bookmarks]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    let list = bookmarks.filter((b) => {
+      if (selectedSubject !== 'All' && b.question.subject !== selectedSubject) return false;
+      if (tagFilter !== 'All' && b.tag !== tagFilter) return false;
+      if (!q) return true;
+      return (
+        b.question.questionText.toLowerCase().includes(q) ||
+        b.question.chapter.toLowerCase().includes(q) ||
+        (b.note || '').toLowerCase().includes(q) ||
+        (b.tag || '').toLowerCase().includes(q)
+      );
+    });
+    list = [...list].sort((a, b) => {
+      switch (sort) {
+        case 'oldest':
+          return new Date(a.savedAt).getTime() - new Date(b.savedAt).getTime();
+        case 'subject':
+          return a.question.subject.localeCompare(b.question.subject) || a.question.chapter.localeCompare(b.question.chapter);
+        case 'year':
+          return (b.question.year || 0) - (a.question.year || 0);
+        case 'newest':
+        default:
+          return new Date(b.savedAt).getTime() - new Date(a.savedAt).getTime();
+      }
+    });
+    return list;
+  }, [bookmarks, selectedSubject, tagFilter, query, sort]);
+
+  const checkedIds = Object.keys(checked).filter((k) => checked[k]);
+
+  const say = (kind: 'ok' | 'err', text: string) => {
+    setToast({ kind, text });
+    window.setTimeout(() => setToast(null), 3500);
+  };
+
+  const toFlashcard = (q: Question) => {
+    const added = importQuestionAsCard(q, 'From Bookmarks');
+    say(added ? 'ok' : 'err', added ? 'Saved as a flashcard — it now follows your revision schedule.' : 'That question is already a flashcard.');
+  };
+
+  const practiseSet = (items: BookmarkItem[]) => {
+    if (items.length === 0) return;
+    const questionsList: Question[] = items.map((b) => b.question);
+    const totalMarks = questionsList.length * 4;
+    const test: Test = {
+      id: `test_bm_${Date.now()}`,
+      title: `Bookmarked Practice Set (${questionsList.length} Qs)`,
+      durationMinutes: Math.max(10, questionsList.length * 2),
+      totalMarks,
+      targetExam: currentExam,
+      testType: 'Chapter Test',
+      subject: 'All',
+      chapter: 'Self-curated from bookmarks',
+      questions: questionsList,
+      instructions: [
+        'Self-curated set built from your bookmarked questions.',
+        '+4 for a correct answer, -1 for an incorrect one.',
+        'Read each solution afterwards — these are the ones you already flagged.',
+      ],
+      authorName: currentUser.name || 'You',
+      authorId: currentUser.id,
+      difficulty: 'Moderate',
+      attemptsCount: 0,
+      avgScore: 0,
+      isPublic: false,
+      createdAt: new Date().toISOString(),
+    };
+    createTest(test);
+    startCBTTest(test);
+    say('ok', `${questionsList.length}-question practice set created and started.`);
+  };
+
+  const exportCsv = () => {
+    const rows = [
+      ['subject', 'chapter', 'exam', 'year', 'question', 'correctOption', 'note', 'tag'].join(','),
+      ...filtered.map((b) =>
+        [
+          b.question.subject,
+          b.question.chapter,
+          b.question.examType,
+          b.question.year,
+          `"${b.question.questionText.replace(/"/g, '""')}"`,
+          `"${(b.question.options?.[b.question.correctOptionIndex] || '').replace(/"/g, '""')}"`,
+          `"${(b.note || '').replace(/"/g, '""')}"`,
+          b.tag || '',
+        ].join(',')
+      ),
+    ].join('\n');
+    const url = URL.createObjectURL(new Blob([rows], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `school-connect-bookmarks-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    say('ok', 'CSV exported.');
+  };
+
+  const removeById = (id: string) => {
+    const row = bookmarks.find((b) => b.id === id);
+    if (row) toggleBookmark(row.question);
+  };
+
+  const saveNote = (id: string, text: string, tag: string) => {
+    updateBookmark(id, { note: text.trim().slice(0, 500), tag: tag || 'Important' });
+  };
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Banner */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/30 text-white shadow-lg flex items-center justify-between">
+      <div className="p-5 rounded-xl bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/30 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
-              Saved Doubts & Bookmarks
+              Saved Questions & Notes
+            </span>
+            <span className="text-[11px] text-slate-400 font-mono">
+              {bookmarks.length} saved • {tags.length} tag{tags.length === 1 ? '' : 's'}
             </span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
-            Saved & Challenging Questions ({bookmarks.length})
+            Bookmark Queue ({filtered.length}{filtered.length !== bookmarks.length ? ` of ${bookmarks.length}` : ''})
           </h1>
           <p className="text-xs text-slate-300">
-            Revise difficult questions, tricky formulas, and faculty notes anytime.
+            Everything you flagged as hard — searchable, taggable, and one click away from a flashcard or a practice test.
           </p>
         </div>
 
-        <button
-          onClick={() => setCurrentView('pyq')}
-          className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold"
-        >
-          Explore More PYQs
-        </button>
-      </div>
-
-      {/* Filter */}
-      <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-xs font-semibold overflow-x-auto custom-scrollbar">
-        {(['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => (
+        <div className="flex flex-wrap items-center gap-2">
           <button
-            key={sub}
-            onClick={() => setSelectedSubject(sub)}
-            className={`px-3.5 py-1.5 rounded-lg transition whitespace-nowrap ${
-              selectedSubject === sub ? 'bg-amber-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
-            }`}
+            onClick={() => practiseSet(filtered)}
+            disabled={filtered.length === 0}
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white text-xs font-bold transition"
+            title="Build a CBT test from every question listed here"
           >
-            {sub}
+            <Timer className="w-4 h-4" /> Practise these {filtered.length}
           </button>
-        ))}
+          <button
+            onClick={() => setCurrentView('pyq')}
+            className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold"
+          >
+            Find more PYQs
+          </button>
+        </div>
       </div>
 
-      {filteredBookmarks.length === 0 ? (
+      {toast && (
+        <div
+          className={`px-4 py-2.5 rounded-xl text-sm border flex items-center justify-between gap-2 ${
+            toast.kind === 'ok' ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-200' : 'bg-rose-500/10 border-rose-500/40 text-rose-200'
+          }`}
+        >
+          <span>{toast.text}</span>
+          <button onClick={() => setToast(null)}>
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {/* Controls */}
+      <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-2.5">
+        <div className="flex flex-col sm:flex-row gap-2">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2" />
+            <input
+              className={`${inputCls} w-full pl-9`}
+              placeholder="Search question text, chapter, note or tag…"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+          <select className={inputCls} value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="subject">Group by subject</option>
+            <option value="year">Latest exam year</option>
+          </select>
+          <button
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 disabled:opacity-40"
+            onClick={exportCsv}
+            disabled={filtered.length === 0}
+          >
+            <Download className="w-3.5 h-3.5" /> CSV
+          </button>
+        </div>
+
+        <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-0.5">
+          <span className="text-[10px] uppercase tracking-wide text-slate-500 font-bold shrink-0 flex items-center gap-1 pr-1">
+            <Filter className="w-3 h-3" /> Subject
+          </span>
+          {(['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => (
+            <button
+              key={sub}
+              onClick={() => setSelectedSubject(sub)}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap ${
+                selectedSubject === sub ? 'bg-amber-600 text-white' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              {sub}
+            </button>
+          ))}
+          {tags.length > 0 && (
+            <>
+              <span className="text-[10px] uppercase tracking-wide text-slate-500 font-bold shrink-0 pl-2 flex items-center gap-1">
+                <Tag className="w-3 h-3" /> Tag
+              </span>
+              <button
+                onClick={() => setTagFilter('All')}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${tagFilter === 'All' ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+              >
+                All
+              </button>
+              {tags.map((t) => (
+                <button
+                  key={t}
+                  onClick={() => setTagFilter(t)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap ${
+                    tagFilter === t ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  {t}
+                </button>
+              ))}
+            </>
+          )}
+        </div>
+
+        {filtered.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800">
+            <button
+              className="text-[11px] font-bold text-slate-400 hover:text-white"
+              onClick={() => {
+                const all = filtered.every((b) => checked[b.id]);
+                setChecked(all ? {} : Object.fromEntries(filtered.map((b) => [b.id, true])));
+              }}
+            >
+              {filtered.every((b) => checked[b.id]) ? 'Clear selection' : 'Select all'}
+            </button>
+            {checkedIds.length > 0 && (
+              <>
+                <span className="text-[11px] text-slate-500">{checkedIds.length} selected</span>
+                <button
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-600/25 hover:bg-purple-600/40 border border-purple-500/40 text-purple-100 text-[11px] font-bold"
+                  onClick={() => {
+                    let n = 0;
+                    for (const b of filtered) if (checked[b.id] && importQuestionAsCard(b.question, 'From Bookmarks')) n += 1;
+                    say(n ? 'ok' : 'err', n ? `${n} card${n === 1 ? '' : 's'} created from the selection.` : 'Those bookmarks are already flashcards.');
+                    setChecked({});
+                  }}
+                >
+                  <Layers className="w-3 h-3" /> Make flashcards
+                </button>
+                <button
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold"
+                  onClick={() => {
+                    practiseSet(filtered.filter((b) => checked[b.id]));
+                    setChecked({});
+                  }}
+                >
+                  <Timer className="w-3 h-3" /> Practise selection
+                </button>
+                <button
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white text-[11px] font-bold"
+                  onClick={() => {
+                    if (!window.confirm(`Remove ${checkedIds.length} bookmark(s)?`)) return;
+                    checkedIds.forEach((id) => removeById(id));
+                    setChecked({});
+                    say('ok', 'Bookmarks removed.');
+                  }}
+                >
+                  <Trash2 className="w-3 h-3" /> Remove
+                </button>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+
+      {filtered.length === 0 ? (
         <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-3">
           <Bookmark className="w-8 h-8 text-slate-600 mx-auto" />
-          <p className="text-slate-400 text-xs">No bookmarked questions in this category.</p>
+          <p className="text-slate-300 text-sm font-semibold">
+            {bookmarks.length === 0 ? 'No bookmarks yet' : 'Nothing matches these filters'}
+          </p>
+          <p className="text-slate-500 text-xs max-w-md mx-auto">
+            {bookmarks.length === 0
+              ? 'Tap the bookmark on any PYQ, test solution or NCERT example — it lands here with your note, and can become a flashcard or a practice set.'
+              : 'Clear the search, subject or tag filter to see the rest.'}
+          </p>
+          {bookmarks.length === 0 && (
+            <button onClick={() => setCurrentView('pyq')} className="mt-2 px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">
+              Browse PYQs to bookmark
+            </button>
+          )}
         </div>
       ) : (
         <div className="space-y-4">
-          {filteredBookmarks.map(({ question: q }) => {
+          {filtered.map(({ id: bookmarkId, question: q, note, tag, savedAt }) => {
             const isExp = showSolution[q.id];
+            const isMarked = Boolean(checked[bookmarkId]);
             return (
               <div
-                key={q.id}
-                className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-3 shadow-sm hover:border-slate-700 transition"
+                key={bookmarkId}
+                className={`p-5 rounded-xl border space-y-3 transition ${
+                  isMarked ? 'bg-amber-950/20 border-amber-500/40' : 'bg-slate-900 border-slate-800 hover:border-slate-700'
+                }`}
               >
-                <div className="flex items-center justify-between border-b border-slate-800 pb-2 text-xs">
-                  <div className="flex items-center gap-2">
+                <div className="flex items-center justify-between border-b border-slate-800 pb-2 text-xs gap-2">
+                  <div className="flex items-center gap-2 flex-wrap min-w-0">
+                    <input
+                      type="checkbox"
+                      checked={isMarked}
+                      onChange={() => setChecked((prev) => ({ ...prev, [bookmarkId]: !prev[bookmarkId] }))}
+                      className="accent-amber-500 w-3.5 h-3.5"
+                      aria-label="Select bookmark"
+                    />
                     <span className="font-bold text-amber-400">{q.subject}</span>
                     <span className="text-slate-500">•</span>
                     <span className="text-slate-300 font-semibold">{q.chapter}</span>
-                    <span className="text-slate-500 font-mono">({q.examType} {q.year})</span>
+                    <span className="text-slate-500 font-mono">
+                      {q.examType} {q.year}
+                    </span>
+                    {tag && (
+                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 font-bold uppercase">
+                        {tag}
+                      </span>
+                    )}
+                    <span className="text-[10px] text-slate-500">saved {new Date(savedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
                   </div>
 
                   <button
                     onClick={() => toggleBookmark(q)}
-                    className="text-slate-400 hover:text-rose-400 flex items-center gap-1 text-xs transition"
-                    title="Remove from Bookmarks"
+                    className="text-slate-400 hover:text-rose-400 flex items-center gap-1 text-xs transition shrink-0"
+                    title="Remove from bookmarks"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
-                    <span>Remove</span>
+                    <span className="hidden sm:inline">Remove</span>
                   </button>
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed">
-                  {q.questionText}
-                </p>
+                <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed whitespace-pre-line">{q.questionText}</p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   {q.options.map((opt, idx) => (
@@ -109,27 +412,89 @@ export const BookmarksView: React.FC = () => {
                   ))}
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-xs">
+                {/* note */}
+                <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800">
+                  {noteDraft?.id === bookmarkId ? (
+                    <div className="space-y-2">
+                      <textarea
+                        autoFocus
+                        className={`${inputCls} w-full`}
+                        rows={2}
+                        value={noteDraft.text}
+                        onChange={(e) => setNoteDraft({ id: bookmarkId, text: e.target.value })}
+                        placeholder="Why did you save this? Which step broke you?"
+                      />
+                      <div className="flex items-center justify-end gap-2">
+                        <button className="text-[11px] text-slate-400 hover:text-white" onClick={() => setNoteDraft(null)}>
+                          Cancel
+                        </button>
+                        <button
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
+                          onClick={() => {
+                            // Notes are part of the bookmark record: re-saving with the
+                            // same question + tag updates the row in place.
+                            saveNote(bookmarkId, noteDraft.text, tag);
+                            setNoteDraft(null);
+                            say('ok', 'Note saved.');
+                          }}
+                        >
+                          <Check className="w-3 h-3" /> Save note
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-[11px] text-slate-400 leading-relaxed">
+                        <StickyNote className="w-3 h-3 inline mr-1 text-amber-400" />
+                        {note ? note : <span className="text-slate-600">No note yet — one line here is what makes this useful in March.</span>}
+                      </p>
+                      <button className="text-[10px] font-bold text-slate-400 hover:text-white shrink-0" onClick={() => setNoteDraft({ id: bookmarkId, text: note || '' })}>
+                        {note ? 'Edit' : 'Add note'}
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-xs">
                   <button
                     onClick={() => setShowSolution((prev) => ({ ...prev, [q.id]: !prev[q.id] }))}
                     className="text-blue-400 hover:text-blue-300 font-semibold"
                   >
-                    {isExp ? 'Hide Solution' : 'View Full Solution'}
+                    {isExp ? 'Hide solution' : 'View full solution'}
                   </button>
 
-                  <button
-                    onClick={() => triggerAIQuickPrompt(`Explain this bookmarked question in detail: "${q.questionText}"`)}
-                    className="text-purple-400 hover:text-purple-300 font-semibold flex items-center gap-1"
-                  >
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Ask Connect AI Tutor</span>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      onClick={() => toFlashcard(q)}
+                      className="text-cyan-300 hover:text-cyan-200 font-semibold flex items-center gap-1 text-[11px]"
+                      title="Add to your flashcard decks"
+                    >
+                      <Layers className="w-3.5 h-3.5" /> To flashcard
+                    </button>
+                    <button
+                      onClick={() => practiseSet([{ id: bookmarkId, question: q, note, tag, savedAt, userId: currentUser.id, questionId: q.id }])}
+                      className="text-amber-300 hover:text-amber-200 font-semibold flex items-center gap-1 text-[11px]"
+                    >
+                      <Timer className="w-3.5 h-3.5" /> Practise
+                    </button>
+                    <button
+                      onClick={() => triggerAIQuickPrompt(`Explain this bookmarked question in detail, step by step: "${q.questionText}"`)}
+                      className="text-purple-300 hover:text-purple-200 font-semibold flex items-center gap-1 text-[11px]"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" /> Ask AI tutor
+                    </button>
+                  </div>
                 </div>
 
                 {isExp && (
                   <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200 space-y-2 mt-2">
-                    <span className="font-bold text-white block">Step-by-step Solution:</span>
+                    <span className="font-bold text-white block">Step-by-step solution:</span>
                     <p className="whitespace-pre-line leading-relaxed">{q.explanation}</p>
+                    {q.keyConcept && (
+                      <p className="text-[11px] text-cyan-200/90">
+                        <span className="font-bold text-white">Key concept:</span> {q.keyConcept}
+                      </p>
+                    )}
                     {q.formulaUsed && (
                       <span className="inline-block text-[11px] font-mono bg-slate-900 text-slate-300 px-2 py-0.5 rounded border border-slate-800 mt-1">
                         Formula: {q.formulaUsed}

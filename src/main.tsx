@@ -4,7 +4,6 @@ import * as Sentry from '@sentry/react';
 import App from './App.tsx';
 import {ErrorBoundary} from './components/layout/ErrorBoundary.tsx';
 import {initAnalytics} from './lib/analytics';
-import {AuthProvider} from './context/AuthContext';  // ✅ ADDED - Auth ke liye
 import './index.css';
 
 // Initialise product analytics (no-op unless VITE_ANALYTICS_KEY is configured).
@@ -22,13 +21,15 @@ if (sentryDsn) {
   });
 }
 
+// NOTE: auth + app state live in `AppProvider` (src/context/AppContext.tsx), and the
+// study-layer features in `StudyProvider` — both mounted inside <App/>. A second,
+// parallel `AuthProvider` used to wrap this tree; it talked to Supabase directly,
+// bypassed the data/auth services, and never fed `currentUser` to the app, so it
+// was removed rather than left to drift.
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
-      {/* ✅ AuthProvider wrap kiya - taaki pura app ko auth state mile */}
-      <AuthProvider>
-        <App />
-      </AuthProvider>
+      <App />
     </ErrorBoundary>
   </StrictMode>,
 );

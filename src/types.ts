@@ -313,11 +313,17 @@ export interface ChatMessage {
   isResolved?: boolean;
   subject?: SubjectName;
   questionId?: string;
-  reactions?: { [emoji: string]: number };
+  /** emoji → user ids who reacted (persisted, so reactions survive a refresh). */
+  reactions?: { [emoji: string]: string[] };
   replyTo?: {
     senderName: string;
     text: string;
   };
+  /** ISO timestamp for relative time / unread dividers (the display string stays `timestamp`). */
+  sentAtIso?: string;
+  isEdited?: boolean;
+  /** Soft delete: the bubble stays, the text is withdrawn for everyone. */
+  isDeleted?: boolean;
 }
 
 export interface ChatChannel {
@@ -352,6 +358,8 @@ export interface ChatChannel {
   isResolved?: boolean;
   isOnline?: boolean;
   isPinned?: boolean;
+  /** When this account last opened the channel — drives the unread divider. */
+  lastReadAt?: string;
 }
 
 export interface StudentSyllabusProgress {
@@ -373,4 +381,146 @@ export interface StudentSyllabusProgress {
     };
   };
   chapters: SyllabusChapter[];
+}
+
+/* ==========================================================================
+ * Study-layer features (flashcards, mind maps, time tracking, friends,
+ * study groups, discussion forum).
+ *
+ * Every collection below is persisted per user (`sc_<key>_<uid>` in local mode
+ * and a Supabase table in real mode) and carries `userId`, so userScope's
+ * `isDemoRecord()` can keep demo data away from real accounts.
+ * ========================================================================== */
+
+/** Self-rating given when grading a flashcard — drives the spaced repetition. */
+export type ReviewGrade = 'again' | 'hard' | 'good' | 'easy';
+
+export interface Flashcard {
+  id: string;
+  userId: string;
+  deck: string;              // deck name, e.g. "Ray Optics"
+  subject: SubjectName | 'General';
+  front: string;
+  back: string;
+  formula?: string;
+  examTag?: string;
+  difficulty: 'High Yield' | 'Frequently Asked' | 'Tricky Concept';
+  /** Shared/starter decks have no owner and are read-only until forked. */
+  isPublic?: boolean;
+  /** SM-2 style scheduling state. `dueAt === null` means "never studied yet". */
+  dueAt: string | null;      // ISO date-time
+  intervalDays: number;      // 0 until the first successful review
+  repetitions: number;
+  ease: number;              // 2.5 default, clamped 1.3..3.0
+  lapses: number;
+  lastReviewedAt?: string;
+  mastered: boolean;
+  sourceQuestionId?: string; // set when imported from a bookmarked PYQ
+  createdAt: string;
+}
+
+export interface MindMapNode {
+  id: string;
+  label: string;
+  /** null for the root node. */
+  parentId: string | null;
+  color?: 'blue' | 'emerald' | 'amber' | 'rose' | 'purple' | 'cyan';
+  note?: string;
+}
+
+export interface MindMap {
+  id: string;
+  userId: string;
+  title: string;
+  subject: SubjectName | 'General';
+  chapter?: string;
+  nodes: MindMapNode[];
+  isPublic?: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** Where a logged study block came from — keeps analytics honest. */
+export type StudySessionSource = 'focus-timer' | 'cbt-test' | 'manual' | 'revision';
+
+export interface StudySession {
+  id: string;
+  userId: string;
+  /** Local calendar day, `YYYY-MM-DD` — the key the heatmap buckets on. */
+  day: string;
+  /** Hour of day (0-23) the session started in — the pattern grid buckets on. */
+  startHour: number;
+  /** 0 = Sunday … 6 = Saturday. */
+  weekday: number;
+  minutes: number;
+  subject?: SubjectName | 'General';
+  topic?: string;
+  source: StudySessionSource;
+  startedAt: string;
+}
+
+export type FriendStatus = 'none' | 'incoming' | 'outgoing' | 'friends';
+
+export interface FriendEntry {
+  id: string;                 // `<myId>--<theirId>`
+  userId: string;             // the owner of this row
+  friendId: string;
+  friendName: string;
+  friendSchoolConnectId: string;
+  friendRole?: UserRole;
+  friendAvatar?: string;
+  status: Exclude<FriendStatus, 'none'>;
+  requestedAt: string;
+  since?: string;             // when the request was accepted
+  /** Study minutes today — used by the friendly leaderboard. */
+  todayMinutes?: number;
+  streakDays?: number;
+  channelId?: string;         // peer_student chat channel that links them
+}
+
+export interface StudyGroup {
+  id: string;
+  userId: string;             // creator / owner
+  name: string;
+  subject: SubjectName | 'General';
+  description: string;
+  joinCode: string;
+  isPrivate: boolean;
+  memberIds: string[];
+  members: { id: string; name: string; avatar: string; role: UserRole }[];
+  announcements: { id: string; text: string; authorName: string; at: string }[];
+  channelId?: string;         // linked chat channel (class_group)
+  targetExam?: ExamType;
+  createdAt: string;
+}
+
+export interface ForumReply {
+  id: string;
+  threadId: string;
+  authorId: string;
+  authorName: string;
+  authorRole: UserRole;
+  authorAvatar: string;
+  text: string;
+  createdAt: string;
+  upvotes: string[];          // user ids
+  isAcceptedAnswer?: boolean;
+}
+
+export interface ForumThread {
+  id: string;
+  userId: string;             // author
+  title: string;
+  body: string;
+  category: 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology' | 'Exam Strategy' | 'Doubts' | 'General';
+  tags: string[];
+  authorName: string;
+  authorRole: UserRole;
+  authorAvatar: string;
+  createdAt: string;
+  upvotes: string[];
+  views: number;
+  isPinned?: boolean;
+  isResolved?: boolean;
+  replies: ForumReply[];
 }

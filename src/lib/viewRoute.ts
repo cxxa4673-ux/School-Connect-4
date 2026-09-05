@@ -28,6 +28,7 @@ export const ALL_APP_VIEWS = [
   'teacher-create-test', 'teacher-doubts', 'teacher-marketplace', 'student-marketplace',
   'institution-portal', 'institution-batches', 'institution-students',
   'institution-faculty', 'institution-tests', 'institution-settings', 'ai-tools',
+  'mind-maps', 'analytics', 'friends', 'study-groups', 'forum',
 ] as const satisfies readonly AppView[];
 
 /** Query param that mirrors the current view. */

@@ -1,17 +1,8 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { FlashcardStudio } from './FlashcardStudio';
+import { useStudy } from '../../context/StudyContext';
 import { RotateCcw, Zap, Bookmark, CircleCheck as CheckCircle2, Circle as XCircle, TriangleAlert as AlertTriangle, Sparkles, ChevronRight, Flame, Search, Check, Brain, FileText } from 'lucide-react';
-
-interface Flashcard {
-  id: string;
-  subject: 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology' | 'General Knowledge' | 'Aptitude';
-  chapter: string;
-  front: string;
-  back: string;
-  formula?: string;
-  examTag: string;
-  difficulty: 'High Yield' | 'Frequently Asked' | 'Tricky Concept';
-}
 
 export const RevisionHub: React.FC = () => {
   const {
@@ -22,10 +13,11 @@ export const RevisionHub: React.FC = () => {
     setCurrentView,
   } = useApp();
 
+  // Saved decks live in StudyContext (persisted per user), not in this file.
+  const { flashcards: savedCards, dueCount } = useStudy();
+
   const [activeTab, setActiveTab] = useState<'flashcards' | 'formulas' | 'mistakes' | 'shortnotes' | 'quick-quiz'>('flashcards');
   const [selectedSubject, setSelectedSubject] = useState<string>('All');
-  const [flippedCardId, setFlippedCardId] = useState<string | null>(null);
-  const [masteredCards, setMasteredCards] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
 
   // Quick Quiz State
@@ -33,70 +25,6 @@ export const RevisionHub: React.FC = () => {
   const [selectedQuizOption, setSelectedQuizOption] = useState<number | null>(null);
   const [quizScore, setQuizScore] = useState(0);
   const [quizSubmitted, setQuizSubmitted] = useState(false);
-
-  // Dynamic Flashcards tailored to current exam
-  const flashcards: Flashcard[] = [
-    {
-      id: 'fc_1',
-      subject: 'Physics',
-      chapter: 'Ray Optics',
-      front: 'What is the Lens Maker’s Formula and when is a lens convergent in a denser medium?',
-      back: '1/f = (μ_lens/μ_med - 1) × (1/R₁ - 1/R₂).\n\nIf μ_med > μ_lens, the sign of (μ_lens/μ_med - 1) flips, causing a convex lens to act as a diverging lens and a concave lens to act as converging!',
-      formula: '1/f = (μ₂/μ₁ - 1)(1/R₁ - 1/R₂)',
-      examTag: 'JEE / NEET 2026',
-      difficulty: 'High Yield',
-    },
-    {
-      id: 'fc_2',
-      subject: 'Chemistry',
-      chapter: 'Aldehydes & Ketones',
-      front: 'How to distinguish between Aldehydes and Ketones using Tollens and Fehling tests?',
-      back: 'Tollens Reagent [Ag(NH₃)₂]⁺ gives a silver mirror with all aldehydes (aliphatic & aromatic), but not ketones.\n\nFehling solution gives red Cu₂O precipitate ONLY with aliphatic aldehydes (aromatic aldehydes like benzaldehyde do NOT reduce Fehling).',
-      formula: 'RCHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ → RCOO⁻ + 2Ag↓ + 4NH₃ + 2H₂O',
-      examTag: 'NEET / JEE / CBSE',
-      difficulty: 'Frequently Asked',
-    },
-    {
-      id: 'fc_3',
-      subject: 'Mathematics',
-      chapter: 'Definite Integrals',
-      front: 'State King’s Property and Queen’s Property in Definite Integrals.',
-      back: 'King Property: ∫[a to b] f(x) dx = ∫[a to b] f(a + b - x) dx.\n\nQueen Property: ∫[0 to 2a] f(x) dx = 2∫[0 to a] f(x) dx if f(2a-x)=f(x), and 0 if f(2a-x)=-f(x). Use King whenever you see symmetric trigonometric terms.',
-      formula: '∫ₐᵇ f(x)dx = ∫ₐᵇ f(a+b-x)dx',
-      examTag: 'JEE Main & Adv',
-      difficulty: 'High Yield',
-    },
-    {
-      id: 'fc_4',
-      subject: 'Physics',
-      chapter: 'Current Electricity',
-      front: 'What is the formula for Potential Gradient (k) in a Potentiometer and Temperature Coefficient of Resistance (α)?',
-      back: 'Potential Gradient: k = V_wire / L = (I × R_wire) / L.\nTemperature Coefficient: R_t = R₀(1 + αΔT) → α = (R_t - R₀) / (R₀ΔT). Positive for metals, negative for semiconductors!',
-      formula: 'k = (E / (R + R_h + r)) × (R / L)',
-      examTag: 'NEET / JEE Main',
-      difficulty: 'Tricky Concept',
-    },
-    {
-      id: 'fc_5',
-      subject: 'Chemistry',
-      chapter: 'Coordination Compounds',
-      front: 'How to calculate Crystal Field Stabilization Energy (CFSE) for Octahedral complexes?',
-      back: 'CFSE = [-0.4 × n(t₂g) + 0.6 × n(eg)] Δ₀ + mP\n(where m = pairing energy count, P = pairing energy per electron pair). Strong field ligands (CN⁻, CO) cause large Δ₀ (low spin).',
-      formula: 'CFSE = (-0.4 p + 0.6 q)Δₒ + mP',
-      examTag: 'JEE / NEET',
-      difficulty: 'High Yield',
-    },
-    {
-      id: 'fc_6',
-      subject: 'Biology',
-      chapter: 'Genetics & Evolution',
-      front: 'What is the Law of Independent Assortment and its typical Dihybrid Phenotypic ratio?',
-      back: 'Mendel’s 3rd Law states alleles of two (or more) different genes get sorted into gametes independently of one another. Dihybrid ratio = 9:3:3:1. Exception: Linked genes on the same chromosome (Morgan’s Drosophila experiment).',
-      formula: 'Dihybrid F₂ Ratio = 9:3:3:1',
-      examTag: 'NEET UG 2026',
-      difficulty: 'Frequently Asked',
-    },
-  ];
 
   // Quick 5-Question Revision Quiz items
   const revisionQuizQuestions = [
@@ -137,29 +65,6 @@ export const RevisionHub: React.FC = () => {
       explanation: 'Since (μ_lens/μ_liq - 1) becomes negative, the focal length sign reverses, transforming a convex lens into a diverging lens.',
     },
   ];
-
-  // Filtered flashcards
-  const filteredCards = flashcards.filter((card) => {
-    if (selectedSubject !== 'All' && card.subject !== selectedSubject) return false;
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      return (
-        card.front.toLowerCase().includes(q) ||
-        card.back.toLowerCase().includes(q) ||
-        card.chapter.toLowerCase().includes(q)
-      );
-    }
-    return true;
-  });
-
-  const toggleMastered = (id: string, e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (masteredCards.includes(id)) {
-      setMasteredCards(masteredCards.filter((cId) => cId !== id));
-    } else {
-      setMasteredCards([...masteredCards, id]);
-    }
-  };
 
   const handleQuizAnswer = (optionIdx: number) => {
     if (selectedQuizOption !== null) return;
@@ -244,7 +149,12 @@ export const RevisionHub: React.FC = () => {
           }`}
         >
           <Brain className="w-4 h-4" />
-          <span>Interactive Flashcards ({flashcards.length})</span>
+          <span>
+            Interactive Flashcards ({savedCards.length})
+            {dueCount > 0 && (
+              <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200 border border-amber-500/30">{dueCount} due</span>
+            )}
+          </span>
         </button>
 
         <button
@@ -298,126 +208,8 @@ export const RevisionHub: React.FC = () => {
 
       {/* 3. TAB CONTENT VIEWS */}
 
-      {/* TAB A: INTERACTIVE FLASHCARDS */}
-      {activeTab === 'flashcards' && (
-        <div className="space-y-5">
-          {/* Controls: Subject filter + Search */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            {/* Subject Filter Pills */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-              {['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'].map((sub) => (
-                <button
-                  key={sub}
-                  onClick={() => setSelectedSubject(sub)}
-                  className={`text-xs px-3 py-1.5 rounded-lg font-semibold transition ${
-                    selectedSubject === sub
-                      ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                      : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'
-                  }`}
-                >
-                  {sub}
-                </button>
-              ))}
-            </div>
-
-            {/* Search Input */}
-            <div className="relative">
-              <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2.5" />
-              <input
-                type="text"
-                placeholder="Search flashcards, formulas..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full sm:w-64 pl-9 pr-3 py-1.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500"
-              />
-            </div>
-          </div>
-
-          {/* Flashcards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredCards.map((card) => {
-              const isFlipped = flippedCardId === card.id;
-              const isMastered = masteredCards.includes(card.id);
-
-              return (
-                <div
-                  key={card.id}
-                  onClick={() => setFlippedCardId(isFlipped ? null : card.id)}
-                  className={`group relative rounded-2xl p-5 border transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[220px] select-none ${
-                    isMastered
-                      ? 'bg-slate-900/60 border-emerald-500/40'
-                      : 'bg-slate-900 border-slate-800 hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-950/40'
-                  }`}
-                >
-                  {/* Top Bar: Subject Badge + Exam + Mastered Button */}
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800">
-                        {card.subject} • {card.chapter}
-                      </span>
-                    </div>
-
-                    <button
-                      onClick={(e) => toggleMastered(card.id, e)}
-                      className={`text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1 font-semibold transition ${
-                        isMastered
-                          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                          : 'bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-700'
-                      }`}
-                      title="Mark as Mastered"
-                    >
-                      <Check className="w-3 h-3" />
-                      <span>{isMastered ? 'Mastered' : 'Mark Done'}</span>
-                    </button>
-                  </div>
-
-                  {/* Card Body: Question (Front) or Answer (Back) */}
-                  <div className="my-3 space-y-2">
-                    {!isFlipped ? (
-                      <div>
-                        <span className="text-[10px] uppercase font-bold text-cyan-400 tracking-wider block mb-1">
-                          Question / Prompt
-                        </span>
-                        <p className="text-sm font-semibold text-slate-100 leading-snug">
-                          {card.front}
-                        </p>
-                      </div>
-                    ) : (
-                      <div className="animate-fadeIn">
-                        <span className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider block mb-1">
-                          Core Answer & Key Insight
-                        </span>
-                        <p className="text-xs text-slate-200 whitespace-pre-line leading-relaxed">
-                          {card.back}
-                        </p>
-                        {card.formula && (
-                          <div className="mt-2 p-2 rounded-lg bg-slate-950 border border-cyan-500/30 text-cyan-300 font-mono text-[11px]">
-                            {card.formula}
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Bottom Indicator: Click to Flip */}
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[10px] text-slate-500">
-                    <span className="font-mono text-cyan-400/80">{card.difficulty}</span>
-                    <span className="group-hover:text-cyan-300 transition flex items-center gap-1">
-                      {isFlipped ? 'Click to show question ↺' : 'Click to flip answer ↷'}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {filteredCards.length === 0 && (
-            <div className="p-8 text-center bg-slate-900 rounded-2xl border border-slate-800 text-slate-400 text-xs">
-              No flashcards match your search. Try changing subject or search query.
-            </div>
-          )}
-        </div>
-      )}
+      {/* TAB A: INTERACTIVE FLASHCARDS — full studio (persisted decks + SRS) */}
+      {activeTab === 'flashcards' && <FlashcardStudio />}
 
       {/* TAB B: FORMULA & MNEMONICS DECK */}
       {activeTab === 'formulas' && (

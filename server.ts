@@ -2822,6 +2822,123 @@ Output valid JSON with structure:
   }
 });
 
+// 9b. Study-content generator — flashcards + a mind map for one topic.
+//
+// Powers the "Generate with AI" buttons in the Flashcard Studio and the Mind Map
+// editor. Deliberately honest: when neither GEMINI_API_KEY nor FREEAI_API_KEY is
+// configured this answers `{ok:false, reason:'no-provider'}` and the UI tells the
+// user so, instead of inventing content for a topic it has never seen.
+type AiCard = { front: string; back: string; formula?: string; difficulty?: string };
+type AiMindNode = { label: string; children?: AiMindNode[] };
+
+const clampInt = (v: any, min: number, max: number, fallback: number) => {
+  const n = Number.parseInt(String(v ?? ''), 10);
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+};
+
+/** Defensive normalisation of whatever the model returned into our shapes. */
+const normaliseStudyContent = (parsed: Record<string, any>) => {
+  const cards: AiCard[] = (Array.isArray(parsed?.flashcards) ? parsed.flashcards : [])
+    .slice(0, 20)
+    .map((c: any) => ({
+      front: sanitizeString(c?.front, 500),
+      back: sanitizeString(c?.back ?? c?.answer, 2000),
+      formula: sanitizeString(c?.formula, 300) || undefined,
+      difficulty: ['High Yield', 'Frequently Asked', 'Tricky Concept'].includes(String(c?.difficulty))
+        ? String(c.difficulty)
+        : 'High Yield',
+    }))
+    .filter((c: AiCard) => c.front && c.back);
+
+  const walk = (nodes: any, depth: number): AiMindNode[] => {
+    if (!Array.isArray(nodes) || depth > 3) return [];
+    return nodes
+      .slice(0, depth === 1 ? 8 : 6)
+      .map((n: any) => {
+        const label = sanitizeString(typeof n === 'string' ? n : n?.label ?? n?.title, 80);
+        const children = walk(typeof n === 'object' ? n?.children : undefined, depth + 1);
+        return label ? { label, ...(children.length ? { children } : {}) } : null;
+      })
+      .filter(Boolean) as AiMindNode[];
+  };
+
+  const rawMap = parsed?.mindmap || parsed?.mindMap || null;
+  const rootLabel = sanitizeString(rawMap?.title || rawMap?.label || rawMap?.root || '', 80);
+  const mindmap = rawMap
+    ? {
+        title: rootLabel || 'Concept Map',
+        nodes: walk(rawMap?.nodes ?? rawMap?.children, 1),
+      }
+    : null;
+
+  return { cards, mindmap };
+};
+
+app.post('/api/ai/study-content', async (req: Request, res: Response) => {
+  try {
+    const topic = sanitizeString(req.body?.topic, 160);
+    const subject = sanitizeString(req.body?.subject || 'Physics', 40);
+    const examType = sanitizeString(req.body?.examType || 'JEE Main', 50);
+    const count = clampInt(req.body?.count, 3, 15, 8);
+    const want = req.body?.kind === 'mindmap' ? 'mindmap' : req.body?.kind === 'flashcards' ? 'flashcards' : 'both';
+
+    if (!topic) return res.status(400).json({ ok: false, error: 'A topic is required.' });
+
+    const prompt = `You are building study material for a ${examType} student (${subject}).
+Topic: "${topic}".
+Return ONLY valid JSON:
+{
+  "flashcards": [ ${count} items: { "front": "exam-style question", "back": "precise answer in <=60 words", "formula": "optional one-line equation", "difficulty": "High Yield" | "Frequently Asked" | "Tricky Concept" } ],
+  "mindmap": { "title": "${topic}", "nodes": [ { "label": "sub-topic (<=30 chars)", "children": [ { "label": "...", "children": [ { "label": "..." } ] } ] } ] }
+}
+Rules: 5-8 first-level mind-map branches, at most 3 children per branch, every label must be a real
+${subject} concept from the ${examType} syllabus (formulae, laws, named reactions, theorems) — never filler like "Introduction".`;
+
+    const ai = getAIClient();
+    if (ai) {
+      try {
+        const response = await ai.models.generateContent({
+          model: GEMINI_MODEL,
+          contents: prompt,
+          config: { responseMimeType: 'application/json' },
+        });
+        const parsed = parseAiJson(response.text);
+        const { cards, mindmap } = normaliseStudyContent(parsed);
+        if (cards.length || mindmap?.nodes.length) {
+          return res.json({ ok: true, source: 'gemini', want, flashcards: cards, mindmap });
+        }
+      } catch (err) {
+        console.warn('[study-content] Gemini call failed:', err);
+      }
+    }
+
+    if (FREEAI_API_KEY) {
+      try {
+        const fr = await freeaiFetch('/v1/chat/', {
+          model: 'qwen7b',
+          messages: [{ role: 'user', content: `${prompt}\nOutput raw JSON only, no markdown fences.` }],
+        });
+        const parsed = parseAiJson(extractFreeaiChatText(await fr.json()));
+        const { cards, mindmap } = normaliseStudyContent(parsed);
+        if (cards.length || mindmap?.nodes.length) {
+          return res.json({ ok: true, source: 'freeai', want, flashcards: cards, mindmap });
+        }
+      } catch (err) {
+        console.warn('[study-content] free.ai call failed:', err);
+      }
+    }
+
+    return res.json({
+      ok: false,
+      reason: 'no-provider',
+      error: 'AI provider not configured. Add GEMINI_API_KEY or FREEAI_API_KEY to .env to enable generation.',
+    });
+  } catch (err) {
+    console.warn('[study-content] Error:', err);
+    res.status(500).json({ ok: false, reason: 'error', error: 'Could not generate study content. Try again.' });
+  }
+});
+
 // 10. Parent / Institution Progress Guard Report
 app.post('/api/ai/progress-report', async (req: Request, res: Response) => {
   try {
