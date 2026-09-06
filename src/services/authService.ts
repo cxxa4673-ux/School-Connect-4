@@ -634,7 +634,17 @@ export async function signInWithGoogle(): Promise<AuthResult> {
       provider: 'google',
       options: { redirectTo: window.location.origin + '/' },
     });
-    if (error) return { ok: false, error: error.message };
+    if (error) {
+      const msg = (error.message || '').replace(/_/g, ' ');
+      const providerNotEnabled =
+        /not enabled|provider not enabled|disabled|oauth|invalid request|redirect/i.test(msg);
+      // If Supabase is configured but Google is switched off there, fall back to
+      // Firebase rather than leaving the user on a dead Google button.
+      if (providerNotEnabled && isFirebaseConfigured()) {
+        return signInWithGoogleViaFirebase();
+      }
+      return { ok: false, error: error.message };
+    }
     return { ok: true }; // browser navigates away; the session arrives via onAuthStateChange
   } catch (err) {
     return { ok: false, error: (err as Error)?.message || 'Google sign-in failed.' };
