@@ -39,23 +39,30 @@ I recommend starting with **dynv6.net**:
 
 ## Step 2 — In Brevo, choose the right provider
 
-When Brevo shows **"Choose your domain provider"**:
+Brevo shows **"Choose your domain provider"**. If **`Other` is not visible**,
+that usually means you are still on the **automatic** authentication flow. Do
+this instead:
 
-1. Select **`Other`** (dynv6.net is not a listed provider).
-2. Sending domain:
+1. On the authentication screen, select:
    ```
-   schoolconnect.dynv6.net
+   Authenticate the domain yourself
    ```
-3. Branded subdomain (if asked), use a prefix like:
-   ```
-   mail
-   ```
-   which becomes:
-   ```
-   mail.schoolconnect.dynv6.net
-   ```
+   (the **Manual** option)
+2. In the provider dropdown:
+   - Use **`Other`** if it appears.
+   - If `Other` still does not appear, select **any provider** from the list
+     (e.g. `Cloudflare`, `Namecheap`, `GoDaddy`, `Hostinger`). You are **not**
+     logging in there; you just need Brevo to show the DNS records. The records
+     are standard DNS records and are identical regardless of which provider you
+     pick.
+3. Then continue with sending domain and branded subdomain as below.
 
-> The branded subdomain prefix only needs to be unused on `schoolconnect.dynv6.net`.
+### If you only see a provider login screen
+
+- This is the **automatic** flow. Click **Back** and choose
+  **Authenticate the domain yourself** (Manual).
+- Do **not** enter your dynv6 credentials into "Automatic" unless Brevo
+  explicitly supports it — you do not need automatic DNS setup here.
 
 ---
 
