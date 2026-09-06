@@ -64,6 +64,17 @@ this instead:
 - Do **not** enter your dynv6 credentials into "Automatic" unless Brevo
   explicitly supports it — you do not need automatic DNS setup here.
 
+### If selecting Cloudflare opened a Cloudflare window
+
+- **Close that Cloudflare window.** Do NOT log in to Cloudflare — you do not
+  need it. `school-connect-4-bvtv.vercel.app` is not on Cloudflare, and this
+  setup is for your **free subdomain** (e.g. `dynv6.net`), not Cloudflare.
+- Press **Back / Cancel** in Brevo and re-select the manual option
+  (**Authenticate the domain yourself**).
+- On the manual screen, pick **any** provider from the list (you will not be
+  asked to log in this time) just to see the DNS records. Add those records in
+  your free DNS provider (dynv6/deSEC) instead.
+
 ---
 
 ## Step 3 — Add Brevo DNS records to dynv6
