@@ -259,11 +259,37 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
       // A failed send consumes the reCAPTCHA token; reset so the retry can work.
       resetPhoneOtpFlow();
       const msg = readable(err, 'Could not send the SMS code.');
+      // REVERSE FALLBACK: Firebase's Phone provider can itself be switched off
+      // ("OPERATION_NOT_ALLOWED : SMS unable to be sent until this region
+      // enabled…" — the login doctor's "Mobile OTP configured nahi hai" case).
+      // When the app was PINNED to Firebase but Supabase is also configured and
+      // was NOT the route that just failed, try Supabase's Phone provider before
+      // handing the user a dead end. (If Supabase already failed above, its
+      // reason is merged into the combined message below instead.)
+      const providerDead =
+        /operation-not-allowed|configuration-not-found|provider.*(disabled|not enabled)|not enabled.*provider|until this region enabled|api-key-not-valid/i.test(
+          msg
+        );
+      if (providerDead && isSupabaseConfigured() && resolvePhoneProvider() !== 'supabase') {
+        const viaSupabase = await sendViaSupabase();
+        if (viaSupabase.ok) return viaSupabase;
+        return {
+          ok: false,
+          provider: 'firebase',
+          providerUnavailable: true,
+          error:
+            `Firebase SMS: ${firebaseHint(msg)} · Supabase SMS: ${viaSupabase.error} — ` +
+            'dono SMS providers is deployment par kaam nahi kar rahe. Koi EK enable karo: ' +
+            '(A) Firebase Console → Authentication → Sign-in method → Phone → ENABLE (+ Blaze plan + SMS region India allow), ya ' +
+            '(B) Supabase Dashboard → Authentication → Providers → Phone (+ SMS sender).',
+        };
+      }
       return { ok: false, provider: 'firebase', error: firebaseHint(msg) };
     }
   };
 
-  if (provider === 'supabase') {
+  /** Supabase Phone send, extracted so the Firebase path above can fall back to it. */
+  const sendViaSupabase = async (): Promise<PhoneOtpSendResult> => {
     const supabase = getSupabase();
     if (!supabase) return { ok: false, providerUnavailable: true, error: 'Supabase client unavailable.' };
     try {
@@ -281,18 +307,9 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
         const normalizedMsg = (error.message || '').replace(/_/g, ' ');
         const notEnabled =
           /phone provider|sms provider|phone sign ?in|not enabled|disabled/i.test(normalizedMsg);
-        // `activePhoneProvider()` prefers Supabase whenever the project is
-        // configured, but that preference says nothing about whether SMS is
-        // actually switched ON in the dashboard: Supabase needs a paid
-        // Twilio/MessageBird sender, Firebase does not. So when the project has
-        // Phone off and this deployment also has Firebase wired up, fall through
-        // to Firebase instead of handing the user a dead end they cannot act on.
-        if (notEnabled && isFirebaseConfigured()) {
-          return await sendViaFirebase();
-        }
         return {
           ok: false,
-          provider,
+          provider: 'supabase' as const,
           providerUnavailable: notEnabled,
           error: notEnabled
             ? 'Supabase rejected the request because the Phone provider is switched off. Enable it in Dashboard → Authentication → Providers → Phone and add an SMS sender.'
@@ -303,14 +320,46 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
       sentVia = 'supabase';
       return {
         ok: true,
-        provider,
+        provider: 'supabase' as const,
         needsCode: true,
         sentTo: phone.value,
         message: `A 6-digit code is on its way to ${phone.value}. It expires in 10 minutes.`,
       };
     } catch (err) {
-      return { ok: false, provider, error: readable(err, 'Could not send the SMS code.') };
+      return { ok: false, provider: 'supabase' as const, error: readable(err, 'Could not send the SMS code.') };
     }
+  };
+
+  if (provider === 'supabase') {
+    const result = await sendViaSupabase();
+    if (result.ok) return result;
+
+    // `activePhoneProvider()` prefers Supabase whenever the project is
+    // configured, but that preference says nothing about whether SMS is
+    // actually switched ON in the dashboard: Supabase needs a paid
+    // Twilio/MessageBird sender, Firebase does not. So when Supabase reports
+    // the provider as switched OFF and this deployment also has Firebase wired
+    // up, fall through to Firebase instead of handing the user a dead end they
+    // cannot act on. (Non-configuration errors — rate limits, bad numbers —
+    // stay on Supabase: silently switching provider for those hides the real
+    // message and double-burns quotas.)
+    if (result.providerUnavailable && isFirebaseConfigured()) {
+      const viaFirebase = await sendViaFirebase();
+      if (viaFirebase.ok) return viaFirebase;
+      // BOTH providers refused. Name both reasons and the exact console switch
+      // for each, so the owner does not fix one and rediscover the other.
+      return {
+        ok: false,
+        provider: 'supabase',
+        providerUnavailable: true,
+        error:
+          `Supabase SMS: ${result.error} · Firebase SMS: ${viaFirebase.error} — ` +
+          'dono SMS providers is deployment par kaam nahi kar rahe. Koi EK enable karo: ' +
+          '(A) Firebase Console → Authentication → Sign-in method → Phone → ENABLE (+ Blaze plan + SMS region India allow), ya ' +
+          '(B) Supabase Dashboard → Authentication → Providers → Phone (+ SMS sender).',
+      };
+    }
+    return result;
   }
 
   // --- Firebase ---

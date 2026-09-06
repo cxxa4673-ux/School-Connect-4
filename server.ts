@@ -1221,6 +1221,50 @@ app.get('/api/auth/google-check', googleCheckLimiter, async (req: Request, res: 
   }
 });
 
+// 6a-i-bis. Public runtime config — GET /api/public-config
+//
+// The browser bundle can ship WITHOUT the VITE_* values (they are public, but
+// they must exist at BUILD time). This deployment gap is what turned the live
+// site into "LOCAL mode": accounts in localStorage, Google via Firebase, email
+// OTP through the (broken) provider key. The server, however, holds the same
+// PUBLIC values in its own env — the Supabase URL and anon key are designed to
+// be shipped to browsers (access control is RLS), and the Firebase web config
+// is public by Firebase's own design.
+//
+// So the client now asks this endpoint once at boot (src/lib/config.ts →
+// loadRuntimeConfig()) and fills in whatever the bundle is missing. Build-time
+// VITE_ values always win; this only fills gaps. NOTHING secret is served:
+// no service-role key, no EMAIL_API_KEY, no Twilio credentials.
+app.get('/api/public-config', (_req: Request, res: Response) => {
+  const supabaseUrl = (envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL') || '')
+    .trim()
+    .replace(/\/rest\/v1\/?$/, '')
+    .replace(/\/+$/, '');
+  const supabaseAnonKey = (envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY') || '').trim();
+
+  const firebaseKeys: Array<'apiKey' | 'authDomain' | 'projectId' | 'storageBucket' | 'messagingSenderId' | 'appId'> = [
+    'apiKey',
+    'authDomain',
+    'projectId',
+    'storageBucket',
+    'messagingSenderId',
+    'appId',
+  ];
+  const firebase: Record<string, string> = {};
+  for (const k of firebaseKeys) {
+    const envName = `VITE_FIREBASE_${k.replace(/([A-Z])/g, '_$1').toUpperCase()}`;
+    const v = envValue(envName).trim();
+    if (v) firebase[k] = v;
+  }
+
+  res.json({
+    ok: true,
+    supabaseUrl,
+    supabaseAnonKey,
+    firebase: Object.keys(firebase).length ? firebase : undefined,
+  });
+});
+
 // 6a-ii. Login channel diagnostics — GET /api/auth/diagnostics
 //
 // "Gmail/number par OTP ja raha hai ya nahi?" ka jawab env var names se nahi
@@ -1626,6 +1670,163 @@ async function sendEmail(to: string, subject: string, body: string): Promise<Ema
 }
 
 // ---------------------------------------------------------------------------
+// SUPABASE-AUTH EMAIL OTP FALLBACK (delivery of last resort)
+//
+// The transactional provider above (Brevo/Resend/SendGrid) is optional — when
+// its key is missing, revoked or the sender unverified, the server used to
+// answer 503 and email OTP was simply BLOCKED (the login doctor's
+// "Email OTP — BLOCKED — config provider ne reject ki (brevo)" case).
+//
+// But the SAME Supabase project that already delivers signup-confirmation and
+// password-reset mail can also deliver one-time CODES: GoTrue's `/auth/v1/otp`
+// (what supabase-js signInWithOtp calls) mails the Magic-Link template, whose
+// `{{ .Token }}` placeholder IS a 6-digit code. So when the provider fails, the
+// OTP endpoints below fall back to Supabase's own mailer and the code the user
+// receives is verified against Supabase (`/auth/v1/verify`) instead of this
+// server's store. Nothing about the provider path changes when it works.
+//
+// Caveat this cannot fix from code: the Supabase Magic Link / Recovery
+// templates must contain `{{ .Token }}` for the 6-digit code to be visible in
+// the mail (modern default templates do). The login doctor says so out loud.
+// ---------------------------------------------------------------------------
+/** True when the server can deliver OTP email via Supabase Auth. */
+function supabaseEmailFallbackAvailable(): boolean {
+  const url = envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL');
+  const key = envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY');
+  return Boolean(url && key);
+}
+
+/** fetch() with a hard deadline; never throws past the abort. */
+async function fetchWithTimeout(url: string, init: globalThis.RequestInit, timeoutMs: number): Promise<globalThis.Response | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** Supabase Auth REST credentials for the fallback calls above. */
+function supabaseAuthEndpoint(path: string): { url: string; key: string } | null {
+  const raw = (envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL') || '')
+    .trim()
+    .replace(/\/rest\/v1\/?$/, '')
+    .replace(/\/+$/, '');
+  const key = (envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY') || '').trim();
+  if (!raw || !key) return null;
+  return { url: `${raw}/auth/v1${path}`, key };
+}
+
+/**
+ * Mail a 6-digit login-style code to `email` via Supabase Auth
+ * (`/auth/v1/otp`, the same thing `supabase.auth.signInWithOtp` does).
+ */
+async function sendOtpEmailViaSupabase(email: string): Promise<{ ok: boolean; error?: string }> {
+  const ep = supabaseAuthEndpoint('/otp');
+  if (!ep) return { ok: false, error: 'supabase not configured' };
+  const res = await fetchWithTimeout(
+    ep.url,
+    {
+      method: 'POST',
+      headers: { apikey: ep.key, Authorization: `Bearer ${ep.key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, create_user: true }),
+    },
+    10000
+  );
+  if (!res) return { ok: false, error: 'supabase unreachable (timeout)' };
+  if (res.ok) return { ok: true };
+  const body = await res.text().catch(() => '');
+  return { ok: false, error: `supabase /otp HTTP ${res.status}${body ? ` — ${body.slice(0, 160)}` : ''}` };
+}
+
+/** Verify a Supabase-delivered OTP code (email channel). */
+async function verifyOtpEmailViaSupabase(
+  email: string,
+  token: string
+): Promise<{ ok: boolean; error?: string }> {
+  const ep = supabaseAuthEndpoint('/verify');
+  if (!ep) return { ok: false, error: 'supabase not configured' };
+  const res = await fetchWithTimeout(
+    ep.url,
+    {
+      method: 'POST',
+      headers: { apikey: ep.key, Authorization: `Bearer ${ep.key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, token, type: 'email' }),
+    },
+    10000
+  );
+  if (!res) return { ok: false, error: 'Supabase could not be reached — please try again.' };
+  if (res.ok) return { ok: true };
+  const json = (await res.json().catch(() => null)) as { msg?: string; error_code?: string; message?: string } | null;
+  const raw = String(json?.msg || json?.message || json?.error_code || '');
+  const friendly = /invalid|expired|over-email/i.test(raw)
+    ? 'That code is invalid or has expired. Request a new one.'
+    : raw || `Supabase rejected the code (HTTP ${res.status}).`;
+  return { ok: false, error: friendly };
+}
+
+/**
+ * Mail a password-RECOVERY code to `email` via Supabase Auth
+ * (`/auth/v1/recover`, what `supabase.auth.resetPasswordForEmail` calls).
+ * `{{ .Token }}` in the Recovery template is the code the user types back.
+ */
+async function sendRecoveryEmailViaSupabase(email: string): Promise<{ ok: boolean; error?: string }> {
+  const ep = supabaseAuthEndpoint('/recover');
+  if (!ep) return { ok: false, error: 'supabase not configured' };
+  const res = await fetchWithTimeout(
+    ep.url,
+    {
+      method: 'POST',
+      headers: { apikey: ep.key, Authorization: `Bearer ${ep.key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+    },
+    10000
+  );
+  if (!res) return { ok: false, error: 'supabase unreachable (timeout)' };
+  // GoTrue answers 200 even for unknown addresses (no account enumeration), so
+  // "accepted" is the best signal available — same as resetPasswordForEmail.
+  if (res.ok) return { ok: true };
+  const body = await res.text().catch(() => '');
+  return { ok: false, error: `supabase /recover HTTP ${res.status}${body ? ` — ${body.slice(0, 160)}` : ''}` };
+}
+
+/** Verify a Supabase-delivered password-recovery code and return the auth user id. */
+async function verifyRecoveryCodeViaSupabase(
+  email: string,
+  token: string
+): Promise<{ ok: true; userId: string } | { ok: false; error?: string }> {
+  const ep = supabaseAuthEndpoint('/verify');
+  if (!ep) return { ok: false, error: 'supabase not configured' };
+  const res = await fetchWithTimeout(
+    ep.url,
+    {
+      method: 'POST',
+      headers: { apikey: ep.key, Authorization: `Bearer ${ep.key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, token, type: 'recovery' }),
+    },
+    10000
+  );
+  if (!res) return { ok: false, error: 'Supabase could not be reached — please try again.' };
+  if (res.ok) {
+    const json = (await res.json().catch(() => null)) as { user?: { id?: string } } | null;
+    const userId = json?.user?.id;
+    if (userId) return { ok: true, userId };
+    return { ok: false, error: 'Supabase accepted the code but returned no account.' };
+  }
+  const json = (await res.json().catch(() => null)) as { msg?: string; error_code?: string; message?: string } | null;
+  const raw = String(json?.msg || json?.message || json?.error_code || '');
+  const friendly = /invalid|expired/i.test(raw)
+    ? 'That code is invalid or has expired. Request a new one.'
+    : raw || `Supabase rejected the code (HTTP ${res.status}).`;
+  return { ok: false, error: friendly };
+}
+
+// ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
 // PRIVILEGED BACKEND ADAPTERS
 // These adapt the Supabase Admin API to the small interfaces `src/server/authCore`
 // needs, so the auth logic itself stays unit-testable (see authCore.test.ts).
@@ -1826,7 +2027,33 @@ function devOtpForResponse(kind: 'login' | 'password-reset' | 'account-deletion'
 // PASSWORD RESET / FORGOT PASSWORD FLOW
 // Real OTP generation, verification, email delivery, and rate-limiting.
 // ---------------------------------------------------------------------------
-const resetOtpStore = new Map<string, OtpEntry>();
+/**
+ * Password-reset OTP entry. `delivery` records HOW the code reached the user:
+ *   'provider' — the transactional mailer (sendEmail); verified against `otp`.
+ *   'supabase' — Supabase Auth's recovery mail (fallback); the code is
+ *                {{ .Token }} from the Recovery template and is verified
+ *                against Supabase (/auth/v1/verify), not this store.
+ */
+type ResetOtpEntry = OtpEntry & { delivery?: 'provider' | 'supabase' };
+const resetOtpStore = new Map<string, ResetOtpEntry>();
+
+/**
+ * One-time permits for the two-step reset when the code was delivered by
+ * Supabase: /api/auth/verify-otp burns the Supabase token and parks the
+ * verified user id here; /api/auth/reset-password (or a direct verify in the
+ * same request) spends the permit to write the new credential.
+ */
+interface ResetPermitEntry {
+  userId: string;
+  expiresAt: number;
+}
+const resetPermitStore = new Map<string, ResetPermitEntry>();
+setInterval(() => {
+  const now = Date.now();
+  for (const [email, entry] of resetPermitStore.entries()) {
+    if (entry.expiresAt < now) resetPermitStore.delete(email);
+  }
+}, 5 * 60 * 1000).unref();
 
 // Periodic cleanup of expired OTPs
 // `.unref()` matters: an un-unref'd interval keeps the Node event loop alive
@@ -1910,41 +2137,72 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
     `;
 
     const emailResult = await sendEmail(cleanEmail, subject, html);
-    const emailSent = emailResult.ok;
+    let delivered = emailResult.ok;
+    /** Why the provider send failed, when it did ('no-provider' | 'failed'). */
+    const emailFailureReason = emailResult.ok ? null : emailResult.reason;
+    const emailFailureDetail = emailResult.ok ? null : emailResult.detail || 'unknown error';
+    /** 'provider' = the transactional mailer above; 'supabase' = Supabase Auth's
+     *  own recovery mail (the fallback that keeps reset codes flowing when the
+     *  provider key is missing/revoked — the code is then {{ .Token }} from the
+     *  Supabase Recovery template and is verified against Supabase, not this
+     *  store). The flag rides on the store entry so reset-password knows. */
+    let delivery: 'provider' | 'supabase' = 'provider';
+    let supabaseFailure: string | null = null;
 
-    // If Supabase REST is available, trigger resetPasswordForEmail as well
-    const supabase = getSupabaseRest();
-    if (supabase) {
-      try {
-        await (supabase.auth as any)?.resetPasswordForEmail?.(cleanEmail);
-      } catch (err) {
-        // Non-blocking
+    if (!delivered) {
+      const fallback = await sendRecoveryEmailViaSupabase(cleanEmail);
+      if (fallback.ok) {
+        delivered = true;
+        delivery = 'supabase';
+        console.info('[forgot-password] provider send failed — reset code delivered via Supabase Auth recovery mail');
+      } else {
+        supabaseFailure = fallback.error || 'unknown error';
       }
+    }
+
+    if (delivered) {
+      resetOtpStore.set(cleanEmail, {
+        identifier: cleanEmail,
+        otp,
+        expiresAt,
+        attempts: 0,
+        createdAt: now,
+        delivery,
+      } as ResetOtpEntry);
     }
 
     // In development the code is echoed back (devOtpForResponse), so the flow is
     // still exercisable. In production nothing can be handed out, so claiming
     // `ok: true` here left the user waiting for an email that was never sent and
     // with no way to learn why. Answer with the truth instead.
-    const devOtp = devOtpForResponse('password-reset', cleanEmail, otp);
-    if (!emailSent && !devOtp) {
+    const devOtp = delivery === 'supabase' ? undefined : devOtpForResponse('password-reset', cleanEmail, otp);
+    if (!delivered && !devOtp) {
       resetOtpStore.delete(cleanEmail);
       return res.status(503).json({
         ok: false,
         emailSent: false,
         error:
-          emailResult.reason === 'no-provider'
-            ? 'This server has no email provider configured (EMAIL_API_KEY), so a reset code cannot be delivered. Ask an administrator to configure one.'
-            : `The email provider was configured but the send failed (${emailResult.detail || 'unknown error'}), so no reset code was delivered. Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`,
+          emailFailureReason === 'no-provider'
+            ? `This server has no email provider configured (EMAIL_API_KEY)${
+                supabaseEmailFallbackAvailable()
+                  ? ` and the Supabase fallback failed (${supabaseFailure})`
+                  : ' and SUPABASE_URL/SUPABASE_ANON_KEY are not set either'
+              }, so a reset code cannot be delivered.`
+            : `The email provider was configured but the send failed (${emailFailureDetail})${
+                supabaseFailure ? ` and the Supabase fallback failed too (${supabaseFailure})` : ''
+              }, so no reset code was delivered. Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`,
       });
     }
 
     res.json({
       ok: true,
-      emailSent,
-      message: emailSent
-        ? `A 6-digit password reset code has been emailed to ${cleanEmail}.`
-        : `Reset code generated for ${cleanEmail}.`,
+      emailSent: delivered,
+      message:
+        delivery === 'supabase'
+          ? `A password-reset code has been emailed to ${cleanEmail} by the Supabase mail service (the custom email provider is unavailable). Open it and enter the 6-digit code.`
+          : delivered
+          ? `A 6-digit password reset code has been emailed to ${cleanEmail}.`
+          : `Reset code generated for ${cleanEmail}.`,
       // FIX (A3.1): dev-only, never in production — see devOtpForResponse().
       devOtp,
     });
@@ -1954,13 +2212,29 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
   }
 });
 
-app.post('/api/auth/verify-otp', (req: Request, res: Response) => {
+app.post('/api/auth/verify-otp', async (req: Request, res: Response) => {
   try {
     const { email, otp } = req.body || {};
+    const cleanEmail = String(email || '').trim().toLowerCase();
+
+    // Supabase-delivered reset code: the token lives in Supabase, not here, and
+    // a /auth/v1/verify call SPENDS it — so park the verified user id in a
+    // one-time permit that /api/auth/reset-password spends.
+    const entry = resetOtpStore.get(cleanEmail);
+    if (entry?.delivery === 'supabase') {
+      const verdict = await verifyRecoveryCodeViaSupabase(cleanEmail, String(otp || ''));
+      if (!verdict.ok) {
+        return res.status(400).json({ ok: false, error: verdict.error });
+      }
+      resetOtpStore.delete(cleanEmail);
+      resetPermitStore.set(cleanEmail, { userId: verdict.userId, expiresAt: Date.now() + 10 * 60 * 1000 });
+      return res.json({ ok: true, message: 'Code verified successfully.' });
+    }
+
     // Shared, unit-tested validation (src/server/authCore.ts). The code is NOT
     // consumed on success here — /api/auth/reset-password re-checks it and is the
     // call that actually changes the credential.
-    const check = consumeOtp(resetOtpStore, String(email || ''), String(otp || ''));
+    const check = consumeOtp(resetOtpStore, cleanEmail, String(otp || ''));
     if (!check.ok) {
       return res.status(check.status).json({ ok: false, error: check.error });
     }
@@ -2038,6 +2312,55 @@ app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
     const { email, otp, newPassword } = req.body || {};
     const cleanEmail = String(email || '').trim().toLowerCase();
 
+    // --- Supabase-delivered reset code (see forgot-password's fallback) ---
+    // The 6-digit code the user received is {{ .Token }} from Supabase's
+    // Recovery template, so it is verified against Supabase — either directly
+    // here (the app's form posts code + new password in one request) or via a
+    // permit minted by /api/auth/verify-otp when that step ran first.
+    const pending = resetOtpStore.get(cleanEmail);
+    const permit = resetPermitStore.get(cleanEmail);
+    if (pending?.delivery === 'supabase' || permit) {
+      const auth = getAdminAuth();
+      if (!auth) {
+        return res.status(503).json({
+          ok: false,
+          error:
+            'Password reset is unavailable: the server is missing SUPABASE_SERVICE_ROLE_KEY, so the credential cannot be updated.',
+        });
+      }
+      const password = String(newPassword || '');
+      if (!password) {
+        return res.status(400).json({ ok: false, error: 'Please choose a new password.' });
+      }
+
+      let userId: string | null = null;
+      if (permit && Date.now() <= permit.expiresAt) {
+        userId = permit.userId;
+      } else if (pending?.delivery === 'supabase') {
+        const verdict = await verifyRecoveryCodeViaSupabase(cleanEmail, String(otp || ''));
+        if (!verdict.ok) {
+          return res.status(400).json({ ok: false, error: verdict.error });
+        }
+        userId = verdict.userId;
+      }
+      if (!userId) {
+        return res.status(400).json({ ok: false, error: 'That verification has expired. Request a new code.' });
+      }
+
+      const updated = await auth.updatePassword(userId, password);
+      if (!updated.ok) {
+        // Keep the entry so the user can retry without a new code.
+        return res.status(502).json({ ok: false, error: updated.error || 'Could not update the password.' });
+      }
+      resetOtpStore.delete(cleanEmail);
+      resetPermitStore.delete(cleanEmail);
+      console.info(`[reset-password] credential updated for ${cleanEmail} (code delivered via Supabase)`);
+      return res.json({
+        ok: true,
+        message: 'Your password has been reset successfully! You can now sign in with your new password.',
+      });
+    }
+
     // FIX (A2): this is the call that ACTUALLY changes the stored credential.
     // Previously the route validated the code, emailed a "password updated" notice
     // and answered success without writing anything, so the old password kept
@@ -2074,8 +2397,13 @@ app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
 // ---------------------------------------------------------------------------
 // OTP-BASED LOGIN & EMAIL VERIFICATION FLOW (Email & SMS OTP)
 // ---------------------------------------------------------------------------
-/** Login OTP = the shared OtpEntry shape plus the delivery channel. */
-type LoginOtpEntry = OtpEntry & { channel: 'email' | 'phone' };
+/** Login OTP = the shared OtpEntry shape plus the delivery channel.
+ *  `delivery: 'supabase'` marks a code that Supabase Auth mailed (fallback when
+ *  the transactional provider failed) — those are verified against Supabase. */
+type LoginOtpEntry = OtpEntry & {
+  channel: 'email' | 'phone';
+  delivery?: 'provider' | 'supabase';
+};
 const loginOtpStore = new Map<string, LoginOtpEntry>();
 
 // Periodic cleanup of expired login OTPs
@@ -2242,6 +2570,13 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
     /** Set when a provider was configured but the send still failed, so the
      *  response can say WHY instead of blaming a missing env var. */
     let emailFailure: string | null = null;
+    /** Set when the Supabase fallback was tried and also failed. Kept separate
+     *  from `emailFailure` so a missing EMAIL_API_KEY is never mislabelled as
+     *  "the provider was configured but rejected the send". */
+    let supabaseFailure: string | null = null;
+    /** True when Supabase Auth mailed the code (fallback) instead of the
+     *  transactional provider — the response then says which service sent it. */
+    let supabaseDelivered = false;
     if (isEmail) {
       const subject = `School-Connect · Your Login Code: ${otp}`;
       const html = `
@@ -2273,6 +2608,31 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
       sent = emailResult.ok;
       if (!emailResult.ok && emailResult.reason === 'failed') {
         emailFailure = emailResult.detail || 'the provider rejected the request';
+      }
+
+      // FALLBACK: the provider failed (missing/revoked key — the login doctor's
+      // "Brevo ne API key reject ki" case), so let Supabase Auth mail the code
+      // instead. The code the user receives is then Supabase's own ({{ .Token }}
+      // in the Magic Link template), and verify-login-otp checks it against
+      // Supabase — this server's minted `otp` above is simply never used.
+      if (!sent) {
+        const fallback = await sendOtpEmailViaSupabase(cleanIdentifier);
+        if (fallback.ok) {
+          sent = true;
+          supabaseDelivered = true;
+          loginOtpStore.set(cleanIdentifier, {
+            identifier: cleanIdentifier,
+            channel: 'email',
+            delivery: 'supabase',
+            otp,
+            expiresAt,
+            attempts: 0,
+            createdAt: now,
+          });
+          console.info('[send-login-otp] provider send failed — login code delivered via Supabase Auth');
+        } else {
+          supabaseFailure = fallback.error || 'the Supabase fallback failed';
+        }
       }
     }
 
@@ -2338,18 +2698,25 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
     // `ok: true` with an apologetic message. Answering success here moved the UI
     // on to the code-entry step, where the user waited for a code that no
     // delivery path had produced.
-    const loginDevOtp = devOtpForResponse('login', cleanIdentifier, otp);
+    const loginDevOtp = supabaseDelivered ? undefined : devOtpForResponse('login', cleanIdentifier, otp);
     if (!sent && !loginDevOtp) {
       loginOtpStore.delete(cleanIdentifier);
+      /** Why nothing was delivered, distinguishing "no provider at all" from
+       *  "provider and/or fallback rejected the send". */
+      const emailDeadEnd = emailFailure
+        ? `The email provider was configured but the send failed (${emailFailure})${
+            supabaseFailure ? ` and the Supabase fallback failed too (${supabaseFailure})` : ' and no Supabase fallback is configured (SUPABASE_URL + SUPABASE_ANON_KEY)'
+          }, so no login code was delivered.`
+        : supabaseFailure
+        ? `This server has no email provider configured (EMAIL_API_KEY) and the Supabase fallback failed (${supabaseFailure}), so no login code was delivered.`
+        : 'This server has no email provider configured (EMAIL_API_KEY) and no Supabase fallback (SUPABASE_URL + SUPABASE_ANON_KEY), so a login code cannot be delivered.';
       return res.status(503).json({
         ok: false,
         emailSent: false,
         smsSent: false,
         channel: isEmail ? 'email' : 'phone',
         error: isEmail
-          ? emailFailure
-            ? `The email provider was configured but the send failed (${emailFailure}), so no login code was delivered. Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`
-            : 'This server has no email provider configured (EMAIL_API_KEY), so a login code cannot be delivered.'
+          ? emailDeadEnd
           : `The SMS provider was configured but the send failed (${smsFailure || 'unknown reason'}), so no code was delivered to ${cleanIdentifier}.`,
       });
     }
@@ -2359,8 +2726,11 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
       emailSent: isEmail && sent,
       smsSent: !isEmail && sent,
       channel: isEmail ? 'email' : 'phone',
+      deliveredVia: supabaseDelivered ? 'supabase' : undefined,
       message: isEmail
-        ? sent
+        ? supabaseDelivered
+          ? `A 6-digit login code has been sent to ${cleanIdentifier} by the Supabase mail service (the custom email provider is unavailable).`
+          : sent
           ? `A 6-digit login code has been sent to ${cleanIdentifier}.`
           : emailFailure
             ? `The email provider was configured but the send failed (${emailFailure}), so nothing reached ${cleanIdentifier}. Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`
@@ -2384,6 +2754,35 @@ app.post('/api/auth/verify-login-otp', async (req: Request, res: Response) => {
   try {
     const { identifier, otp } = req.body || {};
     const cleanIdentifier = normalizeIdentifier(identifier);
+
+    // Supabase-delivered code (see send-login-otp's fallback): the token lives
+    // in Supabase, so verify it THERE. On success the session used by the
+    // browser is still the server-minted magic link below — this call only
+    // proves the user received the mail.
+    const entry = loginOtpStore.get(cleanIdentifier);
+    if (entry?.delivery === 'supabase') {
+      if (entry.expiresAt < Date.now()) {
+        loginOtpStore.delete(cleanIdentifier);
+        return res.status(400).json({ ok: false, error: 'That code has expired. Request a new one.' });
+      }
+      const verdict = await verifyOtpEmailViaSupabase(cleanIdentifier, String(otp || ''));
+      if (!verdict.ok) {
+        return res.status(400).json({ ok: false, error: verdict.error });
+      }
+      loginOtpStore.delete(cleanIdentifier);
+      const resolvedSupa = await resolveLoginUser({ lookup: getProfileLookup() }, cleanIdentifier);
+      const supaSession = await mintSupabaseSession(cleanIdentifier);
+      return res.json({
+        ok: true,
+        message: resolvedSupa.existing
+          ? 'Login successful.'
+          : 'Login successful. Welcome — your new account is ready.',
+        user: resolvedSupa.user,
+        newAccount: !resolvedSupa.existing,
+        supabaseTokenHash: supaSession?.tokenHash ?? null,
+        supabaseRedirectTo: supaSession?.redirectTo ?? null,
+      });
+    }
 
     // Shared, unit-tested OTP validation.
     const check = consumeOtp(loginOtpStore, cleanIdentifier, String(otp || ''));
@@ -2614,6 +3013,11 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
 
     let sent = false;
     let emailFailure: string | null = null;
+    /** Supabase-fallback failure, kept separate from `emailFailure` so a missing
+     *  EMAIL_API_KEY is never mislabelled as a provider rejection. */
+    let supabaseFailure: string | null = null;
+    /** True when Supabase Auth mailed the deletion code (provider fallback). */
+    let supabaseDelivered = false;
     if (isEmail) {
       const subject = `School-Connect · Account Deletion Code: ${otp}`;
       const html = `
@@ -2646,6 +3050,29 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
       sent = emailResult.ok;
       if (!emailResult.ok && emailResult.reason === 'failed') {
         emailFailure = emailResult.detail || 'the provider rejected the request';
+      }
+
+      // FALLBACK: the provider failed, so deliver the deletion code through
+      // Supabase Auth's own mailer instead (see send-login-otp). The code is
+      // then Supabase's token and is verified against Supabase in verify-code.
+      if (!sent) {
+        const fallback = await sendOtpEmailViaSupabase(cleanContact);
+        if (fallback.ok) {
+          sent = true;
+          supabaseDelivered = true;
+          deleteOtpStore.set(cleanContact, {
+            identifier: cleanContact,
+            channel: 'email',
+            delivery: 'supabase',
+            otp,
+            expiresAt: now + 10 * 60 * 1000,
+            attempts: 0,
+            createdAt: now,
+          });
+          console.info('[delete-account/send-code] provider send failed — deletion code delivered via Supabase Auth');
+        } else {
+          supabaseFailure = fallback.error || 'the Supabase fallback failed';
+        }
       }
     }
 
@@ -2686,18 +3113,23 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
 
     // Same rule as the login OTP: a code that reached nobody and cannot be
     // handed back as a dev code either is a failure, not an `ok: true`.
-    const deleteDevOtp = devOtpForResponse('account-deletion', cleanContact, otp);
+    const deleteDevOtp = supabaseDelivered ? undefined : devOtpForResponse('account-deletion', cleanContact, otp);
     if (!sent && !deleteDevOtp) {
       deleteOtpStore.delete(cleanContact);
+      const emailDeadEnd = emailFailure
+        ? `The email send failed (${emailFailure})${
+            supabaseFailure ? ` and the Supabase fallback failed too (${supabaseFailure})` : ''
+          }, so no deletion code was delivered. Confirm with your password instead.`
+        : `This server has no email provider configured (EMAIL_API_KEY)${
+            supabaseFailure ? ` and the Supabase fallback failed (${supabaseFailure})` : ' and no Supabase fallback'
+          }, so a deletion code cannot be delivered. Confirm with your password instead.`;
       return res.status(503).json({
         ok: false,
         emailSent: false,
         smsSent: false,
         channel: isEmail ? 'email' : 'phone',
         error: isEmail
-          ? emailFailure
-            ? `The email provider was configured but the send failed (${emailFailure}), so no deletion code was delivered.`
-            : 'This server has no email provider configured (EMAIL_API_KEY), so a deletion code cannot be delivered. Confirm with your password instead.'
+          ? emailDeadEnd
           : `The SMS provider was configured but the send failed (${smsFailure || 'unknown reason'}), so no code was delivered.`,
       });
     }
@@ -2707,8 +3139,11 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
       emailSent: isEmail && sent,
       smsSent: !isEmail && sent,
       channel: isEmail ? 'email' : 'phone',
+      deliveredVia: supabaseDelivered ? 'supabase' : undefined,
       message: isEmail
-        ? sent
+        ? supabaseDelivered
+          ? `A 6-digit deletion code has been sent to ${cleanContact} by the Supabase mail service (the custom email provider is unavailable).`
+          : sent
           ? `A 6-digit deletion code has been sent to ${cleanContact}.`
           : `The email could not be delivered (${emailFailure || 'no provider'}).`
         : sent
@@ -2734,6 +3169,23 @@ app.post('/api/auth/delete-account/verify-code', async (req: Request, res: Respo
     const owned = await ownedDeleteContacts(user.id, user.email);
     if (!owned.emails.includes(cleanContact) && !owned.phones.includes(cleanContact)) {
       return res.status(403).json({ ok: false, error: 'That contact address is not linked to your account.' });
+    }
+
+    // Supabase-delivered code (see send-code's fallback): verified against
+    // Supabase (/auth/v1/verify), not this store. Success still requires the
+    // contact to be OWNED by the authed user — checked above.
+    const pendingEntry = deleteOtpStore.get(cleanContact);
+    if (pendingEntry?.delivery === 'supabase') {
+      if (pendingEntry.expiresAt < Date.now()) {
+        deleteOtpStore.delete(cleanContact);
+        return res.status(400).json({ ok: false, error: 'That code has expired. Request a new one.' });
+      }
+      const verdict = await verifyOtpEmailViaSupabase(cleanContact, String(code || ''));
+      if (!verdict.ok) {
+        return res.status(400).json({ ok: false, error: verdict.error });
+      }
+      deleteOtpStore.delete(cleanContact);
+      return res.json({ ok: true, deleteToken: mintDeleteToken(user.id) });
     }
 
     const check = consumeOtp(deleteOtpStore, cleanContact, String(code || ''));

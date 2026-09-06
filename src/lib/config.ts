@@ -22,16 +22,111 @@
 
 import { configuredValue } from './envValue';
 
+// ---------------------------------------------------------------------------
+// RUNTIME PUBLIC CONFIG (fetched from the server at boot)
+//
+// Why: a deployment can be built WITHOUT the VITE_SUPABASE_* values (they are
+// public, but they must be present at BUILD time to land in the bundle). The
+// user's live site shipped exactly like that — the login doctor reported
+// "LOCAL mode (Supabase bundle me nahi)", so accounts lived in localStorage,
+// Google fell back to Firebase, the email OTP went through the server's (broken)
+// Brevo key, and a deleted account only ever wiped this browser.
+//
+// The server, however, DID have SUPABASE_URL / SUPABASE_ANON_KEY (they are not
+// secrets — the anon key is designed to be public and is already enforced by
+// RLS). So the app now asks `GET /api/public-config` once at boot (see
+// main.tsx) and fills in whatever the bundle is missing. Build-time VITE_
+// values always WIN; runtime config only fills the gaps.
+// ---------------------------------------------------------------------------
+interface RuntimePublicConfig {
+  supabaseUrl?: string;
+  supabaseAnonKey?: string;
+  firebase?: Partial<{
+    apiKey: string;
+    authDomain: string;
+    projectId: string;
+    storageBucket: string;
+    messagingSenderId: string;
+    appId: string;
+  }>;
+}
+
+let runtimeConfig: RuntimePublicConfig = {};
+let runtimeConfigLoaded = false;
+
+/** Merge a server-provided public config into the runtime layer (empty values ignored). */
+export function applyRuntimeConfig(cfg: Partial<RuntimePublicConfig> | null | undefined): void {
+  if (!cfg || typeof cfg !== 'object') return;
+  const next: RuntimePublicConfig = { ...runtimeConfig };
+  if (cfg.supabaseUrl && typeof cfg.supabaseUrl === 'string') next.supabaseUrl = cfg.supabaseUrl.trim();
+  if (cfg.supabaseAnonKey && typeof cfg.supabaseAnonKey === 'string') next.supabaseAnonKey = cfg.supabaseAnonKey.trim();
+  if (cfg.firebase && typeof cfg.firebase === 'object') {
+    next.firebase = { ...(next.firebase || {}) };
+    for (const [k, v] of Object.entries(cfg.firebase)) {
+      if (typeof v === 'string' && v.trim()) (next.firebase as Record<string, string>)[k] = v.trim();
+    }
+  }
+  runtimeConfig = next;
+}
+
+/** Mark the runtime layer as "boot finished" (used to avoid repeat fetches). */
+export function markRuntimeConfigLoaded(): void {
+  runtimeConfigLoaded = true;
+}
+
+/** True once the boot-time fetch has completed (successfully or not). */
+export function isRuntimeConfigLoaded(): boolean {
+  return runtimeConfigLoaded;
+}
+
+/** Test hook: forget everything the runtime layer learned. */
+export function resetRuntimeConfig(): void {
+  runtimeConfig = {};
+  runtimeConfigLoaded = false;
+}
+
+/**
+ * Fetch the public config from the server once. Never throws — a static-only
+ * host, an offline dev box or a timeout must not block the app from booting;
+ * it simply stays in whatever mode the bundle itself provides.
+ */
+export async function loadRuntimeConfig(timeoutMs = 3000): Promise<void> {
+  if (runtimeConfigLoaded) return;
+  try {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    try {
+      const res = await fetch('/api/public-config', {
+        method: 'GET',
+        headers: { accept: 'application/json' },
+        signal: controller?.signal,
+      });
+      if (res.ok) {
+        const data = (await res.json().catch(() => null)) as Partial<RuntimePublicConfig> | null;
+        applyRuntimeConfig(data);
+      }
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  } catch {
+    /* offline / no backend — the build-time config stands */
+  } finally {
+    markRuntimeConfigLoaded();
+  }
+}
+
 /** True when a real Supabase project has been wired up. */
 export const isSupabaseConfigured = (): boolean =>
   Boolean(getSupabaseUrl() && getSupabaseAnonKey());
 
 /** Supabase project URL, normalized without trailing slashes or /rest/v1 suffixes. */
 export const getSupabaseUrl = (): string => {
-  // No hardcoded fallback. One used to sit here, which made
-  // isSupabaseConfigured() permanently true, so getStorageMode() could never
-  // return 'local' and clearing .env still did not give you demo mode.
-  const raw = configuredValue(import.meta.env?.VITE_SUPABASE_URL as string | undefined);
+  // Runtime layer first (fills builds that shipped without VITE_ values);
+  // a value baked into the bundle always wins over the server's copy.
+  const raw =
+    configuredValue(import.meta.env?.VITE_SUPABASE_URL as string | undefined) ||
+    runtimeConfig.supabaseUrl ||
+    '';
   if (!raw) return '';
   return raw.replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
 };
@@ -39,7 +134,9 @@ export const getSupabaseUrl = (): string => {
 /** Supabase anon/publishable key. */
 export const getSupabaseAnonKey = (): string =>
   // Same reason: no baked-in key, and no placeholder accepted as one.
-  configuredValue(import.meta.env?.VITE_SUPABASE_ANON_KEY as string | undefined);
+  configuredValue(import.meta.env?.VITE_SUPABASE_ANON_KEY as string | undefined) ||
+  runtimeConfig.supabaseAnonKey ||
+  '';
 
 /**
  * Browser-safe analytics key (PostHog / GA4 / Plausible), or ''.
@@ -80,13 +177,17 @@ const readEnv = (key: string): string =>
 
 /** The Firebase web config, or null when any required field is missing. */
 export const getFirebaseConfig = (): FirebaseClientConfig | null => {
+  // Build-time VITE_ values win; the runtime layer (GET /api/public-config)
+  // fills in whatever the bundle is missing, so a deployment that forgot the
+  // VITE_FIREBASE_* vars at build time still gets working phone/Google auth.
+  const rt = runtimeConfig.firebase || {};
   const cfg: FirebaseClientConfig = {
-    apiKey: readEnv('VITE_FIREBASE_API_KEY'),
-    authDomain: readEnv('VITE_FIREBASE_AUTH_DOMAIN'),
-    projectId: readEnv('VITE_FIREBASE_PROJECT_ID'),
-    storageBucket: readEnv('VITE_FIREBASE_STORAGE_BUCKET'),
-    messagingSenderId: readEnv('VITE_FIREBASE_MESSAGING_SENDER_ID'),
-    appId: readEnv('VITE_FIREBASE_APP_ID'),
+    apiKey: readEnv('VITE_FIREBASE_API_KEY') || rt.apiKey || '',
+    authDomain: readEnv('VITE_FIREBASE_AUTH_DOMAIN') || rt.authDomain || '',
+    projectId: readEnv('VITE_FIREBASE_PROJECT_ID') || rt.projectId || '',
+    storageBucket: readEnv('VITE_FIREBASE_STORAGE_BUCKET') || rt.storageBucket || '',
+    messagingSenderId: readEnv('VITE_FIREBASE_MESSAGING_SENDER_ID') || rt.messagingSenderId || '',
+    appId: readEnv('VITE_FIREBASE_APP_ID') || rt.appId || '',
   };
   const complete = Object.values(cfg).every((v) => Boolean(v));
   return complete ? cfg : null;
@@ -96,7 +197,8 @@ export const getFirebaseConfig = (): FirebaseClientConfig | null => {
 export const isFirebaseConfigured = (): boolean => getFirebaseConfig() !== null;
 
 /** Project id only — the server needs it to verify Firebase ID tokens. */
-export const getFirebaseProjectId = (): string => readEnv('VITE_FIREBASE_PROJECT_ID');
+export const getFirebaseProjectId = (): string =>
+  readEnv('VITE_FIREBASE_PROJECT_ID') || runtimeConfig.firebase?.projectId || '';
 
 /**
  * Firebase Auth domain (e.g. `<project>.firebaseapp.com`).

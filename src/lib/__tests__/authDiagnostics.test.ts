@@ -167,6 +167,60 @@ describe('checkEmailChannel', () => {
 
     expect(res.fix.join('\n')).toMatch(/Supabase Dashboard → Authentication → SMTP Settings/);
   });
+
+  it('still reports the provider rejection itself (the fallback verdict is assembled in runAuthDiagnostics)', async () => {
+    const res = await checkEmailChannel(
+      cfg({
+        supabaseUrl: 'https://proj.supabase.co',
+        supabaseAnonKey: 'anon',
+        emailProvider: 'brevo',
+        emailApiKey: BREVO_KEY,
+        ...withFetch(fakeFetch([{ match: '/v3/account', status: 401, text: '{}' }])),
+      })
+    );
+
+    expect(res.verdict).toBe('rejected');
+    expect(res.works).toBe(false);
+  });
+});
+
+describe('email channel verdict with the Supabase fallback (runAuthDiagnostics)', () => {
+  // The provider key can be dead while email OTP still WORKS: the server falls
+  // back to Supabase Auth's own mailer for login / reset / delete codes. The
+  // assembled report must say the channel works (via the fallback) instead of
+  // telling the user email is blocked when it is not — that false BLOCKED is
+  // exactly what sent the owner hunting for a Brevo key mid-outage.
+  it('downgrades a provider rejection to OK-via-fallback when Supabase is configured', async () => {
+    const report = await runAuthDiagnostics(
+      cfg({
+        supabaseUrl: 'https://proj.supabase.co',
+        supabaseAnonKey: 'anon',
+        emailProvider: 'brevo',
+        emailApiKey: BREVO_KEY,
+        ...withFetch(fakeFetch([{ match: '/v3/account', status: 401, text: '{}' }])),
+      })
+    );
+
+    const email = report.channels.find((c) => c.channel === 'email');
+    expect(email?.verdict).toBe('ok');
+    expect(email?.works).toBe(true);
+    expect(String(email?.provider)).toMatch(/supabase fallback/);
+    expect(email?.fix.join('\n')).toMatch(/\{\{ \.Token \}\}/);
+  });
+
+  it('keeps the honest BLOCKED verdict when there is no Supabase fallback either', async () => {
+    const report = await runAuthDiagnostics(
+      cfg({
+        emailProvider: 'brevo',
+        emailApiKey: BREVO_KEY,
+        ...withFetch(fakeFetch([{ match: '/v3/account', status: 401, text: '{}' }])),
+      })
+    );
+
+    const email = report.channels.find((c) => c.channel === 'email');
+    expect(email?.verdict).toBe('rejected');
+    expect(email?.works).toBe(false);
+  });
 });
 
 describe('checkSmsChannel', () => {
