@@ -19,6 +19,15 @@ or custom DNS at all. Do this instead:
 4. Copy that exact address (e.g. `xyz@gmail.com`).
 5. Set it as `EMAIL_FROM_EMAIL` in `.env` + Vercel.
 
+For this project the verified sender is already set:
+
+```env
+EMAIL_PROVIDER=brevo
+EMAIL_API_KEY=xkeysib-...
+EMAIL_FROM_EMAIL=cxxa4673@gmail.com
+EMAIL_FROM_NAME=School-Connect
+```
+
 > Do **not** enter `gmail.com` alone, `vercel.app`, or a weird mix like
 > `gmail.comschool-connect-4-bvtv.vercel.app` as a domain. That cannot be
 > authenticated.

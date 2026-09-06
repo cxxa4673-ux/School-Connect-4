@@ -47,18 +47,23 @@ FIREBASE_PROJECT_ID=school-connect-4-8e187
 ```env
 EMAIL_PROVIDER=brevo
 EMAIL_API_KEY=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
+EMAIL_FROM_EMAIL=cxxa4673@gmail.com
+EMAIL_FROM_NAME=School-Connect
+
 SMTP_HOST=smtp-relay.brevo.com
 SMTP_PORT=587
 SMTP_USER=b7f2b7001@smtp-brevo.com
 SMTP_PASS=xsmtpsib-e06ed1a452235dd6ab7d9a65e00e4c23f4c18708f8b6c87b927c87f9c0f839c5-Y5YzgelXfZQ5RKxA
 ```
 
-**Important — email me apna verified sender dala ho, no placeholders:**
+This is the **verified Brevo sender** already present in Brevo
+(Sender → `School Connect / cxxa4673@gmail.com`, status **Verified**). Use the
+exact same address in production.
 
-```env
-EMAIL_FROM_EMAIL=no-reply@your-real-domain.com
-EMAIL_FROM_NAME=School-Connect
-```
+**Freemail warning:** Brevo shows “Freemail domain is not recommended” for
+`gmail.com`. That warning does not block sending; the verified sender works now.
+It is a deliverability hint. Later, for better delivery, authenticate an owned
+domain (e.g. `myschool.in`) in Brevo and update `EMAIL_FROM_EMAIL`.
 
 Rules:
 
@@ -67,13 +72,9 @@ Rules:
   has no real mailbox to verify.
 - ❌ **Do NOT use** `b7f2b7001@smtp-brevo.com` as From. That is your **SMTP
   login**, not a sender address.
-- ✅ **Best option** (recommended): Use a domain you own (e.g. `myschool.com`).
-  In Brevo: **Senders & IP → Domains** → add the domain → add the DNS/DKIM
-  records Brevo gives you → verify. Then set:
-  `EMAIL_FROM_EMAIL=no-reply@myschool.com`.
-- ✅ **Quick test option**: Use an actual inbox you can receive mail at (e.g.
-  your Gmail). In Brevo: **Senders & IP → Senders** → add the address → click
-  the verification email → then set `EMAIL_FROM_EMAIL=that-address`.
+- ✅ **Quick start**: use the verified Brevo sender `cxxa4673@gmail.com`.
+- ✅ **Best option later**: authenticate an owned domain and use
+  `EMAIL_FROM_EMAIL=no-reply@yourdomain.com`.
 
 ### Branded subdomain (optional)
 
