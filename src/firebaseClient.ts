@@ -38,7 +38,7 @@ export interface FirebaseRecaptchaVerifier {
   clear(): void;
 }
 
-/** The pieces of the SDK the phone flow touches — nothing else is exposed. */
+/** The pieces of the SDK the phone + Google flows touch. */
 export interface FirebaseAuthModule {
   auth: unknown;
   RecaptchaVerifierCtor: new (
@@ -51,6 +51,8 @@ export interface FirebaseAuthModule {
     phoneNumber: string,
     verifier: FirebaseRecaptchaVerifier
   ): Promise<FirebaseConfirmationResult>;
+  /** Google popup sign-in. Uses the same lazy Firebase app/auth instance. */
+  signInWithGooglePopup(): Promise<FirebaseGoogleUser>;
 }
 
 export interface FirebaseConfirmationResult {
@@ -58,6 +60,14 @@ export interface FirebaseConfirmationResult {
   confirm(verificationCode: string): Promise<{
     user: { uid: string; phoneNumber?: string | null; getIdToken(forceRefresh?: boolean): Promise<string> };
   }>;
+}
+
+/** Same minimal surface for the Google popup flow. */
+export interface FirebaseGoogleUser {
+  uid: string;
+  email?: string | null;
+  displayName?: string | null;
+  photoURL?: string | null;
 }
 
 /** True when all six Firebase web config values are present. */
@@ -114,6 +124,16 @@ export async function loadFirebaseAuth(): Promise<FirebaseAuthModule> {
           phoneNumber,
           verifier as never
         ) as Promise<FirebaseConfirmationResult>,
+      signInWithGooglePopup: async () => {
+        const provider = new authMod.GoogleAuthProvider();
+        const result = await authMod.signInWithPopup(auth, provider);
+        return {
+          uid: result.user.uid,
+          email: result.user.email,
+          displayName: result.user.displayName,
+          photoURL: result.user.photoURL,
+        };
+      },
     };
   })().catch((err: unknown) => {
     // Do not cache a failed load: a retry after fixing .env must work without a

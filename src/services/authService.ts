@@ -23,10 +23,11 @@
 
 import type { Session, User } from '@supabase/supabase-js';
 import { UserProfile, UserRole, ExamType } from '../types';
-import { getStorageMode } from '../lib/config';
+import { getStorageMode, isFirebaseConfigured } from '../lib/config';
 import { getSupabase } from '../lib/supabase';
 import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
 import { normalizePhoneE164 } from './phoneAuthService';
+import { loadFirebaseAuth, type FirebaseGoogleUser } from '../firebaseClient';
 import { upsertCollection } from './dataService';
 import {
   nameFromUserMetadata,
@@ -306,6 +307,28 @@ export function findLocalPhoneAccount(phone: string): { key: string; profile: Us
   return rec ? { key, profile: rec.profile } : null;
 }
 
+/** Registry entry for a Google-created local account (no password). */
+export function rememberLocalGoogleAccount(profile: UserProfile): void {
+  const accounts = readDemoAccounts();
+  const key = `google:${profile.id}`;
+  accounts[key] = {
+    profile,
+    salt: '',
+    hash: '',
+    algo: 'fnv1a-1000',
+    updatedAt: new Date().toISOString(),
+    confirmed: true,
+  };
+  writeDemoAccounts(accounts);
+}
+
+/** The demo-registry record for a Google account, if one exists. */
+export function findLocalGoogleAccount(uid: string): { key: string; profile: UserProfile } | null {
+  const key = `google:${String(uid || '').trim()}`;
+  const rec = readDemoAccounts()[key];
+  return rec ? { key, profile: rec.profile } : null;
+}
+
 /** The email of the currently stored demo session, if any. */
 function readSessionEmail(): string {
   const raw = readSession();
@@ -543,15 +566,68 @@ export async function signin(email: string, password: string): Promise<AuthResul
   return { ok: false, error: 'No matching demo account. Create one first.' };
 }
 
+function profileNameFromGoogle(user: FirebaseGoogleUser): string {
+  const name = (user.displayName || '').trim();
+  if (name) return name;
+  const email = (user.email || '').trim();
+  if (email) return email.split('@')[0].replace(/[._-]+/g, ' ').trim() || 'Student';
+  return 'Student';
+}
+
+function profileFromGoogle(user: FirebaseGoogleUser, existing?: UserProfile | null): UserProfile {
+  return {
+    id: existing?.id || `user_google_${String(user.uid).replace(/[^A-Za-z0-9_-]/g, '')}`,
+    name: existing?.name || profileNameFromGoogle(user),
+    email: existing?.email || user.email || '',
+    role: existing?.role || 'student',
+    accountType: existing?.accountType || 'independent',
+    schoolConnectId: existing?.schoolConnectId || `SC-STU-${Math.floor(1000 + Math.random() * 9000)}`,
+    avatar: existing?.avatar || user.photoURL || '',
+    targetExam: existing?.targetExam || 'JEE Main',
+    createdAt: existing?.createdAt || new Date().toISOString(),
+  };
+}
+
+/** Sign in with Google via Firebase when no Supabase project is configured. */
+export async function signInWithGoogleViaFirebase(): Promise<AuthResult> {
+  if (!isFirebaseConfigured()) {
+    return {
+      ok: false,
+      error:
+        'Google sign-in is not connected yet. Add the VITE_FIREBASE_* values to your deployment and enable Google under Firebase Authentication → Sign-in method.',
+    };
+  }
+  try {
+    const fb = await loadFirebaseAuth();
+    const googleUser = await fb.signInWithGooglePopup();
+    const existing = findLocalGoogleAccount(googleUser.uid);
+    const profile = profileFromGoogle(googleUser, existing?.profile);
+    rememberLocalGoogleAccount(profile);
+    writeSession(JSON.stringify({ mode: 'local', profile, email: profile.email || `google:${googleUser.uid}` }));
+    return { ok: true, user: profile, newAccount: !existing };
+  } catch (err: unknown) {
+    const raw = err instanceof Error ? err.message : String(err || '');
+    if (/popup-closed-by-user|user-cancelled|canceled-popup-request/i.test(raw)) {
+      return { ok: false, error: 'Google sign-in was cancelled.' };
+    }
+    if (/configuration-not-found|operation-not-allowed|unauthorized-domain|api-key-not-valid/i.test(raw)) {
+      return {
+        ok: false,
+        error:
+          'Google is configured in the app, but Firebase Authentication still needs: (1) Google enabled under Firebase Authentication → Sign-in method, and (2) this domain added in Authentication → Settings → Authorized domains.',
+      };
+    }
+    return { ok: false, error: raw || 'Google sign-in failed.' };
+  }
+}
+
 /** Sign in with Google (OAuth). Redirects the browser; the session lands via `subscribeAuth`. */
 export async function signInWithGoogle(): Promise<AuthResult> {
   const supabase = getSupabase();
   if (getStorageMode() !== 'supabase' || !supabase) {
-    return {
-      ok: false,
-      error:
-        'Google sign-in needs a connected Supabase project — set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env, then enable the Google provider in the Supabase dashboard. In demo mode, sign in with your mobile number or email instead.',
-    };
+    // Without a Supabase project we can still offer a real Google account login
+    // through Firebase. This is what the deployment uses until Supabase is wired up.
+    return signInWithGoogleViaFirebase();
   }
   try {
     const { error } = await supabase.auth.signInWithOAuth({
