@@ -34,6 +34,9 @@ import {
 } from './src/server/authCore';
 import { verifyFirebaseIdToken } from './src/server/firebaseAuth';
 import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
+import { runAuthDiagnostics } from './src/server/authDiagnostics';
+import { sendSmsViaTwilio, twilioConfigured } from './src/server/smsSender';
+import { normalizePhoneE164 } from './src/lib/phoneE164';
 import { envValue } from './src/lib/envValue';
 import helmet from 'helmet';
 import {
@@ -1218,6 +1221,86 @@ app.get('/api/auth/google-check', googleCheckLimiter, async (req: Request, res: 
   }
 });
 
+// 6a-ii. Login channel diagnostics — GET /api/auth/diagnostics
+//
+// "Gmail/number par OTP ja raha hai ya nahi?" ka jawab env var names se nahi
+// milta: EMAIL_API_KEY set hoke bhi provider key reject kar sakta hai ya sender
+// verified na ho, aur TWILIO_* set hoke bhi ye server SMS bhejta hi nahi. Isliye
+// har channel apne asli provider se verify hota hai (src/server/authDiagnostics.ts):
+//
+//   email → Brevo/Resend/SendGrid ka apna API (koi mail nahi bhejta)
+//   sms   → Firebase Identity Toolkit, deliberately INVALID reCAPTCHA token ke
+//           saath (koi SMS nahi jata, sirf provider on/off pata chalta hai)
+//   google→ /api/auth/google-check wala logic
+//
+// The browser passes its OWN bundle state as query flags, because the server
+// cannot see what was baked into the client build at deploy time — that gap is
+// exactly why a deployment can look configured server-side while the site runs
+// in local mode.
+const AUTH_DIAG_TTL_MS = 60 * 1000;
+const authDiagCache = new Map<string, { at: number; value: Awaited<ReturnType<typeof runAuthDiagnostics>> }>();
+
+const authDiagLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  validate: { trustProxy: false, xForwardedForHeader: false, forwardedHeader: false },
+  message: { ok: false, error: 'Too many checks. Try again shortly — the last verdict is cached.' },
+});
+
+app.get('/api/auth/diagnostics', authDiagLimiter, async (req: Request, res: Response) => {
+  const refresh = String(req.query.refresh || '') === '1';
+  const client = {
+    storageMode: String(req.query.clientMode || '') || undefined,
+    supabase: req.query.clientSupabase === undefined ? undefined : req.query.clientSupabase === '1',
+    firebase: req.query.clientFirebase === undefined ? undefined : req.query.clientFirebase === '1',
+  };
+  const cacheKey = JSON.stringify(client);
+
+  const hit = authDiagCache.get(cacheKey);
+  if (!refresh && hit && Date.now() - hit.at < AUTH_DIAG_TTL_MS) {
+    return res.json({ ...hit.value, cached: true });
+  }
+  // One entry per client-shape is plenty; never let this grow without bound.
+  if (authDiagCache.size > 20) authDiagCache.clear();
+
+  const headerOrigin = String(req.headers.origin || '').trim();
+  const appOrigin = (
+    headerOrigin ||
+    (ALLOWED_ORIGIN[0] ?? '') ||
+    `${req.protocol}://${req.get('host') || ''}`
+  ).replace(/\/+$/, '');
+
+  try {
+    const report = await runAuthDiagnostics({
+      supabaseUrl: envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL'),
+      supabaseAnonKey: envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY'),
+      supabaseServiceRoleKey: envValue('SUPABASE_SERVICE_ROLE_KEY'),
+      emailProvider: envValue('EMAIL_PROVIDER'),
+      emailApiKey: envValue('EMAIL_API_KEY'),
+      emailFrom: process.env.EMAIL_FROM_EMAIL || '',
+      smtpHost: envValue('SMTP_HOST'),
+      firebaseApiKey: envValue('VITE_FIREBASE_API_KEY'),
+      firebaseAuthDomain: envValue('VITE_FIREBASE_AUTH_DOMAIN'),
+      firebaseProjectId: envValue('FIREBASE_PROJECT_ID') || envValue('VITE_FIREBASE_PROJECT_ID'),
+      twilioSid: envValue('TWILIO_ACCOUNT_SID'),
+      twilioToken: envValue('TWILIO_AUTH_TOKEN'),
+      twilioFrom: envValue('TWILIO_FROM'),
+      redisUrl: envValue('REDIS_URL'),
+      isProd: IS_PROD,
+      googleClientId: envValue('GOOGLE_OAUTH_CLIENT_ID') || envValue('VITE_GOOGLE_CLIENT_ID'),
+      appOrigin,
+      client,
+    });
+    authDiagCache.set(cacheKey, { at: Date.now(), value: report });
+    return res.json(report);
+  } catch (err: any) {
+    console.warn('[auth-diagnostics] failed:', err?.message || err);
+    return res.status(503).json({ ok: false, error: 'SERVICE_UNAVAILABLE' });
+  }
+});
+
 // 6b. Project download endpoint — packs the working tree into a zip and serves
 // it as an attachment.
 //
@@ -1434,9 +1517,13 @@ app.post('/api/dev-login', (req: Request, res: Response) => {
 
 // ---------------------------------------------------------------------------
 // EMAIL (transactional) helper.
-//   - EMAIL_PROVIDER = resend | sendgrid | postmark | smtp (default: resend if a
-//     key is set). Only sends when EMAIL_API_KEY is configured; otherwise it is a
-//     no-op so the app never breaks on a missing email integration.
+//   - EMAIL_PROVIDER = brevo | resend | sendgrid (default: resend if a key is
+//     set). Only these three are implemented — `postmark` and `smtp` fall through
+//     to the Resend API and will NOT deliver, and SMTP_HOST/SMTP_USER are read by
+//     nothing here (there is no nodemailer dependency). GET /api/auth/diagnostics
+//     says so out loud instead of letting the env var imply a working sender.
+//     Only sends when EMAIL_API_KEY is configured; otherwise it is a no-op so the
+//     app never breaks on a missing email integration.
 //   - Supabase Auth already handles signup-confirmation / password-reset emails
 //     from its own project settings (email templates). This helper is for custom
 //     transactional emails (e.g. marketplace purchase receipts).
@@ -1984,13 +2071,31 @@ setInterval(() => {
 }, 5 * 60 * 1000).unref();
 
 // 1. Send Login OTP (Email or Phone/SMS)
+/** Twilio credentials for this deployment (empty strings when unset). */
+function twilioEnv() {
+  return {
+    accountSid: envValue('TWILIO_ACCOUNT_SID'),
+    authToken: envValue('TWILIO_AUTH_TOKEN'),
+    from: envValue('TWILIO_FROM'),
+    // A bare 10-digit number is assumed to be from this country (Twilio rejects
+    // anything that is not E.164). India by default — this app's users are there.
+    defaultCountryCode: envValue('SMS_DEFAULT_COUNTRY_CODE') || '+91',
+  };
+}
+
 /**
  * Can this server text a message? Only with a Twilio account wired up; Firebase
  * phone auth does NOT need this (the browser talks to Firebase directly and the
  * server only verifies the resulting ID token).
+ *
+ * FIX: this used to be the ONLY thing standing between the user and a response
+ * that claimed "a 6-digit code was sent to …". It checks that three env vars are
+ * non-empty — it never texted anyone, because no Twilio call existed anywhere in
+ * this file. The real send now lives in src/server/smsSender.ts and this
+ * predicate is only used to decide which honest message to answer with.
  */
 function smsProviderConfigured(): boolean {
-  return Boolean(envValue('TWILIO_ACCOUNT_SID') && envValue('TWILIO_AUTH_TOKEN') && envValue('TWILIO_FROM'));
+  return twilioConfigured(twilioEnv());
 }
 
 /**
@@ -2078,7 +2183,10 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
     }
 
     const isEmail = channel === 'email' || rawId.includes('@');
-    const cleanIdentifier = isEmail ? rawId.toLowerCase() : rawId.replace(/[^0-9+]/g, '');
+    // Same normalisation as /api/auth/verify-login-otp (normalizeIdentifier):
+    // phone numbers become canonical E.164 on BOTH sides, so a code requested as
+    // "9876543210" can still be redeemed after the form pre-fills "+91 …".
+    const cleanIdentifier = normalizeIdentifier(rawId);
 
     if (isEmail && (!cleanIdentifier.includes('@') || cleanIdentifier.length < 5)) {
       return res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
@@ -2185,27 +2293,52 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
       });
     }
 
+    // FIX: TWILIO_* being present used to be enough for this handler to claim the
+    // code had been texted — with no Twilio call anywhere in the codebase. The
+    // code now really goes out (src/server/smsSender.ts), and a rejection is
+    // reported with Twilio's own reason instead of a success message.
+    let smsFailure: string | null = null;
+    if (!isEmail && smsProviderConfigured()) {
+      const smsResult = await sendSmsViaTwilio(
+        cleanIdentifier,
+        `${otp} is your School-Connect login code. It is valid for 10 minutes. Never share it with anyone.`,
+        twilioEnv()
+      );
+      sent = smsResult.ok;
+      if (!smsResult.ok) {
+        smsFailure =
+          smsResult.reason === 'invalid-number'
+            ? `${smsResult.detail || 'Invalid mobile number'} (E.164 chahiye, e.g. +919876543210)`
+            : smsResult.detail || 'Twilio rejected the request';
+        console.warn(`[send-login-otp] SMS send failed for ${cleanIdentifier}: ${smsFailure}`);
+      }
+    }
+
     // Same rule as /api/auth/forgot-password: if the code reached nobody and
     // cannot be handed back as a dev code either, this is a failure, not an
     // `ok: true` with an apologetic message. Answering success here moved the UI
     // on to the code-entry step, where the user waited for a code that no
     // delivery path had produced.
     const loginDevOtp = devOtpForResponse('login', cleanIdentifier, otp);
-    if (isEmail && !sent && !loginDevOtp) {
+    if (!sent && !loginDevOtp) {
       loginOtpStore.delete(cleanIdentifier);
       return res.status(503).json({
         ok: false,
         emailSent: false,
-        channel: 'email',
-        error: emailFailure
-          ? `The email provider was configured but the send failed (${emailFailure}), so no login code was delivered. Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`
-          : 'This server has no email provider configured (EMAIL_API_KEY), so a login code cannot be delivered.',
+        smsSent: false,
+        channel: isEmail ? 'email' : 'phone',
+        error: isEmail
+          ? emailFailure
+            ? `The email provider was configured but the send failed (${emailFailure}), so no login code was delivered. Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`
+            : 'This server has no email provider configured (EMAIL_API_KEY), so a login code cannot be delivered.'
+          : `The SMS provider was configured but the send failed (${smsFailure || 'unknown reason'}), so no code was delivered to ${cleanIdentifier}.`,
       });
     }
 
     res.json({
       ok: true,
-      emailSent: sent,
+      emailSent: isEmail && sent,
+      smsSent: !isEmail && sent,
       channel: isEmail ? 'email' : 'phone',
       message: isEmail
         ? sent
@@ -2213,7 +2346,11 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
           : emailFailure
             ? `The email provider was configured but the send failed (${emailFailure}), so nothing reached ${cleanIdentifier}. Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`
             : `No email provider is configured (EMAIL_API_KEY), so nothing was actually sent to ${cleanIdentifier}.`
-        : `A 6-digit code was sent to ${cleanIdentifier} via the configured SMS sender.`,
+        : sent
+          ? `A 6-digit code was sent to ${cleanIdentifier} by SMS (Twilio).`
+          : smsFailure
+            ? `The SMS provider was configured but the send failed (${smsFailure}), so nothing reached ${cleanIdentifier}.`
+            : `No SMS sender is configured, so nothing was texted to ${cleanIdentifier}.`,
       // FIX (A3.1): dev-only, never in production — see devOtpForResponse().
       devOtp: loginDevOtp,
     });

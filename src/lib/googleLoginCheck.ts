@@ -116,6 +116,16 @@ export function clearGoogleLoginCheckCache(): void {
 }
 
 /**
+ * Seed this cache from another source that already carries the same report —
+ * `/api/auth/diagnostics` nests the Google report inside its own payload, and
+ * `signInWithGoogle()` reads its route advice from HERE. Seeding keeps the click
+ * handler off the network (a popup opened after an async gap gets blocked).
+ */
+export function seedGoogleLoginCheckCache(report: GoogleLoginCheckReport | null): void {
+  if (report && Array.isArray(report.routes)) store(report);
+}
+
+/**
  * Which route should "Continue with Google" take?
  *
  * Two sources, in order:

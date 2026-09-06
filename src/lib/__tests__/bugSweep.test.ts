@@ -357,9 +357,28 @@ describe('endpoints never report success for work that did not happen', () => {
   it('login OTP is a 503, not ok:true, when no code could reach anyone', () => {
     const text = server();
     // Answering `ok: true` moved the UI to the code-entry step, where the user
-    // waited for a code no delivery path had produced.
-    expect(text).toContain('if (isEmail && !sent && !loginDevOtp) {');
+    // waited for a code no delivery path had produced. The guard is deliberately
+    // channel-agnostic now: it used to be `if (isEmail && …)`, which let a FAILED
+    // SMS send through as `ok: true` ("a code was sent to …") — the exact lie the
+    // phone branch is pinned against below.
+    expect(text).toContain('if (!sent && !loginDevOtp) {');
     expect(text).toContain('so no login code was delivered');
+    expect(text).toContain('so no code was delivered to');
+  });
+
+  it('the phone branch really texts, instead of trusting TWILIO_* env vars', () => {
+    const text = server();
+    // smsProviderConfigured() only proves three env vars are non-empty. For a
+    // long time that was the whole "SMS sender": the response claimed a code had
+    // been sent while no Twilio request existed anywhere in the repo.
+    expect(text).toContain('const smsResult = await sendSmsViaTwilio(');
+    expect(text).toContain('sent = smsResult.ok;');
+    // Success may only be claimed when the send actually succeeded.
+    expect(text).toContain('? `A 6-digit code was sent to ${cleanIdentifier} by SMS (Twilio).`');
+    expect(text).not.toContain('via the configured SMS sender');
+    // And the store key must match what verify-login-otp looks up, or a delivered
+    // code is reported back as "invalid or expired".
+    expect(text).toContain('const cleanIdentifier = normalizeIdentifier(rawId);');
   });
 
   it('forgot-password cannot claim a reset code was delivered when it was not', () => {
