@@ -588,6 +588,29 @@ function profileFromGoogle(user: FirebaseGoogleUser, existing?: UserProfile | nu
   };
 }
 
+/** Persist a Firebase Google redirect/popup result as a local app session. */
+function applyFirebaseGoogleUser(googleUser: FirebaseGoogleUser): AuthResult {
+  const existing = findLocalGoogleAccount(googleUser.uid);
+  const profile = profileFromGoogle(googleUser, existing?.profile);
+  rememberLocalGoogleAccount(profile);
+  writeSession(JSON.stringify({ mode: 'local', profile, email: profile.email || `google:${googleUser.uid}` }));
+  return { ok: true, user: profile, newAccount: !existing };
+}
+
+/** Read the Firebase redirect result when the user returns from Google. */
+export async function completeFirebaseGoogleRedirect(): Promise<AuthResult> {
+  if (!isFirebaseConfigured()) return { ok: false, error: 'Firebase is not configured.' };
+  try {
+    const fb = await loadFirebaseAuth();
+    const googleUser = await fb.getGoogleRedirectResult();
+    if (!googleUser) return { ok: false, error: 'No Google redirect result.' };
+    return applyFirebaseGoogleUser(googleUser);
+  } catch (err: unknown) {
+    const raw = err instanceof Error ? err.message : String(err || '');
+    return { ok: false, error: raw || 'Google redirect sign-in failed.' };
+  }
+}
+
 /** Sign in with Google via Firebase when no Supabase project is configured. */
 export async function signInWithGoogleViaFirebase(): Promise<AuthResult> {
   if (!isFirebaseConfigured()) {
@@ -600,15 +623,29 @@ export async function signInWithGoogleViaFirebase(): Promise<AuthResult> {
   try {
     const fb = await loadFirebaseAuth();
     const googleUser = await fb.signInWithGooglePopup();
-    const existing = findLocalGoogleAccount(googleUser.uid);
-    const profile = profileFromGoogle(googleUser, existing?.profile);
-    rememberLocalGoogleAccount(profile);
-    writeSession(JSON.stringify({ mode: 'local', profile, email: profile.email || `google:${googleUser.uid}` }));
-    return { ok: true, user: profile, newAccount: !existing };
+    return applyFirebaseGoogleUser(googleUser);
   } catch (err: unknown) {
     const raw = err instanceof Error ? err.message : String(err || '');
     if (/popup-closed-by-user|user-cancelled|canceled-popup-request/i.test(raw)) {
       return { ok: false, error: 'Google sign-in was cancelled.' };
+    }
+    if (/popup-blocked/i.test(raw)) {
+      // Browser blocked the popup. Use the redirect flow instead, which does not
+      // depend on a popup window and is the most reliable path here.
+      try {
+        const fb = await loadFirebaseAuth();
+        await fb.signInWithGoogleRedirect();
+        return { ok: true };
+      } catch (redirectErr: unknown) {
+        const redirectRaw = redirectErr instanceof Error ? redirectErr.message : String(redirectErr || '');
+        return {
+          ok: false,
+          error:
+            /configuration-not-found|operation-not-allowed|unauthorized-domain|api-key-not-valid/i.test(redirectRaw)
+              ? 'Google is configured in the app, but Firebase Authentication still needs: (1) Google enabled under Firebase Authentication → Sign-in method, and (2) this domain added in Authentication → Settings → Authorized domains. Your browser also blocked the Google popup, so the redirect flow is being used instead.'
+              : `Google popup was blocked by the browser. Please allow popups for this site and try again (${redirectRaw || raw}).`,
+        };
+      }
     }
     if (/configuration-not-found|operation-not-allowed|unauthorized-domain|api-key-not-valid/i.test(raw)) {
       return {

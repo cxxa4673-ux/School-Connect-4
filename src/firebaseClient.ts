@@ -53,6 +53,10 @@ export interface FirebaseAuthModule {
   ): Promise<FirebaseConfirmationResult>;
   /** Google popup sign-in. Uses the same lazy Firebase app/auth instance. */
   signInWithGooglePopup(): Promise<FirebaseGoogleUser>;
+  /** Google redirect sign-in; the browser navigates to Google and back. */
+  signInWithGoogleRedirect(): Promise<void>;
+  /** Read the result after a redirect sign-in completes. */
+  getGoogleRedirectResult(): Promise<FirebaseGoogleUser | null>;
 }
 
 export interface FirebaseConfirmationResult {
@@ -127,6 +131,20 @@ export async function loadFirebaseAuth(): Promise<FirebaseAuthModule> {
       signInWithGooglePopup: async () => {
         const provider = new authMod.GoogleAuthProvider();
         const result = await authMod.signInWithPopup(auth, provider);
+        return {
+          uid: result.user.uid,
+          email: result.user.email,
+          displayName: result.user.displayName,
+          photoURL: result.user.photoURL,
+        };
+      },
+      signInWithGoogleRedirect: async () => {
+        const provider = new authMod.GoogleAuthProvider();
+        await authMod.signInWithRedirect(auth, provider);
+      },
+      getGoogleRedirectResult: async () => {
+        const result = await authMod.getRedirectResult(auth);
+        if (!result || !result.user) return null;
         return {
           uid: result.user.uid,
           email: result.user.email,
