@@ -1,0 +1,173 @@
+# Brevo email setup using a FREE subdomain
+
+> Target: `https://school-connect-4-bvtv.vercel.app`
+> Problem: `.vercel.app` is NOT your domain, so Brevo cannot verify DNS records there.
+> Solution: Use a **free subdomain** you control (e.g. `dynv6.net` / `dedyn.io`) so
+> Brevo can authenticate it and you can use a branded subdomain without buying a domain.
+
+---
+
+## Step 0 — Why the Vercel domain cannot work
+
+- `school-connect-4-bvtv.vercel.app` is **owned by Vercel**.
+- You cannot add DKIM/DMARC/TXT records on it.
+- Therefore **never** type it as your Brevo sending domain or branded subdomain.
+
+---
+
+## Step 1 — Create a free DNS subdomain
+
+Recommended free providers that support **TXT / CNAME / MX / DMARC / DKIM**:
+
+| Provider | Free subdomain example | Records supported | Notes |
+|---|---|---|---|
+| **dynv6.net** | `schoolconnect.dynv6.net` | A, CNAME, TXT, MX, NS | easiest web panel |
+| **desec.io** | `schoolconnect.dedyn.io` | all record types | good, non-commercial |
+| **freedns.afraid.org** | `schoolconnect.afraid.org` | TXT, CNAME, A, MX | community DNS; may be slower to verify |
+
+I recommend starting with **dynv6.net**:
+
+1. Go to https://dynv6.net and create a free account.
+2. Confirm your email.
+3. Create a new subdomain, e.g. `schoolconnect.dynv6.net`.
+4. Keep the dynv6 DNS dashboard open — you will add records there.
+
+> Do **not** use `gmail.com`, `yahoo.com`, etc. Brevo does not allow free mailbox
+> domains as your sending domain.
+
+---
+
+## Step 2 — In Brevo, choose the right provider
+
+When Brevo shows **"Choose your domain provider"**:
+
+1. Select **`Other`** (dynv6.net is not a listed provider).
+2. Sending domain:
+   ```
+   schoolconnect.dynv6.net
+   ```
+3. Branded subdomain (if asked), use a prefix like:
+   ```
+   mail
+   ```
+   which becomes:
+   ```
+   mail.schoolconnect.dynv6.net
+   ```
+
+> The branded subdomain prefix only needs to be unused on `schoolconnect.dynv6.net`.
+
+---
+
+## Step 3 — Add Brevo DNS records to dynv6
+
+Brevo will show several records. Add each one into dynv6's DNS dashboard as described.
+
+### a) Brevo code (proves you own the domain)
+
+| Type | Hostname | Value |
+|---|---|---|
+| `TXT` | `schoolconnect.dynv6.net` | `brevo-code:...` (copy from Brevo) |
+
+### b) DKIM record(s)
+
+Copy exactly which records Brevo shows. Usually one of these patterns:
+
+**Pattern 1 (CNAME):**
+
+| Type | Hostname | Value |
+|---|---|---|
+| `CNAME` | `brevo1._domainkey.schoolconnect.dynv6.net` | `b1.<domain>.dkim.brevo.com` |
+| `CNAME` | `brevo2._domainkey.schoolconnect.dynv6.net` | `b2.<domain>.dkim.brevo.com` |
+
+**Pattern 2 (TXT):**
+
+| Type | Hostname | Value |
+|---|---|---|
+| `TXT` | `mail._domainkey.schoolconnect.dynv6.net` | `v=DKIM1; ...` |
+
+> If you use automatic auth, Brevo may also give `brevo1`/`brevo2` CNAME records.
+> Copy the exact host + value from Brevo, not from this example.
+
+### c) DMARC record
+
+| Type | Hostname | Value |
+|---|---|---|
+| `TXT` | `_dmarc.schoolconnect.dynv6.net` | `v=DMARC1; p=none; rua=mailto:...` |
+
+---
+
+## Step 4 — Back in Brevo
+
+1. Click **Verify** / **Recheck**.
+2. DNS verification can take **a few minutes up to ~48 hours**.
+3. Once verified, the domain shows as **authenticated**.
+4. Create/add sender:
+   ```
+   noreply@schoolconnect.dynv6.net
+   ```
+   On an authenticated domain, Brevo usually does not require individual sender
+   verification (but follow whatever Brevo asks).
+
+---
+
+## Step 5 — Update app config
+
+In `.env` (local) and **Vercel Environment Variables** (production):
+
+```env
+EMAIL_PROVIDER=brevo
+EMAIL_API_KEY=xkeysib-...
+EMAIL_FROM_EMAIL=noreply@schoolconnect.dynv6.net
+EMAIL_FROM_NAME=School-Connect
+
+SMTP_HOST=smtp-relay.brevo.com
+SMTP_PORT=587
+SMTP_USER=b7f2b7001@smtp-brevo.com
+SMTP_PASS=xsmtpsib-...
+```
+
+Do **not** set:
+
+```env
+EMAIL_FROM_EMAIL=no-reply@school-connect-4-bvtv.vercel.app
+EMAIL_FROM_EMAIL=b7f2b7001@smtp-brevo.com
+```
+
+---
+
+## Step 6 — Deploy / redeploy
+
+1. Vercel → Settings → Environment Variables → update `EMAIL_FROM_EMAIL`.
+2. Redeploy latest deployment.
+3. Send a test email and check the inbox (also check spam).
+
+---
+
+## If dynv6 does not work
+
+Try **deSEC.io**:
+
+1. Create an account at https://desec.io.
+2. Create a subdomain like `schoolconnect.dedyn.io`.
+3. Use **`Other`** in Brevo.
+4. Add the same Brevo TXT / CNAME records in the deSEC DNS panel.
+
+Free subdomains can have lower sender reputation than a paid domain. That is
+acceptable for small usage and testing; when the project grows, buy a real
+domain (e.g. `myschool.in`) and re-authenticate it in Brevo — the rest of the
+app does not change.
+
+---
+
+## Quick checklist
+
+- [ ] Free subdomain created (`schoolconnect.dynv6.net` or similar)
+- [ ] Brevo provider set to **`Other`**
+- [ ] Brevo code TXT added
+- [ ] DKIM record(s) added
+- [ ] DMARC record added
+- [ ] Domain authenticated in Brevo
+- [ ] `EMAIL_FROM_EMAIL` points to `noreply@<your-free-subdomain>`
+- [ ] Vercel env vars updated + redeployed
+- [ ] Test email received
