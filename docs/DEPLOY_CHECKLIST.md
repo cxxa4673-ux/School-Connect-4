@@ -75,6 +75,13 @@ Rules:
   your Gmail). In Brevo: **Senders & IP → Senders** → add the address → click
   the verification email → then set `EMAIL_FROM_EMAIL=that-address`.
 
+### Branded subdomain (optional)
+
+Brevo may suggest a branded subdomain like `mail.school-connect-4-bvtv.vercel.app`
+or `em.school-connect-4-bvtv.vercel.app`. **Skip this.** That is a Vercel domain;
+you do not control its DNS, so Brevo records cannot verify there. A branded
+subdomain only works on a domain you own, e.g. `mail.yourdomain.com`.
+
 ### Server origin / CORS (do not skip)
 
 ```env
