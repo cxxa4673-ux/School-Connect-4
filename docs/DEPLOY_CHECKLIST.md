@@ -41,6 +41,15 @@ SUPABASE_SUBSCRIBE=false
 
 ### Firebase (real SMS OTP)
 
+> ⛔ **The switch that is currently blocking SMS on this deployment:** Firebase Console →
+> **Authentication → Settings → SMS region policy** → *Allow for specific regions only* → add
+> **India (IN)** → Save. Without it Firebase answers
+> `OPERATION_NOT_ALLOWED : SMS unable to be sent until this region enabled by the app developer`
+> even though the Phone provider is enabled — no phone receives a code. The project must also be on
+> **Blaze** (Spark cannot send phone-auth SMS since 1 Sep 2024), and **App Check** should be enabled
+> for Authentication, because Firebase keeps region blocks on projects with no abuse protection.
+> `GET /api/auth/diagnostics` re-checks this in your region without sending an SMS.
+
 ```env
 VITE_FIREBASE_API_KEY=AIzaSyBwi0xTrF5ej5vsovuYwvjPtIgIt-uCL-8
 VITE_FIREBASE_AUTH_DOMAIN=school-connect-4-8e187.firebaseapp.com
@@ -267,7 +276,7 @@ force a re-check). Reading `summary`:
 Then the human checks:
 
 1. Email sign-up → check Gmail for the Brevo verification / OTP email.
-2. Mobile OTP → check SMS through Firebase.
+2. Mobile OTP → check SMS through Firebase (needs the **SMS region policy** step above).
 3. Continue with Google → Google consent screen opens and returns to the site.
 4. Sign in with email/password from an existing account.
 

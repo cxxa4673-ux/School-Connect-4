@@ -25,7 +25,7 @@ const BREVO_KEY = 'xkeysib-test-key';
 function fakeFetch(
   rules: Array<{ match: RegExp | string; status?: number; json?: unknown; text?: string; finalUrl?: string }>
 ) {
-  return vi.fn(async (input: unknown) => {
+  return vi.fn(async (input: unknown, init?: RequestInit) => {
     const url = String(typeof input === 'string' ? input : (input as { url?: string })?.url || '');
     const rule = rules.find((r) =>
       typeof r.match === 'string' ? url.includes(r.match) : r.match.test(url)
@@ -274,6 +274,61 @@ describe('checkSmsChannel', () => {
 
     expect(res.verdict).toBe('missing-config');
     expect(res.works).toBe(false);
+    expect(res.fix.join('\n')).toMatch(/Blaze/);
+  });
+
+  it('probes the region the users are actually in, with a number that cannot be texted', async () => {
+    const doFetch = fakeFetch([
+      { match: 'accounts:sendVerificationCode', status: 400, json: { error: { message: 'INVALID_TEMPORARY_PROOF : Invalid token.' } } },
+    ]);
+
+    const res = await checkSmsChannel(cfg({ firebaseApiKey: 'AIzaTest', ...withFetch(doFetch) }));
+
+    const firstCall = doFetch.mock.calls[0] as [unknown, RequestInit | undefined];
+    const body = JSON.parse(String(firstCall[1]?.body));
+    // +91 (the app's default region) with an impossible national part.
+    expect(body.phoneNumber).toBe('+910000000000');
+    expect(body.recaptchaToken).toBe('diagnostics-invalid-token');
+    expect(res.verdict).toBe('ok');
+    expect(res.detail).toMatch(/\+91 region allowed/i);
+  });
+
+  it('honours SMS_DEFAULT_COUNTRY_CODE when the users are elsewhere', async () => {
+    const doFetch = fakeFetch([
+      { match: 'accounts:sendVerificationCode', status: 400, json: { error: { message: 'INVALID_TEMPORARY_PROOF : Invalid token.' } } },
+    ]);
+
+    await checkSmsChannel(cfg({ firebaseApiKey: 'AIzaTest', smsDefaultCountryCode: '+971', ...withFetch(doFetch) }));
+
+    const call = doFetch.mock.calls[0] as [unknown, RequestInit | undefined];
+    expect(JSON.parse(String(call[1]?.body)).phoneNumber).toBe('+9710000000000');
+  });
+
+  it('separates an SMS region-policy block from a disabled Phone provider', async () => {
+    // Real production answer from this deployment (2026-09-06): the provider is
+    // ON, but Firebase refuses the region. Telling the owner to "enable Phone"
+    // here would send them to a toggle that is already on.
+    const doFetch = fakeFetch([
+      {
+        match: 'accounts:sendVerificationCode',
+        status: 400,
+        json: {
+          error: {
+            code: 400,
+            message: 'OPERATION_NOT_ALLOWED : SMS unable to be sent until this region enabled by the app developer.',
+            status: 'PERMISSION_DENIED',
+          },
+        },
+      },
+    ]);
+
+    const res = await checkSmsChannel(cfg({ firebaseApiKey: 'AIzaTest', ...withFetch(doFetch) }));
+
+    expect(res.verdict).toBe('rejected');
+    expect(res.works).toBe(false);
+    expect(res.detail).toMatch(/SMS REGION POLICY/i);
+    expect(res.fix.join('\n')).toMatch(/SMS region policy/);
+    expect(res.fix.join('\n')).toMatch(/India \(IN\)/);
     expect(res.fix.join('\n')).toMatch(/Blaze/);
   });
 

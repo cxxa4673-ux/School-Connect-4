@@ -12,9 +12,11 @@
  *   sms   → Twilio's own REST API (account + From number, read-only) when
  *           TWILIO_* is set; otherwise Firebase Identity Toolkit with a
  *           DELIBERATELY INVALID reCAPTCHA
- *           token. The error code answers "is the Phone provider enabled?"
- *           (`OPERATION_NOT_ALLOWED` = off, `INVALID_TEMPORARY_PROOF` = on)
- *           without ever texting a device. Supabase's `/auth/v1/settings`
+ *           token, in the region the app's users are actually in. The error code
+ *           answers "is the Phone provider enabled, and is that region allowed?"
+ *           (`OPERATION_NOT_ALLOWED` = off, "until this region enabled" = SMS
+ *           region policy block, `INVALID_TEMPORARY_PROOF` = on) without ever
+ *           texting a device. Supabase's `/auth/v1/settings`
  *           answers the same question for the Supabase route.
  *   google→ src/server/googleLoginCheck.ts (asks Google which redirect URIs it
  *           accepts).
@@ -50,6 +52,9 @@ export interface AuthDiagConfig {
   twilioSid?: string;
   twilioToken?: string;
   twilioFrom?: string;
+  /** Region the app's users are in (default +91). Firebase's SMS region policy
+   *  is per-region, so the probe must use the region that actually matters. */
+  smsDefaultCountryCode?: string;
   redisUrl?: string;
   isProd?: boolean;
   googleClientId?: string;
@@ -381,14 +386,24 @@ export async function checkSmsChannel(cfg: AuthDiagConfig): Promise<ChannelCheck
     };
   }
 
+  /**
+   * Probe number: the app's OWN region with an impossible national part, plus a
+   * bogus reCAPTCHA token — two independent reasons Firebase cannot text anyone.
+   *
+   * The region matters. Firebase checks provider → SMS region policy → token, so
+   * probing a US number on a project that only allows India reports a block that
+   * real users would never hit (and vice versa: it hides one they would).
+   */
+  const countryCode = (String(cfg.smsDefaultCountryCode || '+91').replace(/[^\d+]/g, '') || '+91').replace(/^0+/, '');
+  const probeNumber = `${countryCode.startsWith('+') ? countryCode : `+${countryCode}`}0000000000`;
+
   const probe = await request(
     doFetch,
     `https://identitytoolkit.googleapis.com/v1/accounts:sendVerificationCode?key=${encodeURIComponent(cfg.firebaseApiKey)}`,
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      // Reserved/invalid number + bogus token: the request cannot deliver an SMS.
-      body: JSON.stringify({ phoneNumber: '+10000000000', recaptchaToken: 'diagnostics-invalid-token' }),
+      body: JSON.stringify({ phoneNumber: probeNumber, recaptchaToken: 'diagnostics-invalid-token' }),
     },
     timeoutMs
   );
@@ -408,6 +423,29 @@ export async function checkSmsChannel(cfg: AuthDiagConfig): Promise<ChannelCheck
     ((probe.json as { error?: { message?: string } })?.error?.message) || probe.text || ''
   );
 
+  // SMS REGION POLICY — also reported as OPERATION_NOT_ALLOWED, so it has to be
+  // matched first. This is a different switch from the Phone provider: the
+  // provider can be ON and Firebase still refuses to text a region the project
+  // has not allowed ("SMS unable to be sent until this region enabled by the app
+  // developer"). Telling the owner to "enable Phone" here sends them to a toggle
+  // that is already on.
+  if (/until this region enabled|region enabled by the app developer|SMS region|not allowed in (this|your) region/i.test(message)) {
+    return {
+      ...base,
+      provider: 'firebase',
+      verdict: 'rejected',
+      works: false,
+      detail:
+        `Firebase Phone provider ON hai, lekin SMS REGION POLICY ${countryCode} region ko block kar rahi hai ` +
+        `(${message.slice(0, 130)}). Isliye code device par nahi jaata.`,
+      fix: [
+        'Firebase Console → Build → Authentication → Settings → "SMS region policy" → "Allow for specific regions only" → India (IN) add karo → Save.',
+        'Project Blaze (pay-as-you-go) par hona chahiye — 1 Sep 2024 se Spark plan par phone-auth SMS bilkul nahi jaata.',
+        'Fraud protection bhi zaroori hai: Firebase App Check enable karo (Safety → abuse prevention), warna region allow karne ke baad bhi block reh sakta hai.',
+        'Save ke baad 2–5 minute lag sakte hain — phir Re-check dabao.',
+      ],
+    };
+  }
   if (/OPERATION_NOT_ALLOWED|not enabled|PHONE_PROVIDER_IS_DISABLED/i.test(message)) {
     return {
       ...base,
@@ -418,6 +456,7 @@ export async function checkSmsChannel(cfg: AuthDiagConfig): Promise<ChannelCheck
       fix: [
         'Firebase Console → Build → Authentication → Sign-in method → Phone → ENABLE → Save.',
         'Project Blaze (pay-as-you-go) plan par hona chahiye — Spark par phone auth allow nahi hota.',
+        'Enable karne ke baad "SMS region policy" me apna region (India) allow karna bhi zaroori hai.',
         'Authentication → Settings → Authorized domains me apna domain hona chahiye.',
       ],
     };
@@ -442,10 +481,12 @@ export async function checkSmsChannel(cfg: AuthDiagConfig): Promise<ChannelCheck
       verdict: 'ok',
       works: true,
       detail:
-        'Firebase Phone provider ENABLED hai — request sirf isliye reject hui kyunki diagnostics jaan-boojh kar ' +
-        'invalid reCAPTCHA token bhejta hai (koi SMS nahi gaya). Asli device par code jayega.',
+        `Firebase Phone provider ENABLED hai aur ${countryCode} region allowed hai — request sirf isliye reject hui ` +
+        'kyunki diagnostics jaan-boojh kar invalid number + invalid reCAPTCHA token bhejta hai (koi SMS nahi gaya). ' +
+        'Asli device par code jayega.',
       fix: [
         'Agar phone par code na aaye: Firebase → Authentication → Settings → Authorized domains me apna domain check karo.',
+        'Aur daily SMS quota: Firebase → Authentication → Usage → phone auth limits.',
       ],
     };
   }

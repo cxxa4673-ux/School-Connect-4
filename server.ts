@@ -1265,11 +1265,27 @@ app.get('/api/auth/diagnostics', authDiagLimiter, async (req: Request, res: Resp
   // One entry per client-shape is plenty; never let this grow without bound.
   if (authDiagCache.size > 20) authDiagCache.clear();
 
+  /**
+   * Which origin the Google/Firebase checks should be run against.
+   *
+   * FIX: this used to take `ALLOWED_ORIGIN[0]`, and on this deployment that
+   * entry is `http://localhost:3000` — so the LIVE report told the owner to add
+   * "localhost:3000" to Firebase's authorized domains and probed Google with a
+   * redirect_to nobody will ever use. Order now: the caller's own Origin, then
+   * the public host this request arrived on (`trust proxy` is on, so on Vercel
+   * that is the real domain), then a configured origin that is not a loopback
+   * address. In production a loopback origin is never reported as the app origin.
+   */
+  const isLoopbackOrigin = (u: string) =>
+    /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(\/|$)/i.test(u);
   const headerOrigin = String(req.headers.origin || '').trim();
+  const requestOrigin = `${req.protocol}://${req.get('host') || ''}`.replace(/\/+$/, '');
+  const configuredPublicOrigin = ALLOWED_ORIGIN.find((o) => !isLoopbackOrigin(o)) || '';
+  const originCandidates = [headerOrigin, requestOrigin, configuredPublicOrigin].filter(Boolean);
   const appOrigin = (
-    headerOrigin ||
-    (ALLOWED_ORIGIN[0] ?? '') ||
-    `${req.protocol}://${req.get('host') || ''}`
+    (IS_PROD ? originCandidates.find((o) => !isLoopbackOrigin(o)) : originCandidates[0]) ||
+    originCandidates[0] ||
+    ''
   ).replace(/\/+$/, '');
 
   try {
@@ -1287,6 +1303,9 @@ app.get('/api/auth/diagnostics', authDiagLimiter, async (req: Request, res: Resp
       twilioSid: envValue('TWILIO_ACCOUNT_SID'),
       twilioToken: envValue('TWILIO_AUTH_TOKEN'),
       twilioFrom: envValue('TWILIO_FROM'),
+      // The region the app's users are actually in: Firebase's SMS region policy
+      // is per-region, so probing a US number says nothing about Indian users.
+      smsDefaultCountryCode: envValue('SMS_DEFAULT_COUNTRY_CODE') || '+91',
       redisUrl: envValue('REDIS_URL'),
       isProd: IS_PROD,
       googleClientId: envValue('GOOGLE_OAUTH_CLIENT_ID') || envValue('VITE_GOOGLE_CLIENT_ID'),
