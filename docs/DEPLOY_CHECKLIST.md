@@ -1,0 +1,187 @@
+# Production / Deploy Checklist
+
+Target live site: **https://school-connect-4-bvtv.vercel.app**
+
+> Ye guide is domain ke liye hai. Local `.env` production me kaam nahi karta —
+> hosted site ko Vercel ke **Environment Variables** milne hain (they appear in the
+> dashboard, not in the repo).
+
+---
+
+## 1. Vercel Environment Variables
+
+Vercel Dashboard → **Project** → **Settings → Environment Variables** → add /
+update these. For each value, select **Production** (Preview + Development
+optional).
+
+### Supabase (data + auth + Google)
+
+```env
+VITE_SUPABASE_URL=YOUR_SUPABASE_PROJECT_URL
+VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+
+SUPABASE_URL=YOUR_SUPABASE_PROJECT_URL
+SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY
+SUPABASE_STORAGE_BUCKET=uploads
+SUPABASE_SUBSCRIBE=false
+```
+
+> Abhi `.env` me ye `VITE_SUPABASE_*` khali hain. Inhe bhare bina site demo mode
+> me rahegi aur Google login off rahega.
+
+### Firebase (real SMS OTP)
+
+```env
+VITE_FIREBASE_API_KEY=AIzaSyBwi0xTrF5ej5vsovuYwvjPtIgIt-uCL-8
+VITE_FIREBASE_AUTH_DOMAIN=school-connect-4-8e187.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=school-connect-4-8e187
+VITE_FIREBASE_STORAGE_BUCKET=school-connect-4-8e187.firebasestorage.app
+VITE_FIREBASE_MESSAGING_SENDER_ID=393213791581
+VITE_FIREBASE_APP_ID=1:393213791581:web:ffac45414095a320792cb4
+FIREBASE_PROJECT_ID=school-connect-4-8e187
+```
+
+### Brevo / email
+
+```env
+EMAIL_PROVIDER=brevo
+EMAIL_API_KEY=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
+SMTP_HOST=smtp-relay.brevo.com
+SMTP_PORT=587
+SMTP_USER=b7f2b7001@smtp-brevo.com
+SMTP_PASS=xsmtpsib-e06ed1a452235dd6ab7d9a65e00e4c23f4c18708f8b6c87b927c87f9c0f839c5-Y5YzgelXfZQ5RKxA
+```
+
+**Important — email me apna verified sender dala ho, no placeholders:**
+
+```env
+EMAIL_FROM_EMAIL=no-reply@your-verified-domain.com
+EMAIL_FROM_NAME=School-Connect
+```
+
+- `no-reply@example.com` is a placeholder; Brevo will reject emails from it.
+- Replace this with the exact **Brevo dashboard → Senders** verified email.
+
+### Server origin / CORS (do not skip)
+
+```env
+ALLOWED_ORIGIN=https://school-connect-4-bvtv.vercel.app
+CORS_ORIGIN=https://school-connect-4-bvtv.vercel.app
+```
+
+Without this, the API will reject requests coming from the live domain.
+
+### AI (study tools / doubt chat)
+
+```env
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-3.7-flash
+FREEAI_API_KEY=
+```
+
+Add whichever key you have here. Without a valid key, AI tools honestly report
+that no provider is configured.
+
+### Recommended for serverless OTP consistency
+
+```env
+REDIS_URL=redis://...   # Upstash/Railway free tier
+```
+
+This avoids occasional "correct code rejected" errors when Vercel runs multiple
+serverless instances.
+
+### Dev-only credentials (never set these in production)
+
+```env
+DEV_TEST_EMAIL=
+DEV_TEST_PASSWORD=
+```
+
+Leave these empty unless you are doing local testing.
+
+---
+
+## 2. Supabase dashboard (needed for real login/Google)
+
+1. Open your Supabase project → **Authentication → URL Configuration**:
+   - **Site URL**: `https://school-connect-4-bvtv.vercel.app`
+   - **Redirect URLs**:
+     - `https://school-connect-4-bvtv.vercel.app`
+     - `https://school-connect-4-bvtv.vercel.app/**`
+
+2. **Authentication → Providers → Email**:
+   - `Enable Email`: ON
+   - `Confirm email`: ON (if you want email verification)
+
+3. **Authentication → Providers → Google**:
+   - `Enable Google`: ON
+   - Add your Google OAuth **Client ID** and **Client Secret** from Google Cloud
+     Console.
+
+4. Verify the Supabase project URL + anon key from
+   **Project Settings → API** and paste them into Vercel step 1.
+
+---
+
+## 3. Google Cloud OAuth (for the Google button)
+
+1. [Google Cloud Console → Credentials](https://console.cloud.google.com/apis/credentials)
+2. **Create credentials → OAuth client ID → Web application**
+3. **Authorized JavaScript origins**:
+   ```
+   https://school-connect-4-bvtv.vercel.app
+   ```
+4. **Authorized redirect URI**:
+   ```
+   https://<YOUR_PROJECT_REF>.supabase.co/auth/v1/callback
+   ```
+   (`<YOUR_PROJECT_REF>` = the subdomain in your `VITE_SUPABASE_URL`, e.g.
+   `https://abcdefgh.supabase.co` → `abcdefgh`.)
+5. Paste the Client ID/Secret into Supabase Google provider.
+
+---
+
+## 4. Firebase dashboard
+
+1. Open [Firebase Console](https://console.firebase.google.com) → project
+   `school-connect-4-8e187`
+2. **Build → Authentication → Sign-in method → Phone** → enable Phone
+3. **Authentication → Settings → Authorized domains** → add:
+   ```
+   school-connect-4-bvtv.vercel.app
+   ```
+4. Make sure the web-app config in step 1 is the same values you placed in
+   Vercel. If you change `VITE_FIREBASE_*`, redeploy after.
+
+---
+
+## 5. Deploy / redeploy
+
+- After saving Environment Variables and dashboard settings, go to
+  **Deployments → Latest → Redeploy**.
+- Make sure changes are pushed from `arena/01a076ad-school-connect-4` or the
+  deployment branch used by Vercel.
+- Wait for the production build to finish, then open
+  `https://school-connect-4-bvtv.vercel.app`.
+
+---
+
+## 6. Final test
+
+1. Email sign-up → check Gmail for the Brevo verification / OTP email.
+2. Mobile OTP → check SMS through Firebase.
+3. Continue with Google → Google consent screen opens and returns to the site.
+4. Sign in with email/password from an existing account.
+
+---
+
+## Security note
+
+- `SUPABASE_SERVICE_ROLE_KEY`, `EMAIL_API_KEY`, `SMTP_PASS`, `GEMINI_API_KEY`
+  are **server-only**. Keep them in Vercel Environment Variables — never in
+  client code or the GitHub repo.
+- The `VITE_*` values are public browser config. This is expected.
+- Rotate/regenerate keys that have ever been shared in chat before going live, so
+  only you (and your deploy environment) control them.
