@@ -165,9 +165,12 @@ Leave these empty unless you are doing local testing.
 
 ## 4. Firebase dashboard
 
+Firebase now doubles as Google login fallback when Supabase is not configured
+(see PR: “Allow Google sign-in via Firebase when Supabase is not configured”).
+
 1. Open [Firebase Console](https://console.firebase.google.com) → project
    `school-connect-4-8e187`
-2. **Build → Authentication → Sign-in method → Phone** → enable Phone
+2. **Build → Authentication → Sign-in method** → enable **Google** and **Phone**
 3. **Authentication → Settings → Authorized domains** → add:
    ```
    school-connect-4-bvtv.vercel.app
