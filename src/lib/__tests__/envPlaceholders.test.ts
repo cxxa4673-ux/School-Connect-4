@@ -37,11 +37,11 @@ describe('configuredValue', () => {
    * email silently never left the server.
    */
   it('accepts real Brevo credentials that happen to start with x', () => {
-    expect(configuredValue('xkeysib-e06ed1a452235dd6ab7d9a65e00e4c23f4c187-gtFieJu1')).toBe(
-      'xkeysib-e06ed1a452235dd6ab7d9a65e00e4c23f4c187-gtFieJu1'
+    expect(configuredValue('xkeysib-0000000000000000000000000000000000000000-SAMPLE01')).toBe(
+      'xkeysib-0000000000000000000000000000000000000000-SAMPLE01'
     );
-    expect(configuredValue('xsmtpsib-e06ed1a452235dd6ab7d9a65e00e4c23-siXaV6A1')).toBe(
-      'xsmtpsib-e06ed1a452235dd6ab7d9a65e00e4c23-siXaV6A1'
+    expect(configuredValue('xsmtpsib-00000000000000000000000000000000-SAMPLE02')).toBe(
+      'xsmtpsib-00000000000000000000000000000000-SAMPLE02'
     );
   });
 

@@ -41,6 +41,7 @@ import type { AuthResult } from './authService';
 import { ensureProfile, findLocalPhoneAccount, rememberLocalPhoneAccount, writeSession } from './authService';
 import type { UserProfile } from '../types';
 import { loadFirebaseAuth, type FirebaseConfirmationResult, type FirebaseRecaptchaVerifier } from '../firebaseClient';
+import { normalizePhoneE164 } from '../lib/phoneE164';
 
 export type PhoneOtpProvider = 'supabase' | 'firebase' | 'local';
 
@@ -71,31 +72,13 @@ export interface PhoneOtpVerifyResult extends AuthResult {
 // ---------------------------------------------------------------------------
 
 /**
- * Normalise to E.164 (`+919876543210`). Firebase and Supabase both reject
- * anything else, and the two failure modes users actually hit are a bare
- * 10-digit Indian number and spaces/dashes copied from a contact card.
+ * Normalisation now lives in `src/lib/phoneE164.ts` so the SERVER can use the
+ * exact same rule when it stores and looks up a pending SMS code (a mismatch
+ * there shows up as "invalid code" for a code that arrived fine). Re-exported
+ * here so every existing caller keeps working.
  */
-export type NormalizedPhone = { ok: true; value: string } | { ok: false; error: string };
-
-export function normalizePhoneE164(raw: string, defaultCountryCode = '+91'): NormalizedPhone {
-  const cleaned = String(raw || '').replace(/[\s\-().]/g, '');
-  if (!cleaned) return { ok: false, error: 'Enter your mobile number.' };
-
-  let candidate = cleaned;
-  if (candidate.startsWith('00')) candidate = `+${candidate.slice(2)}`;
-  if (!candidate.startsWith('+')) {
-    // Bare national digits: assume the default country, never a silent guess
-    // when the user already typed a '+'-less international form with a country
-    // code that does not match (they must type '+', that is the only safe rule).
-    if (/^\d{10}$/.test(candidate)) candidate = `${defaultCountryCode}${candidate}`;
-    else return { ok: false, error: 'Include the country code, e.g. +91 98765 43210.' };
-  }
-
-  if (!/^\+\d{8,15}$/.test(candidate)) {
-    return { ok: false, error: 'That does not look like a valid international mobile number.' };
-  }
-  return { ok: true, value: candidate };
-}
+export { normalizePhoneE164 } from '../lib/phoneE164';
+export type { NormalizedPhone } from '../lib/phoneE164';
 
 // ---------------------------------------------------------------------------
 // Provider selection

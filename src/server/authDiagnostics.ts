@@ -1,0 +1,579 @@
+/**
+ * Login-channel diagnostics: does this deployment ACTUALLY deliver?
+ *
+ * "OTP aa raha hai ya nahi?" cannot be answered by reading env var names — a
+ * deployment can have `EMAIL_API_KEY` set and still send nothing (key revoked,
+ * sender not verified with the provider), and it can have `TWILIO_*` set and
+ * send nothing at all (this server has no Twilio sender implemented). So each
+ * channel is verified against the provider that would really do the work:
+ *
+ *   email → the provider's own API (Brevo account + verified senders, Resend
+ *           domains, SendGrid scopes). No email is sent by the check.
+ *   sms   → Twilio's own REST API (account + From number, read-only) when
+ *           TWILIO_* is set; otherwise Firebase Identity Toolkit with a
+ *           DELIBERATELY INVALID reCAPTCHA
+ *           token. The error code answers "is the Phone provider enabled?"
+ *           (`OPERATION_NOT_ALLOWED` = off, `INVALID_TEMPORARY_PROOF` = on)
+ *           without ever texting a device. Supabase's `/auth/v1/settings`
+ *           answers the same question for the Supabase route.
+ *   google→ src/server/googleLoginCheck.ts (asks Google which redirect URIs it
+ *           accepts).
+ *
+ * SECURITY: nothing secret is returned — provider names, booleans and HTTP
+ * statuses only. Keys stay on the server.
+ */
+
+import type {
+  AuthDiagnostics,
+  ChannelCheck,
+  ChannelName,
+  ChannelVerdict,
+  ClientFlags,
+} from '../lib/authCheckTypes';
+import type { GoogleLoginCheckReport } from '../lib/googleCheckTypes';
+import { runGoogleLoginCheck } from './googleLoginCheck';
+import { verifyTwilioCredentials } from './smsSender';
+
+export type { AuthDiagnostics, ChannelCheck, ChannelName, ChannelVerdict, ClientFlags };
+
+export interface AuthDiagConfig {
+  supabaseUrl?: string;
+  supabaseAnonKey?: string;
+  supabaseServiceRoleKey?: string;
+  emailProvider?: string;
+  emailApiKey?: string;
+  emailFrom?: string;
+  smtpHost?: string;
+  firebaseApiKey?: string;
+  firebaseAuthDomain?: string;
+  firebaseProjectId?: string;
+  twilioSid?: string;
+  twilioToken?: string;
+  twilioFrom?: string;
+  redisUrl?: string;
+  isProd?: boolean;
+  googleClientId?: string;
+  appOrigin?: string;
+  client?: ClientFlags;
+  /** Injectable for tests. */
+  fetchImpl?: typeof fetch;
+  timeoutMs?: number;
+}
+
+/** Small GET/POST helper with a deadline; never throws. */
+async function request(
+  doFetch: typeof fetch,
+  url: string,
+  init: RequestInit,
+  timeoutMs: number
+): Promise<{ ok: boolean; status: number; json: unknown; text: string } | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await doFetch(url, { ...init, signal: controller.signal, redirect: 'follow' });
+    const text = await res.text().catch(() => '');
+    let json: unknown = null;
+    try {
+      json = text ? JSON.parse(text) : null;
+    } catch {
+      json = null;
+    }
+    return { ok: res.ok, status: res.status, json, text };
+  } catch {
+    return null; // offline / blocked / timed out
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function worksFrom(verdict: ChannelVerdict): boolean | null {
+  if (verdict === 'ok') return true;
+  if (verdict === 'missing-config' || verdict === 'rejected') return false;
+  return null;
+}
+
+// --------------------------------------------------------------------- email
+
+/**
+ * Verify the transactional-email provider WITHOUT sending mail.
+ *
+ * Login OTPs and password-reset codes go through `sendEmail()` in server.ts;
+ * sign-up confirmation emails go through SUPABASE's own SMTP instead, so when
+ * Supabase is wired up the fix list mentions both — a valid Brevo key does not
+ * make Supabase's confirmation mail arrive.
+ */
+export async function checkEmailChannel(cfg: AuthDiagConfig): Promise<ChannelCheck> {
+  const doFetch = cfg.fetchImpl || fetch;
+  const timeoutMs = cfg.timeoutMs ?? 8000;
+  const provider = String(cfg.emailProvider || (cfg.emailApiKey ? 'resend' : 'none')).toLowerCase();
+  const from = String(cfg.emailFrom || '').trim();
+  const base = { channel: 'email' as const, label: 'Email OTP (login / reset code)', provider };
+
+  const supabaseNote = cfg.supabaseUrl
+    ? [
+        'Note: signup-confirmation aur password-reset emails SUPABASE bhejta hai (apne SMTP se), ye server nahi.',
+        'Supabase Dashboard → Authentication → SMTP Settings me sender verify karo, warna confirmation mail nahi aayega.',
+      ]
+    : [];
+
+  if (!cfg.emailApiKey) {
+    // A very common trap: SMTP_* is documented in .env.example, but sendEmail()
+    // has no SMTP transport (nodemailer is not even a dependency), so those
+    // values silently deliver nothing.
+    if (cfg.smtpHost) {
+      return {
+        ...base,
+        provider: 'smtp',
+        verdict: 'rejected',
+        works: false,
+        detail:
+          'SMTP_HOST/SMTP_USER set hain, lekin is server me SMTP transport implemented hi nahi hai ' +
+          '(sendEmail() sirf brevo / resend / sendgrid API use karta hai). Ye values set karne se email NAHI jayega.',
+        fix: [
+          'EMAIL_PROVIDER=brevo (ya resend/sendgrid) set karo aur uska EMAIL_API_KEY daalo — SMTP_* ki jagah.',
+          'Ya Supabase use karo: Supabase Dashboard → Authentication → SMTP Settings (Brevo credentials wahan).',
+          ...supabaseNote,
+        ],
+      };
+    }
+    return {
+      ...base,
+      provider: 'none',
+      verdict: 'missing-config',
+      works: false,
+      detail:
+        'EMAIL_API_KEY set nahi hai — isliye login OTP / reset code email par ja hi nahi sakta. ' +
+        'Server jhoot nahi bolta: /api/auth/send-login-otp 503 deta hai ("no email provider configured").',
+      fix: [
+        'Brevo (free) → SMTP & API → API Keys → "Send email" permission wala key banao.',
+        'Vercel → Environment Variables: EMAIL_PROVIDER=brevo, EMAIL_API_KEY=xkeysib-…, EMAIL_FROM_EMAIL=<verified sender>.',
+        'Brevo → Senders me EMAIL_FROM_EMAIL ko VERIFY karo (warna Brevo send reject karta hai).',
+        'Redeploy karo (env change ke bina bundle/function purana rehta hai).',
+        ...supabaseNote,
+      ],
+    };
+  }
+
+  if (provider === 'brevo') {
+    const account = await request(
+      doFetch,
+      'https://api.brevo.com/v3/account',
+      { headers: { accept: 'application/json', 'api-key': cfg.emailApiKey } },
+      timeoutMs
+    );
+    if (!account) {
+      return {
+        ...base,
+        verdict: 'unknown',
+        works: null,
+        detail: 'Brevo tak pahunch nahi ho payi (network/timeout) — key verify nahi ho saki.',
+        fix: ['Server logs dekho, ya thodi der baad Re-check dabao.', ...supabaseNote],
+      };
+    }
+    if (!account.ok) {
+      return {
+        ...base,
+        verdict: 'rejected',
+        works: false,
+        detail: `Brevo ne API key reject ki (HTTP ${account.status}). Email nahi jayega.`,
+        fix: [
+          'Brevo → SMTP & API → API Keys me naya key banao (permission: "Send email").',
+          'Vercel me EMAIL_API_KEY update karke Redeploy karo.',
+          ...supabaseNote,
+        ],
+      };
+    }
+
+    // Key works. Now the sender: Brevo refuses to send from an address that is
+    // not a verified sender — the #1 cause of "key sahi hai, mail nahi aaya".
+    const senders = await request(
+      doFetch,
+      'https://api.brevo.com/v3/senders',
+      { headers: { accept: 'application/json', 'api-key': cfg.emailApiKey } },
+      timeoutMs
+    );
+    const list = ((senders?.json as { senders?: Array<{ email?: string; active?: boolean }> })?.senders) || [];
+    const match = from ? list.find((s) => String(s.email || '').toLowerCase() === from.toLowerCase()) : null;
+
+    if (senders?.ok && from && !match) {
+      return {
+        ...base,
+        verdict: 'rejected',
+        works: false,
+        detail:
+          `Brevo API key sahi hai, lekin EMAIL_FROM_EMAIL "${from}" verified senders me nahi hai. ` +
+          `Brevo aisa mail reject karta hai. Verified senders: ${list.map((s) => s.email).filter(Boolean).join(', ') || '(koi nahi)'}`,
+        fix: [
+          'Brevo → Senders, Domains & Dedicated IPs → Add sender → EMAIL_FROM_EMAIL verify karo.',
+          'Ya Vercel me EMAIL_FROM_EMAIL ko ek already-verified sender par set karo.',
+          'Redeploy karo.',
+          ...supabaseNote,
+        ],
+      };
+    }
+
+    const accountInfo = account.json as { email?: string; plan?: Array<{ description?: string }> };
+    return {
+      ...base,
+      verdict: 'ok',
+      works: true,
+      detail:
+        `Brevo API key valid hai${accountInfo?.email ? ` (account: ${accountInfo.email})` : ''}` +
+        `${match ? `, sender "${from}" verified hai` : from ? '' : ''}. Login OTP / reset code is server se ja sakta hai.` +
+        (supabaseNote.length ? ' Signup-confirmation email Supabase ke SMTP se jaata hai — wo alag check karo.' : ''),
+      fix: supabaseNote,
+    };
+  }
+
+  if (provider === 'resend') {
+    const res = await request(
+      doFetch,
+      'https://api.resend.com/domains',
+      { headers: { Authorization: `Bearer ${cfg.emailApiKey}` } },
+      timeoutMs
+    );
+    if (!res) return { ...base, verdict: 'unknown', works: null, detail: 'Resend tak pahunch nahi ho payi.', fix: supabaseNote };
+    return res.ok
+      ? { ...base, verdict: 'ok', works: true, detail: 'Resend API key valid hai — email bhej sakta hai.', fix: supabaseNote }
+      : {
+          ...base,
+          verdict: 'rejected',
+          works: false,
+          detail: `Resend ne key reject ki (HTTP ${res.status}).`,
+          fix: ['Resend → API Keys me naya key banao, Vercel me update karke Redeploy karo.', ...supabaseNote],
+        };
+  }
+
+  if (provider === 'sendgrid') {
+    const res = await request(
+      doFetch,
+      'https://api.sendgrid.com/v3/scopes',
+      { headers: { Authorization: `Bearer ${cfg.emailApiKey}` } },
+      timeoutMs
+    );
+    if (!res) return { ...base, verdict: 'unknown', works: null, detail: 'SendGrid tak pahunch nahi ho payi.', fix: supabaseNote };
+    return res.ok
+      ? { ...base, verdict: 'ok', works: true, detail: 'SendGrid API key valid hai — email bhej sakta hai.', fix: supabaseNote }
+      : {
+          ...base,
+          verdict: 'rejected',
+          works: false,
+          detail: `SendGrid ne key reject ki (HTTP ${res.status}).`,
+          fix: ['SendGrid → Settings → API Keys me "Mail Send" permission wala key banao.', ...supabaseNote],
+        };
+  }
+
+  return {
+    ...base,
+    verdict: 'unknown',
+    works: null,
+    detail:
+      `EMAIL_PROVIDER="${provider}" ke liye koi live check implemented nahi hai. ` +
+      `sendEmail() sirf brevo / resend / sendgrid bhejta hai — is provider par mail NAHI jayega.`,
+    fix: [
+      'EMAIL_PROVIDER ko brevo, resend ya sendgrid par set karo (wahi implement hai).',
+      ...supabaseNote,
+    ],
+  };
+}
+
+// ----------------------------------------------------------------------- sms
+
+/**
+ * Is the Phone provider actually switched on?
+ *
+ * Firebase is probed with an INVALID reCAPTCHA token on a reserved test number:
+ * the request is rejected before any SMS is sent, but the error code still tells
+ * us whether the provider exists (`OPERATION_NOT_ALLOWED` = off) or is on and
+ * merely refused our fake token (`INVALID_TEMPORARY_PROOF` / captcha errors).
+ */
+export async function checkSmsChannel(cfg: AuthDiagConfig): Promise<ChannelCheck> {
+  const doFetch = cfg.fetchImpl || fetch;
+  const timeoutMs = cfg.timeoutMs ?? 8000;
+  const base = { channel: 'sms' as const, label: 'Mobile OTP (SMS code)' };
+
+  // Twilio: the server really does send now (src/server/smsSender.ts), so ask
+  // Twilio whether these credentials and this From number can — read-only, no
+  // message is sent and no quota is used. Before that sender existed this branch
+  // was a pure bug: TWILIO_* set → /api/auth/send-login-otp answered "a 6-digit
+  // code was sent …" while nothing left the server.
+  if (cfg.twilioSid && cfg.twilioToken && cfg.twilioFrom) {
+    const twilio = await verifyTwilioCredentials({
+      accountSid: cfg.twilioSid,
+      authToken: cfg.twilioToken,
+      from: cfg.twilioFrom,
+      fetchImpl: doFetch,
+      timeoutMs,
+    });
+    if (twilio.verdict === 'ok') {
+      return {
+        ...base,
+        provider: 'twilio',
+        verdict: 'ok',
+        works: true,
+        detail: twilio.detail,
+        fix: twilio.trial
+          ? [
+              'Trial account: Twilio Console → Phone Numbers → Verified Caller IDs me recipient number verify karo, warna us number par SMS nahi jayega.',
+              'Production ke liye Twilio account upgrade karo (trial limit hat jaati hai).',
+            ]
+          : ['Agar SMS phir bhi na aaye: recipient number E.164 me hona chahiye (+91…), aur Twilio Console → Messaging → Logs me delivery status dikhta hai.'],
+      };
+    }
+    return {
+      ...base,
+      provider: 'twilio',
+      verdict: twilio.verdict === 'rejected' ? 'rejected' : 'unknown',
+      works: twilio.verdict === 'rejected' ? false : null,
+      detail: twilio.detail,
+      fix:
+        twilio.verdict === 'rejected'
+          ? [
+              'Twilio Console → Account → API Keys & Tokens me credentials dobara check karo (Account SID + Auth Token).',
+              'TWILIO_FROM wahi number hona chahiye jo is Twilio account ka SMS-capable number hai (Console → Phone Numbers).',
+              'Vercel me values update karke Redeploy karo. Ya Firebase Phone auth use karo (neeche) — usme SMS seedha Firebase bhejta hai.',
+            ]
+          : ['Thodi der baad Re-check dabao (Twilio tak pahunch nahi ho payi).'],
+    };
+  }
+
+  // Supabase route (only meaningful when the project is configured).
+  if (cfg.supabaseUrl && cfg.supabaseAnonKey) {
+    const settings = await request(
+      doFetch,
+      `${String(cfg.supabaseUrl).replace(/\/+$/, '')}/auth/v1/settings`,
+      { headers: { apikey: cfg.supabaseAnonKey } },
+      timeoutMs
+    );
+    const external = (settings?.json as { external?: Record<string, boolean> })?.external;
+    if (settings?.ok && typeof external?.phone === 'boolean') {
+      if (external.phone) {
+        return {
+          ...base,
+          provider: 'supabase',
+          verdict: 'ok',
+          works: true,
+          detail:
+            'Supabase project me Phone provider ON hai. SMS Supabase bhejta hai — dashboard me SMS sender ' +
+            '(Twilio/MessageBird) configured hona chahiye; wo yahan se verify nahi ho sakta.',
+          fix: ['Supabase Dashboard → Authentication → Providers → Phone → SMS sender credentials check karo.'],
+        };
+      }
+      // Phone off in Supabase → the app falls through to Firebase; keep checking.
+    }
+  }
+
+  // Firebase route.
+  if (!cfg.firebaseApiKey) {
+    return {
+      ...base,
+      provider: 'none',
+      verdict: 'missing-config',
+      works: false,
+      detail:
+        'Na Supabase Phone ON hai, na VITE_FIREBASE_API_KEY set hai — SMS bhejne ka koi rasta nahi. ' +
+        'App is case me demo (on-screen) code dikha sakti hai, asli SMS nahi bhejti.',
+      fix: [
+        'Firebase Console → Authentication → Sign-in method → Phone → ENABLE.',
+        'Project Blaze plan par hona chahiye (Spark par phone auth chalta hi nahi).',
+        'Vercel me saare VITE_FIREBASE_* + FIREBASE_PROJECT_ID set karke Redeploy karo.',
+      ],
+    };
+  }
+
+  const probe = await request(
+    doFetch,
+    `https://identitytoolkit.googleapis.com/v1/accounts:sendVerificationCode?key=${encodeURIComponent(cfg.firebaseApiKey)}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      // Reserved/invalid number + bogus token: the request cannot deliver an SMS.
+      body: JSON.stringify({ phoneNumber: '+10000000000', recaptchaToken: 'diagnostics-invalid-token' }),
+    },
+    timeoutMs
+  );
+
+  if (!probe) {
+    return {
+      ...base,
+      provider: 'firebase',
+      verdict: 'unknown',
+      works: null,
+      detail: 'Firebase tak pahunch nahi ho payi (network/timeout) — Phone provider verify nahi ho saka.',
+      fix: ['Thodi der baad Re-check dabao.'],
+    };
+  }
+
+  const message = String(
+    ((probe.json as { error?: { message?: string } })?.error?.message) || probe.text || ''
+  );
+
+  if (/OPERATION_NOT_ALLOWED|not enabled|PHONE_PROVIDER_IS_DISABLED/i.test(message)) {
+    return {
+      ...base,
+      provider: 'firebase',
+      verdict: 'missing-config',
+      works: false,
+      detail: `Firebase Phone provider OFF hai (${message.slice(0, 120)}).`,
+      fix: [
+        'Firebase Console → Build → Authentication → Sign-in method → Phone → ENABLE → Save.',
+        'Project Blaze (pay-as-you-go) plan par hona chahiye — Spark par phone auth allow nahi hota.',
+        'Authentication → Settings → Authorized domains me apna domain hona chahiye.',
+      ],
+    };
+  }
+  if (/QUOTA_EXCEEDED|billing|BILLING_NOT_ENABLED/i.test(message)) {
+    return {
+      ...base,
+      provider: 'firebase',
+      verdict: 'rejected',
+      works: false,
+      detail: `Firebase Phone ON hai, lekin quota/billing block kar raha hai (${message.slice(0, 120)}).`,
+      fix: [
+        'Firebase Console → Usage & billing → plan check karo (Blaze zaroori hai).',
+        'Authentication → Phone → daily SMS quota badhao.',
+      ],
+    };
+  }
+  if (/INVALID_TEMPORARY_PROOF|CAPTCHA|RECAPTCHA|SESSION_EXPIRED|INVALID_PHONE|phone number/i.test(message)) {
+    return {
+      ...base,
+      provider: 'firebase',
+      verdict: 'ok',
+      works: true,
+      detail:
+        'Firebase Phone provider ENABLED hai — request sirf isliye reject hui kyunki diagnostics jaan-boojh kar ' +
+        'invalid reCAPTCHA token bhejta hai (koi SMS nahi gaya). Asli device par code jayega.',
+      fix: [
+        'Agar phone par code na aaye: Firebase → Authentication → Settings → Authorized domains me apna domain check karo.',
+      ],
+    };
+  }
+  if (probe.ok) {
+    return {
+      ...base,
+      provider: 'firebase',
+      verdict: 'unknown',
+      works: null,
+      detail: 'Firebase ne request accept kar li (unexpected) — verdict confirm nahi ho saka.',
+      fix: [],
+    };
+  }
+  return {
+    ...base,
+    provider: 'firebase',
+    verdict: 'unknown',
+    works: null,
+    detail: `Firebase ka jawab samajh nahi aaya (HTTP ${probe.status}: ${message.slice(0, 140)}).`,
+    fix: ['VITE_FIREBASE_API_KEY sahi project ka hai ya nahi, ye check karo.'],
+  };
+}
+
+// --------------------------------------------------------------------- all
+
+/** Run every channel check (in parallel) and assemble the report. */
+export async function runAuthDiagnostics(cfg: AuthDiagConfig): Promise<AuthDiagnostics> {
+  const [email, sms, google] = await Promise.all([
+    checkEmailChannel(cfg),
+    checkSmsChannel(cfg),
+    runGoogleLoginCheck({
+      supabaseUrl: cfg.supabaseUrl,
+      supabaseAnonKey: cfg.supabaseAnonKey,
+      firebaseApiKey: cfg.firebaseApiKey,
+      firebaseAuthDomain: cfg.firebaseAuthDomain,
+      googleClientId: cfg.googleClientId,
+      appOrigin: cfg.appOrigin,
+      fetchImpl: cfg.fetchImpl,
+      timeoutMs: cfg.timeoutMs,
+    }),
+  ]);
+
+  const googleChannel: ChannelCheck = googleRouteChannel(google);
+  const channels = [googleChannel, email, sms];
+
+  return {
+    checkedAt: new Date().toISOString(),
+    appOrigin: String(cfg.appOrigin || ''),
+    server: {
+      isProd: Boolean(cfg.isProd),
+      supabaseUrl: Boolean(cfg.supabaseUrl),
+      supabaseAnonKey: Boolean(cfg.supabaseAnonKey),
+      supabaseServiceRoleKey: Boolean(cfg.supabaseServiceRoleKey),
+      emailProvider: email.provider,
+      emailFrom: String(cfg.emailFrom || ''),
+      smtpConfigured: Boolean(cfg.smtpHost),
+      twilioConfigured: Boolean(cfg.twilioSid && cfg.twilioToken && cfg.twilioFrom),
+      redis: Boolean(cfg.redisUrl),
+    },
+    client: cfg.client || {},
+    channels,
+    google,
+    summary: summarize(channels, cfg),
+  };
+}
+
+/** Collapse the (verbose) Google report into one channel row. */
+export function googleRouteChannel(google: GoogleLoginCheckReport | null): ChannelCheck {
+  const base = { channel: 'google' as const, label: 'Google login' };
+  if (!google) {
+    return { ...base, provider: 'unknown', verdict: 'unknown', works: null, detail: 'Google check unavailable.', fix: [] };
+  }
+  const working = google.routes.filter((r) => r.verdict === 'ok');
+  const broken = google.routes.filter((r) => r.verdict === 'mismatch' || r.verdict === 'provider_disabled');
+  const provider = google.prefer || working[0]?.route || 'none';
+
+  if (working.length) {
+    return {
+      ...base,
+      provider,
+      verdict: 'ok',
+      works: true,
+      detail: `Google "${provider}" route accept kar raha hai (redirect URI whitelisted hai).`,
+      fix: broken.length
+        ? [`Note: ${broken.map((r) => r.route).join(' + ')} route abhi block hai — ${google.addRedirectUris.join(', ') || 'see google report'}`]
+        : [],
+    };
+  }
+  if (broken.length) {
+    return {
+      ...base,
+      provider,
+      verdict: 'rejected',
+      works: false,
+      detail: broken.map((r) => r.detail).join(' | '),
+      fix: google.steps,
+    };
+  }
+  const configured = google.routes.some((r) => r.configured);
+  return {
+    ...base,
+    provider: configured ? provider : 'none',
+    verdict: configured ? 'unknown' : 'missing-config',
+    works: configured ? null : false,
+    detail: configured
+      ? 'Google routes verify nahi ho paye (server Google tak nahi pahunch saka). Neeche wale URLs console me hone chahiye.'
+      : 'Is build me Google login ka koi backend configured nahi hai (na Supabase, na Firebase).',
+    fix: google.steps,
+  };
+}
+
+const ICON: Record<ChannelVerdict, string> = {
+  ok: '✅',
+  'missing-config': '❌',
+  rejected: '⛔',
+  unknown: '❔',
+};
+
+/** The one-glance answer: "sab kaam kar raha hai ya nahi?" */
+export function summarize(channels: ChannelCheck[], cfg: AuthDiagConfig): string[] {
+  const lines = channels.map((c) => `${ICON[c.verdict]} ${c.label}: ${c.provider}`);
+  const client = cfg.client || {};
+  if (client.storageMode) {
+    lines.push(
+      client.storageMode === 'supabase'
+        ? 'ℹ️ Browser bundle: Supabase mode (accounts DB me bante hain)'
+        : '⚠️ Browser bundle: LOCAL mode — VITE_SUPABASE_URL/ANON_KEY build me nahi hain, isliye accounts sirf isi browser me rehte hain'
+    );
+  }
+  return lines;
+}

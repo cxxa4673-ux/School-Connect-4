@@ -40,10 +40,26 @@ export interface OtpSuccess {
   entry: OtpEntry;
 }
 
-/** Normalise an email/phone identifier the same way on issue and on verify. */
+/**
+ * Normalise an email/phone identifier the same way on issue and on verify.
+ *
+ * FIX: for phone numbers this only stripped punctuation, so the SAME user could
+ * produce two different store keys — `9876543210` when requesting a code and
+ * `+919876543210` when submitting it (the login form pre-fills a country code,
+ * and copy-pasted numbers carry spaces). The pending-code lookup then missed and
+ * the user was told "invalid or expired code" for a code that had arrived. Phone
+ * values are now canonicalised to E.164 with the very same helper the browser
+ * uses (src/lib/phoneE164.ts), so both ends agree on the digits.
+ *
+ * Anything that is not a valid international number keeps the old digits-only
+ * behaviour rather than being rewritten into something unrecognisable.
+ */
 export function normalizeIdentifier(raw: unknown): string {
   const value = String(raw ?? '').trim();
-  return value.includes('@') ? value.toLowerCase() : value.replace(/[^0-9+]/g, '');
+  if (value.includes('@')) return value.toLowerCase();
+  const digitsOnly = value.replace(/[^0-9+]/g, '');
+  const e164 = normalizePhoneE164(value);
+  return e164.ok ? e164.value : digitsOnly;
 }
 
 /**
@@ -141,6 +157,7 @@ export interface ResetResult {
 }
 
 import { validatePassword } from '../lib/validate';
+import { normalizePhoneE164 } from '../lib/phoneE164';
 
 /**
  * Minimum accepted password length.

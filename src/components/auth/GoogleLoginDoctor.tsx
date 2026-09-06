@@ -1,0 +1,297 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Copy,
+  ExternalLink,
+  HelpCircle,
+  Loader2,
+  Mail,
+  MessageSquare,
+  RefreshCw,
+} from 'lucide-react';
+import { fetchAuthPanel, getCachedAuthPanel, type AuthPanel } from '../../lib/authDiagnostics';
+import type { ChannelCheck, ChannelVerdict } from '../../lib/authCheckTypes';
+import { clearRememberedBrokenRoute } from '../../lib/googleLoginCheck';
+import type { GoogleRouteCheck } from '../../lib/googleCheckTypes';
+
+/**
+ * "Login check" — the on-screen half of the server-side diagnostics
+ * (GET /api/auth/diagnostics, src/server/authDiagnostics.ts).
+ *
+ * Three questions a visitor cannot answer for themselves, and that this app used
+ * to answer wrongly:
+ *   • Google  — `Error 400: redirect_uri_mismatch` happens on GOOGLE's page, so
+ *               the browser never sees it. The server asks Google directly.
+ *   • Email   — an API key can be present and still rejected, and a sender that
+ *               is not verified with the provider delivers nothing.
+ *   • SMS     — Firebase's Phone provider can be switched off (or the project on
+ *               the wrong plan) while every env var looks right.
+ *
+ * It is a small link under the Google button: it opens itself when something is
+ * verifiably broken, and stays out of the way when everything is fine.
+ */
+
+const VERDICT_META: Record<ChannelVerdict, { icon: 'ok' | 'bad' | 'warn'; label: string }> = {
+  ok: { icon: 'ok', label: 'kaam kar raha hai' },
+  rejected: { icon: 'bad', label: 'BLOCKED — config provider ne reject ki' },
+  'missing-config': { icon: 'bad', label: 'configured nahi hai' },
+  unknown: { icon: 'warn', label: 'verify nahi ho paya' },
+};
+
+/** Per-route Google verdicts use a slightly different vocabulary. */
+const GOOGLE_ROUTE_META: Record<string, { icon: 'ok' | 'bad' | 'warn'; label: string }> = {
+  ok: { icon: 'ok', label: 'Google accept kar raha hai' },
+  mismatch: { icon: 'bad', label: 'BLOCKED — redirect_uri_mismatch' },
+  provider_disabled: { icon: 'bad', label: 'Supabase me Google provider OFF hai' },
+  not_configured: { icon: 'warn', label: 'Is build me configured nahi' },
+  unknown: { icon: 'warn', label: 'Verify nahi ho paya' },
+};
+
+const toneCls = {
+  ok: 'text-emerald-300',
+  bad: 'text-rose-300',
+  warn: 'text-amber-300',
+} as const;
+
+const CHANNEL_ICON = {
+  google: HelpCircle,
+  email: Mail,
+  sms: MessageSquare,
+} as const;
+
+export const GoogleLoginDoctor: React.FC = () => {
+  const [panel, setPanel] = useState<AuthPanel | null>(() => getCachedAuthPanel());
+  const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState('');
+  const [failed, setFailed] = useState(false);
+
+  // Warm the cache as soon as the auth screen is on screen: signInWithGoogle()
+  // reads the Google verdict from it to pick a route, and it must not wait on the
+  // network while the browser is still willing to open a popup.
+  useEffect(() => {
+    let alive = true;
+    void fetchAuthPanel().then((fresh) => {
+      if (alive && fresh) setPanel(fresh);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const report = panel?.google ?? null;
+  const channels = panel?.channels ?? [];
+
+  const broken =
+    channels.some((c) => c.verdict === 'rejected' || c.verdict === 'missing-config') ||
+    Boolean(
+      report?.routes?.some((r) => r.verdict === 'mismatch' || r.verdict === 'provider_disabled')
+    );
+
+  // A verified problem explains itself; a healthy check should not nag.
+  useEffect(() => {
+    if (broken) setOpen(true);
+  }, [broken]);
+
+  // The console may have been fixed since a failure was remembered — a clean
+  // report is the signal to stop avoiding that route.
+  useEffect(() => {
+    if (panel && !broken) clearRememberedBrokenRoute();
+  }, [panel, broken]);
+
+  const runCheck = useCallback(async () => {
+    setBusy(true);
+    setFailed(false);
+    const fresh = await fetchAuthPanel({ refresh: true });
+    setBusy(false);
+    if (fresh) {
+      setPanel(fresh);
+      setOpen(true);
+    } else {
+      setFailed(true);
+      setOpen(true);
+    }
+  }, []);
+
+  const copy = useCallback(async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(text);
+      setTimeout(() => setCopied(''), 2000);
+    } catch {
+      /* clipboard blocked — the text is on screen and can be selected by hand */
+    }
+  }, []);
+
+  const copyRow = (url: string, label: string) => (
+    <div key={url} className="flex items-center gap-1.5">
+      <code className="flex-1 text-[10px] font-mono text-cyan-300 break-all">{url}</code>
+      <button
+        type="button"
+        onClick={() => copy(url)}
+        aria-label={label}
+        className="shrink-0 p-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200"
+      >
+        {copied === url ? <CheckCircle2 className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+      </button>
+    </div>
+  );
+
+  const channelRow = (row: ChannelCheck) => {
+    const meta = VERDICT_META[row.verdict] ?? VERDICT_META.unknown;
+    const Icon = CHANNEL_ICON[row.channel] ?? HelpCircle;
+    return (
+      <div
+        key={row.channel}
+        className="rounded-lg bg-slate-800/70 border border-slate-700 p-2.5"
+        data-testid={`channel-${row.channel}`}
+      >
+        <div className="flex items-start gap-2">
+          <Icon className={`w-4 h-4 shrink-0 mt-px ${toneCls[meta.icon]}`} />
+          <div className="min-w-0 space-y-1">
+            <p className="text-[11px] font-bold text-slate-200">
+              {row.label}{' '}
+              <span className={`font-semibold ${toneCls[meta.icon]}`}>— {meta.label}</span>
+              {row.provider && row.provider !== 'none' ? (
+                <span className="ml-1 font-normal text-slate-500">({row.provider})</span>
+              ) : null}
+            </p>
+            <p className="text-[10px] leading-relaxed text-slate-400 break-words">{row.detail}</p>
+            {row.fix.length ? (
+              <ul className="space-y-0.5 pt-0.5">
+                {row.fix.map((step) => (
+                  <li key={step} className="text-[10px] leading-relaxed text-slate-400 break-words">
+                    • {step}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const googleRouteRow = (row: GoogleRouteCheck) => {
+    const meta = GOOGLE_ROUTE_META[row.verdict] ?? GOOGLE_ROUTE_META.unknown;
+    return (
+      <div key={row.route} className="rounded-lg bg-slate-800/70 border border-slate-700 p-2.5 space-y-1.5">
+        <div className="flex items-start gap-2">
+          {meta.icon === 'ok' ? (
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-px text-emerald-400" />
+          ) : meta.icon === 'bad' ? (
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-px text-rose-400" />
+          ) : (
+            <HelpCircle className="w-4 h-4 shrink-0 mt-px text-amber-400" />
+          )}
+          <div className="min-w-0 space-y-1">
+            <p className="text-[11px] font-bold text-slate-200">
+              {row.route === 'supabase' ? 'Supabase OAuth route' : 'Firebase popup route'}{' '}
+              <span className={`font-semibold ${toneCls[meta.icon]}`}>— {meta.label}</span>
+            </p>
+            <p className="text-[10px] leading-relaxed text-slate-400 break-words">{row.detail}</p>
+            {row.redirectUri ? copyRow(row.redirectUri, `Copy ${row.route} redirect URI`) : null}
+            {row.clientId ? (
+              <p className="text-[10px] text-slate-500 break-all">OAuth client: {row.clientId}</p>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="space-y-2" data-testid="google-login-doctor">
+      <button
+        type="button"
+        onClick={() => (open ? setOpen(false) : void runCheck())}
+        className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-slate-400 hover:text-slate-200 transition"
+      >
+        {busy ? <Loader2 className="w-3 h-3 animate-spin" /> : <HelpCircle className="w-3 h-3" />}
+        {broken ? 'Login channels me problem hai — fix dekho' : 'Login check karo (Google / Email / SMS)'}
+      </button>
+
+      {open ? (
+        <div className="rounded-xl bg-slate-900/80 border border-slate-700 p-3 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[11px] font-bold text-slate-200">Login diagnosis</p>
+            <button
+              type="button"
+              onClick={() => void runCheck()}
+              disabled={busy}
+              className="inline-flex items-center gap-1 text-[10px] font-semibold text-cyan-300 hover:text-cyan-200 disabled:opacity-60"
+            >
+              {busy ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />}
+              Re-check
+            </button>
+          </div>
+
+          {failed ? (
+            <p className="text-[10px] leading-relaxed text-amber-300">
+              Server se verdict nahi mil paya (endpoint unavailable ya network slow). Deployment purani
+              ho sakti hai — latest build deploy karo, phir dobara try karo.
+            </p>
+          ) : null}
+
+          {panel ? (
+            <>
+              {channels.length ? <div className="space-y-2">{channels.map(channelRow)}</div> : null}
+
+              {report?.routes?.length ? (
+                <div className="space-y-2 pt-1">
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-slate-500">
+                    Google routes (detail)
+                  </p>
+                  {report.routes.map(googleRouteRow)}
+                </div>
+              ) : null}
+
+              {report?.addRedirectUris?.length ? (
+                <div className="rounded-lg bg-amber-500/10 border border-amber-500/30 p-2.5 space-y-1.5">
+                  <p className="text-[10px] font-bold text-amber-200">
+                    Google Cloud Console → Credentials → OAuth client → Authorized redirect URIs me add karo:
+                  </p>
+                  {report.addRedirectUris.map((uri) => copyRow(uri, 'Copy redirect URI'))}
+                  <p className="text-[10px] text-amber-200/80">
+                    SAVE → 5 minute wait (Google propagate hone me time lagta hai) → Re-check dabao.
+                  </p>
+                  <a
+                    href="https://console.cloud.google.com/apis/credentials"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-[10px] font-semibold text-cyan-300 hover:underline"
+                  >
+                    Open Google Cloud Console <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              ) : null}
+
+              {panel.client?.storageMode ? (
+                <p className="text-[10px] leading-relaxed text-slate-500">
+                  Is browser ka build:{' '}
+                  <b className="text-slate-300">
+                    {panel.client.storageMode === 'supabase' ? 'Supabase mode' : 'LOCAL mode (Supabase bundle me nahi)'}
+                  </b>
+                  {panel.client.storageMode === 'supabase'
+                    ? ' — accounts database me bante hain.'
+                    : ' — accounts sirf isi browser me rehte hain. VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY Vercel me daal kar Redeploy karo.'}
+                </p>
+              ) : null}
+
+              <p className="text-[10px] text-slate-500">
+                Raw verdict: <code className="font-mono">/api/auth/diagnostics</code>
+                {panel.checkedAt ? ` · checked ${new Date(panel.checkedAt).toLocaleTimeString()}` : ''}
+              </p>
+            </>
+          ) : (
+            <p className="text-[10px] leading-relaxed text-slate-400">
+              Check chal raha hai… (server Google, email provider aur Firebase Phone se pooch raha hai —
+              koi mail ya SMS nahi bhejta)
+            </p>
+          )}
+        </div>
+      ) : null}
+    </div>
+  );
+};

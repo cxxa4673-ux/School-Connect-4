@@ -12,6 +12,13 @@
  * Firebase) or simply changed their mind (respect that, do nothing).
  */
 
+import {
+  getFirebaseAuthDomain,
+  getSupabaseUrl,
+  isFirebaseConfigured,
+  isSupabaseConfigured,
+} from './config';
+
 export interface OAuthUrlError {
   /** Provider/GoTrue error code, e.g. `unauthorized_client`. '' when none. */
   code: string;
@@ -47,6 +54,102 @@ export function isRedirectUriMismatch(code: string, description = ''): boolean {
  * Returns the exact Supabase callback URL that MUST be in Google Cloud Console.
  * This is what Google checks for redirect_uri_mismatch.
  */
+/**
+ * The redirect URI the FIREBASE route sends to Google — the other half of this
+ * error, and the one that was missing from every message this app used to show.
+ *
+ * Firebase's popup and redirect flows both come back to
+ * `https://<VITE_FIREBASE_AUTH_DOMAIN>/__/auth/handler`. If the OAuth client
+ * Firebase uses does not list that URL, Google answers with the very same
+ * "Access blocked: This app's request is invalid / Error 400: redirect_uri_mismatch"
+ * page — but telling the user to fix the SUPABASE callback (as this file used
+ * to) sends them to the wrong field, and the button stays broken.
+ *
+ * Returns '' when this build has no Firebase auth domain.
+ */
+export function getExpectedFirebaseRedirectUri(authDomain?: string): string {
+  let host = String(authDomain || '').trim();
+  if (!host) {
+    try {
+      host = String(
+        (import.meta as unknown as { env?: Record<string, string> })?.env?.VITE_FIREBASE_AUTH_DOMAIN || ''
+      ).trim();
+    } catch {
+      /* import.meta unavailable (plain node) — the caller can pass it in */
+    }
+  }
+  host = host.replace(/^https?:\/\//, '').replace(/\/+$/, '');
+  return host ? `https://${host}/__/auth/handler` : '';
+}
+
+/** One row of the "paste these into Google Cloud Console" checklist. */
+export interface RedirectUriRequirement {
+  route: 'supabase' | 'firebase';
+  url: string;
+  why: string;
+}
+
+/**
+ * The "Authorized JavaScript origins" that belong to THIS deployment: the origin
+ * the app is served from, plus the Supabase and Firebase hosts it talks to.
+ *
+ * Derived at runtime rather than hardcoded, because a hardcoded domain tells the
+ * owner of a different deployment to whitelist a URL that is not theirs.
+ */
+export function googleOriginChecklist(): string[] {
+  const origins: string[] = [];
+  try {
+    if (typeof window !== 'undefined' && window.location?.origin) origins.push(window.location.origin);
+  } catch {
+    /* server render */
+  }
+  const supabase = isSupabaseConfigured() ? getSupabaseUrl() : '';
+  if (supabase) origins.push(supabase.replace(/\/+$/, ''));
+  const authDomain = (isFirebaseConfigured() ? getFirebaseAuthDomain() : '')
+    .replace(/^https?:\/\//, '')
+    .replace(/\/+$/, '');
+  if (authDomain) origins.push(`https://${authDomain}`);
+  return Array.from(new Set(origins.filter(Boolean)));
+}
+
+/**
+ * Every redirect URI THIS build needs whitelisted, derived from its own config.
+ *
+ * Listing both routes is deliberate: which one the "Continue with Google"
+ * button uses depends on how the deployment was configured (Supabase present or
+ * not, provider on or off), and that is not something the person staring at
+ * Google's block page can see.
+ */
+export function googleRedirectUriChecklist(input?: {
+  supabaseUrl?: string;
+  firebaseAuthDomain?: string;
+}): RedirectUriRequirement[] {
+  const rows: RedirectUriRequirement[] = [];
+
+  // Only list a route this build can actually take: pointing somebody at a
+  // Supabase callback when no Supabase project is configured is how the wrong
+  // URL gets pasted into Google Cloud Console.
+  const supabaseUrl = input?.supabaseUrl ?? (isSupabaseConfigured() ? getSupabaseUrl() : '');
+  if (supabaseUrl) {
+    rows.push({
+      route: 'supabase',
+      url: getExpectedSupabaseCallbackUrl(supabaseUrl),
+      why: 'Supabase OAuth route ("Continue with Google" when a Supabase project is configured)',
+    });
+  }
+
+  const authDomain = input?.firebaseAuthDomain ?? (isFirebaseConfigured() ? getFirebaseAuthDomain() : '');
+  const firebase = getExpectedFirebaseRedirectUri(authDomain);
+  if (firebase) {
+    rows.push({
+      route: 'firebase',
+      url: firebase,
+      why: 'Firebase popup route (used when this build has no Supabase project, or Supabase Google is off)',
+    });
+  }
+  return rows;
+}
+
 export function getExpectedSupabaseCallbackUrl(supabaseUrl?: string): string {
   // Try to derive from current config, fallback to known project
   let base = '';
@@ -68,33 +171,73 @@ export function getExpectedSupabaseCallbackUrl(supabaseUrl?: string): string {
   return `${base}/auth/v1/callback`;
 }
 
+/** The origin this build is being served from (never a hardcoded domain). */
+function currentOrigin(): string {
+  try {
+    if (typeof window !== 'undefined' && window.location?.origin) return window.location.origin;
+  } catch {
+    /* server render — no origin to report */
+  }
+  return '';
+}
+
 /**
  * User-friendly detailed message for redirect_uri_mismatch, in Hindi + English.
- * Includes the exact URL to copy and where to paste it.
+ *
+ * Lists BOTH routes this app can take (Supabase callback and Firebase handler),
+ * because which one Google just rejected is not visible on Google's block page.
+ * Naming only the Supabase callback — as this used to — sent deployments that
+ * actually run on Firebase to the wrong field, and the button stayed broken.
  */
 export function getRedirectMismatchHelp(supabaseUrl?: string): string {
+  const rows = googleRedirectUriChecklist({ supabaseUrl });
   const callback = getExpectedSupabaseCallbackUrl(supabaseUrl);
-  return [
-    '🔧 Google login fix — redirect_uri_mismatch',
+  const origin = currentOrigin();
+
+  const lines = [
+    '🔧 Google login fix — Error 400: redirect_uri_mismatch',
     '',
-    'Ye error isliye aaya kyunki Google Cloud Console me tumhare OAuth client me ye redirect URI add nahi hai:',
-    callback,
+    'Google ne request isliye block ki kyunki OAuth client me ye redirect URI(s) add nahi hain.',
+    'Is build ko jo route chahiye, uska URL ye hai:',
+  ];
+
+  if (rows.length) {
+    rows.forEach((row) => {
+      lines.push(`   • [${row.route}] ${row.url}`);
+    });
+  } else {
+    lines.push(`   • [supabase] ${callback}`);
+  }
+
+  lines.push(
     '',
-    'Thik karne ke liye (2 min):',
-    '1) https://console.cloud.google.com/apis/credentials par jao',
-    '2) Apna OAuth 2.0 Client ID (Web application) khol lo',
-    '3) "Authorized redirect URIs" me ye EXACT URL add karo:',
-    `   ${callback}`,
-    '4) Save karo → 2-3 min wait karo (Google ko propagate hone me time lagta hai)',
-    '5) Phir "Continue with Google" dobara try karo',
+    'Thik karne ke liye (2 min, ek hi baar):',
+    '1) https://console.cloud.google.com/apis/credentials kholo',
+    '2) Apna OAuth 2.0 Client ID (Web application) select karo',
+    '3) "Authorized redirect URIs" → + ADD URI → upar wala URL EXACTLY paste karo (dono add karna safe hai)',
+    '4) SAVE → 5 minute wait karo (Google ko propagate hone me time lagta hai)',
+    '5) "Continue with Google" dobara dabao'
+  );
+
+  const origins = googleOriginChecklist();
+  if (origins.length || origin) {
+    lines.push(
+      '',
+      '"Authorized JavaScript origins" me ye hone chahiye:',
+      ...(origins.length ? origins : [origin]).map((o) => `• ${o}`)
+    );
+  }
+
+  lines.push(
     '',
-    'Authorized JavaScript origins me ye bhi add hona chahiye:',
-    '• https://school-connect-4-bvtv.vercel.app',
-    `• ${callback.replace('/auth/v1/callback', '')}`,
+    'Agar Supabase route use ho raha hai to Client ID/Secret bhi check karo:',
+    'Supabase Dashboard → Authentication → Providers → Google.',
     '',
-    'Agar Supabase me Client ID/Secret galat hai to:',
-    'Supabase Dashboard → Authentication → Providers → Google → Client ID & Secret check karo.',
-  ].join('\n');
+    'Live verification: apni site par /api/auth/google-check kholo — server Google se pooch kar batata hai',
+    'ki kaun sa route chalega aur kaun sa URL missing hai.'
+  );
+
+  return lines.join('\n');
 }
 
 /**
@@ -118,7 +261,9 @@ export function readOAuthErrorFromUrl(search?: string, hash?: string): OAuthUrlE
   if (isMismatch) {
     return {
       code: 'redirect_uri_mismatch',
-      message: 'Google redirect URI galat hai — Admin ko Google Cloud Console me Supabase callback add karna hoga. Details neeche dekho.',
+      message:
+        'Google redirect URI galat hai — Google Cloud Console me is route ka redirect URI add karna hoga ' +
+        '(Supabase callback ya Firebase handler — dono ki exact list neeche hai). Details neeche dekho.',
       description,
     };
   }

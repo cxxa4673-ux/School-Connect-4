@@ -186,6 +186,124 @@ describe('signInWithGoogle → automatic Supabase-to-Firebase fallback', () => {
     expect(res.error).toMatch(/email|OTP/i);
   });
 
+  it('never sends the user to Google when the server says that callback is rejected', async () => {
+    // This is the case the old code could not handle at all: Google raises
+    // `Error 400: redirect_uri_mismatch` on ITS OWN page, so the browser never
+    // comes back and no amount of client-side error handling fires. Asking the
+    // server first is the only way to keep that dead end from being rendered.
+    const doctorReport = {
+      checkedAt: new Date().toISOString(),
+      appOrigin: 'https://app.example.com',
+      routes: [
+        {
+          route: 'supabase',
+          configured: true,
+          verdict: 'mismatch',
+          clientId: '',
+          redirectUri: 'https://project.supabase.co/auth/v1/callback',
+          detail: 'Google rejected this request with Error 400: redirect_uri_mismatch.',
+        },
+        {
+          route: 'firebase',
+          configured: true,
+          verdict: 'ok',
+          clientId: '',
+          redirectUri: 'https://p.firebaseapp.com/__/auth/handler',
+          detail: 'Google accepted the Firebase handler URL.',
+        },
+      ],
+      prefer: 'firebase',
+      addRedirectUris: ['https://project.supabase.co/auth/v1/callback'],
+      addOrigins: [],
+      steps: [],
+    };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: unknown) =>
+        String(url).includes('/api/auth/google-check')
+          ? ({ ok: true, status: 200, json: async () => doctorReport } as unknown as Response)
+          : settingsResponse(true)
+      )
+    );
+    const { signInWithGoogle } = await auth();
+
+    const res = await signInWithGoogle();
+
+    expect(res.ok).toBe(true);
+    expect(res.user?.email).toBe('riya@gmail.com');
+    expect(firebasePopup).toHaveBeenCalledTimes(1);
+    expect(assign).not.toHaveBeenCalled();
+    expect(supabaseSignInWithOAuth).not.toHaveBeenCalled();
+  });
+
+  it('remembers a rejected route across the redirect, without asking again', async () => {
+    // Google bounced the browser back once with ?error=redirect_uri_mismatch
+    // (LoginPage records that). The next click must not offer the same route.
+    localStorage.setItem('sc_google_broken_route', 'supabase');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(settingsResponse(true)));
+    supabaseSignInWithOAuth.mockResolvedValue({
+      data: { url: 'https://project.supabase.co/auth/v1/authorize' },
+      error: null,
+    });
+    const { signInWithGoogle } = await auth();
+
+    const res = await signInWithGoogle();
+
+    expect(res.ok).toBe(true);
+    expect(firebasePopup).toHaveBeenCalledTimes(1);
+    expect(supabaseSignInWithOAuth).not.toHaveBeenCalled();
+  });
+
+  it('says "redirect_uri_mismatch", not "you cancelled", when both routes are blocked', async () => {
+    // A popup that closes with nothing in it is ALSO what Firebase reports when
+    // Google refused the request inside that popup. With a verdict on file the
+    // user gets the real cause and the URL to fix, instead of being blamed.
+    const bothBlocked = {
+      checkedAt: new Date().toISOString(),
+      appOrigin: 'https://app.example.com',
+      routes: [
+        {
+          route: 'supabase',
+          configured: true,
+          verdict: 'mismatch',
+          clientId: '',
+          redirectUri: 'https://project.supabase.co/auth/v1/callback',
+          detail: 'Google rejected this request with Error 400: redirect_uri_mismatch.',
+        },
+        {
+          route: 'firebase',
+          configured: true,
+          verdict: 'mismatch',
+          clientId: '',
+          redirectUri: 'https://p.firebaseapp.com/__/auth/handler',
+          detail: 'Error 400: redirect_uri_mismatch on the Firebase route.',
+        },
+      ],
+      prefer: 'firebase',
+      addRedirectUris: ['https://project.supabase.co/auth/v1/callback'],
+      addOrigins: [],
+      steps: [],
+    };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: unknown) =>
+        String(url).includes('/api/auth/google-check')
+          ? ({ ok: true, status: 200, json: async () => bothBlocked } as unknown as Response)
+          : settingsResponse(true)
+      )
+    );
+    firebasePopup.mockRejectedValue(new Error('auth/popup-closed-by-user'));
+    const { signInWithGoogle } = await auth();
+
+    const res = await signInWithGoogle();
+
+    expect(res.ok).toBe(false);
+    expect(res.error).not.toMatch(/cancelled/i);
+    expect(res.error).toMatch(/redirect_uri_mismatch/i);
+    expect(res.error).toContain('https://project.supabase.co/auth/v1/callback');
+    expect(res.error).toMatch(/console\.cloud\.google\.com|Authorized redirect URIs|Google Cloud/i);
+  });
+
   it('probes the provider only once per page load', async () => {
     const fetchSpy = vi.fn().mockResolvedValue(settingsResponse(true));
     vi.stubGlobal('fetch', fetchSpy);
@@ -198,6 +316,12 @@ describe('signInWithGoogle → automatic Supabase-to-Firebase fallback', () => {
     await signInWithGoogle();
     await signInWithGoogle();
 
-    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    // The intent is the CACHED probe: two clicks must not ask GoTrue twice.
+    // (The route doctor at /api/auth/google-check is a separate call, cached on
+    // its own terms — see googleLoginCheck.test.ts.)
+    const settingsCalls = fetchSpy.mock.calls.filter(([url]) =>
+      String(url).includes('/auth/v1/settings')
+    );
+    expect(settingsCalls).toHaveLength(1);
   });
 });

@@ -55,15 +55,30 @@ FIREBASE_PROJECT_ID=school-connect-4-8e187
 
 ```env
 EMAIL_PROVIDER=brevo
-EMAIL_API_KEY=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
+EMAIL_API_KEY=xkeysib-…            # Brevo → SMTP & API → API Keys (paste the real key in Vercel, never in a doc)
 EMAIL_FROM_EMAIL=cxxa4673@gmail.com
 EMAIL_FROM_NAME=School-Connect
 
 SMTP_HOST=smtp-relay.brevo.com
 SMTP_PORT=587
 SMTP_USER=b7f2b7001@smtp-brevo.com
-SMTP_PASS=xsmtpsib-e06ed1a452235dd6ab7d9a65e00e4c23f4c18708f8b6c87b927c87f9c0f839c5-Y5YzgelXfZQ5RKxA
+SMTP_PASS=xsmtpsib-…               # Brevo → SMTP & API → SMTP (only for Supabase's SMTP settings)
 ```
+
+> 🔴 **These two values were committed to this file in full** (found during the
+> auth audit on 2026-09-06) and have been redacted here. Anyone with read access
+> to the repo — or to its git history — could send mail as this account.
+> **Rotate both now**: Brevo → SMTP & API → *API Keys* → revoke + regenerate the
+> `xkeysib-…` key, and *SMTP* → regenerate the `xsmtpsib-…` password, then put the
+> new values in **Vercel → Environment Variables** only. Secrets belong in env
+> vars, never in markdown: `.env` is gitignored, this file is not.
+
+> ⚠️ `SMTP_HOST` / `SMTP_USER` / `SMTP_PASS` do **not** make this server send
+> mail — `sendEmail()` has no SMTP transport (no nodemailer dependency). They are
+> only worth pasting into **Supabase Dashboard → Authentication → SMTP Settings**,
+> which is what actually delivers signup-confirmation and password-reset mail.
+> `GET /api/auth/diagnostics` reports this trap instead of letting the env var
+> look like a working sender.
 
 This is the **verified Brevo sender** already present in Brevo
 (Sender → `School Connect / cxxa4673@gmail.com`, status **Verified**). Use the
@@ -163,19 +178,35 @@ Leave these empty unless you are doing local testing.
 
 ## 3. Google Cloud OAuth (for the Google button)
 
+> ⚠️ **Dono routes ke redirect URIs add karo.** "Continue with Google" ya to
+> Supabase se jata hai ya Firebase se — ye is baat par depend karta hai ki is
+> build me Supabase configured hai ya nahi. Sirf ek URL add karke dobara
+> `Error 400: redirect_uri_mismatch` aayega. Pura verified write-up:
+> [`GOOGLE_LOGIN_FIX.md`](./GOOGLE_LOGIN_FIX.md).
+
 1. [Google Cloud Console → Credentials](https://console.cloud.google.com/apis/credentials)
-2. **Create credentials → OAuth client ID → Web application**
+2. **Create credentials → OAuth client ID → Web application** (ya existing client kholo)
 3. **Authorized JavaScript origins**:
    ```
    https://school-connect-4-bvtv.vercel.app
+   https://school-connect-4-8e187.firebaseapp.com
+   http://localhost:3000
    ```
-4. **Authorized redirect URI**:
+4. **Authorized redirect URIs** (dono, ek-ek karke `+ ADD URI`):
    ```
    https://<YOUR_PROJECT_REF>.supabase.co/auth/v1/callback
+   https://school-connect-4-8e187.firebaseapp.com/__/auth/handler
    ```
    (`<YOUR_PROJECT_REF>` = the subdomain in your `VITE_SUPABASE_URL`, e.g.
-   `https://abcdefgh.supabase.co` → `abcdefgh`.)
+   `https://abcdefgh.supabase.co` → `abcdefgh`. Doosra URL Firebase popup/redirect
+   flow ka handler hai — iske bina Firebase route hamesha block rahega.)
 5. Paste the Client ID/Secret into Supabase Google provider.
+6. **SAVE → 5 minute wait** (Google ko propagate hone me time lagta hai).
+7. Copy the Client ID into Vercel as `GOOGLE_OAUTH_CLIENT_ID` — isse
+   `/api/auth/google-check` Firebase route ko bhi live verify kar pata hai.
+8. Verify: `https://school-connect-4-bvtv.vercel.app/api/auth/google-check`
+   (ya login card par **"Google login check karo"**) → dono routes `verdict: "ok"`
+   aur `addRedirectUris: []` dikhna chahiye.
 
 ---
 
@@ -193,6 +224,11 @@ Firebase now doubles as Google login fallback when Supabase is not configured
    ```
 4. Make sure the web-app config in step 1 is the same values you placed in
    Vercel. If you change `VITE_FIREBASE_*`, redeploy after.
+5. **Google provider → "Web SDK configuration"**: agar yahan apna Client
+   ID/Secret paste kiya hai, to wahi client popup me use hota hai — aur usme
+   `https://school-connect-4-8e187.firebaseapp.com/__/auth/handler` redirect URI
+   hona ZAROORI hai (section 3, step 4). Ye missing hona hi `Error 400:
+   redirect_uri_mismatch` ka sabse common reason hai.
 
 ---
 
@@ -209,10 +245,34 @@ Firebase now doubles as Google login fallback when Supabase is not configured
 
 ## 6. Final test
 
+**First, the machine check (30 seconds, no guessing):** open
+
+```
+https://school-connect-4-bvtv.vercel.app/api/auth/diagnostics
+```
+
+It asks the real providers whether each login channel can deliver — Brevo's own
+API for email, Twilio/Firebase/Supabase for SMS, Google for the redirect URI.
+**It sends no email and no SMS**, so it is safe to run any number of times
+(rate-limited to 30 requests / 15 min, answers cached 60 s; add `?refresh=1` to
+force a re-check). Reading `summary`:
+
+| Verdict | Meaning |
+| --- | --- |
+| `✅ ok` | That channel can really deliver right now. |
+| `❌ missing-config` | The env var / dashboard switch is absent — nothing can be sent. |
+| `⛔ rejected` | Configured, but the provider refused it (bad key, unverified sender, phone provider off, trial limits). The `fix` array says exactly what to change. |
+| `❔ unknown` | The server could not reach the provider to ask. Not a pass — re-check. |
+
+Then the human checks:
+
 1. Email sign-up → check Gmail for the Brevo verification / OTP email.
 2. Mobile OTP → check SMS through Firebase.
 3. Continue with Google → Google consent screen opens and returns to the site.
 4. Sign in with email/password from an existing account.
+
+If a channel is broken, the login page also opens its own diagnosis panel
+(`GoogleLoginDoctor`) with the same verdicts and copy-pasteable fix steps.
 
 ---
 

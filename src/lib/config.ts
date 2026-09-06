@@ -98,6 +98,15 @@ export const isFirebaseConfigured = (): boolean => getFirebaseConfig() !== null;
 /** Project id only — the server needs it to verify Firebase ID tokens. */
 export const getFirebaseProjectId = (): string => readEnv('VITE_FIREBASE_PROJECT_ID');
 
+/**
+ * Firebase Auth domain (e.g. `<project>.firebaseapp.com`).
+ *
+ * Exposed because it decides a URL Google must whitelist: the popup/redirect
+ * flow always comes back to `https://<authDomain>/__/auth/handler`, and a
+ * missing entry there is exactly `Error 400: redirect_uri_mismatch`.
+ */
+export const getFirebaseAuthDomain = (): string => readEnv('VITE_FIREBASE_AUTH_DOMAIN');
+
 /** Supabase storage bucket name for uploads (default 'uploads'). */
 export const getStorageBucket = (): string =>
   readEnv('VITE_SUPABASE_STORAGE_BUCKET') || 'uploads';
