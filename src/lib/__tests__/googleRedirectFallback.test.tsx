@@ -136,9 +136,10 @@ describe('OAuth error classification', () => {
     expect(readOAuthErrorFromUrl('?error_code=unauthorized_client', '')).toEqual({
       code: 'unauthorized_client',
       message: 'Google sign-in is not enabled for this app yet.',
+      description: '',
     });
     expect(readOAuthErrorFromUrl('', '#error=server_error').code).toBe('server_error');
-    expect(readOAuthErrorFromUrl('?view=dashboard', '')).toEqual({ code: '', message: '' });
+    expect(readOAuthErrorFromUrl('?view=dashboard', '')).toEqual({ code: '', message: '', description: '' });
   });
 
   it('falls back for configuration failures, never for a cancellation', async () => {

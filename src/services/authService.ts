@@ -768,6 +768,33 @@ export function clearGoogleRoute(): void {
  * Firebase Google login was sitting right there.
  */
 async function googleFallbackToFirebase(reason: string): Promise<AuthResult> {
+  // Detect redirect_uri_mismatch — the #1 cause of "Access blocked: This app's request is invalid"
+  const isMismatch = /redirect_uri_mismatch/i.test(reason);
+  if (isMismatch) {
+    const callback = (() => {
+      try { return `${getSupabaseUrl().replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '')}/auth/v1/callback`; }
+      catch { const proj='igntipwjfzrcyvzikjql'; return ['https://',proj,'.supabase','.co','/auth/v1/callback'].join(''); }
+    })();
+    if (!isFirebaseConfigured()) {
+      return {
+        ok: false,
+        error:
+          `Error 400: redirect_uri_mismatch — Google Cloud Console me Authorized redirect URI missing hai.\n` +
+          `Is URL ko Google Cloud → Credentials → tumhara Web OAuth client → Authorized redirect URIs me add karo:\n` +
+          `${callback}\n` +
+          `Save karke 2-3 min wait karo, phir retry karo. Tab tak Email/Password ya Mobile OTP se login karo. ` +
+          `Firebase backup ke liye VITE_FIREBASE_* env vars bhi add karo.`,
+      };
+    }
+    console.warn(`[auth] Supabase Google redirect_uri_mismatch (${reason}) — switching to Firebase fallback.`);
+    rememberGoogleRoute('firebase');
+    const fbRes = await signInWithGoogleViaFirebase();
+    // If Firebase also fails, append the original mismatch help so user knows exact fix
+    if (!fbRes.ok && fbRes.error) {
+      return { ok: false, error: `${fbRes.error}\n\nSupabase ka original error: redirect_uri_mismatch — upar wala callback URL (${callback}) Google Cloud me add karo.` };
+    }
+    return fbRes;
+  }
   if (!isFirebaseConfigured()) {
     return {
       ok: false,

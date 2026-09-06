@@ -14,10 +14,13 @@ import {
   Smartphone,
   User,
   Users,
+  Copy,
+  ExternalLink,
+  AlertTriangle,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { UserRole, ExamType } from '../../types';
-import { getStorageMode, isFirebaseConfigured } from '../../lib/config';
+import { getStorageMode, isFirebaseConfigured, getSupabaseUrl } from '../../lib/config';
 import { validatePassword } from '../../lib/validate';
 import {
   confirmPasswordReset,
@@ -26,6 +29,7 @@ import {
   setRememberMe,
   verifyEmailOtp,
 } from '../../services/authService';
+import { getExpectedSupabaseCallbackUrl } from '../../lib/oauthErrors';
 import { PhoneOtpForm } from './PhoneOtpForm';
 
 /**
@@ -101,6 +105,7 @@ export const AuthCard: React.FC = () => {
   const [busy, setBusy] = useState<'' | 'form' | 'google'>('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [copied, setCopied] = useState('');
 
   const strength = validatePassword(password);
   const effectiveRole: UserRole = entryType === 'institution' ? 'institution_admin' : role;
@@ -143,6 +148,13 @@ export const AuthCard: React.FC = () => {
     setBusy('');
     if (!res.ok && res.error) setError(res.error);
   };
+
+  const handleCopy = async (text: string) => {
+    try { await navigator.clipboard.writeText(text); setCopied(text); setTimeout(()=>setCopied(''), 2000);} catch {}
+  };
+
+  const isRedirectMismatch = /redirect_uri_mismatch/i.test(error) || /redirect_uri/i.test(error) && /mismatch|blocked|invalid request/i.test(error);
+  const supabaseCallback = getExpectedSupabaseCallbackUrl(getSupabaseUrl() || undefined);
 
   // --------------------------------------------------------------- signup --
   const handleSignup = async (e: React.FormEvent) => {
@@ -292,10 +304,39 @@ export const AuthCard: React.FC = () => {
       </div>
 
       {/* One message strip at a time. */}
-      {error && (
+      {error && !isRedirectMismatch && (
         <div role="alert" aria-live="assertive" className="p-3 bg-rose-500/10 border border-rose-500/40 text-rose-300 rounded-lg text-xs flex items-start gap-2">
           <ShieldAlert className="w-4 h-4 shrink-0 mt-px text-rose-400" />
-          <span>{error}</span>
+          <span className="whitespace-pre-wrap break-words">{error}</span>
+        </div>
+      )}
+      {error && isRedirectMismatch && (
+        <div role="alert" aria-live="assertive" className="space-y-3 p-3 bg-rose-500/10 border border-amber-500/40 rounded-xl">
+          <div className="flex items-start gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-px text-amber-400" />
+            <div className="space-y-2">
+              <p className="text-xs font-bold text-amber-200">Error 400: redirect_uri_mismatch</p>
+              <p className="text-[11px] leading-relaxed text-rose-200 whitespace-pre-wrap">{error}</p>
+            </div>
+          </div>
+          <div className="rounded-lg bg-slate-800/80 border border-slate-700 p-2.5 space-y-2">
+            <p className="text-[11px] font-bold text-slate-200">Is URL ko Google Cloud me add karo:</p>
+            <div className="flex items-center gap-2">
+              <code className="flex-1 text-[11px] font-mono text-cyan-300 break-all">{supabaseCallback}</code>
+              <button type="button" onClick={()=>handleCopy(supabaseCallback)} className="shrink-0 p-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-slate-200">
+                {copied===supabaseCallback ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400"/> : <Copy className="w-3.5 h-3.5"/>}
+              </button>
+            </div>
+            <p className="text-[10px] text-slate-500">Google Cloud Console → Credentials → Web OAuth client → Authorized redirect URIs → + ADD URI → paste → SAVE</p>
+            <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] text-cyan-400 hover:underline">Open Google Cloud Console <ExternalLink className="w-3 h-3"/></a>
+          </div>
+          <div className="rounded-lg bg-blue-500/10 border border-blue-500/20 p-2.5">
+            <p className="text-[11px] font-bold text-blue-200">Quick check:</p>
+            <p className="text-[11px] leading-relaxed text-blue-100/90">Supabase Dashboard → Authentication → Providers → Google me Client ID/Secret sahi hai? Authorized JavaScript origins me https://school-connect-4-bvtv.vercel.app bhi add hona chahiye.</p>
+          </div>
+          <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-2">
+            <p className="text-[11px] leading-relaxed text-emerald-200">Jab tak fix nahi hota, Email + Password ya Mobile OTP se login turant ho jayega — wo methods abhi working hai.</p>
+          </div>
         </div>
       )}
       {!error && notice && (

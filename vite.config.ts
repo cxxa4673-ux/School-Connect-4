@@ -12,14 +12,30 @@ export default defineConfig(({mode}) => {
   // dev worked. `loadEnv` reads the same .env / .env.[mode] files Vite itself
   // uses, with real process.env values still taking precedence over them.
   const env = loadEnv(mode, process.cwd(), 'VITE_');
+  // Vercel (and other hosts) inject env vars as process.env at build time, not
+  // as .env files. `loadEnv` alone would miss them and bake '' into the bundle,
+  // which is exactly the "redirect_uri_mismatch" / "Firebase not configured"
+  // failure users see after deploy. `process.env` is read as the fallback.
+  const pick = (key: string) => (env as Record<string, string>)[key] || (process.env[key] as string) || '';
 
   return {
     plugins: [react(), tailwindcss()],
     define: {
       // No hardcoded fallbacks here either: they overrode an empty .env and kept
       // the app permanently in Supabase mode, so demo/local mode was unreachable.
-      'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(env.VITE_SUPABASE_URL || ''),
-      'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify(env.VITE_SUPABASE_ANON_KEY || ''),
+      // Every VITE_ var that influences the bundle must be listed here, otherwise
+      // a Vercel build would ship without it and silently break Google/SMS login.
+      'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(pick('VITE_SUPABASE_URL')),
+      'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify(pick('VITE_SUPABASE_ANON_KEY')),
+      'import.meta.env.VITE_FIREBASE_API_KEY': JSON.stringify(pick('VITE_FIREBASE_API_KEY')),
+      'import.meta.env.VITE_FIREBASE_AUTH_DOMAIN': JSON.stringify(pick('VITE_FIREBASE_AUTH_DOMAIN')),
+      'import.meta.env.VITE_FIREBASE_PROJECT_ID': JSON.stringify(pick('VITE_FIREBASE_PROJECT_ID')),
+      'import.meta.env.VITE_FIREBASE_STORAGE_BUCKET': JSON.stringify(pick('VITE_FIREBASE_STORAGE_BUCKET')),
+      'import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID': JSON.stringify(pick('VITE_FIREBASE_MESSAGING_SENDER_ID')),
+      'import.meta.env.VITE_FIREBASE_APP_ID': JSON.stringify(pick('VITE_FIREBASE_APP_ID')),
+      'import.meta.env.VITE_ANALYTICS_KEY': JSON.stringify(pick('VITE_ANALYTICS_KEY')),
+      'import.meta.env.VITE_ANALYTICS_PROVIDER': JSON.stringify(pick('VITE_ANALYTICS_PROVIDER')),
+      'import.meta.env.VITE_SENTRY_DSN': JSON.stringify(pick('VITE_SENTRY_DSN')),
     },
     resolve: {
       alias: {
@@ -31,7 +47,7 @@ export default defineConfig(({mode}) => {
       // Allow preview/proxy hosts (e.g. <port>-<sandbox>.e2b.app) to reach the dev server.
       allowedHosts: true as const,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
+      // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
