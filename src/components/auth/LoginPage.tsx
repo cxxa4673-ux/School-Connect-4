@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useContext } from 'react';
-import { GraduationCap, Loader2, RotateCcw, ShieldCheck, Sparkles, XCircle } from 'lucide-react';
+import { GraduationCap, Loader2, RotateCcw, ShieldCheck, Sparkles, XCircle, Copy, ExternalLink, AlertTriangle, CheckCircle } from 'lucide-react';
 import { AuthCard } from './AuthCard';
 import { AppContext } from '../../context/AppContext';
-import { isFirebaseConfigured } from '../../lib/config';
-import { readOAuthErrorFromUrl, shouldAutoFallbackToFirebase } from '../../lib/oauthErrors';
+import { isFirebaseConfigured, getSupabaseUrl } from '../../lib/config';
+import { readOAuthErrorFromUrl, shouldAutoFallbackToFirebase, getExpectedSupabaseCallbackUrl, isRedirectUriMismatch, getRedirectMismatchHelp } from '../../lib/oauthErrors';
 import { signInWithGoogleViaFirebase, clearGoogleRoute } from '../../services/authService';
 // The standalone two-tab spec card stays reachable behind an explicit opt-in
 // (`?auth=standalone` or a stored choice); everyone else gets the dark card.
@@ -100,6 +100,8 @@ export const LoginPage: React.FC = () => {
     return hasHash || hasCode || hasError ? 'processing' : 'idle';
   });
   const [oauthError, setOauthError] = useState('');
+  const [oauthErrorCode, setOauthErrorCode] = useState('');
+  const [copied, setCopied] = useState('');
 
   const app = useContext(AppContext);
 
@@ -137,6 +139,7 @@ export const LoginPage: React.FC = () => {
       setOauthError(
         `${why} We also tried Firebase and it could not finish: ${result.error || 'unknown error'}`
       );
+      setOauthErrorCode('firebase_fallback_failed');
       setOauthPhase('error');
     },
     [app]
@@ -145,12 +148,14 @@ export const LoginPage: React.FC = () => {
   useEffect(() => {
     if (oauthPhase !== 'processing') return;
 
-    const { code, message } = readOAuthErrorFromUrl();
+    const { code, message, description } = readOAuthErrorFromUrl();
     if (code) {
+      // Detect Google's redirect_uri_mismatch - keep code for special UI
+      setOauthErrorCode(code);
       // A provider/config failure is the deployment's fault, not the visitor's:
       // shift to Firebase instead of showing a dead end. A deliberate cancel is
       // never retried.
-      if (shouldAutoFallbackToFirebase(code) && isFirebaseConfigured() && !fallbackAlreadyTried()) {
+      if (shouldAutoFallbackToFirebase(code, description) && isFirebaseConfigured() && !fallbackAlreadyTried()) {
         void finishWithFirebase(message);
         return;
       }
@@ -171,12 +176,24 @@ export const LoginPage: React.FC = () => {
       setOauthError(
         'We could not finish signing you in with Google. The sign-in was interrupted or blocked before it completed. Please try again.'
       );
+      setOauthErrorCode('timeout');
       setOauthPhase('error');
       clearOAuthUrl();
     }, OAUTH_TIMEOUT_MS);
 
     return () => clearTimeout(t);
   }, [oauthPhase, finishWithFirebase]);
+
+  const handleCopy = async (text: string, key: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(key);
+      setTimeout(() => setCopied(''), 2000);
+    } catch { /* ignore */ }
+  };
+
+  const isMismatch = isRedirectUriMismatch(oauthErrorCode, oauthError);
+  const supabaseCallback = getExpectedSupabaseCallbackUrl(getSupabaseUrl() || undefined);
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6 font-sans relative overflow-hidden">
@@ -215,14 +232,102 @@ export const LoginPage: React.FC = () => {
           </div>
         </div>
       ) : oauthPhase === 'error' ? (
-        <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 space-y-5 text-center shadow-2xl relative z-10 animate-scaleUp">
+        <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-6 sm:p-7 space-y-5 shadow-2xl relative z-10 animate-scaleUp">
           <div className="mx-auto w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center">
             <XCircle className="w-7 h-7 text-red-400" />
           </div>
-          <div className="space-y-2">
-            <h2 className="text-xl font-bold text-slate-100">Google sign-in did not complete</h2>
-            <p className="text-xs text-slate-400 max-w-xs mx-auto leading-relaxed">{oauthError}</p>
+          <div className="space-y-2 text-center">
+            <h2 className="text-xl font-bold text-slate-100">
+              {isMismatch ? 'Google Redirect Error (Fix Required)' : 'Google sign-in did not complete'}
+            </h2>
+            <p className="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">{oauthError}</p>
           </div>
+
+          {isMismatch ? (
+            <div className="space-y-4 text-left">
+              {/* Hindi explanation box */}
+              <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-4 space-y-3">
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <p className="text-xs font-bold text-amber-200">Error 400: redirect_uri_mismatch kya hai?</p>
+                    <p className="text-[11px] leading-relaxed text-amber-100/90">
+                      Ye tumhari galti nahi hai — Google Cloud Console me OAuth client me Supabase ka callback URL add nahi hai,
+                      isliye Google ne request ko block kar diya. Admin ko ek baar ye URL add karna hoga, phir sabke liye thik ho jayega.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Exact URL to copy */}
+              <div className="space-y-2">
+                <p className="text-[11px] font-bold text-slate-200 uppercase tracking-wide">Step 1 — Ye URL copy karo:</p>
+                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+                  <code className="flex-1 text-xs font-mono text-cyan-300 break-all leading-relaxed">{supabaseCallback}</code>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(supabaseCallback, 'callback')}
+                    className="shrink-0 p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition"
+                    title="Copy URL"
+                  >
+                    {copied === 'callback' ? <CheckCircle className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                  </button>
+                </div>
+                <p className="text-[10px] text-slate-500">Google Cloud Console → Credentials → tumhara Web OAuth client → "Authorized redirect URIs" me paste karo</p>
+              </div>
+
+              {/* Step by step Hindi guide */}
+              <div className="rounded-xl bg-slate-800/60 border border-slate-700/60 p-4 space-y-2.5">
+                <p className="text-xs font-bold text-slate-100">🔧 Thik kaise kare (2 minute):</p>
+                <ol className="space-y-1.5 text-[11px] leading-relaxed text-slate-300 list-decimal list-inside">
+                  <li>Google Cloud Console kholo: <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline inline-flex items-center gap-1">console.cloud.google.com/apis/credentials <ExternalLink className="w-3 h-3" /></a></li>
+                  <li>Apna project select karo (jisme OAuth client banaya hai)</li>
+                  <li>Neeche "OAuth 2.0 Client IDs" me apna <b>Web application</b> client par click karo</li>
+                  <li><b>Authorized redirect URIs</b> section me <b>+ ADD URI</b> dabao aur upar wala URL paste karo</li>
+                  <li><b>Authorized JavaScript origins</b> me ye add karo (agar nahi hai):</li>
+                </ol>
+                <div className="space-y-1.5 pt-1">
+                  {[ 'https://school-connect-4-bvtv.vercel.app', supabaseCallback.replace('/auth/v1/callback','') ].map((origin) => (
+                    <div key={origin} className="flex items-center gap-2 p-1.5 rounded-lg bg-slate-900/60 border border-slate-700/40">
+                      <code className="flex-1 text-[11px] font-mono text-slate-300">{origin}</code>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(origin, origin)}
+                        className="shrink-0 p-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+                      >
+                        {copied === origin ? <CheckCircle className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-[11px] leading-relaxed text-slate-400">6. <b>SAVE</b> dabao → 2-3 minute wait karo (Google ko propagate hone me time lagta hai) → phir "Continue with Google" dobara try karo</p>
+              </div>
+
+              {/* Supabase check */}
+              <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 p-3 space-y-2">
+                <p className="text-[11px] font-bold text-blue-200">Supabase me bhi check karo:</p>
+                <p className="text-[11px] leading-relaxed text-blue-100/90">
+                  Supabase Dashboard → Authentication → Providers → Google me Client ID aur Client Secret sahi paste hai ya nahi.
+                  Wahan se copy karke Google Cloud wala same Client ID use ho raha hai, ye confirm karo.
+                </p>
+                <a href="https://supabase.com/dashboard/project/igntipwjfzrcyvzikjql/auth/providers" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] text-blue-300 hover:underline">
+                  Supabase Auth Providers kholo <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+
+              {/* Temporary workaround */}
+              <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-3 space-y-1.5">
+                <p className="text-[11px] font-bold text-emerald-200 flex items-center gap-1.5">
+                  <CheckCircle className="w-3.5 h-3.5" /> Temporary workaround:
+                </p>
+                <p className="text-[11px] leading-relaxed text-emerald-100/90">
+                  Jab tak redirect URI fix nahi hota, tum <b>Email + Password</b> ya <b>Mobile OTP</b> se turant login kar sakte ho.
+                  Ya phir Firebase backup se Google try kar sakte ho (agar Firebase me Google enabled hai, to app apne aap wahan se retry karega).
+                </p>
+              </div>
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-2.5">
             <button
               type="button"
@@ -240,12 +345,37 @@ export const LoginPage: React.FC = () => {
               onClick={() => {
                 setOauthPhase('idle');
                 setOauthError('');
+                setOauthErrorCode('');
                 clearOAuthUrl();
               }}
               className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition"
             >
               Use email &amp; password instead
             </button>
+            {isMismatch && (
+              <button
+                type="button"
+                onClick={() => {
+                  // Try Firebase Google directly as emergency fallback
+                  clearOAuthUrl();
+                  setOauthPhase('switching');
+                  void (async () => {
+                    const { signInWithGoogleViaFirebase } = await import('../../services/authService');
+                    const r = await signInWithGoogleViaFirebase();
+                    if (r.ok && r.user) {
+                      app?.applyAuthResult(r);
+                      setOauthPhase('idle');
+                    } else if (!r.ok) {
+                      setOauthError(r.error || 'Firebase Google bhi fail ho gaya. Email/Password se try karo.');
+                      setOauthPhase('error');
+                    }
+                  })();
+                }}
+                className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center justify-center gap-2"
+              >
+                🔄 Firebase se Google try karo (backup)
+              </button>
+            )}
           </div>
         </div>
       ) : standalone ? (
