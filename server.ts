@@ -33,6 +33,7 @@ import {
   type ProfileLookup,
 } from './src/server/authCore';
 import { verifyFirebaseIdToken } from './src/server/firebaseAuth';
+import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
 import { envValue } from './src/lib/envValue';
 import helmet from 'helmet';
 import {
@@ -1153,6 +1154,68 @@ app.get('/api/ai/status', (_req: Request, res: Response) => {
     model: GEMINI_MODEL,
     freeaiConfigured: Boolean(envValue('FREEAI_API_KEY')),
   });
+});
+
+// 6a-i. Google login doctor — GET /api/auth/google-check
+//
+// Why this exists: "Access blocked: This app's request is invalid / Error 400:
+// redirect_uri_mismatch" is raised by GOOGLE, on Google's own page, before the
+// browser is sent back here. The app can neither catch it nor retry another
+// provider — the user just stares at a dead end while the real cause is one
+// missing line in Google Cloud Console. This endpoint asks Google the same
+// question the browser would (server-side, where the answer is readable) and
+// reports, per route:
+//
+//   supabase → https://<project>.supabase.co/auth/v1/callback        ok / mismatch
+//   firebase → https://<project>.firebaseapp.com/__/auth/handler     ok / mismatch
+//
+// plus the exact URLs to paste into "Authorized redirect URIs". The browser uses
+// `prefer` to pick a route Google will actually accept (see
+// src/lib/googleLoginCheck.ts), and the auth card shows the verdicts.
+//
+// Nothing secret is returned: OAuth client ids, redirect URIs and authorized
+// domains are all values Google already exposes to anyone who clicks the button.
+const GOOGLE_CHECK_TTL_MS = 5 * 60 * 1000;
+let googleCheckCache: { at: number; value: Awaited<ReturnType<typeof runGoogleLoginCheck>> } | null = null;
+
+const googleCheckLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30, // a diagnostic, not a hot path — but never a way to hammer Google
+  standardHeaders: true,
+  legacyHeaders: false,
+  validate: { trustProxy: false, xForwardedForHeader: false, forwardedHeader: false },
+  message: { ok: false, error: 'Too many checks. The last verdict is cached — try again shortly.' },
+});
+
+app.get('/api/auth/google-check', googleCheckLimiter, async (req: Request, res: Response) => {
+  const refresh = String(req.query.refresh || '') === '1';
+  if (!refresh && googleCheckCache && Date.now() - googleCheckCache.at < GOOGLE_CHECK_TTL_MS) {
+    return res.json({ ...googleCheckCache.value, cached: true });
+  }
+
+  // The origin the button is clicked from decides which JavaScript origins and
+  // which Firebase authorized domain matter.
+  const headerOrigin = String(req.headers.origin || '').trim();
+  const appOrigin =
+    headerOrigin ||
+    (ALLOWED_ORIGIN[0] ?? '') ||
+    `${req.protocol}://${req.get('host') || ''}`;
+
+  try {
+    const report = await runGoogleLoginCheck({
+      supabaseUrl: envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL'),
+      supabaseAnonKey: envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY'),
+      firebaseApiKey: envValue('VITE_FIREBASE_API_KEY'),
+      firebaseAuthDomain: envValue('VITE_FIREBASE_AUTH_DOMAIN'),
+      googleClientId: envValue('GOOGLE_OAUTH_CLIENT_ID') || envValue('VITE_GOOGLE_CLIENT_ID'),
+      appOrigin: appOrigin.replace(/\/+$/, ''),
+    });
+    googleCheckCache = { at: Date.now(), value: report };
+    return res.json(report);
+  } catch (err: any) {
+    console.warn('[google-check] diagnosis failed:', err?.message || err);
+    return res.status(503).json({ ok: false, error: 'SERVICE_UNAVAILABLE' });
+  }
 });
 
 // 6b. Project download endpoint — packs the working tree into a zip and serves

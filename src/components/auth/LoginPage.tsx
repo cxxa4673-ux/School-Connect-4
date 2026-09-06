@@ -1,9 +1,19 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { GraduationCap, Loader2, RotateCcw, ShieldCheck, Sparkles, XCircle, Copy, ExternalLink, AlertTriangle, CheckCircle } from 'lucide-react';
 import { AuthCard } from './AuthCard';
+import { GoogleLoginDoctor } from './GoogleLoginDoctor';
 import { AppContext } from '../../context/AppContext';
 import { isFirebaseConfigured, getSupabaseUrl } from '../../lib/config';
-import { readOAuthErrorFromUrl, shouldAutoFallbackToFirebase, getExpectedSupabaseCallbackUrl, isRedirectUriMismatch, getRedirectMismatchHelp } from '../../lib/oauthErrors';
+import {
+  readOAuthErrorFromUrl,
+  shouldAutoFallbackToFirebase,
+  getExpectedSupabaseCallbackUrl,
+  isRedirectUriMismatch,
+  getRedirectMismatchHelp,
+  googleRedirectUriChecklist,
+  googleOriginChecklist,
+} from '../../lib/oauthErrors';
+import { rememberBrokenGoogleRoute } from '../../lib/googleLoginCheck';
 import { signInWithGoogleViaFirebase, clearGoogleRoute } from '../../services/authService';
 // The standalone two-tab spec card stays reachable behind an explicit opt-in
 // (`?auth=standalone` or a stored choice); everyone else gets the dark card.
@@ -152,6 +162,13 @@ export const LoginPage: React.FC = () => {
     if (code) {
       // Detect Google's redirect_uri_mismatch - keep code for special UI
       setOauthErrorCode(code);
+      if (isRedirectUriMismatch(code, description)) {
+        // Google rejected the Supabase callback. Remember it, so the NEXT click
+        // goes straight to Firebase instead of landing on this page again —
+        // Google raises that error on its own domain, so this bounce is the only
+        // chance the app gets to learn from it.
+        rememberBrokenGoogleRoute('supabase');
+      }
       // A provider/config failure is the deployment's fault, not the visitor's:
       // shift to Firebase instead of showing a dead end. A deliberate cancel is
       // never retried.
@@ -194,6 +211,10 @@ export const LoginPage: React.FC = () => {
 
   const isMismatch = isRedirectUriMismatch(oauthErrorCode, oauthError);
   const supabaseCallback = getExpectedSupabaseCallbackUrl(getSupabaseUrl() || undefined);
+  // Both Google routes this build can take, derived from its own config — the
+  // block page never says which one it rejected, so we list the ones that exist.
+  const checklist = googleRedirectUriChecklist();
+  const originChecklist = googleOriginChecklist();
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6 font-sans relative overflow-hidden">
@@ -259,22 +280,34 @@ export const LoginPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Exact URL to copy */}
+              {/* Exact URLs to copy — BOTH routes, because Google's block page
+                  never says which one it rejected. */}
               <div className="space-y-2">
-                <p className="text-[11px] font-bold text-slate-200 uppercase tracking-wide">Step 1 — Ye URL copy karo:</p>
-                <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-800 border border-slate-700">
-                  <code className="flex-1 text-xs font-mono text-cyan-300 break-all leading-relaxed">{supabaseCallback}</code>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(supabaseCallback, 'callback')}
-                    className="shrink-0 p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition"
-                    title="Copy URL"
-                  >
-                    {copied === 'callback' ? <CheckCircle className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-                  </button>
-                </div>
-                <p className="text-[10px] text-slate-500">Google Cloud Console → Credentials → tumhara Web OAuth client → "Authorized redirect URIs" me paste karo</p>
+                <p className="text-[11px] font-bold text-slate-200 uppercase tracking-wide">Step 1 — Ye URLs copy karo:</p>
+                {(checklist.length
+                  ? checklist.map((row) => ({ key: row.route, url: row.url, why: row.why }))
+                  : [{ key: 'supabase', url: supabaseCallback, why: 'Supabase OAuth callback' }]
+                ).map((row) => (
+                  <div key={row.key} className="space-y-1">
+                    <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+                      <code className="flex-1 text-xs font-mono text-cyan-300 break-all leading-relaxed">{row.url}</code>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(row.url, row.key)}
+                        className="shrink-0 p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition"
+                        title="Copy URL"
+                      >
+                        {copied === row.key ? <CheckCircle className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                      </button>
+                    </div>
+                    <p className="text-[10px] text-slate-500">{row.why}</p>
+                  </div>
+                ))}
+                <p className="text-[10px] text-slate-500">Google Cloud Console → Credentials → tumhara Web OAuth client → "Authorized redirect URIs" me paste karo (dono add karna safe hai)</p>
               </div>
+
+              {/* Live verdict from the server: it asks Google which route works. */}
+              <GoogleLoginDoctor />
 
               {/* Step by step Hindi guide */}
               <div className="rounded-xl bg-slate-800/60 border border-slate-700/60 p-4 space-y-2.5">
@@ -287,7 +320,10 @@ export const LoginPage: React.FC = () => {
                   <li><b>Authorized JavaScript origins</b> me ye add karo (agar nahi hai):</li>
                 </ol>
                 <div className="space-y-1.5 pt-1">
-                  {[ 'https://school-connect-4-bvtv.vercel.app', supabaseCallback.replace('/auth/v1/callback','') ].map((origin) => (
+                  {(originChecklist.length
+                    ? originChecklist
+                    : [supabaseCallback.replace('/auth/v1/callback', '')]
+                  ).map((origin) => (
                     <div key={origin} className="flex items-center gap-2 p-1.5 rounded-lg bg-slate-900/60 border border-slate-700/40">
                       <code className="flex-1 text-[11px] font-mono text-slate-300">{origin}</code>
                       <button

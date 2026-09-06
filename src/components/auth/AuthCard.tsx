@@ -29,7 +29,8 @@ import {
   setRememberMe,
   verifyEmailOtp,
 } from '../../services/authService';
-import { getExpectedSupabaseCallbackUrl } from '../../lib/oauthErrors';
+import { getExpectedSupabaseCallbackUrl, googleOriginChecklist, googleRedirectUriChecklist } from '../../lib/oauthErrors';
+import { GoogleLoginDoctor } from './GoogleLoginDoctor';
 import { PhoneOtpForm } from './PhoneOtpForm';
 
 /**
@@ -155,6 +156,10 @@ export const AuthCard: React.FC = () => {
 
   const isRedirectMismatch = /redirect_uri_mismatch/i.test(error) || /redirect_uri/i.test(error) && /mismatch|blocked|invalid request/i.test(error);
   const supabaseCallback = getExpectedSupabaseCallbackUrl(getSupabaseUrl() || undefined);
+  // Every redirect URI this build can need, and every JavaScript origin that
+  // belongs to it — derived from config, never a hardcoded deployment domain.
+  const checklist = googleRedirectUriChecklist();
+  const originList = googleOriginChecklist();
 
   // --------------------------------------------------------------- signup --
   const handleSignup = async (e: React.FormEvent) => {
@@ -296,6 +301,10 @@ export const AuthCard: React.FC = () => {
         </p>
       )}
 
+      {/* Live diagnosis — the server asks Google which route it will accept.
+          Small on purpose, but it opens itself when something is blocked. */}
+      <GoogleLoginDoctor />
+
       {/* or divider */}
       <div className="flex items-center gap-3" aria-hidden="true">
         <span className="h-px flex-1 bg-slate-700/70" />
@@ -320,19 +329,30 @@ export const AuthCard: React.FC = () => {
             </div>
           </div>
           <div className="rounded-lg bg-slate-800/80 border border-slate-700 p-2.5 space-y-2">
-            <p className="text-[11px] font-bold text-slate-200">Is URL ko Google Cloud me add karo:</p>
-            <div className="flex items-center gap-2">
-              <code className="flex-1 text-[11px] font-mono text-cyan-300 break-all">{supabaseCallback}</code>
-              <button type="button" onClick={()=>handleCopy(supabaseCallback)} className="shrink-0 p-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-slate-200">
-                {copied===supabaseCallback ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400"/> : <Copy className="w-3.5 h-3.5"/>}
-              </button>
-            </div>
-            <p className="text-[10px] text-slate-500">Google Cloud Console → Credentials → Web OAuth client → Authorized redirect URIs → + ADD URI → paste → SAVE</p>
+            <p className="text-[11px] font-bold text-slate-200">In URLs ko Google Cloud me add karo:</p>
+            {(checklist.length
+              ? checklist.map((row) => ({ key: row.route, url: row.url, why: row.why }))
+              : [{ key: 'supabase', url: supabaseCallback, why: 'Supabase OAuth callback' }]
+            ).map((row) => (
+              <div key={row.key} className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <code className="flex-1 text-[11px] font-mono text-cyan-300 break-all">{row.url}</code>
+                  <button type="button" onClick={()=>handleCopy(row.url)} aria-label={`Copy ${row.key} redirect URI`} className="shrink-0 p-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-slate-200">
+                    {copied===row.url ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400"/> : <Copy className="w-3.5 h-3.5"/>}
+                  </button>
+                </div>
+                <p className="text-[10px] text-slate-500">{row.why}</p>
+              </div>
+            ))}
+            <p className="text-[10px] text-slate-500">Google Cloud Console → Credentials → Web OAuth client → Authorized redirect URIs → + ADD URI → paste → SAVE → 5 min wait</p>
             <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] text-cyan-400 hover:underline">Open Google Cloud Console <ExternalLink className="w-3 h-3"/></a>
           </div>
           <div className="rounded-lg bg-blue-500/10 border border-blue-500/20 p-2.5">
             <p className="text-[11px] font-bold text-blue-200">Quick check:</p>
-            <p className="text-[11px] leading-relaxed text-blue-100/90">Supabase Dashboard → Authentication → Providers → Google me Client ID/Secret sahi hai? Authorized JavaScript origins me https://school-connect-4-bvtv.vercel.app bhi add hona chahiye.</p>
+            <p className="text-[11px] leading-relaxed text-blue-100/90">
+              Supabase Dashboard → Authentication → Providers → Google me Client ID/Secret sahi hai?
+              Authorized JavaScript origins me{originList.length ? ` ${originList.join(', ')}` : ' is site ka domain'} bhi add hona chahiye.
+            </p>
           </div>
           <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-2">
             <p className="text-[11px] leading-relaxed text-emerald-200">Jab tak fix nahi hota, Email + Password ya Mobile OTP se login turant ho jayega — wo methods abhi working hai.</p>

@@ -163,19 +163,35 @@ Leave these empty unless you are doing local testing.
 
 ## 3. Google Cloud OAuth (for the Google button)
 
+> ⚠️ **Dono routes ke redirect URIs add karo.** "Continue with Google" ya to
+> Supabase se jata hai ya Firebase se — ye is baat par depend karta hai ki is
+> build me Supabase configured hai ya nahi. Sirf ek URL add karke dobara
+> `Error 400: redirect_uri_mismatch` aayega. Pura verified write-up:
+> [`GOOGLE_LOGIN_FIX.md`](./GOOGLE_LOGIN_FIX.md).
+
 1. [Google Cloud Console → Credentials](https://console.cloud.google.com/apis/credentials)
-2. **Create credentials → OAuth client ID → Web application**
+2. **Create credentials → OAuth client ID → Web application** (ya existing client kholo)
 3. **Authorized JavaScript origins**:
    ```
    https://school-connect-4-bvtv.vercel.app
+   https://school-connect-4-8e187.firebaseapp.com
+   http://localhost:3000
    ```
-4. **Authorized redirect URI**:
+4. **Authorized redirect URIs** (dono, ek-ek karke `+ ADD URI`):
    ```
    https://<YOUR_PROJECT_REF>.supabase.co/auth/v1/callback
+   https://school-connect-4-8e187.firebaseapp.com/__/auth/handler
    ```
    (`<YOUR_PROJECT_REF>` = the subdomain in your `VITE_SUPABASE_URL`, e.g.
-   `https://abcdefgh.supabase.co` → `abcdefgh`.)
+   `https://abcdefgh.supabase.co` → `abcdefgh`. Doosra URL Firebase popup/redirect
+   flow ka handler hai — iske bina Firebase route hamesha block rahega.)
 5. Paste the Client ID/Secret into Supabase Google provider.
+6. **SAVE → 5 minute wait** (Google ko propagate hone me time lagta hai).
+7. Copy the Client ID into Vercel as `GOOGLE_OAUTH_CLIENT_ID` — isse
+   `/api/auth/google-check` Firebase route ko bhi live verify kar pata hai.
+8. Verify: `https://school-connect-4-bvtv.vercel.app/api/auth/google-check`
+   (ya login card par **"Google login check karo"**) → dono routes `verdict: "ok"`
+   aur `addRedirectUris: []` dikhna chahiye.
 
 ---
 
@@ -193,6 +209,11 @@ Firebase now doubles as Google login fallback when Supabase is not configured
    ```
 4. Make sure the web-app config in step 1 is the same values you placed in
    Vercel. If you change `VITE_FIREBASE_*`, redeploy after.
+5. **Google provider → "Web SDK configuration"**: agar yahan apna Client
+   ID/Secret paste kiya hai, to wahi client popup me use hota hai — aur usme
+   `https://school-connect-4-8e187.firebaseapp.com/__/auth/handler` redirect URI
+   hona ZAROORI hai (section 3, step 4). Ye missing hona hi `Error 400:
+   redirect_uri_mismatch` ka sabse common reason hai.
 
 ---
 

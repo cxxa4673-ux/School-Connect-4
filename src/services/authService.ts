@@ -35,6 +35,13 @@ import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
 import { normalizePhoneE164 } from './phoneAuthService';
 import { loadFirebaseAuth, type FirebaseGoogleUser } from '../firebaseClient';
 import { upsertCollection } from './dataService';
+import { googleRedirectUriChecklist } from '../lib/oauthErrors';
+import {
+  fetchGoogleLoginCheck,
+  getCachedGoogleLoginCheck,
+  googleRouteAdvice,
+  rememberBrokenGoogleRoute,
+} from '../lib/googleLoginCheck';
 import {
   nameFromUserMetadata,
   resolveProfileName,
@@ -654,6 +661,17 @@ export async function signInWithGoogleViaFirebase(): Promise<AuthResult> {
   } catch (err: unknown) {
     const raw = err instanceof Error ? err.message : String(err || '');
     if (/popup-closed-by-user|user-cancelled|canceled-popup-request/i.test(raw)) {
+      // "The popup closed" is ALSO what Firebase reports when Google refused the
+      // request inside that popup — the block page is cross-origin, so the SDK
+      // can only see that nothing came back. Telling the user "you cancelled"
+      // hides a deployment bug (Error 400: redirect_uri_mismatch) behind an
+      // accusation, which is exactly how this project lost two rounds to it.
+      const report = getCachedGoogleLoginCheck();
+      const firebaseRoute = report?.routes?.find((r) => r.route === 'firebase');
+      if (firebaseRoute?.verdict === 'mismatch') {
+        rememberBrokenGoogleRoute('firebase');
+        return { ok: false, error: googleMismatchError(firebaseRoute.detail) };
+      }
       return { ok: false, error: 'Google sign-in was cancelled.' };
     }
     if (/popup-blocked/i.test(raw)) {
@@ -759,6 +777,47 @@ export function clearGoogleRoute(): void {
 }
 
 /**
+ * The exact redirect URIs THIS build needs in Google Cloud Console, as text.
+ *
+ * Both routes are listed on purpose. Google's "Access blocked: This app's
+ * request is invalid" page does not say which client or which callback it
+ * rejected, and this app can reach Google through Supabase OR Firebase
+ * depending on how the deployment is configured — naming only one of them is
+ * how the wrong URL ends up pasted into the console.
+ */
+export function googleRedirectUriHelpText(): string {
+  const rows = googleRedirectUriChecklist({
+    supabaseUrl: isSupabaseConfigured() ? getSupabaseUrl() : '',
+  });
+  if (!rows.length) return '';
+  return rows.map((row) => `   • [${row.route}] ${row.url}`).join('\n');
+}
+
+/**
+ * The message shown when GOOGLE — not this app — refused the request with
+ * `Error 400: redirect_uri_mismatch`.
+ *
+ * It has to be actionable by whoever owns the Google Cloud project, so it names
+ * the console path and the exact URL(s), and it points at the live verdict
+ * endpoint that re-asks Google on demand.
+ */
+export function googleMismatchError(detail?: string): string {
+  const required = googleRedirectUriHelpText();
+  return [
+    'Error 400: redirect_uri_mismatch — Google ne is app ki request block kar di.',
+    detail ? `Server check: ${detail}` : '',
+    'Fix (2 min, ek hi baar): Google Cloud Console → Credentials → OAuth 2.0 Client ID (Web) →',
+    '"Authorized redirect URIs" → + ADD URI → ye EXACT URL paste karo:',
+    required || '   • (is build me koi Google route configured nahi hai)',
+    'SAVE → 5 minute wait karo → "Continue with Google" dobara dabao.',
+    'Live verify: apni site par /api/auth/google-check kholo (server Google se pooch kar batata hai).',
+    'Tab tak Email + Password ya Mobile OTP se login turant kaam karega.',
+  ]
+    .filter((line) => line !== '')
+    .join('\n');
+}
+
+/**
  * Supabase could not start (or finish) the Google flow — continue with Firebase.
  *
  * Every Supabase failure lands here, not just the handful of messages a regex
@@ -771,6 +830,10 @@ async function googleFallbackToFirebase(reason: string): Promise<AuthResult> {
   // Detect redirect_uri_mismatch — the #1 cause of "Access blocked: This app's request is invalid"
   const isMismatch = /redirect_uri_mismatch/i.test(reason);
   if (isMismatch) {
+    // Google rejected the Supabase route; never offer it again from this browser
+    // until something changes (see rememberBrokenGoogleRoute).
+    rememberBrokenGoogleRoute('supabase');
+    const required = googleRedirectUriHelpText();
     const callback = (() => {
       try { return `${getSupabaseUrl().replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '')}/auth/v1/callback`; }
       catch { const proj='igntipwjfzrcyvzikjql'; return ['https://',proj,'.supabase','.co','/auth/v1/callback'].join(''); }
@@ -780,9 +843,9 @@ async function googleFallbackToFirebase(reason: string): Promise<AuthResult> {
         ok: false,
         error:
           `Error 400: redirect_uri_mismatch — Google Cloud Console me Authorized redirect URI missing hai.\n` +
-          `Is URL ko Google Cloud → Credentials → tumhara Web OAuth client → Authorized redirect URIs me add karo:\n` +
-          `${callback}\n` +
-          `Save karke 2-3 min wait karo, phir retry karo. Tab tak Email/Password ya Mobile OTP se login karo. ` +
+          `Google Cloud → Credentials → tumhara Web OAuth client → Authorized redirect URIs me ye add karo:\n` +
+          `${required || `   • [supabase] ${callback}`}\n` +
+          `Save karke 5 min wait karo, phir retry karo. Tab tak Email/Password ya Mobile OTP se login karo. ` +
           `Firebase backup ke liye VITE_FIREBASE_* env vars bhi add karo.`,
       };
     }
@@ -791,7 +854,13 @@ async function googleFallbackToFirebase(reason: string): Promise<AuthResult> {
     const fbRes = await signInWithGoogleViaFirebase();
     // If Firebase also fails, append the original mismatch help so user knows exact fix
     if (!fbRes.ok && fbRes.error) {
-      return { ok: false, error: `${fbRes.error}\n\nSupabase ka original error: redirect_uri_mismatch — upar wala callback URL (${callback}) Google Cloud me add karo.` };
+      return {
+        ok: false,
+        error:
+          `${fbRes.error}\n\nDono routes Google se block ho rahe hain (redirect_uri_mismatch). ` +
+          `In URLs ko Google Cloud Console → Credentials → Authorized redirect URIs me add karo:\n` +
+          `${required || `   • [supabase] ${callback}`}`,
+      };
     }
     return fbRes;
   }
@@ -811,17 +880,62 @@ async function googleFallbackToFirebase(reason: string): Promise<AuthResult> {
 }
 
 /**
+ * Which route should the Google button take?
+ *
+ * Cheap first (a cached verdict / a remembered failure), then one short server
+ * round-trip. The deadline is deliberately small: this runs inside the click
+ * handler, and a popup opened long after the gesture gets blocked by the
+ * browser. LoginPage/AuthCard warm the cache on mount, so in practice this
+ * resolves immediately.
+ */
+async function resolveGoogleRouteAdvice(): Promise<'supabase' | 'firebase' | null> {
+  const cached = googleRouteAdvice();
+  if (cached) return cached;
+  await fetchGoogleLoginCheck({ timeoutMs: 1500 });
+  return googleRouteAdvice();
+}
+
+/**
+ * The reason string handed to `googleFallbackToFirebase`.
+ *
+ * It must say `redirect_uri_mismatch` when that is really what the server saw,
+ * because that branch is the one that prints the exact URL Google rejected —
+ * the difference between a fix the owner can apply in two minutes and another
+ * round of guesswork.
+ */
+function routeAdviceReason(advice: 'supabase' | 'firebase' | null): string {
+  const report = getCachedGoogleLoginCheck();
+  const supabase = report?.routes?.find((r) => r.route === 'supabase');
+  if (advice === 'firebase' && supabase?.verdict === 'mismatch') {
+    return `redirect_uri_mismatch — Google rejected the Supabase callback (${supabase.redirectUri || 'see /api/auth/google-check'})`;
+  }
+  if (advice === 'firebase' && supabase?.verdict === 'provider_disabled') {
+    return 'the Google provider is disabled in this Supabase project';
+  }
+  if (advice === 'firebase') {
+    return 'the server-side Google check could not verify the Supabase route, and Firebase is configured';
+  }
+  return 'the server-side Google check recommends the Supabase route';
+}
+
+/**
  * Sign in with Google.
  *
  * Route: Supabase OAuth when the project has Google enabled, otherwise Firebase
  * — automatically, without the user having to know which backend a deployment
- * happens to use. The switch happens at three separate points, because a Google
- * flow can break at three separate points:
+ * happens to use. The switch happens at four separate points, because a Google
+ * flow can break at four separate points:
  *
+ *   0. before the click resolves — the server has already asked Google and knows
+ *      that one route answers `Error 400: redirect_uri_mismatch`;
  *   1. before anything happens — the provider probe says Google is off;
  *   2. on the click — `signInWithOAuth` errors or returns no URL;
  *   3. after the redirect — Supabase bounces back with `?error=…`, which the
  *      login page detects and finishes through Firebase (see LoginPage).
+ *
+ * Point 0 is the one that matters for the error Google shows on ITS OWN page:
+ * the browser never comes back, so points 1-3 cannot fire. Asking first is the
+ * only way to keep that dead end from ever being rendered.
  */
 export async function signInWithGoogle(): Promise<AuthResult> {
   const supabase = getSupabase();
@@ -830,6 +944,14 @@ export async function signInWithGoogle(): Promise<AuthResult> {
     // through Firebase. This is what the deployment uses until Supabase is wired up.
     rememberGoogleRoute('firebase');
     return signInWithGoogleViaFirebase();
+  }
+
+  // (0) Pre-flight: does Google accept the Supabase redirect URI at all?
+  if (isFirebaseConfigured()) {
+    const advice = await resolveGoogleRouteAdvice();
+    if (advice === 'firebase') {
+      return googleFallbackToFirebase(routeAdviceReason(advice));
+    }
   }
 
   // (1) Pre-flight: is Google actually switched on in this Supabase project?
