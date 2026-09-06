@@ -597,6 +597,24 @@ function applyFirebaseGoogleUser(googleUser: FirebaseGoogleUser): AuthResult {
   return { ok: true, user: profile, newAccount: !existing };
 }
 
+/** An actionable Firebase setup error that names the EXACT host this build is on. */
+function firebaseNotReadyMessage(): string {
+  let host = '';
+  try {
+    host = typeof window !== 'undefined' ? window.location.host : '';
+  } catch {
+    /* ignore */
+  }
+  const lines = [
+    'Google is configured in the app, but Firebase Authentication is not ready for THIS host.',
+    '1) Open Firebase Console → Authentication → Sign-in method → enable Google.',
+    '2) Then Authentication → Settings → Authorized domains → add this exact domain:',
+    host || '(open in the browser and copy the current host)',
+    '3) Save and click "Continue with Google" again.',
+  ];
+  return lines.filter(Boolean).join('\n');
+}
+
 /** Read the Firebase redirect result when the user returns from Google. */
 export async function completeFirebaseGoogleRedirect(): Promise<AuthResult> {
   if (!isFirebaseConfigured()) return { ok: false, error: 'Firebase is not configured.' };
@@ -607,6 +625,9 @@ export async function completeFirebaseGoogleRedirect(): Promise<AuthResult> {
     return applyFirebaseGoogleUser(googleUser);
   } catch (err: unknown) {
     const raw = err instanceof Error ? err.message : String(err || '');
+    if (/configuration-not-found|operation-not-allowed|unauthorized-domain|api-key-not-valid/i.test(raw)) {
+      return { ok: false, error: firebaseNotReadyMessage() };
+    }
     return { ok: false, error: raw || 'Google redirect sign-in failed.' };
   }
 }
@@ -638,21 +659,17 @@ export async function signInWithGoogleViaFirebase(): Promise<AuthResult> {
         return { ok: true };
       } catch (redirectErr: unknown) {
         const redirectRaw = redirectErr instanceof Error ? redirectErr.message : String(redirectErr || '');
+        if (/configuration-not-found|operation-not-allowed|unauthorized-domain|api-key-not-valid/i.test(redirectRaw)) {
+          return { ok: false, error: firebaseNotReadyMessage() };
+        }
         return {
           ok: false,
-          error:
-            /configuration-not-found|operation-not-allowed|unauthorized-domain|api-key-not-valid/i.test(redirectRaw)
-              ? 'Google is configured in the app, but Firebase Authentication still needs: (1) Google enabled under Firebase Authentication → Sign-in method, and (2) this domain added in Authentication → Settings → Authorized domains. Your browser also blocked the Google popup, so the redirect flow is being used instead.'
-              : `Google popup was blocked by the browser. Please allow popups for this site and try again (${redirectRaw || raw}).`,
+          error: `Google popup was blocked by the browser. Please allow popups for this site and try again (${redirectRaw || raw}).`,
         };
       }
     }
     if (/configuration-not-found|operation-not-allowed|unauthorized-domain|api-key-not-valid/i.test(raw)) {
-      return {
-        ok: false,
-        error:
-          'Google is configured in the app, but Firebase Authentication still needs: (1) Google enabled under Firebase Authentication → Sign-in method, and (2) this domain added in Authentication → Settings → Authorized domains.',
-      };
+      return { ok: false, error: firebaseNotReadyMessage() };
     }
     return { ok: false, error: raw || 'Google sign-in failed.' };
   }
