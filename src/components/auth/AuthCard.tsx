@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { UserRole, ExamType } from '../../types';
-import { getStorageMode } from '../../lib/config';
+import { getStorageMode, isFirebaseConfigured } from '../../lib/config';
 import { validatePassword } from '../../lib/validate';
 import {
   confirmPasswordReset,
@@ -138,15 +138,6 @@ export const AuthCard: React.FC = () => {
 
   const handleGoogle = async () => {
     clearMessages();
-    // Demo mode has no Supabase project, so the OAuth redirect can never
-    // complete. Say so calmly and point at the flows that DO work here,
-    // instead of firing a red error after the click.
-    if (getStorageMode() === 'local') {
-      setNotice(
-        'Google login is off in demo mode — it needs a Supabase project (VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY in .env, and the Google provider enabled in the Supabase dashboard). Your mobile number or email below works fully right now.'
-      );
-      return;
-    }
     setBusy('google');
     const res = await loginWithGoogle();
     setBusy('');
@@ -277,10 +268,17 @@ export const AuthCard: React.FC = () => {
       </button>
 
       {/* Demo-mode heads-up so the button is never a dead-end without context. */}
-      {getStorageMode() === 'local' && (
+      {getStorageMode() === 'local' && isFirebaseConfigured() && (
         <p className="text-[10px] leading-relaxed text-slate-500">
-          Demo mode — Google login turns on once this deployment is connected to a Supabase
-          project. Mobile OTP and email sign-in below work fully right now.
+          Google login uses Firebase in this deployment. If the popup does not open, enable
+          Google under Firebase Authentication → Sign-in method and add this domain in
+          Authorized domains. Email and mobile OTP below also work right now.
+        </p>
+      )}
+      {getStorageMode() === 'local' && !isFirebaseConfigured() && (
+        <p className="text-[10px] leading-relaxed text-slate-500">
+          Demo mode — Google login turns on once this deployment is connected to Supabase or
+          Firebase. Email and mobile OTP below work fully right now.
         </p>
       )}
 

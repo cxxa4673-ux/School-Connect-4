@@ -38,7 +38,7 @@ export interface FirebaseRecaptchaVerifier {
   clear(): void;
 }
 
-/** The pieces of the SDK the phone flow touches — nothing else is exposed. */
+/** The pieces of the SDK the phone + Google flows touch. */
 export interface FirebaseAuthModule {
   auth: unknown;
   RecaptchaVerifierCtor: new (
@@ -51,6 +51,12 @@ export interface FirebaseAuthModule {
     phoneNumber: string,
     verifier: FirebaseRecaptchaVerifier
   ): Promise<FirebaseConfirmationResult>;
+  /** Google popup sign-in. Uses the same lazy Firebase app/auth instance. */
+  signInWithGooglePopup(): Promise<FirebaseGoogleUser>;
+  /** Google redirect sign-in; the browser navigates to Google and back. */
+  signInWithGoogleRedirect(): Promise<void>;
+  /** Read the result after a redirect sign-in completes. */
+  getGoogleRedirectResult(): Promise<FirebaseGoogleUser | null>;
 }
 
 export interface FirebaseConfirmationResult {
@@ -60,11 +66,30 @@ export interface FirebaseConfirmationResult {
   }>;
 }
 
+/** Same minimal surface for the Google popup flow. */
+export interface FirebaseGoogleUser {
+  uid: string;
+  email?: string | null;
+  displayName?: string | null;
+  photoURL?: string | null;
+}
+
 /** True when all six Firebase web config values are present. */
 export const isFirebaseAvailable = (): boolean => isFirebaseConfigured();
 
 /** Project id, used by the server to verify the ID token audience. */
 export const firebaseProjectId = (): string => getFirebaseProjectId();
+
+/**
+ * Warm the Firebase SDK before the user clicks the Google button. A popup
+ * opened during an async `import()` after the click loses the browser's user
+ * activation, which is exactly what produces `auth/popup-blocked`. Preloading
+ * keeps the popup open inside the click handler.
+ */
+export function preloadFirebaseAuth(): Promise<FirebaseAuthModule | null> | null {
+  if (!isFirebaseConfigured()) return null;
+  return loadFirebaseAuth().catch(() => null);
+}
 
 /** The cached SDK load. A rejected load is cleared so a retry can succeed. */
 let cachedModule: Promise<FirebaseAuthModule> | null = null;
@@ -114,6 +139,30 @@ export async function loadFirebaseAuth(): Promise<FirebaseAuthModule> {
           phoneNumber,
           verifier as never
         ) as Promise<FirebaseConfirmationResult>,
+      signInWithGooglePopup: async () => {
+        const provider = new authMod.GoogleAuthProvider();
+        const result = await authMod.signInWithPopup(auth, provider);
+        return {
+          uid: result.user.uid,
+          email: result.user.email,
+          displayName: result.user.displayName,
+          photoURL: result.user.photoURL,
+        };
+      },
+      signInWithGoogleRedirect: async () => {
+        const provider = new authMod.GoogleAuthProvider();
+        await authMod.signInWithRedirect(auth, provider);
+      },
+      getGoogleRedirectResult: async () => {
+        const result = await authMod.getRedirectResult(auth);
+        if (!result || !result.user) return null;
+        return {
+          uid: result.user.uid,
+          email: result.user.email,
+          displayName: result.user.displayName,
+          photoURL: result.user.photoURL,
+        };
+      },
     };
   })().catch((err: unknown) => {
     // Do not cache a failed load: a retry after fixing .env must work without a

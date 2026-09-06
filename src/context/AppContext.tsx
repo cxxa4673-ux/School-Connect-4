@@ -39,7 +39,7 @@ import {
   TeacherDirectoryItem,
   StudentParentDirectoryItem,
 } from '../data/mockData';
-import { signup, signin, signout, signInWithGoogle, signInWithGithub, restoreLocalSession, createLocalDevSession, clearSession, ensureProfile, verifyCurrentUserPassword, revalidateSession, SignupPayload, AuthResult } from '../services/authService';
+import { signup, signin, signout, signInWithGoogle, signInWithGithub, restoreLocalSession, createLocalDevSession, clearSession, ensureProfile, verifyCurrentUserPassword, revalidateSession, completeFirebaseGoogleRedirect, SignupPayload, AuthResult } from '../services/authService';
 import { VIEW_PARAM, syncViewToUrl, viewFromUrl } from '../lib/viewRoute';
 import { sendAIChatMessage } from '../services/aiService';
 import { validateLinkedId } from '../lib/validate';
@@ -60,6 +60,7 @@ import {
 import { fetchCollection, fetchQuestionsSafe, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete } from '../services/dataService';
 import { subscribeToChatMessages, subscribeAuth, createTypingPresence } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive } from '../lib/config';
+import { preloadFirebaseAuth } from '../firebaseClient';
 import { trackEvent } from '../lib/analytics';
 
 /**
@@ -1014,6 +1015,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser.id, currentUser.role, currentUser.institutionId, currentUser.accountType]);
 
+  // Warm Firebase before the user clicks Google, so the popup opens inside the
+  // click's user activation (avoids auth/popup-blocked).
+  useEffect(() => {
+    const warm = preloadFirebaseAuth();
+    if (!warm) return;
+    let cancelled = false;
+    warm.then(() => {
+      if (cancelled) return;
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   // Live Supabase auth: react to sign-in / sign-out and the Google OAuth redirect
   // callback so `isAuthenticated` + `currentUser` stay in sync with the real
   // session. In demo/local mode (no Supabase) this is a no-op.
@@ -1302,6 +1317,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setNeedsOnboarding(false);
     }
   };
+
+  // When Firebase Google sign-in used the REDIRECT flow (because the browser
+  // blocked the popup), the user comes back on the site URL with the result in
+  // Firebase's redirect cache. Complete that session here on mount.
+  const firebaseRedirectDoneRef = useRef(false);
+  useEffect(() => {
+    if (firebaseRedirectDoneRef.current) return;
+    firebaseRedirectDoneRef.current = true;
+    let cancelled = false;
+    (async () => {
+      try {
+        const result = await completeFirebaseGoogleRedirect();
+        if (!cancelled && result.ok && result.user) {
+          applyAuthResult(result);
+          if (!isOnboardingComplete(result.user.id)) setNeedsOnboarding(true);
+          setCurrentView('dashboard');
+          trackEvent('login', { method: 'google' });
+          setIsAuthLoading(false);
+        }
+      } catch (err) {
+        console.warn('[auth] Firebase Google redirect completion failed:', err);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const registerAccount = async (payload: SignupPayload): Promise<AuthResult> => {
     const result = await signup(payload);

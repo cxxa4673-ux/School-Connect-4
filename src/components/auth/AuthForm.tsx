@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import { PhoneOtpForm } from './PhoneOtpForm';
 import { activePhoneProvider } from '../../services/phoneAuthService';
-import { getStorageMode } from '../../lib/config';
 import { UserRole } from '../../types';
 import { validatePassword } from '../../lib/validate';
 import {
@@ -544,18 +543,10 @@ export const AuthForm: React.FC<{
   };
 
   const handleGoogleSignIn = async () => {
-    // Demo mode: no Supabase project, so the OAuth redirect can never complete.
-    // Say so calmly (green, not red) and point at the flows that DO work.
-    if (getStorageMode() === 'local') {
-      setError('');
-      setSuccessMsg(
-        'Google login is off in demo mode — it needs a Supabase project (VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY in .env, and the Google provider enabled in the Supabase dashboard). Use your email or mobile OTP below — both work fully right now.'
-      );
-      return;
-    }
     setGoogleLoading(true);
     setRememberMe(rememberMe);
     setError('');
+    setSuccessMsg('');
     try {
       const result = await loginWithGoogle();
       if (!result.ok && result.error) setError(result.error);
