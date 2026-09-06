@@ -3,7 +3,7 @@
  */
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup, waitFor } from '@testing-library/react';
 import type { UserProfile } from '../../types';
 import { ThemeProvider } from '../../context/ThemeContext';
 
@@ -103,6 +103,10 @@ vi.mock('../../lib/config', () => ({
 
 vi.mock('../../services/authService', () => ({
   updatePassword: vi.fn(async () => ({ ok: true })),
+  confirmContactLink: vi.fn(async () => ({ ok: true })),
+  sendContactLinkCode: vi.fn(async () => ({ ok: true })),
+  localAccountHasPassword: () => false,
+  sendDeleteAccountCode: vi.fn(async () => ({ ok: true })),
 }));
 
 import { ProfileModal } from '../../components/modals/ProfileModal';
@@ -234,6 +238,60 @@ describe('ProfileModal', () => {
       fireEvent.click(screen.getByTitle('Edit Profile'));
       expect(screen.getByText('Dr. Meera Iyer')).toBeTruthy();
       expect(screen.queryByText('Aarav Sharma')).toBeNull();
+    });
+  });
+
+  // ---- Account deletion: OTP/password proof before any wipe ----
+  describe('delete account verification', () => {
+    const openDeleteWizard = (over: Partial<UserProfile> = {}) => {
+      state.currentUser = makeUser(over);
+      state.isOpen = true;
+      render(<ProfileModal />);
+      fireEvent.click(screen.getByText('Delete My Account'));
+    };
+
+    it('offers email OTP when the account has an email', () => {
+      openDeleteWizard();
+      expect(screen.getByText(/Email OTP code/i)).toBeTruthy();
+      // Local mode + no password digest → no password option is offered.
+      expect(screen.queryByText('My current password')).toBeNull();
+      // No phone on the account → no SMS option either.
+      expect(screen.queryByText(/SMS OTP code/i)).toBeNull();
+    });
+
+    it('offers SMS OTP when the account has a phone number', () => {
+      openDeleteWizard({ phone: '+919876543210' });
+      expect(screen.getByText(/SMS OTP code/i)).toBeTruthy();
+    });
+
+    it('sends the code and wipes only after a 6-digit OTP proof', async () => {
+      openDeleteWizard();
+      fireEvent.click(screen.getByText(/Email OTP code/i));
+      fireEvent.click(screen.getByText('Send the code'));
+
+      const codeInput = (await screen.findByPlaceholderText('6-digit code')) as HTMLInputElement;
+      fireEvent.change(codeInput, { target: { value: '123456' } });
+      fireEvent.click(screen.getByText('Verify & Delete My Account'));
+
+      await waitFor(() =>
+        expect(state.deleteCurrentUserData).toHaveBeenCalledWith({
+          kind: 'otp',
+          channel: 'email',
+          contact: 'riya.verma@gmail.com',
+          code: '123456',
+        })
+      );
+    });
+
+    it('refuses to wipe without the 6-digit code', async () => {
+      openDeleteWizard();
+      fireEvent.click(screen.getByText(/Email OTP code/i));
+      fireEvent.click(screen.getByText('Send the code'));
+      await screen.findByPlaceholderText('6-digit code');
+
+      // The button stays disabled until 6 digits are typed…
+      expect((screen.getByText('Verify & Delete My Account') as HTMLButtonElement).disabled).toBe(true);
+      expect(state.deleteCurrentUserData).not.toHaveBeenCalled();
     });
   });
 

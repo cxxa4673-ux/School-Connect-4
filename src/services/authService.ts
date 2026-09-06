@@ -1529,6 +1529,268 @@ export async function updatePassword(newPassword: string): Promise<{ ok: boolean
 
 
 // ---------------------------------------------------------------------------
+// Account deletion — verified wipe (GDPR Right to Erasure)
+//
+// Deleting an account ALWAYS proves ownership first: either a 6-digit OTP sent
+// to the account's OWN email/phone, or the current password. Only then is the
+// wipe allowed to run:
+//
+//   • Supabase mode → the server burns a single-use `deleteToken` and
+//     hard-deletes every owned row, the profile row and the auth user itself
+//     (DELETE /api/auth/account). Nothing remains to log back in with.
+//   • Local/demo mode → there is no server, so the registry record, the
+//     session and every per-user bucket are purged on this device instead.
+// ---------------------------------------------------------------------------
+
+/** POST/DELETE with the Supabase access token (delete flow only). */
+async function authedFetch<T = Record<string, unknown>>(
+  path: string,
+  method: 'POST' | 'DELETE',
+  token: string,
+  body?: unknown
+): Promise<T | null> {
+  try {
+    const res = await fetch(path, {
+      method,
+      headers: { ...JSON_HEADERS, Authorization: `Bearer ${token}` },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    return (await res.json().catch(() => null)) as T | null;
+  } catch {
+    return null;
+  }
+}
+
+/** The current Supabase access token, for the delete endpoints' Bearer auth. */
+async function getDeleteAuthToken(): Promise<string | null> {
+  const supabase = getSupabase();
+  if (!supabase) return null;
+  try {
+    const { data } = await supabase.auth.getSession();
+    return data.session?.access_token || null;
+  } catch {
+    return null;
+  }
+}
+
+const deleteCodeKey = (channel: 'email' | 'phone', contact: string) =>
+  `delete:${channel}:${contact.trim().toLowerCase()}`;
+
+export interface DeleteCodeResult {
+  ok: boolean;
+  error?: string;
+  message?: string;
+  /** Demo inbox code (local mode only — there is no real mailbox/SMS). */
+  devOtp?: string;
+}
+
+export interface DeleteVerificationResult {
+  ok: boolean;
+  error?: string;
+  /**
+   * Single-use server permit for DELETE /api/auth/account. Only set in
+   * Supabase mode — local mode has no server to present it to.
+   */
+  deleteToken?: string;
+}
+
+/**
+ * Send a 6-digit account-deletion OTP to the account's OWN email/phone.
+ * The server refuses any contact that is not stored on the signed-in account.
+ */
+export async function sendDeleteAccountCode(
+  contact: string,
+  channel: 'email' | 'phone'
+): Promise<DeleteCodeResult> {
+  const clean = contact.trim();
+  if (!clean) return { ok: false, error: 'No contact address found on your account.' };
+
+  // --- Local/demo mode: mint the code on-device (demo-inbox convention) ---
+  if (getStorageMode() !== 'supabase') {
+    if (channel === 'email') {
+      if (!clean.includes('@') || clean.length < 5) return { ok: false, error: 'Enter a valid email address.' };
+      return { ok: true, devOtp: issueLocalCode(deleteCodeKey('email', clean)) };
+    }
+    const n = normalizePhoneE164(clean);
+    if (!n.ok) return { ok: false, error: n.error };
+    return { ok: true, devOtp: issueLocalCode(deleteCodeKey('phone', n.value)) };
+  }
+
+  // --- Supabase mode: the server delivers a real email/SMS ---
+  const token = await getDeleteAuthToken();
+  if (!token) {
+    return { ok: false, error: 'Your session has expired. Sign in again and retry.' };
+  }
+  const data = await authedFetch<{ ok: boolean; error?: string; message?: string; devOtp?: string }>(
+    '/api/auth/delete-account/send-code',
+    'POST',
+    token,
+    { contact: clean, channel }
+  );
+  if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
+  if (data.ok === false) return { ok: false, error: data.error || 'Could not send deletion code.' };
+  return { ok: true, message: data.message, devOtp: data.devOtp };
+}
+
+/**
+ * Verify the deletion OTP. In Supabase mode a successful check returns the
+ * single-use `deleteToken` the wipe endpoint demands.
+ */
+export async function verifyDeleteAccountCode(
+  contact: string,
+  channel: 'email' | 'phone',
+  code: string
+): Promise<DeleteVerificationResult> {
+  if (String(code || '').trim().length !== 6) {
+    return { ok: false, error: 'Enter the 6-digit code.' };
+  }
+
+  if (getStorageMode() !== 'supabase') {
+    const key =
+      channel === 'email'
+        ? deleteCodeKey('email', contact)
+        : (() => {
+            const n = normalizePhoneE164(contact);
+            return deleteCodeKey('phone', n.ok ? n.value : contact);
+          })();
+    const verdict = checkLocalCode(key, code);
+    if (!verdict.ok) return { ok: false, error: verdict.error };
+    return { ok: true };
+  }
+
+  const token = await getDeleteAuthToken();
+  if (!token) {
+    return { ok: false, error: 'Your session has expired. Sign in again and retry.' };
+  }
+  const data = await authedFetch<{ ok: boolean; error?: string; deleteToken?: string }>(
+    '/api/auth/delete-account/verify-code',
+    'POST',
+    token,
+    { contact: contact.trim(), channel, code: code.trim() }
+  );
+  if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
+  if (data.ok === false || !data.deleteToken) {
+    return { ok: false, error: data.error || 'Verification failed.' };
+  }
+  return { ok: true, deleteToken: data.deleteToken };
+}
+
+/**
+ * Verify the CURRENT password as the deletion proof. In Supabase mode the
+ * check runs inside Supabase Auth on the server and returns the wipe permit;
+ * in local mode the registry digest is compared on-device.
+ */
+export async function verifyDeleteAccountPassword(password: string): Promise<DeleteVerificationResult> {
+  if (!password) return { ok: false, error: 'Please enter your current password.' };
+
+  if (getStorageMode() !== 'supabase') {
+    const email = readSessionEmail();
+    if (!email) return { ok: false, error: 'No signed-in account found.' };
+    const record = readDemoAccounts()[email];
+    if (!record || !record.hash) {
+      return {
+        ok: false,
+        error: 'This account has no password (OTP / Google sign-in). Confirm with the OTP code instead.',
+      };
+    }
+    const match = await findDemoAccount(email, password);
+    if (!match) return { ok: false, error: 'Incorrect password.' };
+    return { ok: true };
+  }
+
+  const token = await getDeleteAuthToken();
+  if (!token) {
+    return { ok: false, error: 'Your session has expired. Sign in again and retry.' };
+  }
+  const data = await authedFetch<{ ok: boolean; error?: string; deleteToken?: string }>(
+    '/api/auth/delete-account/verify-password',
+    'POST',
+    token,
+    { password }
+  );
+  if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
+  if (data.ok === false || !data.deleteToken) {
+    return { ok: false, error: data.error || 'Verification failed.' };
+  }
+  return { ok: true, deleteToken: data.deleteToken };
+}
+
+/**
+ * Run the server-side wipe (Supabase mode). Burns `deleteToken` and deletes
+ * every owned row, the profile row and the auth user. Best-effort failures are
+ * reported in `failures` but the account itself is still gone.
+ */
+export async function deleteAccountOnServer(
+  deleteToken: string
+): Promise<{ ok: boolean; error?: string; failures?: string[] }> {
+  const token = await getDeleteAuthToken();
+  if (!token) {
+    return { ok: false, error: 'Your session has expired. Sign in again and retry.' };
+  }
+  const data = await authedFetch<{ ok: boolean; error?: string; failures?: string[] }>(
+    '/api/auth/account',
+    'DELETE',
+    token,
+    { deleteToken }
+  );
+  if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
+  if (data.ok === false) return { ok: false, error: data.error || 'Account deletion failed.' };
+  return { ok: true, failures: data.failures };
+}
+
+/**
+ * True when the signed-in local account has a password digest in the registry
+ * (email + password sign-ups do; phone/Google OTP accounts do not). The delete
+ * dialog uses this to decide whether to offer the password option.
+ */
+export function localAccountHasPassword(): boolean {
+  const email = readSessionEmail();
+  if (!email) return false;
+  const record = readDemoAccounts()[email];
+  return Boolean(record && record.hash);
+}
+
+/**
+ * Purge EVERY registry record that belongs to `profile` — the email key, the
+ * phone key and the Google key. Without this a \"deleted\" local account could
+ * simply sign straight back in with its old credentials.
+ */
+export function purgeLocalAccountRecords(profile: UserProfile): void {
+  const accounts = readDemoAccounts();
+  const emailKey = (profile.email || '').trim().toLowerCase();
+  const phoneDigits = (profile.phone || '').replace(/\D/g, '');
+  let changed = false;
+  for (const key of Object.keys(accounts)) {
+    const rec = accounts[key];
+    if (emailKey && key === emailKey) {
+      delete accounts[key];
+      changed = true;
+      continue;
+    }
+    if (phoneDigits && key === `phone:${phoneDigits}`) {
+      delete accounts[key];
+      changed = true;
+      continue;
+    }
+    // Google-keyed and legacy entries match by the stored profile id.
+    if (rec?.profile?.id && rec.profile.id === profile.id) {
+      delete accounts[key];
+      changed = true;
+    }
+  }
+  if (changed) writeDemoAccounts(accounts);
+}
+
+/** Forget the pending sign-up payload (account-deletion hygiene). */
+export function clearPendingSignup(): void {
+  try {
+    localStorage.removeItem(PENDING_SIGNUP_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Typed helper API for auth components (email + password, and phone OTP)
 // ---------------------------------------------------------------------------
 //

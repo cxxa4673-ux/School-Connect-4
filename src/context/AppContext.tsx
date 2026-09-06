@@ -39,7 +39,7 @@ import {
   TeacherDirectoryItem,
   StudentParentDirectoryItem,
 } from '../data/mockData';
-import { signup, signin, signout, signInWithGoogle, signInWithGithub, restoreLocalSession, clearSession, ensureProfile, verifyCurrentUserPassword, revalidateSession, completeFirebaseGoogleRedirect, SignupPayload, AuthResult } from '../services/authService';
+import { signup, signin, signout, signInWithGoogle, signInWithGithub, restoreLocalSession, clearSession, ensureProfile, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, clearPendingSignup, SignupPayload, AuthResult } from '../services/authService';
 import { VIEW_PARAM, syncViewToUrl, viewFromUrl } from '../lib/viewRoute';
 import { sendAIChatMessage } from '../services/aiService';
 import { validateLinkedId } from '../lib/validate';
@@ -57,7 +57,8 @@ import {
   filterScopedMarketplace,
   getScopedQueryFilter,
 } from '../lib/userScope';
-import { fetchCollection, fetchQuestionsSafe, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete } from '../services/dataService';
+import { fetchCollection, fetchQuestionsSafe, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows } from '../services/dataService';
+import { clearAllLocalCodes } from '../lib/localOtp';
 import { subscribeToChatMessages, subscribeAuth, createTypingPresence } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive, clearDemoArtifacts } from '../lib/config';
 import { preloadFirebaseAuth } from '../firebaseClient';
@@ -132,6 +133,14 @@ export type AppView =
   | 'study-groups'
   | 'forum';
 
+/**
+ * Ownership proof the user must give before their account is wiped: either
+ * the current password, or the 6-digit OTP from their own email/phone.
+ */
+export type DeleteVerification =
+  | { kind: 'password'; password: string }
+  | { kind: 'otp'; channel: 'email' | 'phone'; contact: string; code: string };
+
 interface AppContextType {
   // Navigation & View
   currentView: AppView;
@@ -144,7 +153,7 @@ interface AppContextType {
   childDisplayName: string;
   switchRole: (role: UserRole) => void;
   updateUserProfile: (updates: Partial<UserProfile>) => void;
-  deleteCurrentUserData: (password?: string) => Promise<{ ok: boolean; error?: string }>;
+  deleteCurrentUserData: (verification: DeleteVerification) => Promise<{ ok: boolean; error?: string }>;
 
   // Auth (real via Supabase when configured; local demo fallback otherwise)
   isAuthLoading: boolean;
@@ -1476,17 +1485,91 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCurrentView('dashboard');
   };
 
-  // Complete User Account & Data Deletion Flow (Privacy & Right to Erasure)
-  const deleteCurrentUserData = async (password?: string): Promise<{ ok: boolean; error?: string }> => {
-    // Re-authentication: require the current password in Supabase mode before any
-    // destructive data wipe (issue #5). Local/demo mode has no server password to
-    // check so it proceeds directly.
-    if (password === undefined) {
-      return { ok: false, error: 'Please confirm your password to delete your data.' };
+  // Complete User Account & Data Deletion Flow (Privacy & Right to Erasure).
+  //
+  // Two phases, strictly in order:
+  //   1. VERIFY — the caller passes the ownership proof the user just gave
+  //      (their current password, or the OTP code from their own email/phone).
+  //      No proof, no wipe — a stolen session alone can never delete anyone.
+  //   2. WIPE — every trace of the account is removed:
+  //        • Supabase mode: the server hard-deletes ALL owned rows, the
+  //          profile row and the auth user itself (DELETE /api/auth/account),
+  //          so the account can never log back in. If the server cannot be
+  //          reached, a best-effort client-side wipe runs instead.
+  //        • Every mode: ALL on-device buckets for the account (app data, the
+  //          study layer, AI chat history, pending codes, the registry record)
+  //          are purged and the session is torn down.
+  //   3. LAND ON THE LOGIN PAGE — the app signs out (`isAuthenticated=false`),
+  //      so the user sees LoginPage. The old code forgot this flag and reset
+  //      the state to the DEMO seed, which is exactly how a deleted account
+  //      "landed in the demo account".
+  const deleteCurrentUserData = async (
+    verification: DeleteVerification
+  ): Promise<{ ok: boolean; error?: string }> => {
+    if (!verification) {
+      return { ok: false, error: 'Please confirm your password or the OTP code to delete your account.' };
     }
-    const verify = await verifyCurrentUserPassword(password);
-    if (!verify.ok) return { ok: false, error: verify.error || 'Verification failed.' };
 
+    // --- Phase 1: prove ownership RIGHT NOW ---
+    let deleteToken: string | undefined;
+    if (verification.kind === 'password') {
+      const check = await verifyDeleteAccountPassword(verification.password);
+      if (!check.ok) return { ok: false, error: check.error || 'Verification failed.' };
+      deleteToken = check.deleteToken;
+    } else {
+      const check = await verifyDeleteAccountCode(
+        verification.contact,
+        verification.channel,
+        verification.code
+      );
+      if (!check.ok) return { ok: false, error: check.error || 'Verification failed.' };
+      deleteToken = check.deleteToken;
+    }
+
+    const wasDemo = isDemoUser(currentUser);
+    const uid = currentUser.id;
+    const departingProfile = currentUser;
+
+    // --- Phase 2a: server-side wipe (Supabase mode) ---
+    if (getStorageModeFromConfig() === 'supabase') {
+      let serverWiped = false;
+      if (deleteToken) {
+        const res = await deleteAccountOnServer(deleteToken);
+        serverWiped = res.ok;
+        if (!res.ok) {
+          console.warn('[delete] server wipe failed, falling back to client-side wipe:', res.error);
+        } else if (res.failures?.length) {
+          console.warn('[delete] server wipe reported partial failures:', res.failures.join(', '));
+        }
+      }
+      if (!serverWiped) {
+        // Fallback: remove whatever the owner RLS DELETE policies allow, directly.
+        await Promise.allSettled([
+          deleteOwnedRows('testAttempts', 'user_id', uid),
+          deleteOwnedRows('dailyGoals', 'user_id', uid),
+          deleteOwnedRows('bookmarks', 'user_id', uid),
+          deleteOwnedRows('tests', 'author_id', uid),
+          deleteOwnedRows('questions', 'author_id', uid),
+          deleteOwnedRows('chatMessages', 'sender_id', uid),
+          deleteOwnedRows('marketplaceItems', 'author_id', uid),
+          deleteOwnedRows('flashcards', 'user_id', uid),
+          deleteOwnedRows('mindMaps', 'user_id', uid),
+          deleteOwnedRows('studySessions', 'user_id', uid),
+          deleteOwnedRows('friends', 'user_id', uid),
+          deleteOwnedRows('studyGroups', 'user_id', uid),
+          deleteOwnedRows('forumThreads', 'user_id', uid),
+          deleteOwnedRows('studentSyllabusRecords', 'student_id', uid),
+          deleteOwnedRows('institution', 'id', uid),
+          deleteOwnedRows('currentUser', 'id', uid),
+        ]);
+      }
+    } else {
+      // Local/demo mode: the account itself lives in the on-device registry —
+      // remove it, or the "deleted" account could sign straight back in.
+      purgeLocalAccountRecords(departingProfile);
+    }
+
+    // --- Phase 2b: purge EVERYTHING this account owns on this device ---
     // The keys this account actually owns. Everything the isolation layer
     // persists for a real user is namespaced by user id, so a wipe has to target
     // those — clearing only the shared `sc_*` keys deleted the DEMO dataset and
@@ -1502,38 +1585,73 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       'marketplaceItems',
       'channels',
       'chatMessages',
+      // Study layer (StudyContext buckets) — these used to survive a wipe.
+      'flashcards',
+      'mindMaps',
+      'studySessions',
+      'friends',
+      'studyGroups',
+      'forumThreads',
+      'focusTimer',
     ] as const;
-
-    const wasDemo = isDemoUser(currentUser);
-    const uid = currentUser.id;
 
     try {
       if (wasDemo) {
         // Demo sessions write to the shared keys, so that is what to clear.
         for (const key of SCOPED_COLLECTIONS) localStorage.removeItem(`sc_${key}`);
+        localStorage.removeItem('sc_institution');
       } else {
         for (const key of SCOPED_COLLECTIONS) localStorage.removeItem(`sc_${key}_${uid}`);
       }
       localStorage.removeItem('sc_currentAttempt');
+      localStorage.removeItem('sc_activeChannelId');
+      // AI chat history is namespaced per user id (`aiChat_<uid>`).
+      localStorage.removeItem(`sc_aiChat_${uid}`);
       localStorage.removeItem(onboardingKey(uid));
       localStorage.removeItem('sc_currentUser');
+      try {
+        sessionStorage.removeItem('sc_google_route');
+      } catch {
+        /* ignore */
+      }
+      // No live code may survive on a browser the account just left.
+      clearAllLocalCodes();
+      clearPendingSignup();
     } catch {
       // Ignore
     }
 
-    // Tear down the auth session too — otherwise the wiped account stays signed
-    // in against an empty state. signout() owns the session key and also ends the
-    // Supabase session, so it is used instead of touching the key directly.
+    // --- Phase 2c: tear down the session and land on the LOGIN page ---
+    // signout() owns the session key and also ends the Supabase session, so it
+    // is used instead of touching the key directly.
     await signout();
+    // Scrub any leftover demo flag from an older build so delete always
+    // returns to the clean login page.
+    try {
+      sessionStorage.removeItem('sc_dev_demo');
+    } catch {
+      /* ignore */
+    }
 
-    // Reset in-memory state to clean initial guest template
+    // Reset in-memory state to EMPTY (not the demo seed) and, critically, mark
+    // the session signed out — that is what renders the login page.
+    setIsAuthenticated(false);
+    setNeedsOnboarding(false);
     setCurrentUser(INITIAL_PROFILES.student);
-    setTestAttempts(INITIAL_TEST_ATTEMPTS);
-    setBookmarks(INITIAL_BOOKMARKS);
-    setDailyGoals(INITIAL_DAILY_GOALS);
-    setSyllabus(INITIAL_SYLLABUS);
+    setTestAttempts([]);
+    setBookmarks([]);
+    setDailyGoals([]);
+    setSyllabus(resetSyllabusProgress(INITIAL_SYLLABUS));
+    setQuestions([]);
+    setMarketplaceItems([]);
+    setChannels([]);
+    setChatMessages({});
+    setActiveChannelId('');
+    setTests([]);
+    setStudentSyllabusRecords([]);
     setCurrentAttempt(null);
     setCurrentView('dashboard');
+    setIsProfileModalOpen(false);
     return { ok: true };
   };
 

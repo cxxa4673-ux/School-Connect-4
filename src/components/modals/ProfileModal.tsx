@@ -3,9 +3,12 @@ import { useApp } from '../../context/AppContext';
 import { isDemoSessionActive } from '../../lib/config';
 import {
   confirmContactLink,
+  localAccountHasPassword,
   sendContactLinkCode,
+  sendDeleteAccountCode,
   updatePassword,
 } from '../../services/authService';
+import { getStorageMode } from '../../lib/config';
 import { todaysGoals } from '../../lib/dailyGoals';
 import type {
   ExamType,
@@ -86,7 +89,13 @@ export const ProfileModal: React.FC = () => {
   const [linkError, setLinkError] = useState('');
   const [linkSuccess, setLinkSuccess] = useState(false);
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
+  // Verification method the user picked for the deletion proof.
+  const [deleteMethod, setDeleteMethod] = useState<'' | 'password' | 'email' | 'phone'>('');
   const [deletePassword, setDeletePassword] = useState('');
+  const [deleteCode, setDeleteCode] = useState('');
+  const [deleteCodeSent, setDeleteCodeSent] = useState(false);
+  const [deleteDevOtp, setDeleteDevOtp] = useState('');
+  const [deleteSending, setDeleteSending] = useState(false);
   const [deleteError, setDeleteError] = useState('');
   const [deleteLoading, setDeleteLoading] = useState(false);
 
@@ -289,17 +298,104 @@ export const ProfileModal: React.FC = () => {
     }
   };
 
+  /** Reset the whole delete wizard (method, code, errors) back to step 0. */
+  const resetDeleteFlow = () => {
+    setIsConfirmingDelete(false);
+    setDeleteMethod('');
+    setDeletePassword('');
+    setDeleteCode('');
+    setDeleteCodeSent(false);
+    setDeleteDevOtp('');
+    setDeleteError('');
+  };
+
+  const pickDeleteMethod = (method: 'password' | 'email' | 'phone') => {
+    setDeleteMethod(method);
+    setDeletePassword('');
+    setDeleteCode('');
+    setDeleteCodeSent(false);
+    setDeleteDevOtp('');
+    setDeleteError('');
+  };
+
+  /** Send the 6-digit deletion OTP to the account's own email/phone. */
+  const handleSendDeleteCode = async () => {
+    if (deleteMethod !== 'email' && deleteMethod !== 'phone') return;
+    const contact = deleteMethod === 'email' ? currentUser.email || '' : currentUser.phone || '';
+    setDeleteSending(true);
+    setDeleteError('');
+    try {
+      const res = await sendDeleteAccountCode(contact, deleteMethod);
+      if (!res.ok) {
+        setDeleteError(res.error || 'Could not send the code. Please try again.');
+        return;
+      }
+      setDeleteCodeSent(true);
+      setDeleteDevOtp(res.devOtp || '');
+    } finally {
+      setDeleteSending(false);
+    }
+  };
+
   const handleDeleteData = async () => {
     setDeleteLoading(true);
     setDeleteError('');
-    const result = await deleteCurrentUserData(deletePassword);
-    setDeleteLoading(false);
-    if (!result.ok) {
-      setDeleteError(result.error || 'Could not verify. Please try again.');
-      return;
+    try {
+      if (deleteMethod === 'password') {
+        if (!deletePassword) {
+          setDeleteError('Please enter your current password.');
+          return;
+        }
+        const result = await deleteCurrentUserData({ kind: 'password', password: deletePassword });
+        if (!result.ok) {
+          setDeleteError(result.error || 'Could not verify. Please try again.');
+          return;
+        }
+      } else if (deleteMethod === 'email' || deleteMethod === 'phone') {
+        const contact = deleteMethod === 'email' ? currentUser.email || '' : currentUser.phone || '';
+        if (deleteCode.trim().length !== 6) {
+          setDeleteError('Enter the 6-digit code first.');
+          return;
+        }
+        const result = await deleteCurrentUserData({
+          kind: 'otp',
+          channel: deleteMethod,
+          contact,
+          code: deleteCode.trim(),
+        });
+        if (!result.ok) {
+          setDeleteError(result.error || 'Could not verify. Please try again.');
+          return;
+        }
+      } else {
+        setDeleteError('Choose how to confirm — OTP code or password.');
+        return;
+      }
+      // Success: the context signs the account out, purges everything and lands
+      // on the login page (and closes this modal). Nothing left to do here.
+      resetDeleteFlow();
+    } finally {
+      setDeleteLoading(false);
     }
-    setIsConfirmingDelete(false);
-    setIsProfileModalOpen(false);
+  };
+
+  // Verification options offered for the deletion proof: email OTP when the
+  // account has an email, phone OTP when it has a number, password for
+  // password-based accounts (Supabase mode always — the server rejects a wrong
+  // one; local mode only when a digest actually exists).
+  const canEmailOtp = Boolean(currentUser.email);
+  const canPhoneOtp = Boolean(currentUser.phone);
+  const canPassword = getStorageMode() === 'supabase' ? true : localAccountHasPassword();
+  const hasAnyDeleteMethod = canEmailOtp || canPhoneOtp || canPassword;
+
+  const maskEmail = (email: string) => {
+    const [local, domain] = email.split('@');
+    if (!domain) return email;
+    return `${(local || '').slice(0, 1)}***@${domain}`;
+  };
+  const maskPhone = (phone: string) => {
+    const digits = phone.replace(/\D/g, '');
+    return digits.length > 4 ? `******${digits.slice(-4)}` : phone;
   };
 
   const roleMeta: Record<UserProfile['role'], { icon: React.ReactNode; title: string }> = {
@@ -1288,44 +1384,214 @@ export const ProfileModal: React.FC = () => {
                 className="text-[11px] text-red-400 hover:text-red-300 flex items-center gap-1 font-medium transition"
               >
                 <Trash2 className="w-3 h-3" />
-                <span>Delete All My Data</span>
+                <span>Delete My Account</span>
               </button>
             )}
           </div>
 
           {isConfirmingDelete && (
-            <div className="p-3 rounded-lg bg-red-950/40 border border-red-500/40 space-y-2 animate-fadeIn">
+            <div className="p-3 rounded-lg bg-red-950/40 border border-red-500/40 space-y-2.5 animate-fadeIn">
               <div className="flex items-start gap-2 text-red-200 text-[11px]">
                 <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
                 <p>
-                  This will permanently wipe all test attempts, bookmarks, syllabus history, and account profile data from this device. Enter your current password to confirm.
+                  This <strong>permanently deletes your account</strong> — tests, bookmarks,
+                  syllabus progress, chats, study data and profile — from our servers{' '}
+                  <strong>and</strong> this device. It cannot be undone, and you will be signed
+                  out to the login page. First, prove it is really you:
                 </p>
               </div>
-              <input
-                type="password"
-                value={deletePassword}
-                onChange={(e) => setDeletePassword(e.target.value)}
-                placeholder="Enter your password to confirm"
-                className="w-full py-2 px-3 rounded-md bg-slate-900 border border-red-500/40 text-slate-100 text-[11px] focus:outline-none focus:border-red-500 placeholder-slate-500"
-              />
-              {deleteError && <p className="text-red-300 text-[11px]">{deleteError}</p>}
-              <div className="flex items-center gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={handleDeleteData}
-                  disabled={deleteLoading}
-                  className="px-3 py-1.5 rounded-md bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] transition disabled:opacity-50"
-                >
-                  {deleteLoading ? 'Verifying…' : 'Confirm Permanent Erasure'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsConfirmingDelete(false)}
-                  className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition"
-                >
-                  Cancel
-                </button>
-              </div>
+
+              {!hasAnyDeleteMethod && (
+                <p className="text-[11px] text-amber-300">
+                  Your account has no email, phone number or password to verify with. Add an
+                  email or mobile number in Contact details above, then come back here.
+                </p>
+              )}
+
+              {/* Step 1 — pick the proof (only offered when the account owns it) */}
+              {hasAnyDeleteMethod && !deleteMethod && (
+                <div className="space-y-1.5">
+                  {canEmailOtp && (
+                    <button
+                      type="button"
+                      onClick={() => pickDeleteMethod('email')}
+                      className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-blue-500/50 text-left transition"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                      <span className="text-[11px] text-slate-200">
+                        Email OTP code <span className="text-slate-500 font-mono">→ {maskEmail(currentUser.email || '')}</span>
+                      </span>
+                    </button>
+                  )}
+                  {canPhoneOtp && (
+                    <button
+                      type="button"
+                      onClick={() => pickDeleteMethod('phone')}
+                      className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-left transition"
+                    >
+                      <Smartphone className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                      <span className="text-[11px] text-slate-200">
+                        SMS OTP code <span className="text-slate-500 font-mono">→ {maskPhone(currentUser.phone || '')}</span>
+                      </span>
+                    </button>
+                  )}
+                  {canPassword && (
+                    <button
+                      type="button"
+                      onClick={() => pickDeleteMethod('password')}
+                      className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-500/50 text-left transition"
+                    >
+                      <KeyRound className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                      <span className="text-[11px] text-slate-200">My current password</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={resetDeleteFlow}
+                    className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              )}
+
+              {/* Step 2a — OTP proof */}
+              {(deleteMethod === 'email' || deleteMethod === 'phone') && (
+                <div className="space-y-2">
+                  {!deleteCodeSent ? (
+                    <p className="text-[11px] text-slate-400">
+                      We will send a 6-digit deletion code to{' '}
+                      <strong className="text-slate-200 font-mono">
+                        {deleteMethod === 'email' ? maskEmail(currentUser.email || '') : maskPhone(currentUser.phone || '')}
+                      </strong>
+                      . It is valid for 10 minutes.
+                    </p>
+                  ) : (
+                    <>
+                      {deleteDevOtp && (
+                        <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-[11px] flex items-center justify-between gap-2">
+                          <span>Demo inbox — tap to fill:</span>
+                          <button
+                            type="button"
+                            title="Tap to fill the code"
+                            onClick={() => setDeleteCode(deleteDevOtp)}
+                            className="font-mono tracking-[0.3em] text-sm font-bold text-amber-100 hover:text-white shrink-0"
+                          >
+                            {deleteDevOtp}
+                          </button>
+                        </div>
+                      )}
+                      <input
+                        aria-label="6-digit deletion code"
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={6}
+                        placeholder="6-digit code"
+                        value={deleteCode}
+                        onChange={(e) => setDeleteCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                        className="w-full py-2 px-3 rounded-md bg-slate-900 border border-red-500/40 text-slate-100 text-[11px] font-mono tracking-[0.3em] text-center focus:outline-none focus:border-red-500 placeholder-slate-500 placeholder:tracking-normal"
+                      />
+                    </>
+                  )}
+
+                  {deleteError && <p className="text-red-300 text-[11px]">{deleteError}</p>}
+
+                  <div className="flex items-center gap-2 pt-1 flex-wrap">
+                    {!deleteCodeSent ? (
+                      <button
+                        type="button"
+                        onClick={handleSendDeleteCode}
+                        disabled={deleteSending}
+                        className="px-3 py-1.5 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] transition disabled:opacity-50 flex items-center gap-1"
+                      >
+                        {deleteSending ? <Loader2 className="w-3 h-3 animate-spin" /> : null}
+                        {deleteSending ? 'Sending…' : 'Send the code'}
+                      </button>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          onClick={handleDeleteData}
+                          disabled={deleteLoading || deleteCode.trim().length !== 6}
+                          className="px-3 py-1.5 rounded-md bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] transition disabled:opacity-50"
+                        >
+                          {deleteLoading ? 'Deleting…' : 'Verify & Delete My Account'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleSendDeleteCode}
+                          disabled={deleteSending}
+                          className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition disabled:opacity-50"
+                        >
+                          {deleteSending ? 'Sending…' : 'Resend code'}
+                        </button>
+                      </>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDeleteMethod('');
+                        setDeleteCode('');
+                        setDeleteCodeSent(false);
+                        setDeleteDevOtp('');
+                        setDeleteError('');
+                      }}
+                      className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition"
+                    >
+                      Back
+                    </button>
+                    <button
+                      type="button"
+                      onClick={resetDeleteFlow}
+                      className="px-3 py-1.5 rounded-md text-slate-500 hover:text-slate-300 text-[11px] transition"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2b — password proof */}
+              {deleteMethod === 'password' && (
+                <div className="space-y-2">
+                  <input
+                    type="password"
+                    value={deletePassword}
+                    onChange={(e) => setDeletePassword(e.target.value)}
+                    placeholder="Enter your current password"
+                    className="w-full py-2 px-3 rounded-md bg-slate-900 border border-red-500/40 text-slate-100 text-[11px] focus:outline-none focus:border-red-500 placeholder-slate-500"
+                  />
+                  {deleteError && <p className="text-red-300 text-[11px]">{deleteError}</p>}
+                  <div className="flex items-center gap-2 pt-1 flex-wrap">
+                    <button
+                      type="button"
+                      onClick={handleDeleteData}
+                      disabled={deleteLoading || !deletePassword}
+                      className="px-3 py-1.5 rounded-md bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] transition disabled:opacity-50"
+                    >
+                      {deleteLoading ? 'Deleting…' : 'Verify & Delete My Account'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDeleteMethod('');
+                        setDeletePassword('');
+                        setDeleteError('');
+                      }}
+                      className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition"
+                    >
+                      Back
+                    </button>
+                    <button
+                      type="button"
+                      onClick={resetDeleteFlow}
+                      className="px-3 py-1.5 rounded-md text-slate-500 hover:text-slate-300 text-[11px] transition"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>
