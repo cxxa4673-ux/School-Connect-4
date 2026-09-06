@@ -7,11 +7,39 @@
 
 ---
 
-## Step 0 — Why the Vercel domain cannot work
+## What is a subdomain?
 
-- `school-connect-4-bvtv.vercel.app` is **owned by Vercel**.
-- You cannot add DKIM/DMARC/TXT records on it.
-- Therefore **never** type it as your Brevo sending domain or branded subdomain.
+A normal domain looks like this:
+
+```
+example.com
+```
+
+A subdomain is a **prefix** added to the left of a domain:
+
+```
+mail.example.com        ← subdomain "mail"
+school.example.com      ← subdomain "school"
+```
+
+Your current site is already a subdomain:
+
+```
+school-connect-4-bvtv.vercel.app    ← subdomain under "vercel.app"
+```
+
+The problem: **`vercel.app` is owned by Vercel**, and you cannot add DNS
+records there. That is why Brevo cannot verify it.
+
+So we create a **different subdomain under a free DNS service** where you
+control the records:
+
+```
+schoolconnect.dynv6.net   ← your free subdomain
+mail.schoolconnect.dynv6.net   ← your branded subdomain for Brevo
+```
+
+You can add Brevo records (TXT / CNAME / DMARC) there, and Brevo can verify them.
 
 ---
 
@@ -25,15 +53,27 @@ Recommended free providers that support **TXT / CNAME / MX / DMARC / DKIM**:
 | **desec.io** | `schoolconnect.dedyn.io` | all record types | good, non-commercial |
 | **freedns.afraid.org** | `schoolconnect.afraid.org` | TXT, CNAME, A, MX | community DNS; may be slower to verify |
 
-I recommend starting with **dynv6.net**:
+### How to create the free subdomain (dynv6.net)
 
-1. Go to https://dynv6.net and create a free account.
-2. Confirm your email.
-3. Create a new subdomain, e.g. `schoolconnect.dynv6.net`.
-4. Keep the dynv6 DNS dashboard open — you will add records there.
+Recommended: **dynv6.net** — free, easy, and supports TXT/CNAME records needed
+for Brevo.
+
+1. Open https://dynv6.net
+2. Create a free account (email + password).
+3. Confirm your email.
+4. In the dashboard, click **Create New Zone / New subdomain**.
+5. Enter a short subdomain name, e.g. `schoolconnect`.
+6. It becomes your free subdomain:
+   ```
+   schoolconnect.dynv6.net
+   ```
+7. Keep the dynv6 DNS dashboard open. You will paste Brevo records here.
+
+Alternative free provider: **deSEC.io** → create e.g. `schoolconnect.dedyn.io`.
+It also supports the record types Brevo needs.
 
 > Do **not** use `gmail.com`, `yahoo.com`, etc. Brevo does not allow free mailbox
-> domains as your sending domain.
+> domains as your sending domain. Also do **not** use `school-connect-4-bvtv.vercel.app`.
 
 ---
 
