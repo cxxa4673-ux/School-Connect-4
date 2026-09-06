@@ -379,6 +379,37 @@ export async function deleteRow(collection: CollectionKey, rowId: string): Promi
   }
 }
 
+/**
+ * Best-effort client-side wipe of every row one account owns in a table
+ * (`DELETE … WHERE <ownerColumn> = <userId>`).
+ *
+ * This is the account-deletion FALLBACK for Supabase mode when the server wipe
+ * endpoint (DELETE /api/auth/account) is unreachable: owner-only RLS DELETE
+ * policies still let the account remove its own attempts, goals, bookmarks,
+ * profile row and authored content. The server wipe stays the primary path —
+ * it also removes the auth user itself, which no client call ever can.
+ * Never throws: a failed table is reported to the console and skipped.
+ */
+export async function deleteOwnedRows(
+  collection: CollectionKey,
+  ownerColumn: string,
+  userId: string
+): Promise<void> {
+  if (getStorageMode() !== 'supabase' || !userId) return;
+  const supabase = getSupabase();
+  if (!supabase) return;
+
+  const table = TABLE_MAP[collection];
+  try {
+    const { error } = await supabase.from(table).delete().eq(ownerColumn, userId);
+    if (error) {
+      console.warn(`[dataService] Owned-row delete on ${table} failed:`, error.message);
+    }
+  } catch (err) {
+    console.warn(`[dataService] Owned-row delete on ${table} threw:`, err);
+  }
+}
+
 /** Soft-delete a row: set `deleted_at = now()` instead of a destructive DELETE. */
 export async function softDeleteRow(collection: CollectionKey, rowId: string): Promise<void> {
   if (getStorageMode() !== 'supabase') return;

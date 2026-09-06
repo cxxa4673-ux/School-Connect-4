@@ -129,7 +129,7 @@ export function shouldExposeDevOtp(opts: {
 }
 
 /** Message logged when an OTP had to be generated but could not be delivered. */
-export function undeliverableOtpWarning(kind: 'login' | 'password-reset', identifier: string): string {
+export function undeliverableOtpWarning(kind: 'login' | 'password-reset' | 'account-deletion', identifier: string): string {
   return (
     `[security] A ${kind} OTP was generated for ${identifier} but EMAIL_API_KEY is not ` +
     'configured, so it could NOT be delivered. The code is NOT returned in the response. ' +

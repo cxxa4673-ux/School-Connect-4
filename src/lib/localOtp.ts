@@ -97,3 +97,12 @@ export function clearLocalCode(key: string): void {
     writeStore(map);
   }
 }
+
+/**
+ * Drop EVERY pending code (account deletion). A departing account must not
+ * leave a live confirmation/linking code behind that a later session on the
+ * same browser could spend.
+ */
+export function clearAllLocalCodes(): void {
+  writeStore({});
+}

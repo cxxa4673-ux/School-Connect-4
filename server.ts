@@ -1793,7 +1793,7 @@ const hasEmailProvider = (): boolean => Boolean(envValue('EMAIL_API_KEY'));
  * no email provider (sandbox preview convenience). In production we log instead —
  * returning the code there would let anyone sign in as anyone else.
  */
-function devOtpForResponse(kind: 'login' | 'password-reset', identifier: string, otp: string): string | undefined {
+function devOtpForResponse(kind: 'login' | 'password-reset' | 'account-deletion', identifier: string, otp: string): string | undefined {
   if (shouldExposeDevOtp({ isProd: IS_PROD, hasEmailProvider: hasEmailProvider() })) {
     return otp;
   }
@@ -2461,6 +2461,438 @@ app.post('/api/auth/resend-verification', async (req: Request, res: Response) =>
     });
   } catch (err: any) {
     res.status(500).json({ ok: false, error: 'Failed to resend verification email.' });
+  }
+});
+
+// ---------------------------------------------------------------------------
+// ACCOUNT DELETION (GDPR Right to Erasure) — verified, server-side wipe
+//
+// Deleting an account is a two-step flow, so a stolen session alone is never
+// enough to nuke someone's data:
+//
+//   1. Verify ownership — the user proves they hold the account RIGHT NOW,
+//      either with a 6-digit OTP sent to their OWN email/phone
+//      (POST /api/auth/delete-account/send-code → verify-code) or with their
+//      current password (POST /api/auth/delete-account/verify-password).
+//      A successful verification mints a single-use `deleteToken` (10 min).
+//   2. Wipe — DELETE /api/auth/account burns that token and hard-deletes every
+//      row the account owns across ALL tables, the profiles row, and finally
+//      the auth user itself (admin.deleteUser), so the account can never log
+//      back in and nothing of it remains in the database.
+//
+// Every endpoint here requires the caller's Supabase Bearer token, and the OTP
+// is only ever sent to a contact address stored on THAT account — never to an
+// arbitrary address taken from the request body.
+// ---------------------------------------------------------------------------
+/** Pending account-deletion OTPs, keyed by normalised contact (own-contact only). */
+const deleteOtpStore = new Map<string, LoginOtpEntry>();
+
+/** Single-use deletion permits minted by a successful verification. */
+interface DeleteTokenEntry {
+  /** Auth user id this permit was issued for. */
+  userId: string;
+  expiresAt: number;
+  createdAt: number;
+}
+const deleteTokenStore = new Map<string, DeleteTokenEntry>();
+
+// Periodic cleanup of expired deletion OTPs / permits.
+// `.unref()` — same note as the other OTP sweeps: never keep the process alive.
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, entry] of deleteOtpStore.entries()) {
+    if (entry.expiresAt < now) deleteOtpStore.delete(key);
+  }
+  for (const [token, entry] of deleteTokenStore.entries()) {
+    if (entry.expiresAt < now) deleteTokenStore.delete(token);
+  }
+}, 5 * 60 * 1000).unref();
+
+function mintDeleteToken(userId: string): string {
+  const token = crypto.randomBytes(32).toString('base64url');
+  const now = Date.now();
+  deleteTokenStore.set(token, { userId, createdAt: now, expiresAt: now + 10 * 60 * 1000 });
+  return token;
+}
+
+/** Bearer token → authed user, or null (the 401 is already answered). */
+async function authedDeleteUser(req: Request, res: Response): Promise<AuthedUser | null> {
+  const header = String(req.headers.authorization || '');
+  const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
+  if (!token) {
+    res.status(401).json({ ok: false, error: 'Sign in required.' });
+    return null;
+  }
+  const user = await resolveSupabaseUser(token);
+  if (!user) {
+    res.status(401).json({ ok: false, error: 'Your session has expired. Sign in again and retry.' });
+    return null;
+  }
+  return user;
+}
+
+/** The contacts an account provably owns: auth email + profile email/phone. */
+async function ownedDeleteContacts(userId: string, authEmail?: string): Promise<{ emails: string[]; phones: string[] }> {
+  const emails = new Set<string>();
+  const phones = new Set<string>();
+  if (authEmail && authEmail.includes('@')) emails.add(authEmail.trim().toLowerCase());
+  const admin = getSupabaseRest();
+  if (admin) {
+    try {
+      const { data } = await admin.from('profiles').select('email, phone').eq('id', userId).maybeSingle();
+      const row = data as { email?: string; phone?: string } | null;
+      if (row?.email && String(row.email).includes('@')) emails.add(String(row.email).trim().toLowerCase());
+      if (row?.phone && String(row.phone).trim()) phones.add(normalizeIdentifier(String(row.phone)));
+    } catch {
+      /* contact list stays auth-email-only — never fail the flow on a lookup hiccup */
+    }
+  }
+  return { emails: [...emails], phones: [...phones] };
+}
+
+// 1. Send the deletion OTP to the account's OWN email/phone.
+app.post('/api/auth/delete-account/send-code', async (req: Request, res: Response) => {
+  try {
+    const user = await authedDeleteUser(req, res);
+    if (!user) return;
+
+    const { contact, channel = 'email' } = req.body || {};
+    const rawContact = String(contact || '').trim();
+    if (!rawContact) {
+      return res.status(400).json({ ok: false, error: 'Please choose where to receive the deletion code.' });
+    }
+
+    const isEmail = channel === 'email' || rawContact.includes('@');
+    const cleanContact = normalizeIdentifier(rawContact);
+
+    // Own-contact only: the code must go to an address stored on THIS account.
+    const owned = await ownedDeleteContacts(user.id, user.email);
+    const allowed = isEmail ? owned.emails.includes(cleanContact) : owned.phones.includes(cleanContact);
+    if (!allowed) {
+      return res.status(403).json({ ok: false, error: 'That contact address is not linked to your account.' });
+    }
+
+    // Rate-limit: 30 seconds cooldown
+    const existing = deleteOtpStore.get(cleanContact);
+    const now = Date.now();
+    if (existing && now - existing.createdAt < 30 * 1000) {
+      const waitSec = Math.ceil((30 * 1000 - (now - existing.createdAt)) / 1000);
+      return res.status(429).json({
+        ok: false,
+        error: `Please wait ${waitSec}s before requesting a new deletion code.`,
+      });
+    }
+
+    const otp = String(crypto.randomInt(100000, 1000000));
+    deleteOtpStore.set(cleanContact, {
+      identifier: cleanContact,
+      channel: isEmail ? 'email' : 'phone',
+      otp,
+      expiresAt: now + 10 * 60 * 1000,
+      attempts: 0,
+      createdAt: now,
+    });
+
+    let sent = false;
+    let emailFailure: string | null = null;
+    if (isEmail) {
+      const subject = `School-Connect · Account Deletion Code: ${otp}`;
+      const html = `
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 500px; margin: 0 auto; padding: 24px; background: #0f172a; color: #f8fafc; border-radius: 16px; border: 1px solid #7f1d1d;">
+          <div style="text-align: center; margin-bottom: 24px;">
+            <div style="display: inline-block; width: 44px; height: 44px; line-height: 44px; border-radius: 12px; background: #dc2626; color: #ffffff; font-size: 22px; font-weight: bold;">SC</div>
+            <h1 style="font-size: 20px; font-weight: 800; margin: 12px 0 4px; color: #ffffff;">Delete Your School-Connect Account?</h1>
+            <p style="font-size: 13px; color: #fca5a5; margin: 0;">This permanently erases your account and ALL of its data</p>
+          </div>
+
+          <p style="font-size: 14px; line-height: 1.5; color: #e2e8f0;">
+            Someone requested to <strong>permanently delete</strong> the School-Connect account linked to this email.
+            Enter the code below in the app to confirm. If this was not you, ignore this message — nothing will be deleted.
+          </p>
+
+          <div style="background: #1e293b; border: 1px solid #dc2626; border-radius: 12px; padding: 20px; text-align: center; margin: 20px 0;">
+            <span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #f87171; text-transform: uppercase;">Account Deletion Code</span>
+            <div style="font-size: 36px; font-weight: 800; letter-spacing: 8px; color: #ffffff; font-family: monospace; margin-top: 8px;">
+              ${otp}
+            </div>
+            <p style="font-size: 12px; color: #94a3b8; margin: 8px 0 0;">Valid for 10 minutes · One-time use</p>
+          </div>
+
+          <p style="font-size: 12px; line-height: 1.5; color: #94a3b8;">
+            Never share this code with anyone. School-Connect staff will never ask for it.
+          </p>
+        </div>
+      `;
+      const emailResult = await sendEmail(cleanContact, subject, html);
+      sent = emailResult.ok;
+      if (!emailResult.ok && emailResult.reason === 'failed') {
+        emailFailure = emailResult.detail || 'the provider rejected the request';
+      }
+    }
+
+    if (!isEmail && !smsProviderConfigured()) {
+      if (IS_PROD) {
+        deleteOtpStore.delete(cleanContact);
+        return res.status(503).json({
+          ok: false,
+          error: 'This server cannot send SMS. Use the email code or your password to confirm deletion instead.',
+        });
+      }
+      return res.json({
+        ok: true,
+        emailSent: false,
+        smsSent: false,
+        channel: 'phone',
+        message: 'No SMS sender is configured, so nothing was texted. This is the development code.',
+        devOtp: devOtpForResponse('account-deletion', cleanContact, otp),
+      });
+    }
+
+    let smsFailure: string | null = null;
+    if (!isEmail && smsProviderConfigured()) {
+      const smsResult = await sendSmsViaTwilio(
+        cleanContact,
+        `${otp} is your School-Connect ACCOUNT DELETION code. It is valid for 10 minutes. If you did not request this, ignore it — nothing will be deleted.`,
+        twilioEnv()
+      );
+      sent = smsResult.ok;
+      if (!smsResult.ok) {
+        smsFailure =
+          smsResult.reason === 'invalid-number'
+            ? `${smsResult.detail || 'Invalid mobile number'} (E.164 chahiye, e.g. +919876543210)`
+            : smsResult.detail || 'Twilio rejected the request';
+        console.warn(`[delete-account/send-code] SMS send failed for ${cleanContact}: ${smsFailure}`);
+      }
+    }
+
+    // Same rule as the login OTP: a code that reached nobody and cannot be
+    // handed back as a dev code either is a failure, not an `ok: true`.
+    const deleteDevOtp = devOtpForResponse('account-deletion', cleanContact, otp);
+    if (!sent && !deleteDevOtp) {
+      deleteOtpStore.delete(cleanContact);
+      return res.status(503).json({
+        ok: false,
+        emailSent: false,
+        smsSent: false,
+        channel: isEmail ? 'email' : 'phone',
+        error: isEmail
+          ? emailFailure
+            ? `The email provider was configured but the send failed (${emailFailure}), so no deletion code was delivered.`
+            : 'This server has no email provider configured (EMAIL_API_KEY), so a deletion code cannot be delivered. Confirm with your password instead.'
+          : `The SMS provider was configured but the send failed (${smsFailure || 'unknown reason'}), so no code was delivered.`,
+      });
+    }
+
+    res.json({
+      ok: true,
+      emailSent: isEmail && sent,
+      smsSent: !isEmail && sent,
+      channel: isEmail ? 'email' : 'phone',
+      message: isEmail
+        ? sent
+          ? `A 6-digit deletion code has been sent to ${cleanContact}.`
+          : `The email could not be delivered (${emailFailure || 'no provider'}).`
+        : sent
+          ? `A 6-digit code was sent to ${cleanContact} by SMS (Twilio).`
+          : `The SMS could not be delivered (${smsFailure || 'no sender'}).`,
+      devOtp: deleteDevOtp,
+    });
+  } catch (err: any) {
+    console.error('[delete-account/send-code] Error:', err);
+    res.status(500).json({ ok: false, error: 'Failed to send deletion code. Please try again.' });
+  }
+});
+
+// 2. Verify the deletion OTP → mint a single-use deletion permit.
+app.post('/api/auth/delete-account/verify-code', async (req: Request, res: Response) => {
+  try {
+    const user = await authedDeleteUser(req, res);
+    if (!user) return;
+
+    const { contact, code } = req.body || {};
+    const cleanContact = normalizeIdentifier(contact);
+
+    const owned = await ownedDeleteContacts(user.id, user.email);
+    if (!owned.emails.includes(cleanContact) && !owned.phones.includes(cleanContact)) {
+      return res.status(403).json({ ok: false, error: 'That contact address is not linked to your account.' });
+    }
+
+    const check = consumeOtp(deleteOtpStore, cleanContact, String(code || ''));
+    if (!check.ok) {
+      return res.status(check.status).json({ ok: false, error: check.error });
+    }
+
+    // Valid — burn the code so it cannot be replayed, and issue the permit.
+    deleteOtpStore.delete(cleanContact);
+    res.json({ ok: true, deleteToken: mintDeleteToken(user.id) });
+  } catch (err: any) {
+    console.error('[delete-account/verify-code] Error:', err);
+    res.status(500).json({ ok: false, error: 'Failed to verify deletion code.' });
+  }
+});
+
+// 3. Verify the current password → mint a single-use deletion permit.
+// (For accounts that signed in with email + password. OAuth/phone-only accounts
+// use the OTP path above instead.)
+app.post('/api/auth/delete-account/verify-password', async (req: Request, res: Response) => {
+  try {
+    const user = await authedDeleteUser(req, res);
+    if (!user) return;
+
+    const password = String(req.body?.password || '');
+    if (!password) {
+      return res.status(400).json({ ok: false, error: 'Please enter your current password.' });
+    }
+    if (!user.email) {
+      return res.status(400).json({
+        ok: false,
+        error: 'This account has no email-based password. Confirm with the OTP code instead.',
+      });
+    }
+
+    const anon = getSupabaseAnonRest();
+    if (!anon) {
+      return res.status(503).json({
+        ok: false,
+        error: 'The server cannot verify passwords (SUPABASE_ANON_KEY is not configured). Confirm with the OTP code instead.',
+      });
+    }
+
+    // The credential check itself runs inside Supabase Auth — the password is
+    // never stored, logged, or compared here. The throwaway client holds no
+    // session (persistSession: false), so nothing lingers server-side.
+    const { error } = await anon.auth.signInWithPassword({ email: user.email, password });
+    if (error) {
+      return res.status(400).json({ ok: false, error: 'Incorrect password.' });
+    }
+    res.json({ ok: true, deleteToken: mintDeleteToken(user.id) });
+  } catch (err: any) {
+    console.error('[delete-account/verify-password] Error:', err);
+    res.status(500).json({ ok: false, error: 'Password verification failed. Please try again.' });
+  }
+});
+
+// 4. Burn a deletion permit and wipe the account — every owned row, the profile
+// row, uploaded files, and finally the auth user itself.
+app.delete('/api/auth/account', async (req: Request, res: Response) => {
+  try {
+    const user = await authedDeleteUser(req, res);
+    if (!user) return;
+
+    const deleteToken = String(req.body?.deleteToken || '');
+    const permit = deleteToken ? deleteTokenStore.get(deleteToken) : undefined;
+    if (!permit || permit.userId !== user.id) {
+      return res.status(403).json({
+        ok: false,
+        error: 'Verification required. Confirm your password or the deletion code first.',
+      });
+    }
+    if (Date.now() > permit.expiresAt) {
+      deleteTokenStore.delete(deleteToken);
+      return res.status(403).json({
+        ok: false,
+        error: 'That verification has expired. Confirm again to delete your account.',
+      });
+    }
+    // Single-use — burn BEFORE wiping, so a retried request cannot wipe twice
+    // (or wipe an account the token was never meant for).
+    deleteTokenStore.delete(deleteToken);
+
+    const admin = getSupabaseRest();
+    if (!admin) {
+      return res.status(503).json({
+        ok: false,
+        error: 'The server cannot delete accounts (SUPABASE_SERVICE_ROLE_KEY is not configured).',
+      });
+    }
+
+    const uid = user.id;
+    const wiped: Record<string, number> = {};
+    const failures: string[] = [];
+
+    /** Best-effort `DELETE FROM <table> WHERE <column> = <uid>`. */
+    const wipe = async (table: string, column: string, label: string) => {
+      try {
+        const { error, count } = await admin.from(table).delete({ count: 'exact' }).eq(column, uid);
+        if (error) {
+          console.warn(`[delete-account] wipe ${label} failed:`, error.message);
+          failures.push(label);
+        } else {
+          wiped[label] = count ?? 0;
+        }
+      } catch (err: any) {
+        console.warn(`[delete-account] wipe ${label} threw:`, err?.message || err);
+        failures.push(label);
+      }
+    };
+
+    // --- Everything the account owns (service role bypasses RLS) ---
+    // Shared reference data (exam_options, class_options, syllabus_chapters) and
+    // the audit trail (audit_logs) are deliberately NOT touched: they belong to
+    // the platform, not to the departing account. Chat channels are shared
+    // between participants, so they stay — but every message the user sent is
+    // removed, leaving no authored content behind.
+    await wipe('test_attempts', 'user_id', 'testAttempts');
+    await wipe('daily_goals', 'user_id', 'dailyGoals');
+    await wipe('bookmarks', 'user_id', 'bookmarks');
+    await wipe('tests', 'author_id', 'tests');
+    await wipe('questions', 'author_id', 'questions');
+    await wipe('questions', 'teacher_id', 'questionsByTeacher');
+    await wipe('chat_messages', 'sender_id', 'chatMessages');
+    await wipe('marketplace_items', 'author_id', 'marketplaceItems');
+    await wipe('flashcards', 'user_id', 'flashcards');
+    await wipe('mind_maps', 'user_id', 'mindMaps');
+    await wipe('study_sessions', 'user_id', 'studySessions');
+    await wipe('study_friends', 'user_id', 'friends');
+    await wipe('study_friends', 'friend_id', 'friendsOf');
+    await wipe('study_groups', 'user_id', 'studyGroups');
+    await wipe('forum_threads', 'user_id', 'forumThreads');
+    await wipe('student_syllabus_records', 'student_id', 'syllabusRecords');
+    await wipe('ai_usage_log', 'user_id', 'aiUsage');
+    // The institution row is keyed by the auth uid (see AppContext write-through).
+    await wipe('institution_profile', 'id', 'institution');
+    await wipe('profiles', 'id', 'profile');
+
+    // --- Uploaded files under the user's own folder (best-effort) ---
+    try {
+      const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'uploads';
+      const { data: listed } = await admin.storage.from(bucket).list(uid, { limit: 1000 });
+      if (listed?.length) {
+        const paths = listed.map((f: { name: string }) => `${uid}/${f.name}`);
+        const { error: rmError } = await admin.storage.from(bucket).remove(paths);
+        if (rmError) {
+          console.warn('[delete-account] storage wipe failed:', rmError.message);
+          failures.push('uploads');
+        } else {
+          wiped.uploads = paths.length;
+        }
+      }
+    } catch (err: any) {
+      console.warn('[delete-account] storage wipe threw:', err?.message || err);
+      failures.push('uploads');
+    }
+
+    // --- The auth identity itself, LAST — after this the account is gone ---
+    try {
+      const { error } = await (admin.auth.admin as any).deleteUser(uid);
+      if (error) {
+        console.warn('[delete-account] admin.deleteUser failed:', error.message);
+        failures.push('authUser');
+      }
+    } catch (err: any) {
+      console.warn('[delete-account] admin.deleteUser threw:', err?.message || err);
+      failures.push('authUser');
+    }
+
+    console.info(
+      `[delete-account] wiped ${uid} (rows=${JSON.stringify(wiped)}` +
+        (failures.length ? `, failures=${failures.join(',')}` : ', clean') +
+        ')'
+    );
+    res.json({ ok: true, wiped, failures });
+  } catch (err: any) {
+    console.error('[delete-account] Error:', err);
+    res.status(500).json({ ok: false, error: 'Account deletion failed. Please try again.' });
   }
 });
 

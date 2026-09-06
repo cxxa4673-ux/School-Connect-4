@@ -238,6 +238,12 @@ const AppShell: React.FC = () => {
   const { currentView, isAuthLoading, isAuthenticated, needsOnboarding } = useApp();
   // Resolved unconditionally so hook order never changes between renders.
   const activeView = useActiveViewElement();
+  // The content column owns its own scroll (see below) — every navigation
+  // starts at the top instead of inheriting the previous view's position.
+  const mainRef = React.useRef<HTMLElement>(null);
+  React.useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [currentView]);
 
   // Full-screen gates take over the whole window (no sidebar/navbar chrome).
   if (isAuthLoading) {
@@ -259,14 +265,18 @@ const AppShell: React.FC = () => {
   const showAssistant = !NO_ASSISTANT_VIEWS.has(currentView);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    // Fixed viewport-height shell: the PAGE never scrolls. The sidebar stays
+    // pinned in place with its own internal scrollbar, and the content column
+    // scrolls independently — so a long dashboard can never drag the sidebar
+    // away or leave a dead gap behind it.
+    <div className="h-screen supports-[height:100dvh]:h-[100dvh] bg-slate-950 text-slate-100 flex flex-col overflow-hidden">
       {/* ✨ Animation: navbar slides down from top on load (0.6s) */}
       <Navbar />
 
-      <div className="flex flex-1 min-h-0">
+      <div className="flex flex-1 min-h-0 overflow-hidden">
         <Sidebar />
 
-        <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10">
+        <main ref={mainRef} className="flex-1 min-w-0 min-h-0 overflow-y-auto custom-scrollbar px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10">
           {/* ✨ Animation: AnimatePresence cross-fades between dashboards/views; Suspense is inside the keyed transition so a loading chunk always shows a spinner, never a blank area */}
           <AnimatePresence mode="wait">
             <PageTransition key={currentView}>

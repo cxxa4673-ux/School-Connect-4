@@ -146,7 +146,7 @@ export const Navbar: React.FC = () => {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: navbarSlideDuration, ease: [0.22, 1, 0.36, 1] }}
-      className="sticky top-0 z-40 bg-slate-900 border-b border-slate-800 text-slate-100 shadow-md"
+      className="sticky top-0 z-40 shrink-0 bg-slate-900 border-b border-slate-800 text-slate-100 shadow-md"
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 h-14 flex items-center justify-between gap-2">
         {/* Brand & 3-Line Menu Toggle */}
