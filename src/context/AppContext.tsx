@@ -39,7 +39,7 @@ import {
   TeacherDirectoryItem,
   StudentParentDirectoryItem,
 } from '../data/mockData';
-import { signup, signin, signout, signInWithGoogle, signInWithGithub, restoreLocalSession, createLocalDevSession, clearSession, ensureProfile, verifyCurrentUserPassword, revalidateSession, completeFirebaseGoogleRedirect, SignupPayload, AuthResult } from '../services/authService';
+import { signup, signin, signout, signInWithGoogle, signInWithGithub, restoreLocalSession, clearSession, ensureProfile, verifyCurrentUserPassword, revalidateSession, completeFirebaseGoogleRedirect, SignupPayload, AuthResult } from '../services/authService';
 import { VIEW_PARAM, syncViewToUrl, viewFromUrl } from '../lib/viewRoute';
 import { sendAIChatMessage } from '../services/aiService';
 import { validateLinkedId } from '../lib/validate';
@@ -59,7 +59,7 @@ import {
 } from '../lib/userScope';
 import { fetchCollection, fetchQuestionsSafe, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete } from '../services/dataService';
 import { subscribeToChatMessages, subscribeAuth, createTypingPresence } from '../lib/supabase';
-import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive } from '../lib/config';
+import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive, clearDemoArtifacts } from '../lib/config';
 import { preloadFirebaseAuth } from '../firebaseClient';
 import { trackEvent } from '../lib/analytics';
 
@@ -319,10 +319,12 @@ interface AppContextType {
 export const AppContext = createContext<AppContextType | undefined>(undefined);
 
 /**
- * Decide whether the only stored session at mount is the *seeded demo* profile
- * (Aarav) while demo mode was NOT explicitly requested (?demo=1 or the per-tab
- * flag). When true the caller clears it so the app opens on the clean login
- * page instead of the stale demo dashboard.
+ * Decide whether the stored session at mount is the *seeded demo* profile
+ * (Aarav). When true the caller clears it so the app opens on the clean login
+ * page instead of a demo dashboard.
+ *
+ * Demo mode has been removed, so `wantsDemo` is always passed as false by the
+ * app; the parameter is kept only so the rule itself stays testable.
  *
  * Real accounts are never cleared: `buildProfile()` assigns `user_<timestamp>`,
  * which never collides with the demo's fixed id (`user_stu_1`).
@@ -1073,10 +1075,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // No Supabase session: fall back to the local/demo session, if any.
           const localSess = restoreLocalSession();
           console.info(`[auth] no Supabase session (localSession=${Boolean(localSess)})`);
-          // The explicit demo (?demo=1 / "Explore demo" button) lives entirely
-          // in localStorage. Supabase legitimately reports "no session" for it,
-          // so this null event must NOT sign the demo visitor out — the local
-          // demo session below keeps them authenticated.
+          // A local-mode session (no Supabase project configured) lives
+          // entirely in localStorage. Supabase legitimately reports "no session"
+          // for it, so this null event must NOT sign that visitor out.
           setIsAuthenticated(!!localSess);
           if (localSess) setCurrentUser(localSess);
         }
@@ -1116,18 +1117,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     let cancelled = false;
 
     const check = async () => {
-      // The local demo session (?demo=1 / "Explore demo") lives entirely in
-      // localStorage and has NO Supabase token. Asking the Supabase server to
-      // validate it always returns "Auth session missing", which used to sign
-      // the demo visitor straight back out to the login page. Skip the server
-      // poll whenever the current session is the local/demo one.
+      // A local-mode session lives entirely in localStorage and has NO
+      // Supabase token. Asking the Supabase server to validate it always
+      // returns "Auth session missing", which would sign that visitor straight
+      // back out to the login page. Skip the poll for local sessions.
       if (restoreLocalSession()) return;
 
       const { valid, reason } = await revalidateSession();
       if (cancelled || valid) return;
-      // A local/demo session may have appeared while the server check was in
-      // flight (e.g. the ?demo=1 auto-login on this same tick). Re-check so we
-      // never sign that freshly-created demo session out.
+      // A local session may have appeared while the server check was in
+      // flight. Re-check so we never sign a freshly-created session out.
       if (restoreLocalSession()) return;
 
       console.warn(`[auth] server rejected the session (${reason}); signing out`);
@@ -1197,32 +1196,35 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [currentUser.linkedChildIds, currentUser.name, currentUser.role]);
 
   // -------------------------------------------------------------------------
-  // DEV-ONLY auto-login.
+  // Boot session restore. (Demo mode has been removed.)
   //
-  // `npm run dev` opens straight on the dashboard with the seeded demo student —
-  // no credentials to type. It is compiled out of production builds because
-  // `import.meta.env.DEV` is statically false there, and it runs at most once per
-  // page load so logging out still lands you on the login page.
+  // There is no auto-login any more: no `?demo=1`, no `sc_dev_demo` flag, no
+  // seeded demo student in dev builds. Every visitor — locally and in
+  // production — starts on the login page and must sign in for real.
+  //
+  // All this effect does is (a) scrub demo leftovers a previous build stored in
+  // this browser, and (b) let a genuine local session (used when no Supabase
+  // project is configured) through without re-authenticating.
   // -------------------------------------------------------------------------
-  const [isDevAutoLogin, setIsDevAutoLogin] = useState(false);
+  const [isDevAutoLogin] = useState(false);
   const devAutoLoginDoneRef = useRef(false);
   useEffect(() => {
     if (devAutoLoginDoneRef.current) return;
     devAutoLoginDoneRef.current = true;
 
-    const wantsDemo =
-      new URLSearchParams(window.location.search).get('demo') === '1' ||
-      sessionStorage.getItem('sc_dev_demo') === '1';
+    // Drop `sc_dev_demo` / `?demo=1` so an old bookmark or a tab that once ran
+    // the demo cannot resurrect it.
+    clearDemoArtifacts();
 
     const restored = restoreLocalSession();
 
-    // If the only stored session is the seeded demo profile (Aarav) and demo
-    // mode was NOT explicitly requested, drop it. This is what made the site
-    // open straight on the demo dashboard and made real logins fail with "No
-    // matching demo account" — the stale demo session occupied the session key.
-    // A real sign-up never uses this id (buildProfile uses `user_<timestamp>`),
-    // so genuine accounts are untouched.
-    if (shouldClearStaleDemoOnMount(restored, wantsDemo)) {
+    // If the stored session is the seeded demo profile (Aarav), drop it: demo
+    // sessions no longer exist, and leaving it in place would open the app on
+    // the demo dashboard and make real logins fail with "No matching demo
+    // account" — the stale demo session occupies the session key. A real
+    // sign-up never uses this id (buildProfile uses `user_<timestamp>`), so
+    // genuine accounts are untouched.
+    if (shouldClearStaleDemoOnMount(restored, false)) {
       clearSession();
       setIsAuthenticated(false);
       setCurrentUser(INITIAL_PROFILES.student);
@@ -1230,50 +1232,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return;
     }
 
-    // A real session — or an explicitly requested demo session — always wins.
-    // (We deliberately do NOT return on Supabase mode for an explicit demo
-    // request: the preview environment ships with a sample Supabase project
-    // that can't create accounts, so the ?demo=1 escape hatch must still open
-    // the demo dashboards rather than trapping the visitor on the login page.)
-    if (restored && !(getStorageModeFromConfig() === 'supabase' && wantsDemo)) {
-      // No demo override and a session is present: nothing else to do, but
-      // still make sure the loading gate clears (the auth effect normally does).
-      setIsAuthLoading(false);
-      return;
+    // A real session wins. In local mode (no Supabase project) nothing else
+    // will ever hydrate it — `subscribeAuth` is a no-op without a client — so
+    // the stored profile is applied here.
+    if (restored) {
+      setCurrentUser(restored);
+      setIsAuthenticated(true);
+      setNeedsOnboarding(!isOnboardingComplete(restored.id));
     }
-
-    // No stored session (or an explicit demo request). Beyond this point we
-    // set up the seeded demo session. This is available in development always,
-    // and in production when explicitly requested via ?demo=1 / the demo button
-    // so the hosted preview can showcase the dashboards without a real backend.
-    if (!wantsDemo) {
-      setIsAuthLoading(false);
-      return;
-    }
-
-    const devProfile = INITIAL_PROFILES.student;
-    // Persist it as a real local session so the Supabase "no session" event that
-    // fires on mount cannot immediately sign the developer back out.
-    createLocalDevSession(devProfile);
-    markOnboardingComplete(devProfile.id);
-    console.info(
-      `[dev] auto-login as ${devProfile.email} — demo mode (?demo=1). ` +
-      'Sign out to reach the login page.'
-    );
-    setCurrentUser(devProfile);
-    setNeedsOnboarding(false);
-    setIsAuthenticated(true);
-    setIsDevAutoLogin(true);
     setIsAuthLoading(false);
   }, []);
 
   // Switch role helper
   const switchRole = (role: UserRole) => {
-    // Role switching is a DEMO convenience (a real Supabase account's role comes
-    // from its authenticated profile) — allowed in demo/dev sessions, and also
-    // for real institution admins, who legitimately own that control. The exact
-    // rule is mirrored by the UI gates (Navbar role button, ProfileModal
-    // "Switch Role") so they never disagree.
+    // Role switching is now ONLY an institution admin's control — a real
+    // account's role comes from its authenticated profile. (It used to be open
+    // to any demo/dev session; demo mode is gone.) The exact rule is mirrored by
+    // the UI gates (Navbar role button, ProfileModal "Switch Role") so they
+    // never disagree.
     if (!isDemoSessionActive() && currentUser.role !== 'institution_admin') return;
     if (INITIAL_PROFILES[role]) {
       setCurrentUser(INITIAL_PROFILES[role]);
@@ -1491,7 +1467,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const logoutAccount = async (): Promise<void> => {
     await signout();
-    // Drop the opt-in demo flag so sign-out returns to the clean login page.
+    // Scrub any leftover demo flag from an older build so sign-out always
+    // returns to the clean login page.
     sessionStorage.removeItem('sc_dev_demo');
     setIsAuthenticated(false);
     // Reset to the default guest template so no private data lingers on screen.

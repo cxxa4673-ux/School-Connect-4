@@ -10,16 +10,19 @@ import { render, screen, waitFor, cleanup, act } from '@testing-library/react';
  * Whole-app boot test.
  *
  * The point of this file is the thing no unit test can prove: that `<App />`
- * actually mounts in a browser-like environment with the real providers, that the
- * demo session unlocks the shell, and that every newly added view is reachable at
- * its `?view=` URL and renders something other than the error boundary. The app
- * shipped once with a broken App.tsx that type-checked fine — that is exactly the
- * class of bug this catches.
+ * actually mounts in a browser-like environment with the real providers, that a
+ * signed-in session unlocks the shell, and that every newly added view is
+ * reachable at its `?view=` URL and renders something other than the error
+ * boundary. The app shipped once with a broken App.tsx that type-checked fine —
+ * that is exactly the class of bug this catches.
+ *
+ * It boots a REAL account (demo mode was removed: there is no `?demo=1`
+ * auto-login and the seeded demo profile is discarded on mount).
  */
 
 vi.mock('../../services/analytics', () => ({ trackEvent: vi.fn(), initAnalytics: vi.fn() }));
 
-// Force local/demo mode regardless of the developer's .env: with a Supabase URL
+// Force local (no-backend) mode regardless of the developer's .env: with a Supabase URL
 // present the app spends the whole test waiting on network calls that cannot
 // succeed in a sandbox, and the point (does the UI mount?) gets lost.
 vi.stubEnv('VITE_SUPABASE_URL', '');
@@ -29,12 +32,18 @@ const go = (view: string) => {
   window.history.replaceState({}, '', `/?view=${view}`);
 };
 
+/** A genuine (non-seeded) account, the only kind that can hold a session now. */
+const TEST_USER = {
+  id: 'user_boot_test_1',
+  name: 'Riya Nair',
+  email: 'riya.boot@example.com',
+  role: 'student' as const,
+  accountType: 'independent' as const,
+};
+
 beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
-  // The demo profile is only allowed to sign itself in when demo mode was asked
-  // for; without this flag the app correctly discards it as a stale session.
-  sessionStorage.setItem('sc_dev_demo', '1');
   go('dashboard');
 });
 
@@ -45,7 +54,9 @@ afterEach(() => {
 const boot = async () => {
   const { createLocalDevSession } = await import('../../services/authService');
   const { INITIAL_PROFILES } = await import('../../data/mockData');
-  createLocalDevSession(INITIAL_PROFILES.student);
+  const { markOnboardingComplete } = await import('../../context/AppContext');
+  createLocalDevSession({ ...INITIAL_PROFILES.student, ...TEST_USER });
+  markOnboardingComplete(TEST_USER.id);
 
   const App = (await import('../../App')).default;
   let utils!: ReturnType<typeof render>;
@@ -64,13 +75,12 @@ const expectRealContent = () => {
   expect((document.body.textContent || '').trim().length).toBeGreaterThan(200);
 };
 
-describe('App boot (demo session, real providers)', () => {
+describe('App boot (real session, real providers)', () => {
   it('mounts and shows the signed-in shell instead of the login screen', async () => {
     await boot();
     await waitFor(
-      async () => {
-        const { INITIAL_PROFILES } = await import('../../data/mockData');
-        expect(document.body.textContent).toContain(INITIAL_PROFILES.student.name.split(' ')[0]);
+      () => {
+        expect(document.body.textContent).toContain(TEST_USER.name.split(' ')[0]);
       },
       { timeout: 12000 }
     );

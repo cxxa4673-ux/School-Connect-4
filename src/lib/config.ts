@@ -111,25 +111,45 @@ export const getStorageMode = (): 'supabase' | 'local' =>
   isSupabaseConfigured() ? 'supabase' : 'local';
 
 /**
- * True when role switching / demo-only affordances should be available.
+ * Demo mode is OFF — permanently, in every build.
  *
- * Role switching is a DEMO convenience (a real Supabase account's role comes
- * from its authenticated profile). It is enabled in any of these cases:
- *   - local/demo data mode (no backend configured), OR
- *   - a development build (import.meta.env.DEV), OR
- *   - the visitor explicitly launched the demo (?demo=1 / "Explore demo"),
- *     flagged per-tab in sessionStorage so the hosted preview can let a
- *     visitor browse every role dashboard without a live backend.
+ * This used to return true for local/demo data mode, for any dev build, and for
+ * a per-tab `sc_dev_demo` flag set by the "Preview the demo dashboards" button.
+ * That is what put the site in demo mode: seeded demo dashboards, a role
+ * switcher for anyone, and a "demo mode" note under the Google button.
  *
- * Keep this in lock-step with switchRole() in context/AppContext.tsx — this
- * decides whether the control is shown, switchRole() enforces it.
+ * The demo entry points are gone (no ?demo=1 auto-login, no preview button), so
+ * this reports false everywhere. It is kept as a function — rather than deleted
+ * — because the role-switch UI and switchRole() both read it, and the honest
+ * answer for every visitor now is "this is not a demo session".
+ *
+ * Role switching therefore remains only where it is a real feature: an
+ * authenticated institution admin (see switchRole() in context/AppContext.tsx).
+ *
+ * NOTE: this says nothing about STORAGE. With no Supabase project configured
+ * the data layer still falls back to localStorage (getStorageMode() === 'local')
+ * — that is an unconfigured backend, not a demo session.
  */
-export const isDemoSessionActive = (): boolean => {
-  if (getStorageMode() === 'local') return true;
-  if (import.meta.env?.DEV) return true;
+export const isDemoSessionActive = (): boolean => false;
+
+/**
+ * Remove any demo session artefacts a previous build left in this browser.
+ *
+ * Visitors who tapped the old "Preview the demo dashboards" button still carry
+ * `sc_dev_demo` in sessionStorage; without this they would keep booting into
+ * demo behaviour after the demo was removed. Called once on app mount.
+ */
+export const clearDemoArtifacts = (): void => {
   try {
-    return typeof window !== 'undefined' && sessionStorage.getItem('sc_dev_demo') === '1';
+    if (typeof window === 'undefined') return;
+    sessionStorage.removeItem('sc_dev_demo');
+    // Strip ?demo=1 from the address bar so a bookmarked demo link is inert.
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('demo')) {
+      url.searchParams.delete('demo');
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+    }
   } catch {
-    return false;
+    /* storage/history unavailable — nothing to clean up */
   }
 };

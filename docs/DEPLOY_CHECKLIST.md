@@ -27,8 +27,17 @@ SUPABASE_STORAGE_BUCKET=uploads
 SUPABASE_SUBSCRIBE=false
 ```
 
-> Abhi `.env` me ye `VITE_SUPABASE_*` khali hain. Inhe bhare bina site demo mode
-> me rahegi aur Google login off rahega.
+> **Ye do lines sabse zaroori hain.** `VITE_SUPABASE_URL` aur
+> `VITE_SUPABASE_ANON_KEY` build ke waqt bundle me bake hote hain. Agar Vercel me
+> ye set nahi hain, to live site bina backend ke chalti hai: accounts sirf usi
+> browser me rehte hain aur Supabase wala Google login off rehta hai (browser
+> console me `[config] No Supabase project in this build` warning aayega).
+>
+> Inhe add karne ke baad **Redeploy** zaroor karein — sirf variable save karne se
+> purana bundle nahi badalta.
+>
+> (Demo mode ab app se hata diya gaya hai: koi `?demo=1` auto-login ya demo
+> dashboard button nahi hai. Backend na hone par bhi ab demo session nahi banta.)
 
 ### Firebase (real SMS OTP)
 
@@ -137,6 +146,13 @@ Leave these empty unless you are doing local testing.
 
 3. **Authentication → Providers → Google**:
    - `Enable Google`: ON
+
+   > **Fallback:** agar Supabase me Google off ya galat configure hai, to app
+   > apne aap Firebase Google par shift ho jati hai (agar `VITE_FIREBASE_*` set
+   > hain). Ye teen jagah hota hai: click se pehle provider probe, click par
+   > error/URL missing, aur redirect wapas aane par `?error=…`. User ko sirf
+   > "Finishing Google Sign-In" spinner dikhta hai. Cancel karne par kabhi retry
+   > nahi hota.
    - Add your Google OAuth **Client ID** and **Client Secret** from Google Cloud
      Console.
 

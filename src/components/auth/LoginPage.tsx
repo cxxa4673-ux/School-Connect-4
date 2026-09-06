@@ -1,6 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { GraduationCap, Loader2, RotateCcw, ShieldCheck, Sparkles, XCircle } from 'lucide-react';
 import { AuthCard } from './AuthCard';
+import { AppContext } from '../../context/AppContext';
+import { isFirebaseConfigured } from '../../lib/config';
+import { readOAuthErrorFromUrl, shouldAutoFallbackToFirebase } from '../../lib/oauthErrors';
+import { signInWithGoogleViaFirebase, clearGoogleRoute } from '../../services/authService';
 // The standalone two-tab spec card stays reachable behind an explicit opt-in
 // (`?auth=standalone` or a stored choice); everyone else gets the dark card.
 import StandaloneAuthForm from '../AuthForm';
@@ -33,25 +37,32 @@ function clearOAuthUrl() {
   }
 }
 
-/** Reads an OAuth failure the provider returned in the redirect URL. */
-function readOAuthErrorFromUrl(): string {
-  if (typeof window === 'undefined') return '';
-  const raw = `${window.location.search}&${(window.location.hash || '').replace(/^#/, '')}`;
-  const params = new URLSearchParams(raw);
-  const code = params.get('error_code') || params.get('error') || '';
-  if (!code) return '';
-  const description = params.get('error_description') || '';
-  const friendly: Record<string, string> = {
-    access_denied: 'You cancelled the Google sign-in. Nothing was changed.',
-    unauthorized_client: 'Google sign-in is not enabled for this app yet.',
-    invalid_request: 'Google rejected the sign-in request. Please try again.',
-    server_error: 'Google could not complete the sign-in. Please try again.',
-    temporarily_unavailable: 'Google is temporarily unavailable. Please try again shortly.',
-  };
-  return friendly[code] || description || `Google sign-in failed (${code}).`;
+/**
+ * `processing` — a Supabase OAuth handshake is in flight.
+ * `switching`  — Supabase failed; the same Google sign-in is being completed
+ *                through Firebase instead (the automatic fallback).
+ * `error`      — both routes are out, or the user cancelled.
+ */
+type OauthPhase = 'idle' | 'processing' | 'switching' | 'error';
+
+/** Only ever fall back once per page load, so a broken loop cannot form. */
+const FALLBACK_TRIED_KEY = 'sc_google_fb_fallback';
+
+function fallbackAlreadyTried(): boolean {
+  try {
+    return sessionStorage.getItem(FALLBACK_TRIED_KEY) === '1';
+  } catch {
+    return false;
+  }
 }
 
-type OauthPhase = 'idle' | 'processing' | 'error';
+function markFallbackTried(): void {
+  try {
+    sessionStorage.setItem(FALLBACK_TRIED_KEY, '1');
+  } catch {
+    /* ignore */
+  }
+}
 
 /** Explicit opt-in to the old spec card; the dark card is the default. */
 function readStandaloneOptIn(): boolean {
@@ -79,25 +90,84 @@ export const LoginPage: React.FC = () => {
    */
   const [oauthPhase, setOauthPhase] = useState<OauthPhase>(() => {
     if (typeof window === 'undefined') return 'idle';
-    const hasHash =
-      window.location.hash.includes('access_token=') || window.location.hash.includes('id_token=');
-    const hasCode = window.location.search.includes('code=');
-    return hasHash || hasCode ? 'processing' : 'idle';
+    const hash = (window.location.hash || '').replace(/^#/, '');
+    const hasHash = hash.includes('access_token=') || hash.includes('id_token=');
+    // `has('code')` is exact on purpose: the old `search.includes('code=')` also
+    // matched `error_code=`, so whether a failed redirect was noticed at all
+    // depended on which error params the provider happened to send.
+    const hasCode = new URLSearchParams(window.location.search).has('code');
+    const hasError = Boolean(readOAuthErrorFromUrl().code);
+    return hasHash || hasCode || hasError ? 'processing' : 'idle';
   });
   const [oauthError, setOauthError] = useState('');
+
+  const app = useContext(AppContext);
+
+  /**
+   * Finish the sign-in through Firebase after Supabase failed.
+   *
+   * This is the third and last fallback point (the other two live in
+   * `signInWithGoogle`): the click already left the site, Supabase bounced the
+   * user back with an error, and without this they would be staring at "Google
+   * sign-in did not complete" even though Firebase can log them in right now.
+   *
+   * A popup opened here has no user gesture behind it and browsers may block
+   * it — `signInWithGoogleViaFirebase()` already answers that by switching to
+   * the redirect flow, which needs no gesture. In that case it resolves with
+   * `{ ok: true }` and no user while the browser navigates, so the spinner is
+   * deliberately left up.
+   */
+  const finishWithFirebase = React.useCallback(
+    async (why: string) => {
+      markFallbackTried();
+      clearOAuthUrl();
+      setOauthPhase('switching');
+      console.warn(`[auth] Supabase Google failed (${why}) — completing with Firebase.`);
+
+      const result = await signInWithGoogleViaFirebase();
+      clearGoogleRoute();
+
+      if (result.ok && result.user) {
+        app?.applyAuthResult(result);
+        setOauthPhase('idle');
+        return;
+      }
+      if (result.ok) return; // redirect flow in progress — keep the spinner up
+
+      setOauthError(
+        `${why} We also tried Firebase and it could not finish: ${result.error || 'unknown error'}`
+      );
+      setOauthPhase('error');
+    },
+    [app]
+  );
 
   useEffect(() => {
     if (oauthPhase !== 'processing') return;
 
-    const providerError = readOAuthErrorFromUrl();
-    if (providerError) {
-      setOauthError(providerError);
+    const { code, message } = readOAuthErrorFromUrl();
+    if (code) {
+      // A provider/config failure is the deployment's fault, not the visitor's:
+      // shift to Firebase instead of showing a dead end. A deliberate cancel is
+      // never retried.
+      if (shouldAutoFallbackToFirebase(code) && isFirebaseConfigured() && !fallbackAlreadyTried()) {
+        void finishWithFirebase(message);
+        return;
+      }
+      setOauthError(message);
       setOauthPhase('error');
       clearOAuthUrl();
+      clearGoogleRoute();
       return;
     }
 
     const t = setTimeout(() => {
+      // The handshake never completed (no error came back either). Same rule:
+      // try the other provider before giving up on the user.
+      if (isFirebaseConfigured() && !fallbackAlreadyTried()) {
+        void finishWithFirebase('Supabase did not finish the Google handshake in time.');
+        return;
+      }
       setOauthError(
         'We could not finish signing you in with Google. The sign-in was interrupted or blocked before it completed. Please try again.'
       );
@@ -106,7 +176,7 @@ export const LoginPage: React.FC = () => {
     }, OAUTH_TIMEOUT_MS);
 
     return () => clearTimeout(t);
-  }, [oauthPhase]);
+  }, [oauthPhase, finishWithFirebase]);
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6 font-sans relative overflow-hidden">
@@ -120,7 +190,7 @@ export const LoginPage: React.FC = () => {
         <p className="text-sm text-slate-400 mt-1.5">CBT &amp; AI Academic Ecosystem</p>
       </div>
 
-      {oauthPhase === 'processing' ? (
+      {oauthPhase === 'processing' || oauthPhase === 'switching' ? (
         <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 space-y-6 text-center shadow-2xl relative z-10 animate-scaleUp">
           <div className="relative mx-auto w-16 h-16 flex items-center justify-center">
             <div className="absolute inset-0 rounded-full bg-blue-500/20 animate-ping" />
@@ -131,10 +201,12 @@ export const LoginPage: React.FC = () => {
           <div className="space-y-2">
             <h2 className="text-xl font-bold text-slate-100 flex items-center justify-center gap-2">
               <Sparkles className="w-5 h-5 text-amber-400" />
-              Completing Google Sign-In
+              {oauthPhase === 'switching' ? 'Finishing Google Sign-In' : 'Completing Google Sign-In'}
             </h2>
             <p className="text-xs text-slate-400 max-w-xs mx-auto leading-relaxed">
-              Validating your Google security handshake and preparing your customized academic dashboard...
+              {oauthPhase === 'switching'
+                ? 'That route was unavailable, so we are completing the same Google sign-in through our backup provider. Keep this tab open.'
+                : 'Validating your Google security handshake and preparing your customized academic dashboard...'}
             </p>
           </div>
           <div className="py-2.5 px-4 rounded-xl bg-slate-800/60 border border-slate-700/50 flex items-center justify-center gap-2 text-xs text-slate-300">
@@ -189,20 +261,10 @@ export const LoginPage: React.FC = () => {
         </div>
       )}
 
-      {/* Quiet demo entry for reviewers — no account needed. */}
-      <button
-        type="button"
-        onClick={() => {
-          sessionStorage.setItem('sc_dev_demo', '1');
-          window.location.href = '/?demo=1';
-        }}
-        className="mt-4 text-[11px] font-semibold text-slate-500 hover:text-slate-300 transition inline-flex items-center gap-1.5 relative z-10"
-      >
-        <Sparkles className="w-3.5 h-3.5" />
-        Just exploring? Preview the demo dashboards
-      </button>
+      {/* Demo mode removed: no "preview the demo dashboards" entry any more.
+          Every visitor signs in with a real account (Google, email or mobile). */}
 
-      <p className="text-center text-[11px] text-slate-600 mt-2 relative z-10">
+      <p className="text-center text-[11px] text-slate-600 mt-4 relative z-10">
         © {new Date().getFullYear()} School-Connect · Secure Academic CBT Platform
       </p>
     </div>

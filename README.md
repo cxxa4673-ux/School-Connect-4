@@ -32,10 +32,28 @@ npm run build      # production build
 
 ## Two operating modes
 
-The app runs in **demo mode** out of the box (all data in localStorage, no
-backend needed). To enable a real backend with accounts and cross-device sync,
-copy `.env.example` → `.env` and fill in your **Supabase** URL + anon key and
-**Gemini** API key. See `docs/ARCHITECTURE.md` for the full guide.
+**Demo mode has been removed.** There is no `?demo=1` auto-login, no seeded demo
+student, and no "preview the demo dashboards" button: every visitor — locally and
+in production — signs in with a real account (Google, email or mobile OTP).
+
+What remains is a **storage mode**, decided purely by whether a backend is
+configured (`src/lib/config.ts`):
+
+| Mode | When | What it means |
+| --- | --- | --- |
+| `supabase` | `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` are set at **build** time | Real accounts, cross-device sync, Supabase Google OAuth |
+| `local` | either variable is empty | No backend: accounts and data stay in that one browser, Google falls back to Firebase (if `VITE_FIREBASE_*` is set). The console logs a warning on boot. |
+
+**Google sign-in never depends on one of them.** `signInWithGoogle()` routes to
+Supabase OAuth when the project has Google enabled and to Firebase otherwise,
+switching automatically at three points: a pre-flight provider probe, a failed
+click, and a redirect that comes back with `?error=…`. A deliberate cancel is
+never retried. See `src/services/authService.ts` and `src/lib/oauthErrors.ts`.
+
+Because these are `VITE_` variables they are baked in when the bundle is built,
+so setting them **after** a deploy does nothing until you rebuild. On Vercel:
+Settings → Environment Variables → add both → **Redeploy**. See
+`docs/DEPLOY_CHECKLIST.md`.
 
 ## Project map
 
