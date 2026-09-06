@@ -23,7 +23,13 @@
 
 import type { Session, User } from '@supabase/supabase-js';
 import { UserProfile, UserRole, ExamType } from '../types';
-import { getStorageMode, isFirebaseConfigured } from '../lib/config';
+import {
+  getStorageMode,
+  isFirebaseConfigured,
+  isSupabaseConfigured,
+  getSupabaseUrl,
+  getSupabaseAnonKey,
+} from '../lib/config';
 import { getSupabase } from '../lib/supabase';
 import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
 import { normalizePhoneE164 } from './phoneAuthService';
@@ -675,33 +681,151 @@ export async function signInWithGoogleViaFirebase(): Promise<AuthResult> {
   }
 }
 
-/** Sign in with Google (OAuth). Redirects the browser; the session lands via `subscribeAuth`. */
+/**
+ * Ask the Supabase project whether the Google provider is actually switched on.
+ *
+ * `/auth/v1/settings` is GoTrue's own public, unauthenticated endpoint (the
+ * dashboard's login page reads it too) and answers with
+ * `{ external: { google: true|false, … } }`. Checking it BEFORE navigating is
+ * what turns "Google is off in Supabase" from a full round-trip that dumps the
+ * user back on an error screen into a decision made in a few hundred
+ * milliseconds, before anything visible happens.
+ *
+ * Returns `null` when the question could not be answered (offline, CORS, slow
+ * network). `null` means "don't know", and the caller must then TRY Supabase —
+ * never assume broken, or one flaky request would divert a perfectly good
+ * Supabase login to Firebase.
+ */
+let googleEnabledProbe: Promise<boolean | null> | null = null;
+
+export async function isSupabaseGoogleEnabled(timeoutMs = 4000): Promise<boolean | null> {
+  if (!isSupabaseConfigured()) return null;
+  if (googleEnabledProbe) return googleEnabledProbe;
+
+  googleEnabledProbe = (async (): Promise<boolean | null> => {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    try {
+      const res = await fetch(`${getSupabaseUrl()}/auth/v1/settings`, {
+        headers: { apikey: getSupabaseAnonKey() },
+        signal: controller?.signal,
+      });
+      if (!res.ok) return null;
+      const settings = (await res.json()) as { external?: Record<string, boolean> };
+      const google = settings?.external?.google;
+      return typeof google === 'boolean' ? google : null;
+    } catch {
+      return null; // unknown — the caller tries Supabase anyway
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  })();
+
+  return googleEnabledProbe;
+}
+
+/** Forget the cached provider probe (used by tests and after a config change). */
+export function resetSupabaseGoogleProbe(): void {
+  googleEnabledProbe = null;
+}
+
+/** Remembers, across the OAuth redirect, that this attempt went through Supabase. */
+const GOOGLE_ROUTE_KEY = 'sc_google_route';
+
+function rememberGoogleRoute(route: 'supabase' | 'firebase'): void {
+  try {
+    sessionStorage.setItem(GOOGLE_ROUTE_KEY, route);
+  } catch {
+    /* private mode — the fallback still works, it just cannot be labelled */
+  }
+}
+
+/** Which provider started the Google attempt the browser is returning from. */
+export function lastGoogleRoute(): string {
+  try {
+    return sessionStorage.getItem(GOOGLE_ROUTE_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+/** Clear the route marker once an attempt has been fully resolved. */
+export function clearGoogleRoute(): void {
+  try {
+    sessionStorage.removeItem(GOOGLE_ROUTE_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+/**
+ * Supabase could not start (or finish) the Google flow — continue with Firebase.
+ *
+ * Every Supabase failure lands here, not just the handful of messages a regex
+ * used to recognise. The old code only fell back when the error text matched
+ * `not enabled|disabled|oauth|…`, so a network hiccup, a 500 from GoTrue or an
+ * unexpected wording left the user on a dead button even though a working
+ * Firebase Google login was sitting right there.
+ */
+async function googleFallbackToFirebase(reason: string): Promise<AuthResult> {
+  if (!isFirebaseConfigured()) {
+    return {
+      ok: false,
+      error:
+        `Google sign-in could not be started through Supabase (${reason}). ` +
+        'Enable the Google provider in the Supabase dashboard, or add the VITE_FIREBASE_* values ' +
+        'so the app can complete Google sign-in through Firebase instead. ' +
+        'Email and mobile OTP work in the meantime.',
+    };
+  }
+  console.warn(`[auth] Supabase Google unavailable (${reason}) — switching to Firebase.`);
+  rememberGoogleRoute('firebase');
+  return signInWithGoogleViaFirebase();
+}
+
+/**
+ * Sign in with Google.
+ *
+ * Route: Supabase OAuth when the project has Google enabled, otherwise Firebase
+ * — automatically, without the user having to know which backend a deployment
+ * happens to use. The switch happens at three separate points, because a Google
+ * flow can break at three separate points:
+ *
+ *   1. before anything happens — the provider probe says Google is off;
+ *   2. on the click — `signInWithOAuth` errors or returns no URL;
+ *   3. after the redirect — Supabase bounces back with `?error=…`, which the
+ *      login page detects and finishes through Firebase (see LoginPage).
+ */
 export async function signInWithGoogle(): Promise<AuthResult> {
   const supabase = getSupabase();
   if (getStorageMode() !== 'supabase' || !supabase) {
     // Without a Supabase project we can still offer a real Google account login
     // through Firebase. This is what the deployment uses until Supabase is wired up.
+    rememberGoogleRoute('firebase');
     return signInWithGoogleViaFirebase();
   }
+
+  // (1) Pre-flight: is Google actually switched on in this Supabase project?
+  if (isFirebaseConfigured() && (await isSupabaseGoogleEnabled()) === false) {
+    return googleFallbackToFirebase('the Google provider is disabled in this Supabase project');
+  }
+
   try {
-    const { error } = await supabase.auth.signInWithOAuth({
+    // `skipBrowserRedirect` hands us the authorize URL instead of navigating
+    // immediately, so a missing/failed URL is still recoverable here rather than
+    // being a blank page the user has to back out of.
+    const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: window.location.origin + '/' },
+      options: { redirectTo: window.location.origin + '/', skipBrowserRedirect: true },
     });
-    if (error) {
-      const msg = (error.message || '').replace(/_/g, ' ');
-      const providerNotEnabled =
-        /not enabled|provider not enabled|disabled|oauth|invalid request|redirect/i.test(msg);
-      // If Supabase is configured but Google is switched off there, fall back to
-      // Firebase rather than leaving the user on a dead Google button.
-      if (providerNotEnabled && isFirebaseConfigured()) {
-        return signInWithGoogleViaFirebase();
-      }
-      return { ok: false, error: error.message };
-    }
+    if (error) return googleFallbackToFirebase(error.message || 'Supabase returned an error');
+    if (!data?.url) return googleFallbackToFirebase('Supabase returned no authorization URL');
+
+    rememberGoogleRoute('supabase');
+    window.location.assign(data.url);
     return { ok: true }; // browser navigates away; the session arrives via onAuthStateChange
   } catch (err) {
-    return { ok: false, error: (err as Error)?.message || 'Google sign-in failed.' };
+    return googleFallbackToFirebase((err as Error)?.message || 'unexpected error');
   }
 }
 

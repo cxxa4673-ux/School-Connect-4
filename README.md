@@ -44,6 +44,12 @@ configured (`src/lib/config.ts`):
 | `supabase` | `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` are set at **build** time | Real accounts, cross-device sync, Supabase Google OAuth |
 | `local` | either variable is empty | No backend: accounts and data stay in that one browser, Google falls back to Firebase (if `VITE_FIREBASE_*` is set). The console logs a warning on boot. |
 
+**Google sign-in never depends on one of them.** `signInWithGoogle()` routes to
+Supabase OAuth when the project has Google enabled and to Firebase otherwise,
+switching automatically at three points: a pre-flight provider probe, a failed
+click, and a redirect that comes back with `?error=…`. A deliberate cancel is
+never retried. See `src/services/authService.ts` and `src/lib/oauthErrors.ts`.
+
 Because these are `VITE_` variables they are baked in when the bundle is built,
 so setting them **after** a deploy does nothing until you rebuild. On Vercel:
 Settings → Environment Variables → add both → **Redeploy**. See

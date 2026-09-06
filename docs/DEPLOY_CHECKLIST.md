@@ -146,6 +146,13 @@ Leave these empty unless you are doing local testing.
 
 3. **Authentication → Providers → Google**:
    - `Enable Google`: ON
+
+   > **Fallback:** agar Supabase me Google off ya galat configure hai, to app
+   > apne aap Firebase Google par shift ho jati hai (agar `VITE_FIREBASE_*` set
+   > hain). Ye teen jagah hota hai: click se pehle provider probe, click par
+   > error/URL missing, aur redirect wapas aane par `?error=…`. User ko sirf
+   > "Finishing Google Sign-In" spinner dikhta hai. Cancel karne par kabhi retry
+   > nahi hota.
    - Add your Google OAuth **Client ID** and **Client Secret** from Google Cloud
      Console.
 
