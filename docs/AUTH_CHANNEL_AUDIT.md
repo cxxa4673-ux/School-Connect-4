@@ -10,6 +10,69 @@ deliver; both are fixed below.
 
 ---
 
+## 0. LIVE PRODUCTION VERDICT — measured, not guessed
+
+PR #15 merged to `main` (commit `9536c1a`), Vercel deployed it, and the new endpoint was then called
+against production at **2026-09-06 20:33 UTC**:
+
+```
+GET https://school-connect-4-bvtv.vercel.app/api/auth/diagnostics
+```
+
+```
+summary: ✅ Google login: supabase
+         ⛔ Email OTP (login / reset code): brevo
+         ❌ Mobile OTP (SMS code): firebase
+```
+
+| Channel | Verdict | What the provider actually said |
+| --- | --- | --- |
+| **Google login** | ✅ **works** | Both routes accepted by Google: Supabase callback `https://igntipwjfzrcyvzikjql.supabase.co/auth/v1/callback` **and** Firebase handler `https://school-connect-4-8e187.firebaseapp.com/__/auth/handler`, OAuth client `393213791581-lcdrndrprrrtfecv75iq6kvet4q0r6gp.apps.googleusercontent.com`. The button prefers the Supabase route. Authorized domains already include `school-connect-4-bvtv.vercel.app`. |
+| **Email OTP** | ⛔ **does NOT deliver** | `Brevo ne API key reject ki (HTTP 401)` — the `EMAIL_API_KEY` stored in Vercel is invalid/revoked. Every login-OTP and password-reset mail from this server is being refused by Brevo. |
+| **SMS OTP** | ❌ **does NOT deliver** | `OPERATION_NOT_ALLOWED : SMS unable to be sent until this region enabled by the app developer` — the Phone provider is switched **on**, but Firebase's **SMS region policy** is blocking the region, so no code reaches any phone. |
+
+Server-side facts reported by the same call: `isProd: true`, Supabase URL + anon key + **service role
+key present** (so OTP login can match real accounts), `emailProvider: brevo`,
+`emailFrom: cxxa4673@gmail.com`, `smtpConfigured: true` (harmless but useless here — see §2),
+`twilioConfigured: false` (so SMS is the Firebase path, not the server path).
+
+**Two fixes were needed to make that report trustworthy, and are in this PR:**
+
+1. The live report said `appOrigin: "http://localhost:3000"` and advised adding `localhost:3000` to
+   Firebase's authorized domains — because it took `ALLOWED_ORIGIN[0]`, which on this deployment is a
+   loopback entry. It now uses the caller's Origin, then the public host the request arrived on
+   (`trust proxy` is on), then a non-loopback configured origin, and never reports a loopback origin
+   in production.
+2. The SMS probe used a **US** test number (`+10000000000`). Firebase's region policy is per-region,
+   so that answer says nothing about Indian users — and it labelled a region-policy block as "Phone
+   provider OFF", sending the owner to a toggle that is already on. The probe now uses the app's own
+   region (`SMS_DEFAULT_COUNTRY_CODE`, default `+91`) with an impossible national part, and the
+   region-policy message is recognised as its own verdict with its own fix steps.
+
+### What the owner must do (only these two things are blocking logins)
+
+**Email — replace the Brevo key (5 minutes):**
+1. Brevo → **SMTP & API → API Keys** → revoke the current key, create a new one with the *Send email*
+   permission (`xkeysib-…`).
+2. Vercel → **Settings → Environment Variables** → set `EMAIL_API_KEY` to the new key
+   (`EMAIL_PROVIDER=brevo`, `EMAIL_FROM_EMAIL=cxxa4673@gmail.com` are already correct).
+3. Vercel → **Deployments → Latest → Redeploy**.
+4. Re-open `/api/auth/diagnostics` → the email row must read `✅ ok`.
+
+**SMS — open the region in Firebase (5 minutes):**
+1. Firebase Console → **Build → Authentication → Sign-in method** → confirm **Phone** is enabled (it is).
+2. **Authentication → Settings → SMS region policy** → choose *Allow for specific regions only* →
+   add **India (IN)** (plus any other country your students use) → **Save**.
+3. Confirm the project is on **Blaze** (pay-as-you-go) — since 1 Sep 2024 Spark projects cannot send
+   phone-auth SMS at all.
+4. Enable **Firebase App Check** for Authentication (abuse protection); Firebase keeps region blocks in
+   place on projects with no fraud protection configured.
+5. Wait 2–5 minutes, re-open `/api/auth/diagnostics` → the SMS row must read `✅ ok`.
+
+Until both are done the honest answer to *"OTP aa raha hai?"* is: **Google haan, Gmail nahi, SMS nahi.**
+
+---
+
 ## 1. Google login — ✅ VERIFIED WORKING
 
 **Evidence:** Google's own authorize endpoint was probed with this deployment's real OAuth client
@@ -27,7 +90,10 @@ new domain is added, the login page says so *before* a student hits a dead end.
 
 ---
 
-## 2. Email OTP — ⛔ code path is correct, delivery depends on env that is NOT verified yet
+## 2. Email OTP — ⛔ NOT DELIVERING (measured: Brevo answers HTTP 401)
+
+> **Measured status (§0):** the code path is correct, but the `EMAIL_API_KEY` in Vercel is
+> invalid/revoked, so Brevo refuses every send. Fix = new Brevo key → Vercel → Redeploy.
 
 **What the code does (audited line by line):**
 
@@ -51,18 +117,17 @@ it does **not** pretend.
 2. **Stale docblock** on `sendEmail()` claimed `postmark` and `smtp` were supported. They are not —
    both silently fall through to the Resend API. Corrected.
 
-**Current honest status:** *unknown, and that is the point.* This audit cannot see Vercel's env vars,
-and the sandbox has no outbound internet, so nobody should guess. After the next deploy:
+**How this was established:** the audit sandbox has no outbound internet, so nothing here was guessed
+— the merged endpoint ran on Vercel (which does have egress) and reported:
 
 ```
 https://school-connect-4-bvtv.vercel.app/api/auth/diagnostics
 ```
 
-- `✅ Email OTP … brevo` → key valid **and** the From address is a verified Brevo sender. Mail will arrive.
+- `⛔ rejected … HTTP 401` → **this is the current state**: the key is wrong/revoked. Make a new one.
 - `⛔ rejected … verified senders me nahi hai` → the key works but `EMAIL_FROM_EMAIL` isn't verified in
-  Brevo. This is the #1 cause of "key sahi hai, mail nahi aaya"; the response names the senders Brevo
-  does have.
-- `⛔ rejected … HTTP 401` → the key is wrong/revoked.
+  Brevo. The #1 cause of "key sahi hai, mail nahi aaya"; the response names the senders Brevo does have.
+- `✅ Email OTP … brevo` → key valid **and** the From address is a verified Brevo sender. Mail will arrive.
 - `❌ missing-config` → `EMAIL_API_KEY` isn't set on Vercel at all.
 
 **Exact steps to make email OTP work (Brevo free tier):**
@@ -85,7 +150,12 @@ https://school-connect-4-bvtv.vercel.app/api/auth/diagnostics
 
 ---
 
-## 3. SMS OTP — ⛔ was structurally broken on the server path; now real, needs provider config
+## 3. SMS OTP — ⛔ NOT DELIVERING (measured: Firebase SMS region policy blocks it)
+
+> **Measured status (§0):** the Phone provider is ON, but Firebase's **SMS region policy** has not
+> allowed the region, so no device receives a code. Fix = Authentication → Settings → SMS region
+> policy → allow India (+ Blaze plan, + App Check). The separate server-side Twilio path was also
+> structurally broken and is fixed below.
 
 There are **three** independent SMS paths in this app, and the audit checked each:
 
@@ -138,9 +208,13 @@ POST /api/auth/send-login-otp (TWILIO_* set, send fails)
 
 - *Recommended (free-ish, no server secrets):* Firebase Console → **Build → Authentication → Sign-in
   method → Phone → Enable**, on a **Blaze** (pay-as-you-go) project — Spark cannot do phone auth at all.
-  Then **Authentication → Settings → Authorized domains** must include your Vercel domain, and the six
-  `VITE_FIREBASE_*` values must be in Vercel. `/api/auth/diagnostics` probes Firebase with a deliberately
-  invalid reCAPTCHA token, so it reports `❔ OPERATION_NOT_ALLOWED → Phone provider OFF` **without texting anyone**.
+  **Then the step everyone misses:** **Authentication → Settings → SMS region policy** → *Allow for
+  specific regions only* → add **India (IN)**. Production currently fails exactly here (see §0): the
+  provider is on, the region is not allowed, so no phone ever receives a code. Also keep
+  **Authorized domains** containing your Vercel domain, and the six `VITE_FIREBASE_*` values in Vercel.
+  `/api/auth/diagnostics` probes Firebase in *your* region with an impossible number and an invalid
+  reCAPTCHA token, so it reports `❌ Phone provider OFF` or `⛔ SMS region policy block` **without
+  texting anyone**.
 - *Or server-side Twilio:* a Twilio account with an **SMS-capable** number, then `TWILIO_ACCOUNT_SID`,
   `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`, `SMS_DEFAULT_COUNTRY_CODE=+91` in Vercel. Trial accounts only text
   numbers verified under **Phone Numbers → Verified Caller IDs** — the diagnostics row says so explicitly.
@@ -157,7 +231,9 @@ POST /api/auth/send-login-otp (TWILIO_* set, send fails)
 | 3 | Real Brevo API key + SMTP password committed in `docs/DEPLOY_CHECKLIST.md` | **High** (credential leak) | Redacted; **owner must rotate both** |
 | 4 | `SMTP_*` documented as an email transport that does not exist | Medium (config trap) | Fixed docs + diagnostics now flag it |
 | 5 | `sendEmail()` docblock claimed `postmark` / `smtp` support | Low (misleading) | Fixed |
-| 6 | `BUG_REPORT.md` items (devOtp leak in prod, `verify-login-otp` minting new accounts, double OTP mail) | — | Re-verified as **already fixed** in current code; the file is stale reference material |
+| 6 | Diagnostics reported `appOrigin: http://localhost:3000` in production (took `ALLOWED_ORIGIN[0]`) and told the owner to whitelist localhost in Firebase | Medium (wrong advice) | Fixed — Origin → request host → non-loopback configured origin |
+| 7 | SMS probe used a US number and called a region-policy block "Phone provider OFF" | Medium (misdiagnosis) | Fixed — probes the app's own region, separate verdict + fix steps for SMS region policy |
+| 8 | `BUG_REPORT.md` items (devOtp leak in prod, `verify-login-otp` minting new accounts, double OTP mail) | — | Re-verified as **already fixed** in current code; the file is stale reference material |
 
 ---
 
