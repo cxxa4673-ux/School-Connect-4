@@ -80,6 +80,17 @@ export const isFirebaseAvailable = (): boolean => isFirebaseConfigured();
 /** Project id, used by the server to verify the ID token audience. */
 export const firebaseProjectId = (): string => getFirebaseProjectId();
 
+/**
+ * Warm the Firebase SDK before the user clicks the Google button. A popup
+ * opened during an async `import()` after the click loses the browser's user
+ * activation, which is exactly what produces `auth/popup-blocked`. Preloading
+ * keeps the popup open inside the click handler.
+ */
+export function preloadFirebaseAuth(): Promise<FirebaseAuthModule | null> | null {
+  if (!isFirebaseConfigured()) return null;
+  return loadFirebaseAuth().catch(() => null);
+}
+
 /** The cached SDK load. A rejected load is cleared so a retry can succeed. */
 let cachedModule: Promise<FirebaseAuthModule> | null = null;
 
