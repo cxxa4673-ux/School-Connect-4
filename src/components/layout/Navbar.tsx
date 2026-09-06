@@ -377,9 +377,9 @@ export const Navbar: React.FC = () => {
             </AnimatePresence>
           </button>
 
-          {/* Role Switcher — for demo/dev sessions (local mode, dev builds,
-              ?demo=1) so the hosted preview can browse every role dashboard,
-              AND for real institution admins. Matches switchRole()
+          {/* Role Switcher — institution admins only. It used to be open to
+              any demo/dev session; demo mode has been removed, so
+              isDemoSessionActive() is always false now. Matches switchRole()
               enforcement exactly. */}
           {(isDemoSessionActive() || currentUser.role === 'institution_admin') && (
           <div className="relative">
@@ -403,7 +403,7 @@ export const Navbar: React.FC = () => {
                 onMouseLeave={() => setIsRoleDropdownOpen(false)}
               >
                 <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-700 flex items-center justify-between">
-                  <span>Switch Role Demo</span>
+                  <span>Switch Role</span>
                   <span className="text-[9px] text-blue-400 font-normal">Dual-Entry</span>
                 </div>
                 {(Object.keys(roleLabels) as UserRole[]).map((role) => {

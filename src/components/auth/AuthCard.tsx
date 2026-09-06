@@ -267,7 +267,8 @@ export const AuthCard: React.FC = () => {
         Continue with Google
       </button>
 
-      {/* Demo-mode heads-up so the button is never a dead-end without context. */}
+      {/* Heads-up so the button is never a dead-end without context. Shown only
+          when this deployment has no Supabase project wired up. */}
       {getStorageMode() === 'local' && isFirebaseConfigured() && (
         <p className="text-[10px] leading-relaxed text-slate-500">
           Google login uses Firebase in this deployment. If the popup does not open, enable
@@ -277,8 +278,9 @@ export const AuthCard: React.FC = () => {
       )}
       {getStorageMode() === 'local' && !isFirebaseConfigured() && (
         <p className="text-[10px] leading-relaxed text-slate-500">
-          Demo mode — Google login turns on once this deployment is connected to Supabase or
-          Firebase. Email and mobile OTP below work fully right now.
+          Google login turns on once this deployment is connected to Supabase or Firebase
+          (set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then enable the Google provider).
+          Email and mobile OTP below work fully right now.
         </p>
       )}
 

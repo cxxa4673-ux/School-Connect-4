@@ -189,20 +189,10 @@ export const LoginPage: React.FC = () => {
         </div>
       )}
 
-      {/* Quiet demo entry for reviewers — no account needed. */}
-      <button
-        type="button"
-        onClick={() => {
-          sessionStorage.setItem('sc_dev_demo', '1');
-          window.location.href = '/?demo=1';
-        }}
-        className="mt-4 text-[11px] font-semibold text-slate-500 hover:text-slate-300 transition inline-flex items-center gap-1.5 relative z-10"
-      >
-        <Sparkles className="w-3.5 h-3.5" />
-        Just exploring? Preview the demo dashboards
-      </button>
+      {/* Demo mode removed: no "preview the demo dashboards" entry any more.
+          Every visitor signs in with a real account (Google, email or mobile). */}
 
-      <p className="text-center text-[11px] text-slate-600 mt-2 relative z-10">
+      <p className="text-center text-[11px] text-slate-600 mt-4 relative z-10">
         © {new Date().getFullYear()} School-Connect · Secure Academic CBT Platform
       </p>
     </div>

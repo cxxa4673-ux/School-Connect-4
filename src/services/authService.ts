@@ -712,7 +712,7 @@ export async function signInWithGithub(): Promise<AuthResult> {
     return {
       ok: false,
       error:
-        'GitHub sign-in needs a connected Supabase project — set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env, then enable the GitHub provider in the Supabase dashboard. In demo mode, sign in with your mobile number or email instead.',
+        'GitHub sign-in needs a connected Supabase project — set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env, then enable the GitHub provider in the Supabase dashboard. Until then, sign in with your mobile number or email instead.',
     };
   }
   try {
@@ -752,7 +752,7 @@ export function restoreLocalSession(): UserProfile | null {
   }
 }
 
-/** Persist a local (demo) session — e.g. the `?demo=1` dev auto-login. */
+/** Persist a local session for a profile (local/no-backend mode and tests). */
 export function createLocalDevSession(profile: UserProfile): void {
   writeSession(JSON.stringify({ mode: 'local', profile, email: profile.email }));
 }

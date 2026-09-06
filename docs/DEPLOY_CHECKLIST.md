@@ -27,8 +27,17 @@ SUPABASE_STORAGE_BUCKET=uploads
 SUPABASE_SUBSCRIBE=false
 ```
 
-> Abhi `.env` me ye `VITE_SUPABASE_*` khali hain. Inhe bhare bina site demo mode
-> me rahegi aur Google login off rahega.
+> **Ye do lines sabse zaroori hain.** `VITE_SUPABASE_URL` aur
+> `VITE_SUPABASE_ANON_KEY` build ke waqt bundle me bake hote hain. Agar Vercel me
+> ye set nahi hain, to live site bina backend ke chalti hai: accounts sirf usi
+> browser me rehte hain aur Supabase wala Google login off rehta hai (browser
+> console me `[config] No Supabase project in this build` warning aayega).
+>
+> Inhe add karne ke baad **Redeploy** zaroor karein — sirf variable save karne se
+> purana bundle nahi badalta.
+>
+> (Demo mode ab app se hata diya gaya hai: koi `?demo=1` auto-login ya demo
+> dashboard button nahi hai. Backend na hone par bhi ab demo session nahi banta.)
 
 ### Firebase (real SMS OTP)
 

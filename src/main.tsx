@@ -8,9 +8,23 @@ import {initAnalytics} from './lib/analytics';
 // ✅ Single global provider (auth + data + navigation) — see context/AppContext.tsx
 import './index.css';
 import { configuredValue } from './lib/envValue';
+import { getStorageMode } from './lib/config';
 
 // Initialise product analytics (no-op unless VITE_ANALYTICS_KEY is configured).
 initAnalytics();
+
+// Demo mode is gone, but a build can still ship WITHOUT a backend: if
+// VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY were empty when this bundle was
+// built, accounts live in this browser only and Supabase-backed Google sign-in
+// is unavailable. That used to be invisible until a user hit a dead login
+// button, so say it once, loudly, in the console of the deployed site.
+if (getStorageMode() === 'local') {
+  console.warn(
+    '[config] No Supabase project in this build (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY are empty). ' +
+      'Accounts and data stay in this browser, and Google sign-in falls back to Firebase. ' +
+      'Set both variables in the host (e.g. Vercel → Settings → Environment Variables) and redeploy.'
+  );
+}
 
 // Register the (push-ready) service worker. Safe no-op if unsupported; the app's
 // reminders otherwise use in-page/local notifications (notificationService).
