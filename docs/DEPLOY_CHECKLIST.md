@@ -56,12 +56,24 @@ SMTP_PASS=xsmtpsib-e06ed1a452235dd6ab7d9a65e00e4c23f4c18708f8b6c87b927c87f9c0f83
 **Important — email me apna verified sender dala ho, no placeholders:**
 
 ```env
-EMAIL_FROM_EMAIL=no-reply@your-verified-domain.com
+EMAIL_FROM_EMAIL=no-reply@your-real-domain.com
 EMAIL_FROM_NAME=School-Connect
 ```
 
-- `no-reply@example.com` is a placeholder; Brevo will reject emails from it.
-- Replace this with the exact **Brevo dashboard → Senders** verified email.
+Rules:
+
+- ❌ **Do NOT use** `school-connect-4-bvtv.vercel.app` as the From domain. You
+  do not own/control that domain's DNS, so Brevo cannot authenticate it and it
+  has no real mailbox to verify.
+- ❌ **Do NOT use** `b7f2b7001@smtp-brevo.com` as From. That is your **SMTP
+  login**, not a sender address.
+- ✅ **Best option** (recommended): Use a domain you own (e.g. `myschool.com`).
+  In Brevo: **Senders & IP → Domains** → add the domain → add the DNS/DKIM
+  records Brevo gives you → verify. Then set:
+  `EMAIL_FROM_EMAIL=no-reply@myschool.com`.
+- ✅ **Quick test option**: Use an actual inbox you can receive mail at (e.g.
+  your Gmail). In Brevo: **Senders & IP → Senders** → add the address → click
+  the verification email → then set `EMAIL_FROM_EMAIL=that-address`.
 
 ### Server origin / CORS (do not skip)
 
