@@ -7,6 +7,28 @@
 
 ---
 
+## First: The very easy route (skip DNS/NS entirely)
+
+If you only want email OTP to work now, you do **not** need to set up a domain
+or custom DNS at all. Do this instead:
+
+1. Brevo → Settings → Senders & IP → **Senders** → **Add a sender**.
+2. Enter the **same email you used to sign up for Brevo** (must be a real inbox
+   you can open, e.g. `xyz@gmail.com`).
+3. Open that inbox, open Brevo's verification email, click the verification link.
+4. Copy that exact address (e.g. `xyz@gmail.com`).
+5. Set it as `EMAIL_FROM_EMAIL` in `.env` + Vercel.
+
+> Do **not** enter `gmail.com` alone, `vercel.app`, or a weird mix like
+> `gmail.comschool-connect-4-bvtv.vercel.app` as a domain. That cannot be
+> authenticated.
+>
+> Without domain authentication, Brevo may rewrite the visible sender to
+> `@brevosend.com`. That is expected; emails still send. Later, when you
+> authenticate a real domain, the visible sender becomes your own domain.
+
+---
+
 ## What is a subdomain?
 
 A normal domain looks like this:
@@ -114,6 +136,22 @@ this instead:
 - On the manual screen, pick **any** provider from the list (you will not be
   asked to log in this time) just to see the DNS records. Add those records in
   your free DNS provider (dynv6/deSEC) instead.
+
+---
+
+### If Brevo asks you to add NS records instead of TXT/CNAME
+
+Some Brevo flows will ask for **2 NS records**. That is normal if you chose a
+DNS-delegation style setup. Copy both NS record **names** and **values** from
+Brevo into dynv6 (or your free DNS provider) as `NS` records on your free
+subdomain, then click **Verify records**.
+
+> Do **not** copy these records into Vercel or into `.vercel.app`. That domain is
+> owned by Vercel and cannot host your DNS records.
+
+If NS delegation is too complicated, close that wizard and use the **very easy
+route** above (add a sender from your Brevo account email), or choose the
+manual TXT/CNAME records route that follows.
 
 ---
 
