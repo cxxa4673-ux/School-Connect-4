@@ -601,13 +601,109 @@ function profileFromGoogle(user: FirebaseGoogleUser, existing?: UserProfile | nu
   };
 }
 
-/** Persist a Firebase Google redirect/popup result as a local app session. */
-function applyFirebaseGoogleUser(googleUser: FirebaseGoogleUser): AuthResult {
-  const existing = findLocalGoogleAccount(googleUser.uid);
-  const profile = profileFromGoogle(googleUser, existing?.profile);
-  rememberLocalGoogleAccount(profile);
-  writeSession(JSON.stringify({ mode: 'local', profile, email: profile.email || `google:${googleUser.uid}` }));
-  return { ok: true, user: profile, newAccount: !existing };
+/**
+ * Exchange a Firebase Google ID token for an app + Supabase session.
+ *
+ * FIREBASE-FIRST: the browser has just signed in to Google through Firebase.
+ * The signed ID token is POSTed to OUR server (/api/auth/google-session), which
+ * verifies the signature, resolves the real profile row and (when Supabase is
+ * configured) returns a single-use magic-link token we exchange for a real
+ * Supabase session — so a Firebase Google user has working RLS/data, not just a
+ * localStorage session. No synthetic email and no derived password is ever used.
+ *
+ * Failure policy:
+ *   - 401 / invalid token → fail outright (the sign-in itself is not trusted).
+ *   - server unreachable / 503 / no token hash → fall back to the LOCAL app
+ *     session, so the user is still signed in on this device (matches the old
+ *     behaviour for deployments without the bridge configured).
+ */
+async function exchangeFirebaseGoogleSession(
+  googleUser: FirebaseGoogleUser
+): Promise<AuthResult> {
+  const localProfile = ((): UserProfile => {
+    const existing = findLocalGoogleAccount(googleUser.uid);
+    return profileFromGoogle(googleUser, existing?.profile);
+  })();
+
+  const idToken = googleUser.idToken || '';
+
+  // No token to exchange (older firebase build) → keep the purely local session.
+  if (!idToken || getStorageMode() !== 'supabase') {
+    rememberLocalGoogleAccount(localProfile);
+    writeSession(JSON.stringify({ mode: 'local', profile: localProfile, email: localProfile.email || `google:${googleUser.uid}` }));
+    return { ok: true, user: localProfile };
+  }
+
+  try {
+    const res = await fetch('/api/auth/google-session', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken }),
+    });
+    const payload = (await res.json().catch(() => null)) as
+      | {
+          ok?: boolean;
+          error?: string;
+          user?: UserProfile;
+          newAccount?: boolean;
+          supabaseTokenHash?: string | null;
+          supabaseRedirectTo?: string | null;
+        }
+      | null;
+
+    if (res.status === 401) {
+      return { ok: false, error: payload?.error || 'Google sign-in could not be verified.' };
+    }
+    if (!res.ok || !payload || payload.ok === false) {
+      // 503 / server gap: degrade to the local session instead of locking out.
+      rememberLocalGoogleAccount(localProfile);
+      writeSession(JSON.stringify({ mode: 'local', profile: localProfile, email: localProfile.email || `google:${googleUser.uid}` }));
+      return { ok: true, user: localProfile };
+    }
+
+    // The server resolved the real profile row (by email). Prefer it.
+    const profile: UserProfile = payload.user || localProfile;
+
+    // Establish a REAL Supabase session from the one-time magic-link token.
+    // After this succeeds, supabase-js fires onAuthStateChange and the app
+    // hydrates the profile under the Supabase auth uid (ensureProfile).
+    if (payload.supabaseTokenHash) {
+      const supabase = getSupabase();
+      if (supabase) {
+        try {
+          const { error: verifyErr } = await supabase.auth.verifyOtp({
+            token_hash: payload.supabaseTokenHash,
+            type: 'magiclink',
+          });
+          if (verifyErr) {
+            console.warn('[auth] Google → Supabase session exchange failed:', verifyErr.message);
+          }
+        } catch (err) {
+          console.warn('[auth] Google → Supabase session exchange error:', (err as Error)?.message);
+        }
+      }
+    }
+
+    // Keep the local session as a fallback cache (used when Supabase is not
+    // configured server-side, i.e. no token hash came back).
+    if (!payload.supabaseTokenHash) {
+      rememberLocalGoogleAccount(profile);
+      writeSession(JSON.stringify({ mode: 'local', profile, email: profile.email || `google:${googleUser.uid}` }));
+    }
+    return { ok: true, user: profile, newAccount: Boolean(payload.newAccount) };
+  } catch {
+    // Network/bridge unavailable — keep the local app session.
+    rememberLocalGoogleAccount(localProfile);
+    writeSession(JSON.stringify({ mode: 'local', profile: localProfile, email: localProfile.email || `google:${googleUser.uid}` }));
+    return { ok: true, user: localProfile };
+  }
+}
+
+/** Persist a Firebase Google redirect/popup result as an app session.
+ *  Async so it can exchange the ID token for a real Supabase session. */
+async function applyFirebaseGoogleUser(googleUser: FirebaseGoogleUser): Promise<AuthResult> {
+  return exchangeFirebaseGoogleSession(googleUser);
 }
 
 /** An actionable Firebase setup error that names the EXACT host this build is on. */
@@ -699,54 +795,6 @@ export async function signInWithGoogleViaFirebase(): Promise<AuthResult> {
   }
 }
 
-/**
- * Ask the Supabase project whether the Google provider is actually switched on.
- *
- * `/auth/v1/settings` is GoTrue's own public, unauthenticated endpoint (the
- * dashboard's login page reads it too) and answers with
- * `{ external: { google: true|false, … } }`. Checking it BEFORE navigating is
- * what turns "Google is off in Supabase" from a full round-trip that dumps the
- * user back on an error screen into a decision made in a few hundred
- * milliseconds, before anything visible happens.
- *
- * Returns `null` when the question could not be answered (offline, CORS, slow
- * network). `null` means "don't know", and the caller must then TRY Supabase —
- * never assume broken, or one flaky request would divert a perfectly good
- * Supabase login to Firebase.
- */
-let googleEnabledProbe: Promise<boolean | null> | null = null;
-
-export async function isSupabaseGoogleEnabled(timeoutMs = 4000): Promise<boolean | null> {
-  if (!isSupabaseConfigured()) return null;
-  if (googleEnabledProbe) return googleEnabledProbe;
-
-  googleEnabledProbe = (async (): Promise<boolean | null> => {
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-    try {
-      const res = await fetch(`${getSupabaseUrl()}/auth/v1/settings`, {
-        headers: { apikey: getSupabaseAnonKey() },
-        signal: controller?.signal,
-      });
-      if (!res.ok) return null;
-      const settings = (await res.json()) as { external?: Record<string, boolean> };
-      const google = settings?.external?.google;
-      return typeof google === 'boolean' ? google : null;
-    } catch {
-      return null; // unknown — the caller tries Supabase anyway
-    } finally {
-      if (timer) clearTimeout(timer);
-    }
-  })();
-
-  return googleEnabledProbe;
-}
-
-/** Forget the cached provider probe (used by tests and after a config change). */
-export function resetSupabaseGoogleProbe(): void {
-  googleEnabledProbe = null;
-}
-
 /** Remembers, across the OAuth redirect, that this attempt went through Supabase. */
 const GOOGLE_ROUTE_KEY = 'sc_google_route';
 
@@ -818,68 +866,6 @@ export function googleMismatchError(detail?: string): string {
 }
 
 /**
- * Supabase could not start (or finish) the Google flow — continue with Firebase.
- *
- * Every Supabase failure lands here, not just the handful of messages a regex
- * used to recognise. The old code only fell back when the error text matched
- * `not enabled|disabled|oauth|…`, so a network hiccup, a 500 from GoTrue or an
- * unexpected wording left the user on a dead button even though a working
- * Firebase Google login was sitting right there.
- */
-async function googleFallbackToFirebase(reason: string): Promise<AuthResult> {
-  // Detect redirect_uri_mismatch — the #1 cause of "Access blocked: This app's request is invalid"
-  const isMismatch = /redirect_uri_mismatch/i.test(reason);
-  if (isMismatch) {
-    // Google rejected the Supabase route; never offer it again from this browser
-    // until something changes (see rememberBrokenGoogleRoute).
-    rememberBrokenGoogleRoute('supabase');
-    const required = googleRedirectUriHelpText();
-    const callback = (() => {
-      try { return `${getSupabaseUrl().replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '')}/auth/v1/callback`; }
-      catch { const proj='igntipwjfzrcyvzikjql'; return ['https://',proj,'.supabase','.co','/auth/v1/callback'].join(''); }
-    })();
-    if (!isFirebaseConfigured()) {
-      return {
-        ok: false,
-        error:
-          `Error 400: redirect_uri_mismatch — Google Cloud Console me Authorized redirect URI missing hai.\n` +
-          `Google Cloud → Credentials → tumhara Web OAuth client → Authorized redirect URIs me ye add karo:\n` +
-          `${required || `   • [supabase] ${callback}`}\n` +
-          `Save karke 5 min wait karo, phir retry karo. Tab tak Email/Password ya Mobile OTP se login karo. ` +
-          `Firebase backup ke liye VITE_FIREBASE_* env vars bhi add karo.`,
-      };
-    }
-    console.warn(`[auth] Supabase Google redirect_uri_mismatch (${reason}) — switching to Firebase fallback.`);
-    rememberGoogleRoute('firebase');
-    const fbRes = await signInWithGoogleViaFirebase();
-    // If Firebase also fails, append the original mismatch help so user knows exact fix
-    if (!fbRes.ok && fbRes.error) {
-      return {
-        ok: false,
-        error:
-          `${fbRes.error}\n\nDono routes Google se block ho rahe hain (redirect_uri_mismatch). ` +
-          `In URLs ko Google Cloud Console → Credentials → Authorized redirect URIs me add karo:\n` +
-          `${required || `   • [supabase] ${callback}`}`,
-      };
-    }
-    return fbRes;
-  }
-  if (!isFirebaseConfigured()) {
-    return {
-      ok: false,
-      error:
-        `Google sign-in could not be started through Supabase (${reason}). ` +
-        'Enable the Google provider in the Supabase dashboard, or add the VITE_FIREBASE_* values ' +
-        'so the app can complete Google sign-in through Firebase instead. ' +
-        'Email and mobile OTP work in the meantime.',
-    };
-  }
-  console.warn(`[auth] Supabase Google unavailable (${reason}) — switching to Firebase.`);
-  rememberGoogleRoute('firebase');
-  return signInWithGoogleViaFirebase();
-}
-
-/**
  * Which route should the Google button take?
  *
  * Cheap first (a cached verdict / a remembered failure), then one short server
@@ -896,86 +882,152 @@ async function resolveGoogleRouteAdvice(): Promise<'supabase' | 'firebase' | nul
 }
 
 /**
- * The reason string handed to `googleFallbackToFirebase`.
+ * Sign in with Google via the SUPABASE OAuth route.
  *
- * It must say `redirect_uri_mismatch` when that is really what the server saw,
- * because that branch is the one that prints the exact URL Google rejected —
- * the difference between a fix the owner can apply in two minutes and another
- * round of guesswork.
+ * This is the reverse-fallback used ONLY when the primary route (Firebase) is
+ * unavailable for a deployment-level reason — Firebase is not configured in this
+ * build, or a pre-flight check says Google rejects the Firebase handler URI while
+ * the Supabase callback is accepted. On success the browser navigates to Google
+ * and the session arrives through `onAuthStateChange`.
  */
-function routeAdviceReason(advice: 'supabase' | 'firebase' | null): string {
-  const report = getCachedGoogleLoginCheck();
-  const supabase = report?.routes?.find((r) => r.route === 'supabase');
-  if (advice === 'firebase' && supabase?.verdict === 'mismatch') {
-    return `redirect_uri_mismatch — Google rejected the Supabase callback (${supabase.redirectUri || 'see /api/auth/google-check'})`;
-  }
-  if (advice === 'firebase' && supabase?.verdict === 'provider_disabled') {
-    return 'the Google provider is disabled in this Supabase project';
-  }
-  if (advice === 'firebase') {
-    return 'the server-side Google check could not verify the Supabase route, and Firebase is configured';
-  }
-  return 'the server-side Google check recommends the Supabase route';
-}
-
-/**
- * Sign in with Google.
- *
- * Route: Supabase OAuth when the project has Google enabled, otherwise Firebase
- * — automatically, without the user having to know which backend a deployment
- * happens to use. The switch happens at four separate points, because a Google
- * flow can break at four separate points:
- *
- *   0. before the click resolves — the server has already asked Google and knows
- *      that one route answers `Error 400: redirect_uri_mismatch`;
- *   1. before anything happens — the provider probe says Google is off;
- *   2. on the click — `signInWithOAuth` errors or returns no URL;
- *   3. after the redirect — Supabase bounces back with `?error=…`, which the
- *      login page detects and finishes through Firebase (see LoginPage).
- *
- * Point 0 is the one that matters for the error Google shows on ITS OWN page:
- * the browser never comes back, so points 1-3 cannot fire. Asking first is the
- * only way to keep that dead end from ever being rendered.
- */
-export async function signInWithGoogle(): Promise<AuthResult> {
+async function signInWithGoogleViaSupabase(): Promise<AuthResult> {
   const supabase = getSupabase();
   if (getStorageMode() !== 'supabase' || !supabase) {
-    // Without a Supabase project we can still offer a real Google account login
-    // through Firebase. This is what the deployment uses until Supabase is wired up.
-    rememberGoogleRoute('firebase');
-    return signInWithGoogleViaFirebase();
+    return {
+      ok: false,
+      error:
+        'Google sign-in could not start: Firebase Google sign-in is not configured ' +
+        '(enable Google under Firebase Authentication → Sign-in method and set the VITE_FIREBASE_* values), ' +
+        'and no Supabase Google provider is available either. ' +
+        'Email + password and Mobile OTP work right now.',
+    };
   }
-
-  // (0) Pre-flight: does Google accept the Supabase redirect URI at all?
-  if (isFirebaseConfigured()) {
-    const advice = await resolveGoogleRouteAdvice();
-    if (advice === 'firebase') {
-      return googleFallbackToFirebase(routeAdviceReason(advice));
-    }
-  }
-
-  // (1) Pre-flight: is Google actually switched on in this Supabase project?
-  if (isFirebaseConfigured() && (await isSupabaseGoogleEnabled()) === false) {
-    return googleFallbackToFirebase('the Google provider is disabled in this Supabase project');
-  }
-
   try {
-    // `skipBrowserRedirect` hands us the authorize URL instead of navigating
-    // immediately, so a missing/failed URL is still recoverable here rather than
-    // being a blank page the user has to back out of.
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo: window.location.origin + '/', skipBrowserRedirect: true },
     });
-    if (error) return googleFallbackToFirebase(error.message || 'Supabase returned an error');
-    if (!data?.url) return googleFallbackToFirebase('Supabase returned no authorization URL');
-
+    if (error) {
+      return {
+        ok: false,
+        error:
+          `Google sign-in through Firebase is unavailable in this build, and the Supabase Google provider refused: ` +
+          `${error.message || 'Supabase returned an error'}. ` +
+          'Enable Google in Supabase Dashboard → Authentication → Providers, or set the VITE_FIREBASE_* values. ' +
+          'Email + password and Mobile OTP work in the meantime.',
+      };
+    }
+    if (!data?.url) {
+      return {
+        ok: false,
+        error:
+          'Google sign-in through Firebase is unavailable in this build, and Supabase returned no authorization URL. ' +
+          'Enable Google under Firebase Authentication → Sign-in method or Supabase Authentication → Providers. ' +
+          'Email + password and Mobile OTP work in the meantime.',
+      };
+    }
     rememberGoogleRoute('supabase');
     window.location.assign(data.url);
     return { ok: true }; // browser navigates away; the session arrives via onAuthStateChange
   } catch (err) {
-    return googleFallbackToFirebase((err as Error)?.message || 'unexpected error');
+    return {
+      ok: false,
+      error: `Supabase Google: ${(err as Error)?.message || 'unexpected error'}`,
+    };
   }
+}
+
+/**
+ * Firebase could not run Google sign-in — continue with Supabase OAuth.
+ *
+ * Only CONFIG-class Firebase failures fall back (provider off / unauthorized
+ * domain / bad API key / popup + redirect both unusable). A deliberate user
+ * cancel or a Google-side `redirect_uri_mismatch` on the FIREBASE handler is NOT
+ * a reason to reroute: the mismatch means the Google Cloud project is missing
+ * the Firebase handler URI, and switching to Supabase would just bounce the
+ * user to the same kind of block page.
+ */
+async function googleFallbackToSupabase(reason: string): Promise<AuthResult> {
+  const isConfigClass =
+    /operation-not-allowed|configuration-not-found|unauthorized-domain|api-key-not-valid|invalid-api-key|popup-blocked|popup.blocked|not configured|not ready/i.test(
+      reason
+    );
+  if (!isConfigClass) {
+    // Not something switching providers can fix (a cancel, a mismatch). Keep the
+    // Firebase error so the UI shows the real cause instead of a second failure.
+    return { ok: false, error: reason };
+  }
+  if (getStorageMode() !== 'supabase' || !getSupabase()) {
+    return {
+      ok: false,
+      error:
+        `Google sign-in through Firebase is unavailable (${reason}), and no Supabase project is configured to fall back to. ` +
+        'Enable Google under Firebase Authentication → Sign-in method (and add this domain to Authorized domains).',
+    };
+  }
+  console.warn(`[auth] Firebase Google unavailable (${reason}) — switching to Supabase OAuth.`);
+  const supaRes = await signInWithGoogleViaSupabase();
+  if (!supaRes.ok && supaRes.error) {
+    return {
+      ok: false,
+      error: `Firebase Google: ${reason}. Supabase Google: ${supaRes.error} — dono routes is deployment par unavailable hain.`,
+    };
+  }
+  return supaRes;
+}
+
+/**
+ * Sign in with Google — FIREBASE-FIRST.
+ *
+ * Product decision (owner's rule: "pehle Firebase se hoga, agar Firebase na ho
+ * tab Supabase se"): the Google button goes through Firebase Auth by default.
+ * Supabase OAuth is used only when Firebase cannot run for this deployment:
+ *
+ *   0. before the click — a cached/server check says Google REJECTS the Firebase
+ *      handler URI while the Supabase callback is accepted (rare; the cached
+ *      verdict drives this, see resolveGoogleRouteAdvice);
+ *   1. this build has no Firebase config at all;
+ *   2. the Firebase popup fails with a CONFIG-class error (provider off,
+ *      unauthorized domain, bad API key, popup + redirect both blocked).
+ *
+ * After a Supabase OAuth redirect, Supabase can bounce back with `?error=…`;
+ * LoginPage detects that and completes the SAME sign-in through Firebase
+ * (finishWithFirebase) — the reverse direction already in place.
+ */
+export async function signInWithGoogle(): Promise<AuthResult> {
+  // (1) No Firebase in this build → Supabase OAuth is the primary route.
+  if (!isFirebaseConfigured()) {
+    return signInWithGoogleViaSupabase();
+  }
+
+  // (0) Pre-flight: if a cached/server verdict explicitly says the Firebase
+  //     route is mismatched AND the Supabase route is OK, take Supabase instead.
+  //     This is deliberately narrow — an unknown or equal verdict keeps
+  //     Firebase-first (the owner's chosen default).
+  const advice = await resolveGoogleRouteAdvice();
+  if (advice === 'supabase') {
+    const supaRes = await signInWithGoogleViaSupabase();
+    // Only a config-class failure of the advised route should retry Firebase;
+    // otherwise return whatever the route produced (incl. the navigation success).
+    if (!supaRes.ok && supaRes.error) {
+      const configFail = /provider|disabled|not enabled|configuration|redirect_uri_mismatch|no authorization URL|returned an error/i.test(supaRes.error);
+      if (configFail) {
+        rememberGoogleRoute('firebase');
+        return signInWithGoogleViaFirebase();
+      }
+    }
+    return supaRes;
+  }
+
+  // Firebase-first.
+  rememberGoogleRoute('firebase');
+  const fbRes = await signInWithGoogleViaFirebase();
+  if (!fbRes.ok && fbRes.error) {
+    // Config-class Firebase failures → reverse fallback to Supabase.
+    const reverse = await googleFallbackToSupabase(fbRes.error);
+    return reverse;
+  }
+  return fbRes;
 }
 
 /** Sign in with GitHub (OAuth). */

@@ -89,14 +89,17 @@ export function routeIsMismatched(
 }
 
 /**
- * Which route should the Google button take?
+ * Which route should the Google button take? — FIREBASE-FIRST.
  *
  * Kept as a pure function (no I/O) so the decision is unit-testable and so the
  * caller can fall back to its own default when the answer is `null`:
- *   1. a route Google verifiably accepts always wins;
- *   2. otherwise a route that is merely UNVERIFIED beats one Google has
- *      already rejected — but never the other way round;
- *   3. if nothing can be said, answer null and let the caller decide.
+ *   1. the server's explicit `prefer` wins (it reflects the fresh probe);
+ *   2. otherwise a route Google verifiably accepts wins — FIREBASE first, then
+ *      Supabase (owner's rule: "pehle Firebase, agar na ho to Supabase");
+ *   3. otherwise a route that is merely configured beats one Google has already
+ *      rejected or that this build cannot use at all;
+ *   4. if nothing can be said, answer null and let the caller decide (the
+ *      caller's default is also Firebase-first).
  */
 export function preferredGoogleRoute(
   report: GoogleLoginCheckReport | null | undefined
@@ -108,11 +111,12 @@ export function preferredGoogleRoute(
   const supabase = byRoute('supabase');
   const firebase = byRoute('firebase');
 
-  if (supabase?.verdict === 'ok') return 'supabase';
+  // FIREBASE-FIRST: when both routes check out, Google goes through Firebase.
   if (firebase?.verdict === 'ok') return 'firebase';
+  if (supabase?.verdict === 'ok') return 'supabase';
   // Neither route is verified-good. Prefer the one that is at least configured
-  // over one Google has already rejected or that this build cannot use at all.
-  if (supabase && firebase?.configured) return 'firebase';
-  if (firebase && supabase?.configured) return 'supabase';
+  // (Firebase first) over one Google has rejected or this build cannot use.
+  if (firebase?.configured) return 'firebase';
+  if (supabase?.configured) return 'supabase';
   return null;
 }

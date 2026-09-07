@@ -6,13 +6,17 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 /**
  * "Continue with Google" must never be a dead button.
  *
- * A deployment can have Supabase wired up for data while the Google provider is
- * still switched off in the dashboard — the exact state this project shipped in.
- * The click then travelled all the way to Supabase and bounced back with
- * `?error=…`, and the user was told to go and configure a dashboard they do not
- * own. Google sign-in now falls back to Firebase automatically at three points:
- * a pre-flight probe, a failed/empty authorize URL, and the redirect return
- * (that last one is LoginPage's job and is covered by its own test).
+ * FIREBASE-FIRST (owner's rule: "pehle Firebase, agar Firebase na ho to
+ * Supabase"): the button opens Firebase Auth first. Supabase OAuth is used only
+ * when Firebase cannot run for a deployment-level reason:
+ *   - this build has no Firebase config;
+ *   - a pre-flight verdict says Google rejects the Firebase handler while the
+ *     Supabase callback is accepted (rare; the cached doctor report drives it);
+ *   - the Firebase popup fails with a CONFIG-class error (provider off,
+ *     unauthorized domain, bad API key, popup + redirect both blocked).
+ *
+ * After a Supabase OAuth redirect, a Supabase bounce (?error=…) is completed
+ * through Firebase by LoginPage — covered by googleRedirectFallback.test.tsx.
  *
  * These tests pin the routing decision, not the SDKs: Supabase and Firebase are
  * both fakes, so what is asserted is WHICH provider ran.
@@ -23,6 +27,7 @@ const firebasePopup = vi.fn();
 const firebaseRedirect = vi.fn();
 
 let firebaseConfigured = true;
+let bridgeBody: Record<string, unknown>;
 
 vi.mock('../../lib/config', async () => {
   const actual = await vi.importActual<typeof import('../config')>('../config');
@@ -32,12 +37,19 @@ vi.mock('../../lib/config', async () => {
     isSupabaseConfigured: () => true,
     getSupabaseUrl: () => 'https://project.supabase.co',
     getSupabaseAnonKey: () => 'anon-key',
+    getFirebaseAuthDomain: () => 'p.firebaseapp.com',
     isFirebaseConfigured: () => firebaseConfigured,
   };
 });
 
 vi.mock('../../lib/supabase', () => ({
-  getSupabase: () => ({ auth: { signInWithOAuth: supabaseSignInWithOAuth } }),
+  getSupabase: () => ({
+    auth: {
+      signInWithOAuth: supabaseSignInWithOAuth,
+      // The Google bridge exchanges a magic-link token hash for a real session.
+      verifyOtp: vi.fn(async () => ({ error: null })),
+    },
+  }),
   subscribeAuth: () => () => {},
   subscribeToChatMessages: () => () => {},
   createTypingPresence: () => null,
@@ -58,6 +70,9 @@ const GOOGLE_USER = {
   email: 'riya@gmail.com',
   displayName: 'Riya Nair',
   photoURL: '',
+  // The popup now carries the Firebase ID token for the /api/auth/google-session
+  // bridge exchange.
+  idToken: 'firebase.google.id.token',
 };
 
 /** jsdom refuses real navigation, so location is replaced with a spy object. */
@@ -75,9 +90,13 @@ beforeEach(async () => {
   localStorage.clear();
   sessionStorage.clear();
   firebaseConfigured = true;
-  supabaseSignInWithOAuth.mockReset();
+  supabaseSignInWithOAuth.mockReset().mockResolvedValue({
+    data: { url: 'https://project.supabase.co/auth/v1/authorize?provider=google' },
+    error: null,
+  });
   firebasePopup.mockReset().mockResolvedValue(GOOGLE_USER);
   firebaseRedirect.mockReset().mockResolvedValue(undefined);
+  bridgeBody = {};
 
   assign = vi.fn();
   Object.defineProperty(window, 'location', {
@@ -85,15 +104,40 @@ beforeEach(async () => {
     writable: true,
     value: { ...window.location, origin: 'https://app.example.com', assign, href: 'https://app.example.com/' },
   });
+
+  // Default network answers: the Google-session bridge succeeds, and no cached
+  // route doctor verdict is on file (so Firebase-first default applies).
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url: unknown) => {
+      const u = String(url);
+      if (u.includes('/api/auth/google-session')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            ok: true,
+            provider: 'firebase',
+            user: { id: 'u1', email: 'riya@gmail.com', name: 'Riya Nair', role: 'student' },
+            newAccount: false,
+            supabaseTokenHash: null,
+            ...bridgeBody,
+          }),
+        } as unknown as Response;
+      }
+      // /api/auth/google-check and /auth/v1/settings: nothing cached/unknown.
+      if (u.includes('google-check')) return settingsResponse(true);
+      return settingsResponse(true);
+    })
+  );
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('signInWithGoogle → automatic Supabase-to-Firebase fallback', () => {
-  it('skips Supabase entirely when the project has the Google provider disabled', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(settingsResponse(false)));
+describe('signInWithGoogle → Firebase-first with Supabase fallback', () => {
+  it('uses Firebase (popup) by default when configured', async () => {
     const { signInWithGoogle } = await auth();
 
     const res = await signInWithGoogle();
@@ -101,17 +145,32 @@ describe('signInWithGoogle → automatic Supabase-to-Firebase fallback', () => {
     expect(res.ok).toBe(true);
     expect(res.user?.email).toBe('riya@gmail.com');
     expect(firebasePopup).toHaveBeenCalledTimes(1);
-    // The whole point: no pointless round-trip to a provider that is switched off.
+    // Supabase OAuth is NOT started on the Firebase-first happy path.
     expect(supabaseSignInWithOAuth).not.toHaveBeenCalled();
     expect(assign).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem('sc_google_route')).toBe('firebase');
   });
 
-  it('uses Supabase when the provider is enabled', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(settingsResponse(true)));
-    supabaseSignInWithOAuth.mockResolvedValue({
-      data: { url: 'https://project.supabase.co/auth/v1/authorize?provider=google' },
-      error: null,
-    });
+  it('POSTs the Firebase Google ID token to the /api/auth/google-session bridge', async () => {
+    const fetchSpy = vi.mocked(globalThis.fetch);
+    const { signInWithGoogle } = await auth();
+
+    await signInWithGoogle();
+
+    const bridgeCalls = fetchSpy.mock.calls.filter(([url]) =>
+      String(url).includes('/api/auth/google-session')
+    );
+    expect(bridgeCalls).toHaveLength(1);
+    const [, init] = bridgeCalls[0] as unknown as [string, RequestInit];
+    const body = JSON.parse(String(init.body));
+    expect(body.idToken).toBe('firebase.google.id.token');
+    // Never a password / synthetic email.
+    const serialised = String(init.body).toLowerCase();
+    expect(serialised).not.toContain('password');
+  });
+
+  it('uses Supabase OAuth when this build has no Firebase config', async () => {
+    firebaseConfigured = false;
     const { signInWithGoogle } = await auth();
 
     const res = await signInWithGoogle();
@@ -124,53 +183,45 @@ describe('signInWithGoogle → automatic Supabase-to-Firebase fallback', () => {
     expect(sessionStorage.getItem('sc_google_route')).toBe('supabase');
   });
 
-  it('falls back when Supabase errors on the click, whatever the wording', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(settingsResponse(true)));
-    // Deliberately a message the old regex (not enabled|disabled|oauth|…) missed.
-    supabaseSignInWithOAuth.mockResolvedValue({
-      data: null,
-      error: { message: 'Edge Function returned a non-2xx status code' },
-    });
+  it('reverse-falls back to Supabase OAuth when Firebase reports a config-class error', async () => {
+    // Firebase says the Google provider is disabled / not configured on the
+    // Firebase project. Switching providers CAN help, so Supabase runs.
+    firebasePopup.mockRejectedValue(new Error('auth/operation-not-allowed: provider disabled'));
     const { signInWithGoogle } = await auth();
 
     const res = await signInWithGoogle();
 
     expect(res.ok).toBe(true);
-    expect(res.user?.email).toBe('riya@gmail.com');
-    expect(firebasePopup).toHaveBeenCalledTimes(1);
-  });
-
-  it('falls back when Supabase returns no authorization URL', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(settingsResponse(true)));
-    supabaseSignInWithOAuth.mockResolvedValue({ data: { url: null }, error: null });
-    const { signInWithGoogle } = await auth();
-
-    const res = await signInWithGoogle();
-
-    expect(res.ok).toBe(true);
-    expect(firebasePopup).toHaveBeenCalledTimes(1);
-    expect(assign).not.toHaveBeenCalled();
-  });
-
-  it('still tries Supabase when the probe cannot answer (offline / CORS)', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('network down')));
-    supabaseSignInWithOAuth.mockResolvedValue({
-      data: { url: 'https://project.supabase.co/auth/v1/authorize?provider=google' },
-      error: null,
-    });
-    const { signInWithGoogle } = await auth();
-
-    await signInWithGoogle();
-
-    // "Unknown" must not be read as "broken" — one flaky request should never
-    // divert a working Supabase login.
+    expect(assign).toHaveBeenCalledWith(
+      'https://project.supabase.co/auth/v1/authorize?provider=google'
+    );
     expect(supabaseSignInWithOAuth).toHaveBeenCalledTimes(1);
-    expect(firebasePopup).not.toHaveBeenCalled();
+  });
+
+  it('reverse-falls back when Firebase reports an unauthorized-domain / API-key error', async () => {
+    firebasePopup.mockRejectedValue(new Error('auth/unauthorized-domain: domain not allowed'));
+    const { signInWithGoogle } = await auth();
+
+    const res = await signInWithGoogle();
+
+    expect(res.ok).toBe(true);
+    expect(supabaseSignInWithOAuth).toHaveBeenCalledTimes(1);
+  });
+
+  it('does NOT reroute to Supabase when the user simply cancels the popup', async () => {
+    firebasePopup.mockRejectedValue(new Error('auth/popup-closed-by-user'));
+    const { signInWithGoogle } = await auth();
+
+    const res = await signInWithGoogle();
+
+    expect(res.ok).toBe(false);
+    expect(String(res.error)).toMatch(/cancel/i);
+    expect(supabaseSignInWithOAuth).not.toHaveBeenCalled();
   });
 
   it('reports an actionable error when neither provider can run', async () => {
     firebaseConfigured = false;
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(settingsResponse(false)));
+    // Supabase also refuses.
     supabaseSignInWithOAuth.mockResolvedValue({
       data: null,
       error: { message: 'provider is not enabled' },
@@ -180,17 +231,63 @@ describe('signInWithGoogle → automatic Supabase-to-Firebase fallback', () => {
     const res = await signInWithGoogle();
 
     expect(res.ok).toBe(false);
-    expect(res.error).toMatch(/Supabase/i);
-    expect(res.error).toMatch(/VITE_FIREBASE|Firebase/i);
+    expect(String(res.error)).toMatch(/Firebase/i);
+    expect(String(res.error)).toMatch(/Supabase/i);
     // The user is never left without a working way in.
-    expect(res.error).toMatch(/email|OTP/i);
+    expect(String(res.error)).toMatch(/email|OTP|dashboard/i);
   });
 
-  it('never sends the user to Google when the server says that callback is rejected', async () => {
-    // This is the case the old code could not handle at all: Google raises
-    // `Error 400: redirect_uri_mismatch` on ITS OWN page, so the browser never
-    // comes back and no amount of client-side error handling fires. Asking the
-    // server first is the only way to keep that dead end from being rendered.
+  it('takes the Supabase route only when a cached verdict explicitly prefers it', async () => {
+    // Doctor report: Firebase handler REJECTED, Supabase callback accepted.
+    // The cached verdict (googleRouteAdvice → prefer) steers the click to
+    // Supabase without opening the doomed Firebase popup.
+    const doctorReport = {
+      checkedAt: new Date().toISOString(),
+      appOrigin: 'https://app.example.com',
+      routes: [
+        {
+          route: 'firebase',
+          configured: true,
+          verdict: 'mismatch',
+          clientId: '',
+          redirectUri: 'https://p.firebaseapp.com/__/auth/handler',
+          detail: 'Error 400: redirect_uri_mismatch on the Firebase route.',
+        },
+        {
+          route: 'supabase',
+          configured: true,
+          verdict: 'ok',
+          clientId: '',
+          redirectUri: 'https://project.supabase.co/auth/v1/callback',
+          detail: 'Google accepted this request.',
+        },
+      ],
+      prefer: 'supabase',
+      addRedirectUris: ['https://p.firebaseapp.com/__/auth/handler'],
+      addOrigins: [],
+      steps: [],
+    };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: unknown) => {
+        if (String(url).includes('/api/auth/google-check')) {
+          return { ok: true, status: 200, json: async () => doctorReport } as unknown as Response;
+        }
+        return settingsResponse(true);
+      })
+    );
+    const { signInWithGoogle } = await auth();
+
+    const res = await signInWithGoogle();
+
+    expect(res.ok).toBe(true);
+    expect(assign).toHaveBeenCalledWith(
+      'https://project.supabase.co/auth/v1/authorize?provider=google'
+    );
+    expect(firebasePopup).not.toHaveBeenCalled();
+  });
+
+  it('still uses Firebase when both routes verify OK (Firebase wins ties)', async () => {
     const doctorReport = {
       checkedAt: new Date().toISOString(),
       appOrigin: 'https://app.example.com',
@@ -198,10 +295,10 @@ describe('signInWithGoogle → automatic Supabase-to-Firebase fallback', () => {
         {
           route: 'supabase',
           configured: true,
-          verdict: 'mismatch',
+          verdict: 'ok',
           clientId: '',
           redirectUri: 'https://project.supabase.co/auth/v1/callback',
-          detail: 'Google rejected this request with Error 400: redirect_uri_mismatch.',
+          detail: 'ok',
         },
         {
           route: 'firebase',
@@ -209,55 +306,33 @@ describe('signInWithGoogle → automatic Supabase-to-Firebase fallback', () => {
           verdict: 'ok',
           clientId: '',
           redirectUri: 'https://p.firebaseapp.com/__/auth/handler',
-          detail: 'Google accepted the Firebase handler URL.',
+          detail: 'ok',
         },
       ],
       prefer: 'firebase',
-      addRedirectUris: ['https://project.supabase.co/auth/v1/callback'],
+      addRedirectUris: [],
       addOrigins: [],
       steps: [],
     };
     vi.stubGlobal(
       'fetch',
-      vi.fn(async (url: unknown) =>
-        String(url).includes('/api/auth/google-check')
-          ? ({ ok: true, status: 200, json: async () => doctorReport } as unknown as Response)
-          : settingsResponse(true)
-      )
+      vi.fn(async (url: unknown) => {
+        if (String(url).includes('/api/auth/google-check')) {
+          return { ok: true, status: 200, json: async () => doctorReport } as unknown as Response;
+        }
+        return settingsResponse(true);
+      })
     );
     const { signInWithGoogle } = await auth();
 
     const res = await signInWithGoogle();
 
     expect(res.ok).toBe(true);
-    expect(res.user?.email).toBe('riya@gmail.com');
-    expect(firebasePopup).toHaveBeenCalledTimes(1);
-    expect(assign).not.toHaveBeenCalled();
-    expect(supabaseSignInWithOAuth).not.toHaveBeenCalled();
-  });
-
-  it('remembers a rejected route across the redirect, without asking again', async () => {
-    // Google bounced the browser back once with ?error=redirect_uri_mismatch
-    // (LoginPage records that). The next click must not offer the same route.
-    localStorage.setItem('sc_google_broken_route', 'supabase');
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(settingsResponse(true)));
-    supabaseSignInWithOAuth.mockResolvedValue({
-      data: { url: 'https://project.supabase.co/auth/v1/authorize' },
-      error: null,
-    });
-    const { signInWithGoogle } = await auth();
-
-    const res = await signInWithGoogle();
-
-    expect(res.ok).toBe(true);
     expect(firebasePopup).toHaveBeenCalledTimes(1);
     expect(supabaseSignInWithOAuth).not.toHaveBeenCalled();
   });
 
-  it('says "redirect_uri_mismatch", not "you cancelled", when both routes are blocked', async () => {
-    // A popup that closes with nothing in it is ALSO what Firebase reports when
-    // Google refused the request inside that popup. With a verdict on file the
-    // user gets the real cause and the URL to fix, instead of being blamed.
+  it('says "redirect_uri_mismatch", not "you cancelled", when the Firebase popup route is blocked', async () => {
     const bothBlocked = {
       checkedAt: new Date().toISOString(),
       appOrigin: 'https://app.example.com',
@@ -286,11 +361,12 @@ describe('signInWithGoogle → automatic Supabase-to-Firebase fallback', () => {
     };
     vi.stubGlobal(
       'fetch',
-      vi.fn(async (url: unknown) =>
-        String(url).includes('/api/auth/google-check')
-          ? ({ ok: true, status: 200, json: async () => bothBlocked } as unknown as Response)
-          : settingsResponse(true)
-      )
+      vi.fn(async (url: unknown) => {
+        if (String(url).includes('/api/auth/google-check')) {
+          return { ok: true, status: 200, json: async () => bothBlocked } as unknown as Response;
+        }
+        return settingsResponse(true);
+      })
     );
     firebasePopup.mockRejectedValue(new Error('auth/popup-closed-by-user'));
     const { signInWithGoogle } = await auth();
@@ -298,30 +374,9 @@ describe('signInWithGoogle → automatic Supabase-to-Firebase fallback', () => {
     const res = await signInWithGoogle();
 
     expect(res.ok).toBe(false);
-    expect(res.error).not.toMatch(/cancelled/i);
-    expect(res.error).toMatch(/redirect_uri_mismatch/i);
-    expect(res.error).toContain('https://project.supabase.co/auth/v1/callback');
-    expect(res.error).toMatch(/console\.cloud\.google\.com|Authorized redirect URIs|Google Cloud/i);
-  });
-
-  it('probes the provider only once per page load', async () => {
-    const fetchSpy = vi.fn().mockResolvedValue(settingsResponse(true));
-    vi.stubGlobal('fetch', fetchSpy);
-    supabaseSignInWithOAuth.mockResolvedValue({
-      data: { url: 'https://project.supabase.co/auth/v1/authorize' },
-      error: null,
-    });
-    const { signInWithGoogle } = await auth();
-
-    await signInWithGoogle();
-    await signInWithGoogle();
-
-    // The intent is the CACHED probe: two clicks must not ask GoTrue twice.
-    // (The route doctor at /api/auth/google-check is a separate call, cached on
-    // its own terms — see googleLoginCheck.test.ts.)
-    const settingsCalls = fetchSpy.mock.calls.filter(([url]) =>
-      String(url).includes('/auth/v1/settings')
-    );
-    expect(settingsCalls).toHaveLength(1);
+    expect(String(res.error)).not.toMatch(/cancelled/i);
+    // The cached mismatch verdict names the Firebase handler as blocked.
+    expect(String(res.error)).toMatch(/redirect_uri_mismatch/i);
+    expect(String(res.error)).toContain('https://p.firebaseapp.com/__/auth/handler');
   });
 });

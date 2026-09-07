@@ -180,7 +180,8 @@ describe('runGoogleLoginCheck', () => {
 
     expect(report.routes.find((r) => r.route === 'supabase')?.verdict).toBe('ok');
     expect(report.routes.find((r) => r.route === 'firebase')?.verdict).toBe('ok');
-    expect(report.prefer).toBe('supabase');
+    // FIREBASE-FIRST: when Google accepts both, the button takes Firebase.
+    expect(report.prefer).toBe('firebase');
     expect(report.addRedirectUris).toEqual([]);
     expect(report.steps.join(' ')).toMatch(/ready/i);
   });
@@ -331,8 +332,8 @@ describe('choosePreferredRoute / preferredGoogleRoute', () => {
     detail: '',
   });
 
-  it('prefers a verified-good Supabase route (real sessions beat local profiles)', () => {
-    expect(choosePreferredRoute([route('supabase', 'ok'), route('firebase', 'ok')])).toBe('supabase');
+  it('FIREBASE-FIRST: prefers Firebase when Google accepts both routes', () => {
+    expect(choosePreferredRoute([route('supabase', 'ok'), route('firebase', 'ok')])).toBe('firebase');
   });
 
   it('prefers Firebase when Google rejects the Supabase callback', () => {

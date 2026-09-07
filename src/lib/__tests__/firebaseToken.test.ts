@@ -94,16 +94,51 @@ describe('verifyFirebaseIdToken', () => {
     expect(String((res as { error?: string }).error)).toMatch(/expired/i);
   });
 
-  it('rejects a non-phone sign-in, so a Firebase password login cannot mint an app session', async () => {
+  it('rejects a non-phone/non-Google sign-in, so a Firebase password login cannot mint an app session', async () => {
     const res = await verifyFirebaseIdToken(
       signToken(validClaims({ firebase: { sign_in_provider: 'password' } })),
       deps()
     );
     expect(res.ok).toBe(false);
-    expect(String((res as { error?: string }).error)).toMatch(/phone/i);
+    expect(String((res as { error?: string }).error)).toMatch(/phone or Google|different method|unknown/i);
   });
 
-  it('rejects a token with no phone number on it', async () => {
+  it('accepts a correctly signed GOOGLE sign-in token and normalises the email', async () => {
+    const googleClaims = {
+      iss: 'https://securetoken.google.com/demo-project',
+      aud: 'demo-project',
+      sub: 'fb-google-uid',
+      iat: nowSec(),
+      exp: nowSec() + 3600,
+      email: 'Riya.Nair@Example.com',
+      email_verified: true,
+      name: 'Riya Nair',
+      picture: 'https://example.com/a.png',
+      firebase: { sign_in_provider: 'google.com' },
+    };
+    const res = await verifyFirebaseIdToken(signToken(googleClaims), deps());
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.claims.email).toBe('riya.nair@example.com');
+      expect(res.claims.name).toBe('Riya Nair');
+    }
+  });
+
+  it('rejects a Google token with no email on it', async () => {
+    const claims = {
+      iss: 'https://securetoken.google.com/demo-project',
+      aud: 'demo-project',
+      sub: 'fb-google-uid',
+      iat: nowSec(),
+      exp: nowSec() + 3600,
+      firebase: { sign_in_provider: 'google.com' },
+    };
+    const res = await verifyFirebaseIdToken(signToken(claims), deps());
+    expect(res.ok).toBe(false);
+    expect(String((res as { error?: string }).error)).toMatch(/email/i);
+  });
+
+  it('rejects a phone token with no phone number on it', async () => {
     const claims = validClaims();
     delete (claims as Record<string, unknown>).phone_number;
     const res = await verifyFirebaseIdToken(signToken(claims), deps());
