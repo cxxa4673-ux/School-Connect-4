@@ -162,14 +162,23 @@ describe('normalizePhoneE164', () => {
 });
 
 describe('provider selection', () => {
-  it('prefers Supabase because it yields a real Supabase session', () => {
+  it('FIREBASE-FIRST: prefers Firebase when both backends are configured', () => {
+    // Owner's rule: "pehle Firebase se hoga, agar Firebase na ho tab Supabase
+    // se". With both configured the SMS goes through Firebase Phone Auth.
     config.supabase = true;
     config.storageMode = 'supabase';
     config.firebase = true;
+    expect(activePhoneProvider()).toBe('firebase');
+  });
+
+  it('falls back to Supabase when only Supabase is configured (no Firebase)', () => {
+    config.supabase = true;
+    config.storageMode = 'supabase';
+    config.firebase = false;
     expect(activePhoneProvider()).toBe('supabase');
   });
 
-  it('falls back to Firebase when only Firebase is configured', () => {
+  it('uses Firebase when only Firebase is configured', () => {
     config.firebase = true;
     expect(activePhoneProvider()).toBe('firebase');
   });
@@ -190,98 +199,118 @@ describe('provider selection', () => {
 });
 
 /**
- * `activePhoneProvider()` prefers Supabase whenever the project is configured,
- * but that preference says nothing about whether the Phone provider is switched
- * ON in the dashboard (Supabase needs a paid Twilio/MessageBird sender; Firebase
- * does not). The live project used by this repo has `"phone": false`, so without
- * this fallthrough every SMS sign-in ended in a dead end even though a fully
- * configured Firebase project was sitting right there.
+ * FIREBASE-FIRST: with both backends configured the SMS always goes through
+ * Firebase Phone Auth first. Firebase's OWN Phone provider can still be switched
+ * off / region-blocked (the live project's "SMS unable to be sent until this
+ * region enabled" case), in which case the send REVERSE-falls back to Supabase's
+ * Phone provider rather than dead-ending. When Supabase Phone is off too (or
+ * Firebase's error is not a config-class one), the error must say so honestly.
  */
-describe('Supabase → Firebase fallthrough when SMS is off', () => {
-  const phoneProviderOff = () => {
+describe('Firebase → Supabase reverse fallthrough when Firebase SMS is blocked', () => {
+  const supabasePhoneOff = () => {
     config.supabase = true;
     config.storageMode = 'supabase';
     config.supabaseOtp = { error: { message: 'Phone provider is not enabled' } };
   };
 
-  it('texts via Firebase instead of dead-ending when Supabase Phone is off', async () => {
-    phoneProviderOff();
+  it('uses Firebase directly when both are configured and Firebase works', async () => {
+    supabasePhoneOff(); // Supabase phone off should not even matter on the happy path
     config.firebase = true;
+    __resetPhoneAuthForTests();
 
-    expect(activePhoneProvider()).toBe('supabase'); // still the stated preference
+    expect(activePhoneProvider()).toBe('firebase');
     const res = await sendSmsOtp('9876543210');
 
     expect(res.ok).toBe(true);
-    expect(res.provider).toBe('firebase'); // but the code went out over Firebase
+    expect(res.provider).toBe('firebase');
     expect(firebaseState.lastPhone).toBe('+919876543210');
     expect(phoneOtpPendingFor()).toBe('+919876543210');
   });
 
-  it('verifies the fallen-back code with Firebase, not Supabase', async () => {
-    phoneProviderOff();
+  it('reverse-falls back to Supabase when Firebase Phone is region-blocked / off', async () => {
+    // Supabase Phone is ON here; Firebase reports the region/OPERATION_NOT_ALLOWED
+    // blocker that the live deployment hit.
+    config.supabase = true;
+    config.storageMode = 'supabase';
+    config.supabaseOtp = { error: null }; // Supabase send succeeds
     config.firebase = true;
-    fetchMock.mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: async () => ({ ok: true, user: { id: 'u1', name: 'A', role: 'student' } }),
-    } as never);
+    firebaseState.sendError = new Error(
+      'auth/operation-not-allowed: SMS unable to be sent until this region enabled.'
+    );
+    __resetPhoneAuthForTests();
 
-    await sendSmsOtp('9876543210');
-    const res = await verifySmsOtp('654321');
-
+    const res = await sendSmsOtp('9876543210');
     expect(res.ok).toBe(true);
-    expect(res.provider).toBe('firebase');
-    // The Firebase path posts the ID token; Supabase's verifyOtp was never used.
-    const [url] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
-    expect(url).toBe('/api/auth/phone-session');
+    expect(res.provider).toBe('supabase'); // the reverse fallback carried it
+    expect(phoneOtpPendingFor()).toBe('+919876543210');
   });
 
-  it('still reports the dashboard fix when there is no Firebase to fall back to', async () => {
-    phoneProviderOff();
-    config.firebase = false;
+  it('reports BOTH providers dead when Firebase is blocked and Supabase Phone is off', async () => {
+    supabasePhoneOff();
+    config.firebase = true;
+    firebaseState.sendError = new Error(
+      'auth/operation-not-allowed: SMS unable to be sent until this region enabled.'
+    );
+    __resetPhoneAuthForTests();
 
     const res = await sendSmsOtp('9876543210');
     expect(res.ok).toBe(false);
     expect(res.providerUnavailable).toBe(true);
-    expect(String(res.error)).toMatch(/Phone provider is switched off/);
+    // The combined message names the Firebase console fix AND Supabase phone.
+    expect(String(res.error)).toMatch(/Firebase SMS/i);
+    expect(String(res.error)).toMatch(/Supabase SMS/i);
     expect(phoneOtpPendingFor()).toBeNull();
   });
 
-  it('recognises the snake_case error code GoTrue also returns', async () => {
-    // GoTrue reports a disabled Phone provider as prose on some versions and as
-    // `phone_provider_not_enabled` / `sms_provider_not_enabled` on others. Both
-    // must trigger the Firebase fallback, or the user gets a dead end.
+  it('recognises the snake_case / prose Firebase provider-off errors as reverse-fallback triggers', async () => {
     for (const message of [
-      'Phone provider is not enabled',
-      'phone_provider_not_enabled',
-      'sms_provider_not_enabled',
-      'Phone sign in is disabled',
+      'auth/operation-not-allowed: SMS unable to be sent until this region enabled.',
+      'auth/configuration-not-found: Identity Toolkit API has not been used',
+      'auth/api-key-not-valid: please verify your API key',
     ]) {
       config.supabase = true;
       config.storageMode = 'supabase';
+      config.supabaseOtp = { error: null };
       config.firebase = true;
-      config.supabaseOtp = { error: { message } };
+      firebaseState.sendError = new Error(message);
       firebaseState.lastPhone = '';
       __resetPhoneAuthForTests();
 
       const res = await sendSmsOtp('9876543210');
       expect(res.ok, message).toBe(true);
-      expect(res.provider, message).toBe('firebase');
-      expect(firebaseState.lastPhone, message).toBe('+919876543210');
+      expect(res.provider, message).toBe('supabase');
     }
   });
 
-  it('leaves a non-"not enabled" Supabase error alone instead of silently switching', async () => {
-    phoneProviderOff();
+  it('does NOT reverse-fall back for a non-config Firebase error (rate limit etc.)', async () => {
+    config.supabase = true;
+    config.storageMode = 'supabase';
+    config.supabaseOtp = { error: null };
     config.firebase = true;
-    config.supabaseOtp = { error: { message: 'For security purposes, you can only request this after 60 seconds.' } };
+    // A rate limit is not a dead-provider error; switching providers must not
+    // silently mask it by burning a Supabase send too.
+    firebaseState.sendError = new Error('auth/too-many-requests: We have blocked all requests.');
+    __resetPhoneAuthForTests();
 
     const res = await sendSmsOtp('9876543210');
     expect(res.ok).toBe(false);
-    expect(res.providerUnavailable).toBe(false);
-    expect(String(res.error)).toMatch(/after 60 seconds/);
-    // Firebase was never reached — a rate limit is not a configuration problem.
-    expect(firebaseState.lastPhone).toBe('');
+    expect(String(res.error)).toMatch(/too many codes|too-many-requests/i);
+    expect(phoneOtpPendingFor()).toBeNull();
+  });
+
+  it('still reports the Firebase console fix when there is no Supabase to fall back to', async () => {
+    config.firebase = true;
+    config.supabase = false;
+    config.storageMode = 'local';
+    firebaseState.sendError = new Error(
+      'auth/operation-not-allowed: SMS unable to be sent until this region enabled.'
+    );
+    __resetPhoneAuthForTests();
+
+    const res = await sendSmsOtp('9876543210');
+    expect(res.ok).toBe(false);
+    expect(String(res.error)).toMatch(/Firebase Console|Phone/i);
+    expect(phoneOtpPendingFor()).toBeNull();
   });
 });
 

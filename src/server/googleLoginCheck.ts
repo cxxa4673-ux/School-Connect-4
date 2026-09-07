@@ -442,22 +442,35 @@ function unique(list: string[]): string[] {
   return Array.from(new Set(list));
 }
 
-/** Which route should the button take, given what Google told us? */
+/**
+ * Which route should the button take, given what Google told us?
+ *
+ * FIREBASE-FIRST (owner's rule: "pehle Firebase, agar Firebase na ho to
+ * Supabase"): when Google accepts the Firebase handler URI, Google sign-in goes
+ * through Firebase. Supabase OAuth wins only when Firebase cannot be used for
+ * this deployment — Firebase not configured, or Google has rejected the
+ * Firebase handler while the Supabase callback is accepted. A dead button is
+ * never preferred over a working route either way.
+ */
 export function choosePreferredRoute(routes: GoogleRouteCheck[]): GoogleRouteName | null {
   const byRoute = (name: GoogleRouteName) => routes.find((r) => r.route === name);
   const supabase = byRoute('supabase');
   const firebase = byRoute('firebase');
 
-  // A verified-good route always wins: real Supabase sessions beat the local
-  // Firebase profile, but not at the cost of a dead button.
-  if (supabase?.verdict === 'ok') return 'supabase';
+  // Firebase is the primary route when Google verifiably accepts it.
   if (firebase?.verdict === 'ok') return 'firebase';
-  // Supabase is not in this build at all → Firebase is the only Google route.
-  if (!supabase?.configured && firebase?.configured) return 'firebase';
+  if (supabase?.verdict === 'ok') return 'supabase';
+  // Firebase is the only Google route in this build → use it.
+  if (firebase?.configured && !supabase?.configured) return 'firebase';
+  // Supabase is the only route that could work (Firebase absent).
+  if (supabase?.configured && !firebase?.configured) return 'supabase';
   // Google has already rejected one route: use the other configured one.
-  if (supabase?.verdict === 'mismatch' && firebase?.configured) return 'firebase';
   if (firebase?.verdict === 'mismatch' && supabase?.configured) return 'supabase';
+  if (supabase?.verdict === 'mismatch' && firebase?.configured) return 'firebase';
   if (supabase?.verdict === 'provider_disabled' && firebase?.configured) return 'firebase';
+  // Firebase present but unverified + Supabase absent/disabled: still default
+  // to the owner's chosen primary (Firebase) rather than null.
+  if (firebase?.configured) return 'firebase';
   return null;
 }
 

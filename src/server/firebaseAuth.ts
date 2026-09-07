@@ -40,11 +40,25 @@ export interface FirebaseIdClaims {
   iat: number;
   phone_number?: string;
   email?: string;
+  email_verified?: boolean;
   name?: string;
+  picture?: string;
   firebase?: { sign_in_provider?: string };
 }
 
 export type VerifyOutcome = { ok: true; claims: FirebaseIdClaims } | { ok: false; error: string };
+
+/**
+ * The Firebase sign-in providers this server will accept for an ID-token
+ * session exchange. `phone` covers SMS OTP; `google.com` (and the legacy
+ * `google.com` alias under `sign_in_provider`) covers Google sign-in.
+ * Anything else — notably Firebase *password* login — is rejected, because a
+ * token is an identity proof only for the method the user actually completed.
+ */
+export const ACCEPTED_FIREBASE_PROVIDERS: ReadonlySet<string> = new Set([
+  'phone',
+  'google.com',
+]);
 
 export interface VerifyDeps {
   /** Firebase project id — also the expected `aud`. */
@@ -134,15 +148,23 @@ export async function verifyFirebaseIdToken(
   if (typeof claims.sub !== 'string' || !claims.sub || claims.sub.length > 128) {
     return { ok: false, error: 'ID token has no valid subject.' };
   }
-  if (claims.firebase?.sign_in_provider !== 'phone') {
+  const signInProvider = claims.firebase?.sign_in_provider || '';
+  if (!ACCEPTED_FIREBASE_PROVIDERS.has(signInProvider)) {
     return {
       ok: false,
-      error: 'Only phone sign-in can be exchanged here — this token came from a different method.',
+      error: `Only phone or Google sign-in can be exchanged here — this token came from "${signInProvider || 'an unknown'} method".`,
     };
   }
+  // Phone tokens MUST carry a verified phone number; Google tokens MUST carry
+  // an email address. The other claims shape is allowed, but a token with
+  // neither cannot be turned into an account the app can render.
   const phone = String(claims.phone_number || '');
-  if (!/^\+\d{8,15}$/.test(phone)) {
+  const email = String(claims.email || '').trim().toLowerCase();
+  if (signInProvider === 'phone' && !/^\+\d{8,15}$/.test(phone)) {
     return { ok: false, error: 'The verified Firebase account has no phone number on it.' };
+  }
+  if (signInProvider === 'google.com' && (!email || !email.includes('@'))) {
+    return { ok: false, error: 'The verified Firebase Google account has no email on it.' };
   }
 
   let certs: Record<string, string>;
@@ -173,7 +195,14 @@ export async function verifyFirebaseIdToken(
   }
   if (!verified) return { ok: false, error: 'ID token signature is not valid.' };
 
-  return { ok: true, claims: { ...claims, phone_number: phone } };
+  return {
+    ok: true,
+    claims: {
+      ...claims,
+      phone_number: phone,
+      email: email || claims.email || '',
+    },
+  };
 }
 
 /** Test seam: force the next verification to refetch certificates. */

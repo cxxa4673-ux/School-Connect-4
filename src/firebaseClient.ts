@@ -72,6 +72,14 @@ export interface FirebaseGoogleUser {
   email?: string | null;
   displayName?: string | null;
   photoURL?: string | null;
+  /**
+   * Fresh Firebase ID token for this Google sign-in. Populated by the popup
+   * flow (it is signed in, so getIdToken works); the redirect flow can also
+   * obtain it but hands it over separately. The server verifies its signature
+   * to mint the app/Supabase session — this UID/token is the ONLY credential
+   * that leaves the browser, never a derived password.
+   */
+  idToken?: string;
 }
 
 /** True when all six Firebase web config values are present. */
@@ -142,11 +150,18 @@ export async function loadFirebaseAuth(): Promise<FirebaseAuthModule> {
       signInWithGooglePopup: async () => {
         const provider = new authMod.GoogleAuthProvider();
         const result = await authMod.signInWithPopup(auth, provider);
+        let idToken = '';
+        try {
+          idToken = await result.user.getIdToken();
+        } catch {
+          /* the local session still works without the bridge token */
+        }
         return {
           uid: result.user.uid,
           email: result.user.email,
           displayName: result.user.displayName,
           photoURL: result.user.photoURL,
+          idToken,
         };
       },
       signInWithGoogleRedirect: async () => {
@@ -156,11 +171,18 @@ export async function loadFirebaseAuth(): Promise<FirebaseAuthModule> {
       getGoogleRedirectResult: async () => {
         const result = await authMod.getRedirectResult(auth);
         if (!result || !result.user) return null;
+        let idToken = '';
+        try {
+          idToken = await result.user.getIdToken();
+        } catch {
+          /* the local session still works without the bridge token */
+        }
         return {
           uid: result.user.uid,
           email: result.user.email,
           displayName: result.user.displayName,
           photoURL: result.user.photoURL,
+          idToken,
         };
       },
     };

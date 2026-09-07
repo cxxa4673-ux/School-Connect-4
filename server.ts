@@ -22,6 +22,7 @@ import multer from 'multer';
 import {
   consumeOtp,
   makeSchoolConnectId,
+  mapProfileRow,
   normalizeIdentifier,
   performPasswordReset,
   resolveLoginUser,
@@ -2504,6 +2505,17 @@ app.post('/api/auth/phone-session', phoneSessionLimiter, async (req: Request, re
       }
     }
 
+    // FIREBASE-FIRST bridge: a phone sign-in has no email, so mint the secure
+    // Supabase session against the placeholder identifier resolveLoginUser uses
+    // for phone accounts (`<phone>@mobile.schoolconnect.in`). The magic-link
+    // token gives the browser a REAL Supabase JWT, so owner-RLS tables work for
+    // Firebase phone users too — not just a localStorage session. Null when
+    // Supabase is not configured server-side; the client keeps its app session.
+    const phoneLoginEmail = resolved.user.email && resolved.user.email.includes('@')
+      ? resolved.user.email
+      : `${phone.replace(/[^0-9+]/g, '') || 'phone'}@mobile.schoolconnect.in`;
+    const supaSession = await mintSupabaseSession(phoneLoginEmail);
+
     console.info(`[auth] phone sign-in for ${resolved.user.id} (${resolved.existing ? 'existing' : 'new'} profile)`);
     res.json({
       ok: true,
@@ -2511,6 +2523,8 @@ app.post('/api/auth/phone-session', phoneSessionLimiter, async (req: Request, re
       verifiedPhone: phone,
       user: resolved.user,
       newAccount: !resolved.existing,
+      supabaseTokenHash: supaSession?.tokenHash ?? null,
+      supabaseRedirectTo: supaSession?.redirectTo ?? null,
       message: resolved.existing
         ? 'Phone number verified. Welcome back.'
         : 'Phone number verified — a new account has been created for it.',
@@ -2518,6 +2532,131 @@ app.post('/api/auth/phone-session', phoneSessionLimiter, async (req: Request, re
   } catch (err: any) {
     console.error('[phone-session] Error:', err);
     res.status(500).json({ ok: false, error: 'Could not open a session from that phone sign-in.' });
+  }
+});
+
+/**
+ * Firebase GOOGLE sign-in → app + Supabase session.
+ *
+ * FIREBASE-FIRST: the browser signs in to Google through Firebase Auth and
+ * sends ONLY the resulting Firebase ID token here. We verify its signature
+ * (src/server/firebaseAuth.ts, which accepts `google.com` tokens too), resolve
+ * the matching profile (by email), and — when the privileged Supabase client
+ * is configured — mint a single-use magic-link token the browser exchanges for
+ * a real Supabase session. No synthetic email/derived password is ever created;
+ * the signed ID token is the only credential handed over.
+ *
+ * The user identity that shows up in the app/session is the real Google email;
+ * Firebase remains the place the Google account actually lives.
+ */
+const googleSessionLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 12,
+  standardHeaders: true,
+  legacyHeaders: false,
+  validate: {
+    trustProxy: false,
+    xForwardedForHeader: false,
+    forwardedHeader: false,
+  },
+  message: { ok: false, error: 'Too many Google sign-in attempts. Wait a minute.' },
+});
+
+/** Look up / create a profiles row for a verified Firebase Google identity. */
+async function resolveGoogleProfile(
+  email: string,
+  displayName: string,
+  photoURL: string
+): Promise<{ user: LoginProfile; existing: boolean }> {
+  const lookup = getProfileLookup();
+  const existingRow = lookup ? await lookup.getProfileByEmail(email) : null;
+  if (existingRow) {
+    const mapped = mapProfileRow(existingRow);
+    // Keep name/avatar fresh from Google (single-column best effort).
+    const admin = getSupabaseRest();
+    if (admin) {
+      const patch: Record<string, unknown> = {};
+      if (displayName && mapped.name !== displayName) patch.name = displayName;
+      if (photoURL && !mapped.avatar) patch.avatar = photoURL;
+      if (Object.keys(patch).length) {
+        try {
+          await admin.from('profiles').update(patch).eq('id', mapped.id);
+        } catch {
+          /* best effort */
+        }
+      }
+    }
+    return { user: mapped, existing: true };
+  }
+
+  // New Google identity: create the minimal profile. The auth user + magic-link
+  // token below provide the real Supabase session.
+  const id = `g_${crypto.randomBytes(12).toString('hex')}`;
+  const user: LoginProfile = {
+    id,
+    name: displayName || email.split('@')[0].replace(/[._-]+/g, ' '),
+    email,
+    role: 'student',
+    accountType: 'independent',
+    schoolConnectId: makeSchoolConnectId('STU'),
+    avatar: photoURL || undefined,
+    targetExam: 'JEE Main',
+    createdAt: new Date().toISOString(),
+  };
+  try {
+    await lookup?.createProfile?.(user);
+  } catch (err) {
+    console.warn('[google-session] profile create failed (best effort):', (err as Error)?.message || err);
+  }
+  return { user, existing: false };
+}
+
+app.post('/api/auth/google-session', googleSessionLimiter, async (req: Request, res: Response) => {
+  try {
+    const projectId = envValue('FIREBASE_PROJECT_ID') || envValue('VITE_FIREBASE_PROJECT_ID');
+    if (!projectId) {
+      return res.status(503).json({
+        ok: false,
+        error:
+          'Google sign-in is not enabled on this server. Set FIREBASE_PROJECT_ID (the Firebase project id) in .env and restart.',
+      });
+    }
+
+    const outcome = await verifyFirebaseIdToken(req.body?.idToken, { projectId });
+    if (!outcome.ok) {
+      return res.status(401).json({ ok: false, error: outcome.error });
+    }
+    if (outcome.claims.firebase?.sign_in_provider !== 'google.com') {
+      return res.status(400).json({ ok: false, error: 'This endpoint accepts Google sign-in tokens only.' });
+    }
+    const email = String(outcome.claims.email || '').trim().toLowerCase();
+    if (!email || !email.includes('@')) {
+      return res.status(400).json({ ok: false, error: 'The verified Google account has no email address.' });
+    }
+    const displayName = String(outcome.claims.name || '');
+    const photoURL = String(outcome.claims.picture || '');
+
+    const { user, existing } = await resolveGoogleProfile(email, displayName, photoURL);
+
+    // Mint a real Supabase session for this verified Google identity (secure,
+    // same mechanism as email OTP — no derived password). Null if Supabase is
+    // not configured; the browser then keeps its app session.
+    const supaSession = await mintSupabaseSession(email);
+
+    console.info(`[auth] google sign-in for ${user.email} (${existing ? 'existing' : 'new'} profile)`);
+    res.json({
+      ok: true,
+      provider: 'firebase',
+      verifiedEmail: email,
+      user,
+      newAccount: !existing,
+      supabaseTokenHash: supaSession?.tokenHash ?? null,
+      supabaseRedirectTo: supaSession?.redirectTo ?? null,
+      message: existing ? 'Google sign-in successful. Welcome back.' : 'Google sign-in successful — your account is ready.',
+    });
+  } catch (err: any) {
+    console.error('[google-session] Error:', err);
+    res.status(500).json({ ok: false, error: 'Could not open a session from that Google sign-in.' });
   }
 });
 

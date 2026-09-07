@@ -1,16 +1,19 @@
 /**
  * Phone / SMS OTP sign-in, with two interchangeable providers:
  *
+ *   'firebase'  Firebase Phone Auth (invisible reCAPTCHA + Firebase SMS), then
+ *               the Firebase ID token is handed to OUR server, which verifies
+ *               it and returns the app session (+ a one-time Supabase session
+ *               token when Supabase is configured, so RLS/data work too).
+ *               PRIMARY — the owner's rule is "pehle Firebase, agar Firebase na
+ *               ho to Supabase". Firebase sends the SMS directly to the device
+ *               with no paid Twilio/MessageBird sender needed.
+ *
  *   'supabase'  Supabase's own phone provider: signInWithOtp({ phone }) +
  *               verifyOtp({ phone, token, type: 'sms' }). Produces a REAL
- *               Supabase session, so RLS, Realtime and every dataService call
- *               work exactly as they do for a password login. Preferred.
- *
- *   'firebase'  Firebase Phone Auth (invisible reCAPTCHA + Firebase SMS), then
- *               the Firebase ID token is handed to OUR server, which verifies it
- *               and returns the app session. Used when SMS must go through
- *               Firebase (e.g. an Indian DLT-registered sender, or free Firebase
- *               SMS quota) instead of a Twilio number in Supabase.
+ *               Supabase session directly. Used only when this build has no
+ *               Firebase config, or as the reverse-fallback when Firebase Phone
+ *               is itself switched off / region-blocked.
  *
  * ── What this deliberately does NOT do ──────────────────────────────────────
  * A common snippet for this flow "syncs" Firebase with Supabase by signing in to
@@ -85,14 +88,25 @@ export type { NormalizedPhone } from '../lib/phoneE164';
 // ---------------------------------------------------------------------------
 
 /**
- * Which provider to use. Supabase wins when configured, because it yields a
- * real Supabase session (the app's data layer is Supabase-first); Firebase is
- * the fallback for Firebase-delivered SMS. `null` means phone sign-in is not
- * wired up on this deployment at all — the UI must say so rather than pretend.
+ * Which provider to use.
+ *
+ * FIREBASE-FIRST (product decision — the owner asked for "pehle Firebase se
+ * hoga, agar Firebase na ho tab Supabase se"): when the Firebase web config is
+ * present, real SMS OTP goes through Firebase Phone Auth directly to the
+ * device, regardless of whether a Supabase project is also configured. Only
+ * when this build has no Firebase config do we fall back to Supabase's phone
+ * provider (Twilio/MessageBird sender in the Supabase dashboard).
+ *
+ * Send-time safety net: even on the Firebase-first path, if Firebase itself
+ * reports the Phone provider is unusable (provider OFF, or the SMS region is
+ * not allowed — the exact "OTP box aata hai par SMS nahi aata" trap) and a
+ * usable Supabase Phone provider exists, `sendSmsOtp` tries that instead of
+ * handing the user a dead end. `null` means phone sign-in is not wired up on
+ * this deployment at all — the UI must say so rather than pretend.
  */
 export function activePhoneProvider(): PhoneOtpProvider | null {
-  if (getStorageMode() === 'supabase' && isSupabaseConfigured()) return 'supabase';
   if (isFirebaseConfigured()) return 'firebase';
+  if (getStorageMode() === 'supabase' && isSupabaseConfigured()) return 'supabase';
   return null;
 }
 
@@ -330,40 +344,23 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
     }
   };
 
-  if (provider === 'supabase') {
-    const result = await sendViaSupabase();
-    if (result.ok) return result;
-
-    // `activePhoneProvider()` prefers Supabase whenever the project is
-    // configured, but that preference says nothing about whether SMS is
-    // actually switched ON in the dashboard: Supabase needs a paid
-    // Twilio/MessageBird sender, Firebase does not. So when Supabase reports
-    // the provider as switched OFF and this deployment also has Firebase wired
-    // up, fall through to Firebase instead of handing the user a dead end they
-    // cannot act on. (Non-configuration errors — rate limits, bad numbers —
-    // stay on Supabase: silently switching provider for those hides the real
-    // message and double-burns quotas.)
-    if (result.providerUnavailable && isFirebaseConfigured()) {
-      const viaFirebase = await sendViaFirebase();
-      if (viaFirebase.ok) return viaFirebase;
-      // BOTH providers refused. Name both reasons and the exact console switch
-      // for each, so the owner does not fix one and rediscover the other.
-      return {
-        ok: false,
-        provider: 'supabase',
-        providerUnavailable: true,
-        error:
-          `Supabase SMS: ${result.error} · Firebase SMS: ${viaFirebase.error} — ` +
-          'dono SMS providers is deployment par kaam nahi kar rahe. Koi EK enable karo: ' +
-          '(A) Firebase Console → Authentication → Sign-in method → Phone → ENABLE (+ Blaze plan + SMS region India allow), ya ' +
-          '(B) Supabase Dashboard → Authentication → Providers → Phone (+ SMS sender).',
-      };
-    }
-    return result;
+  if (provider === 'firebase') {
+    // FIREBASE-FIRST (owner's rule: "pehle Firebase, agar na ho to Supabase").
+    // Firebase sends the real SMS directly to the device. Its catch block (see
+    // sendViaFirebase) already performs the reverse fallback to Supabase when
+    // Firebase reports the Phone provider is switched off / the SMS region is
+    // not allowed, so nothing more is needed here.
+    return await sendViaFirebase();
   }
 
-  // --- Firebase ---
-  return await sendViaFirebase();
+  // --- Supabase (only reached when this build has NO Firebase config) ---
+  const result = await sendViaSupabase();
+  if (result.ok) return result;
+
+  // No-Firebase build: if Supabase's Phone provider is switched off there is
+  // no other channel, so surface Supabase's reason (the not-enabled branch
+  // already names the exact dashboard switch).
+  return result;
 }
 
 function readable(err: unknown, fallback: string): string {
@@ -373,14 +370,34 @@ function readable(err: unknown, fallback: string): string {
 
 /** Translate the Firebase error codes that developers actually see into fixes. */
 function firebaseHint(message: string): string {
+  if (/until this region enabled|region/i.test(message)) {
+    // THE most common production blocker: the Phone provider is ON, but
+    // Firebase's SMS region policy does not yet allow the user's country — the
+    // OTP request is rejected so no text is ever sent. Say so plainly, with
+    // the exact console path (this is a dashboard setting, not code).
+    return (
+      `Firebase Phone auth abhi is desh (India) ke liye SMS bhejne se rok raha hai (Firebase ka error: "${message}"). ` +
+      'Theek karne ke liye (code me kuch nahi badalna): ' +
+      '1) Firebase Console → Authentication → Sign-in method → Phone → ENABLE; ' +
+      '2) Authentication → Settings → SMS region policy → "Allow for specific regions" me India (IN) add karo; ' +
+      '3) Project Blaze (pay-as-you-go) plan par hona chahiye — free Spark plan ab phone-SMS nahi bhej sakta; ' +
+      '4) Authentication → App Check enable karo. Save karke 2-5 minute wait karo, phir dobara Send code dabao.'
+    );
+  }
+  if (/operation-not-allowed|provider.*(disabled|not enabled)|not enabled.*provider/i.test(message)) {
+    return (
+      `Firebase ka Phone sign-in provider abhi enabled nahi hai (Firebase ka error: "${message}"). ` +
+      'Firebase Console → Authentication → Sign-in method → Phone → Enable karo (aur Authorized domains me apni site ka domain add karo).'
+    );
+  }
   if (/argument-error|invalid-argument/i.test(message)) {
     return `${message} — usually the reCAPTCHA container #recaptcha-container was missing or the verifier was already used. Press "Send again" (it rebuilds the verifier).`;
   }
   if (/too-many-requests/i.test(message)) {
     return 'Too many codes requested for this number. Firebase locks the number for a while — wait a few minutes.';
   }
-  if (/invalid-api-key|auth\/configuration-not-found|api-key-not-valid/i.test(message)) {
-    return 'Firebase rejected this build\'s API key. Check VITE_FIREBASE_API_KEY and that Phone is an enabled sign-in method.';
+  if (/invalid-api-key|auth\/configuration-not-found|api-key-not-valid|unauthorized-domain/i.test(message)) {
+    return 'Firebase ne is build ki config reject ki. Check karo ki VITE_FIREBASE_API_KEY / VITE_FIREBASE_AUTH_DOMAIN sahi hain, Phone sign-in method enabled hai, aur Authentication → Settings → Authorized domains me apni site ka domain maujood hai.';
   }
   return message;
 }
@@ -497,7 +514,15 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
       body: JSON.stringify({ idToken }),
     });
     const payload = (await res.json().catch(() => null)) as
-      | { ok?: boolean; error?: string; user?: AuthResult['user']; newAccount?: boolean; message?: string }
+      | {
+          ok?: boolean;
+          error?: string;
+          user?: AuthResult['user'];
+          newAccount?: boolean;
+          message?: string;
+          supabaseTokenHash?: string | null;
+          supabaseRedirectTo?: string | null;
+        }
       | null;
 
     if (!res.ok || !payload || payload.ok === false) {
@@ -506,6 +531,27 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
         provider,
         error: payload?.error || `The server could not open a session (HTTP ${res.status}).`,
       };
+    }
+
+    // FIREBASE-FIRST bridge: when the server could mint a Supabase session for
+    // this verified phone identity, exchange the one-time magic-link token so
+    // owner-RLS tables (tests, bookmarks, chat, etc.) work — not just the local
+    // app session. Non-blocking: the app session still works without it.
+    if (payload.supabaseTokenHash && getStorageMode() === 'supabase') {
+      const supabase = getSupabase();
+      if (supabase) {
+        try {
+          const { error: verifyErr } = await supabase.auth.verifyOtp({
+            token_hash: payload.supabaseTokenHash,
+            type: 'magiclink',
+          });
+          if (verifyErr) {
+            console.warn('[phone-auth] Supabase session exchange failed:', verifyErr.message);
+          }
+        } catch (err) {
+          console.warn('[phone-auth] Supabase session exchange error:', (err as Error)?.message);
+        }
+      }
     }
 
     resetPhoneOtpFlow();
