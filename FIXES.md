@@ -1,7 +1,86 @@
 # School-Connect — Fix Log
 
-Branch `arena/01a0623b-school-connect-4` · 2026-09-02
+Branch `arena/01a0788f-school-connect-4` · 2026-09-06
 Companion to `BUG_REPORT.md` (the audit that found these).
+
+---
+
+## 2026-09-06 — Login channels + runtime config + scroll/delete verification
+
+**User reports this round:**
+1. sidebar + dashboard ek saath scroll hote hain, sidebar khatam hone ke baad khali jagah bachti hai → alag-alag scroll chahiye.
+2. account delete: OTP/password verify + REAL background wipe + login page wapas (user demo account me pahunch gaya tha).
+3. Login doctor: `Email OTP — BLOCKED (Brevo 401)` aur `Mobile OTP — configured nahi (Firebase Phone OFF)`.
+
+**Root cause of #3 (and of half of #2):** the deployed browser bundle was built
+**without** `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`, so the site ran in
+LOCAL mode — accounts in localStorage, Google via Firebase, email OTP forced
+through the server's dead Brevo key, and "delete" could only wipe this browser.
+
+### R1 — Runtime public config (fixes LOCAL-mode deployments)
+- New `GET /api/public-config` (server.ts): serves the **public** Supabase URL +
+  anon key and Firebase web config from the server's own env. Never the
+  service-role key, never provider keys (pinned by test).
+- `src/lib/config.ts`: runtime override layer + `loadRuntimeConfig()`; build-time
+  `VITE_*` values always win, the runtime layer only fills gaps.
+- `src/main.tsx`: the app now boots `loadRuntimeConfig()` **before** the first
+  render, so `getStorageMode()` / session restore see the final config.
+- `src/lib/supabase.ts`: the client singleton rebuilds when the underlying
+  credentials change instead of caching a null client forever.
+
+Result: one build works in Supabase mode even when the `VITE_*` vars were
+forgotten at build time (Vercel me `SUPABASE_URL` + `SUPABASE_ANON_KEY` hone
+hi kaafi hain).
+
+### R2 — Email OTP fallback via Supabase Auth ("Brevo 401" ab block nahi karta)
+When the transactional provider (`EMAIL_PROVIDER`/`EMAIL_API_KEY`) fails or is
+missing, the server now delivers OTP codes through **Supabase Auth's own
+mailer** (`/auth/v1/otp`, `/auth/v1/recover`) and verifies them against
+`/auth/v1/verify`:
+- `/api/auth/send-login-otp` + `/api/auth/verify-login-otp` (`delivery: 'supabase'`)
+- `/api/auth/forgot-password` + `/api/auth/verify-otp` + `/api/auth/reset-password`
+  (recovery codes, one-time permit between the two steps)
+- `/api/auth/delete-account/send-code` + `/verify-code`
+
+The old unconditional `resetPasswordForEmail` double-send (two different codes
+in two mails) was removed — exactly one mail per request now.
+**Template caveat (console, not code):** Supabase → Auth → Email Templates →
+*Magic Link* / *Reset Password* must contain `{{ .Token }}` for the 6-digit code
+to be visible (modern default templates do). The login doctor now says this.
+
+### R3 — Mobile OTP: provider chain + honest errors
+- `sendSmsOtp` keeps Supabase → Firebase fallthrough (provider-off errors only)
+  and adds the **reverse**: a Firebase-failed provider-off send now tries
+  Supabase before dead-ending (covers Firebase-pinned deployments).
+- When BOTH providers refuse, the error names both reasons + the exact console
+  switch for each. (Enabling Phone auth itself remains a console action —
+  Firebase → Authentication → Sign-in method → Phone + Blaze, ya Supabase →
+  Authentication → Providers → Phone.)
+
+### R4 — Login doctor updates
+- Email channel: a rejected/missing provider **with Supabase configured** now
+  reports `ok — <provider> → supabase fallback` instead of a false BLOCKED.
+- LOCAL-mode banner mentions `/api/public-config` and the server-side vars.
+
+### R5 — Scroll & delete verification (already shipped in this branch, now pinned)
+- App shell (`h-screen` / `100dvh` + `overflow-hidden`), sidebar internal
+  `overflow-y-auto overscroll-contain`, `<main>` scrolls independently —
+  pinned by `appShellScroll.test.ts` + new Sidebar tests.
+- Delete flow: email OTP (gmail hai to), phone OTP (number hai to), ya password
+  — own-contact only; `DELETE /api/auth/account` hard-deletes every owned row
+  across all tables, storage files, the profile row and the auth user
+  (`admin.deleteUser`), then the app signs out to the **login page** (the
+  "landed in a demo account" case was the LOCAL-mode build; demo auto-login no
+  longer exists anywhere).
+
+**Verified:** `npx tsc --noEmit` PASS · `npx vitest run` PASS (37 files, 460
+tests) · `npm run build` PASS · live smoke test against a mock GoTrue
+(`scripts/mock-gotrue.mjs`): send → `deliveredVia: supabase`, wrong code → 400,
+right token → 200; forgot-password → Supabase recovery delivered; diagnostics →
+`Email OTP … ok → supabase fallback`.
+
+---
+
 
 ## Verification summary (what was actually run)
 

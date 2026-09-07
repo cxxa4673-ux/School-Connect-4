@@ -231,7 +231,7 @@ export const Sidebar: React.FC = () => {
             : 'lg:static lg:translate-x-0 lg:w-0 lg:min-w-0 lg:max-w-none lg:h-full lg:border-r-0 lg:opacity-0 lg:overflow-hidden lg:pointer-events-none'
         }`}
       >
-        <div className="p-3 space-y-4 overflow-y-auto custom-scrollbar flex-1 min-w-0 min-h-0">
+        <div className="p-3 space-y-4 overflow-y-auto overscroll-contain custom-scrollbar flex-1 min-w-0 min-h-0">
           {/* Top Header with Collapse/Close Button */}
           <div className="flex items-center justify-between pb-2 border-b border-slate-800/80">
             <div className="flex items-center gap-2">

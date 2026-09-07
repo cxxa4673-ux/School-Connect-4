@@ -10,17 +10,29 @@
  */
 
 import { createClient, SupabaseClient, Session } from '@supabase/supabase-js';
-import { getSupabaseUrl, getSupabaseAnonKey, isSupabaseConfigured } from './config';
+import { getSupabaseUrl, getSupabaseAnonKey } from './config';
 import { ChatMessage } from '../types';
 
 let client: SupabaseClient | null = null;
+/** The credentials the cached client was built with, so a runtime config
+ *  change (GET /api/public-config landing after the first call) rebuilds the
+ *  client instead of silently reusing a null/other-project one. */
+let clientUrl = '';
+let clientKey = '';
 
 /** Lazily create (and cache) the Supabase client, or return null. */
 export function getSupabase(): SupabaseClient | null {
-  if (!isSupabaseConfigured()) return null;
-  if (client) return client;
+  const url = getSupabaseUrl();
+  const key = getSupabaseAnonKey();
+  if (!url || !key) {
+    client = null;
+    clientUrl = '';
+    clientKey = '';
+    return null;
+  }
+  if (client && clientUrl === url && clientKey === key) return client;
 
-  client = createClient(getSupabaseUrl(), getSupabaseAnonKey(), {
+  client = createClient(url, key, {
     auth: {
       // Keep the session in localStorage so a refresh doesn't log the user out.
       persistSession: true,
@@ -28,6 +40,8 @@ export function getSupabase(): SupabaseClient | null {
       detectSessionInUrl: true,
     },
   });
+  clientUrl = url;
+  clientKey = key;
 
   return client;
 }

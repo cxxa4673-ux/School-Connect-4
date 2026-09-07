@@ -5,26 +5,13 @@ import App from './App.tsx';
 import {ErrorBoundary} from './components/layout/ErrorBoundary.tsx';
 import {ThemeProvider} from './context/ThemeContext.tsx';
 import {initAnalytics} from './lib/analytics';
-// ✅ Single global provider (auth + data + navigation) — see context/AppContext.tsx
+// ✨ Single global provider (auth + data + navigation) — see context/AppContext.tsx
 import './index.css';
 import { configuredValue } from './lib/envValue';
-import { getStorageMode } from './lib/config';
+import { getStorageMode, loadRuntimeConfig } from './lib/config';
 
 // Initialise product analytics (no-op unless VITE_ANALYTICS_KEY is configured).
 initAnalytics();
-
-// Demo mode is gone, but a build can still ship WITHOUT a backend: if
-// VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY were empty when this bundle was
-// built, accounts live in this browser only and Supabase-backed Google sign-in
-// is unavailable. That used to be invisible until a user hit a dead login
-// button, so say it once, loudly, in the console of the deployed site.
-if (getStorageMode() === 'local') {
-  console.warn(
-    '[config] No Supabase project in this build (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY are empty). ' +
-      'Accounts and data stay in this browser, and Google sign-in falls back to Firebase. ' +
-      'Set both variables in the host (e.g. Vercel → Settings → Environment Variables) and redeploy.'
-  );
-}
 
 // Register the (push-ready) service worker. Safe no-op if unsupported; the app's
 // reminders otherwise use in-page/local notifications (notificationService).
@@ -57,16 +44,51 @@ Sentry.init({
 
 // Remove the static HTML boot loader once React is ready to paint.
 const bootLoader = document.getElementById('boot-loader');
-if (bootLoader) bootLoader.remove();
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    {/* ThemeProvider outermost so every screen (incl. login) can read the theme */}
-    <ThemeProvider>
-      <ErrorBoundary>
-        {/* AppProvider lives inside App.tsx so the whole shell shares one state tree */}
-        <App />
-      </ErrorBoundary>
-    </ThemeProvider>
-  </StrictMode>,
-);
+// ---------------------------------------------------------------------------
+// BOOT SEQUENCE
+//
+// The public backend config (Supabase URL + anon key, Firebase web config) is
+// fetched from `GET /api/public-config` BEFORE the first render, because every
+// mount-time decision — getStorageMode(), getSupabase(), the auth-session
+// restore — is made synchronously during AppProvider's first render. Loading it
+// first is what lets one build run in Supabase mode even when the VITE_*
+// variables were missing at build time (the "LOCAL mode" deployment gap the
+// login doctor kept reporting).
+//
+// It is best-effort with a short deadline: an offline dev box or a static-only
+// host simply boots with whatever the bundle itself carries.
+const root = createRoot(document.getElementById('root')!);
+
+loadRuntimeConfig()
+  .catch(() => {
+    /* config fetch is optional — never block the app on it */
+  })
+  .finally(() => {
+    // A build can still ship WITHOUT a backend even after the runtime fetch: if
+    // neither the bundle nor the server has Supabase credentials, accounts live
+    // in this browser only. Say it once, loudly, in the console of the deployed
+    // site so the owner knows exactly which env vars are missing.
+    if (getStorageMode() === 'local') {
+      console.warn(
+        '[config] No Supabase project in this build OR on the server ' +
+          '(VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY / SUPABASE_URL / SUPABASE_ANON_KEY are all empty). ' +
+          'Accounts and data stay in this browser, and Google sign-in falls back to Firebase. ' +
+          'Set the variables in the host (e.g. Vercel → Settings → Environment Variables) and redeploy.'
+      );
+    }
+
+    if (bootLoader) bootLoader.remove();
+
+    root.render(
+      <StrictMode>
+        {/* ThemeProvider outermost so every screen (incl. login) can read the theme */}
+        <ThemeProvider>
+          <ErrorBoundary>
+            {/* AppProvider lives inside App.tsx so the whole shell shares one state tree */}
+            <App />
+          </ErrorBoundary>
+        </ThemeProvider>
+      </StrictMode>,
+    );
+  });

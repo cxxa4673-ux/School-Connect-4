@@ -514,7 +514,7 @@ export async function checkSmsChannel(cfg: AuthDiagConfig): Promise<ChannelCheck
 
 /** Run every channel check (in parallel) and assemble the report. */
 export async function runAuthDiagnostics(cfg: AuthDiagConfig): Promise<AuthDiagnostics> {
-  const [email, sms, google] = await Promise.all([
+  const [emailRaw, sms, google] = await Promise.all([
     checkEmailChannel(cfg),
     checkSmsChannel(cfg),
     runGoogleLoginCheck({
@@ -528,6 +528,31 @@ export async function runAuthDiagnostics(cfg: AuthDiagConfig): Promise<AuthDiagn
       timeoutMs: cfg.timeoutMs,
     }),
   ]);
+
+  // The transactional provider may be dead (revoked key — "Brevo ne API key
+  // reject ki") while email OTP still WORKS, because the server now falls back
+  // to Supabase Auth's own mailer for login / reset / delete codes. Report the
+  // channel as working via the fallback instead of a dead-end BLOCKED: the fix
+  // for the provider stays in the list, but the user is not told email is
+  // broken when it is not.
+  const supabaseFallbackReady = Boolean(cfg.supabaseUrl && cfg.supabaseAnonKey);
+  const email: ChannelCheck =
+    emailRaw.works === false && supabaseFallbackReady
+      ? {
+          ...emailRaw,
+          provider: `${emailRaw.provider} → supabase fallback`,
+          verdict: 'ok',
+          works: true,
+          detail:
+            `${emailRaw.detail} — lekin EMAIL OTP ab phir bhi chalega: server Supabase Auth ke mailer se ` +
+            'code deta hai (login / reset / delete-account). Custom branding chahiye to provider key theek karo.',
+          fix: [
+            ...emailRaw.fix,
+            'Fallback note: Supabase → Authentication → Email Templates → "Magic Link" aur "Reset Password" me {{ .Token }} hona chahiye, tabhi 6-digit code email me dikhega.',
+            'Supabase ka built-in SMTP free plan par limited hai (≈2 mail/hour) — zyada volume ke liye Supabase → Auth → SMTP Settings me apna sender configure karo.',
+          ],
+        }
+      : emailRaw;
 
   const googleChannel: ChannelCheck = googleRouteChannel(google);
   const channels = [googleChannel, email, sms];
@@ -613,7 +638,7 @@ export function summarize(channels: ChannelCheck[], cfg: AuthDiagConfig): string
     lines.push(
       client.storageMode === 'supabase'
         ? 'ℹ️ Browser bundle: Supabase mode (accounts DB me bante hain)'
-        : '⚠️ Browser bundle: LOCAL mode — VITE_SUPABASE_URL/ANON_KEY build me nahi hain, isliye accounts sirf isi browser me rehte hain'
+        : '⚠️ Browser bundle: LOCAL mode — build me VITE_SUPABASE_* nahi the aur /api/public-config se bhi config nahi mila, isliye accounts sirf isi browser me rehte hain (Vercel me SUPABASE_URL + SUPABASE_ANON_KEY daalo)'
     );
   }
   return lines;

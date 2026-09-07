@@ -383,10 +383,15 @@ describe('endpoints never report success for work that did not happen', () => {
 
   it('forgot-password cannot claim a reset code was delivered when it was not', () => {
     const text = server();
-    // In production no devOtp is exposed, so a failed send must be a 503 rather
-    // than `ok: true` — otherwise the user waits for an email that never comes.
-    expect(text).toContain('if (!emailSent && !devOtp) {');
+    // In production no devOtp is exposed, so a failed send (provider AND the
+    // Supabase fallback both) must be a 503 rather than `ok: true` — otherwise
+    // the user waits for an email that never comes.
+    expect(text).toContain('if (!delivered && !devOtp) {');
     expect(text).toMatch(/resetOtpStore\.delete\(cleanEmail\);\s*\n\s*return res\.status\(503\)/);
+    // The Supabase-delivered variant is not "success without proof" either: it
+    // only runs after /auth/v1/recover really accepted the request.
+    expect(text).toContain('delivery: \'supabase\'');
+    expect(text).not.toContain('supabaseDelivered = true; // unconditional');
   });
 
   it('resend-verification cannot say "sent" when no client existed to send it', () => {
@@ -503,5 +508,67 @@ describe('the server can be hosted by a platform, not just `npm start`', () => {
     const text = server();
     expect(text).toContain("process.env.VERCEL === '1' && !envValue('REDIS_URL')");
     expect(text).toContain('intermittently reject a');
+  });
+});
+
+/**
+ * RUNTIME PUBLIC CONFIG + SUPABASE EMAIL-OTP FALLBACK
+ *
+ * The live deployment was built without VITE_SUPABASE_* and with a revoked
+ * Brevo key: the login doctor reported LOCAL mode + "Email OTP — BLOCKED", a
+ * deleted account only wiped localStorage, and Google fell back to Firebase.
+ * These pin the three pieces that fix that without any console change:
+ *   1. GET /api/public-config serves the PUBLIC Supabase/Firebase values;
+ *   2. every server OTP endpoint falls back to Supabase Auth's own mailer when
+ *      the transactional provider fails — and verifies those codes against
+ *      Supabase, never against this server's store;
+ *   3. nothing secret (service-role key, provider keys) is served.
+ */
+describe('runtime public config and the Supabase email fallback', () => {
+  const read = (file: string) => {
+    const fs = require('node:fs') as typeof import('node:fs');
+    const path = require('node:path') as typeof import('node:path');
+    return fs.readFileSync(path.join(process.cwd(), file), 'utf8') as string;
+  };
+  const server = () => read('server.ts');
+
+  it('serves only public values from /api/public-config', () => {
+    const text = server();
+    expect(text).toContain("app.get('/api/public-config'");
+    // The anon key is public by design (RLS enforces access); the service-role
+    // key must NEVER appear in the response payload.
+    const route = text.slice(
+      text.indexOf("app.get('/api/public-config'"),
+      text.indexOf('// 6a-ii. Login channel diagnostics')
+    );
+    expect(route).toContain("envValue('SUPABASE_ANON_KEY')");
+    expect(route).not.toContain('SUPABASE_SERVICE_ROLE_KEY');
+    expect(route).not.toContain('EMAIL_API_KEY');
+    expect(route).not.toContain('TWILIO');
+  });
+
+  it('falls back to Supabase Auth mail for login / reset / delete codes', () => {
+    const text = server();
+    expect(text).toContain('async function sendOtpEmailViaSupabase');
+    expect(text).toContain('async function sendRecoveryEmailViaSupabase');
+    // All three OTP senders wire the fallback…
+    expect(text).toContain("[send-login-otp] provider send failed — login code delivered via Supabase Auth");
+    expect(text).toContain("[delete-account/send-code] provider send failed — deletion code delivered via Supabase Auth");
+    expect(text).toContain('reset code delivered via Supabase Auth recovery mail');
+    // …and all three verifiers check Supabase-delivered codes against Supabase.
+    expect(text).toContain("entry?.delivery === 'supabase'");
+    expect(text).toContain("pendingEntry?.delivery === 'supabase'");
+    expect(text).toContain("pending?.delivery === 'supabase'");
+    // Supabase verification goes through GoTrue's real endpoint pair.
+    expect(text).toContain("supabaseAuthEndpoint('/otp')");
+    expect(text).toContain("supabaseAuthEndpoint('/verify')");
+    expect(text).toContain("supabaseAuthEndpoint('/recover')");
+  });
+
+  it('client boots through loadRuntimeConfig before the first render', () => {
+    const main = read('src/main.tsx');
+    expect(main).toContain('loadRuntimeConfig()');
+    // The render must happen in the .finally of the config load, not before it.
+    expect(main.indexOf('loadRuntimeConfig()')).toBeLessThan(main.indexOf('root.render('));
   });
 });

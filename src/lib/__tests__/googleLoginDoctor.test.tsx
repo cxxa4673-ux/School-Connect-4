@@ -182,7 +182,10 @@ describe('GoogleLoginDoctor', () => {
 
     await waitFor(() => expect(screen.getByText(/Login diagnosis/i)).toBeTruthy());
     expect(document.body.textContent).toMatch(/LOCAL mode/i);
-    expect(document.body.textContent).toMatch(/VITE_SUPABASE_URL/);
+    // The fix line must name the env vars to set (server-side now works too,
+    // because the app fetches them at boot via /api/public-config).
+    expect(document.body.textContent).toMatch(/SUPABASE_URL/);
+    expect(document.body.textContent).toMatch(/public-config/);
   });
 
   it('seeds the Google route cache so the click handler never waits on the network', async () => {

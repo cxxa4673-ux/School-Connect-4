@@ -271,11 +271,11 @@ export const GoogleLoginDoctor: React.FC = () => {
                 <p className="text-[10px] leading-relaxed text-slate-500">
                   Is browser ka build:{' '}
                   <b className="text-slate-300">
-                    {panel.client.storageMode === 'supabase' ? 'Supabase mode' : 'LOCAL mode (Supabase bundle me nahi)'}
+                    {panel.client.storageMode === 'supabase' ? 'Supabase mode' : 'LOCAL mode (Supabase connect nahi)'}
                   </b>
                   {panel.client.storageMode === 'supabase'
                     ? ' — accounts database me bante hain.'
-                    : ' — accounts sirf isi browser me rehte hain. VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY Vercel me daal kar Redeploy karo.'}
+                    : ' — accounts sirf isi browser me rehte hain. App boot par /api/public-config se config maangti hai; server ke paas bhi Supabase credentials nahi hain. Vercel me SUPABASE_URL + SUPABASE_ANON_KEY (ya VITE_SUPABASE_*) daal kar Redeploy karo.'}
                 </p>
               ) : null}
 

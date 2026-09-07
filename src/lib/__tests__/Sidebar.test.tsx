@@ -127,3 +127,65 @@ describe('Sidebar layout width', () => {
     expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(true);
   });
 });
+
+/**
+ * INDEPENDENT SCROLLBARS (the "sidebar scrolls away with the dashboard" bug).
+ *
+ * The page itself must never scroll: the shell is a fixed viewport-height flex
+ * column, the sidebar owns its own internal scrollbar, and <main> scrolls
+ * separately. When the sidebar's content is longer than the viewport it stays
+ * pinned in place (its own scroll), and when the dashboard is longer than the
+ * viewport no dead gap is left behind the sidebar. These class contracts are
+ * what make that true — removing any one of them reintroduces the joined
+ * scroll the users reported.
+ */
+describe('Sidebar owns its scroll — the page never scrolls with it', () => {
+  beforeEach(() => {
+    cleanup();
+    state.currentUser = user;
+    state.isSidebarOpen = true;
+  });
+
+  function scrollContainer(): HTMLElement {
+    const { container } = render(<Sidebar />);
+    // The single scrollable div inside the aside (header/profile/nav list).
+    const el = container.querySelector(
+      'aside#core-navigation-sidebar > div.overflow-y-auto'
+    ) as HTMLElement | null;
+    if (!el) throw new Error('sidebar internal scroll container not rendered');
+    return el;
+  }
+
+  it('nav content lives in its own overflow-y-auto container', () => {
+    const cls = scrollContainer().className;
+    expect(cls).toContain('overflow-y-auto');
+    // flex-1 + min-h-0 are what let it shrink inside the fixed-height aside
+    // instead of forcing the aside (and the page) taller.
+    expect(cls).toContain('flex-1');
+    expect(cls).toContain('min-h-0');
+    // Scroll chaining off: reaching the end of the menu must not start
+    // scrolling the dashboard behind it.
+    expect(cls).toContain('overscroll-contain');
+  });
+
+  it('the aside is a full-height column: fixed drawer on mobile, flex child on desktop', () => {
+    const { container } = render(<Sidebar />);
+    const cls = (container.querySelector('aside#core-navigation-sidebar') as HTMLElement).className;
+    // Mobile drawer spans the full viewport height → internal scroll only.
+    expect(cls).toContain('fixed');
+    expect(cls).toContain('inset-y-0');
+    // Desktop: a static flex child of the fixed-height shell row.
+    expect(cls).toContain('lg:static');
+    expect(cls).toContain('lg:h-full');
+    expect(cls).toContain('flex');
+    expect(cls).toContain('flex-col');
+  });
+
+  it('the footer banner stays pinned outside the scroll container', () => {
+    const { container } = render(<Sidebar />);
+    const aside = container.querySelector('aside#core-navigation-sidebar') as HTMLElement;
+    const footer = aside.querySelector(':scope > div:not(.overflow-y-auto)') as HTMLElement | null;
+    expect(footer, 'pinned footer missing').not.toBeNull();
+    expect(footer!.className).toContain('border-t');
+  });
+});

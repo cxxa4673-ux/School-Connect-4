@@ -1,0 +1,52 @@
+/**
+ * @vitest-environment node
+ */
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+/**
+ * APP SHELL SCROLL CONTRACT — "dono me alag alag scroll" (independent scrollbars).
+ *
+ * What the users reported: scrolling the dashboard dragged the sidebar along,
+ * and past the sidebar's end an empty gap was left because the PAGE was the
+ * only scroll container. The shell now pins the viewport:
+ *
+ *   <div h-screen/100dvh flex-col overflow-hidden>   ← the page never scrolls
+ *     <Navbar/>
+ *     <div flex flex-1 min-h-0 overflow-hidden>      ← the row
+ *       <Sidebar/>                                   ← own internal scrollbar
+ *       <main overflow-y-auto>                       ← separate scrollbar
+ *
+ * These source-contract assertions fail loudly if a refactor reintroduces a
+ * page-level scroll (e.g. dropping `overflow-hidden` or `min-h-0`, which is
+ * exactly what lets a flex child grow and push the page taller).
+ */
+const app = () => readFileSync(join(process.cwd(), 'src/App.tsx'), 'utf8');
+
+describe('app shell: sidebar and dashboard scroll independently', () => {
+  it('the shell is a fixed-height column that never scrolls', () => {
+    const text = app();
+    expect(text).toContain('h-screen');
+    expect(text).toContain('h-[100dvh]');
+    expect(text).toContain('flex flex-col overflow-hidden');
+  });
+
+  it('the content row cannot grow past the shell (flex-1 + min-h-0 + overflow-hidden)', () => {
+    const text = app();
+    expect(text).toContain('flex flex-1 min-h-0 overflow-hidden');
+  });
+
+  it('the main content area owns its own scrollbar', () => {
+    const text = app();
+    expect(text).toMatch(/<main[^>]*overflow-y-auto/);
+    // Navigation resets scroll on the CONTENT area only — proof the design
+    // treats <main> as the scrolling surface.
+    expect(text).toContain("mainRef.current?.scrollTo({ top: 0 })");
+  });
+
+  it('every navigation starts the dashboard at the top, not at the sidebar', () => {
+    const text = app();
+    expect(text).toMatch(/useEffect\(\(\) => \{\s*mainRef\.current\?\.scrollTo/);
+  });
+});
