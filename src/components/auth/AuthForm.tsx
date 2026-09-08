@@ -273,6 +273,10 @@ export const AuthForm: React.FC<{
         });
 
         if (!result.ok) {
+          // Already registered: route to the login tab with the message kept,
+          // instead of stranding them on signup (no code is ever mailed for an
+          // already-confirmed account).
+          if (result.accountExists) setMode('login');
           setError(result.error || 'Something went wrong. Please try again.');
           return;
         }

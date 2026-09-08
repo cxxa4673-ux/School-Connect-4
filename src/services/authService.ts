@@ -112,6 +112,13 @@ export interface AuthResult {
   error?: string;
   /** Email confirmation is required before a session exists (Supabase). */
   needsConfirmation?: boolean;
+  /**
+   * The email is already registered (signup only). The UI uses this to route
+   * the user straight to Sign In instead of the confirmation-code screen —
+   * Supabase never sends a code for an already-confirmed account, so showing
+   * the code screen would strand them waiting for mail that never arrives.
+   */
+  accountExists?: boolean;
   /** The server matched an EXISTING account (login OTP) rather than minting one. */
   newAccount?: boolean;
   /**
@@ -466,6 +473,23 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
       if (error) return { ok: false, error: error.message };
       if (!data.user) return { ok: false, error: 'Sign up failed. Please try again.' };
 
+      // Already-registered email: Supabase deliberately hides account existence
+      // (anti-enumeration) and answers with an obfuscated user that has NO
+      // session and an EMPTY `identities` array. Without this check the caller
+      // lands on the 6-digit confirm screen waiting for a code Supabase will
+      // never send for an already-confirmed account.
+      // (Product decision: surface "already exists" for better UX, accepting
+      // that registered emails become probbable — the standard consumer-app
+      // trade-off.)
+      const identities = (data.user as unknown as { identities?: unknown }).identities;
+      if (Array.isArray(identities) && identities.length === 0) {
+        return {
+          ok: false,
+          accountExists: true,
+          error: 'An account with this email already exists. Sign in instead.',
+        };
+      }
+
       // Email confirmation is enabled → no session yet.
       if (!data.session) {
         return { ok: true, needsConfirmation: true };
@@ -486,7 +510,7 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
   // accepts the 6-digit code, mirroring Supabase's "Confirm email" behaviour.
   const existing = readDemoAccounts()[email];
   if (existing && existing.confirmed) {
-    return { ok: false, error: 'An account with this email already exists. Sign in instead.' };
+    return { ok: false, accountExists: true, error: 'An account with this email already exists. Sign in instead.' };
   }
   // An unconfirmed account may re-sign-up (same as Supabase letting you retry):
   // the record is refreshed and a fresh code is minted.
@@ -1987,6 +2011,16 @@ export async function signUpWithEmail(
     throw new AuthError(error.message, {
       code: error.name || 'auth/signup-failed',
       needsConfirmation: /confirm/i.test(error.message || ''),
+    });
+  }
+
+  // Already-registered email (same anti-enumeration obfuscation `signup()`
+  // handles above: no session + empty `identities`). Throw the typed error so
+  // the caller routes to Sign In instead of the confirmation-code screen.
+  const identities = (data.user as unknown as { identities?: unknown } | null)?.identities;
+  if (data.user && Array.isArray(identities) && identities.length === 0) {
+    throw new AuthError('An account with this email already exists. Sign in instead.', {
+      code: 'auth/email-already-in-use',
     });
   }
 

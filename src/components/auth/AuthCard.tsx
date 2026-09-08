@@ -194,6 +194,13 @@ export const AuthCard: React.FC = () => {
       setNotice('Account created — welcome to School-Connect!');
       return;
     }
+    // Already registered: don't leave them on the signup form — drop them on
+    // Sign In with the email still filled, so one password entry finishes it.
+    if (res.accountExists) {
+      setMode('signin');
+      setNotice('An account with this email already exists — sign in below.');
+      return;
+    }
     setError(res.error || 'Could not create the account.');
   };
 
