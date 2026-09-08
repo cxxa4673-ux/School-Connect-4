@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, SubjectName } from '../../types';
 import { explainQuestionAI, QuestionExplanationResponse } from '../../services/aiService';
@@ -9,6 +9,7 @@ export const PYQExplorer: React.FC = () => {
   const { questions, toggleBookmark, isBookmarked } = useApp();
 
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
+  const [selectedExam, setSelectedExam] = useState<string>('All');
   const [selectedYear, setSelectedYear] = useState<number | 'All'>('All');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -24,10 +25,20 @@ export const PYQExplorer: React.FC = () => {
   const [aiExplanations, setAiExplanations] = useState<{ [qId: string]: QuestionExplanationResponse }>({});
   const [loadingAiId, setLoadingAiId] = useState<string | null>(null);
 
-  const availableYears = [2025, 2024, 2023, 2022, 2021, 2020, 2019];
+  // Filter options come from the loaded questions — never a hardcoded ladder
+  // of years/exams that may not exist in the bank.
+  const availableYears = useMemo(
+    () => Array.from(new Set(questions.map((q) => q.year).filter(Boolean))).sort((a, b) => b - a),
+    [questions]
+  );
+  const availableExams = useMemo(
+    () => Array.from(new Set(questions.map((q) => q.examType).filter(Boolean))).sort(),
+    [questions]
+  );
 
   const filteredQuestions = questions.filter((q) => {
     if (selectedSubject !== 'All' && q.subject !== selectedSubject) return false;
+    if (selectedExam !== 'All' && q.examType !== selectedExam) return false;
     if (selectedYear !== 'All' && q.year !== selectedYear) return false;
     if (selectedDifficulty !== 'All' && q.difficulty !== selectedDifficulty) return false;
     if (searchQuery) {
@@ -160,6 +171,19 @@ export const PYQExplorer: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
+            {/* Exam Filter */}
+            <select
+              value={selectedExam}
+              onChange={(e) => setSelectedExam(e.target.value)}
+              className="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 focus:outline-none text-xs"
+            >
+              <option value="All">All Exams</option>
+              {availableExams.map((ex) => (
+                <option key={ex} value={ex}>
+                  {ex}
+                </option>
+              ))}
+            </select>
             {/* Year Filter */}
             <select
               value={selectedYear}
