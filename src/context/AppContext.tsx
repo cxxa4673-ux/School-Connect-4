@@ -229,7 +229,6 @@ interface AppContextType {
   // Institutions & Relationships
   institution: Institution;
   updateInstitution: (updates: Partial<Institution>) => void;
-  linkChildById: (schoolConnectId: string) => boolean;
   sendChildLinkRequest: (schoolConnectId: string) => Promise<{ ok: boolean; message: string }>;
   acceptChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
   rejectChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
@@ -1921,25 +1920,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Validates the ID before linking. A parent may only link a real student ID
   // (format check + known-directory check in demo mode). This prevents a user
   // from blindly accepting any random string as a valid "child."
-  const linkChildById = (schoolConnectId: string): boolean => {
-    const knownStudentIds = [
-      ...CLASSMATE_DIRECTORY.map((c) => c.schoolConnectId),
-      ...STUDENT_PARENT_DIRECTORY.map((s) => s.studentSchoolConnectId),
-    ];
-    const check = validateLinkedId(schoolConnectId, { expected: 'STU', directory: knownStudentIds });
-    if (!check.valid) return false;
-
-    const cleanId = schoolConnectId.trim().toUpperCase();
-    if (!currentUser.linkedChildIds) {
-      updateUserProfile({ linkedChildIds: [cleanId] });
-      return true;
-    }
-    if (!currentUser.linkedChildIds.includes(cleanId)) {
-      updateUserProfile({ linkedChildIds: [...currentUser.linkedChildIds, cleanId] });
-      return true;
-    }
-    return false;
-  };
+  // NOTE: the old direct `linkChildById` (typed ID → instant link, no consent,
+  // validated only against the demo directories) was removed. The verified
+  // request → student-accept flow (sendChildLinkRequest /
+  // acceptChildLinkRequest) is the only linking path.
 
   // Parent sends a child-link REQUEST (not a direct link). It becomes pending
   // until the student accepts it, so a parent can't silently read a child's data.
@@ -3499,7 +3483,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setCurrentExam,
         institution,
         updateInstitution,
-        linkChildById,
         sendChildLinkRequest,
         acceptChildLinkRequest,
         rejectChildLinkRequest,
