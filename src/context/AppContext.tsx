@@ -906,10 +906,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     upsertCollection('channels', rows);
   }, [channels, chatMessages, currentUser]);
   useEffect(() => {
-    const rows = (Object.values(chatMessages).flat() as ChatMessage[]).map((m) => ({
-      ...m,
-      timestamp: toStoreIso(m.sentAtIso) || toStoreIso(m.timestamp) || new Date().toISOString(),
-    }));
+    // Only this account's OWN messages are written back. RLS restricts every
+    // chat_messages write to `sender_id = auth.uid()`, so rows sent by a peer
+    // (which are in this account's local transcript too) would be rejected — and
+    // they belong to the peer to persist anyway. Filtering here keeps each
+    // device authoritative for what it sent and avoids a mixed-owner upsert.
+    const rows = (Object.values(chatMessages).flat() as ChatMessage[])
+      .filter((m) => m.senderId === currentUser.id)
+      .map((m) => ({
+        ...m,
+        timestamp: toStoreIso(m.sentAtIso) || toStoreIso(m.timestamp) || new Date().toISOString(),
+      }));
+    if (!rows.length) return;
     upsertCollection(
       'chatMessages',
       stripDemoRecords(rows, currentUser) as unknown as Record<string, unknown>[]
