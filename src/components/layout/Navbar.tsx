@@ -20,6 +20,7 @@ import {
   Moon,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
+import { localDayKey } from '../../lib/dailyGoals';
 // ✨ Animation: motion/react + navbar slide-down + spring buttons (spec #2 & #7)
 import { motion, AnimatePresence } from 'motion/react';
 import { navbarSlideDuration, StreakCounter, AnimatedButton } from '../ui/animations';
@@ -57,11 +58,12 @@ export const Navbar: React.FC = () => {
       dailyGoals.filter((g) => g.isDone && g.date).map((g) => String(g.date).slice(0, 10))
     );
     if (done.size === 0) return 0;
-    const key = (d: Date) => d.toISOString().slice(0, 10);
     let s = 0;
     const c = new Date();
-    if (!done.has(key(c))) c.setDate(c.getDate() - 1);
-    while (done.has(key(c))) { s += 1; c.setDate(c.getDate() - 1); }
+    // Local day keys (goals are stamped local) — a UTC key rolled over hours
+    // before local midnight and skewed the streak in the evening.
+    if (!done.has(localDayKey(c))) c.setDate(c.getDate() - 1);
+    while (done.has(localDayKey(c))) { s += 1; c.setDate(c.getDate() - 1); }
     return s;
   })();
 

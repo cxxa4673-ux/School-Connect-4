@@ -11,7 +11,7 @@
 
 import { createClient, SupabaseClient, Session } from '@supabase/supabase-js';
 import { getSupabaseUrl, getSupabaseAnonKey } from './config';
-import { ChatMessage } from '../types';
+import { ChatChannel, ChatMessage } from '../types';
 
 let client: SupabaseClient | null = null;
 /** The credentials the cached client was built with, so a runtime config
@@ -64,31 +64,68 @@ function snakeToCamelRow(row: Record<string, unknown>): Record<string, unknown> 
  * Realtime socket/channel.
  */
 export function subscribeToChatMessages(
-  onInsert: (message: ChatMessage) => void
+  onEvent: (message: ChatMessage, event: 'INSERT' | 'UPDATE') => void
 ): () => void {
   const supabase = getSupabase();
   if (!supabase) return () => {};
 
   const channel = supabase.channel('chat_messages_changes');
-
-  channel
-    .on(
-      'postgres_changes',
-      { event: 'INSERT', schema: 'public', table: 'chat_messages' },
-      (payload) => {
-        const mapped = snakeToCamelRow(payload.new as Record<string, unknown>) as unknown as ChatMessage;
-        // DB timestamps are ISO strings; format them the same way local messages
-        // do. Guarded because a row written by an older client may hold the
-        // display string ("10:34 AM") instead, which is not parseable.
-        if (mapped.timestamp) {
-          const parsed = new Date(mapped.timestamp);
-          if (!Number.isNaN(parsed.getTime())) {
-            mapped.timestamp = parsed.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-          }
-        }
-        onInsert(mapped);
+  const handle = (
+    payload: { new?: Record<string, unknown> | null },
+    event: 'INSERT' | 'UPDATE'
+  ) => {
+    if (!payload?.new) return;
+    const mapped = snakeToCamelRow(payload.new as Record<string, unknown>) as unknown as ChatMessage;
+    // DB timestamps are ISO strings; format them the same way local messages
+    // do. Guarded because a row written by an older client may hold the
+    // display string ("10:34 AM") instead, which is not parseable.
+    if (mapped.timestamp) {
+      const parsed = new Date(mapped.timestamp);
+      if (!Number.isNaN(parsed.getTime())) {
+        mapped.timestamp = parsed.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       }
-    )
+    }
+    onEvent(mapped, event);
+  };
+
+  // INSERT carries new messages from OTHER users. UPDATE carries edits,
+  // recalls and reactions to already-delivered messages — without it, a peer
+  // editing/recalling a message would never update this device live.
+  channel
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_messages' }, (p) => handle(p, 'INSERT'))
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'chat_messages' }, (p) => handle(p, 'UPDATE'))
+    .subscribe();
+
+  return () => {
+    supabase.removeChannel(channel);
+  };
+}
+
+/**
+ * Subscribe to `chat_channels` rows appearing or becoming visible to this
+ * account, so a conversation created by ANOTHER user (someone who added you by
+ * unique ID) shows up in real time.
+ *
+ * It listens to BOTH INSERT and UPDATE: a new DM is usually created by the
+ * sender and then patched a moment later to add the peer's real UID to
+ * `participant_ids`. At INSERT time the peer is not yet a participant (RLS hides
+ * it from them), but the follow-up UPDATE that adds them is exactly what their
+ * open client must hear. RLS filters the stream to rows this account can see.
+ *
+ * Returns an unsubscribe function.
+ */
+export function subscribeToNewChannels(onChannel: (channel: ChatChannel) => void): () => void {
+  const supabase = getSupabase();
+  if (!supabase) return () => {};
+
+  const channel = supabase.channel('chat_channels_changes');
+  const handle = (payload: { new?: Record<string, unknown> | null }) => {
+    if (!payload?.new) return;
+    onChannel(snakeToCamelRow(payload.new as Record<string, unknown>) as unknown as ChatChannel);
+  };
+  channel
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_channels' }, handle)
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'chat_channels' }, handle)
     .subscribe();
 
   return () => {

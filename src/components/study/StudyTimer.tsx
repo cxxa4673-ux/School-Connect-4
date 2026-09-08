@@ -167,14 +167,32 @@ export const StudyTimer: React.FC = () => {
   // Tick loop — background-accurate via endAt timestamp
   useEffect(() => {
     if (!running) {
+      // Pausing must drop the stale deadline: when the user resumes we must
+      // re-anchor `endAt` to the CURRENT remaining time, not keep ticking down
+      // to the pre-pause deadline (which would shorten the session by the pause
+      // length — or complete it instantly if the pause outlasted the timer).
+      endAtRef.current = null;
       if (tickRef.current) clearInterval(tickRef.current);
       return;
     }
     if (endAtRef.current == null) endAtRef.current = Date.now() + remaining * 1000;
     tickRef.current = setInterval(() => {
+      // completeSession() / pause / reset null the deadline; once that happens
+      // (state update in flight) stop — otherwise `null - now` reads as a huge
+      // negative, `left` snaps to 0 and completeSession() fires AGAIN (double
+      // pomodoro count + skipped break).
+      if (endAtRef.current == null) {
+        if (tickRef.current) clearInterval(tickRef.current);
+        tickRef.current = null;
+        return;
+      }
       const left = Math.max(0, Math.round((endAtRef.current! - Date.now()) / 1000));
       setRemaining(left);
-      if (left <= 0) completeSession();
+      if (left <= 0) {
+        if (tickRef.current) clearInterval(tickRef.current);
+        tickRef.current = null;
+        completeSession();
+      }
     }, 250);
     return () => {
       if (tickRef.current) clearInterval(tickRef.current);

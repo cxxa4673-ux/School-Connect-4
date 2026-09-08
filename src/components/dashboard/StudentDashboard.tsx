@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
-import { todaysGoals } from '../../lib/dailyGoals';
+import { localDayKey, todaysGoals } from '../../lib/dailyGoals';
 import { useSEOMeta } from '../../lib/seo';
 import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, ChartBar as BarChart3, Calendar, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle } from 'lucide-react';
 import { PerformanceTrendsAnalytics } from './PerformanceTrendsAnalytics';
@@ -122,11 +122,12 @@ export const StudentDashboard: React.FC = () => {
       dailyGoals.filter((g) => g.isDone && g.date).map((g) => String(g.date).slice(0, 10))
     );
     if (doneDays.size === 0) return 0;
-    const dayKey = (d: Date) => d.toISOString().slice(0, 10);
     let streak = 0;
     const cursor = new Date();
-    if (!doneDays.has(dayKey(cursor))) cursor.setDate(cursor.getDate() - 1); // allow "not started today"
-    while (doneDays.has(dayKey(cursor))) {
+    // Local day keys (goals are stamped local); a UTC key skewed the streak in
+    // the evening when the UTC date had already rolled past local midnight.
+    if (!doneDays.has(localDayKey(cursor))) cursor.setDate(cursor.getDate() - 1); // allow "not started today"
+    while (doneDays.has(localDayKey(cursor))) {
       streak += 1;
       cursor.setDate(cursor.getDate() - 1);
     }
