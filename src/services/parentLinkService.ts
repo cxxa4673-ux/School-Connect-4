@@ -13,12 +13,14 @@ export interface ParentLinkResult {
   code?: string;
 }
 
+import { authJsonHeaders } from './serverAuth';
+
 async function postJson(path: string, body: Record<string, unknown>): Promise<ParentLinkResult> {
   let res: Response;
   try {
     res = await fetch(path, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: await authJsonHeaders(),
       body: JSON.stringify(body),
     });
   } catch {

@@ -445,8 +445,42 @@ const checkVerifiedLimiter = makeLimiter('rl:chkver', 60 * 1000, 10, 'Too many v
 // L7 — dev-login (never in prod; still throttled, keyed by IP + account below).
 const devLoginLimiter = makeLimiter('rl:devlogin', 5 * 60 * 1000, 20, 'Too many dev-login attempts. Please wait and retry.');
 
+// M3 — AI routes burn paid quota, so on any deployment that HAS user auth they
+// require a signed-in user (abuse is then attributable + per-user-capped).
+// Deployments without Supabase configured (local demo) keep working under the
+// shared IP/server budgets instead of breaking outright.
+function supabaseAuthConfigured(): boolean {
+  const url = (envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL') || '').trim();
+  const anonKey = (envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY') || '').trim();
+  return Boolean(url && anonKey);
+}
+function requireAiAuth(req: Request, res: Response, next: NextFunction): void {
+  if (!supabaseAuthConfigured()) return next();
+  (requireSupabaseAuth as unknown as (req: Request, res: Response, next: NextFunction) => void)(req, res, next);
+}
+// M3: per-route budget claim for the AI/freeai routes that call the paid model
+// directly (only /api/ai/chat went through aiGuard). Over budget → honest 429,
+// never a model call. A budget-store hiccup fails OPEN (warn + allow) so a
+// Redis outage degrades to unmetered AI instead of killing every AI feature.
+async function claimAiBudgetMw(req: Request, res: Response, next: NextFunction): Promise<void> {
+  try {
+    if (await claimAiBudget(aiBudgetKey(req))) {
+      next();
+      return;
+    }
+  } catch (err) {
+    console.warn('[ai] budget store hiccup — allowing request:', (err as Error)?.message || err);
+    next();
+    return;
+  }
+  res.status(429).json({
+    error: 'Too Many Requests',
+    message: 'AI budget is spent right now. Please wait a little and retry.',
+  });
+}
+
 // --- free.ai proxies (TTS / image / translate). Enabled only with a key. ---
-app.post('/api/freeai/tts', async (req: Request, res: Response) => {
+app.post('/api/freeai/tts', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   if (!FREEAI_API_KEY) return res.status(503).json({ error: 'FREEAI_API_KEY is not configured on the server.' });
   try {
     const text = sanitizeString(req.body?.text, 2000);
@@ -460,7 +494,7 @@ app.post('/api/freeai/tts', async (req: Request, res: Response) => {
   } catch { return res.status(502).json({ error: 'free.ai TTS request failed.' }); }
 });
 
-app.post('/api/freeai/image', async (req: Request, res: Response) => {
+app.post('/api/freeai/image', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   if (!FREEAI_API_KEY) return res.status(503).json({ error: 'FREEAI_API_KEY is not configured on the server.' });
   try {
     const prompt = sanitizeString(req.body?.prompt, 1000);
@@ -471,7 +505,7 @@ app.post('/api/freeai/image', async (req: Request, res: Response) => {
   } catch { return res.status(502).json({ error: 'free.ai image request failed.' }); }
 });
 
-app.post('/api/freeai/translate', async (req: Request, res: Response) => {
+app.post('/api/freeai/translate', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   if (!FREEAI_API_KEY) return res.status(503).json({ error: 'FREEAI_API_KEY is not configured on the server.' });
   try {
     const text = sanitizeString(req.body?.text, 4000);
@@ -519,8 +553,6 @@ interface AICacheEntry {
 const aiCache = new Map<string, AICacheEntry>();
 
 // Tracks per-IP token budget for the current minute + server-wide daily budget.
-const aiIpWindow = new Map<string, { windowStart: number; used: number }>();
-const aiServerDay = { day: '', used: 0 };
 
 /**
  * Key a prompt so identical questions reuse the cached answer.
@@ -557,28 +589,68 @@ const aiCacheSet = (key: string, value: unknown, ttlMs = AI_CACHE_TTL_MS): void 
   aiCache.set(key, { value, expiresAt: Date.now() + ttlMs });
 };
 
-/** True if this IP is over its per-minute AI budget. */
-const aiIpOverBudget = (ip: string): boolean => {
+/** True if this budget key is over its per-minute AI budget (shared store — holds serverless-wide). */
+const aiIpOverBudget = async (budgetKey: string): Promise<boolean> => {
   const now = Date.now();
-  const rec = aiIpWindow.get(ip);
+  const storeKey = `ai:budget:${budgetKey}`;
+  let rec: { windowStart: number; used: number } | null = null;
+  try {
+    const raw = await kvStore.get(storeKey);
+    const parsed: unknown = raw ? (JSON.parse(raw) as unknown) : null;
+    if (
+      parsed && typeof parsed === 'object' &&
+      typeof (parsed as { windowStart?: unknown }).windowStart === 'number' &&
+      typeof (parsed as { used?: unknown }).used === 'number'
+    ) {
+      rec = parsed as { windowStart: number; used: number };
+    }
+  } catch {
+    rec = null;
+  }
   if (!rec || now - rec.windowStart >= 60_000) {
-    aiIpWindow.set(ip, { windowStart: now, used: 1 });
+    await kvStore.set(storeKey, JSON.stringify({ windowStart: now, used: 1 }), 65_000);
     return false;
   }
   rec.used += 1;
+  await kvStore.set(storeKey, JSON.stringify(rec), Math.max(1000, 60_000 - (now - rec.windowStart)));
   return rec.used > AI_QUOTA_PER_IP_PER_MIN;
 };
 
-/** True if the server-wide daily AI budget is spent. */
-const aiServerOverBudget = (): boolean => {
+/** True if the server-wide daily AI budget is spent (shared store). */
+const aiServerOverBudget = async (): Promise<boolean> => {
   const day = new Date().toISOString().slice(0, 10);
-  if (aiServerDay.day !== day) {
-    aiServerDay.day = day;
-    aiServerDay.used = 0;
+  const storeKey = 'ai:server:day';
+  let used = 0;
+  try {
+    const raw = await kvStore.get(storeKey);
+    const parsed = raw ? (JSON.parse(raw) as { day?: string; used?: number }) : null;
+    if (parsed?.day === day && typeof parsed.used === 'number') used = parsed.used;
+  } catch {
+    used = 0;
   }
-  aiServerDay.used += 1;
-  return aiServerDay.used > AI_QUOTA_PER_SERVER_PER_DAY;
+  used += 1;
+  const msTillMidnight = new Date(`${day}T24:00:00.000Z`).getTime() - Date.now();
+  await kvStore.set(storeKey, JSON.stringify({ day, used }), Math.max(60_000, msTillMidnight));
+  return used > AI_QUOTA_PER_SERVER_PER_DAY;
 };
+
+/**
+ * Claim one AI call from the shared budgets. Used by the AI routes that call
+ * Gemini directly (they never went through aiGuard, so only /api/ai/chat had
+ * any quota at all — M3). False = answer 429, never call the model.
+ */
+async function claimAiBudget(budgetKey: string): Promise<boolean> {
+  if (await aiIpOverBudget(budgetKey)) return false;
+  if (await aiServerOverBudget()) return false;
+  return true;
+}
+
+/** Budget identity: the signed-in user when authed, else the client IP. */
+function aiBudgetKey(req: Request): string {
+  const uid = (req as Request & { user?: { id?: string } }).user?.id;
+  if (uid) return `user:${uid}`;
+  return `ip:${req.ip || req.socket.remoteAddress || 'unknown'}`;
+}
 
 /**
  * Wrap a Gemini call with cache + quota. If budget is exceeded, returns null so
@@ -594,7 +666,7 @@ const aiGuard = async (
   const cached = aiCacheGet(key);
   if (cached !== null) return { value: cached, fromCache: true, servedFallback: false };
 
-  if (aiIpOverBudget(ip) || aiServerOverBudget()) {
+  if ((await aiIpOverBudget(ip)) || (await aiServerOverBudget())) {
     return { value: null, fromCache: false, servedFallback: true };
   }
 
@@ -671,6 +743,16 @@ const sanitizeString = (input: any, maxLength = 2000): string => {
   if (typeof input !== 'string') return '';
   return input.trim().slice(0, maxLength);
 };
+
+// M5: escape untrusted text interpolated into HTML emails. sanitizeString only
+// trims — it never neutralised markup, so receipt fields were raw HTML.
+const escapeHtml = (input: unknown): string =>
+  String(input ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 
 const sanitizeArray = (input: any, maxItems = 50, itemMaxLength = 500): string[] => {
   if (!Array.isArray(input)) return [];
@@ -2353,7 +2435,7 @@ app.post('/api/auth/verify-otp', async (req: Request, res: Response) => {
  *
  * Returns only a boolean — never a user object or a token.
  */
-app.post('/api/auth/check-verified', async (req: Request, res: Response) => {
+app.post('/api/auth/check-verified', checkVerifiedLimiter, async (req: Request, res: Response) => {
   const url = envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL');
   const key = envValue('SUPABASE_SERVICE_ROLE_KEY');
   if (!url || !key) {
@@ -3617,7 +3699,7 @@ function linkColumnsMissing(err: unknown): boolean {
   return msg.includes('sent_child_requests') || msg.includes('incoming_child_requests') || /column .* does not exist/.test(msg);
 }
 
-app.post('/api/parent-link/request', async (req: Request, res: Response) => {
+app.post('/api/parent-link/request', requireSupabaseAuth, parentLinkLimiter, async (req: Request, res: Response) => {
   try {
     const supabase = getSupabaseRest();
     if (!supabase) {
@@ -3632,10 +3714,22 @@ app.post('/api/parent-link/request', async (req: Request, res: Response) => {
     if (!childCode || !parentUid) {
       return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'childCode and parentUid are required.' });
     }
+    // H4: the requester must BE the parent — the old code trusted a
+    // self-asserted parentUid from an unauthenticated call, so anyone could
+    // file requests as anyone.
+    const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '');
+    if (!callerId || callerId !== parentUid) {
+      return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'You can only send link requests from your own parent account.' });
+    }
     const [{ data: parentRow }, { data: childRows }] = await Promise.all([
       supabase.from('profiles').select(LINK_PROFILE_COLS).eq('id', parentUid).maybeSingle(),
       supabase.from('profiles').select(LINK_PROFILE_COLS).eq('school_connect_id', childCode).limit(1),
     ]);
+    // H4: only a real parent account may file a link request (students cannot
+    // pose as parents to harvest request ids or spam other students).
+    if ((parentRow as { role?: string } | null)?.role !== 'parent') {
+      return res.status(403).json({ ok: false, code: 'NOT_A_PARENT', message: 'Only parent accounts can send link requests.' });
+    }
     const outcome = planLinkRequest(
       (parentRow as unknown as Parameters<typeof planLinkRequest>[0]) || null,
       ((childRows as unknown[])?.[0] as Parameters<typeof planLinkRequest>[1]) || null,
@@ -3668,7 +3762,7 @@ app.post('/api/parent-link/request', async (req: Request, res: Response) => {
   }
 });
 
-app.post('/api/parent-link/respond', async (req: Request, res: Response) => {
+app.post('/api/parent-link/respond', requireSupabaseAuth, parentLinkLimiter, async (req: Request, res: Response) => {
   try {
     const supabase = getSupabaseRest();
     if (!supabase) {
@@ -3683,6 +3777,14 @@ app.post('/api/parent-link/respond', async (req: Request, res: Response) => {
     const accept = req.body?.accept === true;
     if (!childUid || !requestId) {
       return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'childUid and requestId are required.' });
+    }
+    // H4 (consent): ONLY the child themself — the signed-in owner of childUid —
+    // may accept or decline. The old code accepted a self-asserted childUid from
+    // an unauthenticated call, so anyone holding a (world-readable, H3) request
+    // id could force-link a parent to a child without the child's consent.
+    const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '');
+    if (!callerId || callerId !== childUid) {
+      return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'Only the student can accept or decline their own link requests.' });
     }
     const { data: childRow } = await supabase.from('profiles').select(LINK_PROFILE_COLS).eq('id', childUid).maybeSingle();
     const incoming = (childRow as { incoming_child_requests?: { id: string; parentId?: string }[] } | null)?.incoming_child_requests || [];
@@ -3740,16 +3842,31 @@ app.post('/api/parent-link/respond', async (req: Request, res: Response) => {
 // (checklist item 8 — background jobs).
 app.post(
   '/api/marketplace/purchase',
+  requireSupabaseAuth,
+  purchaseLimiter,
   validate(purchaseBodyDto) as unknown as (req: Request, res: Response, next: NextFunction) => void,
   (req: Request, res: Response) => {
     const { email, itemTitle, price } = req.body as PurchaseBody;
+    // M5: this endpoint used to mail a receipt to ANY address from the
+    // platform's sender with unescaped item fields — a spam relay + HTML
+    // injection. Receipts now go only to the signed-in buyer's own address,
+    // and every interpolated field is escaped.
+    const buyerEmail = String((req as Request & { user?: { email?: string } }).user?.email || '').trim().toLowerCase();
+    if (!buyerEmail || buyerEmail !== String(email || '').trim().toLowerCase()) {
+      return res.status(403).json({
+        ok: false,
+        error: 'Receipts can only be sent to your own account email address.',
+      });
+    }
+    const safeTitle = escapeHtml(itemTitle).slice(0, 300);
+    const safePrice = escapeHtml(price || 'Free').slice(0, 50);
     jobQueue.enqueue('send-email', {
-      email,
+      email: buyerEmail,
       subject: `Your School-Connect purchases: ${itemTitle.slice(0, 60)}`,
       html: `<div style="font-family:sans-serif;padding:16px">
       <h2>Purchase confirmed 🎉</h2>
-      <p>Thanks! You've added <strong>${itemTitle}</strong> to your library.</p>
-      <p>Price: <strong>${price || 'Free'}</strong></p>
+      <p>Thanks! You've added <strong>${safeTitle}</strong> to your library.</p>
+      <p>Price: <strong>${safePrice}</strong></p>
       <p>Access it anytime from <strong>Browse Study Materials</strong>.</p>
     </div>`,
     });
@@ -4155,8 +4272,11 @@ let kvStore: import('./src/server/core').KVStore = new MemoryKVStore(500);
 const REDIS_URL = envValue('REDIS_URL');
 if (REDIS_URL) {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const { default: Redis } = require('ioredis') as { default: new (url: string) => RedisLike };
+    // M2: this file is ESM ("type": "module"), so a bare require() ALWAYS threw
+    // ReferenceError — Redis silently never engaged even with REDIS_URL +
+    // ioredis installed. Load it through a proper require shim instead.
+    const nodeRequire = createRequire(import.meta.url);
+    const { default: Redis } = nodeRequire('ioredis') as { default: new (url: string) => RedisLike };
     kvStore = redisKVStore(new Redis(REDIS_URL), 'sc:');
     console.info('[cache] Redis store enabled (REDIS_URL is set).');
   } catch (err: any) {
@@ -4410,7 +4530,7 @@ jobQueue.register(
 
 
 // 7. Connect AI Chat endpoint
-app.post('/api/ai/chat', async (req: Request, res: Response) => {
+app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
   try {
     const rawMessage = req.body?.message;
     const rawImage = req.body?.image; // { data: string, mimeType: string, fileName?: string }
@@ -4540,7 +4660,7 @@ app.post('/api/ai/chat', async (req: Request, res: Response) => {
         history: rawHistory.slice(-2),
         imageSig: imagePreviewSignature,
       },
-      (req.ip || 'anon'), // req.ip can be undefined; default to 'anon'
+      aiBudgetKey(req),
       async () => {
         const ai = getAIClient();
         if (!ai) {
@@ -4849,7 +4969,7 @@ const localWeaknessAnalysis = (input: {
 };
 
 // 8. Proactive Weakness Analysis endpoint
-app.post('/api/ai/weakness-analysis', async (req: Request, res: Response) => {
+app.post('/api/ai/weakness-analysis', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   try {
     const rawAttempt = req.body?.testAttempt || {};
     const rawProfile = req.body?.userProfile || {};
@@ -4949,7 +5069,7 @@ Provide a structured JSON response with:
 });
 
 // 9. Smart Spaced Repetition Revision Generator
-app.post('/api/ai/smart-revision', async (req: Request, res: Response) => {
+app.post('/api/ai/smart-revision', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   try {
     const rawProfile = req.body?.userProfile || {};
     const targetExam = sanitizeString(rawProfile.targetExam || 'JEE Main', 50);
@@ -5088,7 +5208,7 @@ const normaliseStudyContent = (parsed: Record<string, any>) => {
   return { cards, mindmap };
 };
 
-app.post('/api/ai/study-content', async (req: Request, res: Response) => {
+app.post('/api/ai/study-content', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   try {
     const topic = sanitizeString(req.body?.topic, 160);
     const subject = sanitizeString(req.body?.subject || 'Physics', 40);
@@ -5236,7 +5356,7 @@ const localProgressReport = (input: {
 };
 
 // 10. Parent / Institution Progress Guard Report
-app.post('/api/ai/progress-report', async (req: Request, res: Response) => {
+app.post('/api/ai/progress-report', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   try {
     const studentName = sanitizeString(req.body?.studentName || 'Student', 100);
     const recipientType = sanitizeString(req.body?.recipientType || 'parent', 20);
@@ -5283,7 +5403,7 @@ Return valid JSON with keys:
 });
 
 // 11. Explain Question Step-by-Step endpoint
-app.post('/api/ai/explain-question', async (req: Request, res: Response) => {
+app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   const subject = sanitizeString(req.body?.subject || 'Physics', 50);
   try {
     const questionText = sanitizeString(req.body?.questionText, 3000);

@@ -50,16 +50,21 @@ export const StudentMarketplaceView: React.FC = () => {
     setConfirmItem(null);
     trackEvent('marketplace_purchase', { itemId: confirmItem.id, price: confirmItem.price });
     // Fire a (best-effort) receipt email to the buyer if their email is set.
+    // M5: the endpoint requires the buyer's own session (receipts only go to
+    // the signed-in account's address), so the call carries auth headers.
     if (currentUser.email) {
-      try {
-        fetch('/api/marketplace/purchase', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: currentUser.email, itemTitle: confirmItem.title, price: confirmItem.price }),
-        }).catch(() => {});
-      } catch {
-        // ignore — email is best-effort, never break the purchase UI
-      }
+      void (async () => {
+        try {
+          const { authJsonHeaders } = await import('../../services/serverAuth');
+          await fetch('/api/marketplace/purchase', {
+            method: 'POST',
+            headers: await authJsonHeaders(),
+            body: JSON.stringify({ email: currentUser.email, itemTitle: confirmItem.title, price: confirmItem.price }),
+          }).catch(() => {});
+        } catch {
+          // ignore — email is best-effort, never break the purchase UI
+        }
+      })();
     }
   };
 

@@ -13,6 +13,8 @@
  * `incoming_child_requests`, `linked_child_ids`).
  */
 
+import { randomBytes } from 'crypto';
+
 export interface LinkRequestEntry {
   id: string;
   childId?: string;
@@ -46,7 +48,10 @@ export interface LinkOutcome {
 const asArray = <T>(v: T[] | null | undefined): T[] => (Array.isArray(v) ? v : []);
 
 function makeId(prefix: string): string {
-  return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  // H4: request ids are unguessable capabilities (whoever presents one may act
+  // on the request), so they need cryptographic entropy — Math.random + a
+  // timestamp was enumerable.
+  return `${prefix}_${Date.now()}_${randomBytes(12).toString('base64url')}`;
 }
 
 /**
