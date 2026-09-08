@@ -403,47 +403,67 @@ export const DoubtChatSystem: React.FC = () => {
       : selectedAttachType;
 
     if (effectiveType === 'image' || selectedAttachType === 'image') {
-      const imgUrl = realUrl || customMediaUrl || 'https://images.unsplash.com/photo-1509228468518-180dd4864904?w=800&auto=format&fit=crop&q=80';
+      if (!realUrl && !customMediaUrl) {
+        setIsUploadingAttachment(false);
+        setFileError('Attach a photo or paste an image link first — nothing to send yet.');
+        return;
+      }
+      const imgUrl = realUrl || customMediaUrl;
       attachments.push({
         id: `att_img_${Date.now()}`,
         type: 'image',
-        title: realName || customTitle || 'Handwritten Notes & Diagram',
+        title: realName || customTitle || 'Shared image',
         previewUrl: imgUrl,
         mediaUrl: imgUrl,
-        content: customContent || 'Optics sign conventions and focal length diagram',
+        content: customContent || realName || 'Shared image',
         fileSize: realSize || undefined,
       });
       if (!messageText) messageText = '📷 Shared diagram for discussion';
     } else if (effectiveType === 'video' || selectedAttachType === 'video') {
-      const vidUrl = realUrl || customMediaUrl || 'https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=800&auto=format&fit=crop&q=80';
+      if (!realUrl && !customMediaUrl) {
+        setIsUploadingAttachment(false);
+        setFileError('Attach a video file or paste a video link first — nothing to send yet.');
+        return;
+      }
+      const vidUrl = realUrl || customMediaUrl;
       attachments.push({
         id: `att_vid_${Date.now()}`,
         type: 'video',
-        title: realName || customTitle || 'Concept Video: Wave Interference 3D',
+        title: realName || customTitle || 'Shared video',
         previewUrl: vidUrl,
         mediaUrl: vidUrl,
-        duration: '02:40 min',
-        content: customContent || 'Short video demonstration of fringe width calculation',
+        duration: undefined,
+        content: customContent || realName || 'Shared video',
         fileSize: realSize || undefined,
       });
       if (!messageText) messageText = '🎥 Attached video explanation clip';
     } else if (effectiveType === 'file' || selectedAttachType === 'file') {
+      if (!selectedFile || !realUrl) {
+        setIsUploadingAttachment(false);
+        setFileError('Choose a document file first — nothing to send yet.');
+        return;
+      }
       attachments.push({
         id: `att_file_${Date.now()}`,
         type: 'pdf',
-        title: realName || customTitle || 'NCERT_Revision_Cheat_Sheet.pdf',
-        mediaUrl: realUrl || undefined,
-        fileSize: realSize || 'PDF Document',
+        title: realName || customTitle || 'Shared document',
+        mediaUrl: realUrl,
+        fileSize: realSize || undefined,
       });
-      if (!messageText) messageText = `📄 Shared document: ${realName || customTitle || 'NCERT_Revision_Cheat_Sheet.pdf'}`;
+      if (!messageText) messageText = `📄 Shared document: ${realName || customTitle || 'Shared document'}`;
     } else if (selectedAttachType === 'formula') {
+      if (!(customContent || '').trim()) {
+        setIsUploadingAttachment(false);
+        setFileError('Type the equation first — nothing to send yet.');
+        return;
+      }
       attachments.push({
         id: `att_form_${Date.now()}`,
         type: 'formula',
-        title: customTitle || 'Lens Maker Formula in Variable Medium',
-        content: customContent || '1/f = (μ_lens/μ_med - 1) × (1/R₁ - 1/R₂)',
+        title: (customTitle || '').trim() || 'Shared equation',
+        content: (customContent || '').trim(),
       });
-      if (!messageText) messageText = `📐 Shared equation: ${customTitle || 'Lens Maker Formula'}`;
+      if (!messageText) messageText = `📐 Shared equation: ${(customTitle || '').trim() || 'Shared equation'}`;
     } else if (selectedAttachType === 'question') {
       const q = questions.find((item) => item.id === selectedQuestionId) || questions[0];
       if (q) {
