@@ -132,11 +132,12 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     }
   };
 
+  // Demo-only showcase rows (real admins never see these).
   const sampleEnrolledStudents = [
-    { id: 'SC-STU-4821', name: 'Aarav Sharma', batch: 'JEE 2026 Pinnacle Alpha', accuracy: '80%', percentile: '96.4', attendance: '98%', status: 'Active' },
-    { id: 'SC-STU-1092', name: 'Ishaan Verma', batch: 'JEE 2026 Pinnacle Alpha', accuracy: '84%', percentile: '98.1', attendance: '95%', status: 'Active' },
-    { id: 'SC-STU-3321', name: 'Pooja Iyer', batch: 'NEET 2026 Target AIIMS', accuracy: '88%', percentile: '99.2', attendance: '100%', status: 'Active' },
-    { id: 'SC-STU-7789', name: 'Rohan Mehra', batch: 'CBSE 12th Board Crash', accuracy: '76%', percentile: '91.0', attendance: '92%', status: 'Active' },
+    { id: 'SC-STU-4821', name: 'Aarav Sharma', batch: 'JEE 2026 Pinnacle Alpha', accuracy: '80%', testsTaken: 12, lastActive: 'Today', status: 'Active' },
+    { id: 'SC-STU-1092', name: 'Ishaan Verma', batch: 'JEE 2026 Pinnacle Alpha', accuracy: '84%', testsTaken: 9, lastActive: 'Yesterday', status: 'Active' },
+    { id: 'SC-STU-3321', name: 'Pooja Iyer', batch: 'NEET 2026 Target AIIMS', accuracy: '88%', testsTaken: 15, lastActive: 'Today', status: 'Active' },
+    { id: 'SC-STU-7789', name: 'Rohan Mehra', batch: 'CBSE 12th Board Crash', accuracy: '76%', testsTaken: 6, lastActive: '2 days ago', status: 'Active' },
   ];
 
   const facultyProfiles = [
@@ -177,15 +178,29 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
 
   // Real roster rows come from actual enrollments (this admin's own data);
   // the seeded showcase students are dev/demo-only content on top.
-  const realEnrollments = (institution.enrolledStudents || []).map((r) => ({
-    id: r.studentId,
-    name: r.studentName,
-    batch: r.batchName || r.batchId,
-    accuracy: '—',
-    percentile: '—',
-    attendance: '—',
-    status: r.enrolledAt ? `Enrolled ${new Date(r.enrolledAt).toLocaleDateString()}` : 'Active',
-  }));
+  const realEnrollments = (institution.enrolledStudents || []).map((r) => {
+    // Stats come from recorded attempts only — no attendance is tracked yet,
+    // so the column shows last test activity instead of a fabricated %.
+    const mine = (testAttempts || []).filter(
+      (a) => (a.userSchoolConnectId || '').toUpperCase() === r.studentId.toUpperCase()
+    );
+    const attQ = mine.reduce((s, a) => s + (a.attemptedQuestions || 0), 0);
+    const corQ = mine.reduce((s, a) => s + (a.correctAnswers || 0), 0);
+    const last = mine
+      .map((a) => a.completedAt || a.startedAt)
+      .filter(Boolean)
+      .sort()
+      .pop();
+    return {
+      id: r.studentId,
+      name: r.studentName,
+      batch: r.batchName || r.batchId,
+      accuracy: mine.length > 0 && attQ > 0 ? `${Math.round((corQ / attQ) * 100)}%` : '—',
+      testsTaken: mine.length > 0 ? mine.length : '—',
+      lastActive: last ? new Date(last).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '—',
+      status: r.enrolledAt ? `Enrolled ${new Date(r.enrolledAt).toLocaleDateString()}` : 'Active',
+    };
+  });
   const visibleStudents = [...realEnrollments, ...(isDemoUser(currentUser) ? sampleEnrolledStudents : [])];
   // Headline count: demo keeps the seeded 480-student showcase; real admins
   // see their true roster size instead of a fake baseline.
@@ -601,8 +616,8 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 <th className="py-2.5 px-3">Student Name & ID</th>
                 <th className="py-2.5 px-3">Assigned Batch</th>
                 <th className="py-2.5 px-3">Avg Accuracy</th>
-                <th className="py-2.5 px-3">Percentile</th>
-                <th className="py-2.5 px-3">Attendance</th>
+                <th className="py-2.5 px-3">Tests Taken</th>
+                <th className="py-2.5 px-3">Last Active</th>
                 <th className="py-2.5 px-3">Actions</th>
               </tr>
             </thead>
@@ -623,8 +638,8 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                   </td>
                   <td className="py-3 px-3 text-slate-300">{stu.batch}</td>
                   <td className="py-3 px-3 font-bold text-emerald-400">{stu.accuracy}</td>
-                  <td className="py-3 px-3 font-mono text-purple-400">{stu.percentile}</td>
-                  <td className="py-3 px-3 text-slate-300">{stu.attendance}</td>
+                  <td className="py-3 px-3 font-mono text-purple-400">{stu.testsTaken}</td>
+                  <td className="py-3 px-3 text-slate-300">{stu.lastActive}</td>
                   <td className="py-3 px-3">
                     {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
                     <AnimatedButton
