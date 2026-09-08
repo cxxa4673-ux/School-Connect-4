@@ -798,7 +798,8 @@ export const AuthForm: React.FC<{
             <button
               type="button"
               aria-current="true"
-              className="py-2 rounded-lg flex items-center justify-center gap-1.5 bg-blue-600 text-white font-bold"
+              disabled
+              className="py-2 rounded-lg flex items-center justify-center gap-1.5 bg-blue-600 text-white font-bold cursor-default"
             >
               <Smartphone className="w-3.5 h-3.5" />
               <span>Mobile / SMS OTP</span>
