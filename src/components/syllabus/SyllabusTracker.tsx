@@ -442,7 +442,10 @@ export const SyllabusTracker: React.FC = () => {
               </select>
             </label>
             <button
-              onClick={() => openChatWithTeacher(teacherSubject)}
+              onClick={() => {
+                const res = openChatWithTeacher(teacherSubject);
+                if (!res.ok) setChatError(res.message);
+              }}
               className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition"
             >
               <MessageSquare className="w-4 h-4" />
@@ -805,13 +808,14 @@ export const SyllabusTracker: React.FC = () => {
 
                   <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
                     <button
-                      onClick={() =>
-                        openChatWithTeacher(
+                      onClick={() => {
+                        const res = openChatWithTeacher(
                           ch.subject,
                           undefined,
                           `Ma'am/Sir, I have a doubt in chapter ${ch.name}. Could you please guide me on the high-yield topics?`
-                        )
-                      }
+                        );
+                        if (!res.ok) setChatError(res.message);
+                      }}
                       className="text-xs text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-1 bg-blue-500/10 px-2.5 py-1 rounded-lg border border-blue-500/20"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />

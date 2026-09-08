@@ -11,6 +11,7 @@ export const TestResultView: React.FC = () => {
   const [filterSubject, setFilterSubject] = useState<string>('All');
   const [filterStatus, setFilterStatus] = useState<'All' | 'Correct' | 'Incorrect' | 'Unattempted'>('All');
   const [expandedSolutions, setExpandedSolutions] = useState<{ [qId: string]: boolean }>({});
+  const [doubtErr, setDoubtErr] = useState<string | null>(null);
 
   const latestAttempt: TestAttempt | undefined = currentAttempt || testAttempts[0];
 
@@ -63,6 +64,12 @@ export const TestResultView: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
+      {doubtErr && (
+        <div className="mb-3 p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-200 text-xs flex items-start justify-between gap-3">
+          <span>{doubtErr}</span>
+          <button onClick={() => setDoubtErr(null)} className="text-rose-300 hover:text-white font-bold shrink-0">Dismiss</button>
+        </div>
+      )}
       {/* Top Banner: Scorecard Summary */}
       <div className="p-6 rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 border border-slate-700/80 shadow-xl text-white">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-700/60 pb-5">
@@ -438,11 +445,14 @@ export const TestResultView: React.FC = () => {
 
                   <div className="flex items-center gap-3">
                     <button
-                      onClick={() => openChatWithTeacher(
-                        q.subject,
-                        q.subject === 'Physics' ? 'Dr. Vandana Rao' : q.subject === 'Chemistry' ? 'Prof. Rajiv Saxena' : 'Er. Anand Verma',
-                        `Sir/Ma'am, I have a doubt regarding this ${q.subject} test question from chapter ${q.chapter} (${q.topic}): "${q.questionText}"`
-                      )}
+                      onClick={() => {
+                        const res = openChatWithTeacher(
+                          q.subject,
+                          undefined,
+                          `Sir/Ma'am, I have a doubt regarding this ${q.subject} test question from chapter ${q.chapter} (${q.topic}): "${q.questionText}"`
+                        );
+                        if (!res.ok) setDoubtErr(res.message);
+                      }}
                       className="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />

@@ -285,7 +285,7 @@ interface AppContextType {
     doubtMeta?: { isDoubt?: boolean; subject?: SubjectName; questionId?: string }
   ) => void;
   resolveDoubt: (channelId: string, messageId?: string) => void;
-  openChatWithTeacher: (subject: SubjectName, teacherName?: string, doubtText?: string, questionRef?: Question) => void;
+  openChatWithTeacher: (subject: SubjectName, teacherName?: string, doubtText?: string, questionRef?: Question) => { ok: boolean; message: string };
   openChatWithParent: () => void;
   /**
    * Open (or create) a direct chat with a real peer by School-Connect ID.
@@ -2767,41 +2767,40 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     _teacherName?: string,
     doubtText?: string,
     questionRef?: Question
-  ) => {
-    // Find matching teacher channel
-    let chan = channels.find(
-      (c) => c.type === 'student_teacher' && c.subject === subject
-    );
-
+  ): { ok: boolean; message: string } => {
+    // Exact-subject faculty DM first; never silently dump a subject doubt into
+    // an unrelated group — without any faculty channel this fails loudly.
+    const exact = channels.find((c) => c.type === 'student_teacher' && c.subject === subject);
+    const chan = exact || channels.find((c) => c.type === 'student_teacher');
     if (!chan) {
-      // Fallback to first student_teacher channel
-      chan = channels.find((c) => c.type === 'student_teacher') || channels[0];
+      return { ok: false, message: `No faculty chat is set up for ${subject} yet — ask your institution to add one.` };
     }
 
-    if (chan) {
-      setActiveChannelId(chan.id);
-      setCurrentView('doubt-chat');
+    setActiveChannelId(chan.id);
+    setCurrentView('doubt-chat');
 
-      if (doubtText || questionRef) {
-        const attachments: ChatAttachment[] = questionRef
-          ? [
-              {
-                id: `att_${Date.now()}`,
-                type: 'question_ref',
-                title: `Question Ref: ${questionRef.chapter} (${questionRef.examType} ${questionRef.year})`,
-                content: questionRef.questionText,
-              },
-            ]
-          : [];
+    if (doubtText || questionRef) {
+      const attachments: ChatAttachment[] = questionRef
+        ? [
+            {
+              id: `att_${Date.now()}`,
+              type: 'question_ref',
+              title: `Question Ref: ${questionRef.chapter} (${questionRef.examType} ${questionRef.year})`,
+              content: questionRef.questionText,
+            },
+          ]
+        : [];
 
-        sendMessage(
-          chan.id,
-          doubtText || `Sir/Ma'am, I need clarification on this question from ${subject}.`,
-          attachments,
-          { isDoubt: true, subject, questionId: questionRef?.id }
-        );
-      }
+      // Routed to a different subject's faculty: say so inside the message.
+      const routedNote = exact ? '' : `[Intended for ${subject} faculty — routed via “${chan.title}”] `;
+      sendMessage(
+        chan.id,
+        routedNote + (doubtText || `Sir/Ma'am, I need clarification on this question from ${subject}.`),
+        attachments,
+        { isDoubt: true, subject, questionId: questionRef?.id }
+      );
     }
+    return { ok: true, message: exact ? 'opened' : `No ${subject} faculty chat — routed via “${chan.title}”.` };
   };
 
   const openChatWithParent = () => {
