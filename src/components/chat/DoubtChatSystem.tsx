@@ -39,6 +39,7 @@ export const DoubtChatSystem: React.FC = () => {
     notifyTyping,
     typingPeers,
     onlineUserIds,
+    setPresenceChannel,
   } = useApp();
 
   // A peer is "online" only when their auth uid is on the live presence
@@ -196,6 +197,13 @@ export const DoubtChatSystem: React.FC = () => {
   }, [channels, activeChannelId, visibleChannels]);
 
   const currentMessages = activeChannel ? chatMessages[activeChannel.id] || [] : [];
+
+  // L3: join realtime presence for the OPEN conversation only (typing signals
+  // + online roster stay inside the conversation instead of one global topic).
+  useEffect(() => {
+    setPresenceChannel(activeChannel?.id ?? null);
+    return () => setPresenceChannel(null);
+  }, [activeChannel?.id, setPresenceChannel]);
 
   // When teacher switches class, ensure an appropriate channel in that class is selected
   const handleTeacherClassChange = (classItem: TeacherClassItem) => {

@@ -167,7 +167,7 @@ interface DemoAccountRecord {
   profile: UserProfile;
   salt: string;
   hash: string;
-  algo: 'sha256' | 'fnv1a-1000';
+  algo: 'pbkdf2-100k' | 'sha256' | 'fnv1a-1000';
   updatedAt: string;
   /**
    * Email-confirmation gate. Accounts created before the gate existed (and
@@ -191,7 +191,7 @@ function readDemoAccounts(): Record<string, DemoAccountRecord> {
           profile: rec.profile as UserProfile,
           salt: rec.salt,
           hash: rec.hash,
-          algo: rec.algo === 'sha256' ? 'sha256' : 'fnv1a-1000',
+          algo: rec.algo === 'pbkdf2-100k' ? 'pbkdf2-100k' : rec.algo === 'sha256' ? 'sha256' : 'fnv1a-1000',
           updatedAt: typeof rec.updatedAt === 'string' ? rec.updatedAt : '',
           confirmed: rec.confirmed !== false,
         };
@@ -280,7 +280,27 @@ function fnv1aRounds(seed: string, rounds = 1000): string {
   return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
 }
 
+// L8: local demo-mode credentials now use PBKDF2-HMAC-SHA256 (100k rounds, a
+// real KDF) instead of a single salted SHA-256 / FNV pass. The old algos stay
+// readable so existing accounts keep working, and upgrade transparently on the
+// next successful sign-in (see findDemoAccount).
+const PBKDF2_ITERATIONS = 100_000;
+
 async function deriveDemoHash(algo: DemoAccountRecord['algo'], password: string, salt: string): Promise<string> {
+  const subtle = (globalThis as { crypto?: Crypto }).crypto?.subtle;
+  if (algo === 'pbkdf2-100k' && subtle?.importKey) {
+    try {
+      const key = await subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+      const bits = await subtle.deriveBits(
+        { name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: PBKDF2_ITERATIONS },
+        key,
+        256
+      );
+      return Array.from(new Uint8Array(bits), (b) => b.toString(16).padStart(2, '0')).join('');
+    } catch {
+      /* fall through to the synchronous digest */
+    }
+  }
   if (algo === 'sha256') {
     const subtle = (globalThis as { crypto?: Crypto }).crypto?.subtle;
     if (subtle?.digest) {
@@ -305,7 +325,8 @@ async function saveDemoAccount(
   confirmed?: boolean
 ): Promise<void> {
   const accounts = readDemoAccounts();
-  const algo: DemoAccountRecord['algo'] = existing?.algo ?? ((globalThis as { crypto?: Crypto }).crypto?.subtle ? 'sha256' : 'fnv1a-1000');
+  const subtleAvailable = Boolean((globalThis as { crypto?: Crypto }).crypto?.subtle?.importKey);
+  const algo: DemoAccountRecord['algo'] = existing?.algo ?? (subtleAvailable ? 'pbkdf2-100k' : 'fnv1a-1000');
   const salt = existing?.salt ?? randomSalt();
   accounts[email] = {
     profile,
@@ -341,11 +362,27 @@ function issueLocalConfirmationCode(email: string): string {
 
 /** Return the record whose stored digest matches `password`, else null. */
 async function findDemoAccount(email: string, password: string): Promise<DemoAccountRecord | null> {
-  const record = readDemoAccounts()[email];
+  const accounts = readDemoAccounts();
+  const record = accounts[email];
   if (!record) return null;
   const candidate = await deriveDemoHash(record.algo, password, record.salt);
   // Not constant-time; in a browser-only demo there is no oracle to race.
-  return candidate === record.hash ? record : null;
+  if (candidate !== record.hash) return null;
+  // Transparent upgrade: a correct legacy digest is re-hashed with PBKDF2.
+  if (record.algo !== 'pbkdf2-100k') {
+    try {
+      const subtle = (globalThis as { crypto?: Crypto }).crypto?.subtle;
+      if (subtle?.importKey) {
+        const upgraded = await deriveDemoHash('pbkdf2-100k', password, record.salt);
+        accounts[email] = { ...record, algo: 'pbkdf2-100k', hash: upgraded, updatedAt: new Date().toISOString() };
+        localStorage.setItem(DEMO_ACCOUNTS_KEY, JSON.stringify(accounts));
+        return accounts[email];
+      }
+    } catch {
+      // Keep the legacy record working — the upgrade is best-effort.
+    }
+  }
+  return record;
 }
 
 /** Registry entry for a phone-created local account (no password). */

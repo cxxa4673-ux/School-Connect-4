@@ -151,12 +151,15 @@ export interface TypingPeer {
 export function createTypingPresence(opts: {
   userId: string;
   name: string;
+  /** L3: scope — one topic per conversation. The old single global topic let
+   *  EVERY signed-in client observe everyone's typing signals. */
+  channelId: string;
   onPeer: (peer: TypingPeer) => void;
 }): { publish: (channelId: string, name?: string) => void; close: () => void } | null {
   const supabase = getSupabase();
-  if (!supabase) return null;
+  if (!supabase || !opts.channelId) return null;
 
-  const channel = supabase.channel('sc_typing_presence', {
+  const channel = supabase.channel(`sc_typing_${opts.channelId}`, {
     config: { broadcast: { self: false } },
   });
 
@@ -205,12 +208,16 @@ export function createTypingPresence(opts: {
  */
 export function createOnlinePresence(opts: {
   userId: string;
+  /** L3: scope — presence is tracked per open conversation. The old single
+   *  global channel exposed the platform-wide online roster (every user id) to
+   *  every signed-in client. */
+  channelId: string;
   onSync: (onlineUserIds: string[]) => void;
 }): { close: () => void } | null {
   const supabase = getSupabase();
-  if (!supabase || !opts.userId) return null;
+  if (!supabase || !opts.userId || !opts.channelId) return null;
 
-  const channel = supabase.channel('sc_online_presence', {
+  const channel = supabase.channel(`sc_online_${opts.channelId}`, {
     config: { presence: { key: opts.userId } },
   });
 

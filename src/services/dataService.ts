@@ -178,6 +178,13 @@ function isUuid(value: unknown): boolean {
 }
 
 /** Convert an app collection row into a DB-safe snake_case object. */
+const EMBEDDED_ANSWER_KEYS = new Set([
+  'correctOptionIndex', 'correct_option_index',
+  'numericalAnswer', 'numerical_answer',
+  'numericalTolerance', 'numerical_tolerance',
+  'explanation', 'formulaUsed', 'formula_used', 'keyConcept', 'key_concept',
+]);
+
 function rowToDb<RowType extends Record<string, unknown>>(
   collection: CollectionKey,
   row: RowType
@@ -187,6 +194,20 @@ function rowToDb<RowType extends Record<string, unknown>>(
   for (const [key, value] of Object.entries(row)) {
     const snake = toSnake(key);
     if (allowed.has(snake) && value !== undefined) {
+      // M12: tests rows are world-readable, so the embedded `questions` copy
+      // must NEVER carry answer-key fields (migration 016 scrubbed the stored
+      // rows; this keeps every future write clean too).
+      if (collection === 'tests' && snake === 'questions' && Array.isArray(value)) {
+        out[snake] = (value as Record<string, unknown>[]).map((q) => {
+          if (!q || typeof q !== 'object') return q;
+          const clean: Record<string, unknown> = {};
+          for (const [qk, qv] of Object.entries(q)) {
+            if (!EMBEDDED_ANSWER_KEYS.has(qk)) clean[qk] = qv;
+          }
+          return clean;
+        });
+        continue;
+      }
       out[snake] = value === null ? undefined : value;
     }
   }
@@ -220,7 +241,10 @@ export async function upsertCollection<RowType extends Record<string, unknown>>(
       // supabase-js does NOT throw on a 4xx — without this check a rejected
       // batch (e.g. an unknown column) failed silently forever. Still never
       // crash the UI; the localStorage cache keeps the app working.
+      recordCollectionError(table, error.message);
       console.warn(`[dataService] Upsert to ${table} rejected:`, error.message);
+    } else {
+      clearCollectionError(table);
     }
   } catch (err) {
     // Never let a backend failure crash the UI — it's just a sync issue.
@@ -272,6 +296,29 @@ export async function findProfileBySchoolConnectId(
  * keys are DB (snake_case) column names — e.g. `{ institution_id: '…' }` —
  * which is exactly what `getScopedQueryFilter()` produces.
  */
+/**
+ * M16 — last fetch/upsert failure per table (message + timestamp). Reads return
+ * [] on failure by design (offline-first UI), so WITHOUT this record a backend
+ * outage was indistinguishable from "no data". AppContext surfaces these in a
+ * sync banner instead of showing fake-empty screens.
+ */
+const collectionErrors = new Map<string, { message: string; at: number }>();
+export function getCollectionError(table: string): { message: string; at: number } | null {
+  return collectionErrors.get(table) || null;
+}
+export function getCollectionErrors(): Record<string, { message: string; at: number }> {
+  return Object.fromEntries(collectionErrors.entries());
+}
+function recordCollectionError(table: string, message: string): void {
+  collectionErrors.set(table, { message: String(message || 'Unknown error').slice(0, 300), at: Date.now() });
+}
+function clearCollectionError(table: string): void {
+  collectionErrors.delete(table);
+}
+
+const FETCH_PAGE_SIZE = 1000;
+const FETCH_MAX_PAGES = 5; // 5000 rows; beyond that the caller must filter
+
 export async function fetchCollection<RowType>(
   collection: CollectionKey,
   filter?: Record<string, unknown>
@@ -282,28 +329,47 @@ export async function fetchCollection<RowType>(
 
   const table = TABLE_MAP[collection];
   try {
-    let query = supabase.from(table).select('*').limit(1000);
+    // M11: the old `.limit(1000)` silently dropped every row past the first
+    // thousand. Page through instead (bounded), and say so loudly when the
+    // bound still truncates.
+    const out: Record<string, unknown>[] = [];
+    for (let page = 0; page < FETCH_MAX_PAGES; page++) {
+      let query = supabase
+        .from(table)
+        .select('*')
+        .range(page * FETCH_PAGE_SIZE, (page + 1) * FETCH_PAGE_SIZE - 1);
 
-    // Soft-deleted rows must never surface in the normal UI.
-    if (SOFT_DELETE_TABLES.has(table)) {
-      query = query.is('deleted_at', null);
-    }
+      // Soft-deleted rows must never surface in the normal UI.
+      if (SOFT_DELETE_TABLES.has(table)) {
+        query = query.is('deleted_at', null);
+      }
 
-    if (filter) {
-      for (const [column, value] of Object.entries(filter)) {
-        if (value !== undefined) {
-          query = query.eq(column, value);
+      if (filter) {
+        for (const [column, value] of Object.entries(filter)) {
+          if (value !== undefined) {
+            query = query.eq(column, value);
+          }
         }
       }
-    }
 
-    const { data, error } = await query;
-    if (error) {
-      console.warn(`[dataService] Fetch from ${table} failed:`, error.message);
-      return [];
+      const { data, error } = await query;
+      if (error) {
+        recordCollectionError(table, error.message);
+        console.warn(`[dataService] Fetch from ${table} failed:`, error.message);
+        return [];
+      }
+      const rows = (data as Record<string, unknown>[]) || [];
+      out.push(...rows);
+      if (rows.length < FETCH_PAGE_SIZE) break;
+      if (page === FETCH_MAX_PAGES - 1) {
+        recordCollectionError(table, `Response truncated at ${FETCH_MAX_PAGES * FETCH_PAGE_SIZE} rows — narrow the query.`);
+        console.warn(`[dataService] ${table}: hit the ${FETCH_MAX_PAGES * FETCH_PAGE_SIZE}-row fetch cap; results truncated.`);
+      }
     }
-    return (data as Record<string, unknown>[]).map((r) => dbToRow<RowType>(r));
+    clearCollectionError(table);
+    return out.map((r) => dbToRow<RowType>(r));
   } catch (err) {
+    recordCollectionError(table, (err as Error)?.message || String(err));
     console.warn(`[dataService] Fetch from ${table} threw:`, err);
     return [];
   }
@@ -314,6 +380,22 @@ export async function fetchCollection<RowType>(
  * and never leaks the raw answer-key columns (a future `questions_safe` view /
  * column-grant can sit behind this without touching callers).
  */
+/**
+ * M12 — fetch only ONE test's questions (test-scoped flows should use this
+ * instead of depending on the boot-time catalog download).
+ */
+export async function fetchQuestionsByTest(testId: string): Promise<Question[]> {
+  try {
+    const clean = String(testId || '').trim();
+    if (!clean) return [];
+    const rows = await fetchCollection<Question>('questions', { test_id: clean });
+    return Array.isArray(rows) ? rows.filter((q) => q && q.id && q.questionText) : [];
+  } catch (err) {
+    console.warn('[dataService] fetchQuestionsByTest failed:', err);
+    return [];
+  }
+}
+
 export async function fetchQuestionsSafe(): Promise<Question[]> {
   try {
     const rows = await fetchCollection<Question>('questions');

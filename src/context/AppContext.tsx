@@ -60,7 +60,7 @@ import {
   filterScopedMarketplace,
   getScopedQueryFilter,
 } from '../lib/userScope';
-import { fetchCollection, fetchQuestionsSafe, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, toggleChatReaction } from '../services/dataService';
+import { fetchCollection, fetchQuestionsSafe, getCollectionErrors, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive, clearDemoArtifacts } from '../lib/config';
@@ -243,6 +243,10 @@ interface AppContextType {
   submitTestAttempt: (attempt: TestAttempt) => void;
   viewAttemptResult: (attempt: TestAttempt) => void;
   testAttempts: TestAttempt[];
+  // M16: backend sync failures by table — [] means "no data", a non-empty map
+  // means "the backend failed, shown data may be stale cache".
+  dataSyncErrors: Record<string, { message: string; at: number }>;
+  refreshSyncErrors: () => void;
 
   // PYQs & Questions
   questions: Question[];
@@ -277,6 +281,7 @@ interface AppContextType {
   chatMessages: Record<string, ChatMessage[]>;
   /** Auth uids currently connected (Supabase presence; empty in local mode). */
   onlineUserIds: string[];
+  setPresenceChannel: (channelId: string | null) => void;
   sendMessage: (
     channelId: string,
     text: string,
@@ -506,6 +511,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     loadLocal('testAttempts', seedIfDemo(INITIAL_TEST_ATTEMPTS, [] as TestAttempt[]))
   );
 
+  // L3: which conversation realtime presence is joined to (DoubtChatSystem sets
+  // this to the open channel). Presence is per-conversation, never global.
+  const [presenceChannelId, setPresenceChannelId] = useState<string | null>(null);
+  const [dataSyncErrors, setDataSyncErrors] = useState<Record<string, { message: string; at: number }>>({});
+  const refreshSyncErrors = () => setDataSyncErrors({ ...getCollectionErrors() });
   const [questions, setQuestions] = useState<Question[]>(() =>
     loadLocal<Question[]>(
       bootIsDemo ? 'questions' : `questions_${bootProfile?.id}`,
@@ -1151,12 +1161,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return () => { cancelled = true; };
   }, [currentUser.id]);
 
-  // Typing presence over Realtime broadcast (ephemeral — never stored).
+  // L3: typing + online presence, scoped to the OPEN conversation only.
+  // (One global topic used to expose every typing signal + the platform-wide
+  // online roster to every signed-in client.)
   useEffect(() => {
-    if (getStorageModeFromConfig() !== 'supabase') return;
+    if (getStorageModeFromConfig() !== 'supabase' || !presenceChannelId) return;
     const presence = createTypingPresence({
       userId: currentUser.id,
       name: currentUser.name || 'Someone',
+      channelId: presenceChannelId,
       onPeer: (peer) => applyRemoteTyping(peer),
     });
     if (!presence) return;
@@ -1166,22 +1179,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       presence.close();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentUser.id]);
+  }, [currentUser.id, presenceChannelId]);
 
-  // Real online roster for the chat green dots (Supabase presence-state).
   useEffect(() => {
-    if (getStorageModeFromConfig() !== 'supabase') {
+    if (getStorageModeFromConfig() !== 'supabase' || !presenceChannelId) {
       setOnlineUserIds([]);
       return;
     }
     const presence = createOnlinePresence({
       userId: currentUser.id,
+      channelId: presenceChannelId,
       onSync: (ids) => setOnlineUserIds(ids),
     });
     if (!presence) return;
     return () => presence.close();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentUser.id]);
+  }, [currentUser.id, presenceChannelId]);
 
   // One-time and user-scoped hydration from the real backend (when Supabase is configured).
   // Automatically scopes requests based on currentUser role and institutionId,
@@ -1244,6 +1257,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           const scopedSsr = filterScopedSyllabusRecords(ssrDb as StudentSyllabusProgress[], currentUser);
           setStudentSyllabusRecords(scopedSsr);
         }
+        // M16: surface backend failures instead of showing fake-empty screens.
+        if (!cancelled) setDataSyncErrors({ ...getCollectionErrors() });
       } catch {
         // Fall back gracefully to current scoped state
       }
@@ -1508,6 +1523,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // the UI gates (Navbar role button, ProfileModal "Switch Role") so they
     // never disagree.
     if (!isDemoSessionActive() && currentUser.role !== 'institution_admin') return;
+    // M10: in Supabase mode the RLS identity is the JWT, but role-switch swaps
+    // in a demo preset id — every subsequent write fails RLS (or misattributes).
+    // Impersonation stays available in demo/local sessions only.
+    if (getStorageModeFromConfig() === 'supabase' && !isDemoSessionActive()) {
+      console.warn('[switchRole] Role switching is disabled in Supabase mode — sign in as that role instead.');
+      return;
+    }
     if (INITIAL_PROFILES[role]) {
       setCurrentUser(INITIAL_PROFILES[role]);
       // Demo preset = immediate access (no credentials needed in demo mode).
@@ -3495,6 +3517,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         startCBTTest,
         currentAttempt,
         submitTestAttempt,
+        dataSyncErrors,
+        refreshSyncErrors,
         viewAttemptResult,
         testAttempts,
         questions,
@@ -3520,6 +3544,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setActiveChannelId,
         chatMessages,
         onlineUserIds,
+        setPresenceChannel: setPresenceChannelId,
         sendMessage,
         resolveDoubt,
         openChatWithTeacher,
