@@ -94,7 +94,7 @@ export const Sidebar: React.FC = () => {
     { id: 'revise', label: 'Revise & Flashcards', icon: RotateCcw, badge: dueCount > 0 ? `${dueCount} due` : 'Up to date', badgeColor: dueCount > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'mind-maps', label: 'Mind Maps', icon: Network, badge: mindMaps.length > 0 ? mindMaps.length : undefined },
     { id: 'study', label: 'Study', icon: BookOpen },
-    { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion, badge: questions.length > 0 ? questions.length : undefined, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion, badge: (questions || []).length > 0 ? (questions || []).length : undefined, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'test-series', label: 'Test Series & CBT Engine', icon: Timer, badge: 'CBT Mode', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'ncert', label: 'NCERT Hub', icon: Library },
     { id: 'history', label: 'My Tests History', icon: History, badge: totalAttempts },
