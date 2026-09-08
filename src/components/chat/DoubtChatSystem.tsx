@@ -1016,8 +1016,15 @@ export const DoubtChatSystem: React.FC = () => {
                             </span>
                           )}
                         </h4>
-                        <span className="text-[10px] text-slate-400 shrink-0 font-mono">
-                          {lastMsg?.timestamp || channel.lastMessageTime}
+                        <span className="flex items-center gap-1.5 shrink-0">
+                          {(channel.unreadCount || 0) > 0 && !isSelected && (
+                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-500 text-white min-w-[20px] text-center">
+                              {channel.unreadCount > 99 ? '99+' : channel.unreadCount}
+                            </span>
+                          )}
+                          <span className="text-[10px] text-slate-400 font-mono">
+                            {lastMsg?.timestamp || channel.lastMessageTime}
+                          </span>
                         </span>
                       </div>
 
