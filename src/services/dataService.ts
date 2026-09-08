@@ -73,6 +73,8 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'subject', 'chapter', 'year', 'questions', 'instructions', 'authorName',
     'authorId', 'institutionId', 'isPublic', 'difficulty', 'attemptsCount',
     'avgScore', 'createdAt',
+    // M1: the authoritative marking scheme (submit scores from these columns).
+    'marksPerQuestion', 'negativeMarks',
   ],
   questions: [
     'id', 'testId', 'subject', 'chapter', 'topic', 'examType', 'year',
@@ -185,6 +187,23 @@ const EMBEDDED_ANSWER_KEYS = new Set([
   'explanation', 'formulaUsed', 'formula_used', 'keyConcept', 'key_concept',
 ]);
 
+/**
+ * M12 — strip answer-key fields from questions embedded in a `tests` row.
+ * Exported for unit tests; `rowToDb` applies it on every tests write.
+ */
+export function stripEmbeddedAnswers(
+  questions: Record<string, unknown>[]
+): Record<string, unknown>[] {
+  return questions.map((q) => {
+    if (!q || typeof q !== 'object') return q;
+    const clean: Record<string, unknown> = {};
+    for (const [qk, qv] of Object.entries(q)) {
+      if (!EMBEDDED_ANSWER_KEYS.has(qk)) clean[qk] = qv;
+    }
+    return clean;
+  });
+}
+
 function rowToDb<RowType extends Record<string, unknown>>(
   collection: CollectionKey,
   row: RowType
@@ -198,14 +217,7 @@ function rowToDb<RowType extends Record<string, unknown>>(
       // must NEVER carry answer-key fields (migration 016 scrubbed the stored
       // rows; this keeps every future write clean too).
       if (collection === 'tests' && snake === 'questions' && Array.isArray(value)) {
-        out[snake] = (value as Record<string, unknown>[]).map((q) => {
-          if (!q || typeof q !== 'object') return q;
-          const clean: Record<string, unknown> = {};
-          for (const [qk, qv] of Object.entries(q)) {
-            if (!EMBEDDED_ANSWER_KEYS.has(qk)) clean[qk] = qv;
-          }
-          return clean;
-        });
+        out[snake] = stripEmbeddedAnswers(value as Record<string, unknown>[]);
         continue;
       }
       out[snake] = value === null ? undefined : value;

@@ -4002,9 +4002,9 @@ app.post('/api/tests/:testId/submit', requireSupabaseAuth, submitLimiter, async 
   try {
     const testId = sanitizeString(req.params.testId, 120);
     const responses = req.body?.responses || {};
-    // M1: the marking scheme comes from the DB (questions.marks /
-    // questions.negative_marks, migration 016) — NEVER from the request. The
-    // old code clamped a client-sent scheme, which still let anyone inflate
+    // M1: the marking scheme comes from the DB (tests.marks_per_question /
+    // tests.negative_marks, migration 017) — NEVER from the request. The old
+    // code clamped a client-sent scheme, which still let anyone inflate
     // maxScore/score. req.body.marksPerQuestion / negativeMarks are ignored.
     const supabase = getSupabaseRest();
 
@@ -4028,13 +4028,15 @@ app.post('/api/tests/:testId/submit', requireSupabaseAuth, submitLimiter, async 
     const startedAtMs = Date.parse(String(req.body?.startedAt || ''));
     let timeLimitSeconds: number | null = null;
     let overtime = false;
+    let testMeta: { duration_minutes?: unknown; marks_per_question?: unknown; negative_marks?: unknown; } | null = null;
     try {
       const { data: testRow } = await supabase
         .from('tests')
-        .select('id,duration_minutes')
+        .select('id,duration_minutes,marks_per_question,negative_marks')
         .eq('id', testId)
         .maybeSingle();
-      const durationMin = Number((testRow as { duration_minutes?: unknown } | null)?.duration_minutes);
+      testMeta = (testRow as { duration_minutes?: unknown; marks_per_question?: unknown; negative_marks?: unknown } | null) || null;
+      const durationMin = Number(testMeta?.duration_minutes);
       if (Number.isFinite(durationMin) && durationMin > 0) {
         timeLimitSeconds = Math.round(durationMin * 60);
         if (Number.isFinite(startedAtMs)) {
@@ -4068,12 +4070,16 @@ app.post('/api/tests/:testId/submit', requireSupabaseAuth, submitLimiter, async 
       });
     }
 
-    // Per-question scheme from the DB row (migration 016 defaults 4/1), clamped
-    // defensively — a corrupt row can only shrink inside 0..10.
+    // M1: test-level scheme from the DB row (migration 017), clamped
+    // defensively — a corrupt row can only shrink inside 0..10. Missing test
+    // row (ad-hoc practice sets) falls back to the 4/1 JEE default.
     const dbMark = (v: unknown, dflt: number) => {
       const n = typeof v === 'number' ? v : Number(v);
       return Number.isFinite(n) ? Math.min(10, Math.max(0, n)) : dflt;
     };
+    // Reuses the test row already fetched for the M15 time check above.
+    const schemePlus = testMeta ? dbMark(testMeta.marks_per_question, 4) : 4;
+    const schemeMinus = testMeta ? dbMark(testMeta.negative_marks, 1) : 1;
     const answerMap: Record<string, any> = {};
     for (const r of (qRows || [])) {
       const p: any = r;
@@ -4083,8 +4089,8 @@ app.post('/api/tests/:testId/submit', requireSupabaseAuth, submitLimiter, async 
         numericalTolerance: p.numerical_tolerance || 0,
         questionType: p.question_type || 'single_correct',
         explanation: p.explanation,
-        plus: dbMark(p.marks, 4),
-        minus: dbMark(p.negative_marks, 1),
+        plus: schemePlus,
+        minus: schemeMinus,
       };
     }
 
