@@ -40,9 +40,26 @@ already taken (and still needed) to keep it safe. Read it before deploying.
   use, apply `supabase/migrations/003_tighten_rls.sql` so that **user-owned
   tables only expose a user's own rows** (`auth.uid()`), while shared content
   (tests, questions, syllabus) stays readable but write-restricted.
+- **Database-linter status (2026-09-08):** migrations `015`/`016` close the
+  security-advisor findings (search_path-pinned trigger function, always-true
+  write policies on shared tables, public-bucket listing, SECURITY DEFINER
+  grants, `questions_safe` view privileges). Migration `017` rewrites every RLS
+  policy to read the caller via `(select auth.uid())` — an InitPlan evaluated
+  once per query, satisfying advisor lint 0003 — drops the duplicate bookmarks
+  index (0009) and indexes the `created_by`/`updated_by` FK columns (0001).
+- `toggle_message_reaction` intentionally remains `SECURITY DEFINER` with
+  `EXECUTE` for `authenticated`: RLS only lets the message **sender** update a
+  row, but any channel participant may toggle reactions. The function pins
+  `search_path`, revokes PUBLIC/anon, verifies channel membership and only
+  mutates `reactions`. The 0029 advisor finding for it is the "intentional"
+  case — dismiss it in the dashboard for a zero-finding run.
+- Leaked-password protection is an Auth **dashboard** setting (Authentication →
+  Security) and should be enabled — it is not enforceable from SQL.
 
 ## Still to do before production
-1. **Apply the RLS-tightening migration** (see above) to prevent cross-user access.
+1. **Apply migrations 003–017 on the production project** (RLS tightening plus
+   the linter fixes above; fresh projects can run the full
+   `dashboard_setup.sql` instead).
 2. **Require authentication** for all AI endpoints (add a server-side session check
    so the Gemini quota can't be abused anonymously).
 3. **Real-time chat** and **file uploads** must use Supabase *Realtime* / *Storage*

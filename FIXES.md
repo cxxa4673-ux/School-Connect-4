@@ -1,9 +1,89 @@
 # School-Connect — Fix Log
 
-Branch `arena/01a0788f-school-connect-4` · 2026-09-06
-Companion to `BUG_REPORT.md` (the audit that found these).
+## 2026-09-08 — Supabase database linter: performance round
+
+**Branch** `arena/01a08249-school-connect-4`
+
+**Input:** two database-linter dumps, observed 2026-09-08 — 18:15 UTC
+(security WARNs) and 18:29 UTC (performance WARNs + INFOs). Both were captured
+against the live project **before** migrations `015_fix_security_linter.sql`
+and `016_questions_safe_security_invoker.sql` were applied — repo HEAD already
+fixes the whole security half (0011 search_path, 0024 always-true RLS, 0025
+bucket listing, 0028/0029 definer grants, questions_safe view). The performance
+half was not addressed anywhere, so this round adds migration
+`supabase/migrations/017_database_linter_performance_fixes.sql`.
+
+### What the 18:29 UTC report contained
+- **0003_auth_rls_initplan (WARN × 43)** — every policy compares columns to a
+  bare `auth.uid()` call, so the JWT is re-read once **per row**. Supabase's own
+  lint (splinter `lints/0003`) flags any policy whose text contains
+  `auth.uid()` etc. unless the deparsed expression shows `select auth.uid()`.
+- **0009_duplicate_index (WARN)** — `idx_bookmarks_user` (011) is byte-for-byte
+  the same index as `idx_bookmarks_user_id` (base migration).
+- **0001_unindexed_foreign_keys (INFO × 12)** — `created_by` / `updated_by`
+  (added in 010, FK → auth.users) have no covering index on the six shared
+  tables.
+- **0005_unused_index (INFO × 23)** — see decision below.
+
+### Fix — `017_database_linter_performance_fixes.sql`
+1. **RLS initplan (0003):** re-creates **all 63 policies** that call
+   `auth.uid()` — the 43 flagged ones **plus the 20 that 015 introduced**
+   (same bare-call shape inside their role subqueries; the very next advisor
+   run would have flagged those too). Every call becomes `(select auth.uid())`,
+   an uncorrelated subquery Postgres hoists into an InitPlan evaluated once per
+   statement. Semantics are untouched — same roles, same USING/WITH CHECK
+   logic, same anon escape `OR auth.uid()::text IS NULL`.
+2. **Duplicate index (0009):** dropped `idx_bookmarks_user`; kept
+   `idx_bookmarks_user_id`.
+3. **FK coverage (0001):** added the 12 missing `idx_<table>_created_by` /
+   `idx_<table>_updated_by` indexes.
+
+### Decisions
+- **0005 unused_index → keep all.** Project decision (user): the INFO rows are
+  not safe to mass-drop — e.g. `idx_questions_test_id` backs the
+  `questions.test_id ON DELETE CASCADE`, and most of the rest sit on hot paths
+  whose query traffic didn't fall inside the advisor's usage window. No indexes
+  were removed beyond the proven duplicate.
+- **0029 (toggle_message_reaction) → stays SECURITY DEFINER + EXECUTE to
+  authenticated.** RLS lets only the message *sender* UPDATE a row, but any
+  channel participant toggles reactions — the function needs definer rights and
+  already pins `search_path`, revokes PUBLIC/anon, validates channel
+  membership, and touches only `reactions`. Supabase docs treat this as the
+  "intentional" case (Option 3): if you want a zero-finding dashboard, dismiss
+  that one finding for the object.
+- **Leaked-password protection** (18:15 report) is an Auth **dashboard**
+  setting (Authentication → Security), not SQL — enable it there.
+
+### Verified (scratch Postgres via PGlite, Postgres 16)
+Ran the **real linter SQL** from supabase/splinter against the full setup
+script (base → 014 → chat → 015 → 016 → 017):
+
+| Check | Result |
+|---|---|
+| 0003 rows before 017 | exactly **63** (43 + 20 from 015) |
+| 0003 rows after 017 | **0** |
+| 017 re-run | clean (idempotent) |
+| 0009 duplicate bookmarks index | 1 index remains (`idx_bookmarks_user_id`) |
+| 0001 FK covering indexes | all 12 present |
+| RLS behaviour spot-checks | own-row insert OK, other-user insert denied, staff gate enforced, anon flashcards/forum escape intact, EXPLAIN shows `InitPlan` |
+| Reaction RPC (0029) | participant toggles OK; non-member rejected |
+
+Also appended the missing `chat realtime/columns`, `015`, `016`, `017` sections
+to `supabase/dashboard_setup.sql` (and mirrored to `public/dashboard_setup.sql`)
+so a **fresh** SQL-editor project gets the same state as the migration history.
+
+### Apply on the live project
+1. Push/run migrations in order: `015` → `016` → `017` (fresh projects: re-run
+   the full `dashboard_setup.sql`).
+2. Enable Leaked Password Protection (Auth → Security).
+3. Optional: dismiss the intentional `toggle_message_reaction` finding (0029)
+   in the dashboard Security Advisor.
+4. Rerun the advisors — security and performance lists should both be empty.
 
 ---
+
+Branch `arena/01a0788f-school-connect-4` · 2026-09-06
+Companion to `BUG_REPORT.md` (the audit that found these).
 
 ## 2026-09-06 — Login channels + runtime config + scroll/delete verification
 
