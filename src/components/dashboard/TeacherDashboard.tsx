@@ -29,7 +29,18 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     marketplaceItems,
     addMarketplaceItem,
     removeMarketplaceItem,
+    channels,
   } = useApp();
+
+  // Real doubts queue: unresolved doubt channels this teacher participates
+  // in (a student asked, nobody resolved it yet). Empty for a fresh teacher
+  // instead of a hardcoded showcase doubt.
+  const openDoubts = (channels || []).filter(
+    (ch) =>
+      ch.isDoubtChannel &&
+      !ch.isResolved &&
+      (ch.teacherId === currentUser.id || (ch.participantIds || []).includes(currentUser.id))
+  );
 
   const myQuestions = questions.filter((q) => (q as any).authorId === currentUser.id || (q as any).teacherId === currentUser.id).length;
   const [activeTab, setActiveTab] = useState<'overview' | 'batches' | 'create-question' | 'create-test' | 'marketplace' | 'doubts'>(initialTab);
@@ -282,7 +293,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
           onClick={() => setActiveTab('doubts')}
           className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'doubts' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
-          Student Doubts Queue (1)
+          Student Doubts Queue ({openDoubts.length})
         </AnimatedButton>
         {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
         <AnimatedButton
@@ -358,53 +369,51 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
               <HelpCircle className="w-4 h-4 text-amber-400" />
               <span>Active Student Doubts & Inquiries</span>
             </h2>
-            <span className="text-xs text-slate-400">1 Unresolved Doubt</span>
+            <span className="text-xs text-slate-400">{openDoubts.length} Unresolved Doubt{openDoubts.length === 1 ? '' : 's'}</span>
           </div>
 
           <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
-            <div className="p-3.5 rounded-lg bg-slate-800/80 border border-slate-700 space-y-2">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-white text-xs">Aarav Sharma</span>
-                  <span className="text-[10px] text-blue-400 font-mono">SC-STU-4821</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">
-                    Ray Optics • Lens Maker Formula
-                  </span>
-                </div>
-                <span className="text-[10px] text-slate-400">12 min ago</span>
+            {openDoubts.length === 0 ? (
+              <div className="py-10 text-center space-y-2">
+                <HelpCircle className="w-8 h-8 text-slate-600 mx-auto" />
+                <p className="text-sm font-bold text-white">No open doubts</p>
+                <p className="text-xs text-slate-400">When a student sends you a doubt, it lands here with their latest message.</p>
               </div>
-              <p className="text-xs text-slate-200">
-                "Ma'am, in Lens Maker formula with plano-convex lens, why does R2 become infinity when the flat surface is on the right? If the light ray hits the curved surface first, how does refractive index order change?"
-              </p>
+            ) : (
+              openDoubts.map((ch) => (
+                <div key={ch.id} className="p-3.5 rounded-lg bg-slate-800/80 border border-slate-700 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="font-bold text-white text-xs truncate">{ch.studentName || ch.title}</span>
+                      {ch.subject && (
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold shrink-0">
+                          {ch.subject}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-[10px] text-slate-400 shrink-0">{ch.lastMessageTime}</span>
+                  </div>
+                  <p className="text-xs text-slate-200 line-clamp-3">
+                    {ch.lastMessage || 'New doubt thread — open it to read the question.'}
+                  </p>
 
-              <div className="pt-2 border-t border-slate-700 flex items-center justify-between">
-                <span className="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
-                  <Sparkles className="w-3 h-3" />
-                  Connect AI auto-drafted solution available
-                </span>
-                <div className="flex items-center gap-2">
-                  {/* ✨ Animation: spring action buttons (hover 1.05 / tap 0.95) */}
-                  <AnimatedButton
-                    onClick={() => {
-                      setActiveChannelId('chan_stu_tch_phy');
-                      setCurrentView('doubt-chat');
-                    }}
-                    className="px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 text-xs font-semibold flex items-center gap-1"
-                  >
-                    <span>Open 1-on-1 Chat</span>
-                  </AnimatedButton>
-                  <AnimatedButton
-                    onClick={() => {
-                      setActiveChannelId('chan_stu_tch_phy');
-                      setCurrentView('doubt-chat');
-                    }}
-                    className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shadow"
-                  >
-                    Reply in Doubt Router
-                  </AnimatedButton>
+                  <div className="pt-2 border-t border-slate-700 flex items-center justify-end">
+                    <div className="flex items-center gap-2">
+                      {/* ✨ Animation: spring action buttons (hover 1.05 / tap 0.95) */}
+                      <AnimatedButton
+                        onClick={() => {
+                          setActiveChannelId(ch.id);
+                          setCurrentView('doubt-chat');
+                        }}
+                        className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shadow"
+                      >
+                        Reply in Doubt Chat
+                      </AnimatedButton>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
+              ))
+            )}
           </div>
         </div>
       )}
@@ -443,27 +452,43 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
               <span>Recent Student Doubts Queue</span>
             </h2>
             <div className="space-y-2.5">
-              <div className="p-3 rounded-lg bg-slate-800/70 border border-slate-700/80 text-xs flex items-start justify-between gap-3">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-white">Aarav Sharma (SC-STU-4821)</span>
-                    <span className="text-[10px] text-blue-400 font-semibold px-1.5 py-0.5 rounded bg-blue-500/10">Ray Optics</span>
+              {openDoubts.length === 0 ? (
+                <p className="text-xs text-slate-400">No open doubts right now. New student questions will appear here.</p>
+              ) : (
+                openDoubts.slice(0, 3).map((ch) => (
+                  <div key={ch.id} className="p-3 rounded-lg bg-slate-800/70 border border-slate-700/80 text-xs flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-white truncate">{ch.studentName || ch.title}</span>
+                        {ch.subject && (
+                          <span className="text-[10px] text-blue-400 font-semibold px-1.5 py-0.5 rounded bg-blue-500/10 shrink-0">{ch.subject}</span>
+                        )}
+                      </div>
+                      <p className="text-slate-300 mt-1 line-clamp-2">
+                        {ch.lastMessage || 'New doubt thread — open it to read the question.'}
+                      </p>
+                    </div>
+                    {/* ✨ Animation: spring reply button (hover 1.05 / tap 0.95) */}
+                    <AnimatedButton
+                      onClick={() => {
+                        setActiveChannelId(ch.id);
+                        setCurrentView('doubt-chat');
+                      }}
+                      className="px-2.5 py-1 rounded bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-semibold shrink-0"
+                    >
+                      Reply
+                    </AnimatedButton>
                   </div>
-                  <p className="text-slate-300 mt-1">
-                    "Ma'am, in Lens Maker formula with plano-convex lens, why does R2 become infinity when the flat surface is on the right?"
-                  </p>
-                </div>
-                {/* ✨ Animation: spring reply button (hover 1.05 / tap 0.95) */}
-                <AnimatedButton
-                  onClick={() => {
-                    setActiveChannelId('chan_stu_tch_phy');
-                    setCurrentView('doubt-chat');
-                  }}
-                  className="px-2.5 py-1 rounded bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-semibold shrink-0"
+                ))
+              )}
+              {openDoubts.length > 3 && (
+                <button
+                  onClick={() => setActiveTab('doubts')}
+                  className="text-[11px] text-purple-300 hover:text-purple-200 font-semibold"
                 >
-                  Reply
-                </AnimatedButton>
-              </div>
+                  View all {openDoubts.length} open doubts →
+                </button>
+              )}
             </div>
           </AnimatedCard>
           </StaggerItem>

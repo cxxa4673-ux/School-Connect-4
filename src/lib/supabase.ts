@@ -195,6 +195,63 @@ export function createTypingPresence(opts: {
 }
 
 /**
+ * Real online-presence over Supabase Realtime presence-state.
+ *
+ * Every signed-in client tracks its own auth uid on ONE shared channel; the
+ * `sync` event then lists exactly who is connected right now. The chat UI
+ * shows a green dot ONLY for those ids — no more hardcoded "Online" flags
+ * from seed data. Returns null when Supabase is not configured (local/demo
+ * mode shows no dots at all, which is the honest state there).
+ */
+export function createOnlinePresence(opts: {
+  userId: string;
+  onSync: (onlineUserIds: string[]) => void;
+}): { close: () => void } | null {
+  const supabase = getSupabase();
+  if (!supabase || !opts.userId) return null;
+
+  const channel = supabase.channel('sc_online_presence', {
+    config: { presence: { key: opts.userId } },
+  });
+
+  const emit = () => {
+    try {
+      const state = channel.presenceState() as Record<string, { user_id?: string }[]>;
+      const ids = new Set<string>();
+      for (const metas of Object.values(state)) {
+        for (const m of metas || []) {
+          if (m && m.user_id) ids.add(String(m.user_id));
+        }
+      }
+      opts.onSync([...ids]);
+    } catch {
+      /* presence is cosmetic — never surface a failure to the user */
+    }
+  };
+
+  channel.on('presence', { event: 'sync' }, emit);
+  channel.subscribe((status) => {
+    if (status === 'SUBSCRIBED') {
+      try {
+        void channel.track({ user_id: opts.userId, at: Date.now() });
+      } catch {
+        /* cosmetic */
+      }
+    }
+  });
+
+  return {
+    close: () => {
+      try {
+        void supabase.removeChannel(channel);
+      } catch {
+        /* already removed */
+      }
+    },
+  };
+};
+
+/**
  * Subscribe to Supabase Auth state changes so the app reacts to sign-in /
  * sign-out and the Google OAuth redirect callback. Returns an unsubscriber.
  * In demo mode (no Supabase) it is a no-op.

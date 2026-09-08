@@ -13,7 +13,7 @@ export const SyllabusTracker: React.FC = () => {
     updateStudentSyllabusTopic,
     triggerAIQuickPrompt,
     openChatWithTeacher,
-    openChatWithParent,
+    openDirectChat,
     setCurrentView,
     childDisplayName,
   } = useApp();
@@ -24,13 +24,16 @@ export const SyllabusTracker: React.FC = () => {
     ch_chem_1: true,
   });
 
-  // For Parent View: select child
+  // For Parent View: select child (empty = first linked child; never a hardcoded ID)
   const [selectedChildId, setSelectedChildId] = useState<string>(
-    currentUser.linkedChildIds?.[0] || 'SC-STU-4821'
+    currentUser.linkedChildIds?.[0] || ''
   );
 
-  // For Teacher View: selected student for deep inspect
-  const [selectedStudentForTeacher, setSelectedStudentForTeacher] = useState<string>('SC-STU-4821');
+  // For Teacher View: selected student for deep inspect (empty = first record)
+  const [selectedStudentForTeacher, setSelectedStudentForTeacher] = useState<string>('');
+
+  // Chat-button failures (unknown ID, no network) surface here — never silent.
+  const [chatError, setChatError] = useState<string | null>(null);
   const [teacherSearch, setTeacherSearch] = useState('');
 
   const toggleChapterExpand = (id: string) => {
@@ -85,12 +88,16 @@ export const SyllabusTracker: React.FC = () => {
   // 2. PARENT VIEW (Live Child Syllabus Progress)
   // ==========================================
   if (currentUser.role === 'parent') {
+    // linkedChildIds holds SC-ID codes — match the record's code field (the old
+    // check compared codes against the internal user-id field and never hit).
     const linkedChildRecords = studentSyllabusRecords.filter((rec) =>
-      currentUser.linkedChildIds?.includes(rec.studentId) || rec.studentId === 'SC-STU-4821'
+      currentUser.linkedChildIds?.some(
+        (c) => c.trim().toUpperCase() === (rec.schoolConnectId || '').trim().toUpperCase()
+      )
     );
 
     const activeChildRecord =
-      linkedChildRecords.find((r) => r.studentId === selectedChildId) || linkedChildRecords[0];
+      linkedChildRecords.find((r) => r.schoolConnectId === selectedChildId) || linkedChildRecords[0];
 
     const childChapters = activeChildRecord?.chapters || syllabus;
     const filteredChildChapters = childChapters.filter((ch) => {
@@ -147,27 +154,41 @@ export const SyllabusTracker: React.FC = () => {
               {linkedChildRecords.map((child) => (
                 <button
                   key={child.studentId}
-                  onClick={() => setSelectedChildId(child.studentId)}
+                  onClick={() => setSelectedChildId(child.schoolConnectId)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 transition ${
-                    selectedChildId === child.studentId
+                    selectedChildId === child.schoolConnectId
                       ? 'bg-emerald-600 text-white shadow-sm'
                       : 'bg-slate-800 text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   <User className="w-3.5 h-3.5" />
-                  <span>{child.studentName} ({child.studentId})</span>
+                  <span>{child.studentName} ({child.schoolConnectId})</span>
                 </button>
               ))}
             </div>
           </div>
 
-          <button
-            onClick={openChatWithParent}
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition"
-          >
-            <MessageSquare className="w-4 h-4" />
-            <span>Chat with {activeChildRecord?.studentName?.split(' ')[0] || 'Child'}</span>
-          </button>
+          <div className="flex flex-col items-end gap-1">
+            <button
+              onClick={async () => {
+                setChatError(null);
+                if (!activeChildRecord) {
+                  setChatError('Link a child first — there is nobody to chat with yet.');
+                  return;
+                }
+                const res = await openDirectChat(
+                  activeChildRecord.schoolConnectId,
+                  activeChildRecord.studentName
+                );
+                if (!res.ok) setChatError(res.message);
+              }}
+              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition"
+            >
+              <MessageSquare className="w-4 h-4" />
+              <span>Chat with {activeChildRecord?.studentName?.split(' ')[0] || 'Child'}</span>
+            </button>
+            {chatError && <span className="text-[11px] text-rose-300">{chatError}</span>}
+          </div>
         </div>
 
         {/* Subject Cards Grid */}
@@ -468,19 +489,28 @@ export const SyllabusTracker: React.FC = () => {
                 </p>
               </div>
 
-              <button
-                onClick={() =>
-                  openChatWithTeacher(
-                    teacherSubject,
-                    currentUser.name,
-                    `Hello ${activeStudent.studentName}, I was reviewing your ${teacherSubject} syllabus progress.`
-                  )
-                }
-                className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
-              >
-                <MessageSquare className="w-3.5 h-3.5" />
-                <span>Message Student</span>
-              </button>
+              <div className="flex flex-col items-end gap-1">
+                <button
+                  onClick={async () => {
+                    setChatError(null);
+                    if (!activeStudent) {
+                      setChatError('Pick a student first — there is nobody to message yet.');
+                      return;
+                    }
+                    const res = await openDirectChat(
+                      activeStudent.schoolConnectId,
+                      activeStudent.studentName,
+                      'Hello ' + activeStudent.studentName + ', I was reviewing your ' + teacherSubject + ' syllabus progress.'
+                    );
+                    if (!res.ok) setChatError(res.message);
+                  }}
+                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
+                >
+                  <MessageSquare className="w-3.5 h-3.5" />
+                  <span>Message Student</span>
+                </button>
+                {chatError && <span className="text-[11px] text-rose-300">{chatError}</span>}
+              </div>
             </div>
 
             <div className="space-y-3">

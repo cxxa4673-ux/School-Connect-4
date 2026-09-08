@@ -40,6 +40,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   const [studentIdInput, setStudentIdInput] = useState('');
   const [selectedBatch, setSelectedBatch] = useState(institution.batches[0]?.id || '');
   const [enrollMsg, setEnrollMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [isEnrolling, setIsEnrolling] = useState(false);
 
   // Create-batch form state (real, persisted via updateInstitution).
   const [showCreateBatch, setShowCreateBatch] = useState(false);
@@ -111,19 +112,24 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       ]
     : [];
 
-  const handleEnrollStudent = (e: React.FormEvent) => {
+  const handleEnrollStudent = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isEnrolling) return;
     const check = validateLinkedId(studentIdInput, { expected: 'STU', directory: knownStudentIds });
     if (!check.valid) {
       setEnrollMsg({ ok: false, text: check.message });
-      setTimeout(() => setEnrollMsg(null), 3500);
+      setTimeout(() => setEnrollMsg(null), 4000);
       return;
     }
-    addStudentToInstitution(studentIdInput.toUpperCase(), selectedBatch);
-    const batchName = institution.batches.find((b) => b.id === selectedBatch)?.name;
-    setEnrollMsg({ ok: true, text: `Enrolled student ${studentIdInput.toUpperCase()} into ${batchName}` });
-    setStudentIdInput('');
-    setTimeout(() => setEnrollMsg(null), 3500);
+    setIsEnrolling(true);
+    try {
+      const res = await addStudentToInstitution(studentIdInput.toUpperCase(), selectedBatch);
+      setEnrollMsg({ ok: res.ok, text: res.message });
+      if (res.ok) setStudentIdInput('');
+    } finally {
+      setIsEnrolling(false);
+      setTimeout(() => setEnrollMsg(null), 5000);
+    }
   };
 
   const sampleEnrolledStudents = [
@@ -169,9 +175,21 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     },
   ];
 
-  // Real institution admins see only their own rosters (currently empty); the
-  // seeded showcase students/faculty are dev/demo-only content.
-  const visibleStudents = isDemoUser(currentUser) ? sampleEnrolledStudents : [];
+  // Real roster rows come from actual enrollments (this admin's own data);
+  // the seeded showcase students are dev/demo-only content on top.
+  const realEnrollments = (institution.enrolledStudents || []).map((r) => ({
+    id: r.studentId,
+    name: r.studentName,
+    batch: r.batchName || r.batchId,
+    accuracy: '—',
+    percentile: '—',
+    attendance: '—',
+    status: r.enrolledAt ? `Enrolled ${new Date(r.enrolledAt).toLocaleDateString()}` : 'Active',
+  }));
+  const visibleStudents = [...realEnrollments, ...(isDemoUser(currentUser) ? sampleEnrolledStudents : [])];
+  // Headline count: demo keeps the seeded 480-student showcase; real admins
+  // see their true roster size instead of a fake baseline.
+  const rosterCount = isDemoUser(currentUser) ? institution.totalStudents : realEnrollments.length;
   const visibleFaculty = isDemoUser(currentUser) ? facultyProfiles : [];
 
   return (
@@ -203,7 +221,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               {institution.name}
             </h1>
             <p className="text-xs text-slate-300">
-              {institution.city} • Estd. {institution.establishedYear} • {institution.totalStudents} Enrolled Aspirants
+              {institution.city} • Estd. {institution.establishedYear} • {rosterCount} Enrolled Aspirants
             </p>
           </div>
         </div>
@@ -311,9 +329,10 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
           {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
           <AnimatedButton
             type="submit"
-            className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shrink-0"
+            disabled={isEnrolling}
+            className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-white text-xs font-semibold shrink-0"
           >
-            Enroll Student
+            {isEnrolling ? 'Verifying…' : 'Enroll Student'}
           </AnimatedButton>
         </form>
       </div>
@@ -345,7 +364,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
           onClick={() => setActiveTab('students')}
           className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'students' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
-          Enrolled Students ({institution.totalStudents})
+          Enrolled Students ({rosterCount})
         </AnimatedButton>
         {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
         <AnimatedButton
@@ -543,6 +562,13 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       {/* Tab 2: Enrolled Students */}
       {activeTab === 'students' && (
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 overflow-x-auto">
+          {visibleStudents.length === 0 ? (
+            <div className="py-10 text-center space-y-2">
+              <Users className="w-8 h-8 text-slate-600 mx-auto" />
+              <p className="text-sm font-bold text-white">No students enrolled yet</p>
+              <p className="text-xs text-slate-400">Use the “Add Student by Unique School-Connect ID” bar above — the ID is verified before anything is written.</p>
+            </div>
+          ) : (
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-slate-800 text-slate-400 uppercase text-[10px]">
@@ -586,6 +612,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               ))}
             </tbody>
           </table>
+          )}
         </div>
       )}
 

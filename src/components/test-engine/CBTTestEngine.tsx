@@ -404,6 +404,23 @@ export const CBTTestEngine: React.FC = () => {
           data?.message || `The scoring service responded with HTTP ${res.status}.`;
       } else {
         const r = data.result;
+        // Merge the server's verdict into each response: per-question
+        // correctness + the solution snapshot for the review screen. Without
+        // this the review recomputes from stripped questions and shows
+        // everything red in Supabase mode.
+        const perQ: Record<string, boolean> = r.perQuestionCorrectness || {};
+        const solutions: Record<string, { correctOptionIndex?: number | null; numericalAnswer?: number | null; explanation?: string | null }> = r.solutions || {};
+        const mergedResponses: typeof responses = {};
+        for (const [qid, resp] of Object.entries(responses)) {
+          const sol = solutions[qid];
+          mergedResponses[qid] = {
+            ...resp,
+            isCorrect: perQ[qid],
+            correctOptionIndex: sol?.correctOptionIndex ?? undefined,
+            correctNumericalAnswer: sol?.numericalAnswer ?? undefined,
+            explanation: sol?.explanation ?? undefined,
+          };
+        }
         const fullAttempt: TestAttempt = {
           id: `attempt_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
           testId: activeTest.id,
@@ -425,7 +442,7 @@ export const CBTTestEngine: React.FC = () => {
           percentile: r.percentile,
           timeSpentSeconds: Math.max(0, activeTest.durationMinutes * 60 - secondsRemaining),
           subjectScores: r.subjectScores,
-          questionResponses: responses,
+          questionResponses: mergedResponses,
         } as TestAttempt;
         if (r.accuracy >= 70) { try { confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } }); } catch {} }
         submitTestAttempt(fullAttempt);

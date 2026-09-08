@@ -12,7 +12,7 @@ interface AddParentModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSelectParent: (item: StudentParentDirectoryItem) => void;
-  onAddByUniqueId: (parentId: string) => { success: boolean; message: string };
+  onAddByUniqueId: (parentId: string) => Promise<{ success: boolean; message: string }>;
   existingParentIds?: string[];
   activeClassId?: string;
 }
@@ -49,10 +49,10 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
     return matchesClass && matchesSearch;
   });
 
-  const handleIdSubmit = (e: React.FormEvent) => {
+  const handleIdSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!uniqueIdInput.trim()) return;
-    const result = onAddByUniqueId(uniqueIdInput.trim());
+    const result = await onAddByUniqueId(uniqueIdInput.trim());
     if (result.success) {
       setFeedback({ type: 'success', message: result.message });
       setTimeout(() => {

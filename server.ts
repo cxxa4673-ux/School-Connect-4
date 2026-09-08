@@ -38,6 +38,7 @@ import { uploadToFirebaseStorage } from './src/server/firebaseStorage';
 import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
 import { sendSmsViaTwilio, twilioConfigured } from './src/server/smsSender';
+import { planLinkRequest, planLinkResponse } from './src/server/parentLink';
 import { normalizePhoneE164 } from './src/lib/phoneE164';
 import { envValue } from './src/lib/envValue';
 import helmet from 'helmet';
@@ -3508,6 +3509,138 @@ app.delete('/api/auth/account', async (req: Request, res: Response) => {
 });
 
 // ---------------------------------------------------------------------------
+// PARENT↔CHILD LINKING — cross-profile writes need the service-role key.
+// RLS keeps every `profiles` row owner-only, so the client cannot deliver a
+// link request into the STUDENT's row itself. These endpoints do it:
+//   POST /api/parent-link/request { childCode, parentUid } → queues the request
+//   POST /api/parent-link/respond { childUid, requestId, accept } → links both ways
+// Pure planning logic lives in `src/server/parentLink.ts` (unit-tested); the
+// routes below only load rows, apply patches, and persist.
+// Requires migration 015 (`sent/incoming_child_requests`) — without it the
+// UPDATE fails and we answer 503 honestly instead of pretending.
+// ---------------------------------------------------------------------------
+const LINK_PROFILE_COLS =
+  'id,name,role,school_connect_id,sent_child_requests,incoming_child_requests,linked_child_ids';
+
+function linkColumnsMissing(err: unknown): boolean {
+  const msg = String((err as { message?: string })?.message || err || '').toLowerCase();
+  return msg.includes('sent_child_requests') || msg.includes('incoming_child_requests') || /column .* does not exist/.test(msg);
+}
+
+app.post('/api/parent-link/request', async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Linking needs SUPABASE_SERVICE_ROLE_KEY on the server. Set it and retry.',
+      });
+    }
+    const childCode = sanitizeString(req.body?.childCode, 20).toUpperCase();
+    const parentUid = sanitizeString(req.body?.parentUid, 120);
+    if (!childCode || !parentUid) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'childCode and parentUid are required.' });
+    }
+    const [{ data: parentRow }, { data: childRows }] = await Promise.all([
+      supabase.from('profiles').select(LINK_PROFILE_COLS).eq('id', parentUid).maybeSingle(),
+      supabase.from('profiles').select(LINK_PROFILE_COLS).eq('school_connect_id', childCode).limit(1),
+    ]);
+    const outcome = planLinkRequest(
+      (parentRow as unknown as Parameters<typeof planLinkRequest>[0]) || null,
+      ((childRows as unknown[])?.[0] as Parameters<typeof planLinkRequest>[1]) || null,
+      childCode
+    );
+    if (!outcome.ok) {
+      const status = outcome.code === 'CHILD_NOT_FOUND' ? 404 : 400;
+      return res.status(status).json({ ok: false, code: outcome.code, message: outcome.message });
+    }
+    const [pUp, cUp] = await Promise.all([
+      supabase.from('profiles').update(outcome.parentPatch!).eq('id', parentUid),
+      supabase.from('profiles').update(outcome.childPatch!).eq('school_connect_id', childCode),
+    ]);
+    const upErr = (pUp as { error?: unknown }).error || (cUp as { error?: unknown }).error;
+    if (upErr) {
+      if (linkColumnsMissing(upErr)) {
+        return res.status(503).json({
+          ok: false,
+          code: 'LINK_UNAVAILABLE',
+          message: 'Parent linking is not set up on this backend yet (migration 015). Ask the admin to apply it.',
+        });
+      }
+      console.error('[parent-link] request persist failed:', (upErr as { message?: string })?.message);
+      return res.status(500).json({ ok: false, code: 'PERSIST_FAILED', message: 'Could not save the link request. Please retry.' });
+    }
+    return res.json({ ok: true, code: outcome.code, message: outcome.message });
+  } catch (err: unknown) {
+    console.error('[parent-link] request error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'LINK_FAILED', message: 'Could not send the link request. Please retry.' });
+  }
+});
+
+app.post('/api/parent-link/respond', async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Linking needs SUPABASE_SERVICE_ROLE_KEY on the server. Set it and retry.',
+      });
+    }
+    const childUid = sanitizeString(req.body?.childUid, 120);
+    const requestId = sanitizeString(req.body?.requestId, 120);
+    const accept = req.body?.accept === true;
+    if (!childUid || !requestId) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'childUid and requestId are required.' });
+    }
+    const { data: childRow } = await supabase.from('profiles').select(LINK_PROFILE_COLS).eq('id', childUid).maybeSingle();
+    const incoming = (childRow as { incoming_child_requests?: { id: string; parentId?: string }[] } | null)?.incoming_child_requests || [];
+    const target = incoming.find((r) => r.id === requestId);
+    let parentRow: unknown = null;
+    if (target?.parentId) {
+      const { data } = await supabase.from('profiles').select(LINK_PROFILE_COLS).eq('id', target.parentId).maybeSingle();
+      parentRow = data || null;
+    }
+    const outcome = planLinkResponse(
+      (childRow as unknown as Parameters<typeof planLinkResponse>[0]) || null,
+      (parentRow as unknown as Parameters<typeof planLinkResponse>[1]) || null,
+      requestId,
+      accept
+    );
+    if (!outcome.ok) {
+      return res.status(400).json({ ok: false, code: outcome.code, message: outcome.message });
+    }
+    // ok outcomes always carry the child patch (see planLinkResponse).
+    const writes: PromiseLike<unknown>[] = [
+      supabase.from('profiles').update(outcome.childPatch!).eq('id', childUid) as unknown as PromiseLike<unknown>,
+    ];
+    if (outcome.parentPatch && target?.parentId) {
+      writes.push(
+        supabase.from('profiles').update(outcome.parentPatch).eq('id', target.parentId) as unknown as PromiseLike<unknown>
+      );
+    }
+    const results = (await Promise.all(writes)) as { error?: unknown }[];
+    const upErr = results.find((r) => r?.error)?.error;
+    if (upErr) {
+      if (linkColumnsMissing(upErr)) {
+        return res.status(503).json({
+          ok: false,
+          code: 'LINK_UNAVAILABLE',
+          message: 'Parent linking is not set up on this backend yet (migration 015). Ask the admin to apply it.',
+        });
+      }
+      console.error('[parent-link] respond persist failed:', (upErr as { message?: string })?.message);
+      return res.status(500).json({ ok: false, code: 'PERSIST_FAILED', message: 'Could not save your response. Please retry.' });
+    }
+    return res.json({ ok: true, code: outcome.code, message: outcome.message });
+  } catch (err: unknown) {
+    console.error('[parent-link] respond error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'LINK_FAILED', message: 'Could not save your response. Please retry.' });
+  }
+});
+
+// ---------------------------------------------------------------------------
 // MARKETPLACE purchase — confirms an order and (if configured) sends a receipt
 // email. Item authoring/ownership is enforced client-side + RLS; this endpoint is
 // a confirmation hook. Fire a receipt to the buyer's email if present.
@@ -3544,9 +3677,12 @@ app.post(
 //    Network tab during a test.
 //
 //  - POST /api/tests/:testId/submit → accepts the student's responses and
-//    EVALUATES on the server (answers never leave the server). The client never
-//    receives the answer key; it only receives the score summary + per-question
-//    correctness already mapped to the submitted option indices.
+//    EVALUATES on the server (answers never leave the server BEFORE submit).
+//    After a completed attempt the client receives the score summary +
+//    per-question correctness + the solutions for THOSE questions only, so the
+//    review screen can show what was right (an attempt is over — there is
+//    nothing left to cheat on). It also accepts ad-hoc `questionIds[]` for
+//    practice sets / teacher tests whose questions carry no `test_id` stamp.
 //
 // Both endpoints require Supabase to be configured. In demo mode they return a
 // clear message so the frontend falls back gracefully.
@@ -3720,14 +3856,23 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
     }
 
     // The per-question correctness is returned so the client can highlight
-    // correct/incorrect AFTER submission, but the actual answer text/indices
-    // are NOT sent — only whether each submitted choice was right.
+    // correct/incorrect AFTER submission. The solutions for the attempted
+    // questions ride along too — the attempt is over, so showing the key in
+    // the review screen leaks nothing (before submit the key never leaves).
+    const solutions: Record<string, { correctOptionIndex?: number | null; numericalAnswer?: number | null; explanation?: string | null }> = {};
+    for (const [qid, ans] of Object.entries(answerMap)) {
+      solutions[qid] = {
+        correctOptionIndex: typeof ans.correct === 'number' ? ans.correct : null,
+        numericalAnswer: typeof ans.numericalAnswer === 'number' ? ans.numericalAnswer : null,
+        explanation: typeof ans.explanation === 'string' ? ans.explanation : null,
+      };
+    }
     res.json({
       evaluated: true,
       result: {
         totalQuestions, attemptedQuestions: attempted, correctAnswers: correct,
         incorrectAnswers: incorrect, unattempted, score, maxScore, accuracy, percentile,
-        subjectScores, perQuestionCorrectness: perQuestion,
+        subjectScores, perQuestionCorrectness: perQuestion, solutions,
       },
     });
   } catch (err: any) {
@@ -3738,6 +3883,65 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
       error: 'Server Error',
       message: 'Could not evaluate test. Your answers were not scored — please retry.',
     });
+  }
+});
+
+// ---------------------------------------------------------------------------
+// PYQ self-check — one question at a time.
+//
+// The PYQ bank arrives without answers (same anti-cheat rule as tests), so a
+// self-check must ask the server AFTER answering. This evaluates a single
+// question and returns the verdict + solution for THAT question only —
+// requesting the key without an attempted question is not possible.
+// ---------------------------------------------------------------------------
+app.post('/api/pyq/check', async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Answer checking needs SUPABASE_SERVICE_ROLE_KEY on the server.',
+      });
+    }
+    const questionId = sanitizeString(req.body?.questionId, 120);
+    if (!questionId) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'questionId is required.' });
+    }
+    const { data, error } = await supabase
+      .from('questions')
+      .select('id,question_type,correct_option_index,numerical_answer,numerical_tolerance,explanation')
+      .eq('id', questionId)
+      .maybeSingle();
+    if (error || !data) {
+      return res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'That question is not on the server.' });
+    }
+    const row = data as {
+      question_type?: string; correct_option_index?: number | null;
+      numerical_answer?: number | null; numerical_tolerance?: number | null; explanation?: string | null;
+    };
+    const qType = row.question_type || 'single_correct';
+    const sel = req.body?.selectedOption;
+    const num = req.body?.numericalAnswer;
+    let isCorrect = false;
+    if (qType === 'numerical') {
+      const given = typeof num === 'number' ? num : Number(num);
+      isCorrect =
+        Number.isFinite(given) &&
+        Math.abs(given - (Number(row.numerical_answer) || 0)) <= (Number(row.numerical_tolerance) || 0);
+    } else {
+      isCorrect = typeof sel === 'number' && sel === row.correct_option_index;
+    }
+    res.json({
+      ok: true,
+      isCorrect,
+      correctOptionIndex: typeof row.correct_option_index === 'number' ? row.correct_option_index : null,
+      numericalAnswer: typeof row.numerical_answer === 'number' ? Number(row.numerical_answer) : null,
+      explanation: typeof row.explanation === 'string' ? row.explanation : null,
+    });
+  } catch (err: unknown) {
+    console.error('[PYQ Check Error]:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'CHECK_FAILED', message: 'Could not check that answer. Please retry.' });
   }
 });
 

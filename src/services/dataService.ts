@@ -119,7 +119,7 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
   institution: [
     'id', 'name', 'type', 'schoolConnectId', 'logo', 'banner', 'city',
     'contactEmail', 'contactPhone', 'totalStudents', 'totalTeachers',
-    'establishedYear', 'batches', 'teachers', 'createdAt',
+    'establishedYear', 'batches', 'teachers', 'enrolledStudents', 'createdAt',
   ],
   studentSyllabusRecords: [
     'id', 'studentId', 'studentName', 'schoolConnectId', 'avatar', 'targetExam',
@@ -215,7 +215,13 @@ export async function upsertCollection<RowType extends Record<string, unknown>>(
   const payload = rows.map((r) => rowToDb(collection, r));
 
   try {
-    await supabase.from(table).upsert(payload, { onConflict: 'id' });
+    const { error } = await supabase.from(table).upsert(payload, { onConflict: 'id' });
+    if (error) {
+      // supabase-js does NOT throw on a 4xx — without this check a rejected
+      // batch (e.g. an unknown column) failed silently forever. Still never
+      // crash the UI; the localStorage cache keeps the app working.
+      console.warn(`[dataService] Upsert to ${table} rejected:`, error.message);
+    }
   } catch (err) {
     // Never let a backend failure crash the UI — it's just a sync issue.
     console.warn(`[dataService] Upsert to ${table} failed:`, err);

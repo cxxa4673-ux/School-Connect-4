@@ -22,7 +22,7 @@
  */
 
 import type { Session, User } from '@supabase/supabase-js';
-import { UserProfile, UserRole, ExamType } from '../types';
+import { UserProfile, UserRole, ExamType, ChildLinkRequest } from '../types';
 import {
   getStorageMode,
   isFirebaseConfigured,
@@ -31,6 +31,7 @@ import {
   getSupabaseAnonKey,
 } from '../lib/config';
 import { getSupabase } from '../lib/supabase';
+import { validatePassword } from '../lib/validate';
 import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
 import { normalizePhoneE164 } from './phoneAuthService';
 import { loadFirebaseAuth, type FirebaseGoogleUser } from '../firebaseClient';
@@ -211,6 +212,49 @@ function writeDemoAccounts(accounts: Record<string, DemoAccountRecord>): boolean
     // account simply will not survive a sign-out, exactly as before.
     return false;
   }
+}
+
+/**
+ * Local-mode only: find a registered profile by School-Connect ID (detached
+ * copy). Used by parent↔child linking, which needs the OTHER profile's row.
+ */
+export function findLocalProfileBySchoolConnectId(scId: string): UserProfile | null {
+  const clean = scId.trim().toUpperCase();
+  if (!clean) return null;
+  for (const rec of Object.values(readDemoAccounts())) {
+    if (rec.profile?.schoolConnectId?.toUpperCase() === clean) return { ...rec.profile };
+  }
+  return null;
+}
+
+/** Local-mode only: find a registered profile by user id (detached copy). */
+export function findLocalProfileById(id: string): UserProfile | null {
+  if (!id) return null;
+  for (const rec of Object.values(readDemoAccounts())) {
+    if (rec.profile?.id === id) return { ...rec.profile };
+  }
+  return null;
+}
+
+/**
+ * Local-mode only: merge a patch into a registered profile (matched by user
+ * id) and persist it, so link requests/accepts and profile edits survive a
+ * sign-out. Returns false when no record matched.
+ */
+export function patchLocalProfileById(id: string, patch: Partial<UserProfile>): boolean {
+  if (!id) return false;
+  const accounts = readDemoAccounts();
+  for (const [key, rec] of Object.entries(accounts)) {
+    if (rec.profile?.id === id) {
+      accounts[key] = {
+        ...rec,
+        profile: { ...rec.profile, ...patch },
+        updatedAt: new Date().toISOString(),
+      };
+      return writeDemoAccounts(accounts);
+    }
+  }
+  return false;
 }
 
 function randomSalt(): string {
@@ -400,6 +444,9 @@ function mapProfileRow(p: Record<string, unknown>): UserProfile {
     institutionName: p.institution_name ? String(p.institution_name) : undefined,
     institutionId: p.institution_id ? String(p.institution_id) : undefined,
     linkedChildIds: Array.isArray(p.linked_child_ids) ? (p.linked_child_ids as string[]) : undefined,
+    sentChildRequests: Array.isArray(p.sent_child_requests) ? (p.sent_child_requests as ChildLinkRequest[]) : undefined,
+    incomingChildRequests: Array.isArray(p.incoming_child_requests) ? (p.incoming_child_requests as ChildLinkRequest[]) : undefined,
+    purchasedItems: Array.isArray(p.purchased_items) ? (p.purchased_items as string[]) : undefined,
     bio: p.bio ? String(p.bio) : undefined,
     qualifications: p.qualifications ? String(p.qualifications) : undefined,
     rating: typeof p.rating === 'number' ? p.rating : undefined,
@@ -446,8 +493,10 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
   if (!email.includes('@') || email.length < 5) {
     return { ok: false, error: 'Please enter a valid email address.' };
   }
-  if (payload.password.length < 6) {
-    return { ok: false, error: 'Password must be at least 6 characters.' };
+  // Single password policy shared with the form and the reset endpoint.
+  const pwCheck = validatePassword(payload.password);
+  if (!pwCheck.valid) {
+    return { ok: false, error: pwCheck.message };
   }
   if (!payload.name.trim()) {
     return { ok: false, error: 'Please enter your full name.' };
@@ -1989,7 +2038,9 @@ export async function signUpWithEmail(
     };
   }
 
-  if (password.length < 6) throw new AuthError('Password must be at least 6 characters.', { code: 'auth/weak-password' });
+  // Single password policy shared with the form, signup, and reset endpoint.
+  const pwCheck2 = validatePassword(password);
+  if (!pwCheck2.valid) throw new AuthError(pwCheck2.message, { code: 'auth/weak-password' });
 
   const client = requireSupabaseForPasswordAuth();
   const { data, error } = await client.auth.signUp({

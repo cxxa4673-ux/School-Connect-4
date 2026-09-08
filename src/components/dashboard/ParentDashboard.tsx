@@ -25,7 +25,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     testAttempts,
     syllabus,
     setCurrentView,
-    openChatWithParent,
+    openDirectChat,
     childDisplayName,
   } = useApp();
 
@@ -34,6 +34,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   const [linkSuccess, setLinkSuccess] = useState<string | null>(null);
   const [linkSuccessIsError, setLinkSuccessIsError] = useState(false);
   const [isGeneratingReport, setIsGeneratingReport] = useState(false);
+  const [chatError, setChatError] = useState<string | null>(null);
   const [aiReport, setAiReport] = useState<ProgressReportResponse | null>(null);
 
   React.useEffect(() => {
@@ -55,16 +56,41 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     ? (attempts.reduce((s, a) => s + (a.timeSpentSeconds || 0), 0) / attempts.length / 60).toFixed(1)
     : '0.0';
 
-  const handleLinkChild = (e: React.FormEvent) => {
+  const [isLinking, setIsLinking] = useState(false);
+
+  // If the parent typed a child ID during signup/onboarding, it was stashed
+  // (no signed-in account existed yet to send from) — pre-fill it here.
+  React.useEffect(() => {
+    try {
+      const stashed = localStorage.getItem('sc_pending_child_link');
+      if (stashed) {
+        localStorage.removeItem('sc_pending_child_link');
+        setInputChildId(stashed);
+        setActiveTab('link');
+        setLinkSuccess('We kept the ID you entered at signup — press Link ID to send the request.');
+        setLinkSuccessIsError(false);
+        setTimeout(() => { setLinkSuccess(null); }, 6000);
+      }
+    } catch { /* private mode: skip the pre-fill */ }
+  }, []);
+
+  const handleLinkChild = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!inputChildId) return;
-    const res = sendChildLinkRequest(inputChildId);
-    // Show the request status (sent / pending / error) instead of a fake "linked".
-    setLinkSuccess(res.message);
-    setLinkSuccessIsError(!res.ok);
-    if (res.ok) setInputChildId('');
-    setTimeout(() => { setLinkSuccess(null); setLinkSuccessIsError(false); }, 3500);
+    if (!inputChildId.trim() || isLinking) return;
+    setIsLinking(true);
+    try {
+      const res = await sendChildLinkRequest(inputChildId);
+      // Show the request status (sent / pending / error) instead of a fake "linked".
+      setLinkSuccess(res.message);
+      setLinkSuccessIsError(!res.ok);
+      if (res.ok) setInputChildId('');
+      setTimeout(() => { setLinkSuccess(null); setLinkSuccessIsError(false); }, 5000);
+    } finally {
+      setIsLinking(false);
+    }
   };
+
+  const pendingSentRequests = (currentUser.sentChildRequests || []).filter((r) => r.status !== 'accepted' && r.status !== 'rejected');
 
   const generateAIProgressGuard = async () => {
     setIsGeneratingReport(true);
@@ -111,7 +137,16 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
           </AnimatedButton>
 
           <AnimatedButton
-            onClick={openChatWithParent}
+            onClick={async () => {
+              setChatError(null);
+              const childCode = currentUser.linkedChildIds?.[0];
+              if (!childCode) {
+                setChatError('Link a child first — there is nobody to chat with yet.');
+                return;
+              }
+              const res = await openDirectChat(childCode, childName);
+              if (!res.ok) setChatError(res.message);
+            }}
             className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-md shadow-indigo-600/30"
           >
             <MessageSquare className="w-4 h-4" />
@@ -127,6 +162,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
             <span>{isGeneratingReport ? 'Generating AI Guard...' : 'AI Guard Report'}</span>
           </AnimatedButton>
         </div>
+        {chatError && <p className="text-[11px] text-rose-300 mt-1">{chatError}</p>}
       </div>
 
       {/* Tabs Navigation Bar */}
@@ -169,7 +205,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
           }`}
         >
           <Link2 className="w-3.5 h-3.5" />
-          <span>Linked Child IDs ({currentUser.linkedChildIds?.length || 1})</span>
+          <span>Linked Child IDs ({currentUser.linkedChildIds?.length || 0})</span>
         </AnimatedButton>
       </div>
 
@@ -201,9 +237,10 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
             {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
             <AnimatedButton
               type="submit"
-              className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shrink-0"
+              disabled={isLinking}
+              className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-white text-xs font-semibold shrink-0"
             >
-              Link ID
+              {isLinking ? 'Sending…' : 'Link ID'}
             </AnimatedButton>
           </form>
         </div>
@@ -220,6 +257,18 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
         <div className={`p-3 rounded-lg text-xs flex items-center gap-2 border ${linkSuccessIsError ? 'bg-rose-500/10 border-rose-500/30 text-rose-300' : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'}`}>
           <CheckCircle2 className="w-4 h-4" />
           <span>{linkSuccess}</span>
+        </div>
+      )}
+
+      {pendingSentRequests.length > 0 && (activeTab === 'link' || activeTab === 'overview') && (
+        <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/30 space-y-2">
+          <p className="text-xs font-bold text-amber-300 uppercase tracking-wide">Pending requests — waiting for the student to accept</p>
+          {pendingSentRequests.map((r) => (
+            <div key={r.id} className="flex items-center justify-between gap-3 text-xs">
+              <span className="font-mono text-white">{r.studentSchoolConnectId || r.childId}</span>
+              <span className="text-amber-300/80">Sent{r.requestedAt ? ` · ${new Date(r.requestedAt).toLocaleDateString()}` : ''} — ask your child to tap Accept on their dashboard</span>
+            </div>
+          ))}
         </div>
       )}
 

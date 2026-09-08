@@ -18,6 +18,8 @@ import {
   ChatAttachment,
   StudentSyllabusProgress,
   ResourceItem,
+  ChildLinkRequest,
+  EnrolledStudent,
 } from '../types';
 import {
   INITIAL_PROFILES,
@@ -39,7 +41,8 @@ import {
   TeacherDirectoryItem,
   StudentParentDirectoryItem,
 } from '../data/mockData';
-import { signup, signin, signout, signInWithGoogle, signInWithGithub, restoreLocalSession, clearSession, ensureProfile, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, clearPendingSignup, SignupPayload, AuthResult } from '../services/authService';
+import { signup, signin, signout, signInWithGoogle, signInWithGithub, restoreLocalSession, clearSession, ensureProfile, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, patchLocalProfileById, SignupPayload, AuthResult } from '../services/authService';
+import { requestParentLink, respondParentLink } from '../services/parentLinkService';
 import { VIEW_PARAM, syncViewToUrl, viewFromUrl } from '../lib/viewRoute';
 import { sendAIChatMessage } from '../services/aiService';
 import { validateLinkedId } from '../lib/validate';
@@ -59,7 +62,7 @@ import {
 } from '../lib/userScope';
 import { fetchCollection, fetchQuestionsSafe, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
-import { subscribeToChatMessages, subscribeAuth, createTypingPresence, subscribeToNewChannels } from '../lib/supabase';
+import { subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive, clearDemoArtifacts } from '../lib/config';
 import { preloadFirebaseAuth } from '../firebaseClient';
 import { trackEvent } from '../lib/analytics';
@@ -227,10 +230,10 @@ interface AppContextType {
   institution: Institution;
   updateInstitution: (updates: Partial<Institution>) => void;
   linkChildById: (schoolConnectId: string) => boolean;
-  sendChildLinkRequest: (schoolConnectId: string) => { ok: boolean; message: string };
-  acceptChildLinkRequest: (requestId: string) => void;
-  rejectChildLinkRequest: (requestId: string) => void;
-  addStudentToInstitution: (studentId: string, batchId: string) => boolean;
+  sendChildLinkRequest: (schoolConnectId: string) => Promise<{ ok: boolean; message: string }>;
+  acceptChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
+  rejectChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
+  addStudentToInstitution: (studentId: string, batchId: string) => Promise<{ ok: boolean; message: string }>;
   addTeacherToInstitution: (teacherId: string) => boolean;
 
   // Tests & CBT Engine
@@ -273,6 +276,8 @@ interface AppContextType {
   activeChannelId: string;
   setActiveChannelId: (id: string) => void;
   chatMessages: Record<string, ChatMessage[]>;
+  /** Auth uids currently connected (Supabase presence; empty in local mode). */
+  onlineUserIds: string[];
   sendMessage: (
     channelId: string,
     text: string,
@@ -282,13 +287,23 @@ interface AppContextType {
   resolveDoubt: (channelId: string, messageId?: string) => void;
   openChatWithTeacher: (subject: SubjectName, teacherName?: string, doubtText?: string, questionRef?: Question) => void;
   openChatWithParent: () => void;
+  /**
+   * Open (or create) a direct chat with a real peer by School-Connect ID.
+   * Always either opens the conversation or explains why it cannot — never a
+   * silent no-op. Used by teacher→student and parent→child buttons.
+   */
+  openDirectChat: (
+    peerSchoolConnectId: string,
+    displayName?: string,
+    seedText?: string
+  ) => Promise<{ ok: boolean; message: string }>;
   openClassGroupChat: (subject?: SubjectName) => void;
-  addPeerChatByUniqueId: (uniqueId: string) => { success: boolean; channelId?: string; message: string };
+  addPeerChatByUniqueId: (uniqueId: string) => Promise<{ success: boolean; channelId?: string; message: string }>;
   openChatWithClassmate: (channelId: string) => void;
   openChatWithTeacherForParent: (teacher: TeacherDirectoryItem) => void;
   openChatWithParentForTeacher: (item: StudentParentDirectoryItem) => void;
-  addTeacherChatByUniqueId: (uniqueId: string) => { success: boolean; channelId?: string; message: string };
-  addParentChatByUniqueId: (uniqueId: string) => { success: boolean; channelId?: string; message: string };
+  addTeacherChatByUniqueId: (uniqueId: string) => Promise<{ success: boolean; channelId?: string; message: string }>;
+  addParentChatByUniqueId: (uniqueId: string) => Promise<{ success: boolean; channelId?: string; message: string }>;
   /**
    * Register a channel the app has just created (a study group, a friend DM).
    * Insert-or-focus, never a duplicate — `openGroupChat` may be clicked twice.
@@ -882,6 +897,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     upsertCollection('currentUser', [currentUser as unknown as Record<string, unknown>]);
   }, [currentUser]);
+  useEffect(() => {
+    // Persists the enrollment roster (and counters) to `institution_profile`
+    // so enrollments survive across devices. No-op in local/demo mode.
+    if (getStorageModeFromConfig() !== 'supabase') return;
+    upsertCollection('institution', [institution as unknown as Record<string, unknown>]);
+  }, [institution]);
   // Chat: write-through messages & channels to Supabase (durable, cross-device).
   // In local/demo mode upsertCollection() is a no-op, so the existing
   // localStorage-only behaviour is preserved. Timestamps are normalised to real
@@ -1148,6 +1169,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser.id]);
 
+  // Real online roster for the chat green dots (Supabase presence-state).
+  useEffect(() => {
+    if (getStorageModeFromConfig() !== 'supabase') {
+      setOnlineUserIds([]);
+      return;
+    }
+    const presence = createOnlinePresence({
+      userId: currentUser.id,
+      onSync: (ids) => setOnlineUserIds(ids),
+    });
+    if (!presence) return;
+    return () => presence.close();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser.id]);
+
   // One-time and user-scoped hydration from the real backend (when Supabase is configured).
   // Automatically scopes requests based on currentUser role and institutionId,
   // ensuring real users never query or receive mock records or other organizations' private data.
@@ -1389,15 +1425,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Derived from the linked child directory; falls back to the signed-in user so
   // nothing renders a hardcoded demo name.
   const childDisplayName = React.useMemo(() => {
-    const linkedId = currentUser.linkedChildIds?.[0];
+    const linkedId = (currentUser.linkedChildIds?.[0] || '').trim().toUpperCase();
     if (linkedId) {
+      // Real link first: the accepted sent-entry carries the server-stamped
+      // child name (the parent cannot read the child's row — RLS forbids it).
+      const fromLink = (currentUser.sentChildRequests || []).find(
+        (r) =>
+          (r.studentSchoolConnectId || r.childId || '').trim().toUpperCase() === linkedId &&
+          r.status === 'accepted'
+      )?.childName;
+      if (fromLink) return fromLink;
       const fromDirectory =
         STUDENT_PARENT_DIRECTORY.find((s) => s.studentSchoolConnectId === linkedId)?.studentName ||
         CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === linkedId)?.name;
       if (fromDirectory) return fromDirectory;
+      // Linked but name unknown (e.g. fresh link on another device): show the
+      // code rather than a wrong name.
+      return linkedId;
     }
     return currentUser.role === 'parent' ? 'your child' : currentUser.name;
-  }, [currentUser.linkedChildIds, currentUser.name, currentUser.role]);
+  }, [currentUser.linkedChildIds, currentUser.sentChildRequests, currentUser.name, currentUser.role]);
 
   // -------------------------------------------------------------------------
   // Boot session restore. (Demo mode has been removed.)
@@ -1475,7 +1522,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const updateUserProfile = (updates: Partial<UserProfile>) => {
-    setCurrentUser((prev) => ({ ...prev, ...updates }));
+    setCurrentUser((prev) => {
+      const next = { ...prev, ...updates };
+      // Local (demo) mode has no backend: write the profile back into the
+      // on-device account registry so link requests/accepts and every other
+      // profile edit survive a sign-out instead of living only in this tab.
+      if (getStorageModeFromConfig() !== 'supabase' && prev?.id) {
+        patchLocalProfileById(prev.id, updates);
+      }
+      return next;
+    });
   };
 
   // --- Auth handlers (Supabase when configured, local demo otherwise) ---
@@ -1887,57 +1943,215 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Parent sends a child-link REQUEST (not a direct link). It becomes pending
   // until the student accepts it, so a parent can't silently read a child's data.
-  const sendChildLinkRequest = (schoolConnectId: string): { ok: boolean; message: string } => {
+  //
+  // Delivery is real in both modes: Supabase mode posts to the server (which
+  // writes into the OTHER profile's row with the service-role key — RLS keeps
+  // every `profiles` row owner-only, so the browser cannot do it directly);
+  // local mode delivers straight into the on-device account registry.
+  const sendChildLinkRequest = async (
+    schoolConnectId: string
+  ): Promise<{ ok: boolean; message: string }> => {
     const cleanId = schoolConnectId.trim().toUpperCase();
     const check = validateLinkedId(cleanId, { expected: 'STU' });
     if (!check.valid) return { ok: false, message: check.message };
+    if (currentUser.role !== 'parent') {
+      return { ok: false, message: 'Only a parent account can send a link request.' };
+    }
     if (cleanId === currentUser.schoolConnectId) return { ok: false, message: 'You cannot add your own ID.' };
+    if ((currentUser.linkedChildIds || []).includes(cleanId)) {
+      return { ok: false, message: 'This child is already linked.' };
+    }
+    const alreadyPending = (currentUser.sentChildRequests || []).some(
+      (r) => (r.studentSchoolConnectId || r.childId) === cleanId && (!r.status || r.status === 'pending')
+    );
+    if (alreadyPending) return { ok: false, message: 'Request already sent. Waiting for the student to accept.' };
 
-    const existing = currentUser.sentChildRequests?.find((r) => r.childId === cleanId);
-    if (existing) return { ok: false, message: 'Request already sent. Waiting for the student to accept.' };
-    if (currentUser.linkedChildIds?.includes(cleanId)) return { ok: false, message: 'This child is already linked.' };
+    if (getStorageModeFromConfig() === 'supabase') {
+      const res = await requestParentLink(cleanId, currentUser.id);
+      if (res.ok) {
+        // Optimistic copy — the server copy is authoritative and arrives on
+        // the next profile load; this keeps the UI truthful right now.
+        const req: ChildLinkRequest = {
+          id: `req_${Date.now()}`,
+          childId: cleanId,
+          studentSchoolConnectId: cleanId,
+          parentId: currentUser.id,
+          parentName: currentUser.name,
+          parentSchoolConnectId: currentUser.schoolConnectId,
+          requestedAt: new Date().toISOString(),
+          status: 'pending',
+        };
+        updateUserProfile({ sentChildRequests: [...(currentUser.sentChildRequests || []), req] });
+      }
+      return res;
+    }
 
-    const req = { id: `req_${Date.now()}`, childId: cleanId, requestedAt: new Date().toISOString() };
+    // Local mode: the child must be a real registered account on this device.
+    const child = findLocalProfileBySchoolConnectId(cleanId);
+    if (!child) {
+      return { ok: false, message: `No account found with School Connect ID ${cleanId}. Check the ID and retry.` };
+    }
+    if (child.id === currentUser.id) return { ok: false, message: 'You cannot add your own ID.' };
+    // linkedChildIds holds SC-ID codes (see filterScopedAttempts), never UIDs.
+    if ((currentUser.linkedChildIds || []).some((c) => c.trim().toUpperCase() === cleanId)) {
+      return { ok: false, message: 'This child is already linked.' };
+    }
+    const childPending = (child.incomingChildRequests || []).some(
+      (r) => r.parentId === currentUser.id && r.status !== 'rejected'
+    );
+    if (childPending) return { ok: false, message: 'Request already sent. Waiting for the student to accept.' };
+
+    const req: ChildLinkRequest = {
+      id: `req_${Date.now()}`,
+      childId: child.id,
+      studentSchoolConnectId: cleanId,
+      parentId: currentUser.id,
+      parentName: currentUser.name,
+      parentSchoolConnectId: currentUser.schoolConnectId,
+      requestedAt: new Date().toISOString(),
+      status: 'pending',
+    };
+    patchLocalProfileById(child.id, {
+      incomingChildRequests: [...(child.incomingChildRequests || []), req],
+    });
+    updateUserProfile({ sentChildRequests: [...(currentUser.sentChildRequests || []), req] });
+    return { ok: true, message: `Link request sent to ${child.name}. They will appear here once they accept it.` };
+  };
+
+  // Student accepts a parent's incoming request → the PARENT's roster gains
+  // this student (server-side in Supabase mode, registry-side in local mode).
+  const acceptChildLinkRequest = async (
+    requestId: string
+  ): Promise<{ ok: boolean; message: string }> => {
+    const req = (currentUser.incomingChildRequests || []).find((r) => r.id === requestId);
+    if (!req) return { ok: false, message: 'This request no longer exists. It may already be handled.' };
+
+    if (getStorageModeFromConfig() === 'supabase') {
+      const res = await respondParentLink(currentUser.id, requestId, true);
+      if (res.ok) {
+        updateUserProfile({
+          incomingChildRequests: (currentUser.incomingChildRequests || []).filter((r) => r.id !== requestId),
+        });
+      }
+      return res;
+    }
+
+    if (req.parentId) {
+      const parent = findLocalProfileById(req.parentId);
+      if (parent) {
+        const childCode = (currentUser.schoolConnectId || '').trim().toUpperCase();
+        patchLocalProfileById(parent.id, {
+          linkedChildIds: Array.from(new Set([...(parent.linkedChildIds || []), childCode].filter(Boolean))),
+          sentChildRequests: (parent.sentChildRequests || []).map((r) =>
+            r.id === requestId || (r.studentSchoolConnectId || r.childId) === childCode
+              ? { ...r, studentSchoolConnectId: childCode, childName: currentUser.name, status: 'accepted' as const }
+              : r
+          ),
+        });
+      }
+    }
     updateUserProfile({
-      sentChildRequests: [...(currentUser.sentChildRequests || []), req],
+      incomingChildRequests: (currentUser.incomingChildRequests || []).filter((r) => r.id !== requestId),
     });
-    return { ok: true, message: `Link request sent to ${cleanId}. They will appear once the student accepts.` };
+    return { ok: true, message: req.parentName ? `You are now linked with ${req.parentName}.` : 'Parent linked.' };
   };
 
-  // Student accepts a parent's incoming request → mark the parent as linked.
-  const acceptChildLinkRequest = (requestId: string): void => {
-    const req = currentUser.incomingChildRequests?.find((r) => r.id === requestId);
-    if (!req) return;
-    const parentId = req.parentId;
-    setCurrentUser((prev) => ({
+  // Student rejects a parent's request — recorded on both sides.
+  const rejectChildLinkRequest = async (
+    requestId: string
+  ): Promise<{ ok: boolean; message: string }> => {
+    const req = (currentUser.incomingChildRequests || []).find((r) => r.id === requestId);
+    if (!req) return { ok: false, message: 'This request no longer exists. It may already be handled.' };
+
+    if (getStorageModeFromConfig() === 'supabase') {
+      const res = await respondParentLink(currentUser.id, requestId, false);
+      if (res.ok) {
+        updateUserProfile({
+          incomingChildRequests: (currentUser.incomingChildRequests || []).filter((r) => r.id !== requestId),
+        });
+      }
+      return res;
+    }
+
+    if (req.parentId) {
+      const parent = findLocalProfileById(req.parentId);
+      if (parent) {
+        const childCode = (currentUser.schoolConnectId || '').trim().toUpperCase();
+        patchLocalProfileById(parent.id, {
+          sentChildRequests: (parent.sentChildRequests || []).filter(
+            (r) => r.id !== requestId && (r.studentSchoolConnectId || r.childId) !== childCode
+          ),
+        });
+      }
+    }
+    updateUserProfile({
+      incomingChildRequests: (currentUser.incomingChildRequests || []).filter((r) => r.id !== requestId),
+    });
+    return { ok: true, message: 'Request declined.' };
+  };
+
+  // Real enrollment: the student ID is verified against a real profile,
+  // duplicates are rejected, and one roster row is written (plus the legacy
+  // counters). The roster syncs to Supabase via the institution effect below.
+  const addStudentToInstitution = async (
+    studentId: string,
+    batchId: string
+  ): Promise<{ ok: boolean; message: string }> => {
+    const cleanId = studentId.trim().toUpperCase();
+    const batch = institution.batches.find((b) => b.id === batchId);
+    if (!batch) return { ok: false, message: 'Please choose a valid batch first.' };
+    const roster = institution.enrolledStudents || [];
+    const dupe = roster.find((r) => r.studentId.toUpperCase() === cleanId);
+    if (dupe) {
+      const where = dupe.batchName || dupe.batchId;
+      return { ok: false, message: `${cleanId} is already enrolled (${where}).` };
+    }
+
+    // Verify the student exists. Local mode checks the on-device registry;
+    // demo sessions may also enroll from the showcase directory; Supabase
+    // mode checks the real profiles table.
+    let studentName: string | null = null;
+    if (getStorageModeFromConfig() === 'supabase') {
+      const hit = await findProfileBySchoolConnectId(cleanId);
+      if (!hit) return { ok: false, message: `No account found with ID ${cleanId}.` };
+      if (hit.role !== 'student') {
+        return { ok: false, message: `${cleanId} belongs to a ${hit.role} account, not a student.` };
+      }
+      studentName = hit.name;
+    } else {
+      const local = findLocalProfileBySchoolConnectId(cleanId);
+      if (local) {
+        if (local.role !== 'student') {
+          return { ok: false, message: `${cleanId} belongs to a ${local.role} account, not a student.` };
+        }
+        studentName = local.name;
+      } else if (isDemoUser(currentUser)) {
+        const dirHit =
+          CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === cleanId)?.name ||
+          STUDENT_PARENT_DIRECTORY.find((s) => s.studentSchoolConnectId === cleanId)?.studentName;
+        if (!dirHit) return { ok: false, message: `No account found with ID ${cleanId}.` };
+        studentName = dirHit;
+      } else {
+        return { ok: false, message: `No account found with ID ${cleanId}. The student must register on this device first.` };
+      }
+    }
+
+    const record: EnrolledStudent = {
+      studentId: cleanId,
+      studentName: studentName || cleanId,
+      batchId: batch.id,
+      batchName: batch.name,
+      enrolledAt: new Date().toISOString(),
+    };
+    setInstitution((prev) => ({
       ...prev,
-      incomingChildRequests: (prev.incomingChildRequests || []).filter((r) => r.id !== requestId),
-      linkedChildIds: prev.linkedChildIds
-        ? [...prev.linkedChildIds, parentId].filter((x): x is string => typeof x === 'string')
-        : [parentId].filter((x): x is string => typeof x === 'string'),
-    }));
-  };
-
-  // Student rejects a parent's request.
-  const rejectChildLinkRequest = (requestId: string): void => {
-    setCurrentUser((prev) => ({
-      ...prev,
-      incomingChildRequests: (prev.incomingChildRequests || []).filter((r) => r.id !== requestId),
-    }));
-  };
-
-  const addStudentToInstitution = (_studentId: string, batchId: string): boolean => {
-    setInstitution((prev) => {
-      const updatedBatches = prev.batches.map((b) =>
+      enrolledStudents: [...(prev.enrolledStudents || []), record],
+      totalStudents: prev.totalStudents + 1,
+      batches: prev.batches.map((b) =>
         b.id === batchId ? { ...b, studentCount: b.studentCount + 1 } : b
-      );
-      return {
-        ...prev,
-        totalStudents: prev.totalStudents + 1,
-        batches: updatedBatches,
-      };
-    });
-    return true;
+      ),
+    }));
+    return { ok: true, message: `Enrolled ${record.studentName} (${cleanId}) into ${batch.name}.` };
   };
 
   const addTeacherToInstitution = (teacherId: string): boolean => {
@@ -2168,6 +2382,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // ---------------------------------------------------------------------------
   const liveBusRef = useRef<BroadcastChannel | null>(null);
   const liveTypingPublishRef = useRef<((channelId: string, name: string) => void) | null>(null);
+  // Auth uids currently connected (Supabase presence). Empty in local mode.
+  const [onlineUserIds, setOnlineUserIds] = useState<string[]>([]);
   const activeChannelIdRef = useRef<string>('');
   useEffect(() => {
     activeChannelIdRef.current = activeChannelId;
@@ -2596,6 +2812,87 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
+  const openDirectChat = async (
+    peerSchoolConnectId: string,
+    displayName?: string,
+    seedText?: string
+  ): Promise<{ ok: boolean; message: string }> => {
+    const cleanId = (peerSchoolConnectId || '').trim().toUpperCase();
+    const fmt = validateLinkedId(cleanId);
+    if (!fmt.valid) return { ok: false, message: fmt.message };
+    if (cleanId === (currentUser.schoolConnectId || '').trim().toUpperCase()) {
+      return { ok: false, message: 'You cannot chat with your own ID.' };
+    }
+
+    // Reuse any existing conversation with this peer (whatever its type).
+    const existing = channels.find((c) =>
+      (c.participantSchoolConnectIds || []).some((s) => (s || '').trim().toUpperCase() === cleanId)
+    );
+    if (existing) {
+      setActiveChannelId(existing.id);
+      setCurrentView('doubt-chat');
+      return { ok: true, message: 'Chat opened.' };
+    }
+
+    // Resolve a real display name: profile lookup first, showcase directory
+    // only inside demo sessions, caller hint / bare code as last resorts.
+    let peerName = (displayName || '').trim() || 'Student (' + cleanId + ')';
+    let peerAvatar = 'https://api.dicebear.com/7.x/bottts/svg?seed=' + cleanId;
+    if (getStorageModeFromConfig() === 'supabase') {
+      const hit = await findProfileBySchoolConnectId(cleanId);
+      if (!hit) return { ok: false, message: 'No account found with ID ' + cleanId + '.' };
+      peerName = hit.name || peerName;
+      if (hit.avatar) peerAvatar = hit.avatar;
+    } else {
+      const local = findLocalProfileBySchoolConnectId(cleanId);
+      if (local) {
+        peerName = local.name || peerName;
+        if (local.avatar) peerAvatar = local.avatar;
+      } else if (isDemoUser(currentUser)) {
+        const dirName =
+          CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === cleanId)?.name ||
+          STUDENT_PARENT_DIRECTORY.find((s) => s.studentSchoolConnectId === cleanId)?.studentName;
+        const dirAvatar = CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === cleanId)?.avatar;
+        if (dirName) peerName = dirName;
+        if (dirAvatar) peerAvatar = dirAvatar;
+      } else if (!displayName) {
+        return { ok: false, message: 'No account found with ID ' + cleanId + '. They must register on this device first.' };
+      }
+    }
+
+    const peerKind = currentUser.role === 'teacher' ? 'Student' : currentUser.role === 'parent' ? 'Child' : 'Peer';
+    const newChannelId = 'chan_peer_' + Date.now();
+    const newPeerChannel: ChatChannel = {
+      id: newChannelId,
+      type: 'peer_student',
+      title: peerName,
+      subtitle: peerKind + ' • ' + cleanId,
+      peerSchoolConnectId: cleanId,
+      participantIds: [currentUser.id],
+      participantSchoolConnectIds: [currentUser.schoolConnectId, cleanId],
+      avatar: peerAvatar,
+      lastMessage: seedText || 'Chat initiated. Say hello!',
+      lastMessageTime: 'Just now',
+      unreadCount: 0,
+    };
+    const initialMsg: ChatMessage = {
+      id: 'msg_init_' + Date.now(),
+      channelId: newChannelId,
+      senderId: currentUser.id,
+      senderName: currentUser.name,
+      senderRole: currentUser.role,
+      senderAvatar: currentUser.avatar,
+      text: seedText || ('Hi ' + peerName + '! I started this chat via School-Connect.'),
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    };
+    setChannels((prev) => [newPeerChannel, ...prev]);
+    setChatMessages((prev) => ({ ...prev, [newChannelId]: [initialMsg] }));
+    setActiveChannelId(newChannelId);
+    setCurrentView('doubt-chat');
+    reconcilePeerOnChannel(newPeerChannel, cleanId);
+    return { ok: true, message: 'Chat with ' + peerName + ' opened.' };
+  };
+
   const openClassGroupChat = (subject: SubjectName = 'Physics') => {
     const chan =
       channels.find((c) => c.type === 'class_group' && c.subject === subject) ||
@@ -2653,7 +2950,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     })();
   };
 
-  const addPeerChatByUniqueId = (uniqueIdInput: string): { success: boolean; channelId?: string; message: string } => {
+  const addPeerChatByUniqueId = async (
+    uniqueIdInput: string
+  ): Promise<{ success: boolean; channelId?: string; message: string }> => {
     const cleanId = uniqueIdInput.trim().toUpperCase();
     if (!cleanId) {
       return { success: false, message: 'Please enter a valid School-Connect Unique ID.' };
@@ -2676,16 +2975,41 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { success: true, channelId: existing.id, message: `Chat with ${existing.title} opened.` };
     }
 
-    // Lookup in known classmate directory
-    const foundClassmate = CLASSMATE_DIRECTORY.find((cm) => cm.schoolConnectId === cleanId);
-
-    const peerName = foundClassmate?.name || `Student (${cleanId})`;
-    const peerAvatar =
-      foundClassmate?.avatar ||
-      `https://api.dicebear.com/7.x/bottts/svg?seed=${cleanId}`;
-    const peerSubtitle = foundClassmate
-      ? `Classmate • ${cleanId} (${foundClassmate.standardClass})`
-      : `Classmate • ${cleanId} (Apex Science Academy)`;
+    // Resolve the peer against REAL accounts. Unknown IDs are rejected — no
+    // more fake "Connected!" channels to accounts that do not exist.
+    let peerName = `Student (${cleanId})`;
+    let peerAvatar = `https://api.dicebear.com/7.x/bottts/svg?seed=${cleanId}`;
+    let peerSubtitle = `Classmate • ${cleanId}`;
+    let peerUid: string | null = null;
+    if (getStorageModeFromConfig() === 'supabase') {
+      const hit = await findProfileBySchoolConnectId(cleanId);
+      if (!hit) {
+        return { success: false, message: `No account found with ID ${cleanId}. Check the ID and retry.` };
+      }
+      peerName = hit.name || peerName;
+      if (hit.avatar) peerAvatar = hit.avatar;
+      if (hit.standardClass) peerSubtitle = `Classmate • ${cleanId} (${hit.standardClass})`;
+      peerUid = hit.id;
+    } else {
+      const local = findLocalProfileBySchoolConnectId(cleanId);
+      if (local) {
+        peerName = local.name || peerName;
+        if (local.avatar) peerAvatar = local.avatar;
+        if (local.standardClass) peerSubtitle = `Classmate • ${cleanId} (${local.standardClass})`;
+        peerUid = local.id;
+      } else if (isDemoUser(currentUser)) {
+        const foundClassmate = CLASSMATE_DIRECTORY.find((cm) => cm.schoolConnectId === cleanId);
+        if (!foundClassmate) {
+          return { success: false, message: `No account found with ID ${cleanId}.` };
+        }
+        peerName = foundClassmate.name;
+        peerAvatar = foundClassmate.avatar;
+        peerSubtitle = `Classmate • ${cleanId} (${foundClassmate.standardClass})`;
+        peerUid = foundClassmate.id;
+      } else {
+        return { success: false, message: `No account found with ID ${cleanId}. They must register on this device first.` };
+      }
+    }
 
     const newChannelId = `chan_peer_${Date.now()}`;
     const newPeerChannel: ChatChannel = {
@@ -2694,13 +3018,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       title: peerName,
       subtitle: peerSubtitle,
       peerSchoolConnectId: cleanId,
-      participantIds: [currentUser.id, foundClassmate?.id || `user_${cleanId}`],
+      participantIds: peerUid ? [currentUser.id, peerUid] : [currentUser.id],
       participantSchoolConnectIds: [currentUser.schoolConnectId, cleanId],
       avatar: peerAvatar,
       lastMessage: 'Chat initiated. Say hello!',
       lastMessageTime: 'Just now',
       unreadCount: 0,
-      isOnline: foundClassmate?.status === 'Online',
+      isOnline: false,
     };
 
     const initialMsg: ChatMessage = {
@@ -2747,30 +3071,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return;
     }
 
-    // Create new parent-to-teacher channel
+    // Create new parent-to-teacher channel. Unknowns stay unknown: a 'General'
+    // subject renders as plain faculty, and class/batch come from the parent's
+    // own profile or are omitted — never hardcoded showcase values.
+    const knownSubject = teacher.subject !== 'General';
     const newChanId = `chan_par_tch_${Date.now()}`;
     const newChannel: ChatChannel = {
       id: newChanId,
       type: 'parent_teacher',
-      title: `${teacher.name} (${teacher.subject})`,
-      subtitle: `${teacher.subject} Teacher of ${childDisplayName}`,
-      subject: teacher.subject,
+      title: knownSubject ? `${teacher.name} (${teacher.subject})` : teacher.name,
+      subtitle: knownSubject
+        ? `${teacher.subject} Teacher of ${childDisplayName}`
+        : `Faculty member of ${childDisplayName}`,
+      ...(knownSubject ? { subject: teacher.subject as SubjectName } : {}),
       teacherName: teacher.name,
       teacherId: teacher.id,
       studentName: childDisplayName,
       studentId: currentUser.linkedChildIds?.[0] || 'unknown_student',
       parentName: currentUser.name,
       parentId: currentUser.id,
-      standardClass: 'Class 12 - Section A',
-      classId: 'class_12_a',
-      batchName: 'JEE 2026 Pinnacle Alpha',
+      ...(currentUser.standardClass ? { standardClass: currentUser.standardClass } : {}),
       participantIds: [currentUser.id, teacher.id],
       participantSchoolConnectIds: [currentUser.schoolConnectId, teacher.schoolConnectId],
       avatar: teacher.avatar,
       lastMessage: 'Direct parent-faculty channel connected.',
       lastMessageTime: 'Just now',
       unreadCount: 0,
-      isOnline: teacher.status === 'Online',
+      isOnline: false,
     };
 
     const initialMsg: ChatMessage = {
@@ -2812,12 +3139,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     const newChanId = `chan_tch_par_${Date.now()}`;
+    // The teacher's own subject when known (never a hardcoded 'Physics').
+    const ownDept = currentUser.department as SubjectName | undefined;
+    const ownSubject = ownDept === 'Physics' || ownDept === 'Chemistry' || ownDept === 'Mathematics' || ownDept === 'Biology' ? ownDept : undefined;
     const newChannel: ChatChannel = {
       id: newChanId,
       type: 'parent_teacher',
       title: `${item.parentName} (${item.parentRelation})`,
       subtitle: `${item.parentRelation} of ${item.studentName} • ${item.standardClass} (${item.rollNo})`,
-      subject: 'Physics',
+      ...(ownSubject ? { subject: ownSubject } : {}),
       teacherName: currentUser.name,
       teacherId: currentUser.id,
       studentName: item.studentName,
@@ -2843,7 +3173,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       senderName: currentUser.name,
       senderRole: 'teacher',
       senderAvatar: currentUser.avatar,
-      text: `Namaste ${item.parentName}, I am ${currentUser.name} (Faculty at Apex Academy). Reaching out regarding ${item.studentName}’s class attendance and performance.`,
+      text: `Namaste ${item.parentName}, I am ${currentUser.name}${institution?.name ? ` (Faculty at ${institution.name})` : ' (Faculty)'}. Reaching out regarding ${item.studentName}’s class attendance and performance.`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
 
@@ -2858,83 +3188,156 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     reconcilePeerOnChannel(newChannel, item.parentSchoolConnectId || item.studentSchoolConnectId);
   };
 
-  const addTeacherChatByUniqueId = (uniqueIdInput: string): { success: boolean; channelId?: string; message: string } => {
+  const addTeacherChatByUniqueId = async (
+    uniqueIdInput: string
+  ): Promise<{ success: boolean; channelId?: string; message: string }> => {
     const cleanId = uniqueIdInput.trim().toUpperCase();
     if (!cleanId) {
       return { success: false, message: 'Please enter a valid Teacher School-Connect ID.' };
     }
-
-    const foundTeacher = TEACHERS_DIRECTORY.find((t) => t.schoolConnectId === cleanId);
-    if (foundTeacher) {
-      openChatWithTeacherForParent(foundTeacher);
-      return {
-        success: true,
-        message: `Connected with ${foundTeacher.name} (${foundTeacher.subject} Faculty)!`,
-      };
+    if (cleanId === (currentUser.schoolConnectId || '').trim().toUpperCase()) {
+      return { success: false, message: 'You cannot chat with your own ID.' };
     }
 
-    // Generic Teacher fallback
-    const genericTeacher: TeacherDirectoryItem = {
+    // Demo sessions may use the showcase directory; everyone else resolves a
+    // REAL teacher account. Unknown IDs are rejected, never faked.
+    if (isDemoUser(currentUser)) {
+      const foundTeacher = TEACHERS_DIRECTORY.find((t) => t.schoolConnectId === cleanId);
+      if (foundTeacher) {
+        openChatWithTeacherForParent(foundTeacher);
+        return {
+          success: true,
+          message: `Connected with ${foundTeacher.name} (${foundTeacher.subject} Faculty)!`,
+        };
+      }
+    }
+
+    let teacherName: string | null = null;
+    let teacherAvatar: string | null = null;
+    let teacherSubject: SubjectName | 'General' = 'General';
+    if (getStorageModeFromConfig() === 'supabase') {
+      const hit = await findProfileBySchoolConnectId(cleanId);
+      if (!hit) {
+        return { success: false, message: `No account found with ID ${cleanId}. Check the ID and retry.` };
+      }
+      if (hit.role !== 'teacher') {
+        return { success: false, message: `That ID belongs to a ${hit.role} account, not a teacher.` };
+      }
+      teacherName = hit.name;
+    } else {
+      const local = findLocalProfileBySchoolConnectId(cleanId);
+      if (!local) {
+        return { success: false, message: `No account found with ID ${cleanId}. They must register on this device first.` };
+      }
+      if (local.role !== 'teacher') {
+        return { success: false, message: `That ID belongs to a ${local.role} account, not a teacher.` };
+      }
+      teacherName = local.name;
+      teacherAvatar = local.avatar || null;
+      const dept = local.department as SubjectName | undefined;
+      if (dept === 'Physics' || dept === 'Chemistry' || dept === 'Mathematics' || dept === 'Biology') {
+        teacherSubject = dept;
+      }
+    }
+
+    const resolvedTeacher: TeacherDirectoryItem = {
       id: `user_tch_${cleanId}`,
-      name: `Faculty (${cleanId})`,
-      subject: 'Physics',
+      name: teacherName || `Faculty (${cleanId})`,
+      subject: teacherSubject,
       schoolConnectId: cleanId,
       qualifications: 'School Faculty',
       experience: 'Faculty',
-      avatar: `https://api.dicebear.com/7.x/bottts/svg?seed=${cleanId}`,
-      rating: 4.8,
-      totalReviews: 24,
-      bio: 'Assigned faculty member at Apex Science Academy',
+      avatar: teacherAvatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${cleanId}`,
+      rating: 0,
+      totalReviews: 0,
+      bio: 'School faculty member',
       assignedChildName: childDisplayName,
-      status: 'Online',
+      status: 'Offline',
     };
-    openChatWithTeacherForParent(genericTeacher);
+    openChatWithTeacherForParent(resolvedTeacher);
     return {
       success: true,
-      message: `Connected with faculty (${cleanId})!`,
+      message: `Connected with ${resolvedTeacher.name}!`,
     };
   };
 
-  const addParentChatByUniqueId = (uniqueIdInput: string): { success: boolean; channelId?: string; message: string } => {
+  const addParentChatByUniqueId = async (
+    uniqueIdInput: string
+  ): Promise<{ success: boolean; channelId?: string; message: string }> => {
     const cleanId = uniqueIdInput.trim().toUpperCase();
     if (!cleanId) {
-      return { success: false, message: 'Please enter a valid Parent/Student School-Connect ID.' };
+      return { success: false, message: 'Please enter a valid Parent School-Connect ID.' };
+    }
+    if (cleanId === (currentUser.schoolConnectId || '').trim().toUpperCase()) {
+      return { success: false, message: 'You cannot chat with your own ID.' };
     }
 
-    const foundItem = STUDENT_PARENT_DIRECTORY.find(
-      (sp) => sp.parentSchoolConnectId === cleanId || sp.studentSchoolConnectId === cleanId
-    );
-
-    if (foundItem) {
-      openChatWithParentForTeacher(foundItem);
-      return {
-        success: true,
-        message: `Connected with ${foundItem.parentName} (Parent of ${foundItem.studentName})!`,
-      };
+    // Demo sessions may use the showcase directory; everyone else resolves a
+    // REAL parent account. Unknown IDs are rejected, never faked.
+    if (isDemoUser(currentUser)) {
+      const foundItem = STUDENT_PARENT_DIRECTORY.find(
+        (sp) => sp.parentSchoolConnectId === cleanId || sp.studentSchoolConnectId === cleanId
+      );
+      if (foundItem) {
+        openChatWithParentForTeacher(foundItem);
+        return {
+          success: true,
+          message: `Connected with ${foundItem.parentName} (Parent of ${foundItem.studentName})!`,
+        };
+      }
     }
 
-    const genericItem: StudentParentDirectoryItem = {
+    let parentName: string | null = null;
+    let parentAvatar: string | null = null;
+    if (getStorageModeFromConfig() === 'supabase') {
+      const hit = await findProfileBySchoolConnectId(cleanId);
+      if (!hit) {
+        return { success: false, message: `No account found with ID ${cleanId}. Check the ID and retry.` };
+      }
+      if (hit.role === 'student') {
+        return { success: false, message: 'That ID belongs to a student. Enter their parent\u2019s ID instead.' };
+      }
+      if (hit.role !== 'parent') {
+        return { success: false, message: `That ID belongs to a ${hit.role} account, not a parent.` };
+      }
+      parentName = hit.name;
+    } else {
+      const local = findLocalProfileBySchoolConnectId(cleanId);
+      if (!local) {
+        return { success: false, message: `No account found with ID ${cleanId}. They must register on this device first.` };
+      }
+      if (local.role === 'student') {
+        return { success: false, message: 'That ID belongs to a student. Enter their parent\u2019s ID instead.' };
+      }
+      if (local.role !== 'parent') {
+        return { success: false, message: `That ID belongs to a ${local.role} account, not a parent.` };
+      }
+      parentName = local.name;
+      parentAvatar = local.avatar || null;
+    }
+
+    const resolvedItem: StudentParentDirectoryItem = {
       id: `sp_${cleanId}`,
       studentId: `stu_${cleanId}`,
-      studentName: `Student (${cleanId})`,
+      studentName: 'Student',
       studentAvatar: `https://api.dicebear.com/7.x/bottts/svg?seed=${cleanId}`,
       studentSchoolConnectId: cleanId,
       parentId: `par_${cleanId}`,
-      parentName: `Parent (${cleanId})`,
-      parentAvatar: `https://api.dicebear.com/7.x/bottts/svg?seed=${cleanId}_par`,
+      parentName: parentName || `Parent (${cleanId})`,
+      parentAvatar: parentAvatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${cleanId}_par`,
       parentSchoolConnectId: cleanId,
       parentRelation: 'Guardian',
       parentPhone: '',
-      standardClass: 'Class 12 - Section A',
-      classId: 'class_12_a',
-      batchName: 'Apex Science Academy',
-      rollNo: 'Roll #--',
-      status: 'Online',
+      standardClass: 'Class not set',
+      classId: '',
+      batchName: '',
+      rollNo: '\u2014',
+      status: 'Offline',
     };
-    openChatWithParentForTeacher(genericItem);
+    openChatWithParentForTeacher(resolvedItem);
     return {
       success: true,
-      message: `Connected with Parent (${cleanId})!`,
+      message: `Connected with ${resolvedItem.parentName}!`,
     };
   };
 
@@ -3132,10 +3535,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         activeChannelId,
         setActiveChannelId,
         chatMessages,
+        onlineUserIds,
         sendMessage,
         resolveDoubt,
         openChatWithTeacher,
         openChatWithParent,
+        openDirectChat,
         openClassGroupChat,
         addPeerChatByUniqueId,
         openChatWithClassmate,

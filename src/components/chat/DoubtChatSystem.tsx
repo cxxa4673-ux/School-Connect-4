@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { SubjectName, ChatChannelType, ChatAttachment } from '../../types';
-import { Search, Send, Paperclip, CheckCheck, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, PhoneCall, VideoOff, MicOff, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, MessageSquare } from 'lucide-react';
+import { Search, Send, Paperclip, CheckCheck, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, MessageSquare } from 'lucide-react';
 import { AudioPlayerBubble } from './AudioPlayerBubble';
 import { MediaLightboxModal } from './MediaLightboxModal';
 import { uploadChatFile, validateUploadFile } from '../../services/uploadService';
@@ -38,7 +38,14 @@ export const DoubtChatSystem: React.FC = () => {
     markChannelRead,
     notifyTyping,
     typingPeers,
+    onlineUserIds,
   } = useApp();
+
+  // A peer is "online" only when their auth uid is on the live presence
+  // channel — never from seed data. Groups light up if ANY peer is on.
+  const onlineSet = new Set(onlineUserIds || []);
+  const isPeerOnline = (ch: { participantIds?: string[] }) =>
+    (ch.participantIds || []).some((id) => id !== currentUser.id && onlineSet.has(id));
 
   const [searchQuery, setSearchQuery] = useState('');
   
@@ -61,9 +68,9 @@ export const DoubtChatSystem: React.FC = () => {
   const [isAddParentOpen, setIsAddParentOpen] = useState(false);
   const [activeLightboxMedia, setActiveLightboxMedia] = useState<ChatAttachment | null>(null);
   
-  // Call simulation state
+  // Which (unavailable) call type the notice dialog is shown for — real
+  // calling is not wired, so this never renders a fake in-call screen.
   const [activeCall, setActiveCall] = useState<{ type: 'audio' | 'video'; name: string; avatar: string } | null>(null);
-  const [callDuration, setCallDuration] = useState(0);
 
   // Voice recording state (real MediaRecorder)
   const [isVoiceRecording, setIsVoiceRecording] = useState(false);
@@ -281,17 +288,6 @@ export const DoubtChatSystem: React.FC = () => {
     setRecordingSeconds(0);
     setMicError('');
   };
-
-  // Call simulation timer
-  useEffect(() => {
-    let timer: any;
-    if (activeCall) {
-      timer = setInterval(() => setCallDuration((d) => d + 1), 1000);
-    } else {
-      setCallDuration(0);
-    }
-    return () => clearInterval(timer);
-  }, [activeCall]);
 
   const handleSelectChannel = (channelId: string) => {
     setActiveChannelId(channelId);
@@ -1004,8 +1000,8 @@ export const DoubtChatSystem: React.FC = () => {
                         className="w-12 h-12 shrink-0 rounded-full object-cover border border-slate-700 shadow-sm"
                         referrerPolicy="no-referrer"
                       />
-                      {channel.isOnline !== false && (
-                        <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-slate-950" />
+                      {isPeerOnline(channel) && (
+                        <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-slate-950" title="Online now" />
                       )}
                     </div>
 
@@ -1093,7 +1089,9 @@ export const DoubtChatSystem: React.FC = () => {
                       className="w-10 h-10 shrink-0 rounded-full object-cover border border-slate-700"
                       referrerPolicy="no-referrer"
                     />
-                    <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-slate-950" />
+                    {isPeerOnline(activeChannel) && (
+                      <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-slate-950" title="Online now" />
+                    )}
                   </div>
 
                   <div className="min-w-0">
@@ -1185,7 +1183,7 @@ export const DoubtChatSystem: React.FC = () => {
               {/* Chat Feed (Original Style Wallpaper) */}
               <div className="chat-feed-scroll flex-1 overflow-y-auto p-4 space-y-3 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] bg-slate-950/40">
                 
-                {/* Security End-to-End Encryption Banner */}
+                {/* Channel privacy banner (transport-secured + access-controlled; NOT end-to-end encrypted) */}
                 <div className="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-center max-w-sm mx-auto">
                   <span className="text-[10px] text-slate-400 flex items-center justify-center gap-1.5 font-medium">
                     <Lock className="w-3 h-3 text-amber-400" />
@@ -1193,7 +1191,7 @@ export const DoubtChatSystem: React.FC = () => {
                       {activeChannel.type === 'parent_teacher'
                         ? 'Direct parent-faculty communication link.'
                         : activeChannel.type === 'student_parent'
-                        ? 'Private encrypted parent channel. Visible to you & parent.'
+                        ? 'Private parent channel. Visible to you & parent.'
                         : activeChannel.type === 'student_teacher'
                         ? '1-on-1 Academic Doubt. Visible to you & assigned teacher.'
                         : activeChannel.type === 'peer_student'
@@ -1902,52 +1900,32 @@ export const DoubtChatSystem: React.FC = () => {
         />
       )}
 
-      {/* MODAL 6: Audio / Video Calling Simulator */}
+      {/* MODAL 6: Calling is not available — an honest notice, not a fake call.
+          The old overlay ran a pretend timer with dead mute/video buttons. */}
       {activeCall && (
-        <div className="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-sm w-full p-6 text-center space-y-6 shadow-2xl animate-in zoom-in-95 duration-200">
-            <div className="space-y-2">
-              <div className="relative w-24 h-24 mx-auto">
-                <img
-                  src={avatarSrc(activeCall.avatar)}
-                  alt={activeCall.name}
-                  className="hidden md:block w-24 h-24 shrink-0 rounded-full object-cover border-4 border-indigo-500 shadow-2xl mx-auto"
-                  referrerPolicy="no-referrer"
-                />
-                <span className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-slate-900 animate-pulse" />
-              </div>
-              <h3 className="text-lg font-black text-white">{activeCall.name}</h3>
-              <p className="text-xs text-indigo-400 font-mono">
-                {activeCall.type === 'video' ? 'Video Call — Coming Soon (simulation)' : 'Audio Call — Coming Soon (simulation)'}
-              </p>
-              <p className="text-sm font-mono text-slate-300 font-bold">
-                00:{callDuration < 10 ? '0' : ''}{callDuration}
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+            <div className="w-12 h-12 mx-auto rounded-full bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center">
+              {activeCall.type === 'video'
+                ? <Video className="w-6 h-6 text-indigo-400" />
+                : <Phone className="w-6 h-6 text-indigo-400" />}
+            </div>
+            <div>
+              <h3 className="text-base font-black text-white">
+                {activeCall.type === 'video' ? 'Video calls' : 'Audio calls'} aren&apos;t available yet
+              </h3>
+              <p className="text-xs text-slate-400 mt-1">
+                Real-time calling is on the roadmap. For now, please use chat messages
+                and voice notes with {activeCall.name}.
               </p>
             </div>
-
-            <div className="flex items-center justify-center gap-4">
-              <button
-                type="button"
-                className="w-12 h-12 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center"
-              >
-                <MicOff className="w-5 h-5" />
-              </button>
-              {activeCall.type === 'video' && (
-                <button
-                  type="button"
-                  className="w-12 h-12 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center"
-                >
-                  <VideoOff className="w-5 h-5" />
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setActiveCall(null)}
-                className="w-14 h-14 rounded-full bg-red-600 hover:bg-red-500 text-white flex items-center justify-center shadow-lg transform active:scale-95 transition"
-              >
-                <PhoneCall className="w-6 h-6 rotate-[135deg]" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setActiveCall(null)}
+              className="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold"
+            >
+              Back to chat
+            </button>
           </div>
         </div>
       )}

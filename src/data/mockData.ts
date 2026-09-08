@@ -726,7 +726,9 @@ export interface TeacherDirectoryItem {
   id: string;
   schoolConnectId: string;
   name: string;
-  subject: SubjectName;
+  // 'General' = a real teacher whose subject is unknown (typed-ID lookup).
+  // The chat opener renders it as plain faculty, never a fake subject.
+  subject: SubjectName | 'General';
   qualifications: string;
   rating: number;
   totalReviews: number;

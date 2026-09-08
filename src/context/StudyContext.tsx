@@ -992,10 +992,13 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     // Opening the peer channel here means "friends" and "chat" are one system,
     // not two lists that never meet.
-    const link = addPeerChatByUniqueId(row.friendSchoolConnectId);
-    if (link?.channelId) {
-      setFriendRows((prev) => prev.map((r) => (r.id === rowId ? { ...r, channelId: link.channelId } : r)));
-    }
+    void addPeerChatByUniqueId(row.friendSchoolConnectId).then((link) => {
+      if (link?.channelId) {
+        setFriendRows((prev) => prev.map((r) => (r.id === rowId ? { ...r, channelId: link.channelId } : r)));
+      }
+    }).catch(() => {
+      // Chat linking is best-effort here; the friendship itself is already saved.
+    });
   }, [addPeerChatByUniqueId, currentUser, friendRows, uid]);
 
   // A friendship is stored as two mirrored rows, one per side. Dropping only the
@@ -1029,7 +1032,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setCurrentView('doubt-chat');
         return row.channelId;
       }
-      const link = addPeerChatByUniqueId(row.friendSchoolConnectId);
+      const link = await addPeerChatByUniqueId(row.friendSchoolConnectId);
       if (link?.channelId) {
         setActiveChannelId(link.channelId);
         setCurrentView('doubt-chat');

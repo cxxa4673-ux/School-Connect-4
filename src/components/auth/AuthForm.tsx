@@ -3,7 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { PhoneOtpForm } from './PhoneOtpForm';
 import { activePhoneProvider } from '../../services/phoneAuthService';
 import { UserRole } from '../../types';
-import { validatePassword } from '../../lib/validate';
+import { validatePassword, validateLinkedId } from '../../lib/validate';
 import {
   requestPasswordReset,
   confirmPasswordReset,
@@ -51,7 +51,7 @@ export const AuthForm: React.FC<{
   onSuccess?: () => void;
   compact?: boolean;
 }> = ({ onSuccess, compact }) => {
-  const { registerAccount, loginAccount, loginWithGoogle, sendChildLinkRequest, applyAuthResult } = useApp();
+  const { registerAccount, loginAccount, loginWithGoogle, applyAuthResult } = useApp();
 
   type AuthMode = 'login' | 'signup' | 'forgot' | 'reset' | 'otp_login' | 'verify_email';
   const [mode, setMode] = useState<AuthMode>('signup');
@@ -253,9 +253,11 @@ export const AuthForm: React.FC<{
         if (!teacherExp.trim()) return setError('Please enter your experience.');
       }
       if (selectedRole === 'parent' && parentChildId.trim()) {
-        const res = sendChildLinkRequest(parentChildId);
-        setParentMsg(res.message);
-        if (!res.ok) { setError(res.message); return; }
+        // Format-check only: no signed-in parent account exists yet to send
+        // from, so the real request is sent from the Parent Dashboard, which
+        // pre-fills this ID (see the sc_pending_child_link stash below).
+        const idCheck = validateLinkedId(parentChildId.trim().toUpperCase(), { expected: 'STU' });
+        if (!idCheck.valid) { setError(idCheck.message); return; }
       }
     }
 
@@ -279,6 +281,15 @@ export const AuthForm: React.FC<{
           if (result.accountExists) setMode('login');
           setError(result.error || 'Something went wrong. Please try again.');
           return;
+        }
+
+        // Signup worked: stash the child ID (if any) so the Parent Dashboard
+        // link box pre-fills it — the request itself needs the fresh account.
+        if (selectedRole === 'parent' && parentChildId.trim()) {
+          try {
+            localStorage.setItem('sc_pending_child_link', parentChildId.trim().toUpperCase());
+            setParentMsg('Child ID saved — press Link ID on your dashboard to send the request.');
+          } catch { /* private mode: parent can retype the ID */ }
         }
 
         // Enforce mandatory email verification
