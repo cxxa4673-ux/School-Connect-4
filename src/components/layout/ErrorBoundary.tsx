@@ -20,10 +20,7 @@ interface State {
 export class ErrorBoundary extends Component<Props, State> {
   constructor(props: Props) {
     super(props);
-    // Note: React's TS types are not installed in this project, so the base
-    // Component class is untyped (`any`). We cast `this` to a small shape so the
-    // class still type-checks cleanly even without @types/react.
-    (this as any).state = { hasError: false, message: '' };
+    this.state = { hasError: false, message: '' };
   }
 
   static getDerivedStateFromError(error: Error): State {
@@ -57,9 +54,7 @@ export class ErrorBoundary extends Component<Props, State> {
   };
 
   render() {
-    const state = (this as any).state as State;
-    const children = (this as any).props.children as ReactNode;
-    if (!state.hasError) return children;
+    if (!this.state.hasError) return this.props.children;
 
     return (
       <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
@@ -72,7 +67,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <p className="text-sm text-slate-400 mt-1">
               The app hit an unexpected error. Your data is safe — try reloading.
             </p>
-            <p className="text-[11px] text-slate-500 mt-2 font-mono break-all">{state.message}</p>
+            <p className="text-[11px] text-slate-500 mt-2 font-mono break-all">{this.state.message}</p>
           </div>
           <div className="flex gap-3">
             <button
