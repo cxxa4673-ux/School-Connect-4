@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import type { SubjectName } from '../../types';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { HeatmapCalendar } from './HeatmapCalendar';
@@ -59,8 +60,8 @@ export const StudyAnalyticsView: React.FC = () => {
   const [tab, setTab] = useState<Tab>('overview');
   const [selectedDay, setSelectedDay] = useState<string | null>(dayKey());
   const [tick, setTick] = useState(0);
-  const [manual, setManual] = useState({ minutes: '45', subject: 'Physics', topic: '' });
-  const [timerForm, setTimerForm] = useState({ minutes: 25, subject: 'Physics', topic: '' });
+  const [manual, setManual] = useState({ minutes: '45', subject: 'Physics' as SubjectName | 'General', topic: '' });
+  const [timerForm, setTimerForm] = useState({ minutes: 25, subject: 'Physics' as SubjectName | 'General', topic: '' });
   const [flash, setFlash] = useState<string | null>(null);
   const tickRef = useRef<number | null>(null);
 
@@ -282,7 +283,7 @@ export const StudyAnalyticsView: React.FC = () => {
                   value={manual.minutes}
                   onChange={(e) => setManual({ ...manual, minutes: e.target.value })}
                 />
-                <select className={inputCls} value={manual.subject} onChange={(e) => setManual({ ...manual, subject: e.target.value })}>
+                <select className={inputCls} value={manual.subject} onChange={(e) => setManual({ ...manual, subject: e.target.value as SubjectName | 'General' })}>
                   {['Physics', 'Chemistry', 'Mathematics', 'Biology', 'General'].map((s) => (
                     <option key={s} value={s}>{s}</option>
                   ))}
@@ -300,7 +301,7 @@ export const StudyAnalyticsView: React.FC = () => {
                     if (!minutes || minutes < 1) return;
                     logSession({
                       minutes,
-                      subject: manual.subject as any,
+                      subject: manual.subject,
                       topic: manual.topic || 'Self-logged study',
                       source: 'manual',
                       at: selectedDay ? new Date(`${selectedDay}T12:00:00`) : new Date(),
@@ -424,14 +425,14 @@ export const StudyAnalyticsView: React.FC = () => {
                       </button>
                     ))}
                   </div>
-                  <select className={inputCls} value={timerForm.subject} onChange={(e) => setTimerForm({ ...timerForm, subject: e.target.value })}>
+                  <select className={inputCls} value={timerForm.subject} onChange={(e) => setTimerForm({ ...timerForm, subject: e.target.value as SubjectName | 'General' })}>
                     {['Physics', 'Chemistry', 'Mathematics', 'Biology', 'General'].map((s) => (
                       <option key={s} value={s}>{s}</option>
                     ))}
                   </select>
                   <button
                     className={`${btnPrimary} flex-1`}
-                    onClick={() => startFocus({ minutes: timerForm.minutes, topic: timerForm.topic, subject: timerForm.subject as any })}
+                    onClick={() => startFocus({ minutes: timerForm.minutes, topic: timerForm.topic, subject: timerForm.subject })}
                   >
                     <Play className="w-4 h-4" /> Start
                   </button>

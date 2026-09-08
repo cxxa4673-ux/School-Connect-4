@@ -42,7 +42,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       (ch.teacherId === currentUser.id || (ch.participantIds || []).includes(currentUser.id))
   );
 
-  const myQuestions = questions.filter((q) => (q as any).authorId === currentUser.id || (q as any).teacherId === currentUser.id).length;
+  const myQuestions = questions.filter((q) => q.authorId === currentUser.id || q.teacherId === currentUser.id).length;
   const [activeTab, setActiveTab] = useState<'overview' | 'batches' | 'create-question' | 'create-test' | 'marketplace' | 'doubts'>(initialTab);
 
   React.useEffect(() => {

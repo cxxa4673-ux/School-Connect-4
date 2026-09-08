@@ -1157,7 +1157,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         type: 'class_group',
         title: group.name,
         subtitle: `${group.members.length} members • ${group.subject}`,
-        subject: group.subject === 'General' ? undefined : (group.subject as any),
+        subject: group.subject === 'General' ? undefined : group.subject,
         standardClass: currentUser.standardClass,
         batchName: group.name,
         classId: group.id,

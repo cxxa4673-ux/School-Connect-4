@@ -1714,20 +1714,20 @@ export const DoubtChatSystem: React.FC = () => {
 
             {/* Attachment Type Chooser */}
             <div className="grid grid-cols-5 gap-2">
-              {[
+              {([
                 { type: 'image', label: 'Photo/Img', icon: ImageIcon, color: 'text-sky-400 bg-sky-950/60' },
                 { type: 'video', label: 'Video Clip', icon: Video, color: 'text-indigo-400 bg-indigo-950/60' },
                 { type: 'file', label: 'PDF Doc', icon: FileText, color: 'text-amber-400 bg-amber-950/60' },
                 { type: 'formula', label: 'Formula', icon: Code2, color: 'text-emerald-400 bg-emerald-950/60' },
                 { type: 'question', label: 'CBT PYQ', icon: HelpCircle, color: 'text-purple-400 bg-purple-950/60' },
-              ].map((item) => {
+              ] as const).map((item) => {
                 const Icon = item.icon;
                 const isSel = selectedAttachType === item.type;
                 return (
                   <button
                     key={item.type}
                     type="button"
-                    onClick={() => setSelectedAttachType(item.type as any)}
+                    onClick={() => setSelectedAttachType(item.type)}
                     className={`p-2.5 rounded-2xl flex flex-col items-center gap-1.5 border transition ${
                       isSel
                         ? 'border-indigo-500 bg-indigo-600/20 text-white font-bold'
