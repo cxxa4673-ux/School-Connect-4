@@ -394,7 +394,11 @@ export const CBTTestEngine: React.FC = () => {
       const res = await fetch(`/api/tests/${activeTest.id}/submit`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ responses }),
+        body: JSON.stringify({
+          responses,
+          marksPerQuestion: activeTest.marksPerQuestion ?? 4,
+          negativeMarks: activeTest.negativeMarks ?? 1,
+        }),
       });
       const data = await res.json().catch(() => null);
       // A5.2: the endpoint now answers `{ evaluated: false, code, message }` on
@@ -473,12 +477,16 @@ export const CBTTestEngine: React.FC = () => {
     const subjectScores: TestAttempt['subjectScores'] = {};
     const incorrectDetails: any[] = [];
 
+    // Marking scheme comes from the test (JEE +4/-1 default); teacher-
+    // composed papers carry negativeMarks: 0, matching their instructions.
+    const plus = activeTest.marksPerQuestion ?? 4;
+    const minus = activeTest.negativeMarks ?? 1;
     questions.forEach((q) => {
       const resp = responses[q.id];
       if (!subjectScores[q.subject]) {
         subjectScores[q.subject] = { attempted: 0, correct: 0, score: 0, total: 0 };
       }
-      subjectScores[q.subject]!.total += 4;
+      subjectScores[q.subject]!.total += plus;
 
       if (resp && (resp.selectedOption !== undefined || resp.numericalAnswer !== undefined)) {
         subjectScores[q.subject]!.attempted += 1;
@@ -495,14 +503,14 @@ export const CBTTestEngine: React.FC = () => {
         }
         if (isCorrect) {
           correct += 1;
-          score += 4;
+          score += plus;
           subjectScores[q.subject]!.correct += 1;
-          subjectScores[q.subject]!.score += 4;
+          subjectScores[q.subject]!.score += plus;
           resp.isCorrect = true;
         } else {
           incorrect += 1;
-          score -= 1;
-          subjectScores[q.subject]!.score -= 1;
+          score -= minus;
+          subjectScores[q.subject]!.score -= minus;
           resp.isCorrect = false;
           incorrectDetails.push({
             subject: q.subject,
@@ -519,7 +527,7 @@ export const CBTTestEngine: React.FC = () => {
     const totalQuestions = questions.length;
     const attemptedCount = correct + incorrect;
     const accuracy = attemptedCount > 0 ? Math.round((correct / attemptedCount) * 100) : 0;
-    const maxScore = totalQuestions * 4;
+    const maxScore = totalQuestions * plus;
     // Real percentile comes from the server endpoint (ranking vs peers). If the
     // server evaluated client-side (no backend) we leave it null rather than
     // fabricating a misleading number.

@@ -3744,6 +3744,12 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
   try {
     const testId = sanitizeString(req.params.testId, 120);
     const responses = req.body?.responses || {};
+    // Marking scheme travels with the submit (clamped — a tampered scheme can
+    // only shrink inside 0..10, and correctness still comes from the key).
+    const clampMark = (v: unknown, dflt: number) =>
+      typeof v === 'number' && Number.isFinite(v) ? Math.min(10, Math.max(0, v)) : dflt;
+    const plus = clampMark(req.body?.marksPerQuestion, 4);
+    const minus = clampMark(req.body?.negativeMarks, 1);
     const supabase = getSupabaseRest();
 
     // FIX (A5.2): every failure path answers with `evaluated: false` + a stable
@@ -3800,7 +3806,7 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
       const s = responses[qid];
       const subj = (qRows as any[]).find((r) => r.id === qid)?.subject || 'General';
       if (!subjectScores[subj]) subjectScores[subj] = { attempted: 0, correct: 0, score: 0, total: 0 };
-      subjectScores[subj].total += 4;
+      subjectScores[subj].total += plus;
 
       // Correctness for MCQ (single_correct / assertion_reason) uses
       // correct_option_index; for 'numerical' it compares the numeric answer
@@ -3817,13 +3823,13 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
       if (isCorrect) {
         subjectScores[subj].attempted += 1;
         perQuestion[qid] = { isCorrect: true };
-        correct += 1; score += 4;
-        subjectScores[subj].correct += 1; subjectScores[subj].score += 4;
+        correct += 1; score += plus;
+        subjectScores[subj].correct += 1; subjectScores[subj].score += plus;
       } else if (s && (typeof s.selectedOption === 'number' || typeof s.numericalAnswer === 'number')) {
         subjectScores[subj].attempted += 1;
         perQuestion[qid] = { isCorrect: false };
-        incorrect += 1; score -= 1;
-        subjectScores[subj].score -= 1;
+        incorrect += 1; score -= minus;
+        subjectScores[subj].score -= minus;
       } else {
         unattempted += 1;
         perQuestion[qid] = { isCorrect: false };
@@ -3832,7 +3838,7 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
 
     const totalQuestions = Object.keys(answerMap).length;
     const attempted = correct + incorrect;
-    const maxScore = totalQuestions * 4;
+    const maxScore = totalQuestions * plus;
     const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
 
     // REAL percentile: rank this score against all existing completed attempts

@@ -158,6 +158,10 @@ export interface Test {
   institutionId?: string; // which institution owns it (scoping)
   isPublic?: boolean; // public tests are visible across institutions
   difficulty: 'Easy' | 'Moderate' | 'Challenging';
+  /** Marks for a correct answer (default 4, JEE pattern). */
+  marksPerQuestion?: number;
+  /** Marks deducted per wrong answer (default 1; 0 = no negative marking). */
+  negativeMarks?: number;
   attemptsCount: number;
   avgScore: number;
   createdAt?: string;

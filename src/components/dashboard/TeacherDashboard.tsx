@@ -175,6 +175,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       authorName: currentUser.name,
       authorId: currentUser.id,
       difficulty: 'Moderate',
+      marksPerQuestion: 4,
+      negativeMarks: 0,
       attemptsCount: 0,
       avgScore: 0,
     };
