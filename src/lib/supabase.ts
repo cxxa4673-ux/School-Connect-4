@@ -11,7 +11,7 @@
 
 import { createClient, SupabaseClient, Session } from '@supabase/supabase-js';
 import { getSupabaseUrl, getSupabaseAnonKey } from './config';
-import { ChatMessage } from '../types';
+import { ChatChannel, ChatMessage } from '../types';
 
 let client: SupabaseClient | null = null;
 /** The credentials the cached client was built with, so a runtime config
@@ -87,6 +87,34 @@ export function subscribeToChatMessages(
           }
         }
         onInsert(mapped);
+      }
+    )
+    .subscribe();
+
+  return () => {
+    supabase.removeChannel(channel);
+  };
+}
+
+/**
+ * Subscribe to new `chat_channels` rows so a conversation created by ANOTHER
+ * user (someone who added you by unique ID) appears in this client's list in
+ * real time — the sender's client and this one converge on the same channel.
+ * RLS already filters the stream to rows this account is a participant of.
+ *
+ * Returns an unsubscribe function.
+ */
+export function subscribeToNewChannels(onInsert: (channel: ChatChannel) => void): () => void {
+  const supabase = getSupabase();
+  if (!supabase) return () => {};
+
+  const channel = supabase.channel('chat_channels_changes');
+  channel
+    .on(
+      'postgres_changes',
+      { event: 'INSERT', schema: 'public', table: 'chat_channels' },
+      (payload) => {
+        onInsert(snakeToCamelRow(payload.new as Record<string, unknown>) as unknown as ChatChannel);
       }
     )
     .subscribe();

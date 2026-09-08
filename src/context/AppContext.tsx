@@ -57,9 +57,9 @@ import {
   filterScopedMarketplace,
   getScopedQueryFilter,
 } from '../lib/userScope';
-import { fetchCollection, fetchQuestionsSafe, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows } from '../services/dataService';
+import { fetchCollection, fetchQuestionsSafe, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
-import { subscribeToChatMessages, subscribeAuth, createTypingPresence } from '../lib/supabase';
+import { subscribeToChatMessages, subscribeAuth, createTypingPresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive, clearDemoArtifacts } from '../lib/config';
 import { preloadFirebaseAuth } from '../firebaseClient';
 import { trackEvent } from '../lib/analytics';
@@ -71,6 +71,29 @@ import { trackEvent } from '../lib/analytics';
  * refocus, reconnect) re-ran the "do we have a profile?" check and could throw an
  * already-onboarded user back to the Welcome screen.
  */
+/**
+ * Normalise any timestamp form the app keeps in memory into a Postgres-safe
+ * ISO string before write-through. Messages keep a *display* clock string in
+ * `timestamp` for the bubbles, but the DB `chat_messages.timestamp` /
+ * `chat_channels.last_message_time` columns are `timestamptz` — writing
+ * "10:34 AM" into them fails the whole upsert. `sentAtIso` carries the real
+ * instant, so we persist that (falling back to whatever parses, then now()).
+ */
+function toStoreIso(value: unknown): string | undefined {
+  if (value == null || value === '') return undefined;
+  const d = value instanceof Date ? value : new Date(String(value));
+  if (!Number.isNaN(d.getTime())) return d.toISOString();
+  return undefined;
+}
+
+/** Render any backend/live ISO timestamp as the same short clock the UI uses. */
+function chatDisplayClock(value: unknown): string {
+  if (!value) return '';
+  const d = value instanceof Date ? value : new Date(String(value));
+  if (Number.isNaN(d.getTime())) return String(value);
+  return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
 const onboardingKey = (userId: string) => `sc_onboarded_${userId}`;
 
 export function isOnboardingComplete(userId?: string): boolean {
@@ -438,7 +461,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isAuthLoading, setIsAuthLoading] = useState<boolean>(true);
 
   // Real authentication flag — true only after a successful sign-in / sign-up.
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => !!restoreLocalSession());
+  // In Supabase mode a `mode:'local'` sc_auth_session is NOT authentication (it
+  // has no Supabase token), so it must not flip this flag on. The real Supabase
+  // session is applied by subscribeAuth / ensureProfile after mount.
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() =>
+    getStorageModeFromConfig() === 'supabase' ? false : !!restoreLocalSession()
+  );
 
   // Seed from the address bar so a refresh or a shared link lands on the right
   // screen instead of always resetting to the dashboard.
@@ -854,19 +882,37 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     upsertCollection('currentUser', [currentUser as unknown as Record<string, unknown>]);
   }, [currentUser]);
-  // Chat: write-through new messages & channels to Supabase (durable, cross-device).
+  // Chat: write-through messages & channels to Supabase (durable, cross-device).
   // In local/demo mode upsertCollection() is a no-op, so the existing
-  // localStorage-only behaviour is preserved.
+  // localStorage-only behaviour is preserved. Timestamps are normalised to real
+  // ISO instants (the DB columns are timestamptz and would reject the display
+  // clock strings the UI uses), and each channel's stored activity time is
+  // derived from its newest message so a resync never re-bumps quiet channels.
   useEffect(() => {
-    upsertCollection(
-      'channels',
-      stripDemoRecords(channels, currentUser) as unknown as Record<string, unknown>[]
-    );
-  }, [channels, currentUser]);
+    const rows = stripDemoRecords(channels, currentUser).map((ch) => {
+      let lastReal: string | undefined;
+      for (const m of chatMessages[ch.id] || []) {
+        const t = toStoreIso(m.sentAtIso) || toStoreIso(m.timestamp);
+        if (t && (!lastReal || t > lastReal)) lastReal = t;
+      }
+      // `createdAt` is intentionally not set: ChatChannel has no such field and
+      // the DB column has a `now()` default, so it is left for Postgres.
+      return {
+        ...ch,
+        lastMessageTime: lastReal || toStoreIso(ch.lastMessageTime) || new Date().toISOString(),
+        lastReadAt: toStoreIso(ch.lastReadAt),
+      } as Record<string, unknown>;
+    });
+    upsertCollection('channels', rows);
+  }, [channels, chatMessages, currentUser]);
   useEffect(() => {
+    const rows = (Object.values(chatMessages).flat() as ChatMessage[]).map((m) => ({
+      ...m,
+      timestamp: toStoreIso(m.sentAtIso) || toStoreIso(m.timestamp) || new Date().toISOString(),
+    }));
     upsertCollection(
       'chatMessages',
-      stripDemoRecords(Object.values(chatMessages).flat(), currentUser) as unknown as Record<string, unknown>[]
+      stripDemoRecords(rows, currentUser) as unknown as Record<string, unknown>[]
     );
   }, [chatMessages, currentUser]);
 
@@ -913,30 +959,145 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // avoids duplicate bubbles. Unsubscribed on unmount to prevent socket leaks.
   const currentUserIdRef = useRef(currentUser.id);
   useEffect(() => { currentUserIdRef.current = currentUser.id; }, [currentUser.id]);
+
+  // Always-current list of channels, so live handlers can check membership
+  // without a stale closure over `channels`.
+  const channelsRef = useRef<ChatChannel[]>(channels);
+  useEffect(() => { channelsRef.current = channels; }, [channels]);
+
+  /**
+   * A conversation that exists in Supabase but is missing from this client's
+   * list (created by the OTHER person, or a reload after it was created) must
+   * be pulled in — otherwise a message never surfaces. Fetches the channel row
+   * by id (RLS keeps it private to members) then adds it and backfills history.
+   */
+  const ensureChannelOnThisDevice = async (channelId: string) => {
+    if (!channelId || channelsRef.current.some((c) => c.id === channelId)) return;
+    const channel = await fetchChannelById(channelId);
+    if (!channel) return;
+    // Add it, then fill in any messages we may have missed.
+    setChannels((prev) => (prev.some((c) => c.id === channel.id) ? prev : [channel, ...prev]));
+    const msgs = await fetchRecentChannelMessages(channel.id);
+    if (msgs.length) {
+      setChatMessages((prev) => {
+        const existing = prev[channel.id] || [];
+        const seen = new Set(existing.map((m) => m.id));
+        const fresh = msgs.filter((m) => m.id && !seen.has(m.id));
+        return fresh.length ? { ...prev, [channel.id]: [...existing, ...fresh] } : prev;
+      });
+    }
+  };
+
+  /** A brand-new channel arriving via realtime (someone added you by ID). */
+  const absorbIncomingChannel = async (channel: ChatChannel) => {
+    if (!channel?.id) return;
+    if (!channelsRef.current.some((c) => c.id === channel.id)) {
+      setChannels((prev) => (prev.some((c) => c.id === channel.id) ? prev : [channel, ...prev]));
+    }
+    const msgs = await fetchRecentChannelMessages(channel.id);
+    if (msgs.length) {
+      setChatMessages((prev) => {
+        const existing = prev[channel.id] || [];
+        const seen = new Set(existing.map((m) => m.id));
+        const fresh = msgs.filter((m) => m.id && !seen.has(m.id));
+        return fresh.length ? { ...prev, [channel.id]: [...existing, ...fresh] } : prev;
+      });
+    }
+  };
+
+  // Realtime: subscribe to chat_messages INSERTs so messages sent by OTHER users
+  // appear instantly. We skip our own rows (sendMessage already appended them).
+  // If a message arrives for a channel we have not loaded yet (e.g. a brand-new
+  // conversation the other person created), we pull that channel in so it shows.
   useEffect(() => {
     if (getStorageModeFromConfig() !== 'supabase') return;
-    const unsubscribe = subscribeToChatMessages((incoming) => {
-      if (incoming.senderId === currentUserIdRef.current) return;
-      setChatMessages((prev) => ({
-        ...prev,
-        [incoming.channelId]: [...(prev[incoming.channelId] || []), incoming],
-      }));
-      setChannels((prev) =>
-        prev.map((ch) =>
-          ch.id === incoming.channelId
-            ? {
-                ...ch,
-                lastMessage: incoming.text,
-                lastMessageTime: incoming.timestamp,
-                // Counted before: an inbound message never moved the badge.
-                unreadCount: ch.id === activeChannelIdRef.current ? ch.unreadCount : (ch.unreadCount || 0) + 1,
+    const unsubscribe = subscribeToChatMessages((raw) => {
+      if (!raw?.id || !raw.channelId || raw.senderId === currentUserIdRef.current) return;
+      // Realtime delivers the DB row, whose timestamp is an ISO instant; the UI
+      // shows short clock strings, so format it (sentAtIso is kept untouched so
+      // a later re-persist keeps the true ordering).
+      const incoming: ChatMessage = {
+        ...raw,
+        timestamp: chatDisplayClock(raw.timestamp),
+      } as ChatMessage;
+      void ensureChannelOnThisDevice(incoming.channelId);
+      setChatMessages((prev) => {
+        const list = prev[incoming.channelId] || [];
+        if (list.some((m) => m.id === incoming.id)) return prev;
+        return { ...prev, [incoming.channelId]: [...list, incoming] };
+      });
+      setChannels((prev) => {
+        const target = prev.find((c) => c.id === incoming.channelId);
+        if (!target) return prev; // ensureChannelOnThisDevice will add it
+        return prev.map((c) =>
+          c.id !== incoming.channelId
+            ? c
+            : {
+                ...c,
+                lastMessage: incoming.text || (incoming.attachments?.length ? '📎 Attachment' : c.lastMessage),
+                lastMessageTime: incoming.timestamp || c.lastMessageTime,
+                isResolved: false,
+                // Only a message you are not looking at is unread.
+                unreadCount: c.id === activeChannelIdRef.current ? c.unreadCount : (c.unreadCount || 0) + 1,
               }
-            : ch
-        )
-      );
+        );
+      });
     });
     return unsubscribe;
   }, []);
+
+  // Realtime: when ANOTHER user creates a channel to me (they added my unique
+  // ID), surface it in my list right away instead of waiting for a message or a
+  // reload. RLS filters the stream to channels I belong to.
+  useEffect(() => {
+    if (getStorageModeFromConfig() !== 'supabase') return;
+    const unsubscribe = subscribeToNewChannels((channel) => {
+      if (!channel?.id) return;
+      void absorbIncomingChannel(channel);
+    });
+    return unsubscribe;
+  }, []);
+
+  // One-time hydration: on a real (non-demo) Supabase session, load my
+  // conversations from the backend so a reload shows everything — including
+  // conversations other people started. Runs once per signed-in user id.
+  const hydratedChatForRef = useRef<string | null>(null);
+  useEffect(() => {
+    const uid = currentUser.id;
+    if (getStorageModeFromConfig() !== 'supabase') return;
+    if (isDemoUser(currentUser)) return;
+    if (hydratedChatForRef.current === uid) return;
+    hydratedChatForRef.current = uid;
+    let cancelled = false;
+    (async () => {
+      const channelsDb = await fetchMyChannels();
+      if (cancelled || !channelsDb.length) return;
+      const known = channelsDb.map((c) => c.id);
+      setChannels((prev) => {
+        const merged = [...channelsDb];
+        // Keep local-only channels (created this session, not yet on the server).
+        for (const c of prev) if (!known.includes(c.id)) merged.push(c);
+        return merged;
+      });
+      const msgGroups = await Promise.all(
+        known.map(async (id) => ({ id, msgs: await fetchRecentChannelMessages(id) }))
+      );
+      if (cancelled) return;
+      setChatMessages((prev) => {
+        const next = { ...prev };
+        let changed = false;
+        for (const { id, msgs } of msgGroups) {
+          if (!msgs.length) continue;
+          const existing = next[id] || [];
+          const seen = new Set(existing.map((m) => m.id));
+          const fresh = msgs.filter((m) => m.id && !seen.has(m.id));
+          if (fresh.length) { next[id] = [...existing, ...fresh]; changed = true; }
+        }
+        return changed ? next : prev;
+      });
+    })();
+    return () => { cancelled = true; };
+  }, [currentUser.id]);
 
   // Typing presence over Realtime broadcast (ephemeral — never stored).
   useEffect(() => {
@@ -1081,14 +1242,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           console.warn('[auth] profile unavailable; keeping the existing session state');
           setIsAuthenticated(true);
         } else {
-          // No Supabase session: fall back to the local/demo session, if any.
-          const localSess = restoreLocalSession();
-          console.info(`[auth] no Supabase session (localSession=${Boolean(localSess)})`);
-          // A local-mode session (no Supabase project configured) lives
-          // entirely in localStorage. Supabase legitimately reports "no session"
-          // for it, so this null event must NOT sign that visitor out.
-          setIsAuthenticated(!!localSess);
-          if (localSess) setCurrentUser(localSess);
+          // No Supabase session on this device.
+          //
+          // This callback only ever fires in Supabase mode — in local mode there
+          // is no client, so subscribeAuth() is a no-op and this branch is
+          // unreachable. A leftover `mode:'local'` profile in sc_auth_session is
+          // therefore NOT a valid Supabase session: restoring it here would show
+          // a signed-in shell with no Supabase token, and server-backed features
+          // such as account deletion would then fail with "session has expired".
+          // In Supabase mode a missing session means the visitor must sign in.
+          console.info('[auth] no Supabase session — real sign-in required');
+          setIsAuthenticated(false);
         }
       } catch (err) {
         // Never force onboarding because a network call failed — that is what sent
@@ -1126,17 +1290,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     let cancelled = false;
 
     const check = async () => {
-      // A local-mode session lives entirely in localStorage and has NO
-      // Supabase token. Asking the Supabase server to validate it always
-      // returns "Auth session missing", which would sign that visitor straight
-      // back out to the login page. Skip the poll for local sessions.
-      if (restoreLocalSession()) return;
+      // Runs only in Supabase mode. A `mode:'local'` sc_auth_session must NOT
+      // skip this poll here: in Supabase mode such a session has no Supabase
+      // token, and skipping validation is exactly what lets a stale local
+      // profile hold the app "signed in" with no usable token (the account
+      // deletion "session has expired" dead-end). Local mode has no server to
+      // ask, so there we return early and stay as-is.
+      if (getStorageModeFromConfig() !== 'supabase') return;
 
       const { valid, reason } = await revalidateSession();
       if (cancelled || valid) return;
-      // A local session may have appeared while the server check was in
-      // flight. Re-check so we never sign a freshly-created session out.
-      if (restoreLocalSession()) return;
 
       console.warn(`[auth] server rejected the session (${reason}); signing out`);
       await signout();
@@ -1225,7 +1388,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // the demo cannot resurrect it.
     clearDemoArtifacts();
 
-    const restored = restoreLocalSession();
+    // A `mode:'local'` session (a Firebase/local-mode profile in sc_auth_session)
+    // is ONLY valid in LOCAL mode. In Supabase mode it carries no real Supabase
+    // access token, so honouring it here renders a signed-in shell with a session
+    // that account deletion (which demands a real Supabase token) can never
+    // satisfy — the permanent "Your session has expired" dead-end. Require a real
+    // Supabase session instead (applied via subscribeAuth / ensureProfile below).
+    const restored =
+      getStorageModeFromConfig() === 'supabase' ? null : restoreLocalSession();
 
     // If the stored session is the seeded demo profile (Aarav), drop it: demo
     // sessions no longer exist, and leaving it in place would open the app on
@@ -2380,6 +2550,47 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCurrentView('doubt-chat');
   };
 
+  /**
+   * Cross-user wiring: when a conversation is created toward a School-Connect
+   * ID, the other party's real Supabase UID must land in `participant_ids` or
+   * RLS will never let them read the channel (and they will never see the chat).
+   *
+   * This is fire-and-forget: the channel is added optimistically, then we look
+   * up the peer profile by SC-ID and patch the persisted row. The write-through
+   * effect re-saves the channel as soon as `participantIds` changes, so both
+   * sides converge on `[uidA, uidB]` regardless of which one started it.
+   */
+  const reconcilePeerOnChannel = (channel: ChatChannel, peerSchoolConnectId?: string) => {
+    if (getStorageModeFromConfig() !== 'supabase') return;
+    const cleanSc = (peerSchoolConnectId || '').trim().toUpperCase();
+    const selfSc = (currentUser.schoolConnectId || '').trim().toUpperCase();
+    if (!cleanSc || cleanSc === selfSc) return;
+    const channelId = channel.id;
+    const existingParticipants = channel.participantIds || [];
+    const existingScIds = channel.participantSchoolConnectIds || [];
+    void (async () => {
+      const peer = await findProfileBySchoolConnectId(cleanSc);
+      if (!peer) return;
+      if (existingParticipants.includes(peer.id)) return; // already resolved
+      const placeholder =
+        !channel.title || /^(Student|Parent|Faculty)\s*\(/.test(channel.title) ||
+        !channel.avatar || channel.avatar.includes('dicebear');
+      setChannels((prev) =>
+        prev.map((c) =>
+          c.id !== channelId
+            ? c
+            : {
+                ...c,
+                participantIds: Array.from(new Set([...existingParticipants, peer.id])),
+                participantSchoolConnectIds: Array.from(new Set([...existingScIds, cleanSc])),
+                title: placeholder && peer.name ? peer.name : c.title,
+                avatar: placeholder && peer.avatar ? peer.avatar : c.avatar,
+              }
+        )
+      );
+    })();
+  };
+
   const addPeerChatByUniqueId = (uniqueIdInput: string): { success: boolean; channelId?: string; message: string } => {
     const cleanId = uniqueIdInput.trim().toUpperCase();
     if (!cleanId) {
@@ -2449,6 +2660,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     setActiveChannelId(newChannelId);
     setCurrentView('doubt-chat');
+    reconcilePeerOnChannel(newPeerChannel, cleanId);
 
     return {
       success: true,
@@ -2518,6 +2730,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     setActiveChannelId(newChanId);
     setCurrentView('doubt-chat');
+    reconcilePeerOnChannel(newChannel, teacher.schoolConnectId);
   };
 
   const openChatWithParentForTeacher = (item: StudentParentDirectoryItem) => {
@@ -2580,6 +2793,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     setActiveChannelId(newChanId);
     setCurrentView('doubt-chat');
+    reconcilePeerOnChannel(newChannel, item.parentSchoolConnectId || item.studentSchoolConnectId);
   };
 
   const addTeacherChatByUniqueId = (uniqueIdInput: string): { success: boolean; channelId?: string; message: string } => {

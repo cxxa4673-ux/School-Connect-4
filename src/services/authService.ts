@@ -1618,6 +1618,14 @@ async function getDeleteAuthToken(): Promise<string | null> {
   const supabase = getSupabase();
   if (!supabase) return null;
   try {
+    // getUser() round-trips to the Auth server and, unlike a bare getSession()
+    // read, actively refreshes an expired-but-still-refreshable access token.
+    // The delete endpoints then never see a stale/expired token that the server
+    // would reject with a misleading "session has expired". If there is no real
+    // Supabase session (e.g. only a leftover local profile), getUser() errors and
+    // we return null so the caller reports the true cause.
+    const { data: userData, error: userError } = await supabase.auth.getUser();
+    if (userError || !userData?.user) return null;
     const { data } = await supabase.auth.getSession();
     return data.session?.access_token || null;
   } catch {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { todaysGoals, todayGoalProgress } from '../../lib/dailyGoals';
+import { localDayKey, todaysGoals, todayGoalProgress } from '../../lib/dailyGoals';
 import { DailyGoal } from '../../types';
 import { HeatmapCalendar } from '../ui/HeatmapCalendar';
 import { Plus, Flame, CircleCheck as CheckCircle2, Trash2 } from 'lucide-react';
@@ -35,7 +35,12 @@ export const DailyGoalsTracker: React.FC = () => {
       unit,
       category,
       isDone: false,
-      date: new Date().toISOString().split('T')[0],
+      // A LOCAL day key, matching how `todaysGoals` / `todayGoalProgress` scope
+      // "today". Storing the UTC day (`new Date().toISOString().split('T')[0]`)
+      // rolled over hours before local midnight, so an evening goal was stamped
+      // with TOMORROW's date and vanished from today's list & progress until
+      // the next morning.
+      date: localDayKey(),
     };
     addDailyGoal(newGoal);
     setTitle('');
@@ -54,11 +59,13 @@ export const DailyGoalsTracker: React.FC = () => {
       dailyGoals.filter((g) => g.isDone && g.date).map((g) => String(g.date).slice(0, 10))
     );
     if (doneDays.size === 0) return 0;
-    const dayKey = (d: Date) => d.toISOString().slice(0, 10);
     let streak = 0;
     const cursor = new Date();
-    if (!doneDays.has(dayKey(cursor))) cursor.setDate(cursor.getDate() - 1);
-    while (doneDays.has(dayKey(cursor))) {
+    // Use the same LOCAL day key the goals are now stamped with — a UTC key
+    // here disagreed with the (local) stored dates and could count a streak
+    // day one shift late/early.
+    if (!doneDays.has(localDayKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+    while (doneDays.has(localDayKey(cursor))) {
       streak += 1;
       cursor.setDate(cursor.getDate() - 1);
     }

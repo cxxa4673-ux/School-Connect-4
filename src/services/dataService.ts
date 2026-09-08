@@ -20,7 +20,7 @@
 
 import { getStorageMode } from '../lib/config';
 import { getSupabase } from '../lib/supabase';
-import { Question, UserRole } from '../types';
+import { Question, UserRole, ChatChannel, ChatMessage } from '../types';
 
 /** Collection keys in the client map to Supabase table names. */
 export const TABLE_MAP = {
@@ -423,5 +423,102 @@ export async function softDeleteRow(collection: CollectionKey, rowId: string): P
     await supabase.from(table).update({ deleted_at: new Date().toISOString() }).eq('id', rowId);
   } catch (err) {
     console.warn(`[dataService] Soft delete on ${table} failed:`, err);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Cross-device chat reads.
+//
+// These make the chat_channels / chat_messages tables the durable source of
+// truth. RLS already scopes every read to channels the caller is a participant
+// of (or moderates), so no client-side filter is needed — a request only ever
+// returns conversations this account belongs to. All return camelCase rows via
+// the same mapping the rest of the app uses.
+// ---------------------------------------------------------------------------
+
+/** The signed-in account's channels (newest activity first). Empty in local mode. */
+export async function fetchMyChannels(): Promise<ChatChannel[]> {
+  if (getStorageMode() !== 'supabase') return [];
+  const supabase = getSupabase();
+  if (!supabase) return [];
+  try {
+    const { data, error } = await supabase
+      .from('chat_channels')
+      .select('*')
+      .order('last_message_time', { ascending: false, nullsFirst: false })
+      .limit(500);
+    if (error) {
+      console.warn('[dataService] fetchMyChannels failed:', error.message);
+      return [];
+    }
+    return (data as Record<string, unknown>[])
+      .map((r) => dbToRow<ChatChannel>(r))
+      .map((c) => ({ ...c, lastMessageTime: toDisplayClock(c.lastMessageTime) as any }));
+  } catch (err) {
+    console.warn('[dataService] fetchMyChannels threw:', err);
+    return [];
+  }
+}
+
+/**
+ * Format a backend timestamp into the same "10:34 AM" clock string the local
+ * messages use. Timestamps are stored timestamptz in Postgres but displayed as
+ * a short clock string, so anything we read back is normalised before it ever
+ * reaches the UI (raw ISO would otherwise render as-is in the bubbles).
+ */
+function toDisplayClock(value: unknown): string {
+  if (!value) return '';
+  const d = new Date(value as string);
+  if (Number.isNaN(d.getTime())) return String(value);
+  return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+/** Fetch one channel by id (RLS returns null unless the caller is a member). */
+export async function fetchChannelById(channelId: string): Promise<ChatChannel | null> {
+  if (getStorageMode() !== 'supabase' || !channelId) return null;
+  const supabase = getSupabase();
+  if (!supabase) return null;
+  try {
+    const { data, error } = await supabase
+      .from('chat_channels')
+      .select('*')
+      .eq('id', channelId)
+      .maybeSingle();
+    if (error || !data) return null;
+    const c = dbToRow<ChatChannel>(data as Record<string, unknown>);
+    return { ...c, lastMessageTime: toDisplayClock(c.lastMessageTime) as any };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Recent messages for one channel (oldest-first, up to `limit`). RLS scopes to
+ * members. Local mode (no backend) returns [] — components fall back to state.
+ */
+export async function fetchRecentChannelMessages(
+  channelId: string,
+  limit = 200
+): Promise<ChatMessage[]> {
+  if (getStorageMode() !== 'supabase' || !channelId) return [];
+  const supabase = getSupabase();
+  if (!supabase) return [];
+  try {
+    const { data, error } = await supabase
+      .from('chat_messages')
+      .select('*')
+      .eq('channel_id', channelId)
+      .order('timestamp', { ascending: true })
+      .limit(limit);
+    if (error) {
+      console.warn('[dataService] fetchRecentChannelMessages failed:', error.message);
+      return [];
+    }
+    return (data as Record<string, unknown>[])
+      .map((r) => dbToRow<ChatMessage>(r))
+      .map((m) => ({ ...m, timestamp: toDisplayClock(m.timestamp) as any }));
+  } catch (err) {
+    console.warn('[dataService] fetchRecentChannelMessages threw:', err);
+    return [];
   }
 }
