@@ -31,3 +31,72 @@ BEGIN
     ALTER PUBLICATION supabase_realtime ADD TABLE chat_messages;
   EXCEPTION WHEN duplicate_object OR undefined_object THEN NULL; END;
 END $$;
+
+-- ---------------------------------------------------------------------------
+-- Cross-user reactions.
+--
+-- RLS (`message_update_own`) only lets the message SENDER update a row, but a
+-- reaction is made by a NON-sender (any channel participant). Direct table
+-- updates can never express that, so reactions across two different real users
+-- could not persist. This SECURITY DEFINER function is the safe escape hatch:
+-- any participant/moderator of the channel may toggle only `reactions`, and it
+-- still refuses non-members. Realtime then streams the merged row to everyone.
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.toggle_message_reaction(p_message_id text, p_emoji text)
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  v_channel_id text;
+  v_reactions jsonb;
+  v_cur jsonb;
+  v_user text := auth.uid()::text;
+  v_arr text[] := '{}';
+  v_has boolean := false;
+  e text;
+BEGIN
+  IF v_user IS NULL OR v_user = '' THEN
+    RAISE EXCEPTION 'not_authenticated';
+  END IF;
+
+  SELECT channel_id INTO v_channel_id FROM chat_messages WHERE id = p_message_id;
+  IF v_channel_id IS NULL THEN
+    RETURN; -- no such message; nothing to do
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM chat_channels c
+    WHERE c.id = v_channel_id
+      AND (c.participant_ids && ARRAY[v_user] OR c.moderator_id = v_user)
+  ) THEN
+    RAISE EXCEPTION 'not_channel_participant';
+  END IF;
+
+  SELECT COALESCE(reactions, '{}'::jsonb) INTO v_reactions
+  FROM chat_messages WHERE id = p_message_id;
+
+  v_cur := COALESCE(v_reactions -> p_emoji, '[]'::jsonb);
+  FOR e IN SELECT jsonb_array_elements_text(v_cur) LOOP
+    v_arr := v_arr || e;
+    IF e = v_user THEN v_has := true; END IF;
+  END LOOP;
+
+  IF v_has THEN
+    v_arr := array_remove(v_arr, v_user);
+  ELSE
+    v_arr := v_arr || v_user;
+  END IF;
+
+  IF array_length(v_arr, 1) > 0 THEN
+    v_reactions := jsonb_set(v_reactions, ARRAY[p_emoji], to_jsonb(v_arr));
+  ELSE
+    v_reactions := v_reactions - p_emoji;
+  END IF;
+
+  UPDATE chat_messages SET reactions = v_reactions WHERE id = p_message_id;
+END $$;
+
+REVOKE ALL ON FUNCTION public.toggle_message_reaction(text, text) FROM public;
+GRANT EXECUTE ON FUNCTION public.toggle_message_reaction(text, text) TO authenticated;

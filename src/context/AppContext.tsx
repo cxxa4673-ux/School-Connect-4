@@ -57,7 +57,7 @@ import {
   filterScopedMarketplace,
   getScopedQueryFilter,
 } from '../lib/userScope';
-import { fetchCollection, fetchQuestionsSafe, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId } from '../services/dataService';
+import { fetchCollection, fetchQuestionsSafe, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { subscribeToChatMessages, subscribeAuth, createTypingPresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive, clearDemoArtifacts } from '../lib/config';
@@ -1021,10 +1021,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (getStorageModeFromConfig() !== 'supabase') return;
     const unsubscribe = subscribeToChatMessages((raw, event) => {
       if (!raw?.id || !raw.channelId) return;
-      // Never process our own rows — sendMessage/edit/reaction already applied
-      // them optimistically on this device.
-      if (raw.senderId === currentUserIdRef.current) return;
       const isNew = event === 'INSERT';
+      // Skip our OWN brand-new messages only — sendMessage appended them
+      // optimistically, so a realtime echo would duplicate the bubble. We must
+      // NOT skip own-row UPDATEs: those carry peer reactions / doubt-resolves
+      // made to a message we sent, which no local action produced here.
+      if (raw.senderId === currentUserIdRef.current && isNew) return;
       // Realtime delivers the DB row, whose timestamp is an ISO instant; the UI
       // shows short clock strings, so format it (sentAtIso is untouched so a
       // later re-persist keeps the true ordering).
@@ -1042,14 +1044,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (idx === -1) {
           return { ...prev, [incoming.channelId]: [...list, incoming] };
         }
-        if (!isNew) {
-          // UPDATE = an edit, recall, reaction or resolve made by the peer to a
-          // message we already have — merge the new field values in place.
-          const next = [...list];
-          next[idx] = { ...next[idx], ...incoming };
-          return { ...prev, [incoming.channelId]: next };
-        }
-        return prev; // an INSERT of a row we already hold: nothing to do
+        // UPDATE or a re-echo of a message we already hold → merge the newest
+        // field values (edit text, recall, reactions, resolve) in place.
+        const next = [...list];
+        next[idx] = { ...next[idx], ...incoming };
+        return { ...prev, [incoming.channelId]: next };
       });
 
       // Only a genuinely new message moves the preview + unread badge. An
@@ -2210,6 +2209,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         case 'recall':
           applyRemotePatch(data.channelId, data.messageId, { isDeleted: true, text: '', attachments: undefined });
           break;
+        case 'react':
+          applyRemoteReaction(data.channelId, data.messageId, data.emoji, data.userId);
+          break;
         default:
           break;
       }
@@ -2421,7 +2423,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return { ...m, reactions };
       }),
     }));
+    // Mirror to other tabs of this browser instantly.
     postLiveEvent({ type: 'react', channelId, messageId, emoji, userId: me });
+    // Persist across real users via the DB reaction function (RLS-safe). The
+    // write-through cannot do this: reactions mutate a row a NON-sender owns,
+    // which plain table RLS forbids. Fire-and-forget — Realtime merges the
+    // authoritative result back to every participant, including this device.
+    if (getStorageModeFromConfig() === 'supabase') {
+      void toggleChatReaction(messageId, emoji);
+    }
   };
 
   const markChannelRead = (channelId: string) => {
@@ -2513,6 +2523,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setChatMessages((prev) => ({
       ...prev,
       [channelId]: (prev[channelId] || []).map((m) => (m.id === messageId ? { ...m, ...patch } : m)),
+    }));
+  };
+
+  /** Mirror a *peer's* reaction toggle onto the shared transcript (same-browser
+   *  tabs via BroadcastChannel). Mirrors what toggleMessageReaction does locally,
+   *  but from the reacting user's id, not ours. */
+  const applyRemoteReaction = (channelId: string, messageId: string, emoji: string, userId: string) => {
+    setChatMessages((prev) => ({
+      ...prev,
+      [channelId]: (prev[channelId] || []).map((m) => {
+        if (m.id !== messageId) return m;
+        const who = new Set(m.reactions?.[emoji] || []);
+        if (who.has(userId)) who.delete(userId);
+        else who.add(userId);
+        const reactions = { ...(m.reactions || {}) };
+        if (who.size) reactions[emoji] = Array.from(who);
+        else delete reactions[emoji];
+        return { ...m, reactions };
+      }),
     }));
   };
 

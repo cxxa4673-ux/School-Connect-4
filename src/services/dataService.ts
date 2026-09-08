@@ -522,3 +522,36 @@ export async function fetchRecentChannelMessages(
     return [];
   }
 }
+
+/**
+ * Toggle this account's emoji reaction on a message via the DB function
+ * `toggle_message_reaction`. That function (SECURITY DEFINER) lets any channel
+ * participant update ONLY `reactions`, which the plain table RLS would forbid
+ * for non-senders — so reactions now persist across two real users.
+ *
+ * Returns false when Supabase is not configured / the call fails, so callers
+ * still keep their optimistic local state either way.
+ */
+export async function toggleChatReaction(
+  messageId: string,
+  emoji: string
+): Promise<boolean> {
+  if (getStorageMode() !== 'supabase') return false;
+  const supabase = getSupabase();
+  if (!supabase || !messageId || !emoji) return false;
+  try {
+    const { error } = await supabase.rpc('toggle_message_reaction', {
+      p_message_id: messageId,
+      p_emoji: emoji,
+    });
+    if (error) {
+      // Function not deployed yet → fall back gracefully (reaction stays local).
+      console.warn('[dataService] toggle_message_reaction failed:', error.message);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.warn('[dataService] toggle_message_reaction threw:', err);
+    return false;
+  }
+}
