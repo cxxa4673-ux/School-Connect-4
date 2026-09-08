@@ -54,7 +54,7 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
       id: 'student' as UserRole,
       title: 'Student Aspirant',
       subtitle: `${currentUser.name} • ${currentUser.targetExam || currentExam}`,
-      description: 'CBT Mock Engine, 15,000+ PYQs, Connect AI Weakness Radar, and peer doubt resolution.',
+      description: 'CBT Mock Engine, PYQ Bank, Connect AI Weakness Radar, and peer doubt resolution.',
       icon: GraduationCap,
       badge: 'Primary Mode',
       color: 'text-cyan-400',
