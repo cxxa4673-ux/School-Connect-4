@@ -35,7 +35,7 @@ interface InstitutionDashboardProps {
 }
 
 export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ initialTab = 'batches' }) => {
-  const { institution, updateInstitution, addStudentToInstitution, currentUser, tests, setCurrentView } = useApp();
+  const { institution, updateInstitution, addStudentToInstitution, currentUser, tests, testAttempts, setCurrentView } = useApp();
 
   const [studentIdInput, setStudentIdInput] = useState('');
   const [selectedBatch, setSelectedBatch] = useState(institution.batches[0]?.id || '');
@@ -464,50 +464,76 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
             </AnimatedButton>
           </div>
 
-          {/* ✨ Animation: exam/test cards stagger in + lift on hover (spring 300) */}
+          {tests.length === 0 ? (
+            <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
+              <Award className="w-8 h-8 text-slate-600 mx-auto" />
+              <p className="text-sm font-bold text-white">No institute tests yet</p>
+              <p className="text-xs text-slate-400">Schedule one from the Test Series — stats here are computed from real student attempts.</p>
+            </div>
+          ) : (
+          // ✨ Animation: exam/test cards stagger in + lift on hover (spring 300)
           <StaggerList className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {tests.slice(0, 2).map((t) => (
+            {tests.map((t) => {
+              // Real per-test stats from recorded attempts (never placeholders).
+              const rows = (testAttempts || []).filter((a) => a.testId === t.id);
+              const max = rows[0]?.maxScore;
+              const avg = rows.length
+                ? Math.round(rows.reduce((s, a) => s + (a.score || 0), 0) / rows.length)
+                : null;
+              const top = rows.length ? Math.max(...rows.map((a) => a.score || 0)) : null;
+              const leaders = [...rows]
+                .sort((a, b) => (b.score || 0) - (a.score || 0))
+                .slice(0, 5);
+              return (
               <StaggerItem key={t.id}>
               <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
-                <div className="flex items-start justify-between">
-                  <div>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
                     <span className="text-[10px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-semibold border border-blue-500/30">
                       {t.targetExam} • {t.testType}
                     </span>
                     <h3 className="text-sm font-bold text-white mt-1.5">{t.title}</h3>
                   </div>
-                  <span className="text-xs font-bold text-amber-400">All India Rank Sync</span>
+                  <span className="text-[11px] font-mono text-slate-400 shrink-0">Duration: {t.durationMinutes} mins</span>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 py-2 border-y border-slate-800 text-xs">
                   <div>
                     <span className="text-slate-400 block text-[10px]">Appeared</span>
-                    <strong className="text-white">1,240 Aspirants</strong>
+                    <strong className="text-white">{rows.length} Aspirant{rows.length === 1 ? '' : 's'}</strong>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[10px]">Campus Avg</span>
-                    <strong className="text-emerald-400">188 / 300</strong>
+                    <strong className="text-emerald-400">{avg === null ? '—' : max ? `${avg} / ${max}` : `${avg}`}</strong>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[10px]">Campus Top Score</span>
-                    <strong className="text-purple-400">284 / 300</strong>
+                    <strong className="text-purple-400">{top === null ? '—' : max ? `${top} / ${max}` : `${top}`}</strong>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-1 text-xs">
-                  <span className="text-slate-400 font-mono text-[11px]">Duration: {t.durationMinutes} mins</span>
-                  {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
-                  <AnimatedButton
-                    onClick={() => setCurrentView('history')}
-                    className="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-blue-300 text-xs font-medium"
-                  >
-                    View Rank List & Analytics
-                  </AnimatedButton>
-                </div>
+                {leaders.length > 0 ? (
+                  <div className="space-y-1 pt-1">
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Campus Top 5</p>
+                    {leaders.map((a, i) => (
+                      <div key={a.id} className="flex items-center justify-between text-xs">
+                        <span className="text-slate-300 truncate">
+                          <span className="font-mono text-slate-500 mr-2">{i + 1}.</span>
+                          {a.userName || a.userSchoolConnectId || 'Student'}
+                        </span>
+                        <span className="font-mono text-emerald-300 font-bold shrink-0">{a.score}{max ? ` / ${max}` : ''}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-[11px] text-slate-500 pt-1">No attempts recorded for this test yet.</p>
+                )}
               </AnimatedCard>
               </StaggerItem>
-            ))}
+              );
+            })}
           </StaggerList>
+          )}
         </div>
       )}
 
