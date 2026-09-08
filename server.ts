@@ -34,6 +34,7 @@ import {
   type ProfileLookup,
 } from './src/server/authCore';
 import { verifyFirebaseIdToken } from './src/server/firebaseAuth';
+import { uploadToFirebaseStorage } from './src/server/firebaseStorage';
 import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
 import { sendSmsViaTwilio, twilioConfigured } from './src/server/smsSender';
@@ -3911,7 +3912,7 @@ app.get(
   }
 );
 
-// --- File uploads (feature 4): multer → Supabase Storage, DB stores the URL --
+// --- File uploads (feature 4): multer → Firebase (preferred) or Supabase Storage --
 // Default size matches the chat UI's stated 10 MB limit (see validateUploadFile
 // in uploadService.ts); UPLOAD_MAX_SIZE_MB overrides when a deployment sets it.
 const UPLOAD_MAX_MB = Math.max(1, Number(process.env.UPLOAD_MAX_SIZE_MB) || 10);
@@ -3941,19 +3942,50 @@ app.post(
       const file = (req as any).file as Express.Multer.File | undefined;
       if (!file) throw ApiError.badRequest('Attach a file in the "file" field (multipart/form-data).');
 
+      // Per-user folder + timestamp keeps names collision-free; sanitize the
+      // client-supplied filename so it cannot escape the object path.
+      const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80) || 'file';
+      const objectPath = `${(req as any).user?.id || 'anon'}/${Date.now()}-${safeName}`;
+
+      // Tarika 1 (file storage on Firebase): try Firebase Storage first when it
+      // is configured (bigger free file quota). On any failure — or when it is
+      // not set up at all — fall back to Supabase Storage, so existing
+      // deployments keep working untouched.
+      const firebase = await uploadToFirebaseStorage({
+        buffer: file.buffer,
+        contentType: file.mimetype,
+        objectPath,
+      });
+      if (firebase.ok && firebase.url) {
+        jobQueue.enqueue('upload-audit', {
+          actorId: (req as any).user?.id || 'anon',
+          actorRole: (req as any).user?.role || 'student',
+          path: objectPath,
+          size: file.size,
+        });
+        res.status(201).json({
+          ok: true,
+          url: firebase.url,
+          path: objectPath,
+          size: file.size,
+          mimetype: file.mimetype,
+          storage: 'firebase',
+        });
+        return;
+      }
+
       // Same precedence as `getSupabaseRest()`: a deployment that only set the
       // VITE_ var should not find uploads mysteriously disabled.
       const url = (envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL')).replace(/\/+$/, '');
       const key = envValue('SUPABASE_SERVICE_ROLE_KEY');
       const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'uploads';
       if (!url || !key) {
-        throw ApiError.serviceUnavailable('Uploads need SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY.');
+        throw ApiError.serviceUnavailable(
+          firebase.error
+            ? `Firebase upload unavailable (${firebase.error}); Supabase uploads need SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY.`
+            : 'Uploads need SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY.'
+        );
       }
-
-      // Per-user folder + timestamp keeps names collision-free; sanitize the
-      // client-supplied filename so it cannot escape the object path.
-      const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80) || 'file';
-      const objectPath = `${(req as any).user?.id || 'anon'}/${Date.now()}-${safeName}`;
 
       const resp = await fetch(`${url}/storage/v1/object/${bucket}/${objectPath}`, {
         method: 'POST',
@@ -3985,6 +4017,7 @@ app.post(
         path: `${bucket}/${objectPath}`,
         size: file.size,
         mimetype: file.mimetype,
+        storage: 'supabase',
       });
     } catch (err: any) {
       if (err?.code === 'LIMIT_FILE_SIZE') {
