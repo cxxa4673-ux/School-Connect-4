@@ -8,6 +8,7 @@
  */
 
 import { getStorageMode } from '../lib/config';
+import { authJsonHeaders } from './serverAuth';
 
 const MAX_BYTES = 10 * 1024 * 1024; // 10MB
 
@@ -57,7 +58,16 @@ export async function uploadChatFile(file: File): Promise<UploadResult> {
     try {
       const form = new FormData();
       form.append('file', file);
-      const res = await fetch('/api/uploads', { method: 'POST', body: form });
+      // M4: /api/uploads requires the uploader's session (and now returns a
+      // time-boxed signed URL, not a permanent public one). FormData sets its
+      // own Content-Type, so only the Authorization header is attached.
+      const headers = await authJsonHeaders();
+      const { Authorization } = headers as { Authorization?: string };
+      const res = await fetch('/api/uploads', {
+        method: 'POST',
+        body: form,
+        ...(Authorization ? { headers: { Authorization } } : {}),
+      });
       const data = await res.json().catch(() => null);
       if (!res.ok) {
         return { ok: false, error: (data as { message?: string } | null)?.message || 'Upload failed.' };
@@ -79,5 +89,33 @@ export async function uploadChatFile(file: File): Promise<UploadResult> {
     return { ok: true, url: URL.createObjectURL(file) };
   } catch (err) {
     return { ok: false, error: (err as Error)?.message || 'Could not prepare the file preview.' };
+  }
+}
+
+/**
+ * M4: renew an expired Supabase signed attachment URL. The object path is
+ * recovered from the stored URL (…/object/sign/<bucket>/<path>?token=…) and
+ * re-signed for members of `channelId`. Non-Supabase URLs (Firebase token
+ * links, data/blob previews) need no renewal and come back unchanged.
+ */
+export async function refreshUploadUrl(storedUrl: string, channelId: string): Promise<string> {
+  try {
+    const marker = '/storage/v1/object/sign/';
+    const at = storedUrl.indexOf(marker);
+    if (at === -1) return storedUrl;
+    const after = storedUrl.slice(at + marker.length);
+    const q = after.indexOf('?');
+    const full = (q === -1 ? after : after.slice(0, q)).split('/').filter(Boolean);
+    if (full.length < 2) return storedUrl;
+    const objectPath = full.slice(1).join('/');
+    const headers = await authJsonHeaders();
+    const res = await fetch(
+      `/api/uploads/signed?path=${encodeURIComponent(objectPath)}&channelId=${encodeURIComponent(channelId)}`,
+      { headers }
+    );
+    const data = (await res.json().catch(() => null)) as { ok?: boolean; url?: string } | null;
+    return data?.ok && data.url ? data.url : storedUrl;
+  } catch {
+    return storedUrl;
   }
 }

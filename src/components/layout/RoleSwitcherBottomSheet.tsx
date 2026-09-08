@@ -54,7 +54,7 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
       id: 'student' as UserRole,
       title: 'Student Aspirant',
       subtitle: `${currentUser.name} • ${currentUser.targetExam || currentExam}`,
-      description: 'CBT Mock Engine, 15,000+ PYQs, Connect AI Weakness Radar, and peer doubt resolution.',
+      description: 'CBT Mock Engine, PYQ Bank, Connect AI Weakness Radar, and peer doubt resolution.',
       icon: GraduationCap,
       badge: 'Primary Mode',
       color: 'text-cyan-400',
@@ -66,7 +66,7 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
     {
       id: 'parent' as UserRole,
       title: 'Parent (Live Mirror)',
-      subtitle: 'Rajesh Sharma • Monitoring Aarav',
+      subtitle: `${currentUser.name} • Monitoring ${currentUser.linkedChildIds?.length ? `${currentUser.linkedChildIds.length} linked child${currentUser.linkedChildIds.length === 1 ? '' : 'ren'}` : 'no linked child yet'}`,
       description: 'Real-time child academic syllabus sync, test performance reports, and direct faculty chat.',
       icon: Users,
       badge: 'Live Sync',
@@ -79,7 +79,7 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
     {
       id: 'teacher' as UserRole,
       title: 'Faculty / Teacher',
-      subtitle: 'Dr. Vikramaditya • Physics HOD',
+      subtitle: `${currentUser.name}${currentUser.department ? ` • ${currentUser.department}` : ' • Faculty'}`,
       description: 'Class batch management, syllabus milestone grading, student doubts, and question authoring.',
       icon: BookOpen,
       badge: 'Educator Hub',
@@ -92,7 +92,7 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
     {
       id: 'institution_admin' as UserRole,
       title: 'Institution Admin',
-      subtitle: 'Apex Science Academy • Admin Portal',
+      subtitle: `${currentUser.institutionName || currentUser.name} • Admin Portal`,
       description: 'Campus-wide batch tracking, student rosters, faculty performance, and campus CBT rank lists.',
       icon: Building2,
       badge: 'Enterprise Admin',

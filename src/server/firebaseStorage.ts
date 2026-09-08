@@ -171,10 +171,30 @@ export async function uploadToFirebaseStorage(opts: {
       const detail = (await up.text().catch(() => '')).slice(0, 200);
       return { ok: false, error: `Firebase upload failed (${up.status}): ${detail}` };
     }
-    // Public Firebase download URL (respects Firebase Storage read rules).
+    // M4: the old bare `?alt=media` URL either 403'd (private bucket) or needed
+    // a fully PUBLIC bucket (everyone's uploads world-readable). Instead, stamp
+    // an unguessable download token on the object: the URL works for anyone who
+    // HOLDS it (chat recipients) but cannot be enumerated, matching Firebase's
+    // own default sharing model.
+    const downloadToken = crypto.randomUUID();
+    const metaUrl =
+      `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(cfg.bucket)}/o/` +
+      encodeURIComponent(opts.objectPath);
+    const meta = await fetch(metaUrl, {
+      method: 'PATCH',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ metadata: { firebaseStorageDownloadTokens: downloadToken } }),
+    });
+    if (!meta.ok) {
+      const detail = (await meta.text().catch(() => '')).slice(0, 200);
+      return { ok: false, error: `Firebase token stamp failed (${meta.status}): ${detail}` };
+    }
     const url =
       `https://firebasestorage.googleapis.com/v0/b/${encodeURIComponent(cfg.bucket)}/o/` +
-      `${encodeURIComponent(opts.objectPath)}?alt=media`;
+      `${encodeURIComponent(opts.objectPath)}?alt=media&token=${downloadToken}`;
     return { ok: true, url };
   } catch (err) {
     return { ok: false, error: (err as Error)?.message || 'Firebase upload failed.' };

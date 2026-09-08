@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { UserRole, ExamType, SubjectName, Institution } from '../../types';
+import { validateLinkedId } from '../../lib/validate';
 import {
   GraduationCap,
   Users,
@@ -26,7 +27,7 @@ import {
  *   Step 3 — Review + finish
  */
 export const OnboardingPage: React.FC = () => {
-  const { completeOnboarding, currentUser, exams, classes, sendChildLinkRequest } = useApp();
+  const { completeOnboarding, currentUser, exams, classes } = useApp();
 
   const [role, setRole] = useState<UserRole>('student');
   const [targetExam, setTargetExam] = useState<ExamType>('JEE Main');
@@ -94,9 +95,15 @@ export const OnboardingPage: React.FC = () => {
       if (!instEmail.trim()) return setError('Please enter a contact email for the institution.');
     }
     if (role === 'parent' && parentChildId.trim()) {
-      const res = sendChildLinkRequest(parentChildId);
-      setParentMsg(res.message);
-      if (!res.ok) { setError(res.message); return; }
+      // Format-check only: the parent role lands on the profile a moment
+      // later via completeOnboarding, so the real request is sent from the
+      // Parent Dashboard, which pre-fills this stashed ID.
+      const idCheck = validateLinkedId(parentChildId.trim().toUpperCase(), { expected: 'STU' });
+      if (!idCheck.valid) { setError(idCheck.message); return; }
+      try {
+        localStorage.setItem('sc_pending_child_link', parentChildId.trim().toUpperCase());
+        setParentMsg('Child ID saved — press Link ID on your dashboard to send the request.');
+      } catch { /* private mode: parent can retype the ID */ }
     }
 
     setLoading(true);

@@ -13,10 +13,15 @@ export const StudentMarketplaceView: React.FC = () => {
 
   const [search, setSearch] = useState('');
   const [contentFilter, setContentFilter] = useState<ContentFilter>('All');
+  const [tab, setTab] = useState<'browse' | 'library'>('browse');
   const [confirmItem, setConfirmItem] = useState<ResourceItem | null>(null);
   const [purchaseDone, setPurchaseDone] = useState<ResourceItem | null>(null);
 
   const purchased = currentUser.purchasedItems || [];
+  const libraryItems = useMemo(
+    () => marketplaceItems.filter((item) => purchased.includes(item.id)),
+    [marketplaceItems, purchased]
+  );
 
   // Filter + search across title, tag and author.
   const filteredItems = useMemo(() => {
@@ -32,7 +37,7 @@ export const StudentMarketplaceView: React.FC = () => {
     });
   }, [marketplaceItems, search, contentFilter]);
 
-  const isFree = (item: ResourceItem) => item.price.trim().toLowerCase() === 'free';
+  const isFree = (item: ResourceItem) => String(item.price ?? '').trim().toLowerCase() === 'free';
   const alreadyOwned = (item: ResourceItem) => purchased.includes(item.id);
 
   const confirmPurchase = () => {
@@ -45,16 +50,21 @@ export const StudentMarketplaceView: React.FC = () => {
     setConfirmItem(null);
     trackEvent('marketplace_purchase', { itemId: confirmItem.id, price: confirmItem.price });
     // Fire a (best-effort) receipt email to the buyer if their email is set.
+    // M5: the endpoint requires the buyer's own session (receipts only go to
+    // the signed-in account's address), so the call carries auth headers.
     if (currentUser.email) {
-      try {
-        fetch('/api/marketplace/purchase', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: currentUser.email, itemTitle: confirmItem.title, price: confirmItem.price }),
-        }).catch(() => {});
-      } catch {
-        // ignore — email is best-effort, never break the purchase UI
-      }
+      void (async () => {
+        try {
+          const { authJsonHeaders } = await import('../../services/serverAuth');
+          await fetch('/api/marketplace/purchase', {
+            method: 'POST',
+            headers: await authJsonHeaders(),
+            body: JSON.stringify({ email: currentUser.email, itemTitle: confirmItem.title, price: confirmItem.price }),
+          }).catch(() => {});
+        } catch {
+          // ignore — email is best-effort, never break the purchase UI
+        }
+      })();
     }
   };
 
@@ -97,6 +107,67 @@ export const StudentMarketplaceView: React.FC = () => {
         </div>
       </div>
 
+      {/* Browse / Library tabs */}
+      <div className="flex items-center gap-2 text-xs font-semibold">
+        <button
+          onClick={() => setTab('browse')}
+          className={`px-3.5 py-1.5 rounded-lg transition ${tab === 'browse' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'}`}
+        >
+          Browse All
+        </button>
+        <button
+          onClick={() => setTab('library')}
+          className={`px-3.5 py-1.5 rounded-lg transition ${tab === 'library' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'}`}
+        >
+          My Library ({purchased.length})
+        </button>
+      </div>
+
+      {tab === 'library' ? (
+        libraryItems.length === 0 ? (
+          <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-3">
+            <ShoppingBag className="w-8 h-8 text-slate-600 mx-auto" />
+            <p className="text-sm font-bold text-white">Your library is empty</p>
+            <p className="text-slate-400 text-xs">Free materials land here instantly; paid ones after the (demo) checkout.</p>
+            <button
+              onClick={() => setTab('browse')}
+              className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
+            >
+              Browse materials
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {libraryItems.map((item) => (
+              <div key={item.id} className="flex flex-col p-4 rounded-xl bg-slate-900 border border-emerald-500/30 shadow-sm">
+                <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-emerald-300 border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 rounded self-start">
+                  {item.contentType}
+                </span>
+                <h3 className="mt-2 text-sm font-bold text-white leading-snug line-clamp-3">{item.title}</h3>
+                <p className="mt-1 text-[11px] text-slate-400">by {item.authorName} • {item.tag}</p>
+                <div className="mt-4 pt-3 border-t border-slate-800">
+                  {item.url ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center justify-center gap-2 text-xs font-bold text-white w-full py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 transition"
+                    >
+                      <Download className="w-4 h-4" />
+                      Open / Download
+                    </a>
+                  ) : (
+                    <p className="text-[11px] text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-lg px-3 py-2">
+                      The author has not attached a file or link yet — check back soon.
+                    </p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )
+      ) : (
+      <>
       {/* Search + Filter */}
       <div className="space-y-3">
         <div className="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5">
@@ -214,6 +285,9 @@ export const StudentMarketplaceView: React.FC = () => {
             );
           })}
         </div>
+      )}
+
+      </>
       )}
 
       {/* Buy Now confirm modal */}

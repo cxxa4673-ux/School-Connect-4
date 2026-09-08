@@ -74,3 +74,20 @@ already taken (and still needed) to keep it safe. Read it before deploying.
 ## Report a vulnerability
 Do not open a public issue with details of a live bug. Contact the repository
 owner privately.
+
+---
+
+## 2026-09-08 notes (branch `arena/01a0815d-school-connect-4`)
+
+Earlier posture notes still apply. Today hardened:
+
+- **Password change** requires current-password proof (`verifyCurrentUserPassword`,
+  same check as account deletion) — an unlocked session alone can't rotate it.
+- **Parent linking:** the blind direct-link path (`linkChildById`, validated
+  only against demo directories) is deleted; verified request→student-accept
+  is the only flow, and unknown child codes 404 server-side.
+- **Marking scheme** travels with test submits but is clamped 0–10 server-side;
+  correctness still derives only from the server-held answer key.
+- **No fake presence/activity** is shown to real users (replies, attendance,
+  percentiles) — removes social-engineering surface where scripted content
+  could impersonate staff/family.

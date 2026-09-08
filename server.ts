@@ -4,7 +4,8 @@ import fs from 'fs';
 import os from 'os';
 import { execFile } from 'child_process';
 import crypto from 'crypto';
-import rateLimit from 'express-rate-limit';
+import { createRequire } from 'module';
+import rateLimit, { type Store, type ClientRateLimitInfo } from 'express-rate-limit';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import * as Sentry from '@sentry/node';
@@ -21,10 +22,11 @@ import { createClient as createSupabaseClient, type SupabaseClient } from '@supa
 import multer from 'multer';
 import {
   consumeOtp,
+  consumeOtpAsync,
   makeSchoolConnectId,
   mapProfileRow,
   normalizeIdentifier,
-  performPasswordReset,
+  performPasswordResetAsync,
   resolveLoginUser,
   shouldExposeDevOtp,
   undeliverableOtpWarning,
@@ -38,7 +40,9 @@ import { uploadToFirebaseStorage } from './src/server/firebaseStorage';
 import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
 import { sendSmsViaTwilio, twilioConfigured } from './src/server/smsSender';
+import { planLinkRequest, planLinkResponse } from './src/server/parentLink';
 import { normalizePhoneE164 } from './src/lib/phoneE164';
+import { validatePassword } from './src/lib/validate';
 import { envValue } from './src/lib/envValue';
 import helmet from 'helmet';
 import {
@@ -354,8 +358,146 @@ const aiRateLimiter = rateLimit({
 app.use('/api/ai/', aiRateLimiter);
 app.use('/api/freeai/', aiRateLimiter);
 
+// ---------------------------------------------------------------------------
+// L10 — rate-limit counters shared across instances.
+//
+// express-rate-limit's default MemoryStore is per-process, so on a serverless
+// host every instance carries its own budget (limits don't hold). This Store
+// keeps counters in `kvStore` (Redis when REDIS_URL is set, memory otherwise),
+// so all instances — and all limiters below — share one budget per key.
+// `kvStore` is only touched at request time, so referencing it here (it is
+// declared further down) is safe.
+// ---------------------------------------------------------------------------
+function sharedLimitStore(prefix: string): Store {
+  let windowMs = 60_000;
+  const namespaced = (key: string) => `${prefix}:${key}`;
+  const read = async (key: string): Promise<ClientRateLimitInfo | undefined> => {
+    const raw = await kvStore.get(namespaced(key));
+    if (!raw) return undefined;
+    try {
+      const parsed = JSON.parse(raw) as { totalHits?: number; resetTime?: number };
+      if (typeof parsed.totalHits !== 'number' || typeof parsed.resetTime !== 'number') return undefined;
+      if (parsed.resetTime <= Date.now()) return undefined;
+      return { totalHits: parsed.totalHits, resetTime: new Date(parsed.resetTime) };
+    } catch {
+      return undefined;
+    }
+  };
+  return {
+    init(options: { windowMs?: number }) {
+      if (typeof options?.windowMs === 'number' && options.windowMs > 0) windowMs = options.windowMs;
+    },
+    get: (key: string) => read(key),
+    async increment(key: string): Promise<ClientRateLimitInfo> {
+      const now = Date.now();
+      const current = (await read(key)) ?? { totalHits: 0, resetTime: new Date(now + windowMs) };
+      const resetMs = current.resetTime instanceof Date ? current.resetTime.getTime() : now + windowMs;
+      const next = { totalHits: current.totalHits + 1, resetTime: new Date(resetMs) };
+      await kvStore.set(namespaced(key), JSON.stringify({ totalHits: next.totalHits, resetTime: resetMs }), Math.max(1000, resetMs - now));
+      return next;
+    },
+    async decrement(key: string): Promise<void> {
+      const current = await read(key);
+      if (!current) return;
+      const resetMs = current.resetTime instanceof Date ? current.resetTime.getTime() : Date.now() + windowMs;
+      await kvStore.set(
+        namespaced(key),
+        JSON.stringify({ totalHits: Math.max(0, current.totalHits - 1), resetTime: resetMs }),
+        Math.max(1000, resetMs - Date.now())
+      );
+    },
+    async resetKey(key: string): Promise<void> {
+      await kvStore.del(namespaced(key));
+    },
+  } as Store;
+}
+
+// ---------------------------------------------------------------------------
+// Auth middleware, defined up here (it used to live at the bottom of the file,
+// so routes above it could not use it without a TDZ crash).
+// ---------------------------------------------------------------------------
+const requireSupabaseAuth = requireAuth(resolveSupabaseUser) as unknown as (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => void;
+
+// Per-endpoint limiters (all on the shared store so they hold serverless-wide).
+function makeLimiter(
+  prefix: string,
+  windowMs: number,
+  max: number,
+  message: string,
+  keyGenerator?: (req: Request) => string
+) {
+  return rateLimit({
+    windowMs,
+    max,
+    standardHeaders: true,
+    legacyHeaders: false,
+    store: sharedLimitStore(prefix),
+    validate: { trustProxy: false, xForwardedForHeader: false, forwardedHeader: false },
+    ...(keyGenerator ? { keyGenerator } : {}),
+    message: { error: 'Too Many Requests', message },
+  });
+}
+// H1/H2/M15 — scoring + answer reveal endpoints.
+const submitLimiter = makeLimiter('rl:submit', 60 * 1000, 30, 'Too many submissions. Please wait a minute and retry.');
+const pyqCheckLimiter = makeLimiter('rl:pyq', 60 * 1000, 60, 'Too many answer checks. Please wait a minute and retry.');
+// H4 — parent-link endpoints.
+const parentLinkLimiter = makeLimiter('rl:plink', 60 * 1000, 20, 'Too many link requests. Please wait a minute and retry.');
+// M5 — purchase receipt endpoint.
+const purchaseLimiter = makeLimiter('rl:buy', 60 * 1000, 10, 'Too many purchase confirmations. Please wait a minute and retry.');
+// M9 — verification-status oracle (kept unauthenticated for cross-device checks,
+// but throttled hard so it cannot be used for bulk enumeration).
+const checkVerifiedLimiter = makeLimiter('rl:chkver', 60 * 1000, 10, 'Too many verification checks. Please wait a minute and retry.');
+// L7 — dev-login (never in prod; still throttled, keyed by IP + account below).
+// L7: keyed by IP + attempted account (an IP-only key lets one bad actor lock
+// out a whole shared network, and lets an attacker rotate nothing to probe).
+const devLoginLimiter = makeLimiter(
+  'rl:devlogin',
+  5 * 60 * 1000,
+  20,
+  'Too many dev-login attempts. Please wait and retry.',
+  (req: Request) => `${req.ip || 'unknown'}:${String((req.body as { email?: unknown } | undefined)?.email || '').trim().toLowerCase().slice(0, 120)}`
+);
+
+// M3 — AI routes burn paid quota, so on any deployment that HAS user auth they
+// require a signed-in user (abuse is then attributable + per-user-capped).
+// Deployments without Supabase configured (local demo) keep working under the
+// shared IP/server budgets instead of breaking outright.
+function supabaseAuthConfigured(): boolean {
+  const url = (envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL') || '').trim();
+  const anonKey = (envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY') || '').trim();
+  return Boolean(url && anonKey);
+}
+function requireAiAuth(req: Request, res: Response, next: NextFunction): void {
+  if (!supabaseAuthConfigured()) return next();
+  (requireSupabaseAuth as unknown as (req: Request, res: Response, next: NextFunction) => void)(req, res, next);
+}
+// M3: per-route budget claim for the AI/freeai routes that call the paid model
+// directly (only /api/ai/chat went through aiGuard). Over budget → honest 429,
+// never a model call. A budget-store hiccup fails OPEN (warn + allow) so a
+// Redis outage degrades to unmetered AI instead of killing every AI feature.
+async function claimAiBudgetMw(req: Request, res: Response, next: NextFunction): Promise<void> {
+  try {
+    if (await claimAiBudget(aiBudgetKey(req))) {
+      next();
+      return;
+    }
+  } catch (err) {
+    console.warn('[ai] budget store hiccup — allowing request:', (err as Error)?.message || err);
+    next();
+    return;
+  }
+  res.status(429).json({
+    error: 'Too Many Requests',
+    message: 'AI budget is spent right now. Please wait a little and retry.',
+  });
+}
+
 // --- free.ai proxies (TTS / image / translate). Enabled only with a key. ---
-app.post('/api/freeai/tts', async (req: Request, res: Response) => {
+app.post('/api/freeai/tts', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   if (!FREEAI_API_KEY) return res.status(503).json({ error: 'FREEAI_API_KEY is not configured on the server.' });
   try {
     const text = sanitizeString(req.body?.text, 2000);
@@ -369,7 +511,7 @@ app.post('/api/freeai/tts', async (req: Request, res: Response) => {
   } catch { return res.status(502).json({ error: 'free.ai TTS request failed.' }); }
 });
 
-app.post('/api/freeai/image', async (req: Request, res: Response) => {
+app.post('/api/freeai/image', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   if (!FREEAI_API_KEY) return res.status(503).json({ error: 'FREEAI_API_KEY is not configured on the server.' });
   try {
     const prompt = sanitizeString(req.body?.prompt, 1000);
@@ -380,7 +522,7 @@ app.post('/api/freeai/image', async (req: Request, res: Response) => {
   } catch { return res.status(502).json({ error: 'free.ai image request failed.' }); }
 });
 
-app.post('/api/freeai/translate', async (req: Request, res: Response) => {
+app.post('/api/freeai/translate', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   if (!FREEAI_API_KEY) return res.status(503).json({ error: 'FREEAI_API_KEY is not configured on the server.' });
   try {
     const text = sanitizeString(req.body?.text, 4000);
@@ -428,8 +570,6 @@ interface AICacheEntry {
 const aiCache = new Map<string, AICacheEntry>();
 
 // Tracks per-IP token budget for the current minute + server-wide daily budget.
-const aiIpWindow = new Map<string, { windowStart: number; used: number }>();
-const aiServerDay = { day: '', used: 0 };
 
 /**
  * Key a prompt so identical questions reuse the cached answer.
@@ -466,28 +606,68 @@ const aiCacheSet = (key: string, value: unknown, ttlMs = AI_CACHE_TTL_MS): void 
   aiCache.set(key, { value, expiresAt: Date.now() + ttlMs });
 };
 
-/** True if this IP is over its per-minute AI budget. */
-const aiIpOverBudget = (ip: string): boolean => {
+/** True if this budget key is over its per-minute AI budget (shared store — holds serverless-wide). */
+const aiIpOverBudget = async (budgetKey: string): Promise<boolean> => {
   const now = Date.now();
-  const rec = aiIpWindow.get(ip);
+  const storeKey = `ai:budget:${budgetKey}`;
+  let rec: { windowStart: number; used: number } | null = null;
+  try {
+    const raw = await kvStore.get(storeKey);
+    const parsed: unknown = raw ? (JSON.parse(raw) as unknown) : null;
+    if (
+      parsed && typeof parsed === 'object' &&
+      typeof (parsed as { windowStart?: unknown }).windowStart === 'number' &&
+      typeof (parsed as { used?: unknown }).used === 'number'
+    ) {
+      rec = parsed as { windowStart: number; used: number };
+    }
+  } catch {
+    rec = null;
+  }
   if (!rec || now - rec.windowStart >= 60_000) {
-    aiIpWindow.set(ip, { windowStart: now, used: 1 });
+    await kvStore.set(storeKey, JSON.stringify({ windowStart: now, used: 1 }), 65_000);
     return false;
   }
   rec.used += 1;
+  await kvStore.set(storeKey, JSON.stringify(rec), Math.max(1000, 60_000 - (now - rec.windowStart)));
   return rec.used > AI_QUOTA_PER_IP_PER_MIN;
 };
 
-/** True if the server-wide daily AI budget is spent. */
-const aiServerOverBudget = (): boolean => {
+/** True if the server-wide daily AI budget is spent (shared store). */
+const aiServerOverBudget = async (): Promise<boolean> => {
   const day = new Date().toISOString().slice(0, 10);
-  if (aiServerDay.day !== day) {
-    aiServerDay.day = day;
-    aiServerDay.used = 0;
+  const storeKey = 'ai:server:day';
+  let used = 0;
+  try {
+    const raw = await kvStore.get(storeKey);
+    const parsed = raw ? (JSON.parse(raw) as { day?: string; used?: number }) : null;
+    if (parsed?.day === day && typeof parsed.used === 'number') used = parsed.used;
+  } catch {
+    used = 0;
   }
-  aiServerDay.used += 1;
-  return aiServerDay.used > AI_QUOTA_PER_SERVER_PER_DAY;
+  used += 1;
+  const msTillMidnight = new Date(`${day}T24:00:00.000Z`).getTime() - Date.now();
+  await kvStore.set(storeKey, JSON.stringify({ day, used }), Math.max(60_000, msTillMidnight));
+  return used > AI_QUOTA_PER_SERVER_PER_DAY;
 };
+
+/**
+ * Claim one AI call from the shared budgets. Used by the AI routes that call
+ * Gemini directly (they never went through aiGuard, so only /api/ai/chat had
+ * any quota at all — M3). False = answer 429, never call the model.
+ */
+async function claimAiBudget(budgetKey: string): Promise<boolean> {
+  if (await aiIpOverBudget(budgetKey)) return false;
+  if (await aiServerOverBudget()) return false;
+  return true;
+}
+
+/** Budget identity: the signed-in user when authed, else the client IP. */
+function aiBudgetKey(req: Request): string {
+  const uid = (req as Request & { user?: { id?: string } }).user?.id;
+  if (uid) return `user:${uid}`;
+  return `ip:${req.ip || req.socket.remoteAddress || 'unknown'}`;
+}
 
 /**
  * Wrap a Gemini call with cache + quota. If budget is exceeded, returns null so
@@ -503,7 +683,7 @@ const aiGuard = async (
   const cached = aiCacheGet(key);
   if (cached !== null) return { value: cached, fromCache: true, servedFallback: false };
 
-  if (aiIpOverBudget(ip) || aiServerOverBudget()) {
+  if ((await aiIpOverBudget(ip)) || (await aiServerOverBudget())) {
     return { value: null, fromCache: false, servedFallback: true };
   }
 
@@ -579,6 +759,28 @@ async function recordAiTokenUsage(userId: string, tokens: number): Promise<void>
 const sanitizeString = (input: any, maxLength = 2000): string => {
   if (typeof input !== 'string') return '';
   return input.trim().slice(0, maxLength);
+};
+
+// M5: escape untrusted text interpolated into HTML emails. sanitizeString only
+// trims — it never neutralised markup, so receipt fields were raw HTML.
+const escapeHtml = (input: unknown): string =>
+  String(input ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+// L6: user identifiers must never land in logs verbatim (log aggregators keep
+// them forever). Keep enough for debugging (first char + domain / last digits).
+const redactIdentifier = (input: unknown): string => {
+  const v = String(input ?? '');
+  if (v.includes('@')) {
+    const [local, domain] = v.split('@');
+    return `${(local || '?').slice(0, 1)}***@${domain || '?'}`;
+  }
+  const digits = v.replace(/[^0-9]/g, '');
+  return digits.length >= 4 ? `***${digits.slice(-4)}` : '***';
 };
 
 const sanitizeArray = (input: any, maxItems = 50, itemMaxLength = 500): string[] => {
@@ -1378,8 +1580,15 @@ app.get('/api/auth/diagnostics', authDiagLimiter, async (req: Request, res: Resp
 // packed — `.env.example` is the shareable template and stays in.
 const DOWNLOAD_IGNORE = [
   '.git/*',
+  // L1: every real env file stays out of the archive (only the committed
+  // `.env.example` template ships — it carries no secrets).
   '.env',
+  '.env.local',
   '.env.*.local',
+  '.env.production',
+  '.env.development',
+  '.env.test',
+  '.env*.local',
   'node_modules/*',
   'dist/*',
   'coverage/*',
@@ -1547,7 +1756,7 @@ app.get('/download', (req: Request, res: Response) => {
 // (DEV_TEST_EMAIL / DEV_TEST_PASSWORD — no VITE_ prefix) so they never ship to
 // the browser bundle. The route is guarded by !IS_PROD so a production
 // deployment rejects it outright.
-app.post('/api/dev-login', (req: Request, res: Response) => {
+app.post('/api/dev-login', devLoginLimiter, (req: Request, res: Response) => {
   if (IS_PROD) {
     return res.status(404).json({ error: 'Not Found', message: 'Resource not available.' });
   }
@@ -2020,7 +2229,7 @@ function devOtpForResponse(kind: 'login' | 'password-reset' | 'account-deletion'
     return otp;
   }
   if (!hasEmailProvider()) {
-    console.error(undeliverableOtpWarning(kind, identifier));
+    console.error(undeliverableOtpWarning(kind, redactIdentifier(identifier)));
   }
   return undefined;
 }
@@ -2036,8 +2245,51 @@ function devOtpForResponse(kind: 'login' | 'password-reset' | 'account-deletion'
  *                {{ .Token }} from the Recovery template and is verified
  *                against Supabase (/auth/v1/verify), not this store.
  */
+/**
+ * H6 — one shared JSON store per OTP/permit family, backed by `kvStore`
+ * (Redis when REDIS_URL is set, memory otherwise). The old per-instance Maps
+ * meant a code issued on instance A could never verify on instance B, so OTP
+ * login/reset/delete-confirm were broken on any serverless host. TTLs exceed
+ * the longest entry lifetime; expiry is ALSO enforced at read time.
+ */
+function makeSharedStore<T extends { expiresAt?: number }>(
+  ns: string,
+  ttlMs: number
+): {
+  get(key: string): Promise<T | undefined>;
+  set(key: string, value: T): Promise<void>;
+  delete(key: string): Promise<void>;
+} {
+  const namespaced = (key: string) => `${ns}:${key}`;
+  return {
+    get: async (key: string): Promise<T | undefined> => {
+      const raw = await kvStore.get(namespaced(key));
+      if (!raw) return undefined;
+      try {
+        const parsed = JSON.parse(raw) as T;
+        if (
+          parsed && typeof parsed === 'object' &&
+          typeof parsed.expiresAt === 'number' && parsed.expiresAt <= Date.now()
+        ) {
+          await kvStore.del(namespaced(key));
+          return undefined;
+        }
+        return parsed;
+      } catch {
+        return undefined;
+      }
+    },
+    set: async (key: string, value: T): Promise<void> => {
+      await kvStore.set(namespaced(key), JSON.stringify(value), ttlMs);
+    },
+    delete: async (key: string): Promise<void> => {
+      await kvStore.del(namespaced(key));
+    },
+  };
+}
+
 type ResetOtpEntry = OtpEntry & { delivery?: 'provider' | 'supabase' };
-const resetOtpStore = new Map<string, ResetOtpEntry>();
+const resetOtpStore = makeSharedStore<ResetOtpEntry>('otp:reset', 20 * 60 * 1000);
 
 /**
  * One-time permits for the two-step reset when the code was delivered by
@@ -2049,28 +2301,9 @@ interface ResetPermitEntry {
   userId: string;
   expiresAt: number;
 }
-const resetPermitStore = new Map<string, ResetPermitEntry>();
-setInterval(() => {
-  const now = Date.now();
-  for (const [email, entry] of resetPermitStore.entries()) {
-    if (entry.expiresAt < now) resetPermitStore.delete(email);
-  }
-}, 5 * 60 * 1000).unref();
-
-// Periodic cleanup of expired OTPs
-// `.unref()` matters: an un-unref'd interval keeps the Node event loop alive
-// forever. On a long-running server that is invisible, but on a serverless host
-// the platform waits for the loop to drain before freezing the function, so the
-// request would never be reported as finished. Expiry is also enforced at read
-// time (`consumeOtp`), so this sweep is only housekeeping.
-setInterval(() => {
-  const now = Date.now();
-  for (const [email, entry] of resetOtpStore.entries()) {
-    if (entry.expiresAt < now) {
-      resetOtpStore.delete(email);
-    }
-  }
-}, 5 * 60 * 1000).unref();
+const resetPermitStore = makeSharedStore<ResetPermitEntry>('permit:reset', 15 * 60 * 1000);
+// H6: no sweep intervals — expiry is enforced by store TTL + at read time, and
+// an un-unref'd interval would keep a serverless function from ever draining.
 
 app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
   try {
@@ -2081,7 +2314,7 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
     }
 
     // Rate-limit check: max 1 request every 45 seconds per email
-    const existing = resetOtpStore.get(cleanEmail);
+    const existing = await resetOtpStore.get(cleanEmail);
     const now = Date.now();
     if (existing && now - existing.createdAt < 45 * 1000) {
       const waitSec = Math.ceil((45 * 1000 - (now - existing.createdAt)) / 1000);
@@ -2096,7 +2329,7 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
     const otp = String(crypto.randomInt(100000, 1000000));
     const expiresAt = now + 15 * 60 * 1000; // 15 minutes validity
 
-    resetOtpStore.set(cleanEmail, {
+    await resetOtpStore.set(cleanEmail, {
       identifier: cleanEmail,
       otp,
       expiresAt,
@@ -2163,7 +2396,7 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
     }
 
     if (delivered) {
-      resetOtpStore.set(cleanEmail, {
+      await resetOtpStore.set(cleanEmail, {
         identifier: cleanEmail,
         otp,
         expiresAt,
@@ -2179,7 +2412,7 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
     // with no way to learn why. Answer with the truth instead.
     const devOtp = delivery === 'supabase' ? undefined : devOtpForResponse('password-reset', cleanEmail, otp);
     if (!delivered && !devOtp) {
-      resetOtpStore.delete(cleanEmail);
+      await resetOtpStore.delete(cleanEmail);
       return res.status(503).json({
         ok: false,
         emailSent: false,
@@ -2222,21 +2455,21 @@ app.post('/api/auth/verify-otp', async (req: Request, res: Response) => {
     // Supabase-delivered reset code: the token lives in Supabase, not here, and
     // a /auth/v1/verify call SPENDS it — so park the verified user id in a
     // one-time permit that /api/auth/reset-password spends.
-    const entry = resetOtpStore.get(cleanEmail);
+    const entry = await resetOtpStore.get(cleanEmail);
     if (entry?.delivery === 'supabase') {
       const verdict = await verifyRecoveryCodeViaSupabase(cleanEmail, String(otp || ''));
       if (!verdict.ok) {
         return res.status(400).json({ ok: false, error: verdict.error });
       }
-      resetOtpStore.delete(cleanEmail);
-      resetPermitStore.set(cleanEmail, { userId: verdict.userId, expiresAt: Date.now() + 10 * 60 * 1000 });
+      await resetOtpStore.delete(cleanEmail);
+      await resetPermitStore.set(cleanEmail, { userId: verdict.userId, expiresAt: Date.now() + 10 * 60 * 1000 });
       return res.json({ ok: true, message: 'Code verified successfully.' });
     }
 
     // Shared, unit-tested validation (src/server/authCore.ts). The code is NOT
     // consumed on success here — /api/auth/reset-password re-checks it and is the
     // call that actually changes the credential.
-    const check = consumeOtp(resetOtpStore, cleanEmail, String(otp || ''));
+    const check = await consumeOtpAsync(resetOtpStore, cleanEmail, String(otp || ''));
     if (!check.ok) {
       return res.status(check.status).json({ ok: false, error: check.error });
     }
@@ -2262,7 +2495,7 @@ app.post('/api/auth/verify-otp', async (req: Request, res: Response) => {
  *
  * Returns only a boolean — never a user object or a token.
  */
-app.post('/api/auth/check-verified', async (req: Request, res: Response) => {
+app.post('/api/auth/check-verified', checkVerifiedLimiter, async (req: Request, res: Response) => {
   const url = envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL');
   const key = envValue('SUPABASE_SERVICE_ROLE_KEY');
   if (!url || !key) {
@@ -2319,8 +2552,8 @@ app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
     // Recovery template, so it is verified against Supabase — either directly
     // here (the app's form posts code + new password in one request) or via a
     // permit minted by /api/auth/verify-otp when that step ran first.
-    const pending = resetOtpStore.get(cleanEmail);
-    const permit = resetPermitStore.get(cleanEmail);
+    const pending = await resetOtpStore.get(cleanEmail);
+    const permit = await resetPermitStore.get(cleanEmail);
     if (pending?.delivery === 'supabase' || permit) {
       const auth = getAdminAuth();
       if (!auth) {
@@ -2331,8 +2564,11 @@ app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
         });
       }
       const password = String(newPassword || '');
-      if (!password) {
-        return res.status(400).json({ ok: false, error: 'Please choose a new password.' });
+      // L4: the Supabase-delivery path used to accept ANY non-empty password
+      // while the provider path enforced validatePassword — one policy now.
+      const pwCheck = validatePassword(password);
+      if (!pwCheck.valid) {
+        return res.status(400).json({ ok: false, error: pwCheck.message });
       }
 
       let userId: string | null = null;
@@ -2354,9 +2590,9 @@ app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
         // Keep the entry so the user can retry without a new code.
         return res.status(502).json({ ok: false, error: updated.error || 'Could not update the password.' });
       }
-      resetOtpStore.delete(cleanEmail);
-      resetPermitStore.delete(cleanEmail);
-      console.info(`[reset-password] credential updated for ${cleanEmail} (code delivered via Supabase)`);
+      await resetOtpStore.delete(cleanEmail);
+      await resetPermitStore.delete(cleanEmail);
+      console.info(`[reset-password] credential updated for ${redactIdentifier(cleanEmail)} (code delivered via Supabase)`);
       return res.json({
         ok: true,
         message: 'Your password has been reset successfully! You can now sign in with your new password.',
@@ -2368,7 +2604,7 @@ app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
     // and answered success without writing anything, so the old password kept
     // working. `performPasswordReset` returns a failure (and keeps the code valid
     // for a retry) unless the credential write succeeded.
-    const reset = await performPasswordReset(
+    const reset = await performPasswordResetAsync(
       { store: resetOtpStore, auth: getAdminAuth() },
       { email: cleanEmail, otp: String(otp || ''), newPassword: String(newPassword || '') }
     );
@@ -2406,18 +2642,8 @@ type LoginOtpEntry = OtpEntry & {
   channel: 'email' | 'phone';
   delivery?: 'provider' | 'supabase';
 };
-const loginOtpStore = new Map<string, LoginOtpEntry>();
+const loginOtpStore = makeSharedStore<LoginOtpEntry>('otp:login', 15 * 60 * 1000);
 
-// Periodic cleanup of expired login OTPs
-// `.unref()` — see the note on the reset-OTP sweep above.
-setInterval(() => {
-  const now = Date.now();
-  for (const [key, entry] of loginOtpStore.entries()) {
-    if (entry.expiresAt < now) {
-      loginOtpStore.delete(key);
-    }
-  }
-}, 5 * 60 * 1000).unref();
 
 // 1. Send Login OTP (Email or Phone/SMS)
 /** Twilio credentials for this deployment (empty strings when unset). */
@@ -2644,7 +2870,7 @@ app.post('/api/auth/google-session', googleSessionLimiter, async (req: Request, 
     // not configured; the browser then keeps its app session.
     const supaSession = await mintSupabaseSession(email);
 
-    console.info(`[auth] google sign-in for ${user.email} (${existing ? 'existing' : 'new'} profile)`);
+    console.info(`[auth] google sign-in for ${redactIdentifier(user.email)} (${existing ? 'existing' : 'new'} profile)`);
     res.json({
       ok: true,
       provider: 'firebase',
@@ -2683,7 +2909,7 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
     }
 
     // Rate-limit: 30 seconds cooldown
-    const existing = loginOtpStore.get(cleanIdentifier);
+    const existing = await loginOtpStore.get(cleanIdentifier);
     const now = Date.now();
     if (existing && now - existing.createdAt < 30 * 1000) {
       const waitSec = Math.ceil((30 * 1000 - (now - existing.createdAt)) / 1000);
@@ -2697,7 +2923,7 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
     const otp = String(crypto.randomInt(100000, 1000000));
     const expiresAt = now + 10 * 60 * 1000; // 10 minutes validity
 
-    loginOtpStore.set(cleanIdentifier, {
+    await loginOtpStore.set(cleanIdentifier, {
       identifier: cleanIdentifier,
       channel: isEmail ? 'email' : 'phone',
       otp,
@@ -2760,7 +2986,7 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
         if (fallback.ok) {
           sent = true;
           supabaseDelivered = true;
-          loginOtpStore.set(cleanIdentifier, {
+          await loginOtpStore.set(cleanIdentifier, {
             identifier: cleanIdentifier,
             channel: 'email',
             delivery: 'supabase',
@@ -2794,7 +3020,7 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
       // In development the code is still generated (and echoed once, via devOtp)
       // so the flow can be exercised; in production there is nothing to hand out.
       if (IS_PROD) {
-        loginOtpStore.delete(cleanIdentifier);
+        await loginOtpStore.delete(cleanIdentifier);
         return res.status(503).json({
           ok: false,
           error:
@@ -2840,7 +3066,7 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
     // delivery path had produced.
     const loginDevOtp = supabaseDelivered ? undefined : devOtpForResponse('login', cleanIdentifier, otp);
     if (!sent && !loginDevOtp) {
-      loginOtpStore.delete(cleanIdentifier);
+      await loginOtpStore.delete(cleanIdentifier);
       /** Why nothing was delivered, distinguishing "no provider at all" from
        *  "provider and/or fallback rejected the send". */
       const emailDeadEnd = emailFailure
@@ -2899,17 +3125,17 @@ app.post('/api/auth/verify-login-otp', async (req: Request, res: Response) => {
     // in Supabase, so verify it THERE. On success the session used by the
     // browser is still the server-minted magic link below — this call only
     // proves the user received the mail.
-    const entry = loginOtpStore.get(cleanIdentifier);
+    const entry = await loginOtpStore.get(cleanIdentifier);
     if (entry?.delivery === 'supabase') {
       if (entry.expiresAt < Date.now()) {
-        loginOtpStore.delete(cleanIdentifier);
+        await loginOtpStore.delete(cleanIdentifier);
         return res.status(400).json({ ok: false, error: 'That code has expired. Request a new one.' });
       }
       const verdict = await verifyOtpEmailViaSupabase(cleanIdentifier, String(otp || ''));
       if (!verdict.ok) {
         return res.status(400).json({ ok: false, error: verdict.error });
       }
-      loginOtpStore.delete(cleanIdentifier);
+      await loginOtpStore.delete(cleanIdentifier);
       const resolvedSupa = await resolveLoginUser({ lookup: getProfileLookup() }, cleanIdentifier);
       const supaSession = await mintSupabaseSession(cleanIdentifier);
       return res.json({
@@ -2925,13 +3151,13 @@ app.post('/api/auth/verify-login-otp', async (req: Request, res: Response) => {
     }
 
     // Shared, unit-tested OTP validation.
-    const check = consumeOtp(loginOtpStore, cleanIdentifier, String(otp || ''));
+    const check = await consumeOtpAsync(loginOtpStore, cleanIdentifier, String(otp || ''));
     if (!check.ok) {
       return res.status(check.status).json({ ok: false, error: check.error });
     }
 
     // OTP is valid — burn it so it cannot be replayed.
-    loginOtpStore.delete(cleanIdentifier);
+    await loginOtpStore.delete(cleanIdentifier);
 
     // FIX (A3.2): attach the session to the EXISTING account. This used to mint a
     // brand-new empty profile on every verification, which silently threw away the
@@ -3043,7 +3269,7 @@ app.post('/api/auth/resend-verification', async (req: Request, res: Response) =>
 // arbitrary address taken from the request body.
 // ---------------------------------------------------------------------------
 /** Pending account-deletion OTPs, keyed by normalised contact (own-contact only). */
-const deleteOtpStore = new Map<string, LoginOtpEntry>();
+const deleteOtpStore = makeSharedStore<LoginOtpEntry>('otp:delete', 15 * 60 * 1000);
 
 /** Single-use deletion permits minted by a successful verification. */
 interface DeleteTokenEntry {
@@ -3052,24 +3278,12 @@ interface DeleteTokenEntry {
   expiresAt: number;
   createdAt: number;
 }
-const deleteTokenStore = new Map<string, DeleteTokenEntry>();
+const deleteTokenStore = makeSharedStore<DeleteTokenEntry>('token:delete', 15 * 60 * 1000);
 
-// Periodic cleanup of expired deletion OTPs / permits.
-// `.unref()` — same note as the other OTP sweeps: never keep the process alive.
-setInterval(() => {
-  const now = Date.now();
-  for (const [key, entry] of deleteOtpStore.entries()) {
-    if (entry.expiresAt < now) deleteOtpStore.delete(key);
-  }
-  for (const [token, entry] of deleteTokenStore.entries()) {
-    if (entry.expiresAt < now) deleteTokenStore.delete(token);
-  }
-}, 5 * 60 * 1000).unref();
-
-function mintDeleteToken(userId: string): string {
+async function mintDeleteToken(userId: string): Promise<string> {
   const token = crypto.randomBytes(32).toString('base64url');
   const now = Date.now();
-  deleteTokenStore.set(token, { userId, createdAt: now, expiresAt: now + 10 * 60 * 1000 });
+  await deleteTokenStore.set(token, { userId, createdAt: now, expiresAt: now + 10 * 60 * 1000 });
   return token;
 }
 
@@ -3131,7 +3345,7 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
     }
 
     // Rate-limit: 30 seconds cooldown
-    const existing = deleteOtpStore.get(cleanContact);
+    const existing = await deleteOtpStore.get(cleanContact);
     const now = Date.now();
     if (existing && now - existing.createdAt < 30 * 1000) {
       const waitSec = Math.ceil((30 * 1000 - (now - existing.createdAt)) / 1000);
@@ -3142,7 +3356,7 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
     }
 
     const otp = String(crypto.randomInt(100000, 1000000));
-    deleteOtpStore.set(cleanContact, {
+    await deleteOtpStore.set(cleanContact, {
       identifier: cleanContact,
       channel: isEmail ? 'email' : 'phone',
       otp,
@@ -3200,7 +3414,7 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
         if (fallback.ok) {
           sent = true;
           supabaseDelivered = true;
-          deleteOtpStore.set(cleanContact, {
+          await deleteOtpStore.set(cleanContact, {
             identifier: cleanContact,
             channel: 'email',
             delivery: 'supabase',
@@ -3218,7 +3432,7 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
 
     if (!isEmail && !smsProviderConfigured()) {
       if (IS_PROD) {
-        deleteOtpStore.delete(cleanContact);
+        await deleteOtpStore.delete(cleanContact);
         return res.status(503).json({
           ok: false,
           error: 'This server cannot send SMS. Use the email code or your password to confirm deletion instead.',
@@ -3255,7 +3469,7 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
     // handed back as a dev code either is a failure, not an `ok: true`.
     const deleteDevOtp = supabaseDelivered ? undefined : devOtpForResponse('account-deletion', cleanContact, otp);
     if (!sent && !deleteDevOtp) {
-      deleteOtpStore.delete(cleanContact);
+      await deleteOtpStore.delete(cleanContact);
       const emailDeadEnd = emailFailure
         ? `The email send failed (${emailFailure})${
             supabaseFailure ? ` and the Supabase fallback failed too (${supabaseFailure})` : ''
@@ -3314,28 +3528,28 @@ app.post('/api/auth/delete-account/verify-code', async (req: Request, res: Respo
     // Supabase-delivered code (see send-code's fallback): verified against
     // Supabase (/auth/v1/verify), not this store. Success still requires the
     // contact to be OWNED by the authed user — checked above.
-    const pendingEntry = deleteOtpStore.get(cleanContact);
+    const pendingEntry = await deleteOtpStore.get(cleanContact);
     if (pendingEntry?.delivery === 'supabase') {
       if (pendingEntry.expiresAt < Date.now()) {
-        deleteOtpStore.delete(cleanContact);
+        await deleteOtpStore.delete(cleanContact);
         return res.status(400).json({ ok: false, error: 'That code has expired. Request a new one.' });
       }
       const verdict = await verifyOtpEmailViaSupabase(cleanContact, String(code || ''));
       if (!verdict.ok) {
         return res.status(400).json({ ok: false, error: verdict.error });
       }
-      deleteOtpStore.delete(cleanContact);
-      return res.json({ ok: true, deleteToken: mintDeleteToken(user.id) });
+      await deleteOtpStore.delete(cleanContact);
+      return res.json({ ok: true, deleteToken: await mintDeleteToken(user.id) });
     }
 
-    const check = consumeOtp(deleteOtpStore, cleanContact, String(code || ''));
+    const check = await consumeOtpAsync(deleteOtpStore, cleanContact, String(code || ''));
     if (!check.ok) {
       return res.status(check.status).json({ ok: false, error: check.error });
     }
 
     // Valid — burn the code so it cannot be replayed, and issue the permit.
-    deleteOtpStore.delete(cleanContact);
-    res.json({ ok: true, deleteToken: mintDeleteToken(user.id) });
+    await deleteOtpStore.delete(cleanContact);
+    res.json({ ok: true, deleteToken: await mintDeleteToken(user.id) });
   } catch (err: any) {
     console.error('[delete-account/verify-code] Error:', err);
     res.status(500).json({ ok: false, error: 'Failed to verify deletion code.' });
@@ -3376,7 +3590,7 @@ app.post('/api/auth/delete-account/verify-password', async (req: Request, res: R
     if (error) {
       return res.status(400).json({ ok: false, error: 'Incorrect password.' });
     }
-    res.json({ ok: true, deleteToken: mintDeleteToken(user.id) });
+    res.json({ ok: true, deleteToken: await mintDeleteToken(user.id) });
   } catch (err: any) {
     console.error('[delete-account/verify-password] Error:', err);
     res.status(500).json({ ok: false, error: 'Password verification failed. Please try again.' });
@@ -3391,7 +3605,7 @@ app.delete('/api/auth/account', async (req: Request, res: Response) => {
     if (!user) return;
 
     const deleteToken = String(req.body?.deleteToken || '');
-    const permit = deleteToken ? deleteTokenStore.get(deleteToken) : undefined;
+    const permit = deleteToken ? await deleteTokenStore.get(deleteToken) : undefined;
     if (!permit || permit.userId !== user.id) {
       return res.status(403).json({
         ok: false,
@@ -3399,7 +3613,7 @@ app.delete('/api/auth/account', async (req: Request, res: Response) => {
       });
     }
     if (Date.now() > permit.expiresAt) {
-      deleteTokenStore.delete(deleteToken);
+      await deleteTokenStore.delete(deleteToken);
       return res.status(403).json({
         ok: false,
         error: 'That verification has expired. Confirm again to delete your account.',
@@ -3407,7 +3621,7 @@ app.delete('/api/auth/account', async (req: Request, res: Response) => {
     }
     // Single-use — burn BEFORE wiping, so a retried request cannot wipe twice
     // (or wipe an account the token was never meant for).
-    deleteTokenStore.delete(deleteToken);
+    await deleteTokenStore.delete(deleteToken);
 
     const admin = getSupabaseRest();
     if (!admin) {
@@ -3508,6 +3722,158 @@ app.delete('/api/auth/account', async (req: Request, res: Response) => {
 });
 
 // ---------------------------------------------------------------------------
+// PARENT↔CHILD LINKING — cross-profile writes need the service-role key.
+// RLS keeps every `profiles` row owner-only, so the client cannot deliver a
+// link request into the STUDENT's row itself. These endpoints do it:
+//   POST /api/parent-link/request { childCode, parentUid } → queues the request
+//   POST /api/parent-link/respond { childUid, requestId, accept } → links both ways
+// Pure planning logic lives in `src/server/parentLink.ts` (unit-tested); the
+// routes below only load rows, apply patches, and persist.
+// Requires migration 015 (`sent/incoming_child_requests`) — without it the
+// UPDATE fails and we answer 503 honestly instead of pretending.
+// ---------------------------------------------------------------------------
+const LINK_PROFILE_COLS =
+  'id,name,role,school_connect_id,sent_child_requests,incoming_child_requests,linked_child_ids';
+
+function linkColumnsMissing(err: unknown): boolean {
+  const msg = String((err as { message?: string })?.message || err || '').toLowerCase();
+  return msg.includes('sent_child_requests') || msg.includes('incoming_child_requests') || /column .* does not exist/.test(msg);
+}
+
+app.post('/api/parent-link/request', requireSupabaseAuth, parentLinkLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Linking needs SUPABASE_SERVICE_ROLE_KEY on the server. Set it and retry.',
+      });
+    }
+    const childCode = sanitizeString(req.body?.childCode, 20).toUpperCase();
+    const parentUid = sanitizeString(req.body?.parentUid, 120);
+    if (!childCode || !parentUid) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'childCode and parentUid are required.' });
+    }
+    // H4: the requester must BE the parent — the old code trusted a
+    // self-asserted parentUid from an unauthenticated call, so anyone could
+    // file requests as anyone.
+    const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '');
+    if (!callerId || callerId !== parentUid) {
+      return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'You can only send link requests from your own parent account.' });
+    }
+    const [{ data: parentRow }, { data: childRows }] = await Promise.all([
+      supabase.from('profiles').select(LINK_PROFILE_COLS).eq('id', parentUid).maybeSingle(),
+      supabase.from('profiles').select(LINK_PROFILE_COLS).eq('school_connect_id', childCode).limit(1),
+    ]);
+    // H4: only a real parent account may file a link request (students cannot
+    // pose as parents to harvest request ids or spam other students).
+    if ((parentRow as { role?: string } | null)?.role !== 'parent') {
+      return res.status(403).json({ ok: false, code: 'NOT_A_PARENT', message: 'Only parent accounts can send link requests.' });
+    }
+    const outcome = planLinkRequest(
+      (parentRow as unknown as Parameters<typeof planLinkRequest>[0]) || null,
+      ((childRows as unknown[])?.[0] as Parameters<typeof planLinkRequest>[1]) || null,
+      childCode
+    );
+    if (!outcome.ok) {
+      const status = outcome.code === 'CHILD_NOT_FOUND' ? 404 : 400;
+      return res.status(status).json({ ok: false, code: outcome.code, message: outcome.message });
+    }
+    const [pUp, cUp] = await Promise.all([
+      supabase.from('profiles').update(outcome.parentPatch!).eq('id', parentUid),
+      supabase.from('profiles').update(outcome.childPatch!).eq('school_connect_id', childCode),
+    ]);
+    const upErr = (pUp as { error?: unknown }).error || (cUp as { error?: unknown }).error;
+    if (upErr) {
+      if (linkColumnsMissing(upErr)) {
+        return res.status(503).json({
+          ok: false,
+          code: 'LINK_UNAVAILABLE',
+          message: 'Parent linking is not set up on this backend yet (migration 015). Ask the admin to apply it.',
+        });
+      }
+      console.error('[parent-link] request persist failed:', (upErr as { message?: string })?.message);
+      return res.status(500).json({ ok: false, code: 'PERSIST_FAILED', message: 'Could not save the link request. Please retry.' });
+    }
+    return res.json({ ok: true, code: outcome.code, message: outcome.message });
+  } catch (err: unknown) {
+    console.error('[parent-link] request error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'LINK_FAILED', message: 'Could not send the link request. Please retry.' });
+  }
+});
+
+app.post('/api/parent-link/respond', requireSupabaseAuth, parentLinkLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Linking needs SUPABASE_SERVICE_ROLE_KEY on the server. Set it and retry.',
+      });
+    }
+    const childUid = sanitizeString(req.body?.childUid, 120);
+    const requestId = sanitizeString(req.body?.requestId, 120);
+    const accept = req.body?.accept === true;
+    if (!childUid || !requestId) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'childUid and requestId are required.' });
+    }
+    // H4 (consent): ONLY the child themself — the signed-in owner of childUid —
+    // may accept or decline. The old code accepted a self-asserted childUid from
+    // an unauthenticated call, so anyone holding a (world-readable, H3) request
+    // id could force-link a parent to a child without the child's consent.
+    const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '');
+    if (!callerId || callerId !== childUid) {
+      return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'Only the student can accept or decline their own link requests.' });
+    }
+    const { data: childRow } = await supabase.from('profiles').select(LINK_PROFILE_COLS).eq('id', childUid).maybeSingle();
+    const incoming = (childRow as { incoming_child_requests?: { id: string; parentId?: string }[] } | null)?.incoming_child_requests || [];
+    const target = incoming.find((r) => r.id === requestId);
+    let parentRow: unknown = null;
+    if (target?.parentId) {
+      const { data } = await supabase.from('profiles').select(LINK_PROFILE_COLS).eq('id', target.parentId).maybeSingle();
+      parentRow = data || null;
+    }
+    const outcome = planLinkResponse(
+      (childRow as unknown as Parameters<typeof planLinkResponse>[0]) || null,
+      (parentRow as unknown as Parameters<typeof planLinkResponse>[1]) || null,
+      requestId,
+      accept
+    );
+    if (!outcome.ok) {
+      return res.status(400).json({ ok: false, code: outcome.code, message: outcome.message });
+    }
+    // ok outcomes always carry the child patch (see planLinkResponse).
+    const writes: PromiseLike<unknown>[] = [
+      supabase.from('profiles').update(outcome.childPatch!).eq('id', childUid) as unknown as PromiseLike<unknown>,
+    ];
+    if (outcome.parentPatch && target?.parentId) {
+      writes.push(
+        supabase.from('profiles').update(outcome.parentPatch).eq('id', target.parentId) as unknown as PromiseLike<unknown>
+      );
+    }
+    const results = (await Promise.all(writes)) as { error?: unknown }[];
+    const upErr = results.find((r) => r?.error)?.error;
+    if (upErr) {
+      if (linkColumnsMissing(upErr)) {
+        return res.status(503).json({
+          ok: false,
+          code: 'LINK_UNAVAILABLE',
+          message: 'Parent linking is not set up on this backend yet (migration 015). Ask the admin to apply it.',
+        });
+      }
+      console.error('[parent-link] respond persist failed:', (upErr as { message?: string })?.message);
+      return res.status(500).json({ ok: false, code: 'PERSIST_FAILED', message: 'Could not save your response. Please retry.' });
+    }
+    return res.json({ ok: true, code: outcome.code, message: outcome.message });
+  } catch (err: unknown) {
+    console.error('[parent-link] respond error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'LINK_FAILED', message: 'Could not save your response. Please retry.' });
+  }
+});
+
+// ---------------------------------------------------------------------------
 // MARKETPLACE purchase — confirms an order and (if configured) sends a receipt
 // email. Item authoring/ownership is enforced client-side + RLS; this endpoint is
 // a confirmation hook. Fire a receipt to the buyer's email if present.
@@ -3517,20 +3883,37 @@ app.delete('/api/auth/account', async (req: Request, res: Response) => {
 // (checklist item 8 — background jobs).
 app.post(
   '/api/marketplace/purchase',
+  requireSupabaseAuth,
+  purchaseLimiter,
   validate(purchaseBodyDto) as unknown as (req: Request, res: Response, next: NextFunction) => void,
-  (req: Request, res: Response) => {
+  async (req: Request, res: Response) => {
     const { email, itemTitle, price } = req.body as PurchaseBody;
-    jobQueue.enqueue('send-email', {
-      email,
+    // M5: this endpoint used to mail a receipt to ANY address from the
+    // platform's sender with unescaped item fields — a spam relay + HTML
+    // injection. Receipts now go only to the signed-in buyer's own address,
+    // and every interpolated field is escaped.
+    const buyerEmail = String((req as Request & { user?: { email?: string } }).user?.email || '').trim().toLowerCase();
+    if (!buyerEmail || buyerEmail !== String(email || '').trim().toLowerCase()) {
+      return res.status(403).json({
+        ok: false,
+        error: 'Receipts can only be sent to your own account email address.',
+      });
+    }
+    const safeTitle = escapeHtml(itemTitle).slice(0, 300);
+    const safePrice = escapeHtml(price || 'Free').slice(0, 50);
+    // M7: await the send on serverless (the in-process queue can vanish there);
+    // elsewhere the durable drain handles it. The response says what happened.
+    const mailed = await jobQueue.enqueueAndWait('send-email', {
+      email: buyerEmail,
       subject: `Your School-Connect purchases: ${itemTitle.slice(0, 60)}`,
       html: `<div style="font-family:sans-serif;padding:16px">
       <h2>Purchase confirmed 🎉</h2>
-      <p>Thanks! You've added <strong>${itemTitle}</strong> to your library.</p>
-      <p>Price: <strong>${price || 'Free'}</strong></p>
+      <p>Thanks! You've added <strong>${safeTitle}</strong> to your library.</p>
+      <p>Price: <strong>${safePrice}</strong></p>
       <p>Access it anytime from <strong>Browse Study Materials</strong>.</p>
     </div>`,
     });
-    res.json({ ok: true, queued: true });
+    res.json({ ok: true, queued: true, mailed });
   }
 );
 
@@ -3544,9 +3927,14 @@ app.post(
 //    Network tab during a test.
 //
 //  - POST /api/tests/:testId/submit → accepts the student's responses and
-//    EVALUATES on the server (answers never leave the server). The client never
-//    receives the answer key; it only receives the score summary + per-question
-//    correctness already mapped to the submitted option indices.
+//    EVALUATES on the server (answers never leave the server BEFORE submit).
+//    After a completed attempt the client receives the score summary +
+//    per-question correctness + the solutions for THOSE questions only, so the
+//    review screen can show what was right (an attempt is over — there is
+//    nothing left to cheat on). Submit requires a signed-in user (H1 —
+//    otherwise anyone could harvest every test's solutions), scores with the
+//    DB marking scheme (M1), and flags overtime attempts against the test's
+//    duration on the server clock (M15).
 //
 // Both endpoints require Supabase to be configured. In demo mode they return a
 // clear message so the frontend falls back gracefully.
@@ -3571,9 +3959,15 @@ app.post('/api/tests/:testId/start', async (req: Request, res: Response) => {
           'No Supabase credentials on the server. Set SUPABASE_URL + SUPABASE_ANON_KEY (or SUPABASE_SERVICE_ROLE_KEY) to serve real tests, or run in demo mode instead.',
       });
     }
-    // Fetch the test metadata (no answers).
-    const { data: test, error: tErr } = await supabase.from('tests').select('id,title,duration_minutes,total_marks,target_exam,test_type,subject,chapter,year,instructions,difficulty').eq('id', testId).maybeSingle();
+    // Fetch the test metadata (no answers). M8: this route is public by design
+    // (question text is the product), but it must only serve PUBLIC tests —
+    // drafts/private tests stay 404 here even when the service-role fallback
+    // client is in use (it bypasses RLS).
+    const { data: test, error: tErr } = await supabase.from('tests').select('id,title,duration_minutes,total_marks,target_exam,test_type,subject,chapter,year,instructions,difficulty,is_public,deleted_at').eq('id', testId).maybeSingle();
     if (tErr || !test) return res.status(404).json({ error: 'Not Found', message: 'Test not found.' });
+    if ((test as any).is_public === false || (test as any).deleted_at) {
+      return res.status(404).json({ error: 'Not Found', message: 'Test not found.' });
+    }
 
     // Fetch the questions WITHOUT answer columns.
     const { data: qRows, error: qErr } = await supabase.from('questions').select(ANSWER_COLUMNS_REMOVED).eq('test_id', testId);
@@ -3604,10 +3998,14 @@ app.post('/api/tests/:testId/start', async (req: Request, res: Response) => {
   }
 });
 
-app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
+app.post('/api/tests/:testId/submit', requireSupabaseAuth, submitLimiter, async (req: Request, res: Response) => {
   try {
     const testId = sanitizeString(req.params.testId, 120);
     const responses = req.body?.responses || {};
+    // M1: the marking scheme comes from the DB (tests.marks_per_question /
+    // tests.negative_marks, migration 017) — NEVER from the request. The old
+    // code clamped a client-sent scheme, which still let anyone inflate
+    // maxScore/score. req.body.marksPerQuestion / negativeMarks are ignored.
     const supabase = getSupabaseRest();
 
     // FIX (A5.2): every failure path answers with `evaluated: false` + a stable
@@ -3622,10 +4020,38 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
       });
     }
 
+    // M15: server-side time check. /start hands the client a server timestamp and
+    // the client carries it back here as `startedAt`; elapsed time is measured on
+    // THIS clock against the test's duration_minutes (+120s grace for the final
+    // request to land). An overtime attempt is still scored (never silently
+    // dropped) but flagged, so review screens + analytics can say so honestly.
+    const startedAtMs = Date.parse(String(req.body?.startedAt || ''));
+    let timeLimitSeconds: number | null = null;
+    let overtime = false;
+    let testMeta: { duration_minutes?: unknown; marks_per_question?: unknown; negative_marks?: unknown; } | null = null;
+    try {
+      const { data: testRow } = await supabase
+        .from('tests')
+        .select('id,duration_minutes,marks_per_question,negative_marks')
+        .eq('id', testId)
+        .maybeSingle();
+      testMeta = (testRow as { duration_minutes?: unknown; marks_per_question?: unknown; negative_marks?: unknown } | null) || null;
+      const durationMin = Number(testMeta?.duration_minutes);
+      if (Number.isFinite(durationMin) && durationMin > 0) {
+        timeLimitSeconds = Math.round(durationMin * 60);
+        if (Number.isFinite(startedAtMs)) {
+          const elapsedSec = (Date.now() - startedAtMs) / 1000;
+          if (elapsedSec > timeLimitSeconds + 120) overtime = true;
+        }
+      }
+    } catch {
+      // A failed duration lookup must never block scoring — proceed unflagged.
+    }
+
     // Fetch the full answer key SERVER-SIDE only. The anon key cannot read these
     // columns (migration 004 revokes them), which is exactly why this endpoint
     // requires the service-role key.
-    const { data: qRows, error: qErr } = await supabase.from('questions').select('id,subject,question_type,correct_option_index,numerical_answer,numerical_tolerance,explanation').eq('test_id', testId);
+    const { data: qRows, error: qErr } = await supabase.from('questions').select('id,subject,question_type,correct_option_index,numerical_answer,numerical_tolerance,explanation,marks,negative_marks').eq('test_id', testId);
     if (qErr) {
       console.error('[Test Submit] answer key fetch failed:', qErr.message);
       return res.status(503).json({
@@ -3644,6 +4070,16 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
       });
     }
 
+    // M1: test-level scheme from the DB row (migration 017), clamped
+    // defensively — a corrupt row can only shrink inside 0..10. Missing test
+    // row (ad-hoc practice sets) falls back to the 4/1 JEE default.
+    const dbMark = (v: unknown, dflt: number) => {
+      const n = typeof v === 'number' ? v : Number(v);
+      return Number.isFinite(n) ? Math.min(10, Math.max(0, n)) : dflt;
+    };
+    // Reuses the test row already fetched for the M15 time check above.
+    const schemePlus = testMeta ? dbMark(testMeta.marks_per_question, 4) : 4;
+    const schemeMinus = testMeta ? dbMark(testMeta.negative_marks, 1) : 1;
     const answerMap: Record<string, any> = {};
     for (const r of (qRows || [])) {
       const p: any = r;
@@ -3653,6 +4089,8 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
         numericalTolerance: p.numerical_tolerance || 0,
         questionType: p.question_type || 'single_correct',
         explanation: p.explanation,
+        plus: schemePlus,
+        minus: schemeMinus,
       };
     }
 
@@ -3664,7 +4102,7 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
       const s = responses[qid];
       const subj = (qRows as any[]).find((r) => r.id === qid)?.subject || 'General';
       if (!subjectScores[subj]) subjectScores[subj] = { attempted: 0, correct: 0, score: 0, total: 0 };
-      subjectScores[subj].total += 4;
+      subjectScores[subj].total += ans.plus;
 
       // Correctness for MCQ (single_correct / assertion_reason) uses
       // correct_option_index; for 'numerical' it compares the numeric answer
@@ -3681,13 +4119,13 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
       if (isCorrect) {
         subjectScores[subj].attempted += 1;
         perQuestion[qid] = { isCorrect: true };
-        correct += 1; score += 4;
-        subjectScores[subj].correct += 1; subjectScores[subj].score += 4;
+        correct += 1; score += ans.plus;
+        subjectScores[subj].correct += 1; subjectScores[subj].score += ans.plus;
       } else if (s && (typeof s.selectedOption === 'number' || typeof s.numericalAnswer === 'number')) {
         subjectScores[subj].attempted += 1;
         perQuestion[qid] = { isCorrect: false };
-        incorrect += 1; score -= 1;
-        subjectScores[subj].score -= 1;
+        incorrect += 1; score -= ans.minus;
+        subjectScores[subj].score -= ans.minus;
       } else {
         unattempted += 1;
         perQuestion[qid] = { isCorrect: false };
@@ -3696,7 +4134,7 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
 
     const totalQuestions = Object.keys(answerMap).length;
     const attempted = correct + incorrect;
-    const maxScore = totalQuestions * 4;
+    const maxScore = Object.values(answerMap).reduce((sum: number, a: any) => sum + (a.plus || 0), 0);
     const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
 
     // REAL percentile: rank this score against all existing completed attempts
@@ -3720,14 +4158,24 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
     }
 
     // The per-question correctness is returned so the client can highlight
-    // correct/incorrect AFTER submission, but the actual answer text/indices
-    // are NOT sent — only whether each submitted choice was right.
+    // correct/incorrect AFTER submission. The solutions for the attempted
+    // questions ride along too — the attempt is over, so showing the key in
+    // the review screen leaks nothing (before submit the key never leaves).
+    const solutions: Record<string, { correctOptionIndex?: number | null; numericalAnswer?: number | null; explanation?: string | null }> = {};
+    for (const [qid, ans] of Object.entries(answerMap)) {
+      solutions[qid] = {
+        correctOptionIndex: typeof ans.correct === 'number' ? ans.correct : null,
+        numericalAnswer: typeof ans.numericalAnswer === 'number' ? ans.numericalAnswer : null,
+        explanation: typeof ans.explanation === 'string' ? ans.explanation : null,
+      };
+    }
     res.json({
       evaluated: true,
       result: {
         totalQuestions, attemptedQuestions: attempted, correctAnswers: correct,
         incorrectAnswers: incorrect, unattempted, score, maxScore, accuracy, percentile,
-        subjectScores, perQuestionCorrectness: perQuestion,
+        subjectScores, perQuestionCorrectness: perQuestion, solutions,
+        overtime, timeLimitSeconds,
       },
     });
   } catch (err: any) {
@@ -3738,6 +4186,65 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
       error: 'Server Error',
       message: 'Could not evaluate test. Your answers were not scored — please retry.',
     });
+  }
+});
+
+// ---------------------------------------------------------------------------
+// PYQ self-check — one question at a time.
+//
+// The PYQ bank arrives without answers (same anti-cheat rule as tests), so a
+// self-check must ask the server AFTER answering. This evaluates a single
+// question and returns the verdict + solution for THAT question only —
+// requesting the key without an attempted question is not possible.
+// ---------------------------------------------------------------------------
+app.post('/api/pyq/check', requireSupabaseAuth, pyqCheckLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Answer checking needs SUPABASE_SERVICE_ROLE_KEY on the server.',
+      });
+    }
+    const questionId = sanitizeString(req.body?.questionId, 120);
+    if (!questionId) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'questionId is required.' });
+    }
+    const { data, error } = await supabase
+      .from('questions')
+      .select('id,question_type,correct_option_index,numerical_answer,numerical_tolerance,explanation')
+      .eq('id', questionId)
+      .maybeSingle();
+    if (error || !data) {
+      return res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'That question is not on the server.' });
+    }
+    const row = data as {
+      question_type?: string; correct_option_index?: number | null;
+      numerical_answer?: number | null; numerical_tolerance?: number | null; explanation?: string | null;
+    };
+    const qType = row.question_type || 'single_correct';
+    const sel = req.body?.selectedOption;
+    const num = req.body?.numericalAnswer;
+    let isCorrect = false;
+    if (qType === 'numerical') {
+      const given = typeof num === 'number' ? num : Number(num);
+      isCorrect =
+        Number.isFinite(given) &&
+        Math.abs(given - (Number(row.numerical_answer) || 0)) <= (Number(row.numerical_tolerance) || 0);
+    } else {
+      isCorrect = typeof sel === 'number' && sel === row.correct_option_index;
+    }
+    res.json({
+      ok: true,
+      isCorrect,
+      correctOptionIndex: typeof row.correct_option_index === 'number' ? row.correct_option_index : null,
+      numericalAnswer: typeof row.numerical_answer === 'number' ? Number(row.numerical_answer) : null,
+      explanation: typeof row.explanation === 'string' ? row.explanation : null,
+    });
+  } catch (err: unknown) {
+    console.error('[PYQ Check Error]:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'CHECK_FAILED', message: 'Could not check that answer. Please retry.' });
   }
 });
 
@@ -3810,17 +4317,20 @@ export function getSupabaseAnonRest(): SupabaseClient | null {
 // In-memory LRU+TTL by default. When REDIS_URL is set, the same KVStore
 // interface is backed by Redis so multiple server instances share one cache.
 // ioredis is loaded lazily via require() so it stays an optional dependency.
-let kvStore: import('./src/server/core').KVStore = new MemoryKVStore(500);
+let kvStore: import('./src/server/core').KVStore = new MemoryKVStore(2000);
 const REDIS_URL = envValue('REDIS_URL');
 if (REDIS_URL) {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const { default: Redis } = require('ioredis') as { default: new (url: string) => RedisLike };
+    // M2: this file is ESM ("type": "module"), so a bare require() ALWAYS threw
+    // ReferenceError — Redis silently never engaged even with REDIS_URL +
+    // ioredis installed. Load it through a proper require shim instead.
+    const nodeRequire = createRequire(import.meta.url);
+    const { default: Redis } = nodeRequire('ioredis') as { default: new (url: string) => RedisLike };
     kvStore = redisKVStore(new Redis(REDIS_URL), 'sc:');
     console.info('[cache] Redis store enabled (REDIS_URL is set).');
   } catch (err: any) {
     console.warn('[cache] REDIS_URL is set but ioredis is not installed — using in-memory cache:', err?.message || err);
-    kvStore = new MemoryKVStore(500);
+    kvStore = new MemoryKVStore(2000);
   }
 }
 
@@ -3870,11 +4380,6 @@ async function resolveSupabaseUser(token: string): Promise<AuthedUser | null> {
   return value;
 }
 
-const requireSupabaseAuth = requireAuth(resolveSupabaseUser) as unknown as (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => void;
 
 // --- Paginated + sorted data API (features 5 + 6), cached (feature 7) --------
 // Clean architecture (checklist item 1): controller → service → repository,
@@ -3883,6 +4388,10 @@ const requireSupabaseAuth = requireAuth(resolveSupabaseUser) as unknown as (
 app.get(
   '/api/data/:collection',
   requireSupabaseAuth,
+  // C1: this endpoint reads through the SERVICE-ROLE client (bypasses RLS and
+  // the answer-column grants), so any authenticated user could dump the answer
+  // key, every profile and every attempt. Admin-only now.
+  requireRole('institution_admin') as unknown as (req: Request, res: Response, next: NextFunction) => void,
   validate(dataQueryDto, 'query') as unknown as (req: Request, res: Response, next: NextFunction) => void,
   makeDataController({ getClient: getSupabaseRest, store: kvStore })
 );
@@ -3915,6 +4424,37 @@ app.get(
 // --- File uploads (feature 4): multer → Firebase (preferred) or Supabase Storage --
 // Default size matches the chat UI's stated 10 MB limit (see validateUploadFile
 // in uploadService.ts); UPLOAD_MAX_SIZE_MB overrides when a deployment sets it.
+/**
+ * M4 — sign a private-bucket object with the service-role key. Returns the
+ * absolute signed URL + ISO expiry, or null when signing fails.
+ */
+async function createSignedUploadUrl(
+  supabaseUrl: string,
+  serviceKey: string,
+  bucket: string,
+  objectPath: string,
+  expiresInSeconds: number
+): Promise<{ url: string; expiresAt: string } | null> {
+  try {
+    const resp = await fetch(`${supabaseUrl}/storage/v1/object/sign/${bucket}/${objectPath}`, {
+      method: 'POST',
+      headers: {
+        apikey: serviceKey,
+        Authorization: `Bearer ${serviceKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ expiresIn: Math.max(60, Math.floor(expiresInSeconds)) }),
+    });
+    if (!resp.ok) return null;
+    const data = (await resp.json().catch(() => null)) as { signedURL?: string } | null;
+    if (!data?.signedURL) return null;
+    const url = data.signedURL.startsWith('http') ? data.signedURL : `${supabaseUrl}${data.signedURL}`;
+    return { url, expiresAt: new Date(Date.now() + expiresInSeconds * 1000).toISOString() };
+  } catch {
+    return null;
+  }
+}
+
 const UPLOAD_MAX_MB = Math.max(1, Number(process.env.UPLOAD_MAX_SIZE_MB) || 10);
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -3929,7 +4469,13 @@ const upload = multer({
       file.mimetype.startsWith('video/') ||
       file.mimetype.startsWith('audio/');
     if (ok) cb(null, true);
-    else cb(new Error('Only images, PDF, short video or audio files are allowed.'));
+    else {
+      // L5: the handler matched on a stale 'Only PNG' message prefix, so this
+      // rejection fell through to a 500. A stable code survives rewording.
+      const err = new Error('Only images, PDF, short video or audio files are allowed.') as Error & { code?: string };
+      err.code = 'INVALID_FILE_TYPE';
+      cb(err);
+    }
   },
 });
 
@@ -3942,10 +4488,12 @@ app.post(
       const file = (req as any).file as Express.Multer.File | undefined;
       if (!file) throw ApiError.badRequest('Attach a file in the "file" field (multipart/form-data).');
 
-      // Per-user folder + timestamp keeps names collision-free; sanitize the
-      // client-supplied filename so it cannot escape the object path.
-      const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80) || 'file';
-      const objectPath = `${(req as any).user?.id || 'anon'}/${Date.now()}-${safeName}`;
+      // Per-user folder + timestamp + crypto suffix keeps names collision-free AND
+      // unguessable (M4: the old `<userId>/<timestamp>-<name>` layout was
+      // enumerable, so "private" uploads were one guess away). The filename is
+      // sanitized so it cannot escape the object path.
+      const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-60) || 'file';
+      const objectPath = `${(req as any).user?.id || 'anon'}/${Date.now()}-${crypto.randomBytes(8).toString('base64url')}-${safeName}`;
 
       // Tarika 1 (file storage on Firebase): try Firebase Storage first when it
       // is configured (bigger free file quota). On any failure — or when it is
@@ -4002,8 +4550,8 @@ app.post(
         throw new ApiError(resp.status === 400 ? 400 : 502, `Storage upload failed: ${detail}`);
       }
 
-      // Only the URL is persisted by callers (e.g. avatar/profile updates) —
-      // the binary itself lives in Supabase Storage, never in Postgres.
+      // Only the URL is persisted by callers — the binary itself lives in
+      // Supabase Storage, never in Postgres.
       // The audit write is non-critical → background queue (checklist item 8).
       jobQueue.enqueue('upload-audit', {
         actorId: (req as any).user?.id || 'anon',
@@ -4011,10 +4559,19 @@ app.post(
         path: `${bucket}/${objectPath}`,
         size: file.size,
       });
+      // M4: uploads live in a PRIVATE bucket and go out as time-boxed SIGNED
+      // urls — the old code returned world-readable /object/public/ links that
+      // never expired. Chat attachments get a long window (400 days) so history
+      // keeps working; GET /api/uploads/signed re-issues afterwards.
+      const signed = await createSignedUploadUrl(url, key, bucket, objectPath, 400 * 24 * 3600);
+      if (!signed) {
+        throw new ApiError(502, 'Storage upload succeeded but the download link could not be signed.');
+      }
       res.status(201).json({
         ok: true,
-        url: `${url}/storage/v1/object/public/${bucket}/${objectPath}`,
-        path: `${bucket}/${objectPath}`,
+        url: signed.url,
+        expiresAt: signed.expiresAt,
+        path: objectPath,
         size: file.size,
         mimetype: file.mimetype,
         storage: 'supabase',
@@ -4024,7 +4581,7 @@ app.post(
         next(ApiError.payloadTooLarge(`File exceeds the ${UPLOAD_MAX_MB} MB limit.`));
         return;
       }
-      if (err instanceof Error && err.message.startsWith('Only PNG')) {
+      if (err instanceof Error && (err as Error & { code?: string }).code === 'INVALID_FILE_TYPE') {
         next(ApiError.badRequest(err.message));
         return;
       }
@@ -4032,6 +4589,57 @@ app.post(
     }
   }
 );
+
+// ---------------------------------------------------------------------------
+// M4 — re-sign an upload URL whose window expired. The caller must own the
+// object (path starts with their user id) OR be a participant of the channel
+// the attachment was shared in (channelId is verified against membership, so a
+// picked-up path alone buys nothing without belonging to the conversation).
+// ---------------------------------------------------------------------------
+app.get('/api/uploads/signed', requireSupabaseAuth, async (req: Request, res: Response) => {
+  try {
+    const caller = (req as Request & { user?: { id?: string } }).user;
+    const callerId = String(caller?.id || '');
+    const objectPath = String(req.query.path || '').trim();
+    const channelId = String(req.query.channelId || '').trim();
+    if (!callerId) return res.status(401).json({ ok: false, error: 'Authentication required.' });
+    if (!objectPath || objectPath.includes('..') || objectPath.length > 300) {
+      return res.status(400).json({ ok: false, error: 'A valid object path is required.' });
+    }
+    const url = (envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL')).replace(/\/+$/, '');
+    const key = envValue('SUPABASE_SERVICE_ROLE_KEY');
+    const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'uploads';
+    if (!url || !key) {
+      return res.status(503).json({ ok: false, error: 'Upload signing is not configured on this server.' });
+    }
+
+    let allowed = objectPath === callerId || objectPath.startsWith(`${callerId}/`);
+    if (!allowed && channelId) {
+      const admin = getSupabaseRest();
+      if (admin) {
+        const { data: ch } = await admin
+          .from('chat_channels')
+          .select('id,participant_ids,moderator_id')
+          .eq('id', channelId)
+          .maybeSingle();
+        const row = ch as { participant_ids?: string[]; moderator_id?: string } | null;
+        const parts = Array.isArray(row?.participant_ids) ? row!.participant_ids! : [];
+        allowed = parts.includes(callerId) || row?.moderator_id === callerId;
+      }
+    }
+    if (!allowed) {
+      return res.status(403).json({ ok: false, error: 'You do not have access to this file.' });
+    }
+    const signed = await createSignedUploadUrl(url, key, bucket, objectPath, 400 * 24 * 3600);
+    if (!signed) {
+      return res.status(502).json({ ok: false, error: 'The file link could not be renewed.' });
+    }
+    res.json({ ok: true, ...signed });
+  } catch (err) {
+    console.error('[uploads/signed] Error:', (err as Error)?.message || err);
+    res.status(500).json({ ok: false, error: 'Could not renew the file link.' });
+  }
+});
 
 // --- Background workers (checklist item 8) -----------------------------------
 // Non-critical side effects run off the request path. The in-process queue
@@ -4070,7 +4678,7 @@ jobQueue.register(
 
 
 // 7. Connect AI Chat endpoint
-app.post('/api/ai/chat', async (req: Request, res: Response) => {
+app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
   try {
     const rawMessage = req.body?.message;
     const rawImage = req.body?.image; // { data: string, mimeType: string, fileName?: string }
@@ -4200,7 +4808,7 @@ app.post('/api/ai/chat', async (req: Request, res: Response) => {
         history: rawHistory.slice(-2),
         imageSig: imagePreviewSignature,
       },
-      (req.ip || 'anon'), // req.ip can be undefined; default to 'anon'
+      aiBudgetKey(req),
       async () => {
         const ai = getAIClient();
         if (!ai) {
@@ -4509,7 +5117,7 @@ const localWeaknessAnalysis = (input: {
 };
 
 // 8. Proactive Weakness Analysis endpoint
-app.post('/api/ai/weakness-analysis', async (req: Request, res: Response) => {
+app.post('/api/ai/weakness-analysis', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   try {
     const rawAttempt = req.body?.testAttempt || {};
     const rawProfile = req.body?.userProfile || {};
@@ -4609,7 +5217,7 @@ Provide a structured JSON response with:
 });
 
 // 9. Smart Spaced Repetition Revision Generator
-app.post('/api/ai/smart-revision', async (req: Request, res: Response) => {
+app.post('/api/ai/smart-revision', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   try {
     const rawProfile = req.body?.userProfile || {};
     const targetExam = sanitizeString(rawProfile.targetExam || 'JEE Main', 50);
@@ -4748,7 +5356,7 @@ const normaliseStudyContent = (parsed: Record<string, any>) => {
   return { cards, mindmap };
 };
 
-app.post('/api/ai/study-content', async (req: Request, res: Response) => {
+app.post('/api/ai/study-content', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   try {
     const topic = sanitizeString(req.body?.topic, 160);
     const subject = sanitizeString(req.body?.subject || 'Physics', 40);
@@ -4896,7 +5504,7 @@ const localProgressReport = (input: {
 };
 
 // 10. Parent / Institution Progress Guard Report
-app.post('/api/ai/progress-report', async (req: Request, res: Response) => {
+app.post('/api/ai/progress-report', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   try {
     const studentName = sanitizeString(req.body?.studentName || 'Student', 100);
     const recipientType = sanitizeString(req.body?.recipientType || 'parent', 20);
@@ -4943,7 +5551,7 @@ Return valid JSON with keys:
 });
 
 // 11. Explain Question Step-by-Step endpoint
-app.post('/api/ai/explain-question', async (req: Request, res: Response) => {
+app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   const subject = sanitizeString(req.body?.subject || 'Physics', 50);
   try {
     const questionText = sanitizeString(req.body?.questionText, 3000);

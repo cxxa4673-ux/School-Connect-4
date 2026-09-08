@@ -7,8 +7,6 @@ interface NCERTChapterData {
   title: string;
   subject: 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology';
   classLevel: 'Class 12' | 'Class 11';
-  keyLinesCount: number;
-  exemplarCount: number;
   aiTrapWarning: string;
   readSnippet: string;
   highYieldPoints: string[];
@@ -34,8 +32,6 @@ export const NCERTHub: React.FC = () => {
       title: 'Ray Optics and Optical Instruments (Chapter 9)',
       subject: 'Physics',
       classLevel: 'Class 12',
-      keyLinesCount: 38,
-      exemplarCount: 16,
       aiTrapWarning: 'Sign convention in Lens Maker equation & total internal reflection critical angle derivations are frequent NTA traps.',
       readSnippet: 'Light travels along a straight line in a homogeneous transparent medium. Refraction at spherical surfaces connects object distance u, image distance v, and radii of curvature R.',
       highYieldPoints: [
@@ -57,8 +53,6 @@ export const NCERTHub: React.FC = () => {
       title: 'Electrostatic Potential and Capacitance (Chapter 2)',
       subject: 'Physics',
       classLevel: 'Class 12',
-      keyLinesCount: 34,
-      exemplarCount: 18,
       aiTrapWarning: 'Dielectric insertion with battery connected vs disconnected cases change Energy and Potential differently.',
       readSnippet: 'Electric potential at any point is the work done by external agent in bringing unit positive charge from infinity to that point without acceleration.',
       highYieldPoints: [
@@ -80,8 +74,6 @@ export const NCERTHub: React.FC = () => {
       title: 'Current Electricity & Kirchhoff’s Rules (Chapter 3)',
       subject: 'Physics',
       classLevel: 'Class 12',
-      keyLinesCount: 30,
-      exemplarCount: 15,
       aiTrapWarning: 'Temperature coefficient of resistance (alpha) is positive for conductors and negative for semiconductors.',
       readSnippet: 'Electric current across an area is the net rate of flow of charge. Drift velocity v_d = -eEτ/m relates macroscopic current to microscopic carrier motion.',
       highYieldPoints: [
@@ -104,8 +96,6 @@ export const NCERTHub: React.FC = () => {
       title: 'Aldehydes, Ketones and Carboxylic Acids (Chapter 12)',
       subject: 'Chemistry',
       classLevel: 'Class 12',
-      keyLinesCount: 45,
-      exemplarCount: 22,
       aiTrapWarning: 'Nucleophilic addition-elimination mechanism with ammonia derivatives and Aldol condensation vs Cannizzaro distinction.',
       readSnippet: 'Carbonyl compounds undergo nucleophilic addition reactions due to electrophilic carbonyl carbon. Alpha-hydrogens are acidic due to resonance stabilization of enolate ion.',
       highYieldPoints: [
@@ -126,8 +116,6 @@ export const NCERTHub: React.FC = () => {
       title: 'Coordination Compounds & Crystal Field Theory (Chapter 9)',
       subject: 'Chemistry',
       classLevel: 'Class 12',
-      keyLinesCount: 36,
-      exemplarCount: 19,
       aiTrapWarning: 'Spectrochemical series order (I⁻ < Br⁻ < S²⁻ < Cl⁻ < NO₃⁻ < F⁻ < OH⁻ < C₂O₄²⁻ < H₂O < NCS⁻ < EDTA⁴⁻ < NH₃ < en < CN⁻ < CO).',
       readSnippet: 'Werner’s coordination theory distinguishes primary ionizable valency from secondary non-ionizable directional valency.',
       highYieldPoints: [
@@ -150,8 +138,6 @@ export const NCERTHub: React.FC = () => {
       title: 'Integrals & Definite Integral Properties (Chapter 7)',
       subject: 'Mathematics',
       classLevel: 'Class 12',
-      keyLinesCount: 28,
-      exemplarCount: 20,
       aiTrapWarning: 'King property ∫[a,b] f(x) dx = ∫[a,b] f(a+b-x) dx and Leibniz rule for differentiation under integral sign.',
       readSnippet: 'Integration is the inverse process of differentiation. Definite integrals represent the signed area under a curve.',
       highYieldPoints: [
@@ -174,8 +160,6 @@ export const NCERTHub: React.FC = () => {
       title: 'Principles of Inheritance and Variation (Chapter 5)',
       subject: 'Biology',
       classLevel: 'Class 12',
-      keyLinesCount: 42,
-      exemplarCount: 24,
       aiTrapWarning: 'Exceptions to Mendelian laws: Incomplete dominance in Antirrhinum (1:2:1) and Co-dominance in ABO blood grouping.',
       readSnippet: 'Genetics deals with the inheritance, as well as the variation of characters from parents to offspring. Mendel conducted hybridisation experiments on garden peas for 7 years.',
       highYieldPoints: [
@@ -198,8 +182,6 @@ export const NCERTHub: React.FC = () => {
       title: 'Laws of Motion & Friction (Chapter 5)',
       subject: 'Physics',
       classLevel: 'Class 11',
-      keyLinesCount: 32,
-      exemplarCount: 16,
       aiTrapWarning: 'Static friction is self-adjusting with maximum value f_s(max) = μ_s N. Kinetic friction f_k = μ_k N is constant.',
       readSnippet: 'Newton’s second law states that the rate of change of momentum of a body is directly proportional to the applied force and takes place in the direction in which the force acts.',
       highYieldPoints: [
@@ -220,8 +202,6 @@ export const NCERTHub: React.FC = () => {
       title: 'Work, Energy and Power & Collisions (Chapter 6)',
       subject: 'Physics',
       classLevel: 'Class 11',
-      keyLinesCount: 29,
-      exemplarCount: 14,
       aiTrapWarning: 'Work done by conservative forces along a closed loop is zero. Kinetic energy is not conserved in inelastic collisions.',
       readSnippet: 'Work-Energy theorem states that the change in kinetic energy of a particle is equal to the net work done on it by all forces.',
       highYieldPoints: [
@@ -244,8 +224,6 @@ export const NCERTHub: React.FC = () => {
       title: 'Chemical Bonding and Molecular Structure (Chapter 4)',
       subject: 'Chemistry',
       classLevel: 'Class 11',
-      keyLinesCount: 40,
-      exemplarCount: 20,
       aiTrapWarning: 'VSEPR bond angles (e.g. NH₃ is 107°, H₂O is 104.5° due to lone pair-lone pair repulsions) and MOT bond orders.',
       readSnippet: 'Attractive forces which hold various constituents together in different chemical species are called chemical bonds.',
       highYieldPoints: [
@@ -268,8 +246,6 @@ export const NCERTHub: React.FC = () => {
       title: 'Trigonometric Functions & General Solutions (Chapter 3)',
       subject: 'Mathematics',
       classLevel: 'Class 11',
-      keyLinesCount: 30,
-      exemplarCount: 18,
       aiTrapWarning: 'Quadrant signs: ASTC rule (All, Sin, Tan, Cos) and transformation formulas sin A + sin B = 2 sin((A+B)/2) cos((A-B)/2).',
       readSnippet: 'Trigonometric functions are periodic functions. Angles measured in radians correspond to arc length divided by radius.',
       highYieldPoints: [
@@ -292,8 +268,6 @@ export const NCERTHub: React.FC = () => {
       title: 'Cell: The Unit of Life & Cell Cycle (Chapter 8 & 10)',
       subject: 'Biology',
       classLevel: 'Class 11',
-      keyLinesCount: 44,
-      exemplarCount: 22,
       aiTrapWarning: 'Difference between Mitosis Metaphase (chromosomes align on single plate) and Meiosis I Metaphase I (homologous pairs align on double plate).',
       readSnippet: 'Cell is the fundamental structural and functional unit of all living organisms. Rudolf Virchow explained Omnis cellula-e cellula.',
       highYieldPoints: [
@@ -334,7 +308,7 @@ export const NCERTHub: React.FC = () => {
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
               NCERT Textbook & Exemplar Hub
             </span>
-            <span className="text-xs text-slate-400 font-mono">100% NTA & CBSE Syllabus Aligned</span>
+            <span className="text-xs text-slate-400 font-mono">{ncertChapters.length} curated chapter capsules (growing)</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
             Line-by-Line NCERT Highlights & Exemplars
@@ -422,7 +396,7 @@ export const NCERTHub: React.FC = () => {
                     {ch.subject} • {ch.classLevel}
                   </span>
                   <span className="text-xs font-mono text-slate-400">
-                    {ch.keyLinesCount} High-Yield Lines
+                    {ch.highYieldPoints.length} High-Yield Points
                   </span>
                 </div>
 
@@ -439,7 +413,7 @@ export const NCERTHub: React.FC = () => {
               </div>
 
               <div className="flex items-center justify-between pt-3 border-t border-slate-800 text-xs">
-                <span className="text-slate-400 font-mono">{ch.exemplarCount} Exemplar Problems</span>
+                <span className="text-slate-400 font-mono">{ch.exemplarProblems.length} Exemplar Problem{ch.exemplarProblems.length === 1 ? "" : "s"}</span>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setActiveReadingChapter(ch)}

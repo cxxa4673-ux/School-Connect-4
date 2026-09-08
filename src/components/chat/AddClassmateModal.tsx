@@ -14,9 +14,9 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose })
   const [feedback, setFeedback] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
   const [directorySearch, setDirectorySearch] = useState('');
 
-  const handleAddById = (idToAdd: string) => {
+  const handleAddById = async (idToAdd: string) => {
     setFeedback(null);
-    const res = addPeerChatByUniqueId(idToAdd);
+    const res = await addPeerChatByUniqueId(idToAdd);
     if (res.success) {
       setFeedback({ type: 'success', text: res.message });
       setTimeout(() => {

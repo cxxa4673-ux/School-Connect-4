@@ -21,6 +21,7 @@ export const Sidebar: React.FC = () => {
     bookmarks,
     dailyGoals,
     testAttempts,
+    questions,
     isSidebarOpen,
     setIsSidebarOpen,
     setIsProfileModalOpen,
@@ -65,6 +66,10 @@ export const Sidebar: React.FC = () => {
       .filter(Boolean)
   ).size;
   const teacherBatchBadge = teacherBatchCount > 0 ? `${teacherBatchCount} Batch${teacherBatchCount === 1 ? '' : 'es'}` : undefined;
+  // Real unread total across visible channels (tracked in AppContext, cleared
+  // on open) — no badge at all when everything is read.
+  const chatUnreadTotal = channels.reduce((sum, c) => sum + (c.unreadCount || 0), 0);
+  const chatUnreadBadge = chatUnreadTotal > 0 ? (chatUnreadTotal > 99 ? '99+' : `${chatUnreadTotal} new`) : undefined;
 
   // Institution counts come straight from the institution state.
   const institutionBatchBadge = institution.batches.length > 0 ? `${institution.batches.length} Active` : undefined;
@@ -84,12 +89,12 @@ export const Sidebar: React.FC = () => {
   // Student Core Navigation Items
   const studentPrimaryItems: NavItem[] = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'doubt-chat', label: 'Chat', icon: HelpCircle },
+    { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'syllabus', label: 'Syllabus Tracker', icon: MapPin, badge: syllabusBadge, badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'revise', label: 'Revise & Flashcards', icon: RotateCcw, badge: dueCount > 0 ? `${dueCount} due` : 'Up to date', badgeColor: dueCount > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'mind-maps', label: 'Mind Maps', icon: Network, badge: mindMaps.length > 0 ? mindMaps.length : undefined },
     { id: 'study', label: 'Study', icon: BookOpen },
-    { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion, badge: '2025 Live', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion, badge: (questions || []).length > 0 ? (questions || []).length : undefined, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'test-series', label: 'Test Series & CBT Engine', icon: Timer, badge: 'CBT Mode', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'ncert', label: 'NCERT Hub', icon: Library },
     { id: 'history', label: 'My Tests History', icon: History, badge: totalAttempts },
@@ -114,7 +119,7 @@ export const Sidebar: React.FC = () => {
   const parentMenuItems: NavItem[] = [
     { id: 'parent-mirror', label: 'Child Live Overview', icon: Users, badge: 'Live', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'syllabus', label: 'Child Live Syllabus Progress', icon: MapPin, badge: 'Live Sync', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
-    { id: 'doubt-chat', label: 'Chat', icon: HelpCircle },
+    { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'parent-reports', label: 'AI Progress Guard Reports', icon: Sparkles, badge: 'AI', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'parent-tests', label: 'CBT Test Scorecards', icon: Award, badge: totalAttempts },
     { id: 'parent-link', label: 'Linked Child Accounts', icon: Link2, badge: currentUser.linkedChildIds?.length || 1 },
@@ -126,7 +131,7 @@ export const Sidebar: React.FC = () => {
   // Teacher Role Navigation Items
   const teacherMenuItems: NavItem[] = [
     { id: 'teacher-portal', label: 'Faculty Overview', icon: GraduationCap },
-    { id: 'doubt-chat', label: 'Chat', icon: HelpCircle },
+    { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'syllabus', label: 'Student Syllabus Mastery Matrix', icon: MapPin, badge: 'Physics', badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
     { id: 'teacher-batches', label: 'My Batches & Students', icon: Users, badge: teacherBatchBadge, badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
     { id: 'teacher-create-question', label: '+ Add Question / PYQ', icon: FilePlus },
@@ -384,7 +389,7 @@ export const Sidebar: React.FC = () => {
               <span>Faculty Desk</span>
             </div>
             <p className="text-[11px] text-slate-400 leading-snug">
-              Curate questions, monitor batch accuracy, and answer doubts for <strong className="text-slate-200">Apex Academy</strong>.
+              Curate questions, monitor batch accuracy, and answer doubts for <strong className="text-slate-200">{institution?.name || 'your institution'}</strong>.
             </p>
           </div>
         )}

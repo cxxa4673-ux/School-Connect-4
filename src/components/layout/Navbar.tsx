@@ -67,11 +67,24 @@ export const Navbar: React.FC = () => {
     return s;
   })();
 
-  // Exam countdown computed from the target exam date — never hardcoded.
-  const EXAM_DATES: Record<string, string> = {
-    'JEE Main': '2027-01-20', 'JEE Advanced': '2027-05-25', 'NEET UG': '2027-05-02', 'CBSE Class 12': '2027-02-15',
+  // M13: exam countdown from RECURRING annual windows (month/day), rolled forward
+  // to the next occurrence — the old hardcoded 2027 dates went stale (0 days
+  // forever after passing) and `new Date('YYYY-MM-DD')` parses as UTC midnight,
+  // which is off by a day in IST. These are tentative windows; the exact NTA /
+  // CBSE schedule should come from institution settings when available.
+  const EXAM_WINDOWS: Record<string, { month: number; day: number }> = {
+    'JEE Main': { month: 0, day: 20 }, 'JEE Advanced': { month: 4, day: 25 },
+    'NEET UG': { month: 4, day: 2 }, 'CBSE Class 12': { month: 1, day: 15 },
   };
-  const examDate = EXAM_DATES[currentExam] ? new Date(EXAM_DATES[currentExam]) : null;
+  const examWindow = EXAM_WINDOWS[currentExam];
+  const examDate = (() => {
+    if (!examWindow) return null;
+    const now = new Date();
+    // Local noon (not UTC midnight) so the day count is stable in every timezone.
+    let d = new Date(now.getFullYear(), examWindow.month, examWindow.day, 12, 0, 0, 0);
+    if (d.getTime() < now.getTime()) d = new Date(now.getFullYear() + 1, examWindow.month, examWindow.day, 12, 0, 0, 0);
+    return d;
+  })();
   const daysLeft = examDate ? Math.max(0, Math.ceil((examDate.getTime() - Date.now()) / 86400000)) : null;
   const examLabel = examDate ? examDate.toLocaleDateString(undefined, { month: 'short', year: 'numeric' }) : '';
 

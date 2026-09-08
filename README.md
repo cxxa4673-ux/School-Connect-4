@@ -93,3 +93,15 @@ dev/testing key. If a dev key ever leaks, your production users will be
 unaffected. Similarly, use separate Supabase projects (and Sentry DSNs) for dev
 and prod, and keep `ALLOWED_ORIGIN` / `CORS_ORIGIN` pointed at your real domain
 in production.
+
+---
+## Session log — 2026-09-08 (branch `arena/01a0815d-school-connect-4`)
+
+Today's work (vs earlier sessions, which built auth, demo-isolation and the
+test engine): fixed audit items **#1–#34** (fake names/numbers/years, demo
+content leaking to real users, blind parent-link, phantom negative marking),
+re-ran the full suite (**tsc clean · vitest 479/479 · vite+esbuild PASS**),
+smoke-tested the dev server (OTP send→verify round-trip creates a real
+account), and recorded three fresh-audit fixes (honest chat attachments, no
+fake institution phone, per-test marking scheme). Details in `FIXES.md`;
+handover state in `HANDOFF.md`.

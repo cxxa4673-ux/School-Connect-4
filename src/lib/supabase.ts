@@ -151,12 +151,15 @@ export interface TypingPeer {
 export function createTypingPresence(opts: {
   userId: string;
   name: string;
+  /** L3: scope — one topic per conversation. The old single global topic let
+   *  EVERY signed-in client observe everyone's typing signals. */
+  channelId: string;
   onPeer: (peer: TypingPeer) => void;
 }): { publish: (channelId: string, name?: string) => void; close: () => void } | null {
   const supabase = getSupabase();
-  if (!supabase) return null;
+  if (!supabase || !opts.channelId) return null;
 
-  const channel = supabase.channel('sc_typing_presence', {
+  const channel = supabase.channel(`sc_typing_${opts.channelId}`, {
     config: { broadcast: { self: false } },
   });
 
@@ -193,6 +196,67 @@ export function createTypingPresence(opts: {
     },
   };
 }
+
+/**
+ * Real online-presence over Supabase Realtime presence-state.
+ *
+ * Every signed-in client tracks its own auth uid on ONE shared channel; the
+ * `sync` event then lists exactly who is connected right now. The chat UI
+ * shows a green dot ONLY for those ids — no more hardcoded "Online" flags
+ * from seed data. Returns null when Supabase is not configured (local/demo
+ * mode shows no dots at all, which is the honest state there).
+ */
+export function createOnlinePresence(opts: {
+  userId: string;
+  /** L3: scope — presence is tracked per open conversation. The old single
+   *  global channel exposed the platform-wide online roster (every user id) to
+   *  every signed-in client. */
+  channelId: string;
+  onSync: (onlineUserIds: string[]) => void;
+}): { close: () => void } | null {
+  const supabase = getSupabase();
+  if (!supabase || !opts.userId || !opts.channelId) return null;
+
+  const channel = supabase.channel(`sc_online_${opts.channelId}`, {
+    config: { presence: { key: opts.userId } },
+  });
+
+  const emit = () => {
+    try {
+      const state = channel.presenceState() as Record<string, { user_id?: string }[]>;
+      const ids = new Set<string>();
+      for (const metas of Object.values(state)) {
+        for (const m of metas || []) {
+          if (m && m.user_id) ids.add(String(m.user_id));
+        }
+      }
+      opts.onSync([...ids]);
+    } catch {
+      /* presence is cosmetic — never surface a failure to the user */
+    }
+  };
+
+  channel.on('presence', { event: 'sync' }, emit);
+  channel.subscribe((status) => {
+    if (status === 'SUBSCRIBED') {
+      try {
+        void channel.track({ user_id: opts.userId, at: Date.now() });
+      } catch {
+        /* cosmetic */
+      }
+    }
+  });
+
+  return {
+    close: () => {
+      try {
+        void supabase.removeChannel(channel);
+      } catch {
+        /* already removed */
+      }
+    },
+  };
+};
 
 /**
  * Subscribe to Supabase Auth state changes so the app reacts to sign-in /

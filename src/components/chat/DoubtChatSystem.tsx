@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { SubjectName, ChatChannelType, ChatAttachment } from '../../types';
-import { Search, Send, Paperclip, CheckCheck, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, PhoneCall, VideoOff, MicOff, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, MessageSquare } from 'lucide-react';
+import { Search, Send, Paperclip, CheckCheck, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, MessageSquare } from 'lucide-react';
 import { AudioPlayerBubble } from './AudioPlayerBubble';
 import { MediaLightboxModal } from './MediaLightboxModal';
-import { uploadChatFile, validateUploadFile } from '../../services/uploadService';
+import { refreshUploadUrl, uploadChatFile, validateUploadFile } from '../../services/uploadService';
 import { AddClassmateModal } from './AddClassmateModal';
 import { AddTeacherModal } from './AddTeacherModal';
 import { AddParentModal } from './AddParentModal';
@@ -38,7 +38,15 @@ export const DoubtChatSystem: React.FC = () => {
     markChannelRead,
     notifyTyping,
     typingPeers,
+    onlineUserIds,
+    setPresenceChannel,
   } = useApp();
+
+  // A peer is "online" only when their auth uid is on the live presence
+  // channel — never from seed data. Groups light up if ANY peer is on.
+  const onlineSet = new Set(onlineUserIds || []);
+  const isPeerOnline = (ch: { participantIds?: string[] }) =>
+    (ch.participantIds || []).some((id) => id !== currentUser.id && onlineSet.has(id));
 
   const [searchQuery, setSearchQuery] = useState('');
   
@@ -61,9 +69,9 @@ export const DoubtChatSystem: React.FC = () => {
   const [isAddParentOpen, setIsAddParentOpen] = useState(false);
   const [activeLightboxMedia, setActiveLightboxMedia] = useState<ChatAttachment | null>(null);
   
-  // Call simulation state
+  // Which (unavailable) call type the notice dialog is shown for — real
+  // calling is not wired, so this never renders a fake in-call screen.
   const [activeCall, setActiveCall] = useState<{ type: 'audio' | 'video'; name: string; avatar: string } | null>(null);
-  const [callDuration, setCallDuration] = useState(0);
 
   // Voice recording state (real MediaRecorder)
   const [isVoiceRecording, setIsVoiceRecording] = useState(false);
@@ -190,6 +198,13 @@ export const DoubtChatSystem: React.FC = () => {
 
   const currentMessages = activeChannel ? chatMessages[activeChannel.id] || [] : [];
 
+  // L3: join realtime presence for the OPEN conversation only (typing signals
+  // + online roster stay inside the conversation instead of one global topic).
+  useEffect(() => {
+    setPresenceChannel(activeChannel?.id ?? null);
+    return () => setPresenceChannel(null);
+  }, [activeChannel?.id, setPresenceChannel]);
+
   // When teacher switches class, ensure an appropriate channel in that class is selected
   const handleTeacherClassChange = (classItem: TeacherClassItem) => {
     setSelectedTeacherClassId(classItem.id);
@@ -281,17 +296,6 @@ export const DoubtChatSystem: React.FC = () => {
     setRecordingSeconds(0);
     setMicError('');
   };
-
-  // Call simulation timer
-  useEffect(() => {
-    let timer: any;
-    if (activeCall) {
-      timer = setInterval(() => setCallDuration((d) => d + 1), 1000);
-    } else {
-      setCallDuration(0);
-    }
-    return () => clearInterval(timer);
-  }, [activeCall]);
 
   const handleSelectChannel = (channelId: string) => {
     setActiveChannelId(channelId);
@@ -407,47 +411,67 @@ export const DoubtChatSystem: React.FC = () => {
       : selectedAttachType;
 
     if (effectiveType === 'image' || selectedAttachType === 'image') {
-      const imgUrl = realUrl || customMediaUrl || 'https://images.unsplash.com/photo-1509228468518-180dd4864904?w=800&auto=format&fit=crop&q=80';
+      if (!realUrl && !customMediaUrl) {
+        setIsUploadingAttachment(false);
+        setFileError('Attach a photo or paste an image link first — nothing to send yet.');
+        return;
+      }
+      const imgUrl = realUrl || customMediaUrl;
       attachments.push({
         id: `att_img_${Date.now()}`,
         type: 'image',
-        title: realName || customTitle || 'Handwritten Notes & Diagram',
+        title: realName || customTitle || 'Shared image',
         previewUrl: imgUrl,
         mediaUrl: imgUrl,
-        content: customContent || 'Optics sign conventions and focal length diagram',
+        content: customContent || realName || 'Shared image',
         fileSize: realSize || undefined,
       });
       if (!messageText) messageText = '📷 Shared diagram for discussion';
     } else if (effectiveType === 'video' || selectedAttachType === 'video') {
-      const vidUrl = realUrl || customMediaUrl || 'https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=800&auto=format&fit=crop&q=80';
+      if (!realUrl && !customMediaUrl) {
+        setIsUploadingAttachment(false);
+        setFileError('Attach a video file or paste a video link first — nothing to send yet.');
+        return;
+      }
+      const vidUrl = realUrl || customMediaUrl;
       attachments.push({
         id: `att_vid_${Date.now()}`,
         type: 'video',
-        title: realName || customTitle || 'Concept Video: Wave Interference 3D',
+        title: realName || customTitle || 'Shared video',
         previewUrl: vidUrl,
         mediaUrl: vidUrl,
-        duration: '02:40 min',
-        content: customContent || 'Short video demonstration of fringe width calculation',
+        duration: undefined,
+        content: customContent || realName || 'Shared video',
         fileSize: realSize || undefined,
       });
       if (!messageText) messageText = '🎥 Attached video explanation clip';
     } else if (effectiveType === 'file' || selectedAttachType === 'file') {
+      if (!selectedFile || !realUrl) {
+        setIsUploadingAttachment(false);
+        setFileError('Choose a document file first — nothing to send yet.');
+        return;
+      }
       attachments.push({
         id: `att_file_${Date.now()}`,
         type: 'pdf',
-        title: realName || customTitle || 'NCERT_Revision_Cheat_Sheet.pdf',
-        mediaUrl: realUrl || undefined,
-        fileSize: realSize || 'PDF Document',
+        title: realName || customTitle || 'Shared document',
+        mediaUrl: realUrl,
+        fileSize: realSize || undefined,
       });
-      if (!messageText) messageText = `📄 Shared document: ${realName || customTitle || 'NCERT_Revision_Cheat_Sheet.pdf'}`;
+      if (!messageText) messageText = `📄 Shared document: ${realName || customTitle || 'Shared document'}`;
     } else if (selectedAttachType === 'formula') {
+      if (!(customContent || '').trim()) {
+        setIsUploadingAttachment(false);
+        setFileError('Type the equation first — nothing to send yet.');
+        return;
+      }
       attachments.push({
         id: `att_form_${Date.now()}`,
         type: 'formula',
-        title: customTitle || 'Lens Maker Formula in Variable Medium',
-        content: customContent || '1/f = (μ_lens/μ_med - 1) × (1/R₁ - 1/R₂)',
+        title: (customTitle || '').trim() || 'Shared equation',
+        content: (customContent || '').trim(),
       });
-      if (!messageText) messageText = `📐 Shared equation: ${customTitle || 'Lens Maker Formula'}`;
+      if (!messageText) messageText = `📐 Shared equation: ${(customTitle || '').trim() || 'Shared equation'}`;
     } else if (selectedAttachType === 'question') {
       const q = questions.find((item) => item.id === selectedQuestionId) || questions[0];
       if (q) {
@@ -1004,8 +1028,8 @@ export const DoubtChatSystem: React.FC = () => {
                         className="w-12 h-12 shrink-0 rounded-full object-cover border border-slate-700 shadow-sm"
                         referrerPolicy="no-referrer"
                       />
-                      {channel.isOnline !== false && (
-                        <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-slate-950" />
+                      {isPeerOnline(channel) && (
+                        <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-slate-950" title="Online now" />
                       )}
                     </div>
 
@@ -1020,8 +1044,15 @@ export const DoubtChatSystem: React.FC = () => {
                             </span>
                           )}
                         </h4>
-                        <span className="text-[10px] text-slate-400 shrink-0 font-mono">
-                          {lastMsg?.timestamp || channel.lastMessageTime}
+                        <span className="flex items-center gap-1.5 shrink-0">
+                          {(channel.unreadCount || 0) > 0 && !isSelected && (
+                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-500 text-white min-w-[20px] text-center">
+                              {channel.unreadCount > 99 ? '99+' : channel.unreadCount}
+                            </span>
+                          )}
+                          <span className="text-[10px] text-slate-400 font-mono">
+                            {lastMsg?.timestamp || channel.lastMessageTime}
+                          </span>
                         </span>
                       </div>
 
@@ -1093,7 +1124,9 @@ export const DoubtChatSystem: React.FC = () => {
                       className="w-10 h-10 shrink-0 rounded-full object-cover border border-slate-700"
                       referrerPolicy="no-referrer"
                     />
-                    <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-slate-950" />
+                    {isPeerOnline(activeChannel) && (
+                      <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-slate-950" title="Online now" />
+                    )}
                   </div>
 
                   <div className="min-w-0">
@@ -1104,7 +1137,12 @@ export const DoubtChatSystem: React.FC = () => {
                       {getChannelBadge(activeChannel.type, activeChannel.subject, activeChannel.standardClass)}
                     </div>
                     <p className="text-[11px] text-slate-400 truncate">
-                      {activeChannel.subtitle || 'Active now'}
+                      {activeChannel.subtitle ||
+                        (isPeerOnline(activeChannel)
+                          ? 'Active now'
+                          : chatMessages[activeChannel.id]?.length
+                          ? `Last message ${chatMessages[activeChannel.id][chatMessages[activeChannel.id].length - 1].timestamp || ''}`.trim()
+                          : 'No messages yet')}
                     </p>
                   </div>
                 </div>
@@ -1185,7 +1223,7 @@ export const DoubtChatSystem: React.FC = () => {
               {/* Chat Feed (Original Style Wallpaper) */}
               <div className="chat-feed-scroll flex-1 overflow-y-auto p-4 space-y-3 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] bg-slate-950/40">
                 
-                {/* Security End-to-End Encryption Banner */}
+                {/* Channel privacy banner (transport-secured + access-controlled; NOT end-to-end encrypted) */}
                 <div className="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-center max-w-sm mx-auto">
                   <span className="text-[10px] text-slate-400 flex items-center justify-center gap-1.5 font-medium">
                     <Lock className="w-3 h-3 text-amber-400" />
@@ -1193,7 +1231,7 @@ export const DoubtChatSystem: React.FC = () => {
                       {activeChannel.type === 'parent_teacher'
                         ? 'Direct parent-faculty communication link.'
                         : activeChannel.type === 'student_parent'
-                        ? 'Private encrypted parent channel. Visible to you & parent.'
+                        ? 'Private parent channel. Visible to you & parent.'
                         : activeChannel.type === 'student_teacher'
                         ? '1-on-1 Academic Doubt. Visible to you & assigned teacher.'
                         : activeChannel.type === 'peer_student'
@@ -1313,6 +1351,18 @@ export const DoubtChatSystem: React.FC = () => {
                                         alt={att.title}
                                         className="max-h-56 w-full object-cover group-hover/img:scale-105 transition-transform duration-200"
                                         referrerPolicy="no-referrer"
+                                        // M4: attachment URLs are time-boxed signed links — if one
+                                        // expired, renew it once (channel members only) instead of
+                                        // showing a broken image.
+                                        onError={(e) => {
+                                          const el = e.currentTarget;
+                                          if (el.dataset.refreshed || !activeChannel?.id) return;
+                                          el.dataset.refreshed = '1';
+                                          const src = att.previewUrl || att.mediaUrl || '';
+                                          void refreshUploadUrl(src, activeChannel.id).then((fresh) => {
+                                            if (fresh && fresh !== src) el.src = fresh;
+                                          });
+                                        }}
                                       />
                                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold gap-1">
                                         <span>Click to Zoom</span>
@@ -1684,20 +1734,20 @@ export const DoubtChatSystem: React.FC = () => {
 
             {/* Attachment Type Chooser */}
             <div className="grid grid-cols-5 gap-2">
-              {[
+              {([
                 { type: 'image', label: 'Photo/Img', icon: ImageIcon, color: 'text-sky-400 bg-sky-950/60' },
                 { type: 'video', label: 'Video Clip', icon: Video, color: 'text-indigo-400 bg-indigo-950/60' },
                 { type: 'file', label: 'PDF Doc', icon: FileText, color: 'text-amber-400 bg-amber-950/60' },
                 { type: 'formula', label: 'Formula', icon: Code2, color: 'text-emerald-400 bg-emerald-950/60' },
                 { type: 'question', label: 'CBT PYQ', icon: HelpCircle, color: 'text-purple-400 bg-purple-950/60' },
-              ].map((item) => {
+              ] as const).map((item) => {
                 const Icon = item.icon;
                 const isSel = selectedAttachType === item.type;
                 return (
                   <button
                     key={item.type}
                     type="button"
-                    onClick={() => setSelectedAttachType(item.type as any)}
+                    onClick={() => setSelectedAttachType(item.type)}
                     className={`p-2.5 rounded-2xl flex flex-col items-center gap-1.5 border transition ${
                       isSel
                         ? 'border-indigo-500 bg-indigo-600/20 text-white font-bold'
@@ -1902,52 +1952,32 @@ export const DoubtChatSystem: React.FC = () => {
         />
       )}
 
-      {/* MODAL 6: Audio / Video Calling Simulator */}
+      {/* MODAL 6: Calling is not available — an honest notice, not a fake call.
+          The old overlay ran a pretend timer with dead mute/video buttons. */}
       {activeCall && (
-        <div className="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-sm w-full p-6 text-center space-y-6 shadow-2xl animate-in zoom-in-95 duration-200">
-            <div className="space-y-2">
-              <div className="relative w-24 h-24 mx-auto">
-                <img
-                  src={avatarSrc(activeCall.avatar)}
-                  alt={activeCall.name}
-                  className="hidden md:block w-24 h-24 shrink-0 rounded-full object-cover border-4 border-indigo-500 shadow-2xl mx-auto"
-                  referrerPolicy="no-referrer"
-                />
-                <span className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-slate-900 animate-pulse" />
-              </div>
-              <h3 className="text-lg font-black text-white">{activeCall.name}</h3>
-              <p className="text-xs text-indigo-400 font-mono">
-                {activeCall.type === 'video' ? 'Video Call — Coming Soon (simulation)' : 'Audio Call — Coming Soon (simulation)'}
-              </p>
-              <p className="text-sm font-mono text-slate-300 font-bold">
-                00:{callDuration < 10 ? '0' : ''}{callDuration}
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+            <div className="w-12 h-12 mx-auto rounded-full bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center">
+              {activeCall.type === 'video'
+                ? <Video className="w-6 h-6 text-indigo-400" />
+                : <Phone className="w-6 h-6 text-indigo-400" />}
+            </div>
+            <div>
+              <h3 className="text-base font-black text-white">
+                {activeCall.type === 'video' ? 'Video calls' : 'Audio calls'} aren&apos;t available yet
+              </h3>
+              <p className="text-xs text-slate-400 mt-1">
+                Real-time calling is on the roadmap. For now, please use chat messages
+                and voice notes with {activeCall.name}.
               </p>
             </div>
-
-            <div className="flex items-center justify-center gap-4">
-              <button
-                type="button"
-                className="w-12 h-12 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center"
-              >
-                <MicOff className="w-5 h-5" />
-              </button>
-              {activeCall.type === 'video' && (
-                <button
-                  type="button"
-                  className="w-12 h-12 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center"
-                >
-                  <VideoOff className="w-5 h-5" />
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setActiveCall(null)}
-                className="w-14 h-14 rounded-full bg-red-600 hover:bg-red-500 text-white flex items-center justify-center shadow-lg transform active:scale-95 transition"
-              >
-                <PhoneCall className="w-6 h-6 rotate-[135deg]" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setActiveCall(null)}
+              className="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold"
+            >
+              Back to chat
+            </button>
           </div>
         </div>
       )}

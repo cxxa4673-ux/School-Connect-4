@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, SubjectName } from '../../types';
 import { explainQuestionAI, QuestionExplanationResponse } from '../../services/aiService';
@@ -9,20 +9,36 @@ export const PYQExplorer: React.FC = () => {
   const { questions, toggleBookmark, isBookmarked } = useApp();
 
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
+  const [selectedExam, setSelectedExam] = useState<string>('All');
   const [selectedYear, setSelectedYear] = useState<number | 'All'>('All');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
   // User interaction state per question
   const [userSelectedOptions, setUserSelectedOptions] = useState<{ [qId: string]: number }>({});
+  // Server-mode verdicts: Supabase questions arrive with the answer key
+  // stripped, so each self-check goes to POST /api/pyq/check instead of
+  // comparing against `undefined` (which showed every answer Incorrect).
+  const [serverChecks, setServerChecks] = useState<{ [qId: string]: { isCorrect: boolean; correctOptionIndex?: number; explanation?: string; error?: string } }>({});
+  const [checkingId, setCheckingId] = useState<string | null>(null);
   const [showExplanations, setShowExplanations] = useState<{ [qId: string]: boolean }>({});
   const [aiExplanations, setAiExplanations] = useState<{ [qId: string]: QuestionExplanationResponse }>({});
   const [loadingAiId, setLoadingAiId] = useState<string | null>(null);
 
-  const availableYears = [2025, 2024, 2023, 2022, 2021, 2020, 2019];
+  // Filter options come from the loaded questions — never a hardcoded ladder
+  // of years/exams that may not exist in the bank.
+  const availableYears = useMemo(
+    () => Array.from(new Set(questions.map((q) => q.year).filter(Boolean))).sort((a, b) => b - a),
+    [questions]
+  );
+  const availableExams = useMemo(
+    () => Array.from(new Set(questions.map((q) => q.examType).filter(Boolean))).sort(),
+    [questions]
+  );
 
   const filteredQuestions = questions.filter((q) => {
     if (selectedSubject !== 'All' && q.subject !== selectedSubject) return false;
+    if (selectedExam !== 'All' && q.examType !== selectedExam) return false;
     if (selectedYear !== 'All' && q.year !== selectedYear) return false;
     if (selectedDifficulty !== 'All' && q.difficulty !== selectedDifficulty) return false;
     if (searchQuery) {
@@ -32,17 +48,59 @@ export const PYQExplorer: React.FC = () => {
     return true;
   });
 
-  const handleSelectOption = (qId: string, optIdx: number) => {
-    setUserSelectedOptions((prev) => ({ ...prev, [qId]: optIdx }));
+  const runServerCheck = async (q: Question, selectedOption?: number) => {
+    setCheckingId(q.id);
+    try {
+      const res = await fetch('/api/pyq/check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ questionId: q.id, selectedOption }),
+      });
+      const data = await res.json().catch(() => null);
+      if (data?.ok) {
+        setServerChecks((prev) => ({
+          ...prev,
+          [q.id]: {
+            isCorrect: data.isCorrect === true,
+            correctOptionIndex: typeof data.correctOptionIndex === 'number' ? data.correctOptionIndex : undefined,
+            explanation: typeof data.explanation === 'string' ? data.explanation : undefined,
+          },
+        }));
+      } else {
+        setServerChecks((prev) => ({
+          ...prev,
+          [q.id]: { isCorrect: false, error: data?.message || `Answer check failed (HTTP ${res.status}).` },
+        }));
+      }
+    } catch {
+      setServerChecks((prev) => ({
+        ...prev,
+        [q.id]: { isCorrect: false, error: 'Could not reach the server. Check your connection and retry.' },
+      }));
+    } finally {
+      setCheckingId((cur) => (cur === q.id ? null : cur));
+    }
   };
 
-  const handleToggleExplanation = (qId: string) => {
-    setShowExplanations((prev) => ({ ...prev, [qId]: !prev[qId] }));
+  const handleSelectOption = (q: Question, optIdx: number) => {
+    setUserSelectedOptions((prev) => ({ ...prev, [q.id]: optIdx }));
+    // Local mode holds the key on the question; server mode must ask for it.
+    if (q.correctOptionIndex === undefined) void runServerCheck(q, optIdx);
+  };
+
+  const handleToggleExplanation = (q: Question) => {
+    const opening = !showExplanations[q.id];
+    setShowExplanations((prev) => ({ ...prev, [q.id]: !prev[q.id] }));
+    // Opening the solution with no key yet (server mode, unanswered): fetch
+    // the key without a verdict so the solution box is not empty.
+    if (opening && q.correctOptionIndex === undefined && !serverChecks[q.id] && checkingId !== q.id) {
+      void runServerCheck(q);
+    }
   };
 
   const handleFetchAIExplanation = async (q: Question) => {
     if (aiExplanations[q.id]) {
-      handleToggleExplanation(q.id);
+      handleToggleExplanation(q);
       return;
     }
     setLoadingAiId(q.id);
@@ -113,6 +171,19 @@ export const PYQExplorer: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
+            {/* Exam Filter */}
+            <select
+              value={selectedExam}
+              onChange={(e) => setSelectedExam(e.target.value)}
+              className="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 focus:outline-none text-xs"
+            >
+              <option value="All">All Exams</option>
+              {availableExams.map((ex) => (
+                <option key={ex} value={ex}>
+                  {ex}
+                </option>
+              ))}
+            </select>
             {/* Year Filter */}
             <select
               value={selectedYear}
@@ -147,7 +218,12 @@ export const PYQExplorer: React.FC = () => {
         {filteredQuestions.map((q, idx) => {
           const userChoice = userSelectedOptions[q.id];
           const hasAnswered = userChoice !== undefined;
-          const isCorrect = userChoice === q.correctOptionIndex;
+          const keyKnown = q.correctOptionIndex !== undefined;
+          const check = serverChecks[q.id];
+          const checking = checkingId === q.id;
+          const effectiveCorrectIdx = keyKnown ? q.correctOptionIndex : check?.correctOptionIndex;
+          const isCorrect = keyKnown ? userChoice === q.correctOptionIndex : check ? check.isCorrect : null;
+          const explanation = (!keyKnown ? check?.explanation : undefined) ?? q.explanation;
           const bookmarked = isBookmarked(q.id);
           const showExp = showExplanations[q.id];
           const aiExp = aiExplanations[q.id];
@@ -210,7 +286,7 @@ export const PYQExplorer: React.FC = () => {
                   let optStyle = 'bg-slate-800/70 border-slate-700 text-slate-200 hover:bg-slate-800 hover:border-slate-600';
 
                   if (hasAnswered) {
-                    if (optIdx === q.correctOptionIndex) {
+                    if (effectiveCorrectIdx !== undefined && optIdx === effectiveCorrectIdx) {
                       optStyle = 'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-bold';
                     } else if (optIdx === userChoice) {
                       optStyle = 'bg-rose-950/60 border-rose-500 text-rose-200 font-bold';
@@ -222,17 +298,17 @@ export const PYQExplorer: React.FC = () => {
                   return (
                     <button
                       key={optIdx}
-                      onClick={() => handleSelectOption(q.id, optIdx)}
+                      onClick={() => handleSelectOption(q, optIdx)}
                       className={`p-3 rounded-lg border text-left text-xs transition flex items-start gap-2.5 ${optStyle}`}
                     >
                       <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center text-[10px] font-mono shrink-0 font-bold">
                         {String.fromCharCode(65 + optIdx)}
                       </span>
                       <span className="flex-1 mt-0.5 leading-snug">{opt}</span>
-                      {hasAnswered && optIdx === q.correctOptionIndex && (
+                      {hasAnswered && effectiveCorrectIdx !== undefined && optIdx === effectiveCorrectIdx && (
                         <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                       )}
-                      {hasAnswered && optIdx === userChoice && optIdx !== q.correctOptionIndex && (
+                      {hasAnswered && optIdx === userChoice && optIdx !== effectiveCorrectIdx && (
                         <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
                       )}
                     </button>
@@ -245,7 +321,15 @@ export const PYQExplorer: React.FC = () => {
                 <div className="flex items-center gap-2">
                   {hasAnswered && (
                     <div className="flex items-center gap-1.5 text-xs font-semibold">
-                      {isCorrect ? (
+                      {checking && !check ? (
+                        <span className="text-slate-400 flex items-center gap-1">Checking…</span>
+                      ) : check?.error ? (
+                        <span className="text-amber-300 flex items-center gap-1">
+                          <XCircle className="w-4 h-4" /> {check.error}
+                        </span>
+                      ) : isCorrect === null ? (
+                        <span className="text-slate-400 flex items-center gap-1">Checking…</span>
+                      ) : isCorrect ? (
                         <span className="text-emerald-400 flex items-center gap-1">
                           <CheckCircle2 className="w-4 h-4" /> Correct (+4 Marks)
                         </span>
@@ -274,7 +358,7 @@ export const PYQExplorer: React.FC = () => {
                   </button>
 
                   <button
-                    onClick={() => handleToggleExplanation(q.id)}
+                    onClick={() => handleToggleExplanation(q)}
                     className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium transition"
                   >
                     {showExp ? 'Hide Solution' : 'View Solution'}
@@ -290,13 +374,23 @@ export const PYQExplorer: React.FC = () => {
                       <BookOpen className="w-3.5 h-3.5 text-blue-400" />
                       Detailed Answer & Solution:
                     </span>
-                    <span className="text-emerald-400 font-bold font-mono">
-                      Correct: Option {String.fromCharCode(65 + q.correctOptionIndex)} ({q.options[q.correctOptionIndex]})
-                    </span>
+                    {effectiveCorrectIdx !== undefined ? (
+                      <span className="text-emerald-400 font-bold font-mono">
+                        Correct: Option {String.fromCharCode(65 + effectiveCorrectIdx)} ({q.options[effectiveCorrectIdx]})
+                      </span>
+                    ) : (
+                      <span className="text-amber-300 font-semibold">
+                        {checking ? 'Fetching the answer key…' : check?.error || 'Answer key unavailable — answer the question above first.'}
+                      </span>
+                    )}
                   </div>
 
                   <div className="whitespace-pre-line leading-relaxed font-sans text-slate-200">
-                    <RichText text={q.explanation} />
+                    {explanation ? (
+                      <RichText text={explanation} />
+                    ) : (
+                      <span className="text-slate-400">No written solution is available for this question yet.</span>
+                    )}
                   </div>
 
                   {aiExp && (

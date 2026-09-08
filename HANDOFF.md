@@ -161,3 +161,27 @@ browser-level first-paint / cross-account-leak behaviour. This sandbox has no
 browser and no outbound network, and an OAuth hash fragment is never sent to a
 server. Those were reasoned from code and covered by unit tests on the pure
 helpers, not exercised in a real session.
+
+---
+
+## Handoff — 2026-09-08: audit #1–#34 complete, re-audited, docs synced
+
+**Branch:** `arena/01a0815d-school-connect-4` (same branch as before; all work
+today is committed AND pushed — nothing pending).
+
+**What today did (vs earlier handoff):** earlier sessions built auth +
+demo-isolation + test engine. Today: fixed all 34 audit items, ran the full
+gate (`tsc` 0 errors · vitest **479/479** · `npm run build` PASS), smoke-tested
+dev (`/api/health` 200, OTP round-trip mints `SC-STU-*` account), ran a fresh
+audit (5 findings, all fixed: phantom negative marking, fake attachments,
+fake phone, false PYQ claim, sidebar null-guard), and updated every doc file.
+
+**Key files touched today:** `server.ts` (marking scheme), `src/types.ts`
+(`Test.marksPerQuestion/negativeMarks`), `CBTTestEngine`, `DoubtChatSystem`,
+`AppContext` (routing results, blind-link removal, auto-reply gating),
+`Student/Teacher/Institution/Parent Dashboards`, `SyllabusTracker`,
+`TestResultView`, `PYQExplorer`, `StudyHub`, `NCERTHub`, `FriendsView`,
+`Sidebar`, `RoleSwitcherBottomSheet`, `StudyTimer`, `ProfileModal`, `AuthForm`.
+
+**Next:** deploy preview → click-test role flows → Supabase-mode pass with
+real keys (OTP/presence/submit paths are code-honest but live-unverified).

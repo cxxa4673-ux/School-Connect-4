@@ -82,3 +82,9 @@ ZAROORI NOTE
 - Purana Vercel log commit 524f9a9 dikhata hai — usliye fail tha.
 - In files ke commit ke baad Vercel pe REDEPLOY karna mat bhoolna.
 - Real Gemini answers ke liye Vercel settings mein GEMINI_API_KEY add karo.
+
+---
+NOTE (2026-09-08): the zip instructions above are ARCHIVAL (an older Vercel/AI
+patch drop). Current work happens directly on branch
+`arena/01a0815d-school-connect-4` — see HANDOFF.md for today's state. Do not
+re-apply any zip.

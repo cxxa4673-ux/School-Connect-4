@@ -466,7 +466,7 @@ export const ConnectAIAssistant: React.FC = () => {
 
     if (currentExam === 'JEE Main' || currentExam === 'JEE Advanced') {
       return [
-        'Make a 30-day revision plan for JEE Main 2026',
+        `Make a 30-day revision plan for JEE Main ${new Date().getFullYear()}`,
         'Solve this: Find the limit as x->0 of (sin x - x)/x^3',
         'Explain King property in Definite Integrals with example',
         'Compare acidic strength order of substituted benzoic acids',
@@ -868,7 +868,7 @@ export const ConnectAIAssistant: React.FC = () => {
                             : 'Faculty workspace'
                           : currentUser?.role === 'institution_admin'
                           ? `Campus Performance & Cohort Analytics`
-                          : `Ready for ${currentExam} 2026 preparation?`}
+                          : `Ready for ${currentExam} preparation?`}
                       </p>
                     </div>
 

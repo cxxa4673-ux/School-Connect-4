@@ -9,7 +9,7 @@ interface AddTeacherModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSelectTeacher: (teacher: TeacherDirectoryItem) => void;
-  onAddByUniqueId: (teacherId: string) => { success: boolean; message: string };
+  onAddByUniqueId: (teacherId: string) => Promise<{ success: boolean; message: string }>;
   existingTeacherIds?: string[];
   childName?: string;
 }
@@ -46,10 +46,10 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
     return matchesSubject && matchesSearch;
   });
 
-  const handleIdSubmit = (e: React.FormEvent) => {
+  const handleIdSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!uniqueIdInput.trim()) return;
-    const result = onAddByUniqueId(uniqueIdInput.trim());
+    const result = await onAddByUniqueId(uniqueIdInput.trim());
     if (result.success) {
       setFeedback({ type: 'success', message: result.message });
       setTimeout(() => {
@@ -62,7 +62,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
     }
   };
 
-  const getSubjectBadgeColor = (subject: SubjectName) => {
+  const getSubjectBadgeColor = (subject: SubjectName | 'General') => {
     switch (subject) {
       case 'Physics':
         return 'bg-indigo-50 text-indigo-700 border-indigo-200';

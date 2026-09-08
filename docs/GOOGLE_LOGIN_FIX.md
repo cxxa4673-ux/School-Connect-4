@@ -140,3 +140,10 @@ GOOGLE_OAUTH_CLIENT_ID=393213791581-lcdrndrprrrtfecv75iq6kvet4q0r6gp.apps.google
 Teeno ab handle hain: route selection server verdict se hoti hai, dono routes ke
 URLs dikhte hain, aur `/api/auth/google-check` se koi bhi (ya main) remote se
 verify kar sakta hai ki fix laga ya nahi.
+
+---
+
+## Status note — 2026-09-08
+
+Untouched today — no Google-auth changes. The `redirect_uri_mismatch` fix
+documented above remains the current procedure.

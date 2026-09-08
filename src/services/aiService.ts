@@ -46,12 +46,14 @@ export interface WeaknessAnalysis {
   suggestedRevisionQueue: string[];
 }
 
+import { authJsonHeaders } from './serverAuth';
+
 const JSON_HEADERS = { 'Content-Type': 'application/json' };
 
 async function postJson<T>(path: string, body: unknown): Promise<T> {
   const res = await fetch(path, {
     method: 'POST',
-    headers: JSON_HEADERS,
+    headers: await authJsonHeaders(),
     body: JSON.stringify(body),
   });
 
@@ -63,6 +65,9 @@ async function postJson<T>(path: string, body: unknown): Promise<T> {
   }
 
   if (!res.ok) {
+    if (res.status === 401) {
+      throw new Error('AI features need sign-in on this server. Please log in and retry.');
+    }
     const message = (data as { message?: string } | null)?.message || (data as { error?: string } | null)?.error;
     throw new Error(message || `AI request failed (${res.status})`);
   }
@@ -264,7 +269,7 @@ export async function generateStudyContent(input: {
   try {
     const res = await fetch('/api/ai/study-content', {
       method: 'POST',
-      headers: JSON_HEADERS,
+      headers: await authJsonHeaders(),
       body: JSON.stringify({
         topic: input.topic.slice(0, 160),
         subject: input.subject || 'Physics',
@@ -274,7 +279,7 @@ export async function generateStudyContent(input: {
       }),
     });
     const data = (await res.json().catch(() => null)) as Partial<StudyContentResult> | null;
-    if (!res.ok || !data) return { ...empty, error: `AI request failed (${res.status})` };
+    if (!res.ok || !data) return { ...empty, error: res.status === 401 ? 'AI features need sign-in on this server. Please log in and retry.' : `AI request failed (${res.status})` };
     const cards = Array.isArray(data.flashcards) ? data.flashcards : [];
     const map = data.mindmap && Array.isArray(data.mindmap.nodes) ? data.mindmap : null;
     return {

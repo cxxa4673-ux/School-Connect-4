@@ -34,8 +34,49 @@ class JobQueue {
 
   /** Fire-and-forget: enqueue a job and kick off the drain. */
   enqueue(name: string, payload: any): void {
+    // M7: on a serverless host the process freezes after the response, so
+    // queued retries scheduled with setTimeout may never run — run the first
+    // attempt inline instead of parking the job in a queue that can vanish.
+    if (process.env.VERCEL === '1') {
+      void this.runInline({ name, payload, attempts: 0 });
+      return;
+    }
     this.pending.push({ name, payload, attempts: 0 });
     void this.drain();
+  }
+
+  /**
+   * M7: enqueue + wait for the outcome. Critical jobs (receipt emails) use
+   * this on serverless so the HTTP response only goes out after delivery was
+   * attempted — true = delivered, false = all attempts failed (logged).
+   */
+  async enqueueAndWait(name: string, payload: any): Promise<boolean> {
+    if (process.env.VERCEL !== '1') {
+      this.enqueue(name, payload);
+      return true;
+    }
+    return this.runInline({ name, payload, attempts: 0 });
+  }
+
+  /** Run a job inline with immediate retries (no timers — see M7 note above). */
+  private async runInline(job: Job): Promise<boolean> {
+    const handler = this.handlers.get(job.name);
+    if (!handler) {
+      console.warn(`[jobQueue] no handler for "${job.name}" — dropping job`);
+      return false;
+    }
+    for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+      try {
+        await handler(job.payload);
+        return true;
+      } catch (err) {
+        if (attempt === MAX_ATTEMPTS) {
+          console.error(`[jobQueue] "${job.name}" failed after ${MAX_ATTEMPTS} attempts:`, err);
+          return false;
+        }
+      }
+    }
+    return false;
   }
 
   private async drain(): Promise<void> {

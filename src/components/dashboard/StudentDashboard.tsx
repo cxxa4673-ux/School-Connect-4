@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { localDayKey, todaysGoals } from '../../lib/dailyGoals';
 import { useSEOMeta } from '../../lib/seo';
@@ -29,6 +29,7 @@ export const StudentDashboard: React.FC = () => {
     setCurrentView,
     startCBTTest,
     tests,
+    questions,
     syllabus,
     dailyGoals,
     toggleGoal,
@@ -101,6 +102,28 @@ export const StudentDashboard: React.FC = () => {
   );
   const syllabusPercent = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
 
+  // PYQ launcher cards: per-subject counts + year span from the loaded bank.
+  const pyqYearRange = useMemo(() => {
+    const years = (questions || []).map((q) => q.year).filter(Boolean);
+    if (years.length === 0) return '';
+    return `(${Math.max(...years)} - ${Math.min(...years)})`;
+  }, [questions]);
+  const pyqSubjectCards = useMemo(() => {
+    const bySubj = new Map<string, { count: number; chapters: Map<string, number>; maxYear: number | null }>();
+    for (const q of questions || []) {
+      const e = bySubj.get(q.subject) || { count: 0, chapters: new Map(), maxYear: null };
+      e.count += 1;
+      e.chapters.set(q.chapter, (e.chapters.get(q.chapter) || 0) + 1);
+      if (q.year && (e.maxYear == null || q.year > e.maxYear)) e.maxYear = q.year;
+      bySubj.set(q.subject, e);
+    }
+    return ['Physics', 'Chemistry', 'Mathematics'].map((subj) => {
+      const e = bySubj.get(subj);
+      const topChapter = e ? Array.from(e.chapters.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] : null;
+      return { subj, count: e?.count || 0, topChapter, maxYear: e?.maxYear ?? null };
+    });
+  }, [questions]);
+
   // C: every number on this dashboard must come from the signed-in user's own
   // data. These used to be hardcoded ("6 Days", "420", "82% First-try accuracy"),
   // which made a brand-new, zero-activity account look like an active one.
@@ -152,7 +175,8 @@ export const StudentDashboard: React.FC = () => {
   }, [currentStreakDays, activeGoalsToday, currentUser.name]);
 
   const mockTest = tests.find((t) => t.testType === 'Full Mock') || tests[0];
-  const aiBoosterTest = tests.find((t) => t.testType === 'AI Booster') || tests[1] || tests[0];
+  // No fallback: starting a Full Mock while calling it an "AI Booster" is a mislabel.
+  const aiBoosterTest = tests.find((t) => t.testType === 'AI Booster');
 
   const handleLaunchMock = () => {
     if (mockTest) {
@@ -167,6 +191,23 @@ export const StudentDashboard: React.FC = () => {
       startCBTTest(aiBoosterTest);
     } else {
       setCurrentView('test-series');
+    }
+  };
+
+  // Parent-link decisions are async (registry/server write) — await them and
+  // surface the result instead of floating the promise.
+  const [linkReqMsg, setLinkReqMsg] = useState<string | null>(null);
+  const [linkReqBusy, setLinkReqBusy] = useState<string | null>(null);
+  const decideLinkRequest = async (requestId: string, accept: boolean) => {
+    setLinkReqBusy(requestId);
+    setLinkReqMsg(null);
+    try {
+      const res = accept ? await acceptChildLinkRequest(requestId) : await rejectChildLinkRequest(requestId);
+      setLinkReqMsg(res.message);
+    } catch {
+      setLinkReqMsg('Could not reach the server. Please retry.');
+    } finally {
+      setLinkReqBusy(null);
     }
   };
 
@@ -197,21 +238,24 @@ export const StudentDashboard: React.FC = () => {
               <div className="flex gap-2 shrink-0">
                 {/* ✨ Animation: spring button (hover 1.05 / tap 0.95, stiffness 400) */}
                 <AnimatedButton
-                  onClick={() => acceptChildLinkRequest(req.id)}
-                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
+                  onClick={() => void decideLinkRequest(req.id, true)}
+                  disabled={linkReqBusy === req.id}
+                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold disabled:opacity-50"
                 >
-                  Accept
+                  {linkReqBusy === req.id ? 'Working…' : 'Accept'}
                 </AnimatedButton>
                 {/* ✨ Animation: spring button (hover 1.05 / tap 0.95, stiffness 400) */}
                 <AnimatedButton
-                  onClick={() => rejectChildLinkRequest(req.id)}
-                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-xs font-bold"
+                  onClick={() => void decideLinkRequest(req.id, false)}
+                  disabled={linkReqBusy === req.id}
+                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-xs font-bold disabled:opacity-50"
                 >
                   Decline
                 </AnimatedButton>
               </div>
             </div>
           ))}
+          {linkReqMsg && <p className="text-xs text-amber-200">{linkReqMsg}</p>}
         </div>
       )}
 
@@ -220,7 +264,7 @@ export const StudentDashboard: React.FC = () => {
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
-              {currentExam} 2026 Target
+              {currentExam} Target
             </span>
             <span className="text-xs text-slate-400 font-mono">ID: {currentUser.schoolConnectId}</span>
           </div>
@@ -229,7 +273,7 @@ export const StudentDashboard: React.FC = () => {
           </h1>
           <p className="text-xs sm:text-sm text-slate-300">
             {currentUser.institutionName
-              ? `Enrolled at ${currentUser.institutionName} • Target 99.5+ Percentile`
+              ? `Enrolled at ${currentUser.institutionName}${currentUser.targetExam ? ` • Targeting ${currentUser.targetExam}` : ''}`
               : 'Independent Aspirant • Pro-Active AI Mentorship Active'}
           </p>
         </div>
@@ -294,7 +338,10 @@ export const StudentDashboard: React.FC = () => {
                 </span>
               </div>
               <p className="text-xs text-slate-300 mt-1">
-                You missed questions in <strong className="text-amber-200">{weakSubject || 'a few topics'}</strong> on your last mock test. Connect AI generated a 10-minute targeted booster test.
+                You missed questions in <strong className="text-amber-200">{weakSubject || 'a few topics'}</strong> on your last mock test.{' '}
+                {aiBoosterTest
+                  ? 'A 10-minute targeted booster test is ready.'
+                  : 'No booster test is published yet — ask the tutor below or browse the test series.'}
               </p>
             </div>
           </div>
@@ -306,11 +353,11 @@ export const StudentDashboard: React.FC = () => {
               className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-sm transition"
             >
               <Play className="w-3.5 h-3.5 fill-slate-950" />
-              <span>Start 10-Min AI Booster</span>
+              <span>{aiBoosterTest ? 'Start 10-Min AI Booster' : 'Browse Test Series'}</span>
             </AnimatedButton>
             {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
             <AnimatedButton
-              onClick={() => triggerAIQuickPrompt('Analyze my mistakes in Ray Optics and suggest 5 high-yield shortcut formulas.')}
+              onClick={() => triggerAIQuickPrompt('Analyze my mistakes in ' + (weakSubject || 'my weakest topics') + ' and suggest 5 high-yield shortcut formulas.')}
               className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium transition"
             >
               Ask Tutor
@@ -364,7 +411,11 @@ export const StudentDashboard: React.FC = () => {
                 {latestAttempt ? `${latestAttempt.accuracy}%` : '--'}
               </span>
               <span className="text-[10px] text-emerald-300 font-mono font-semibold">
-                {latestAttempt ? `Percentile: ${latestAttempt.percentile}` : 'Take your first test'}
+                {latestAttempt
+                  ? latestAttempt.percentile != null
+                    ? `Percentile: ${latestAttempt.percentile}`
+                    : `${latestAttempt.correctAnswers}/${latestAttempt.totalQuestions} correct`
+                  : 'Take your first test'}
               </span>
             </div>
             <div className="w-full bg-slate-800/90 h-2 rounded-full mt-2 overflow-hidden">
@@ -466,7 +517,7 @@ export const StudentDashboard: React.FC = () => {
           onClick={() => setCurrentView('pyq')}
           className="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/30 flex items-center gap-1.5 min-h-[38px]"
         >
-          <span>🎯 2025 Solved Papers</span>
+          <span>🎯 Solved Papers</span>
         </AnimatedButton>
         </StaggerItem>
         <StaggerItem>
@@ -490,7 +541,7 @@ export const StudentDashboard: React.FC = () => {
               <div className="flex items-center gap-2">
                 <FileText className="w-4 h-4 text-blue-400" />
                 <h2 className="text-sm font-bold text-white uppercase tracking-wide">
-                  High-Yield PYQs Explorer (2025 - 2019)
+                  High-Yield PYQs Explorer {pyqYearRange}
                 </h2>
               </div>
               {/* ✨ Animation: spring link button (hover 1.05 / tap 0.95) */}
@@ -513,12 +564,12 @@ export const StudentDashboard: React.FC = () => {
               >
                 <div className="flex items-center justify-between text-xs font-semibold text-blue-300">
                   <span>Physics</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300">2025 Jan</span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300">{pyqSubjectCards[0].maxYear || '—'}</span>
                 </div>
                 <p className="text-xs text-slate-300 font-bold mt-1.5 group-hover:text-blue-400 transition">
-                  Ray Optics & Electrostatics
+                  {pyqSubjectCards[0].topChapter || 'No questions yet'}
                 </p>
-                <span className="text-[10px] text-slate-400 mt-1 block">45 Questions • 8 High Yield</span>
+                <span className="text-[10px] text-slate-400 mt-1 block">{pyqSubjectCards[0].count} Questions</span>
               </AnimatedCard>
               </StaggerItem>
 
@@ -530,12 +581,12 @@ export const StudentDashboard: React.FC = () => {
               >
                 <div className="flex items-center justify-between text-xs font-semibold text-emerald-300">
                   <span>Chemistry</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">2025 Jan</span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">{pyqSubjectCards[1].maxYear || '—'}</span>
                 </div>
                 <p className="text-xs text-slate-300 font-bold mt-1.5 group-hover:text-emerald-400 transition">
-                  Aldehydes & Coordination
+                  {pyqSubjectCards[1].topChapter || 'No questions yet'}
                 </p>
-                <span className="text-[10px] text-slate-400 mt-1 block">52 Questions • 12 High Yield</span>
+                <span className="text-[10px] text-slate-400 mt-1 block">{pyqSubjectCards[1].count} Questions</span>
               </AnimatedCard>
               </StaggerItem>
 
@@ -547,12 +598,12 @@ export const StudentDashboard: React.FC = () => {
               >
                 <div className="flex items-center justify-between text-xs font-semibold text-purple-300">
                   <span>Mathematics</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">2025 Jan</span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">{pyqSubjectCards[2].maxYear || '—'}</span>
                 </div>
                 <p className="text-xs text-slate-300 font-bold mt-1.5 group-hover:text-purple-400 transition">
-                  Definite Integrals & Matrices
+                  {pyqSubjectCards[2].topChapter || 'No questions yet'}
                 </p>
-                <span className="text-[10px] text-slate-400 mt-1 block">48 Questions • 10 High Yield</span>
+                <span className="text-[10px] text-slate-400 mt-1 block">{pyqSubjectCards[2].count} Questions</span>
               </AnimatedCard>
               </StaggerItem>
             </StaggerList>

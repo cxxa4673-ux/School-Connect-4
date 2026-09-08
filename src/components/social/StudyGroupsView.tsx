@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { timeAgo } from '../../lib/studyKit';
+import type { SubjectName } from '../../types';
 import {
   Users,
   Plus,
@@ -47,7 +48,7 @@ export const StudyGroupsView: React.FC = () => {
   const { currentUser, channels, triggerAIQuickPrompt } = useApp();
 
   const [isCreating, setIsCreating] = useState(false);
-  const [draft, setDraft] = useState({ name: '', subject: 'Physics', description: '', isPrivate: false });
+  const [draft, setDraft] = useState({ name: '', subject: 'Physics' as SubjectName | 'General', description: '', isPrivate: false });
   const [joinCode, setJoinCode] = useState('');
   const [announce, setAnnounce] = useState<Record<string, string>>({});
   const [toast, setToast] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
@@ -112,7 +113,7 @@ export const StudyGroupsView: React.FC = () => {
           </label>
           <label className="block">
             <span className="text-[11px] uppercase tracking-wide text-slate-400 font-bold">Subject</span>
-            <select className={`${inputCls} w-full`} value={draft.subject} onChange={(e) => setDraft({ ...draft, subject: e.target.value })}>
+            <select className={`${inputCls} w-full`} value={draft.subject} onChange={(e) => setDraft({ ...draft, subject: e.target.value as SubjectName | 'General' })}>
               {['Physics', 'Chemistry', 'Mathematics', 'Biology', 'General'].map((s) => (
                 <option key={s} value={s}>{s}</option>
               ))}
@@ -143,7 +144,7 @@ export const StudyGroupsView: React.FC = () => {
                 }
                 const g = createGroup({
                   name: draft.name,
-                  subject: draft.subject as any,
+                  subject: draft.subject,
                   description: draft.description,
                   isPrivate: draft.isPrivate,
                 });

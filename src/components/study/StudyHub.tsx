@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, FileText, Video, Network, Eye, ChevronRight } from 'lucide-react';
+import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, FileText, GraduationCap, Network, Eye, ChevronRight } from 'lucide-react';
 import { SubjectName } from '../../types';
 
 interface StudyResourceItem {
@@ -9,7 +9,6 @@ interface StudyResourceItem {
   subject: SubjectName;
   type: 'notes' | 'formulas' | 'mindmaps' | 'lectures';
   readTime: string;
-  downloads: number;
   badge: string;
   preview: string;
   detailedContent?: {
@@ -22,7 +21,7 @@ interface StudyResourceItem {
 export const StudyHub: React.FC = () => {
   const { currentExam, triggerAIQuickPrompt } = useApp();
 
-  const [activeTab, setActiveTab] = useState<'notes' | 'formulas' | 'mindmaps' | 'lectures'>('notes');
+  const [activeTab, setActiveTab] = useState<'all' | 'formulas' | 'mindmaps' | 'lectures'>('all');
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeReadingItem, setActiveReadingItem] = useState<StudyResourceItem | null>(null);
@@ -34,7 +33,6 @@ export const StudyHub: React.FC = () => {
       subject: 'Physics',
       type: 'notes',
       readTime: '15 min read',
-      downloads: 1420,
       badge: 'High Yield',
       preview: 'Covers Cartesian sign conventions, Lens Maker formula derivation, chromatic aberration, and compound microscope magnification.',
       detailedContent: {
@@ -58,7 +56,6 @@ export const StudyHub: React.FC = () => {
       subject: 'Chemistry',
       type: 'formulas',
       readTime: '10 min read',
-      downloads: 2150,
       badge: 'Formula Pack',
       preview: 'Aldol condensation, Cannizzaro, Clemmensen, Wolff-Kishner, and Hell-Volhard-Zelinsky (HVZ) reactions with step-by-step intermediates.',
       detailedContent: {
@@ -82,8 +79,7 @@ export const StudyHub: React.FC = () => {
       subject: 'Mathematics',
       type: 'mindmaps',
       readTime: '20 min read',
-      downloads: 980,
-      badge: 'Mind Map',
+      badge: 'Concept Map',
       preview: 'Master integral properties: f(a+b-x), periodic properties, Leibniz integral rule, and estimation of definite integrals.',
       detailedContent: {
         summary: 'Visual concept mind-map organizing definite integral properties, area under curves, symmetric integration, and reduction formulas.',
@@ -105,9 +101,8 @@ export const StudyHub: React.FC = () => {
       title: 'Electrostatics & Gauss Law: Visual Vector Fields & Flux Integral Masterclass',
       subject: 'Physics',
       type: 'lectures',
-      readTime: '45 min video',
-      downloads: 1890,
-      badge: 'Video Lecture',
+      readTime: '45 min read',
+      badge: 'Lecture Notes',
       preview: 'Solid angle concepts, flux through non-symmetrical surfaces, and conducting sphere charge distributions.',
       detailedContent: {
         summary: 'Comprehensive lecture series breaking down electric flux calculation, spherical and cylindrical Gaussian surfaces, and conductor boundary conditions.',
@@ -130,7 +125,6 @@ export const StudyHub: React.FC = () => {
       subject: 'Biology',
       type: 'notes',
       readTime: '18 min read',
-      downloads: 2430,
       badge: 'High Yield',
       preview: 'Lac Operon mechanism, DNA replication semi-conservative proof, transcription in prokaryotes vs eukaryotes, and genetic code.',
       detailedContent: {
@@ -153,7 +147,6 @@ export const StudyHub: React.FC = () => {
       subject: 'Chemistry',
       type: 'formulas',
       readTime: '12 min read',
-      downloads: 1780,
       badge: 'Formula Pack',
       preview: 'Zero order, first order integrated rate laws, pseudo-first order reactions, activation energy, and collision theory parameters.',
       detailedContent: {
@@ -174,7 +167,7 @@ export const StudyHub: React.FC = () => {
   ];
 
   const filteredResources = studyResources.filter((r) => {
-    if (activeTab !== 'notes' && r.type !== activeTab) return false;
+    if (activeTab !== 'all' && r.type !== activeTab) return false;
     if (selectedSubject !== 'All' && r.subject !== selectedSubject) return false;
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
@@ -196,18 +189,18 @@ export const StudyHub: React.FC = () => {
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
               Study Repository
             </span>
-            <span className="text-xs text-slate-400 font-mono">Curated for {currentExam} 2026</span>
+            <span className="text-xs text-slate-400 font-mono">Curated for {currentExam} • {studyResources.length} guides</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
-            Study Material, Formula Sheets & Lectures
+            Study Guides, Formula Sheets & Lecture Notes
           </h1>
           <p className="text-xs text-slate-300">
-            Interactive chapter revision guides, formula mind-maps, and pro-active AI assistance.
+            Text-based chapter guides and formula sheets with AI assistance. Video library coming soon.
           </p>
         </div>
 
         <button
-          onClick={() => triggerAIQuickPrompt('Provide a concise formula sheet with key derivation tricks for Ray Optics.')}
+          onClick={() => triggerAIQuickPrompt('Provide a concise formula sheet with key derivation tricks for the chapter I am studying.')}
           className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition"
         >
           <Sparkles className="w-4 h-4 text-blue-200" />
@@ -220,13 +213,13 @@ export const StudyHub: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="flex items-center gap-1.5 text-xs font-semibold overflow-x-auto max-w-full custom-scrollbar pb-1 sm:pb-0">
             <button
-              onClick={() => setActiveTab('notes')}
+              onClick={() => setActiveTab('all')}
               className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 ${
-                activeTab === 'notes' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
+                activeTab === 'all' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
               <FileText className="w-3.5 h-3.5" />
-              <span>Chapter Notes</span>
+              <span>All Guides</span>
             </button>
             <button
               onClick={() => setActiveTab('formulas')}
@@ -244,7 +237,7 @@ export const StudyHub: React.FC = () => {
               }`}
             >
               <Network className="w-3.5 h-3.5" />
-              <span>Mind Maps</span>
+              <span>Concept Maps</span>
             </button>
             <button
               onClick={() => setActiveTab('lectures')}
@@ -252,8 +245,8 @@ export const StudyHub: React.FC = () => {
                 activeTab === 'lectures' ? 'bg-blue-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <Video className="w-3.5 h-3.5" />
-              <span>Video Lectures</span>
+              <GraduationCap className="w-3.5 h-3.5" />
+              <span>Lecture Notes</span>
             </button>
           </div>
 
@@ -311,7 +304,7 @@ export const StudyHub: React.FC = () => {
               </div>
 
               <div className="flex items-center justify-between pt-3 border-t border-slate-800 text-xs">
-                <span className="text-slate-400">{res.downloads} Aspirants Studied</span>
+                <span className="text-slate-400">{res.readTime}</span>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => triggerAIQuickPrompt(`Give me an interactive quiz and study guide on: ${res.title}`)}

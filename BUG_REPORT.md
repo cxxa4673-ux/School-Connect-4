@@ -197,3 +197,26 @@ Sentry me pahunch hi nahi rahe.
 5. #6 + #7 (ID format + parent/child linking) — ek hi decision: 4 ya 6 digit, teeno jagah same.
 6. #8, #9, #10 — compliance/observability.
 7. Baaki medium items.
+
+---
+
+## 2026-09-08 re-audit — new findings (all fixed same day, branch `arena/01a0815d-school-connect-4`)
+
+Earlier sections of this report stay valid (auth-layer bugs from 2026-09-02).
+Today's fresh scan found, and fixed:
+
+1. **Phantom negative marking** — teacher-composed papers printed "No negative
+   marking" while both scorers applied −1. Fix: per-test marking scheme,
+   honoured client- and server-side. (Audit C)
+2. **Fake chat attachments** — image/video/file/formula sends without real
+   content posted stock photos, a phantom NCERT PDF, a made-up duration and a
+   sample equation. Fix: inline error, nothing sent. (Audit A)
+3. **Fake institution phone** `+91 00000 00000` on real users' default
+   institution. Fix: empty until set. (Audit A)
+4. **False catalogue claim** '15,000+ PYQs' with ~8 seed questions. Fix: claim
+   dropped. (Audit B)
+5. **Sidebar crash on partial providers** — `questions.length` unguarded broke
+   8 Sidebar tests. Fix: null-guard; suite back to 479/479.
+
+No open criticals remain from today's audit. OTP send→verify round-trip
+re-verified live on the dev server (account minted with `SC-STU-*` ID).

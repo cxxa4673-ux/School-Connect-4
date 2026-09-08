@@ -16,6 +16,7 @@ import { AnimatePresence } from 'motion/react';
 import { PageTransition } from './components/ui/animations';
 
 import { Navbar } from './components/layout/Navbar';
+import { SyncErrorBanner } from './components/layout/SyncErrorBanner';
 import { Sidebar } from './components/layout/Sidebar';
 import { MobileBottomNavigation } from './components/layout/MobileBottomNavigation';
 import { AuthModal } from './components/modals/AuthModal';
@@ -272,6 +273,8 @@ const AppShell: React.FC = () => {
     <div className="h-screen supports-[height:100dvh]:h-[100dvh] bg-slate-950 text-slate-100 flex flex-col overflow-hidden">
       {/* ✨ Animation: navbar slides down from top on load (0.6s) */}
       <Navbar />
+      {/* M16: honest backend-failure banner (never fake-empty screens) */}
+      <SyncErrorBanner />
 
       <div className="flex flex-1 min-h-0 overflow-hidden">
         <Sidebar />

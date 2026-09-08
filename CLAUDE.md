@@ -82,3 +82,19 @@ npm start        # serve production build
 - Global `ErrorBoundary` prevents blank white screens.
 
 See `docs/ARCHITECTURE.md`, `docs/INFRASTRUCTURE.md`, and `SECURITY.md` for depth.
+
+---
+
+## 2026-09-08 agent notes (branch `arena/01a0815d-school-connect-4`)
+
+- Commit-per-fix + push immediately; never let a backlog pile up (user asked
+  for completion without stalls).
+- `isDemoUser(currentUser)` is the single gate for showcase content — never
+  `id === 'user_stu_1'` or storage-mode checks for demo flavour.
+- Every user-facing number must derive from state; unknown → '—' + honest
+  empty state. Never a plausible-looking constant.
+- `SyllabusTracker.tsx` duplicates its tail under `edit_file` — always
+  grep-verify EOF after edits. Python `str.replace` with assert-counts is the
+  reliable edit path in this repo.
+- Gate before handoff: `tsc --noEmit`, `npx vitest run` (479), `npm run build`,
+  dev-server smoke (`/api/health` + OTP round-trip).

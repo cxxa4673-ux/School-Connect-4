@@ -566,7 +566,11 @@ export async function runAuthDiagnostics(cfg: AuthDiagConfig): Promise<AuthDiagn
       supabaseAnonKey: Boolean(cfg.supabaseAnonKey),
       supabaseServiceRoleKey: Boolean(cfg.supabaseServiceRoleKey),
       emailProvider: email.provider,
-      emailFrom: String(cfg.emailFrom || ''),
+      // L9: the diagnostics endpoint is public (pre-login troubleshooting), so it
+      // reports the sender DOMAIN only — the full address is need-to-know.
+      emailFrom: String(cfg.emailFrom || '').includes('@')
+        ? `***@${String(cfg.emailFrom || '').split('@').pop()}`
+        : '',
       smtpConfigured: Boolean(cfg.smtpHost),
       twilioConfigured: Boolean(cfg.twilioSid && cfg.twilioToken && cfg.twilioFrom),
       redis: Boolean(cfg.redisUrl),

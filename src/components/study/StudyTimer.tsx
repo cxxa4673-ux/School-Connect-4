@@ -42,10 +42,23 @@ const dayKey = (d = new Date()): string => {
   return `${y}-${m}-${day}`;
 };
 
+const num = (v: unknown, fallback: number): number =>
+  typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : fallback;
+
 function loadSettings(): TimerSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (raw) return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    if (raw) {
+      // Stored values are untrusted (user-editable, older shapes) — every
+      // field is re-validated so a corrupt entry can never NaN the timer.
+      const p = JSON.parse(raw) as Partial<TimerSettings>;
+      return {
+        study: num(p.study, DEFAULT_SETTINGS.study),
+        break: num(p.break, DEFAULT_SETTINGS.break),
+        long: num(p.long, DEFAULT_SETTINGS.long),
+        longInterval: num(p.longInterval, DEFAULT_SETTINGS.longInterval),
+      };
+    }
   } catch {
     /* ignore */
   }
@@ -55,7 +68,20 @@ function loadSettings(): TimerSettings {
 function loadStats(): Record<string, DayStat> {
   try {
     const raw = localStorage.getItem(STATS_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const p = JSON.parse(raw) as Record<string, Partial<DayStat>>;
+      if (p && typeof p === 'object') {
+        const clean: Record<string, DayStat> = {};
+        for (const [k, v] of Object.entries(p)) {
+          if (!v || typeof v !== 'object') continue;
+          clean[k] = {
+            pomodoros: Math.max(0, Math.floor(num(v.pomodoros, 0))),
+            minutes: Math.max(0, Math.floor(num(v.minutes, 0))),
+          };
+        }
+        return clean;
+      }
+    }
   } catch {
     /* ignore */
   }

@@ -256,3 +256,14 @@ GET https://<your-deployment>/api/auth/diagnostics
 Tests covering all of it: `src/lib/__tests__/authDiagnostics.test.ts` (24),
 `src/lib/__tests__/smsSender.test.ts` (14), `src/lib/__tests__/googleLoginDoctor.test.tsx` (9),
 `src/lib/__tests__/bugSweep.test.ts` (guards the honesty of the OTP endpoints). Full suite: **431 passing**.
+
+---
+
+## Re-verified 2026-09-08 (branch `arena/01a0815d-school-connect-4`)
+
+OTP channel re-tested live on the dev server today: `send-login-otp`
+(`{identifier, channel}`) → honest no-provider message + `devOtp`, then
+`verify-login-otp` (`{identifier, otp, channel}`) → `ok:true`, real account
+minted (`SC-STU-*`). Client/server field contracts match (`identifier`/`otp`,
+not `email`/`code`). Baseline conclusion from 2026-09-06 stands: channels are
+honest about failures; nothing silently fakes delivery.

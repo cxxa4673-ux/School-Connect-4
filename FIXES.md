@@ -697,3 +697,40 @@ turns a GDPR gap into a wrong-target deletion.
 **Verified:** `tsc --noEmit` exit 0 · `npx vitest run` 72 tests / 5 files ·
 `npm run build` PASS · dev server HTTP 200 · patch re-applied on a pristine
 `origin/main` worktree (`41d7b4f`): apply PASS, tsc PASS, vitest 72/72.
+
+---
+
+# 2026-09-08 — audit items #1–#34 + fresh re-audit (branch `arena/01a0815d-school-connect-4`)
+
+Earlier entries in this file cover auth/demo-isolation work. Everything below
+landed today, each as its own commit, all pushed.
+
+**Honesty fixes (fake → real):** #11 NCERT counts · #12 institution test stats
+from attempts · #13 teacher batches (real names/counts, Assign-Drill prefill) ·
+#14 booster/tutor prompts (no 'undefined'/'Physics' fallback) · #15 StudyHub
+tabs/counts · #16 class-directory suggestions demo-only · #17 teacher subject
+picker (validated, persisted) + fake batch name dropped · #18 teacher syllabus
+records scoped to own batches (empty set sees nobody) · #19 marketplace
+ownership (remove own items only) + file/link URL on publish · #20 faculty
+routing (exact-subject DM, labeled reroute, loud failure; results surfaced) ·
+#21 roster accuracy/tests/last-active from attempts (Attendance % + Percentile
+columns removed) · #22 null-safe percentiles + real target-exam line · #25
+chat header presence-aware · #28 PYQ exam filter added, years derived · #29
+role-switcher real identities · #31 PYQ launcher real counts/chapters · #32
+sidebar PYQ count badge, real institution, current-year AI copy.
+
+**Consent/safety:** #23 blind direct parent-link removed (verified
+request→accept is the only path) · #30 scripted chat replies demo-only · #33
+link accept/decline awaited with busy+result UI · #34 change-password needs
+current-password proof · #26 dead-button sweep (only the active OTP tab, now
+disabled) · #27 timer storage re-validated (NaN-proof) · #24 real unread pills
++ sidebar total surfaced.
+
+**Fresh re-audit (found + fixed today):** A. attachments without a real
+file/link error out instead of posting stock photos/phantom PDFs/fake
+durations/sample equations · B. dropped false '15,000+ PYQ' claim · C.
+per-test marking scheme (`marksPerQuestion`/`negativeMarks`, JEE +4/−1
+defaults; teacher papers `negativeMarks: 0`, server clamps 0–10).
+
+**Verified:** `tsc --noEmit` exit 0 · `npx vitest run` **479/479 (39 files)** ·
+`npm run build` PASS · dev smoke: `/api/health` 200, OTP round-trip OK.

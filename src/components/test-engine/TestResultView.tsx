@@ -11,6 +11,7 @@ export const TestResultView: React.FC = () => {
   const [filterSubject, setFilterSubject] = useState<string>('All');
   const [filterStatus, setFilterStatus] = useState<'All' | 'Correct' | 'Incorrect' | 'Unattempted'>('All');
   const [expandedSolutions, setExpandedSolutions] = useState<{ [qId: string]: boolean }>({});
+  const [doubtErr, setDoubtErr] = useState<string | null>(null);
 
   const latestAttempt: TestAttempt | undefined = currentAttempt || testAttempts[0];
 
@@ -28,7 +29,9 @@ export const TestResultView: React.FC = () => {
     );
   }
 
-  const testConfig = tests.find((t) => t.id === latestAttempt.testId) || tests[0];
+  // Never fall back to an unrelated paper: showing another test's questions
+  // as "solutions" for this attempt is worse than showing none.
+  const testConfig = tests.find((t) => t.id === latestAttempt.testId);
   const questions = testConfig?.questions || [];
 
   const toggleSolution = (qId: string) => {
@@ -44,10 +47,15 @@ export const TestResultView: React.FC = () => {
     const answered = isNumerical
       ? resp?.numericalAnswer !== undefined
       : resp?.selectedOption !== undefined;
-    const correct = isNumerical
-      ? resp?.numericalAnswer !== undefined &&
-        Math.abs((resp.numericalAnswer as number) - (q.numericalAnswer || 0)) <= (q.numericalTolerance || 0)
-      : resp?.selectedOption === q.correctOptionIndex;
+    // The recorded verdict wins: in Supabase mode the questions arrive with
+    // the answer key stripped, so recomputing here would mark everything
+    // wrong. Recompute only for legacy attempts that stored no verdict.
+    const correct = typeof resp?.isCorrect === 'boolean'
+      ? resp.isCorrect
+      : isNumerical
+        ? resp?.numericalAnswer !== undefined &&
+          Math.abs((resp.numericalAnswer as number) - (q.numericalAnswer || 0)) <= (q.numericalTolerance || 0)
+        : resp?.selectedOption === q.correctOptionIndex;
     if (filterStatus === 'Correct' && !correct) return false;
     if (filterStatus === 'Incorrect' && (correct || !answered)) return false;
     if (filterStatus === 'Unattempted' && answered) return false;
@@ -56,6 +64,12 @@ export const TestResultView: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
+      {doubtErr && (
+        <div className="mb-3 p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-200 text-xs flex items-start justify-between gap-3">
+          <span>{doubtErr}</span>
+          <button onClick={() => setDoubtErr(null)} className="text-rose-300 hover:text-white font-bold shrink-0">Dismiss</button>
+        </div>
+      )}
       {/* Top Banner: Scorecard Summary */}
       <div className="p-6 rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 border border-slate-700/80 shadow-xl text-white">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-700/60 pb-5">
@@ -65,7 +79,7 @@ export const TestResultView: React.FC = () => {
                 Scorecard Evaluated
               </span>
               <span className="text-xs text-slate-400 font-mono">
-                {new Date(latestAttempt.completedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                {new Date(latestAttempt.completedAt).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
               </span>
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
@@ -77,13 +91,15 @@ export const TestResultView: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <button
-              onClick={() => startCBTTest(testConfig)}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Retake Test</span>
-            </button>
+            {testConfig && (
+              <button
+                onClick={() => startCBTTest(testConfig)}
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Retake Test</span>
+              </button>
+            )}
             {/* Share result on WhatsApp */}
             <button
               onClick={() =>
@@ -135,7 +151,7 @@ export const TestResultView: React.FC = () => {
           <div className="text-center sm:text-left">
             <span className="text-[11px] font-medium text-slate-400 uppercase">Percentile</span>
             <div className="text-2xl sm:text-3xl font-extrabold text-purple-400 mt-0.5">
-              {latestAttempt.percentile !== null ? (
+              {latestAttempt.percentile !== null && latestAttempt.percentile !== undefined ? (
                 <>{latestAttempt.percentile} <span className="text-xs font-mono font-normal">%ile</span></>
               ) : (
                 <span className="text-xs font-semibold text-slate-400">
@@ -230,14 +246,14 @@ export const TestResultView: React.FC = () => {
           {/* Quick AI Action Buttons */}
           <div className="flex flex-wrap items-center gap-2 pt-2">
             <button
-              onClick={() => triggerAIQuickPrompt(`Generate a 5-question high yield quiz targeting: ${latestAttempt.aiAnalysis?.weakTopics?.join(', ')}`)}
+              onClick={() => triggerAIQuickPrompt(`Generate a 5-question high yield quiz targeting: ${latestAttempt.aiAnalysis?.weakTopics?.join(', ') || 'my mistakes in this test'}`)}
               className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Launch 1-Click AI Booster Practice on Mistakes</span>
             </button>
             <button
-              onClick={() => triggerAIQuickPrompt(`Give me a 1-page formula and trick revision sheet for ${latestAttempt.aiAnalysis?.weakTopics?.[0] || 'Physics'}`)}
+              onClick={() => triggerAIQuickPrompt(`Give me a 1-page formula and trick revision sheet for ${latestAttempt.aiAnalysis?.weakTopics?.[0] || 'the topics I missed in this test'}`)}
               className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition"
             >
               Get Formula Sheet for Weak Topics
@@ -313,21 +329,35 @@ export const TestResultView: React.FC = () => {
         </div>
 
         {/* Questions Render */}
+        {!testConfig && (
+          <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/30 text-xs text-amber-200 flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+            <span>The question paper for “{latestAttempt.testTitle}” is not available on this device, so per-question review is hidden. Your score summary above is still correct.</span>
+          </div>
+        )}
         <div className="space-y-4">
           {filteredQuestions.map((q, idx) => {
             const resp = latestAttempt.questionResponses?.[q.id];
             const isNumerical = q.questionType === 'numerical';
-            // Numerical: correctness by tolerance, answer shown as a number.
-            // MCQ/assertion: compare selectedOption to correctOptionIndex.
+            // Answer-key sources: the server's post-submit snapshot (Supabase
+            // mode) wins; the local question copy is the fallback.
+            const correctIdx = resp?.correctOptionIndex ?? q.correctOptionIndex;
+            const correctNum = resp?.correctNumericalAnswer ?? q.numericalAnswer;
+            const explanation = resp?.explanation ?? q.explanation;
             const userChoice = isNumerical ? resp?.numericalAnswer : resp?.selectedOption;
             const hasAnswered = isNumerical
               ? resp?.numericalAnswer !== undefined
               : userChoice !== undefined;
-            const isCorrect = isNumerical
-              ? resp?.numericalAnswer !== undefined &&
-                Math.abs((resp.numericalAnswer as number) - (q.numericalAnswer || 0)) <= (q.numericalTolerance || 0)
-              : userChoice === q.correctOptionIndex;
+            const isCorrect = typeof resp?.isCorrect === 'boolean'
+              ? resp.isCorrect
+              : isNumerical
+                ? resp?.numericalAnswer !== undefined &&
+                  Math.abs((resp.numericalAnswer as number) - (q.numericalAnswer || 0)) <= (q.numericalTolerance || 0)
+                : userChoice === correctIdx;
             const isExp = expandedSolutions[q.id];
+            // Stable numbering: the filtered list re-indexes, so look up the
+            // question's position in the original paper.
+            const qNum = questions.findIndex((x) => x.id === q.id) + 1 || idx + 1;
 
             return (
               <div
@@ -337,7 +367,7 @@ export const TestResultView: React.FC = () => {
                 {/* Header */}
                 <div className="flex items-center justify-between border-b border-slate-800 pb-2.5 text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-blue-400 font-mono">Q{idx + 1}.</span>
+                    <span className="font-bold text-blue-400 font-mono">Q{qNum}.</span>
                     <span className="text-slate-300 font-semibold">{q.chapter}</span>
                     <span className="text-slate-500 font-normal">({q.topic})</span>
                   </div>
@@ -389,6 +419,20 @@ export const TestResultView: React.FC = () => {
                   })}
                 </div>
 
+                {/* Numerical: show your answer next to the correct value (was hidden). */}
+                {isNumerical && (
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className={`px-2.5 py-1 rounded-lg border font-mono ${hasAnswered ? (isCorrect ? 'bg-emerald-950/60 border-emerald-500 text-emerald-200' : 'bg-rose-950/60 border-rose-500 text-rose-200') : 'bg-slate-800/60 border-slate-700 text-slate-400'}`}>
+                      Your answer: {hasAnswered ? String(userChoice) : '—'}
+                    </span>
+                    {correctNum !== undefined && (
+                      <span className="px-2.5 py-1 rounded-lg border font-mono bg-emerald-950/60 border-emerald-500 text-emerald-200">
+                        Correct: {String(correctNum)}
+                      </span>
+                    )}
+                  </div>
+                )}
+
                 {/* Action footer */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs">
                   <button
@@ -401,11 +445,14 @@ export const TestResultView: React.FC = () => {
 
                   <div className="flex items-center gap-3">
                     <button
-                      onClick={() => openChatWithTeacher(
-                        q.subject,
-                        q.subject === 'Physics' ? 'Dr. Vandana Rao' : q.subject === 'Chemistry' ? 'Prof. Rajiv Saxena' : 'Er. Anand Verma',
-                        `Sir/Ma'am, I have a doubt regarding this ${q.subject} test question from chapter ${q.chapter} (${q.topic}): "${q.questionText}"`
-                      )}
+                      onClick={() => {
+                        const res = openChatWithTeacher(
+                          q.subject,
+                          undefined,
+                          `Sir/Ma'am, I have a doubt regarding this ${q.subject} test question from chapter ${q.chapter} (${q.topic}): "${q.questionText}"`
+                        );
+                        if (!res.ok) setDoubtErr(res.message);
+                      }}
                       className="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />

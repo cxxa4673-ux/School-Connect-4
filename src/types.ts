@@ -22,9 +22,13 @@ export type ParentRelationship = 'Father' | 'Mother' | 'Guardian' | 'Sibling' | 
 export interface ChildLinkRequest {
   id: string;
   childId?: string; // parent side: the child being linked
+  studentSchoolConnectId?: string; // parent-side copy of the child's SC-ID (for re-send checks)
   parentId?: string; // student side: the parent who asked to link
   parentName?: string;
+  parentSchoolConnectId?: string; // student side: who asked, shown on the accept card
+  childName?: string; // parent side: stamped on accept so the parent sees WHO linked
   requestedAt?: string;
+  status?: 'pending' | 'accepted' | 'rejected';
 }
 
 export interface UserProfile {
@@ -78,6 +82,20 @@ export interface Institution {
   establishedYear: number;
   batches: Batch[];
   teachers: string[]; // Teacher IDs
+  /**
+   * Real enrollment roster. Every admin "enroll" writes one record here
+   * (verified against a real profile) instead of only bumping a counter.
+   */
+  enrolledStudents?: EnrolledStudent[];
+}
+
+/** One row of an institution's enrollment roster. */
+export interface EnrolledStudent {
+  studentId: string; // student's School-Connect ID (e.g. SC-STU-4821)
+  studentName: string;
+  batchId: string;
+  batchName?: string;
+  enrolledAt: string; // ISO timestamp
 }
 
 export interface Batch {
@@ -140,6 +158,10 @@ export interface Test {
   institutionId?: string; // which institution owns it (scoping)
   isPublic?: boolean; // public tests are visible across institutions
   difficulty: 'Easy' | 'Moderate' | 'Challenging';
+  /** Marks for a correct answer (default 4, JEE pattern). */
+  marksPerQuestion?: number;
+  /** Marks deducted per wrong answer (default 1; 0 = no negative marking). */
+  negativeMarks?: number;
   attemptsCount: number;
   avgScore: number;
   createdAt?: string;
@@ -152,6 +174,15 @@ export interface QuestionResponse {
   status: 'not_visited' | 'not_answered' | 'answered' | 'marked_for_review' | 'answered_and_marked';
   timeSpentSeconds: number;
   isCorrect?: boolean;
+  /**
+   * Server-provided solution snapshot (Supabase mode only). Answers never
+   * reach the client before submit, so the /submit response carries the key
+   * back for the review screen and it is persisted here inside the existing
+   * `question_responses` jsonb column — no new table column needed.
+   */
+  correctOptionIndex?: number;
+  correctNumericalAnswer?: number;
+  explanation?: string;
 }
 
 export interface TestAttempt {

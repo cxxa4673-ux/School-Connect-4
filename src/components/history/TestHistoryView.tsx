@@ -86,7 +86,7 @@ export const TestHistoryView: React.FC = () => {
                 <div className="text-right">
                   <span className="text-xs text-slate-400 block">Percentile</span>
                   <div className="text-xl font-black text-purple-400 font-mono">
-                    {attempt.percentile} %ile
+                    {attempt.percentile != null ? `${attempt.percentile} %ile` : '—'}
                   </div>
                   <span className="text-[11px] text-slate-400 font-mono">{Math.round(attempt.timeSpentSeconds / 60)} min spent</span>
                 </div>
