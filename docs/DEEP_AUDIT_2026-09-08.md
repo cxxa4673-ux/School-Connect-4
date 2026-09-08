@@ -1,8 +1,9 @@
 # Deep Audit — Full Problem List (2026-09-08)
 
 Line-by-line audit: database (migrations/RLS) → backend (server.ts, src/server)
-→ frontend (src/*) → client↔server contracts. **Report only — nothing fixed.**
-Standing pipeline (#1–#34) re-verified intact; this is the NEW list.
+→ frontend (src/*) → client↔server contracts.
+**ALL 36 FIXED on 2026-09-08 (see FIX STATUS at the end).**
+Standing pipeline (#1–#34) re-verified intact; this was the NEW list.
 
 Counts: **3 Critical + 7 High + 16 Medium + 10 Low = 36 problems.**
 
@@ -147,3 +148,56 @@ RLS filtering · Firebase ID-token verify (RS256 + iss + aud,
 append-only (no update/delete) · App unauth gate → LoginPage · no committed
 secrets/keys · `questionIds[]` (stale comment only) · `switchRole` gating
 (demo/admin only).
+
+---
+
+## FIX STATUS (2026-09-08) — all 36 resolved
+
+Gates after fixes: `tsc` clean · 490/490 tests green (479 existing + 11 new
+`src/server/__tests__/deepAuditFixes.test.ts`) · `npm run build` green.
+
+| ID | Fix | Where |
+|----|-----|-------|
+| C1 | `/api/data/:collection` is institution_admin-only (was: any authed user, service-role dump) | `server.ts` route |
+| C2 | `profiles.role` immutable to clients via trigger (service-role bypass kept) | `016` `lock_profile_role()` |
+| C3 | tests UPDATE/DELETE author-or-org-staff; questions DELETE staff-only; syllabus writes staff-only; test INSERT author-bound | `016` |
+| H1 | **Revised during fix:** submit never took the key — the hole was that *unauthenticated* submit returned full solutions. Now: auth + limiter, DB scheme, overtime flag | `server.ts` `/api/tests/:testId/submit` |
+| H2 | pyq/check: auth + limiter + key revealed only with a submitted answer | `server.ts` `/api/pyq/check` |
+| H3 | anon profiles SELECT shrunk to directory columns (id/code/name/role/avatar/class/institution) | `016` GRANTs |
+| H4 | parent-link: auth-bound (request≡parent, respond≡child), parent-role check, crypto request ids, rate limits, Bearer in client | `server.ts`, `parentLink.ts`, `parentLinkService.ts`, `serverAuth.ts` |
+| H5 | parents read linked children's attempts; org staff read own-institution attempts (+ `user_school_connect_id` column that inserts needed) | `016` |
+| H6 | OTP/permit stores moved to shared kvStore (Redis when set); async twins `consumeOtpAsync`/`performPasswordResetAsync`; sweeps removed | `server.ts`, `authCore.ts` |
+| H7 | message INSERT requires channel membership; sender name/role stamped from profile | `016` policy + trigger |
+| M1 | submit scores from DB scheme (`tests.marks_per_question/negative_marks`, `017`); client scheme ignored; fields persisted | `017`, `server.ts`, `dataService.ts` |
+| M2 | ESM `createRequire` shim for ioredis (Redis now actually engages) | `server.ts` |
+| M3 | AI/freeai routes: auth when Supabase configured + shared per-user/IP + server budgets on ALL 9 routes (was: chat-only, per-instance) + Bearer in clients | `server.ts`, `aiService.ts`, `freeaiService.ts` |
+| M4 | private-bucket signed URLs (400d) + unguessable paths + Firebase download tokens + member/owner-only refresh endpoint + client Bearer + onError renewal | `server.ts`, `firebaseStorage.ts`, `uploadService.ts`, `DoubtChatSystem.tsx` |
+| M5 | purchase: auth + receipt only to own address + HTML-escaped fields + limiter + serverless-awaited send | `server.ts`, `StudentMarketplaceView.tsx` |
+| M6 | `participant_ids` removals need moderator/staff (members may add + leave); silent revert keeps message updates working | `016` `guard_channel_members()` |
+| M7 | serverless: jobs run inline; receipts awaited (`enqueueAndWait`) with honest `mailed` flag | `queue.ts`, purchase route |
+| M8 | tests SELECT scoped (public + own + own-institution, never deleted); `/start` serves public tests only | `016`, `server.ts` |
+| M9 | `check-verified` hard-throttled (10/min) | `server.ts` limiter |
+| M10 | role-switch disabled in Supabase mode (warns; demo/local only) | `AppContext.tsx` |
+| M11 | `fetchCollection` auto-pages to 5000 rows + warns/records on cap | `dataService.ts` |
+| M12 | embedded `tests.questions` stripped of answer fields on every write + DB scrub (`016`); `fetchQuestionsByTest` added; boot catalog kept deliberately (public library, answers excluded by 004) | `dataService.ts`, `016` |
+| M13 | recurring annual exam windows + local-noon dates (never stale, no UTC off-by-one) | `Navbar.tsx` |
+| M14 | `audit_logs.actor_role` stamped from profiles on INSERT | `016` trigger |
+| M15 | server-side time check on submit (server clock vs `duration_minutes` + 120s grace; overtime flagged, never dropped) | `server.ts` |
+| M16 | per-table error record + `dataSyncErrors` in context + `SyncErrorBanner` with retry | `dataService.ts`, `AppContext.tsx`, `App.tsx`, `SyncErrorBanner.tsx` |
+| L1 | `.env*` (except `.env.example`) excluded from `/download` zip | `server.ts` |
+| L2 | exam/class option writes staff-only | `016` |
+| L3 | typing + online presence scoped per open conversation (topics `sc_typing_<id>` / `sc_online_<id>`); global roster gone | `supabase.ts`, `AppContext.tsx`, `DoubtChatSystem.tsx` |
+| L4 | Supabase-delivery reset path enforces `validatePassword` (one policy both paths) | `server.ts` |
+| L5 | file-type rejection uses stable `INVALID_FILE_TYPE` code (was: stale 'Only PNG' prefix → 500) | `server.ts` |
+| L6 | identifiers redacted in server logs (`redactIdentifier`) | `server.ts` |
+| L7 | dev-login throttled, keyed IP + account | `server.ts` |
+| L8 | demo credentials use PBKDF2-HMAC-SHA256/100k; legacy digests verify + transparently upgrade | `authService.ts` |
+| L9 | diagnostics reports sender domain only | `authDiagnostics.ts` |
+| L10 | all express limiters + AI budgets on the shared store (hold serverless-wide when Redis is set) | `server.ts` |
+
+### Deploy notes
+- Apply migrations `016` + `017` to Supabase (RLS + columns + scrub). Until
+  applied, the backend still runs (service-role paths unaffected) but the DB
+  half of the fixes is dormant.
+- Set `REDIS_URL` (+ `ioredis` install) on serverless for shared OTP/limits.
+- Make the `uploads` storage bucket PRIVATE (signed URLs replace public ones).
