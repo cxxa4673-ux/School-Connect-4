@@ -152,7 +152,8 @@ export const StudentDashboard: React.FC = () => {
   }, [currentStreakDays, activeGoalsToday, currentUser.name]);
 
   const mockTest = tests.find((t) => t.testType === 'Full Mock') || tests[0];
-  const aiBoosterTest = tests.find((t) => t.testType === 'AI Booster') || tests[1] || tests[0];
+  // No fallback: starting a Full Mock while calling it an "AI Booster" is a mislabel.
+  const aiBoosterTest = tests.find((t) => t.testType === 'AI Booster');
 
   const handleLaunchMock = () => {
     if (mockTest) {
@@ -294,7 +295,10 @@ export const StudentDashboard: React.FC = () => {
                 </span>
               </div>
               <p className="text-xs text-slate-300 mt-1">
-                You missed questions in <strong className="text-amber-200">{weakSubject || 'a few topics'}</strong> on your last mock test. Connect AI generated a 10-minute targeted booster test.
+                You missed questions in <strong className="text-amber-200">{weakSubject || 'a few topics'}</strong> on your last mock test.{' '}
+                {aiBoosterTest
+                  ? 'A 10-minute targeted booster test is ready.'
+                  : 'No booster test is published yet — ask the tutor below or browse the test series.'}
               </p>
             </div>
           </div>
@@ -306,11 +310,11 @@ export const StudentDashboard: React.FC = () => {
               className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-sm transition"
             >
               <Play className="w-3.5 h-3.5 fill-slate-950" />
-              <span>Start 10-Min AI Booster</span>
+              <span>{aiBoosterTest ? 'Start 10-Min AI Booster' : 'Browse Test Series'}</span>
             </AnimatedButton>
             {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
             <AnimatedButton
-              onClick={() => triggerAIQuickPrompt('Analyze my mistakes in Ray Optics and suggest 5 high-yield shortcut formulas.')}
+              onClick={() => triggerAIQuickPrompt('Analyze my mistakes in ' + (weakSubject || 'my weakest topics') + ' and suggest 5 high-yield shortcut formulas.')}
               className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium transition"
             >
               Ask Tutor

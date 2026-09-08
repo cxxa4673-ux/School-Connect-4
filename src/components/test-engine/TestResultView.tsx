@@ -239,14 +239,14 @@ export const TestResultView: React.FC = () => {
           {/* Quick AI Action Buttons */}
           <div className="flex flex-wrap items-center gap-2 pt-2">
             <button
-              onClick={() => triggerAIQuickPrompt(`Generate a 5-question high yield quiz targeting: ${latestAttempt.aiAnalysis?.weakTopics?.join(', ')}`)}
+              onClick={() => triggerAIQuickPrompt(`Generate a 5-question high yield quiz targeting: ${latestAttempt.aiAnalysis?.weakTopics?.join(', ') || 'my mistakes in this test'}`)}
               className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Launch 1-Click AI Booster Practice on Mistakes</span>
             </button>
             <button
-              onClick={() => triggerAIQuickPrompt(`Give me a 1-page formula and trick revision sheet for ${latestAttempt.aiAnalysis?.weakTopics?.[0] || 'Physics'}`)}
+              onClick={() => triggerAIQuickPrompt(`Give me a 1-page formula and trick revision sheet for ${latestAttempt.aiAnalysis?.weakTopics?.[0] || 'the topics I missed in this test'}`)}
               className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition"
             >
               Get Formula Sheet for Weak Topics
