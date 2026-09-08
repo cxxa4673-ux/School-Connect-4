@@ -4,7 +4,8 @@ import fs from 'fs';
 import os from 'os';
 import { execFile } from 'child_process';
 import crypto from 'crypto';
-import rateLimit from 'express-rate-limit';
+import { createRequire } from 'module';
+import rateLimit, { type Store, type ClientRateLimitInfo } from 'express-rate-limit';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import * as Sentry from '@sentry/node';
@@ -354,6 +355,95 @@ const aiRateLimiter = rateLimit({
 });
 app.use('/api/ai/', aiRateLimiter);
 app.use('/api/freeai/', aiRateLimiter);
+
+// ---------------------------------------------------------------------------
+// L10 — rate-limit counters shared across instances.
+//
+// express-rate-limit's default MemoryStore is per-process, so on a serverless
+// host every instance carries its own budget (limits don't hold). This Store
+// keeps counters in `kvStore` (Redis when REDIS_URL is set, memory otherwise),
+// so all instances — and all limiters below — share one budget per key.
+// `kvStore` is only touched at request time, so referencing it here (it is
+// declared further down) is safe.
+// ---------------------------------------------------------------------------
+function sharedLimitStore(prefix: string): Store {
+  let windowMs = 60_000;
+  const namespaced = (key: string) => `${prefix}:${key}`;
+  const read = async (key: string): Promise<ClientRateLimitInfo | undefined> => {
+    const raw = await kvStore.get(namespaced(key));
+    if (!raw) return undefined;
+    try {
+      const parsed = JSON.parse(raw) as { totalHits?: number; resetTime?: number };
+      if (typeof parsed.totalHits !== 'number' || typeof parsed.resetTime !== 'number') return undefined;
+      if (parsed.resetTime <= Date.now()) return undefined;
+      return { totalHits: parsed.totalHits, resetTime: new Date(parsed.resetTime) };
+    } catch {
+      return undefined;
+    }
+  };
+  return {
+    init(options: { windowMs?: number }) {
+      if (typeof options?.windowMs === 'number' && options.windowMs > 0) windowMs = options.windowMs;
+    },
+    get: (key: string) => read(key),
+    async increment(key: string): Promise<ClientRateLimitInfo> {
+      const now = Date.now();
+      const current = (await read(key)) ?? { totalHits: 0, resetTime: new Date(now + windowMs) };
+      const resetMs = current.resetTime instanceof Date ? current.resetTime.getTime() : now + windowMs;
+      const next = { totalHits: current.totalHits + 1, resetTime: new Date(resetMs) };
+      await kvStore.set(namespaced(key), JSON.stringify({ totalHits: next.totalHits, resetTime: resetMs }), Math.max(1000, resetMs - now));
+      return next;
+    },
+    async decrement(key: string): Promise<void> {
+      const current = await read(key);
+      if (!current) return;
+      const resetMs = current.resetTime instanceof Date ? current.resetTime.getTime() : Date.now() + windowMs;
+      await kvStore.set(
+        namespaced(key),
+        JSON.stringify({ totalHits: Math.max(0, current.totalHits - 1), resetTime: resetMs }),
+        Math.max(1000, resetMs - Date.now())
+      );
+    },
+    async resetKey(key: string): Promise<void> {
+      await kvStore.del(namespaced(key));
+    },
+  } as Store;
+}
+
+// ---------------------------------------------------------------------------
+// Auth middleware, defined up here (it used to live at the bottom of the file,
+// so routes above it could not use it without a TDZ crash).
+// ---------------------------------------------------------------------------
+const requireSupabaseAuth = requireAuth(resolveSupabaseUser) as unknown as (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => void;
+
+// Per-endpoint limiters (all on the shared store so they hold serverless-wide).
+function makeLimiter(prefix: string, windowMs: number, max: number, message: string) {
+  return rateLimit({
+    windowMs,
+    max,
+    standardHeaders: true,
+    legacyHeaders: false,
+    store: sharedLimitStore(prefix),
+    validate: { trustProxy: false, xForwardedForHeader: false, forwardedHeader: false },
+    message: { error: 'Too Many Requests', message },
+  });
+}
+// H1/H2/M15 — scoring + answer reveal endpoints.
+const submitLimiter = makeLimiter('rl:submit', 60 * 1000, 30, 'Too many submissions. Please wait a minute and retry.');
+const pyqCheckLimiter = makeLimiter('rl:pyq', 60 * 1000, 60, 'Too many answer checks. Please wait a minute and retry.');
+// H4 — parent-link endpoints.
+const parentLinkLimiter = makeLimiter('rl:plink', 60 * 1000, 20, 'Too many link requests. Please wait a minute and retry.');
+// M5 — purchase receipt endpoint.
+const purchaseLimiter = makeLimiter('rl:buy', 60 * 1000, 10, 'Too many purchase confirmations. Please wait a minute and retry.');
+// M9 — verification-status oracle (kept unauthenticated for cross-device checks,
+// but throttled hard so it cannot be used for bulk enumeration).
+const checkVerifiedLimiter = makeLimiter('rl:chkver', 60 * 1000, 10, 'Too many verification checks. Please wait a minute and retry.');
+// L7 — dev-login (never in prod; still throttled, keyed by IP + account below).
+const devLoginLimiter = makeLimiter('rl:devlogin', 5 * 60 * 1000, 20, 'Too many dev-login attempts. Please wait and retry.');
 
 // --- free.ai proxies (TTS / image / translate). Enabled only with a key. ---
 app.post('/api/freeai/tts', async (req: Request, res: Response) => {
@@ -3681,8 +3771,10 @@ app.post(
 //    After a completed attempt the client receives the score summary +
 //    per-question correctness + the solutions for THOSE questions only, so the
 //    review screen can show what was right (an attempt is over — there is
-//    nothing left to cheat on). It also accepts ad-hoc `questionIds[]` for
-//    practice sets / teacher tests whose questions carry no `test_id` stamp.
+//    nothing left to cheat on). Submit requires a signed-in user (H1 —
+//    otherwise anyone could harvest every test's solutions), scores with the
+//    DB marking scheme (M1), and flags overtime attempts against the test's
+//    duration on the server clock (M15).
 //
 // Both endpoints require Supabase to be configured. In demo mode they return a
 // clear message so the frontend falls back gracefully.
@@ -3707,9 +3799,15 @@ app.post('/api/tests/:testId/start', async (req: Request, res: Response) => {
           'No Supabase credentials on the server. Set SUPABASE_URL + SUPABASE_ANON_KEY (or SUPABASE_SERVICE_ROLE_KEY) to serve real tests, or run in demo mode instead.',
       });
     }
-    // Fetch the test metadata (no answers).
-    const { data: test, error: tErr } = await supabase.from('tests').select('id,title,duration_minutes,total_marks,target_exam,test_type,subject,chapter,year,instructions,difficulty').eq('id', testId).maybeSingle();
+    // Fetch the test metadata (no answers). M8: this route is public by design
+    // (question text is the product), but it must only serve PUBLIC tests —
+    // drafts/private tests stay 404 here even when the service-role fallback
+    // client is in use (it bypasses RLS).
+    const { data: test, error: tErr } = await supabase.from('tests').select('id,title,duration_minutes,total_marks,target_exam,test_type,subject,chapter,year,instructions,difficulty,is_public,deleted_at').eq('id', testId).maybeSingle();
     if (tErr || !test) return res.status(404).json({ error: 'Not Found', message: 'Test not found.' });
+    if ((test as any).is_public === false || (test as any).deleted_at) {
+      return res.status(404).json({ error: 'Not Found', message: 'Test not found.' });
+    }
 
     // Fetch the questions WITHOUT answer columns.
     const { data: qRows, error: qErr } = await supabase.from('questions').select(ANSWER_COLUMNS_REMOVED).eq('test_id', testId);
@@ -3740,16 +3838,14 @@ app.post('/api/tests/:testId/start', async (req: Request, res: Response) => {
   }
 });
 
-app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
+app.post('/api/tests/:testId/submit', requireSupabaseAuth, submitLimiter, async (req: Request, res: Response) => {
   try {
     const testId = sanitizeString(req.params.testId, 120);
     const responses = req.body?.responses || {};
-    // Marking scheme travels with the submit (clamped — a tampered scheme can
-    // only shrink inside 0..10, and correctness still comes from the key).
-    const clampMark = (v: unknown, dflt: number) =>
-      typeof v === 'number' && Number.isFinite(v) ? Math.min(10, Math.max(0, v)) : dflt;
-    const plus = clampMark(req.body?.marksPerQuestion, 4);
-    const minus = clampMark(req.body?.negativeMarks, 1);
+    // M1: the marking scheme comes from the DB (questions.marks /
+    // questions.negative_marks, migration 016) — NEVER from the request. The
+    // old code clamped a client-sent scheme, which still let anyone inflate
+    // maxScore/score. req.body.marksPerQuestion / negativeMarks are ignored.
     const supabase = getSupabaseRest();
 
     // FIX (A5.2): every failure path answers with `evaluated: false` + a stable
@@ -3764,10 +3860,36 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
       });
     }
 
+    // M15: server-side time check. /start hands the client a server timestamp and
+    // the client carries it back here as `startedAt`; elapsed time is measured on
+    // THIS clock against the test's duration_minutes (+120s grace for the final
+    // request to land). An overtime attempt is still scored (never silently
+    // dropped) but flagged, so review screens + analytics can say so honestly.
+    const startedAtMs = Date.parse(String(req.body?.startedAt || ''));
+    let timeLimitSeconds: number | null = null;
+    let overtime = false;
+    try {
+      const { data: testRow } = await supabase
+        .from('tests')
+        .select('id,duration_minutes')
+        .eq('id', testId)
+        .maybeSingle();
+      const durationMin = Number((testRow as { duration_minutes?: unknown } | null)?.duration_minutes);
+      if (Number.isFinite(durationMin) && durationMin > 0) {
+        timeLimitSeconds = Math.round(durationMin * 60);
+        if (Number.isFinite(startedAtMs)) {
+          const elapsedSec = (Date.now() - startedAtMs) / 1000;
+          if (elapsedSec > timeLimitSeconds + 120) overtime = true;
+        }
+      }
+    } catch {
+      // A failed duration lookup must never block scoring — proceed unflagged.
+    }
+
     // Fetch the full answer key SERVER-SIDE only. The anon key cannot read these
     // columns (migration 004 revokes them), which is exactly why this endpoint
     // requires the service-role key.
-    const { data: qRows, error: qErr } = await supabase.from('questions').select('id,subject,question_type,correct_option_index,numerical_answer,numerical_tolerance,explanation').eq('test_id', testId);
+    const { data: qRows, error: qErr } = await supabase.from('questions').select('id,subject,question_type,correct_option_index,numerical_answer,numerical_tolerance,explanation,marks,negative_marks').eq('test_id', testId);
     if (qErr) {
       console.error('[Test Submit] answer key fetch failed:', qErr.message);
       return res.status(503).json({
@@ -3786,6 +3908,12 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
       });
     }
 
+    // Per-question scheme from the DB row (migration 016 defaults 4/1), clamped
+    // defensively — a corrupt row can only shrink inside 0..10.
+    const dbMark = (v: unknown, dflt: number) => {
+      const n = typeof v === 'number' ? v : Number(v);
+      return Number.isFinite(n) ? Math.min(10, Math.max(0, n)) : dflt;
+    };
     const answerMap: Record<string, any> = {};
     for (const r of (qRows || [])) {
       const p: any = r;
@@ -3795,6 +3923,8 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
         numericalTolerance: p.numerical_tolerance || 0,
         questionType: p.question_type || 'single_correct',
         explanation: p.explanation,
+        plus: dbMark(p.marks, 4),
+        minus: dbMark(p.negative_marks, 1),
       };
     }
 
@@ -3806,7 +3936,7 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
       const s = responses[qid];
       const subj = (qRows as any[]).find((r) => r.id === qid)?.subject || 'General';
       if (!subjectScores[subj]) subjectScores[subj] = { attempted: 0, correct: 0, score: 0, total: 0 };
-      subjectScores[subj].total += plus;
+      subjectScores[subj].total += ans.plus;
 
       // Correctness for MCQ (single_correct / assertion_reason) uses
       // correct_option_index; for 'numerical' it compares the numeric answer
@@ -3823,13 +3953,13 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
       if (isCorrect) {
         subjectScores[subj].attempted += 1;
         perQuestion[qid] = { isCorrect: true };
-        correct += 1; score += plus;
-        subjectScores[subj].correct += 1; subjectScores[subj].score += plus;
+        correct += 1; score += ans.plus;
+        subjectScores[subj].correct += 1; subjectScores[subj].score += ans.plus;
       } else if (s && (typeof s.selectedOption === 'number' || typeof s.numericalAnswer === 'number')) {
         subjectScores[subj].attempted += 1;
         perQuestion[qid] = { isCorrect: false };
-        incorrect += 1; score -= minus;
-        subjectScores[subj].score -= minus;
+        incorrect += 1; score -= ans.minus;
+        subjectScores[subj].score -= ans.minus;
       } else {
         unattempted += 1;
         perQuestion[qid] = { isCorrect: false };
@@ -3838,7 +3968,7 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
 
     const totalQuestions = Object.keys(answerMap).length;
     const attempted = correct + incorrect;
-    const maxScore = totalQuestions * plus;
+    const maxScore = Object.values(answerMap).reduce((sum: number, a: any) => sum + (a.plus || 0), 0);
     const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
 
     // REAL percentile: rank this score against all existing completed attempts
@@ -3879,6 +4009,7 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
         totalQuestions, attemptedQuestions: attempted, correctAnswers: correct,
         incorrectAnswers: incorrect, unattempted, score, maxScore, accuracy, percentile,
         subjectScores, perQuestionCorrectness: perQuestion, solutions,
+        overtime, timeLimitSeconds,
       },
     });
   } catch (err: any) {
@@ -3900,7 +4031,7 @@ app.post('/api/tests/:testId/submit', async (req: Request, res: Response) => {
 // question and returns the verdict + solution for THAT question only —
 // requesting the key without an attempted question is not possible.
 // ---------------------------------------------------------------------------
-app.post('/api/pyq/check', async (req: Request, res: Response) => {
+app.post('/api/pyq/check', requireSupabaseAuth, pyqCheckLimiter, async (req: Request, res: Response) => {
   try {
     const supabase = getSupabaseRest();
     if (!supabase) {
@@ -4080,11 +4211,6 @@ async function resolveSupabaseUser(token: string): Promise<AuthedUser | null> {
   return value;
 }
 
-const requireSupabaseAuth = requireAuth(resolveSupabaseUser) as unknown as (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => void;
 
 // --- Paginated + sorted data API (features 5 + 6), cached (feature 7) --------
 // Clean architecture (checklist item 1): controller → service → repository,
@@ -4093,6 +4219,10 @@ const requireSupabaseAuth = requireAuth(resolveSupabaseUser) as unknown as (
 app.get(
   '/api/data/:collection',
   requireSupabaseAuth,
+  // C1: this endpoint reads through the SERVICE-ROLE client (bypasses RLS and
+  // the answer-column grants), so any authenticated user could dump the answer
+  // key, every profile and every attempt. Admin-only now.
+  requireRole('institution_admin') as unknown as (req: Request, res: Response, next: NextFunction) => void,
   validate(dataQueryDto, 'query') as unknown as (req: Request, res: Response, next: NextFunction) => void,
   makeDataController({ getClient: getSupabaseRest, store: kvStore })
 );
