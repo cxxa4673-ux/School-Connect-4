@@ -14,6 +14,7 @@ export const SyllabusTracker: React.FC = () => {
     triggerAIQuickPrompt,
     openChatWithTeacher,
     openDirectChat,
+    updateUserProfile,
     setCurrentView,
     childDisplayName,
   } = useApp();
@@ -34,6 +35,10 @@ export const SyllabusTracker: React.FC = () => {
 
   // Chat-button failures (unknown ID, no network) surface here — never silent.
   const [chatError, setChatError] = useState<string | null>(null);
+
+  // Teacher portal subject override (a department that is not one of the four
+  // subjects must not silently become Physics — the teacher picks instead).
+  const [teacherSubjectPick, setTeacherSubjectPick] = useState<SubjectName | ''>('');
   const [teacherSearch, setTeacherSearch] = useState('');
 
   const toggleChapterExpand = (id: string) => {
@@ -353,7 +358,10 @@ export const SyllabusTracker: React.FC = () => {
   // 3. TEACHER VIEW (Enrolled Students & Subject Tracking)
   // ==========================================
   if (currentUser.role === 'teacher') {
-    const teacherSubject = (currentUser.department || 'Physics') as SubjectName;
+    const VALID_SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+    const deptValid = VALID_SUBJECTS.includes(currentUser.department as SubjectName);
+    const teacherSubject: SubjectName =
+      teacherSubjectPick || (deptValid ? (currentUser.department as SubjectName) : 'Physics');
 
     const enrolledRecords = studentSyllabusRecords.filter((rec) => {
       if (teacherSearch) {
@@ -393,7 +401,7 @@ export const SyllabusTracker: React.FC = () => {
                 <span>Subject Faculty Syllabus Portal</span>
               </span>
               <span className="text-xs text-blue-300 font-mono font-bold">
-                {teacherSubject} • Class 12th Batch Alpha
+                {teacherSubject} Portal{currentUser.standardClass ? ` • ${currentUser.standardClass}` : ''}
               </span>
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
@@ -405,6 +413,23 @@ export const SyllabusTracker: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-3">
+            <label className="flex items-center gap-2 text-xs text-slate-300">
+              <span className="font-semibold">Subject:</span>
+              <select
+                value={teacherSubject}
+                onChange={(e) => {
+                  const picked = e.target.value as SubjectName;
+                  setTeacherSubjectPick(picked);
+                  // Persist so the portal opens on the right subject next time.
+                  updateUserProfile({ department: picked });
+                }}
+                className="px-2.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white focus:outline-none focus:border-blue-500"
+              >
+                {(['Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((s) => (
+                  <option key={s} value={s}>{s}</option>
+                ))}
+              </select>
+            </label>
             <button
               onClick={() => openChatWithTeacher(teacherSubject)}
               className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition"
