@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { localDayKey, todaysGoals } from '../../lib/dailyGoals';
 import { useSEOMeta } from '../../lib/seo';
@@ -29,6 +29,7 @@ export const StudentDashboard: React.FC = () => {
     setCurrentView,
     startCBTTest,
     tests,
+    questions,
     syllabus,
     dailyGoals,
     toggleGoal,
@@ -100,6 +101,28 @@ export const StudentDashboard: React.FC = () => {
     0
   );
   const syllabusPercent = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
+
+  // PYQ launcher cards: per-subject counts + year span from the loaded bank.
+  const pyqYearRange = useMemo(() => {
+    const years = (questions || []).map((q) => q.year).filter(Boolean);
+    if (years.length === 0) return '';
+    return `(${Math.max(...years)} - ${Math.min(...years)})`;
+  }, [questions]);
+  const pyqSubjectCards = useMemo(() => {
+    const bySubj = new Map<string, { count: number; chapters: Map<string, number>; maxYear: number | null }>();
+    for (const q of questions || []) {
+      const e = bySubj.get(q.subject) || { count: 0, chapters: new Map(), maxYear: null };
+      e.count += 1;
+      e.chapters.set(q.chapter, (e.chapters.get(q.chapter) || 0) + 1);
+      if (q.year && (e.maxYear == null || q.year > e.maxYear)) e.maxYear = q.year;
+      bySubj.set(q.subject, e);
+    }
+    return ['Physics', 'Chemistry', 'Mathematics'].map((subj) => {
+      const e = bySubj.get(subj);
+      const topChapter = e ? Array.from(e.chapters.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] : null;
+      return { subj, count: e?.count || 0, topChapter, maxYear: e?.maxYear ?? null };
+    });
+  }, [questions]);
 
   // C: every number on this dashboard must come from the signed-in user's own
   // data. These used to be hardcoded ("6 Days", "420", "82% First-try accuracy"),
@@ -221,7 +244,7 @@ export const StudentDashboard: React.FC = () => {
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
-              {currentExam} 2026 Target
+              {currentExam} Target
             </span>
             <span className="text-xs text-slate-400 font-mono">ID: {currentUser.schoolConnectId}</span>
           </div>
@@ -474,7 +497,7 @@ export const StudentDashboard: React.FC = () => {
           onClick={() => setCurrentView('pyq')}
           className="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/30 flex items-center gap-1.5 min-h-[38px]"
         >
-          <span>🎯 2025 Solved Papers</span>
+          <span>🎯 Solved Papers</span>
         </AnimatedButton>
         </StaggerItem>
         <StaggerItem>
@@ -498,7 +521,7 @@ export const StudentDashboard: React.FC = () => {
               <div className="flex items-center gap-2">
                 <FileText className="w-4 h-4 text-blue-400" />
                 <h2 className="text-sm font-bold text-white uppercase tracking-wide">
-                  High-Yield PYQs Explorer (2025 - 2019)
+                  High-Yield PYQs Explorer {pyqYearRange}
                 </h2>
               </div>
               {/* ✨ Animation: spring link button (hover 1.05 / tap 0.95) */}
@@ -521,12 +544,12 @@ export const StudentDashboard: React.FC = () => {
               >
                 <div className="flex items-center justify-between text-xs font-semibold text-blue-300">
                   <span>Physics</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300">2025 Jan</span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300">{pyqSubjectCards[0].maxYear || '—'}</span>
                 </div>
                 <p className="text-xs text-slate-300 font-bold mt-1.5 group-hover:text-blue-400 transition">
-                  Ray Optics & Electrostatics
+                  {pyqSubjectCards[0].topChapter || 'No questions yet'}
                 </p>
-                <span className="text-[10px] text-slate-400 mt-1 block">45 Questions • 8 High Yield</span>
+                <span className="text-[10px] text-slate-400 mt-1 block">{pyqSubjectCards[0].count} Questions</span>
               </AnimatedCard>
               </StaggerItem>
 
@@ -538,12 +561,12 @@ export const StudentDashboard: React.FC = () => {
               >
                 <div className="flex items-center justify-between text-xs font-semibold text-emerald-300">
                   <span>Chemistry</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">2025 Jan</span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">{pyqSubjectCards[1].maxYear || '—'}</span>
                 </div>
                 <p className="text-xs text-slate-300 font-bold mt-1.5 group-hover:text-emerald-400 transition">
-                  Aldehydes & Coordination
+                  {pyqSubjectCards[1].topChapter || 'No questions yet'}
                 </p>
-                <span className="text-[10px] text-slate-400 mt-1 block">52 Questions • 12 High Yield</span>
+                <span className="text-[10px] text-slate-400 mt-1 block">{pyqSubjectCards[1].count} Questions</span>
               </AnimatedCard>
               </StaggerItem>
 
@@ -555,12 +578,12 @@ export const StudentDashboard: React.FC = () => {
               >
                 <div className="flex items-center justify-between text-xs font-semibold text-purple-300">
                   <span>Mathematics</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">2025 Jan</span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">{pyqSubjectCards[2].maxYear || '—'}</span>
                 </div>
                 <p className="text-xs text-slate-300 font-bold mt-1.5 group-hover:text-purple-400 transition">
-                  Definite Integrals & Matrices
+                  {pyqSubjectCards[2].topChapter || 'No questions yet'}
                 </p>
-                <span className="text-[10px] text-slate-400 mt-1 block">48 Questions • 10 High Yield</span>
+                <span className="text-[10px] text-slate-400 mt-1 block">{pyqSubjectCards[2].count} Questions</span>
               </AnimatedCard>
               </StaggerItem>
             </StaggerList>
