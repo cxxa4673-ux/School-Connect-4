@@ -149,3 +149,10 @@ Phir **Deployments → latest → Redeploy**.
   Vercel deploy ke baad** full chalenge (sandbox se Google/Supabase tak network
   server-side nahi hai; browser side sab theek hai).
 - Role: email/phone se naya account = student. Google se bhi pehli baar student.
+
+---
+
+## Status note — 2026-09-08
+
+Untouched today — no signup/login flow changes. Auth round-trip re-verified
+working on the dev server (see `docs/AUTH_CHANNEL_AUDIT.md` addendum).

@@ -276,3 +276,12 @@ app does not change.
 - [ ] `EMAIL_FROM_EMAIL` points to `noreply@<your-free-subdomain>`
 - [ ] Vercel env vars updated + redeployed
 - [ ] Test email received
+
+---
+
+## Status note — 2026-09-08
+
+Unchanged by today's session (no email-provider work; OTP honesty re-verified
+via the dev `devOtp` path instead). Research references used earlier: Brevo
+free = 300 emails/day shared marketing+transactional; Supabase built-in mail =
+2 msgs/hr project-wide; Resend sandbox restricted to own signup email.

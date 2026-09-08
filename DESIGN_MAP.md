@@ -197,3 +197,19 @@ dark slate card on the app background:
 ---
 
 *Source of truth: `src/index.css`, `src/components/**`, `src/lib/viewRoute.ts`.*
+
+---
+
+## 2026-09-08 addendum — copy/data honesty pass (branch `arena/01a0815d-school-connect-4`)
+
+Earlier spec sections are unchanged. Today's UI-visible changes, all in the
+same dark-slate visual language (no new tokens):
+
+- Numbers that were painted on (roster %, attendance, percentiles, PYQ counts,
+  '2025 Live', '15,000+ PYQs', 'Target 99.5+') now render from state or show
+  '—'/honest empty states.
+- New real-data surfaces: per-channel unread pills + sidebar Chat badge,
+  teacher subject picker, PYQ exam filter, marketplace file/link field,
+  link-decision busy/result states, current-password field on password change.
+- Demo-only content (class directory, showcase roster/faculty, scripted chat
+  replies) is gated by `isDemoUser` and labelled where visible.

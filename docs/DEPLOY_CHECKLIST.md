@@ -293,3 +293,14 @@ If a channel is broken, the login page also opens its own diagnosis panel
 - The `VITE_*` values are public browser config. This is expected.
 - Rotate/regenerate keys that have ever been shared in chat before going live, so
   only you (and your deploy environment) control them.
+
+---
+
+## Status — 2026-09-08 (branch `arena/01a0815d-school-connect-4`)
+
+- `tsc --noEmit`: 0 errors · `npx vitest run`: 479/479 (39 files) ·
+  `npm run build` (vite + esbuild `dist/server.cjs`): PASS.
+- Dev smoke: `/api/health` 200, `/` 200, OTP round-trip OK.
+- All 34 audit items + 5 fresh-audit findings fixed and pushed; docs synced.
+- Still needs a live-keys pass (Supabase OTP/presence/server-submit) before
+  go-live; Vercel needs `server-build/server.cjs` via `build:vercel`.
