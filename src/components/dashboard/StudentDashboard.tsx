@@ -230,7 +230,7 @@ export const StudentDashboard: React.FC = () => {
           </h1>
           <p className="text-xs sm:text-sm text-slate-300">
             {currentUser.institutionName
-              ? `Enrolled at ${currentUser.institutionName} • Target 99.5+ Percentile`
+              ? `Enrolled at ${currentUser.institutionName}${currentUser.targetExam ? ` • Targeting ${currentUser.targetExam}` : ''}`
               : 'Independent Aspirant • Pro-Active AI Mentorship Active'}
           </p>
         </div>
@@ -368,7 +368,11 @@ export const StudentDashboard: React.FC = () => {
                 {latestAttempt ? `${latestAttempt.accuracy}%` : '--'}
               </span>
               <span className="text-[10px] text-emerald-300 font-mono font-semibold">
-                {latestAttempt ? `Percentile: ${latestAttempt.percentile}` : 'Take your first test'}
+                {latestAttempt
+                  ? latestAttempt.percentile != null
+                    ? `Percentile: ${latestAttempt.percentile}`
+                    : `${latestAttempt.correctAnswers}/${latestAttempt.totalQuestions} correct`
+                  : 'Take your first test'}
               </span>
             </div>
             <div className="w-full bg-slate-800/90 h-2 rounded-full mt-2 overflow-hidden">

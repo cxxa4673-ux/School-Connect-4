@@ -454,7 +454,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                       {att.score} / {att.maxScore}
                     </td>
                     <td className="py-3 px-3 font-bold text-emerald-400">{att.accuracy}%</td>
-                    <td className="py-3 px-3 font-mono text-purple-400">{att.percentile} %ile</td>
+                    <td className="py-3 px-3 font-mono text-purple-400">{att.percentile != null ? `${att.percentile} %ile` : '—'}</td>
                     <td className="py-3 px-3 text-slate-300">
                       <span className="text-[11px] text-amber-300">
                         {att.aiAnalysis?.weakTopics?.[0] || 'Good balance across sections'}
