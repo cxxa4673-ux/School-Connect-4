@@ -3912,15 +3912,23 @@ app.get(
 );
 
 // --- File uploads (feature 4): multer → Supabase Storage, DB stores the URL --
-const UPLOAD_MAX_MB = Math.max(1, Number(process.env.UPLOAD_MAX_SIZE_MB) || 5);
+// Default size matches the chat UI's stated 10 MB limit (see validateUploadFile
+// in uploadService.ts); UPLOAD_MAX_SIZE_MB overrides when a deployment sets it.
+const UPLOAD_MAX_MB = Math.max(1, Number(process.env.UPLOAD_MAX_SIZE_MB) || 10);
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: UPLOAD_MAX_MB * 1024 * 1024, files: 1 },
   fileFilter: (_req, file, cb) => {
+    // Accept every type the chat UI offers (image / pdf / video / audio voice
+    // notes) — a stricter allow-list here silently dropped video & audio
+    // attachments in Supabase mode even though the composer let users send them.
     const ok =
-      /^image\/(png|jpe?g|webp|gif)$/.test(file.mimetype) || file.mimetype === 'application/pdf';
+      file.mimetype.startsWith('image/') ||
+      file.mimetype === 'application/pdf' ||
+      file.mimetype.startsWith('video/') ||
+      file.mimetype.startsWith('audio/');
     if (ok) cb(null, true);
-    else cb(new Error('Only PNG/JPEG/WEBP/GIF images and PDF files are allowed.'));
+    else cb(new Error('Only images, PDF, short video or audio files are allowed.'));
   },
 });
 
