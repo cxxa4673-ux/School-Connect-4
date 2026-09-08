@@ -2483,7 +2483,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // DEMO/LOCAL-ONLY: never script a fake reply in Supabase (real) mode —
     // there the other real user answers instead.
     const targetChannel = channels.find((c) => c.id === channelId);
-    if (targetChannel && currentUser.role === 'student' && getStorageModeFromConfig() === 'local') {
+    // Demo sessions only: a real student's faculty chat must stay silent until
+    // a real human answers — never a scripted 'Dr. Vandana Rao'.
+    if (targetChannel && currentUser.role === 'student' && isDemoUser(currentUser)) {
       setTimeout(() => {
         let replyText = '';
         let replySender = 'Dr. Vandana Rao';
