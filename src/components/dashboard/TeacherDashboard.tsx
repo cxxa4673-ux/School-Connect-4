@@ -143,6 +143,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
 
   // ===== ADD RESOURCE FORM STATE =====
   const [resTitle, setResTitle] = useState('');
+  const [resUrl, setResUrl] = useState('');
   const [resTag, setResTag] = useState('JEE Main');
   const [resPrice, setResPrice] = useState('Free');
   const [resType, setResType] = useState<'Notes' | 'Course' | 'Test Series' | 'Formula Sheet' | 'Practice Set'>('Notes');
@@ -205,9 +206,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       authorId: currentUser.id,
       createdAt: new Date().toISOString(),
       contentType: resType,
+      url: resUrl.trim() || undefined,
     };
     addMarketplaceItem(item);
     setResTitle('');
+    setResUrl('');
     setShowAddResource(false);
   };
 
@@ -855,7 +858,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-white uppercase tracking-wide">
-              Your Freemium Study Materials & Courses
+              Marketplace Listings ({marketplaceItems.filter((i) => i.authorId === currentUser.id).length} by you · {marketplaceItems.length} total)
             </h2>
             {/* ✨ Animation: spring toggle button (hover 1.05 / tap 0.95) */}
             <AnimatedButton
@@ -902,6 +905,16 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                   />
                 </div>
                 <div className="sm:col-span-2">
+                  <label className="block text-slate-400 mb-1">File / link URL (optional)</label>
+                  <input
+                    type="url"
+                    value={resUrl}
+                    onChange={(e) => setResUrl(e.target.value)}
+                    placeholder="https://… — students open this from their library"
+                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
+                  />
+                </div>
+                <div className="sm:col-span-2">
                   <label className="block text-slate-400 mb-1">Content Type</label>
                   <select
                     value={resType}
@@ -937,7 +950,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
 
                 <h3 className="text-xs font-bold text-white leading-snug">{item.title}</h3>
                 <p className="text-[10px] text-slate-500">
-                  by {item.authorName} · {item.contentType}
+                  by {item.authorName}{item.authorId === currentUser.id ? ' (you)' : ''} · {item.contentType}
+                  {item.url ? '' : ' · no file attached'}
                 </p>
 
                 <div className="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800">
@@ -947,13 +961,17 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                     {item.rating}
                   </span>
                 </div>
-                {/* ✨ Animation: spring remove button (hover 1.05 / tap 0.95) */}
+                {/* Only the author can unlist their own item. */}
+                {item.authorId === currentUser.id ? (
                 <AnimatedButton
                   onClick={() => removeMarketplaceItem(item.id)}
                   className="w-full py-1.5 rounded-md bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-rose-300 text-[11px] font-semibold"
                 >
                   Remove
                 </AnimatedButton>
+                ) : (
+                <p className="text-[10px] text-slate-500 text-center">Listed by another creator — read-only for you.</p>
+                )}
               </AnimatedCard>
               </StaggerItem>
             ))}
