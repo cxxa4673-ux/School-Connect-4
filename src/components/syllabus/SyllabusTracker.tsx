@@ -15,6 +15,7 @@ export const SyllabusTracker: React.FC = () => {
     openChatWithTeacher,
     openDirectChat,
     updateUserProfile,
+    institution,
     setCurrentView,
     childDisplayName,
   } = useApp();
@@ -363,7 +364,17 @@ export const SyllabusTracker: React.FC = () => {
     const teacherSubject: SubjectName =
       teacherSubjectPick || (deptValid ? (currentUser.department as SubjectName) : 'Physics');
 
+    // Scope: only students in this teacher's batches. Batch ids come from the
+    // teacher's own enrollments plus their institution's batch list — a teacher
+    // never sees another institution's students.
+    const myBatchIds = new Set([
+      ...(currentUser.enrolledBatches || []),
+      ...(institution?.batches || []).map((b) => b.id),
+    ]);
     const enrolledRecords = studentSyllabusRecords.filter((rec) => {
+      // No batches on the teacher profile (and none on the institution) means no
+      // visible students — never fall back to showing everyone else's data.
+      if (!myBatchIds.has(rec.enrolledBatch)) return false;
       if (teacherSearch) {
         const q = teacherSearch.toLowerCase();
         return (
@@ -461,6 +472,11 @@ export const SyllabusTracker: React.FC = () => {
             </div>
           </div>
 
+          {enrolledRecords.length === 0 ? (
+            <p className="text-xs text-slate-400 pt-1">
+              No students in your batches yet. Records appear here once your institution enrolls students into your batches.
+            </p>
+          ) : (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
             {enrolledRecords.map((stu) => {
               const isSelected = stu.studentId === activeStudent?.studentId;
@@ -496,6 +512,7 @@ export const SyllabusTracker: React.FC = () => {
               );
             })}
           </div>
+          )}
         </div>
 
         {/* Selected Student Chapter Breakdown */}
