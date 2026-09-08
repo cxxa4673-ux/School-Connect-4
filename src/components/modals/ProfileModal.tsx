@@ -7,6 +7,7 @@ import {
   sendContactLinkCode,
   sendDeleteAccountCode,
   updatePassword,
+  verifyCurrentUserPassword,
 } from '../../services/authService';
 import { getStorageMode } from '../../lib/config';
 import { todaysGoals } from '../../lib/dailyGoals';
@@ -101,6 +102,7 @@ export const ProfileModal: React.FC = () => {
 
   // Change Password state
   const [isChangingPassword, setIsChangingPassword] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
   const [showPw, setShowPw] = useState(false);
@@ -281,11 +283,19 @@ export const ProfileModal: React.FC = () => {
 
     setPwLoading(true);
     try {
+      // Prove it is really the account owner (same check as account
+      // deletion) — an unlocked session alone must not rotate the password.
+      const proof = await verifyCurrentUserPassword(currentPassword);
+      if (!proof.ok) {
+        setPwError(proof.error || 'Current password is incorrect.');
+        return;
+      }
       const res = await updatePassword(newPassword);
       if (!res.ok) {
         setPwError(res.error || 'Failed to update password.');
       } else {
         setPwSuccess('Password updated successfully!');
+        setCurrentPassword('');
         setNewPassword('');
         setConfirmNewPassword('');
         setTimeout(() => {
@@ -1314,6 +1324,14 @@ export const ProfileModal: React.FC = () => {
 
           {isChangingPassword && (
             <form onSubmit={handleChangePassword} className="space-y-2 pt-1">
+              <input
+                type={showPw ? 'text' : 'password'}
+                placeholder="Current password"
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                className="w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                required
+              />
               <div className="relative">
                 <input
                   type={showPw ? 'text' : 'password'}
@@ -1357,6 +1375,7 @@ export const ProfileModal: React.FC = () => {
                   type="button"
                   onClick={() => {
                     setIsChangingPassword(false);
+                    setCurrentPassword('');
                     setNewPassword('');
                     setConfirmNewPassword('');
                     setPwError('');

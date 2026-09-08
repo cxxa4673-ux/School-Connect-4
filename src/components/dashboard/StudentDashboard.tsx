@@ -194,6 +194,23 @@ export const StudentDashboard: React.FC = () => {
     }
   };
 
+  // Parent-link decisions are async (registry/server write) — await them and
+  // surface the result instead of floating the promise.
+  const [linkReqMsg, setLinkReqMsg] = useState<string | null>(null);
+  const [linkReqBusy, setLinkReqBusy] = useState<string | null>(null);
+  const decideLinkRequest = async (requestId: string, accept: boolean) => {
+    setLinkReqBusy(requestId);
+    setLinkReqMsg(null);
+    try {
+      const res = accept ? await acceptChildLinkRequest(requestId) : await rejectChildLinkRequest(requestId);
+      setLinkReqMsg(res.message);
+    } catch {
+      setLinkReqMsg('Could not reach the server. Please retry.');
+    } finally {
+      setLinkReqBusy(null);
+    }
+  };
+
   // ✨ Animation: complete a goal → fire the 100-particle confetti burst, then toggle state
   const handleToggleGoal = (goalId: string) => {
     const goal = dailyGoals.find((g) => g.id === goalId);
@@ -221,21 +238,24 @@ export const StudentDashboard: React.FC = () => {
               <div className="flex gap-2 shrink-0">
                 {/* ✨ Animation: spring button (hover 1.05 / tap 0.95, stiffness 400) */}
                 <AnimatedButton
-                  onClick={() => acceptChildLinkRequest(req.id)}
-                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
+                  onClick={() => void decideLinkRequest(req.id, true)}
+                  disabled={linkReqBusy === req.id}
+                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold disabled:opacity-50"
                 >
-                  Accept
+                  {linkReqBusy === req.id ? 'Working…' : 'Accept'}
                 </AnimatedButton>
                 {/* ✨ Animation: spring button (hover 1.05 / tap 0.95, stiffness 400) */}
                 <AnimatedButton
-                  onClick={() => rejectChildLinkRequest(req.id)}
-                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-xs font-bold"
+                  onClick={() => void decideLinkRequest(req.id, false)}
+                  disabled={linkReqBusy === req.id}
+                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-xs font-bold disabled:opacity-50"
                 >
                   Decline
                 </AnimatedButton>
               </div>
             </div>
           ))}
+          {linkReqMsg && <p className="text-xs text-amber-200">{linkReqMsg}</p>}
         </div>
       )}
 
