@@ -22,10 +22,11 @@ import { createClient as createSupabaseClient, type SupabaseClient } from '@supa
 import multer from 'multer';
 import {
   consumeOtp,
+  consumeOtpAsync,
   makeSchoolConnectId,
   mapProfileRow,
   normalizeIdentifier,
-  performPasswordReset,
+  performPasswordResetAsync,
   resolveLoginUser,
   shouldExposeDevOtp,
   undeliverableOtpWarning,
@@ -41,6 +42,7 @@ import { runAuthDiagnostics } from './src/server/authDiagnostics';
 import { sendSmsViaTwilio, twilioConfigured } from './src/server/smsSender';
 import { planLinkRequest, planLinkResponse } from './src/server/parentLink';
 import { normalizePhoneE164 } from './src/lib/phoneE164';
+import { validatePassword } from './src/lib/validate';
 import { envValue } from './src/lib/envValue';
 import helmet from 'helmet';
 import {
@@ -421,7 +423,13 @@ const requireSupabaseAuth = requireAuth(resolveSupabaseUser) as unknown as (
 ) => void;
 
 // Per-endpoint limiters (all on the shared store so they hold serverless-wide).
-function makeLimiter(prefix: string, windowMs: number, max: number, message: string) {
+function makeLimiter(
+  prefix: string,
+  windowMs: number,
+  max: number,
+  message: string,
+  keyGenerator?: (req: Request) => string
+) {
   return rateLimit({
     windowMs,
     max,
@@ -429,6 +437,7 @@ function makeLimiter(prefix: string, windowMs: number, max: number, message: str
     legacyHeaders: false,
     store: sharedLimitStore(prefix),
     validate: { trustProxy: false, xForwardedForHeader: false, forwardedHeader: false },
+    ...(keyGenerator ? { keyGenerator } : {}),
     message: { error: 'Too Many Requests', message },
   });
 }
@@ -443,7 +452,15 @@ const purchaseLimiter = makeLimiter('rl:buy', 60 * 1000, 10, 'Too many purchase 
 // but throttled hard so it cannot be used for bulk enumeration).
 const checkVerifiedLimiter = makeLimiter('rl:chkver', 60 * 1000, 10, 'Too many verification checks. Please wait a minute and retry.');
 // L7 — dev-login (never in prod; still throttled, keyed by IP + account below).
-const devLoginLimiter = makeLimiter('rl:devlogin', 5 * 60 * 1000, 20, 'Too many dev-login attempts. Please wait and retry.');
+// L7: keyed by IP + attempted account (an IP-only key lets one bad actor lock
+// out a whole shared network, and lets an attacker rotate nothing to probe).
+const devLoginLimiter = makeLimiter(
+  'rl:devlogin',
+  5 * 60 * 1000,
+  20,
+  'Too many dev-login attempts. Please wait and retry.',
+  (req: Request) => `${req.ip || 'unknown'}:${String((req.body as { email?: unknown } | undefined)?.email || '').trim().toLowerCase().slice(0, 120)}`
+);
 
 // M3 — AI routes burn paid quota, so on any deployment that HAS user auth they
 // require a signed-in user (abuse is then attributable + per-user-capped).
@@ -753,6 +770,18 @@ const escapeHtml = (input: unknown): string =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+
+// L6: user identifiers must never land in logs verbatim (log aggregators keep
+// them forever). Keep enough for debugging (first char + domain / last digits).
+const redactIdentifier = (input: unknown): string => {
+  const v = String(input ?? '');
+  if (v.includes('@')) {
+    const [local, domain] = v.split('@');
+    return `${(local || '?').slice(0, 1)}***@${domain || '?'}`;
+  }
+  const digits = v.replace(/[^0-9]/g, '');
+  return digits.length >= 4 ? `***${digits.slice(-4)}` : '***';
+};
 
 const sanitizeArray = (input: any, maxItems = 50, itemMaxLength = 500): string[] => {
   if (!Array.isArray(input)) return [];
@@ -1551,8 +1580,15 @@ app.get('/api/auth/diagnostics', authDiagLimiter, async (req: Request, res: Resp
 // packed — `.env.example` is the shareable template and stays in.
 const DOWNLOAD_IGNORE = [
   '.git/*',
+  // L1: every real env file stays out of the archive (only the committed
+  // `.env.example` template ships — it carries no secrets).
   '.env',
+  '.env.local',
   '.env.*.local',
+  '.env.production',
+  '.env.development',
+  '.env.test',
+  '.env*.local',
   'node_modules/*',
   'dist/*',
   'coverage/*',
@@ -1720,7 +1756,7 @@ app.get('/download', (req: Request, res: Response) => {
 // (DEV_TEST_EMAIL / DEV_TEST_PASSWORD — no VITE_ prefix) so they never ship to
 // the browser bundle. The route is guarded by !IS_PROD so a production
 // deployment rejects it outright.
-app.post('/api/dev-login', (req: Request, res: Response) => {
+app.post('/api/dev-login', devLoginLimiter, (req: Request, res: Response) => {
   if (IS_PROD) {
     return res.status(404).json({ error: 'Not Found', message: 'Resource not available.' });
   }
@@ -2193,7 +2229,7 @@ function devOtpForResponse(kind: 'login' | 'password-reset' | 'account-deletion'
     return otp;
   }
   if (!hasEmailProvider()) {
-    console.error(undeliverableOtpWarning(kind, identifier));
+    console.error(undeliverableOtpWarning(kind, redactIdentifier(identifier)));
   }
   return undefined;
 }
@@ -2209,8 +2245,51 @@ function devOtpForResponse(kind: 'login' | 'password-reset' | 'account-deletion'
  *                {{ .Token }} from the Recovery template and is verified
  *                against Supabase (/auth/v1/verify), not this store.
  */
+/**
+ * H6 — one shared JSON store per OTP/permit family, backed by `kvStore`
+ * (Redis when REDIS_URL is set, memory otherwise). The old per-instance Maps
+ * meant a code issued on instance A could never verify on instance B, so OTP
+ * login/reset/delete-confirm were broken on any serverless host. TTLs exceed
+ * the longest entry lifetime; expiry is ALSO enforced at read time.
+ */
+function makeSharedStore<T extends { expiresAt?: number }>(
+  ns: string,
+  ttlMs: number
+): {
+  get(key: string): Promise<T | undefined>;
+  set(key: string, value: T): Promise<void>;
+  delete(key: string): Promise<void>;
+} {
+  const namespaced = (key: string) => `${ns}:${key}`;
+  return {
+    get: async (key: string): Promise<T | undefined> => {
+      const raw = await kvStore.get(namespaced(key));
+      if (!raw) return undefined;
+      try {
+        const parsed = JSON.parse(raw) as T;
+        if (
+          parsed && typeof parsed === 'object' &&
+          typeof parsed.expiresAt === 'number' && parsed.expiresAt <= Date.now()
+        ) {
+          await kvStore.del(namespaced(key));
+          return undefined;
+        }
+        return parsed;
+      } catch {
+        return undefined;
+      }
+    },
+    set: async (key: string, value: T): Promise<void> => {
+      await kvStore.set(namespaced(key), JSON.stringify(value), ttlMs);
+    },
+    delete: async (key: string): Promise<void> => {
+      await kvStore.del(namespaced(key));
+    },
+  };
+}
+
 type ResetOtpEntry = OtpEntry & { delivery?: 'provider' | 'supabase' };
-const resetOtpStore = new Map<string, ResetOtpEntry>();
+const resetOtpStore = makeSharedStore<ResetOtpEntry>('otp:reset', 20 * 60 * 1000);
 
 /**
  * One-time permits for the two-step reset when the code was delivered by
@@ -2222,28 +2301,9 @@ interface ResetPermitEntry {
   userId: string;
   expiresAt: number;
 }
-const resetPermitStore = new Map<string, ResetPermitEntry>();
-setInterval(() => {
-  const now = Date.now();
-  for (const [email, entry] of resetPermitStore.entries()) {
-    if (entry.expiresAt < now) resetPermitStore.delete(email);
-  }
-}, 5 * 60 * 1000).unref();
-
-// Periodic cleanup of expired OTPs
-// `.unref()` matters: an un-unref'd interval keeps the Node event loop alive
-// forever. On a long-running server that is invisible, but on a serverless host
-// the platform waits for the loop to drain before freezing the function, so the
-// request would never be reported as finished. Expiry is also enforced at read
-// time (`consumeOtp`), so this sweep is only housekeeping.
-setInterval(() => {
-  const now = Date.now();
-  for (const [email, entry] of resetOtpStore.entries()) {
-    if (entry.expiresAt < now) {
-      resetOtpStore.delete(email);
-    }
-  }
-}, 5 * 60 * 1000).unref();
+const resetPermitStore = makeSharedStore<ResetPermitEntry>('permit:reset', 15 * 60 * 1000);
+// H6: no sweep intervals — expiry is enforced by store TTL + at read time, and
+// an un-unref'd interval would keep a serverless function from ever draining.
 
 app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
   try {
@@ -2254,7 +2314,7 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
     }
 
     // Rate-limit check: max 1 request every 45 seconds per email
-    const existing = resetOtpStore.get(cleanEmail);
+    const existing = await resetOtpStore.get(cleanEmail);
     const now = Date.now();
     if (existing && now - existing.createdAt < 45 * 1000) {
       const waitSec = Math.ceil((45 * 1000 - (now - existing.createdAt)) / 1000);
@@ -2269,7 +2329,7 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
     const otp = String(crypto.randomInt(100000, 1000000));
     const expiresAt = now + 15 * 60 * 1000; // 15 minutes validity
 
-    resetOtpStore.set(cleanEmail, {
+    await resetOtpStore.set(cleanEmail, {
       identifier: cleanEmail,
       otp,
       expiresAt,
@@ -2336,7 +2396,7 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
     }
 
     if (delivered) {
-      resetOtpStore.set(cleanEmail, {
+      await resetOtpStore.set(cleanEmail, {
         identifier: cleanEmail,
         otp,
         expiresAt,
@@ -2352,7 +2412,7 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
     // with no way to learn why. Answer with the truth instead.
     const devOtp = delivery === 'supabase' ? undefined : devOtpForResponse('password-reset', cleanEmail, otp);
     if (!delivered && !devOtp) {
-      resetOtpStore.delete(cleanEmail);
+      await resetOtpStore.delete(cleanEmail);
       return res.status(503).json({
         ok: false,
         emailSent: false,
@@ -2395,21 +2455,21 @@ app.post('/api/auth/verify-otp', async (req: Request, res: Response) => {
     // Supabase-delivered reset code: the token lives in Supabase, not here, and
     // a /auth/v1/verify call SPENDS it — so park the verified user id in a
     // one-time permit that /api/auth/reset-password spends.
-    const entry = resetOtpStore.get(cleanEmail);
+    const entry = await resetOtpStore.get(cleanEmail);
     if (entry?.delivery === 'supabase') {
       const verdict = await verifyRecoveryCodeViaSupabase(cleanEmail, String(otp || ''));
       if (!verdict.ok) {
         return res.status(400).json({ ok: false, error: verdict.error });
       }
-      resetOtpStore.delete(cleanEmail);
-      resetPermitStore.set(cleanEmail, { userId: verdict.userId, expiresAt: Date.now() + 10 * 60 * 1000 });
+      await resetOtpStore.delete(cleanEmail);
+      await resetPermitStore.set(cleanEmail, { userId: verdict.userId, expiresAt: Date.now() + 10 * 60 * 1000 });
       return res.json({ ok: true, message: 'Code verified successfully.' });
     }
 
     // Shared, unit-tested validation (src/server/authCore.ts). The code is NOT
     // consumed on success here — /api/auth/reset-password re-checks it and is the
     // call that actually changes the credential.
-    const check = consumeOtp(resetOtpStore, cleanEmail, String(otp || ''));
+    const check = await consumeOtpAsync(resetOtpStore, cleanEmail, String(otp || ''));
     if (!check.ok) {
       return res.status(check.status).json({ ok: false, error: check.error });
     }
@@ -2492,8 +2552,8 @@ app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
     // Recovery template, so it is verified against Supabase — either directly
     // here (the app's form posts code + new password in one request) or via a
     // permit minted by /api/auth/verify-otp when that step ran first.
-    const pending = resetOtpStore.get(cleanEmail);
-    const permit = resetPermitStore.get(cleanEmail);
+    const pending = await resetOtpStore.get(cleanEmail);
+    const permit = await resetPermitStore.get(cleanEmail);
     if (pending?.delivery === 'supabase' || permit) {
       const auth = getAdminAuth();
       if (!auth) {
@@ -2504,8 +2564,11 @@ app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
         });
       }
       const password = String(newPassword || '');
-      if (!password) {
-        return res.status(400).json({ ok: false, error: 'Please choose a new password.' });
+      // L4: the Supabase-delivery path used to accept ANY non-empty password
+      // while the provider path enforced validatePassword — one policy now.
+      const pwCheck = validatePassword(password);
+      if (!pwCheck.valid) {
+        return res.status(400).json({ ok: false, error: pwCheck.message });
       }
 
       let userId: string | null = null;
@@ -2527,9 +2590,9 @@ app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
         // Keep the entry so the user can retry without a new code.
         return res.status(502).json({ ok: false, error: updated.error || 'Could not update the password.' });
       }
-      resetOtpStore.delete(cleanEmail);
-      resetPermitStore.delete(cleanEmail);
-      console.info(`[reset-password] credential updated for ${cleanEmail} (code delivered via Supabase)`);
+      await resetOtpStore.delete(cleanEmail);
+      await resetPermitStore.delete(cleanEmail);
+      console.info(`[reset-password] credential updated for ${redactIdentifier(cleanEmail)} (code delivered via Supabase)`);
       return res.json({
         ok: true,
         message: 'Your password has been reset successfully! You can now sign in with your new password.',
@@ -2541,7 +2604,7 @@ app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
     // and answered success without writing anything, so the old password kept
     // working. `performPasswordReset` returns a failure (and keeps the code valid
     // for a retry) unless the credential write succeeded.
-    const reset = await performPasswordReset(
+    const reset = await performPasswordResetAsync(
       { store: resetOtpStore, auth: getAdminAuth() },
       { email: cleanEmail, otp: String(otp || ''), newPassword: String(newPassword || '') }
     );
@@ -2579,18 +2642,8 @@ type LoginOtpEntry = OtpEntry & {
   channel: 'email' | 'phone';
   delivery?: 'provider' | 'supabase';
 };
-const loginOtpStore = new Map<string, LoginOtpEntry>();
+const loginOtpStore = makeSharedStore<LoginOtpEntry>('otp:login', 15 * 60 * 1000);
 
-// Periodic cleanup of expired login OTPs
-// `.unref()` — see the note on the reset-OTP sweep above.
-setInterval(() => {
-  const now = Date.now();
-  for (const [key, entry] of loginOtpStore.entries()) {
-    if (entry.expiresAt < now) {
-      loginOtpStore.delete(key);
-    }
-  }
-}, 5 * 60 * 1000).unref();
 
 // 1. Send Login OTP (Email or Phone/SMS)
 /** Twilio credentials for this deployment (empty strings when unset). */
@@ -2817,7 +2870,7 @@ app.post('/api/auth/google-session', googleSessionLimiter, async (req: Request, 
     // not configured; the browser then keeps its app session.
     const supaSession = await mintSupabaseSession(email);
 
-    console.info(`[auth] google sign-in for ${user.email} (${existing ? 'existing' : 'new'} profile)`);
+    console.info(`[auth] google sign-in for ${redactIdentifier(user.email)} (${existing ? 'existing' : 'new'} profile)`);
     res.json({
       ok: true,
       provider: 'firebase',
@@ -2856,7 +2909,7 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
     }
 
     // Rate-limit: 30 seconds cooldown
-    const existing = loginOtpStore.get(cleanIdentifier);
+    const existing = await loginOtpStore.get(cleanIdentifier);
     const now = Date.now();
     if (existing && now - existing.createdAt < 30 * 1000) {
       const waitSec = Math.ceil((30 * 1000 - (now - existing.createdAt)) / 1000);
@@ -2870,7 +2923,7 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
     const otp = String(crypto.randomInt(100000, 1000000));
     const expiresAt = now + 10 * 60 * 1000; // 10 minutes validity
 
-    loginOtpStore.set(cleanIdentifier, {
+    await loginOtpStore.set(cleanIdentifier, {
       identifier: cleanIdentifier,
       channel: isEmail ? 'email' : 'phone',
       otp,
@@ -2933,7 +2986,7 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
         if (fallback.ok) {
           sent = true;
           supabaseDelivered = true;
-          loginOtpStore.set(cleanIdentifier, {
+          await loginOtpStore.set(cleanIdentifier, {
             identifier: cleanIdentifier,
             channel: 'email',
             delivery: 'supabase',
@@ -2967,7 +3020,7 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
       // In development the code is still generated (and echoed once, via devOtp)
       // so the flow can be exercised; in production there is nothing to hand out.
       if (IS_PROD) {
-        loginOtpStore.delete(cleanIdentifier);
+        await loginOtpStore.delete(cleanIdentifier);
         return res.status(503).json({
           ok: false,
           error:
@@ -3013,7 +3066,7 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
     // delivery path had produced.
     const loginDevOtp = supabaseDelivered ? undefined : devOtpForResponse('login', cleanIdentifier, otp);
     if (!sent && !loginDevOtp) {
-      loginOtpStore.delete(cleanIdentifier);
+      await loginOtpStore.delete(cleanIdentifier);
       /** Why nothing was delivered, distinguishing "no provider at all" from
        *  "provider and/or fallback rejected the send". */
       const emailDeadEnd = emailFailure
@@ -3072,17 +3125,17 @@ app.post('/api/auth/verify-login-otp', async (req: Request, res: Response) => {
     // in Supabase, so verify it THERE. On success the session used by the
     // browser is still the server-minted magic link below — this call only
     // proves the user received the mail.
-    const entry = loginOtpStore.get(cleanIdentifier);
+    const entry = await loginOtpStore.get(cleanIdentifier);
     if (entry?.delivery === 'supabase') {
       if (entry.expiresAt < Date.now()) {
-        loginOtpStore.delete(cleanIdentifier);
+        await loginOtpStore.delete(cleanIdentifier);
         return res.status(400).json({ ok: false, error: 'That code has expired. Request a new one.' });
       }
       const verdict = await verifyOtpEmailViaSupabase(cleanIdentifier, String(otp || ''));
       if (!verdict.ok) {
         return res.status(400).json({ ok: false, error: verdict.error });
       }
-      loginOtpStore.delete(cleanIdentifier);
+      await loginOtpStore.delete(cleanIdentifier);
       const resolvedSupa = await resolveLoginUser({ lookup: getProfileLookup() }, cleanIdentifier);
       const supaSession = await mintSupabaseSession(cleanIdentifier);
       return res.json({
@@ -3098,13 +3151,13 @@ app.post('/api/auth/verify-login-otp', async (req: Request, res: Response) => {
     }
 
     // Shared, unit-tested OTP validation.
-    const check = consumeOtp(loginOtpStore, cleanIdentifier, String(otp || ''));
+    const check = await consumeOtpAsync(loginOtpStore, cleanIdentifier, String(otp || ''));
     if (!check.ok) {
       return res.status(check.status).json({ ok: false, error: check.error });
     }
 
     // OTP is valid — burn it so it cannot be replayed.
-    loginOtpStore.delete(cleanIdentifier);
+    await loginOtpStore.delete(cleanIdentifier);
 
     // FIX (A3.2): attach the session to the EXISTING account. This used to mint a
     // brand-new empty profile on every verification, which silently threw away the
@@ -3216,7 +3269,7 @@ app.post('/api/auth/resend-verification', async (req: Request, res: Response) =>
 // arbitrary address taken from the request body.
 // ---------------------------------------------------------------------------
 /** Pending account-deletion OTPs, keyed by normalised contact (own-contact only). */
-const deleteOtpStore = new Map<string, LoginOtpEntry>();
+const deleteOtpStore = makeSharedStore<LoginOtpEntry>('otp:delete', 15 * 60 * 1000);
 
 /** Single-use deletion permits minted by a successful verification. */
 interface DeleteTokenEntry {
@@ -3225,24 +3278,12 @@ interface DeleteTokenEntry {
   expiresAt: number;
   createdAt: number;
 }
-const deleteTokenStore = new Map<string, DeleteTokenEntry>();
+const deleteTokenStore = makeSharedStore<DeleteTokenEntry>('token:delete', 15 * 60 * 1000);
 
-// Periodic cleanup of expired deletion OTPs / permits.
-// `.unref()` — same note as the other OTP sweeps: never keep the process alive.
-setInterval(() => {
-  const now = Date.now();
-  for (const [key, entry] of deleteOtpStore.entries()) {
-    if (entry.expiresAt < now) deleteOtpStore.delete(key);
-  }
-  for (const [token, entry] of deleteTokenStore.entries()) {
-    if (entry.expiresAt < now) deleteTokenStore.delete(token);
-  }
-}, 5 * 60 * 1000).unref();
-
-function mintDeleteToken(userId: string): string {
+async function mintDeleteToken(userId: string): Promise<string> {
   const token = crypto.randomBytes(32).toString('base64url');
   const now = Date.now();
-  deleteTokenStore.set(token, { userId, createdAt: now, expiresAt: now + 10 * 60 * 1000 });
+  await deleteTokenStore.set(token, { userId, createdAt: now, expiresAt: now + 10 * 60 * 1000 });
   return token;
 }
 
@@ -3304,7 +3345,7 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
     }
 
     // Rate-limit: 30 seconds cooldown
-    const existing = deleteOtpStore.get(cleanContact);
+    const existing = await deleteOtpStore.get(cleanContact);
     const now = Date.now();
     if (existing && now - existing.createdAt < 30 * 1000) {
       const waitSec = Math.ceil((30 * 1000 - (now - existing.createdAt)) / 1000);
@@ -3315,7 +3356,7 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
     }
 
     const otp = String(crypto.randomInt(100000, 1000000));
-    deleteOtpStore.set(cleanContact, {
+    await deleteOtpStore.set(cleanContact, {
       identifier: cleanContact,
       channel: isEmail ? 'email' : 'phone',
       otp,
@@ -3373,7 +3414,7 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
         if (fallback.ok) {
           sent = true;
           supabaseDelivered = true;
-          deleteOtpStore.set(cleanContact, {
+          await deleteOtpStore.set(cleanContact, {
             identifier: cleanContact,
             channel: 'email',
             delivery: 'supabase',
@@ -3391,7 +3432,7 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
 
     if (!isEmail && !smsProviderConfigured()) {
       if (IS_PROD) {
-        deleteOtpStore.delete(cleanContact);
+        await deleteOtpStore.delete(cleanContact);
         return res.status(503).json({
           ok: false,
           error: 'This server cannot send SMS. Use the email code or your password to confirm deletion instead.',
@@ -3428,7 +3469,7 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
     // handed back as a dev code either is a failure, not an `ok: true`.
     const deleteDevOtp = supabaseDelivered ? undefined : devOtpForResponse('account-deletion', cleanContact, otp);
     if (!sent && !deleteDevOtp) {
-      deleteOtpStore.delete(cleanContact);
+      await deleteOtpStore.delete(cleanContact);
       const emailDeadEnd = emailFailure
         ? `The email send failed (${emailFailure})${
             supabaseFailure ? ` and the Supabase fallback failed too (${supabaseFailure})` : ''
@@ -3487,28 +3528,28 @@ app.post('/api/auth/delete-account/verify-code', async (req: Request, res: Respo
     // Supabase-delivered code (see send-code's fallback): verified against
     // Supabase (/auth/v1/verify), not this store. Success still requires the
     // contact to be OWNED by the authed user — checked above.
-    const pendingEntry = deleteOtpStore.get(cleanContact);
+    const pendingEntry = await deleteOtpStore.get(cleanContact);
     if (pendingEntry?.delivery === 'supabase') {
       if (pendingEntry.expiresAt < Date.now()) {
-        deleteOtpStore.delete(cleanContact);
+        await deleteOtpStore.delete(cleanContact);
         return res.status(400).json({ ok: false, error: 'That code has expired. Request a new one.' });
       }
       const verdict = await verifyOtpEmailViaSupabase(cleanContact, String(code || ''));
       if (!verdict.ok) {
         return res.status(400).json({ ok: false, error: verdict.error });
       }
-      deleteOtpStore.delete(cleanContact);
-      return res.json({ ok: true, deleteToken: mintDeleteToken(user.id) });
+      await deleteOtpStore.delete(cleanContact);
+      return res.json({ ok: true, deleteToken: await mintDeleteToken(user.id) });
     }
 
-    const check = consumeOtp(deleteOtpStore, cleanContact, String(code || ''));
+    const check = await consumeOtpAsync(deleteOtpStore, cleanContact, String(code || ''));
     if (!check.ok) {
       return res.status(check.status).json({ ok: false, error: check.error });
     }
 
     // Valid — burn the code so it cannot be replayed, and issue the permit.
-    deleteOtpStore.delete(cleanContact);
-    res.json({ ok: true, deleteToken: mintDeleteToken(user.id) });
+    await deleteOtpStore.delete(cleanContact);
+    res.json({ ok: true, deleteToken: await mintDeleteToken(user.id) });
   } catch (err: any) {
     console.error('[delete-account/verify-code] Error:', err);
     res.status(500).json({ ok: false, error: 'Failed to verify deletion code.' });
@@ -3549,7 +3590,7 @@ app.post('/api/auth/delete-account/verify-password', async (req: Request, res: R
     if (error) {
       return res.status(400).json({ ok: false, error: 'Incorrect password.' });
     }
-    res.json({ ok: true, deleteToken: mintDeleteToken(user.id) });
+    res.json({ ok: true, deleteToken: await mintDeleteToken(user.id) });
   } catch (err: any) {
     console.error('[delete-account/verify-password] Error:', err);
     res.status(500).json({ ok: false, error: 'Password verification failed. Please try again.' });
@@ -3564,7 +3605,7 @@ app.delete('/api/auth/account', async (req: Request, res: Response) => {
     if (!user) return;
 
     const deleteToken = String(req.body?.deleteToken || '');
-    const permit = deleteToken ? deleteTokenStore.get(deleteToken) : undefined;
+    const permit = deleteToken ? await deleteTokenStore.get(deleteToken) : undefined;
     if (!permit || permit.userId !== user.id) {
       return res.status(403).json({
         ok: false,
@@ -3572,7 +3613,7 @@ app.delete('/api/auth/account', async (req: Request, res: Response) => {
       });
     }
     if (Date.now() > permit.expiresAt) {
-      deleteTokenStore.delete(deleteToken);
+      await deleteTokenStore.delete(deleteToken);
       return res.status(403).json({
         ok: false,
         error: 'That verification has expired. Confirm again to delete your account.',
@@ -3580,7 +3621,7 @@ app.delete('/api/auth/account', async (req: Request, res: Response) => {
     }
     // Single-use — burn BEFORE wiping, so a retried request cannot wipe twice
     // (or wipe an account the token was never meant for).
-    deleteTokenStore.delete(deleteToken);
+    await deleteTokenStore.delete(deleteToken);
 
     const admin = getSupabaseRest();
     if (!admin) {
@@ -3845,7 +3886,7 @@ app.post(
   requireSupabaseAuth,
   purchaseLimiter,
   validate(purchaseBodyDto) as unknown as (req: Request, res: Response, next: NextFunction) => void,
-  (req: Request, res: Response) => {
+  async (req: Request, res: Response) => {
     const { email, itemTitle, price } = req.body as PurchaseBody;
     // M5: this endpoint used to mail a receipt to ANY address from the
     // platform's sender with unescaped item fields — a spam relay + HTML
@@ -3860,7 +3901,9 @@ app.post(
     }
     const safeTitle = escapeHtml(itemTitle).slice(0, 300);
     const safePrice = escapeHtml(price || 'Free').slice(0, 50);
-    jobQueue.enqueue('send-email', {
+    // M7: await the send on serverless (the in-process queue can vanish there);
+    // elsewhere the durable drain handles it. The response says what happened.
+    const mailed = await jobQueue.enqueueAndWait('send-email', {
       email: buyerEmail,
       subject: `Your School-Connect purchases: ${itemTitle.slice(0, 60)}`,
       html: `<div style="font-family:sans-serif;padding:16px">
@@ -3870,7 +3913,7 @@ app.post(
       <p>Access it anytime from <strong>Browse Study Materials</strong>.</p>
     </div>`,
     });
-    res.json({ ok: true, queued: true });
+    res.json({ ok: true, queued: true, mailed });
   }
 );
 
@@ -4268,7 +4311,7 @@ export function getSupabaseAnonRest(): SupabaseClient | null {
 // In-memory LRU+TTL by default. When REDIS_URL is set, the same KVStore
 // interface is backed by Redis so multiple server instances share one cache.
 // ioredis is loaded lazily via require() so it stays an optional dependency.
-let kvStore: import('./src/server/core').KVStore = new MemoryKVStore(500);
+let kvStore: import('./src/server/core').KVStore = new MemoryKVStore(2000);
 const REDIS_URL = envValue('REDIS_URL');
 if (REDIS_URL) {
   try {
@@ -4281,7 +4324,7 @@ if (REDIS_URL) {
     console.info('[cache] Redis store enabled (REDIS_URL is set).');
   } catch (err: any) {
     console.warn('[cache] REDIS_URL is set but ioredis is not installed — using in-memory cache:', err?.message || err);
-    kvStore = new MemoryKVStore(500);
+    kvStore = new MemoryKVStore(2000);
   }
 }
 
@@ -4389,7 +4432,13 @@ const upload = multer({
       file.mimetype.startsWith('video/') ||
       file.mimetype.startsWith('audio/');
     if (ok) cb(null, true);
-    else cb(new Error('Only images, PDF, short video or audio files are allowed.'));
+    else {
+      // L5: the handler matched on a stale 'Only PNG' message prefix, so this
+      // rejection fell through to a 500. A stable code survives rewording.
+      const err = new Error('Only images, PDF, short video or audio files are allowed.') as Error & { code?: string };
+      err.code = 'INVALID_FILE_TYPE';
+      cb(err);
+    }
   },
 });
 
@@ -4484,7 +4533,7 @@ app.post(
         next(ApiError.payloadTooLarge(`File exceeds the ${UPLOAD_MAX_MB} MB limit.`));
         return;
       }
-      if (err instanceof Error && err.message.startsWith('Only PNG')) {
+      if (err instanceof Error && (err as Error & { code?: string }).code === 'INVALID_FILE_TYPE') {
         next(ApiError.badRequest(err.message));
         return;
       }

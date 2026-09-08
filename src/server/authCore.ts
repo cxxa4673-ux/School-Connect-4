@@ -109,6 +109,63 @@ export function consumeOtp(
   return { ok: true, entry };
 }
 
+/**
+ * Async key-value OTP store (shared memory-or-Redis backed). Same contract as
+ * the `Map`-based OtpStore, but every op is awaited so instances share state.
+ */
+export interface AsyncOtpStore<T extends OtpEntry = OtpEntry> {
+  get(key: string): Promise<T | undefined>;
+  set(key: string, value: T): Promise<void>;
+  delete(key: string): Promise<void>;
+}
+
+/**
+ * H6 — async twin of `consumeOtp` for the shared (Redis-capable) stores.
+ * Identical verdicts; the ONLY behavioural difference is that a consumed
+ * attempt is written back explicitly (no shared object reference to mutate).
+ */
+export async function consumeOtpAsync(
+  store: AsyncOtpStore,
+  identifier: string,
+  submittedOtp: string,
+  now = Date.now()
+): Promise<OtpSuccess | OtpFailure> {
+  const key = normalizeIdentifier(identifier);
+  const code = String(submittedOtp ?? '').trim();
+
+  if (!key || !code) {
+    return { ok: false, status: 400, error: 'Identifier and 6-digit code are required.' };
+  }
+
+  const entry = await store.get(key);
+  if (!entry) {
+    return { ok: false, status: 400, error: 'No active code found. Please request a new one.' };
+  }
+
+  if (now > entry.expiresAt) {
+    await store.delete(key);
+    return { ok: false, status: 400, error: 'That code has expired. Please request a new one.' };
+  }
+
+  if (entry.attempts >= MAX_OTP_ATTEMPTS) {
+    await store.delete(key);
+    return { ok: false, status: 429, error: 'Too many incorrect attempts. Please request a new code.' };
+  }
+
+  if (entry.otp !== code) {
+    entry.attempts += 1;
+    await store.set(key, entry);
+    const left = MAX_OTP_ATTEMPTS - entry.attempts;
+    return {
+      ok: false,
+      status: 400,
+      error: `Invalid code. (${left} attempt${left === 1 ? '' : 's'} remaining)`,
+    };
+  }
+
+  return { ok: true, entry };
+}
+
 // ---------------------------------------------------------------------------
 // A3.1 — debug OTP exposure
 // ---------------------------------------------------------------------------
@@ -228,6 +285,65 @@ export async function performPasswordReset(
 
   // Credential changed — only now is the code spent.
   deps.store.delete(normalizeIdentifier(email));
+  return {
+    ok: true,
+    status: 200,
+    message: 'Your password has been reset successfully! You can now sign in with your new password.',
+  };
+}
+
+/**
+ * H6 — async twin of `performPasswordReset` for the shared stores. Same
+ * verdicts, same validatePassword policy (L4 reuses this policy on the
+ * Supabase-delivery path too, so both reset paths enforce one rule).
+ */
+export async function performPasswordResetAsync(
+  deps: { store: AsyncOtpStore; auth: AdminAuth | null },
+  input: { email: string; otp: string; newPassword: string },
+  now = Date.now()
+): Promise<ResetResult> {
+  const email = String(input.email ?? '').trim().toLowerCase();
+  const password = String(input.newPassword ?? '');
+
+  if (!email || !String(input.otp ?? '').trim() || !password) {
+    return { ok: false, status: 400, error: 'Email, verification code, and new password are required.' };
+  }
+  const pwCheck = validatePassword(password);
+  if (!pwCheck.valid) {
+    return { ok: false, status: 400, error: pwCheck.message };
+  }
+  if (!deps.auth) {
+    return {
+      ok: false,
+      status: 503,
+      error:
+        'Password reset is unavailable: the server is missing SUPABASE_SERVICE_ROLE_KEY, ' +
+        'so the credential cannot be updated. Contact support or reset via the email link.',
+    };
+  }
+
+  const check = await consumeOtpAsync(deps.store, email, input.otp, now);
+  if (!check.ok) return { ok: false, status: check.status, error: check.error };
+
+  const userId = await deps.auth.findUserIdByEmail(email);
+  if (!userId) {
+    return {
+      ok: false,
+      status: 404,
+      error: 'No account was found for that email address.',
+    };
+  }
+
+  const updated = await deps.auth.updatePassword(userId, password);
+  if (!updated.ok) {
+    return {
+      ok: false,
+      status: 502,
+      error: updated.error || 'Could not update the password. Please try again.',
+    };
+  }
+
+  await deps.store.delete(normalizeIdentifier(email));
   return {
     ok: true,
     status: 200,
