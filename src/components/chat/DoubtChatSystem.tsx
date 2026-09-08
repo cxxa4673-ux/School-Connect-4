@@ -1109,7 +1109,12 @@ export const DoubtChatSystem: React.FC = () => {
                       {getChannelBadge(activeChannel.type, activeChannel.subject, activeChannel.standardClass)}
                     </div>
                     <p className="text-[11px] text-slate-400 truncate">
-                      {activeChannel.subtitle || 'Active now'}
+                      {activeChannel.subtitle ||
+                        (isPeerOnline(activeChannel)
+                          ? 'Active now'
+                          : chatMessages[activeChannel.id]?.length
+                          ? `Last message ${chatMessages[activeChannel.id][chatMessages[activeChannel.id].length - 1].timestamp || ''}`.trim()
+                          : 'No messages yet')}
                     </p>
                   </div>
                 </div>
