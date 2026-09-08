@@ -1011,21 +1011,42 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // conversation the other person created), we pull that channel in so it shows.
   useEffect(() => {
     if (getStorageModeFromConfig() !== 'supabase') return;
-    const unsubscribe = subscribeToChatMessages((raw) => {
-      if (!raw?.id || !raw.channelId || raw.senderId === currentUserIdRef.current) return;
+    const unsubscribe = subscribeToChatMessages((raw, event) => {
+      if (!raw?.id || !raw.channelId) return;
+      // Never process our own rows — sendMessage/edit/reaction already applied
+      // them optimistically on this device.
+      if (raw.senderId === currentUserIdRef.current) return;
+      const isNew = event === 'INSERT';
       // Realtime delivers the DB row, whose timestamp is an ISO instant; the UI
-      // shows short clock strings, so format it (sentAtIso is kept untouched so
-      // a later re-persist keeps the true ordering).
+      // shows short clock strings, so format it (sentAtIso is untouched so a
+      // later re-persist keeps the true ordering).
       const incoming: ChatMessage = {
         ...raw,
         timestamp: chatDisplayClock(raw.timestamp),
       } as ChatMessage;
-      void ensureChannelOnThisDevice(incoming.channelId);
+
+      // A brand-new message may belong to a channel we have not loaded yet.
+      if (isNew) void ensureChannelOnThisDevice(incoming.channelId);
+
       setChatMessages((prev) => {
         const list = prev[incoming.channelId] || [];
-        if (list.some((m) => m.id === incoming.id)) return prev;
-        return { ...prev, [incoming.channelId]: [...list, incoming] };
+        const idx = list.findIndex((m) => m.id === incoming.id);
+        if (idx === -1) {
+          return { ...prev, [incoming.channelId]: [...list, incoming] };
+        }
+        if (!isNew) {
+          // UPDATE = an edit, recall, reaction or resolve made by the peer to a
+          // message we already have — merge the new field values in place.
+          const next = [...list];
+          next[idx] = { ...next[idx], ...incoming };
+          return { ...prev, [incoming.channelId]: next };
+        }
+        return prev; // an INSERT of a row we already hold: nothing to do
       });
+
+      // Only a genuinely new message moves the preview + unread badge. An
+      // UPDATE (edit/reaction/recall) is invisible here so it never re-notifies.
+      if (!isNew) return;
       setChannels((prev) => {
         const target = prev.find((c) => c.id === incoming.channelId);
         if (!target) return prev; // ensureChannelOnThisDevice will add it
@@ -1046,13 +1067,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return unsubscribe;
   }, []);
 
-  // Realtime: when ANOTHER user creates a channel to me (they added my unique
-  // ID), surface it in my list right away instead of waiting for a message or a
-  // reload. RLS filters the stream to channels I belong to.
+  // Realtime: when ANOTHER user adds me to a conversation (they used my unique
+  // ID), surface it right away instead of waiting for a reload. Also fires when
+  // an existing channel I own is updated to include the peer's real UID — which
+  // is what makes the peer's own device notice the new DM live.
+  // Channels already in my list are ignored (their own updates are cosmetic and
+  // message-level traffic is handled by the chat_messages subscription).
   useEffect(() => {
     if (getStorageModeFromConfig() !== 'supabase') return;
     const unsubscribe = subscribeToNewChannels((channel) => {
       if (!channel?.id) return;
+      if (channelsRef.current.some((c) => c.id === channel.id)) return;
       void absorbIncomingChannel(channel);
     });
     return unsubscribe;
