@@ -4,7 +4,7 @@ import { SubjectName, ChatChannelType, ChatAttachment } from '../../types';
 import { Search, Send, Paperclip, CheckCheck, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, MessageSquare } from 'lucide-react';
 import { AudioPlayerBubble } from './AudioPlayerBubble';
 import { MediaLightboxModal } from './MediaLightboxModal';
-import { uploadChatFile, validateUploadFile } from '../../services/uploadService';
+import { refreshUploadUrl, uploadChatFile, validateUploadFile } from '../../services/uploadService';
 import { AddClassmateModal } from './AddClassmateModal';
 import { AddTeacherModal } from './AddTeacherModal';
 import { AddParentModal } from './AddParentModal';
@@ -1343,6 +1343,18 @@ export const DoubtChatSystem: React.FC = () => {
                                         alt={att.title}
                                         className="max-h-56 w-full object-cover group-hover/img:scale-105 transition-transform duration-200"
                                         referrerPolicy="no-referrer"
+                                        // M4: attachment URLs are time-boxed signed links — if one
+                                        // expired, renew it once (channel members only) instead of
+                                        // showing a broken image.
+                                        onError={(e) => {
+                                          const el = e.currentTarget;
+                                          if (el.dataset.refreshed || !activeChannel?.id) return;
+                                          el.dataset.refreshed = '1';
+                                          const src = att.previewUrl || att.mediaUrl || '';
+                                          void refreshUploadUrl(src, activeChannel.id).then((fresh) => {
+                                            if (fresh && fresh !== src) el.src = fresh;
+                                          });
+                                        }}
                                       />
                                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold gap-1">
                                         <span>Click to Zoom</span>

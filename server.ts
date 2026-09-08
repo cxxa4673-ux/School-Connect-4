@@ -4418,6 +4418,37 @@ app.get(
 // --- File uploads (feature 4): multer → Firebase (preferred) or Supabase Storage --
 // Default size matches the chat UI's stated 10 MB limit (see validateUploadFile
 // in uploadService.ts); UPLOAD_MAX_SIZE_MB overrides when a deployment sets it.
+/**
+ * M4 — sign a private-bucket object with the service-role key. Returns the
+ * absolute signed URL + ISO expiry, or null when signing fails.
+ */
+async function createSignedUploadUrl(
+  supabaseUrl: string,
+  serviceKey: string,
+  bucket: string,
+  objectPath: string,
+  expiresInSeconds: number
+): Promise<{ url: string; expiresAt: string } | null> {
+  try {
+    const resp = await fetch(`${supabaseUrl}/storage/v1/object/sign/${bucket}/${objectPath}`, {
+      method: 'POST',
+      headers: {
+        apikey: serviceKey,
+        Authorization: `Bearer ${serviceKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ expiresIn: Math.max(60, Math.floor(expiresInSeconds)) }),
+    });
+    if (!resp.ok) return null;
+    const data = (await resp.json().catch(() => null)) as { signedURL?: string } | null;
+    if (!data?.signedURL) return null;
+    const url = data.signedURL.startsWith('http') ? data.signedURL : `${supabaseUrl}${data.signedURL}`;
+    return { url, expiresAt: new Date(Date.now() + expiresInSeconds * 1000).toISOString() };
+  } catch {
+    return null;
+  }
+}
+
 const UPLOAD_MAX_MB = Math.max(1, Number(process.env.UPLOAD_MAX_SIZE_MB) || 10);
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -4451,10 +4482,12 @@ app.post(
       const file = (req as any).file as Express.Multer.File | undefined;
       if (!file) throw ApiError.badRequest('Attach a file in the "file" field (multipart/form-data).');
 
-      // Per-user folder + timestamp keeps names collision-free; sanitize the
-      // client-supplied filename so it cannot escape the object path.
-      const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80) || 'file';
-      const objectPath = `${(req as any).user?.id || 'anon'}/${Date.now()}-${safeName}`;
+      // Per-user folder + timestamp + crypto suffix keeps names collision-free AND
+      // unguessable (M4: the old `<userId>/<timestamp>-<name>` layout was
+      // enumerable, so "private" uploads were one guess away). The filename is
+      // sanitized so it cannot escape the object path.
+      const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-60) || 'file';
+      const objectPath = `${(req as any).user?.id || 'anon'}/${Date.now()}-${crypto.randomBytes(8).toString('base64url')}-${safeName}`;
 
       // Tarika 1 (file storage on Firebase): try Firebase Storage first when it
       // is configured (bigger free file quota). On any failure — or when it is
@@ -4511,8 +4544,8 @@ app.post(
         throw new ApiError(resp.status === 400 ? 400 : 502, `Storage upload failed: ${detail}`);
       }
 
-      // Only the URL is persisted by callers (e.g. avatar/profile updates) —
-      // the binary itself lives in Supabase Storage, never in Postgres.
+      // Only the URL is persisted by callers — the binary itself lives in
+      // Supabase Storage, never in Postgres.
       // The audit write is non-critical → background queue (checklist item 8).
       jobQueue.enqueue('upload-audit', {
         actorId: (req as any).user?.id || 'anon',
@@ -4520,10 +4553,19 @@ app.post(
         path: `${bucket}/${objectPath}`,
         size: file.size,
       });
+      // M4: uploads live in a PRIVATE bucket and go out as time-boxed SIGNED
+      // urls — the old code returned world-readable /object/public/ links that
+      // never expired. Chat attachments get a long window (400 days) so history
+      // keeps working; GET /api/uploads/signed re-issues afterwards.
+      const signed = await createSignedUploadUrl(url, key, bucket, objectPath, 400 * 24 * 3600);
+      if (!signed) {
+        throw new ApiError(502, 'Storage upload succeeded but the download link could not be signed.');
+      }
       res.status(201).json({
         ok: true,
-        url: `${url}/storage/v1/object/public/${bucket}/${objectPath}`,
-        path: `${bucket}/${objectPath}`,
+        url: signed.url,
+        expiresAt: signed.expiresAt,
+        path: objectPath,
         size: file.size,
         mimetype: file.mimetype,
         storage: 'supabase',
@@ -4541,6 +4583,57 @@ app.post(
     }
   }
 );
+
+// ---------------------------------------------------------------------------
+// M4 — re-sign an upload URL whose window expired. The caller must own the
+// object (path starts with their user id) OR be a participant of the channel
+// the attachment was shared in (channelId is verified against membership, so a
+// picked-up path alone buys nothing without belonging to the conversation).
+// ---------------------------------------------------------------------------
+app.get('/api/uploads/signed', requireSupabaseAuth, async (req: Request, res: Response) => {
+  try {
+    const caller = (req as Request & { user?: { id?: string } }).user;
+    const callerId = String(caller?.id || '');
+    const objectPath = String(req.query.path || '').trim();
+    const channelId = String(req.query.channelId || '').trim();
+    if (!callerId) return res.status(401).json({ ok: false, error: 'Authentication required.' });
+    if (!objectPath || objectPath.includes('..') || objectPath.length > 300) {
+      return res.status(400).json({ ok: false, error: 'A valid object path is required.' });
+    }
+    const url = (envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL')).replace(/\/+$/, '');
+    const key = envValue('SUPABASE_SERVICE_ROLE_KEY');
+    const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'uploads';
+    if (!url || !key) {
+      return res.status(503).json({ ok: false, error: 'Upload signing is not configured on this server.' });
+    }
+
+    let allowed = objectPath === callerId || objectPath.startsWith(`${callerId}/`);
+    if (!allowed && channelId) {
+      const admin = getSupabaseRest();
+      if (admin) {
+        const { data: ch } = await admin
+          .from('chat_channels')
+          .select('id,participant_ids,moderator_id')
+          .eq('id', channelId)
+          .maybeSingle();
+        const row = ch as { participant_ids?: string[]; moderator_id?: string } | null;
+        const parts = Array.isArray(row?.participant_ids) ? row!.participant_ids! : [];
+        allowed = parts.includes(callerId) || row?.moderator_id === callerId;
+      }
+    }
+    if (!allowed) {
+      return res.status(403).json({ ok: false, error: 'You do not have access to this file.' });
+    }
+    const signed = await createSignedUploadUrl(url, key, bucket, objectPath, 400 * 24 * 3600);
+    if (!signed) {
+      return res.status(502).json({ ok: false, error: 'The file link could not be renewed.' });
+    }
+    res.json({ ok: true, ...signed });
+  } catch (err) {
+    console.error('[uploads/signed] Error:', (err as Error)?.message || err);
+    res.status(500).json({ ok: false, error: 'Could not renew the file link.' });
+  }
+});
 
 // --- Background workers (checklist item 8) -----------------------------------
 // Non-critical side effects run off the request path. The in-process queue
