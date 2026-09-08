@@ -311,10 +311,16 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             <h2 className="text-sm font-bold text-white uppercase tracking-wide">
               Assigned Batches & Student Performance Roster
             </h2>
-            <span className="text-xs text-purple-400 font-semibold">Apex Science Academy</span>
+            <span className="text-xs text-purple-400 font-semibold">{institution.name}</span>
           </div>
 
-          {/* ✨ Animation: batch cards stagger in 0.1s apart + lift on hover (spring 300) */}
+          {institution.batches.length === 0 ? (
+            <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
+              <p className="text-sm font-bold text-white">No batches assigned yet</p>
+              <p className="text-xs text-slate-400">Your institution admin creates batches and enrolls students — they will appear here.</p>
+            </div>
+          ) : (
+          // ✨ Animation: batch cards stagger in 0.1s apart + lift on hover (spring 300)
           <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {institution.batches.map((batch) => (
               <StaggerItem key={batch.id}>
@@ -334,7 +340,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                     <span className="text-slate-400">Class:</span> <strong>{batch.standardClass}</strong>
                   </p>
                   <p className="flex justify-between">
-                    <span className="text-slate-400">Avg Physics Accuracy:</span> <strong className="text-emerald-400">82.4%</strong>
+                    <span className="text-slate-400">Verified enrollments:</span>{' '}
+                    <strong className="text-emerald-400">
+                      {(institution.enrolledStudents || []).filter((r) => r.batchId === batch.id).length}
+                    </strong>
                   </p>
                   <p className="text-[11px] text-slate-400 font-mono">{batch.schedule}</p>
                 </div>
@@ -342,7 +351,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                 <div className="flex items-center gap-2 pt-2">
                   {/* ✨ Animation: spring action buttons (hover 1.05 / tap 0.95) */}
                   <AnimatedButton
-                    onClick={() => setCurrentView('test-series')}
+                    onClick={() => {
+                      setTestTitle(batch.name + ' — Practice Drill');
+                      setActiveTab('create-test');
+                    }}
+                    title="Compose a drill for this batch — the test appears in Test Series on creation."
                     className="flex-1 py-1.5 rounded bg-purple-600 hover:bg-purple-500 text-xs font-semibold text-white"
                   >
                     Assign Practice Drill
@@ -358,6 +371,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
               </StaggerItem>
             ))}
           </StaggerList>
+          )}
         </div>
       )}
 
