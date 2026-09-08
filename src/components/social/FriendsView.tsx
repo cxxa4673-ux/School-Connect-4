@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { CLASSMATE_DIRECTORY } from '../../data/mockData';
+import { isDemoUser } from '../../lib/userScope';
 import { computeStreak, dayKey, formatMinutes, timeAgo } from '../../lib/studyKit';
 import {
   UserPlus,
@@ -109,7 +110,7 @@ export const FriendsView: React.FC = () => {
   // Directory status is seeded demo flavour; only show it for demo accounts so a
   // real user is never told a stranger is "Online".
   const directoryFor = (scId: string) => CLASSMATE_DIRECTORY.find((cm) => cm.schoolConnectId === scId);
-  const isDemoAccount = currentUser.id === 'user_stu_1';
+  const isDemoAccount = isDemoUser(currentUser);
 
   const submitRequest = async () => {
     if (busy) return; // one lookup at a time, or two clicks make two rows
@@ -438,8 +439,9 @@ export const FriendsView: React.FC = () => {
             </div>
           </div>
 
+          {isDemoAccount ? (
           <div className={card}>
-            <h2 className="text-sm font-bold text-white mb-1">Class directory suggestions</h2>
+            <h2 className="text-sm font-bold text-white mb-1">Class directory suggestions (demo)</h2>
             <p className="text-[11px] text-slate-400 mb-3">
               Seeded for the demo batch so the flow is testable without a second account. Real accounts search the
               profiles table by ID instead.
@@ -488,6 +490,16 @@ export const FriendsView: React.FC = () => {
               ))}
             </div>
           </div>
+          ) : (
+          <div className={card}>
+            <h2 className="text-sm font-bold text-white mb-1">Find classmates</h2>
+            <p className="text-[11px] text-slate-400">
+              There is no public directory — ask your classmate for the School-Connect ID on
+              their profile and add them with the form. Friend suggestions from your enrolled
+              batch are coming soon.
+            </p>
+          </div>
+          )}
         </div>
       )}
     </div>
