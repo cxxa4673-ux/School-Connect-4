@@ -70,6 +70,42 @@ const SOFT_DELETE_TABLES: ReadonlySet<string> = new Set([
   'chat_messages',
 ]);
 
+/**
+ * Read sources that were discovered at runtime NOT to expose `deleted_at`.
+ *
+ * Reads can come from a VIEW instead of the base table (see READ_VIEW_MAP), and
+ * a view only exposes the columns it was created with. `questions_safe`
+ * (migrations 004 / 016) lists only the safe question columns, so on a project
+ * where migration 019 has not been applied yet, filtering on `deleted_at`
+ * makes Postgres reject the WHOLE query:
+ *
+ *     column questions_safe.deleted_at does not exist
+ *
+ * That single bad filter used to empty the entire question bank and pin a
+ * permanent "Sync issue: questions" banner over the app. So instead of trusting
+ * SOFT_DELETE_TABLES blindly we remember which read source actually answered,
+ * and drop the filter for that source only.
+ */
+const readSourcesWithoutDeletedAt = new Set<string>();
+
+/**
+ * True when a failed query named a column the read source does not have.
+ *
+ * Both real wordings match (verified against a live Postgres in
+ * supabase/migrations/019_questions_safe_deleted_at.sql):
+ *   raw Postgres  → `column "deleted_at" does not exist`
+ *   PostgREST     → `column questions_safe.deleted_at does not exist`
+ */
+export function isMissingColumnError(message: unknown, column: string): boolean {
+  const text = String(message || '');
+  return text.includes(column) && /does not exist/i.test(text);
+}
+
+/** Test hook — forgets every runtime probe so each case starts clean. */
+export function __resetSoftDeleteProbeForTests(): void {
+  readSourcesWithoutDeletedAt.clear();
+}
+
 /** Top-level fields we allow writing to each table (camelCase as used in the app). */
 export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
   currentUser: [
@@ -360,19 +396,26 @@ export async function fetchCollection<RowType>(
   // Use a read-only view when available (migration 004 restricted table-level
   // SELECT on `questions`; the `questions_safe` view exposes only safe columns).
   const readSource = READ_VIEW_MAP[collection] || table;
+
+  // Soft-deleted rows must never surface in the normal UI — but ONLY when the
+  // thing we actually read from exposes `deleted_at`. Views can be narrower than
+  // their table (see readSourcesWithoutDeletedAt).
+  let wantSoftDeleteFilter =
+    SOFT_DELETE_TABLES.has(table) && !readSourcesWithoutDeletedAt.has(readSource);
+
   try {
     // M11: the old `.limit(1000)` silently dropped every row past the first
     // thousand. Page through instead (bounded), and say so loudly when the
     // bound still truncates.
     const out: Record<string, unknown>[] = [];
-    for (let page = 0; page < FETCH_MAX_PAGES; page++) {
+
+    const runPage = (page: number, includeSoftDeleteFilter: boolean) => {
       let query = supabase
         .from(readSource)
         .select('*')
         .range(page * FETCH_PAGE_SIZE, (page + 1) * FETCH_PAGE_SIZE - 1);
 
-      // Soft-deleted rows must never surface in the normal UI.
-      if (SOFT_DELETE_TABLES.has(table)) {
+      if (includeSoftDeleteFilter) {
         query = query.is('deleted_at', null);
       }
 
@@ -384,7 +427,25 @@ export async function fetchCollection<RowType>(
         }
       }
 
-      const { data, error } = await query;
+      return query;
+    };
+
+    for (let page = 0; page < FETCH_MAX_PAGES; page++) {
+      let { data, error } = await runPage(page, wantSoftDeleteFilter);
+
+      // The read source has no `deleted_at` column (a view created before
+      // migration 019). Retry once without the filter so the app still gets its
+      // rows, then stop asking for that column on every later request.
+      if (error && wantSoftDeleteFilter && isMissingColumnError(error.message, 'deleted_at')) {
+        readSourcesWithoutDeletedAt.add(readSource);
+        wantSoftDeleteFilter = false;
+        console.warn(
+          `[dataService] ${readSource} has no deleted_at column — refetching ${table} without the soft-delete filter. ` +
+            `Apply supabase/migrations/019_questions_safe_deleted_at.sql so soft-deleted rows are hidden again.`
+        );
+        ({ data, error } = await runPage(page, false));
+      }
+
       if (error) {
         recordCollectionError(table, error.message);
         console.warn(`[dataService] Fetch from ${table} failed:`, error.message);
