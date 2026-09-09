@@ -7,6 +7,17 @@
  * markup + `dark:` variants render their dark styles correctly. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Custom in-between slate steps. These MUST live inside @theme: Tailwind v4
+   only emits utilities (bg-slate-850, hover:bg-slate-750, …) for theme keys,
+   so the old plain-`:root` variables never generated any class and every
+   `hover:bg-slate-850` in the app silently did nothing (verified: the shade
+   is absent from the built CSS). Utilities reference the variables, so the
+   `html.light` overrides below still flip them at runtime. */
+@theme {
+  --color-slate-850: #172135;
+  --color-slate-750: #293850;
+}
+
 /* App-level defaults. <html> always gets either .dark or .light. */
 :root {
   color-scheme: dark;

@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, QuestionResponse, TestAttempt, SubjectName } from '../../types';
 import { getWeaknessAnalysis } from '../../services/aiService';
+import { authJsonHeaders } from '../../services/serverAuth';
 import confetti from 'canvas-confetti';
 import { Clock, ChevronLeft, ChevronRight, FileText, Send, Layers } from 'lucide-react';
 
@@ -257,8 +258,10 @@ export const CBTTestEngine: React.FC = () => {
     );
   }
 
-  const currentQ = questions[currentIdx];
-  const currentResp = responses[currentQ.id];
+  // Defensive: if the paper ever shrinks under an in-progress attempt,
+  // fall back to the last question instead of crashing on `undefined.id`.
+  const currentQ = questions[currentIdx] ?? questions[questions.length - 1];
+  const currentResp = currentQ ? responses[currentQ.id] : undefined;
 
   // Subject sections
   const subjectList: SubjectName[] = Array.from(new Set(questions.map((q) => q.subject)));
@@ -364,6 +367,7 @@ export const CBTTestEngine: React.FC = () => {
   };
 
   const handleJumpToQuestion = (idx: number) => {
+    if (!Number.isInteger(idx) || idx < 0 || idx >= questions.length) return;
     const targetQ = questions[idx];
     if (responses[targetQ.id]?.status === 'not_visited') {
       setResponses((prev) => ({
@@ -392,9 +396,13 @@ export const CBTTestEngine: React.FC = () => {
     // Try SERVER-SIDE evaluation first (answers never leave the server).
     let scoringFailure = 'The scoring service did not return a result.';
     try {
+      // The submit endpoint requires the signed-in Supabase session
+      // (requireSupabaseAuth). Without these headers every Supabase-mode
+      // submit answered 401 and the user always saw "We could not score this
+      // attempt" — local mode masked it via the local-scoring fallback below.
       const res = await fetch(`/api/tests/${activeTest.id}/submit`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await authJsonHeaders(),
         body: JSON.stringify({
           responses,
           marksPerQuestion: activeTest.marksPerQuestion ?? 4,
@@ -561,7 +569,9 @@ export const CBTTestEngine: React.FC = () => {
       maxScore,
       accuracy,
       percentile,
-      timeSpentSeconds: activeTest.durationMinutes * 60 - secondsRemaining,
+      // Clamped like the server path: an expired timer must not record a
+      // negative duration on the attempt.
+      timeSpentSeconds: Math.max(0, activeTest.durationMinutes * 60 - secondsRemaining),
       subjectScores,
       questionResponses: responses,
     };
@@ -689,11 +699,14 @@ export const CBTTestEngine: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 text-xs">
+                {/* Badges follow the test's own marking scheme (teacher papers
+                    carry negativeMarks: 0) — the old hardcoded +4.0/-1.0 lied
+                    on every non-default paper. */}
                 <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-mono font-bold">
-                  +4.0
+                  +{(activeTest.marksPerQuestion ?? 4).toFixed(1)}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 font-mono font-bold">
-                  -1.0
+                  -{(activeTest.negativeMarks ?? 1).toFixed(1)}
                 </span>
               </div>
             </div>

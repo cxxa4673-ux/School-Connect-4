@@ -24,11 +24,17 @@ const CACHE_NAMES = {
   FONTS: `${CACHE_VERSION}-fonts`,
 };
 
-// App shell files to cache on install
+// App shell files to cache on install.
+//
+// NOTE: this list must only contain URLs that REALLY exist. `cache.addAll`
+// is all-or-nothing — one 404 (the old entry '/manifest.json', which this
+// project never shipped) failed the WHOLE install, printed
+// "[sw] Failed to cache app shell" on every visit, and skipped
+// `skipWaiting()`, so the worker sat in "waiting" forever and updates never
+// activated for returning users.
 const APP_SHELL_FILES = [
   '/',
   '/index.html',
-  '/manifest.json',
   '/login-illustration.png',
   // Vite will add JS/CSS bundles automatically via workbox or build plugin
   // For now, we cache the entry point and let the browser request the rest
@@ -46,19 +52,28 @@ const API_CACHE_MAX_ENTRIES = 500;
 
 self.addEventListener('install', (event) => {
   console.info('[sw] Installing service worker...');
-  
+
   event.waitUntil(
     caches.open(CACHE_NAMES.APP_SHELL)
-      .then((cache) => {
+      .then(async (cache) => {
         console.info('[sw] Caching app shell');
-        return cache.addAll(APP_SHELL_FILES);
-      })
-      .then(() => {
-        console.info('[sw] App shell cached');
+        // Per-file (not addAll): one missing/slow URL must never fail the
+        // whole install and strand this worker in "waiting".
+        const results = await Promise.allSettled(
+          APP_SHELL_FILES.map((url) => cache.add(url))
+        );
+        const failed = results.filter((r) => r.status === 'rejected').length;
+        if (failed > 0) {
+          console.warn(`[sw] ${failed} app-shell file(s) could not be pre-cached; continuing anyway`);
+        } else {
+          console.info('[sw] App shell cached');
+        }
         return self.skipWaiting();
       })
       .catch((error) => {
         console.error('[sw] Failed to cache app shell:', error);
+        // Even a cache failure must not pin users to the previous worker.
+        return self.skipWaiting();
       })
   );
 });
@@ -132,8 +147,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // App shell (HTML, CSS, JS) - Cache First
-  if (request.destination === 'document' || request.destination === 'style' || request.destination === 'script') {
+  // Documents (navigations, /index.html) - Network First.
+  // The HTML entry references hashed JS/CSS chunks; serving it cache-first
+  // hands returning users a STALE page that points at chunks the new deploy
+  // deleted → "Failed to fetch dynamically imported module" console errors.
+  // JS/CSS bundles stay cache-first below (their hashed URLs are immutable).
+  if (request.destination === 'document' || request.mode === 'navigate') {
+    event.respondWith(networkFirst(request, CACHE_NAMES.APP_SHELL));
+    return;
+  }
+
+  // App shell (CSS, JS) - Cache First
+  if (request.destination === 'style' || request.destination === 'script') {
     event.respondWith(cacheFirst(request, CACHE_NAMES.APP_SHELL));
     return;
   }
@@ -174,17 +199,24 @@ async function cacheFirst(request, cacheName) {
 /**
  * Network First - Try network, fallback to cache
  * Best for: API data (want fresh, but offline support)
+ *
+ * `cacheName` lets navigations reuse this strategy while keeping documents in
+ * the app-shell cache instead of the API cache (documents must never evict —
+ * or be evicted by — API entries via the trim below).
  */
-async function networkFirst(request) {
+async function networkFirst(request, cacheName) {
+  const targetCache = cacheName || CACHE_NAMES.API_DATA;
   try {
     const response = await fetch(request);
     if (response.ok) {
       // Update cache with fresh response
-      const cache = await caches.open(CACHE_NAMES.API_DATA);
+      const cache = await caches.open(targetCache);
       cache.put(request, response.clone());
-      
-      // Enforce max entries
-      trimCache(CACHE_NAMES.API_DATA, API_CACHE_MAX_ENTRIES);
+
+      // Enforce max entries (API cache only — the shell is a fixed file list).
+      if (targetCache === CACHE_NAMES.API_DATA) {
+        trimCache(CACHE_NAMES.API_DATA, API_CACHE_MAX_ENTRIES);
+      }
     }
     return response;
   } catch (error) {
@@ -326,15 +358,21 @@ async function queueForSync(request) {
 
     console.info('[sw] Queued request for background sync:', request.url);
 
-    // Return a response indicating the request is queued
+    // HONEST offline answer: `ok` stays FALSE. Nothing in the app ever
+    // registers the 'sync-requests' tag, so a queued write is NOT guaranteed
+    // to run later — answering ok:true here made auth/submit POSTs look
+    // successful while offline (the old 202 lied to every caller that only
+    // checks `data.ok`). `queued:true` still tells capable callers a retry is
+    // parked; everyone else surfaces the offline error truthfully.
     return new Response(
       JSON.stringify({
-        ok: true,
+        ok: false,
+        offline: true,
         queued: true,
-        message: 'Request queued. Will sync when back online.',
+        error: 'You are offline. The request was queued and will sync when back online.',
       }),
       {
-        status: 202,
+        status: 503,
         headers: { 'Content-Type': 'application/json' },
       }
     );

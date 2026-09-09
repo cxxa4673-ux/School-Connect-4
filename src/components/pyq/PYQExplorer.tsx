@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, SubjectName } from '../../types';
 import { explainQuestionAI, QuestionExplanationResponse } from '../../services/aiService';
+import { authJsonHeaders } from '../../services/serverAuth';
 import { RichText } from '../../utils/mathRenderer';
 import { Search, CircleCheck as CheckCircle2, Circle as XCircle, Bookmark, Sparkles, BookOpen } from 'lucide-react';
 
@@ -55,9 +56,11 @@ export const PYQExplorer: React.FC = () => {
   const runServerCheck = async (q: Question, selectedOption?: number) => {
     setCheckingId(q.id);
     try {
+      // /api/pyq/check sits behind requireSupabaseAuth: without the session
+      // headers every Supabase-mode check answered 401 ("Answer check failed").
       const res = await fetch('/api/pyq/check', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await authJsonHeaders(),
         body: JSON.stringify({ questionId: q.id, selectedOption }),
       });
       const data = await res.json().catch(() => null);

@@ -375,7 +375,11 @@ export const AuthForm: React.FC<{
     if (!cleanOtp) return setError('Please enter the 6-digit verification code.');
     if (cleanOtp.length < 6) return setError('The code must be 6 digits.');
     if (!newPassword) return setError('Please enter your new password.');
-    if (newPassword.length < 6) return setError('Password must be at least 6 characters.');
+    // Same single policy the server enforces (validatePassword: 8+ chars with a
+    // letter and a digit) — the old `length < 6` check let weak passwords past
+    // the form only to be rejected by /api/auth/reset-password.
+    const resetPwCheck = validatePassword(newPassword);
+    if (!resetPwCheck.valid) return setError(resetPwCheck.message);
     if (newPassword !== confirmNewPassword) return setError('Passwords do not match.');
 
     setLoading(true);

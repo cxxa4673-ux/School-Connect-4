@@ -5,7 +5,7 @@ import os from 'os';
 import { execFile } from 'child_process';
 import crypto from 'crypto';
 import { createRequire } from 'module';
-import rateLimit, { type Store, type ClientRateLimitInfo } from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator, type Store, type ClientRateLimitInfo } from 'express-rate-limit';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import * as Sentry from '@sentry/node';
@@ -461,7 +461,10 @@ const devLoginLimiter = makeLimiter(
   5 * 60 * 1000,
   20,
   'Too many dev-login attempts. Please wait and retry.',
-  (req: Request) => `${req.ip || 'unknown'}:${String((req.body as { email?: unknown } | undefined)?.email || '').trim().toLowerCase().slice(0, 120)}`
+  // ipKeyGenerator() normalises IPv6 (the library throws ERR_ERL_KEY_GEN_IPV6
+  // when a custom keyGenerator uses the raw IP — it used to print 3 stack
+  // traces on every boot and let IPv6 clients bypass the limit).
+  (req: Request) => `${ipKeyGenerator(req.ip as string)}:${String((req.body as { email?: unknown } | undefined)?.email || '').trim().toLowerCase().slice(0, 120)}`
 );
 // #5 (2026-09-09 scan) — the login OTP send/verify routes only sat behind the
 // generic 60/min/IP /api/ limiter. Codes are delivered at cost (email/SMS) and
@@ -471,7 +474,9 @@ const devLoginLimiter = makeLimiter(
 // the identifier alone would make each rotation a fresh bucket.
 function otpBodyKey(req: Request): string {
   const id = String((req.body as { identifier?: unknown } | undefined)?.identifier || '').trim().toLowerCase().slice(0, 160);
-  return `${req.ip || req.socket.remoteAddress || 'unknown'}:${id}`;
+  // Same IPv6-safe helper as devLoginLimiter (see above): raw req.ip in a
+  // custom keyGenerator trips express-rate-limit's ERR_ERL_KEY_GEN_IPV6 guard.
+  return `${ipKeyGenerator((req.ip || req.socket.remoteAddress) as string)}:${id}`;
 }
 const loginOtpSendLimiter = makeLimiter(
   'rl:otpsend',
@@ -692,7 +697,9 @@ async function claimAiBudget(budgetKey: string): Promise<boolean> {
 function aiBudgetKey(req: Request): string {
   const uid = (req as Request & { user?: { id?: string } }).user?.id;
   if (uid) return `user:${uid}`;
-  return `ip:${req.ip || req.socket.remoteAddress || 'unknown'}`;
+  // IPv6-normalised like the limiter keys: raw textual IPs let one client
+  // spread usage across differently-written forms of the same address.
+  return `ip:${ipKeyGenerator((req.ip || req.socket.remoteAddress) as string) || 'unknown'}`;
 }
 
 /**
