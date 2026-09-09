@@ -3243,3 +3243,48 @@ CREATE TRIGGER trg_enforce_profile_role_gate
   BEFORE INSERT ON profiles
   FOR EACH ROW EXECUTE FUNCTION public.enforce_profile_role_gate();
 
+
+-- ============================================================================
+-- FILE: 019_questions_safe_deleted_at.sql
+-- ============================================================================
+-- School-Connect: expose `deleted_at` through the questions_safe view
+--
+-- Migration 009 added soft delete to `questions` and the client hides those
+-- rows with `deleted_at IS NULL`. But the client reads the `questions_safe`
+-- view (004 + 016), which did not expose that column, so every question fetch
+-- failed with "column questions_safe.deleted_at does not exist" (the app's
+-- "Sync issue: questions" banner). `deleted_at` is a timestamp — adding it to
+-- the view leaks nothing about the answer key, which stays excluded.
+-- ============================================================================
+
+-- 1. Soft-delete column (idempotent; migration 009 normally owns this).
+ALTER TABLE public.questions ADD COLUMN IF NOT EXISTS deleted_at timestamptz;
+CREATE INDEX IF NOT EXISTS idx_questions_deleted_at ON public.questions(deleted_at);
+
+-- 2. Column-level read grant, so the security_invoker view can expose it.
+GRANT SELECT (deleted_at) ON public.questions TO anon, authenticated;
+
+-- 3. Recreate the safe view with the new column.
+DROP VIEW IF EXISTS public.questions_safe;
+
+CREATE VIEW public.questions_safe
+WITH (security_invoker = true)
+AS
+SELECT
+  id,
+  test_id,
+  subject,
+  chapter,
+  topic,
+  exam_type,
+  year,
+  shift_or_set,
+  question_text,
+  question_type,
+  options,
+  difficulty,
+  tags,
+  deleted_at
+FROM public.questions;
+
+GRANT SELECT ON public.questions_safe TO anon, authenticated;
