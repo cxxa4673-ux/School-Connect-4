@@ -12,10 +12,10 @@ interface LegalProps {
  * present before). They reference the real data practices of this app.
  */
 export const LegalPage: React.FC<LegalProps> = ({ kind }) => {
-  const { setCurrentView } = useApp();
+  const { setCurrentView, isAuthenticated, currentUser } = useApp();
   const isTerms = kind === 'terms';
 
-  const back = () => setCurrentView('dashboard');
+  const back = () => setCurrentView(!isAuthenticated ? 'dashboard' : currentUser.role === 'parent' ? 'parent-mirror' : currentUser.role === 'teacher' ? 'teacher-portal' : currentUser.role === 'institution_admin' ? 'institution-portal' : 'dashboard');
 
   const heading = isTerms ? 'Terms of Service' : 'Privacy Policy';
   const blurb = isTerms
@@ -82,7 +82,7 @@ export const LegalPage: React.FC<LegalProps> = ({ kind }) => {
         onClick={back}
         className="flex items-center gap-2 text-xs text-slate-400 hover:text-white transition"
       >
-        <ArrowLeft className="w-4 h-4" /> Back to dashboard
+        <ArrowLeft className="w-4 h-4" /> {isAuthenticated ? 'Back to dashboard' : 'Back to sign in'}
       </button>
 
       <div className="flex items-center gap-3">
@@ -109,7 +109,7 @@ export const LegalPage: React.FC<LegalProps> = ({ kind }) => {
       </div>
 
       <p className="text-[11px] text-slate-500 text-center">
-        Last updated: {new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })} · School-Connect
+        Last updated: <time dateTime="2026-09-09">September 9, 2026</time> · School-Connect
       </p>
     </div>
   );

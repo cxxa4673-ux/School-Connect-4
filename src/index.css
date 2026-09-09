@@ -401,3 +401,9 @@ img, video, canvas, table {
     scroll-behavior: auto !important;
   }
 }
+
+/* Consistent keyboard focus, including controls with focus:outline-none. */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #3b82f6 !important;
+  outline-offset: 3px;
+}

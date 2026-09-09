@@ -19,6 +19,7 @@ import {
   Sun,
   Moon,
 } from 'lucide-react';
+import { NO_ASSISTANT_VIEWS } from '../../lib/assistantVisibility';
 import { avatarSrc } from '../../lib/avatar';
 import { localDayKey } from '../../lib/dailyGoals';
 // ✨ Animation: motion/react + navbar slide-down + spring buttons (spec #2 & #7)
@@ -30,6 +31,7 @@ export const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
   const {
     currentUser,
+    currentView,
     switchRole,
     currentExam,
     setCurrentExam,
@@ -345,7 +347,7 @@ export const Navbar: React.FC = () => {
 
           {/* Proactive Connect AI Tutor Button (Navbar on Desktop, bottom bar on Mobile) */}
           {/* ✨ Animation: spring Connect AI button (hover 1.05 / tap 0.95) */}
-          <AnimatedButton
+          {!NO_ASSISTANT_VIEWS.has(currentView) && <AnimatedButton
             onClick={() => setIsAIAssistantOpen(!isAIAssistantOpen)}
             className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border ${
               isAIAssistantOpen
@@ -355,7 +357,7 @@ export const Navbar: React.FC = () => {
           >
             <Sparkles className="w-3.5 h-3.5 text-blue-300 animate-pulse" />
             <span className="font-semibold">Connect AI</span>
-          </AnimatedButton>
+          </AnimatedButton>}
 
           {/* Dark / Light mode toggle — animated sun/moon swap (Feature: theme) */}
           <button

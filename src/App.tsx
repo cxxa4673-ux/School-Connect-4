@@ -27,6 +27,7 @@ import { LoginPage } from './components/auth/LoginPage';
 import { OnboardingPage } from './components/auth/OnboardingPage';
 import { LegalPage } from './components/layout/LegalPages';
 import { NotFoundView } from './components/layout/NotFoundView';
+import { NO_ASSISTANT_VIEWS } from './lib/assistantVisibility';
 import { preferencesManager } from './lib/preferences';
 
 // Heavy / infrequently-visited views are lazy-loaded to keep the initial bundle lean.
@@ -225,8 +226,7 @@ const useActiveViewElement = (): React.ReactNode => {
   }
 };
 
-/** Views where the floating AI assistant is intentionally not mounted. */
-const NO_ASSISTANT_VIEWS = new Set(['doubt-chat', 'chat', 'teacher-doubts', 'cbt-engine', 'cbt-live']);
+
 
 /**
  * The authenticated app: navbar + sidebar shell around the active view.
@@ -262,6 +262,14 @@ const AppShell: React.FC = () => {
       <div className="min-h-screen flex items-center justify-center bg-slate-950">
         <div className="h-12 w-12 animate-spin rounded-full border-2 border-slate-700 border-t-blue-400" />
       </div>
+    );
+  }
+
+  if ((!isAuthenticated || needsOnboarding) && (currentView === 'tos' || currentView === 'privacy')) {
+    return (
+      <main className="min-h-screen bg-slate-950 text-slate-100 p-4 sm:p-8">
+        <LegalPage kind={currentView === 'tos' ? 'terms' : 'privacy'} />
+      </main>
     );
   }
 

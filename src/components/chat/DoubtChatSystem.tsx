@@ -1,7 +1,7 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useMemo, useLayoutEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { SubjectName, ChatChannelType, ChatAttachment } from '../../types';
-import { Search, Send, Paperclip, CheckCheck, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, MessageSquare } from 'lucide-react';
+import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, MessageSquare } from 'lucide-react';
 import { AudioPlayerBubble } from './AudioPlayerBubble';
 import { MediaLightboxModal } from './MediaLightboxModal';
 import { refreshUploadUrl, uploadChatFile, validateUploadFile } from '../../services/uploadService';
@@ -103,6 +103,17 @@ export const DoubtChatSystem: React.FC = () => {
   const [mobileChatView, setMobileChatView] = useState<'list' | 'chat'>('list');
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const feedRef = useRef<HTMLDivElement>(null);
+  const nearBottomRef = useRef(true);
+  const previousMessageCountRef = useRef(0);
+  const previousChannelRef = useRef<string | null>(null);
+  const [hasNewMessages, setHasNewMessages] = useState(false);
+  const scrollToLatest = () => {
+    const feed = feedRef.current;
+    if (feed) feed.scrollTop = feed.scrollHeight;
+    nearBottomRef.current = true;
+    setHasNewMessages(false);
+  };
 
   // TEACHER_CLASSES is seeded demo content ("Class 12-A JEE Alpha", 45 students).
   // A real teacher has their own batches, so the demo list must not be offered.
@@ -217,20 +228,17 @@ export const DoubtChatSystem: React.FC = () => {
     }
   };
 
-  // Scroll to bottom on new messages — only within the chat feed, never scroll
-  // the whole page (which hid the top header/search). Using block:'nearest'
-  // keeps the message list inside its own scroll container.
-  useEffect(() => {
-    const el = messagesEndRef.current;
-    if (el) {
-      const container = el.closest('.chat-feed-scroll');
-      if (container) {
-        container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
-      } else {
-        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }
-  }, [currentMessages.length, activeChannelId]);
+  // Only follow new messages if the reader was already near the bottom.
+  // Opening another thread or sending your own message should still show latest.
+  useLayoutEffect(() => {
+    const changedChannel = previousChannelRef.current !== activeChannelId;
+    previousChannelRef.current = activeChannelId;
+    const added = currentMessages.length > previousMessageCountRef.current;
+    previousMessageCountRef.current = currentMessages.length;
+    const ownMessage = added && currentMessages.at(-1)?.senderId === currentUser.id;
+    if (changedChannel || nearBottomRef.current || ownMessage) scrollToLatest();
+    else if (added) setHasNewMessages(true);
+  }, [currentMessages.length, activeChannelId, currentUser.id, mobileChatView]);
 
   // Voice recording timer
   useEffect(() => {
@@ -1070,7 +1078,7 @@ export const DoubtChatSystem: React.FC = () => {
 
                       <p className="text-[11px] text-slate-400 truncate flex items-center gap-1">
                         {lastMsg && lastMsg.senderId === currentUser.id && (
-                          <CheckCheck className="w-3 h-3 text-sky-400 shrink-0 inline" />
+                          <Check aria-label="Read status unavailable" className="w-3 h-3 text-slate-400 shrink-0 inline" />
                         )}
                         <span>{lastMsg ? lastMsg.text : channel.lastMessage}</span>
                       </p>
@@ -1221,7 +1229,11 @@ export const DoubtChatSystem: React.FC = () => {
               </div>
 
               {/* Chat Feed (Original Style Wallpaper) */}
-              <div className="chat-feed-scroll flex-1 overflow-y-auto p-4 space-y-3 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] bg-slate-950/40">
+              <div ref={feedRef} onScroll={(e) => {
+                const el = e.currentTarget;
+                nearBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight <= 80;
+                if (nearBottomRef.current) setHasNewMessages(false);
+              }} className="chat-feed-scroll flex-1 overflow-y-auto p-4 space-y-3 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] bg-slate-950/40">
                 
                 {/* Channel privacy banner (transport-secured + access-controlled; NOT end-to-end encrypted) */}
                 <div className="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-center max-w-sm mx-auto">
@@ -1494,20 +1506,11 @@ export const DoubtChatSystem: React.FC = () => {
                                 </button>
                               </span>
                             )}
-                            {isMine &&
-                              (currentMessages.some(
-                                (m) =>
-                                  m.senderId !== currentUser.id &&
-                                  new Date(m.sentAtIso || 0).getTime() > new Date(msg.sentAtIso || 0).getTime()
-                              ) ? (
-                                <span title="Seen by the other side">
-                                  <CheckCheck className="w-3 h-3 text-sky-300" />
-                                </span>
-                              ) : (
-                                <span title="Sent — no reply yet in this thread">
-                                  <Check className="w-3 h-3 text-slate-400" />
-                                </span>
-                              ))}
+                            {isMine && (
+                              <span title="Read status unavailable" aria-label="Read status unavailable">
+                                <Check className="w-3 h-3 text-slate-400" />
+                              </span>
+                            )}
                           </div>
                         </div>
 
@@ -1558,6 +1561,11 @@ export const DoubtChatSystem: React.FC = () => {
                 <div ref={messagesEndRef} />
               </div>
 
+              {hasNewMessages && (
+                <div role="status" className="text-center py-1 bg-slate-900">
+                  <button type="button" onClick={scrollToLatest} className="px-3 py-2 rounded-lg text-xs font-semibold text-blue-300">New messages — jump to latest</button>
+                </div>
+              )}
               {/* Live typing presence (BroadcastChannel + Supabase Realtime) */}
               {activeChannel && (typingPeers[activeChannel.id] || []).length > 0 && (
                 <div className="px-4 py-1.5 flex items-center gap-2 text-[10px] text-slate-400 border-t border-slate-800/80 bg-slate-950/60">
@@ -1660,6 +1668,7 @@ export const DoubtChatSystem: React.FC = () => {
                     {/* Main Input Text Field */}
                     <input
                       id="message-text-input"
+                      aria-label="Message"
                       type="text"
                       placeholder="Type a doubt, question, or message..."
                       value={inputText}

@@ -1,3 +1,4 @@
+import { RevisionSchedule } from './RevisionSchedule';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { localDayKey, todaysGoals } from '../../lib/dailyGoals';
@@ -734,33 +735,7 @@ export const StudentDashboard: React.FC = () => {
                 Smart Spaced Repetition
               </h2>
             </div>
-            <p className="text-xs text-slate-400 mb-3">
-              AI tracks topics where you made mistakes and schedules automatic revision every 7 days.
-            </p>
-
-            <div className="space-y-2 text-xs">
-              <div className="p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/80 flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] font-bold uppercase text-amber-400 block">Due Today</span>
-                  <span className="text-slate-200 font-medium">Ray Optics Lens Maker Formula</span>
-                </div>
-                {/* ✨ Animation: spring link button (hover 1.05 / tap 0.95) */}
-                <AnimatedButton
-                  onClick={() => triggerAIQuickPrompt('Provide a concise formula breakdown for Lens Maker Formula and combinations.')}
-                  className="text-[11px] text-blue-400 font-semibold hover:underline"
-                >
-                  Revise
-                </AnimatedButton>
-              </div>
-
-              <div className="p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/80 flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] font-bold uppercase text-slate-400 block">In 2 Days</span>
-                  <span className="text-slate-200 font-medium">Aldol vs Cannizzaro Reaction</span>
-                </div>
-                <span className="text-[10px] text-slate-500">Scheduled</span>
-              </div>
-            </div>
+            <RevisionSchedule />
           </div>
 
           {/* Notification preferences (reminders, quiet hours, test alert) */}

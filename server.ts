@@ -257,6 +257,9 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 app.use(
   helmet({
     contentSecurityPolicy: IS_PROD ? undefined : false,
+    // The development preview is embedded on another origin; production
+    // keeps Helmet's clickjacking protection unchanged.
+    frameguard: IS_PROD ? { action: 'sameorigin' } : false,
     crossOriginEmbedderPolicy: false,
   })
 );

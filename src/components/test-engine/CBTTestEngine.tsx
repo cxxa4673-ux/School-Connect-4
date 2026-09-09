@@ -1,3 +1,4 @@
+import { AccessibleDialog } from '../ui/AccessibleDialog';
 import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, QuestionResponse, TestAttempt, SubjectName } from '../../types';
@@ -715,7 +716,7 @@ export const CBTTestEngine: React.FC = () => {
                   step="any"
                   value={currentResp?.numericalAnswer ?? ''}
                   onChange={(e) => handleNumericalInput(e.target.value)}
-                  placeholder="e.g. 12.5"
+                  aria-label="Numerical answer" placeholder="e.g. 12.5"
                   className="w-full max-w-xs p-4 rounded-xl border bg-slate-900/90 border-slate-800 text-white text-sm sm:text-base font-mono focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/50 placeholder-slate-600"
                 />
               </div>
@@ -891,7 +892,7 @@ export const CBTTestEngine: React.FC = () => {
       {/* Submit Confirmation Modal */}
       {isSubmitModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-xl p-5 space-y-4 shadow-2xl animate-scaleUp">
+          <AccessibleDialog aria-label="Confirm Test Submission" onClose={() => setIsSubmitModalOpen(false)} dismissible={!isSubmitting} className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-xl p-5 space-y-4 shadow-2xl animate-scaleUp">
             <h2 className="text-base font-bold text-white flex items-center gap-2">
               <Send className="w-5 h-5 text-emerald-400" />
               <span>Confirm Test Submission</span>
@@ -936,14 +937,14 @@ export const CBTTestEngine: React.FC = () => {
                 {isSubmitting ? 'Evaluating with AI...' : 'Yes, Submit Test Now'}
               </button>
             </div>
-          </div>
+          </AccessibleDialog>
         </div>
       )}
 
       {/* Question Paper Modal */}
       {isPaperModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-xl p-5 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
+          <AccessibleDialog aria-label="Full Question Paper Preview" onClose={() => setIsPaperModalOpen(false)} dismissible={true} className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-xl p-5 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h2 className="text-sm font-bold text-white uppercase tracking-wide">
                 Full Question Paper Preview
@@ -967,7 +968,7 @@ export const CBTTestEngine: React.FC = () => {
                 </div>
               ))}
             </div>
-          </div>
+          </AccessibleDialog>
         </div>
       )}
     </div>

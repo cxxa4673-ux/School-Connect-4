@@ -1,6 +1,7 @@
 import React from 'react';
 import { useApp, AppView } from '../../context/AppContext';
 import { LayoutDashboard, BookOpen, Sparkles, Users, GraduationCap, Building2, MessageCircle } from 'lucide-react';
+import { NO_ASSISTANT_VIEWS } from '../../lib/assistantVisibility';
 import { avatarSrc } from '../../lib/avatar';
 
 export const MobileBottomNavigation: React.FC = () => {
@@ -93,8 +94,8 @@ export const MobileBottomNavigation: React.FC = () => {
         </span>
       </button>
 
-      {/* 3. CENTER GLOWING AI MENTOR TAB */}
-      <button
+      {/* Only offer the assistant on views where the shell mounts it. */}
+      {!NO_ASSISTANT_VIEWS.has(currentView) && <button
         id="mobile-nav-ai-mentor-tab"
         onClick={() => setIsAIAssistantOpen(true)}
         className="flex flex-col items-center justify-center -mt-5 min-w-[56px] min-h-[44px] active:scale-95 group relative cursor-pointer"
@@ -107,7 +108,7 @@ export const MobileBottomNavigation: React.FC = () => {
         <span className="text-[10px] font-bold text-cyan-300 tracking-tight mt-0.5">
           AI Mentor
         </span>
-      </button>
+      </button>}
 
       {/* 4. CHAT TAB */}
       <button

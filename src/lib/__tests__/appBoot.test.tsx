@@ -122,4 +122,13 @@ describe('App boot (real session, real providers)', () => {
     await waitFor(() => expect(document.body.textContent).toMatch(/Sign in|Log in|Welcome/i), { timeout: 12000 });
     expect(document.body.textContent).not.toMatch(/Bookmark Queue/i);
   }, 25000);
+  it.each([['privacy', 'Privacy Policy'], ['tos', 'Terms of Service']])('opens public %s without authentication', async (view, title) => {
+    go(view);
+    const App = (await import('../../App')).default;
+    await act(async () => { render(<ThemeProvider><App /></ThemeProvider>); });
+    await waitFor(() => expect(screen.getByRole('heading', {name:title})).toBeTruthy(), {timeout:12000});
+    expect(screen.getByRole('button', {name:'Back to sign in'})).toBeTruthy();
+    expect(document.querySelector('time')?.getAttribute('datetime')).toBe('2026-09-09');
+  }, 25000);
+
 });

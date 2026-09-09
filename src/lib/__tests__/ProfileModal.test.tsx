@@ -3,7 +3,7 @@
  */
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, cleanup, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup, waitFor, act } from '@testing-library/react';
 import type { UserProfile } from '../../types';
 import { ThemeProvider } from '../../context/ThemeContext';
 
@@ -11,6 +11,7 @@ import { ThemeProvider } from '../../context/ThemeContext';
 // booting the whole provider so the test targets ProfileModal itself.
 const state = vi.hoisted(() => ({
   isOpen: false,
+  storageMode: 'local',
   // Drives the mocked isDemoSessionActive() so tests can cover both the
   // demo/dev gate and the real-admin gate for role switching.
   demoActive: true,
@@ -94,7 +95,7 @@ vi.mock('../../context/AppContext', () => ({
 // Navbar + ProfileModal read the storage mode to decide what to render;
 // keep it deterministic (demo flag is flip-able via state.demoActive).
 vi.mock('../../lib/config', () => ({
-  getStorageMode: () => 'local',
+  getStorageMode: () => state.storageMode,
   isSupabaseConfigured: () => false,
   getSupabaseUrl: () => '',
   getSupabaseAnonKey: () => '',
@@ -111,6 +112,7 @@ vi.mock('../../services/authService', () => ({
 
 import { ProfileModal } from '../../components/modals/ProfileModal';
 import { Navbar } from '../../components/layout/Navbar';
+import { beginWrite } from '../writeStatus';
 
 const makeUser = (over: Partial<UserProfile> = {}): UserProfile => ({
   id: 'u_real_1',
@@ -128,6 +130,7 @@ describe('ProfileModal', () => {
   beforeEach(() => {
     cleanup();
     state.isOpen = false;
+    state.storageMode = 'local';
     state.demoActive = true;
     state.currentUser = makeUser();
     state.setIsProfileModalOpen = vi.fn();
@@ -434,4 +437,58 @@ describe('ProfileModal', () => {
       }
     });
   });
+  it('associates edit fields and disables unchanged saves', () => {
+    state.isOpen = true; render(<ProfileModal />);
+    fireEvent.click(screen.getByText('Edit'));
+    expect((screen.getByRole('button', {name:'Save Changes'}) as HTMLButtonElement).disabled).toBe(true);
+    const name = screen.getByLabelText('Full Name');
+    fireEvent.change(name, {target:{value:'Updated name'}});
+    expect((screen.getByRole('button', {name:'Save Changes'}) as HTMLButtonElement).disabled).toBe(false);
+    fireEvent.click(screen.getByRole('button', {name:'Save Changes'}));
+    expect(state.updateUserProfile).toHaveBeenCalledWith({name:'Updated name'});
+    expect(screen.getByRole('status').textContent).toContain('Cloud sync is not enabled');
+  });
+  it('keeps a draft during background updates without overwriting unrelated fields', () => {
+    state.isOpen = true; const {rerender} = render(<ProfileModal />);
+    fireEvent.click(screen.getByText('Edit'));
+    fireEvent.change(screen.getByLabelText('Full Name'), {target:{value:'Updated name'}});
+    state.currentUser = {...state.currentUser, phone:'+919800001234'};
+    rerender(<ProfileModal />);
+    expect((screen.getByLabelText('Full Name') as HTMLInputElement).value).toBe('Updated name');
+    fireEvent.click(screen.getByRole('button', {name:'Save Changes'}));
+    expect(state.updateUserProfile).toHaveBeenCalledWith({name:'Updated name'});
+  });
+  it('supports Escape dismissal without changing account data', () => {
+    state.isOpen = true; render(<ProfileModal />);
+    fireEvent.keyDown(screen.getByRole('dialog', {name:'My School-Connect Profile'}), {key:'Escape'});
+    expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(false);
+    expect(state.updateUserProfile).not.toHaveBeenCalled();
+  });
+
+  it('shows cloud pending/failure/retry/success from the actual write acknowledgement', () => {
+    state.storageMode = 'supabase'; state.isOpen = true;
+    let finish!: ReturnType<typeof beginWrite>;
+    state.updateUserProfile = vi.fn(() => { finish = beginWrite(`currentUser:${state.currentUser.id}`); });
+    render(<ProfileModal />);
+    fireEvent.click(screen.getByText('Edit'));
+    fireEvent.change(screen.getByLabelText('Full Name'), {target:{value:'Cloud draft'}});
+    fireEvent.click(screen.getByRole('button', {name:'Save Changes'}));
+    expect(screen.getByRole('status').textContent).toContain('Syncing to cloud');
+    act(() => finish('error'));
+    expect(screen.getByRole('status').textContent).toContain('cloud sync failed');
+    fireEvent.click(screen.getByRole('button', {name:'Retry cloud sync'}));
+    expect(screen.getByRole('status').textContent).toContain('Syncing to cloud');
+    act(() => finish('synced'));
+    expect(screen.getByRole('status').textContent).toContain('Changes saved to cloud.');
+  });
+  it('does not reuse an earlier cloud success for an unacknowledged edit', () => {
+    state.storageMode = 'supabase'; state.isOpen = true;
+    const finish = beginWrite(`currentUser:${state.currentUser.id}`); finish('synced');
+    render(<ProfileModal />);
+    fireEvent.click(screen.getByText('Edit'));
+    fireEvent.change(screen.getByLabelText('Full Name'), {target:{value:'New unconfirmed edit'}});
+    fireEvent.click(screen.getByRole('button', {name:'Save Changes'}));
+    expect(screen.getByRole('status').textContent).toContain('Cloud sync is not confirmed yet');
+  });
+
 });

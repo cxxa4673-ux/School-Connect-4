@@ -627,7 +627,7 @@ export const AuthForm: React.FC<{
             <label className="block text-slate-400 mb-1 text-xs">Enter 6-Digit Email Code</label>
             <div className="relative">
               <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
+              <input aria-label="6-digit verification code"
                 type="text"
                 placeholder="123456"
                 value={emailVerifyCode}
@@ -889,6 +889,7 @@ export const AuthForm: React.FC<{
                   <Smartphone className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                 )}
                 <input
+                  aria-label={otpChannel === 'email' ? 'Email for verification' : 'Mobile number for verification'}
                   type={otpChannel === 'email' ? 'email' : 'tel'}
                   placeholder={otpChannel === 'email' ? 'name@school.edu' : '9876543210'}
                   value={otpIdentifier}
@@ -951,7 +952,7 @@ export const AuthForm: React.FC<{
               <label className="block text-slate-400 mb-1 text-xs">6-Digit One-Time Code</label>
               <div className="relative">
                 <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
+                <input aria-label="6-digit verification code"
                   type="text"
                   placeholder="123456"
                   value={otpLoginCode}
@@ -1046,7 +1047,7 @@ export const AuthForm: React.FC<{
         <form onSubmit={handleRequestReset} className={wrapCls}>
           <div className="relative">
             <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
+            <input aria-label="Enter your registered email"
               type="email"
               placeholder="Enter your registered email"
               value={email}
@@ -1159,7 +1160,7 @@ export const AuthForm: React.FC<{
             <label className="block text-slate-400 mb-1 text-xs">6-Digit Verification Code</label>
             <div className="relative">
               <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
+              <input aria-label="6-digit verification code"
                 type="text"
                 placeholder="123456"
                 value={otp}
@@ -1176,7 +1177,7 @@ export const AuthForm: React.FC<{
             <label className="block text-slate-400 mb-1 text-xs">New Password</label>
             <div className="relative">
               <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
+              <input aria-label="New password (min 6 characters)"
                 type={showPassword ? 'text' : 'password'}
                 placeholder="New password (min 6 characters)"
                 value={newPassword}
@@ -1186,6 +1187,7 @@ export const AuthForm: React.FC<{
               />
               <button
                 type="button"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
               >
@@ -1195,8 +1197,8 @@ export const AuthForm: React.FC<{
           </div>
 
           <div>
-            <label className="block text-slate-400 mb-1 text-xs">Confirm New Password</label>
-            <input
+            <label htmlFor="auth-form-field-1" className="block text-slate-400 mb-1 text-xs">Confirm New Password</label>
+            <input id="auth-form-field-1"
               type={showPassword ? 'text' : 'password'}
               placeholder="Confirm new password"
               value={confirmNewPassword}
@@ -1362,7 +1364,7 @@ export const AuthForm: React.FC<{
                 </div>
               </div>
             ) : (
-              <input
+              <input aria-label="Institution Name (e.g. Delhi Public School)"
                 type="text"
                 placeholder="Institution Name (e.g. Delhi Public School)"
                 value={instName}
@@ -1373,7 +1375,7 @@ export const AuthForm: React.FC<{
             )}
 
             {entryType === 'independent' && (
-              <input
+              <input aria-label="Full Name"
                 type="text"
                 placeholder="Full Name"
                 value={name}
@@ -1386,7 +1388,7 @@ export const AuthForm: React.FC<{
 
             {/* Student: target exam */}
             {entryType === 'independent' && selectedRole === 'student' && (
-              <select value={targetExam} onChange={(e: any) => setTargetExam(e.target.value)} className={inputCls}>
+              <select aria-label="Target exam" value={targetExam} onChange={(e: any) => setTargetExam(e.target.value)} className={inputCls}>
                 <option value="JEE Main">JEE Main (Engineering)</option>
                 <option value="JEE Advanced">JEE Advanced (IIT)</option>
                 <option value="NEET UG">NEET UG (Medical)</option>
@@ -1397,14 +1399,14 @@ export const AuthForm: React.FC<{
             {/* Teacher: subject, qualifications, experience */}
             {entryType === 'independent' && selectedRole === 'teacher' && (
               <>
-                <select value={teacherSubject} onChange={(e) => setTeacherSubject(e.target.value)} className={inputCls}>
+                <select aria-label="Teaching subject" value={teacherSubject} onChange={(e) => setTeacherSubject(e.target.value)} className={inputCls}>
                   <option value="Physics">Physics</option>
                   <option value="Chemistry">Chemistry</option>
                   <option value="Mathematics">Mathematics</option>
                   <option value="Biology">Biology</option>
                 </select>
-                <input type="text" placeholder="Qualifications (e.g. M.Sc Physics, B.Ed)" value={teacherQual} onChange={(e) => setTeacherQual(e.target.value)} className={inputCls} />
-                <input type="text" placeholder="Experience (e.g. 6 years teaching JEE)" value={teacherExp} onChange={(e) => setTeacherExp(e.target.value)} className={inputCls} />
+                <input aria-label="Qualifications (e.g. M.Sc Physics, B.Ed)" type="text" placeholder="Qualifications (e.g. M.Sc Physics, B.Ed)" value={teacherQual} onChange={(e) => setTeacherQual(e.target.value)} className={inputCls} />
+                <input aria-label="Experience (e.g. 6 years teaching JEE)" type="text" placeholder="Experience (e.g. 6 years teaching JEE)" value={teacherExp} onChange={(e) => setTeacherExp(e.target.value)} className={inputCls} />
               </>
             )}
 
@@ -1413,7 +1415,7 @@ export const AuthForm: React.FC<{
               <div className="space-y-1.5">
                 <div className="relative">
                   <Hash className="w-4 h-4 text-emerald-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
+                  <input aria-label="Add child by ID (e.g. SC-STU-4821)"
                     type="text"
                     placeholder="Add child by ID (e.g. SC-STU-4821)"
                     value={parentChildId}
@@ -1431,7 +1433,7 @@ export const AuthForm: React.FC<{
         {/* Shared credentials */}
         <div className="relative">
           <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
+          <input aria-label="Email address"
             type="email"
             placeholder="Email address"
             value={email}
@@ -1444,7 +1446,7 @@ export const AuthForm: React.FC<{
 
         <div className="relative">
           <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
+          <input aria-label="Password (min 6 chars)"
             type={showPassword ? 'text' : 'password'}
             placeholder="Password (min 6 chars)"
             value={password}
@@ -1455,6 +1457,7 @@ export const AuthForm: React.FC<{
           />
           <button
             type="button"
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
             onClick={() => setShowPassword(!showPassword)}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
           >
@@ -1497,7 +1500,7 @@ export const AuthForm: React.FC<{
         )}
 
         {mode === 'signup' && (
-          <input
+          <input aria-label="Confirm password"
             type={showPassword ? 'text' : 'password'}
             placeholder="Confirm password"
             value={confirm}
