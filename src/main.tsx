@@ -1,6 +1,7 @@
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import * as Sentry from '@sentry/react';
+import {SpeedInsights} from '@vercel/speed-insights/react';
 import App from './App.tsx';
 import {ErrorBoundary} from './components/layout/ErrorBoundary.tsx';
 import {ThemeProvider} from './context/ThemeContext.tsx';
@@ -89,6 +90,7 @@ loadRuntimeConfig()
             <App />
           </ErrorBoundary>
         </ThemeProvider>
+        <SpeedInsights />
       </StrictMode>,
     );
   });
