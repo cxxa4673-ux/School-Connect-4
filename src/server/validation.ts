@@ -36,14 +36,6 @@ export function validate(schema: z.ZodTypeAny, location: Location = 'body') {
   };
 }
 
-/** Query-string DTO for the paginated `/api/data/:collection` endpoint. */
-export const dataQueryDto = z.object({
-  page: z.coerce.number().int().min(1).optional(),
-  limit: z.coerce.number().int().min(1).max(100).optional(),
-  sort: z.string().min(1).max(80).optional(),
-  order: z.enum(['asc', 'desc']).optional(),
-});
-
 /** Body DTO for the marketplace purchase confirmation hook. */
 export interface PurchaseBody {
   email: string;

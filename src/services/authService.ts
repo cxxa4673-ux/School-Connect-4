@@ -1216,7 +1216,29 @@ export async function ensureProfile(
   const existingEmail = email || pending?.email || undefined;
 
   try {
-    const { data } = await supabase.from('profiles').select('*').eq('id', userId).maybeSingle();
+    // Migration 018 narrows the authenticated column-level SELECT on `profiles`
+    // to the public directory columns only, so a plain select('*') can no longer
+    // return the private own-row fields the app needs (email, phone, bio,
+    // child-link requests, purchased items, …). Own-row hydration therefore goes
+    // through the SECURITY DEFINER get_my_profile() RPC, which returns the full
+    // row — but ONLY for the caller's own id. If that function isn't deployed yet
+    // (older DB), fall back to a direct own-row read so sign-in still works.
+    let data: unknown = null;
+    let rpcFailed = false;
+    try {
+      const rpc = await supabase.rpc('get_my_profile');
+      if (rpc.error) {
+        rpcFailed = true;
+      } else {
+        data = rpc.data ?? null;
+      }
+    } catch {
+      rpcFailed = true;
+    }
+    if (rpcFailed) {
+      const direct = await supabase.from('profiles').select('*').eq('id', userId).maybeSingle();
+      data = direct.data ?? null;
+    }
     const existing = data ? mapProfileRow(data as Record<string, unknown>) : null;
 
     const better = resolveProfileName({

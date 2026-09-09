@@ -108,6 +108,35 @@ export function validateLinkedId(
   return { valid: true, message: 'ID verified successfully.' };
 }
 
+/**
+ * True when `value` is safe to put in a link's href / a download target.
+ *
+ * Marketplace authors attach an external link (item.url) that is rendered as an
+ * `<a href target="_blank">`. A `javascript:` / `data:` value must never reach
+ * that anchor even though target=_blank + noreferrer already blunts execution
+ * in modern browsers — scheme is allow-listed at the write boundary so a
+ * crafted or hand-edited row can never turn into a link, and the same predicate
+ * guards the render site as defense-in-depth.
+ *
+ * Rules: empty is allowed (the field is optional); otherwise it must start with
+ * a real `http://` or `https://`. Relative paths, mailto:, blob:, javascript:,
+ * data: and so on are rejected. Host is intentionally NOT validated (any
+ * https site is a legitimate study-resource target); only the scheme is the
+ * control here.
+ */
+export function isSafeExternalUrl(value?: string | null): boolean {
+  const v = String(value || '').trim();
+  if (!v) return true;
+  return /^https?:\/\/\S+$/i.test(v);
+}
+
+/** Returns the trimmed URL if it is scheme-safe (and present), else undefined. */
+export function safeExternalUrl(value?: string | null): string | undefined {
+  const v = String(value ?? '').trim();
+  if (!v) return undefined;
+  return isSafeExternalUrl(v) ? v : undefined;
+}
+
 /** Parse a price string into a non-negative number (₹ / plain). Returns -1 if invalid. */
 function parsePrice(price: string): number {
   const raw = (price || '').trim();
@@ -130,12 +159,18 @@ export function validateMarketplaceItem(item: {
   tag?: string;
   price?: string;
   authorName?: string;
+  url?: string;
 }): { valid: boolean; message: string } {
   if (!item.title || !item.title.trim()) return { valid: false, message: 'Title is required.' };
   if (item.title.trim().length > 200) return { valid: false, message: 'Title must be 200 characters or fewer.' };
   const price = parsePrice(item.price || '0');
   if (price < 0) return { valid: false, message: 'Price must be a non-negative number.' };
   if (!item.authorName || !item.authorName.trim()) return { valid: false, message: 'Author name is required.' };
+  // The attached link is rendered as an anchor (target=_blank) that students
+  // open from their library — only http(s) links are allowed at write time.
+  if (item.url !== undefined && !isSafeExternalUrl(item.url)) {
+    return { valid: false, message: 'The link must start with http:// or https:// (only web links are allowed).' };
+  }
   return { valid: true, message: 'OK' };
 }
 

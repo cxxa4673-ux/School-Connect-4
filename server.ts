@@ -58,8 +58,7 @@ import {
 } from './src/server/core';
 import { logger, requestLogger } from './src/server/logger';
 import { jobQueue } from './src/server/queue';
-import { validate, dataQueryDto, purchaseBodyDto, type PurchaseBody } from './src/server/validation';
-import { makeDataController } from './src/server/features/data/data.controller';
+import { validate, purchaseBodyDto, type PurchaseBody } from './src/server/validation';
 
 dotenv.config();
 
@@ -460,6 +459,30 @@ const devLoginLimiter = makeLimiter(
   20,
   'Too many dev-login attempts. Please wait and retry.',
   (req: Request) => `${req.ip || 'unknown'}:${String((req.body as { email?: unknown } | undefined)?.email || '').trim().toLowerCase().slice(0, 120)}`
+);
+// #5 (2026-09-09 scan) — the login OTP send/verify routes only sat behind the
+// generic 60/min/IP /api/ limiter. Codes are delivered at cost (email/SMS) and
+// verification is a brute-force surface, so give the two routes a dedicated,
+// tighter budget. Keyed by IP + normalised identifier: an IP-only key would
+// let one bad actor exhaust a whole shared-NAT network's budget, and keying on
+// the identifier alone would make each rotation a fresh bucket.
+function otpBodyKey(req: Request): string {
+  const id = String((req.body as { identifier?: unknown } | undefined)?.identifier || '').trim().toLowerCase().slice(0, 160);
+  return `${req.ip || req.socket.remoteAddress || 'unknown'}:${id}`;
+}
+const loginOtpSendLimiter = makeLimiter(
+  'rl:otpsend',
+  60 * 1000,
+  5,
+  'Too many login-code requests from this address. Please wait a minute and try again.',
+  otpBodyKey
+);
+const loginOtpVerifyLimiter = makeLimiter(
+  'rl:otpverify',
+  60 * 1000,
+  10,
+  'Too many login-code attempts. Please wait a minute and try again.',
+  otpBodyKey
 );
 
 // M3 — AI routes burn paid quota, so on any deployment that HAS user auth they
@@ -2887,7 +2910,7 @@ app.post('/api/auth/google-session', googleSessionLimiter, async (req: Request, 
   }
 });
 
-app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
+app.post('/api/auth/send-login-otp', loginOtpSendLimiter, async (req: Request, res: Response) => {
   try {
     const { identifier, channel = 'email' } = req.body || {};
     const rawId = String(identifier || '').trim();
@@ -3116,7 +3139,7 @@ app.post('/api/auth/send-login-otp', async (req: Request, res: Response) => {
 });
 
 // 2. Verify Login OTP
-app.post('/api/auth/verify-login-otp', async (req: Request, res: Response) => {
+app.post('/api/auth/verify-login-otp', loginOtpVerifyLimiter, async (req: Request, res: Response) => {
   try {
     const { identifier, otp } = req.body || {};
     const cleanIdentifier = normalizeIdentifier(identifier);
@@ -4381,20 +4404,20 @@ async function resolveSupabaseUser(token: string): Promise<AuthedUser | null> {
 }
 
 
-// --- Paginated + sorted data API (features 5 + 6), cached (feature 7) --------
-// Clean architecture (checklist item 1): controller → service → repository,
-// each layer independently testable — see src/server/features/data/.
-// Zod validates the query BEFORE the service runs (checklist item 3).
-app.get(
-  '/api/data/:collection',
-  requireSupabaseAuth,
-  // C1: this endpoint reads through the SERVICE-ROLE client (bypasses RLS and
-  // the answer-column grants), so any authenticated user could dump the answer
-  // key, every profile and every attempt. Admin-only now.
-  requireRole('institution_admin') as unknown as (req: Request, res: Response, next: NextFunction) => void,
-  validate(dataQueryDto, 'query') as unknown as (req: Request, res: Response, next: NextFunction) => void,
-  makeDataController({ getClient: getSupabaseRest, store: kvStore })
-);
+// --- NOTE (removed): the generic paginated service-role dump `/api/data/:collection`.
+// The 2026-09-08 C1 fix narrowed it from "any authenticated user" to
+// "institution_admin", but it still read every whitelisted table (`profiles`
+// with full PII, `questions` with the answer key, `test_attempts`,
+// `audit_logs`, …) through the SERVICE-ROLE client — which bypasses RLS and the
+// column grants — with no per-institution scoping and no column projection. The
+// 2026-09-09 scan (#2/#3) confirmed an institution_admin (a per-coaching-centre
+// login, not a platform super-admin) could dump every centre's data, and that
+// the frontend never calls this endpoint at all. Rather than bolt on fragile
+// cross-tenant scoping (most of these tables do not even carry an
+// `institution_id`), the whole route + its service/controller layer were
+// removed: eliminating #2 (the dump) and #3 (the caller-blind shared cache key)
+// outright. Real admin reads go through the RLS-scoped client dataService, and
+// `/api/admin/overview` below still returns bounded counts for admins.
 
 // --- RBAC-protected admin overview (feature 2) -------------------------------
 app.get(
