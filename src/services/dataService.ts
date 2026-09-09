@@ -472,10 +472,12 @@ export async function fetchCollection<RowType>(
       if (error && wantSoftDeleteFilter && isMissingColumnError(error.message, 'deleted_at')) {
         readSourcesWithoutDeletedAt.add(readSource);
         wantSoftDeleteFilter = false;
-        console.warn(
-          `[dataService] ${readSource} has no deleted_at column — refetching ${table} without the soft-delete filter. ` +
-            `Apply supabase/migrations/019_questions_safe_deleted_at.sql so soft-deleted rows are hidden again.`
-        );
+        if (import.meta.env.DEV) {
+          console.warn(
+            `[dataService] ${readSource} has no deleted_at column — refetching ${table} without the soft-delete filter. ` +
+              `Apply supabase/migrations/019_questions_safe_deleted_at.sql so soft-deleted rows are hidden again.`
+          );
+        }
         ({ data, error } = await runPage(page, false));
       }
 

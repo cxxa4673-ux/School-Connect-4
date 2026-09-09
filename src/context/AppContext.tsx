@@ -1065,7 +1065,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // If a message arrives for a channel we have not loaded yet (e.g. a brand-new
   // conversation the other person created), we pull that channel in so it shows.
   useEffect(() => {
-    if (getStorageModeFromConfig() !== 'supabase') return;
+    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated) return;
     const unsubscribe = subscribeToChatMessages((raw, event) => {
       if (!raw?.id || !raw.channelId) return;
       const isNew = event === 'INSERT';
@@ -1119,7 +1119,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       });
     });
     return unsubscribe;
-  }, []);
+  }, [isAuthenticated]);
 
   // Realtime: when ANOTHER user adds me to a conversation (they used my unique
   // ID), surface it right away instead of waiting for a reload. Also fires when
@@ -1128,14 +1128,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Channels already in my list are ignored (their own updates are cosmetic and
   // message-level traffic is handled by the chat_messages subscription).
   useEffect(() => {
-    if (getStorageModeFromConfig() !== 'supabase') return;
+    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated) return;
     const unsubscribe = subscribeToNewChannels((channel) => {
       if (!channel?.id) return;
       if (channelsRef.current.some((c) => c.id === channel.id)) return;
       void absorbIncomingChannel(channel);
     });
     return unsubscribe;
-  }, []);
+  }, [isAuthenticated]);
 
   // One-time hydration: on a real (non-demo) Supabase session, load my
   // conversations from the backend so a reload shows everything — including
@@ -1143,7 +1143,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const hydratedChatForRef = useRef<string | null>(null);
   useEffect(() => {
     const uid = currentUser.id;
-    if (getStorageModeFromConfig() !== 'supabase') return;
+    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated) return;
     if (isDemoUser(currentUser)) return;
     if (hydratedChatForRef.current === uid) return;
     hydratedChatForRef.current = uid;
@@ -1176,7 +1176,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       });
     })();
     return () => { cancelled = true; };
-  }, [currentUser.id]);
+  }, [currentUser.id, isAuthenticated]);
 
   // L3: typing + online presence, scoped to the OPEN conversation only.
   // (One global topic used to expose every typing signal + the platform-wide
@@ -1220,7 +1220,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     let cancelled = false;
     (async () => {
       const mode = getStorageModeFromConfig();
-      if (mode !== 'supabase') return;
+      if (mode !== 'supabase' || !isAuthenticated) return;
       const isDemo = isDemoUser(currentUser);
       try {
         const testFilter = getScopedQueryFilter('tests', currentUser);
@@ -1284,7 +1284,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentUser.id, currentUser.role, currentUser.institutionId, currentUser.accountType, syncRetryCount]);
+  }, [currentUser.id, currentUser.role, currentUser.institutionId, currentUser.accountType, isAuthenticated, syncRetryCount]);
 
   // Warm Firebase before the user clicks Google, so the popup opens inside the
   // click's user activation (avoids auth/popup-blocked).
@@ -1345,7 +1345,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         // D: only send the user to onboarding when it genuinely was never
         // completed for THIS account — not on every token refresh.
         const done = isOnboardingComplete(authId);
-        console.info(`[auth] session for ${profile.email || authId}: profile ready via ${source}, onboardingComplete=${done}`);
+        if (import.meta.env.DEV) console.info(`[auth] session for ${profile.email || authId}: profile ready via ${source}, onboardingComplete=${done}`);
         setNeedsOnboarding(!done);
         return true;
       }
@@ -1385,7 +1385,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (!explicitSignOut) {
           const recovered = await recoverPersistedSupabaseSession(event);
           if (recovered?.user) {
-            console.warn(`[auth] ${event} delivered a null session, but a persisted Supabase session exists — recovering instead of logging out`);
+            if (import.meta.env.DEV) console.warn(`[auth] ${event} delivered a null session, but a persisted Supabase session exists — recovering instead of logging out`);
             await hydrateSupabaseSession(recovered, `${event}/recovered`);
             return;
           }
@@ -1412,7 +1412,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         // a signed-in shell with no Supabase token, and server-backed features
         // such as account deletion would then fail with "session has expired".
         // In Supabase mode a missing session means the visitor must sign in.
-        console.info(`[auth] no Supabase session (event=${event}) — real sign-in required`);
+        if (import.meta.env.DEV) console.info(`[auth] no Supabase session (event=${event}) — real sign-in required`);
         setIsAuthenticated(false);
       } catch (err) {
         // Never force onboarding because a network call failed — that is what sent
@@ -1489,7 +1489,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         // failures that don't prove the session is invalid).
         consecutiveFailures = 0;
         if (transient) {
-          console.info(`[auth] session check: network issue (${reason}), keeping session`);
+          if (import.meta.env.DEV) console.info(`[auth] session check: network issue (${reason}), keeping session`);
         }
         return;
       }

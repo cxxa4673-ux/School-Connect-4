@@ -17,6 +17,8 @@ const mocks = vi.hoisted(() => {
     fetchCollection: vi.fn(async () => []),
     fetchQuestionsSafe: vi.fn(async () => []),
     revalidateSession: vi.fn(async () => ({ valid: true })),
+    subscribeToChatMessages: vi.fn(() => () => {}),
+    subscribeToNewChannels: vi.fn(() => () => {}),
   };
 });
 
@@ -36,8 +38,8 @@ vi.mock('../../lib/supabase', () => ({
     mocks.authCallback = cb;
     return mocks.unsubscribeAuth;
   },
-  subscribeToChatMessages: () => () => {},
-  subscribeToNewChannels: () => () => {},
+  subscribeToChatMessages: mocks.subscribeToChatMessages,
+  subscribeToNewChannels: mocks.subscribeToNewChannels,
   createTypingPresence: () => null,
   createOnlinePresence: () => null,
 }));
@@ -132,6 +134,8 @@ function resetMocks() {
   mocks.fetchCollection.mockClear();
   mocks.fetchQuestionsSafe.mockClear();
   mocks.revalidateSession.mockClear();
+  mocks.subscribeToChatMessages.mockClear();
+  mocks.subscribeToNewChannels.mockClear();
   mocks.ensureProfile.mockResolvedValue(TEST_PROFILE);
 }
 
@@ -177,6 +181,21 @@ afterEach(() => {
 });
 
 describe('Supabase auth persistence', () => {
+  it('does not open Realtime websockets while the visitor is logged out', async () => {
+    mocks.getSession.mockResolvedValue({ data: { session: null } });
+
+    await renderProbe();
+    await act(async () => {
+      await mocks.authCallback?.(null, 'INITIAL_SESSION');
+    });
+
+    await waitFor(() => expect(screen.getByTestId('auth-state').textContent).toMatch(/^ready\|guest\|/));
+    expect(mocks.subscribeToChatMessages).not.toHaveBeenCalled();
+    expect(mocks.subscribeToNewChannels).not.toHaveBeenCalled();
+    expect(mocks.fetchCollection).not.toHaveBeenCalled();
+    expect(mocks.fetchQuestionsSafe).not.toHaveBeenCalled();
+  });
+
   it('recovers a persisted session when INITIAL_SESSION arrives as null', async () => {
     mocks.getSession.mockResolvedValue({ data: { session: TEST_SESSION } });
 

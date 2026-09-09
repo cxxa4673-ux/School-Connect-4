@@ -37,6 +37,10 @@ const BASE_DELAY = 1000;
 // Maximum delay (5 minutes)
 const MAX_DELAY = 5 * 60 * 1000;
 
+const logSyncInfo = (...args: unknown[]) => {
+  if (import.meta.env.DEV) console.info(...args);
+};
+
 class OfflineSyncService {
   private isOnline: boolean = navigator.onLine;
   private isProcessing: boolean = false;
@@ -45,14 +49,14 @@ class OfflineSyncService {
   constructor() {
     // Listen for online/offline events
     window.addEventListener('online', () => {
-      console.info('[sync] Back online - processing queue');
+      logSyncInfo('[sync] Back online - processing queue');
       this.isOnline = true;
       this.processQueue();
       this.notifyListeners();
     });
 
     window.addEventListener('offline', () => {
-      console.info('[sync] Gone offline');
+      logSyncInfo('[sync] Gone offline');
       this.isOnline = false;
       this.notifyListeners();
     });
@@ -83,7 +87,7 @@ class OfflineSyncService {
       updatedAt: syncAction.timestamp,
     });
 
-    console.info(`[sync] Queued action: ${action.type}`);
+    logSyncInfo(`[sync] Queued action: ${action.type}`);
     this.notifyListeners();
 
     // Process immediately if online
@@ -101,10 +105,12 @@ class OfflineSyncService {
     if (this.isProcessing || !this.isOnline) return;
 
     this.isProcessing = true;
-    console.info('[sync] Processing queue...');
 
     try {
       const actions = await this.getQueue();
+      if (actions.length > 0) {
+        logSyncInfo('[sync] Processing queue...');
+      }
       
       for (const action of actions) {
         if (!this.isOnline) break;
@@ -113,7 +119,7 @@ class OfflineSyncService {
         
         if (success) {
           await this.removeFromQueue(action.id);
-          console.info(`[sync] ✓ Processed: ${action.type}`);
+          logSyncInfo(`[sync] ✓ Processed: ${action.type}`);
         } else {
           // Update attempt count
           action.attempts++;
@@ -181,7 +187,7 @@ class OfflineSyncService {
     for (const action of queue) {
       await this.removeFromQueue(action.id);
     }
-    console.info('[sync] Queue cleared');
+    logSyncInfo('[sync] Queue cleared');
     this.notifyListeners();
   }
 

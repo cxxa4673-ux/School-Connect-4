@@ -76,7 +76,7 @@ loadRuntimeConfig()
         testsCache.init(),
         userProgressCache.init(),
       ]);
-      console.log('[storage] IndexedDB and caches initialized');
+      if (import.meta.env.DEV) console.info('[storage] IndexedDB and caches initialized');
     } catch (err) {
       console.warn('[storage] Initialization failed (non-blocking):', err);
     }
