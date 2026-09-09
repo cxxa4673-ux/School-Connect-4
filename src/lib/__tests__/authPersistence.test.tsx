@@ -1,0 +1,212 @@
+/**
+ * @vitest-environment jsdom
+ */
+import React from 'react';
+import { cleanup, render, screen, waitFor, act } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+const mocks = vi.hoisted(() => {
+  return {
+    authCallback: null as null | ((session: any, event: string) => Promise<void> | void),
+    getSession: vi.fn(),
+    ensureProfile: vi.fn(),
+    signout: vi.fn(async () => {}),
+    clearDemoArtifacts: vi.fn(),
+    unsubscribeAuth: vi.fn(),
+    upsertCollection: vi.fn(async () => {}),
+    fetchCollection: vi.fn(async () => []),
+    fetchQuestionsSafe: vi.fn(async () => []),
+    revalidateSession: vi.fn(async () => ({ valid: true })),
+  };
+});
+
+vi.mock('../../lib/config', () => ({
+  getStorageMode: () => 'supabase',
+  isDemoSessionActive: () => false,
+  clearDemoArtifacts: mocks.clearDemoArtifacts,
+  isSupabaseConfigured: () => true,
+  getSupabaseUrl: () => 'https://school-connect.test.supabase.co',
+  getSupabaseAnonKey: () => 'anon-key',
+  isFirebaseConfigured: () => false,
+}));
+
+vi.mock('../../lib/supabase', () => ({
+  getSupabase: () => ({ auth: { getSession: mocks.getSession } }),
+  subscribeAuth: (cb: (session: any, event: string) => Promise<void> | void) => {
+    mocks.authCallback = cb;
+    return mocks.unsubscribeAuth;
+  },
+  subscribeToChatMessages: () => () => {},
+  subscribeToNewChannels: () => () => {},
+  createTypingPresence: () => null,
+  createOnlinePresence: () => null,
+}));
+
+vi.mock('../../services/authService', () => ({
+  signup: vi.fn(),
+  signin: vi.fn(),
+  signout: mocks.signout,
+  signInWithGoogle: vi.fn(),
+  signInWithGithub: vi.fn(),
+  restoreLocalSession: vi.fn(() => null),
+  clearSession: vi.fn(),
+  ensureProfile: mocks.ensureProfile,
+  revalidateSession: mocks.revalidateSession,
+  completeFirebaseGoogleRedirect: vi.fn(async () => ({ ok: false })),
+  verifyDeleteAccountCode: vi.fn(),
+  verifyDeleteAccountPassword: vi.fn(),
+  deleteAccountOnServer: vi.fn(),
+  purgeLocalAccountRecords: vi.fn(),
+  clearPendingSignup: vi.fn(),
+  findLocalProfileBySchoolConnectId: vi.fn(() => null),
+  findLocalProfileById: vi.fn(() => null),
+  patchLocalProfileById: vi.fn(() => false),
+}));
+
+vi.mock('../../services/dataService', () => ({
+  fetchCollection: mocks.fetchCollection,
+  fetchQuestionsSafe: mocks.fetchQuestionsSafe,
+  getCollectionErrors: vi.fn(() => ({})),
+  clearAllCollectionErrors: vi.fn(),
+  upsertCollection: mocks.upsertCollection,
+  logAdminAction: vi.fn(),
+  softDeleteRow: vi.fn(),
+  supportsSoftDelete: vi.fn(() => false),
+  deleteOwnedRows: vi.fn(async () => {}),
+  fetchMyChannels: vi.fn(async () => []),
+  fetchChannelById: vi.fn(async () => null),
+  fetchRecentChannelMessages: vi.fn(async () => []),
+  findProfileBySchoolConnectId: vi.fn(async () => null),
+  toggleChatReaction: vi.fn(async () => {}),
+}));
+
+vi.mock('../../services/parentLinkService', () => ({
+  requestParentLink: vi.fn(async () => ({ ok: false, message: 'mocked' })),
+  respondParentLink: vi.fn(async () => ({ ok: false, message: 'mocked' })),
+}));
+
+vi.mock('../../services/aiService', () => ({
+  sendAIChatMessage: vi.fn(async () => 'mocked AI reply'),
+}));
+
+vi.mock('../../firebaseClient', () => ({
+  preloadFirebaseAuth: vi.fn(() => null),
+}));
+
+vi.mock('../../lib/analytics', () => ({
+  trackEvent: vi.fn(),
+}));
+
+const TEST_PROFILE = {
+  id: 'auth_user_1',
+  name: 'Riya Nair',
+  email: 'riya.auth@example.com',
+  role: 'student' as const,
+  accountType: 'independent' as const,
+  schoolConnectId: 'SC-STU-1234',
+  avatar: '',
+  targetExam: 'JEE Main' as const,
+  createdAt: '2026-09-09T00:00:00.000Z',
+};
+
+const TEST_SESSION = {
+  access_token: 'access-token',
+  refresh_token: 'refresh-token',
+  token_type: 'bearer',
+  expires_at: Math.floor(Date.now() / 1000) + 3600,
+  user: {
+    id: TEST_PROFILE.id,
+    email: TEST_PROFILE.email,
+    user_metadata: { name: TEST_PROFILE.name },
+  },
+};
+
+function resetMocks() {
+  mocks.authCallback = null;
+  mocks.getSession.mockReset();
+  mocks.ensureProfile.mockReset();
+  mocks.signout.mockClear();
+  mocks.clearDemoArtifacts.mockClear();
+  mocks.unsubscribeAuth.mockClear();
+  mocks.upsertCollection.mockClear();
+  mocks.fetchCollection.mockClear();
+  mocks.fetchQuestionsSafe.mockClear();
+  mocks.revalidateSession.mockClear();
+  mocks.ensureProfile.mockResolvedValue(TEST_PROFILE);
+}
+
+async function renderProbe({ strict = false }: { strict?: boolean } = {}) {
+  const { AppProvider, useApp, markOnboardingComplete } = await import('../../context/AppContext');
+  markOnboardingComplete(TEST_PROFILE.id);
+
+  const Probe = () => {
+    const { isAuthLoading, isAuthenticated, currentUser } = useApp();
+    return (
+      <div data-testid="auth-state">
+        {isAuthLoading ? 'loading' : 'ready'}|{isAuthenticated ? 'auth' : 'guest'}|{currentUser.id}
+      </div>
+    );
+  };
+
+  await act(async () => {
+    render(
+      strict ? (
+        <React.StrictMode>
+          <AppProvider>
+            <Probe />
+          </AppProvider>
+        </React.StrictMode>
+      ) : (
+        <AppProvider>
+          <Probe />
+        </AppProvider>
+      )
+    );
+  });
+}
+
+beforeEach(() => {
+  vi.resetModules();
+  localStorage.clear();
+  sessionStorage.clear();
+  resetMocks();
+});
+
+afterEach(() => {
+  cleanup();
+});
+
+describe('Supabase auth persistence', () => {
+  it('recovers a persisted session when INITIAL_SESSION arrives as null', async () => {
+    mocks.getSession.mockResolvedValue({ data: { session: TEST_SESSION } });
+
+    await renderProbe();
+    await waitFor(() => expect(screen.getByTestId('auth-state').textContent).toBe(`ready|auth|${TEST_PROFILE.id}`));
+
+    mocks.ensureProfile.mockClear();
+    mocks.getSession.mockClear();
+
+    await act(async () => {
+      await mocks.authCallback?.(null, 'INITIAL_SESSION');
+    });
+
+    expect(mocks.getSession).toHaveBeenCalledTimes(1);
+    expect(mocks.ensureProfile).toHaveBeenCalledWith(
+      TEST_PROFILE.id,
+      TEST_PROFILE.email,
+      { name: TEST_PROFILE.name }
+    );
+    expect(screen.getByTestId('auth-state').textContent).toBe(`ready|auth|${TEST_PROFILE.id}`);
+  });
+
+  it('re-runs boot restore after React StrictMode cancels the first mount', async () => {
+    mocks.getSession
+      .mockImplementationOnce(() => new Promise(() => {}))
+      .mockResolvedValue({ data: { session: TEST_SESSION } });
+
+    await renderProbe({ strict: true });
+
+    await waitFor(() => expect(screen.getByTestId('auth-state').textContent).toBe(`ready|auth|${TEST_PROFILE.id}`));
+    expect(mocks.getSession.mock.calls.length).toBeGreaterThanOrEqual(2);
+  });
+});
