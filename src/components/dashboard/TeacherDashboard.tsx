@@ -191,7 +191,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
   const handleAddResource = (e: React.FormEvent) => {
     e.preventDefault();
     if (!resTitle.trim()) return;
-    const check = validateMarketplaceItem({ title: resTitle.trim(), tag: resTag, price: resPrice.trim() || 'Free', authorName: currentUser.name });
+    const check = validateMarketplaceItem({ title: resTitle.trim(), tag: resTag, price: resPrice.trim() || 'Free', authorName: currentUser.name, url: resUrl.trim() });
     if (!check.valid) {
       setSavedMsg(check.message);
       setTimeout(() => setSavedMsg(null), 3500);

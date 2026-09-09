@@ -5,7 +5,7 @@
  * it fails loudly if the defect is reintroduced.
  */
 import { describe, it, expect } from 'vitest';
-import { isValidIdFormat, validatePassword, validateLinkedId, validateMarketplaceItem } from '../validate';
+import { isValidIdFormat, validatePassword, validateLinkedId, validateMarketplaceItem, isSafeExternalUrl, safeExternalUrl } from '../validate';
 import { CLASSMATE_DIRECTORY, STUDENT_PARENT_DIRECTORY } from '../../data/mockData';
 import { isDemoUser, filterScopedAttempts } from '../userScope';
 import type { UserProfile, TestAttempt } from '../../types';
@@ -214,6 +214,46 @@ describe('marketplace price validation rejects garbage', () => {
     // intentional, not the bug.
     expect(item('').valid).toBe(true);
     expect(validateMarketplaceItem({ title: 'Notes', authorName: 'A' }).valid).toBe(true);
+  });
+});
+
+describe('marketplace / external URL scheme is allow-listed (scan #4)', () => {
+  it('accepts http(s) web links', () => {
+    for (const u of ['https://drive.google.com/file/x', 'http://example.com/notes.pdf']) {
+      expect(isSafeExternalUrl(u)).toBe(true);
+      expect(safeExternalUrl(`  ${u}  `)).toBe(u);
+    }
+  });
+
+  it('allows an empty / omitted field (url is optional)', () => {
+    expect(isSafeExternalUrl('')).toBe(true);
+    expect(isSafeExternalUrl(undefined)).toBe(true);
+    expect(isSafeExternalUrl(null)).toBe(true);
+    expect(safeExternalUrl(undefined)).toBeUndefined();
+  });
+
+  it('rejects javascript:, data:, mailto:, blob: and relative paths', () => {
+    for (const u of [
+      'javascript:alert(1)',
+      'JAVASCRIPT:alert(1)',
+      'data:text/html,<script>1</script>',
+      'mailto:x@y.com',
+      'blob:https://a/b',
+      '/relative',
+      'javascript://x',
+    ]) {
+      expect(isSafeExternalUrl(u), u).toBe(false);
+      expect(safeExternalUrl(u)).toBeUndefined();
+    }
+  });
+
+  it('rejects non-http schemes at marketplace-item write validation', () => {
+    expect(
+      validateMarketplaceItem({ title: 'X', authorName: 'A', url: 'javascript:alert(1)' }).valid
+    ).toBe(false);
+    expect(
+      validateMarketplaceItem({ title: 'X', authorName: 'A', url: 'https://ok.example' }).valid
+    ).toBe(true);
   });
 });
 

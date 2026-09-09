@@ -23,8 +23,9 @@ All idempotent (`IF NOT EXISTS`). Safe to run multiple times.
 
 ## Apply
 Supabase Dashboard → SQL Editor → paste → Run.
-Until applied, the server's `/api/parent-link/*` endpoints answer 503 honestly
-and the client falls back to clear in-app messaging (nothing pretends to work).
+Until applied, the server's `/api/parent-link/request` and `/api/parent-link/respond`
+endpoints answer 503 honestly and the client falls back to clear in-app messaging
+(nothing pretends to work).
 */
 
 -- profiles: parent-link request queues

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { trackEvent } from '../../lib/analytics';
+import { isSafeExternalUrl, safeExternalUrl } from '../../lib/validate';
 import { ResourceItem } from '../../types';
 import { ShoppingBag, Search, Download, CreditCard, Star, FileText, BadgeCheck, X, CheckCircle2 } from 'lucide-react';
 
@@ -146,9 +147,9 @@ export const StudentMarketplaceView: React.FC = () => {
                 <h3 className="mt-2 text-sm font-bold text-white leading-snug line-clamp-3">{item.title}</h3>
                 <p className="mt-1 text-[11px] text-slate-400">by {item.authorName} • {item.tag}</p>
                 <div className="mt-4 pt-3 border-t border-slate-800">
-                  {item.url ? (
+                  {item.url && isSafeExternalUrl(item.url) ? (
                     <a
-                      href={item.url}
+                      href={safeExternalUrl(item.url)!}
                       target="_blank"
                       rel="noreferrer"
                       className="flex items-center justify-center gap-2 text-xs font-bold text-white w-full py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 transition"
