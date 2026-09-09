@@ -13,6 +13,10 @@ export const PYQExplorer: React.FC = () => {
   const [selectedYear, setSelectedYear] = useState<number | 'All'>('All');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const hasFilters = !!searchQuery || selectedSubject !== 'All' || selectedExam !== 'All' || selectedYear !== 'All' || selectedDifficulty !== 'All';
+  const clearFilters = () => {
+    setSearchQuery(''); setSelectedSubject('All'); setSelectedExam('All'); setSelectedYear('All'); setSelectedDifficulty('All');
+  };
 
   // User interaction state per question
   const [userSelectedOptions, setUserSelectedOptions] = useState<{ [qId: string]: number }>({});
@@ -143,6 +147,7 @@ export const PYQExplorer: React.FC = () => {
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
+              aria-label="Search questions"
               placeholder="Search chapter, topic, formula..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -159,6 +164,7 @@ export const PYQExplorer: React.FC = () => {
               <button
                 key={sub}
                 onClick={() => setSelectedSubject(sub)}
+                aria-pressed={selectedSubject === sub}
                 className={`px-2.5 py-1 rounded-md transition font-medium whitespace-nowrap text-xs ${
                   selectedSubject === sub
                     ? 'bg-blue-600 text-white font-bold'
@@ -173,6 +179,7 @@ export const PYQExplorer: React.FC = () => {
           <div className="flex items-center gap-2 w-full sm:w-auto">
             {/* Exam Filter */}
             <select
+              aria-label="Exam"
               value={selectedExam}
               onChange={(e) => setSelectedExam(e.target.value)}
               className="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 focus:outline-none text-xs"
@@ -186,6 +193,7 @@ export const PYQExplorer: React.FC = () => {
             </select>
             {/* Year Filter */}
             <select
+              aria-label="Year"
               value={selectedYear}
               onChange={(e) => setSelectedYear(e.target.value === 'All' ? 'All' : Number(e.target.value))}
               className="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 focus:outline-none text-xs"
@@ -200,6 +208,7 @@ export const PYQExplorer: React.FC = () => {
 
             {/* Difficulty Filter */}
             <select
+              aria-label="Difficulty"
               value={selectedDifficulty}
               onChange={(e) => setSelectedDifficulty(e.target.value)}
               className="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 focus:outline-none text-xs"
@@ -213,6 +222,14 @@ export const PYQExplorer: React.FC = () => {
         </div>
       </div>
 
+      {hasFilters && <button type="button" onClick={clearFilters} className="text-sm text-blue-300 underline">Clear all filters</button>}
+      {filteredQuestions.length === 0 && (
+        <div role="status" className="p-8 rounded-xl border border-slate-800 bg-slate-900 text-center space-y-2">
+          <BookOpen className="w-8 h-8 mx-auto text-slate-400" aria-hidden="true" />
+          <h2 className="font-bold text-white">{questions.length === 0 ? 'No questions available yet' : 'No questions match your filters'}</h2>
+          <p className="text-sm text-slate-400">{questions.length === 0 ? 'Questions will appear here when they are available. If a sync warning is shown, use its Retry action.' : 'Try a different search term or clear the filters above to see more questions.'}</p>
+        </div>
+      )}
       {/* Questions List */}
       <div className="space-y-4">
         {filteredQuestions.map((q, idx) => {

@@ -18,6 +18,7 @@
  * these wrappers, which handle the localStorage fallback and the mode switch.
  */
 
+import { beginWrite } from '../lib/writeStatus';
 import { getStorageMode } from '../lib/config';
 import { getSupabase } from '../lib/supabase';
 import { Question, UserRole, ChatChannel, ChatMessage } from '../types';
@@ -254,8 +255,11 @@ export async function upsertCollection<RowType extends Record<string, unknown>>(
   rows: RowType[]
 ): Promise<void> {
   if (getStorageMode() !== 'supabase' || rows.length === 0) return;
+  const finish = (collection === 'currentUser' || collection === 'institution')
+    ? rows.map((row) => beginWrite(`${collection}:${row.id}`)) : [];
+  const complete = (status: 'synced' | 'error') => finish.forEach((done) => done(status));
   const supabase = getSupabase();
-  if (!supabase) return;
+  if (!supabase) { complete('error'); return; }
 
   const table = TABLE_MAP[collection];
   const payload = rows.map((r) => rowToDb(collection, r));
@@ -267,12 +271,16 @@ export async function upsertCollection<RowType extends Record<string, unknown>>(
       // batch (e.g. an unknown column) failed silently forever. Still never
       // crash the UI; the localStorage cache keeps the app working.
       recordCollectionError(table, error.message);
+      complete('error');
       console.warn(`[dataService] Upsert to ${table} rejected:`, error.message);
     } else {
       clearCollectionError(table);
+      complete('synced');
     }
   } catch (err) {
     // Never let a backend failure crash the UI — it's just a sync issue.
+    complete('error');
+    recordCollectionError(table, err instanceof Error ? err.message : 'Could not sync changes.');
     console.warn(`[dataService] Upsert to ${table} failed:`, err);
   }
 }

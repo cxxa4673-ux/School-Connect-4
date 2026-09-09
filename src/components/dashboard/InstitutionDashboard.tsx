@@ -643,10 +643,10 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                   <td className="py-3 px-3">
                     {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
                     <AnimatedButton
-                      onClick={() => setCurrentView('syllabus')}
+                      onClick={() => setActiveTab('tests')}
                       className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-blue-300"
                     >
-                      View Progress
+                      View Institution Tests
                     </AnimatedButton>
                   </td>
                 </motion.tr>

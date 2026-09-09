@@ -430,6 +430,10 @@ export const LoginPage: React.FC = () => {
       {/* Demo mode removed: no "preview the demo dashboards" entry any more.
           Every visitor signs in with a real account (Google, email or mobile). */}
 
+      <nav aria-label="Legal information" className="flex justify-center gap-4 text-xs text-slate-400 mt-4 relative z-10">
+        <a href="?view=tos" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">Terms of Service <span className="sr-only">(opens in a new tab)</span></a>
+        <a href="?view=privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">Privacy Policy <span className="sr-only">(opens in a new tab)</span></a>
+      </nav>
       <p className="text-center text-[11px] text-slate-600 mt-4 relative z-10">
         © {new Date().getFullYear()} School-Connect · Secure Academic CBT Platform
       </p>

@@ -1,4 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import { AccessibleDialog } from '../ui/AccessibleDialog';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import { getWriteStatus, getWriteVersion, subscribeWriteStatus } from '../../lib/writeStatus';
 import { useApp } from '../../context/AppContext';
 import { isDemoSessionActive } from '../../lib/config';
 import {
@@ -164,6 +166,27 @@ export const ProfileModal: React.FC = () => {
   const [draft, setDraft] = useState<UserProfile>(currentUser);
   const [instDraft, setInstDraft] = useState<Institution>(institution);
   const [savedFlash, setSavedFlash] = useState(false);
+  const [savedInstitution, setSavedInstitution] = useState(false);
+  const [savedVersions, setSavedVersions] = useState({ profile: 0, institution: 0 });
+  const editBase = React.useRef({ profile: currentUser, institution });
+  // Send only fields edited in this form: a live contact/link update must not
+  // be overwritten by an older full-profile draft.
+  const changedFields = <T extends object>(draft: T, base: T): Partial<T> =>
+    Object.fromEntries(Object.entries(draft).filter(([key, value]) =>
+      JSON.stringify(value) !== JSON.stringify(base[key as keyof T]))) as Partial<T>;
+  const profileSync = useSyncExternalStore(subscribeWriteStatus, () => getWriteStatus(`currentUser:${currentUser.id}`));
+  const institutionSync = useSyncExternalStore(subscribeWriteStatus, () => getWriteStatus(`institution:${institution.id}`));
+  const dirty = JSON.stringify(draft) !== JSON.stringify(editBase.current.profile) ||
+    (currentUser.role === 'institution_admin' && JSON.stringify(instDraft) !== JSON.stringify(editBase.current.institution));
+  const freshProfileSync = getWriteVersion(`currentUser:${currentUser.id}`) > savedVersions.profile ? profileSync : 'unconfirmed';
+  const freshInstitutionSync = getWriteVersion(`institution:${institution.id}`) > savedVersions.institution ? institutionSync : 'unconfirmed';
+  const statuses = savedInstitution ? [freshProfileSync, freshInstitutionSync] : [freshProfileSync];
+  const saveMessage = getStorageMode() === 'local'
+    ? 'Profile updated on this device. Cloud sync is not enabled.'
+    : statuses.includes('error') ? 'Profile updated here, but cloud sync failed. Please retry.'
+    : statuses.includes('syncing') ? 'Profile updated here. Syncing to cloud…'
+    : statuses.every((s) => s === 'synced') ? 'Changes saved to cloud.'
+    : 'Profile updated here. Cloud sync is not confirmed yet.';
 
   // Re-seed the drafts whenever the modal opens, so a stale draft from a
   // previous open never overwrites newer state.
@@ -173,7 +196,14 @@ export const ProfileModal: React.FC = () => {
     setInstDraft(institution);
     setIsEditing(false);
     setSavedFlash(false);
-  }, [isProfileModalOpen, currentUser, institution]);
+  }, [isProfileModalOpen, currentUser.id]);
+
+  useEffect(() => {
+    if (!isEditing) {
+      editBase.current = { profile: currentUser, institution };
+      setDraft(currentUser); setInstDraft(institution);
+    }
+  }, [currentUser, institution, isEditing]);
 
   // --- Derived, read-only summaries -----------------------------------------
   // All computed from real data the account actually owns. Everything below is
@@ -240,11 +270,14 @@ export const ProfileModal: React.FC = () => {
   };
 
   const handleSave = () => {
-    updateUserProfile(draft);
-    if (isAdmin) updateInstitution(instDraft);
+    if (!dirty) return;
+    const institutionChanged = isAdmin && JSON.stringify(instDraft) !== JSON.stringify(editBase.current.institution);
+    setSavedInstitution(institutionChanged);
+    setSavedVersions({ profile: getWriteVersion(`currentUser:${currentUser.id}`), institution: getWriteVersion(`institution:${institution.id}`) });
+    updateUserProfile(changedFields(draft, editBase.current.profile));
+    if (institutionChanged) updateInstitution(changedFields(instDraft, editBase.current.institution));
     setIsEditing(false);
     setSavedFlash(true);
-    setTimeout(() => setSavedFlash(false), 2500);
   };
 
   /**
@@ -420,7 +453,7 @@ export const ProfileModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 select-none overflow-y-auto">
-      <div className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-5 shadow-2xl animate-scaleUp my-auto">
+      <AccessibleDialog aria-label="My School-Connect Profile" onClose={() => setIsProfileModalOpen(false)} dismissible={!(deleteLoading || deleteSending || pwLoading || linkBusy)} className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-5 shadow-2xl animate-scaleUp my-auto">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-3">
           <div className="flex items-center gap-2">
@@ -633,13 +666,18 @@ export const ProfileModal: React.FC = () => {
               {roleMeta[role].icon}
               <span>{roleMeta[role].title}</span>
             </div>
-            {savedFlash && (
-              <span className="text-[11px] text-emerald-400 flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" /> Saved
-              </span>
-            )}
+
           </div>
 
+          {savedFlash && !isEditing && (
+            <div role="status" aria-live="polite" className="text-xs text-slate-300 space-y-2">
+              <p>{saveMessage}</p>
+              {getStorageMode() === 'supabase' && statuses.includes('error') && (
+                <button type="button" onClick={() => { updateUserProfile({}); if (savedInstitution) updateInstitution({}); }}
+                  className="px-3 py-1.5 rounded bg-slate-800 text-blue-300">Retry cloud sync</button>
+              )}
+            </div>
+          )}
           {!isEditing ? (
             /* ---- Read view ---- */
             <>
@@ -829,16 +867,16 @@ export const ProfileModal: React.FC = () => {
             <div className="space-y-3 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className={labelCls}>Full Name</label>
-                  <input
+                  <label htmlFor="profile-field-1" className={labelCls}>Full Name</label>
+                  <input id="profile-field-1"
                     className={inputCls}
                     value={draft.name}
                     onChange={(e) => set('name', e.target.value)}
                   />
                 </div>
                 <div>
-                  <label className={labelCls}>Phone</label>
-                  <input
+                  <label htmlFor="profile-field-2" className={labelCls}>Phone</label>
+                  <input id="profile-field-2"
                     className={inputCls}
                     value={draft.phone || ''}
                     onChange={(e) => set('phone', e.target.value)}
@@ -846,16 +884,16 @@ export const ProfileModal: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className={labelCls}>City</label>
-                  <input
+                  <label htmlFor="profile-field-3" className={labelCls}>City</label>
+                  <input id="profile-field-3"
                     className={inputCls}
                     value={draft.city || ''}
                     onChange={(e) => set('city', e.target.value)}
                   />
                 </div>
                 <div>
-                  <label className={labelCls}>Blood Group</label>
-                  <select
+                  <label htmlFor="profile-field-4" className={labelCls}>Blood Group</label>
+                  <select id="profile-field-4"
                     className={inputCls}
                     value={draft.bloodGroup || ''}
                     onChange={(e) => set('bloodGroup', e.target.value)}
@@ -873,8 +911,8 @@ export const ProfileModal: React.FC = () => {
               {role === 'student' && (
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className={labelCls}>Target Exam</label>
-                    <select
+                    <label htmlFor="profile-field-5" className={labelCls}>Target Exam</label>
+                    <select id="profile-field-5"
                       className={inputCls}
                       value={draft.targetExam || ''}
                       onChange={(e) => set('targetExam', e.target.value as ExamType)}
@@ -888,8 +926,8 @@ export const ProfileModal: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className={labelCls}>Class</label>
-                    <select
+                    <label htmlFor="profile-field-6" className={labelCls}>Class</label>
+                    <select id="profile-field-6"
                       className={inputCls}
                       value={draft.standardClass || ''}
                       onChange={(e) => set('standardClass', e.target.value)}
@@ -903,8 +941,8 @@ export const ProfileModal: React.FC = () => {
                     </select>
                   </div>
                   <div className="col-span-2">
-                    <label className={labelCls}>Attempt Year</label>
-                    <select
+                    <label htmlFor="profile-field-7" className={labelCls}>Attempt Year</label>
+                    <select id="profile-field-7"
                       className={inputCls}
                       value={draft.attemptYear || ''}
                       onChange={(e) => set('attemptYear', e.target.value)}
@@ -922,8 +960,8 @@ export const ProfileModal: React.FC = () => {
 
               {isParent && (
                 <div>
-                  <label className={labelCls}>Relationship to Child</label>
-                  <select
+                  <label htmlFor="profile-field-8" className={labelCls}>Relationship to Child</label>
+                  <select id="profile-field-8"
                     className={inputCls}
                     value={draft.relationship || ''}
                     onChange={(e) => set('relationship', e.target.value as ParentRelationship)}
@@ -1003,8 +1041,8 @@ export const ProfileModal: React.FC = () => {
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className={labelCls}>Experience</label>
-                      <input
+                      <label htmlFor="profile-field-9" className={labelCls}>Experience</label>
+                      <input id="profile-field-9"
                         className={inputCls}
                         value={draft.experience || ''}
                         onChange={(e) => set('experience', e.target.value)}
@@ -1012,8 +1050,8 @@ export const ProfileModal: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label className={labelCls}>Department</label>
-                      <select
+                      <label htmlFor="profile-field-10" className={labelCls}>Department</label>
+                      <select id="profile-field-10"
                         className={inputCls}
                         value={draft.department || ''}
                         onChange={(e) => set('department', e.target.value as SubjectName)}
@@ -1028,8 +1066,8 @@ export const ProfileModal: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <label className={labelCls}>Qualifications</label>
-                    <input
+                    <label htmlFor="profile-field-11" className={labelCls}>Qualifications</label>
+                    <input id="profile-field-11"
                       className={inputCls}
                       value={draft.qualifications || ''}
                       onChange={(e) => set('qualifications', e.target.value)}
@@ -1037,8 +1075,8 @@ export const ProfileModal: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className={labelCls}>Bio</label>
-                    <textarea
+                    <label htmlFor="profile-field-12" className={labelCls}>Bio</label>
+                    <textarea id="profile-field-12"
                       className={`${inputCls} min-h-[72px] resize-y`}
                       value={draft.bio || ''}
                       onChange={(e) => set('bio', e.target.value)}
@@ -1046,8 +1084,8 @@ export const ProfileModal: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className={labelCls}>Availability / Office Hours</label>
-                    <input
+                    <label htmlFor="profile-field-13" className={labelCls}>Availability / Office Hours</label>
+                    <input id="profile-field-13"
                       className={inputCls}
                       value={draft.availability || ''}
                       onChange={(e) => set('availability', e.target.value)}
@@ -1063,8 +1101,8 @@ export const ProfileModal: React.FC = () => {
               {isAdmin && (
                 <div className="space-y-3">
                   <div>
-                    <label className={labelCls}>Your Designation</label>
-                    <select
+                    <label htmlFor="profile-field-14" className={labelCls}>Your Designation</label>
+                    <select id="profile-field-14"
                       className={inputCls}
                       value={draft.designation || ''}
                       onChange={(e) => set('designation', e.target.value)}
@@ -1084,16 +1122,16 @@ export const ProfileModal: React.FC = () => {
                     </span>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="col-span-2">
-                        <label className={labelCls}>Institution Name</label>
-                        <input
+                        <label htmlFor="profile-field-15" className={labelCls}>Institution Name</label>
+                        <input id="profile-field-15"
                           className={inputCls}
                           value={instDraft.name}
                           onChange={(e) => setInstDraft((p) => ({ ...p, name: e.target.value }))}
                         />
                       </div>
                       <div>
-                        <label className={labelCls}>Type</label>
-                        <select
+                        <label htmlFor="profile-field-16" className={labelCls}>Type</label>
+                        <select id="profile-field-16"
                           className={inputCls}
                           value={instDraft.type}
                           onChange={(e) =>
@@ -1108,8 +1146,8 @@ export const ProfileModal: React.FC = () => {
                         </select>
                       </div>
                       <div>
-                        <label className={labelCls}>Institution ID</label>
-                        <input
+                        <label htmlFor="profile-field-17" className={labelCls}>Institution ID</label>
+                        <input id="profile-field-17"
                           className={`${inputCls} font-mono`}
                           value={instDraft.schoolConnectId}
                           onChange={(e) =>
@@ -1118,8 +1156,8 @@ export const ProfileModal: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className={labelCls}>Logo URL</label>
-                        <input
+                        <label htmlFor="profile-field-18" className={labelCls}>Logo URL</label>
+                        <input id="profile-field-18"
                           className={inputCls}
                           value={instDraft.logo || ''}
                           onChange={(e) => setInstDraft((p) => ({ ...p, logo: e.target.value }))}
@@ -1127,8 +1165,8 @@ export const ProfileModal: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className={labelCls}>Banner URL</label>
-                        <input
+                        <label htmlFor="profile-field-19" className={labelCls}>Banner URL</label>
+                        <input id="profile-field-19"
                           className={inputCls}
                           value={instDraft.banner || ''}
                           onChange={(e) => setInstDraft((p) => ({ ...p, banner: e.target.value }))}
@@ -1136,16 +1174,16 @@ export const ProfileModal: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className={labelCls}>City</label>
-                        <input
+                        <label htmlFor="profile-field-20" className={labelCls}>City</label>
+                        <input id="profile-field-20"
                           className={inputCls}
                           value={instDraft.city}
                           onChange={(e) => setInstDraft((p) => ({ ...p, city: e.target.value }))}
                         />
                       </div>
                       <div>
-                        <label className={labelCls}>Established Year</label>
-                        <input
+                        <label htmlFor="profile-field-21" className={labelCls}>Established Year</label>
+                        <input id="profile-field-21"
                           className={inputCls}
                           type="number"
                           value={instDraft.establishedYear || ''}
@@ -1155,8 +1193,8 @@ export const ProfileModal: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className={labelCls}>Contact Email</label>
-                        <input
+                        <label htmlFor="profile-field-22" className={labelCls}>Contact Email</label>
+                        <input id="profile-field-22"
                           className={inputCls}
                           type="email"
                           value={instDraft.contactEmail}
@@ -1164,8 +1202,8 @@ export const ProfileModal: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className={labelCls}>Contact Phone</label>
-                        <input
+                        <label htmlFor="profile-field-23" className={labelCls}>Contact Phone</label>
+                        <input id="profile-field-23"
                           className={inputCls}
                           value={instDraft.contactPhone}
                           onChange={(e) => setInstDraft((p) => ({ ...p, contactPhone: e.target.value }))}
@@ -1180,7 +1218,8 @@ export const ProfileModal: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleSave}
-                  className="px-3 py-1.5 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] transition flex items-center gap-1"
+                  disabled={!dirty}
+                  className="disabled:opacity-50 disabled:cursor-not-allowed px-3 py-1.5 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] transition flex items-center gap-1"
                 >
                   <Save className="w-3 h-3" />
                   Save Changes
@@ -1278,7 +1317,7 @@ export const ProfileModal: React.FC = () => {
                 Enter your coaching or school ID (e.g. <code>SC-INS-9812</code>) to sync batch assignments.
               </p>
               <div className="flex items-center gap-2">
-                <input
+                <input aria-label="Institution School-Connect ID"
                   type="text"
                   placeholder="e.g. SC-INS-9812"
                   value={instCodeInput}
@@ -1324,7 +1363,7 @@ export const ProfileModal: React.FC = () => {
 
           {isChangingPassword && (
             <form onSubmit={handleChangePassword} className="space-y-2 pt-1">
-              <input
+              <input aria-label="Current password"
                 type={showPw ? 'text' : 'password'}
                 placeholder="Current password"
                 value={currentPassword}
@@ -1333,7 +1372,7 @@ export const ProfileModal: React.FC = () => {
                 required
               />
               <div className="relative">
-                <input
+                <input aria-label="New password (min 6 chars)"
                   type={showPw ? 'text' : 'password'}
                   placeholder="New password (min 6 chars)"
                   value={newPassword}
@@ -1343,6 +1382,7 @@ export const ProfileModal: React.FC = () => {
                 />
                 <button
                   type="button"
+                  aria-label={showPw ? 'Hide password' : 'Show password'}
                   onClick={() => setShowPw(!showPw)}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
                 >
@@ -1350,7 +1390,7 @@ export const ProfileModal: React.FC = () => {
                 </button>
               </div>
 
-              <input
+              <input aria-label="Confirm new password"
                 type={showPw ? 'text' : 'password'}
                 placeholder="Confirm new password"
                 value={confirmNewPassword}
@@ -1573,7 +1613,7 @@ export const ProfileModal: React.FC = () => {
               {/* Step 2b — password proof */}
               {deleteMethod === 'password' && (
                 <div className="space-y-2">
-                  <input
+                  <input aria-label="Enter your current password"
                     type="password"
                     value={deletePassword}
                     onChange={(e) => setDeletePassword(e.target.value)}
@@ -1648,7 +1688,7 @@ export const ProfileModal: React.FC = () => {
             Close Profile
           </button>
         </div>
-      </div>
+      </AccessibleDialog>
     </div>
   );
 };

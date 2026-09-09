@@ -188,8 +188,8 @@ export const OnboardingPage: React.FC = () => {
           {step === 1 && (
             <>
               <div>
-                <label className="block text-slate-400 mb-1 text-xs font-semibold">Your Name</label>
-                <input
+                <label htmlFor="onboarding-field-1" className="block text-slate-400 mb-1 text-xs font-semibold">Your Name</label>
+                <input id="onboarding-field-1"
                   type="text"
                   placeholder="e.g. Aarav Sharma"
                   value={name}
@@ -227,14 +227,14 @@ export const OnboardingPage: React.FC = () => {
               {role === 'student' && (
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block text-slate-400 mb-1 text-xs font-semibold">Target Exam</label>
-                    <select value={targetExam} onChange={(e: any) => setTargetExam(e.target.value)} className={inputCls}>
+                    <label htmlFor="onboarding-field-2" className="block text-slate-400 mb-1 text-xs font-semibold">Target Exam</label>
+                    <select id="onboarding-field-2" value={targetExam} onChange={(e: any) => setTargetExam(e.target.value)} className={inputCls}>
                       {exams.map((ex) => (<option key={ex} value={ex}>{ex}</option>))}
                     </select>
                   </div>
                   <div>
-                    <label className="block text-slate-400 mb-1 text-xs font-semibold">Class / Standard</label>
-                    <select value={standardClass} onChange={(e) => setStandardClass(e.target.value)} className={inputCls}>
+                    <label htmlFor="onboarding-field-3" className="block text-slate-400 mb-1 text-xs font-semibold">Class / Standard</label>
+                    <select id="onboarding-field-3" value={standardClass} onChange={(e) => setStandardClass(e.target.value)} className={inputCls}>
                       {classOptions.map((c) => (<option key={c} value={c}>{c}</option>))}
                     </select>
                   </div>
@@ -244,18 +244,18 @@ export const OnboardingPage: React.FC = () => {
               {role === 'teacher' && (
                 <div className="space-y-3">
                   <div>
-                    <label className="block text-slate-400 mb-1 text-xs font-semibold">Subject</label>
-                    <select value={teacherSubject} onChange={(e: any) => setTeacherSubject(e.target.value)} className={inputCls}>
+                    <label htmlFor="onboarding-field-4" className="block text-slate-400 mb-1 text-xs font-semibold">Subject</label>
+                    <select id="onboarding-field-4" value={teacherSubject} onChange={(e: any) => setTeacherSubject(e.target.value)} className={inputCls}>
                       {(['Physics', 'Chemistry', 'Mathematics', 'Biology'] as SubjectName[]).map((s) => (<option key={s} value={s}>{s}</option>))}
                     </select>
                   </div>
                   <div>
-                    <label className="block text-slate-400 mb-1 text-xs font-semibold">Qualifications</label>
-                    <input type="text" placeholder="e.g. M.Sc Physics, B.Ed" value={teacherQual} onChange={(e) => setTeacherQual(e.target.value)} className={inputCls} />
+                    <label htmlFor="onboarding-field-5" className="block text-slate-400 mb-1 text-xs font-semibold">Qualifications</label>
+                    <input id="onboarding-field-5" type="text" placeholder="e.g. M.Sc Physics, B.Ed" value={teacherQual} onChange={(e) => setTeacherQual(e.target.value)} className={inputCls} />
                   </div>
                   <div>
-                    <label className="block text-slate-400 mb-1 text-xs font-semibold">Experience</label>
-                    <input type="text" placeholder="e.g. 6 years teaching JEE Physics" value={teacherExp} onChange={(e) => setTeacherExp(e.target.value)} className={inputCls} />
+                    <label htmlFor="onboarding-field-6" className="block text-slate-400 mb-1 text-xs font-semibold">Experience</label>
+                    <input id="onboarding-field-6" type="text" placeholder="e.g. 6 years teaching JEE Physics" value={teacherExp} onChange={(e) => setTeacherExp(e.target.value)} className={inputCls} />
                   </div>
                 </div>
               )}
@@ -265,7 +265,7 @@ export const OnboardingPage: React.FC = () => {
                   <label className="block text-emerald-300 mb-1.5 text-xs font-semibold flex items-center gap-1.5">
                     <Hash className="w-3.5 h-3.5" /> Add your child (by School-Connect ID)
                   </label>
-                  <input
+                  <input aria-label="Child School-Connect ID"
                     type="text"
                     placeholder="e.g. SC-STU-4821"
                     value={parentChildId}
@@ -286,37 +286,37 @@ export const OnboardingPage: React.FC = () => {
               {role === 'institution_admin' && (
                 <div className="space-y-3">
                   <div>
-                    <label className="block text-slate-400 mb-1 text-xs font-semibold">Institution Name</label>
-                    <input type="text" placeholder="e.g. Apex Science Academy" value={instName} onChange={(e) => setInstName(e.target.value)} className={inputCls} />
+                    <label htmlFor="onboarding-field-7" className="block text-slate-400 mb-1 text-xs font-semibold">Institution Name</label>
+                    <input id="onboarding-field-7" type="text" placeholder="e.g. Apex Science Academy" value={instName} onChange={(e) => setInstName(e.target.value)} className={inputCls} />
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     <div>
-                      <label className="block text-slate-400 mb-1 text-xs font-semibold">Type</label>
-                      <select value={instType} onChange={(e) => setInstType(e.target.value as Institution['type'])} className={inputCls}>
+                      <label htmlFor="onboarding-field-8" className="block text-slate-400 mb-1 text-xs font-semibold">Type</label>
+                      <select id="onboarding-field-8" value={instType} onChange={(e) => setInstType(e.target.value as Institution['type'])} className={inputCls}>
                         <option value="School">School</option>
                         <option value="Coaching Institute">Coaching Institute</option>
                         <option value="Tuition Center">Tuition Center</option>
                       </select>
                     </div>
                     <div>
-                      <label className="block text-slate-400 mb-1 text-xs font-semibold">City</label>
-                      <input type="text" placeholder="e.g. Kota" value={instCity} onChange={(e) => setInstCity(e.target.value)} className={inputCls} />
+                      <label htmlFor="onboarding-field-9" className="block text-slate-400 mb-1 text-xs font-semibold">City</label>
+                      <input id="onboarding-field-9" type="text" placeholder="e.g. Kota" value={instCity} onChange={(e) => setInstCity(e.target.value)} className={inputCls} />
                     </div>
                     <div>
-                      <label className="block text-slate-400 mb-1 text-xs font-semibold">Contact Email</label>
-                      <input type="email" placeholder="office@institution.in" value={instEmail} onChange={(e) => setInstEmail(e.target.value)} className={inputCls} />
+                      <label htmlFor="onboarding-field-10" className="block text-slate-400 mb-1 text-xs font-semibold">Contact Email</label>
+                      <input id="onboarding-field-10" type="email" placeholder="office@institution.in" value={instEmail} onChange={(e) => setInstEmail(e.target.value)} className={inputCls} />
                     </div>
                     <div>
-                      <label className="block text-slate-400 mb-1 text-xs font-semibold">Contact Phone</label>
-                      <input type="tel" placeholder="e.g. 9876543210" value={instPhone} onChange={(e) => setInstPhone(e.target.value)} className={inputCls} />
+                      <label htmlFor="onboarding-field-11" className="block text-slate-400 mb-1 text-xs font-semibold">Contact Phone</label>
+                      <input id="onboarding-field-11" type="tel" placeholder="e.g. 9876543210" value={instPhone} onChange={(e) => setInstPhone(e.target.value)} className={inputCls} />
                     </div>
                     <div>
-                      <label className="block text-slate-400 mb-1 text-xs font-semibold">Established Year</label>
-                      <input type="number" placeholder="e.g. 2005" value={instYear} onChange={(e) => setInstYear(e.target.value)} className={inputCls} />
+                      <label htmlFor="onboarding-field-12" className="block text-slate-400 mb-1 text-xs font-semibold">Established Year</label>
+                      <input id="onboarding-field-12" type="number" placeholder="e.g. 2005" value={instYear} onChange={(e) => setInstYear(e.target.value)} className={inputCls} />
                     </div>
                     <div>
-                      <label className="block text-slate-400 mb-1 text-xs font-semibold">Your Designation</label>
-                      <select value={designation} onChange={(e) => setDesignation(e.target.value)} className={inputCls}>
+                      <label htmlFor="onboarding-field-13" className="block text-slate-400 mb-1 text-xs font-semibold">Your Designation</label>
+                      <select id="onboarding-field-13" value={designation} onChange={(e) => setDesignation(e.target.value)} className={inputCls}>
                         {['Principal', 'Director', 'Coordinator', 'Administrator', 'Owner'].map((d) => (
                           <option key={d} value={d}>{d}</option>
                         ))}

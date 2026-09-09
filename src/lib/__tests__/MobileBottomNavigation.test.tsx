@@ -70,4 +70,16 @@ describe('MobileBottomNavigation profile tab', () => {
     fireEvent.click(document.getElementById('mobile-nav-profile-tab')!);
     expect(state.setIsRoleSheetOpen).not.toHaveBeenCalled();
   });
+  it.each(['doubt-chat', 'chat', 'teacher-doubts', 'cbt-engine', 'cbt-live'])('does not offer an unavailable AI action on %s', (view) => {
+    state.currentView = view;
+    render(<MobileBottomNavigation />);
+    expect(document.getElementById('mobile-nav-ai-mentor-tab')).toBeNull();
+    expect(state.setCurrentView).not.toHaveBeenCalled();
+  });
+  it('keeps the AI action working on supported views', () => {
+    render(<MobileBottomNavigation />);
+    fireEvent.click(document.getElementById('mobile-nav-ai-mentor-tab')!);
+    expect(state.setIsAIAssistantOpen).toHaveBeenCalledWith(true);
+  });
+
 });
