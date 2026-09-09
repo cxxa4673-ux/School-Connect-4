@@ -259,12 +259,12 @@ export async function count(store: StoreName): Promise<number> {
  */
 export async function initializeStorage(): Promise<boolean> {
   if (!isIndexedDBAvailable()) {
-    console.info('[storage] IndexedDB unavailable — using localStorage fallback');
+    if (import.meta.env.DEV) console.info('[storage] IndexedDB unavailable — using localStorage fallback');
     return false;
   }
   try {
     await openDB();
-    console.info('[storage] IndexedDB initialized');
+    if (import.meta.env.DEV) console.info('[storage] IndexedDB initialized');
     return true;
   } catch (error) {
     console.warn('[storage] IndexedDB init failed — using localStorage fallback:', error);

@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import type { Session } from '@supabase/supabase-js';
 import {
   UserProfile,
   UserRole,
@@ -1064,7 +1065,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // If a message arrives for a channel we have not loaded yet (e.g. a brand-new
   // conversation the other person created), we pull that channel in so it shows.
   useEffect(() => {
-    if (getStorageModeFromConfig() !== 'supabase') return;
+    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated) return;
     const unsubscribe = subscribeToChatMessages((raw, event) => {
       if (!raw?.id || !raw.channelId) return;
       const isNew = event === 'INSERT';
@@ -1118,7 +1119,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       });
     });
     return unsubscribe;
-  }, []);
+  }, [isAuthenticated]);
 
   // Realtime: when ANOTHER user adds me to a conversation (they used my unique
   // ID), surface it right away instead of waiting for a reload. Also fires when
@@ -1127,14 +1128,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Channels already in my list are ignored (their own updates are cosmetic and
   // message-level traffic is handled by the chat_messages subscription).
   useEffect(() => {
-    if (getStorageModeFromConfig() !== 'supabase') return;
+    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated) return;
     const unsubscribe = subscribeToNewChannels((channel) => {
       if (!channel?.id) return;
       if (channelsRef.current.some((c) => c.id === channel.id)) return;
       void absorbIncomingChannel(channel);
     });
     return unsubscribe;
-  }, []);
+  }, [isAuthenticated]);
 
   // One-time hydration: on a real (non-demo) Supabase session, load my
   // conversations from the backend so a reload shows everything — including
@@ -1142,7 +1143,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const hydratedChatForRef = useRef<string | null>(null);
   useEffect(() => {
     const uid = currentUser.id;
-    if (getStorageModeFromConfig() !== 'supabase') return;
+    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated) return;
     if (isDemoUser(currentUser)) return;
     if (hydratedChatForRef.current === uid) return;
     hydratedChatForRef.current = uid;
@@ -1175,7 +1176,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       });
     })();
     return () => { cancelled = true; };
-  }, [currentUser.id]);
+  }, [currentUser.id, isAuthenticated]);
 
   // L3: typing + online presence, scoped to the OPEN conversation only.
   // (One global topic used to expose every typing signal + the platform-wide
@@ -1219,7 +1220,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     let cancelled = false;
     (async () => {
       const mode = getStorageModeFromConfig();
-      if (mode !== 'supabase') return;
+      if (mode !== 'supabase' || !isAuthenticated) return;
       const isDemo = isDemoUser(currentUser);
       try {
         const testFilter = getScopedQueryFilter('tests', currentUser);
@@ -1283,7 +1284,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentUser.id, currentUser.role, currentUser.institutionId, currentUser.accountType, syncRetryCount]);
+  }, [currentUser.id, currentUser.role, currentUser.institutionId, currentUser.accountType, isAuthenticated, syncRetryCount]);
 
   // Warm Firebase before the user clicks Google, so the popup opens inside the
   // click's user activation (avoids auth/popup-blocked).
@@ -1302,6 +1303,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Live Supabase auth: react to sign-in / sign-out and the Google OAuth redirect
   // callback so `isAuthenticated` + `currentUser` stay in sync with the real
   // session. In demo/local mode (no Supabase) this is a no-op.
+  const intentionalSignOutUntilRef = useRef(0);
+  const markIntentionalSignOut = () => {
+    // Supabase emits SIGNED_OUT asynchronously. Keep a tiny grace window so that
+    // ONLY our own logout/delete flow is treated as explicit; random SDK
+    // null-session events still get a chance to recover the persisted JWT.
+    intentionalSignOutUntilRef.current = Date.now() + 10_000;
+  };
+
   useEffect(() => {
     let mounted = true;
     // Track whether we have ever seen a valid session in this mount. If we
@@ -1309,74 +1318,102 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // refresh race, network blip) and should not instantly sign the user out.
     let hasSeenSession = false;
 
+    const hydrateSupabaseSession = async (activeSession: Session, source: string): Promise<boolean> => {
+      if (!activeSession?.user) return false;
+      hasSeenSession = true;
+      const authId = activeSession.user.id;
+
+      // Route EVERY hydration through ensureProfile — never
+      // `getProfileByUserId() || ensureProfile()`. The `||` short-circuits,
+      // so an already-existing row skipped the name reconciliation, and an
+      // existing row is exactly the cross-device case: the phone created it
+      // from the Gmail prefix while the typed name stayed on the laptop.
+      // ensureProfile reads the existing row itself, creates it from the
+      // pending sign-up payload when it is missing, and repairs a
+      // placeholder name in both cases.
+      const profile = await ensureProfile(
+        authId,
+        activeSession.user.email || undefined,
+        (activeSession.user.user_metadata as Record<string, unknown>) || null
+      );
+
+      if (!mounted) return true;
+
+      if (profile) {
+        setCurrentUser(profile);
+        setIsAuthenticated(true);
+        // D: only send the user to onboarding when it genuinely was never
+        // completed for THIS account — not on every token refresh.
+        const done = isOnboardingComplete(authId);
+        if (import.meta.env.DEV) console.info(`[auth] session for ${profile.email || authId}: profile ready via ${source}, onboardingComplete=${done}`);
+        setNeedsOnboarding(!done);
+        return true;
+      }
+
+      // Nothing usable (offline / RLS denied). Keep them signed in — bouncing
+      // a returning user back to onboarding on a transient failure is the bug
+      // this replaces.
+      console.warn('[auth] profile unavailable; keeping the existing session state');
+      setIsAuthenticated(true);
+      return true;
+    };
+
+    const recoverPersistedSupabaseSession = async (event: string): Promise<Session | null> => {
+      const supabase = getSupabase();
+      if (!supabase) return null;
+      try {
+        const { data } = await supabase.auth.getSession();
+        return data.session ?? null;
+      } catch (err) {
+        console.warn(`[auth] could not re-read persisted session after ${event}; leaving auth state unchanged if possible:`, err);
+        return null;
+      }
+    };
+
     const unsubscribe = subscribeAuth(async (session, event) => {
       try {
         if (session?.user) {
-          hasSeenSession = true;
-          const authId = session.user.id;
-
-          // Route EVERY hydration through ensureProfile — never
-          // `getProfileByUserId() || ensureProfile()`. The `||` short-circuits,
-          // so an already-existing row skipped the name reconciliation, and an
-          // existing row is exactly the cross-device case: the phone created it
-          // from the Gmail prefix while the typed name stayed on the laptop.
-          // ensureProfile reads the existing row itself, creates it from the
-          // pending sign-up payload when it is missing, and repairs a
-          // placeholder name in both cases.
-          const profile = await ensureProfile(
-            authId,
-            session.user.email || undefined,
-            (session.user.user_metadata as Record<string, unknown>) || null
-          );
-
-          if (profile) {
-            setCurrentUser(profile);
-            setIsAuthenticated(true);
-            // D: only send the user to onboarding when it genuinely was never
-            // completed for THIS account — not on every token refresh.
-            const done = isOnboardingComplete(authId);
-            console.info(`[auth] session for ${profile.email || authId}: profile ready, onboardingComplete=${done}`);
-            setNeedsOnboarding(!done);
-            return;
-          }
-
-          // Nothing usable (offline / RLS denied). Keep them signed in — bouncing
-          // a returning user back to onboarding on a transient failure is the bug
-          // this replaces.
-          console.warn('[auth] profile unavailable; keeping the existing session state');
-          setIsAuthenticated(true);
-        } else {
-          // No Supabase session — but WHY?
-          //
-          // INITIAL_SESSION with null = no session was ever stored → genuine
-          //   "not signed in", show the login page.
-          // SIGNED_OUT = the user (or the SDK after a definitive token
-          //   expiry) signed out → show the login page.
-          // TOKEN_REFRESHED with null should not happen (SDK fires SIGNED_OUT
-          //   instead on refresh failure), but just in case: treat it as
-          //   transient and let the revalidateSession poll confirm.
-          //
-          // If we have ALREADY seen a valid session this mount and the event is
-          // NOT an explicit SIGNED_OUT, it is likely a transient race — don't
-          // immediately sign out. The revalidateSession poll (with its grace
-          // period) will confirm or deny it within 2 minutes.
-          if (hasSeenSession && event !== 'SIGNED_OUT' && event !== 'INITIAL_SESSION') {
-            console.warn(`[auth] session went null during ${event} — deferring to revalidation poll instead of signing out`);
-            return;
-          }
-
-          // No Supabase session on this device.
-          //
-          // This callback only ever fires in Supabase mode — in local mode there
-          // is no client, so subscribeAuth() is a no-op and this branch is
-          // unreachable. A leftover `mode:'local'` profile in sc_auth_session is
-          // therefore NOT a valid Supabase session: restoring it here would show
-          // a signed-in shell with no Supabase token, and server-backed features
-          // such as account deletion would then fail with "session has expired".
-          // In Supabase mode a missing session means the visitor must sign in.
-          console.info(`[auth] no Supabase session (event=${event}) — real sign-in required`);
-          setIsAuthenticated(false);
+          await hydrateSupabaseSession(session, event);
+          return;
         }
+
+        // Supabase can emit INITIAL_SESSION + null while _recoverAndRefresh() is
+        // still hiccuping on the network, even though the valid JWT remains in
+        // localStorage. Do NOT trust that null blindly: re-read getSession()
+        // (local persisted cache) and recover if a real session is present.
+        const explicitSignOut = event === 'SIGNED_OUT' && intentionalSignOutUntilRef.current > Date.now();
+        if (!explicitSignOut) {
+          const recovered = await recoverPersistedSupabaseSession(event);
+          if (recovered?.user) {
+            if (import.meta.env.DEV) console.warn(`[auth] ${event} delivered a null session, but a persisted Supabase session exists — recovering instead of logging out`);
+            await hydrateSupabaseSession(recovered, `${event}/recovered`);
+            return;
+          }
+        } else {
+          intentionalSignOutUntilRef.current = 0;
+        }
+
+        // If we have already seen a valid session and this is a non-sign-out
+        // null (TOKEN_REFRESHED / USER_UPDATED races), treat it as transient.
+        // A SIGNED_OUT event with no recoverable cached session means the
+        // session was really removed (logout in this tab/another tab), so it
+        // should still land on the login page immediately.
+        if (hasSeenSession && event !== 'SIGNED_OUT' && !explicitSignOut) {
+          console.warn(`[auth] session went null during ${event} — deferring to revalidation poll instead of signing out`);
+          return;
+        }
+
+        // No Supabase session on this device.
+        //
+        // This callback only ever fires in Supabase mode — in local mode there
+        // is no client, so subscribeAuth() is a no-op and this branch is
+        // unreachable. A leftover `mode:'local'` profile in sc_auth_session is
+        // therefore NOT a valid Supabase session: restoring it here would show
+        // a signed-in shell with no Supabase token, and server-backed features
+        // such as account deletion would then fail with "session has expired".
+        // In Supabase mode a missing session means the visitor must sign in.
+        if (import.meta.env.DEV) console.info(`[auth] no Supabase session (event=${event}) — real sign-in required`);
+        setIsAuthenticated(false);
       } catch (err) {
         // Never force onboarding because a network call failed — that is what sent
         // already-onboarded users back to the Welcome screen (D).
@@ -1452,7 +1489,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         // failures that don't prove the session is invalid).
         consecutiveFailures = 0;
         if (transient) {
-          console.info(`[auth] session check: network issue (${reason}), keeping session`);
+          if (import.meta.env.DEV) console.info(`[auth] session check: network issue (${reason}), keeping session`);
         }
         return;
       }
@@ -1464,6 +1501,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (consecutiveFailures < MAX_FAILURES_BEFORE_LOGOUT) return;
 
       console.warn(`[auth] ${MAX_FAILURES_BEFORE_LOGOUT} consecutive session failures — signing out`);
+      markIntentionalSignOut();
       await signout();
       if (cancelled) return;
 
@@ -1558,10 +1596,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // project is configured) through without re-authenticating.
   // -------------------------------------------------------------------------
   const [isDevAutoLogin] = useState(false);
-  const devAutoLoginDoneRef = useRef(false);
   useEffect(() => {
-    if (devAutoLoginDoneRef.current) return;
-    devAutoLoginDoneRef.current = true;
+    // Intentionally NO "run once" ref here. React StrictMode mounts, unmounts
+    // and remounts effects in development/live preview; a ref guard cancels the
+    // first restore and then skips the real second restore, which leaves users
+    // looking logged out after refresh. The per-run `cancelled` flags below
+    // already make this safe and idempotent.
 
     // Drop `sc_dev_demo` / `?demo=1` so an old bookmark or a tab that once ran
     // the demo cannot resurrect it.
@@ -1885,6 +1925,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const logoutAccount = async (): Promise<void> => {
+    markIntentionalSignOut();
     await signout();
     // Scrub any leftover demo flag from an older build so sign-out always
     // returns to the clean login page.
@@ -2034,6 +2075,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // --- Phase 2c: tear down the session and land on the LOGIN page ---
     // signout() owns the session key and also ends the Supabase session, so it
     // is used instead of touching the key directly.
+    markIntentionalSignOut();
     await signout();
     // Scrub any leftover demo flag from an older build so delete always
     // returns to the clean login page.
