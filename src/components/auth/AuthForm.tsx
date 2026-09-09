@@ -294,15 +294,20 @@ export const AuthForm: React.FC<{
 
         // Enforce mandatory email verification
         if (result.needsConfirmation) {
-          // Remember the credentials so THIS device can sign itself in the
-          // moment the link is confirmed elsewhere (see the polling effect).
-          pendingCredsRef.current = { email: email.trim(), password };
+          // alreadyPending: this email's FIRST signup is still unconfirmed —
+          // keep ITS credentials (the retry's password was never registered,
+          // so overwriting would break the auto-sign-in after confirming).
+          if (!result.alreadyPending) {
+            // Remember the credentials so THIS device can sign itself in the
+            // moment the link is confirmed elsewhere (see the polling effect).
+            pendingCredsRef.current = { email: email.trim(), password };
+          }
           if (result.devOtp) setDevOtp(result.devOtp);
           setMode('verify_email');
           setCrossDeviceStatus('idle');
           setCrossDeviceSeconds(0);
           setResendCooldown(45);
-          setSuccessMsg(result.error || 'Account created! Please verify your email to unlock your dashboard.');
+          setSuccessMsg(result.message || result.error || 'Account created! Please verify your email to unlock your dashboard.');
           return;
         }
         done();
