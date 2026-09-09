@@ -52,7 +52,14 @@ function writeStore(map: Record<string, PendingCode>): void {
 
 /** Mint (or re-mint) a 6-digit code under `key` and return it. */
 export function issueLocalCode(key: string): string {
-  const code = String(Math.floor(100000 + Math.random() * 900000));
+  // WebCrypto first: this store backs real gates (confirm/link/sms), so its
+  // codes get real entropy even though demo mode also displays them.
+  const c = (globalThis as { crypto?: Crypto }).crypto;
+  const rand =
+    c && typeof c.getRandomValues === 'function'
+      ? c.getRandomValues(new Uint32Array(1))[0] / 0x100000000
+      : Math.random();
+  const code = String(Math.floor(100000 + rand * 900000));
   const map = readStore();
   map[key] = { code, expiresAt: Date.now() + CODE_TTL_MS, attempts: 0 };
   writeStore(map);
