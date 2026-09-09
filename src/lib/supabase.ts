@@ -259,18 +259,34 @@ export function createOnlinePresence(opts: {
 };
 
 /**
+ * Supabase auth event types we care about (subset of GoTrue's full enum).
+ */
+export type AuthChangeEvent =
+  | 'INITIAL_SESSION'
+  | 'SIGNED_IN'
+  | 'SIGNED_OUT'
+  | 'TOKEN_REFRESHED'
+  | 'USER_UPDATED'
+  | 'PASSWORD_RECOVERY'
+  | 'MFA_CHALLENGE_VERIFIED';
+
+/**
  * Subscribe to Supabase Auth state changes so the app reacts to sign-in /
  * sign-out and the Google OAuth redirect callback. Returns an unsubscriber.
  * In demo mode (no Supabase) it is a no-op.
+ *
+ * The `event` type is passed through so the handler can distinguish between a
+ * deliberate sign-out (SIGNED_OUT) and a transient token-refresh failure
+ * (which also fires SIGNED_OUT but the session may still be recoverable).
  */
 export function subscribeAuth(
-  onSession: (session: Session | null) => void
+  onSession: (session: Session | null, event: AuthChangeEvent) => void
 ): () => void {
   const supabase = getSupabase();
   if (!supabase) return () => {};
 
-  const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-    onSession(session);
+  const { data } = supabase.auth.onAuthStateChange((event, session) => {
+    onSession(session, event as AuthChangeEvent);
   });
 
   return () => {

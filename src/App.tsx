@@ -19,6 +19,7 @@ import { Navbar } from './components/layout/Navbar';
 import { SyncErrorBanner } from './components/layout/SyncErrorBanner';
 import { Sidebar } from './components/layout/Sidebar';
 import { MobileBottomNavigation } from './components/layout/MobileBottomNavigation';
+import { OfflineIndicator } from './components/layout/OfflineIndicator';
 import { AuthModal } from './components/modals/AuthModal';
 import { ProfileModal } from './components/modals/ProfileModal';
 import { RoleSwitcherBottomSheet } from './components/layout/RoleSwitcherBottomSheet';
@@ -26,6 +27,7 @@ import { LoginPage } from './components/auth/LoginPage';
 import { OnboardingPage } from './components/auth/OnboardingPage';
 import { LegalPage } from './components/layout/LegalPages';
 import { NotFoundView } from './components/layout/NotFoundView';
+import { preferencesManager } from './lib/preferences';
 
 // Heavy / infrequently-visited views are lazy-loaded to keep the initial bundle lean.
 const StudentDashboard = lazy(() =>
@@ -236,7 +238,7 @@ const NO_ASSISTANT_VIEWS = new Set(['doubt-chat', 'chat', 'teacher-doubts', 'cbt
  * with nothing in it (the failure mode of wrapping Suspense in AnimatePresence).
  */
 const AppShell: React.FC = () => {
-  const { currentView, isAuthLoading, isAuthenticated, needsOnboarding } = useApp();
+  const { currentView, isAuthLoading, isAuthenticated, needsOnboarding, currentUser } = useApp();
   // Resolved unconditionally so hook order never changes between renders.
   const activeView = useActiveViewElement();
   // The content column owns its own scroll (see below) — every navigation
@@ -245,6 +247,14 @@ const AppShell: React.FC = () => {
   React.useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });
   }, [currentView]);
+
+  // Initialize preferences when user logs in
+  React.useEffect(() => {
+    if (currentUser?.id && isAuthenticated) {
+      preferencesManager.init(currentUser.id);
+      preferencesManager.applyAll();
+    }
+  }, [currentUser?.id, isAuthenticated]);
 
   // Full-screen gates take over the whole window (no sidebar/navbar chrome).
   if (isAuthLoading) {
@@ -275,6 +285,8 @@ const AppShell: React.FC = () => {
       <Navbar />
       {/* M16: honest backend-failure banner (never fake-empty screens) */}
       <SyncErrorBanner />
+      {/* Offline/Sync status indicator */}
+      <OfflineIndicator />
 
       <div className="flex flex-1 min-h-0 overflow-hidden">
         <Sidebar />
