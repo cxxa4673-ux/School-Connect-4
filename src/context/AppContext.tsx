@@ -60,7 +60,7 @@ import {
   filterScopedMarketplace,
   getScopedQueryFilter,
 } from '../lib/userScope';
-import { fetchCollection, fetchQuestionsSafe, getCollectionErrors, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, toggleChatReaction } from '../services/dataService';
+import { fetchCollection, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive, clearDemoArtifacts } from '../lib/config';
@@ -515,7 +515,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // this to the open channel). Presence is per-conversation, never global.
   const [presenceChannelId, setPresenceChannelId] = useState<string | null>(null);
   const [dataSyncErrors, setDataSyncErrors] = useState<Record<string, { message: string; at: number }>>({});
-  const refreshSyncErrors = () => setDataSyncErrors({ ...getCollectionErrors() });
+  // Incremented by `refreshSyncErrors` to force the hydration useEffect to
+  // re-run (it includes this in its dependency array). Without this, "Retry"
+  // just re-reads the SAME error map without actually re-fetching from the
+  // backend — which is why the old banner showed the same error forever.
+  const [syncRetryCount, setSyncRetryCount] = useState(0);
+  const refreshSyncErrors = () => {
+    // Clear stale errors first so a successful re-fetch clears the banner.
+    clearAllCollectionErrors();
+    setDataSyncErrors({});
+    setSyncRetryCount((c) => c + 1);
+  };
   const [questions, setQuestions] = useState<Question[]>(() =>
     loadLocal<Question[]>(
       bootIsDemo ? 'questions' : `questions_${bootProfile?.id}`,
@@ -883,8 +893,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     upsertCollection('tests', stripDemoRecords(tests, currentUser) as unknown as Record<string, unknown>[]);
   }, [tests, currentUser]);
   useEffect(() => {
+    // Migration 005 restricts question writes to teachers/institution_admins only.
+    // Students and parents can READ questions but cannot INSERT/UPDATE them.
+    // Attempting to upsert as a non-staff user always fails with "permission
+    // denied" and pollutes the sync error banner with a permanent error that
+    // nothing the user does can fix. Skip the write for non-staff roles.
+    if (currentUser.role !== 'teacher' && currentUser.role !== 'institution_admin') return;
     upsertCollection('questions', questions as unknown as Record<string, unknown>[]);
-  }, [questions]);
+  }, [questions, currentUser.role]);
   useEffect(() => {
     upsertCollection(
       'testAttempts',
@@ -1267,7 +1283,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentUser.id, currentUser.role, currentUser.institutionId, currentUser.accountType]);
+  }, [currentUser.id, currentUser.role, currentUser.institutionId, currentUser.accountType, syncRetryCount]);
 
   // Warm Firebase before the user clicks Google, so the popup opens inside the
   // click's user activation (avoids auth/popup-blocked).
@@ -1288,9 +1304,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // session. In demo/local mode (no Supabase) this is a no-op.
   useEffect(() => {
     let mounted = true;
-    const unsubscribe = subscribeAuth(async (session) => {
+    // Track whether we have ever seen a valid session in this mount. If we
+    // have, a subsequent null-session event is more likely transient (token
+    // refresh race, network blip) and should not instantly sign the user out.
+    let hasSeenSession = false;
+
+    const unsubscribe = subscribeAuth(async (session, event) => {
       try {
         if (session?.user) {
+          hasSeenSession = true;
           const authId = session.user.id;
 
           // Route EVERY hydration through ensureProfile — never
@@ -1324,6 +1346,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           console.warn('[auth] profile unavailable; keeping the existing session state');
           setIsAuthenticated(true);
         } else {
+          // No Supabase session — but WHY?
+          //
+          // INITIAL_SESSION with null = no session was ever stored → genuine
+          //   "not signed in", show the login page.
+          // SIGNED_OUT = the user (or the SDK after a definitive token
+          //   expiry) signed out → show the login page.
+          // TOKEN_REFRESHED with null should not happen (SDK fires SIGNED_OUT
+          //   instead on refresh failure), but just in case: treat it as
+          //   transient and let the revalidateSession poll confirm.
+          //
+          // If we have ALREADY seen a valid session this mount and the event is
+          // NOT an explicit SIGNED_OUT, it is likely a transient race — don't
+          // immediately sign out. The revalidateSession poll (with its grace
+          // period) will confirm or deny it within 2 minutes.
+          if (hasSeenSession && event !== 'SIGNED_OUT' && event !== 'INITIAL_SESSION') {
+            console.warn(`[auth] session went null during ${event} — deferring to revalidation poll instead of signing out`);
+            return;
+          }
+
           // No Supabase session on this device.
           //
           // This callback only ever fires in Supabase mode — in local mode there
@@ -1333,7 +1374,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // a signed-in shell with no Supabase token, and server-backed features
           // such as account deletion would then fail with "session has expired".
           // In Supabase mode a missing session means the visitor must sign in.
-          console.info('[auth] no Supabase session — real sign-in required');
+          console.info(`[auth] no Supabase session (event=${event}) — real sign-in required`);
           setIsAuthenticated(false);
         }
       } catch (err) {
@@ -1363,13 +1404,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   //
   // onAuthStateChange never fires for an account deletion, and getSession() only
   // reads the cached JWT, so neither can notice. getUser() asks the server, so
-  // this polls it on mount and then once a minute — which also covers the
+  // this polls it on mount and then every 2 minutes — which also covers the
   // "deleted in another tab" case, since every open tab runs its own poll.
+  //
+  // GRACE PERIOD: Only sign out after 3 CONSECUTIVE definitive failures.
+  // A single network hiccup or transient 500 must NOT kick the user out — that
+  // was the root cause of the "baar baar logout ho jaata hai" bug.
   //
   // Runs only in Supabase mode; local/demo mode has no server to ask and
   // revalidateSession() reports valid immediately there.
   useEffect(() => {
     let cancelled = false;
+    let consecutiveFailures = 0;
+    const MAX_FAILURES_BEFORE_LOGOUT = 3;
 
     const check = async () => {
       // Runs only in Supabase mode. A `mode:'local'` sc_auth_session must NOT
@@ -1380,10 +1427,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // ask, so there we return early and stay as-is.
       if (getStorageModeFromConfig() !== 'supabase') return;
 
-      const { valid, reason } = await revalidateSession();
-      if (cancelled || valid) return;
+      const { valid, reason, transient } = await revalidateSession();
+      if (cancelled) return;
 
-      console.warn(`[auth] server rejected the session (${reason}); signing out`);
+      if (valid) {
+        // Reset the counter on any successful check (including transient network
+        // failures that don't prove the session is invalid).
+        consecutiveFailures = 0;
+        if (transient) {
+          console.info(`[auth] session check: network issue (${reason}), keeping session`);
+        }
+        return;
+      }
+
+      // Definitive failure — server explicitly rejected the session.
+      consecutiveFailures++;
+      console.warn(`[auth] session validation failed (${reason}), attempt ${consecutiveFailures}/${MAX_FAILURES_BEFORE_LOGOUT}`);
+
+      if (consecutiveFailures < MAX_FAILURES_BEFORE_LOGOUT) return;
+
+      console.warn(`[auth] ${MAX_FAILURES_BEFORE_LOGOUT} consecutive session failures — signing out`);
       await signout();
       if (cancelled) return;
 
@@ -1394,11 +1457,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setCurrentView('dashboard');
     };
 
-    check();
-    const id = setInterval(check, 60_000);
+    // Delay the first check by 5 seconds to give the session time to fully
+    // hydrate (token refresh etc.) before we ask the server about it.
+    const initialTimer = setTimeout(() => {
+      if (!cancelled) check();
+    }, 5000);
+
+    const id = setInterval(check, 120_000); // every 2 minutes instead of 1
 
     return () => {
       cancelled = true;
+      clearTimeout(initialTimer);
       clearInterval(id);
     };
   }, []);

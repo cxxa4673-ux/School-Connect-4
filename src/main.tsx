@@ -5,6 +5,8 @@ import App from './App.tsx';
 import {ErrorBoundary} from './components/layout/ErrorBoundary.tsx';
 import {ThemeProvider} from './context/ThemeContext.tsx';
 import {initAnalytics} from './lib/analytics';
+import {initializeStorage} from './lib/storage';
+import {questionsCache, testsCache, userProgressCache} from './lib/cacheManager';
 // ✨ Single global provider (auth + data + navigation) — see context/AppContext.tsx
 import './index.css';
 import { configuredValue } from './lib/envValue';
@@ -63,6 +65,20 @@ const root = createRoot(document.getElementById('root')!);
 loadRuntimeConfig()
   .catch(() => {
     /* config fetch is optional — never block the app on it */
+  })
+  .then(async () => {
+    // Initialize IndexedDB storage and caches for offline support
+    try {
+      await initializeStorage();
+      await Promise.all([
+        questionsCache.init(),
+        testsCache.init(),
+        userProgressCache.init(),
+      ]);
+      console.log('[storage] IndexedDB and caches initialized');
+    } catch (err) {
+      console.warn('[storage] Initialization failed (non-blocking):', err);
+    }
   })
   .finally(() => {
     // A build can still ship WITHOUT a backend even after the runtime fetch: if

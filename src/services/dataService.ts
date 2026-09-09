@@ -47,6 +47,19 @@ export const TABLE_MAP = {
   forumThreads: 'forum_threads',
 } as const;
 
+/**
+ * Read-only view names for tables where the base table's SELECT has been
+ * restricted by column-level grants (migration 004). The client reads from
+ * the view (which only exposes safe columns) but writes to the base table.
+ *
+ * Without this, `select('*')` on `questions` fails with "permission denied"
+ * because table-level SELECT was revoked and only specific columns were
+ * granted back — PostgREST rejects the wildcard query.
+ */
+const READ_VIEW_MAP: Partial<Record<CollectionKey, string>> = {
+  questions: 'questions_safe',
+};
+
 export type CollectionKey = keyof typeof TABLE_MAP;
 
 /** Tables that carry a `deleted_at` column (soft delete — see migration 009). */
@@ -327,6 +340,10 @@ function recordCollectionError(table: string, message: string): void {
 function clearCollectionError(table: string): void {
   collectionErrors.delete(table);
 }
+/** Clear ALL tracked collection errors (used by the retry button). */
+export function clearAllCollectionErrors(): void {
+  collectionErrors.clear();
+}
 
 const FETCH_PAGE_SIZE = 1000;
 const FETCH_MAX_PAGES = 5; // 5000 rows; beyond that the caller must filter
@@ -340,6 +357,9 @@ export async function fetchCollection<RowType>(
   if (!supabase) return [];
 
   const table = TABLE_MAP[collection];
+  // Use a read-only view when available (migration 004 restricted table-level
+  // SELECT on `questions`; the `questions_safe` view exposes only safe columns).
+  const readSource = READ_VIEW_MAP[collection] || table;
   try {
     // M11: the old `.limit(1000)` silently dropped every row past the first
     // thousand. Page through instead (bounded), and say so loudly when the
@@ -347,7 +367,7 @@ export async function fetchCollection<RowType>(
     const out: Record<string, unknown>[] = [];
     for (let page = 0; page < FETCH_MAX_PAGES; page++) {
       let query = supabase
-        .from(table)
+        .from(readSource)
         .select('*')
         .range(page * FETCH_PAGE_SIZE, (page + 1) * FETCH_PAGE_SIZE - 1);
 

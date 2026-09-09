@@ -2,17 +2,37 @@
  * M16 — honest sync-failure banner. Data reads return [] on failure by design
  * (offline-first), so without this a backend outage looked exactly like "no
  * data". When any collection failed to sync, say so + offer a retry.
+ *
+ * IMPORTANT: The retry button does a SOFT retry (re-fetches data without
+ * reloading the page) instead of window.location.reload(). A full page reload
+ * re-runs the auth hydration, which can trigger the session revalidation poll
+ * and potentially sign the user out if there's a transient network issue —
+ * the exact bug that caused "retry → login page" loops.
  */
-import React from 'react';
+import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 
 export function SyncErrorBanner(): React.ReactElement | null {
   const { dataSyncErrors, refreshSyncErrors } = useApp();
+  const [retrying, setRetrying] = useState(false);
   const entries = Object.entries(dataSyncErrors || {});
   if (entries.length === 0) return null;
 
   const [table, first] = entries[0];
   const more = entries.length - 1;
+
+  const handleRetry = async () => {
+    if (retrying) return;
+    setRetrying(true);
+    try {
+      // Soft retry: just refresh the sync errors which triggers a re-fetch of
+      // all collections from the backend. No page reload, no auth re-hydration.
+      refreshSyncErrors();
+    } finally {
+      // Give the UI a moment to reflect the new state
+      setTimeout(() => setRetrying(false), 1500);
+    }
+  };
 
   return (
     <div className="mx-4 sm:mx-6 lg:mx-8 mt-3 rounded-lg border border-amber-500/40 bg-amber-950/40 px-4 py-2.5 text-sm text-amber-200 flex items-center gap-3">
@@ -24,13 +44,11 @@ export function SyncErrorBanner(): React.ReactElement | null {
       </p>
       <button
         type="button"
-        onClick={() => {
-          refreshSyncErrors();
-          window.location.reload();
-        }}
-        className="shrink-0 rounded-md border border-amber-500/50 px-2.5 py-1 text-xs font-semibold hover:bg-amber-500/10"
+        onClick={handleRetry}
+        disabled={retrying}
+        className="shrink-0 rounded-md border border-amber-500/50 px-2.5 py-1 text-xs font-semibold hover:bg-amber-500/10 disabled:opacity-50"
       >
-        Retry
+        {retrying ? 'Retrying...' : 'Retry'}
       </button>
     </div>
   );

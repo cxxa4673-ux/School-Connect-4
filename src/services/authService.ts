@@ -1305,19 +1305,57 @@ export async function verifyCurrentUserPassword(password: string): Promise<{ ok:
 /**
  * Ask the server whether the current session is still valid (e.g. the account
  * was deleted elsewhere). In demo mode there is no server, so it reports valid.
+ *
+ * IMPORTANT: This function distinguishes between NETWORK errors (transient —
+ * the session might still be valid) and AUTH errors (the server explicitly
+ * rejected the session). Only auth errors produce `valid: false`.
+ * Network errors produce `valid: true` with a `transient: true` flag so the
+ * caller can log but NOT sign the user out.
  */
-export async function revalidateSession(): Promise<{ valid: boolean; reason?: string }> {
+export async function revalidateSession(): Promise<{ valid: boolean; reason?: string; transient?: boolean }> {
   if (getStorageMode() !== 'supabase') return { valid: true };
   const supabase = getSupabase();
   if (!supabase) return { valid: true };
+
+  // Check local session first — if there's no stored session at all, it's a
+  // definitive "not signed in" (no network call needed).
+  try {
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData.session) {
+      return { valid: false, reason: 'No local session' };
+    }
+  } catch {
+    // Even getSession failing is a transient issue (storage access denied etc.)
+    return { valid: true, transient: true };
+  }
+
   try {
     const { data, error } = await supabase.auth.getUser();
-    if (error || !data.user) {
-      return { valid: false, reason: error?.message || 'No user' };
+    if (error) {
+      const msg = (error.message || '').toLowerCase();
+      const code = (error as { status?: number; code?: string }).status
+        || (error as { code?: string }).code
+        || '';
+      // These errors mean the session is genuinely invalid — the user should
+      // be signed out so they can re-authenticate.
+      const isAuthError =
+        /invalid.*(token|claim|jwt|session)|user.*not found|session.*expired|not.*authenticated|email.*not confirmed/i.test(msg)
+        || code === 401
+        || code === 403;
+      if (isAuthError) {
+        return { valid: false, reason: error.message };
+      }
+      // Any other error (network timeout, 500, DNS failure, etc.) is transient.
+      // The session is probably still valid — don't sign the user out.
+      return { valid: true, transient: true, reason: error.message };
+    }
+    if (!data.user) {
+      return { valid: false, reason: 'No user returned from server' };
     }
     return { valid: true };
   } catch (err) {
-    return { valid: false, reason: (err as Error)?.message || 'Session check failed' };
+    // Network-level failure (fetch threw). Transient — don't logout.
+    return { valid: true, transient: true, reason: (err as Error)?.message || 'Session check failed' };
   }
 }
 

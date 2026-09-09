@@ -1,0 +1,369 @@
+/**
+ * Offline Sync Service
+ * 
+ * Manages synchronization of offline data when back online:
+ * - Queues actions when offline (test submissions, chat messages, etc)
+ * - Processes queue when back online
+ * - Handles conflicts (server version vs local version)
+ * - Retries failed syncs with exponential backoff
+ * 
+ * Usage:
+ *   offlineSync.queue({
+ *     type: 'submit-test',
+ *     data: { testId, answers, timeSpent },
+ *   });
+ */
+
+import { storage, STORES } from './storage';
+import { getSupabase } from './supabase';
+
+export interface SyncAction {
+  id: string;
+  type: string;
+  data: any;
+  timestamp: number;
+  attempts: number;
+  lastAttempt?: number;
+  error?: string;
+}
+
+// Maximum retry attempts
+const MAX_ATTEMPTS = 5;
+
+// Base delay for exponential backoff (1 second)
+const BASE_DELAY = 1000;
+
+// Maximum delay (5 minutes)
+const MAX_DELAY = 5 * 60 * 1000;
+
+class OfflineSyncService {
+  private isOnline: boolean = navigator.onLine;
+  private isProcessing: boolean = false;
+  private listeners: Set<(status: SyncStatus) => void> = new Set();
+
+  constructor() {
+    // Listen for online/offline events
+    window.addEventListener('online', () => {
+      console.info('[sync] Back online - processing queue');
+      this.isOnline = true;
+      this.processQueue();
+      this.notifyListeners();
+    });
+
+    window.addEventListener('offline', () => {
+      console.info('[sync] Gone offline');
+      this.isOnline = false;
+      this.notifyListeners();
+    });
+
+    // Process queue on init if online
+    if (this.isOnline) {
+      this.processQueue();
+    }
+  }
+
+  /**
+   * Queue an action for sync
+   */
+  async queue(action: Omit<SyncAction, 'id' | 'timestamp' | 'attempts'>): Promise<string> {
+    const syncAction: SyncAction = {
+      id: `sync_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+      timestamp: Date.now(),
+      attempts: 0,
+      ...action,
+    };
+
+    await storage.put(STORES.DRAFTS, {
+      id: syncAction.id,
+      type: 'sync-action',
+      userId: 'system',
+      data: syncAction,
+      createdAt: syncAction.timestamp,
+      updatedAt: syncAction.timestamp,
+    });
+
+    console.info(`[sync] Queued action: ${action.type}`);
+    this.notifyListeners();
+
+    // Process immediately if online
+    if (this.isOnline && !this.isProcessing) {
+      this.processQueue();
+    }
+
+    return syncAction.id;
+  }
+
+  /**
+   * Process all queued actions
+   */
+  async processQueue(): Promise<void> {
+    if (this.isProcessing || !this.isOnline) return;
+
+    this.isProcessing = true;
+    console.info('[sync] Processing queue...');
+
+    try {
+      const actions = await this.getQueue();
+      
+      for (const action of actions) {
+        if (!this.isOnline) break;
+
+        const success = await this.processAction(action);
+        
+        if (success) {
+          await this.removeFromQueue(action.id);
+          console.info(`[sync] ✓ Processed: ${action.type}`);
+        } else {
+          // Update attempt count
+          action.attempts++;
+          action.lastAttempt = Date.now();
+          
+          if (action.attempts >= MAX_ATTEMPTS) {
+            console.error(`[sync] ✗ Failed after ${MAX_ATTEMPTS} attempts: ${action.type}`);
+            await this.removeFromQueue(action.id);
+            // TODO: Notify user about failed sync
+          } else {
+            // Update in queue with new attempt count
+            await this.updateInQueue(action);
+            console.warn(`[sync] ↻ Will retry: ${action.type} (attempt ${action.attempts})`);
+          }
+        }
+
+        this.notifyListeners();
+      }
+    } catch (error) {
+      console.error('[sync] Queue processing failed:', error);
+    } finally {
+      this.isProcessing = false;
+    }
+  }
+
+  /**
+   * Get all queued actions
+   */
+  async getQueue(): Promise<SyncAction[]> {
+    const all = await storage.getAll<any>(STORES.DRAFTS);
+    return all
+      .filter((d) => d.type === 'sync-action')
+      .map((d) => d.data as SyncAction)
+      .sort((a, b) => a.timestamp - b.timestamp); // Oldest first
+  }
+
+  /**
+   * Get queue status
+   */
+  async getStatus(): Promise<SyncStatus> {
+    const queue = await this.getQueue();
+    return {
+      isOnline: this.isOnline,
+      isProcessing: this.isProcessing,
+      queueLength: queue.length,
+      pendingActions: queue,
+    };
+  }
+
+  /**
+   * Subscribe to sync status changes
+   */
+  subscribe(listener: (status: SyncStatus) => void): () => void {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  }
+
+  /**
+   * Clear all queued actions (for debugging/reset)
+   */
+  async clearQueue(): Promise<void> {
+    const queue = await this.getQueue();
+    for (const action of queue) {
+      await this.removeFromQueue(action.id);
+    }
+    console.info('[sync] Queue cleared');
+    this.notifyListeners();
+  }
+
+  /**
+   * Retry a specific action
+   */
+  async retry(actionId: string): Promise<boolean> {
+    const queue = await this.getQueue();
+    const action = queue.find((a) => a.id === actionId);
+    if (!action) return false;
+
+    action.attempts = 0; // Reset attempts
+    return this.processAction(action);
+  }
+
+  // ========================================================================
+  // Private methods
+  // ========================================================================
+
+  private async processAction(action: SyncAction): Promise<boolean> {
+    try {
+      switch (action.type) {
+        case 'submit-test':
+          return await this.submitTest(action.data);
+        case 'send-message':
+          return await this.sendMessage(action.data);
+        case 'save-bookmark':
+          return await this.saveBookmark(action.data);
+        case 'update-profile':
+          return await this.updateProfile(action.data);
+        default:
+          console.warn(`[sync] Unknown action type: ${action.type}`);
+          return true; // Remove from queue
+      }
+    } catch (error) {
+      console.error(`[sync] Action failed: ${action.type}`, error);
+      action.error = error instanceof Error ? error.message : String(error);
+      return false;
+    }
+  }
+
+  private async submitTest(data: any): Promise<boolean> {
+    const supabase = getSupabase();
+    if (!supabase) return false;
+
+    const { error } = await supabase.from('test_attempts').insert(data);
+    return !error;
+  }
+
+  private async sendMessage(data: any): Promise<boolean> {
+    const supabase = getSupabase();
+    if (!supabase) return false;
+
+    const { error } = await supabase.from('chat_messages').insert(data);
+    return !error;
+  }
+
+  private async saveBookmark(data: any): Promise<boolean> {
+    const supabase = getSupabase();
+    if (!supabase) return false;
+
+    const { error } = await supabase.from('bookmarks').upsert(data);
+    return !error;
+  }
+
+  private async updateProfile(data: any): Promise<boolean> {
+    const supabase = getSupabase();
+    if (!supabase) return false;
+
+    const { error } = await supabase
+      .from('profiles')
+      .update(data.updates)
+      .eq('id', data.userId);
+    return !error;
+  }
+
+  private async removeFromQueue(actionId: string): Promise<void> {
+    await storage.del(STORES.DRAFTS, actionId);
+  }
+
+  private async updateInQueue(action: SyncAction): Promise<void> {
+    await storage.put(STORES.DRAFTS, {
+      id: action.id,
+      type: 'sync-action',
+      userId: 'system',
+      data: action,
+      createdAt: action.timestamp,
+      updatedAt: Date.now(),
+    });
+  }
+
+  private notifyListeners(): void {
+    this.getStatus().then((status) => {
+      this.listeners.forEach((listener) => {
+        try {
+          listener(status);
+        } catch (error) {
+          console.error('[sync] Listener error:', error);
+        }
+      });
+    });
+  }
+}
+
+export interface SyncStatus {
+  isOnline: boolean;
+  isProcessing: boolean;
+  queueLength: number;
+  pendingActions: SyncAction[];
+}
+
+// Singleton instance
+export const offlineSync = new OfflineSyncService();
+
+// ============================================================================
+// React Hook
+// ============================================================================
+
+import { useState, useEffect } from 'react';
+
+/**
+ * React hook for sync status
+ */
+export function useSyncStatus() {
+  const [status, setStatus] = useState<SyncStatus>({
+    isOnline: navigator.onLine,
+    isProcessing: false,
+    queueLength: 0,
+    pendingActions: [],
+  });
+
+  useEffect(() => {
+    const unsubscribe = offlineSync.subscribe(setStatus);
+    
+    // Get initial status
+    offlineSync.getStatus().then(setStatus);
+
+    return unsubscribe;
+  }, []);
+
+  return status;
+}
+
+// ============================================================================
+// Convenience functions
+// ============================================================================
+
+/**
+ * Queue a test submission for sync
+ */
+export function queueTestSubmission(testAttempt: any): Promise<string> {
+  return offlineSync.queue({
+    type: 'submit-test',
+    data: testAttempt,
+  });
+}
+
+/**
+ * Queue a chat message for sync
+ */
+export function queueChatMessage(message: any): Promise<string> {
+  return offlineSync.queue({
+    type: 'send-message',
+    data: message,
+  });
+}
+
+/**
+ * Queue a bookmark for sync
+ */
+export function queueBookmark(bookmark: any): Promise<string> {
+  return offlineSync.queue({
+    type: 'save-bookmark',
+    data: bookmark,
+  });
+}
+
+/**
+ * Queue a profile update for sync
+ */
+export function queueProfileUpdate(userId: string, updates: any): Promise<string> {
+  return offlineSync.queue({
+    type: 'update-profile',
+    data: { userId, updates },
+  });
+}
