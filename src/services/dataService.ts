@@ -291,11 +291,36 @@ export async function upsertCollection<RowType extends Record<string, unknown>>(
   rows: RowType[]
 ): Promise<void> {
   if (getStorageMode() !== 'supabase' || rows.length === 0) return;
+
+  // Start the write-through acknowledgement synchronously (before any await) so
+  // the UI shows 'syncing' immediately — the same contract ProfileModal relies
+  // on. `complete('error')` below never crashes the UI; it just marks the write
+  // as failed for the tracked collections.
   const finish = (collection === 'currentUser' || collection === 'institution')
     ? rows.map((row) => beginWrite(`${collection}:${row.id}`)) : [];
   const complete = (status: 'synced' | 'error') => finish.forEach((done) => done(status));
+
   const supabase = getSupabase();
   if (!supabase) { complete('error'); return; }
+
+  // A write to the real backend is only valid with an authenticated Supabase
+  // session. Without one (a signed-out visitor on the login page) `auth.uid()`
+  // is NULL, so every RLS policy rejects the row and the console fills with
+  // "new row violates row-level security policy for table …" — the demo seed
+  // profile / institution / exams / classes were being pushed on every boot.
+  // Skip the write; the localStorage cache already holds the data and it will
+  // sync once a real session exists (e.g. after sign-in, when ensureProfile /
+  // the write-through effects re-run).
+  let hasSession = false;
+  try {
+    const { data } = await supabase.auth.getSession();
+    hasSession = Boolean(data.session);
+  } catch {
+    // Storage unavailable (private mode) or no auth handle — cannot confirm a
+    // session; skip safely rather than fire a guaranteed-rejected write.
+    hasSession = false;
+  }
+  if (!hasSession) { complete('error'); return; }
 
   const table = TABLE_MAP[collection];
   const payload = rows.map((r) => rowToDb(collection, r));

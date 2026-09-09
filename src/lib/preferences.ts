@@ -21,6 +21,7 @@
 import { useState, useEffect } from 'react';
 import { storage, STORES } from './storage';
 import { getSupabase } from './supabase';
+import { isMissingColumnError } from '../services/dataService';
 
 // Preference keys
 export const PREF_KEYS = {
@@ -278,6 +279,11 @@ class PreferencesManager {
     if (!supabase) return;
 
     try {
+      // No authenticated session → the profiles row is unreachable and the read
+      // would only surface an RLS/anon error. Skip quietly.
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (!sessionData.session) return;
+
       const { data, error } = await supabase
         .from('profiles')
         .select('preferences')
@@ -285,6 +291,10 @@ class PreferencesManager {
         .single();
 
       if (error) {
+        // The `preferences` column is added by migration 020; on a project that
+        // has not applied it yet the column is absent, so the sync can never
+        // work — treat it as "no server prefs yet" instead of a hard error.
+        if (isMissingColumnError(error.message, 'preferences')) return;
         console.warn('[prefs] Failed to sync from server:', error);
         return;
       }
@@ -332,6 +342,9 @@ class PreferencesManager {
         .eq('id', user.id);
 
       if (error) {
+        // Column not migrated yet (migration 020) — cross-device prefs simply
+        // stay local until then; no need to alarm the user.
+        if (isMissingColumnError(error.message, 'preferences')) return;
         console.warn('[prefs] Failed to sync to server:', error);
         return;
       }

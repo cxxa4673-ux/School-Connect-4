@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-const mock=vi.hoisted(()=>({mode:'supabase',upsert:vi.fn(),available:true}));
+const mock=vi.hoisted(()=>({mode:'supabase',upsert:vi.fn(),available:true,session:true}));
 vi.mock('../config',()=>({getStorageMode:()=>mock.mode}));
-vi.mock('../supabase',()=>({getSupabase:()=>mock.available ? {from:()=>({upsert:mock.upsert})}:null}));
+vi.mock('../supabase',()=>({getSupabase:()=>mock.available ? {from:()=>({upsert:mock.upsert}),auth:{getSession:async()=>({data:{session:mock.session?{}:null}})}}:null}));
 import { upsertCollection } from '../../services/dataService';
 import { beginWrite, getWriteStatus, subscribeWriteStatus } from '../writeStatus';
-beforeEach(()=>{mock.mode='supabase';mock.available=true;mock.upsert.mockReset();});
+beforeEach(()=>{mock.mode='supabase';mock.available=true;mock.session=true;mock.upsert.mockReset();});
 describe('Existing profile write-through acknowledgements',()=>{
  it('marks syncing before completion, and synced only after success',async()=>{
   let resolve!:(result:any)=>void;mock.upsert.mockReturnValue(new Promise(r=>resolve=r));
@@ -22,6 +22,18 @@ describe('Existing profile write-through acknowledgements',()=>{
  it('keeps local mode local: no backend write or cloud success',async()=>{
   mock.mode='local';await upsertCollection('currentUser',[{id:'ack-local'}]);
   expect(mock.upsert).not.toHaveBeenCalled();expect(getWriteStatus('currentUser:ack-local')).toBe('unconfirmed');
+ });
+ it('skips the backend write entirely when there is no authenticated session',async()=>{
+  mock.session=false;
+  await upsertCollection('currentUser',[{id:'ack-signedout'}]);
+  expect(mock.upsert).not.toHaveBeenCalled();
+ });
+ it('never fires a write (or RLS rejection) for the demo seed collections while signed out',async()=>{
+  mock.session=false;
+  await upsertCollection('institution',[{id:'ack-inst'}]);
+  await upsertCollection('exams',[{id:'JEE Main',label:'JEE Main'}]);
+  await upsertCollection('classes',[{id:'Class 12',label:'Class 12'}]);
+  expect(mock.upsert).not.toHaveBeenCalled();
  });
  it('ignores late acknowledgements for previous drafts and isolates user keys',()=>{
   const notify=vi.fn();const unsubscribe=subscribeWriteStatus(notify);

@@ -62,7 +62,7 @@ import {
 } from '../lib/userScope';
 import { fetchCollection, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
-import { subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
+import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive, clearDemoArtifacts } from '../lib/config';
 import { preloadFirebaseAuth } from '../firebaseClient';
 import { trackEvent } from '../lib/analytics';
@@ -1388,9 +1388,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     });
 
+    // Failsafe only: the handler above (INITIAL_SESSION) and the boot effect's
+    // eager restore normally clear the spinner first. Kept generous so a slow
+    // profile fetch (ensureProfile round-trip) never flashes the login page.
     const timer = setTimeout(() => {
       if (mounted) setIsAuthLoading(false);
-    }, 900);
+    }, 3000);
 
     return () => {
       mounted = false;
@@ -1413,6 +1416,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   //
   // Runs only in Supabase mode; local/demo mode has no server to ask and
   // revalidateSession() reports valid immediately there.
+
+  // Revalidation only makes sense while the app believes the user is signed in.
+  // When logged out, revalidateSession() answers "No local session" on every
+  // tick and the poll would log a spurious "session validation failed" warning
+  // (and eventually call signout() on an already-signed-out visitor).
+  const isAuthenticatedRef = useRef(isAuthenticated);
+  useEffect(() => { isAuthenticatedRef.current = isAuthenticated; }, [isAuthenticated]);
+
   useEffect(() => {
     let cancelled = false;
     let consecutiveFailures = 0;
@@ -1426,6 +1437,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // deletion "session has expired" dead-end). Local mode has no server to
       // ask, so there we return early and stay as-is.
       if (getStorageModeFromConfig() !== 'supabase') return;
+
+      // Not signed in (or never restored) → nothing to revalidate; stay silent.
+      if (!isAuthenticatedRef.current) {
+        consecutiveFailures = 0;
+        return;
+      }
 
       const { valid, reason, transient } = await revalidateSession();
       if (cancelled) return;
@@ -1550,14 +1567,59 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // the demo cannot resurrect it.
     clearDemoArtifacts();
 
-    // A `mode:'local'` session (a Firebase/local-mode profile in sc_auth_session)
-    // is ONLY valid in LOCAL mode. In Supabase mode it carries no real Supabase
-    // access token, so honouring it here renders a signed-in shell with a session
-    // that account deletion (which demands a real Supabase token) can never
-    // satisfy — the permanent "Your session has expired" dead-end. Require a real
-    // Supabase session instead (applied via subscribeAuth / ensureProfile below).
-    const restored =
-      getStorageModeFromConfig() === 'supabase' ? null : restoreLocalSession();
+    // SUPABASE MODE — restore the persisted session EAGERLY, before the loading
+    // screen is dismissed. The old flow relied solely on onAuthStateChange's
+    // async INITIAL_SESSION, while this effect cleared `isAuthLoading` right
+    // away — so on every refresh the app first painted the login page and only
+    // later (if the session restored cleanly) flipped back to the dashboard.
+    // That flash was exactly the "baar baar logout / refresh par dobara login"
+    // experience. Reading getSession() here and hydrating the profile keeps the
+    // spinner up until we actually know whether the visitor is signed in.
+    if (getStorageModeFromConfig() === 'supabase') {
+      let cancelled = false;
+      (async () => {
+        try {
+          const supabase = getSupabase();
+          const { data } = supabase
+            ? await supabase.auth.getSession()
+            : { data: { session: null } };
+          if (cancelled) return;
+
+          const authUser = data.session?.user;
+          if (authUser) {
+            const profile = await ensureProfile(
+              authUser.id,
+              authUser.email || undefined,
+              (authUser.user_metadata as Record<string, unknown>) || null
+            );
+            if (cancelled) return;
+            if (profile) {
+              setCurrentUser(profile);
+              setIsAuthenticated(true);
+              setNeedsOnboarding(!isOnboardingComplete(profile.id));
+            }
+          }
+          // No session (or no usable profile): the subscribeAuth listener
+          // finalises the signed-out state via its own INITIAL_SESSION.
+        } catch (err) {
+          // subscribeAuth remains the safety net — never crash the boot over a
+          // failed eager restore.
+          console.warn('[auth] boot session restore failed; relying on onAuthStateChange:', err);
+        } finally {
+          if (!cancelled) setIsAuthLoading(false);
+        }
+      })();
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    // LOCAL MODE — a `mode:'local'` session (a Firebase/local-mode profile in
+    // sc_auth_session) is ONLY valid here, where there is no Supabase backend.
+    // In Supabase mode it carries no real Supabase access token, so honouring it
+    // would render a signed-in shell that server-backed features can never
+    // satisfy — the permanent "Your session has expired" dead-end.
+    const restored = restoreLocalSession();
 
     // If the stored session is the seeded demo profile (Aarav), drop it: demo
     // sessions no longer exist, and leaving it in place would open the app on
