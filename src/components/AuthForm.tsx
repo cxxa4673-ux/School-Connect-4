@@ -167,10 +167,19 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
       }
     } catch (err) {
       const message = err instanceof Error ? err.message : isLogin ? 'Sign in failed.' : 'Sign up failed.';
-      write(setError, message);
-      if (err instanceof AuthError && err.needsConfirmation) {
+      if (err instanceof AuthError && err.code === 'auth/already-pending') {
+        // Not a failure: the FIRST signup for this email is still unconfirmed.
+        // Show the guidance as info (one email = one account) and move to the
+        // confirmation step so the user can finish the original signup.
+        write(setError, null);
         write(setConfirmFor, email.trim().toLowerCase());
-        write(setSuccessMsg, 'That address is registered but not confirmed yet. Enter the 6-digit code to unlock it.');
+        write(setSuccessMsg, message);
+      } else {
+        write(setError, message);
+        if (err instanceof AuthError && err.needsConfirmation) {
+          write(setConfirmFor, email.trim().toLowerCase());
+          write(setSuccessMsg, 'That address is registered but not confirmed yet. Enter the 6-digit code to unlock it.');
+        }
       }
     } finally {
       write(setLoading, false);
