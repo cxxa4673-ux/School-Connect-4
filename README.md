@@ -148,3 +148,39 @@ study-tools endpoint. JSON tools get one retry and degrade to text rather than
 showing an empty screen. 30 new tests, docs in `docs/AI_STUDY_TOOLS.md`.
 Verified: **tsc clean · vitest 640/640 · vite + esbuild build PASS · route
 smoke-tested (text, JSON, 400 validation, graceful fallback).**
+
+---
+## Session log — 2026-09-10 (later): making AI failures honest
+
+The "Sunen" (TTS) button failed with our own generic string, which hid the real
+cause. Fixing it turned into a sweep of the same defect everywhere an AI call
+could fail without saying why:
+
+- **TTS** — `server.ts` pinned `FREEAI_BASE` to `https://api.free.ai` and ignored
+  `FREEAI_BASE_URL`, so the proxies hit a host they were never pointed at. The
+  base is now lazy/overridable; model and voice come from `FREEAI_TTS_MODEL` /
+  `FREEAI_TTS_VOICE`; failures answer 502 with the upstream reason in `detail`
+  (e.g. `free.ai 402: insufficient tokens for tts model`).
+- **Deadlines** — `freeaiFetch` had no timeout at all (`FREEAI_TIMEOUT_MS`,
+  default 45s, answers 504). On the client, one shared helper
+  (`src/services/requestDeadline.ts`) bounds every AI call: 120s for a study
+  tool (the server retries once), 60s elsewhere, and turns a dead network into
+  "Server se connect nahi ho paya (fetch failed)" instead of the browser's own
+  "fetch failed".
+- **Stale answers** — hitting Generate again left the first request in flight;
+  whichever resolved last won. `AIStudyTools` now aborts the previous request
+  (and on unmount), and a cancellation is silent, not an error.
+- **Silent failures** — PYQ "AI Breakdown", the parent AI Guard report and the
+  post-test weakness diagnostic all logged to the console and showed the student
+  nothing. Each now states why; the diagnostic result is recorded on the attempt
+  as `aiAnalysisError` and the result screen says the score is unaffected.
+- **Quiz quality** — duplicate options are dropped with `answerIndex` re-pointed
+  at the surviving copy, and a repeated question is skipped.
+
+New tests: `freeaiService` (9), `freeaiStudyService` (5), `aiService` (8), plus
+dedupe cases in `freeaiStudy` (23). **679 tests pass, tsc clean, build clean.**
+Verified live against a mock upstream: TTS 200 `audio/mpeg`, stalled upstream →
+504 in 1.02s with the reason, quiz/notes/flashcards end to end.
+
+Open item, unchanged: the ten tool names are a sensible catalogue rather than a
+verified copy of free.ai's, because the screenshots never reached the sandbox.

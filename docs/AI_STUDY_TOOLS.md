@@ -9,7 +9,10 @@ jawab screen par neatly render hota hai.
 ```env
 FREEAI_API_KEY=sk-free-xxxxxxxxxxxxx
 FREEAI_MODEL=qwen7b            # default
-FREEAI_TIMEOUT_MS=45000        # optional
+FREEAI_TIMEOUT_MS=45000        # optional: upstream deadline (tts/image/translate/study)
+FREEAI_BASE_URL=https://api.free.ai   # optional: regional endpoint ya local mock
+FREEAI_TTS_MODEL=kokoro        # optional: TTS model (account ke hisaab se alag ho sakta hai)
+FREEAI_TTS_VOICE=default       # optional
 
 # Optional safety net: free.ai fail ho (quota, network, empty answer) to
 # request NVIDIA -> Gemini chain pe chala jaye. Default OFF (sirf free.ai).
@@ -92,7 +95,8 @@ me save · Recent history (last 6, per account, localStorage)
 | 429 | Rate limit / AI budget khatam — thodi der baad |
 | 401 | Sign-in zaroori hai |
 | 400 | Galat task id ya khali topic |
-| 502 | free.ai se jawab nahi mila (aur fallback off hai) |
+| 502 | free.ai se jawab nahi mila (aur fallback off hai) — `detail` me asli wajah |
+| 504 | free.ai ne time limit (FREEAI_TIMEOUT_MS) ke andar jawab nahi diya |
 
 `AI_STUDY_FALLBACK=true` ho to upar ki koi bhi free.ai failure par request
 automatically NVIDIA → Gemini chain pe chali jati hai, aur response me
@@ -101,3 +105,18 @@ automatically NVIDIA → Gemini chain pe chali jati hai, aur response me
 JSON tasks (quiz/flashcards) me agar model galat JSON de to **ek baar retry**
 hota hai, phir bhi na bane to raw answer text ke roop me dikhaya jata hai —
 kabhi blank screen nahi.
+
+## Failures chhupaye nahi jate
+
+Har failure ka **asli karan** screen par dikhta hai (`error — detail`), chahe
+wo free.ai ka quota ho (`402 insufficient tokens`), galat model naam ho, key
+missing ho, ya server unreachable ho. "Kuch galat ho gaya" type ke generic
+message nahi hain.
+
+- Server: har proxy upstream ka status + body (200 chars) `detail` me bhejta hai
+  aur `console.warn` karta hai — `[freeai/tts] upstream failed: …`.
+- Browser: har AI call par deadline hai (study 120s, baaki 60s). Network dead ho
+  to "Server se connect nahi ho paya (fetch failed)", server slow ho to "Server
+  ne 60 second me jawab nahi diya".
+- Quiz me duplicate options hata diye jate hain aur answerIndex sahi copy par
+  re-point hota hai; ek hi question do baar nahi poocha jata.
