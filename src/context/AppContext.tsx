@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import {
   UserProfile,
@@ -61,7 +61,9 @@ import {
   filterScopedMarketplace,
   getScopedQueryFilter,
 } from '../lib/userScope';
-import { fetchCollection, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, toggleChatReaction } from '../services/dataService';
+import { UpsertResult } from '../services/dataService';
+import { mergeRemoteMessages } from '../lib/chatMerge';
+import { fetchCollection, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive, clearDemoArtifacts } from '../lib/config';
@@ -97,6 +99,12 @@ function chatDisplayClock(value: unknown): string {
   if (Number.isNaN(d.getTime())) return String(value);
   return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
+
+
+/** How often the OPEN conversation asks the server for the truth. */
+const CHAT_POLL_CONVERSATION_MS = 5000;
+/** How often the conversation list is checked for new threads. */
+const CHAT_POLL_CHANNEL_LIST_MS = 20000;
 
 const onboardingKey = (userId: string) => `sc_onboarded_${userId}`;
 
@@ -326,6 +334,21 @@ interface AppContextType {
   notifyTyping: (channelId: string) => void;
   /** channelId → peers typing right now (same browser via BroadcastChannel, cross-device via Supabase Realtime). */
   typingPeers: Record<string, { name: string; at: number }[]>;
+  /**
+   * Ids of this account's messages whose last write to the server FAILED — the
+   * bubble renders on this device only, the other person never received it.
+   */
+  failedMessageIds: string[];
+  /** Why the last chat write failed; null once everything is delivered. */
+  chatSyncError: { message: string; at: number } | null;
+  /** Re-push the pending chat writes and re-pull the conversation from the server. */
+  retryChatSync: () => void;
+  /**
+   * Whether Realtime is carrying chat traffic. 'offline' is not fatal (the poll
+   * covers it); 'local' means there is no backend at all, so the UI shows
+   * nothing rather than implying a connection exists.
+   */
+  chatRealtimeStatus: 'live' | 'connecting' | 'offline' | 'local';
 
   // Bookmarks
   bookmarks: BookmarkItem[];
@@ -564,6 +587,37 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [chatMessages, setChatMessages] = useState<Record<string, ChatMessage[]>>(() =>
     loadLocal('chatMessages', seedIfDemo(INITIAL_CHAT_MESSAGES, {} as Record<string, ChatMessage[]>))
   );
+
+  // --- Chat delivery state -------------------------------------------------
+  // A message that never reached the backend used to be indistinguishable from
+  // one that did: both rendered as a normal bubble. These three make the
+  // difference visible and retryable.
+  /** Ids this device has sent but has not yet seen persisted on the server. */
+  const pendingOutgoingRef = useRef<Set<string>>(new Set());
+  /** Own messages whose last write-through FAILED (shown with a ⚠️ + Retry). */
+  const [failedMessageIds, setFailedMessageIds] = useState<string[]>([]);
+  /** Last chat write-through failure, with a plain-language message. */
+  const [chatSyncError, setChatSyncError] = useState<{ message: string; at: number } | null>(null);
+  /** Bumped by `retryChatSync()` so the write-through effect runs again. */
+  const [chatSyncNonce, setChatSyncNonce] = useState(0);
+  /**
+   * Whether the Realtime socket is actually carrying chat traffic.
+   * 'offline' is not fatal any more (the poll covers it) — but it is the
+   * difference between "instant" and "a few seconds", so the UI shows it.
+   */
+  const [chatRealtimeStatus, setChatRealtimeStatus] = useState<
+    'live' | 'connecting' | 'offline' | 'local'
+  >(() => (getStorageModeFromConfig() === 'supabase' ? 'connecting' : 'local'));
+  const retryChatSync = useCallback(() => {
+    clearAllCollectionErrors();
+    setChatSyncError(null);
+    setSyncRetryCount((c) => c + 1);
+    setChatSyncNonce((n) => n + 1);
+  }, []);
+  /** Remember an outgoing message id so a failed write can be flagged on it. */
+  const trackOutgoingMessage = useCallback((id: string) => {
+    if (id) pendingOutgoingRef.current.add(id);
+  }, []);
 
   const [bookmarks, setBookmarks] = useState<BookmarkItem[]>(() =>
     loadLocal('bookmarks', seedIfDemo(INITIAL_BOOKMARKS, [] as BookmarkItem[]))
@@ -935,8 +989,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // ISO instants (the DB columns are timestamptz and would reject the display
   // clock strings the UI uses), and each channel's stored activity time is
   // derived from its newest message so a resync never re-bumps quiet channels.
+  //
+  // ORDER MATTERS — this is one effect, not two, on purpose. `chat_messages` is
+  // guarded by RLS (`message_insert_member`): the insert is only accepted when
+  // the channel row ALREADY exists with the sender in `participant_ids`. Two
+  // independent effects used to fire in the same commit, so the channel row and
+  // its first message raced — and when the message lost, it was rejected once
+  // and never retried. That is the bug behind "I added my friend by ID, sent a
+  // message, and nothing happened": the conversation existed on my screen only.
+  const chatWriteSeqRef = useRef(0);
   useEffect(() => {
-    const rows = stripDemoRecords(channels, currentUser).map((ch) => {
+    if (getStorageModeFromConfig() !== 'supabase') return;
+    const seq = ++chatWriteSeqRef.current;
+    let cancelled = false;
+
+    const channelRows = stripDemoRecords(channels, currentUser).map((ch) => {
       let lastReal: string | undefined;
       for (const m of chatMessages[ch.id] || []) {
         const t = toStoreIso(m.sentAtIso) || toStoreIso(m.timestamp);
@@ -950,26 +1017,57 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         lastReadAt: toStoreIso(ch.lastReadAt),
       } as Record<string, unknown>;
     });
-    upsertCollection('channels', rows);
-  }, [channels, chatMessages, currentUser]);
-  useEffect(() => {
+
     // Only this account's OWN messages are written back. RLS restricts every
     // chat_messages write to `sender_id = auth.uid()`, so rows sent by a peer
     // (which are in this account's local transcript too) would be rejected — and
     // they belong to the peer to persist anyway. Filtering here keeps each
     // device authoritative for what it sent and avoids a mixed-owner upsert.
-    const rows = (Object.values(chatMessages).flat() as ChatMessage[])
+    const messageRows = (Object.values(chatMessages).flat() as ChatMessage[])
       .filter((m) => m.senderId === currentUser.id)
       .map((m) => ({
         ...m,
         timestamp: toStoreIso(m.sentAtIso) || toStoreIso(m.timestamp) || new Date().toISOString(),
       }));
-    if (!rows.length) return;
-    upsertCollection(
-      'chatMessages',
-      stripDemoRecords(rows, currentUser) as unknown as Record<string, unknown>[]
-    );
-  }, [chatMessages, currentUser]);
+
+    void (async () => {
+      const channelResult = await upsertCollectionResult('channels', channelRows);
+      if (cancelled || seq !== chatWriteSeqRef.current) return;
+      const messageResult: UpsertResult = messageRows.length
+        ? await upsertCollectionResult(
+            'chatMessages',
+            stripDemoRecords(messageRows, currentUser) as unknown as Record<string, unknown>[]
+          )
+        : { ok: true, skipped: true };
+      if (cancelled || seq !== chatWriteSeqRef.current) return;
+
+      // A skipped write (local mode / signed out) is not a delivery failure.
+      const failed = [channelResult, messageResult].find((r) => !r.ok && !r.skipped);
+      if (failed) {
+        setFailedMessageIds([...pendingOutgoingRef.current]);
+        setChatSyncError({
+          message: failed.error || 'Message could not be delivered.',
+          at: Date.now(),
+        });
+      } else if (![channelResult, messageResult].some((r) => r.skipped)) {
+        // Everything this device has sent is now on the server. (A skipped
+        // write — no session yet — leaves the ids pending so a later retry
+        // still has something to push.)
+        pendingOutgoingRef.current.clear();
+        // Bail out when there is nothing to clear — this runs after every
+        // message, and a fresh `[]` each time would re-render the whole tree.
+        setFailedMessageIds((prev) => (prev.length ? [] : prev));
+        setChatSyncError((prev) => (prev ? null : prev));
+      }
+      // Keep the global sync banner honest: chat failures are real sync
+      // failures, not "no data".
+      setDataSyncErrors({ ...getCollectionErrors() });
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [channels, chatMessages, currentUser, chatSyncNonce]);
 
   // --- Sync the remaining collections that were localStorage-only (issue #1) ---
   // marketplaceItems: ensure each row carries the author id for RLS ownership.
@@ -1117,7 +1215,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               }
         );
       });
-    });
+    },
+      // Realtime health: when the socket is not actually subscribed the app
+      // keeps working (the poll below covers it) but the UI says so, instead
+      // of leaving the user to guess why a reply took five seconds.
+      (status) => setChatRealtimeStatus(status)
+    );
     return unsubscribe;
   }, [isAuthenticated]);
 
@@ -1133,8 +1236,97 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (!channel?.id) return;
       if (channelsRef.current.some((c) => c.id === channel.id)) return;
       void absorbIncomingChannel(channel);
-    });
+    }, (status) => setChatRealtimeStatus(status));
     return unsubscribe;
+  }, [isAuthenticated]);
+
+  // -------------------------------------------------------------------------
+  // Realtime fallback — a plain poll, so a conversation still works when
+  // Realtime does not.
+  //
+  // Live delivery depends on `chat_channels` / `chat_messages` being in the
+  // `supabase_realtime` publication (migration 20260908120000) AND on the
+  // websocket surviving the network (corporate/school proxies and some mobile
+  // carriers block it). When either is false the socket silently delivers
+  // nothing: the sender sees their own bubble, the receiver sees an empty
+  // thread until they reload the whole app — which is exactly what "chat is
+  // not working" looks like from the outside.
+  //
+  // So while a conversation is open we also ask the server for the truth every
+  // few seconds. It only ever ADDS rows this client is missing (and refreshes
+  // edits/recalls/reactions), so it can never duplicate a bubble or fight with
+  // Realtime — whichever transport answers first wins.
+  // -------------------------------------------------------------------------
+  const presenceChannelIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    presenceChannelIdRef.current = presenceChannelId;
+  }, [presenceChannelId]);
+
+  useEffect(() => {
+    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated) return;
+    let cancelled = false;
+    let inFlight = false;
+
+    /** Pull the newest state of the OPEN conversation. */
+    const pullOpenConversation = async () => {
+      if (inFlight || cancelled) return;
+      const channelId = presenceChannelIdRef.current;
+      if (!channelId) return;
+      inFlight = true;
+      try {
+        const remote = await fetchRecentChannelMessages(channelId);
+        if (cancelled || !remote.length) return;
+        setChatMessages((prev) => {
+          const merged = mergeRemoteMessages(prev[channelId] || [], remote);
+          return merged === null ? prev : { ...prev, [channelId]: merged };
+        });
+      } catch {
+        /* offline — the poll retries on the next tick */
+      } finally {
+        inFlight = false;
+      }
+    };
+
+    /** Pull conversations I am not holding yet (someone added me by ID). */
+    const pullChannelList = async () => {
+      if (cancelled) return;
+      try {
+        const remote = await fetchMyChannels();
+        if (cancelled) return;
+        const known = new Set(channelsRef.current.map((c) => c.id));
+        for (const channel of remote) {
+          if (!channel?.id || known.has(channel.id)) continue;
+          void absorbIncomingChannel(channel);
+        }
+      } catch {
+        /* offline — the poll retries on the next tick */
+      }
+    };
+
+    const pullAll = () => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      void pullOpenConversation();
+      void pullChannelList();
+    };
+
+    const messageTimer = setInterval(pullAll, CHAT_POLL_CONVERSATION_MS);
+    // The conversation list moves far less often than the open thread.
+    const channelTimer = setInterval(pullChannelList, CHAT_POLL_CHANNEL_LIST_MS);
+    const onWake = () => pullAll();
+    if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onWake);
+    if (typeof window !== 'undefined') window.addEventListener('focus', onWake);
+    // One immediate pass: catches anything Realtime missed while this tab was
+    // backgrounded or before the socket finished connecting.
+    pullAll();
+
+    return () => {
+      cancelled = true;
+      clearInterval(messageTimer);
+      clearInterval(channelTimer);
+      if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onWake);
+      if (typeof window !== 'undefined') window.removeEventListener('focus', onWake);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated]);
 
   // One-time hydration: on a real (non-demo) Supabase session, load my
@@ -2645,6 +2837,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       subject: doubtMeta?.subject,
       questionId: doubtMeta?.questionId,
     };
+    trackOutgoingMessage(newMsg.id);
 
     setChatMessages((prev) => ({
       ...prev,
@@ -3065,6 +3258,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       text: seedText || ('Hi ' + peerName + '! I started this chat via School-Connect.'),
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
+    trackOutgoingMessage(initialMsg.id);
     setChannels((prev) => [newPeerChannel, ...prev]);
     setChatMessages((prev) => ({ ...prev, [newChannelId]: [initialMsg] }));
     setActiveChannelId(newChannelId);
@@ -3187,7 +3381,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         peerSubtitle = `Classmate • ${cleanId} (${foundClassmate.standardClass})`;
         peerUid = foundClassmate.id;
       } else {
-        return { success: false, message: `No account found with ID ${cleanId}. They must register on this device first.` };
+        // Local mode has no shared directory: the only accounts that exist are
+        // the ones created in THIS browser. Say that plainly — "they must
+        // register on this device" reads like a bug in the other person's
+        // account rather than a missing backend connection.
+        return {
+          success: false,
+          message: `No account found with ID ${cleanId}. This app is running without its account database, so only accounts created on this device can be found.`,
+        };
       }
     }
 
@@ -3217,6 +3418,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       text: `👋 Hi! I added you via School-Connect Unique ID (${cleanId}). Let’s share notes and discuss doubts!`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
+    trackOutgoingMessage(initialMsg.id);
 
     setChannels((prev) => [newPeerChannel, ...prev]);
     setChatMessages((prev) => ({
@@ -3290,6 +3492,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       text: `Namaste ${teacher.name}, I am ${currentUser.name} (Parent of ${childDisplayName}). Connecting with you regarding ${childDisplayName}’s academic progress and performance in ${teacher.subject}.`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
+    trackOutgoingMessage(initialMsg.id);
 
     setChannels((prev) => [newChannel, ...prev]);
     setChatMessages((prev) => ({
@@ -3356,6 +3559,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       text: `Namaste ${item.parentName}, I am ${currentUser.name}${institution?.name ? ` (Faculty at ${institution.name})` : ' (Faculty)'}. Reaching out regarding ${item.studentName}’s class attendance and performance.`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
+    trackOutgoingMessage(initialMsg.id);
 
     setChannels((prev) => [newChannel, ...prev]);
     setChatMessages((prev) => ({
@@ -3719,6 +3923,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         onlineUserIds,
         setPresenceChannel: setPresenceChannelId,
         sendMessage,
+        failedMessageIds,
+        chatSyncError,
+        retryChatSync,
+        chatRealtimeStatus,
         resolveDoubt,
         openChatWithTeacher,
         openChatWithParent,
