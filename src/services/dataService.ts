@@ -287,6 +287,31 @@ function markColumnUnsupported(table: string, column: string): void {
 }
 
 /**
+ * `NOT NULL` columns whose app-side field is OPTIONAL — supplied on every row
+ * so a whole upsert batch carries them explicitly.
+ *
+ * Why this exists: PostgREST bulk-upserts take the UNION of the keys present
+ * across the array and fill the gaps in each object with NULL. `is_edited` /
+ * `is_deleted` are `boolean NOT NULL DEFAULT false`, but only edited or
+ * recalled messages ever have those fields set (plain messages leave them
+ * undefined, and `rowToDb` skips undefined) — so ONE edited message in the
+ * local transcript made every other row in the batch arrive as NULL, and
+ * Postgres rejected the ENTIRE write with
+ *
+ *   null value in column "is_edited" of relation "chat_messages"
+ *   violates not-null constraint
+ *
+ * That single failure pinned the "Sync issue: chat_messages" banner and
+ * silently stopped all chat persistence (peer delivery included). Writing the
+ * real value on every row removes the gap: nothing is left for PostgREST to
+ * fill, and merge-duplicates conflict-updates land exact values instead of
+ * wiping the flags.
+ */
+const NOT_NULL_DEFAULTS: Record<string, Record<string, unknown>> = {
+  chat_messages: { is_edited: false, is_deleted: false },
+};
+
+/**
  * Pull the offending column out of a Postgres/PostgREST "unknown column" error.
  *
  * Both real wordings are handled (verified against live PostgREST output):
@@ -332,6 +357,16 @@ function rowToDb<RowType extends Record<string, unknown>>(
         continue;
       }
       out[snake] = value === null ? undefined : value;
+    }
+  }
+  // See NOT_NULL_DEFAULTS: a batch must never leave these columns to
+  // PostgREST's NULL-filling. (`dropped` still wins — if the live schema told
+  // us the column does not exist, adding it back here would re-break writes.)
+  const notNullDefaults = NOT_NULL_DEFAULTS[TABLE_MAP[collection]];
+  if (notNullDefaults) {
+    for (const [col, fallback] of Object.entries(notNullDefaults)) {
+      if (dropped && dropped.has(col)) continue;
+      if (out[col] === undefined) out[col] = fallback;
     }
   }
   return out;
@@ -406,7 +441,17 @@ export async function upsertCollectionResult<RowType extends Record<string, unkn
     const payload = rows.map((r) => rowToDb(collection, r));
 
     try {
-      const { error } = await supabase.from(table).upsert(payload, { onConflict: 'id' });
+      const { error } = await supabase.from(table).upsert(payload, {
+        onConflict: 'id',
+        // PostgREST fills JSON keys missing from some rows of a bulk upsert
+        // with NULL; `missing=default` makes it use the column DEFAULT
+        // instead. Without this, a row that legitimately omitted a
+        // NOT NULL-with-default column (e.g. is_edited on a plain message)
+        // sunk the ENTIRE batch with a not-null violation — the
+        // "Sync issue: chat_messages" bug. Rows needing an exact value carry
+        // it explicitly (see NOT_NULL_DEFAULTS).
+        defaultToNull: false,
+      });
       if (!error) {
         clearCollectionError(table);
         complete('synced');

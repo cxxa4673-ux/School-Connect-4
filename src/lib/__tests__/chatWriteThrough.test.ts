@@ -14,6 +14,7 @@ const mock = vi.hoisted(() => ({
   mode: 'supabase',
   session: true,
   calls: [] as Record<string, unknown>[][],
+  options: [] as Record<string, unknown>[],
   handler: null as null | ((payload: Record<string, unknown>[]) => { error: { message: string } | null }),
 }));
 
@@ -21,8 +22,9 @@ vi.mock('../config', () => ({ getStorageMode: () => mock.mode }));
 vi.mock('../supabase', () => ({
   getSupabase: () => ({
     from: () => ({
-      upsert: async (payload: Record<string, unknown>[]) => {
+      upsert: async (payload: Record<string, unknown>[], options?: Record<string, unknown>) => {
         mock.calls.push(payload);
+        mock.options.push(options || {});
         return mock.handler ? mock.handler(payload) : { error: null };
       },
     }),
@@ -42,6 +44,7 @@ beforeEach(() => {
   mock.mode = 'supabase';
   mock.session = true;
   mock.calls = [];
+  mock.options = [];
   mock.handler = null;
   __resetUnsupportedColumnsForTests();
 });
@@ -128,6 +131,72 @@ describe('upsertCollectionResult against an older schema', () => {
     const result = await upsertCollectionResult('chatMessages', [{ id: 'msg_1' }]);
     expect(result).toMatchObject({ ok: false, skipped: true });
     expect(mock.calls).toHaveLength(0);
+  });
+});
+
+describe('not-null regression: one edited message must not sink the whole batch', () => {
+  /**
+   * The live symptom: after editing (or recalling) a single message, every
+   * chat sync failed with
+   *
+   *   null value in column "is_edited" of relation "chat_messages"
+   *   violates not-null constraint
+   *
+   * and the "Sync issue: chat_messages" banner never cleared. PostgREST bulk
+   * upserts fill keys missing from SOME rows of the array with NULL; only the
+   * edited row carried `is_edited`, so every other row in the batch arrived
+   * as NULL against a `NOT NULL DEFAULT false` column.
+   */
+  it('writes is_edited/is_deleted on EVERY row, not just touched ones', async () => {
+    const result = await upsertCollectionResult('chatMessages', [
+      { id: 'msg_edited', text: 'fixed typo', isEdited: true },
+      { id: 'msg_plain', text: 'hi', senderId: 'u1' },
+      { id: 'msg_recalled', text: '', isDeleted: true },
+    ]);
+
+    expect(result.ok).toBe(true);
+    expect(mock.calls).toHaveLength(1);
+    const rows = mock.calls[0];
+    expect(rows).toHaveLength(3);
+    // Exact values on the touched rows…
+    expect(rows[0]).toMatchObject({ is_edited: true, is_deleted: false });
+    expect(rows[2]).toMatchObject({ is_edited: false, is_deleted: true });
+    // …and no row is left for PostgREST to NULL-fill (that was the crash).
+    for (const row of rows) {
+      expect(typeof row.is_edited).toBe('boolean');
+      expect(typeof row.is_deleted).toBe('boolean');
+    }
+    expect(rows[1]).toMatchObject({ is_edited: false, is_deleted: false });
+  });
+
+  it('survives a PostgREST that rejects NULL-filled is_edited exactly like production', async () => {
+    // Emulate the deployed database: any row whose is_edited is NULL/missing
+    // after batch normalisation raises the real Postgres error.
+    mock.handler = (payload) => {
+      const bad = payload.find((row) => typeof row.is_edited !== 'boolean');
+      return bad
+        ? {
+            error: {
+              message:
+                'null value in column "is_edited" of relation "chat_messages" violates not-null constraint',
+            },
+          }
+        : { error: null };
+    };
+
+    const result = await upsertCollectionResult('chatMessages', [
+      { id: 'msg_edited', text: 'fixed typo', isEdited: true },
+      { id: 'msg_plain', text: 'hi', senderId: 'u1' },
+    ]);
+
+    expect(result.ok).toBe(true);
+    // One attempt: the payload leaves nothing to fill, so no error, no retry.
+    expect(mock.calls).toHaveLength(1);
+  });
+
+  it('asks PostgREST to use column defaults for missing keys (missing=default)', async () => {
+    await upsertCollectionResult('chatMessages', [{ id: 'msg_1', text: 'hi' }]);
+    expect(mock.options[0]).toMatchObject({ onConflict: 'id', defaultToNull: false });
   });
 });
 
