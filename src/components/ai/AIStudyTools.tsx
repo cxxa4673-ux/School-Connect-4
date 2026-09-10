@@ -484,6 +484,7 @@ export const AIStudyTools: React.FC = () => {
   const [result, setResult] = useState<StudyResult | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
   const [history, setHistory] = useState<HistoryEntry[]>(() => loadHistory(userId));
 
   const tool = studyToolMeta(toolId);
@@ -643,15 +644,23 @@ export const AIStudyTools: React.FC = () => {
   };
 
   const speakResult = async () => {
+    if (!resultText || speaking) return;
+    setSpeaking(true);
+    setError(null);
     try {
+      // LaTeX dollar-signs are noise for a TTS engine — read them as "formula".
       const plain = resultText.replace(/[$]{1,2}[^$]*[$]{1,2}/g, ' formula ').slice(0, 1200);
       const blob = await freeaiTts(plain);
       setAudioUrl((old) => {
         if (old) URL.revokeObjectURL(old);
         return URL.createObjectURL(blob);
       });
-    } catch {
-      setError('Audio nahi ban paya (TTS key check karein).');
+    } catch (err) {
+      // Show what actually went wrong (missing key, quota, unknown model) —
+      // a generic "check your key" message sent people chasing the wrong thing.
+      setError(`Audio nahi ban paya — ${String((err as Error)?.message || err)}`);
+    } finally {
+      setSpeaking(false);
     }
   };
 
@@ -1099,8 +1108,15 @@ export const AIStudyTools: React.FC = () => {
                 <AnimatedButton type="button" className={btnGhost} onClick={downloadResult}>
                   <Download className="w-3.5 h-3.5" /> .txt
                 </AnimatedButton>
-                <AnimatedButton type="button" className={btnGhost} onClick={speakResult}>
-                  <Volume2 className="w-3.5 h-3.5" /> Sunen
+                <AnimatedButton
+                  type="button"
+                  className={btnGhost}
+                  onClick={speakResult}
+                  disabled={speaking}
+                  aria-busy={speaking}
+                >
+                  {speaking ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Volume2 className="w-3.5 h-3.5" />}
+                  {speaking ? 'Ban raha hai…' : 'Sunen'}
                 </AnimatedButton>
                 <AnimatedButton type="button" className={btnGhost} onClick={generate}>
                   <RotateCcw className="w-3.5 h-3.5" /> Regenerate

@@ -103,15 +103,25 @@ const SOURCE_DOWNLOAD_ENABLED =
 // image, translate) are enabled. The key lives ONLY on the server (env var);
 // it is never sent to the browser.
 const FREEAI_API_KEY = envValue('FREEAI_API_KEY') || '';
-const FREEAI_BASE = 'https://api.free.ai';
+/**
+ * Base URL for the free.ai proxies. Read lazily (and overridable) so a local
+ * mock or a regional endpoint can be pointed at without editing code — and so
+ * it matches FREEAI_BASE_URL as used by src/server/freeaiStudy.ts.
+ */
+const freeaiBase = (): string => (envValue('FREEAI_BASE_URL') || 'https://api.free.ai').replace(/\/+$/, '');
 
 async function freeaiFetch(path: string, body: unknown) {
-  const res = await fetch(`${FREEAI_BASE}${path}`, {
+  const res = await fetch(`${freeaiBase()}${path}`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${FREEAI_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
-  if (!res.ok) throw new Error(`free.ai ${res.status}`);
+  if (!res.ok) {
+    // Include a slice of the upstream body: "free.ai 402" alone does not tell
+    // anyone whether it was quota, a bad model name or an expired key.
+    const detail = await res.text().catch(() => '');
+    throw new Error(`free.ai ${res.status}: ${detail.slice(0, 200)}`);
+  }
   return res;
 }
 
@@ -546,13 +556,21 @@ app.post('/api/freeai/tts', requireAiAuth, claimAiBudgetMw, async (req: Request,
   try {
     const text = sanitizeString(req.body?.text, 2000);
     if (!text) return res.status(400).json({ error: 'text is required' });
-    const voice = sanitizeString(req.body?.voice, 40) || 'default';
-    const model = sanitizeString(req.body?.model, 40) || 'kokoro';
+    // Defaults match free.ai's docs, but catalogues differ per account — an
+    // operator can point these at whatever their key can actually call.
+    const voice = sanitizeString(req.body?.voice, 40) || envValue('FREEAI_TTS_VOICE') || 'default';
+    const model = sanitizeString(req.body?.model, 40) || envValue('FREEAI_TTS_MODEL') || 'kokoro';
     const up = await freeaiFetch('/v1/tts/', { text, voice, model });
     const buf = Buffer.from(await up.arrayBuffer());
     res.setHeader('Content-Type', up.headers.get('content-type') || 'audio/mpeg');
     return res.send(buf);
-  } catch { return res.status(502).json({ error: 'free.ai TTS request failed.' }); }
+  } catch (err) {
+    // Keep the upstream reason: "free.ai TTS request failed" alone left the
+    // student (and the developer) with nothing to act on.
+    const detail = String((err as Error)?.message || err).slice(0, 300);
+    console.warn('[freeai/tts] upstream failed:', detail);
+    return res.status(502).json({ error: 'free.ai TTS request failed.', detail });
+  }
 });
 
 app.post('/api/freeai/image', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
@@ -563,7 +581,11 @@ app.post('/api/freeai/image', requireAiAuth, claimAiBudgetMw, async (req: Reques
     const model = sanitizeString(req.body?.model, 80) || 'sdxl';
     const up = await freeaiFetch('/v1/image/generate/', { prompt, model });
     return res.json(await up.json());
-  } catch { return res.status(502).json({ error: 'free.ai image request failed.' }); }
+  } catch (err) {
+    const detail = String((err as Error)?.message || err).slice(0, 300);
+    console.warn('[freeai/image] upstream failed:', detail);
+    return res.status(502).json({ error: 'free.ai image request failed.', detail });
+  }
 });
 
 app.post('/api/freeai/translate', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
@@ -574,7 +596,11 @@ app.post('/api/freeai/translate', requireAiAuth, claimAiBudgetMw, async (req: Re
     if (!text) return res.status(400).json({ error: 'text is required' });
     const up = await freeaiFetch('/v1/translate/', { text, target });
     return res.json(await up.json());
-  } catch { return res.status(502).json({ error: 'free.ai translate request failed.' }); }
+  } catch (err) {
+    const detail = String((err as Error)?.message || err).slice(0, 300);
+    console.warn('[freeai/translate] upstream failed:', detail);
+    return res.status(502).json({ error: 'free.ai translate request failed.', detail });
+  }
 });
 
 // --- AI Study Tools ---------------------------------------------------------

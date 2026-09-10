@@ -22,16 +22,29 @@ export interface FreeAIResponse {
   success: boolean;
 }
 
-function assertOk(res: Response, label: string): void {
-  if (!res.ok) {
-    if (res.status === 401) {
-      throw new Error('AI features need sign-in on this server. Please log in and retry.');
-    }
-    if (res.status === 503) {
-      throw new Error('FREEAI_API_KEY server par configured nahi hai (.env me daalein).');
-    }
-    throw new Error(`${label} failed (${res.status})`);
+/**
+ * Turn a failed proxy call into a message worth showing.
+ *
+ * The server now sends back `detail` (the upstream free.ai error) alongside its
+ * own `error` text; showing only "failed (502)" told the student nothing and
+ * sent them looking for a bug that was really an account/quota problem upstream.
+ */
+async function assertOk(res: Response, label: string): Promise<void> {
+  if (res.ok) return;
+
+  const body = (await res.json().catch(() => null)) as { error?: string; detail?: string } | null;
+  const serverMessage = [body?.error, body?.detail].filter(Boolean).join(' — ');
+
+  if (res.status === 401) {
+    throw new Error('AI features need sign-in on this server. Please log in and retry.');
   }
+  if (res.status === 503) {
+    throw new Error('FREEAI_API_KEY server par configured nahi hai (.env me daalein).');
+  }
+  if (res.status === 429) {
+    throw new Error('Bahut saare requests ho gaye — thodi der baad try karein.');
+  }
+  throw new Error(serverMessage || `${label} failed (${res.status})`);
 }
 
 /** Text-to-speech: returns an audio Blob you can play with an <audio> element. */
@@ -41,7 +54,7 @@ export async function freeaiTts(text: string, opts?: { voice?: string; model?: s
     headers: await authJsonHeaders(),
     body: JSON.stringify({ text, voice: opts?.voice, model: opts?.model }),
   });
-  assertOk(res, 'TTS');
+  await assertOk(res, 'TTS');
   return res.blob();
 }
 
@@ -52,7 +65,7 @@ export async function freeaiImage(prompt: string, model = 'sdxl'): Promise<Freea
     headers: await authJsonHeaders(),
     body: JSON.stringify({ prompt, model }),
   });
-  assertOk(res, 'Image');
+  await assertOk(res, 'Image');
   return res.json();
 }
 
@@ -63,7 +76,7 @@ export async function freeaiTranslate(text: string, target = 'en'): Promise<Free
     headers: await authJsonHeaders(),
     body: JSON.stringify({ text, target }),
   });
-  assertOk(res, 'Translate');
+  await assertOk(res, 'Translate');
   return res.json();
 }
 
