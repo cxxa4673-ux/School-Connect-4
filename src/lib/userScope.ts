@@ -257,8 +257,28 @@ export function filterScopedAttempts(attempts: TestAttempt[], user: UserProfile)
     if (user.role === 'teacher' || user.role === 'institution_admin') {
       // In demo mode, teacher/admin can inspect mock attempts
       if (isDemo) return true;
-      // Real org teacher/admin: should only view attempts of students within their org or authored tests
-      return !DEMO_USER_IDS.has(a.userId);
+
+      // Real staff: match the DATABASE rule, not a weaker guess.
+      //
+      // `attempt_select_staff` (migration 016) lets a staff member read an
+      // attempt only when the AUTHOR's school equals their own. This filter used
+      // to answer `!DEMO_USER_IDS.has(a.userId)` — i.e. "any real student, from
+      // any school" — which is strictly LOOSER than the database. RLS hid the
+      // gap in Supabase mode, but any row arriving down a path RLS does not cover
+      // (local/demo storage, a relaxed policy, Realtime, a cached offline bundle)
+      // was rendered to the wrong school.
+      //
+      // Migration 021 denormalised the author's school onto the row so the client
+      // can run the same comparison the database runs.
+      if (a.userId === user.id) return true;
+
+      const staffInstId = user.institutionId;
+      // A staff member with no institution has no school roster to scope against,
+      // so they see nobody else's attempts. Fail closed, never open.
+      if (!staffInstId) return false;
+      // `undefined` on the row means an independent student (no school), which is
+      // never this staff member's school — so it must not match.
+      return a.institutionId === staffInstId;
     }
 
     return a.userId === user.id;
@@ -283,17 +303,34 @@ export function filterScopedChannels(channels: ChatChannel[], user: UserProfile)
     }
 
     if (user.role === 'teacher') {
+      // A conversation the teacher is actually IN is always theirs, whatever
+      // school (or no school) it belongs to.
+      if (ch.participantIds?.includes(user.id)) return true;
+      if (ch.teacherId === user.id) return true;
+
+      // Migration 021: a class group belongs to a SCHOOL. This used to read
+      // `ch.type === 'class_group' && user.institutionId` — i.e. it checked only
+      // that the teacher HAS a school, never that the channel belongs to it, so
+      // every teacher in the platform was shown every class group that reached
+      // the client. Compare the two institutions instead.
       return (
-        ch.participantIds?.includes(user.id) ||
-        ch.teacherId === user.id ||
-        (ch.type === 'class_group' && user.institutionId && !isDemoRecord(ch))
+        ch.type === 'class_group' &&
+        !!user.institutionId &&
+        ch.institutionId === user.institutionId
       );
     }
 
     if (user.role === 'institution_admin') {
       if (isDemo) return true;
-      // Admin sees non-demo channels belonging to their organization
-      return !ch.participantIds?.some((p) => DEMO_USER_IDS.has(p));
+      if (ch.participantIds?.includes(user.id)) return true;
+      if (ch.moderatorId === user.id) return true;
+
+      // Same fix as the teacher branch: this used to return true for ANY
+      // non-demo channel in the platform, so an admin at one school saw every
+      // other school's conversations.
+      const staffInstId = user.institutionId;
+      if (!staffInstId) return false;
+      return ch.institutionId === staffInstId;
     }
 
     if (user.role === 'parent') {
@@ -397,6 +434,15 @@ export function getScopedQueryFilter(collection: string, user: UserProfile): Rec
     case 'testAttempts': {
       if (user.role === 'student') {
         return { user_id: user.id };
+      }
+      // Migration 021: staff scope to their OWN institution, matching what
+      // `attempt_select_staff` (migration 016) allows and what
+      // `filterScopedAttempts` now keeps. This used to return `undefined` for
+      // staff, so the client asked PostgREST for EVERY attempt row in the table
+      // and leaned entirely on RLS to trim the result — correct but wasteful,
+      // and silently wrong the moment a row arrived by a path RLS does not cover.
+      if ((user.role === 'teacher' || user.role === 'institution_admin') && instId) {
+        return { institution_id: instId };
       }
       return undefined;
     }

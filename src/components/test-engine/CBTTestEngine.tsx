@@ -440,6 +440,10 @@ export const CBTTestEngine: React.FC = () => {
           testTitle: activeTest.title,
           userId: currentUser.id,
           userSchoolConnectId: currentUser.schoolConnectId,
+          // Migration 021: the author's school, so a staff member's client-side
+          // filter can scope this attempt to their own institution. The DB
+          // trigger re-stamps it from profiles, so this is belt-and-braces.
+          institutionId: currentUser.institutionId,
           userName: currentUser.name,
           targetExam: activeTest.targetExam,
           startedAt: new Date(startTsRef.current).toISOString(),
@@ -556,6 +560,7 @@ export const CBTTestEngine: React.FC = () => {
       testTitle: activeTest.title,
       userId: currentUser.id,
       userSchoolConnectId: currentUser.schoolConnectId,
+      institutionId: currentUser.institutionId,
       userName: currentUser.name,
       targetExam: activeTest.targetExam,
       startedAt: new Date(Date.now() - (activeTest.durationMinutes * 60 - secondsRemaining) * 1000).toISOString(),

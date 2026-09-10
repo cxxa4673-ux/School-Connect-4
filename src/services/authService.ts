@@ -1446,7 +1446,19 @@ export async function verifyCurrentUserPassword(password: string): Promise<{ ok:
  * Network errors produce `valid: true` with a `transient: true` flag so the
  * caller can log but NOT sign the user out.
  */
-export async function revalidateSession(): Promise<{ valid: boolean; reason?: string; transient?: boolean }> {
+export async function revalidateSession(): Promise<{
+  valid: boolean;
+  reason?: string;
+  transient?: boolean;
+  /**
+   * True when the verdict comes from the ABSENCE of a stored Supabase session
+   * rather than from the server rejecting one. The two need different handling
+   * upstream: a server rejection means the account is gone, while "no Supabase
+   * session" is also what a Firebase/Google fallback login (which writes only
+   * `sc_auth_session`) looks like — and that session is restored on purpose.
+   */
+  noLocalSession?: boolean;
+}> {
   if (getStorageMode() !== 'supabase') return { valid: true };
   const supabase = getSupabase();
   if (!supabase) return { valid: true };
@@ -1456,7 +1468,7 @@ export async function revalidateSession(): Promise<{ valid: boolean; reason?: st
   try {
     const { data: sessionData } = await supabase.auth.getSession();
     if (!sessionData.session) {
-      return { valid: false, reason: 'No local session' };
+      return { valid: false, reason: 'No local session', noLocalSession: true };
     }
   } catch {
     // Even getSession failing is a transient issue (storage access denied etc.)
@@ -1467,16 +1479,35 @@ export async function revalidateSession(): Promise<{ valid: boolean; reason?: st
     const { data, error } = await supabase.auth.getUser();
     if (error) {
       const msg = (error.message || '').toLowerCase();
-      const code = (error as { status?: number; code?: string }).status
-        || (error as { code?: string }).code
-        || '';
-      // These errors mean the session is genuinely invalid — the user should
-      // be signed out so they can re-authenticate.
-      const isAuthError =
-        /invalid.*(token|claim|jwt|session)|user.*not found|session.*expired|not.*authenticated|email.*not confirmed/i.test(msg)
-        || code === 401
-        || code === 403;
-      if (isAuthError) {
+      const status = (error as { status?: number }).status;
+      const code = String((error as { code?: string }).code || '').toLowerCase();
+
+      // GoTrue's explicit "this session can never work again" answers. The one
+      // that matters for the dashboard-delete flow is 403 `user_deleted`,
+      // whose message is "User from sub claim in JWT does not exist" — note it
+      // does NOT contain "invalid" or "not found", so matching the MESSAGE
+      // alone silently misses it and the deleted account stays signed in.
+      //   401 → JWT expired / bad signature / no longer an active session
+      //   403 → user_deleted, user_banned, session_expired
+      //   400 → some deployments report invalid_grant for a purged refresh token
+      const DEFINITIVE_CODES = [
+        'user_deleted',
+        'user_not_found',
+        'session_not_found',
+        'session_expired',
+        'refresh_token_not_found',
+        'bad_jwt',
+        'invalid_jwt',
+      ];
+      const definitive =
+        status === 401 ||
+        status === 403 ||
+        DEFINITIVE_CODES.includes(code) ||
+        /user.*(deleted|not found|does not exist|is banned)|invalid.*(token|claim|jwt|session)|session.*(expired|not found)|refresh[_ ]token.*not found|not.*authenticated|email.*not confirmed/.test(
+          msg
+        );
+
+      if (definitive) {
         return { valid: false, reason: error.message };
       }
       // Any other error (network timeout, 500, DNS failure, etc.) is transient.
