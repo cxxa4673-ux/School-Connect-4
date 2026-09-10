@@ -185,6 +185,15 @@ export const TestResultView: React.FC = () => {
       </div>
 
       {/* AI Pro-Active Weakness Diagnostic Banner */}
+      {latestAttempt.aiAnalysisError && !latestAttempt.aiAnalysis && (
+        <div
+          role="status"
+          className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] leading-relaxed text-amber-200"
+        >
+          <span className="font-bold">AI weakness analysis nahi ho payi</span> — {latestAttempt.aiAnalysisError}. Test
+          result aur score par koi asar nahi pada; analysis baad me dobara try kiya ja sakta hai.
+        </div>
+      )}
       {latestAttempt.aiAnalysis && (
         <div className="p-5 rounded-xl bg-gradient-to-br from-indigo-950/60 via-slate-900 to-slate-900 border border-blue-500/40 shadow-xl space-y-4">
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">

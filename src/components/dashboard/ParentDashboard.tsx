@@ -36,6 +36,12 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   const [isGeneratingReport, setIsGeneratingReport] = useState(false);
   const [chatError, setChatError] = useState<string | null>(null);
   const [aiReport, setAiReport] = useState<ProgressReportResponse | null>(null);
+  /**
+   * Why the last report generation failed. It used to be console.error() only,
+   * so a parent pressed the button, watched the spinner stop, and got nothing —
+   * indistinguishable from "still working".
+   */
+  const [reportError, setReportError] = useState<string | null>(null);
 
   React.useEffect(() => {
     if (initialTab) {
@@ -94,11 +100,13 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
 
   const generateAIProgressGuard = async () => {
     setIsGeneratingReport(true);
+    setReportError(null);
     try {
       const res = await getProgressReport(childName, testAttempts, syllabus, 'parent');
       setAiReport(res);
     } catch (err) {
       console.error(err);
+      setReportError(String((err as Error)?.message || err || 'unknown error'));
     } finally {
       setIsGeneratingReport(false);
     }
@@ -350,8 +358,14 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                 disabled={isGeneratingReport}
                 className="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg"
               >
-                {isGeneratingReport ? 'Analyzing Academic Data...' : 'Generate Comprehensive Guard Report'}
+                {isGeneratingReport ? 'Analyzing Academic Data...' : reportError ? 'Retry Guard Report' : 'Generate Comprehensive Guard Report'}
               </AnimatedButton>
+
+              {reportError && (
+                <p role="alert" className="text-[11px] leading-relaxed text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2 max-w-md mx-auto">
+                  Report nahi ban paya — {reportError}
+                </p>
+              )}
             </div>
           )}
 
