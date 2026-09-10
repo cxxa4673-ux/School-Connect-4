@@ -268,7 +268,10 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
                     whileHover={answered || reduceMotion ? undefined : { scale: 1.02 }}
                     whileTap={answered || reduceMotion ? undefined : { scale: 0.97 }}
                     animate={reveal && isChosen && !reduceMotion ? { scale: [1, 1.04, 1] } : undefined}
-                    transition={buttonSpring}
+                    // A keyframe animation (1 → 1.04 → 1) must NOT use a spring:
+                    // motion throws "Only two keyframes currently supported with
+                    // spring and inertia". Tween for the pulse, spring for taps.
+                    transition={reveal && isChosen && !reduceMotion ? { duration: 0.35, ease: 'easeOut' } : buttonSpring}
                     className={`text-left text-sm rounded-xl border px-3 py-2.5 transition-colors ${tone}`}
                   >
                     <span className="font-semibold mr-2 text-slate-500">{String.fromCharCode(65 + oi)}.</span>
@@ -397,6 +400,7 @@ function ResultSkeleton() {
       exit={{ opacity: 0 }}
       className={`${cardCls} p-5 space-y-3`}
       aria-busy="true"
+      aria-live="polite"
       aria-label="AI answer aa raha hai"
     >
       {[100, 92, 78, 60].map((width, i) => (
@@ -456,7 +460,7 @@ function saveHistory(userId: string | undefined, entries: HistoryEntry[]): Histo
 // Main component
 // ---------------------------------------------------------------------------
 export const AIStudyTools: React.FC = () => {
-  const { currentUser, syllabus } = useApp();
+  const { currentUser, syllabus, testAttempts, questions } = useApp();
   const { addFlashcard } = useStudy();
   const reduceMotion = useReducedMotion();
 
@@ -514,12 +518,18 @@ export const AIStudyTools: React.FC = () => {
     () =>
       deriveSubjects(
         {
+          profileSubject: currentUser?.subject,
           profileSubjects: currentUser?.subjects,
           syllabusSubjects: (syllabus || []).map((c) => c?.subject),
+          // What the student has actually been tested on, and what the question
+          // bank holds — a new account often has an empty syllabus but a full
+          // test history, and those subjects are the ones they study.
+          attemptSubjects: (testAttempts || []).flatMap((a) => Object.keys(a?.subjectScores || {})),
+          questionSubjects: (questions || []).map((q) => q?.subject),
         },
         custom.subjects
       ),
-    [currentUser?.subjects, syllabus, custom.subjects]
+    [currentUser?.subject, currentUser?.subjects, syllabus, testAttempts, questions, custom.subjects]
   );
 
   const levels = useMemo(
@@ -1038,6 +1048,7 @@ export const AIStudyTools: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
             className="rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-200 text-sm px-4 py-3"
+            role="alert"
           >
             {error}
           </motion.div>

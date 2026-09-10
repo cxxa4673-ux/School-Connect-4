@@ -56,6 +56,20 @@ describe('deriveSubjects', () => {
     expect(list).toEqual(['physics']);
   });
 
+  it('picks up subjects the student has been tested on and questions on file', () => {
+    // A new account often has an empty syllabus but a real test history.
+    const list = deriveSubjects({
+      attemptSubjects: ['Physics', 'Chemistry'],
+      questionSubjects: ['Chemistry', 'Mathematics'],
+    });
+    expect(list).toEqual(['Physics', 'Chemistry', 'Mathematics']);
+  });
+
+  it('prefers the teacher’s own subject, then the profile list', () => {
+    const list = deriveSubjects({ profileSubject: 'Biology', profileSubjects: ['Physics'] });
+    expect(list[0]).toBe('Biology');
+  });
+
   it('drops blanks and over-long junk', () => {
     const list = deriveSubjects({ profileSubjects: ['', '   ', undefined, null, 'x'.repeat(200)] });
     expect(list).toHaveLength(1);

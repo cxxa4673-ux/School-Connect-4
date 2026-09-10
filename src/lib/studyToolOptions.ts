@@ -18,8 +18,14 @@
  */
 
 export interface StudyOptionSource {
-  /** `UserProfile.subjects` — set at onboarding. */
+  /** `UserProfile.subjects` — set at onboarding (usually only for teachers). */
   profileSubjects?: readonly (string | undefined | null)[];
+  /** `UserProfile.subject` — a teacher's single primary subject. */
+  profileSubject?: string | null;
+  /** Subject keys of `subjectScores` across the student's test attempts. */
+  attemptSubjects?: readonly (string | undefined | null)[];
+  /** Subjects of the PYQ / question bank rows on file. */
+  questionSubjects?: readonly (string | undefined | null)[];
   /** `UserProfile.standardClass` — "Class 12", "Dropper Batch", … */
   standardClass?: string | null;
   /** `UserProfile.targetExam` — "JEE Main", "NEET UG", … */
@@ -58,10 +64,18 @@ function uniquePush(list: string[], value: unknown): void {
  * additions. Empty when the app knows nothing — the UI then asks them to add
  * one rather than showing a generic hardcoded list.
  */
+/**
+ * Ordered so the most personal evidence comes first: what the student picked,
+ * what they are tracking in the syllabus, what they have actually been tested
+ * on, then their own additions.
+ */
 export function deriveSubjects(source: StudyOptionSource, custom: readonly string[] = []): string[] {
   const out: string[] = [];
+  uniquePush(out, source.profileSubject);
   (source.profileSubjects || []).forEach((s) => uniquePush(out, s));
   (source.syllabusSubjects || []).forEach((s) => uniquePush(out, s));
+  (source.attemptSubjects || []).forEach((s) => uniquePush(out, s));
+  (source.questionSubjects || []).forEach((s) => uniquePush(out, s));
   custom.forEach((s) => uniquePush(out, s));
   return out;
 }
