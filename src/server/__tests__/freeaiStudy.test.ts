@@ -122,6 +122,31 @@ describe('JSON cleanup', () => {
     expect(questions[1].answerIndex).toBe(0); // out-of-range clamped
   });
 
+  it('drops duplicate options and keeps the answer on the right one', () => {
+    const questions = normaliseQuiz(
+      {
+        questions: [
+          // The correct option ("4") is listed twice; after dedupe the answer
+          // must still be "4", not silently moved to option A.
+          { question: '2+2?', options: ['4', '4', '5', '6'], answerIndex: 1 },
+          // Every option is the same → nothing to choose between, skip it.
+          { question: 'Pick one', options: ['same', 'same', 'same'], answerIndex: 0 },
+          // Case-only repeats count as duplicates too.
+          { question: 'SI unit of force?', options: ['Newton', 'newton', 'joule'], answerIndex: 0 },
+          // Asked once already (case differs) — never ask the same thing twice.
+          { question: 'si unit of force?', options: ['N', 'J'], answerIndex: 0 },
+        ],
+      },
+      10
+    );
+
+    expect(questions).toHaveLength(2);
+    expect(questions[0].options).toEqual(['4', '5', '6']);
+    expect(questions[0].options[questions[0].answerIndex]).toBe('4');
+    expect(questions[1].options).toEqual(['Newton', 'joule']);
+    expect(questions[1].options[questions[1].answerIndex]).toBe('Newton');
+  });
+
   it('caps the number of questions at what was asked for', () => {
     const many = Array.from({ length: 10 }, (_, i) => ({
       question: `Q${i}`,

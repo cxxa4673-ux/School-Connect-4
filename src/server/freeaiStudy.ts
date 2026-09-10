@@ -238,14 +238,40 @@ async function postChat(
 export function normaliseQuiz(parsed: any, wanted: number): StudyQuizQuestion[] {
   const raw = Array.isArray(parsed?.questions) ? parsed.questions : [];
   const out: StudyQuizQuestion[] = [];
+  // A model that gets stuck will happily return the same question twice; a
+  // student should never be asked the same thing twice in one quiz.
+  const asked = new Set<string>();
   for (const item of raw) {
     const question = String(item?.question ?? '').trim();
-    const options = Array.isArray(item?.options)
-      ? item.options.map((o: unknown) => String(o ?? '').trim()).filter(Boolean)
-      : [];
+    const rawOptions = Array.isArray(item?.options) ? item.options.map((o: unknown) => String(o ?? '').trim()) : [];
+
+    // Models repeat themselves ("4", "4", "5"), which makes the question
+    // unanswerable no matter which duplicate the student picks. Drop repeats,
+    // remembering where each kept option came from so the correct answer can be
+    // re-pointed at its surviving copy.
+    const seen = new Set<string>();
+    const options: string[] = [];
+    const remap = new Map<number, number>();
+    rawOptions.forEach((text: string, index: number) => {
+      if (!text) return;
+      const key = text.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      options.push(text);
+      remap.set(index, options.length - 1);
+    });
+
     if (!question || options.length < 2) continue;
-    let answerIndex = Number(item?.answerIndex);
-    if (!Number.isInteger(answerIndex) || answerIndex < 0 || answerIndex >= options.length) answerIndex = 0;
+    if (asked.has(question.toLowerCase())) continue;
+
+    const rawAnswer = Number(item?.answerIndex);
+    const validRaw = Number.isInteger(rawAnswer) && rawAnswer >= 0 && rawAnswer < rawOptions.length;
+    // If the marked option was itself a duplicate, point at the kept copy of
+    // the same text rather than silently falling back to option A.
+    const duplicateOf = validRaw ? remap.get(rawOptions.indexOf(rawOptions[rawAnswer])) : undefined;
+    const answerIndex = validRaw ? (remap.get(rawAnswer) ?? duplicateOf ?? 0) : 0;
+
+    asked.add(question.toLowerCase());
     out.push({
       question,
       options: options.slice(0, 6),

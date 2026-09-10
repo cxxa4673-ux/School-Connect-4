@@ -37,7 +37,7 @@ export const AITools: React.FC = () => {
     try {
       const blob = await freeaiTts(ttsText);
       setTtsUrl((old) => { if (old) URL.revokeObjectURL(old); return URL.createObjectURL(blob); });
-    } catch (e) { setError(String((e as Error).message)); }
+    } catch (e) { setError(String((e as Error)?.message || e || 'unknown error')); }
     finally { setBusyTts(false); }
   };
 
@@ -48,7 +48,7 @@ export const AITools: React.FC = () => {
       const url = data.url || data.images?.[0] || data.image || null;
       setImgUrl(typeof url === 'string' ? url : null);
       if (!url) setError('Provider se image URL nahi mila.');
-    } catch (e) { setError(String((e as Error).message)); }
+    } catch (e) { setError(String((e as Error)?.message || e || 'unknown error')); }
     finally { setBusyImg(false); }
   };
 
@@ -57,7 +57,7 @@ export const AITools: React.FC = () => {
     try {
       const data = await freeaiTranslate(trText, trTarget);
       setTrOut(data.translated || data.translation || data.text || JSON.stringify(data));
-    } catch (e) { setError(String((e as Error).message)); }
+    } catch (e) { setError(String((e as Error)?.message || e || 'unknown error')); }
     finally { setBusyTr(false); }
   };
 
