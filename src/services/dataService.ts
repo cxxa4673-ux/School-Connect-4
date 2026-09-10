@@ -87,7 +87,57 @@ const SOFT_DELETE_TABLES: ReadonlySet<string> = new Set([
  * SOFT_DELETE_TABLES blindly we remember which read source actually answered,
  * and drop the filter for that source only.
  */
-const readSourcesWithoutDeletedAt = new Set<string>();
+/**
+ * The probe is persisted (source → discovery timestamp) because without that,
+ * every fresh page load fired ONE guaranteed-400 request
+ * (`questions_safe?...&deleted_at=is.null`) before the runtime probe caught
+ * it — a scary red console error per boot. After NO_DELETED_AT_REPROBE_MS we
+ * re-probe once automatically, so if migration 019 is applied later the
+ * soft-delete filter comes back on its own instead of being stuck off.
+ */
+const NO_DELETED_AT_STORAGE_KEY = 'sc_no_deleted_at_sources_v1';
+const NO_DELETED_AT_REPROBE_MS = 24 * 60 * 60 * 1000;
+
+const readSourcesWithoutDeletedAt = new Map<string, number>(
+  ((): [string, number][] => {
+    try {
+      if (typeof localStorage === 'undefined') return [];
+      const parsed = JSON.parse(localStorage.getItem(NO_DELETED_AT_STORAGE_KEY) || 'null');
+      if (!parsed || typeof parsed !== 'object') return [];
+      return Object.entries(parsed).map(([k, v]) => [k, Number(v)] as [string, number]);
+    } catch {
+      return [];
+    }
+  })()
+);
+
+function persistReadSourcesWithoutDeletedAt(): void {
+  try {
+    if (typeof localStorage === 'undefined') return;
+    localStorage.setItem(NO_DELETED_AT_STORAGE_KEY, JSON.stringify(Object.fromEntries(readSourcesWithoutDeletedAt)));
+  } catch {
+    /* storage full/denied — the in-memory probe still covers this session */
+  }
+}
+
+/** True when this read source is KNOWN (recently probed) to lack deleted_at. */
+function readSourceLacksDeletedAt(source: string): boolean {
+  const at = readSourcesWithoutDeletedAt.get(source);
+  if (!at) return false;
+  if (Date.now() - at > NO_DELETED_AT_REPROBE_MS) {
+    // Stale knowledge: forget it and let one live probe re-check the schema
+    // (the operator may have applied migration 019 meanwhile).
+    readSourcesWithoutDeletedAt.delete(source);
+    persistReadSourcesWithoutDeletedAt();
+    return false;
+  }
+  return true;
+}
+
+function markReadSourceWithoutDeletedAt(source: string): void {
+  readSourcesWithoutDeletedAt.set(source, Date.now());
+  persistReadSourcesWithoutDeletedAt();
+}
 
 /**
  * True when a failed query named a column the read source does not have.
@@ -105,6 +155,11 @@ export function isMissingColumnError(message: unknown, column: string): boolean 
 /** Test hook — forgets every runtime probe so each case starts clean. */
 export function __resetSoftDeleteProbeForTests(): void {
   readSourcesWithoutDeletedAt.clear();
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.removeItem(NO_DELETED_AT_STORAGE_KEY);
+  } catch {
+    /* ignore */
+  }
 }
 
 /** Top-level fields we allow writing to each table (camelCase as used in the app). */
@@ -588,7 +643,7 @@ export async function fetchCollection<RowType>(
   // thing we actually read from exposes `deleted_at`. Views can be narrower than
   // their table (see readSourcesWithoutDeletedAt).
   let wantSoftDeleteFilter =
-    SOFT_DELETE_TABLES.has(table) && !readSourcesWithoutDeletedAt.has(readSource);
+    SOFT_DELETE_TABLES.has(table) && !readSourceLacksDeletedAt(readSource);
 
   try {
     // M11: the old `.limit(1000)` silently dropped every row past the first
@@ -624,7 +679,7 @@ export async function fetchCollection<RowType>(
       // migration 019). Retry once without the filter so the app still gets its
       // rows, then stop asking for that column on every later request.
       if (error && wantSoftDeleteFilter && isMissingColumnError(error.message, 'deleted_at')) {
-        readSourcesWithoutDeletedAt.add(readSource);
+        markReadSourceWithoutDeletedAt(readSource);
         wantSoftDeleteFilter = false;
         if (import.meta.env.DEV) {
           console.warn(
