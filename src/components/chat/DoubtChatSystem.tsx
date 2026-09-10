@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo, useLayoutEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { SubjectName, ChatChannelType, ChatAttachment } from '../../types';
-import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, MessageSquare } from 'lucide-react';
+import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, AlertTriangle, MessageSquare } from 'lucide-react';
 import { AudioPlayerBubble } from './AudioPlayerBubble';
 import { MediaLightboxModal } from './MediaLightboxModal';
 import { refreshUploadUrl, uploadChatFile, validateUploadFile } from '../../services/uploadService';
@@ -25,6 +25,10 @@ export const DoubtChatSystem: React.FC = () => {
     setActiveChannelId,
     chatMessages,
     sendMessage,
+    failedMessageIds,
+    chatSyncError,
+    retryChatSync,
+    chatRealtimeStatus,
     resolveDoubt,
     questions,
     openChatWithTeacherForParent,
@@ -49,6 +53,10 @@ export const DoubtChatSystem: React.FC = () => {
     (ch.participantIds || []).some((id) => id !== currentUser.id && onlineSet.has(id));
 
   const [searchQuery, setSearchQuery] = useState('');
+
+  // Own messages the server rejected — they exist on this device only, so the
+  // bubble says so instead of looking delivered.
+  const failedSet = useMemo(() => new Set(failedMessageIds || []), [failedMessageIds]);
   
   // Tab state dynamically typed based on active role
   const [studentTab, setStudentTab] = useState<'all' | 'teachers' | 'groups' | 'classmates' | 'family'>('all');
@@ -135,7 +143,7 @@ export const DoubtChatSystem: React.FC = () => {
       if (currentUser.role === 'student') {
         // Students see: their teachers, class groups, peer classmates, family
         const isParticipant =
-          ch.participantIds.includes(currentUser.id) ||
+          ch.participantIds?.includes(currentUser.id) ||
           ch.type === 'student_teacher' ||
           ch.type === 'class_group' ||
           ch.type === 'student_parent' ||
@@ -152,7 +160,7 @@ export const DoubtChatSystem: React.FC = () => {
         // Parents ONLY see: their child's teachers and their child's direct channel
         const isParentRelevant =
           ch.type === 'parent_teacher' ||
-          (ch.type === 'student_teacher' && ch.participantIds.includes(currentUser.id)) ||
+          (ch.type === 'student_teacher' && ch.participantIds?.includes(currentUser.id)) ||
           ch.type === 'student_parent';
 
         if (!isParentRelevant) return false;
@@ -1144,13 +1152,46 @@ export const DoubtChatSystem: React.FC = () => {
                       </h3>
                       {getChannelBadge(activeChannel.type, activeChannel.subject, activeChannel.standardClass)}
                     </div>
-                    <p className="text-[11px] text-slate-400 truncate">
-                      {activeChannel.subtitle ||
-                        (isPeerOnline(activeChannel)
-                          ? 'Active now'
-                          : chatMessages[activeChannel.id]?.length
-                          ? `Last message ${chatMessages[activeChannel.id][chatMessages[activeChannel.id].length - 1].timestamp || ''}`.trim()
-                          : 'No messages yet')}
+                    <p className="text-[11px] text-slate-400 flex items-center gap-1.5 min-w-0">
+                      {/* Delivery transport: instant (Realtime) or a few seconds
+                          (the fallback poll). Nothing at all in local mode —
+                          there is no server to be connected to. */}
+                      {chatRealtimeStatus !== 'local' && (
+                      <>
+                      <span
+                        className={`inline-block w-1.5 h-1.5 rounded-full shrink-0 ${
+                          chatRealtimeStatus === 'live'
+                            ? 'bg-emerald-500'
+                            : chatRealtimeStatus === 'offline'
+                            ? 'bg-amber-500'
+                            : 'bg-slate-500'
+                        }`}
+                        title={
+                          chatRealtimeStatus === 'live'
+                            ? 'Live — messages arrive instantly'
+                            : chatRealtimeStatus === 'offline'
+                            ? 'Realtime unavailable — messages arrive within a few seconds'
+                            : 'Connecting…'
+                        }
+                      />
+                      <span className="shrink-0">
+                        {chatRealtimeStatus === 'live'
+                          ? 'Live'
+                          : chatRealtimeStatus === 'offline'
+                          ? 'Syncing every few seconds'
+                          : 'Connecting…'}
+                      </span>
+                      </>
+                      )}
+                      <span className={chatRealtimeStatus === 'local' ? 'hidden' : 'text-slate-600 shrink-0'}>•</span>
+                      <span className="truncate">
+                        {activeChannel.subtitle ||
+                          (isPeerOnline(activeChannel)
+                            ? 'Active now'
+                            : chatMessages[activeChannel.id]?.length
+                            ? `Last message ${chatMessages[activeChannel.id][chatMessages[activeChannel.id].length - 1].timestamp || ''}`.trim()
+                            : 'No messages yet')}
+                      </span>
                     </p>
                   </div>
                 </div>
@@ -1506,11 +1547,28 @@ export const DoubtChatSystem: React.FC = () => {
                                 </button>
                               </span>
                             )}
-                            {isMine && (
-                              <span title="Read status unavailable" aria-label="Read status unavailable">
-                                <Check className="w-3 h-3 text-slate-400" />
-                              </span>
-                            )}
+                            {isMine &&
+                              (failedSet.has(msg.id) ? (
+                                <span
+                                  className="flex items-center gap-1 text-rose-200"
+                                  title="Not delivered — this message never reached the server"
+                                  aria-label="Not delivered"
+                                >
+                                  <AlertTriangle className="w-3 h-3 text-rose-300" />
+                                  <span className="text-[9px] font-bold uppercase tracking-wide">Not sent</span>
+                                  <button
+                                    type="button"
+                                    onClick={retryChatSync}
+                                    className="underline decoration-dotted hover:text-white"
+                                  >
+                                    Retry
+                                  </button>
+                                </span>
+                              ) : (
+                                <span title="Delivered to the server" aria-label="Delivered">
+                                  <Check className="w-3 h-3 text-emerald-300" />
+                                </span>
+                              ))}
                           </div>
                         </div>
 
@@ -1597,6 +1655,24 @@ export const DoubtChatSystem: React.FC = () => {
                     </button>
                   </div>
                 )}
+                {/* Delivery failure — the other person did NOT get these */}
+                {chatSyncError && (
+                  <div className="flex items-center gap-2.5 p-2.5 mb-2 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-200 text-[11px]">
+                    <AlertTriangle className="w-4 h-4 text-rose-300 shrink-0" />
+                    <p className="flex-1 min-w-0">
+                      <strong>Message not delivered.</strong> {chatSyncError.message} It is saved on
+                      this device — retry when the connection is back.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={retryChatSync}
+                      className="shrink-0 px-2.5 py-1 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white text-[11px] font-bold"
+                    >
+                      Retry
+                    </button>
+                  </div>
+                )}
+
                 {/* Voice Note Recording Live Bar */}
                 {isVoiceRecording ? (
                   <div className="flex items-center justify-between gap-3 p-2 bg-rose-950/60 border border-rose-500/40 rounded-2xl animate-pulse">

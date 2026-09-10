@@ -254,14 +254,75 @@ export function stripEmbeddedAnswers(
   });
 }
 
+/**
+ * Columns the LIVE database told us it does not have.
+ *
+ * Why this exists: a deployment can be one migration behind (or the operator
+ * never ran the newest one). Every write to that table then failed with
+ * "Could not find the 'sent_at_iso' column of 'chat_messages' in the schema
+ * cache" — and because `upsertCollection` is fire-and-forget, the whole chat
+ * silently stopped persisting: you could create a conversation and type into
+ * it, the bubble showed up locally, and the other person received nothing.
+ *
+ * So instead of failing forever we remember the column, drop it from every
+ * later payload for that table, and retry once. The app degrades to the older
+ * schema instead of breaking an entire feature.
+ */
+const unsupportedColumns = new Map<string, Set<string>>();
+
+/** Test hook — forget every runtime probe so each case starts clean. */
+export function __resetUnsupportedColumnsForTests(): void {
+  unsupportedColumns.clear();
+}
+
+/** Columns currently being skipped for a table (snake_case). Diagnostics only. */
+export function getUnsupportedColumns(table: string): string[] {
+  return [...(unsupportedColumns.get(table) || [])];
+}
+
+function markColumnUnsupported(table: string, column: string): void {
+  const set = unsupportedColumns.get(table) || new Set<string>();
+  set.add(column);
+  unsupportedColumns.set(table, set);
+}
+
+/**
+ * Pull the offending column out of a Postgres/PostgREST "unknown column" error.
+ *
+ * Both real wordings are handled (verified against live PostgREST output):
+ *   PostgREST    → `Could not find the 'sent_at_iso' column of 'chat_messages'
+ *                   in the schema cache`
+ *   raw Postgres → `column chat_messages.sent_at_iso does not exist`
+ *                  `column "sent_at_iso" does not exist`
+ */
+export function parseMissingColumn(message: unknown): string | null {
+  const text = String(message || '');
+  if (!/does not exist|could not find/i.test(text)) return null;
+  const patterns = [
+    /Could not find the '([^']+)' column/i,
+    /column\s+[A-Za-z_][A-Za-z0-9_]*\.([A-Za-z_][A-Za-z0-9_]*)\s+does not exist/i,
+    /column\s+([A-Za-z_][A-Za-z0-9_]*)\s+does not exist/i,
+    /column\s+"([^"]+)"\s+does not exist/i,
+  ];
+  for (const re of patterns) {
+    const m = text.match(re);
+    if (m && m[1]) return m[1].trim();
+  }
+  return null;
+}
+
 function rowToDb<RowType extends Record<string, unknown>>(
   collection: CollectionKey,
   row: RowType
 ): Record<string, unknown> {
   const allowed = new Set(WRITABLE_COLUMNS[collection]?.map(toSnake) || []);
+  const dropped = unsupportedColumns.get(TABLE_MAP[collection]);
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(row)) {
     const snake = toSnake(key);
+    // A column the live schema does not have is skipped — see
+    // `unsupportedColumns`. Sending it would reject the ENTIRE batch.
+    if (dropped && dropped.has(snake)) continue;
     if (allowed.has(snake) && value !== undefined) {
       // M12: tests rows are world-readable, so the embedded `questions` copy
       // must NEVER carry answer-key fields (migration 016 scrubbed the stored
@@ -285,12 +346,25 @@ function dbToRow<RowType>(row: Record<string, unknown>): RowType {
   return out as RowType;
 }
 
-/** Persist a batch of rows to the backend. Fire-and-forget, never throws to the UI. */
-export async function upsertCollection<RowType extends Record<string, unknown>>(
+/** Outcome of a write-through. `skipped` = nothing was sent (local mode / signed out). */
+export interface UpsertResult {
+  ok: boolean;
+  skipped?: boolean;
+  error?: string;
+}
+
+/**
+ * Persist a batch of rows to the backend and REPORT what happened.
+ *
+ * Same fire-and-forget contract as `upsertCollection` (never throws, never
+ * blocks the UI) but callers that must know whether the write landed — chat
+ * delivery status, for one — can read the result.
+ */
+export async function upsertCollectionResult<RowType extends Record<string, unknown>>(
   collection: CollectionKey,
   rows: RowType[]
-): Promise<void> {
-  if (getStorageMode() !== 'supabase' || rows.length === 0) return;
+): Promise<UpsertResult> {
+  if (getStorageMode() !== 'supabase' || rows.length === 0) return { ok: true, skipped: true };
 
   // Start the write-through acknowledgement synchronously (before any await) so
   // the UI shows 'syncing' immediately — the same contract ProfileModal relies
@@ -301,7 +375,7 @@ export async function upsertCollection<RowType extends Record<string, unknown>>(
   const complete = (status: 'synced' | 'error') => finish.forEach((done) => done(status));
 
   const supabase = getSupabase();
-  if (!supabase) { complete('error'); return; }
+  if (!supabase) { complete('error'); return { ok: false, error: 'No backend configured.' }; }
 
   // A write to the real backend is only valid with an authenticated Supabase
   // session. Without one (a signed-out visitor on the login page) `auth.uid()`
@@ -320,30 +394,65 @@ export async function upsertCollection<RowType extends Record<string, unknown>>(
     // session; skip safely rather than fire a guaranteed-rejected write.
     hasSession = false;
   }
-  if (!hasSession) { complete('error'); return; }
+  if (!hasSession) { complete('error'); return { ok: false, skipped: true, error: 'Not signed in.' }; }
 
   const table = TABLE_MAP[collection];
-  const payload = rows.map((r) => rowToDb(collection, r));
 
-  try {
-    const { error } = await supabase.from(table).upsert(payload, { onConflict: 'id' });
-    if (error) {
+  // One retry per unknown column, bounded so a pathological schema can never
+  // loop. Each retry rewrites the payload through `rowToDb`, which now skips
+  // every column the live database has told us it does not have.
+  const MAX_COLUMN_RETRIES = 8;
+  for (let attempt = 0; ; attempt++) {
+    const payload = rows.map((r) => rowToDb(collection, r));
+
+    try {
+      const { error } = await supabase.from(table).upsert(payload, { onConflict: 'id' });
+      if (!error) {
+        clearCollectionError(table);
+        complete('synced');
+        return { ok: true };
+      }
+
       // supabase-js does NOT throw on a 4xx — without this check a rejected
-      // batch (e.g. an unknown column) failed silently forever. Still never
-      // crash the UI; the localStorage cache keeps the app working.
+      // batch (e.g. an unknown column) failed silently forever.
+      const missing = parseMissingColumn(error.message);
+      const isOurs =
+        missing !== null &&
+        attempt < MAX_COLUMN_RETRIES &&
+        payload.some((row) => Object.prototype.hasOwnProperty.call(row, missing));
+
+      if (isOurs) {
+        // The deployment's schema is behind this client (a migration was never
+        // applied). Drop that one column and write everything else, instead of
+        // losing the whole batch — this is what silently killed chat sync.
+        markColumnUnsupported(table, missing as string);
+        console.warn(
+          `[dataService] ${table} has no column "${missing}" (migration missing?) — retrying without it.`
+        );
+        continue;
+      }
+
       recordCollectionError(table, error.message);
       complete('error');
       console.warn(`[dataService] Upsert to ${table} rejected:`, error.message);
-    } else {
-      clearCollectionError(table);
-      complete('synced');
+      return { ok: false, error: error.message };
+    } catch (err) {
+      // Never let a backend failure crash the UI — it's just a sync issue.
+      const message = err instanceof Error ? err.message : 'Could not sync changes.';
+      complete('error');
+      recordCollectionError(table, message);
+      console.warn(`[dataService] Upsert to ${table} failed:`, err);
+      return { ok: false, error: message };
     }
-  } catch (err) {
-    // Never let a backend failure crash the UI — it's just a sync issue.
-    complete('error');
-    recordCollectionError(table, err instanceof Error ? err.message : 'Could not sync changes.');
-    console.warn(`[dataService] Upsert to ${table} failed:`, err);
   }
+}
+
+/** Persist a batch of rows to the backend. Fire-and-forget, never throws to the UI. */
+export async function upsertCollection<RowType extends Record<string, unknown>>(
+  collection: CollectionKey,
+  rows: RowType[]
+): Promise<void> {
+  await upsertCollectionResult(collection, rows);
 }
 
 /**

@@ -63,8 +63,20 @@ function snakeToCamelRow(row: Record<string, unknown>): Record<string, unknown> 
  * Returns an unsubscribe function — call it on unmount to avoid leaking the
  * Realtime socket/channel.
  */
+/**
+ * Map a Realtime channel status onto the three states the UI can explain.
+ * Anything that is not a healthy subscription means the socket is not carrying
+ * chat traffic, so the app falls back to polling and says so.
+ */
+export function realtimeStatusLabel(status: string): 'live' | 'connecting' | 'offline' {
+  if (status === 'SUBSCRIBED') return 'live';
+  if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') return 'offline';
+  return 'connecting';
+}
+
 export function subscribeToChatMessages(
-  onEvent: (message: ChatMessage, event: 'INSERT' | 'UPDATE') => void
+  onEvent: (message: ChatMessage, event: 'INSERT' | 'UPDATE') => void,
+  onStatus?: (status: 'live' | 'connecting' | 'offline') => void
 ): () => void {
   const supabase = getSupabase();
   if (!supabase) return () => {};
@@ -94,7 +106,7 @@ export function subscribeToChatMessages(
   channel
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_messages' }, (p) => handle(p, 'INSERT'))
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'chat_messages' }, (p) => handle(p, 'UPDATE'))
-    .subscribe();
+    .subscribe((status) => onStatus?.(realtimeStatusLabel(status)));
 
   return () => {
     supabase.removeChannel(channel);
@@ -114,7 +126,10 @@ export function subscribeToChatMessages(
  *
  * Returns an unsubscribe function.
  */
-export function subscribeToNewChannels(onChannel: (channel: ChatChannel) => void): () => void {
+export function subscribeToNewChannels(
+  onChannel: (channel: ChatChannel) => void,
+  onStatus?: (status: 'live' | 'connecting' | 'offline') => void
+): () => void {
   const supabase = getSupabase();
   if (!supabase) return () => {};
 
@@ -126,7 +141,7 @@ export function subscribeToNewChannels(onChannel: (channel: ChatChannel) => void
   channel
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_channels' }, handle)
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'chat_channels' }, handle)
-    .subscribe();
+    .subscribe((status) => onStatus?.(realtimeStatusLabel(status)));
 
   return () => {
     supabase.removeChannel(channel);

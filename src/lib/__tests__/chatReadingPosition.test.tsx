@@ -38,7 +38,9 @@ describe('Chat reading position and receipt honesty',()=>{
  });
  it('does not infer Seen from a later reply and preserves message submission',()=>{
   mount();expect(screen.queryByTitle('Seen by the other side')).toBeNull();
-  expect(screen.getByTitle('Read status unavailable')).toBeTruthy();
+  // The tick only ever claims what is actually known: the message reached the
+  // server. Read receipts do not exist, so nothing is shown as "Seen".
+  expect(screen.getAllByTitle('Delivered to the server').length).toBeGreaterThan(0);
   fireEvent.change(screen.getByLabelText('Message'),{target:{value:'My doubt'}});
   fireEvent.submit(screen.getByLabelText('Message').closest('form')!);
   expect(state.sendMessage).toHaveBeenCalledWith('thread','My doubt',undefined,expect.any(Object));
