@@ -49,9 +49,20 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAMES.APP_SHELL)
-      .then((cache) => cache.addAll(APP_SHELL_FILES))
-      .then(() => self.skipWaiting())
+      .then(async (cache) => {
+        // Per-file (not cache.addAll, which is all-or-nothing): one missing
+        // or slow URL must never fail the whole install — and whatever
+        // happens, skipWaiting() below must still run. The old addAll →
+        // catch-without-skipWaiting shape stranded the worker in "waiting"
+        // forever, so updates never activated for returning users.
+        const results = await Promise.allSettled(APP_SHELL_FILES.map((url) => cache.add(url)));
+        const failed = results.filter((r) => r.status === 'rejected').length;
+        if (failed > 0) {
+          console.warn(`[sw] ${failed} app-shell file(s) could not be pre-cached; continuing anyway`);
+        }
+      })
       .catch((error) => console.warn('[sw] precache failed (non-fatal):', error))
+      .then(() => self.skipWaiting())
   );
 });
 

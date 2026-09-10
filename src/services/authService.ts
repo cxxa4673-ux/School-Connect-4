@@ -123,6 +123,19 @@ export interface AuthResult {
   /** The server matched an EXISTING account (login OTP) rather than minting one. */
   newAccount?: boolean;
   /**
+   * This email already has an UNCONFIRMED signup from this device with a
+   * different name/role (signup only). The caller must route to the
+   * confirmation-code screen (like needsConfirmation) WITHOUT overwriting the
+   * first attempt's identity — one email makes one account.
+   */
+  alreadyPending?: boolean;
+  /**
+   * Human-readable success/info text (used with needsConfirmation /
+   * alreadyPending). Kept separate from `error` so the UI can style guidance
+   * as guidance instead of a failure.
+   */
+  message?: string;
+  /**
    * Demo/local mode ONLY: the confirmation code itself, so the UI can show a
    * "demo inbox" chip (there is no real mailbox without an email provider).
    * Never set in supabase mode.
@@ -497,25 +510,104 @@ function mapProfileRow(p: Record<string, unknown>): UserProfile {
 }
 
 /** Persist the typed sign-up name so a DIFFERENT device can repair the profile name. */
-function writePendingSignup(email: string, name: string): void {
+/** A signup attempt parked on THIS device while its email is unconfirmed. */
+export interface PendingSignup {
+  email: string;
+  name: string;
+  role?: UserRole;
+  accountType?: 'independent' | 'institution';
+  /** Epoch ms when the attempt was parked (0 = written by an older build). */
+  at?: number;
+}
+
+/**
+ * How long a parked signup blocks a DIFFERENT identity for the same email.
+ * Past this the attempt counts as abandoned and a fresh signup may replace it —
+ * otherwise a user who never confirmed could never correct a typo'd name.
+ */
+const PENDING_IDENTITY_TTL_MS = 24 * 60 * 60 * 1000;
+
+function writePendingSignup(email: string, name: string, role?: UserRole, accountType?: PendingSignup['accountType']): void {
   try {
-    localStorage.setItem(PENDING_SIGNUP_KEY, JSON.stringify({ email: email.trim().toLowerCase(), name: name.trim() }));
+    const payload: PendingSignup = {
+      email: email.trim().toLowerCase(),
+      name: name.trim(),
+      at: Date.now(),
+    };
+    if (role) payload.role = role;
+    if (accountType) payload.accountType = accountType;
+    localStorage.setItem(PENDING_SIGNUP_KEY, JSON.stringify(payload));
   } catch {
     /* ignore */
   }
 }
 
 /** Read the pending sign-up payload written at sign-up on THIS device. */
-function readPendingSignup(): { email: string; name: string } | null {
+function readPendingSignup(): PendingSignup | null {
   try {
     const raw = localStorage.getItem(PENDING_SIGNUP_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (parsed && typeof parsed.email === 'string' && typeof parsed.name === 'string') return parsed;
+    const parsed = JSON.parse(raw) as Partial<PendingSignup> | null;
+    if (parsed && typeof parsed.email === 'string' && typeof parsed.name === 'string') {
+      return {
+        email: parsed.email,
+        name: parsed.name,
+        role: typeof parsed.role === 'string' ? (parsed.role as UserRole) : undefined,
+        accountType: parsed.accountType === 'independent' || parsed.accountType === 'institution' ? parsed.accountType : undefined,
+        at: typeof parsed.at === 'number' && Number.isFinite(parsed.at) ? parsed.at : 0,
+      };
+    }
     return null;
   } catch {
     return null;
   }
+}
+
+/**
+ * The parked signup for `email`, or null when there is none, it belongs to a
+ * DIFFERENT email, or it is older than the identity TTL (abandoned).
+ *
+ * The email gate matters: `ensureProfile` used to apply the parked name to
+ * WHATEVER account signed in next, so a parent-signup attempt for one address
+ * could rename a student's account on another. A parked payload is evidence
+ * about exactly one email address — never a global "latest typed name".
+ */
+export function readPendingSignupFor(email: string): PendingSignup | null {
+  const clean = String(email || '').trim().toLowerCase();
+  if (!clean) return null;
+  const pending = readPendingSignup();
+  if (!pending) return null;
+  if (pending.email.trim().toLowerCase() !== clean) return null;
+  const at = typeof pending.at === 'number' ? pending.at : 0;
+  if (at > 0 && Date.now() - at > PENDING_IDENTITY_TTL_MS) return null;
+  // Payloads written before `at` existed (at === 0): fresh enough to repair a
+  // name, but never fresh enough to BLOCK a new signup (see signup()).
+  return pending;
+}
+
+/**
+ * True when a parked, still-fresh signup already claims `email` with a
+ * different identity (name or role) than `payload`. Re-signing-up then would
+ * build a MIXED account (first attempt's role + second attempt's name), which
+ * is exactly the "role student raha, naam parent wala ho gaya" bug.
+ */
+function pendingIdentityConflict(email: string, payload: SignupPayload): PendingSignup | null {
+  const pending = readPendingSignupFor(email);
+  if (!pending || !pending.at) return null; // none, or a legacy payload that cannot block
+  const sameName = pending.name.trim().toLowerCase() === payload.name.trim().toLowerCase();
+  const sameRole = !pending.role || pending.role === payload.role;
+  const sameAccountType = !pending.accountType || pending.accountType === payload.accountType;
+  return sameName && sameRole && sameAccountType ? null : pending;
+}
+
+/** Guidance shown when one email is (re-)used for a second identity. */
+function alreadyPendingMessage(): string {
+  return (
+    'This email already has a signup waiting for confirmation. One email makes one account — ' +
+    'check your inbox for the confirmation code and finish that signup first ' +
+    '(or just sign in if you already confirmed it on another device). ' +
+    'A parent account needs its own email address, then link your child from the Parent Dashboard.'
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -539,10 +631,17 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
     return { ok: false, error: 'Please enter your full name.' };
   }
 
-  // Keep the typed name so the confirmation device can repair a placeholder name.
-  writePendingSignup(email, payload.name);
-
   if (getStorageMode() === 'supabase') {
+    // One email = one account: a fresh parked signup with a DIFFERENT
+    // name/role blocks this retry BEFORE any backend call. Proceeding would
+    // park the new name over the old one while the server keeps the FIRST
+    // attempt's role — the mixed account ("role student raha, naam parent
+    // wala") this guard exists to prevent. (Local mode checks the record
+    // itself below, where the registry — not the parked payload — is truth.)
+    const conflict = pendingIdentityConflict(email, payload);
+    if (conflict) {
+      return { ok: true, needsConfirmation: true, alreadyPending: true, message: alreadyPendingMessage() };
+    }
     const supabase = getSupabase();
     if (!supabase) return { ok: false, error: 'Supabase is not reachable.' };
     try {
@@ -569,6 +668,10 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
       // trade-off.)
       const identities = (data.user as unknown as { identities?: unknown }).identities;
       if (Array.isArray(identities) && identities.length === 0) {
+        // The account is real and confirmed: a parked payload for this email
+        // is either stale or from this very attempt — either way it must not
+        // survive to "repair" (clobber) the existing account's name later.
+        clearPendingSignup(email);
         return {
           ok: false,
           accountExists: true,
@@ -578,12 +681,19 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
 
       // Email confirmation is enabled → no session yet.
       if (!data.session) {
+        // Park the typed identity ONLY now that this attempt is the live one
+        // (no conflict above, no duplicate here), so a failed/duplicate
+        // signup can never overwrite another attempt's name.
+        writePendingSignup(email, payload.name, payload.role, payload.accountType);
         return { ok: true, needsConfirmation: true };
       }
 
       const profile = buildProfile(payload, data.user.id);
       await upsertCollection('currentUser', [profile as unknown as Record<string, unknown>]);
       writeSession(JSON.stringify({ mode: 'supabase', userId: data.user.id, email }));
+      // Immediate session (confirmation disabled): the account exists, so any
+      // parked payload for it is consumed, not left to haunt a later flow.
+      clearPendingSignup(email);
       return { ok: true, user: profile };
     } catch (err) {
       return { ok: false, error: (err as Error)?.message || 'Sign up failed.' };
@@ -596,12 +706,28 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
   // accepts the 6-digit code, mirroring Supabase's "Confirm email" behaviour.
   const existing = readDemoAccounts()[email];
   if (existing && existing.confirmed) {
+    clearPendingSignup(email);
     return { ok: false, accountExists: true, error: 'An account with this email already exists. Sign in instead.' };
   }
-  // An unconfirmed account may re-sign-up (same as Supabase letting you retry):
-  // the record is refreshed and a fresh code is minted.
+  if (existing && !existing.confirmed) {
+    // Same rule as Supabase mode, enforced against the record itself: an
+    // unconfirmed retry with a DIFFERENT name/role must not overwrite the
+    // first attempt (that silently flipped names, roles, passwords and even
+    // the user id). An identical retry re-mints the code, as before.
+    const sameIdentity =
+      existing.profile.name.trim().toLowerCase() === payload.name.trim().toLowerCase() &&
+      existing.profile.role === payload.role &&
+      existing.profile.accountType === payload.accountType;
+    if (!sameIdentity) {
+      return { ok: true, needsConfirmation: true, alreadyPending: true, message: alreadyPendingMessage() };
+    }
+  }
+  // An unconfirmed account may re-sign-up with the SAME identity (same as
+  // Supabase letting you retry): the record is refreshed and a fresh code is
+  // minted.
   const profile = buildProfile(payload);
   await saveDemoAccount(email, profile, payload.password, existing, false);
+  writePendingSignup(email, payload.name, payload.role, payload.accountType);
   const code = issueLocalConfirmationCode(email);
   return { ok: true, needsConfirmation: true, devOtp: code };
 }
@@ -626,6 +752,10 @@ export async function signin(email: string, password: string): Promise<AuthResul
       if (!data.user) return { ok: false, error: 'Sign in failed.' };
 
       const profile = await ensureProfile(data.user.id, data.user.email || cleanEmail, data.user.user_metadata);
+      // The profile hydrated (any pending-name repair already applied above),
+      // so consume the parked payload — but ONLY on success. If hydration
+      // failed (offline/RLS), the payload must survive for the retry.
+      if (profile) clearPendingSignup(cleanEmail);
       return { ok: true, user: profile || undefined };
     } catch (err) {
       return { ok: false, error: (err as Error)?.message || 'Sign in failed.' };
@@ -1210,10 +1340,14 @@ export async function ensureProfile(
   const supabase = getSupabase();
   if (getStorageMode() !== 'supabase' || !supabase) return null;
 
-  const pending = readPendingSignup();
+  const cleanEmail = String(email || '').trim().toLowerCase() || undefined;
+  // The parked payload is gated to THIS email (see readPendingSignupFor): it
+  // used to apply to whatever account hydrated next, so one address's signup
+  // attempt could rename a different address's account.
+  const pending = cleanEmail ? readPendingSignupFor(cleanEmail) : null;
   const pendingName = pending?.name || undefined;
   const metadataName = nameFromUserMetadata(userMetadata);
-  const existingEmail = email || pending?.email || undefined;
+  const existingEmail = cleanEmail || undefined;
 
   try {
     // Migration 018 narrows the authenticated column-level SELECT on `profiles`
@@ -1526,6 +1660,7 @@ export async function verifyEmailOtp(email: string, code: string): Promise<AuthR
       const user = data.user;
       if (!user) return { ok: false, error: 'Verification failed. Please try again.' };
       const profile = await ensureProfile(user.id, user.email || cleanEmail, user.user_metadata);
+      if (profile) clearPendingSignup(cleanEmail);
       return { ok: true, user: profile || undefined };
     } catch (err) {
       return { ok: false, error: (err as Error)?.message || 'Verification failed.' };
@@ -1558,6 +1693,7 @@ export async function verifyEmailOtp(email: string, code: string): Promise<AuthR
   accounts[cleanEmail] = { ...record, confirmed: true };
   writeDemoAccounts(accounts);
   writeSession(JSON.stringify({ mode: 'local', profile: record.profile, email: cleanEmail }));
+  clearPendingSignup(cleanEmail);
   return { ok: true, user: record.profile };
 }
 
@@ -2012,8 +2148,17 @@ export function purgeLocalAccountRecords(profile: UserProfile): void {
 }
 
 /** Forget the pending sign-up payload (account-deletion hygiene). */
-export function clearPendingSignup(): void {
+/**
+ * Drop the parked signup payload. Pass an email to only clear when the parked
+ * payload belongs to THAT address (a shared device may park address B while
+ * address A's flow is still mid-flight — an unconditional clear would eat it).
+ */
+export function clearPendingSignup(emailToMatch?: string): void {
   try {
+    if (emailToMatch !== undefined) {
+      const pending = readPendingSignup();
+      if (!pending || pending.email.trim().toLowerCase() !== emailToMatch.trim().toLowerCase()) return;
+    }
     localStorage.removeItem(PENDING_SIGNUP_KEY);
   } catch {
     /* ignore */
@@ -2139,6 +2284,20 @@ export async function signUpWithEmail(
   const pwCheck2 = validatePassword(password);
   if (!pwCheck2.valid) throw new AuthError(pwCheck2.message, { code: 'auth/weak-password' });
 
+  // Same one-email-one-account guard as signup(): this helper is a second
+  // signup door (standalone form) and must not bypass the pending-identity
+  // protection, or the mixed-account bug walks back in through it.
+  const conflict = pendingIdentityConflict(cleanEmail, {
+    name: input.name || '',
+    email: cleanEmail,
+    password,
+    role: input.role || 'student',
+    accountType: input.accountType || 'independent',
+  });
+  if (conflict) {
+    throw new AuthError(alreadyPendingMessage(), { code: 'auth/already-pending', needsConfirmation: true });
+  }
+
   const client = requireSupabaseForPasswordAuth();
   const { data, error } = await client.auth.signUp({
     email: cleanEmail,
@@ -2167,14 +2326,17 @@ export async function signUpWithEmail(
   // the caller routes to Sign In instead of the confirmation-code screen.
   const identities = (data.user as unknown as { identities?: unknown } | null)?.identities;
   if (data.user && Array.isArray(identities) && identities.length === 0) {
+    clearPendingSignup(cleanEmail);
     throw new AuthError('An account with this email already exists. Sign in instead.', {
       code: 'auth/email-already-in-use',
     });
   }
 
   // No session yet means the mailbox has a link in it — do NOT create a profile
-  // row for an identity that has not been proven.
+  // row for an identity that has not been proven. Park the typed identity so
+  // the confirmation device can repair a placeholder name (same as signup()).
   if (!data.session || !data.user) {
+    if (input.name) writePendingSignup(cleanEmail, input.name, input.role, input.accountType);
     return { session: null, user: data.user ?? null, needsEmailConfirmation: true };
   }
 
@@ -2183,6 +2345,7 @@ export async function signUpWithEmail(
     data.user.email || cleanEmail,
     (data.user.user_metadata as Record<string, unknown>) || null
   );
+  if (profile) clearPendingSignup(cleanEmail);
   return { session: data.session, user: data.user, profile: profile || undefined, needsEmailConfirmation: false };
 }
 

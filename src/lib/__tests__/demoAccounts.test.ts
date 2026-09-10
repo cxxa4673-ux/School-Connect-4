@@ -200,15 +200,21 @@ describe('email confirmation gate (local mode)', () => {
     expect((await confirm('expiry@example.com', fresh.devOtp as string)).ok).toBe(true);
   });
 
-  it('a confirmed account cannot be re-registered, an unconfirmed one can', async () => {
-    await signup('retry@example.com'); // left unconfirmed
+  it('an unconfirmed email keeps its first identity; a confirmed one cannot be re-registered', async () => {
+    const first = await signup('retry@example.com'); // left unconfirmed
+    // A retry with a DIFFERENT name is not an overwrite: one email = one
+    // account, so the first (unconfirmed) attempt must be finished first.
+    // (The old behaviour — silently adopting the re-signup name — is what
+    // produced mixed student/parent accounts; see pendingIdentity.test.ts.)
     const retry = await signup('retry@example.com', 'Renamed Person');
     expect(retry.ok).toBe(true);
     expect(retry.needsConfirmation).toBe(true);
+    expect(retry.alreadyPending).toBe(true);
 
-    // Confirm and finish; the profile carries the re-signup name.
-    const verified = await confirm('retry@example.com', retry.devOtp as string);
-    expect(verified.user?.name).toBe('Renamed Person');
+    // The ORIGINAL code still confirms into the ORIGINAL identity.
+    const verified = await confirm('retry@example.com', first.devOtp as string);
+    expect(verified.ok).toBe(true);
+    expect(verified.user?.name).toBe('Isha Verma');
 
     const taken = await signup('retry@example.com');
     expect(taken.ok).toBe(false);
