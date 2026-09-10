@@ -6,6 +6,8 @@ import {
   deriveLevels,
   deriveSubjects,
   loadCustomOptions,
+  loadLastSelection,
+  saveLastSelection,
 } from '../studyToolOptions';
 
 /**
@@ -122,5 +124,33 @@ describe('custom options persistence', () => {
     };
     expect(() => addCustomSubject('user-7', 'Botany')).not.toThrow();
     expect(loadCustomOptions('user-7').subjects).toEqual([]);
+  });
+});
+
+describe('remembering the last selection', () => {
+  it('round-trips the tool / language / count per account', () => {
+    saveLastSelection('user-a', { toolId: 'quiz', language: 'hindi', count: 10 });
+    expect(loadLastSelection('user-a')).toEqual({ toolId: 'quiz', language: 'hindi', count: 10 });
+    expect(loadLastSelection('user-b')).toEqual({});
+  });
+
+  it('returns an empty object for a new account', () => {
+    expect(loadLastSelection('brand-new')).toEqual({});
+  });
+
+  it('never throws when storage is unavailable', () => {
+    (globalThis as any).localStorage = {
+      getItem() {
+        throw new Error('denied');
+      },
+      setItem() {
+        throw new Error('denied');
+      },
+      removeItem() {
+        throw new Error('denied');
+      },
+    };
+    expect(() => saveLastSelection('user-c', { toolId: 'notes' })).not.toThrow();
+    expect(loadLastSelection('user-c')).toEqual({});
   });
 });

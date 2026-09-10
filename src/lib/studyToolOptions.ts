@@ -138,6 +138,39 @@ export function addCustomLevel(userId: string | null | undefined, level: string)
   return writeStorage(userId, { ...current, levels: next }).levels;
 }
 
+// ---------------------------------------------------------------------------
+// Remember the last thing the student picked (tool / language / count), so
+// reopening the page does not reset them to defaults.
+// ---------------------------------------------------------------------------
+export interface LastStudySelection {
+  toolId?: string;
+  language?: string;
+  count?: number;
+}
+
+const LAST_KEY = (userId?: string | null) => `${STORAGE_PREFIX}last_${userId || 'anon'}`;
+
+export function loadLastSelection(userId?: string | null): LastStudySelection {
+  try {
+    if (typeof localStorage === 'undefined') return {};
+    const raw = localStorage.getItem(LAST_KEY(userId));
+    const parsed = raw ? (JSON.parse(raw) as LastStudySelection) : null;
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveLastSelection(userId: string | null | undefined, selection: LastStudySelection): void {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(LAST_KEY(userId), JSON.stringify(selection));
+    }
+  } catch {
+    /* storage unavailable — the choice just won't be remembered */
+  }
+}
+
 /** Test hook / "reset" affordance. */
 export function clearCustomOptions(userId?: string | null): void {
   try {

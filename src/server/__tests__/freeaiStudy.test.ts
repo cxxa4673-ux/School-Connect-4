@@ -17,7 +17,7 @@ import {
  * messy JSON must still turn into usable cards.
  */
 
-const ENV_KEYS = ['FREEAI_API_KEY', 'FREEAI_MODEL', 'FREEAI_BASE_URL', 'FREEAI_TIMEOUT_MS'];
+const ENV_KEYS = ['FREEAI_API_KEY', 'FREEAI_MODEL', 'FREEAI_BASE_URL', 'FREEAI_TIMEOUT_MS', 'AI_STUDY_FALLBACK', 'NVIDIA_API_KEY'];
 
 beforeEach(() => {
   for (const k of ENV_KEYS) delete process.env[k];
@@ -150,6 +150,54 @@ describe('JSON cleanup', () => {
   it('survives a reply that is not JSON at all', () => {
     expect(normaliseQuiz({ reply: 'sorry' }, 5)).toEqual([]);
     expect(normaliseFlashcards(null, 5)).toEqual([]);
+  });
+});
+
+describe('optional provider fallback (AI_STUDY_FALLBACK)', () => {
+  beforeEach(() => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+  });
+  afterEach(() => {
+    delete process.env.NVIDIA_API_KEY;
+  });
+
+  it('stays on free.ai by default — a failure is surfaced, not hidden', async () => {
+    stubFreeai(() => fakeResponse(500, 'upstream down'));
+    await expect(runFreeaiStudy({ task: 'notes', topic: 'x' })).rejects.toThrow(/free.ai 500/);
+  });
+
+  it('falls back to the chain when enabled and free.ai fails', async () => {
+    process.env.AI_STUDY_FALLBACK = 'true';
+    const calls: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: any) => {
+        calls.push(String(url));
+        if (String(url).includes('api.free.ai')) return fakeResponse(500, 'down');
+        return fakeResponse(200, { choices: [{ message: { content: 'Answer from the fallback model.' } }], usage: { total_tokens: 5 } });
+      })
+    );
+
+    const result = await runFreeaiStudy({ task: 'notes', topic: 'x' });
+    expect(result.provider).toBe('nvidia');
+    expect(result.text).toContain('fallback model');
+    expect(calls.some((u) => u.includes('api.free.ai'))).toBe(true);
+    expect(calls.some((u) => u.includes('integrate.api.nvidia.com'))).toBe(true);
+  });
+
+  it('goes straight to the chain when free.ai has no key but fallback is on', async () => {
+    process.env.AI_STUDY_FALLBACK = 'true';
+    delete process.env.FREEAI_API_KEY;
+    stubFreeai(() => fakeResponse(200, { choices: [{ message: { content: 'from nvidia' } }] }));
+
+    const result = await runFreeaiStudy({ task: 'explain', topic: 'x' });
+    expect(result.provider).toBe('nvidia');
+  });
+
+  it('still reports the missing key when fallback is off and there is no key', async () => {
+    delete process.env.FREEAI_API_KEY;
+    stubFreeai(() => fakeResponse(200, {}));
+    await expect(runFreeaiStudy({ task: 'explain', topic: 'x' })).rejects.toThrow(/FREEAI_API_KEY/);
   });
 });
 

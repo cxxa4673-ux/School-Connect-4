@@ -20,7 +20,7 @@
  */
 
 import { envValue } from '../lib/envValue';
-import { extractOpenAIText, tightenJson } from './aiProvider';
+import { extractOpenAIText, generateWithFallback, tightenJson } from './aiProvider';
 
 export const STUDY_TASK_IDS = [
   'explain',
@@ -104,13 +104,16 @@ export interface StudyFlashcard {
   difficulty?: 'High Yield' | 'Frequently Asked' | 'Tricky Concept';
 }
 
+/** free.ai is the intended provider; the others only answer if the fallback is enabled. */
+export type StudyProvider = 'freeai' | 'nvidia' | 'gemini';
+
 export interface StudyResult {
   task: StudyTaskId;
   kind: StudyTaskKind;
   subject: string;
   level: string;
   model: string;
-  provider: 'freeai';
+  provider: StudyProvider;
   /** Present for `kind: 'text'`. */
   text?: string;
   /** Present for `kind: 'quiz'`. */
@@ -276,6 +279,54 @@ export function normaliseFlashcards(parsed: any, wanted: number): StudyFlashcard
 }
 
 /**
+ * Turn a model reply into the result the UI renders.
+ *
+ * JSON tasks are parsed strictly; when the reply cannot be parsed (a small
+ * model wrapping JSON in prose) the raw answer is handed back as text rather
+ * than showing the student an empty screen.
+ */
+function finalise(
+  req: StudyRequest,
+  text: string,
+  model: string,
+  provider: StudyProvider
+): StudyResult {
+  const def = studyTaskDef(req.task);
+  const wanted = Math.min(15, Math.max(3, Math.round(req.count || 5)));
+  const base = { task: req.task, subject: req.subject || '', level: req.level || '', model, provider };
+
+  if (def.kind === 'quiz' || def.kind === 'flashcards') {
+    let parsed: any = null;
+    try {
+      parsed = JSON.parse(tightenJson(text));
+    } catch {
+      parsed = null;
+    }
+    if (def.kind === 'quiz') {
+      const questions = normaliseQuiz(parsed, wanted);
+      if (questions.length) return { ...base, kind: 'quiz', questions };
+    } else {
+      const cards = normaliseFlashcards(parsed, wanted);
+      if (cards.length) return { ...base, kind: 'flashcards', flashcards: cards };
+    }
+  }
+
+  if (!text.trim()) throw new Error(`${provider} returned an empty answer`);
+  return { ...base, kind: 'text', text: text.trim() };
+}
+
+/**
+ * Optional safety net: `AI_STUDY_FALLBACK=true` lets the study tools fall back
+ * to the rest of the provider chain (NVIDIA → Gemini) when free.ai fails.
+ *
+ * Off by default — these tools were asked for specifically on free.ai, and the
+ * chain is a deliberate choice an operator should make, not a surprise.
+ */
+export function studyFallbackEnabled(): boolean {
+  return envValue('AI_STUDY_FALLBACK') === 'true';
+}
+
+/**
  * Run one study task through free.ai.
  *
  * JSON tasks get one retry with a stricter instruction: a small model like
@@ -284,8 +335,6 @@ export function normaliseFlashcards(parsed: any, wanted: number): StudyFlashcard
  */
 export async function runFreeaiStudy(req: StudyRequest): Promise<StudyResult> {
   const cfg = freeaiConfig();
-  if (!cfg.key) throw new Error('FREEAI_API_KEY is not configured on the server.');
-
   const def = studyTaskDef(req.task);
   const topic = String(req.topic || '').trim();
   if (!topic) throw new Error('topic is required');
@@ -293,55 +342,64 @@ export async function runFreeaiStudy(req: StudyRequest): Promise<StudyResult> {
   const { system, user } = buildStudyPrompt(req);
   const wanted = Math.min(15, Math.max(3, Math.round(req.count || 5)));
 
-  let text = extractOpenAIText(await postChat(cfg, [{ role: 'user', content: `${system}\n\n${user}` }], cfg.timeoutMs));
-
-  if (def.kind === 'quiz' || def.kind === 'flashcards') {
-    const parse = () => {
-      try {
-        return JSON.parse(tightenJson(text));
-      } catch {
-        return null;
-      }
-    };
-    let parsed = parse();
-    if (!parsed) {
-      // Retry once, saying it more firmly — some models wrap JSON in prose.
-      text = extractOpenAIText(
-        await postChat(
-          cfg,
-          [{ role: 'user', content: `${system}\n\n${user}\n\nIMPORTANT: reply with the JSON object alone. No greeting, no explanation, no markdown fence.` }],
-          cfg.timeoutMs
-        )
-      );
-      parsed = parse();
-    }
-
-    if (def.kind === 'quiz') {
-      const questions = normaliseQuiz(parsed, wanted);
-      if (!questions.length) {
-        // Still useful: hand the raw answer back as text rather than nothing.
-        return { task: req.task, kind: 'text', subject: req.subject || '', level: req.level || '', model: cfg.model, provider: 'freeai', text: text.trim() };
-      }
-      return { task: req.task, kind: 'quiz', subject: req.subject || '', level: req.level || '', model: cfg.model, provider: 'freeai', questions };
-    }
-
-    const cards = normaliseFlashcards(parsed, wanted);
-    if (!cards.length) {
-      return { task: req.task, kind: 'text', subject: req.subject || '', level: req.level || '', model: cfg.model, provider: 'freeai', text: text.trim() };
-    }
-    return { task: req.task, kind: 'flashcards', subject: req.subject || '', level: req.level || '', model: cfg.model, provider: 'freeai', flashcards: cards };
+  // No free.ai key: go straight to the chain when the fallback is enabled.
+  if (!cfg.key) {
+    if (!studyFallbackEnabled()) throw new Error('FREEAI_API_KEY is not configured on the server.');
+    const res = await generateWithFallback({
+      system,
+      prompt: user,
+      json: def.kind !== 'text',
+      temperature: 0.6,
+      label: 'study',
+    });
+    if (!res) throw new Error('No AI provider could answer this request.');
+    return finalise(req, res.text, res.model, res.provider);
   }
 
-  if (!text.trim()) throw new Error('free.ai returned an empty answer');
-  return {
-    task: req.task,
-    kind: 'text',
-    subject: req.subject || '',
-    level: req.level || '',
-    model: cfg.model,
-    provider: 'freeai',
-    text: text.trim(),
-  };
+  // Everything about talking to free.ai sits in one try: a network error, a
+  // non-2xx status, an empty reply and unparseable JSON are all "free.ai could
+  // not answer this", and all of them may hand over to the chain.
+  try {
+    let text = extractOpenAIText(await postChat(cfg, [{ role: 'user', content: `${system}\n\n${user}` }], cfg.timeoutMs));
+
+    // JSON task that did not parse: retry once, saying it more firmly.
+    if (def.kind !== 'text') {
+      let ok = false;
+      try {
+        JSON.parse(tightenJson(text));
+        ok = true;
+      } catch {
+        ok = false;
+      }
+      if (!ok) {
+        text = extractOpenAIText(
+          await postChat(
+            cfg,
+            [
+              {
+                role: 'user',
+                content: `${system}\n\n${user}\n\nIMPORTANT: reply with the JSON object alone. No greeting, no explanation, no markdown fence.`,
+              },
+            ],
+            cfg.timeoutMs
+          )
+        );
+      }
+    }
+
+    return finalise(req, text, cfg.model, 'freeai');
+  } catch (err) {
+    if (!studyFallbackEnabled()) throw err;
+    const res = await generateWithFallback({
+      system,
+      prompt: user,
+      json: def.kind !== 'text',
+      temperature: 0.6,
+      label: 'study',
+    });
+    if (!res) throw err;
+    return finalise(req, res.text, res.model, res.provider);
+  }
 }
 
 export default runFreeaiStudy;

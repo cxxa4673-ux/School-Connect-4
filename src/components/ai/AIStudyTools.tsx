@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   AlignLeft,
@@ -38,6 +38,8 @@ import {
   deriveLevels,
   deriveSubjects,
   loadCustomOptions,
+  loadLastSelection,
+  saveLastSelection,
 } from '../../lib/studyToolOptions';
 import { freeaiTts } from '../../services/freeaiService';
 import { runStudyTool, type StudyFlashcard, type StudyQuizQuestion, type StudyResult } from '../../services/freeaiStudyService';
@@ -487,6 +489,26 @@ export const AIStudyTools: React.FC = () => {
     setHistory(loadHistory(userId));
   }, [userId]);
 
+  // Remember the student's last tool / language / count, per account. Subject
+  // and Level are not restored: they are derived from the profile, and the
+  // effect below keeps them pointing at something that actually exists.
+  const restoredFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (!userId || restoredFor.current === userId) return;
+    restoredFor.current = userId;
+    const last = loadLastSelection(userId);
+    if (last.toolId && STUDY_TOOLS.some((t) => t.id === last.toolId)) setToolId(last.toolId as StudyToolId);
+    if (last.language && STUDY_LANGUAGES.some((l) => l.id === last.language)) {
+      setLanguage(last.language as StudyLanguageId);
+    }
+    if (typeof last.count === 'number' && last.count >= 3 && last.count <= 15) setCount(last.count);
+  }, [userId]);
+
+  useEffect(() => {
+    if (!userId) return;
+    saveLastSelection(userId, { toolId, language, count });
+  }, [userId, toolId, language, count]);
+
   // Subjects / levels for THIS student — derived, never hardcoded.
   const subjects = useMemo(
     () =>
@@ -519,6 +541,18 @@ export const AIStudyTools: React.FC = () => {
   useEffect(() => {
     setLevel((prev) => (prev && levels.includes(prev) ? prev : levels[0] || ''));
   }, [levels]);
+
+  /** Quick-start topics, phrased with the student's own subject. */
+  const examples = useMemo(() => {
+    const s = subject || 'this topic';
+    if (tool.kind === 'quiz') {
+      return [`${s} — mixed difficulty quiz`, `${s} numericals only`, `${s} — previous-year style`];
+    }
+    if (tool.kind === 'flashcards') {
+      return [`${s} key formulae`, `${s} definitions`, `${s} — high-yield facts`];
+    }
+    return [`${s} ka quick revision`, `${s} — most asked questions`, `${s} me common mistakes`];
+  }, [tool.kind, subject]);
 
   const resultText = useMemo(() => {
     if (!result) return '';
@@ -920,6 +954,23 @@ export const AIStudyTools: React.FC = () => {
               if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') generate();
             }}
           />
+          {/* Quick starts — built from the student's own subject, not a fixed list */}
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] text-slate-500">Try:</span>
+            {examples.map((example) => (
+              <motion.button
+                key={example}
+                type="button"
+                whileHover={reduceMotion ? undefined : { y: -2 }}
+                whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+                transition={cardSpring}
+                onClick={() => setTopic(example)}
+                className="rounded-full border border-slate-700 bg-slate-900/50 px-2.5 py-1 text-[11px] text-slate-300 hover:border-blue-500 hover:text-white"
+              >
+                {example}
+              </motion.button>
+            ))}
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
