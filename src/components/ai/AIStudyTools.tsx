@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   AlignLeft,
   BookOpen,
@@ -41,6 +42,7 @@ import {
 import { freeaiTts } from '../../services/freeaiService';
 import { runStudyTool, type StudyFlashcard, type StudyQuizQuestion, type StudyResult } from '../../services/freeaiStudyService';
 import { renderRichText } from '../../utils/mathRenderer';
+import { AnimatedButton, PageLoadFade, StaggerItem, StaggerList, buttonSpring, cardSpring } from '../ui/animations';
 import type { SubjectName } from '../../types';
 
 /**
@@ -54,6 +56,9 @@ import type { SubjectName } from '../../types';
  *
  * The API call goes to our own server (`POST /api/freeai/study`), which holds
  * the free.ai key — it is never exposed to the browser.
+ *
+ * Animation: uses the app's shared motion primitives (page fade, spring
+ * buttons, stagger lists) and honours `prefers-reduced-motion`.
  */
 
 const ICONS: Record<StudyToolId, React.ComponentType<{ className?: string }>> = {
@@ -71,10 +76,10 @@ const ICONS: Record<StudyToolId, React.ComponentType<{ className?: string }>> = 
 
 const cardCls = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl backdrop-blur';
 const inputCls =
-  'w-full bg-slate-900/60 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent';
+  'w-full bg-slate-900/60 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition';
 const labelCls = 'block text-slate-400 mb-1.5 text-xs font-semibold uppercase tracking-wide';
 const btnPrimary =
-  'inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl px-5 py-2.5 text-sm font-semibold shadow-lg shadow-blue-600/25 active:scale-95 disabled:opacity-50 disabled:active:scale-100 transition';
+  'relative overflow-hidden inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl px-5 py-2.5 text-sm font-semibold shadow-lg shadow-blue-600/25 disabled:opacity-50 transition';
 const btnGhost =
   'inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white bg-slate-900/60 hover:bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 transition disabled:opacity-50';
 
@@ -188,31 +193,54 @@ function StudyMarkdown({ text }: { text: string }) {
 }
 
 // ---------------------------------------------------------------------------
-// Quiz result
+// Quiz result — options animate on tap, the explanation slides in, the score
+// bar springs to its new width.
 // ---------------------------------------------------------------------------
 function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
+  const reduceMotion = useReducedMotion();
   const [picked, setPicked] = useState<Record<number, number>>({});
   const attempted = Object.keys(picked).length;
-  const score = Object.entries(picked).filter(
-    ([q, a]) => questions[Number(q)]?.answerIndex === Number(a)
-  ).length;
+  const score = Object.entries(picked).filter(([q, a]) => questions[Number(q)]?.answerIndex === Number(a)).length;
+  const pct = questions.length ? (score / questions.length) * 100 : 0;
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between text-xs text-slate-400">
-        <span>
-          {attempted} / {questions.length} attempted
-        </span>
-        <span className="font-semibold text-slate-200">
-          Score: {score}/{attempted || 0}
-        </span>
+      <div>
+        <div className="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+          <span>
+            {attempted} / {questions.length} attempted
+          </span>
+          <motion.span
+            key={score}
+            initial={reduceMotion ? undefined : { scale: 1 }}
+            animate={reduceMotion ? undefined : { scale: [1, 1.18, 1] }}
+            transition={{ duration: 0.35 }}
+            className="font-bold text-slate-100"
+          >
+            Score: {score}/{attempted || 0}
+          </motion.span>
+        </div>
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-700/70">
+          <motion.div
+            className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-blue-500"
+            initial={{ width: 0 }}
+            animate={{ width: `${pct}%` }}
+            transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 120, damping: 20 }}
+          />
+        </div>
       </div>
 
       {questions.map((q, qi) => {
         const chosen = picked[qi];
         const answered = chosen !== undefined;
         return (
-          <div key={qi} className={`${cardCls} p-4`}>
+          <motion.div
+            key={qi}
+            initial={reduceMotion ? undefined : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: reduceMotion ? 0 : qi * 0.05, duration: 0.3 }}
+            className={`${cardCls} p-4`}
+          >
             <p className="text-sm font-semibold text-slate-100 mb-3">
               <span className="text-slate-500 mr-1.5">Q{qi + 1}.</span>
               {renderRichText(q.question)}
@@ -223,34 +251,49 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
                 const isChosen = chosen === oi;
                 const reveal = answered;
                 const tone = !reveal
-                  ? 'border-slate-700 hover:border-blue-500 text-slate-300'
+                  ? 'border-slate-700 hover:border-blue-400 text-slate-300'
                   : isCorrect
                   ? 'border-emerald-500 bg-emerald-500/10 text-emerald-200'
                   : isChosen
                   ? 'border-rose-500 bg-rose-500/10 text-rose-200'
                   : 'border-slate-800 text-slate-500';
                 return (
-                  <button
+                  <motion.button
                     key={oi}
                     type="button"
                     disabled={answered}
                     onClick={() => setPicked((prev) => ({ ...prev, [qi]: oi }))}
-                    className={`text-left text-sm rounded-xl border px-3 py-2.5 transition ${tone}`}
+                    whileHover={answered || reduceMotion ? undefined : { scale: 1.02 }}
+                    whileTap={answered || reduceMotion ? undefined : { scale: 0.97 }}
+                    animate={reveal && isChosen && !reduceMotion ? { scale: [1, 1.04, 1] } : undefined}
+                    transition={buttonSpring}
+                    className={`text-left text-sm rounded-xl border px-3 py-2.5 transition-colors ${tone}`}
                   >
                     <span className="font-semibold mr-2 text-slate-500">{String.fromCharCode(65 + oi)}.</span>
                     {renderRichText(opt)}
                     {reveal && isCorrect && <Check className="inline w-4 h-4 ml-1.5 text-emerald-400" />}
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
-            {answered && q.explanation && (
-              <p className="mt-3 text-xs text-slate-400 border-t border-slate-700 pt-2.5">
-                <span className="font-semibold text-slate-300">Explanation: </span>
-                {renderRichText(q.explanation)}
-              </p>
-            )}
-          </div>
+
+            <AnimatePresence initial={false}>
+              {answered && q.explanation && (
+                <motion.p
+                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                  animate={reduceMotion ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
+                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="overflow-hidden text-xs text-slate-400"
+                >
+                  <span className="mt-3 block border-t border-slate-700 pt-2.5">
+                    <span className="font-semibold text-slate-300">Explanation: </span>
+                    {renderRichText(q.explanation)}
+                  </span>
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </motion.div>
         );
       })}
 
@@ -264,7 +307,7 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
 }
 
 // ---------------------------------------------------------------------------
-// Flashcards result
+// Flashcards — a real 3D flip (rotateY) with backface-hidden faces.
 // ---------------------------------------------------------------------------
 function FlashcardsView({
   cards,
@@ -273,48 +316,100 @@ function FlashcardsView({
   cards: StudyFlashcard[];
   onSave: (cards: StudyFlashcard[]) => number;
 }) {
+  const reduceMotion = useReducedMotion();
   const [flipped, setFlipped] = useState<Record<number, boolean>>({});
   const [saved, setSaved] = useState<number | null>(null);
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2">
+      <StaggerList className="grid gap-3 sm:grid-cols-2">
         {cards.map((card, idx) => (
-          <button
-            key={idx}
-            type="button"
-            onClick={() => setFlipped((prev) => ({ ...prev, [idx]: !prev[idx] }))}
-            className={`${cardCls} p-4 text-left min-h-[120px] flex flex-col justify-center transition hover:border-blue-500/60`}
-          >
-            {flipped[idx] ? (
-              <>
-                <p className="text-sm text-slate-200 leading-relaxed">{renderRichText(card.back)}</p>
-                {card.formula && (
-                  <p className="mt-2 text-xs text-emerald-300">{renderRichText(card.formula)}</p>
-                )}
-              </>
-            ) : (
-              <>
-                <p className="text-sm font-semibold text-slate-100">{renderRichText(card.front)}</p>
-                <p className="mt-2 text-[11px] text-slate-500">Tap to reveal answer</p>
-              </>
-            )}
-            <span className="mt-3 inline-block w-fit rounded-full bg-slate-900/70 border border-slate-700 px-2 py-0.5 text-[10px] font-semibold text-slate-400">
+          <StaggerItem key={idx}>
+            <div style={{ perspective: 1200 }} className="w-full">
+              <motion.button
+                type="button"
+                onClick={() => setFlipped((prev) => ({ ...prev, [idx]: !prev[idx] }))}
+                whileHover={reduceMotion ? undefined : { y: -4 }}
+                transition={cardSpring}
+                animate={{ rotateY: flipped[idx] ? 180 : 0 }}
+                style={{ transformStyle: 'preserve-3d', position: 'relative' }}
+                className="relative block h-[150px] w-full text-left"
+              >
+                {/* Front */}
+                <div
+                  style={{ backfaceVisibility: 'hidden' }}
+                  className={`absolute inset-0 ${cardCls} p-4 flex flex-col justify-between hover:border-blue-500/60`}
+                >
+                  <p className="text-sm font-semibold text-slate-100">{renderRichText(card.front)}</p>
+                  <p className="text-[11px] text-slate-500">Tap to reveal answer ↻</p>
+                </div>
+                {/* Back */}
+                <div
+                  style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
+                  className={`absolute inset-0 ${cardCls} p-4 flex flex-col justify-center border-blue-500/50`}
+                >
+                  <p className="text-sm leading-relaxed text-slate-200">{renderRichText(card.back)}</p>
+                  {card.formula && (
+                    <p className="mt-2 text-xs text-emerald-300">{renderRichText(card.formula)}</p>
+                  )}
+                </div>
+              </motion.button>
+            </div>
+            <span className="mt-2 inline-block rounded-full bg-slate-900/70 border border-slate-700 px-2 py-0.5 text-[10px] font-semibold text-slate-400">
               {card.difficulty || 'Frequently Asked'}
             </span>
-          </button>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerList>
 
-      <div className="flex items-center gap-2">
-        <button type="button" className={btnGhost} onClick={() => setSaved(onSave(cards))}>
+      <div className="flex flex-wrap items-center gap-2">
+        <AnimatedButton type="button" className={btnGhost} onClick={() => setSaved(onSave(cards))}>
           <Layers className="w-3.5 h-3.5" /> Save all to my deck
-        </button>
-        {saved !== null && (
-          <span className="text-xs text-emerald-300">{saved} cards saved — Revise & Flashcards me dikhenge.</span>
-        )}
+        </AnimatedButton>
+        <AnimatePresence>
+          {saved !== null && (
+            <motion.span
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0 }}
+              className="text-xs text-emerald-300"
+            >
+              {saved} cards saved — Revise & Flashcards me dikhenge.
+            </motion.span>
+          )}
+        </AnimatePresence>
       </div>
     </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Loading skeleton — shimmering bars, not a dead grey box.
+// ---------------------------------------------------------------------------
+function ResultSkeleton() {
+  const reduceMotion = useReducedMotion();
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0 }}
+      className={`${cardCls} p-5 space-y-3`}
+      aria-busy="true"
+      aria-label="AI answer aa raha hai"
+    >
+      {[100, 92, 78, 60].map((width, i) => (
+        <div key={i} className="relative h-3 overflow-hidden rounded bg-slate-700/50" style={{ width: `${width}%` }}>
+          {!reduceMotion && (
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-500/40 to-transparent"
+              initial={{ x: '-100%' }}
+              animate={{ x: '100%' }}
+              transition={{ repeat: Infinity, duration: 1.3, ease: 'linear', delay: i * 0.12 }}
+            />
+          )}
+        </div>
+      ))}
+    </motion.div>
   );
 }
 
@@ -361,6 +456,7 @@ function saveHistory(userId: string | undefined, entries: HistoryEntry[]): Histo
 export const AIStudyTools: React.FC = () => {
   const { currentUser, syllabus } = useApp();
   const { addFlashcard } = useStudy();
+  const reduceMotion = useReducedMotion();
 
   const userId = currentUser?.id;
 
@@ -386,7 +482,6 @@ export const AIStudyTools: React.FC = () => {
 
   const tool = studyToolMeta(toolId);
 
-  // Re-read the account's own additions if the signed-in user changes.
   useEffect(() => {
     setCustom(loadCustomOptions(userId));
     setHistory(loadHistory(userId));
@@ -418,8 +513,6 @@ export const AIStudyTools: React.FC = () => {
     [currentUser?.standardClass, currentUser?.targetExam, syllabus, custom.levels]
   );
 
-  // Keep the selects pointing at something real: if the derived list changes
-  // (profile loads, or the student adds one), select the first option.
   useEffect(() => {
     setSubject((prev) => (prev && subjects.includes(prev) ? prev : subjects[0] || ''));
   }, [subjects]);
@@ -441,7 +534,9 @@ export const AIStudyTools: React.FC = () => {
         .join('\n\n');
     }
     if (result.flashcards) {
-      return result.flashcards.map((c, i) => `Card ${i + 1}\nQ: ${c.front}\nA: ${c.back}${c.formula ? `\nFormula: ${c.formula}` : ''}`).join('\n\n');
+      return result.flashcards
+        .map((c, i) => `Card ${i + 1}\nQ: ${c.front}\nA: ${c.back}${c.formula ? `\nFormula: ${c.formula}` : ''}`)
+        .join('\n\n');
     }
     return '';
   }, [result]);
@@ -471,7 +566,9 @@ export const AIStudyTools: React.FC = () => {
         at: new Date().toISOString(),
         result: data,
       };
-      setHistory((prev) => saveHistory(userId, [entry, ...prev.filter((h) => h.topic !== entry.topic || h.task !== entry.task)]));
+      setHistory((prev) =>
+        saveHistory(userId, [entry, ...prev.filter((h) => h.topic !== entry.topic || h.task !== entry.task)])
+      );
     } catch (err) {
       setError(String((err as Error)?.message || err));
     } finally {
@@ -553,17 +650,38 @@ export const AIStudyTools: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5">
+    <PageLoadFade className="space-y-5">
       {/* Header */}
-      <div className="rounded-2xl border border-slate-700/60 bg-gradient-to-br from-blue-600/20 via-slate-800/60 to-purple-600/20 p-5">
-        <h2 className="text-xl font-extrabold text-white flex items-center gap-2">
-          <Sparkles className="text-blue-300" /> AI Study Tools
+      <motion.div
+        className="relative overflow-hidden rounded-2xl border border-slate-700/60 bg-gradient-to-br from-blue-600/20 via-slate-800/60 to-purple-600/20 p-5"
+        initial={reduceMotion ? undefined : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+      >
+        {/* slow drifting glow */}
+        {!reduceMotion && (
+          <motion.div
+            aria-hidden
+            className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-blue-500/20 blur-3xl"
+            animate={{ opacity: [0.35, 0.7, 0.35], scale: [1, 1.12, 1] }}
+            transition={{ repeat: Infinity, duration: 6, ease: 'easeInOut' }}
+          />
+        )}
+        <h2 className="relative text-xl font-extrabold text-white flex items-center gap-2">
+          <motion.span
+            animate={reduceMotion ? undefined : { rotate: [0, 12, -8, 0] }}
+            transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }}
+            className="inline-flex"
+          >
+            <Sparkles className="text-blue-300" />
+          </motion.span>
+          AI Study Tools
         </h2>
-        <p className="text-sm text-slate-300 mt-1.5">
+        <p className="relative text-sm text-slate-300 mt-1.5">
           Apna subject, level aur topic chuno — Explain, Quiz, Notes, Flashcards jaise tools se turant study material ban jayega.
         </p>
         {currentUser && (
-          <div className="mt-3 flex flex-wrap gap-1.5 text-[11px]">
+          <div className="relative mt-3 flex flex-wrap gap-1.5 text-[11px]">
             {currentUser.standardClass && (
               <span className="rounded-full bg-slate-900/70 border border-slate-700 px-2.5 py-1 text-slate-300">
                 {currentUser.standardClass}
@@ -581,139 +699,189 @@ export const AIStudyTools: React.FC = () => {
             )}
           </div>
         )}
-      </div>
+      </motion.div>
 
-      {/* Tool picker */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+      {/* Tool picker — staggered in, with a sliding active ring */}
+      <StaggerList className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
         {STUDY_TOOLS.map((t) => {
           const Icon = ICONS[t.id];
           const active = t.id === toolId;
           return (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setToolId(t.id)}
-              className={`text-left rounded-2xl border p-3 transition ${
-                active
-                  ? 'border-blue-500 bg-blue-600/15 shadow-lg shadow-blue-900/30'
-                  : 'border-slate-700/60 bg-slate-800/50 hover:border-slate-500'
-              }`}
-            >
-              <Icon className={`w-4 h-4 mb-1.5 ${active ? 'text-blue-300' : 'text-slate-400'}`} />
-              <p className={`text-sm font-bold ${active ? 'text-white' : 'text-slate-200'}`}>{t.label}</p>
-              <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">{t.hint}</p>
-            </button>
+            <StaggerItem key={t.id}>
+              <motion.button
+                type="button"
+                onClick={() => setToolId(t.id)}
+                whileHover={reduceMotion ? undefined : { y: -4 }}
+                whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+                transition={cardSpring}
+                className={`relative w-full text-left rounded-2xl border p-3 transition-colors ${
+                  active
+                    ? 'border-blue-500 bg-blue-600/15 shadow-lg shadow-blue-900/30'
+                    : 'border-slate-700/60 bg-slate-800/50 hover:border-slate-500'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="study-tool-active"
+                    transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-2xl ring-2 ring-blue-400/70"
+                  />
+                )}
+                <motion.span
+                  className="inline-block mb-1.5"
+                  whileHover={reduceMotion ? undefined : { rotate: [0, -10, 10, 0] }}
+                  transition={{ duration: 0.4 }}
+                >
+                  <Icon className={`w-4 h-4 ${active ? 'text-blue-300' : 'text-slate-400'}`} />
+                </motion.span>
+                <p className={`text-sm font-bold ${active ? 'text-white' : 'text-slate-200'}`}>{t.label}</p>
+                <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">{t.hint}</p>
+              </motion.button>
+            </StaggerItem>
           );
         })}
-      </div>
+      </StaggerList>
 
       {/* Form */}
-      <div className={`${cardCls} p-5 space-y-4`}>
+      <motion.div
+        className={`${cardCls} p-5 space-y-4`}
+        initial={reduceMotion ? undefined : { opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, delay: 0.05 }}
+      >
         <div className="grid gap-4 md:grid-cols-3">
-          {/* Subject — built from the student's own data */}
+          {/* Subject */}
           <div>
             <label className={labelCls} htmlFor="ai-study-subject">
               Subject
             </label>
-            {addingSubject ? (
-              <div className="flex gap-2">
-                <input
-                  autoFocus
+            <AnimatePresence mode="wait" initial={false}>
+              {addingSubject ? (
+                <motion.div
+                  key="add-subject"
+                  initial={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+                  transition={{ duration: 0.18 }}
+                  className="flex gap-2"
+                >
+                  <input
+                    autoFocus
+                    className={inputCls}
+                    placeholder="e.g. Computer Science"
+                    value={subjectDraft}
+                    onChange={(e) => setSubjectDraft(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') commitSubject();
+                      if (e.key === 'Escape') setAddingSubject(false);
+                    }}
+                  />
+                  <AnimatedButton type="button" className={btnPrimary} onClick={commitSubject}>
+                    Add
+                  </AnimatedButton>
+                  <button
+                    type="button"
+                    className={btnGhost}
+                    onClick={() => {
+                      setAddingSubject(false);
+                      setSubjectDraft('');
+                    }}
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </motion.div>
+              ) : (
+                <motion.select
+                  key="select-subject"
+                  id="ai-study-subject"
+                  initial={reduceMotion ? undefined : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={reduceMotion ? undefined : { opacity: 0 }}
+                  transition={{ duration: 0.18 }}
                   className={inputCls}
-                  placeholder="e.g. Computer Science"
-                  value={subjectDraft}
-                  onChange={(e) => setSubjectDraft(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') commitSubject();
-                    if (e.key === 'Escape') setAddingSubject(false);
-                  }}
-                />
-                <button type="button" className={btnPrimary} onClick={commitSubject}>
-                  Add
-                </button>
-                <button
-                  type="button"
-                  className={btnGhost}
-                  onClick={() => {
-                    setAddingSubject(false);
-                    setSubjectDraft('');
+                  value={subject}
+                  onChange={(e) => {
+                    if (e.target.value === ADD_NEW) setAddingSubject(true);
+                    else setSubject(e.target.value);
                   }}
                 >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            ) : (
-              <select
-                id="ai-study-subject"
-                className={inputCls}
-                value={subject}
-                onChange={(e) => {
-                  if (e.target.value === ADD_NEW) setAddingSubject(true);
-                  else setSubject(e.target.value);
-                }}
-              >
-                {subjects.length === 0 && <option value="">Koi subject nahi mila — add karein</option>}
-                {subjects.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-                <option value={ADD_NEW}>+ Add new subject…</option>
-              </select>
-            )}
+                  {subjects.length === 0 && <option value="">Koi subject nahi mila — add karein</option>}
+                  {subjects.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                  <option value={ADD_NEW}>+ Add new subject…</option>
+                </motion.select>
+              )}
+            </AnimatePresence>
           </div>
 
-          {/* Level — built from the student's own class / exam */}
+          {/* Level */}
           <div>
             <label className={labelCls} htmlFor="ai-study-level">
               Level / Class
             </label>
-            {addingLevel ? (
-              <div className="flex gap-2">
-                <input
-                  autoFocus
+            <AnimatePresence mode="wait" initial={false}>
+              {addingLevel ? (
+                <motion.div
+                  key="add-level"
+                  initial={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+                  transition={{ duration: 0.18 }}
+                  className="flex gap-2"
+                >
+                  <input
+                    autoFocus
+                    className={inputCls}
+                    placeholder="e.g. Class 9, CUET, Dropper"
+                    value={levelDraft}
+                    onChange={(e) => setLevelDraft(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') commitLevel();
+                      if (e.key === 'Escape') setAddingLevel(false);
+                    }}
+                  />
+                  <AnimatedButton type="button" className={btnPrimary} onClick={commitLevel}>
+                    Add
+                  </AnimatedButton>
+                  <button
+                    type="button"
+                    className={btnGhost}
+                    onClick={() => {
+                      setAddingLevel(false);
+                      setLevelDraft('');
+                    }}
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </motion.div>
+              ) : (
+                <motion.select
+                  key="select-level"
+                  id="ai-study-level"
+                  initial={reduceMotion ? undefined : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={reduceMotion ? undefined : { opacity: 0 }}
+                  transition={{ duration: 0.18 }}
                   className={inputCls}
-                  placeholder="e.g. Class 9, CUET, Dropper"
-                  value={levelDraft}
-                  onChange={(e) => setLevelDraft(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') commitLevel();
-                    if (e.key === 'Escape') setAddingLevel(false);
-                  }}
-                />
-                <button type="button" className={btnPrimary} onClick={commitLevel}>
-                  Add
-                </button>
-                <button
-                  type="button"
-                  className={btnGhost}
-                  onClick={() => {
-                    setAddingLevel(false);
-                    setLevelDraft('');
+                  value={level}
+                  onChange={(e) => {
+                    if (e.target.value === ADD_NEW) setAddingLevel(true);
+                    else setLevel(e.target.value);
                   }}
                 >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            ) : (
-              <select
-                id="ai-study-level"
-                className={inputCls}
-                value={level}
-                onChange={(e) => {
-                  if (e.target.value === ADD_NEW) setAddingLevel(true);
-                  else setLevel(e.target.value);
-                }}
-              >
-                {levels.length === 0 && <option value="">Class set nahi hai — add karein</option>}
-                {levels.map((l) => (
-                  <option key={l} value={l}>
-                    {l}
-                  </option>
-                ))}
-                <option value={ADD_NEW}>+ Add new level…</option>
-              </select>
-            )}
+                  {levels.length === 0 && <option value="">Class set nahi hai — add karein</option>}
+                  {levels.map((l) => (
+                    <option key={l} value={l}>
+                      {l}
+                    </option>
+                  ))}
+                  <option value={ADD_NEW}>+ Add new level…</option>
+                </motion.select>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Language */}
@@ -772,134 +940,211 @@ export const AIStudyTools: React.FC = () => {
             </label>
           )}
 
-          <button type="button" className={btnPrimary} onClick={generate} disabled={busy || !topic.trim()}>
-            {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-            {busy ? 'Generating…' : `Generate ${tool.label}`}
-          </button>
+          <AnimatedButton
+            type="button"
+            className={btnPrimary}
+            onClick={generate}
+            disabled={busy || !topic.trim()}
+            whileHover={busy || !topic.trim() || reduceMotion ? undefined : { scale: 1.04 }}
+            whileTap={busy || !topic.trim() || reduceMotion ? undefined : { scale: 0.96 }}
+          >
+            {busy ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                Generating…
+                {!reduceMotion && (
+                  <motion.span
+                    aria-hidden
+                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+                    initial={{ x: '-100%' }}
+                    animate={{ x: '100%' }}
+                    transition={{ repeat: Infinity, duration: 1.1, ease: 'linear' }}
+                  />
+                )}
+              </>
+            ) : (
+              <>
+                <motion.span
+                  className="inline-flex"
+                  whileHover={reduceMotion ? undefined : { rotate: [0, 18, -12, 0] }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <Sparkles className="w-4 h-4" />
+                </motion.span>
+                Generate {tool.label}
+              </>
+            )}
+          </AnimatedButton>
           <span className="text-[11px] text-slate-500">Ctrl/Cmd + Enter se bhi chal sakta hai</span>
         </div>
-      </div>
+      </motion.div>
 
       {/* Errors */}
-      {error && (
-        <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-200 text-sm px-4 py-3">
-          {error}
-        </div>
-      )}
+      <AnimatePresence>
+        {error && (
+          <motion.div
+            initial={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+            className="rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-200 text-sm px-4 py-3"
+          >
+            {error}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {/* Loading */}
-      {busy && (
-        <div className={`${cardCls} p-5 space-y-3`} aria-busy="true">
-          <div className="h-3 w-40 bg-slate-700/60 rounded animate-pulse" />
-          <div className="h-3 w-full bg-slate-700/50 rounded animate-pulse" />
-          <div className="h-3 w-11/12 bg-slate-700/40 rounded animate-pulse" />
-          <div className="h-3 w-2/3 bg-slate-700/30 rounded animate-pulse" />
-        </div>
-      )}
-
-      {/* Result */}
-      {result && !busy && (
-        <div className={`${cardCls} p-5`}>
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-700">
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-white">{studyToolMeta(result.task).label}</span>
-              {result.subject && (
-                <span className="rounded-full bg-slate-900/70 border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300">
-                  {result.subject}
-                </span>
-              )}
-              {result.level && (
-                <span className="rounded-full bg-slate-900/70 border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300">
-                  {result.level}
-                </span>
-              )}
-              <span className="text-[10px] text-slate-500">free.ai · {result.model}</span>
+      {/* Loading / Result */}
+      <AnimatePresence mode="wait">
+        {busy ? (
+          <ResultSkeleton key="skeleton" />
+        ) : result ? (
+          <motion.div
+            key="result"
+            initial={reduceMotion ? undefined : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.35 }}
+            className={`${cardCls} p-5`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-700">
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-bold text-white">{studyToolMeta(result.task).label}</span>
+                {result.subject && (
+                  <span className="rounded-full bg-slate-900/70 border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300">
+                    {result.subject}
+                  </span>
+                )}
+                {result.level && (
+                  <span className="rounded-full bg-slate-900/70 border border-slate-700 px-2 py-0.5 text-[11px] text-slate-300">
+                    {result.level}
+                  </span>
+                )}
+                <span className="text-[10px] text-slate-500">free.ai · {result.model}</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                <AnimatedButton type="button" className={btnGhost} onClick={copyResult}>
+                  <motion.span
+                    key={copied ? 'copied' : 'copy'}
+                    initial={reduceMotion ? undefined : { scale: 0.7, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={buttonSpring}
+                    className="inline-flex items-center gap-1.5"
+                  >
+                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copied ? 'Copied' : 'Copy'}
+                  </motion.span>
+                </AnimatedButton>
+                <AnimatedButton type="button" className={btnGhost} onClick={downloadResult}>
+                  <Download className="w-3.5 h-3.5" /> .txt
+                </AnimatedButton>
+                <AnimatedButton type="button" className={btnGhost} onClick={speakResult}>
+                  <Volume2 className="w-3.5 h-3.5" /> Sunen
+                </AnimatedButton>
+                <AnimatedButton type="button" className={btnGhost} onClick={generate}>
+                  <RotateCcw className="w-3.5 h-3.5" /> Regenerate
+                </AnimatedButton>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              <button type="button" className={btnGhost} onClick={copyResult}>
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? 'Copied' : 'Copy'}
-              </button>
-              <button type="button" className={btnGhost} onClick={downloadResult}>
-                <Download className="w-3.5 h-3.5" /> .txt
-              </button>
-              <button type="button" className={btnGhost} onClick={speakResult}>
-                <Volume2 className="w-3.5 h-3.5" /> Sunen
-              </button>
-              <button type="button" className={btnGhost} onClick={generate}>
-                <RotateCcw className="w-3.5 h-3.5" /> Regenerate
-              </button>
-            </div>
-          </div>
 
-          {audioUrl && <audio controls src={audioUrl} className="w-full mb-4" />}
+            <AnimatePresence>
+              {audioUrl && (
+                <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
+                  <audio controls src={audioUrl} className="w-full mb-4" />
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-          {result.kind === 'quiz' && result.questions ? (
-            <QuizView key={`${result.task}-${topic}`} questions={result.questions} />
-          ) : result.kind === 'flashcards' && result.flashcards ? (
-            <FlashcardsView key={`${result.task}-${topic}`} cards={result.flashcards} onSave={saveCards} />
-          ) : (
-            <StudyMarkdown text={result.text || ''} />
-          )}
-        </div>
-      )}
+            {result.kind === 'quiz' && result.questions ? (
+              <QuizView key={`${result.task}-${topic}`} questions={result.questions} />
+            ) : result.kind === 'flashcards' && result.flashcards ? (
+              <FlashcardsView key={`${result.task}-${topic}`} cards={result.flashcards} onSave={saveCards} />
+            ) : (
+              <StudyMarkdown text={result.text || ''} />
+            )}
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       {/* History */}
-      {history.length > 0 && (
-        <div className={`${cardCls} p-4`}>
-          <div className="flex items-center justify-between mb-2.5">
-            <h3 className="text-xs font-bold uppercase tracking-wide text-slate-400 flex items-center gap-1.5">
-              <History className="w-3.5 h-3.5" /> Recent
-            </h3>
-            <button
-              type="button"
-              className={btnGhost}
-              onClick={() => {
-                setHistory([]);
-                saveHistory(userId, []);
-              }}
-            >
-              <Trash2 className="w-3.5 h-3.5" /> Clear
-            </button>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {history.map((entry) => (
-              <button
-                key={entry.id}
+      <AnimatePresence>
+        {history.length > 0 && (
+          <motion.div
+            initial={reduceMotion ? undefined : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className={`${cardCls} p-4`}
+          >
+            <div className="flex items-center justify-between mb-2.5">
+              <h3 className="text-xs font-bold uppercase tracking-wide text-slate-400 flex items-center gap-1.5">
+                <History className="w-3.5 h-3.5" /> Recent
+              </h3>
+              <AnimatedButton
                 type="button"
+                className={btnGhost}
                 onClick={() => {
-                  setToolId(entry.task);
-                  setSubject(entry.subject);
-                  setLevel(entry.level);
-                  setTopic(entry.topic);
-                  setResult(entry.result);
-                  setError(null);
+                  setHistory([]);
+                  saveHistory(userId, []);
                 }}
-                className="text-left rounded-xl border border-slate-700 bg-slate-900/50 hover:border-blue-500 px-3 py-2 max-w-[230px]"
               >
-                <p className="text-[11px] font-semibold text-slate-400">{studyToolMeta(entry.task).label}</p>
-                <p className="text-xs text-slate-200 truncate">{entry.topic}</p>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
+                <Trash2 className="w-3.5 h-3.5" /> Clear
+              </AnimatedButton>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {history.map((entry) => (
+                <motion.button
+                  key={entry.id}
+                  type="button"
+                  layout
+                  whileHover={reduceMotion ? undefined : { y: -3 }}
+                  whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+                  transition={cardSpring}
+                  onClick={() => {
+                    setToolId(entry.task);
+                    setSubject(entry.subject);
+                    setLevel(entry.level);
+                    setTopic(entry.topic);
+                    setResult(entry.result);
+                    setError(null);
+                  }}
+                  className="text-left rounded-xl border border-slate-700 bg-slate-900/50 hover:border-blue-500 px-3 py-2 max-w-[230px]"
+                >
+                  <p className="text-[11px] font-semibold text-slate-400">{studyToolMeta(entry.task).label}</p>
+                  <p className="text-xs text-slate-200 truncate">{entry.topic}</p>
+                </motion.button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {/* Empty state before the first generation */}
-      {!result && !busy && !error && (
-        <div className={`${cardCls} p-6 text-center`}>
-          <BookOpen className="w-7 h-7 text-slate-500 mx-auto mb-2" />
-          <p className="text-sm text-slate-300">Upar topic likho aur Generate dabao.</p>
-          <p className="text-xs text-slate-500 mt-1">
-            Subject aur level aapke profile/syllabus se aa rahe hain — chahe to naya bhi add kar sakte ho.
-          </p>
-        </div>
-      )}
+      {/* Empty state */}
+      <AnimatePresence>
+        {!result && !busy && !error && (
+          <motion.div
+            initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            className={`${cardCls} p-6 text-center`}
+          >
+            <motion.div
+              className="inline-flex"
+              animate={reduceMotion ? undefined : { y: [0, -6, 0] }}
+              transition={{ repeat: Infinity, duration: 2.6, ease: 'easeInOut' }}
+            >
+              <BookOpen className="w-7 h-7 text-slate-500 mb-2 mx-auto" />
+            </motion.div>
+            <p className="text-sm text-slate-300">Upar topic likho aur Generate dabao.</p>
+            <p className="text-xs text-slate-500 mt-1">
+              Subject aur level aapke profile/syllabus se aa rahe hain — chahe to naya bhi add kar sakte ho.
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <p className="text-[11px] text-slate-500 text-center flex items-center justify-center gap-1.5">
-        <Plus className="w-3 h-3" /> Powered by free.ai ({'qwen7b'}) — key server par surakshit hai, browser me kabhi nahi jati.
+        <Plus className="w-3 h-3" /> Powered by free.ai (qwen7b) — key server par surakshit hai, browser me kabhi nahi jati.
       </p>
-    </div>
+    </PageLoadFade>
   );
 };
 
