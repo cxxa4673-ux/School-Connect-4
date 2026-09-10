@@ -87,7 +87,57 @@ const SOFT_DELETE_TABLES: ReadonlySet<string> = new Set([
  * SOFT_DELETE_TABLES blindly we remember which read source actually answered,
  * and drop the filter for that source only.
  */
-const readSourcesWithoutDeletedAt = new Set<string>();
+/**
+ * The probe is persisted (source → discovery timestamp) because without that,
+ * every fresh page load fired ONE guaranteed-400 request
+ * (`questions_safe?...&deleted_at=is.null`) before the runtime probe caught
+ * it — a scary red console error per boot. After NO_DELETED_AT_REPROBE_MS we
+ * re-probe once automatically, so if migration 019 is applied later the
+ * soft-delete filter comes back on its own instead of being stuck off.
+ */
+const NO_DELETED_AT_STORAGE_KEY = 'sc_no_deleted_at_sources_v1';
+const NO_DELETED_AT_REPROBE_MS = 24 * 60 * 60 * 1000;
+
+const readSourcesWithoutDeletedAt = new Map<string, number>(
+  ((): [string, number][] => {
+    try {
+      if (typeof localStorage === 'undefined') return [];
+      const parsed = JSON.parse(localStorage.getItem(NO_DELETED_AT_STORAGE_KEY) || 'null');
+      if (!parsed || typeof parsed !== 'object') return [];
+      return Object.entries(parsed).map(([k, v]) => [k, Number(v)] as [string, number]);
+    } catch {
+      return [];
+    }
+  })()
+);
+
+function persistReadSourcesWithoutDeletedAt(): void {
+  try {
+    if (typeof localStorage === 'undefined') return;
+    localStorage.setItem(NO_DELETED_AT_STORAGE_KEY, JSON.stringify(Object.fromEntries(readSourcesWithoutDeletedAt)));
+  } catch {
+    /* storage full/denied — the in-memory probe still covers this session */
+  }
+}
+
+/** True when this read source is KNOWN (recently probed) to lack deleted_at. */
+function readSourceLacksDeletedAt(source: string): boolean {
+  const at = readSourcesWithoutDeletedAt.get(source);
+  if (!at) return false;
+  if (Date.now() - at > NO_DELETED_AT_REPROBE_MS) {
+    // Stale knowledge: forget it and let one live probe re-check the schema
+    // (the operator may have applied migration 019 meanwhile).
+    readSourcesWithoutDeletedAt.delete(source);
+    persistReadSourcesWithoutDeletedAt();
+    return false;
+  }
+  return true;
+}
+
+function markReadSourceWithoutDeletedAt(source: string): void {
+  readSourcesWithoutDeletedAt.set(source, Date.now());
+  persistReadSourcesWithoutDeletedAt();
+}
 
 /**
  * True when a failed query named a column the read source does not have.
@@ -105,6 +155,11 @@ export function isMissingColumnError(message: unknown, column: string): boolean 
 /** Test hook — forgets every runtime probe so each case starts clean. */
 export function __resetSoftDeleteProbeForTests(): void {
   readSourcesWithoutDeletedAt.clear();
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.removeItem(NO_DELETED_AT_STORAGE_KEY);
+  } catch {
+    /* ignore */
+  }
 }
 
 /** Top-level fields we allow writing to each table (camelCase as used in the app). */
@@ -287,6 +342,31 @@ function markColumnUnsupported(table: string, column: string): void {
 }
 
 /**
+ * `NOT NULL` columns whose app-side field is OPTIONAL — supplied on every row
+ * so a whole upsert batch carries them explicitly.
+ *
+ * Why this exists: PostgREST bulk-upserts take the UNION of the keys present
+ * across the array and fill the gaps in each object with NULL. `is_edited` /
+ * `is_deleted` are `boolean NOT NULL DEFAULT false`, but only edited or
+ * recalled messages ever have those fields set (plain messages leave them
+ * undefined, and `rowToDb` skips undefined) — so ONE edited message in the
+ * local transcript made every other row in the batch arrive as NULL, and
+ * Postgres rejected the ENTIRE write with
+ *
+ *   null value in column "is_edited" of relation "chat_messages"
+ *   violates not-null constraint
+ *
+ * That single failure pinned the "Sync issue: chat_messages" banner and
+ * silently stopped all chat persistence (peer delivery included). Writing the
+ * real value on every row removes the gap: nothing is left for PostgREST to
+ * fill, and merge-duplicates conflict-updates land exact values instead of
+ * wiping the flags.
+ */
+const NOT_NULL_DEFAULTS: Record<string, Record<string, unknown>> = {
+  chat_messages: { is_edited: false, is_deleted: false },
+};
+
+/**
  * Pull the offending column out of a Postgres/PostgREST "unknown column" error.
  *
  * Both real wordings are handled (verified against live PostgREST output):
@@ -332,6 +412,16 @@ function rowToDb<RowType extends Record<string, unknown>>(
         continue;
       }
       out[snake] = value === null ? undefined : value;
+    }
+  }
+  // See NOT_NULL_DEFAULTS: a batch must never leave these columns to
+  // PostgREST's NULL-filling. (`dropped` still wins — if the live schema told
+  // us the column does not exist, adding it back here would re-break writes.)
+  const notNullDefaults = NOT_NULL_DEFAULTS[TABLE_MAP[collection]];
+  if (notNullDefaults) {
+    for (const [col, fallback] of Object.entries(notNullDefaults)) {
+      if (dropped && dropped.has(col)) continue;
+      if (out[col] === undefined) out[col] = fallback;
     }
   }
   return out;
@@ -406,7 +496,17 @@ export async function upsertCollectionResult<RowType extends Record<string, unkn
     const payload = rows.map((r) => rowToDb(collection, r));
 
     try {
-      const { error } = await supabase.from(table).upsert(payload, { onConflict: 'id' });
+      const { error } = await supabase.from(table).upsert(payload, {
+        onConflict: 'id',
+        // PostgREST fills JSON keys missing from some rows of a bulk upsert
+        // with NULL; `missing=default` makes it use the column DEFAULT
+        // instead. Without this, a row that legitimately omitted a
+        // NOT NULL-with-default column (e.g. is_edited on a plain message)
+        // sunk the ENTIRE batch with a not-null violation — the
+        // "Sync issue: chat_messages" bug. Rows needing an exact value carry
+        // it explicitly (see NOT_NULL_DEFAULTS).
+        defaultToNull: false,
+      });
       if (!error) {
         clearCollectionError(table);
         complete('synced');
@@ -543,7 +643,7 @@ export async function fetchCollection<RowType>(
   // thing we actually read from exposes `deleted_at`. Views can be narrower than
   // their table (see readSourcesWithoutDeletedAt).
   let wantSoftDeleteFilter =
-    SOFT_DELETE_TABLES.has(table) && !readSourcesWithoutDeletedAt.has(readSource);
+    SOFT_DELETE_TABLES.has(table) && !readSourceLacksDeletedAt(readSource);
 
   try {
     // M11: the old `.limit(1000)` silently dropped every row past the first
@@ -579,7 +679,7 @@ export async function fetchCollection<RowType>(
       // migration 019). Retry once without the filter so the app still gets its
       // rows, then stop asking for that column on every later request.
       if (error && wantSoftDeleteFilter && isMissingColumnError(error.message, 'deleted_at')) {
-        readSourcesWithoutDeletedAt.add(readSource);
+        markReadSourceWithoutDeletedAt(readSource);
         wantSoftDeleteFilter = false;
         if (import.meta.env.DEV) {
           console.warn(

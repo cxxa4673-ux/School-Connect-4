@@ -18,11 +18,32 @@ initAnalytics();
 
 // Register the (push-ready) service worker. Safe no-op if unsupported; the app's
 // reminders otherwise use in-page/local notifications (notificationService).
+//
+// Update flow: a new deploy ships a new sw.js → it installs, skipWaiting()s and
+// claims the page. When that happens (controllerchange) and the page WAS
+// already controlled (i.e. this is an update, not the first-ever install), we
+// reload once so the user immediately runs the new bundle instead of the stale
+// one until their third refresh — the stale-shell bug behind "fixes don't
+// reach my browser" and the phantom logouts from outdated auth code.
 if ('serviceWorker' in navigator) {
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let reloadedForUpdate = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloadedForUpdate) return;
+    reloadedForUpdate = true;
+    window.location.reload();
+  });
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
-      /* SW registration is optional (e.g. blocked in some iframes) — ignore */
-    });
+    navigator.serviceWorker
+      .register('/sw.js')
+      .then((registration) => {
+        // Bypass the browser's own (up-to-24h) update-check throttle so a new
+        // deploy is discovered on this very load.
+        registration.update().catch(() => {});
+      })
+      .catch(() => {
+        /* SW registration is optional (e.g. blocked in some iframes) — ignore */
+      });
   });
 }
 

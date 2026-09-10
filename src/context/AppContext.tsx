@@ -977,12 +977,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     upsertCollection('currentUser', [currentUser as unknown as Record<string, unknown>]);
   }, [currentUser]);
-  useEffect(() => {
-    // Persists the enrollment roster (and counters) to `institution_profile`
-    // so enrollments survive across devices. No-op in local/demo mode.
-    if (getStorageModeFromConfig() !== 'supabase') return;
-    upsertCollection('institution', [institution as unknown as Record<string, unknown>]);
-  }, [institution]);
+  // institution is written exactly once, by the single guarded effect below —
+  // a second, unguarded writer used to upsert the seeded Apex Academy row
+  // (id inst_apex_1) for every signed-in account, which RLS
+  // (`id = auth.uid()`) rejected on every boot:
+  //   "Upsert to institution_profile rejected: new row violates row-level
+  //    security policy for table institution_profile"
   // Chat: write-through messages & channels to Supabase (durable, cross-device).
   // In local/demo mode upsertCollection() is a no-op, so the existing
   // localStorage-only behaviour is preserved. Timestamps are normalised to real
@@ -1088,7 +1088,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [classes]);
   // institution is a single object -> store as a one-row table keyed by the auth
   // uid (so RLS `id = auth.uid()` holds). The business id stays in schoolConnectId.
+  // This is also what persists the enrollment roster/counters across devices.
   useEffect(() => {
+    // Signed-out visitors have no usable uid — writing would be an RLS reject.
+    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated) return;
     // The seeded institution is Apex Academy (inst_apex_1). Writing it under a
     // real user's uid would hand them that organisation's row.
     if (isDemoRecord(institution)) {
@@ -1098,7 +1101,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return;
     }
     upsertCollection('institution', [{ ...institution, id: currentUser.id } as unknown as Record<string, unknown>]);
-  }, [institution, currentUser]);
+  }, [institution, currentUser, isAuthenticated]);
   useEffect(() => {
     upsertCollection(
       'studentSyllabusRecords',

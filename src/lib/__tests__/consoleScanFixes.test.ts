@@ -98,17 +98,30 @@ describe('service worker', () => {
     expect(sw()).not.toContain('cache.addAll(APP_SHELL_FILES)');
   });
 
-  it('serves documents network-first (no stale index.html after deploy)', () => {
+  it('serves navigations network-first (no stale index.html after deploy)', () => {
     const src = sw();
-    expect(src).toMatch(/destination\s*===\s*'document'[\s\S]{0,300}networkFirst/);
+    // v3 contract: the navigate branch routes to a network-first shell…
+    expect(src).toMatch(/request\.mode\s*===\s*'navigate'[\s\S]{0,200}networkFirst/i);
+    // …and must never answer a navigation cache-first.
+    expect(src).not.toMatch(/request\.mode\s*===\s*'navigate'\s*\{\s*event\.respondWith\(\s*cacheFirst/i);
   });
 
-  it('answers queued offline writes honestly (ok:false, never a fake ok:true)', () => {
+  it('never fabricates responses for writes (the fake-202 logout factory is gone)', () => {
     const src = sw();
-    const queued = src.slice(src.indexOf('async function queueForSync'));
-    expect(queued).toContain('ok: false');
-    expect(queued).toContain('offline: true');
-    expect(queued).not.toContain('ok: true');
+    // v2 answered failed POSTs with a synthetic 202 {ok:true, queued:true},
+    // which the Supabase auth client read as a dead session DURING TOKEN
+    // REFRESH, deleting the JWT — the "logged out by itself" bug. v3's
+    // contract is stronger than an honest queue: no queue at all, no
+    // synthesized ok:true anywhere, and non-GET requests pass through
+    // untouched (the app has its own IndexedDB offline queue).
+    expect(src).not.toContain('queueForSync');
+    expect(src).not.toContain('ok: true');
+    expect(src).toMatch(/request\.method\s*!==\s*'GET'\)\s*return/);
+  });
+
+  it('never intercepts cross-origin requests (auth responses must not be cached)', () => {
+    // v2 cached cross-origin GETs — including Supabase /auth/v1/user.
+    expect(sw()).toMatch(/url\.origin\s*!==\s*self\.location\.origin\)\s*return/);
   });
 });
 
