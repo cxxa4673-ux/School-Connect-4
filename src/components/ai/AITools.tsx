@@ -1,9 +1,14 @@
 import React, { useState } from 'react';
 import { AudioLines, Image as ImageIcon, Languages, Loader2, Sparkles } from 'lucide-react';
 import { freeaiTts, freeaiImage, freeaiTranslate } from '../../services/freeaiService';
+import { AIStudyTools } from './AIStudyTools';
 
 // AI Tools — thin client UI over the server's free.ai proxies (/api/freeai/*).
 // The API key lives only on the server (.env); these call same-origin endpoints.
+//
+// AI Study Tools is the main thing on this page: it sits at the top and is what
+// a student sees first. The single-shot utilities (TTS, image, translate) stay
+// below it as smaller cards.
 
 const card = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
 const input =
@@ -63,8 +68,16 @@ export const AITools: React.FC = () => {
           <Sparkles className="text-purple-400" /> AI Tools
         </h1>
         <p className="text-sm text-slate-400 mt-1">
-          Text-to-Speech, Image generation aur Translation — free.ai API se (key server par, .env me).
+          Study tools, Text-to-Speech, Image generation aur Translation — free.ai API se (key server par, .env me).
         </p>
+      </div>
+
+      {/* Primary surface: the study tools */}
+      <AIStudyTools />
+
+      {/* Secondary: the single-shot utilities */}
+      <div className="pt-2">
+        <h2 className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-3">More AI tools</h2>
       </div>
 
       {error && (

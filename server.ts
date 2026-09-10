@@ -57,6 +57,12 @@ import {
 } from './src/server/core';
 import { logger, requestLogger } from './src/server/logger';
 import {
+  isStudyTaskId,
+  runFreeaiStudy,
+  STUDY_TASK_IDS,
+  type StudyLanguage,
+} from './src/server/freeaiStudy';
+import {
   aiProviderOrder,
   aiProviderStatus,
   generateWithFallback,
@@ -569,6 +575,46 @@ app.post('/api/freeai/translate', requireAiAuth, claimAiBudgetMw, async (req: Re
     const up = await freeaiFetch('/v1/translate/', { text, target });
     return res.json(await up.json());
   } catch { return res.status(502).json({ error: 'free.ai translate request failed.' }); }
+});
+
+// --- AI Study Tools ---------------------------------------------------------
+//
+// The study tools (Explain, Quiz, Note Taker, …) are prompt templates sent to
+// free.ai's /v1/chat/ — there is no "study tools" endpoint on the API. Prompts
+// live in src/server/freeaiStudy.ts; this route only validates input and maps
+// failures onto honest status codes.
+//
+// Subject and level are FREE TEXT supplied by the client: the dropdown is built
+// from the signed-in student's own profile/syllabus, and they can add their own,
+// so nothing about a student's subjects is hardcoded here.
+app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
+  if (!FREEAI_API_KEY) return res.status(503).json({ error: 'FREEAI_API_KEY is not configured on the server.' });
+  try {
+    const task = String(req.body?.task || '');
+    if (!isStudyTaskId(task)) {
+      return res.status(400).json({ error: 'Unknown study task.', tasks: STUDY_TASK_IDS });
+    }
+    const topic = sanitizeString(req.body?.topic, 1200);
+    if (!topic) return res.status(400).json({ error: 'topic is required' });
+    const subject = sanitizeString(req.body?.subject, 60);
+    const level = sanitizeString(req.body?.level, 60);
+    const language = sanitizeString(req.body?.language, 12);
+    const studyLanguage: StudyLanguage =
+      language === 'english' || language === 'hindi' ? language : 'hinglish';
+
+    const result = await runFreeaiStudy({
+      task,
+      subject: subject || undefined,
+      level: level || undefined,
+      topic,
+      language: studyLanguage,
+      count: clampInt(req.body?.count, 3, 15, 5),
+    });
+    return res.json(result);
+  } catch (err) {
+    console.warn('[freeai/study] request failed:', (err as Error)?.message || err);
+    return res.status(502).json({ error: 'free.ai study request failed. Please try again in a moment.' });
+  }
 });
 
 

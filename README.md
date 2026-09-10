@@ -65,6 +65,8 @@ Settings → Environment Variables → add both → **Redeploy**. See
 - `docs/ARCHITECTURE.md` — how everything fits together
 - `docs/AI_PROVIDER_CHAIN.md` — the AI provider fallback chain: NVIDIA
   (build.nvidia.com) → Gemini → free.ai, how to add a key, and how to pick a model
+- `docs/AI_STUDY_TOOLS.md` — the AI Study Tools on the AI Tools page: prompt
+  templates over free.ai's `/v1/chat/`, and how Subject/Level follow the student
 - `docs/INFRASTRUCTURE.md` — production setup for hosting, DB/auth, storage,
   email, payments, analytics, error tracking, domain, AI provider
 - `CLAUDE.md` — project instructions for AI coding agents
@@ -126,3 +128,23 @@ provider, redacted last errors), and 17 tests for the chain. Docs:
 `docs/AI_PROVIDER_CHAIN.md`. Verified: **tsc clean · vitest 610/610 ·
 vite+esbuild build PASS · dev + built server smoke-tested against a mock
 OpenAI-compatible endpoint.**
+
+---
+## Session log — 2026-09-10 (AI Study Tools, branch `arena/01a08b04-school-connect-4`)
+
+Added **AI Study Tools** as the main section of the AI Tools page: a tool
+picker (Explain, Note Taker, Summary, Flashcards, Quiz, Step-by-Step Solve,
+Exam Questions, Formula Sheet, Mnemonics, ELI5), Subject / Level / Language
+selects and a topic box, with the answer rendered as rich text (LaTeX +
+markdown-lite), interactive MCQ cards, or flip-cards that save into the
+student's deck.
+
+Subject and Level are **derived, never hardcoded**: they come from the signed-in
+user's profile (`subjects`, `standardClass`, `targetExam`) and their syllabus
+chapters, and the student can add their own (persisted per account). The call
+goes to a new `POST /api/freeai/study` route, which turns each tool into a
+prompt template over free.ai's `/v1/chat/` (qwen7b) — free.ai has no native
+study-tools endpoint. JSON tools get one retry and degrade to text rather than
+showing an empty screen. 30 new tests, docs in `docs/AI_STUDY_TOOLS.md`.
+Verified: **tsc clean · vitest 640/640 · vite + esbuild build PASS · route
+smoke-tested (text, JSON, 400 validation, graceful fallback).**

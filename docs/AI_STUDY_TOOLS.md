@@ -1,0 +1,88 @@
+# AI Study Tools (free.ai)
+
+Sidebar → **AI Tools** page ka main section. Student subject, level aur topic
+chunta hai, tool choose karta hai (Explain, Quiz, Note Taker, Flashcards…), aur
+jawab screen par neatly render hota hai.
+
+## Setup
+
+```env
+FREEAI_API_KEY=sk-free-xxxxxxxxxxxxx
+FREEAI_MODEL=qwen7b            # default
+FREEAI_TIMEOUT_MS=45000        # optional
+```
+
+Server restart karo. Key **sirf server** par hai (`.env`), browser me kabhi nahi
+jati — `VITE_FREEAI_API_KEY` kabhi mat banana.
+
+## Kaise kaam karta hai
+
+free.ai ke paas koi "study tools" endpoint nahi hai — sirf
+`/v1/chat/`, `/v1/image/generate/`, `/v1/video/generate/`, `/v1/tts/`,
+`/v1/translate/` hain. Isliye har study tool ek **prompt template** hai jo
+`/v1/chat/` (`model: qwen7b`) ko bheja jata hai:
+
+```
+browser  →  POST /api/freeai/study  →  free.ai /v1/chat/  →  JSON / text  →  UI
+             (key yahin hai)              (qwen7b)
+```
+
+| File | Kaam |
+| --- | --- |
+| `src/server/freeaiStudy.ts` | Tool catalogue, prompt templates, free.ai call, JSON cleanup |
+| `server.ts` → `POST /api/freeai/study` | Input validation, auth, rate limit, budget, error codes |
+| `src/services/freeaiStudyService.ts` | Client wrapper (same-origin, Hinglish errors) |
+| `src/lib/studyTools.ts` | UI ke liye tool list (server list se test se match hoti hai) |
+| `src/lib/studyToolOptions.ts` | Subject/Level dropdown ke values — student ke data se |
+| `src/components/ai/AIStudyTools.tsx` | Pura UI: tool picker, form, result, quiz, flashcards, history |
+
+## Subject aur Level hardcoded nahi hain
+
+Dropdown **us student ke hisaab se** banta hai:
+
+- **Subject:** `profile.subjects` (onboarding me chuna) + syllabus chapters ke
+  subjects + student ka khud add kiya hua
+- **Level:** `profile.standardClass` → `profile.targetExam` → syllabus ke
+  `standardClass` tags → student ka khud add kiya hua
+
+Agar profile me kuch nahi hai to list **khali** rahegi (koi default
+"Physics/Class 12" nahi) aur UI bolega "add karein". Student `+ Add new
+subject…` / `+ Add new level…` se naya daal sakta hai — wo localStorage me
+**per-account** save hota hai.
+
+## Tools
+
+| Tool | Output |
+| --- | --- |
+| Explain | Rich text (LaTeX + markdown) |
+| Note Taker | Structured notes |
+| Summary | Short revision wrap-up |
+| Flashcards | Flip cards → "Save all to my deck" (`addFlashcard`) |
+| Quiz | Interactive MCQs — option dabao, sahi/galat + explanation, score |
+| Step-by-Step Solve | Given → steps → answer → shortcut |
+| Exam Questions | Practice set + answer key end me |
+| Formula Sheet | Formula + symbols + units |
+| Mnemonics | Hinglish tricks, stories |
+| Explain Like I’m 5 | Simple analogy + real version |
+
+Naya tool add karna: `STUDY_TASKS` (server) + `STUDY_TOOLS` (client) me ek entry.
+Test fail hoga agar dono sync me nahi hain.
+
+## Result ke saath milne wale actions
+
+Copy · `.txt` download · Sunen (free.ai TTS) · Regenerate · Flashcards ko deck
+me save · Recent history (last 6, per account, localStorage)
+
+## Error handling
+
+| Status | Matlab |
+| --- | --- |
+| 503 | `FREEAI_API_KEY` server par set nahi hai |
+| 429 | Rate limit / AI budget khatam — thodi der baad |
+| 401 | Sign-in zaroori hai |
+| 400 | Galat task id ya khali topic |
+| 502 | free.ai se jawab nahi mila |
+
+JSON tasks (quiz/flashcards) me agar model galat JSON de to **ek baar retry**
+hota hai, phir bhi na bane to raw answer text ke roop me dikhaya jata hai —
+kabhi blank screen nahi.
