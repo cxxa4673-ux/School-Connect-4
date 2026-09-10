@@ -1540,6 +1540,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // refresh race, network blip) and should not instantly sign the user out.
     let hasSeenSession = false;
 
+    // Helper: raw Supabase token still in storage even though getSession() returned null.
+    // This is the signal that INITIAL_SESSION's null is a transient refresh race,
+    // not a real logout. Scanning for sb-*-auth-token is safe - Supabase JS uses
+    // localStorage with that prefix and the value is a JSON containing access_token.
+    const hasRawSupabaseToken = (): boolean => {
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i) || '';
+          if (k.startsWith('sb-') && k.endsWith('-auth-token')) {
+            const v = localStorage.getItem(k);
+            if (v && v.includes('access_token')) return true;
+          }
+        }
+        for (let i = 0; i < sessionStorage.length; i++) {
+          const k = sessionStorage.key(i) || '';
+          if (k.startsWith('sb-') && k.endsWith('-auth-token')) {
+            const v = sessionStorage.getItem(k);
+            if (v && v.includes('access_token')) return true;
+          }
+        }
+      } catch {
+        /* storage unavailable */
+      }
+      return false;
+    };
+
     const hydrateSupabaseSession = async (activeSession: Session, source: string): Promise<boolean> => {
       if (!activeSession?.user) return false;
       hasSeenSession = true;
@@ -1569,6 +1595,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const done = isOnboardingComplete(authId);
         if (import.meta.env.DEV) console.info(`[auth] session for ${profile.email || authId}: profile ready via ${source}, onboardingComplete=${done}`);
         setNeedsOnboarding(!done);
+        if (mounted) setIsAuthLoading(false);
         return true;
       }
 
@@ -1577,6 +1604,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // this replaces.
       console.warn('[auth] profile unavailable; keeping the existing session state');
       setIsAuthenticated(true);
+      if (mounted) setIsAuthLoading(false);
       return true;
     };
 
@@ -1611,6 +1639,55 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             await hydrateSupabaseSession(recovered, `${event}/recovered`);
             return;
           }
+          // No Supabase session — but maybe a local fallback exists (Firebase
+          // phone/google that fell back to sc_auth_session because server did
+          // not mint a Supabase token). Keeping that user signed in on refresh
+          // is better than a mysterious logout, even though Supabase RLS won't
+          // work until they re-authenticate.
+          try {
+            const fallback = restoreLocalSession();
+            if (fallback && !shouldClearStaleDemoOnMount(fallback, false)) {
+              console.info('[auth] subscribeAuth: no Supabase session, restoring local fallback');
+              setCurrentUser(fallback);
+              setIsAuthenticated(true);
+              setNeedsOnboarding(!isOnboardingComplete(fallback.id));
+              if (mounted) setIsAuthLoading(false);
+              return;
+            }
+          } catch {
+            /* ignore fallback errors */
+          }
+          // Still nothing — but if raw token exists on INITIAL_SESSION, it's a
+          // transient refresh race. Don't log out yet; retry once after a short
+          // delay while keeping the spinner (so user doesn't see a flash login).
+          if (event === 'INITIAL_SESSION' && hasRawSupabaseToken()) {
+            console.warn('[auth] INITIAL_SESSION null but raw token present — transient, retrying in 900ms');
+            setTimeout(async () => {
+              if (!mounted) return;
+              const retry = await recoverPersistedSupabaseSession('retry');
+              if (retry?.user) {
+                await hydrateSupabaseSession(retry, 'retry');
+                return;
+              }
+              // Retry also found fallback?
+              try {
+                const fb2 = restoreLocalSession();
+                if (fb2 && !shouldClearStaleDemoOnMount(fb2, false)) {
+                  setCurrentUser(fb2);
+                  setIsAuthenticated(true);
+                  setNeedsOnboarding(!isOnboardingComplete(fb2.id));
+                  setIsAuthLoading(false);
+                  return;
+                }
+              } catch {}
+              // Truly no session after retry
+              if (mounted) {
+                setIsAuthenticated(false);
+                setIsAuthLoading(false);
+              }
+            }, 900);
+            return;
+          }
         } else {
           intentionalSignOutUntilRef.current = 0;
         }
@@ -1622,37 +1699,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         // should still land on the login page immediately.
         if (hasSeenSession && event !== 'SIGNED_OUT' && !explicitSignOut) {
           console.warn(`[auth] session went null during ${event} — deferring to revalidation poll instead of signing out`);
+          if (mounted) setIsAuthLoading(false);
           return;
         }
 
-        // No Supabase session on this device.
-        //
-        // This callback only ever fires in Supabase mode — in local mode there
-        // is no client, so subscribeAuth() is a no-op and this branch is
-        // unreachable. A leftover `mode:'local'` profile in sc_auth_session is
-        // therefore NOT a valid Supabase session: restoring it here would show
-        // a signed-in shell with no Supabase token, and server-backed features
-        // such as account deletion would then fail with "session has expired".
-        // In Supabase mode a missing session means the visitor must sign in.
+        // No Supabase session on this device and no local fallback.
         if (import.meta.env.DEV) console.info(`[auth] no Supabase session (event=${event}) — real sign-in required`);
         setIsAuthenticated(false);
+        if (mounted) setIsAuthLoading(false);
       } catch (err) {
         // Never force onboarding because a network call failed — that is what sent
         // already-onboarded users back to the Welcome screen (D).
         console.warn('[auth] onAuthStateChange handler failed; leaving session state untouched:', err);
-      } finally {
-        if (mounted) {
-          setIsAuthLoading(false);
-        }
+        if (mounted) setIsAuthLoading(false);
       }
     });
 
     // Failsafe only: the handler above (INITIAL_SESSION) and the boot effect's
-    // eager restore normally clear the spinner first. Kept generous so a slow
+    // eager restore normally clear the spinner first. Kept generous (5s) so a slow
     // profile fetch (ensureProfile round-trip) never flashes the login page.
     const timer = setTimeout(() => {
       if (mounted) setIsAuthLoading(false);
-    }, 3000);
+    }, 5000);
 
     return () => {
       mounted = false;
@@ -1839,6 +1907,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // spinner up until we actually know whether the visitor is signed in.
     if (getStorageModeFromConfig() === 'supabase') {
       let cancelled = false;
+      // Track whether THIS effect has resolved auth; if not, subscribeAuth is
+      // the safety net and must be allowed to clear the spinner.
+      let bootResolved = false;
       (async () => {
         try {
           const supabase = getSupabase();
@@ -1859,16 +1930,54 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               setCurrentUser(profile);
               setIsAuthenticated(true);
               setNeedsOnboarding(!isOnboardingComplete(profile.id));
+            } else {
+              // JWT is valid but profile row missing (offline / RLS / not yet created).
+              // Keep the user signed in — booting to login while a valid JWT exists
+              // is the core of the "refresh = logout" bug.
+              setIsAuthenticated(true);
+              console.warn('[auth] boot: profile unavailable for valid session, keeping authenticated');
             }
+            bootResolved = true;
+            if (!cancelled) setIsAuthLoading(false);
+            return;
           }
-          // No session (or no usable profile): the subscribeAuth listener
-          // finalises the signed-out state via its own INITIAL_SESSION.
+          // No Supabase session — check for a local fallback (Firebase Google/Phone
+          // sign-in that wrote only sc_auth_session because the server did not mint
+          // a Supabase token). Without this, those users ALWAYS log out on refresh
+          // in Supabase mode because boot and subscribeAuth both ignore sc_auth_session.
+          try {
+            const fallback = restoreLocalSession();
+            if (fallback && !shouldClearStaleDemoOnMount(fallback, false)) {
+              if (cancelled) return;
+              setCurrentUser(fallback);
+              setIsAuthenticated(true);
+              setNeedsOnboarding(!isOnboardingComplete(fallback.id));
+              bootResolved = true;
+              if (!cancelled) setIsAuthLoading(false);
+              console.info('[auth] boot: restored local fallback session in supabase mode');
+              return;
+            }
+          } catch {
+            /* ignore fallback read errors */
+          }
+          // No session at all — let subscribeAuth's INITIAL_SESSION + recovery
+          // decide. Do NOT clear spinner here; its recovery (getSession re-read)
+          // may still find a session that this getSession missed due to token
+          // refresh timing. A failsafe timer below guarantees we don't spin forever.
         } catch (err) {
           // subscribeAuth remains the safety net — never crash the boot over a
           // failed eager restore.
           console.warn('[auth] boot session restore failed; relying on onAuthStateChange:', err);
-        } finally {
-          if (!cancelled) setIsAuthLoading(false);
+          if (!cancelled && !bootResolved) setIsAuthLoading(false);
+          return;
+        }
+        // If we reach here, boot did not resolve auth (no session). Schedule a
+        // failsafe so spinner doesn't hang if subscribeAuth never fires
+        // (e.g., getSupabase() is null because runtime config failed).
+        if (!bootResolved && !cancelled) {
+          setTimeout(() => {
+            if (!cancelled) setIsAuthLoading((prev) => (prev ? false : prev));
+          }, 4000);
         }
       })();
       return () => {
