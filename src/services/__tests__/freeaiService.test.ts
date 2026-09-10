@@ -72,6 +72,35 @@ describe('freeaiTts error messages', () => {
     await expect(freeaiTts('hello')).rejects.toThrow(/thodi der baad/);
   });
 
+  it('returns 504 as "ne time limit ke andar jawab nahi diya"', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        jsonResponse(504, { error: 'free.ai TTS request timed out.', detail: 'free.ai took longer than 45000ms to respond' })
+      )
+    );
+    // The server's own `detail` is more useful than a translated guess, so it wins.
+    await expect(freeaiTts('hello')).rejects.toThrow(/timed out/);
+    await expect(freeaiTts('hello')).rejects.toThrow(/45000ms/);
+  });
+
+  it('explains a stalled request instead of leaving the spinner running', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        const err = new Error('The operation was aborted due to timeout');
+        err.name = 'AbortError';
+        throw err;
+      })
+    );
+    await expect(freeaiTts('hello')).rejects.toThrow(/60 second me jawab nahi diya/);
+  });
+
+  it('names a dead network instead of the bare "fetch failed"', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('fetch failed'); }));
+    await expect(freeaiTts('hello')).rejects.toThrow(/Server se connect nahi ho paya/);
+  });
+
   it('posts the text to the same-origin proxy (the key stays on the server)', async () => {
     const calls: Array<{ url: string; body: any }> = [];
     vi.stubGlobal(

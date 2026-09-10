@@ -110,12 +110,41 @@ const FREEAI_API_KEY = envValue('FREEAI_API_KEY') || '';
  */
 const freeaiBase = (): string => (envValue('FREEAI_BASE_URL') || 'https://api.free.ai').replace(/\/+$/, '');
 
+/**
+ * Upstream deadline for the free.ai calls. A hung upstream used to hold the
+ * request (and the student's spinner) open forever — every other outbound call
+ * in this server has a timeout, these just never got one.
+ */
+const FREEAI_TIMEOUT_MS = (() => {
+  const n = Number(envValue('FREEAI_TIMEOUT_MS') || 45000);
+  return Number.isFinite(n) && n > 0 ? n : 45000;
+})();
+
+/** Thrown when the upstream stalls, so routes can answer 504 instead of 502. */
+class FreeaiTimeoutError extends Error {
+  constructor(ms: number) {
+    super(`free.ai took longer than ${ms}ms to respond`);
+    this.name = 'FreeaiTimeoutError';
+  }
+}
+
 async function freeaiFetch(path: string, body: unknown) {
-  const res = await fetch(`${freeaiBase()}${path}`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${FREEAI_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FREEAI_TIMEOUT_MS);
+  let res: globalThis.Response;
+  try {
+    res = await fetch(`${freeaiBase()}${path}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${FREEAI_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+  } catch (err) {
+    if ((err as Error)?.name === 'AbortError') throw new FreeaiTimeoutError(FREEAI_TIMEOUT_MS);
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
   if (!res.ok) {
     // Include a slice of the upstream body: "free.ai 402" alone does not tell
     // anyone whether it was quota, a bad model name or an expired key.
@@ -569,6 +598,9 @@ app.post('/api/freeai/tts', requireAiAuth, claimAiBudgetMw, async (req: Request,
     // student (and the developer) with nothing to act on.
     const detail = String((err as Error)?.message || err).slice(0, 300);
     console.warn('[freeai/tts] upstream failed:', detail);
+    if (err instanceof FreeaiTimeoutError) {
+      return res.status(504).json({ error: 'free.ai TTS request timed out.', detail });
+    }
     return res.status(502).json({ error: 'free.ai TTS request failed.', detail });
   }
 });
@@ -584,6 +616,9 @@ app.post('/api/freeai/image', requireAiAuth, claimAiBudgetMw, async (req: Reques
   } catch (err) {
     const detail = String((err as Error)?.message || err).slice(0, 300);
     console.warn('[freeai/image] upstream failed:', detail);
+    if (err instanceof FreeaiTimeoutError) {
+      return res.status(504).json({ error: 'free.ai image request timed out.', detail });
+    }
     return res.status(502).json({ error: 'free.ai image request failed.', detail });
   }
 });
@@ -599,6 +634,9 @@ app.post('/api/freeai/translate', requireAiAuth, claimAiBudgetMw, async (req: Re
   } catch (err) {
     const detail = String((err as Error)?.message || err).slice(0, 300);
     console.warn('[freeai/translate] upstream failed:', detail);
+    if (err instanceof FreeaiTimeoutError) {
+      return res.status(504).json({ error: 'free.ai translate request timed out.', detail });
+    }
     return res.status(502).json({ error: 'free.ai translate request failed.', detail });
   }
 });
