@@ -2,6 +2,7 @@
 // The API key never reaches the browser; these only call same-origin endpoints.
 
 import { authJsonHeaders } from './serverAuth';
+import { deadlineSignal, describeNetworkError, DEFAULT_AI_TIMEOUT_MS } from './requestDeadline';
 
 export interface FreeaiImageResult {
   url?: string;
@@ -20,29 +21,6 @@ export interface FreeaiTranslateResult {
 export interface FreeAIResponse {
   response: string;
   success: boolean;
-}
-
-/** How long the browser waits for the proxy before giving up. */
-const REQUEST_TIMEOUT_MS = 60_000;
-
-function deadlineSignal(): AbortSignal | undefined {
-  const ctor = (globalThis as { AbortSignal?: { timeout?: (ms: number) => AbortSignal } }).AbortSignal;
-  return typeof ctor?.timeout === 'function' ? ctor.timeout(REQUEST_TIMEOUT_MS) : undefined;
-}
-
-/**
- * `fetch` rejects with a TypeError whose message is just "fetch failed" when
- * the network is down. That told the student nothing, so name the real cause.
- */
-function describeNetworkError(err: unknown): Error {
-  const name = (err as Error)?.name;
-  const message = String((err as Error)?.message || err);
-  if (name === 'AbortError' || /timed out/i.test(message)) {
-    return new Error(
-      `Server ne ${Math.round(REQUEST_TIMEOUT_MS / 1000)} second me jawab nahi diya — thodi der baad try karein.`
-    );
-  }
-  return new Error(`Server se connect nahi ho paya (${message || 'network error'}). Internet check karke retry karein.`);
 }
 
 /**

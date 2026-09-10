@@ -1,0 +1,91 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { sendAIChatMessage } from '../aiService';
+import { deadlineSignal, describeNetworkError } from '../requestDeadline';
+
+/**
+ * sendAIChatMessage backs the Connect AI assistant and the peer/AI chat in
+ * AppContext. It used to fire an unbounded fetch and rethrow the browser's own
+ * "fetch failed", so a stalled or offline call produced a spinner that never
+ * stopped and then a message that explained nothing.
+ */
+
+function jsonResponse(status: number, body: unknown, asText = false): Response {
+  const text = typeof body === 'string' ? body : JSON.stringify(body);
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    json: async () => (asText ? Promise.reject(new Error('not json')) : body),
+    text: async () => text,
+  } as unknown as Response;
+}
+
+function abortError(): Error {
+  const err = new Error('The operation timed out');
+  err.name = 'AbortError';
+  return err;
+}
+
+const call = () =>
+  sendAIChatMessage([{ id: 'm1', sender: 'user', text: 'explain torque', timestamp: 'now' }], 'student', 'JEE Main', 'u1');
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('sendAIChatMessage', () => {
+  it('returns the reply text', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(200, { reply: 'Torque is r × F.' })));
+    await expect(call()).resolves.toBe('Torque is r × F.');
+  });
+
+  it('sends a deadline so the spinner cannot hang forever', async () => {
+    let init: RequestInit | undefined;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, i: RequestInit = {}) => {
+        init = i;
+        return jsonResponse(200, { reply: 'ok' });
+      })
+    );
+    await call();
+    expect(init?.signal).toBeTruthy();
+  });
+
+  it('says the server stalled instead of leaking "The operation timed out"', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => { throw abortError(); }));
+    await expect(call()).rejects.toThrow(/60 second me jawab nahi diya/);
+  });
+
+  it('names a dead network', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('fetch failed'); }));
+    await expect(call()).rejects.toThrow(/Server se connect nahi ho paya \(fetch failed\)/);
+  });
+
+  it('keeps a plain-text error body rather than dropping it', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(500, 'upstream exploded', true)));
+    await expect(call()).rejects.toThrow(/upstream exploded/);
+  });
+
+  it('maps 401 / 429 / 504 to messages a student can act on', async () => {
+    const cases: Array<[number, unknown, RegExp]> = [
+      [401, { error: 'nope' }, /sign-in/],
+      [429, { error: 'slow down' }, /thodi der baad/],
+      [504, { error: 'upstream timed out' }, /upstream timed out/],
+    ];
+    for (const [status, body, expected] of cases) {
+      vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(status, body)));
+      await expect(call()).rejects.toThrow(expected);
+    }
+  });
+});
+
+describe('requestDeadline helpers', () => {
+  it('produces a signal when AbortSignal.timeout exists', () => {
+    expect(deadlineSignal(10)).toBeTruthy();
+  });
+
+  it('describes a stall and a network failure differently', () => {
+    expect(describeNetworkError(abortError(), 5000).message).toMatch(/5 second/);
+    expect(describeNetworkError(new TypeError('fetch failed')).message).toMatch(/connect nahi ho paya/);
+  });
+});
