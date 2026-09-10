@@ -942,12 +942,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // fire-and-forget — localStorage remains the instant render cache and Supabase
   // is the durable store, so the two stay in sync across devices.
   useEffect(() => {
-    // Guarded: on the mount commit `tests` still holds the demo seed, and this
-    // effect fires before the isolation effect's setState has landed. Without
-    // stripDemoRecords a real user's first login uploads Apex Academy's tests.
+    // Only write to the backend when a real authenticated session exists.
+    // Without this, a fresh boot with no signed-in user would attempt upserts
+    // that RLS rejects (new row violates row-level security policy), flooding
+    // the console with errors. The localStorage cache stays intact and syncs
+    // once the user signs in.
+    if (!isAuthenticated) return;
     upsertCollection('tests', stripDemoRecords(tests, currentUser) as unknown as Record<string, unknown>[]);
-  }, [tests, currentUser]);
+  }, [isAuthenticated, tests, currentUser]);
   useEffect(() => {
+    // Only write to the backend when a real authenticated session exists.
+    // Without this, a fresh boot with no signed-in user would attempt upserts
+    // that RLS rejects (new row violates row-level security policy), flooding
+    // the console with errors. The localStorage cache stays intact and syncs
+    // once the user signs in.
+    if (!isAuthenticated) return;
     // Migration 005 restricts question writes to teachers/institution_admins only.
     // Students and parents can READ questions but cannot INSERT/UPDATE them.
     // Attempting to upsert as a non-staff user always fails with "permission
@@ -955,28 +964,38 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // nothing the user does can fix. Skip the write for non-staff roles.
     if (currentUser.role !== 'teacher' && currentUser.role !== 'institution_admin') return;
     upsertCollection('questions', questions as unknown as Record<string, unknown>[]);
-  }, [questions, currentUser.role]);
+  }, [isAuthenticated, questions, currentUser.role]);
   useEffect(() => {
+    // Only write to the backend when a real authenticated session exists.
+    if (!isAuthenticated) return;
     upsertCollection(
       'testAttempts',
       stripDemoRecords(testAttempts, currentUser) as unknown as Record<string, unknown>[]
     );
-  }, [testAttempts, currentUser]);
+  }, [isAuthenticated, testAttempts, currentUser]);
   useEffect(() => {
+    // Only write to the backend when a real authenticated session exists.
+    if (!isAuthenticated) return;
     upsertCollection(
       'bookmarks',
       stripDemoRecords(bookmarks, currentUser) as unknown as Record<string, unknown>[]
     );
-  }, [bookmarks, currentUser]);
+  }, [isAuthenticated, bookmarks, currentUser]);
   useEffect(() => {
+    // Only write to the backend when a real authenticated session exists.
+    if (!isAuthenticated) return;
     upsertCollection(
       'dailyGoals',
       stripDemoRecords(dailyGoals, currentUser) as unknown as Record<string, unknown>[]
     );
-  }, [dailyGoals, currentUser]);
+  }, [isAuthenticated, dailyGoals, currentUser]);
   useEffect(() => {
+    // Only write to the backend when a real authenticated session exists.
+    // Without this, the initial demo profile would be upserted on every boot,
+    // causing RLS rejects since the demo profile has no owning user.
+    if (!isAuthenticated) return;
     upsertCollection('currentUser', [currentUser as unknown as Record<string, unknown>]);
-  }, [currentUser]);
+  }, [isAuthenticated, currentUser]);
   // institution is written exactly once, by the single guarded effect below —
   // a second, unguarded writer used to upsert the seeded Apex Academy row
   // (id inst_apex_1) for every signed-in account, which RLS
@@ -1072,20 +1091,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // --- Sync the remaining collections that were localStorage-only (issue #1) ---
   // marketplaceItems: ensure each row carries the author id for RLS ownership.
   useEffect(() => {
+    // Only write to the backend when a real authenticated session exists.
+    if (!isAuthenticated) return;
     upsertCollection(
       'marketplaceItems',
       stripDemoRecords(marketplaceItems, currentUser).map(
         (it) => ({ ...it, authorId: it.authorId || currentUser.id }) as unknown as Record<string, unknown>
       )
     );
-  }, [marketplaceItems, currentUser]);
+  }, [isAuthenticated, marketplaceItems, currentUser]);
   // exams / classes are string arrays -> store as { id, label } rows in their tables.
   useEffect(() => {
+    // Only write to the backend when a real authenticated session exists.
+    if (!isAuthenticated) return;
     upsertCollection('exams', exams.map((e) => ({ id: e, label: e }) as unknown as Record<string, unknown>));
-  }, [exams]);
+  }, [isAuthenticated, exams]);
   useEffect(() => {
+    // Only write to the backend when a real authenticated session exists.
+    if (!isAuthenticated) return;
     upsertCollection('classes', classes.map((c) => ({ id: c, label: c }) as unknown as Record<string, unknown>));
-  }, [classes]);
+  }, [isAuthenticated, classes]);
   // institution is a single object -> store as a one-row table keyed by the auth
   // uid (so RLS `id = auth.uid()` holds). The business id stays in schoolConnectId.
   // This is also what persists the enrollment roster/counters across devices.
@@ -1103,11 +1128,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     upsertCollection('institution', [{ ...institution, id: currentUser.id } as unknown as Record<string, unknown>]);
   }, [institution, currentUser, isAuthenticated]);
   useEffect(() => {
+    // Only write to the backend when a real authenticated session exists.
+    if (!isAuthenticated) return;
     upsertCollection(
       'studentSyllabusRecords',
       stripDemoRecords(studentSyllabusRecords, currentUser) as unknown as Record<string, unknown>[]
     );
-  }, [studentSyllabusRecords, currentUser]);
+  }, [isAuthenticated, studentSyllabusRecords, currentUser]);
 
   // Realtime: subscribe to chat_messages INSERTs so messages sent by OTHER users
   // (a teacher replying from a different device, etc.) appear instantly. We skip
