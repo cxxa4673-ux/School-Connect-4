@@ -57,12 +57,14 @@ Settings → Environment Variables → add both → **Redeploy**. See
 
 ## Project map
 
-- `server.ts` — Express + Gemini AI + security middleware
+- `server.ts` — Express + AI routes + security middleware
 - `src/lib/config.ts` — env reading + mode detection
 - `src/services/` — auth, data, and AI service layers
 - `src/context/AppContext.tsx` — global state
 - `supabase/migrations/` — Postgres schema + RLS
 - `docs/ARCHITECTURE.md` — how everything fits together
+- `docs/AI_PROVIDER_CHAIN.md` — the AI provider fallback chain: NVIDIA
+  (build.nvidia.com) → Gemini → free.ai, how to add a key, and how to pick a model
 - `docs/INFRASTRUCTURE.md` — production setup for hosting, DB/auth, storage,
   email, payments, analytics, error tracking, domain, AI provider
 - `CLAUDE.md` — project instructions for AI coding agents
@@ -87,9 +89,12 @@ env) — leaving them unset disables the feature automatically.
 
 ### Dev vs Production API keys (IMPORTANT)
 
-Before a production deploy, generate a **separate** `GEMINI_API_KEY` from a
-dedicated **production** Google AI Studio project/key — do not reuse the
-dev/testing key. If a dev key ever leaks, your production users will be
+The AI routes use a fallback chain — NVIDIA (build.nvidia.com) first, then
+Gemini, then free.ai — configured with `AI_PROVIDER_ORDER` in `.env`. See
+`docs/AI_PROVIDER_CHAIN.md`.
+
+Before a production deploy, generate a **separate** API key per provider from a
+dedicated **production** project/key — do not reuse the dev/testing keys. If a dev key ever leaks, your production users will be
 unaffected. Similarly, use separate Supabase projects (and Sentry DSNs) for dev
 and prod, and keep `ALLOWED_ORIGIN` / `CORS_ORIGIN` pointed at your real domain
 in production.
@@ -105,3 +110,19 @@ smoke-tested the dev server (OTP send→verify round-trip creates a real
 account), and recorded three fresh-audit fixes (honest chat attachments, no
 fake institution phone, per-test marking scheme). Details in `FIXES.md`;
 handover state in `HANDOFF.md`.
+
+---
+## Session log — 2026-09-10 (branch `arena/01a08b04-school-connect-4`)
+
+Added an **AI provider fallback chain**: the six AI routes no longer call Gemini
+directly. They call `generateWithFallback()` (`src/server/aiProvider.ts`), which
+tries **NVIDIA (build.nvidia.com) → Gemini → free.ai** in the order set by
+`AI_PROVIDER_ORDER`, and returns the first provider that answers. A failing
+provider is skipped (never a 500); if all fail, each route keeps its existing
+honest local fallback. New: `NVIDIA_API_KEY` / `NVIDIA_MODEL` /
+`NVIDIA_VISION_MODEL` / `AI_TIMEOUT_MS` env vars, a model-picker helper
+(`scripts/nvidia-models.mjs`), a richer `/api/ai/status` (chain, active
+provider, redacted last errors), and 17 tests for the chain. Docs:
+`docs/AI_PROVIDER_CHAIN.md`. Verified: **tsc clean · vitest 610/610 ·
+vite+esbuild build PASS · dev + built server smoke-tested against a mock
+OpenAI-compatible endpoint.**

@@ -1,0 +1,298 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+/**
+ * The provider chain is the part that decides "which key answers this request",
+ * so the behaviour pinned down here is:
+ *
+ *   1. the order comes from AI_PROVIDER_ORDER (NVIDIA first by default);
+ *   2. a provider that fails hands the same request to the next one;
+ *   3. a provider without a key is never called at all;
+ *   4. an image is never sent to a text-only provider (it would answer as if it
+ *      had seen the photo);
+ *   5. nothing here ever returns a key value.
+ */
+
+const state = vi.hoisted(() => ({
+  geminiCalls: [] as any[],
+  geminiReply: 'gemini-reply' as string | Error,
+  geminiTokens: 42,
+}));
+
+vi.mock('@google/genai', () => ({
+  GoogleGenAI: class {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    opts: any;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    constructor(opts: any) {
+      this.opts = opts;
+    }
+    models = {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      generateContent: async (req: any) => {
+        state.geminiCalls.push(req);
+        if (state.geminiReply instanceof Error) throw state.geminiReply;
+        return { text: state.geminiReply, usageMetadata: { totalTokenCount: state.geminiTokens } };
+      },
+    };
+  },
+  ThinkingLevel: { LOW: 'LOW', HIGH: 'HIGH' },
+}));
+
+import {
+  aiProviderOrder,
+  aiProviderStatus,
+  extractOpenAIText,
+  generateWithFallback,
+  hasAnyAiProvider,
+  resetAiProviderDiagnostics,
+  tightenJson,
+} from '../aiProvider';
+
+/** A minimal stand-in for a fetch Response. */
+function fakeResponse(status: number, body: unknown): Response {
+  const text = typeof body === 'string' ? body : JSON.stringify(body);
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    json: async () => (typeof body === 'string' ? {} : body),
+    text: async () => text,
+  } as unknown as Response;
+}
+
+const NVIDIA_URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
+const FREEAI_URL = 'https://api.free.ai/v1/chat/';
+
+/** Record every fetch the chain makes, and reply per-URL. */
+function stubFetch(handler: (url: string, init: RequestInit) => Response) {
+  const calls: Array<{ url: string; body: any; headers: any }> = [];
+  const fn = vi.fn(async (url: any, init: any = {}) => {
+    calls.push({ url: String(url), body: JSON.parse(String(init.body || '{}')), headers: init.headers });
+    return handler(String(url), init);
+  });
+  vi.stubGlobal('fetch', fn);
+  return calls;
+}
+
+const ENV_KEYS = [
+  'NVIDIA_API_KEY',
+  'NVIDIA_MODEL',
+  'NVIDIA_VISION_MODEL',
+  'NVIDIA_BASE_URL',
+  'GEMINI_API_KEY',
+  'GEMINI_MODEL',
+  'FREEAI_API_KEY',
+  'FREEAI_MODEL',
+  'FREEAI_BASE_URL',
+  'AI_PROVIDER_ORDER',
+  'AI_TIMEOUT_MS',
+];
+
+beforeEach(() => {
+  for (const k of ENV_KEYS) delete process.env[k];
+  state.geminiCalls = [];
+  state.geminiReply = 'gemini-reply';
+  state.geminiTokens = 42;
+  resetAiProviderDiagnostics();
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  for (const k of ENV_KEYS) delete process.env[k];
+});
+
+describe('AI_PROVIDER_ORDER', () => {
+  it('defaults to NVIDIA first, then Gemini, then free.ai', () => {
+    expect(aiProviderOrder()).toEqual(['nvidia', 'gemini', 'freeai']);
+  });
+
+  it('honours a custom order', () => {
+    process.env.AI_PROVIDER_ORDER = 'gemini,freeai,nvidia';
+    expect(aiProviderOrder()).toEqual(['gemini', 'freeai', 'nvidia']);
+  });
+
+  it('drops unknown names and duplicates instead of throwing at boot', () => {
+    process.env.AI_PROVIDER_ORDER = 'nvidia, gemin ,nvidia,freeai';
+    expect(aiProviderOrder()).toEqual(['nvidia', 'freeai']);
+  });
+
+  it('falls back to the default when the value is placeholder text', () => {
+    process.env.AI_PROVIDER_ORDER = 'your_order_here';
+    // `your_…` is template text, so envValue() reads it as unset.
+    expect(aiProviderOrder()).toEqual(['nvidia', 'gemini', 'freeai']);
+  });
+
+  it('allows a single-provider chain', () => {
+    process.env.AI_PROVIDER_ORDER = 'gemini';
+    expect(aiProviderOrder()).toEqual(['gemini']);
+  });
+});
+
+describe('generateWithFallback', () => {
+  it('uses the NVIDIA key first when it is configured', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    const calls = stubFetch(() => fakeResponse(200, { choices: [{ message: { content: 'from nvidia' } }], usage: { total_tokens: 7 } }));
+
+    const result = await generateWithFallback({ prompt: '2+2?', label: 'test' });
+
+    expect(result?.provider).toBe('nvidia');
+    expect(result?.text).toBe('from nvidia');
+    expect(result?.tokens).toBe(7);
+    expect(calls).toHaveLength(1);
+    expect(calls[0].url).toBe(NVIDIA_URL);
+    expect(calls[0].body.model).toBe('meta/llama-3.3-70b-instruct');
+    // The key is sent as a bearer token, never in the URL.
+    expect(calls[0].url).not.toContain('nvapi-test-key');
+    // Gemini must not be touched when NVIDIA answers.
+    expect(state.geminiCalls).toHaveLength(0);
+  });
+
+  it('falls back to Gemini when the NVIDIA call fails', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    const calls = stubFetch((url) => (url === NVIDIA_URL ? fakeResponse(401, { error: 'bad key' }) : fakeResponse(200, {})));
+
+    const result = await generateWithFallback({ prompt: 'explain Newton law', label: 'test' });
+
+    expect(result?.provider).toBe('gemini');
+    expect(result?.text).toBe('gemini-reply');
+    expect(calls.map((c) => c.url)).toEqual([NVIDIA_URL]);
+    expect(state.geminiCalls).toHaveLength(1);
+  });
+
+  it('falls back to free.ai when both NVIDIA and Gemini fail', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    process.env.FREEAI_API_KEY = 'freeai-test-key';
+    state.geminiReply = new Error('gemini exploded');
+    stubFetch((url) => {
+      if (url === NVIDIA_URL) return fakeResponse(500, 'upstream down');
+      return fakeResponse(200, { choices: [{ message: { content: 'from freeai' } }] });
+    });
+
+    const result = await generateWithFallback({ prompt: 'hi', label: 'test' });
+
+    expect(result?.provider).toBe('freeai');
+    expect(result?.text).toBe('from freeai');
+  });
+
+  it('returns null (never throws) when every provider fails', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    process.env.FREEAI_API_KEY = 'freeai-test-key';
+    state.geminiReply = new Error('gemini exploded');
+    stubFetch(() => fakeResponse(429, 'rate limited'));
+
+    await expect(generateWithFallback({ prompt: 'hi', label: 'test' })).resolves.toBeNull();
+  });
+
+  it('returns null without a single network call when no key is configured', async () => {
+    const calls = stubFetch(() => fakeResponse(200, {}));
+    const result = await generateWithFallback({ prompt: 'hi', label: 'test' });
+    expect(result).toBeNull();
+    expect(calls).toHaveLength(0);
+    expect(hasAnyAiProvider()).toBe(false);
+  });
+
+  it('skips a provider that has no key instead of calling it', async () => {
+    // Only Gemini configured, but NVIDIA is first in the default order.
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    const calls = stubFetch(() => fakeResponse(200, {}));
+    const result = await generateWithFallback({ prompt: 'hi', label: 'test' });
+    expect(result?.provider).toBe('gemini');
+    expect(calls).toHaveLength(0);
+  });
+
+  it('never sends an image to a provider that cannot see it', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key'; // text-only model -> not vision capable
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    const calls = stubFetch(() => fakeResponse(200, { choices: [{ message: { content: 'x' } }] }));
+
+    await generateWithFallback({
+      prompt: 'solve this',
+      image: { data: 'AAAA', mimeType: 'image/png' },
+      label: 'test',
+    });
+
+    // free.ai has no vision support either, so only Gemini should be called.
+    expect(calls).toHaveLength(0);
+    expect(state.geminiCalls).toHaveLength(1);
+    const contents = state.geminiCalls[0].contents;
+    const last = contents[contents.length - 1];
+    expect(last.parts[0].inlineData.mimeType).toBe('image/png');
+  });
+
+  it('retries NVIDIA once without JSON mode when the model rejects it', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    let attempt = 0;
+    const calls = stubFetch(() => {
+      attempt += 1;
+      // First call (with response_format) is rejected, second succeeds.
+      return attempt === 1 ? fakeResponse(400, 'response_format not supported') : fakeResponse(200, { choices: [{ message: { content: '{"ok":true}' } }] });
+    });
+
+    const result = await generateWithFallback({ prompt: 'give json', json: true, label: 'test' });
+
+    expect(calls).toHaveLength(2);
+    expect(calls[0].body.response_format).toEqual({ type: 'json_object' });
+    expect(calls[1].body.response_format).toBeUndefined();
+    expect(result?.text).toBe('{"ok":true}');
+  });
+
+  it('passes the persona and history through to whichever provider answers', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    const calls = stubFetch(() => fakeResponse(200, { choices: [{ message: { content: 'ok' } }] }));
+
+    await generateWithFallback({
+      system: 'You are a JEE tutor.',
+      prompt: 'what is torque?',
+      history: [
+        { role: 'user', text: 'hi' },
+        { role: 'assistant', text: 'hello' },
+      ],
+      label: 'test',
+    });
+
+    expect(calls[0].body.messages).toEqual([
+      { role: 'system', content: 'You are a JEE tutor.' },
+      { role: 'user', content: 'hi' },
+      { role: 'assistant', content: 'hello' },
+      { role: 'user', content: 'what is torque?' },
+    ]);
+  });
+});
+
+describe('output cleanup', () => {
+  it('reads thinking-model replies that leave content empty', () => {
+    expect(extractOpenAIText({ choices: [{ message: { content: null, reasoning_content: 'the answer is 4' } }] })).toBe('the answer is 4');
+    expect(extractOpenAIText({ choices: [{ message: { content: 'plain' } }] })).toBe('plain');
+    expect(extractOpenAIText({})).toBe('');
+  });
+
+  it('reduces a chatty reply to its JSON object', () => {
+    expect(tightenJson('Sure! Here it is:\n```json\n{"a":1}\n```')).toBe('{"a":1}');
+    expect(tightenJson('no json here')).toBe('no json here');
+    expect(tightenJson('')).toBe('');
+  });
+});
+
+describe('aiProviderStatus', () => {
+  it('reports the chain without ever exposing a key', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-super-secret-key';
+    process.env.GEMINI_API_KEY = 'gemini-super-secret-key';
+    process.env.FREEAI_API_KEY = 'freeai-super-secret-key';
+    state.geminiReply = new Error('boom: nvapi-super-secret-key leaked in an SDK error message');
+    // Force the failure path so a redacted message lands in diagnostics.
+    await generateWithFallback({ prompt: 'hi', label: 'test', temperature: 0 });
+
+    const status = aiProviderStatus();
+    const serialised = JSON.stringify(status);
+    expect(serialised).not.toContain('nvapi-super-secret-key');
+    expect(serialised).not.toContain('gemini-super-secret-key');
+    expect(serialised).not.toContain('freeai-super-secret-key');
+    expect(status.configured).toBe(true);
+    expect(status.activeProvider).toBe('nvidia');
+    expect(status.nvidiaConfigured).toBe(true);
+    expect((status.lastError as Record<string, { message: string }>).gemini.message).toContain('nvapi-***');
+  });
+});
