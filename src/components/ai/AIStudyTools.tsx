@@ -480,6 +480,8 @@ export const AIStudyTools: React.FC = () => {
   const [levelDraft, setLevelDraft] = useState('');
 
   const [busy, setBusy] = useState(false);
+  /** Controller for the request currently in flight (if any). */
+  const inFlightRef = useRef<AbortController | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<StudyResult | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
@@ -588,6 +590,11 @@ export const AIStudyTools: React.FC = () => {
 
   const generate = async () => {
     if (!topic.trim() || busy) return;
+    // Abandon any in-flight answer: without this, a request that eventually
+    // resolves later overwrites whatever the student asked for next.
+    inFlightRef.current?.abort();
+    const controller = new AbortController();
+    inFlightRef.current = controller;
     setBusy(true);
     setError(null);
     setResult(null);
@@ -600,7 +607,7 @@ export const AIStudyTools: React.FC = () => {
         topic: topic.trim(),
         language,
         count: tool.countable ? count : undefined,
-      });
+      }, { signal: controller.signal });
       setResult(data);
       const entry: HistoryEntry = {
         id: `${Date.now()}`,
@@ -615,11 +622,17 @@ export const AIStudyTools: React.FC = () => {
         saveHistory(userId, [entry, ...prev.filter((h) => h.topic !== entry.topic || h.task !== entry.task)])
       );
     } catch (err) {
+      // A cancelled request is not a failure: the student asked for something
+      // else (or left the page). Never overwrite the new answer with its error.
+      if ((err as Error)?.name === 'AbortError') return;
       setError(String((err as Error)?.message || err));
     } finally {
+      if (inFlightRef.current === controller) inFlightRef.current = null;
       setBusy(false);
     }
   };
+
+  useEffect(() => () => inFlightRef.current?.abort(), []);
 
   const copyResult = async () => {
     if (!resultText) return;

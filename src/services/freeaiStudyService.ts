@@ -54,16 +54,36 @@ function messageFor(status: number, payload: unknown): string {
   if (status === 400) {
     return serverMessage || 'Request galat bheji gayi hai. Topic likh kar dobara try karein.';
   }
+  if (status === 504) {
+    return serverMessage || 'free.ai ne time limit ke andar jawab nahi diya. Thoda chhota topic likh kar dobara try karein.';
+  }
   return serverMessage || 'free.ai se jawab nahi mila. Thodi der baad try karein.';
 }
 
+/**
+ * The server bounds each upstream call at 45s and may retry once, so a slow
+ * answer can legitimately take ~90s. Past that the student is staring at a
+ * spinner that will never stop, so the browser gives up and says so.
+ */
+const STUDY_TIMEOUT_MS = 120_000;
+
 /** Run one study tool. Throws an Error whose `message` is safe to show in the UI. */
-export async function runStudyTool(input: StudyToolInput): Promise<StudyResult> {
+export async function runStudyTool(
+  input: StudyToolInput,
+  opts?: { signal?: AbortSignal }
+): Promise<StudyResult> {
+  const callerSignal = opts?.signal;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), STUDY_TIMEOUT_MS);
+  const relayAbort = () => controller.abort();
+  callerSignal?.addEventListener('abort', relayAbort);
+
   let res: Response;
   try {
     res = await fetch('/api/freeai/study', {
       method: 'POST',
       headers: await authJsonHeaders(),
+      signal: controller.signal,
       body: JSON.stringify({
         task: input.task,
         subject: input.subject || '',
@@ -73,8 +93,27 @@ export async function runStudyTool(input: StudyToolInput): Promise<StudyResult> 
         count: input.count ?? 5,
       }),
     });
-  } catch {
-    throw new Error('Server se connect nahi ho pa raha. Internet check karke dobara try karein.');
+  } catch (err) {
+    const aborted = (err as Error)?.name === 'AbortError';
+    if (aborted && callerSignal?.aborted) {
+      // The student cancelled (component unmount / new request) — stay quiet.
+      const cancelled = new Error('cancelled');
+      cancelled.name = 'AbortError';
+      throw cancelled;
+    }
+    if (aborted) {
+      throw new Error(
+        `Server ne ${Math.round(STUDY_TIMEOUT_MS / 1000)} second me jawab nahi diya. Thoda chhota topic likh kar dobara try karein.`
+      );
+    }
+    // Keep the underlying text: "fetch failed" on its own explains nothing.
+    const reason = String((err as Error)?.message || err);
+    throw new Error(
+      `Server se connect nahi ho pa raha${reason ? ` (${reason})` : ''}. Internet check karke dobara try karein.`
+    );
+  } finally {
+    clearTimeout(timer);
+    callerSignal?.removeEventListener('abort', relayAbort);
   }
 
   const data = (await res.json().catch(() => null)) as StudyResult | { error?: string } | null;

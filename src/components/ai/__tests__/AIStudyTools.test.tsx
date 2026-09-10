@@ -122,7 +122,10 @@ describe('AIStudyTools', () => {
 
     await waitFor(() => expect(runStudyTool).toHaveBeenCalledTimes(1));
     expect(runStudyTool).toHaveBeenCalledWith(
-      expect.objectContaining({ task: 'explain', subject: 'Physics', level: 'Class 11', topic: 'What is torque?' })
+      expect.objectContaining({ task: 'explain', subject: 'Physics', level: 'Class 11', topic: 'What is torque?' }),
+      // Second argument carries the AbortController signal used to abandon a
+      // stale request when the student asks for something else.
+      expect.objectContaining({ signal: expect.anything() })
     );
 
     // The answer is rendered, heading and all.
