@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import {
   checkEmailChannel,
+  checkSessionChannel,
   checkSmsChannel,
   googleRouteChannel,
   runAuthDiagnostics,
@@ -537,7 +538,7 @@ describe('runAuthDiagnostics', () => {
       })
     );
 
-    expect(report.channels.map((c) => c.channel)).toEqual(['google', 'email', 'sms']);
+    expect(report.channels.map((c) => c.channel)).toEqual(['google', 'email', 'sms', 'session']);
     expect(report.channels.find((c) => c.channel === 'email')?.verdict).toBe('ok');
     expect(report.channels.find((c) => c.channel === 'sms')?.verdict).toBe('ok');
     expect(report.google).not.toBe(null);
@@ -549,5 +550,125 @@ describe('runAuthDiagnostics', () => {
     // Secrets never leave the server.
     expect(JSON.stringify(report)).not.toContain(BREVO_KEY);
     expect(JSON.stringify(report)).not.toContain('AIzaTest');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// The session bridge: WHY a Google/phone/OTP sign-in ends up device-only.
+//
+// This is the channel that answers the "website apne aap logout ho jaata hai"
+// report from the owner's side: without SUPABASE_SERVICE_ROLE_KEY the server
+// cannot mint a Supabase session, so every such sign-in lands on a device-only
+// session. The app no longer logs those users out, but the deployment still
+// needs to say which key is missing.
+// ---------------------------------------------------------------------------
+const SERVICE_KEY = 'eyJhbGciOi.secret-service-role-key';
+const SB_URL = 'https://school-connect.test.supabase.co';
+
+describe('checkSessionChannel', () => {
+  it('says plainly when the server has no Supabase at all', async () => {
+    const doFetch = fakeFetch([]);
+    const res = await checkSessionChannel(cfg(withFetch(doFetch)));
+
+    expect(res.channel).toBe('session');
+    expect(res.verdict).toBe('missing-config');
+    expect(res.works).toBe(false);
+    expect(res.provider).toBe('none');
+    expect(res.fix.join('\n')).toMatch(/SUPABASE_URL/);
+  });
+
+  it('names SUPABASE_SERVICE_ROLE_KEY when it is the missing piece', async () => {
+    const doFetch = fakeFetch([]);
+    const res = await checkSessionChannel(
+      cfg({ supabaseUrl: SB_URL, supabaseAnonKey: 'anon-key', ...withFetch(doFetch) })
+    );
+
+    expect(res.verdict).toBe('missing-config');
+    expect(res.works).toBe(false);
+    // The consequence must be stated, not implied.
+    expect(res.detail).toMatch(/device-only session/);
+    expect(res.fix.join('\n')).toMatch(/SUPABASE_SERVICE_ROLE_KEY/);
+    // Nothing to probe without a key — and no request may leak one.
+    expect(doFetch).not.toHaveBeenCalled();
+  });
+
+  it('verifies the key against Supabase admin API instead of trusting the env var', async () => {
+    const doFetch = fakeFetch([
+      { match: '/auth/v1/admin/users', status: 200, json: { users: [], aud: 'authenticated' } },
+    ]);
+    const res = await checkSessionChannel(
+      cfg({
+        supabaseUrl: SB_URL,
+        supabaseAnonKey: 'anon-key',
+        supabaseServiceRoleKey: SERVICE_KEY,
+        ...withFetch(doFetch),
+      })
+    );
+
+    expect(res.verdict).toBe('ok');
+    expect(res.works).toBe(true);
+    expect(res.fix).toEqual([]);
+    const [calledUrl, calledInit] = doFetch.mock.calls[0];
+    expect(String(calledUrl)).toContain(`${SB_URL}/auth/v1/admin/users`);
+    // READ-ONLY probe.
+    expect((calledInit as RequestInit).method).toBe('GET');
+    // The secret goes to Supabase only — never into the report.
+    expect(JSON.stringify(res)).not.toContain(SERVICE_KEY);
+  });
+
+  it('reports a present-but-rejected key with the HTTP status', async () => {
+    const doFetch = fakeFetch([
+      { match: '/auth/v1/admin/users', status: 401, json: { error: 'invalidJWT' } },
+    ]);
+    const res = await checkSessionChannel(
+      cfg({
+        supabaseUrl: SB_URL,
+        supabaseAnonKey: 'anon-key',
+        supabaseServiceRoleKey: SERVICE_KEY,
+        ...withFetch(doFetch),
+      })
+    );
+
+    expect(res.verdict).toBe('rejected');
+    expect(res.works).toBe(false);
+    expect(res.provider).toContain('401');
+    expect(res.fix.join('\n')).toMatch(/SUPABASE_SERVICE_ROLE_KEY/);
+    expect(JSON.stringify(res)).not.toContain(SERVICE_KEY);
+  });
+
+  it('stays honest (unknown) when Supabase cannot be reached', async () => {
+    const doFetch = vi.fn(async () => {
+      throw new Error('offline');
+    });
+    const res = await checkSessionChannel(
+      cfg({
+        supabaseUrl: SB_URL,
+        supabaseAnonKey: 'anon-key',
+        supabaseServiceRoleKey: SERVICE_KEY,
+        fetchImpl: doFetch as unknown as typeof fetch,
+      })
+    );
+
+    expect(res.verdict).toBe('unknown');
+    expect(res.works).toBe(null);
+  });
+
+  it('is part of the report the login doctor renders', async () => {
+    const doFetch = fakeFetch([
+      { match: '/auth/v1/admin/users', status: 200, json: { users: [] } },
+    ]);
+    const report = await runAuthDiagnostics(
+      cfg({
+        supabaseUrl: SB_URL,
+        supabaseAnonKey: 'anon-key',
+        supabaseServiceRoleKey: SERVICE_KEY,
+        ...withFetch(doFetch),
+      })
+    );
+
+    const session = report.channels.find((c) => c.channel === 'session');
+    expect(session?.verdict).toBe('ok');
+    expect(report.summary.join('\n')).toMatch(/Supabase session bridge/);
+    expect(JSON.stringify(report)).not.toContain(SERVICE_KEY);
   });
 });
