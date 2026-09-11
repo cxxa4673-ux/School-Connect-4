@@ -8,6 +8,17 @@ import { runStudyTool } from '../freeaiStudyService';
  * asked for next — so cancellation has to be quiet.
  */
 
+// The service attaches the Supabase session via serverAuth's dynamic import.
+// Mock the singleton so the self-heal path (401 → refreshSession → retry once)
+// is exercised without a real Supabase project.
+const supabaseAuth = vi.hoisted(() => ({
+  getSession: vi.fn(),
+  refreshSession: vi.fn(),
+}));
+vi.mock('../../lib/supabase', () => ({
+  getSupabase: () => ({ auth: supabaseAuth }),
+}));
+
 const input = { task: 'explain' as const, subject: 'Physics', level: 'Class 11', topic: 'torque' };
 
 function jsonResponse(status: number, body: unknown): Response {
@@ -28,11 +39,20 @@ let lastInit: RequestInit | undefined;
 
 beforeEach(() => {
   lastInit = undefined;
+  supabaseAuth.getSession.mockReset();
+  supabaseAuth.refreshSession.mockReset();
+  // Default: no Supabase session at all (demo/local mode) — plain JSON headers.
+  supabaseAuth.getSession.mockResolvedValue({ data: { session: null } });
+  supabaseAuth.refreshSession.mockResolvedValue({ data: { session: null } });
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
+
+function sessionWith(token: string, expiresInSec = 900) {
+  return { access_token: token, expires_at: Math.floor(Date.now() / 1000) + expiresInSec };
+}
 
 describe('runStudyTool', () => {
   it('posts the tool, subject, level and topic to the same-origin route', async () => {
@@ -89,5 +109,56 @@ describe('runStudyTool', () => {
       vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(status, body)));
       await expect(runStudyTool(input)).rejects.toThrow(expected);
     }
+  });
+
+  it('self-heals a stale token: 401 → refresh → retry carries the fresh token', async () => {
+    supabaseAuth.getSession.mockResolvedValue({ data: { session: sessionWith('stale-token') } });
+    supabaseAuth.refreshSession.mockResolvedValue({ data: { session: sessionWith('fresh-token') } });
+
+    const authHeaders: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, init: RequestInit = {}) => {
+        authHeaders.push(String(new Headers(init.headers).get('Authorization')));
+        return authHeaders.length === 1
+          ? jsonResponse(401, { error: 'expired' })
+          : jsonResponse(200, { task: 'explain', kind: 'text', text: 'ok' });
+      })
+    );
+
+    const out = await runStudyTool(input);
+    expect(out).toMatchObject({ kind: 'text', text: 'ok' });
+    expect(authHeaders).toEqual(['Bearer stale-token', 'Bearer fresh-token']);
+    expect(supabaseAuth.refreshSession).toHaveBeenCalledTimes(1);
+  });
+
+  it('proactively refreshes an EXPIRED token before the first attempt', async () => {
+    supabaseAuth.getSession.mockResolvedValue({
+      data: { session: sessionWith('expired-token', -60) },
+    });
+    supabaseAuth.refreshSession.mockResolvedValue({
+      data: { session: sessionWith('minted-token') },
+    });
+
+    const authHeaders: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, init: RequestInit = {}) => {
+        authHeaders.push(String(new Headers(init.headers).get('Authorization')));
+        return jsonResponse(200, { task: 'explain', kind: 'text', text: 'ok' });
+      })
+    );
+
+    await expect(runStudyTool(input)).resolves.toMatchObject({ kind: 'text' });
+    expect(authHeaders).toEqual(['Bearer minted-token']);
+  });
+
+  it('after a failed refresh it says re-login is needed instead of a vague retry', async () => {
+    // Session exists but is dead: server 401s, refresh mints nothing new.
+    supabaseAuth.getSession.mockResolvedValue({ data: { session: sessionWith('stale-token') } });
+    supabaseAuth.refreshSession.mockResolvedValue({ data: { session: sessionWith('stale-token') } });
+    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(401, { error: 'nope' })));
+
+    await expect(runStudyTool(input)).rejects.toThrow(/logout karke dobara sign-in/i);
   });
 });
