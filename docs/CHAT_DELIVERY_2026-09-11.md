@@ -33,7 +33,7 @@ about the conversation from Realtime, or from the 5 s / 20 s poll fallback.
   (`scripts/check-chat-schema.mjs`; `--site` also checks what the deployed build was
   configured with).
 * `select * from chat_delivery_health();` in the Supabase SQL editor, once
-  `supabase/migrations/022_chat_delivery_guard.sql` has been run — that file also
+  `supabase/migrations/023_chat_delivery_guard.sql` has been run — that file also
   re-applies migration `20260908120000`'s columns and the publication membership,
   idempotently, and decides publication from the catalog instead of relying on
   `EXCEPTION WHEN duplicate_object OR undefined_object` (which does NOT catch

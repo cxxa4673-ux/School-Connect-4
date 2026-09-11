@@ -1,5 +1,10 @@
 /*
-# 022 — Chat delivery guard (idempotent) + a health check you can actually run
+# 023 — Chat delivery guard (idempotent) + a health check you can actually run
+
+Numbered 023 rather than 022 because `022_clear_security_performance_advisories.sql`
+already owns that slot on main. It does NOT touch `supabase_realtime`, so this
+file's catalog-guarded publication step is still the thing that enables live
+delivery on a project where 20260908120000 was never applied.
 
 ## Why this file exists
 `20260908120000_chat_realtime_and_columns.sql` added the columns the chat client
@@ -141,10 +146,10 @@ BEGIN
      OR v->>'col_chat_messages_is_edited' = 'false'
      OR v->>'col_chat_messages_is_deleted' = 'false'
      OR v->>'col_chat_channels_last_read_at' = 'false' THEN
-    fixes := fixes || 'Re-run THIS file (022) — the chat columns from migration 20260908120000 are missing, so writes degrade to the old schema.';
+    fixes := fixes || 'Re-run THIS file (023) — the chat columns from migration 20260908120000 are missing, so writes degrade to the old schema.';
   END IF;
   IF v->>'published_chat_messages' = 'false' OR v->>'published_chat_channels' = 'false' THEN
-    fixes := fixes || 'Re-run THIS file (022) — the chat tables are not in the supabase_realtime publication, so an open device gets no live updates (the app falls back to polling every 5s).';
+    fixes := fixes || 'Re-run THIS file (023) — the chat tables are not in the supabase_realtime publication, so an open device gets no live updates (the app falls back to polling every 5s).';
   END IF;
   IF v->>'rls_chat_channels' = 'false' OR v->>'rls_chat_messages' = 'false' THEN
     fixes := fixes || 'Row Level Security is OFF on a chat table — every conversation would be readable by every account. Apply supabase/migrations/003_tighten_rls.sql + 017_database_linter_performance_fixes.sql.';

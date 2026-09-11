@@ -17,10 +17,10 @@
  *   backend configured → resolved from the server's own env (values are never
  *                        echoed back),
  *   columns            → one `?limit=0` read per column against PostgREST, which
- *                        answers even on a project where migration 022 has not
+ *                        answers even on a project where migration 023 has not
  *                        been run,
  *   everything else    → `public.chat_delivery_health()` (added by
- *                        supabase/migrations/022_chat_delivery_guard.sql), a
+ *                        supabase/migrations/023_chat_delivery_guard.sql), a
  *                        SECURITY DEFINER function that returns structural
  *                        booleans only.
  *
@@ -60,7 +60,7 @@ export interface ChatHealthReport {
   checks: ChatDeliveryChecks;
   /** Plain-language next actions, ordered by how much they block delivery. */
   fixes: string[];
-  /** True when 022 has not been applied, so the deep checks could not run. */
+  /** True when 023 has not been applied, so the deep checks could not run. */
   healthFunctionMissing: boolean;
   notes: string[];
 }
@@ -257,7 +257,7 @@ export async function runChatDeliveryHealth(input: ChatHealthInput): Promise<Cha
   } else if (deep.missing) {
     healthFunctionMissing = true;
     notes.push(
-      'public.chat_delivery_health() is not installed, so the publication / RLS / reaction-function checks could not run. Paste supabase/migrations/022_chat_delivery_guard.sql into Supabase → SQL Editor → Run (it is idempotent) and re-check.'
+      'public.chat_delivery_health() is not installed, so the publication / RLS / reaction-function checks could not run. Paste supabase/migrations/023_chat_delivery_guard.sql into Supabase → SQL Editor → Run (it is idempotent) and re-check.'
     );
   }
 
@@ -272,12 +272,12 @@ export async function runChatDeliveryHealth(input: ChatHealthInput): Promise<Cha
     checks.col_chat_channels_last_read_at === false;
   if (colsMissing) {
     fixes.unshift(
-      'Chat columns from migration 20260908120000 are missing (sent_at_iso / is_edited / is_deleted / last_read_at). Run supabase/migrations/022_chat_delivery_guard.sql in Supabase → SQL Editor — it is idempotent and adds exactly these.'
+      'Chat columns from migration 20260908120000 are missing (sent_at_iso / is_edited / is_deleted / last_read_at). Run supabase/migrations/023_chat_delivery_guard.sql in Supabase → SQL Editor — it is idempotent and adds exactly these.'
     );
   }
   if (checks.published_chat_messages === false || checks.published_chat_channels === false) {
     fixes.unshift(
-      'Realtime publication does not include the chat tables: open client devices get no live messages (the app still catches up by polling every 5 s). 022 fixes this too — or Supabase → Database → Publications → supabase_realtime → tick chat_channels and chat_messages.'
+      'Realtime publication does not include the chat tables: open client devices get no live messages (the app still catches up by polling every 5 s). 023 fixes this too — or Supabase → Database → Publications → supabase_realtime → tick chat_channels and chat_messages.'
     );
   }
   if (checks.reachable !== true) {

@@ -10,7 +10,7 @@
  *   2. chat tables + migration 20260908120000 ke columns  (sent_at_iso, is_edited,
  *      is_deleted, last_read_at)
  *   3. realtime publication + RLS + reaction function + unique school_connect_id
- *      (ye tab, jab 022_chat_delivery_guard.sql lagi ho)
+ *      (ye tab, jab 023_chat_delivery_guard.sql lagi ho)
  *
  * Usage:
  *   node scripts/check-chat-schema.mjs
@@ -133,10 +133,10 @@ async function main() {
     else if (/does not exist|could not find the/i.test(res.text) && res.text.toLowerCase().includes(column)) value = false;
     else if (res.status === 0) value = null;
     else value = null;
-    add(label, value, 'supabase/migrations/022_chat_delivery_guard.sql ko Supabase → SQL Editor me paste karke Run karo (ye idempotent hai, 2 baar chalane se kuch nahi bigdega).');
+    add(label, value, 'supabase/migrations/023_chat_delivery_guard.sql ko Supabase → SQL Editor me paste karke Run karo (ye idempotent hai, 2 baar chalane se kuch nahi bigdega).');
   }
 
-  // 3) Deep checks — sirf tab jab 022 lagi ho.
+  // 3) Deep checks — sirf tab jab 023 lagi ho.
   const health = await get(`${url}/rest/v1/rpc/chat_delivery_health`);
   if (health.ok) {
     let report = null;
@@ -160,7 +160,7 @@ async function main() {
       for (const [key, label] of Object.entries(nice)) {
         add(label, typeof report.checks[key] === 'boolean' ? report.checks[key] : null,
           key.startsWith('published_')
-            ? '022_chat_delivery_guard.sql chalao, ya: Supabase → Database → Publications → supabase_realtime → dono chat tables tick karo.'
+            ? '023_chat_delivery_guard.sql chalao, ya: Supabase → Database → Publications → supabase_realtime → dono chat tables tick karo.'
             : (report.fixes || []).join(' '));
       }
     }
@@ -168,7 +168,7 @@ async function main() {
     rows.push({
       label: 'Deep checks (publication / RLS / policies)',
       value: null,
-      hint: 'public.chat_delivery_health() abhi DB me nahi hai → Supabase → SQL Editor me 022_chat_delivery_guard.sql paste karke Run karo, phir ye script dobara.',
+      hint: 'public.chat_delivery_health() abhi DB me nahi hai → Supabase → SQL Editor me 023_chat_delivery_guard.sql paste karke Run karo, phir ye script dobara.',
     });
   }
 }
@@ -195,7 +195,7 @@ if (asJson) {
     blocked
       ? '\nVERDICT: ❌ abhi message doosre device tak nahi (ya guarantee ke saath nahi) pahunchega. Upar wale fix karo.'
       : unknown
-      ? '\nVERDICT: ⚠️ kuch cheezein verify hi nahi ho payin. Ek baar redeploy/022 ke baad dobara chalao.'
+      ? '\nVERDICT: ⚠️ kuch cheezein verify hi nahi ho payin. Ek baar redeploy/023 ke baad dobara chalao.'
       : '\nVERDICT: ✅ schema + realtime + policies ready. Do alg devices pe do real accounts se test karo.'
   );
   console.log('');

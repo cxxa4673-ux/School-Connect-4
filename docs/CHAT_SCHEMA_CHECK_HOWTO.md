@@ -38,7 +38,7 @@ apne aap uth jaate hain). Output aisa hai:
 ```
 ✅  chat table: chat_messages
 ❌  column: chat_messages.sent_at_iso
-    ↳ supabase/migrations/022_chat_delivery_guard.sql ko Supabase → SQL Editor me paste karke Run karo
+    ↳ supabase/migrations/023_chat_delivery_guard.sql ko Supabase → SQL Editor me paste karke Run karo
 ✅  Realtime publication me chat_messages (live delivery ke liye ZAROORI)
 VERDICT: ❌ abhi message doosre device tak nahi …
 ```
@@ -96,7 +96,7 @@ GUI se dekhna ho to: **Database → Publications → `supabase_realtime`** → *
 
 ### 4b. Tables hain par columns/publication missing
 
-1. Repo me **`supabase/migrations/022_chat_delivery_guard.sql`** kholo → poora copy →
+1. Repo me **`supabase/migrations/023_chat_delivery_guard.sql`** kholo → poora copy →
    Supabase → SQL Editor → **New query** → paste → **Run**.
    * Ye wahi kaam dobara karti hai jo `20260908120000` karti thi, par **idempotent** hai
      (dubara chalane se kuch nahi bigdega) aur publication ko catalog se check karke
@@ -147,6 +147,6 @@ GUI se dekhna ho to: **Database → Publications → `supabase_realtime`** → *
 
 ---
 
-*Files: `supabase/migrations/022_chat_delivery_guard.sql` (fix + health function),
+*Files: `supabase/migrations/023_chat_delivery_guard.sql` (fix + health function),
 `scripts/check-chat-schema.mjs` (CLI, `npm run check:chat`), `GET /api/chat/health`
 (`src/server/chatDeliveryHealth.ts` — 60 s cached, rate-limited, bina row-data ke).*

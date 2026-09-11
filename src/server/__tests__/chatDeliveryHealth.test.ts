@@ -85,7 +85,7 @@ describe('runChatDeliveryHealth', () => {
     expect(report.fixes).toEqual([]);
   });
 
-  it('names migration 022 when the new chat columns are absent', async () => {
+  it('names migration 023 when the new chat columns are absent', async () => {
     const { fn } = fakeFetch({
       'sent_at_iso': { ok: false, status: 400, errorText: "Could not find the 'sent_at_iso' column of 'chat_messages' in the schema cache" },
       'is_edited': { ok: false, status: 400, errorText: "Could not find the 'is_edited' column of 'chat_messages' in the schema cache" },
@@ -97,8 +97,8 @@ describe('runChatDeliveryHealth', () => {
     expect(report.checks.col_chat_messages_sent_at_iso).toBe(false);
     expect(report.checks.col_chat_channels_last_read_at).toBe(false);
     expect(report.ok).toBe(false);
-    expect(report.fixes[0]).toMatch(/022_chat_delivery_guard\.sql/);
-    // The 404 is understood as "022 not installed", not as "chat is broken".
+    expect(report.fixes[0]).toMatch(/023_chat_delivery_guard\.sql/);
+    // The 404 is understood as "023 not installed", not as "chat is broken".
     expect(report.healthFunctionMissing).toBe(true);
     expect(report.notes.join(' ')).toMatch(/SQL Editor/);
   });
