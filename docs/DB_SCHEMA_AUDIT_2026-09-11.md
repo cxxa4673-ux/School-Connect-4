@@ -1,0 +1,280 @@
+# Frontend vs Database — schema audit (2026-09-11)
+
+**Sawal:** *mere frontend code ke features (chat messages, calls, voice chat, aur
+baaki data exchange) ke liye Supabase me zaroori tables hain ya nahi? Jo missing
+hain unke CREATE / ALTER statements do.*
+
+**Short answer:**
+
+| Feature | Table | Status |
+| --- | --- | --- |
+| Chat messages | `chat_messages` | ✅ hai, aur poora hai (18/18 columns) |
+| Conversations | `chat_channels` | ✅ hai, aur poora hai (34/34 columns) |
+| Voice notes ("VC") | `chat_messages.attachments` + `uploads` bucket | ✅ table hai — **bucket missing tha**, ab fix |
+| **Audio/video CALLS** | `calls` | ⚠️ **koi calling feature hai hi nahi code me** — schema optional diya gaya hai (025) |
+| Staff scoping | `institution_id` × 3 tables | ❌ **missing tha** — ab fix (021 bugfix + 024) |
+| Cross-device prefs | `profiles.preferences` | ❌ **missing tha** — ab fix (020 folded in + 024) |
+
+Neeche poora analysis hai.
+
+---
+
+## 1. Chat — tables hain, aur complete hain
+
+`src/services/dataService.ts` ka `TABLE_MAP` frontend ka poora DB contract hai:
+
+```
+channels     -> chat_channels
+chatMessages -> chat_messages
+```
+
+Aur `WRITABLE_COLUMNS` batata hai ki app kaunse fields likhta hai. Compare karne
+par:
+
+* `chat_channels` — **34/34 columns present**
+* `chat_messages` — **18/18 columns present**
+
+Realtime, RLS, policies — sab jagah hain. Ek real Postgres (PGlite) par
+`dashboard_setup.sql` chala kar verify kiya:
+
+```
+publication supabase_realtime -> chat_channels, chat_messages   ✅
+RLS enabled                   -> dono tables par true           ✅
+policies                      -> channel_member_select/insert/update,
+                                 message_member_select,
+                                 message_insert_own/member,
+                                 message_update_own/reactions    ✅
+toggle_message_reaction()     -> present                        ✅
+UNIQUE(profiles.school_connect_id) -> present                   ✅
+```
+
+**Yani chat ka schema theek hai.** Agar phir bhi message doosre device tak nahi
+ja raha, to wajah schema nahi hai — `docs/CHAT_DELIVERY_2026-09-11.md` §1 ke 3
+points check karo (sabse aam: deployment me `VITE_SUPABASE_URL` set nahi hai, to
+app `local` mode me chal raha hai aur kuch bhi browser se bahar nahi jaata).
+`npm run check:chat` — 20 second me bata deta hai.
+
+---
+
+## 2. Calls / "VC" — code me feature hai hi nahi
+
+Yeh sabse important clarification hai. Maine pure repo scan kiya:
+
+* `src/types.ts` me koi `Call` interface nahi hai.
+* Koi `.from('calls')` / `calls` / `voice_calls` / `call_logs` query kahin nahi
+  hai — na `src/` me, na `server.ts` me, na kisi migration me.
+* Koi WebRTC code nahi hai (`RTCPeerConnection` kahin nahi).
+
+Jo kuch hai, wo **`src/components/chat/DoubtChatSystem.tsx`** me:
+
+```tsx
+const [activeCall, setActiveCall] = useState<{ type: 'audio' | 'video'; ... } | null>(null);
+// ...
+{/* Video Call (simulation — WebRTC not wired yet) */}
+title="Video Call (Coming Soon — real WebRTC calling not wired yet)"
+// ...
+{activeCall.type === 'video' ? 'Video calls' : 'Audio calls'} aren't available yet
+```
+
+Yani 📞 / 🎥 buttons sirf **local React state** badalte hain aur ek "Coming Soon"
+panel dikhate hain. Koi network call, koi persistence, koi DB row nahi.
+
+**"Voice" is app me ka matlab hai VOICE NOTE** — `MediaRecorder` se record hua
+audio blob → `POST /api/uploads` → `uploads` storage bucket → `chat_messages.
+attachments` me `type: 'audio'` entry. Iske liye koi naye table ki zaroorat nahi
+hai; yeh `chat_messages` + storage bucket se hi chalta hai.
+
+➡️ **`supabase/migrations/025_voice_calls.sql`** me maine `calls` +
+`call_participants` + `call_signals` ka poora schema **(with RLS + realtime)**
+de diya hai — lekin header me clearly likha hai ki **koi app code isse
+padhta/likhta nahi hai abhi**. Agar aap calling feature nahi bana rahe, to wo
+file delete kar sakte hain. Agar bana rahe hain, to schema ready hai.
+
+---
+
+## 3. Asli bug — jo actually missing tha (aur isiliye features toot rahe the)
+
+### 3.1 `dashboard_setup.sql` se 2 migrations hamesha gayab rahe
+
+`supabase/dashboard_setup.sql` = "fresh project me ye paste kar do" wali script.
+Ye har migration ko concatenate karta hai — **sirf 2 ko chhod kar**:
+
+* `020_profile_preferences.sql` → `profiles.preferences`
+* `021_staff_institution_scoping.sql` → `institution_id` on
+  `test_attempts`, `chat_channels`, `student_syllabus_records` (+ 3 triggers, 3 indexes)
+
+Script phir bhi **bina error ke chal jaati thi**, isliye kisi ko pata hi nahi chala.
+Ek real Postgres par chala kar confirm kiya:
+
+```
+profiles.preferences             -> MISSING
+chat_channels.institution_id     -> MISSING
+test_attempts.institution_id     -> MISSING
+student_syllabus_records.inst_id -> MISSING
+```
+
+Iska asar:
+
+* **`profiles.preferences` missing** → `src/lib/preferences.ts` theme /
+  font-size / language / notification prefs sync nahi kar paata. Wo error ko
+  jaan-bujh ke swallow karta hai (`isMissingColumnError`), to symptom hai
+  *"mere settings doosre device par follow nahi karte"*, crash nahi.
+* **`chat_channels.institution_id` missing** → `WRITABLE_COLUMNS.channels` field
+  bhejta hai, PostgREST reject karta hai, `dataService` us column ko drop kar ke
+  retry karta hai. Chat **save hoti rahegi**, lekin `filterScopedChannels()`
+  (`src/lib/userScope.ts`) ke paas compare karne ke liye kuch nahi bacha, to
+  **ek teacher ko platform ke HAR school ke class groups dikhte hain** — sirf
+  apne school ke nahi. Yahi baat `filterScopedAttempts()` aur
+  `filterScopedSyllabusRecords()` ke saath.
+* **3 triggers missing** → `institution_id` server-side stamp hi nahi hota, to
+  value wahi rehti hai jo client bolega. Trigger authoritative hone chahiye tha.
+
+### 3.2 Migration 021 khud **invalid SQL** thi (aur isiliye kabhi apply hi nahi hui)
+
+Ye root cause hai. 021 ka backfill aisa likha tha:
+
+```sql
+UPDATE chat_channels c
+   SET institution_id = COALESCE(t.institution_id, m.institution_id)
+  FROM profiles t
+  LEFT JOIN profiles m ON m.id = c.moderator_id   -- ❌ target table in JOIN's ON
+ WHERE ...
+```
+
+Postgres reject karta hai:
+
+```
+invalid reference to FROM-clause entry for table "c"
+```
+
+SQL editor poora file ek transaction me chalaata hai, to **saari file roll back
+ho jaati thi** — `institution_id` banta hi nahi tha, kahin bhi, kabhi bhi. PGlite
+par reproduce kiya:
+
+```
+021 standalone FAILED -> invalid reference to FROM-clause entry for table "c"
+chat_channels.institution_id after failed 021 -> MISSING
+```
+
+Likely yahi wajah hai ki 021 ko kabhi `dashboard_setup.sql` me fold nahi kiya gaya.
+
+---
+
+## 4. Jo fix kiya gaya
+
+### `supabase/migrations/021_staff_institution_scoping.sql` — bugfix
+
+Backfill ko sub-select se rewrite kiya, aur 3 trigger functions me
+`SET search_path = public` add kiya (security linter 0011 ke liye).
+
+```sql
+UPDATE chat_channels c
+   SET institution_id = v.institution_id
+  FROM (
+    SELECT ch.id,
+           COALESCE(t.institution_id, m.institution_id) AS institution_id
+      FROM chat_channels ch
+      LEFT JOIN profiles t ON t.id = ch.teacher_id
+      LEFT JOIN profiles m ON m.id = ch.moderator_id
+  ) v
+ WHERE v.id = c.id
+   AND c.institution_id IS DISTINCT FROM v.institution_id;
+```
+
+### `supabase/migrations/024_backfill_missing_columns.sql` — **Naya file, yahi run karo**
+
+Purane projects ko theek karta hai. Fully idempotent, additive-only (koi column
+drop nahi, koi policy narrow nahi). Do baar chalane se kuch nahi bigadta.
+
+Isme hai: `profiles.preferences`, 3 × `institution_id`, backfill, 3 triggers,
+3 indexes, **aur `uploads` storage bucket**.
+
+> `uploads` bucket bhi koi migration banata hi nahi tha — isiliye voice notes /
+> image / video attachments "Bucket not found" pe fail ho rahe the jabki message
+> khud save ho jaata tha. Bucket **private** rehta hai (server signed URL deta
+> hai), to permanent public listing ka risk nahi.
+
+### `supabase/dashboard_setup.sql` — 020 aur 021 ab include hain
+
+Ab fresh project sahi banta hai. Order: … 019 → **020 → 021** → 022 → 023.
+
+### `scripts/audit-schema-drift.mjs` + `npm run check:schema`
+
+Naya guard: `WRITABLE_COLUMNS` ko schema se compare karta hai, dono
+`supabase/migrations/` aur `supabase/dashboard_setup.sql` ke against. Yeh wahi
+gap hai jiski wajah se 021 hafton tak chhupa raha — ab silently nahi ho sakta.
+
+### `supabase/migrations/025_voice_calls.sql` — optional calls schema
+
+Upar §2 dekho.
+
+---
+
+## 5. Verification
+
+Real Postgres (PGlite) par chalaya:
+
+```
+A: dashboard_setup pass 1: CLEAN
+A: dashboard_setup pass 2: CLEAN          (idempotent)
+A: profiles.preferences         -> PRESENT
+A: chat_channels.institution_id -> PRESENT
+A: test_attempts.institution_id -> PRESENT
+A: ssr.institution_id           -> PRESENT
+A: chat realtime pub            -> chat_channels, chat_messages
+A: triggers -> trg_stamp_attempt_institution,
+               trg_stamp_channel_institution,
+               trg_stamp_syllabus_institution
+
+B: 025_voice_calls pass 1: CLEAN
+B: 025_voice_calls pass 2: CLEAN
+B: call tables -> call_participants, call_signals, calls
+B: realtime pub -> calls, call_participants, call_signals, chat_channels, chat_messages
+B: policies -> 8
+
+C: legacy project (no 020/021) + 024 heal pass 1: CLEAN
+C: heal pass 2: CLEAN
+C: after heal -> profiles.preferences: PRESENT
+                | chat_channels.institution_id: PRESENT
+                | test_attempts.institution_id: PRESENT
+                | ssr.institution_id: PRESENT
+C: upload bucket -> uploads
+
+npm run check:schema -> CLEAN (dono modes)
+```
+
+`src/` ko chhuna nahi gaya, to TypeScript/tests unaffected hain.
+
+---
+
+## 6. Ab aapko kya karna hai
+
+**Agar project pehle se chal raha hai** (sabse common case) — Supabase → SQL
+Editor me ye **ek hi file** paste kar ke Run:
+
+```
+supabase/migrations/024_backfill_missing_columns.sql
+```
+
+Phir confirm karo (sab `true` aana chahiye):
+
+```sql
+select
+  (select count(*) from information_schema.columns
+    where table_name='profiles' and column_name='preferences')          = 1 as profiles_preferences,
+  (select count(*) from information_schema.columns
+    where table_name='chat_channels' and column_name='institution_id')  = 1 as channels_institution_id,
+  (select count(*) from information_schema.columns
+    where table_name='test_attempts' and column_name='institution_id')  = 1 as attempts_institution_id,
+  (select count(*) from information_schema.columns
+    where table_name='student_syllabus_records'
+      and column_name='institution_id')                                 = 1 as syllabus_institution_id;
+```
+
+**Agar naya project bana rahe ho** — `supabase/dashboard_setup.sql` chalao, ab
+wo sab kuch include karta hai. 024 ki zaroorat nahi (par chalane se nuksan nahi).
+
+**Calling (audio/video) chahiye?** — 025 schema to ready hai, par **feature
+khud likhna padega**: WebRTC peer connection, `call_signals` ke through
+offer/answer/ICE relay, aur `DoubtChatSystem.tsx` me `activeCall` state ko real
+call se replace karna. Batao to main wo implement kar deta hoon.

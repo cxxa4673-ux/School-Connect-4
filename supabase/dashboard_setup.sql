@@ -3305,6 +3305,161 @@ GRANT SELECT ON public.questions_safe TO anon, authenticated;
 
 
 
+-- ============================================================
+-- FILE: 020_profile_preferences.sql
+-- ============================================================
+-- Cross-device user preferences. src/lib/preferences.ts syncs theme /
+-- font-size / language / notification and study prefs to `profiles.preferences`.
+-- Own-row access needs no new policy: `profile_update_own` (003/017) already
+-- restricts UPDATE to id = auth.uid(), and `get_my_profile()` (018) returns the
+-- full own row.
+-- ============================================================
+
+ALTER TABLE profiles
+  ADD COLUMN IF NOT EXISTS preferences jsonb;
+
+
+-- ============================================================
+-- FILE: 021_staff_institution_scoping.sql
+-- ============================================================
+-- Denormalises `institution_id` onto test_attempts, chat_channels and
+-- student_syllabus_records so the CLIENT-side staff filters in
+-- src/lib/userScope.ts (filterScopedAttempts / filterScopedChannels /
+-- filterScopedSyllabusRecords) can match the database rule instead of
+-- degrading to "show every non-demo row".
+--
+-- BUGFIX 2026-09-11: the original backfill joined `profiles m ON m.id =
+-- c.moderator_id`, which references the UPDATE target inside a JOIN's ON
+-- clause. Postgres rejects that with:
+--     invalid reference to FROM-clause entry for table "c"
+-- which aborted this whole file (the SQL editor runs it as one transaction),
+-- so it never applied anywhere. Rewritten below as a sub-select.
+--
+-- NOTE: this section used to be MISSING from dashboard_setup.sql entirely,
+-- which is why every project built from this script silently shipped without
+-- these columns. If you already ran 024_backfill_missing_columns.sql you do
+-- not need this — both are idempotent and produce the same result.
+-- ============================================================
+
+ALTER TABLE test_attempts
+  ADD COLUMN IF NOT EXISTS institution_id text;
+
+ALTER TABLE chat_channels
+  ADD COLUMN IF NOT EXISTS institution_id text;
+
+ALTER TABLE student_syllabus_records
+  ADD COLUMN IF NOT EXISTS institution_id text;
+
+COMMENT ON COLUMN test_attempts.institution_id IS
+  'Institution of the attempt''s author, denormalised for client-side staff scoping. NULL = independent student (no school).';
+COMMENT ON COLUMN chat_channels.institution_id IS
+  'Owning institution of the channel, denormalised for client-side staff scoping. NULL = not a school channel (peer DM / doubt thread).';
+COMMENT ON COLUMN student_syllabus_records.institution_id IS
+  'Institution of the student, denormalised for client-side staff scoping. NULL = independent student (no school).';
+
+UPDATE test_attempts a
+   SET institution_id = p.institution_id
+  FROM profiles p
+ WHERE p.id = a.user_id
+   AND a.institution_id IS DISTINCT FROM p.institution_id;
+
+UPDATE chat_channels c
+   SET institution_id = v.institution_id
+  FROM (
+    SELECT ch.id,
+           COALESCE(t.institution_id, m.institution_id) AS institution_id
+      FROM chat_channels ch
+      LEFT JOIN profiles t ON t.id = ch.teacher_id
+      LEFT JOIN profiles m ON m.id = ch.moderator_id
+  ) v
+ WHERE v.id = c.id
+   AND c.institution_id IS DISTINCT FROM v.institution_id;
+
+UPDATE student_syllabus_records s
+   SET institution_id = p.institution_id
+  FROM profiles p
+ WHERE p.id = s.student_id
+   AND s.institution_id IS DISTINCT FROM p.institution_id;
+
+CREATE OR REPLACE FUNCTION public.stamp_attempt_institution()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = public
+AS $$
+DECLARE
+  v_inst text;
+BEGIN
+  SELECT p.institution_id INTO v_inst
+    FROM profiles p
+   WHERE p.id = NEW.user_id;
+  NEW.institution_id := v_inst;
+  RETURN NEW;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.stamp_channel_institution()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = public
+AS $$
+DECLARE
+  v_inst text;
+BEGIN
+  SELECT COALESCE(t.institution_id, m.institution_id) INTO v_inst
+    FROM profiles t
+    FULL JOIN profiles m ON m.id = NEW.moderator_id
+   WHERE (NEW.teacher_id IS NOT NULL AND t.id = NEW.teacher_id)
+      OR (NEW.teacher_id IS NULL AND m.id = NEW.moderator_id);
+  NEW.institution_id := v_inst;
+  RETURN NEW;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.stamp_syllabus_institution()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = public
+AS $$
+DECLARE
+  v_inst text;
+BEGIN
+  SELECT p.institution_id INTO v_inst
+    FROM profiles p
+   WHERE p.id = NEW.student_id;
+  NEW.institution_id := v_inst;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_stamp_attempt_institution ON test_attempts;
+CREATE TRIGGER trg_stamp_attempt_institution
+  BEFORE INSERT OR UPDATE OF user_id ON test_attempts
+  FOR EACH ROW EXECUTE FUNCTION public.stamp_attempt_institution();
+
+DROP TRIGGER IF EXISTS trg_stamp_channel_institution ON chat_channels;
+CREATE TRIGGER trg_stamp_channel_institution
+  BEFORE INSERT OR UPDATE OF teacher_id, moderator_id ON chat_channels
+  FOR EACH ROW EXECUTE FUNCTION public.stamp_channel_institution();
+
+DROP TRIGGER IF EXISTS trg_stamp_syllabus_institution ON student_syllabus_records;
+CREATE TRIGGER trg_stamp_syllabus_institution
+  BEFORE INSERT OR UPDATE OF student_id ON student_syllabus_records
+  FOR EACH ROW EXECUTE FUNCTION public.stamp_syllabus_institution();
+
+CREATE INDEX IF NOT EXISTS idx_test_attempts_institution
+  ON test_attempts (institution_id)
+  WHERE institution_id IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS idx_chat_channels_institution
+  ON chat_channels (institution_id)
+  WHERE institution_id IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS idx_student_syllabus_records_institution
+  ON student_syllabus_records (institution_id)
+  WHERE institution_id IS NOT NULL;
+
+
+
 -- ============================================================================
 -- FILE: 022_clear_security_performance_advisories.sql
 -- ============================================================================
