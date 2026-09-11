@@ -1154,9 +1154,20 @@ export const DoubtChatSystem: React.FC = () => {
                     </div>
                     <p className="text-[11px] text-slate-400 flex items-center gap-1.5 min-w-0">
                       {/* Delivery transport: instant (Realtime) or a few seconds
-                          (the fallback poll). Nothing at all in local mode —
-                          there is no server to be connected to. */}
-                      {chatRealtimeStatus !== 'local' && (
+                          (the fallback poll). In local mode there is no server at
+                          all, so say that out loud instead of showing nothing:
+                          "no chip here" was indistinguishable from "the backend
+                          is just slow", while in truth a message typed in this
+                          mode can never reach the other person's account. */}
+                      {chatRealtimeStatus === 'local' ? (
+                        <span
+                          className="inline-flex items-center gap-1 rounded-full bg-rose-500/10 border border-rose-500/30 px-1.5 py-[1px] text-[10px] font-bold text-rose-300 shrink-0"
+                          title="No Supabase backend is configured for this build, so nothing you send is uploaded anywhere. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (docs/DEPLOY_CHECKLIST.md) for messages to reach other accounts."
+                        >
+                          <span className="inline-block w-1.5 h-1.5 rounded-full bg-rose-400" />
+                          This device only
+                        </span>
+                      ) : (
                       <>
                       <span
                         className={`inline-block w-1.5 h-1.5 rounded-full shrink-0 ${
@@ -1183,7 +1194,7 @@ export const DoubtChatSystem: React.FC = () => {
                       </span>
                       </>
                       )}
-                      <span className={chatRealtimeStatus === 'local' ? 'hidden' : 'text-slate-600 shrink-0'}>•</span>
+                      <span className="text-slate-600 shrink-0">•</span>
                       <span className="truncate">
                         {activeChannel.subtitle ||
                           (isPeerOnline(activeChannel)

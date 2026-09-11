@@ -448,57 +448,67 @@ export interface UpsertResult {
   ok: boolean;
   skipped?: boolean;
   error?: string;
+  /**
+   * The rows the database refused, isolated one by one AFTER a rejected batch
+   * was re-sent in halves. When this is present every other row in the batch
+   * DID land — so a caller with per-row state (chat delivery ticks) can mark
+   * exactly these and leave the rest alone.
+   */
+  failed?: { id: string; error: string }[];
 }
 
 /**
- * Persist a batch of rows to the backend and REPORT what happened.
+ * Errors meaning "the statement was fine, this ROW is not".
  *
- * Same fire-and-forget contract as `upsertCollection` (never throws, never
- * blocks the UI) but callers that must know whether the write landed — chat
- * delivery status, for one — can read the result.
+ * A multi-row `INSERT … ON CONFLICT` is one statement: Postgres applies RLS and
+ * every constraint per row but aborts the WHOLE statement on the first bad row,
+ * so nothing in the batch is written. Without isolating, one poisoned row was
+ * enough for "my message never reached my friend, forever, with no error".
  */
-export async function upsertCollectionResult<RowType extends Record<string, unknown>>(
-  collection: CollectionKey,
-  rows: RowType[]
-): Promise<UpsertResult> {
-  if (getStorageMode() !== 'supabase' || rows.length === 0) return { ok: true, skipped: true };
+const ROW_LEVEL_CODES = new Set(['42501', '23502', '23503', '23505', '23514']);
+const ROW_LEVEL_PATTERNS = [
+  /row-level security/i,
+  /violates not-null constraint/i,
+  /violates foreign key constraint/i,
+  /violates check constraint/i,
+  /duplicate key value violates unique constraint/i,
+];
 
-  // Start the write-through acknowledgement synchronously (before any await) so
-  // the UI shows 'syncing' immediately — the same contract ProfileModal relies
-  // on. `complete('error')` below never crashes the UI; it just marks the write
-  // as failed for the tracked collections.
-  const finish = (collection === 'currentUser' || collection === 'institution')
-    ? rows.map((row) => beginWrite(`${collection}:${row.id}`)) : [];
-  const complete = (status: 'synced' | 'error') => finish.forEach((done) => done(status));
-
-  const supabase = getSupabase();
-  if (!supabase) { complete('error'); return { ok: false, error: 'No backend configured.' }; }
-
-  // A write to the real backend is only valid with an authenticated Supabase
-  // session. Without one (a signed-out visitor on the login page) `auth.uid()`
-  // is NULL, so every RLS policy rejects the row and the console fills with
-  // "new row violates row-level security policy for table …" — the demo seed
-  // profile / institution / exams / classes were being pushed on every boot.
-  // Skip the write; the localStorage cache already holds the data and it will
-  // sync once a real session exists (e.g. after sign-in, when ensureProfile /
-  // the write-through effects re-run).
-  let hasSession = false;
-  try {
-    const { data } = await supabase.auth.getSession();
-    hasSession = Boolean(data.session);
-  } catch {
-    // Storage unavailable (private mode) or no auth handle — cannot confirm a
-    // session; skip safely rather than fire a guaranteed-rejected write.
-    hasSession = false;
+/**
+ * True when a rejection can be blamed on a single row (RLS, FK, not-null,
+ * check, unique) rather than on the request itself (network, 5xx, bad schema).
+ * Only the former is worth re-splitting.
+ */
+export function isRowLevelRejection(error: unknown): boolean {
+  if (error === null || error === undefined) return false;
+  if (typeof error === 'string') {
+    return ROW_LEVEL_PATTERNS.some((re) => re.test(error));
   }
-  if (!hasSession) { complete('error'); return { ok: false, skipped: true, error: 'Not signed in.' }; }
+  const e = error as { code?: unknown; message?: unknown };
+  if (typeof e.code === 'string' && ROW_LEVEL_CODES.has(e.code)) return true;
+  const message = typeof e.message === 'string' ? e.message : '';
+  return ROW_LEVEL_PATTERNS.some((re) => re.test(message));
+}
 
-  const table = TABLE_MAP[collection];
+/**
+ * Above this many rows we do NOT split a rejected batch: the point of bulk
+ * writes is to keep the request count flat, and re-issuing thousands of
+ * single-row requests on a flaky network is worse than reporting the failure
+ * and letting the next state change (or the Retry button) push it again.
+ */
+const QUARANTINE_MAX_ROWS = 200;
 
+/** One bulk upsert, including the unknown-column retry loop. */
+async function upsertRowsOnce<RowType extends Record<string, unknown>>(
+  collection: CollectionKey,
+  rows: RowType[],
+  supabase: NonNullable<ReturnType<typeof getSupabase>>,
+  table: string
+): Promise<{ ok: true } | { ok: false; error: string; rowLevel: boolean }> {
+  const MAX_COLUMN_RETRIES = 8;
   // One retry per unknown column, bounded so a pathological schema can never
   // loop. Each retry rewrites the payload through `rowToDb`, which now skips
   // every column the live database has told us it does not have.
-  const MAX_COLUMN_RETRIES = 8;
   for (let attempt = 0; ; attempt++) {
     const payload = rows.map((r) => rowToDb(collection, r));
 
@@ -514,11 +524,7 @@ export async function upsertCollectionResult<RowType extends Record<string, unkn
         // it explicitly (see NOT_NULL_DEFAULTS).
         defaultToNull: false,
       });
-      if (!error) {
-        clearCollectionError(table);
-        complete('synced');
-        return { ok: true };
-      }
+      if (!error) return { ok: true };
 
       // supabase-js does NOT throw on a 4xx — without this check a rejected
       // batch (e.g. an unknown column) failed silently forever.
@@ -539,19 +545,151 @@ export async function upsertCollectionResult<RowType extends Record<string, unkn
         continue;
       }
 
-      recordCollectionError(table, error.message);
-      complete('error');
-      console.warn(`[dataService] Upsert to ${table} rejected:`, error.message);
-      return { ok: false, error: error.message };
+      return {
+        ok: false,
+        error: String(error?.message || `Upsert to ${table} was rejected.`),
+        rowLevel: isRowLevelRejection(error),
+      };
     } catch (err) {
       // Never let a backend failure crash the UI — it's just a sync issue.
       const message = err instanceof Error ? err.message : 'Could not sync changes.';
-      complete('error');
-      recordCollectionError(table, message);
       console.warn(`[dataService] Upsert to ${table} failed:`, err);
-      return { ok: false, error: message };
+      return { ok: false, error: message, rowLevel: false };
     }
   }
+}
+
+interface Isolated<RowType> {
+  ok: boolean;
+  error?: string;
+  failed: { id: string; error: string }[];
+  landed: RowType[];
+}
+
+/**
+ * Send a batch; if a ROW-level rejection sinks it, split it in half and repeat
+ * until the bad rows stand alone. Good rows land, and the caller learns exactly
+ * which ones did not.
+ *
+ * Why bisect instead of "write row by row"? A chat sync writes every channel and
+ * every message this account owns, so a linear scan costs one request per row on
+ * EVERY send. Halving costs O(bad × log n): a poisoned row among 200 channels is
+ * found in ~8 requests and the other 199 still arrive in the first one.
+ */
+async function upsertWithIsolation<RowType extends Record<string, unknown>>(
+  collection: CollectionKey,
+  rows: RowType[],
+  supabase: NonNullable<ReturnType<typeof getSupabase>>,
+  table: string
+): Promise<Isolated<RowType>> {
+  const first = await upsertRowsOnce(collection, rows, supabase, table);
+  if (first.ok) return { ok: true, failed: [], landed: rows };
+
+  const isolatable =
+    first.rowLevel && rows.length > 1 && rows.length <= QUARANTINE_MAX_ROWS;
+  if (!isolatable) {
+    // A single row that failed on its own is already isolated by definition.
+    const failed =
+      first.rowLevel && rows.length === 1
+        ? [{ id: String(rows[0].id ?? ''), error: first.error }]
+        : [];
+    return { ok: false, error: first.error, failed, landed: [] };
+  }
+
+  const mid = Math.ceil(rows.length / 2);
+  const left = await upsertWithIsolation(collection, rows.slice(0, mid), supabase, table);
+  const right = await upsertWithIsolation(collection, rows.slice(mid), supabase, table);
+  return {
+    ok: false,
+    error: first.error,
+    failed: [...left.failed, ...right.failed],
+    landed: [...left.landed, ...right.landed],
+  };
+}
+
+/**
+ * Persist a batch of rows to the backend and REPORT what happened.
+ *
+ * Same fire-and-forget contract as `upsertCollection` (never throws, never
+ * blocks the UI) but callers that must know whether the write landed — chat
+ * delivery status, for one — can read the result.
+ */
+export async function upsertCollectionResult<RowType extends Record<string, unknown>>(
+  collection: CollectionKey,
+  rows: RowType[]
+): Promise<UpsertResult> {
+  if (getStorageMode() !== 'supabase' || rows.length === 0) return { ok: true, skipped: true };
+
+  // Start the write-through acknowledgement synchronously (before any await) so
+  // the UI shows 'syncing' immediately — the same contract ProfileModal relies
+  // on. `complete('error')` below never crashes the UI; it just marks the write
+  // as failed for the tracked collections.
+  const tracked = collection === 'currentUser' || collection === 'institution';
+  const pending = new Map<string, (status: 'synced' | 'error') => void>();
+  if (tracked) {
+    for (const row of rows) pending.set(String(row.id), beginWrite(`${collection}:${row.id}`));
+  }
+  /** Resolve one row's acknowledgement exactly once. */
+  const ack = (row: RowType, status: 'synced' | 'error') => {
+    const done = pending.get(String(row.id));
+    if (done) {
+      pending.delete(String(row.id));
+      done(status);
+    }
+  };
+  const completeAll = (status: 'synced' | 'error') => {
+    if (!tracked) return;
+    rows.forEach((row) => ack(row, status));
+    pending.clear();
+  };
+
+  const supabase = getSupabase();
+  if (!supabase) { completeAll('error'); return { ok: false, error: 'No backend configured.' }; }
+
+  // A write to the real backend is only valid with an authenticated Supabase
+  // session. Without one (a signed-out visitor on the login page) `auth.uid()`
+  // is NULL, so every RLS policy rejects the row and the console fills with
+  // "new row violates row-level security policy for table …" — the demo seed
+  // profile / institution / exams / classes were being pushed on every boot.
+  // Skip the write; the localStorage cache already holds the data and it will
+  // sync once a real session exists (e.g. after sign-in, when ensureProfile /
+  // the write-through effects re-run).
+  let hasSession = false;
+  try {
+    const { data } = await supabase.auth.getSession();
+    hasSession = Boolean(data.session);
+  } catch {
+    // Storage unavailable (private mode) or no auth handle — cannot confirm a
+    // session; skip safely rather than fire a guaranteed-rejected write.
+    hasSession = false;
+  }
+  if (!hasSession) {
+    completeAll('error');
+    return { ok: false, skipped: true, error: 'Not signed in.' };
+  }
+
+  const table = TABLE_MAP[collection];
+  const outcome = await upsertWithIsolation(collection, rows, supabase, table);
+
+  if (outcome.ok) {
+    clearCollectionError(table);
+    completeAll('synced');
+    return { ok: true };
+  }
+
+  console.warn(`[dataService] Upsert to ${table} rejected:`, outcome.error);
+  recordCollectionError(table, outcome.error || `Upsert to ${table} was rejected.`);
+  if (tracked) {
+    const landed = new Set(outcome.landed.map((row) => String(row.id)));
+    rows.forEach((row) => ack(row, landed.has(String(row.id)) ? 'synced' : 'error'));
+  }
+  return {
+    ok: false,
+    error: outcome.error,
+    // Only report per-row failures when they were actually isolated; an empty
+    // list would tell the caller "nothing failed" when the whole batch failed.
+    failed: outcome.failed.length ? outcome.failed : undefined,
+  };
 }
 
 /** Persist a batch of rows to the backend. Fire-and-forget, never throws to the UI. */

@@ -63,6 +63,8 @@ import {
 } from '../lib/userScope';
 import { UpsertResult } from '../services/dataService';
 import { mergeRemoteMessages } from '../lib/chatMerge';
+import { canWriteChannelRow, rowFingerprint } from '../lib/chatWriteScope';
+import { uniqueLocalId } from '../lib/localId';
 import { fetchCollection, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
@@ -596,6 +598,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const pendingOutgoingRef = useRef<Set<string>>(new Set());
   /** Own messages whose last write-through FAILED (shown with a ⚠️ + Retry). */
   const [failedMessageIds, setFailedMessageIds] = useState<string[]>([]);
+  /** Same list, readable from stable callbacks (the auto-retry pump below). */
+  const failedMessageIdsRef = useRef<string[]>([]);
+  useEffect(() => {
+    failedMessageIdsRef.current = failedMessageIds;
+  }, [failedMessageIds]);
   /** Last chat write-through failure, with a plain-language message. */
   const [chatSyncError, setChatSyncError] = useState<{ message: string; at: number } | null>(null);
   /** Bumped by `retryChatSync()` so the write-through effect runs again. */
@@ -1017,25 +1024,72 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // and never retried. That is the bug behind "I added my friend by ID, sent a
   // message, and nothing happened": the conversation existed on my screen only.
   const chatWriteSeqRef = useRef(0);
+  /**
+   * A row whose only timestamp is a display clock string ("10:34 AM") has no
+   * real instant, so the write-through used to substitute `new Date()` — a
+   * different value on every run. Two costs: the row's content hash never
+   * matched, so the same message was re-upserted forever, and the channel's
+   * `lastMessageTime` kept drifting, overwriting the peer's ordering every few
+   * seconds. Freezing the first substitute per row id makes both stable.
+   */
+  const frozenInstantRef = useRef<Map<string, string>>(new Map());
+  const frozenInstant = (key: string): string => {
+    const frozen = frozenInstantRef.current.get(key);
+    if (frozen) return frozen;
+    const now = new Date().toISOString();
+    frozenInstantRef.current.set(key, now);
+    return now;
+  };
+  /**
+   * Content hash of every chat row this device has CONFIRMED on the server.
+   *
+   * The write-through used to re-upsert the entire local transcript on every
+   * state change. Two things were wrong with that: a 500-message history made
+   * every single send a 500-row request (slow, and truncation-prone), and — the
+   * killer — a bulk upsert is ONE SQL statement, so one rejected row anywhere
+   * in that list aborted the batch and the brand-new message never arrived.
+   * Rows are now sent only when their content changed or they have never
+   * landed, which keeps a send to "this conversation, these rows".
+   */
+  const chatSeenRef = useRef<{ uid: string; hashes: Map<string, string> }>({
+    uid: '',
+    hashes: new Map(),
+  });
   useEffect(() => {
     if (getStorageModeFromConfig() !== 'supabase') return;
     const seq = ++chatWriteSeqRef.current;
     let cancelled = false;
 
-    const channelRows = stripDemoRecords(channels, currentUser).map((ch) => {
-      let lastReal: string | undefined;
-      for (const m of chatMessages[ch.id] || []) {
-        const t = toStoreIso(m.sentAtIso) || toStoreIso(m.timestamp);
-        if (t && (!lastReal || t > lastReal)) lastReal = t;
-      }
-      // `createdAt` is intentionally not set: ChatChannel has no such field and
-      // the DB column has a `now()` default, so it is left for Postgres.
-      return {
-        ...ch,
-        lastMessageTime: lastReal || toStoreIso(ch.lastMessageTime) || new Date().toISOString(),
-        lastReadAt: toStoreIso(ch.lastReadAt),
-      } as Record<string, unknown>;
-    });
+    // Re-keyed when the signed-in account changes, so a second account on this
+    // device never inherits "already saved" marks from the first one.
+    if (chatSeenRef.current.uid !== currentUser.id) {
+      chatSeenRef.current = { uid: currentUser.id, hashes: new Map() };
+    }
+    const seen = chatSeenRef.current.hashes;
+
+    const channelRows = stripDemoRecords(channels, currentUser)
+      // READ SCOPE ≠ WRITE SCOPE. A teacher may SEE every class group of their
+      // school and a student may see a channel that lists them as `studentId`,
+      // but `channel_member_insert/update` only accepts rows where this uid is
+      // in `participant_ids` (or is the moderator). Those rows are still saved
+      // by whoever is a member — sending them here would only reject the batch
+      // that also carries my new peer DM. See src/lib/chatWriteScope.ts.
+      .filter((ch) => canWriteChannelRow(ch, currentUser.id))
+      .map((ch) => {
+        let lastReal: string | undefined;
+        for (const m of chatMessages[ch.id] || []) {
+          const t = toStoreIso(m.sentAtIso) || toStoreIso(m.timestamp);
+          if (t && (!lastReal || t > lastReal)) lastReal = t;
+        }
+        // `createdAt` is intentionally not set: ChatChannel has no such field and
+        // the DB column has a `now()` default, so it is left for Postgres.
+        return {
+          ...ch,
+          lastMessageTime:
+            lastReal || toStoreIso(ch.lastMessageTime) || frozenInstant(`chanInstant:${ch.id}`),
+          lastReadAt: toStoreIso(ch.lastReadAt),
+        } as Record<string, unknown>;
+      });
 
     // Only this account's OWN messages are written back. RLS restricts every
     // chat_messages write to `sender_id = auth.uid()`, so rows sent by a peer
@@ -1046,29 +1100,104 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       .filter((m) => m.senderId === currentUser.id)
       .map((m) => ({
         ...m,
-        timestamp: toStoreIso(m.sentAtIso) || toStoreIso(m.timestamp) || new Date().toISOString(),
+        timestamp:
+          toStoreIso(m.sentAtIso) ||
+          toStoreIso(m.timestamp) ||
+          frozenInstant(`msgInstant:${m.id}`),
       }));
 
+    // Drop rows the server already holds unchanged (see `chatSeenRef`).
+    const newChannelRows = channelRows.filter(
+      (row) => seen.get(`chan:${row.id}`) !== rowFingerprint(row)
+    );
+    const newMessageRows = messageRows.filter(
+      (row) => seen.get(`msg:${row.id}`) !== rowFingerprint(row as Record<string, unknown>)
+    );
+    /** Remember a row as saved once the write covering it succeeded. */
+    const markSeen = (rows: Record<string, unknown>[], table: 'chan' | 'msg') => {
+      for (const row of rows) seen.set(`${table}:${row.id}`, rowFingerprint(row));
+    };
+
+    /** Forget rows that did not land, so the next attempt (or Retry) pushes them. */
+    const remember = (
+      result: UpsertResult,
+      rows: Record<string, unknown>[],
+      table: 'chan' | 'msg'
+    ) => {
+      if (result.ok) markSeen(rows, table);
+      else if (result.failed) {
+        // Partial: everything except the isolated rows landed.
+        const rejected = new Set(result.failed.map((f) => f.id));
+        markSeen(rows.filter((row) => !rejected.has(String(row.id))), table);
+      }
+    };
+
     void (async () => {
-      const channelResult = await upsertCollectionResult('channels', channelRows);
-      if (cancelled || seq !== chatWriteSeqRef.current) return;
-      const messageResult: UpsertResult = messageRows.length
-        ? await upsertCollectionResult(
-            'chatMessages',
-            stripDemoRecords(messageRows, currentUser) as unknown as Record<string, unknown>[]
-          )
+      const channelResult: UpsertResult = newChannelRows.length
+        ? await upsertCollectionResult('channels', newChannelRows)
         : { ok: true, skipped: true };
+      // Recorded BEFORE the staleness guard: "the server has this exact row" is
+      // a fact about the request that just finished, not about the newest
+      // render. A superseded run that saved its rows must not have them re-sent
+      // by the next one — that regression is what made every send re-write the
+      // whole transcript while a previous write was still in flight.
+      remember(channelResult, newChannelRows, 'chan');
       if (cancelled || seq !== chatWriteSeqRef.current) return;
 
-      // A skipped write (local mode / signed out) is not a delivery failure.
-      const failed = [channelResult, messageResult].find((r) => !r.ok && !r.skipped);
-      if (failed) {
-        setFailedMessageIds([...pendingOutgoingRef.current]);
+      const cleanMessageRows = stripDemoRecords(newMessageRows, currentUser) as unknown as Record<
+        string,
+        unknown
+      >[];
+      const messageResult: UpsertResult = cleanMessageRows.length
+        ? await upsertCollectionResult('chatMessages', cleanMessageRows)
+        : { ok: true, skipped: true };
+      remember(messageResult, cleanMessageRows, 'msg');
+      if (cancelled || seq !== chatWriteSeqRef.current) return;
+
+      // Which of my messages are NOT on the server after this attempt.
+      const hardFail = !messageResult.ok && !messageResult.skipped;
+      const rejectedIds = hardFail
+        ? new Set(
+            // A whole-batch rejection with no per-row list means nothing landed;
+            // an isolated one names the exact rows.
+            messageResult.failed
+              ? messageResult.failed.map((f) => f.id)
+              : cleanMessageRows.map((row) => String(row.id))
+          )
+        : new Set<string>();
+      const failedChannelNote = !channelResult.ok
+        ? channelResult.failed?.length
+          ? `${channelResult.failed.length} conversation(s) could not be saved`
+          : 'a conversation could not be saved'
+        : '';
+
+      if (hardFail || failedChannelNote) {
+        setFailedMessageIds((prev) => {
+          const next = [
+            ...new Set([
+              ...prev,
+              ...[...pendingOutgoingRef.current].filter((id) => rejectedIds.has(id)),
+            ]),
+          ];
+          return next.length === prev.length && next.every((id, i) => id === prev[i]) ? prev : next;
+        });
         setChatSyncError({
-          message: failed.error || 'Message could not be delivered.',
+          message:
+            (hardFail ? messageResult.error || 'Message could not be delivered.' : '') +
+            (hardFail && failedChannelNote ? ' · ' : '') +
+            failedChannelNote,
           at: Date.now(),
         });
-      } else if (![channelResult, messageResult].some((r) => r.skipped)) {
+        if (hardFail) {
+          // Keep failed ids pending so a later retry still has something to
+          // push; everything the server accepted is no longer pending. (When
+          // only the CHANNEL write failed, nothing was ever accepted for those
+          // ids, so the pending set must stay as it is.)
+          pendingOutgoingRef.current = new Set([
+            ...[...pendingOutgoingRef.current].filter((id) => rejectedIds.has(id)),
+          ]);
+        }
+      } else if (!messageResult.skipped || !channelResult.skipped) {
         // Everything this device has sent is now on the server. (A skipped
         // write — no session yet — leaves the ids pending so a later retry
         // still has something to push.)
@@ -1087,6 +1216,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       cancelled = true;
     };
   }, [channels, chatMessages, currentUser, chatSyncNonce]);
+
+  /**
+   * Self-heal a failed send. `retryChatSync()` is the manual button; this is
+   * the automatic half — the moment the network (or the tab) comes back, any
+   * message still pending or flagged failed is pushed again. Without it a
+   * message sent while offline sat at "⚠️ Not sent" until the user found the
+   * button, and a friend who was waiting saw an empty thread.
+   */
+  useEffect(() => {
+    if (getStorageModeFromConfig() !== 'supabase') return;
+    const pump = () => {
+      if (pendingOutgoingRef.current.size === 0 && failedMessageIdsRef.current.length === 0) return;
+      setChatSyncNonce((n) => n + 1);
+    };
+    const onOnline = () => pump();
+    const onVisible = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'visible') pump();
+    };
+    window.addEventListener('online', onOnline);
+    window.addEventListener('focus', onVisible);
+    document.addEventListener?.('visibilitychange', onVisible);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('focus', onVisible);
+      document.removeEventListener?.('visibilitychange', onVisible);
+    };
+  }, []);
 
   // --- Sync the remaining collections that were localStorage-only (issue #1) ---
   // marketplaceItems: ensure each row carries the author id for RLS ownership.
@@ -3129,7 +3285,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   ) => {
     const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const newMsg: ChatMessage = {
-      id: `msg_${Date.now()}_${Math.random().toString(36).substr(2, 4)}`,
+      id: uniqueLocalId('msg'),
       channelId,
       senderId: currentUser.id,
       senderName: currentUser.name,
@@ -3211,7 +3367,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
         if (replyText) {
           const autoMsg: ChatMessage = {
-            id: `msg_auto_${Date.now()}`,
+            id: uniqueLocalId('msg_auto'),
             channelId,
             senderId: targetChannel.type === 'student_parent' ? 'user_par_1' : 'user_tch_1',
             senderName: replySender,
@@ -3219,6 +3375,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             senderAvatar: replyAvatar,
             text: replyText,
             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            sentAtIso: new Date().toISOString(),
           };
 
           setChatMessages((prev) => ({
@@ -3563,6 +3720,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       senderAvatar: currentUser.avatar,
       text: seedText || ('Hi ' + peerName + '! I started this chat via School-Connect.'),
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      sentAtIso: new Date().toISOString(),
     };
     trackOutgoingMessage(initialMsg.id);
     setChannels((prev) => [newPeerChannel, ...prev]);
@@ -3698,7 +3856,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     }
 
-    const newChannelId = `chan_peer_${Date.now()}`;
+    // Ids must be unique ACROSS accounts, not just inside this tab — see
+    // src/lib/localId.ts. `chat_channels.id` is the primary key of a table every
+    // account upserts into, so two `Date.now()`-only ids minted in the same
+    // millisecond turn one student's new DM into a rejected UPDATE of another
+    // student's row.
+    const newChannelId = uniqueLocalId('chan_peer');
     const newPeerChannel: ChatChannel = {
       id: newChannelId,
       type: 'peer_student',
@@ -3715,7 +3878,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
 
     const initialMsg: ChatMessage = {
-      id: `msg_init_${Date.now()}`,
+      id: uniqueLocalId('msg_init'),
       channelId: newChannelId,
       senderId: currentUser.id,
       senderName: currentUser.name,
@@ -3723,6 +3886,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       senderAvatar: currentUser.avatar,
       text: `👋 Hi! I added you via School-Connect Unique ID (${cleanId}). Let’s share notes and discuss doubts!`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      sentAtIso: new Date().toISOString(),
     };
     trackOutgoingMessage(initialMsg.id);
 
@@ -3763,7 +3927,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // subject renders as plain faculty, and class/batch come from the parent's
     // own profile or are omitted — never hardcoded showcase values.
     const knownSubject = teacher.subject !== 'General';
-    const newChanId = `chan_par_tch_${Date.now()}`;
+    const newChanId = uniqueLocalId('chan_par_tch');
     const newChannel: ChatChannel = {
       id: newChanId,
       type: 'parent_teacher',
@@ -3789,7 +3953,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
 
     const initialMsg: ChatMessage = {
-      id: `msg_pt_init_${Date.now()}`,
+      id: uniqueLocalId('msg_pt_init'),
       channelId: newChanId,
       senderId: currentUser.id,
       senderName: currentUser.name,
@@ -3797,6 +3961,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       senderAvatar: currentUser.avatar,
       text: `Namaste ${teacher.name}, I am ${currentUser.name} (Parent of ${childDisplayName}). Connecting with you regarding ${childDisplayName}’s academic progress and performance in ${teacher.subject}.`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      sentAtIso: new Date().toISOString(),
     };
     trackOutgoingMessage(initialMsg.id);
 
@@ -3827,7 +3992,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return;
     }
 
-    const newChanId = `chan_tch_par_${Date.now()}`;
+    const newChanId = uniqueLocalId('chan_tch_par');
     // The teacher's own subject when known (never a hardcoded 'Physics').
     const ownDept = currentUser.department as SubjectName | undefined;
     const ownSubject = ownDept === 'Physics' || ownDept === 'Chemistry' || ownDept === 'Mathematics' || ownDept === 'Biology' ? ownDept : undefined;
@@ -3856,7 +4021,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
 
     const initialMsg: ChatMessage = {
-      id: `msg_tp_init_${Date.now()}`,
+      id: uniqueLocalId('msg_tp_init'),
       channelId: newChanId,
       senderId: currentUser.id,
       senderName: currentUser.name,
@@ -3864,6 +4029,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       senderAvatar: currentUser.avatar,
       text: `Namaste ${item.parentName}, I am ${currentUser.name}${institution?.name ? ` (Faculty at ${institution.name})` : ' (Faculty)'}. Reaching out regarding ${item.studentName}’s class attendance and performance.`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      sentAtIso: new Date().toISOString(),
     };
     trackOutgoingMessage(initialMsg.id);
 
