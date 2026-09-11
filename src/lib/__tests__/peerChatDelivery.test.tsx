@@ -252,3 +252,126 @@ describe('Starting a peer chat by School-Connect ID', () => {
     expect(writesTo('chatMessages').length).toBe(0);
   });
 });
+
+/**
+ * A conversation this account may READ but not WRITE used to be enough to kill
+ * the send. Bulk upserts are one SQL statement, so one row that RLS refuses
+ * (`channel_member_insert/update` need MY uid in `participant_ids`) aborts the
+ * whole batch — and the new peer DM sitting next to it is lost with it. This is
+ * the silent half of "my message never reached my friend": the sender's bubbles
+ * are local-only, and the write never retries because a rejected request does
+ * not change state.
+ */
+describe('Rows this account is not allowed to save', () => {
+  /** A class group that lists me as its student but not as a participant. */
+  const READ_ONLY_CHANNEL = {
+    id: 'chan_class_view',
+    type: 'class_group',
+    title: 'Class 12 — Physics Doubts',
+    subtitle: 'Whole class',
+    studentId: ME.id,
+    participantIds: ['some-other-account'],
+    participantSchoolConnectIds: ['SC-STU-7777'],
+    avatar: '',
+    lastMessage: 'old traffic',
+    lastMessageTime: 'Just now',
+    unreadCount: 0,
+    isOnline: false,
+  };
+
+  it('is never sent, so it cannot take the new peer conversation with it', async () => {
+    // It has to survive `filterScopedChannels` (students keep channels that name
+    // them via studentId) while being unwritable — exactly what a cached class
+    // group or a teacher-created channel looks like.
+    // Seeded under both keys the provider can boot from: the per-account one
+    // (`channels_<uid>`, read by the isolation effect) and the shared one the
+    // initial `useState` reads, so the row is in `channels` either way.
+    localStorage.setItem('sc_channels', JSON.stringify([READ_ONLY_CHANNEL]));
+    localStorage.setItem(`sc_channels_${ME.id}`, JSON.stringify([READ_ONLY_CHANNEL]));
+    mocks.findProfileBySchoolConnectId.mockResolvedValue(PEER);
+    // NOTE: `mocks.writes` is deliberately NOT cleared after renderProbe — the
+    // boot-time write is exactly where a poisoned row used to ride along.
+    await renderProbe();
+
+    let channelId = '';
+    await act(async () => {
+      channelId = (await api.addPeer!('SC-STU-9999')).channelId || '';
+    });
+    await waitFor(() => expect(writesTo('chatMessages').length).toBeGreaterThan(0));
+
+    // Across EVERY channel write this session issued, the unread-only row never
+    // appears — one request would have been enough to reject the whole batch.
+    const sentChannelIds = writesTo('channels').flatMap((w) => w.rows.map((r) => r.id));
+    expect(sentChannelIds).not.toContain(READ_ONLY_CHANNEL.id);
+    expect(sentChannelIds).toContain(channelId);
+    // …and the greeting itself still reached the server.
+    expect(writesTo('chatMessages').at(-1)!.rows.some((r) => r.channelId === channelId)).toBe(true);
+  });
+});
+
+/**
+ * The transcript write used to re-send EVERY message this account has ever sent
+ * on every state change. A long chat therefore grew into a multi-thousand-row
+ * request (slow, and easy for the backend to refuse), and dragged in rows that
+ * had nothing to do with the message being sent.
+ */
+describe('What a send writes', () => {
+  it('pushes only the new message, not the whole history again', async () => {
+    mocks.findProfileBySchoolConnectId.mockResolvedValue(PEER);
+    await renderProbe();
+
+    let channelId = '';
+    await act(async () => {
+      channelId = (await api.addPeer!('SC-STU-9999')).channelId || '';
+    });
+    await waitFor(() => expect(writesTo('chatMessages').length).toBeGreaterThan(0));
+    const greetingCount = writesTo('chatMessages')
+      .flatMap((w) => w.rows)
+      .filter((r) => String(r.text).includes('School-Connect Unique ID')).length;
+    expect(greetingCount).toBe(1);
+    mocks.writes = [];
+
+    await act(async () => {
+      api.send!(channelId, 'second message');
+    });
+    await waitFor(() => expect(writesTo('chatMessages').length).toBeGreaterThan(0));
+
+    const rows = writesTo('chatMessages').at(-1)!.rows;
+    expect(rows.map((r) => r.text)).toEqual(['second message']);
+    // The greeting is NOT re-sent: it is already on the server, and re-sending
+    // it is what made every send carry the entire history.
+    expect(rows.some((r) => String(r.text).includes('School-Connect Unique ID'))).toBe(false);
+  });
+
+  it('mints conversation ids that cannot collide with another account row', async () => {
+    // `chat_channels.id` is the primary key every account upserts on, so two
+    // `chan_peer_${Date.now()}` ids minted in the same millisecond make one
+    // student's create an (RLS-rejected) UPDATE of the other's channel.
+    vi.spyOn(Date, 'now').mockReturnValue(1_757_500_000_000);
+    try {
+      // Two different School-Connect IDs → two different real accounts.
+      const peerFor = async (id: string): Promise<Record<string, unknown> | null> =>
+        id === 'SC-STU-9999'
+          ? { ...PEER }
+          : { ...PEER, id: 'auth-peer-2', name: 'Other Friend', schoolConnectId: id };
+      mocks.findProfileBySchoolConnectId.mockImplementation(
+        peerFor as unknown as () => Promise<Record<string, unknown> | null>
+      );
+      await renderProbe();
+      mocks.writes = [];
+
+      let first = '';
+      let second = '';
+      await act(async () => {
+        first = (await api.addPeer!('SC-STU-9999')).channelId || '';
+        second = (await api.addPeer!('SC-STU-8888')).channelId || '';
+      });
+
+      expect(first).toBeTruthy();
+      expect(second).toBeTruthy();
+      expect(first).not.toBe(second);
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+});
