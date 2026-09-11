@@ -71,6 +71,7 @@ import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresen
 import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive, clearDemoArtifacts } from '../lib/config';
 import { preloadFirebaseAuth } from '../firebaseClient';
 import { consumeOAuthCallbackParams } from '../lib/oauthErrors';
+import { requestAutomaticSignOut, clearAutomaticSignOutLog } from '../lib/autoSignoutGuard';
 import { trackEvent } from '../lib/analytics';
 import { forViewer, userFacingMessage } from '../lib/userFacingError';
 
@@ -1880,15 +1881,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       noLocalSession?: boolean;
       unsupported?: boolean;
     }> => {
+      // A server-confirmed healthy session is the ONLY thing that resets the
+      // automatic sign-out budget — not mere hydration. A loop re-hydrates the
+      // same session on every boot, so resetting on hydration would let the
+      // loop run forever; resetting on proof lets a recovered account act again.
+      // `transient` (network blip, 5xx) is not proof either way.
+      const confirmed = (r: { valid?: boolean; transient?: boolean }): boolean =>
+        Boolean(r.valid) && !r.transient;
       const first = await revalidateSession();
       if (first.valid || first.transient) {
-        if (first.valid) sessionVerifiedAtRef.current = Date.now();
+        if (confirmed(first)) {
+          sessionVerifiedAtRef.current = Date.now();
+          clearAutomaticSignOutLog();
+        }
         return { dead: false, reason: first.reason };
       }
       await new Promise((resolve) => setTimeout(resolve, 400));
       const second = await revalidateSession();
       if (second.valid || second.transient) {
-        if (second.valid) sessionVerifiedAtRef.current = Date.now();
+        if (confirmed(second)) {
+          sessionVerifiedAtRef.current = Date.now();
+          clearAutomaticSignOutLog();
+        }
         return { dead: false, reason: second.reason };
       }
       const noLocalSession = Boolean(first.noLocalSession && second.noLocalSession);
@@ -1940,6 +1954,47 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * account straight back in.
    */
   const hardSignOutDeadSession = async (reason?: string): Promise<void> => {
+    // Circuit breaker. A genuine "this account is gone" verdict signs the user
+    // out the first time — that is budget entry one. What must never happen
+    // again is the REPETITION (signed in → tick → signed out → boot restores →
+    // signed in → …), because repetition is the whole bug. When the budget is
+    // spent we keep the device session, say so on the banner, and let the
+    // silent repair path keep working.
+    const guard = requestAutomaticSignOut();
+    if (!guard.allowed) {
+      console.error(
+        `[auth] refusing automatic sign-out #${guard.recent + 1} within 30 minutes${
+          reason ? ` (${reason})` : ''
+        } — keeping the device session instead. Something is rejecting this session in a loop; automatic sign-out resumes in ~${Math.max(
+          1,
+          Math.round(guard.retryInMs / 60_000)
+        )} min.`
+      );
+      // Refusing only helps if there IS a shell to refuse for. Boot asks the
+      // server before hydrating, so at this point nothing may be signed in yet
+      // — put the device session up explicitly when the device still has one.
+      let kept = sessionBackingRef.current !== 'none';
+      try {
+        const fallback = restoreLocalSession();
+        if (fallback && !shouldClearStaleDemoOnMount(fallback, false)) {
+          setCurrentUser(fallback);
+          setIsAuthenticated(true);
+          setNeedsOnboarding(!isOnboardingComplete(fallback.id));
+          kept = true;
+        }
+      } catch {
+        /* nothing on the device to keep */
+      }
+      // Say out loud what is holding the shell up: the banner explains the
+      // limited sync, and the watchdog reads "device-only" instead of counting
+      // towards another sign-out.
+      noteSessionBacking(kept ? 'local' : 'none');
+      // Back off for a full verify interval so nothing hammers the server.
+      sessionVerifiedAtRef.current = Date.now();
+      setIsAuthLoading(false);
+      if (kept) void attemptSessionUpgrade('signout-guard');
+      return;
+    }
     console.warn(
       `[auth] server rejected this session${reason ? ` (${reason})` : ''} — signing out`
     );

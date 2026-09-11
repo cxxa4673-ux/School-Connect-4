@@ -265,3 +265,32 @@ logout किया ही नहीं था।
 
 **Verified:** `tsc --noEmit` 0 errors · `npx vitest run` **802/802 pass (71 files)** ·
 `npm run build` PASS.
+
+---
+
+## सबसे ज़रूरी हिस्सा: "दोबारा कभी न टूटे" वाली गारंटी (circuit breaker)
+
+ऊपर के सारे fix किसी न किसी *वजह* को हटाते हैं। पर असली तकलीफ़ वजह नहीं थी —
+वह थी **बार-बार होना**: signed in → tick → logout → refresh पर वापस login → फिर
+logout…
+
+इसलिए अब app पर एक बजट लगा है:
+
+- ✅ **30 मिनट में सिर्फ़ 2 automatic logout** (जो logout आपने खुद नहीं किया)।
+- ✅ पहला genuine rejection (जैसे Supabase से account delete करना) पहले की तरह
+  तुरंत logout करता है — वह behaviour बिल्कुल नहीं बदला।
+- ✅ तीसरी बार वही चीज़ होने पर app logout करने से **मना कर देता है**: आप signed in
+  रहते हैं, बैनर बताता है कि sync सीमित है, और background में session ठीक करने की
+  कोशिश चलती रहती है। Console में साफ़ लिखा आता है कि क्या रोका गया और कब फिर
+  चालू होगा।
+- ✅ यह बजट तभी reset होता है जब server खुद कहे कि session सही है — सिर्फ़ session
+  दिख जाने पर नहीं (वरना loop हमेशा चलता रहता)।
+- ✅ Storage block/corrupt हो तो breaker "fail open" होता है — यानी कभी भी आपको
+  ज़बरदस्ती logged-out हालत में फंसा नहीं सकता।
+
+साथ में पूरा audit: AppContext में जितनी भी जगह `signed out` होता है, वह या तो
+आपकी अपनी कार्रवाई है (logout बटन, signup, account delete) या अब इस breaker के
+कंट्रोल में है।
+
+**Verified:** `tsc --noEmit` 0 errors · `npx vitest run` **812/812 pass (72 files)** ·
+`npm run build` PASS.

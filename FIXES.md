@@ -881,3 +881,45 @@ scoring fail, and the owner has no way to see why.
 
 **Verified:** `tsc --noEmit` exit 0 · `npx vitest run` **802/802 (71 files)** ·
 `npm run build` exit 0 · `npm run build:vercel` exit 0.
+
+---
+
+## Follow-up 2: a circuit breaker, so no future trigger can loop again
+
+Every fix so far removes one *trigger*. None of them stopped a new trigger from
+producing the same visible symptom, because the symptom was never the trigger — it
+was the repetition: signed in → tick → signed out → boot restores → signed in → …
+
+So the decision to sign somebody out **without them asking** is now budgeted:
+`src/lib/autoSignoutGuard.ts` allows **2 automatic sign-outs per browser per 30
+minutes**.
+
+* A genuine "this account was deleted" verdict still signs the user out
+  immediately — that is budget entry one, and `deletedAccountLogout` behaviour is
+  untouched (its tests still pass).
+* The third automatic sign-out inside the window is **refused**: the device
+  session is put up (`restoreLocalSession()`), `sessionBacking` becomes `local` so
+  `SessionNoticeBanner` explains the limited sync, the verify clock backs off, and
+  `attemptSessionUpgrade('signout-guard')` keeps trying to repair in the
+  background. `console.error` says exactly what was refused and when automatic
+  sign-out resumes.
+* The budget resets **only on a server-confirmed healthy session**
+  (`revalidateSession()` → `valid && !transient`). Deliberately *not* on
+  hydration: a loop re-hydrates the same session on every boot, so resetting there
+  would let the loop run forever. A transient/network answer is not proof either.
+* Fails **open**: blocked or corrupt storage behaves as "no history", so the
+  breaker can never trap someone in a signed-out state.
+
+Audit that went with it — every `setIsAuthenticated(false)` in `AppContext` is now
+either user-initiated (sign-out button, signup pending, account deletion, stale
+demo artifact) or gated by the breaker (`hardSignOutDeadSession`). The remaining
+automatic paths (subscribeAuth's "no session, no device fallback, no raw token")
+fire only when there is genuinely nothing to restore, so they cannot repeat.
+
+**Tests:** `src/lib/__tests__/autoSignoutGuard.test.ts` (9) plus a behavioural
+test in `autoLogoutLoop.test.tsx` — *a rejection that keeps repeating cannot loop,
+the budget runs out first* (three boots with the same "account is gone" verdict:
+the first two sign out, the third refuses and keeps the degraded shell up).
+
+**Verified:** `tsc --noEmit` exit 0 · `npx vitest run` **812/812 (72 files)** ·
+`npm run build` exit 0 · `npm run build:vercel` exit 0.

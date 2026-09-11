@@ -375,6 +375,51 @@ describe('the watchdog still signs out when the SERVER rejects a real session', 
     expect(mocks.signout).toHaveBeenCalled();
     expect(mocks.ensureProfile).not.toHaveBeenCalled();
   });
+
+  it('a rejection that keeps repeating cannot loop — the budget runs out first', async () => {
+    // Every verdict says the account is gone AND the session keeps coming back on
+    // boot. That is the reported symptom in its worst form: whatever the trigger,
+    // the browser must not be signed out over and over.
+    mocks.getSession.mockResolvedValue({ data: { session: LIVE_SESSION } });
+    mocks.revalidateSession.mockResolvedValue({
+      valid: false,
+      reason: 'User from sub claim in JWT does not exist',
+    });
+    mocks.restoreLocalSession.mockReturnValue(FALLBACK_PROFILE);
+    mocks.hasLocalFallbackSession.mockReturnValue(true);
+
+    const refusals: string[] = [];
+    const errSpy = vi
+      .spyOn(console, 'error')
+      .mockImplementation((m: unknown) => void refusals.push(String(m)));
+
+    try {
+      // The first two automatic sign-outs are honoured, exactly like a real
+      // deleted account (that behaviour is pinned by the test above).
+      for (let boot = 0; boot < 2; boot++) {
+        mocks.signout.mockClear();
+        await renderProbe();
+        await waitFor(
+          () =>
+            expect(screen.getByTestId('auth-state').textContent).toMatch(/^ready\|guest\|none\|/),
+          { timeout: 4000 }
+        );
+        cleanup();
+      }
+
+      // Third boot, same verdict: refused. The shell stays up on the device
+      // session and says so, instead of starting the cycle again.
+      mocks.signout.mockClear();
+      await renderProbe();
+      await runWatchdogTicks(2);
+
+      expect(mocks.signout).not.toHaveBeenCalled();
+      expect(refusals.some((m) => m.includes('refusing automatic sign-out'))).toBe(true);
+      expect(screen.getByTestId('auth-state').textContent).toMatch(/\|auth\|local\|degraded\|/);
+    } finally {
+      errSpy.mockRestore();
+    }
+  });
 });
 
 // ---------------------------------------------------------------------------
