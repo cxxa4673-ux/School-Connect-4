@@ -16,6 +16,7 @@ import {
 } from '../../data/mockData';
 import { isDemoUser } from '../../lib/userScope';
 import { avatarSrc } from '../../lib/avatar';
+import { useCalls } from '../../context/CallContext';
 
 export const DoubtChatSystem: React.FC = () => {
   const {
@@ -45,6 +46,11 @@ export const DoubtChatSystem: React.FC = () => {
     onlineUserIds,
     setPresenceChannel,
   } = useApp();
+
+  // Real audio/video calling (WebRTC + supabase/migrations/025_voice_calls.sql).
+  // `callsAvailable` is false in local/demo mode, where there is no second
+  // device to ring — the buttons then explain why instead of faking a call.
+  const { startCall, callsAvailable, error: callError, clearError: clearCallError } = useCalls();
 
   // A peer is "online" only when their auth uid is on the live presence
   // channel — never from seed data. Groups light up if ANY peer is on.
@@ -77,9 +83,8 @@ export const DoubtChatSystem: React.FC = () => {
   const [isAddParentOpen, setIsAddParentOpen] = useState(false);
   const [activeLightboxMedia, setActiveLightboxMedia] = useState<ChatAttachment | null>(null);
   
-  // Which (unavailable) call type the notice dialog is shown for — real
-  // calling is not wired, so this never renders a fake in-call screen.
-  const [activeCall, setActiveCall] = useState<{ type: 'audio' | 'video'; name: string; avatar: string } | null>(null);
+  // Shown when calling is unavailable (demo/local mode or no peer to ring).
+  const [callNotice, setCallNotice] = useState<string | null>(null);
 
   // Voice recording state (real MediaRecorder)
   const [isVoiceRecording, setIsVoiceRecording] = useState(false);
@@ -216,6 +221,56 @@ export const DoubtChatSystem: React.FC = () => {
   }, [channels, activeChannelId, visibleChannels]);
 
   const currentMessages = activeChannel ? chatMessages[activeChannel.id] || [] : [];
+
+  /**
+   * Start a real audio/video call with everyone else in this conversation.
+   *
+   * Three honest refusals, in order of how often they happen:
+   *   1. no backend (demo mode) — there is literally no other device to ring;
+   *   2. nobody else in the thread — a call needs at least one peer;
+   *   3. the browser denied the mic/camera — surfaced by CallContext as `callError`.
+   * None of them pretend to dial; each explains itself instead.
+   */
+  const handleStartCall = (kind: 'audio' | 'video') => {
+    clearCallError();
+    if (!activeChannel) return;
+
+    if (!callsAvailable) {
+      setCallNotice(
+        'Calls need a backend connection. In demo mode your chat stays on this device — ' +
+          'sign in from two devices to actually call someone.'
+      );
+      return;
+    }
+
+    const calleeIds = (activeChannel.participantIds || []).filter(
+      (id) => id && id !== currentUser.id
+    );
+    if (calleeIds.length === 0) {
+      setCallNotice(
+        'Is conversation me call karne ke liye doosra account chahiye. ' +
+          'Pehle apne teacher/parent/classmate ko add karo.'
+      );
+      return;
+    }
+
+    void startCall({
+      channelId: activeChannel.id,
+      kind,
+      calleeIds,
+      peerName: activeChannel.title,
+      peerAvatar: activeChannel.avatar,
+      institutionId: activeChannel.institutionId,
+    });
+  };
+
+  // A media/connection failure from the call layer is shown here rather than
+  // left in a context nobody renders.
+  useEffect(() => {
+    if (!callError) return;
+    setCallNotice(callError);
+    clearCallError();
+  }, [callError, clearCallError]);
 
   // L3: join realtime presence for the OPEN conversation only (typing signals
   // + online roster stay inside the conversation instead of one global topic).
@@ -1228,34 +1283,22 @@ export const DoubtChatSystem: React.FC = () => {
                     </button>
                   )}
 
-                  {/* Audio Call (simulation — WebRTC not wired yet) */}
+                  {/* Audio Call — real WebRTC (see src/lib/webrtc.ts) */}
                   <button
                     type="button"
-                    onClick={() =>
-                      setActiveCall({
-                        type: 'audio',
-                        name: activeChannel.title,
-                        avatar: activeChannel.avatar,
-                      })
-                    }
+                    onClick={() => handleStartCall('audio')}
                     className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition"
-                    title="Audio Call (Coming Soon — real WebRTC calling not wired yet)"
+                    title="Start an audio call"
                   >
                     <Phone className="w-4 h-4" />
                   </button>
 
-                  {/* Video Call (simulation — WebRTC not wired yet) */}
+                  {/* Video Call — real WebRTC */}
                   <button
                     type="button"
-                    onClick={() =>
-                      setActiveCall({
-                        type: 'video',
-                        name: activeChannel.title,
-                        avatar: activeChannel.avatar,
-                      })
-                    }
+                    onClick={() => handleStartCall('video')}
                     className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition"
-                    title="Video Call (Coming Soon — real WebRTC calling not wired yet)"
+                    title="Start a video call"
                   >
                     <Video className="w-4 h-4" />
                   </button>
@@ -2048,28 +2091,21 @@ export const DoubtChatSystem: React.FC = () => {
         />
       )}
 
-      {/* MODAL 6: Calling is not available — an honest notice, not a fake call.
-          The old overlay ran a pretend timer with dead mute/video buttons. */}
-      {activeCall && (
+      {/* MODAL 6: Why a call cannot start right now (demo mode, nobody to ring,
+          or a media error). Honest notice — never a fake in-call screen. */}
+      {callNotice && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
             <div className="w-12 h-12 mx-auto rounded-full bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center">
-              {activeCall.type === 'video'
-                ? <Video className="w-6 h-6 text-indigo-400" />
-                : <Phone className="w-6 h-6 text-indigo-400" />}
+              <Phone className="w-6 h-6 text-indigo-400" />
             </div>
             <div>
-              <h3 className="text-base font-black text-white">
-                {activeCall.type === 'video' ? 'Video calls' : 'Audio calls'} aren&apos;t available yet
-              </h3>
-              <p className="text-xs text-slate-400 mt-1">
-                Real-time calling is on the roadmap. For now, please use chat messages
-                and voice notes with {activeCall.name}.
-              </p>
+              <h3 className="text-base font-black text-white">Call nahi ho sakta abhi</h3>
+              <p className="text-xs text-slate-400 mt-1">{callNotice}</p>
             </div>
             <button
               type="button"
-              onClick={() => setActiveCall(null)}
+              onClick={() => setCallNotice(null)}
               className="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold"
             >
               Back to chat

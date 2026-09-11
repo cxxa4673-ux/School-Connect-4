@@ -11,7 +11,7 @@ hain unke CREATE / ALTER statements do.*
 | Chat messages | `chat_messages` | ✅ hai, aur poora hai (18/18 columns) |
 | Conversations | `chat_channels` | ✅ hai, aur poora hai (34/34 columns) |
 | Voice notes ("VC") | `chat_messages.attachments` + `uploads` bucket | ✅ table hai — **bucket missing tha**, ab fix |
-| **Audio/video CALLS** | `calls` | ⚠️ **koi calling feature hai hi nahi code me** — schema optional diya gaya hai (025) |
+| **Audio/video CALLS** | `calls` + `call_participants` + `call_signals` | ✅ **ab implemented hai** — real WebRTC, migration 025 |
 | Staff scoping | `institution_id` × 3 tables | ❌ **missing tha** — ab fix (021 bugfix + 024) |
 | Cross-device prefs | `profiles.preferences` | ❌ **missing tha** — ab fix (020 folded in + 024) |
 
@@ -56,7 +56,7 @@ app `local` mode me chal raha hai aur kuch bhi browser se bahar nahi jaata).
 
 ---
 
-## 2. Calls / "VC" — code me feature hai hi nahi
+## 2. Calls / "VC" — ab real WebRTC se implemented
 
 Yeh sabse important clarification hai. Maine pure repo scan kiya:
 
@@ -84,11 +84,32 @@ audio blob → `POST /api/uploads` → `uploads` storage bucket → `chat_messag
 attachments` me `type: 'audio'` entry. Iske liye koi naye table ki zaroorat nahi
 hai; yeh `chat_messages` + storage bucket se hi chalta hai.
 
-➡️ **`supabase/migrations/025_voice_calls.sql`** me maine `calls` +
-`call_participants` + `call_signals` ka poora schema **(with RLS + realtime)**
-de diya hai — lekin header me clearly likha hai ki **koi app code isse
-padhta/likhta nahi hai abhi**. Agar aap calling feature nahi bana rahe, to wo
-file delete kar sakte hain. Agar bana rahe hain, to schema ready hai.
+### Schema: `supabase/migrations/025_voice_calls.sql`
+
+`calls` + `call_participants` + `call_signals` — RLS ke saath, aur teeno tables
+`supabase_realtime` publication me (bina iske callee ka phone ring hi nahi hota).
+
+### Ab ye bhi code me wired hai
+
+| File | Kaam |
+| --- | --- |
+| `src/services/callService.ts` | DB layer — call banana, participants seed karna, WebRTC signalling rows |
+| `src/lib/webrtc.ts` | `RTCPeerConnection` wrapper, `getUserMedia`, ICE buffering |
+| `src/context/CallContext.tsx` | Provider — incoming-call socket, WebRTC lifecycle, mute/camera/hangup |
+| `src/components/chat/CallOverlay.tsx` | UI — incoming ring, dialling, connected call, timer |
+| `src/components/chat/DoubtChatSystem.tsx` | 📞 / 🎥 buttons ab `startCall()` call karte hain |
+
+Kaise chalta hai: caller `calls` + `call_participants` rows banata hai, phir
+`call_signals` ke through SDP offer/answer aur ICE candidates exchange hote hain.
+Callee ka client `call_participants` par subscribe hai, jisse turant ring hoti
+hai — chahe wo kisi bhi screen par ho.
+
+**Limitations (jaan ke rakho):**
+* sirf STUN hai, **TURN nahi** — symmetric NAT wale network par media connect
+  nahi hoga (signalling chalu rahega). TURN server alag se host karna padega.
+* demo/local mode (koi Supabase nahi) me calls kaam nahi karte — doosra device
+  hi nahi hai ring karne ke liye. Button honest notice dikhata hai.
+* group call nahi, **1:1 call** hai (jo channel me doosre participant hon).
 
 ---
 
@@ -274,7 +295,22 @@ select
 **Agar naya project bana rahe ho** — `supabase/dashboard_setup.sql` chalao, ab
 wo sab kuch include karta hai. 024 ki zaroorat nahi (par chalane se nuksan nahi).
 
-**Calling (audio/video) chahiye?** — 025 schema to ready hai, par **feature
-khud likhna padega**: WebRTC peer connection, `call_signals` ke through
-offer/answer/ICE relay, aur `DoubtChatSystem.tsx` me `activeCall` state ko real
-call se replace karna. Batao to main wo implement kar deta hoon.
+### Verification (implement ke baad)
+
+```
+tsc --noEmit               -> clean
+npm test                   -> 793 passed (69 files)
+npm run build              -> success
+npm run check:schema       -> CLEAN (dono modes)
+```
+
+Naye tests:
+* `src/services/__tests__/callService.test.ts` (21) — caller apni row khud
+  banata hai, failed insert par call `failed` mark hoti hai (warna hamesha
+  ring karti rahegi), updates call_id **aur** user_id dono se scoped hain,
+  doosre peer ke signals filter hote hain.
+* `src/lib/__tests__/incomingCall.test.tsx` (7) — ring aati hai, Accept par
+  `joined` + `active`, Decline par mic khula bhi nahi, ended call par ring nahi.
+  Is test ne ek asli bug pakda: ring screen callee ko **uska apna naam**
+  dikha rahi thi (`participant.userName` uski apni row hai) — ab caller ka
+  naam dikhta hai.
