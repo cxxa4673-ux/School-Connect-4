@@ -424,6 +424,16 @@ export interface ChatChannel {
 
 export interface StudentSyllabusProgress {
   studentId: string;
+  /**
+   * The school the student belongs to, denormalised onto the row so staff
+   * scoping can compare it client-side (migration 021).
+   *
+   * `student_syllabus_records` RLS is owner-only (`ssr_select_own`), so in
+   * Supabase mode a teacher already receives no rows for anyone else and the
+   * client filter is defense-in-depth. It still matters for local/demo storage,
+   * a relaxed policy, and cached offline bundles.
+   */
+  institutionId?: string;
   studentName: string;
   schoolConnectId: string;
   avatar: string;

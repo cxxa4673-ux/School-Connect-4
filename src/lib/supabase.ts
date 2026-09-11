@@ -46,6 +46,35 @@ export function getSupabase(): SupabaseClient | null {
   return client;
 }
 
+/**
+ * A THROWAWAY client for one-shot credential checks.
+ *
+ * `getSupabase()` builds its client with `persistSession: true`, so calling
+ * `signInWithPassword` on it REPLACES the stored session and rotates the
+ * refresh token — a heavy, visible side effect for something as small as
+ * "is this password right?". It also fires a `SIGNED_IN` auth event, which
+ * every `onAuthStateChange` subscriber reacts to.
+ *
+ * This client authenticates against the same project but persists nothing and
+ * refreshes nothing, so a password check stays a read-only round trip.
+ *
+ * NOT cached on purpose: it is created per call and garbage collected, so a
+ * half-finished auth object can never linger between checks.
+ */
+export function createEphemeralAuthClient(): SupabaseClient | null {
+  const url = getSupabaseUrl();
+  const key = getSupabaseAnonKey();
+  if (!url || !key) return null;
+
+  return createClient(url, key, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
+  });
+}
+
 /** snake_case → camelCase (mirrors dataService's dbToRow mapping). */
 function snakeToCamelRow(row: Record<string, unknown>): Record<string, unknown> {
   const out: Record<string, unknown> = {};

@@ -236,8 +236,8 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'establishedYear', 'batches', 'teachers', 'enrolledStudents', 'createdAt',
   ],
   studentSyllabusRecords: [
-    'id', 'studentId', 'studentName', 'schoolConnectId', 'avatar', 'targetExam',
-    'standardClass', 'enrolledBatch', 'enrolledBatchName', 'subjectProgress',
+    'id', 'studentId', 'institutionId', 'studentName', 'schoolConnectId', 'avatar',
+    'targetExam', 'standardClass', 'enrolledBatch', 'enrolledBatchName', 'subjectProgress',
     'chapters', 'createdAt',
   ],
   auditLogs: [

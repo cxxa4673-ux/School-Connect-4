@@ -13,10 +13,17 @@ import { describe, it, expect } from 'vitest';
 import {
   filterScopedAttempts,
   filterScopedChannels,
+  filterScopedSyllabusRecords,
   filterScopedTests,
   getScopedQueryFilter,
 } from '../userScope';
-import type { UserProfile, TestAttempt, ChatChannel, Test } from '../../types';
+import type {
+  UserProfile,
+  TestAttempt,
+  ChatChannel,
+  Test,
+  StudentSyllabusProgress,
+} from '../../types';
 
 const staff = (over: Partial<UserProfile>): UserProfile =>
   ({
@@ -155,5 +162,57 @@ describe('getScopedQueryFilter — asks the server for the same rows the filter 
   it('still scopes a student to their own rows', () => {
     const student = staff({ role: 'student', id: 'user_stu_me' });
     expect(getScopedQueryFilter('testAttempts', student)).toEqual({ user_id: 'user_stu_me' });
+  });
+});
+
+describe('filterScopedSyllabusRecords — staff are scoped to their own institution', () => {
+  const record = (over: Partial<StudentSyllabusProgress>): StudentSyllabusProgress =>
+    ({
+      studentId: 'user_stu_other',
+      studentName: 'Some Student',
+      schoolConnectId: 'SC-STU-9999',
+      avatar: '',
+      targetExam: 'JEE Main',
+      standardClass: '12',
+      enrolledBatch: 'b1',
+      enrolledBatchName: 'Batch 1',
+      subjectProgress: {},
+      chapters: [],
+      ...over,
+    }) as StudentSyllabusProgress;
+
+  it('shows a teacher their own institution\u2019s progress', () => {
+    const own = record({ studentId: 'user_stu_west', institutionId: 'inst_west' });
+    expect(filterScopedSyllabusRecords([own], teacher)).toHaveLength(1);
+  });
+
+  it('hides another institution\u2019s progress from a teacher', () => {
+    const other = record({ studentId: 'user_stu_east', institutionId: 'inst_east' });
+    expect(filterScopedSyllabusRecords([other], teacher)).toHaveLength(0);
+  });
+
+  it('hides another institution\u2019s progress from an admin', () => {
+    const other = record({ studentId: 'user_stu_east', institutionId: 'inst_east' });
+    expect(filterScopedSyllabusRecords([other], admin)).toHaveLength(0);
+  });
+
+  it('hides progress with no institution from a teacher with one', () => {
+    // An independent student's progress belongs to nobody's school, so it must
+    // not be swept into some school's staff view.
+    const independent = record({ studentId: 'user_stu_indie', institutionId: undefined });
+    expect(filterScopedSyllabusRecords([independent], teacher)).toHaveLength(0);
+  });
+
+  it('shows a teacher with no institution nobody else\u2019s progress (fail closed)', () => {
+    const homeless = staff({ id: 'user_tch_none', institutionId: undefined });
+    const other = record({ studentId: 'user_stu_west', institutionId: 'inst_west' });
+    expect(filterScopedSyllabusRecords([other], homeless)).toHaveLength(0);
+  });
+
+  it('still shows a student only their own progress', () => {
+    const student = staff({ role: 'student', id: 'user_stu_me' });
+    const mine = record({ studentId: 'user_stu_me', institutionId: 'inst_west' });
+    const theirs = record({ studentId: 'user_stu_other', institutionId: 'inst_west' });
+    expect(filterScopedSyllabusRecords([mine, theirs], student)).toHaveLength(1);
   });
 });

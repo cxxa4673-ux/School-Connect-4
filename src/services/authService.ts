@@ -30,7 +30,7 @@ import {
   getSupabaseUrl,
   getSupabaseAnonKey,
 } from '../lib/config';
-import { getSupabase } from '../lib/supabase';
+import { getSupabase, createEphemeralAuthClient } from '../lib/supabase';
 import { validatePassword } from '../lib/validate';
 import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
 import { normalizePhoneE164 } from './phoneAuthService';
@@ -1416,7 +1416,24 @@ export async function ensureProfile(
   }
 }
 
-/** Re-verify the current password (used before destructive actions). */
+/**
+ * Re-verify the current password (used before destructive actions).
+ *
+ * The password is checked on a THROWAWAY client, not the app's session client.
+ * Using the app client meant every password check called
+ * `signInWithPassword`, which:
+ *
+ *   1. overwrote the stored session — a second login for the same user,
+ *   2. rotated the refresh token, invalidating tokens held by other
+ *      devices/tabs of the same account,
+ *   3. fired a `SIGNED_IN` event that every `onAuthStateChange` subscriber
+ *      reacted to, causing profile refetches from a modal that only wanted a
+ *      yes/no answer.
+ *
+ * The ephemeral client persists nothing and refreshes nothing, so the check
+ * stays a read-only round trip. Its one-shot session is revoked on the way out
+ * so the account does not accumulate orphan refresh tokens.
+ */
 export async function verifyCurrentUserPassword(password: string): Promise<{ ok: boolean; error?: string }> {
   if (getStorageMode() !== 'supabase') {
     // Local/demo mode never stores a password, so there is nothing to verify.
@@ -1424,15 +1441,28 @@ export async function verifyCurrentUserPassword(password: string): Promise<{ ok:
   }
   const supabase = getSupabase();
   if (!supabase) return { ok: false, error: 'Supabase is not reachable.' };
+
+  let probe: ReturnType<typeof createEphemeralAuthClient> = null;
   try {
+    // Reading the email from the live session is side-effect free.
     const { data } = await supabase.auth.getUser();
     const email = data.user?.email;
     if (!email) return { ok: false, error: 'No signed-in account found.' };
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+    probe = createEphemeralAuthClient();
+    if (!probe) return { ok: false, error: 'Supabase is not reachable.' };
+
+    const { error } = await probe.auth.signInWithPassword({ email, password });
     if (error) return { ok: false, error: 'Incorrect password.' };
     return { ok: true };
   } catch (err) {
     return { ok: false, error: (err as Error)?.message || 'Verification failed.' };
+  } finally {
+    // Best effort: revoke the throwaway session so no refresh token is left
+    // behind on the account. A failure here must never mask the verdict.
+    if (probe) {
+      await probe.auth.signOut().catch(() => undefined);
+    }
   }
 }
 

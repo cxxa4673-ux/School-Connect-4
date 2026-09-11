@@ -387,8 +387,26 @@ export function filterScopedSyllabusRecords(
     if (user.role === 'teacher' || user.role === 'institution_admin') {
       // In demo mode, show all demo student progress
       if (isDemo) return true;
-      // In real mode, exclude demo students
-      return !DEMO_USER_IDS.has(r.studentId);
+
+      // Real staff: match the author's school, not "any real student".
+      //
+      // This used to answer `!DEMO_USER_IDS.has(r.studentId)` — i.e. every real
+      // student from every school — which is strictly looser than any database
+      // rule. `student_syllabus_records` RLS is owner-only (`ssr_select_own`),
+      // so Supabase mode hid the gap; local/demo storage, a relaxed policy and
+      // cached offline bundles did not.
+      //
+      // Migration 021 denormalised the student's school onto the row so the
+      // client can run the same comparison.
+      if (r.studentId === user.id) return true;
+
+      const staffInstId = user.institutionId;
+      // A staff member with no institution has no roster to scope against, so
+      // they see nobody else's progress. Fail closed, never open.
+      if (!staffInstId) return false;
+      // `undefined` on the row means an independent student (no school), which
+      // is never this staff member's school — so it must not match.
+      return r.institutionId === staffInstId;
     }
     return r.studentId === user.id;
   });

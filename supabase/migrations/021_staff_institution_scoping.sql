@@ -1,5 +1,6 @@
 -- ============================================================================
--- 021 — Denormalise `institution_id` onto test_attempts + chat_channels
+-- 021 — Denormalise `institution_id` onto test_attempts, chat_channels
+--       and student_syllabus_records
 --
 -- WHY
 -- ---
@@ -24,6 +25,9 @@
 --     // filterScopedChannels — teacher
 --     ch.type === 'class_group' && user.institutionId   // ← EVERY class group
 --
+--     // filterScopedSyllabusRecords — teacher / institution_admin
+--     return !DEMO_USER_IDS.has(r.studentId);           // ← ANY school
+--
 -- That is LOOSER than the database. In Supabase mode RLS hides the rows so the
 -- gap is invisible, but any path RLS does not cover — local/demo storage mode,
 -- a relaxed policy, a future Realtime subscription, a cached offline bundle —
@@ -33,7 +37,8 @@
 --
 -- WHAT THIS DOES
 -- --------------
---   1. Adds `institution_id` to `test_attempts` and `chat_channels`.
+--   1. Adds `institution_id` to `test_attempts`, `chat_channels` and
+--      `student_syllabus_records`.
 --   2. Backfills existing rows from `profiles`.
 --   3. Adds BEFORE INSERT/UPDATE triggers so NEW rows are stamped server-side
 --      from the author's profile. The trigger is authoritative on purpose: the
@@ -67,10 +72,15 @@ ALTER TABLE test_attempts
 ALTER TABLE chat_channels
   ADD COLUMN IF NOT EXISTS institution_id text;
 
+ALTER TABLE student_syllabus_records
+  ADD COLUMN IF NOT EXISTS institution_id text;
+
 COMMENT ON COLUMN test_attempts.institution_id IS
   'Institution of the attempt''s author, denormalised for client-side staff scoping. NULL = independent student (no school).';
 COMMENT ON COLUMN chat_channels.institution_id IS
   'Owning institution of the channel, denormalised for client-side staff scoping. NULL = not a school channel (peer DM / doubt thread).';
+COMMENT ON COLUMN student_syllabus_records.institution_id IS
+  'Institution of the student, denormalised for client-side staff scoping. NULL = independent student (no school).';
 
 -- ----------------------------------------------------------------------------
 -- 2. Backfill existing rows from profiles
@@ -92,6 +102,14 @@ UPDATE chat_channels c
  WHERE (c.teacher_id IS NOT NULL AND t.id = c.teacher_id)
     OR (c.teacher_id IS NULL AND c.moderator_id IS NOT NULL AND m.id = c.moderator_id)
    AND c.institution_id IS DISTINCT FROM COALESCE(t.institution_id, m.institution_id);
+
+-- student_syllabus_records: the owner IS the student, so their school is the
+-- row's school. Same shape as test_attempts.
+UPDATE student_syllabus_records s
+   SET institution_id = p.institution_id
+  FROM profiles p
+ WHERE p.id = s.student_id
+   AND s.institution_id IS DISTINCT FROM p.institution_id;
 
 -- ----------------------------------------------------------------------------
 -- 3. Auto-stamp new rows server-side
@@ -143,6 +161,26 @@ CREATE TRIGGER trg_stamp_channel_institution
   BEFORE INSERT OR UPDATE OF teacher_id, moderator_id ON chat_channels
   FOR EACH ROW EXECUTE FUNCTION public.stamp_channel_institution();
 
+CREATE OR REPLACE FUNCTION public.stamp_syllabus_institution()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_inst text;
+BEGIN
+  SELECT p.institution_id INTO v_inst
+    FROM profiles p
+   WHERE p.id = NEW.student_id;
+  NEW.institution_id := v_inst;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_stamp_syllabus_institution ON student_syllabus_records;
+CREATE TRIGGER trg_stamp_syllabus_institution
+  BEFORE INSERT OR UPDATE OF student_id ON student_syllabus_records
+  FOR EACH ROW EXECUTE FUNCTION public.stamp_syllabus_institution();
+
 -- ----------------------------------------------------------------------------
 -- 4. Indexes
 -- ----------------------------------------------------------------------------
@@ -152,4 +190,8 @@ CREATE INDEX IF NOT EXISTS idx_test_attempts_institution
 
 CREATE INDEX IF NOT EXISTS idx_chat_channels_institution
   ON chat_channels (institution_id)
+  WHERE institution_id IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS idx_student_syllabus_records_institution
+  ON student_syllabus_records (institution_id)
   WHERE institution_id IS NOT NULL;

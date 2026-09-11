@@ -12,6 +12,7 @@ belonged to a different school:
 | `filterScopedChannels` (teacher) | `ch.type === 'class_group' && user.institutionId` | Checked the teacher **has** a school, never **which** one |
 | `filterScopedChannels` (admin) | Every non-demo channel | No school comparison at all |
 | `getScopedQueryFilter('testAttempts', staff)` | `undefined` | Fetched **every** attempt row and leaned entirely on RLS |
+| `filterScopedSyllabusRecords` (teacher/admin) | `!DEMO_USER_IDS.has(r.studentId)` | "Any real student, from any school" |
 
 The database rule the client should have matched is `attempt_select_staff`
 (`supabase/migrations/016_deep_audit_fixes.sql:189-202`): a staff member reads an attempt only
@@ -36,24 +37,30 @@ were failing before this fix.
 
 Denormalises the owner's school onto the rows that need client-side comparison:
 
-- Adds `institution_id text` to `test_attempts` and `chat_channels`.
-- Backfills: attempts from `profiles.institution_id` of `user_id` (the author is the student);
+- Adds `institution_id text` to `test_attempts`, `chat_channels` and
+  `student_syllabus_records`.
+- Backfills: attempts and syllabus records from `profiles.institution_id` of the owning student;
   channels from `teacher_id` first, else `moderator_id`.
-- Adds `stamp_attempt_institution()` / `stamp_channel_institution()` with
-  `BEFORE INSERT OR UPDATE` triggers so the column can never drift from the owner's school.
-- Adds partial indexes `idx_test_attempts_institution` / `idx_chat_channels_institution`.
+- Adds `stamp_attempt_institution()` / `stamp_channel_institution()` / `stamp_syllabus_institution()`
+  with `BEFORE INSERT OR UPDATE` triggers so the column can never drift from the owner's school.
+- Adds partial indexes `idx_test_attempts_institution` / `idx_chat_channels_institution` /
+  `idx_student_syllabus_records_institution`.
 
 Deliberately **not** `SECURITY DEFINER`, and it changes **no RLS policy** — the database rules
 were already correct.
 
+Syntax validated with the real Postgres grammar (`pgsql-parser` / libpg-query WASM), with a
+deliberately malformed statement as a control to confirm the check discriminates.
+
 ### 2. Client
 
-- `src/types.ts` — `institutionId?: string` added to `TestAttempt` and `ChatChannel`.
+- `src/types.ts` — `institutionId?: string` added to `TestAttempt`, `ChatChannel` and
+  `StudentSyllabusProgress`.
 - `src/services/dataService.ts` — `'institutionId'` added to the WRITEABLE lists for
-  `testAttempts` and `channels`.
+  `testAttempts`, `channels` and `studentSyllabusRecords`.
 - Write sites stamp the column: `CBTTestEngine.tsx` (both `fullAttempt` and `partialAttempt`),
   `StudyContext.tsx` (`class_group` channel creation).
-- `src/lib/userScope.ts` — all four sites above now compare `institutionId` against the staff
+- `src/lib/userScope.ts` — all five sites above now compare `institutionId` against the staff
   member's own, and **fail closed**:
   - staff member with no `institutionId` → sees nobody else's records;
   - a row with `undefined` `institutionId` → treated as not-mine, never as a wildcard.
@@ -77,18 +84,46 @@ the same deploy.** The migration is additive and idempotent (`IF NOT EXISTS`), s
 
 ## Verification
 
-Executed against commit `37932b6`:
-
 - `npm run lint` (`tsc --noEmit`) → exit 0
-- `npx vitest run` → **55/55 files, 624/624 tests** (was 7 failed / 617 passed)
+- `npx vitest run` → **56/56 files, 639/639 tests**
 - `npm run build` → exit 0
+- `supabase/migrations/021_staff_institution_scoping.sql` → parses under the real Postgres
+  grammar (libpg-query), control case confirms the check discriminates
 
-## Known follow-ups (deliberately not done here)
+`src/lib/__tests__/staffScoping.test.ts` — 20 tests (was 14; 7 of the original 14 failed before
+the first fix). `src/lib/__tests__/passwordProbe.test.ts` — 9 tests.
 
-1. **`filterScopedSyllabusRecords`** still carries the same tautological
-   `!DEMO_USER_IDS.has(r.studentId)` pattern. Fixing it properly needs the same
-   `institution_id` treatment on `StudentSyllabusProgress`, which has no such field today.
-   No test covers it.
-2. **`verifyCurrentUserPassword()`** (`src/services/authService.ts:1420`) calls
-   `signInWithPassword` to check a password, which mints a session and rotates the refresh
-   token as a side effect of a password check. One caller: `ProfileModal.tsx:321`.
+## Also fixed in this change: `verifyCurrentUserPassword()`
+
+`src/services/authService.ts` answered "is this the current user's password?" by calling
+`signInWithPassword` on the **app's** Supabase client — the one built with
+`persistSession: true`. So every password check, from a modal that only wanted a yes/no:
+
+1. overwrote the stored session (a second login for the same user),
+2. rotated the refresh token, invalidating tokens held by other devices/tabs of the same account,
+3. fired a `SIGNED_IN` event that every `onAuthStateChange` subscriber reacted to, triggering
+   profile refetches.
+
+It now checks the password on a throwaway client from the new
+`createEphemeralAuthClient()` (`src/lib/supabase.ts`), built with `persistSession: false`,
+`autoRefreshToken: false`, `detectSessionInUrl: false`. The one-shot session is revoked on the
+way out so the account does not accumulate orphan refresh tokens, and a failed clean-up never
+flips the verdict.
+
+## Remaining known gap (deliberately not changed)
+
+**`student_syllabus_records` RLS is owner-only.** `ssr_select_own` is
+`USING (student_id = (select auth.uid())::text)` with **no staff policy**, so in Supabase mode a
+teacher or admin receives **zero** rows for anyone else. The client filter's teacher branch is
+therefore unreachable in production today, and the fix above is defense-in-depth for local/demo
+storage, a relaxed policy and cached offline bundles.
+
+The client filter clearly *intends* staff to see their own school's students, but enabling that
+means **adding** an RLS policy — i.e. widening data access, which is a product decision and is
+not made silently here. `getScopedQueryFilter('studentSyllabusRecords', staff)` is left
+returning `undefined` for staff for the same reason: a server-side filter would gain nothing
+while RLS returns no rows, and it would risk a `PGRST204` against a project without migration 021.
+
+If staff *should* see their own school's syllabus progress, the missing piece is a policy
+mirroring `attempt_select_staff` (migration 016) — the `institution_id` column this migration
+adds is exactly what it would key on.
