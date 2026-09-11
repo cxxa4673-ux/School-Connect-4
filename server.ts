@@ -307,6 +307,24 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 // CSP stays OFF in dev — Vite's middleware/HMR needs inline scripts and eval;
 // in production helmet's default CSP applies. crossOriginEmbedderPolicy is off
 // because the app embeds third-party images (avatars) that send no CORP header.
+// ⚠️ DO NOT enable `crossOriginOpenerPolicy` here.
+//
+// Helmet's default is `Cross-Origin-Opener-Policy: same-origin`, and this
+// Express app serves the SPA itself (see the static handler at the bottom of
+// the file), so that header lands on the DOCUMENT. COOP severs the opener ↔
+// popup channel as soon as the popup navigates to a cross-origin document,
+// which is exactly what the Google sign-in popup does:
+//
+//   Chrome then logs "Cross-Origin-Opener-Policy policy would block the
+//   window.closed call" / "…the window.close call", Firebase's popup poller
+//   can no longer see the popup, `postMessage` from the OAuth handler never
+//   arrives, and Google sign-in fails or comes back with no session.
+//
+// A failed Google sign-in is not a harmless UI glitch here: the app then keeps
+// a device-only session with no Supabase token behind a signed-in shell, and
+// the user is bounced back to the login screen. COOP buys nothing for this app
+// (no SharedArrayBuffer / cross-origin isolation — COEP is already off), so it
+// stays disabled on purpose.
 app.use(
   helmet({
     contentSecurityPolicy: IS_PROD ? undefined : false,
@@ -314,6 +332,7 @@ app.use(
     // keeps Helmet's clickjacking protection unchanged.
     frameguard: IS_PROD ? { action: 'sameorigin' } : false,
     crossOriginEmbedderPolicy: false,
+    crossOriginOpenerPolicy: false,
   })
 );
 
