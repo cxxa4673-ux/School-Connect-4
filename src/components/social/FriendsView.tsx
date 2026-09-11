@@ -4,6 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { CLASSMATE_DIRECTORY } from '../../data/mockData';
 import { isDemoUser } from '../../lib/userScope';
 import { computeStreak, dayKey, formatMinutes, timeAgo } from '../../lib/studyKit';
+import { copyText } from '../../lib/clipboard';
 import {
   UserPlus,
   Users,
@@ -428,9 +429,9 @@ export const FriendsView: React.FC = () => {
                 <span className="font-mono text-sm text-cyan-300">{currentUser.schoolConnectId || 'not set'}</span>
                 <button
                   className="text-[11px] text-slate-400 hover:text-white font-semibold"
-                  onClick={() => {
-                    navigator.clipboard?.writeText(currentUser.schoolConnectId || '');
-                    setFeedback({ kind: 'ok', text: 'ID copied.' });
+                  onClick={async () => {
+                    const ok = await copyText(currentUser.schoolConnectId || '');
+                    setFeedback(ok ? { kind: 'ok', text: 'ID copied.' } : { kind: 'err', text: 'Clipboard blocked — long-press the ID to copy it manually.' });
                   }}
                 >
                   Copy

@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import { isDemoSessionActive } from '../../lib/config';
+import { nextExamDate } from '../../lib/examSchedule';
+import { copyText } from '../../lib/clipboard';
 import { ExamType, UserRole } from '../../types';
 import {
   GraduationCap,
@@ -48,11 +50,43 @@ export const Navbar: React.FC = () => {
     logoutAccount,
     childDisplayName,
     dailyGoals,
+    institution,
   } = useApp();
 
   const [copiedId, setCopiedId] = useState(false);
   const [isRoleDropdownOpen, setIsRoleDropdownOpen] = useState(false);
   const [isExamDropdownOpen, setIsExamDropdownOpen] = useState(false);
+
+  // Close dropdowns on outside click / Escape — `onMouseLeave` alone never
+  // fires on touch devices, so an opened menu used to stay stuck on screen.
+  const examDropdownRef = useRef<HTMLDivElement>(null);
+  const roleDropdownRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!isExamDropdownOpen && !isRoleDropdownOpen) return;
+    const onPointerDown = (e: MouseEvent | TouchEvent) => {
+      const t = e.target as Node;
+      if (isExamDropdownOpen && examDropdownRef.current && !examDropdownRef.current.contains(t)) {
+        setIsExamDropdownOpen(false);
+      }
+      if (isRoleDropdownOpen && roleDropdownRef.current && !roleDropdownRef.current.contains(t)) {
+        setIsRoleDropdownOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsExamDropdownOpen(false);
+        setIsRoleDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('touchstart', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('touchstart', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isExamDropdownOpen, isRoleDropdownOpen]);
 
   // Live streak (consecutive days with a completed goal) — never hardcoded.
   const streakDays = (() => {
@@ -69,26 +103,15 @@ export const Navbar: React.FC = () => {
     return s;
   })();
 
-  // M13: exam countdown from RECURRING annual windows (month/day), rolled forward
-  // to the next occurrence — the old hardcoded 2027 dates went stale (0 days
-  // forever after passing) and `new Date('YYYY-MM-DD')` parses as UTC midnight,
-  // which is off by a day in IST. These are tentative windows; the exact NTA /
-  // CBSE schedule should come from institution settings when available.
-  const EXAM_WINDOWS: Record<string, { month: number; day: number }> = {
-    'JEE Main': { month: 0, day: 20 }, 'JEE Advanced': { month: 4, day: 25 },
-    'NEET UG': { month: 4, day: 2 }, 'CBSE Class 12': { month: 1, day: 15 },
-  };
-  const examWindow = EXAM_WINDOWS[currentExam];
-  const examDate = (() => {
-    if (!examWindow) return null;
-    const now = new Date();
-    // Local noon (not UTC midnight) so the day count is stable in every timezone.
-    let d = new Date(now.getFullYear(), examWindow.month, examWindow.day, 12, 0, 0, 0);
-    if (d.getTime() < now.getTime()) d = new Date(now.getFullYear() + 1, examWindow.month, examWindow.day, 12, 0, 0, 0);
-    return d;
-  })();
+  // M13: exam countdown from RECURRING annual windows (month/day), rolled
+  // forward to the next occurrence (see lib/examSchedule.ts — shared with the
+  // Revision Hub and Syllabus Tracker so every screen shows the same year).
+  const examDate = nextExamDate(currentExam);
   const daysLeft = examDate ? Math.max(0, Math.ceil((examDate.getTime() - Date.now()) / 86400000)) : null;
   const examLabel = examDate ? examDate.toLocaleDateString(undefined, { month: 'short', year: 'numeric' }) : '';
+  // "JEE Main 2027" — target year derived from the real next window, never a
+  // hardcoded string that goes stale.
+  const examYearLabel = examDate ? `${currentExam} ${examDate.getFullYear()}` : currentExam;
 
   // Navigate to current role's respective home dashboard
   const handleLogoClick = () => {
@@ -136,10 +159,15 @@ export const Navbar: React.FC = () => {
     }
   };
 
-  const copyConnectId = () => {
-    navigator.clipboard.writeText(currentUser.schoolConnectId);
-    setCopiedId(true);
-    setTimeout(() => setCopiedId(false), 2000);
+  const copyConnectId = async () => {
+    // Only show "Copied" when the copy actually landed — the old
+    // fire-and-forget call reported success even when the clipboard API
+    // rejected (http origins, older WebViews).
+    const ok = await copyText(currentUser.schoolConnectId);
+    if (ok) {
+      setCopiedId(true);
+      setTimeout(() => setCopiedId(false), 2000);
+    }
   };
 
   const availableExams: ExamType[] = [
@@ -179,6 +207,8 @@ export const Navbar: React.FC = () => {
             }`}
             title={isSidebarOpen ? 'Hide Side Navigation Bar' : 'Show Side Navigation Bar'}
             aria-label="Toggle Side Navigation Bar"
+            aria-expanded={isSidebarOpen}
+            aria-controls="core-navigation-sidebar"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -243,14 +273,16 @@ export const Navbar: React.FC = () => {
 
           {/* Exam Selector Dropdown - ONLY for Student */}
           {currentUser.role === 'student' && (
-            <div className="relative hidden md:block">
+            <div className="relative hidden md:block" ref={examDropdownRef}>
               <button
                 onClick={() => setIsExamDropdownOpen(!isExamDropdownOpen)}
                 className="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-slate-200 transition"
                 title="Change Target Exam"
+                aria-haspopup="menu"
+                aria-expanded={isExamDropdownOpen}
               >
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>{currentExam} 2026</span>
+                <span>{examYearLabel}</span>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
               </button>
 
@@ -293,14 +325,20 @@ export const Navbar: React.FC = () => {
           {currentUser.role === 'teacher' && (
             <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-medium">
               <BookOpen className="w-3.5 h-3.5 text-purple-400" />
-              <span>Faculty Desk • <strong>Physics Dept</strong></span>
+              {/* Real subject/department from the profile — never a hardcoded "Physics Dept". */}
+              <span>Faculty Desk{(currentUser.subject || currentUser.department) && (
+                <> • <strong>{currentUser.subject || currentUser.department}</strong></>
+              )}</span>
             </div>
           )}
 
           {currentUser.role === 'institution_admin' && (
             <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium">
               <Building2 className="w-3.5 h-3.5 text-amber-400" />
-              <span>Institute Admin • <strong>Apex Science Academy</strong></span>
+              {/* Real institution name — never a hardcoded academy. */}
+              <span>Institute Admin{(currentUser.institutionName || institution?.name) && (
+                <> • <strong>{currentUser.institutionName || institution?.name}</strong></>
+              )}</span>
             </div>
           )}
         </div>
@@ -399,11 +437,13 @@ export const Navbar: React.FC = () => {
               isDemoSessionActive() is always false now. Matches switchRole()
               enforcement exactly. */}
           {(isDemoSessionActive() || currentUser.role === 'institution_admin') && (
-          <div className="relative">
+          <div className="relative" ref={roleDropdownRef}>
             <button
               onClick={handleRoleButtonClick}
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-xs font-medium text-slate-200 transition min-h-[38px]"
               title="Switch role view (Student, Parent, Teacher, Institution)"
+              aria-haspopup="menu"
+              aria-expanded={isRoleDropdownOpen}
             >
               <div className={`w-2.5 h-2.5 rounded-full ${
                 currentUser.role === 'student' ? 'bg-cyan-400 shadow-sm shadow-cyan-400' :

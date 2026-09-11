@@ -3,6 +3,7 @@ import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import type { Flashcard, ReviewGrade } from '../../types';
 import { isDue, studyQueue, timeAgo } from '../../lib/studyKit';
+import { copyText } from '../../lib/clipboard';
 import {
   Layers,
   Plus,
@@ -555,7 +556,7 @@ export const FlashcardStudio: React.FC = () => {
                       )}
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
-                      <button className="p-1.5 rounded text-slate-500 hover:text-white hover:bg-slate-800" title="Copy question" onClick={() => navigator.clipboard?.writeText(`${c.front}\n\n${c.back}`)}>
+                      <button className="p-1.5 rounded text-slate-500 hover:text-white hover:bg-slate-800" title="Copy question" onClick={() => void copyText(`${c.front}\n\n${c.back}`)}>
                         <Copy className="w-3.5 h-3.5" />
                       </button>
                       <button className="p-1.5 rounded text-slate-500 hover:text-white hover:bg-slate-800" title="Edit" onClick={() => startEditing(c)}>

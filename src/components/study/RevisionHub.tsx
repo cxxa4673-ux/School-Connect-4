@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { FlashcardStudio } from './FlashcardStudio';
 import { useStudy } from '../../context/StudyContext';
+import { examTargetLabel } from '../../lib/examSchedule';
 import { RotateCcw, Zap, Bookmark, CircleCheck as CheckCircle2, Circle as XCircle, TriangleAlert as AlertTriangle, Sparkles, ChevronRight, Flame, Search, Check, Brain, FileText } from 'lucide-react';
 
 export const RevisionHub: React.FC = () => {
@@ -102,7 +103,7 @@ export const RevisionHub: React.FC = () => {
                 Rapid Revision Engine
               </span>
               <span className="text-xs text-cyan-100 font-mono">
-                {currentExam} 2026 Target
+                {examTargetLabel(currentExam)} Target
               </span>
             </div>
 

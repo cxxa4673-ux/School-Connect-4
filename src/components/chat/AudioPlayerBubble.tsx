@@ -16,10 +16,19 @@ export const AudioPlayerBubble: React.FC<AudioPlayerBubbleProps> = ({ duration =
   const [progress, setProgress] = useState(0);
   const intervalRef = useRef<any>(null);
 
-  // Parse duration in seconds
-  const totalSeconds = duration.includes(':')
-    ? parseInt(duration.split(':')[0], 10) * 60 + parseInt(duration.split(':')[1], 10)
-    : parseInt(duration, 10) || 30;
+  // Parse duration in seconds. Guard every branch against NaN — a malformed
+  // "mm:ss" string used to yield NaN and freeze the progress bar forever.
+  const totalSeconds = (() => {
+    if (duration.includes(':')) {
+      const [m, s] = duration.split(':');
+      const mins = parseInt(m, 10);
+      const secs = parseInt(s, 10);
+      const total = (Number.isFinite(mins) ? mins : 0) * 60 + (Number.isFinite(secs) ? secs : 0);
+      return total > 0 ? total : 30;
+    }
+    const n = parseInt(duration, 10);
+    return Number.isFinite(n) && n > 0 ? n : 30;
+  })();
 
   useEffect(() => {
     if (isPlaying) {

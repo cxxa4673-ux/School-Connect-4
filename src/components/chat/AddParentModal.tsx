@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, Search, Users, MessageSquare, CircleCheck as CheckCircle2, ShieldCheck, Sparkles, Phone, Send, UserCheck, Award, CalendarCheck } from 'lucide-react';
 import {
   STUDENT_PARENT_DIRECTORY,
@@ -30,6 +30,16 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [uniqueIdInput, setUniqueIdInput] = useState('');
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+
+  // Escape closes the modal — declared before the early return (hooks rule).
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -68,6 +78,9 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
   return (
     <div
       id="add-parent-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Student parents directory"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs animate-in fade-in duration-150"
       onClick={onClose}
     >

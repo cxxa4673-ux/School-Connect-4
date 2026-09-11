@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, Search, UserCheck, BookOpen, GraduationCap, Sparkles, MessageSquare, CircleCheck as CheckCircle2, ShieldCheck, Star, Clock, Send } from 'lucide-react';
 import { TEACHERS_DIRECTORY, TeacherDirectoryItem } from '../../data/mockData';
 import { SubjectName } from '../../types';
@@ -27,6 +27,16 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
   const [uniqueIdInput, setUniqueIdInput] = useState('');
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+
+  // Escape closes the modal — declared before the early return (hooks rule).
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -80,6 +90,9 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
   return (
     <div
       id="add-teacher-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="School faculty directory"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs animate-in fade-in duration-150"
       onClick={onClose}
     >
@@ -194,9 +207,12 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Assigned School Faculty ({filteredTeachers.length})
             </span>
-            <span className="text-[11px] text-slate-400">
-              Apex Science Academy • Kota
-            </span>
+            {/* Real institution from the profile — never a hardcoded academy. */}
+            {currentUser.institutionName && (
+              <span className="text-[11px] text-slate-400">
+                {currentUser.institutionName}
+              </span>
+            )}
           </div>
 
           {filteredTeachers.map((teacher) => {

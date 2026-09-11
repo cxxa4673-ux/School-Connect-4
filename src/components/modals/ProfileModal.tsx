@@ -46,12 +46,15 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
+import { copyText } from '../../lib/clipboard';
 
 const SUBJECT_OPTIONS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
 const RELATIONSHIPS: ParentRelationship[] = ['Father', 'Mother', 'Guardian', 'Sibling', 'Other'];
 const DESIGNATIONS = ['Principal', 'Director', 'Coordinator', 'Administrator', 'Owner'];
-const ATTEMPT_YEARS = ['2026', '2027', '2028', '2029', '2030'];
+// Attempt years roll forward from the CURRENT year — a fixed list starting at
+// 2026 would go stale (and even offer past years) as time passes.
+const ATTEMPT_YEARS = Array.from({ length: 5 }, (_, i) => String(new Date().getFullYear() + i));
 const INSTITUTION_TYPES: Institution['type'][] = ['School', 'Coaching Institute', 'Tuition Center'];
 
 /** `SC-INS-1234` — the shape every institution ID is issued in. */
@@ -250,10 +253,13 @@ export const ProfileModal: React.FC = () => {
   const set = <K extends keyof UserProfile>(key: K, value: UserProfile[K]) =>
     setDraft((prev) => ({ ...prev, [key]: value }));
 
-  const handleCopyId = () => {
-    navigator.clipboard.writeText(currentUser.schoolConnectId);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopyId = async () => {
+    // Only claim "Copied!" when the copy actually succeeded.
+    const ok = await copyText(currentUser.schoolConnectId);
+    if (ok) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   const toggleSubject = (subject: SubjectName) => {

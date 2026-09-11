@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { timeAgo } from '../../lib/studyKit';
+import { copyText } from '../../lib/clipboard';
 import type { SubjectName } from '../../types';
 import {
   Users,
@@ -201,9 +202,9 @@ export const StudyGroupsView: React.FC = () => {
                           {g.members.length} member{g.members.length === 1 ? '' : 's'} • created {timeAgo(g.createdAt)} • code{' '}
                           <button
                             className="font-mono text-cyan-300 hover:underline"
-                            onClick={() => {
-                              navigator.clipboard?.writeText(g.joinCode);
-                              say('ok', 'Join code copied.');
+                            onClick={async () => {
+                              const ok = await copyText(g.joinCode);
+                              say(ok ? 'ok' : 'err', ok ? 'Join code copied.' : 'Clipboard blocked — copy the code manually.');
                             }}
                           >
                             {g.joinCode} <Copy className="inline w-2.5 h-2.5" />

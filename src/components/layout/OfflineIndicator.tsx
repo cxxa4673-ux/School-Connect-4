@@ -25,8 +25,13 @@ export function OfflineIndicator() {
   const isSyncing = status.queueLength > 0 && status.isOnline;
 
   return (
+    // Bottom-left, above the mobile tab bar: the old `top-4 right-4 z-50`
+    // floated ON TOP of the navbar's profile / sign-out buttons and blocked
+    // them whenever the connection dropped.
     <div
-      className={`fixed top-4 right-4 z-50 px-4 py-2 rounded-lg shadow-lg text-white text-sm font-medium transition-all ${
+      role="status"
+      aria-live="polite"
+      className={`fixed bottom-20 lg:bottom-4 left-4 z-40 px-4 py-2 rounded-lg shadow-lg text-white text-sm font-medium transition-all ${
         isOffline
           ? 'bg-red-500 animate-pulse'
           : isSyncing
