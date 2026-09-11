@@ -35,6 +35,8 @@ import {
   setParticipantMedia,
   setParticipantState,
   startCall as startCallRow,
+  CALLS_NOT_PROVISIONED,
+  isCallSchemaMissing,
   subscribeToCall,
   subscribeToIncomingCalls,
 } from '../services/callService';
@@ -367,17 +369,33 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
       localStreamRef.current = stream;
 
-      const started = await startCallRow({
-        channelId: options.channelId,
-        kind: options.kind,
-        callerId: currentUser.id,
-        callerName: currentUser.name || 'Someone',
-        callerRole: currentUser.role,
-        calleeIds: options.calleeIds,
-        calleeNames: options.calleeNames,
-        calleeRoles: options.calleeRoles as Record<string, UserRole> | undefined,
-        institutionId: options.institutionId,
-      });
+      // `startCallRow` THROWS (rather than returning null) when the call tables
+      // are missing: a project that never ran migration 025 has no `calls`
+      // table, and "check your connection" would send the developer hunting in
+      // completely the wrong place.
+      let started: Awaited<ReturnType<typeof startCallRow>> | null = null;
+      try {
+        started = await startCallRow({
+          channelId: options.channelId,
+          kind: options.kind,
+          callerId: currentUser.id,
+          callerName: currentUser.name || 'Someone',
+          callerRole: currentUser.role,
+          calleeIds: options.calleeIds,
+          calleeNames: options.calleeNames,
+          calleeRoles: options.calleeRoles as Record<string, UserRole> | undefined,
+          institutionId: options.institutionId,
+        });
+      } catch (err) {
+        stopStream(stream);
+        localStreamRef.current = null;
+        setError(
+          isCallSchemaMissing(err)
+            ? CALLS_NOT_PROVISIONED
+            : 'Could not start the call. Check your connection and try again.'
+        );
+        return;
+      }
 
       if (!started) {
         stopStream(stream);
@@ -474,8 +492,19 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
     localStreamRef.current = stream;
 
-    await setParticipantState(incoming.call.id, currentUser.id, 'joined');
-    await setCallStatus(incoming.call.id, 'active');
+    try {
+      await setParticipantState(incoming.call.id, currentUser.id, 'joined');
+      await setCallStatus(incoming.call.id, 'active');
+    } catch (err) {
+      stopStream(stream);
+      localStreamRef.current = null;
+      setError(
+        isCallSchemaMissing(err)
+          ? CALLS_NOT_PROVISIONED
+          : 'Could not join the call. Check your connection and try again.'
+      );
+      return;
+    }
 
     callIdRef.current = incoming.call.id;
     isCallerRef.current = false;

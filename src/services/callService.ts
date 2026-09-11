@@ -37,6 +37,36 @@ import {
   UserRole,
 } from '../types';
 
+/**
+ * Shown when the call tables do not exist on the backend.
+ *
+ * This is the single most likely failure in the wild: migration 025 is additive
+ * and optional-by-history, so a project set up before calling existed has no
+ * `calls` table at all. PostgREST answers with `PGRST205 / 42P01`, and without
+ * this the UI says "check your connection" — which sends the developer hunting
+ * in completely the wrong place.
+ */
+export const CALLS_NOT_PROVISIONED =
+  'Calling is not set up on this project yet. Run supabase/APPLY_CALLS_NOW.sql in the Supabase SQL Editor, then try again.';
+
+/**
+ * Does this error mean "the call tables are missing" (as opposed to a dropped
+ * network, an RLS refusal, or a validation failure)?
+ */
+export function isCallSchemaMissing(error: unknown): boolean {
+  const source = (error ?? {}) as { message?: string; code?: string };
+  // PostgREST splits the two: `code` carries PGRST205 / 42P01 while `message`
+  // carries the human text. Check both, or a terse error is read as a network
+  // failure and the developer is sent hunting in the wrong place.
+  const haystack = `${source.code ?? ''} ${source.message ?? (typeof error === 'string' ? error : '')}`;
+  return (
+    /PGRST205/i.test(haystack) ||
+    /\b42P01\b/i.test(haystack) ||
+    /could not find the table/i.test(haystack) ||
+    /relation .*(calls|call_participants|call_signals).* does not exist/i.test(haystack)
+  );
+}
+
 /** True when calls can actually connect (real backend, real account). */
 export function areCallsAvailable(): boolean {
   return getStorageMode() === 'supabase' && Boolean(getSupabase());
@@ -176,6 +206,7 @@ export async function startCall(input: StartCallInput): Promise<StartedCall | nu
   const { error: callError } = await supabase.from('calls').insert(callRow);
   if (callError) {
     console.warn('[calls] could not create the call:', callError.message);
+    if (isCallSchemaMissing(callError)) throw new Error(CALLS_NOT_PROVISIONED);
     return null;
   }
 
@@ -216,6 +247,7 @@ export async function startCall(input: StartCallInput): Promise<StartedCall | nu
     // The call row exists but nobody can join it — mark it failed so it does
     // not sit in "ringing" forever and keep ringing the callee on every reload.
     console.warn('[calls] could not seed participants:', partError.message);
+    if (isCallSchemaMissing(partError)) throw new Error(CALLS_NOT_PROVISIONED);
     await supabase
       .from('calls')
       .update({ status: 'failed', ended_at: new Date().toISOString(), end_reason: 'error' })

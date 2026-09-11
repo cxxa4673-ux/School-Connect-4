@@ -20,8 +20,12 @@ const mock = vi.hoisted(() => ({
   updates: [] as Array<{ table: string; patch: Record<string, unknown> }>,
   /** Force an error on the next insert into this table. */
   failInsertsOn: null as string | null,
+  /** Custom message for that forced error (lets us fake a missing table). */
+  failMessage: null as string | null,
   /** Rows returned by `select`. */
   selectRows: [] as Record<string, unknown>[],
+  /** Optional Postgres code attached to the forced error. */
+  failCode: null as string | null,
 }));
 
 vi.mock('../../lib/config', () => ({ getStorageMode: () => mock.mode }));
@@ -38,7 +42,10 @@ function makeClient() {
       insert: async (rows: Record<string, unknown> | Record<string, unknown>[]) => {
         const list = Array.isArray(rows) ? rows : [rows];
         mock.inserts.push({ table, rows: list });
-        if (mock.failInsertsOn === table) return { error: { message: `insert into ${table} failed` } };
+        if (mock.failInsertsOn === table) {
+          const message = mock.failMessage ?? `insert into ${table} failed`;
+          return { error: { message, ...(mock.failCode ? { code: mock.failCode } : {}) } };
+        }
         return { error: null };
       },
       // Chainable, not async: the service calls `.update(patch).eq(...).eq(...)`
@@ -102,6 +109,8 @@ import {
   setParticipantState,
   signalFromRow,
   startCall,
+  CALLS_NOT_PROVISIONED,
+  isCallSchemaMissing,
 } from '../callService';
 
 beforeEach(() => {
@@ -110,6 +119,8 @@ beforeEach(() => {
   mock.inserts = [];
   mock.updates = [];
   mock.failInsertsOn = null;
+  mock.failMessage = null;
+  mock.failCode = null;
   mock.selectRows = [];
 });
 
@@ -361,5 +372,41 @@ describe('call history', () => {
     const ended = rows.find((r) => r.status === 'ended');
     expect(missed?.durationSeconds).toBeUndefined();
     expect(ended?.durationSeconds).toBe(42);
+  });
+});
+
+describe('isCallSchemaMissing', () => {
+  it('spots the two shapes PostgREST uses for a missing table', () => {
+    expect(isCallSchemaMissing({ message: "Could not find the table 'public.calls' in the schema cache" })).toBe(true);
+    expect(isCallSchemaMissing({ code: 'PGRST205', message: 'nope' })).toBe(true);
+    expect(isCallSchemaMissing({ code: '42P01', message: 'relation "public.call_signals" does not exist' })).toBe(true);
+  });
+
+  it('does NOT claim a schema problem for a network or RLS failure', () => {
+    expect(isCallSchemaMissing({ message: 'fetch failed' })).toBe(false);
+    expect(isCallSchemaMissing({ code: '42501', message: 'new row violates row-level security policy' })).toBe(false);
+    expect(isCallSchemaMissing(null)).toBe(false);
+  });
+});
+
+describe('startCall when migration 025 was never applied', () => {
+  // A project set up before calling existed has NO `calls` table. Returning
+  // null here made the UI say "check your connection", which is a lie and
+  // sends the developer to the wrong place entirely.
+  it('throws the actionable message instead of returning null', async () => {
+    mock.failInsertsOn = 'calls';
+    mock.failMessage = "Could not find the table 'public.calls' in the schema cache";
+    mock.failCode = 'PGRST205';
+    await expect(
+      startCall({ kind: 'audio', callerId: 'u1', callerName: 'A', calleeIds: ['u2'] })
+    ).rejects.toThrow(CALLS_NOT_PROVISIONED);
+  });
+
+  it('still returns null for an ordinary failure (RLS, network, validation)', async () => {
+    mock.failInsertsOn = 'calls';
+    mock.failMessage = 'new row violates row-level security policy';
+    expect(
+      await startCall({ kind: 'audio', callerId: 'u1', callerName: 'A', calleeIds: ['u2'] })
+    ).toBeNull();
   });
 });
