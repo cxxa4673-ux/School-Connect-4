@@ -376,6 +376,40 @@ node scripts/check-chat-schema.mjs \
 node scripts/check-chat-schema.mjs --site https://your-app.vercel.app
 ```
 
+**Sabse aasan tariqa (koi key copy-paste nahi):** `--site` dene par script site ke
+`/api/public-config` se Supabase URL + anon key **khud** utha leti hai aur phir
+poora schema check chala deti hai:
+
+```bash
+npm run check:chat -- --site https://your-app.vercel.app
+```
+
+> Anon / publishable key **public** hoti hai (frontend bundle me bhi hoti hai),
+> isliye ise script me dena safe hai. **SERVICE_ROLE key kabhi bhi** is script ya
+> kisi chat/PR me mat daalna.
+
+### 7.1 Live result — 2026-09-11 (project `igntipwjfzrcyvzikjql`, site `school-connect-4-bvtv.vercel.app`)
+
+Values site ke apne `/api/public-config` se li gayi (public endpoint, koi secret
+paste nahi hua). Saare probes `?limit=0` hain — **ek bhi row read nahi hui**.
+
+| Check | Result |
+| --- | --- |
+| Site → `/api/public-config` me Supabase URL + anon key | ✅ dono maujood |
+| `chat_delivery_health()` — 14/14 (tables, RLS, policies, realtime publication, `toggle_message_reaction`, unique SC-ID, 4 naye columns) | ✅ `ok: true`, `fixes: []` |
+| `chat_channels` — 34/34 columns | ✅ |
+| `chat_messages` — 18/18 columns | ✅ |
+| `calls` | ❌ **`Could not find the table 'public.calls' in the schema cache`** |
+| `call_participants` | ❌ **same — table hi nahi hai** |
+| `call_signals` | ❌ **same — table hi nahi hai** |
+| storage bucket `uploads` | ❔ verify nahi ho paya (storage API ko `Authorization` header chahiye, sirf `apikey` se nahi hota) |
+
+**Matlab:** chat poori tarah live hai; **calling live DB me abhi hai hi nahi** —
+migration `025_voice_calls.sql` is project par kabhi run nahi hui. Call button
+dabane par abhi `relation "calls" does not exist` aayega. Fix = niche §6 / §8 ke
+steps: SQL Editor me `025_voice_calls.sql` run karo, phir ye script dobara chalao
+(7 ❌ → ✅).
+
 Ye ab check karta hai:
 
 | Group | Kya check hota hai | Fix |

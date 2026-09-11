@@ -20,6 +20,9 @@
  *       (reads .env / .env.local, ya phir Vercel ke values flags se do)
  *   node scripts/check-chat-schema.mjs --site https://school-connect-4-bvtv.vercel.app
  *   node scripts/check-chat-schema.mjs --url https://abcdefgh.supabase.co --anon <ANON_KEY>
+ *   node scripts/check-chat-schema.mjs --site https://site.vercel.app --url ... (sabse aasan:
+ *       --site dene se URL + anon key site ke /api/public-config se khud utha li jaati hai,
+ *       koi bhi key copy-paste karne ki zaroorat nahi)
  *   node scripts/check-chat-schema.mjs --json      # CI ke liye
  *
  * Exit code: 0 = sab theek, 1 = kuch blocking hai, 2 = pooch hi nahi sake.
@@ -50,11 +53,15 @@ function readDotEnv(file) {
 const env = { ...readDotEnv('.env'), ...readDotEnv('.env.local'), ...process.env };
 
 const site = (flag('site') || env.VITE_PUBLIC_SITE_URL || '').replace(/\/+$/, '');
-const url = (flag('url') || env.SUPABASE_URL || env.VITE_SUPABASE_URL || '')
+/** `let` — --site se mili values se baad me bhari ja sakti hai. */
+let url = (flag('url') || env.SUPABASE_URL || env.VITE_SUPABASE_URL || '')
   .trim()
   .replace(/\/rest\/v1\/?$/, '')
   .replace(/\/+$/, '');
-const anon = (flag('anon') || env.SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY || '').trim();
+let anon = (flag('anon') || env.SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY || '').trim();
+
+/** Site ke /api/public-config se mili config (--site dene par bharti hai). */
+let siteCfg = null;
 
 const rows = [];
 const fixes = [];
@@ -93,6 +100,7 @@ async function main() {
         /* older builds without the endpoint */
       }
       if (parsed) {
+        siteCfg = parsed;
         const hasUrl = Boolean(parsed.supabaseUrl);
         const hasKey = Boolean(parsed.supabaseAnonKey);
         add('Site → /api/public-config me Supabase URL', hasUrl, `Vercel → Settings → Environment Variables me VITE_SUPABASE_URL daalo, phir Redeploy.`);
@@ -112,6 +120,15 @@ async function main() {
     }
   } else {
     rows.push({ label: 'Site check', value: null, hint: '--site <apki-deployment-url> do, tab ye check bhi ho jayega.' });
+  }
+
+  // 1b) --site diya ho to URL + anon key wahin se utha lo. Anon key public hoti hai
+  //     (frontend bundle me bhi hoti hai), isliye yahan use karna safe hai. Kabhi bhi
+  //     SERVICE_ROLE key is script me mat daalna.
+  if (siteCfg && (!url || !anon)) {
+    if (!url && siteCfg.supabaseUrl) url = String(siteCfg.supabaseUrl).trim().replace(/\/+$/, '');
+    if (!anon && siteCfg.supabaseAnonKey) anon = String(siteCfg.supabaseAnonKey).trim();
+    if (url && anon) add('Site ke /api/public-config se URL + anon key auto-mili', true);
   }
 
   if (!url || !anon) {
