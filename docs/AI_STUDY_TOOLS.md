@@ -22,6 +22,17 @@ FREEAI_TTS_VOICE=default       # optional
 Server restart karo. Key **sirf server** par hai (`.env`), browser me kabhi nahi
 jati — `VITE_FREEAI_API_KEY` kabhi mat banana.
 
+## Local testing (bina asli key ke)
+
+```bash
+node scripts/mock-freeai.mjs &            # chhota fake free.ai: chat + /v1/tts/
+FREEAI_API_KEY=sk-test FREEAI_BASE_URL=http://127.0.0.1:8787 npm run dev
+```
+
+Mock do JSON shapes deta hai (quiz + flashcards), TTS me `FORCE_FAIL` (402 quota)
+aur `SLOW` (8s stall, timeout dikhane ke liye) triggers hain — poora failure path
+bina paise kharch kiye check ho jata hai.
+
 ## Kaise kaam karta hai
 
 free.ai ke paas koi "study tools" endpoint nahi hai — sirf
