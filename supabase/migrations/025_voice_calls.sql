@@ -83,7 +83,7 @@ CREATE INDEX IF NOT EXISTS idx_calls_status_created ON calls (status, created_at
 CREATE INDEX IF NOT EXISTS idx_calls_created_at ON calls (created_at DESC);
 
 COMMENT ON TABLE calls IS
-  'Voice/video call sessions. No application code reads this yet — see the header of migration 025.';
+  'Voice/video call sessions (1:1 and group mesh). Written by src/services/callService.ts, driven by src/context/CallContext.tsx and src/lib/webrtc.ts.';
 
 
 -- ----------------------------------------------------------------------------
