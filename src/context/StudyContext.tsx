@@ -923,7 +923,16 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
 
       const stamp = nowIso();
-      const directory = CLASSMATE_DIRECTORY.find((cm) => cm.schoolConnectId === code);
+      // The seeded class directory only answers inside a DEMO session. Left
+      // ungated it short-circuited the backend lookup for real accounts too:
+      // `directory ? null : findProfileBySchoolConnectId(...)` meant a real user
+      // whose typed ID collided with a fixture never queried Supabase at all, and
+      // the request was filed against the fixture's id/name/avatar — so the actual
+      // person never received it. Real IDs are minted from the same
+      // `SC-STU-1000..9999` space, so collisions are a matter of when, not if.
+      const directory = isDemoUser(currentUser)
+        ? CLASSMATE_DIRECTORY.find((cm) => cm.schoolConnectId === code)
+        : undefined;
       const remote = directory ? null : await findProfileBySchoolConnectId(code);
 
       if (!directory && !remote && getStorageMode() === 'supabase') {

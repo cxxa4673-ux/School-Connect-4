@@ -2169,16 +2169,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           r.status === 'accepted'
       )?.childName;
       if (fromLink) return fromLink;
-      const fromDirectory =
-        STUDENT_PARENT_DIRECTORY.find((s) => s.studentSchoolConnectId === linkedId)?.studentName ||
-        CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === linkedId)?.name;
+      // The showcase directory is a DEMO fixture. Real IDs are minted from the
+      // same `SC-STU-1000..9999` space it occupies, so an ungated lookup let a
+      // real parent whose child's ID collided with a seeded one see the FIXTURE's
+      // name as their own child. Gate it to demo sessions; a real user falls
+      // through to the code, which is the honest "name unknown yet" answer.
+      const fromDirectory = isDemoUser(currentUser)
+        ? STUDENT_PARENT_DIRECTORY.find((s) => s.studentSchoolConnectId === linkedId)?.studentName ||
+          CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === linkedId)?.name
+        : undefined;
       if (fromDirectory) return fromDirectory;
       // Linked but name unknown (e.g. fresh link on another device): show the
       // code rather than a wrong name.
       return linkedId;
     }
     return currentUser.role === 'parent' ? 'your child' : currentUser.name;
-  }, [currentUser.linkedChildIds, currentUser.sentChildRequests, currentUser.name, currentUser.role]);
+  }, [currentUser, currentUser.linkedChildIds, currentUser.sentChildRequests, currentUser.name, currentUser.role]);
 
   // -------------------------------------------------------------------------
   // Boot session restore. (Demo mode has been removed.)

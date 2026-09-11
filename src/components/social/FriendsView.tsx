@@ -100,6 +100,10 @@ export const FriendsView: React.FC = () => {
   }, [friends, query]);
 
   const suggestions = useMemo(() => {
+    // Gated at the computation, not only at the render site: a real account never
+    // even filters the seeded directory, so the fixtures cannot leak through a
+    // second render path added later. Real users search profiles by ID instead.
+    if (!isDemoUser(currentUser)) return [];
     const q = query.trim().toLowerCase();
     const known = new Set(friendRows.map((r) => r.friendSchoolConnectId));
     return CLASSMATE_DIRECTORY.filter(
@@ -107,12 +111,13 @@ export const FriendsView: React.FC = () => {
         !known.has(cm.schoolConnectId) &&
         (!q || cm.name.toLowerCase().includes(q) || cm.schoolConnectId.toLowerCase().includes(q) || cm.batchName.toLowerCase().includes(q))
     );
-  }, [friendRows, query]);
+  }, [friendRows, query, currentUser]);
 
   // Directory status is seeded demo flavour; only show it for demo accounts so a
   // real user is never told a stranger is "Online".
-  const directoryFor = (scId: string) => CLASSMATE_DIRECTORY.find((cm) => cm.schoolConnectId === scId);
   const isDemoAccount = isDemoUser(currentUser);
+  const directoryFor = (scId: string) =>
+    isDemoAccount ? CLASSMATE_DIRECTORY.find((cm) => cm.schoolConnectId === scId) : undefined;
 
   const submitRequest = async () => {
     if (busy) return; // one lookup at a time, or two clicks make two rows
