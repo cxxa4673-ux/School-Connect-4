@@ -1256,17 +1256,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       )
     );
   }, [isAuthenticated, marketplaceItems, currentUser]);
-  // exams / classes are string arrays -> store as { id, label } rows in their tables.
-  useEffect(() => {
-    // Only write to the backend when a real authenticated session exists.
-    if (!isAuthenticated) return;
-    upsertCollection('exams', exams.map((e) => ({ id: e, label: e }) as unknown as Record<string, unknown>));
-  }, [isAuthenticated, exams]);
-  useEffect(() => {
-    // Only write to the backend when a real authenticated session exists.
-    if (!isAuthenticated) return;
-    upsertCollection('classes', classes.map((c) => ({ id: c, label: c }) as unknown as Record<string, unknown>));
-  }, [isAuthenticated, classes]);
+  // `exam_options` and `class_options` are catalog/reference tables. They are
+  // seeded by Supabase migrations and are intentionally read-only for normal
+  // students. Do not write a user's local selection back to these global tables:
+  // their RLS policies correctly reject that write and used to show a scary
+  // "Sync issues: exam_options" banner on every student dashboard. User
+  // selections are persisted in the profile/preferences sync instead.
   // institution is a single object -> store as a one-row table keyed by the auth
   // uid (so RLS `id = auth.uid()` holds). The business id stays in schoolConnectId.
   // This is also what persists the enrollment roster/counters across devices.
