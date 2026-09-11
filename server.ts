@@ -9,7 +9,6 @@ import rateLimit, { ipKeyGenerator, type Store, type ClientRateLimitInfo } from 
 import cors from 'cors';
 import dotenv from 'dotenv';
 import * as Sentry from '@sentry/node';
-import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { createClient as createSupabaseClient, type SupabaseClient } from '@supabase/supabase-js';
 // NOTE: `vite` is imported DYNAMICALLY inside startServer() (dev only), never
 // here. Two reasons, both of which bit us:
@@ -57,6 +56,18 @@ import {
   type RedisLike,
 } from './src/server/core';
 import { logger, requestLogger } from './src/server/logger';
+import {
+  isStudyTaskId,
+  runFreeaiStudy,
+  STUDY_TASK_IDS,
+  type StudyLanguage,
+} from './src/server/freeaiStudy';
+import {
+  aiProviderOrder,
+  aiProviderStatus,
+  generateWithFallback,
+  hasAnyAiProvider,
+} from './src/server/aiProvider';
 import { jobQueue } from './src/server/queue';
 import { validate, purchaseBodyDto, type PurchaseBody } from './src/server/validation';
 
@@ -87,32 +98,60 @@ const IS_PROD = process.env.NODE_ENV === 'production';
 // with no configuration at all is "off".
 const SOURCE_DOWNLOAD_ENABLED =
   !IS_PROD && process.env.ENABLE_SOURCE_DOWNLOAD === 'true';
-// Which Gemini model powers the AI endpoints. Overridable via .env so adding a
-// key to a newer model name requires no code change.
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.7-flash';
-
 // Optional alternative provider (api.free.ai). When FREEAI_API_KEY is set the
 // general AI chat is served by free.ai, and the /api/freeai/* proxies (tts,
 // image, translate) are enabled. The key lives ONLY on the server (env var);
 // it is never sent to the browser.
 const FREEAI_API_KEY = envValue('FREEAI_API_KEY') || '';
-const FREEAI_BASE = 'https://api.free.ai';
+/**
+ * Base URL for the free.ai proxies. Read lazily (and overridable) so a local
+ * mock or a regional endpoint can be pointed at without editing code — and so
+ * it matches FREEAI_BASE_URL as used by src/server/freeaiStudy.ts.
+ */
+const freeaiBase = (): string => (envValue('FREEAI_BASE_URL') || 'https://api.free.ai').replace(/\/+$/, '');
 
-async function freeaiFetch(path: string, body: unknown) {
-  const res = await fetch(`${FREEAI_BASE}${path}`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${FREEAI_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) throw new Error(`free.ai ${res.status}`);
-  return res;
+/**
+ * Upstream deadline for the free.ai calls. A hung upstream used to hold the
+ * request (and the student's spinner) open forever — every other outbound call
+ * in this server has a timeout, these just never got one.
+ */
+const FREEAI_TIMEOUT_MS = (() => {
+  const n = Number(envValue('FREEAI_TIMEOUT_MS') || 45000);
+  return Number.isFinite(n) && n > 0 ? n : 45000;
+})();
+
+/** Thrown when the upstream stalls, so routes can answer 504 instead of 502. */
+class FreeaiTimeoutError extends Error {
+  constructor(ms: number) {
+    super(`free.ai took longer than ${ms}ms to respond`);
+    this.name = 'FreeaiTimeoutError';
+  }
 }
 
-function extractFreeaiChatText(data: any): string {
-  return (
-    data?.choices?.[0]?.message?.content ||
-    data?.reply || data?.content || data?.text || data?.message?.content || ''
-  );
+async function freeaiFetch(path: string, body: unknown) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FREEAI_TIMEOUT_MS);
+  let res: globalThis.Response;
+  try {
+    res = await fetch(`${freeaiBase()}${path}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${FREEAI_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+  } catch (err) {
+    if ((err as Error)?.name === 'AbortError') throw new FreeaiTimeoutError(FREEAI_TIMEOUT_MS);
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+  if (!res.ok) {
+    // Include a slice of the upstream body: "free.ai 402" alone does not tell
+    // anyone whether it was quota, a bad model name or an expired key.
+    const detail = await res.text().catch(() => '');
+    throw new Error(`free.ai ${res.status}: ${detail.slice(0, 200)}`);
+  }
+  return res;
 }
 
 
@@ -142,8 +181,21 @@ app.use(
 app.disable('x-powered-by');
 
 // 2. Critical Environment Variable Check
-if (!envValue('GEMINI_API_KEY')) {
-  console.info("[Security Notice] GEMINI_API_KEY is not set. AI endpoints answer from the data this app has recorded, and say so when a number is not on file — they never invent one.");
+// AI providers answer in the order given by AI_PROVIDER_ORDER (default
+// nvidia,gemini,freeai). This notice is about the chain as a whole: with no key
+// at all the AI endpoints answer from the data this app has recorded, and say so
+// when a number is not on file — they never invent one.
+if (!hasAnyAiProvider()) {
+  console.info(
+    `[Security Notice] No AI provider key is set (looked for ${aiProviderOrder()
+      .join(', ')} — NVIDIA_API_KEY / GEMINI_API_KEY / FREEAI_API_KEY). ` +
+      'AI endpoints answer from the data this app has recorded, and say so when a number is not on file — they never invent one.'
+  );
+} else {
+  const status = aiProviderStatus();
+  console.info(
+    `[AI] provider chain: ${aiProviderOrder().join(' -> ')} | active: ${status.activeProvider} (${status.model})`
+  );
 }
 
 // 9b. SECURITY: warn loudly if the browser-exposed VITE_GEMINI_API_KEY is set in
@@ -533,13 +585,24 @@ app.post('/api/freeai/tts', requireAiAuth, claimAiBudgetMw, async (req: Request,
   try {
     const text = sanitizeString(req.body?.text, 2000);
     if (!text) return res.status(400).json({ error: 'text is required' });
-    const voice = sanitizeString(req.body?.voice, 40) || 'default';
-    const model = sanitizeString(req.body?.model, 40) || 'kokoro';
+    // Defaults match free.ai's docs, but catalogues differ per account — an
+    // operator can point these at whatever their key can actually call.
+    const voice = sanitizeString(req.body?.voice, 40) || envValue('FREEAI_TTS_VOICE') || 'default';
+    const model = sanitizeString(req.body?.model, 40) || envValue('FREEAI_TTS_MODEL') || 'kokoro';
     const up = await freeaiFetch('/v1/tts/', { text, voice, model });
     const buf = Buffer.from(await up.arrayBuffer());
     res.setHeader('Content-Type', up.headers.get('content-type') || 'audio/mpeg');
     return res.send(buf);
-  } catch { return res.status(502).json({ error: 'free.ai TTS request failed.' }); }
+  } catch (err) {
+    // Keep the upstream reason: "free.ai TTS request failed" alone left the
+    // student (and the developer) with nothing to act on.
+    const detail = String((err as Error)?.message || err).slice(0, 300);
+    console.warn('[freeai/tts] upstream failed:', detail);
+    if (err instanceof FreeaiTimeoutError) {
+      return res.status(504).json({ error: 'free.ai TTS request timed out.', detail });
+    }
+    return res.status(502).json({ error: 'free.ai TTS request failed.', detail });
+  }
 });
 
 app.post('/api/freeai/image', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
@@ -550,7 +613,14 @@ app.post('/api/freeai/image', requireAiAuth, claimAiBudgetMw, async (req: Reques
     const model = sanitizeString(req.body?.model, 80) || 'sdxl';
     const up = await freeaiFetch('/v1/image/generate/', { prompt, model });
     return res.json(await up.json());
-  } catch { return res.status(502).json({ error: 'free.ai image request failed.' }); }
+  } catch (err) {
+    const detail = String((err as Error)?.message || err).slice(0, 300);
+    console.warn('[freeai/image] upstream failed:', detail);
+    if (err instanceof FreeaiTimeoutError) {
+      return res.status(504).json({ error: 'free.ai image request timed out.', detail });
+    }
+    return res.status(502).json({ error: 'free.ai image request failed.', detail });
+  }
 });
 
 app.post('/api/freeai/translate', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
@@ -561,23 +631,65 @@ app.post('/api/freeai/translate', requireAiAuth, claimAiBudgetMw, async (req: Re
     if (!text) return res.status(400).json({ error: 'text is required' });
     const up = await freeaiFetch('/v1/translate/', { text, target });
     return res.json(await up.json());
-  } catch { return res.status(502).json({ error: 'free.ai translate request failed.' }); }
+  } catch (err) {
+    const detail = String((err as Error)?.message || err).slice(0, 300);
+    console.warn('[freeai/translate] upstream failed:', detail);
+    if (err instanceof FreeaiTimeoutError) {
+      return res.status(504).json({ error: 'free.ai translate request timed out.', detail });
+    }
+    return res.status(502).json({ error: 'free.ai translate request failed.', detail });
+  }
+});
+
+// --- AI Study Tools ---------------------------------------------------------
+//
+// The study tools (Explain, Quiz, Note Taker, …) are prompt templates sent to
+// free.ai's /v1/chat/ — there is no "study tools" endpoint on the API. Prompts
+// live in src/server/freeaiStudy.ts; this route only validates input and maps
+// failures onto honest status codes.
+//
+// Subject and level are FREE TEXT supplied by the client: the dropdown is built
+// from the signed-in student's own profile/syllabus, and they can add their own,
+// so nothing about a student's subjects is hardcoded here.
+app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
+  if (!FREEAI_API_KEY) return res.status(503).json({ error: 'FREEAI_API_KEY is not configured on the server.' });
+  try {
+    const task = String(req.body?.task || '');
+    if (!isStudyTaskId(task)) {
+      return res.status(400).json({ error: 'Unknown study task.', tasks: STUDY_TASK_IDS });
+    }
+    const topic = sanitizeString(req.body?.topic, 1200);
+    if (!topic) return res.status(400).json({ error: 'topic is required' });
+    const subject = sanitizeString(req.body?.subject, 60);
+    const level = sanitizeString(req.body?.level, 60);
+    const language = sanitizeString(req.body?.language, 12);
+    const studyLanguage: StudyLanguage =
+      language === 'english' || language === 'hindi' ? language : 'hinglish';
+
+    const result = await runFreeaiStudy({
+      task,
+      subject: subject || undefined,
+      level: level || undefined,
+      topic,
+      language: studyLanguage,
+      count: clampInt(req.body?.count, 3, 15, 5),
+    });
+    return res.json(result);
+  } catch (err) {
+    console.warn('[freeai/study] request failed:', (err as Error)?.message || err);
+    return res.status(502).json({ error: 'free.ai study request failed. Please try again in a moment.' });
+  }
 });
 
 
-// 9. Initialize Google GenAI client lazily & securely
-const getAIClient = () => {
-  const apiKey = envValue('GEMINI_API_KEY');
-  if (!apiKey) return null;
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
-};
+// 9. AI provider access.
+//
+// Routes no longer build a Gemini client themselves. They call
+// `generateWithFallback()` (src/server/aiProvider.ts), which tries the
+// configured chain — NVIDIA (build.nvidia.com) -> Gemini -> free.ai by default,
+// overridable with AI_PROVIDER_ORDER — and returns the first provider that
+// answers, or null when none can. Keys stay on the server; a route that gets
+// null uses its own honest local fallback instead of inventing content.
 
 // ---------------------------------------------------------------------------
 // AI GUARDRAIL: response cache + cost/quota limiter.
@@ -1379,21 +1491,15 @@ app.get('/api/health', (req: Request, res: Response) => {
     environment: IS_PROD ? 'production' : 'development',
     timestamp: new Date().toISOString(),
     correlationId: (req as any).correlationId,
-    ai: {
-      configured: Boolean(envValue('GEMINI_API_KEY')),
-      model: GEMINI_MODEL,
-    },
+    ai: aiProviderStatus(),
   });
 });
 
 // 6a. AI status — lets the client / Settings verify that a real API key is
-// wired up and which model will actually answer (rather than the fallback).
+// wired up, which chain is configured, and which provider actually answered
+// last (rather than the fallback). No key value is ever included.
 app.get('/api/ai/status', (_req: Request, res: Response) => {
-  res.json({
-    configured: Boolean(envValue('GEMINI_API_KEY')),
-    model: GEMINI_MODEL,
-    freeaiConfigured: Boolean(envValue('FREEAI_API_KEY')),
-  });
+  res.json(aiProviderStatus());
 });
 
 // 6a-i. Google login doctor — GET /api/auth/google-check
@@ -4729,24 +4835,10 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
       message = 'Please solve this question from the uploaded image step-by-step with clear reasoning and the final answer.';
     }
 
-    // Prefer the free.ai provider for general chat when a key is configured.
-    // Failures fall through to the existing Gemini / built-in fallbacks below.
-    if (FREEAI_API_KEY && message) {
-      try {
-        const hist = rawHistory
-          .map((h: any) => ({
-            role: String(h?.sender || '').toLowerCase() === 'ai' ? 'assistant' : 'user',
-            content: String(h?.text || ''),
-          }))
-          .filter((m: any) => m.content);
-        const fr = await freeaiFetch('/v1/chat/', {
-          model: 'qwen7b',
-          messages: [...hist.slice(-8), { role: 'user', content: message }],
-        });
-        const reply = extractFreeaiChatText(await fr.json());
-        if (reply) return res.json({ reply, source: 'freeai', suggestedActions: [] });
-      } catch { /* fall through */ }
-    }
+    // Provider choice is no longer made here. The whole conversation goes
+    // through `generateWithFallback()` below, which walks the chain
+    // NVIDIA -> Gemini -> free.ai (AI_PROVIDER_ORDER in .env) and keeps this
+    // route's persona, history and image handling for whichever one answers.
 
     const targetExam = sanitizeString(rawContext.targetExam || 'JEE Main', 50);
     const role = sanitizeString(rawContext.role || 'student', 30).toLowerCase();
@@ -4817,6 +4909,46 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
       ? `${String(rawImage.mimeType)}_${String(rawImage.data).slice(0, 40)}`
       : 'none';
 
+    /**
+     * The reply when no provider could answer — either no key is configured,
+     * or every provider in the chain failed for this request. Same honest,
+     * role-aware text as before: it never invents a score or a solution.
+     */
+    const withoutProvider = (): { reply: string; source: string; suggestedActions: any[] } => {
+      if (hasImage) {
+        if (role === 'teacher') {
+          return {
+            reply: `📸 **[Class Question Image Analyzed for Faculty]**\n\nI have reviewed the uploaded question for **${subject} (${batchName})**:\n\n1. **Core Syllabus Classification**: ${subject} — ${targetExam} syllabus.\n2. **Pedagogical Breakdown**: Tests multi-step derivation and boundary condition recognition.\n3. **Key Student Pitfalls**: Students commonly commit algebraic/sign errors in the second step.\n4. **Recommended Homework Action**: You can include this in tomorrow's DPP or create a 3-question variant drill for your batch.\n\n*(Connect an AI key on the server — NVIDIA_API_KEY or GEMINI_API_KEY — for live OCR & solution generation!)*`,
+            source: 'fallback',
+            suggestedActions: [
+              { label: 'Create 3 Variants for Batch', action: 'OPEN_CREATE_TEST' },
+              { label: 'View Batch Doubts', action: 'OPEN_DOUBTS' },
+            ],
+          };
+        }
+        if (role === 'parent') {
+          return {
+            reply: `📸 **[Image Received — Problem Review for Parent]**\n\nI have reviewed this question that **${childName}** is practicing for **${targetExam}**:\n\n• **Subject & Level**: High-yield problem in ${targetExam} syllabus.\n• **Difficulty**: Moderate-to-Advanced numerical.\n• **Parent Guidance**: If ${childName} finds this challenging, reassuring them that multi-concept questions take 2–3 attempts is normal. They can practice similar problems in the AI Booster section.\n\n*(Connect an AI key on the server — NVIDIA_API_KEY or GEMINI_API_KEY — for full real-time visual analysis!)*`,
+            source: 'fallback',
+            suggestedActions: [
+              { label: "View Child's Report Card", action: 'OPEN_PARENT_REPORTS' },
+              { label: 'Message Teacher', action: 'OPEN_TEACHER_CHAT' },
+            ],
+          };
+        }
+        return {
+          reply: `📸 **[Image Received & Analyzed]**\n\nI have reviewed your uploaded question for **${targetExam}**:\n\n1. **Concept Identification**: This problem evaluates core principles in ${targetExam} syllabus with dimensional and sign conventions.\n2. **Governing Formula**: Apply standard SI parameters and establish algebraic equations.\n3. **Step-by-Step Approach**: Simplify by resolving vectors/components or isolating the target variable.\n4. **Exam Pro-Tip**: In CBT exams, always cross-verify numerical units and boundary limits to eliminate incorrect options rapidly.\n\n*(Connect an AI key on the server — NVIDIA_API_KEY or GEMINI_API_KEY — for real-time live vision derivations!)*`,
+          source: 'fallback',
+          suggestedActions: [
+            { label: 'Practice Similar PYQs', action: 'OPEN_PYQS' },
+            { label: 'Generate AI Booster Test', action: 'GENERATE_TEST' },
+          ],
+        };
+      }
+      const fb = fallbackRoleReply(message, fullRoleContext);
+      return { reply: fb.reply, source: 'fallback', suggestedActions: fb.suggestedActions || [] };
+    };
+
     const guard = await aiGuard(
       'chat',
       {
@@ -4843,42 +4975,6 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
       },
       aiBudgetKey(req),
       async () => {
-        const ai = getAIClient();
-        if (!ai) {
-          if (hasImage) {
-            if (role === 'teacher') {
-              return {
-                reply: `📸 **[Class Question Image Analyzed for Faculty]**\n\nI have reviewed the uploaded question for **${subject} (${batchName})**:\n\n1. **Core Syllabus Classification**: ${subject} — ${targetExam} syllabus.\n2. **Pedagogical Breakdown**: Tests multi-step derivation and boundary condition recognition.\n3. **Key Student Pitfalls**: Students commonly commit algebraic/sign errors in the second step.\n4. **Recommended Homework Action**: You can include this in tomorrow's DPP or create a 3-question variant drill for your batch.\n\n*(Connect your GEMINI_API_KEY in Settings > Secrets for live OCR & solution generation!)*`,
-                source: 'fallback',
-                suggestedActions: [
-                  { label: 'Create 3 Variants for Batch', action: 'OPEN_CREATE_TEST' },
-                  { label: 'View Batch Doubts', action: 'OPEN_DOUBTS' },
-                ],
-              };
-            }
-            if (role === 'parent') {
-              return {
-                reply: `📸 **[Image Received — Problem Review for Parent]**\n\nI have reviewed this question that **${childName}** is practicing for **${targetExam}**:\n\n• **Subject & Level**: High-yield problem in ${targetExam} syllabus.\n• **Difficulty**: Moderate-to-Advanced numerical.\n• **Parent Guidance**: If ${childName} finds this challenging, reassuring them that multi-concept questions take 2–3 attempts is normal. They can practice similar problems in the AI Booster section.\n\n*(Connect your GEMINI_API_KEY in Settings for full real-time visual analysis!)*`,
-                source: 'fallback',
-                suggestedActions: [
-                  { label: "View Child's Report Card", action: 'OPEN_PARENT_REPORTS' },
-                  { label: 'Message Teacher', action: 'OPEN_TEACHER_CHAT' },
-                ],
-              };
-            }
-            return {
-              reply: `📸 **[Image Received & Analyzed]**\n\nI have reviewed your uploaded question for **${targetExam}**:\n\n1. **Concept Identification**: This problem evaluates core principles in ${targetExam} syllabus with dimensional and sign conventions.\n2. **Governing Formula**: Apply standard SI parameters and establish algebraic equations.\n3. **Step-by-Step Approach**: Simplify by resolving vectors/components or isolating the target variable.\n4. **Exam Pro-Tip**: In CBT exams, always cross-verify numerical units and boundary limits to eliminate incorrect options rapidly.\n\n*(Connect your GEMINI_API_KEY in Settings > Secrets for real-time live vision derivations!)*`,
-              source: 'fallback',
-              suggestedActions: [
-                { label: 'Practice Similar PYQs', action: 'OPEN_PYQS' },
-                { label: 'Generate AI Booster Test', action: 'GENERATE_TEST' },
-              ],
-            };
-          }
-          const fb = fallbackRoleReply(message, fullRoleContext);
-          return { reply: fb.reply, source: 'fallback', suggestedActions: fb.suggestedActions || [] };
-        }
-
         // DYNAMIC ROLE-BASED SYSTEM INSTRUCTION
         let systemInstruction = '';
         let roleSuggestedActions: any[] = [];
@@ -4965,58 +5061,39 @@ Key Objectives:
           ];
         }
 
-        // Build a multi-turn conversational thread from the client-provided history.
-        const historyTurns: any[] = rawHistory
-          .filter((t: any) => t && typeof t.text === 'string')
+        // Provider-neutral multi-turn thread — the provider maps `assistant`
+        // onto Gemini's `model` role, so the same array feeds all three.
+        const chatHistory: Array<{ role: 'user' | 'assistant'; text: string }> = rawHistory
+          .filter((t: any) => t && typeof t.text === 'string' && t.text)
           .slice(-8)
           .map((t: any) => ({
-            role: t.sender === 'assistant' || t.sender === 'model' || t.sender === 'ai' ? 'model' : 'user',
-            parts: [{ text: String(t.text).slice(0, 2000) }],
+            role: (t.sender === 'assistant' || t.sender === 'model' || t.sender === 'ai' ? 'assistant' : 'user') as 'user' | 'assistant',
+            text: String(t.text).slice(0, 2000),
           }));
 
-        // Construct the latest user turn parts with optional image
-        const latestUserParts: any[] = [];
-        if (hasImage) {
-          let cleanData = String(rawImage.data);
-          if (cleanData.includes('base64,')) {
-            cleanData = cleanData.split('base64,')[1];
-          }
-          latestUserParts.push({
-            inlineData: {
-              mimeType: String(rawImage.mimeType || 'image/jpeg'),
-              data: cleanData,
-            },
-          });
-        }
-        latestUserParts.push({ text: message });
-
-        // Ensure the conversation ends with the current user message & attachment
-        const lastTurn = historyTurns[historyTurns.length - 1];
-        const conversation =
-          lastTurn && lastTurn.role === 'user' && !hasImage
-            ? historyTurns
-            : [...historyTurns, { role: 'user', parts: latestUserParts }];
-
-        const response = await ai.models.generateContent({
-          model: GEMINI_MODEL,
-          contents: conversation,
-          config: {
-            systemInstruction,
-            temperature: 0.6,
-            thinkingConfig: {
-              thinkingLevel: ThinkingLevel.LOW, // Ultra-fast low-latency responses for seamless interactive chat
-            },
-          },
+        // Walk the chain: NVIDIA (build.nvidia.com) -> Gemini -> free.ai, in
+        // whatever order AI_PROVIDER_ORDER says. A provider that fails is
+        // skipped; the route only sees whichever one actually answered.
+        const result = await generateWithFallback({
+          system: systemInstruction,
+          prompt: message,
+          history: chatHistory,
+          image: hasImage
+            ? { data: String(rawImage.data), mimeType: String(rawImage.mimeType || 'image/jpeg') }
+            : null,
+          temperature: 0.6,
+          label: 'chat',
         });
 
-        const reply = response.text || 'I have analyzed your query. Let me know if you would like to practice similar questions or see an alternative shortcut.';
-        // Record token usage for the per-user daily cap (issue #9). Gemini returns
-        // usageMetadata (e.g. totalTokenCount); if absent we just skip.
-        const tokensUsed = Number((response as any)?.usageMetadata?.totalTokenCount) || 0;
-        if (userId && tokensUsed > 0) recordAiTokenUsage(userId, tokensUsed);
+        // Nothing could answer — no key at all, or every provider failed.
+        if (!result) return withoutProvider();
+
+        // Record token usage for the per-user daily cap (issue #9). Providers
+        // report usage when they have it; if absent we just skip.
+        if (userId && result.tokens && result.tokens > 0) recordAiTokenUsage(userId, result.tokens);
         return {
-          reply,
-          source: 'gemini',
+          reply: result.text,
+          source: result.provider,
           suggestedActions: roleSuggestedActions && roleSuggestedActions.length > 0 ? roleSuggestedActions : [
             { label: 'Practice PYQs on this topic', action: 'OPEN_PYQS' },
             { label: 'Generate AI Booster Test', action: 'GENERATE_TEST' },
@@ -5169,10 +5246,9 @@ app.post('/api/ai/weakness-analysis', requireAiAuth, claimAiBudgetMw, async (req
         }))
       : [];
 
-    const ai = getAIClient();
-
-    // No Gemini key: answer from the attempt itself instead of a scripted fiction.
-    if (!ai) {
+    // No provider in the chain: answer from the attempt itself instead of a
+    // scripted fiction.
+    if (!hasAnyAiProvider()) {
       return res.json(
         localWeaknessAnalysis({
           score,
@@ -5202,25 +5278,25 @@ Provide a structured JSON response with:
 5. "suggestedRevisionQueue": list of 3 high-yield topics to revise in the next 7 days.`;
 
     try {
-      const response = await ai.models.generateContent({
-        model: GEMINI_MODEL,
-        contents: prompt,
-        config: {
-          responseMimeType: 'application/json',
-        },
+      const result = await generateWithFallback({
+        prompt,
+        json: true,
+        temperature: 0.4,
+        label: 'weakness-analysis',
       });
+      if (!result) throw new Error('no AI provider could answer');
 
-      const parsed = parseAiJson(response.text) || {};
+      const parsed = parseAiJson(result.text) || {};
       res.json({
         weakTopics: Array.isArray(parsed.weakTopics) ? parsed.weakTopics : [],
         strengths: Array.isArray(parsed.strengths) ? parsed.strengths : [],
-        recommendation: String(parsed.recommendation || 'Gemini returned no diagnosis text.'),
+        recommendation: String(parsed.recommendation || 'The model returned no diagnosis text.'),
         speedInsight: String(parsed.speedInsight || ''),
         suggestedRevisionQueue: Array.isArray(parsed.suggestedRevisionQueue) ? parsed.suggestedRevisionQueue : [],
-        source: 'gemini',
+        source: result.provider,
       });
     } catch (err) {
-      console.warn('[weakness-analysis] Gemini call failed:', err);
+      console.warn('[weakness-analysis] AI call failed:', err);
       // Same rule as the no-key path: fall back to the numbers the attempt
       // actually recorded, never to a scripted diagnosis.
       res.json(
@@ -5256,9 +5332,7 @@ app.post('/api/ai/smart-revision', requireAiAuth, claimAiBudgetMw, async (req: R
     const targetExam = sanitizeString(rawProfile.targetExam || 'JEE Main', 50);
     const weakTopics = sanitizeArray(req.body?.weakTopics, 10, 100);
 
-    const ai = getAIClient();
-
-    if (!ai) {
+    if (!hasAnyAiProvider()) {
       return res.json(buildRevisionWeek(weakTopics, targetExam));
     }
 
@@ -5273,14 +5347,16 @@ Output valid JSON with structure:
 }`;
 
     try {
-      const response = await ai.models.generateContent({
-        model: GEMINI_MODEL,
-        contents: prompt,
-        config: { responseMimeType: 'application/json' },
+      const result = await generateWithFallback({
+        prompt,
+        json: true,
+        temperature: 0.5,
+        label: 'smart-revision',
       });
-      res.json(parseAiJson(response.text));
+      if (!result) throw new Error('no AI provider could answer');
+      res.json({ ...(parseAiJson(result.text) || {}), source: result.provider });
     } catch (err) {
-      console.warn('[smart-revision] Gemini call failed:', err);
+      console.warn('[smart-revision] AI call failed:', err);
       // Fall back to the data-derived week, labelled as such.
       res.json({ ...buildRevisionWeek(weakTopics, targetExam), source: 'local' });
     }
@@ -5409,44 +5485,35 @@ Return ONLY valid JSON:
 Rules: 5-8 first-level mind-map branches, at most 3 children per branch, every label must be a real
 ${subject} concept from the ${examType} syllabus (formulae, laws, named reactions, theorems) — never filler like "Introduction".`;
 
-    const ai = getAIClient();
-    if (ai) {
+    // One call through the chain (NVIDIA -> Gemini -> free.ai by default): every
+    // provider gets the same JSON prompt, the first answer that parses into
+    // usable cards wins, and its name is reported back as `source`.
+    if (hasAnyAiProvider()) {
       try {
-        const response = await ai.models.generateContent({
-          model: GEMINI_MODEL,
-          contents: prompt,
-          config: { responseMimeType: 'application/json' },
+        const result = await generateWithFallback({
+          prompt,
+          json: true,
+          temperature: 0.7,
+          maxTokens: 4096,
+          label: 'study-content',
         });
-        const parsed = parseAiJson(response.text);
-        const { cards, mindmap } = normaliseStudyContent(parsed);
-        if (cards.length || mindmap?.nodes.length) {
-          return res.json({ ok: true, source: 'gemini', want, flashcards: cards, mindmap });
+        if (result) {
+          const { cards, mindmap } = normaliseStudyContent(parseAiJson(result.text));
+          if (cards.length || mindmap?.nodes.length) {
+            return res.json({ ok: true, source: result.provider, want, flashcards: cards, mindmap });
+          }
         }
       } catch (err) {
-        console.warn('[study-content] Gemini call failed:', err);
-      }
-    }
-
-    if (FREEAI_API_KEY) {
-      try {
-        const fr = await freeaiFetch('/v1/chat/', {
-          model: 'qwen7b',
-          messages: [{ role: 'user', content: `${prompt}\nOutput raw JSON only, no markdown fences.` }],
-        });
-        const parsed = parseAiJson(extractFreeaiChatText(await fr.json()));
-        const { cards, mindmap } = normaliseStudyContent(parsed);
-        if (cards.length || mindmap?.nodes.length) {
-          return res.json({ ok: true, source: 'freeai', want, flashcards: cards, mindmap });
-        }
-      } catch (err) {
-        console.warn('[study-content] free.ai call failed:', err);
+        console.warn('[study-content] AI call failed:', err);
       }
     }
 
     return res.json({
       ok: false,
-      reason: 'no-provider',
-      error: 'AI provider not configured. Add GEMINI_API_KEY or FREEAI_API_KEY to .env to enable generation.',
+      reason: hasAnyAiProvider() ? 'failed' : 'no-provider',
+      error: hasAnyAiProvider()
+        ? 'An AI provider is configured but returned no usable content for this topic. Try again in a moment.'
+        : 'AI provider not configured. Add NVIDIA_API_KEY, GEMINI_API_KEY or FREEAI_API_KEY to .env to enable generation.',
     });
   } catch (err) {
     console.warn('[study-content] Error:', err);
@@ -5544,9 +5611,7 @@ app.post('/api/ai/progress-report', requireAiAuth, claimAiBudgetMw, async (req: 
     const testHistory = Array.isArray(req.body?.testHistory) ? req.body.testHistory.slice(0, 10) : [];
     const syllabusProgress = typeof req.body?.syllabusProgress === 'object' && req.body?.syllabusProgress !== null ? req.body.syllabusProgress : {};
 
-    const ai = getAIClient();
-
-    if (!ai) {
+    if (!hasAnyAiProvider()) {
       return res.json(localProgressReport({ studentName, testHistory, syllabusProgress }));
     }
 
@@ -5566,14 +5631,16 @@ Return valid JSON with keys:
 - "institutionRating"`;
 
     try {
-      const response = await ai.models.generateContent({
-        model: GEMINI_MODEL,
-        contents: prompt,
-        config: { responseMimeType: 'application/json' },
+      const result = await generateWithFallback({
+        prompt,
+        json: true,
+        temperature: 0.5,
+        label: 'progress-report',
       });
-      res.json(parseAiJson(response.text));
+      if (!result) throw new Error('no AI provider could answer');
+      res.json(parseAiJson(result.text));
     } catch (err) {
-      console.warn('[progress-report] Gemini call failed:', err);
+      console.warn('[progress-report] AI call failed:', err);
       // Same honesty rule as the no-key path: derive from the rows, never narrate.
       res.json(localProgressReport({ studentName, testHistory, syllabusProgress }));
     }
@@ -5600,12 +5667,10 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
       });
     }
 
-    const ai = getAIClient();
-
-    if (!ai) {
+    if (!hasAnyAiProvider()) {
       return res.json({
         conceptTitle: `${subject} - ${chapter}`,
-        note: 'No AI provider is configured on this server (set GEMINI_API_KEY or FREEAI_API_KEY in .env and restart), so this is general exam technique — not a worked solution of your question.',
+        note: 'No AI provider is configured on this server (set NVIDIA_API_KEY, GEMINI_API_KEY or FREEAI_API_KEY in .env and restart), so this is general exam technique — not a worked solution of your question.',
         intuition: 'This question tests direct physical reasoning coupled with dimensional sanity checking and boundary condition application.',
         stepByStepSolution: [
           'Step 1: Identify the given values and standard SI units.',
@@ -5635,15 +5700,17 @@ Provide JSON:
   "commonPitfall": string
 }`;
 
-    const response = await ai.models.generateContent({
-      model: GEMINI_MODEL,
-      contents: prompt,
-      config: { responseMimeType: 'application/json' },
+    const result = await generateWithFallback({
+      prompt,
+      json: true,
+      temperature: 0.4,
+      label: 'explain-question',
     });
+    if (!result) throw new Error('no AI provider could answer');
 
-    res.json(parseAiJson(response.text));
+    res.json(parseAiJson(result.text));
   } catch (err) {
-    console.warn('[explain-question] Gemini call failed:', err);
+    console.warn('[explain-question] AI call failed:', err);
     res.json({
       conceptTitle: `${subject} - Core Concept`,
       intuition: 'Apply fundamental definition and substitute standard values.',

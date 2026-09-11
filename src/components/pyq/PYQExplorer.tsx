@@ -29,6 +29,12 @@ export const PYQExplorer: React.FC = () => {
   const [showExplanations, setShowExplanations] = useState<{ [qId: string]: boolean }>({});
   const [aiExplanations, setAiExplanations] = useState<{ [qId: string]: QuestionExplanationResponse }>({});
   const [loadingAiId, setLoadingAiId] = useState<string | null>(null);
+  /**
+   * Why the last "AI Step-by-Step Breakdown" failed, per question. It used to
+   * be console.error() only — the spinner stopped and the student got nothing,
+   * with no way to tell "no key configured" from "server unreachable".
+   */
+  const [aiErrors, setAiErrors] = useState<{ [qId: string]: string }>({});
 
   // Filter options come from the loaded questions — never a hardcoded ladder
   // of years/exams that may not exist in the bank.
@@ -111,6 +117,12 @@ export const PYQExplorer: React.FC = () => {
       return;
     }
     setLoadingAiId(q.id);
+    setAiErrors((prev) => {
+      if (!prev[q.id]) return prev;
+      const next = { ...prev };
+      delete next[q.id];
+      return next;
+    });
     try {
       const res = await explainQuestionAI(
         q.questionText,
@@ -123,6 +135,10 @@ export const PYQExplorer: React.FC = () => {
       setShowExplanations((prev) => ({ ...prev, [q.id]: true }));
     } catch (e) {
       console.error(e);
+      setAiErrors((prev) => ({
+        ...prev,
+        [q.id]: String((e as Error)?.message || e || 'unknown error'),
+      }));
     } finally {
       setLoadingAiId(null);
     }
@@ -374,7 +390,7 @@ export const PYQExplorer: React.FC = () => {
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 text-xs font-semibold transition"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-                    <span>{loadingAiId === q.id ? 'Analyzing...' : 'AI Step-by-Step Breakdown'}</span>
+                    <span>{loadingAiId === q.id ? 'Analyzing...' : aiErrors[q.id] ? 'Retry AI Breakdown' : 'AI Step-by-Step Breakdown'}</span>
                   </button>
 
                   <button
@@ -384,6 +400,15 @@ export const PYQExplorer: React.FC = () => {
                     {showExp ? 'Hide Solution' : 'View Solution'}
                   </button>
                 </div>
+
+                {aiErrors[q.id] && (
+                  <p
+                    role="alert"
+                    className="text-[11px] leading-relaxed text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2"
+                  >
+                    AI explanation nahi mila — {aiErrors[q.id]}
+                  </p>
+                )}
               </div>
 
               {/* Solution & AI Explanation Box */}

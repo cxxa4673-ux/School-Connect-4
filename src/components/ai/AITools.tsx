@@ -1,9 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AudioLines, Image as ImageIcon, Languages, Loader2, Sparkles } from 'lucide-react';
 import { freeaiTts, freeaiImage, freeaiTranslate } from '../../services/freeaiService';
+import { AIStudyTools } from './AIStudyTools';
 
 // AI Tools — thin client UI over the server's free.ai proxies (/api/freeai/*).
 // The API key lives only on the server (.env); these call same-origin endpoints.
+//
+// AI Study Tools is the main thing on this page: it sits at the top and is what
+// a student sees first. The single-shot utilities (TTS, image, translate) stay
+// below it as smaller cards.
 
 const card = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
 const input =
@@ -14,6 +19,16 @@ const btn =
 export const AITools: React.FC = () => {
   const [ttsText, setTtsText] = useState('Namaste! Main aapka AI study assistant hoon.');
   const [ttsUrl, setTtsUrl] = useState<string | null>(null);
+  const ttsAudioRef = useRef<HTMLAudioElement | null>(null);
+  // "Listen" should start playback, not just mount a silent player. If the
+  // browser blocks autoplay, the controls are right there — say so quietly.
+  useEffect(() => {
+    if (!ttsUrl) return;
+    const started = ttsAudioRef.current?.play();
+    if (started && typeof started.catch === 'function') {
+      started.catch(() => setError('Audio tayyar hai — play dabayein (browser ne auto-play rok diya).'));
+    }
+  }, [ttsUrl]);
   const [busyTts, setBusyTts] = useState(false);
 
   const [imgPrompt, setImgPrompt] = useState('A serene study desk at sunrise');
@@ -32,7 +47,7 @@ export const AITools: React.FC = () => {
     try {
       const blob = await freeaiTts(ttsText);
       setTtsUrl((old) => { if (old) URL.revokeObjectURL(old); return URL.createObjectURL(blob); });
-    } catch (e) { setError(String((e as Error).message)); }
+    } catch (e) { setError(String((e as Error)?.message || e || 'unknown error')); }
     finally { setBusyTts(false); }
   };
 
@@ -43,7 +58,7 @@ export const AITools: React.FC = () => {
       const url = data.url || data.images?.[0] || data.image || null;
       setImgUrl(typeof url === 'string' ? url : null);
       if (!url) setError('Provider se image URL nahi mila.');
-    } catch (e) { setError(String((e as Error).message)); }
+    } catch (e) { setError(String((e as Error)?.message || e || 'unknown error')); }
     finally { setBusyImg(false); }
   };
 
@@ -52,7 +67,7 @@ export const AITools: React.FC = () => {
     try {
       const data = await freeaiTranslate(trText, trTarget);
       setTrOut(data.translated || data.translation || data.text || JSON.stringify(data));
-    } catch (e) { setError(String((e as Error).message)); }
+    } catch (e) { setError(String((e as Error)?.message || e || 'unknown error')); }
     finally { setBusyTr(false); }
   };
 
@@ -63,8 +78,16 @@ export const AITools: React.FC = () => {
           <Sparkles className="text-purple-400" /> AI Tools
         </h1>
         <p className="text-sm text-slate-400 mt-1">
-          Text-to-Speech, Image generation aur Translation — free.ai API se (key server par, .env me).
+          Study tools, Text-to-Speech, Image generation aur Translation — free.ai API se (key server par, .env me).
         </p>
+      </div>
+
+      {/* Primary surface: the study tools */}
+      <AIStudyTools />
+
+      {/* Secondary: the single-shot utilities */}
+      <div className="pt-2">
+        <h2 className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-3">More AI tools</h2>
       </div>
 
       {error && (
@@ -83,7 +106,7 @@ export const AITools: React.FC = () => {
           <button className={`${btn} mt-3`} onClick={runTts} disabled={busyTts || !ttsText.trim()}>
             {busyTts ? <Loader2 className="animate-spin" /> : <AudioLines />} Sunen
           </button>
-          {ttsUrl && <audio controls src={ttsUrl} className="w-full mt-3" />}
+          {ttsUrl && <audio ref={ttsAudioRef} controls src={ttsUrl} className="w-full mt-3" />}
         </div>
 
         {/* Image */}

@@ -1,0 +1,242 @@
+/**
+ * @vitest-environment jsdom
+ */
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+/**
+ * Renders the real component, not just its helpers. What matters:
+ *
+ *   - the Subject dropdown comes from THIS user's data (syllabus + attempts),
+ *     not from a hardcoded Physics/Chemistry/Maths list;
+ *   - the student can add their own subject and it is selected immediately;
+ *   - Generate sends the chosen tool/subject/level/topic to the server route;
+ *   - a quiz result becomes interactive cards with an explanation on answer.
+ */
+
+const runStudyTool = vi.fn();
+
+vi.mock('../../../services/freeaiStudyService', () => ({
+  runStudyTool: (...args: unknown[]) => runStudyTool(...(args as [])),
+}));
+
+vi.mock('../../../context/AppContext', () => ({
+  useApp: () => ({
+    currentUser: {
+      id: 'stu-1',
+      name: 'Test Student',
+      standardClass: 'Class 11',
+      targetExam: 'JEE Main',
+    },
+    syllabus: [{ subject: 'Physics', standardClass: 'Class 11' }, { subject: 'Chemistry', standardClass: 'Class 11' }],
+    testAttempts: [{ subjectScores: { Physics: {}, Biology: {} } }],
+    questions: [{ subject: 'Mathematics' }],
+  }),
+}));
+
+vi.mock('../../../context/StudyContext', () => ({
+  useStudy: () => ({ addFlashcard: vi.fn(() => ({ id: 'card-1' })) }),
+}));
+
+vi.mock('../../../services/freeaiService', () => ({
+  freeaiTts: vi.fn(async () => new Blob(['audio'])),
+}));
+
+import { AIStudyTools } from '../AIStudyTools';
+
+beforeEach(() => {
+  runStudyTool.mockReset();
+  // jsdom has no matchMedia — `useReducedMotion()` needs it.
+  if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
+    (window as any).matchMedia = (query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    });
+  }
+  window.localStorage.clear();
+  // jsdom does not implement media playback; the component relies on play().
+  (window as any).HTMLMediaElement.prototype.play = vi.fn(() => Promise.resolve());
+  (window as any).HTMLMediaElement.prototype.pause = vi.fn();
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+/** The page asks /api/ai/status once so it can warn before the student waits. */
+function stubAiStatus(payload: unknown) {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url: any) => {
+      if (String(url).includes('/api/ai/status')) {
+        return { ok: true, json: async () => payload } as unknown as Response;
+      }
+      throw new Error(`unexpected fetch: ${url}`);
+    })
+  );
+}
+
+describe('AIStudyTools', () => {
+  it('builds the subject list from the student’s own data', () => {
+    render(<AIStudyTools />);
+    const select = screen.getByLabelText('Subject') as HTMLSelectElement;
+    const options = Array.from(select.options).map((o) => o.value);
+
+    // Physics + Chemistry from the syllabus, Biology from a test attempt,
+    // Mathematics from the question bank — and the "+ Add" entry.
+    expect(options).toContain('Physics');
+    expect(options).toContain('Chemistry');
+    expect(options).toContain('Biology');
+    expect(options).toContain('Mathematics');
+    expect(options).toContain('__add_new__');
+  });
+
+  it('builds the level list from the student’s class and exam', () => {
+    render(<AIStudyTools />);
+    const select = screen.getByLabelText('Level / Class') as HTMLSelectElement;
+    const options = Array.from(select.options).map((o) => o.value);
+    expect(options).toContain('Class 11');
+    expect(options).toContain('JEE Main');
+  });
+
+  it('lets the student add their own subject and selects it right away', async () => {
+    render(<AIStudyTools />);
+    const select = screen.getByLabelText('Subject') as HTMLSelectElement;
+    fireEvent.change(select, { target: { value: '__add_new__' } });
+
+    const input = await screen.findByPlaceholderText('e.g. Computer Science');
+    fireEvent.change(input, { target: { value: 'Computer Science' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+
+    await waitFor(() => {
+      const after = screen.getByLabelText('Subject') as HTMLSelectElement;
+      expect(after.value).toBe('Computer Science');
+      expect(Array.from(after.options).map((o) => o.value)).toContain('Computer Science');
+    });
+  });
+
+  it('warns up front when no AI provider is configured on the server', async () => {
+    stubAiStatus({ configured: false });
+    render(<AIStudyTools />);
+    await waitFor(() => expect(screen.getByText(/AI is server par abhi configured nahi hai/)).toBeTruthy());
+  });
+
+  it('stays quiet when a provider is configured', async () => {
+    stubAiStatus({ configured: true, model: 'qwen7b' });
+    render(<AIStudyTools />);
+    // Give the status call a chance to land before asserting it said nothing.
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.queryByText(/AI is server par abhi configured nahi hai/)).toBeNull();
+  });
+
+  it('sends the chosen tool, subject, level and topic to the server route', async () => {
+    runStudyTool.mockResolvedValue({
+      task: 'explain',
+      kind: 'text',
+      subject: 'Physics',
+      level: 'Class 11',
+      model: 'qwen7b',
+      provider: 'freeai',
+      text: '## Idea\nTorque is $\\tau = rF$.',
+    });
+
+    render(<AIStudyTools />);
+    fireEvent.change(screen.getByLabelText('Topic / Question'), { target: { value: 'What is torque?' } });
+    fireEvent.click(screen.getByRole('button', { name: /Generate Explain/i }));
+
+    await waitFor(() => expect(runStudyTool).toHaveBeenCalledTimes(1));
+    expect(runStudyTool).toHaveBeenCalledWith(
+      expect.objectContaining({ task: 'explain', subject: 'Physics', level: 'Class 11', topic: 'What is torque?' }),
+      // Second argument carries the AbortController signal used to abandon a
+      // stale request when the student asks for something else.
+      expect.objectContaining({ signal: expect.anything() })
+    );
+
+    // The answer is rendered, heading and all.
+    await waitFor(() => expect(screen.getByText('Idea')).toBeTruthy());
+  });
+
+  it('shows the count control only for countable tools', () => {
+    render(<AIStudyTools />);
+    // Explain (default) is not countable…
+    expect(screen.queryByText('Questions')).toBeNull();
+    // …switch to Quiz and it appears.
+    fireEvent.click(screen.getByRole('button', { name: /Quiz/ }));
+    expect(screen.getByText('Questions')).toBeTruthy();
+  });
+
+  it('turns a quiz result into interactive cards with an explanation', async () => {
+    runStudyTool.mockResolvedValue({
+      task: 'quiz',
+      kind: 'quiz',
+      subject: 'Physics',
+      level: 'Class 11',
+      model: 'qwen7b',
+      provider: 'freeai',
+      questions: [
+        {
+          question: 'What is 2+2?',
+          options: ['3', '4', '5', '6'],
+          answerIndex: 1,
+          explanation: 'basic addition',
+        },
+      ],
+    });
+
+    render(<AIStudyTools />);
+    fireEvent.click(screen.getByRole('button', { name: /Quiz/ }));
+    fireEvent.change(screen.getByLabelText('Topic / Question'), { target: { value: 'arithmetic' } });
+    fireEvent.click(screen.getByRole('button', { name: /Generate Quiz/i }));
+
+    await waitFor(() => expect(screen.getByText('What is 2+2?')).toBeTruthy());
+    // Pick the wrong option (the "3" in the count dropdown is a different
+    // element, so match the option button by its "A. 3" label).
+    const wrong = screen
+      .getAllByRole('button')
+      .find((b) => (b.textContent || '').replace(/\s+/g, '').startsWith('A.3'));
+    expect(wrong).toBeTruthy();
+    fireEvent.click(wrong as HTMLElement);
+    await waitFor(() => expect(screen.getByText(/Explanation:/)).toBeTruthy());
+    expect(screen.getByText(/Score: 0\/1/)).toBeTruthy();
+  });
+
+  it('surfaces a provider error instead of leaving the student guessing', async () => {
+    runStudyTool.mockRejectedValue(new Error('AI Study Tools is band hai: FREEAI_API_KEY server par set nahi hai.'));
+
+    render(<AIStudyTools />);
+    fireEvent.change(screen.getByLabelText('Topic / Question'), { target: { value: 'x' } });
+    fireEvent.click(screen.getByRole('button', { name: /Generate Explain/i }));
+
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain('FREEAI_API_KEY');
+  });
+
+  it('plays the clip after Sunen instead of leaving a silent player', async () => {
+    stubAiStatus({ configured: true, model: 'qwen7b' });
+    runStudyTool.mockResolvedValue({
+      task: 'explain',
+      kind: 'text',
+      subject: 'Physics',
+      level: 'Class 11',
+      model: 'qwen7b',
+      text: 'Torque is the turning effect of a force.',
+    });
+
+    render(<AIStudyTools />);
+    fireEvent.change(screen.getByLabelText('Topic / Question'), { target: { value: 'torque' } });
+    fireEvent.click(screen.getByRole('button', { name: /Generate Explain/i }));
+    await waitFor(() => expect(screen.getByRole('button', { name: /Sunen/i })).toBeTruthy());
+
+    fireEvent.click(screen.getByRole('button', { name: /Sunen/i }));
+
+    // "Listen" should actually start playback, not just mount a <audio> tag.
+    await waitFor(() => expect((window as any).HTMLMediaElement.prototype.play).toHaveBeenCalled());
+  });
+});

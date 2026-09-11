@@ -1420,7 +1420,7 @@ export const ConnectAIAssistant: React.FC = () => {
               {/* Fast Response Indicator */}
               <div className="flex items-center justify-center gap-1.5 text-[10px] text-slate-400 dark:text-slate-500">
                 <Zap className="w-3 h-3 text-amber-400 fill-amber-400" />
-                <span>Ultra-Fast Gemini Flash · Multi-modal Image & Voice Enabled</span>
+                <span>Ultra-Fast AI · Multi-modal Image &amp; Voice Enabled</span>
               </div>
             </div>
 

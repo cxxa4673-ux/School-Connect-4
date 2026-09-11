@@ -57,12 +57,16 @@ Settings → Environment Variables → add both → **Redeploy**. See
 
 ## Project map
 
-- `server.ts` — Express + Gemini AI + security middleware
+- `server.ts` — Express + AI routes + security middleware
 - `src/lib/config.ts` — env reading + mode detection
 - `src/services/` — auth, data, and AI service layers
 - `src/context/AppContext.tsx` — global state
 - `supabase/migrations/` — Postgres schema + RLS
 - `docs/ARCHITECTURE.md` — how everything fits together
+- `docs/AI_PROVIDER_CHAIN.md` — the AI provider fallback chain: NVIDIA
+  (build.nvidia.com) → Gemini → free.ai, how to add a key, and how to pick a model
+- `docs/AI_STUDY_TOOLS.md` — the AI Study Tools on the AI Tools page: prompt
+  templates over free.ai's `/v1/chat/`, and how Subject/Level follow the student
 - `docs/INFRASTRUCTURE.md` — production setup for hosting, DB/auth, storage,
   email, payments, analytics, error tracking, domain, AI provider
 - `CLAUDE.md` — project instructions for AI coding agents
@@ -87,9 +91,12 @@ env) — leaving them unset disables the feature automatically.
 
 ### Dev vs Production API keys (IMPORTANT)
 
-Before a production deploy, generate a **separate** `GEMINI_API_KEY` from a
-dedicated **production** Google AI Studio project/key — do not reuse the
-dev/testing key. If a dev key ever leaks, your production users will be
+The AI routes use a fallback chain — NVIDIA (build.nvidia.com) first, then
+Gemini, then free.ai — configured with `AI_PROVIDER_ORDER` in `.env`. See
+`docs/AI_PROVIDER_CHAIN.md`.
+
+Before a production deploy, generate a **separate** API key per provider from a
+dedicated **production** project/key — do not reuse the dev/testing keys. If a dev key ever leaks, your production users will be
 unaffected. Similarly, use separate Supabase projects (and Sentry DSNs) for dev
 and prod, and keep `ALLOWED_ORIGIN` / `CORS_ORIGIN` pointed at your real domain
 in production.
@@ -105,3 +112,75 @@ smoke-tested the dev server (OTP send→verify round-trip creates a real
 account), and recorded three fresh-audit fixes (honest chat attachments, no
 fake institution phone, per-test marking scheme). Details in `FIXES.md`;
 handover state in `HANDOFF.md`.
+
+---
+## Session log — 2026-09-10 (branch `arena/01a08b04-school-connect-4`)
+
+Added an **AI provider fallback chain**: the six AI routes no longer call Gemini
+directly. They call `generateWithFallback()` (`src/server/aiProvider.ts`), which
+tries **NVIDIA (build.nvidia.com) → Gemini → free.ai** in the order set by
+`AI_PROVIDER_ORDER`, and returns the first provider that answers. A failing
+provider is skipped (never a 500); if all fail, each route keeps its existing
+honest local fallback. New: `NVIDIA_API_KEY` / `NVIDIA_MODEL` /
+`NVIDIA_VISION_MODEL` / `AI_TIMEOUT_MS` env vars, a model-picker helper
+(`scripts/nvidia-models.mjs`), a richer `/api/ai/status` (chain, active
+provider, redacted last errors), and 17 tests for the chain. Docs:
+`docs/AI_PROVIDER_CHAIN.md`. Verified: **tsc clean · vitest 610/610 ·
+vite+esbuild build PASS · dev + built server smoke-tested against a mock
+OpenAI-compatible endpoint.**
+
+---
+## Session log — 2026-09-10 (AI Study Tools, branch `arena/01a08b04-school-connect-4`)
+
+Added **AI Study Tools** as the main section of the AI Tools page: a tool
+picker (Explain, Note Taker, Summary, Flashcards, Quiz, Step-by-Step Solve,
+Exam Questions, Formula Sheet, Mnemonics, ELI5), Subject / Level / Language
+selects and a topic box, with the answer rendered as rich text (LaTeX +
+markdown-lite), interactive MCQ cards, or flip-cards that save into the
+student's deck.
+
+Subject and Level are **derived, never hardcoded**: they come from the signed-in
+user's profile (`subjects`, `standardClass`, `targetExam`) and their syllabus
+chapters, and the student can add their own (persisted per account). The call
+goes to a new `POST /api/freeai/study` route, which turns each tool into a
+prompt template over free.ai's `/v1/chat/` (qwen7b) — free.ai has no native
+study-tools endpoint. JSON tools get one retry and degrade to text rather than
+showing an empty screen. 30 new tests, docs in `docs/AI_STUDY_TOOLS.md`.
+Verified: **tsc clean · vitest 640/640 · vite + esbuild build PASS · route
+smoke-tested (text, JSON, 400 validation, graceful fallback).**
+
+---
+## Session log — 2026-09-10 (later): making AI failures honest
+
+The "Sunen" (TTS) button failed with our own generic string, which hid the real
+cause. Fixing it turned into a sweep of the same defect everywhere an AI call
+could fail without saying why:
+
+- **TTS** — `server.ts` pinned `FREEAI_BASE` to `https://api.free.ai` and ignored
+  `FREEAI_BASE_URL`, so the proxies hit a host they were never pointed at. The
+  base is now lazy/overridable; model and voice come from `FREEAI_TTS_MODEL` /
+  `FREEAI_TTS_VOICE`; failures answer 502 with the upstream reason in `detail`
+  (e.g. `free.ai 402: insufficient tokens for tts model`).
+- **Deadlines** — `freeaiFetch` had no timeout at all (`FREEAI_TIMEOUT_MS`,
+  default 45s, answers 504). On the client, one shared helper
+  (`src/services/requestDeadline.ts`) bounds every AI call: 120s for a study
+  tool (the server retries once), 60s elsewhere, and turns a dead network into
+  "Server se connect nahi ho paya (fetch failed)" instead of the browser's own
+  "fetch failed".
+- **Stale answers** — hitting Generate again left the first request in flight;
+  whichever resolved last won. `AIStudyTools` now aborts the previous request
+  (and on unmount), and a cancellation is silent, not an error.
+- **Silent failures** — PYQ "AI Breakdown", the parent AI Guard report and the
+  post-test weakness diagnostic all logged to the console and showed the student
+  nothing. Each now states why; the diagnostic result is recorded on the attempt
+  as `aiAnalysisError` and the result screen says the score is unaffected.
+- **Quiz quality** — duplicate options are dropped with `answerIndex` re-pointed
+  at the surviving copy, and a repeated question is skipped.
+
+New tests: `freeaiService` (9), `freeaiStudyService` (5), `aiService` (8), plus
+dedupe cases in `freeaiStudy` (23). **679 tests pass, tsc clean, build clean.**
+Verified live against a mock upstream: TTS 200 `audio/mpeg`, stalled upstream →
+504 in 1.02s with the reason, quiz/notes/flashcards end to end.
+
+Open item, unchanged: the ten tool names are a sensible catalogue rather than a
+verified copy of free.ai's, because the screenshots never reached the sandbox.

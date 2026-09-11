@@ -239,6 +239,12 @@ export interface TestAttempt {
     speedInsight: string;
     suggestedRevisionQueue: string[];
   };
+  /**
+   * Why the AI diagnostic did not run for this attempt. Submitting a test must
+   * never be blocked by a flaky AI call, but swallowing the reason left the
+   * analysis section simply missing with no explanation.
+   */
+  aiAnalysisError?: string;
 }
 
 export interface SyllabusTopic {

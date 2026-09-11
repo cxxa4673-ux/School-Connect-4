@@ -47,28 +47,59 @@ export interface WeaknessAnalysis {
 }
 
 import { authJsonHeaders } from './serverAuth';
+import { deadlineSignal, describeNetworkError, DEFAULT_AI_TIMEOUT_MS } from './requestDeadline';
 
 const JSON_HEADERS = { 'Content-Type': 'application/json' };
 
-async function postJson<T>(path: string, body: unknown): Promise<T> {
-  const res = await fetch(path, {
-    method: 'POST',
-    headers: await authJsonHeaders(),
-    body: JSON.stringify(body),
-  });
+async function postJson<T>(path: string, body: unknown, opts?: { signal?: AbortSignal; timeoutMs?: number }): Promise<T> {
+  const ms = opts?.timeoutMs ?? DEFAULT_AI_TIMEOUT_MS;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  const relay = () => controller.abort();
+  opts?.signal?.addEventListener('abort', relay);
+
+  let res: Response;
+  try {
+    res = await fetch(path, {
+      method: 'POST',
+      headers: await authJsonHeaders(),
+      body: JSON.stringify(body),
+      // Belt and braces: our own timer aborts even where AbortSignal.timeout
+      // is missing, and a caller's signal can cancel the wait early.
+      signal: opts?.signal ?? deadlineSignal(ms),
+    });
+  } catch (err) {
+    if (opts?.signal?.aborted) {
+      const cancelled = new Error('cancelled');
+      cancelled.name = 'AbortError';
+      throw cancelled;
+    }
+    throw describeNetworkError(err, ms);
+  } finally {
+    clearTimeout(timer);
+    opts?.signal?.removeEventListener('abort', relay);
+  }
 
   let data: unknown = null;
   try {
     data = await res.json();
   } catch {
-    /* non-JSON error body */
+    // A plain-text 5xx body still has the answer in it — keep it instead of
+    // throwing the status code at the student with no detail.
+    data = { error: (await res.text().catch(() => '')).slice(0, 300) || undefined };
   }
 
   if (!res.ok) {
     if (res.status === 401) {
       throw new Error('AI features need sign-in on this server. Please log in and retry.');
     }
+    if (res.status === 429) {
+      throw new Error('Bahut saare requests ho gaye — thodi der baad try karein.');
+    }
     const message = (data as { message?: string } | null)?.message || (data as { error?: string } | null)?.error;
+    if (res.status === 504) {
+      throw new Error(message || 'AI ne time limit ke andar jawab nahi diya. Thodi der baad try karein.');
+    }
     throw new Error(message || `AI request failed (${res.status})`);
   }
 
@@ -182,7 +213,8 @@ export async function getWeaknessAnalysis(
 export interface AIResponse {
   text: string;
   error?: string;
-  source?: 'gemini' | 'freeai' | 'fallback';
+  /** Which provider answered — NVIDIA first, then Gemini, then free.ai. */
+  source?: 'nvidia' | 'gemini' | 'freeai' | 'fallback';
 }
 
 /** One-shot question → answer through the server-side AI. */
@@ -205,10 +237,13 @@ export async function askAI(
     );
     return { text: reply };
   } catch (error) {
+    // A bare "temporarily unavailable" hid why it failed — the reason is the
+    // only useful part (no key, quota, timeout, offline).
     console.error('AI Service Error:', error);
+    const why = String((error as Error)?.message || error || 'unknown error');
     return {
-      text: 'Sorry, AI service is temporarily unavailable.',
-      error: String(error),
+      text: `AI se jawab nahi mila — ${why}`,
+      error: why,
     };
   }
 }
@@ -244,7 +279,7 @@ export interface GeneratedMindNode {
 
 export interface StudyContentResult {
   ok: boolean;
-  source?: 'gemini' | 'freeai';
+  source?: 'nvidia' | 'gemini' | 'freeai';
   /** Present when ok=false — `no-provider` means "add an API key to .env". */
   reason?: string;
   error?: string;
@@ -270,6 +305,7 @@ export async function generateStudyContent(input: {
     const res = await fetch('/api/ai/study-content', {
       method: 'POST',
       headers: await authJsonHeaders(),
+      signal: deadlineSignal(DEFAULT_AI_TIMEOUT_MS),
       body: JSON.stringify({
         topic: input.topic.slice(0, 160),
         subject: input.subject || 'Physics',
@@ -291,7 +327,7 @@ export async function generateStudyContent(input: {
       mindmap: map,
     };
   } catch (err) {
-    return { ...empty, error: String((err as Error)?.message || err) };
+    return { ...empty, error: describeNetworkError(err).message };
   }
 }
 

@@ -581,18 +581,22 @@ export const CBTTestEngine: React.FC = () => {
       questionResponses: responses,
     };
 
-    // Auto-run AI weakness diagnostic
+    // Auto-run AI weakness diagnostic. Submitting must never depend on it, but
+    // the reason is kept so the result screen can say why it is missing.
     let aiDiagnostic;
+    let aiDiagnosticError: string | undefined = undefined;
     try {
       aiDiagnostic = await getWeaknessAnalysis({ ...partialAttempt, ...({ incorrectDetails } as any) }, currentUser);
     } catch (e) {
-      console.warn('AI diagnostic during submit:', e);
+      aiDiagnosticError = String((e as Error)?.message || e || 'unknown error');
+      console.warn('AI diagnostic during submit:', aiDiagnosticError);
     }
 
     const fullAttempt: TestAttempt = {
       ...(partialAttempt as TestAttempt),
       id: `attempt_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
       aiAnalysis: aiDiagnostic,
+      aiAnalysisError: aiDiagnosticError,
     };
 
     submitTestAttempt(fullAttempt);
