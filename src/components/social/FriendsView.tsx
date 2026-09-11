@@ -3,8 +3,10 @@ import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { CLASSMATE_DIRECTORY } from '../../data/mockData';
 import { isDemoUser } from '../../lib/userScope';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 import { computeStreak, dayKey, formatMinutes, timeAgo } from '../../lib/studyKit';
 import { copyText } from '../../lib/clipboard';
+import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import {
   UserPlus,
   Users,
@@ -99,6 +101,10 @@ export const FriendsView: React.FC = () => {
   }, [friends, query]);
 
   const suggestions = useMemo(() => {
+    // Gated at the computation, not only at the render site: a real account never
+    // even filters the seeded directory, so the fixtures cannot leak through a
+    // second render path added later. Real users search profiles by ID instead.
+    if (!isDemoUser(currentUser)) return [];
     const q = query.trim().toLowerCase();
     const known = new Set(friendRows.map((r) => r.friendSchoolConnectId));
     return CLASSMATE_DIRECTORY.filter(
@@ -106,12 +112,13 @@ export const FriendsView: React.FC = () => {
         !known.has(cm.schoolConnectId) &&
         (!q || cm.name.toLowerCase().includes(q) || cm.schoolConnectId.toLowerCase().includes(q) || cm.batchName.toLowerCase().includes(q))
     );
-  }, [friendRows, query]);
+  }, [friendRows, query, currentUser]);
 
   // Directory status is seeded demo flavour; only show it for demo accounts so a
   // real user is never told a stranger is "Online".
-  const directoryFor = (scId: string) => CLASSMATE_DIRECTORY.find((cm) => cm.schoolConnectId === scId);
   const isDemoAccount = isDemoUser(currentUser);
+  const directoryFor = (scId: string) =>
+    isDemoAccount ? CLASSMATE_DIRECTORY.find((cm) => cm.schoolConnectId === scId) : undefined;
 
   const submitRequest = async () => {
     if (busy) return; // one lookup at a time, or two clicks make two rows
@@ -124,7 +131,16 @@ export const FriendsView: React.FC = () => {
         setNameInput('');
       }
     } catch (err) {
-      setFeedback({ kind: 'err', text: `Could not check that ID: ${(err as Error)?.message || 'unexpected error'}` });
+      // `{feedback.text}` renders raw, and a thrown lookup error can carry the
+      // backend's own wording (credentials, table names, RLS denials).
+      const rawWhy = String((err as Error)?.message || 'unexpected error');
+      setFeedback({
+        kind: 'err',
+        text: forViewer(
+          `Could not check that ID: ${rawWhy}`,
+          `Could not check that ID: ${userFacingMessage(rawWhy, 'unexpected error')}`
+        ),
+      });
     } finally {
       setBusy(false);
     }
@@ -398,8 +414,8 @@ export const FriendsView: React.FC = () => {
               <UserPlus className="w-4 h-4 text-blue-400" /> Add by School-Connect ID
             </h2>
             <p className="text-[11px] text-slate-400 mt-1 mb-3">
-              Format <span className="font-mono text-cyan-300">SC-STU-1234</span>. With Supabase configured the ID is
-              checked against real accounts and the request lands in their inbox.
+              Format <span className="font-mono text-cyan-300">SC-STU-1234</span>. The ID is checked against real
+              accounts, and your request lands in their inbox.
             </p>
             <div className="space-y-2">
               <input
@@ -413,7 +429,7 @@ export const FriendsView: React.FC = () => {
               />
               <input
                 className={`${inputCls} w-full`}
-                placeholder="Their name (optional — helps in demo mode)"
+                placeholder="Their name (optional)"
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
               />
@@ -442,10 +458,13 @@ export const FriendsView: React.FC = () => {
 
           {isDemoAccount ? (
           <div className={card}>
-            <h2 className="text-sm font-bold text-white mb-1">Class directory suggestions (demo)</h2>
+            <h2 className="text-sm font-bold text-white mb-1">
+              {isDevPanelEnabled() ? 'Class directory suggestions (demo)' : 'Class directory suggestions'}
+            </h2>
             <p className="text-[11px] text-slate-400 mb-3">
-              Seeded for the demo batch so the flow is testable without a second account. Real accounts search the
-              profiles table by ID instead.
+              {isDevPanelEnabled()
+                ? 'Seeded for the demo batch so the flow is testable without a second account. Real accounts search the profiles table by ID instead.'
+                : 'A few classmates from your batch, so you can start a conversation right away.'}
             </p>
             <input
               className={`${inputCls} w-full mb-3`}
@@ -454,7 +473,13 @@ export const FriendsView: React.FC = () => {
               onChange={(e) => setQuery(e.target.value)}
             />
             <div className="space-y-2 max-h-[320px] overflow-y-auto custom-scrollbar pr-1">
-              {suggestions.length === 0 && <p className="text-[11px] text-slate-400">Everyone in the demo directory is already added.</p>}
+              {suggestions.length === 0 && (
+                <p className="text-[11px] text-slate-400">
+                  {isDevPanelEnabled()
+                    ? 'Everyone in the demo directory is already added.'
+                    : 'You have already added everyone from your batch.'}
+                </p>
+              )}
               {suggestions.map((cm) => (
                 <div key={cm.id} className="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800">
                   <Avatar src={cm.avatar} name={cm.name} size={36} />

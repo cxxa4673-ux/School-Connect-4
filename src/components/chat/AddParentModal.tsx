@@ -45,7 +45,8 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
 
   // STUDENT_PARENT_DIRECTORY is seeded demo content (Aarav Sharma's class).
   // A real user must not browse or contact those people.
-  const directory = isDemoUser(currentUser) ? STUDENT_PARENT_DIRECTORY : [];
+  const isDemoAccount = isDemoUser(currentUser);
+  const directory = isDemoAccount ? STUDENT_PARENT_DIRECTORY : [];
 
   const filteredItems = directory.filter((item) => {
     const matchesClass = selectedClassId === 'all' || item.classId === selectedClassId;
@@ -157,7 +158,13 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
             </div>
           )}
 
-          {/* Search and Class Filter Tabs */}
+          {/* Search and Class Filter Tabs.
+              TEACHER_CLASSES is the same seeded showcase batch list the directory
+              comes from ("Class 12-A (JEE Alpha)", studentCount 45, …). The
+              directory above is already demo-gated, but these chips were not — so
+              a real user saw fake coaching batches filtering an empty list. Hide
+              the whole row outside a demo session. */}
+          {isDemoAccount && (
           <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -199,6 +206,7 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
               ))}
             </div>
           </div>
+          )}
         </div>
 
         {/* Directory List with Prominent Student-Parent Relationship */}

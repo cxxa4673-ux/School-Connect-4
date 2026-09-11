@@ -1,4 +1,13 @@
 /**
+ * @dev-panel-only
+ * ye module Google-route report banata hai jiska `steps`/`detail` hissa sirf developer-only panel me render hota hai; `prefer`/`verdict` routing ke liye hai aur UI text nahi.
+ *
+ * Isliye andar ki saari copy (provider names, env-var naam, console steps,
+ * sender address) intentionally dev-facing hai — visitor tak ye pahunchta hi
+ * nahi. Static sweep (devTextHidden.test.tsx) is marker ko padh kar file ko
+ * exempt karta hai; marker hataya to test fail hoga.
+ */
+/**
  * Server-side "Google login doctor".
  *
  * `Error 400: redirect_uri_mismatch` is produced by GOOGLE, on Google's page,

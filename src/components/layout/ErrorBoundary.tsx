@@ -1,5 +1,6 @@
 import { Component, ReactNode } from 'react';
 import * as Sentry from '@sentry/react';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 
 interface Props {
   children: ReactNode;
@@ -67,7 +68,11 @@ export class ErrorBoundary extends Component<Props, State> {
             <p className="text-sm text-slate-400 mt-1">
               The app hit an unexpected error. Your data is safe — try reloading.
             </p>
-            <p className="text-[11px] text-slate-500 mt-2 font-mono break-all">{this.state.message}</p>
+            {/* The raw exception text is a stack-trace fragment: useful to whoever
+                is debugging, meaningless (and alarming) to a student. Dev gate only. */}
+            {isDevPanelEnabled() && this.state.message ? (
+              <p className="text-[11px] text-slate-500 mt-2 font-mono break-all">{this.state.message}</p>
+            ) : null}
           </div>
           <div className="flex gap-3">
             <button
@@ -80,7 +85,7 @@ export class ErrorBoundary extends Component<Props, State> {
               onClick={this.handleReset}
               className="flex-1 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm"
             >
-              Reset demo data
+              {isDevPanelEnabled() ? 'Reset demo data' : 'Reset app data'}
             </button>
           </div>
         </div>

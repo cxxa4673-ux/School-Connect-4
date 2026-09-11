@@ -24,6 +24,7 @@ import {
   Zap,
   Copy,
 } from 'lucide-react';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 
 /**
  * Flashcard Studio — real decks with spaced repetition.
@@ -511,7 +512,11 @@ export const FlashcardStudio: React.FC = () => {
           <div className="flex flex-col sm:flex-row gap-2 p-3 rounded-xl bg-slate-900 border border-slate-800">
             <input
               className={`${inputCls} flex-1`}
-              placeholder="Generate a deck for a topic (needs GEMINI_API_KEY or FREEAI_API_KEY)"
+              placeholder={
+                isDevPanelEnabled()
+                  ? 'Generate a deck for a topic (needs GEMINI_API_KEY or FREEAI_API_KEY)'
+                  : 'Generate a deck for a topic…'
+              }
               value={aiTopic}
               onChange={(e) => setAiTopic(e.target.value)}
             />

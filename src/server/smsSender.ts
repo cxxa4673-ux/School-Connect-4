@@ -1,4 +1,13 @@
 /**
+ * @dev-text-gated-downstream
+ * Twilio credential/sender errors do jagah jaate hain — developer-only diagnostics panel ka payload, aur API response jo UI tak `displayError()` se pahunchta hai.
+ *
+ * Contract: dev-facing string UI tak SIRF sanitizer se pahunchti hai —
+ * `displayError()` / `userFacingMessage()` / `forViewer()`
+ * (src/lib/userFacingError.ts). Bina sanitizer ke render karna nahi —
+ * devTextHidden.test.tsx pakad lega.
+ */
+/**
  * SMS sending — Twilio.
  *
  * WHY THIS FILE EXISTS: `TWILIO_ACCOUNT_SID` / `TWILIO_AUTH_TOKEN` /

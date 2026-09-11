@@ -21,7 +21,9 @@ import {
   verifyPhoneOTP,
 } from '../services/authService';
 import { getStorageMode } from '../lib/config';
+import { isDevPanelEnabled } from '../lib/devPanel';
 import type { UserProfile } from '../types';
+import { displayError, NOTICE_OK } from '../lib/userFacingError';
 
 /**
  * Standalone tabbed auth card — Email/Password (login + sign-up) and Phone OTP.
@@ -297,7 +299,7 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
           className="mb-4 p-3 bg-rose-500/10 border border-rose-500/40 text-rose-200 rounded-lg text-sm flex items-start gap-2"
         >
           <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
-          <span>{error}</span>
+          <span>{displayError(error)}</span>
         </div>
       )}
       {!error && successMsg && (
@@ -307,7 +309,7 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
           className="mb-4 p-3 bg-emerald-500/10 border border-emerald-500/40 text-emerald-200 rounded-lg text-sm flex items-start gap-2"
         >
           <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
-          <span>{successMsg}</span>
+          <span>{displayError(successMsg, NOTICE_OK)}</span>
         </div>
       )}
 
@@ -343,7 +345,11 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
         <form onSubmit={handleConfirmEmail} className="space-y-4">
           {devCode && getStorageMode() === 'local' && (
             <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
-              <span>Demo inbox — no real email is sent here. Your code:</span>
+              <span>
+                {isDevPanelEnabled()
+                  ? 'Demo inbox — no real email is sent here. Your code:'
+                  : 'No email could be delivered in this session. Your code:'}
+              </span>
               <button
                 type="button"
                 onClick={() => setConfirmCode(devCode)}
@@ -499,9 +505,18 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
         <div role="tabpanel" id="auth-panel-phone" aria-labelledby="auth-tab-phone">
           {!phoneUsable && (
             <p className="mb-4 text-[11px] leading-relaxed text-amber-300/90 bg-amber-500/10 border border-amber-500/25 rounded-lg p-2.5">
-              No SMS provider is enabled on this deployment yet. Sending will report exactly that instead of
-              pretending a code is on its way — set the Supabase Phone provider or the Firebase keys in{' '}
-              <code className="text-amber-200">.env</code> to switch this on.
+              {isDevPanelEnabled() ? (
+                <>
+                  No SMS provider is enabled on this deployment yet. Sending will report exactly that instead of
+                  pretending a code is on its way — set the Supabase Phone provider or the Firebase keys in{' '}
+                  <code className="text-amber-200">.env</code> to switch this on.
+                </>
+              ) : (
+                <>
+                  Mobile OTP is not available right now. Please use Email + Password instead — it works
+                  immediately.
+                </>
+              )}
             </p>
           )}
 

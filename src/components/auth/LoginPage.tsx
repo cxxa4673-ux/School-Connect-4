@@ -15,6 +15,9 @@ import {
 } from '../../lib/oauthErrors';
 import { rememberBrokenGoogleRoute } from '../../lib/googleLoginCheck';
 import { signInWithGoogleViaFirebase, clearGoogleRoute } from '../../services/authService';
+import { GOOGLE_UNAVAILABLE, userFacingMessage } from '../../lib/userFacingError';
+import { isDevPanelEnabled } from '../../lib/devPanel';
+import { DevOnly, NotDev } from './DevOnly';
 // The standalone two-tab spec card stays reachable behind an explicit opt-in
 // (`?auth=standalone` or a stored choice); everyone else gets the dark card.
 import StandaloneAuthForm from '../AuthForm';
@@ -259,12 +262,36 @@ export const LoginPage: React.FC = () => {
           </div>
           <div className="space-y-2 text-center">
             <h2 className="text-xl font-bold text-slate-100">
-              {isMismatch ? 'Google Redirect Error (Fix Required)' : 'Google sign-in did not complete'}
+              {isDevPanelEnabled() && isMismatch
+                ? 'Google Redirect Error (Fix Required)'
+                : 'Google sign-in did not complete'}
             </h2>
-            <p className="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">{oauthError}</p>
+            <p className="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">
+              {isDevPanelEnabled() ? oauthError : userFacingMessage(oauthError, GOOGLE_UNAVAILABLE)}
+            </p>
           </div>
 
+          {/* A visitor gets one honest sentence and a way forward. Everything
+              below it — the redirect-URI checklist, the console walkthrough, the
+              Supabase provider check, the live verdict — is deployment guidance
+              and is rendered only behind the dev gate (`?dev=1`). */}
           {isMismatch ? (
+            <NotDev>
+              <div className="rounded-xl bg-slate-800/60 border border-slate-700/60 p-4 space-y-2 text-left">
+                <p className="text-xs leading-relaxed text-slate-300">
+                  This is a problem with the Google button on our side, not with your account —
+                  nothing you typed was wrong.
+                </p>
+                <p className="text-xs leading-relaxed text-slate-300">
+                  You can sign in right now with <b className="text-slate-100">Email + Password</b> or{' '}
+                  <b className="text-slate-100">Mobile OTP</b>. Tap “Retry Login” to try Google once more.
+                </p>
+              </div>
+            </NotDev>
+          ) : null}
+
+          {isMismatch ? (
+            <DevOnly>
             <div className="space-y-4 text-left">
               {/* Hindi explanation box */}
               <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-4 space-y-3">
@@ -362,6 +389,7 @@ export const LoginPage: React.FC = () => {
                 </p>
               </div>
             </div>
+            </DevOnly>
           ) : null}
 
           <div className="flex flex-col gap-2.5">
@@ -409,7 +437,9 @@ export const LoginPage: React.FC = () => {
                 }}
                 className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition flex items-center justify-center gap-2"
               >
-                🔄 Firebase se Google try karo (backup)
+                {isDevPanelEnabled()
+                  ? '🔄 Firebase se Google try karo (backup)'
+                  : '🔄 Try Google again (alternate route)'}
               </button>
             )}
           </div>

@@ -1,4 +1,13 @@
 /**
+ * @dev-text-gated-downstream
+ * ID-token verification errors API response me jaate hain aur UI tak sirf `displayError()` sanitizer se pahunchte hain.
+ *
+ * Contract: dev-facing string UI tak SIRF sanitizer se pahunchti hai —
+ * `displayError()` / `userFacingMessage()` / `forViewer()`
+ * (src/lib/userFacingError.ts). Bina sanitizer ke render karna nahi —
+ * devTextHidden.test.tsx pakad lega.
+ */
+/**
  * Firebase ID-token verification for phone sign-in (server side).
  *
  * The browser gets a Firebase ID token after the SMS code is confirmed. That

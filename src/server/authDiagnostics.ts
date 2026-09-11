@@ -1,4 +1,13 @@
 /**
+ * @dev-panel-only
+ * ye module sirf developer-only `/api/auth/diagnostics` panel ka PAYLOAD banata hai (endpoint khud production me `devDiagnosticsGate` ke peeche 404 deta hai, aur client side `GoogleLoginDoctor` gate band hone par render/fetch hi nahi karta).
+ *
+ * Isliye andar ki saari copy (provider names, env-var naam, console steps,
+ * sender address) intentionally dev-facing hai — visitor tak ye pahunchta hi
+ * nahi. Static sweep (devTextHidden.test.tsx) is marker ko padh kar file ko
+ * exempt karta hai; marker hataya to test fail hoga.
+ */
+/**
  * Login-channel diagnostics: does this deployment ACTUALLY deliver?
  *
  * "OTP aa raha hai ya nahi?" cannot be answered by reading env var names — a

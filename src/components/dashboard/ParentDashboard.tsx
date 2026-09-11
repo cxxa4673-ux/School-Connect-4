@@ -13,6 +13,7 @@ import {
 } from '../ui/animations';
 // ✨ Animation: motion itself is needed for <motion.tr> table rows
 import { motion } from 'motion/react';
+import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 
 interface ParentDashboardProps {
   initialTab?: 'overview' | 'reports' | 'link' | 'tests';
@@ -106,7 +107,12 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       setAiReport(res);
     } catch (err) {
       console.error(err);
-      setReportError(String((err as Error)?.message || err || 'unknown error'));
+      // Rendered verbatim inside a role="alert" ("Report nahi ban paya — …"), so
+      // a provider/credential failure used to be read aloud to the parent.
+      const rawReportErr = String((err as Error)?.message || err || 'unknown error');
+      setReportError(
+        forViewer(rawReportErr, userFacingMessage(rawReportErr, 'report service se jawab nahi aaya.'))
+      );
     } finally {
       setIsGeneratingReport(false);
     }

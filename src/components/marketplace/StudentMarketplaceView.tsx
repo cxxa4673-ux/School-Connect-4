@@ -4,6 +4,7 @@ import { trackEvent } from '../../lib/analytics';
 import { isSafeExternalUrl, safeExternalUrl } from '../../lib/validate';
 import { ResourceItem } from '../../types';
 import { ShoppingBag, Search, Download, CreditCard, Star, FileText, BadgeCheck, X, CheckCircle2 } from 'lucide-react';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 
 type ContentFilter = 'All' | ResourceItem['contentType'];
 
@@ -129,7 +130,7 @@ export const StudentMarketplaceView: React.FC = () => {
           <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-3">
             <ShoppingBag className="w-8 h-8 text-slate-600 mx-auto" />
             <p className="text-sm font-bold text-white">Your library is empty</p>
-            <p className="text-slate-400 text-xs">Free materials land here instantly; paid ones after the (demo) checkout.</p>
+            <p className="text-slate-400 text-xs">Free materials land here instantly; paid ones appear here after checkout.</p>
             <button
               onClick={() => setTab('browse')}
               className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
@@ -301,9 +302,13 @@ export const StudentMarketplaceView: React.FC = () => {
                   <CreditCard className="w-4 h-4 text-blue-400" />
                   <span className="text-xs font-bold uppercase tracking-wider text-blue-300">Checkout</span>
                 </div>
-                <h3 className="text-base font-black text-white mt-1">Payment integration coming soon</h3>
+                <h3 className="text-base font-black text-white mt-1">
+                  {isDevPanelEnabled() ? 'Payment integration coming soon' : 'Online payments coming soon'}
+                </h3>
                 <p className="text-xs text-slate-400 mt-1">
-                  Live Razorpay / Stripe checkout is outside this demo's scope. Use the demo purchase below to add it to your library.
+                  {isDevPanelEnabled()
+                    ? "Live Razorpay / Stripe checkout is outside this demo's scope. Use the demo purchase below to add it to your library."
+                    : 'Card and UPI payments are not open yet. Confirm below to add this title to your library for now — no charge is made.'}
                 </p>
               </div>
               <button onClick={() => setConfirmItem(null)} className="text-slate-400 hover:text-white p-1" aria-label="Close">
@@ -341,7 +346,11 @@ export const StudentMarketplaceView: React.FC = () => {
                 className="flex items-center justify-center gap-2 flex-1 px-4 py-2.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-sm font-bold active:scale-[0.98] transition"
               >
                 <BadgeCheck className="w-4 h-4" />
-                {purchased.includes(confirmItem.id) ? 'Already Owned' : 'Confirm Demo Purchase'}
+                {purchased.includes(confirmItem.id)
+                  ? 'Already Owned'
+                  : isDevPanelEnabled()
+                  ? 'Confirm Demo Purchase'
+                  : 'Add to my library'}
               </button>
             </div>
           </div>

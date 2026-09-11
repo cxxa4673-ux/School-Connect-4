@@ -3,6 +3,7 @@ import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import { getWriteStatus, getWriteVersion, subscribeWriteStatus } from '../../lib/writeStatus';
 import { useApp } from '../../context/AppContext';
 import { isDemoSessionActive } from '../../lib/config';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 import {
   confirmContactLink,
   localAccountHasPassword,
@@ -594,7 +595,11 @@ export const ProfileModal: React.FC = () => {
             <div className="space-y-2">
               {linkDev && linkStage === 'code' && (
                 <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-[11px] flex items-center justify-between gap-2">
-                  <span>Demo inbox — no real {linkKind === 'email' ? 'email' : 'SMS'} is sent. Your code:</span>
+                  <span>
+                    {isDevPanelEnabled()
+                      ? `Demo inbox — no real ${linkKind === 'email' ? 'email' : 'SMS'} is sent. Your code:`
+                      : 'Your verification code:'}
+                  </span>
                   <button
                     type="button"
                     title="Tap to fill the code"
@@ -1535,7 +1540,7 @@ export const ProfileModal: React.FC = () => {
                     <>
                       {deleteDevOtp && (
                         <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-[11px] flex items-center justify-between gap-2">
-                          <span>Demo inbox — tap to fill:</span>
+                          <span>{isDevPanelEnabled() ? 'Demo inbox — tap to fill:' : 'Your code — tap to fill:'}</span>
                           <button
                             type="button"
                             title="Tap to fill the code"

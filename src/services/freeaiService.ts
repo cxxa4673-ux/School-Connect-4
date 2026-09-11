@@ -3,6 +3,7 @@
 
 import { authorizedFetch } from './serverAuth';
 import { deadlineSignal, describeNetworkError, DEFAULT_AI_TIMEOUT_MS } from './requestDeadline';
+import { AI_UNAVAILABLE, forViewer } from '../lib/userFacingError';
 
 export interface FreeaiImageResult {
   url?: string;
@@ -42,7 +43,12 @@ async function assertOk(res: Response, label: string): Promise<void> {
     throw new Error('AI features ke liye valid sign-in zaroori hai. Logout karke dobara sign-in karein (Google ya email/phone OTP se).');
   }
   if (res.status === 503) {
-    throw new Error('FREEAI_API_KEY server par configured nahi hai (.env me daalein).');
+    throw new Error(
+      forViewer(
+        'FREEAI_API_KEY server par configured nahi hai (.env me daalein).',
+        AI_UNAVAILABLE
+      )
+    );
   }
   if (res.status === 429) {
     throw new Error('Bahut saare requests ho gaye — thodi der baad try karein.');

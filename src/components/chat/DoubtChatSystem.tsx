@@ -15,6 +15,7 @@ import {
   StudentParentDirectoryItem,
 } from '../../data/mockData';
 import { isDemoUser } from '../../lib/userScope';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 import { avatarSrc } from '../../lib/avatar';
 
 export const DoubtChatSystem: React.FC = () => {
@@ -292,9 +293,13 @@ export const DoubtChatSystem: React.FC = () => {
       setIsVoiceRecording(true);
       setRecordingSeconds(0);
     } catch (err) {
-      // Microphone permission/device unavailable — clearly label it as demo.
+      // Microphone permission/device unavailable. A visitor is told what THEY can
+      // do about it; the old copy called the whole app "Demo Mode", which reads
+      // like the product is fake.
       console.warn('[voice] mic unavailable:', err);
-      setMicError('Demo Mode — real recording not available. Microphone permission is required to record a voice note.');
+      setMicError(
+        'Could not start recording. Please allow microphone access for this site (or check that a microphone is connected) and try again.'
+      );
     }
   };
 
@@ -342,12 +347,12 @@ export const DoubtChatSystem: React.FC = () => {
       const audioAttachment: ChatAttachment = {
         id: `att_voice_${Date.now()}`,
         type: 'audio',
-        title: 'Voice Note (Demo Mode — real recording not available)',
+        title: 'Voice Note',
         duration,
       };
       sendMessage(
         activeChannel.id,
-        `🎙️ Voice Note (Demo Mode — real recording not available)`,
+        `🎙️ Voice Note`,
         [audioAttachment],
         { isDoubt: activeChannel.type === 'student_teacher', subject: activeChannel.subject }
       );
@@ -557,7 +562,7 @@ export const DoubtChatSystem: React.FC = () => {
           </div>
         ) : (
           <p className="text-[10px] text-slate-500">
-            Selects a real file from this device. With Supabase configured it uploads to your storage bucket; in demo mode it uses a local preview. Max 10MB. Images, PDF, short video/audio only.
+            Choose a file from this device to send. Max 10MB — images, PDF, or a short video/audio clip.
           </p>
         )}
         {fileError && (
@@ -1162,7 +1167,11 @@ export const DoubtChatSystem: React.FC = () => {
                       {chatRealtimeStatus === 'local' ? (
                         <span
                           className="inline-flex items-center gap-1 rounded-full bg-rose-500/10 border border-rose-500/30 px-1.5 py-[1px] text-[10px] font-bold text-rose-300 shrink-0"
-                          title="No Supabase backend is configured for this build, so nothing you send is uploaded anywhere. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (docs/DEPLOY_CHECKLIST.md) for messages to reach other accounts."
+                          title={
+                            isDevPanelEnabled()
+                              ? 'No Supabase backend is configured for this build, so nothing you send is uploaded anywhere. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (docs/DEPLOY_CHECKLIST.md) for messages to reach other accounts.'
+                              : 'These messages are saved on this device only, so the other person will not receive them. Please check your connection and try again.'
+                          }
                         >
                           <span className="inline-block w-1.5 h-1.5 rounded-full bg-rose-400" />
                           This device only
@@ -1239,7 +1248,7 @@ export const DoubtChatSystem: React.FC = () => {
                       })
                     }
                     className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition"
-                    title="Audio Call (Coming Soon — real WebRTC calling not wired yet)"
+                    title={isDevPanelEnabled() ? 'Audio Call (Coming Soon — real WebRTC calling not wired yet)' : 'Audio call — coming soon'}
                   >
                     <Phone className="w-4 h-4" />
                   </button>
@@ -1255,7 +1264,7 @@ export const DoubtChatSystem: React.FC = () => {
                       })
                     }
                     className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition"
-                    title="Video Call (Coming Soon — real WebRTC calling not wired yet)"
+                    title={isDevPanelEnabled() ? 'Video Call (Coming Soon — real WebRTC calling not wired yet)' : 'Video call — coming soon'}
                   >
                     <Video className="w-4 h-4" />
                   </button>

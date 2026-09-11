@@ -71,6 +71,7 @@ import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresen
 import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive, clearDemoArtifacts } from '../lib/config';
 import { preloadFirebaseAuth } from '../firebaseClient';
 import { trackEvent } from '../lib/analytics';
+import { forViewer, userFacingMessage } from '../lib/userFacingError';
 
 /**
  * Onboarding completion is persisted per user id (D).
@@ -2168,16 +2169,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           r.status === 'accepted'
       )?.childName;
       if (fromLink) return fromLink;
-      const fromDirectory =
-        STUDENT_PARENT_DIRECTORY.find((s) => s.studentSchoolConnectId === linkedId)?.studentName ||
-        CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === linkedId)?.name;
+      // The showcase directory is a DEMO fixture. Real IDs are minted from the
+      // same `SC-STU-1000..9999` space it occupies, so an ungated lookup let a
+      // real parent whose child's ID collided with a seeded one see the FIXTURE's
+      // name as their own child. Gate it to demo sessions; a real user falls
+      // through to the code, which is the honest "name unknown yet" answer.
+      const fromDirectory = isDemoUser(currentUser)
+        ? STUDENT_PARENT_DIRECTORY.find((s) => s.studentSchoolConnectId === linkedId)?.studentName ||
+          CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === linkedId)?.name
+        : undefined;
       if (fromDirectory) return fromDirectory;
       // Linked but name unknown (e.g. fresh link on another device): show the
       // code rather than a wrong name.
       return linkedId;
     }
     return currentUser.role === 'parent' ? 'your child' : currentUser.name;
-  }, [currentUser.linkedChildIds, currentUser.sentChildRequests, currentUser.name, currentUser.role]);
+  }, [currentUser, currentUser.linkedChildIds, currentUser.sentChildRequests, currentUser.name, currentUser.role]);
 
   // -------------------------------------------------------------------------
   // Boot session restore. (Demo mode has been removed.)
@@ -4288,7 +4295,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const why = String((err as Error)?.message || 'the AI service did not respond').slice(0, 160);
       addAIMessage({
         sender: 'ai',
-        text: `That request did not go through — ${why}. Ask again, or set GEMINI_API_KEY / FREEAI_API_KEY in .env and restart the server.`,
+        // The env-var instruction is for whoever runs the server; a student only
+        // needs to know it was not their prompt and that they can ask again.
+        text: forViewer(
+          `That request did not go through — ${why}. Ask again, or set GEMINI_API_KEY / FREEAI_API_KEY in .env and restart the server.`,
+          `That request did not go through — ${userFacingMessage(why, 'the AI service did not respond')}. Please ask again in a moment.`
+        ),
       });
     } finally {
       setIsAILoading(false);

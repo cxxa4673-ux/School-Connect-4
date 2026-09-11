@@ -163,7 +163,7 @@ export const StudyAnalyticsView: React.FC = () => {
           </h1>
           <p className="text-xs text-slate-300 max-w-2xl">
             Heatmap calendar, time tracking and pattern analysis — all computed from your real sessions and
-            finished CBT attempts, never from seeded numbers.
+            finished CBT attempts.
           </p>
         </div>
 
