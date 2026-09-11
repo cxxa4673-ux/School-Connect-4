@@ -22,6 +22,11 @@ export function renderTex(tex: string, displayMode: boolean, key: string | numbe
       throwOnError: false,
       displayMode,
       strict: false,
+      // Model output goes straight into innerHTML here. trust:false is KaTeX's
+      // default today; pinning it means a future default change cannot turn an
+      // AI-authored \href into a scriptable link on a student's screen.
+      trust: false,
+      maxExpand: 1000,
     });
     if (displayMode) {
       return (
