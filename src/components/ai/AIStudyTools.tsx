@@ -48,6 +48,7 @@ import { copyText } from '../../lib/clipboard';
 import { AnimatedButton, PageLoadFade, StaggerItem, StaggerList, buttonSpring, cardSpring } from '../ui/animations';
 import type { SubjectName } from '../../types';
 import { isDevPanelEnabled } from '../../lib/devPanel';
+import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../../lib/userFacingError';
 
 /**
  * AI Study Tools — the main AI surface of the AI Tools page.
@@ -633,7 +634,13 @@ export const AIStudyTools: React.FC = () => {
       // A cancelled request is not a failure: the student asked for something
       // else (or left the page). Never overwrite the new answer with its error.
       if ((err as Error)?.name === 'AbortError') return;
-      setError(String((err as Error)?.message || err));
+      // Raw exception text reaches `{error}` in a role="alert" below. It can
+      // carry the provider's own wording — a missing API key, a quota notice, a
+      // model name — which is deployer information, not something a student
+      // asked for. Dev panel keeps the full detail; the visitor gets the clean
+      // sentence.
+      const raw = String((err as Error)?.message || err);
+      setError(forViewer(raw, userFacingMessage(raw, AI_UNAVAILABLE)));
     } finally {
       if (inFlightRef.current === controller) inFlightRef.current = null;
       setBusy(false);
@@ -694,9 +701,17 @@ export const AIStudyTools: React.FC = () => {
         return URL.createObjectURL(blob);
       });
     } catch (err) {
-      // Show what actually went wrong (missing key, quota, unknown model) —
-      // a generic "check your key" message sent people chasing the wrong thing.
-      setError(`Audio nahi ban paya — ${String((err as Error)?.message || err)}`);
+      // The raw cause (missing key, quota, unknown model) is exactly what the
+      // person running the server needs and exactly what a student does not —
+      // "set FREEAI_API_KEY" sent learners chasing a key they cannot see. Keep
+      // the detail behind the dev gate.
+      const rawTts = String((err as Error)?.message || err);
+      setError(
+        forViewer(
+          `Audio nahi ban paya — ${rawTts}`,
+          `Audio nahi ban paya — ${userFacingMessage(rawTts, 'thodi der baad phir koshish karein.')}`
+        )
+      );
     } finally {
       setSpeaking(false);
     }

@@ -6,6 +6,7 @@ import { isDemoUser } from '../../lib/userScope';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { computeStreak, dayKey, formatMinutes, timeAgo } from '../../lib/studyKit';
 import { copyText } from '../../lib/clipboard';
+import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import {
   UserPlus,
   Users,
@@ -130,7 +131,16 @@ export const FriendsView: React.FC = () => {
         setNameInput('');
       }
     } catch (err) {
-      setFeedback({ kind: 'err', text: `Could not check that ID: ${(err as Error)?.message || 'unexpected error'}` });
+      // `{feedback.text}` renders raw, and a thrown lookup error can carry the
+      // backend's own wording (credentials, table names, RLS denials).
+      const rawWhy = String((err as Error)?.message || 'unexpected error');
+      setFeedback({
+        kind: 'err',
+        text: forViewer(
+          `Could not check that ID: ${rawWhy}`,
+          `Could not check that ID: ${userFacingMessage(rawWhy, 'unexpected error')}`
+        ),
+      });
     } finally {
       setBusy(false);
     }

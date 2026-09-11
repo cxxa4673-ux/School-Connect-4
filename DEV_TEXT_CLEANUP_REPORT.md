@@ -1,7 +1,7 @@
-# Dev / Demo / Diagnostic Text Cleanup — Poori List
+# Dev / Demo / Diagnostic Text Cleanup — Poori List (95 findings)
 
 **Date:** 2026-09-11 · **Branch:** `arena/01a091f5-school-connect-4`
-**Result:** 788/788 tests pass · `tsc --noEmit` clean · `npm run build` clean
+**Result:** 815/815 tests pass (74 files) · `tsc --noEmit` clean · `npm run build` clean
 
 ---
 
@@ -231,6 +231,69 @@ multi-line concatenation bhi pakdi jaaye.
 
 ---
 
+## 8c. DOOSRA PASS — jo pehle miss hua tha (7 findings)
+
+Pehla pass *dev-marker strings* dhoondhta tha ("Supabase", "VITE_", "demo", "API key"…).
+Ye 7 cheezein us jaal me nahi phansti, kyunki inme koi marker word tha hi nahi —
+ye **raw exception text** aur **hardcoded domain** the, jo runtime par bante hain.
+
+| # | Jagah | Kya dikhta tha | Ab |
+|---|---|---|---|
+| 86 | `ai/AIStudyTools.tsx:636` | `setError(err.message)` → `{error}` ek `role="alert"` me raw print. Provider ka apna wording ("API key not configured", quota, model name) seedha student ko | `forViewer(raw, userFacingMessage(raw, AI_UNAVAILABLE))` — dev panel ko full detail, visitor ko saaf line |
+| 87 | `ai/AIStudyTools.tsx:699` | ``setError(`Audio nahi ban paya — ${err.message}`)`` — comment khud kehta tha "missing key, quota, unknown model" dikhao | wahi gate; user ko `Audio nahi ban paya — thodi der baad phir koshish karein.` |
+| 88 | `ai/ConnectAIAssistant.tsx:397` | Raw cause **chat bubble me** interpolate hota tha — 3 role-specific messages me `(${why})`. Parent/teacher/student sab ko server ka error padhna padta | `why` ab `forViewer()` se banta hai |
+| 89 | `dashboard/ParentDashboard.tsx:109` | `setReportError(err.message)` → screen par `Report nahi ban paya — {reportError}` | gate + Hinglish fallback |
+| 90 | `social/FriendsView.tsx:133` | ``setFeedback({text: `Could not check that ID: ${err.message}`})`` → `{feedback.text}` raw. Supabase RLS denial / table name tak pahunch sakta tha | gate |
+| 91 | `utils/whatsappShare.ts:28` | `const APP_URL = 'https://school-connect-4.vercel.app'` — **10 alag WhatsApp templates** ke end me yahi link jaata tha. Custom domain par deploy karte hi har invite purane address par | naya `src/lib/appUrl.ts` — runtime origin, `VITE_APP_URL` override, loopback par fallback |
+| 92 | `utils/pdfExport.ts:252` | Har exported PDF ke footer me wahi hardcoded domain print hota tha | `${getAppHost()}` |
+
+### Ye sirf "text" nahi the — 3 asli data bug bhi mile
+
+Demo fixtures (`CLASSMATE_DIRECTORY`, `STUDENT_PARENT_DIRECTORY`, `TEACHERS_DIRECTORY`,
+`TEACHER_CLASSES`) **teen jagah bina demo-gate ke** real accounts ke liye resolve ho
+rahe the. Collision theoretical nahi hai:
+
+```ts
+// authService.ts:848 — real ID kaise banta hai
+schoolConnectId: `SC-STU-${Math.floor(1000 + Math.random() * 9000)}`
+```
+
+Fixtures usi 4-digit space me hain, aur `isValidIdFormat()` har fixture ID ko ek
+valid **real** ID maanta hai. ~9000 possible suffix — kuch sau users wali school me
+takkar lagbhag tay hai.
+
+| # | Jagah | Asli nuksaan |
+|---|---|---|
+| 93 | `context/StudyContext.tsx:926` | `directory ? null : await findProfileBySchoolConnectId(code)` — fixture hit hone par **backend lookup poora skip**. Friend request fixture ke id/name/avatar par file hoti, aur **asli insaan ko kabhi pahunchti hi nahi** |
+| 94 | `context/AppContext.tsx:2173` | `childDisplayName` fixture se naam uthata — ek **real parent ko apne bachche ki jagah demo fixture ka naam** dikhta. Upar ka comment dawa karta tha "nothing renders a hardcoded demo name" |
+| 95 | `chat/AddParentModal.tsx:186` | `TEACHER_CLASSES` filter chips sabko dikhte ("Class 12-A (JEE Alpha)", studentCount 45…) — directory gate thi, chips nahi. Real user fake coaching batches dekh raha tha jo ek khaali list filter karte |
+
+Saath me `social/FriendsView.tsx` ko **defense-in-depth** diya: `suggestions` memo aur
+`directoryFor` helper sirf *render site* par gate the. Ab computation par `[]`/`undefined`
+return karte hain, matlab real account seeded arrays ko **chhoota hi nahi** — aage koi
+doosra render path jud jaaye to bhi leak nahi hoga.
+
+### Naye guards (2 files, 20 tests)
+
+- `src/lib/__tests__/rawErrorRender.test.ts` — poore render layer (`src/components`,
+  `src/context`) ko scan karta hai: koi bhi raw `err.message` capture ya to capture site
+  par sanitize ho, ya uske **har** render site par. Allowlist 3 entries par pinned
+  (`AuthForm` render-time sanitize karta hai, `AppContext` ka `reason` sirf
+  `console.warn` tak jaata hai) aur cap ≤4 hai.
+  **Mutation-verified**: `ParentDashboard` ka fix revert karne par test 2 jagah fail hua
+  exact `file:line` ke saath — guard asli hai, decorative nahi.
+- `src/lib/__tests__/demoDirectoryGate.test.ts` — aathon directory consumers me har
+  reference `isDemoUser` guard ke andar hona chahiye; teeno fixes shape se pinned;
+  aur **collision premise** khud assert hota hai (fixture IDs `isValidIdFormat` pass
+  karte hain + generator ki range 1000..9999 me hain).
+
+### Do cheezein jaanch ke chhodi gayin (leak nahi thi)
+
+- `auth/AuthCard.tsx:306-319` — Firebase console steps aur `VITE_SUPABASE_*` naam
+  pehle se `<DevOnly>` (L305-321) ke andar the. Pehle pass me hi ho chuka tha.
+- `context/AppContext.tsx:1777` — `reason` sirf `console.warn` tak jaata hai,
+  `hardSignOutDeadSession()` me. Screen par kabhi nahi.
+
 ## 9. Kya NAHI chheda (jaan-boojh kar)
 
 - **`console.warn/info` dev logs** (`main.tsx` ka LOCAL-mode warning, `storage.ts`,
@@ -252,7 +315,7 @@ multi-line concatenation bhi pakdi jaaye.
 
 ```
 npx tsc --noEmit                         → clean
-npx vitest run                           → 71 files, 788 tests PASS  (baseline 69/775)
+npx vitest run                           → 74 files, 815 tests PASS  (baseline 69/775)
 npm run build                            → vite + esbuild clean
 NODE_ENV=production node dist/server.cjs
   curl /api/auth/diagnostics             → 404 ✅ (pehle 200 tha, tumhara Gmail leak karta tha)

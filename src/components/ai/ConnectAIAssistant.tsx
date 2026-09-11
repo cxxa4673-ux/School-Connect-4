@@ -35,6 +35,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { learnerAiContext } from '../../lib/studyKit';
+import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 
 export const ConnectAIAssistant: React.FC = () => {
   const {
@@ -394,7 +395,12 @@ export const ConnectAIAssistant: React.FC = () => {
     } catch (err) {
       // Honest, role-aware offline fallback — never invent a score or accuracy,
       // and say *why* the call failed instead of a generic "try again".
-      const why = String((err as Error)?.message || 'the AI service did not respond').slice(0, 160);
+      // `why` is interpolated straight into the chat bubble below, and the raw
+      // cause can name the missing provider key or a quota limit — deployer
+      // information a student cannot act on. Dev panel keeps the full text; the
+      // bubble gets the clean reason.
+      const rawWhy = String((err as Error)?.message || 'the AI service did not respond').slice(0, 160);
+      const why = forViewer(rawWhy, userFacingMessage(rawWhy, 'the AI service did not respond'));
       let fallbackText = `I'm having trouble reaching the AI service right now (${why}), but I can still guide you for ${currentExam}. Try: (1) review your last mock's incorrect questions topic-by-topic, (2) spend 20 minutes on spaced revision of those topics, and (3) attempt a short booster test. Tap "Diagnose My Mistakes" above once you've taken a mock.`;
       if (currentUser.role === 'parent') {
         fallbackText = `I couldn't reach the AI service just now (${why}). Once back online I can analyse ${childDisplayName}'s recent ${currentExam} tests and pinpoint weak chapters. In the meantime, encourage consistent revision and adequate sleep — steady daily practice beats last-minute cramming.`;
