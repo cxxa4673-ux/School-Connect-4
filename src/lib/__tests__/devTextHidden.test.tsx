@@ -77,6 +77,7 @@ const DOWNSTREAM_FILES: string[] = [
   'src/server/firebaseStorage.ts',
   'src/server/smsSender.ts',
   'src/services/authService.ts',
+  'src/services/freeaiStudyService.ts',
   'src/services/phoneAuthService.ts',
 ];
 

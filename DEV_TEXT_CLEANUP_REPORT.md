@@ -1,7 +1,7 @@
-# Dev / Demo / Diagnostic Text Cleanup — Poori List (122 findings)
+# Dev / Demo / Diagnostic Text Cleanup — Poori List (127 findings)
 
 **Date:** 2026-09-11 · **Branch:** `arena/01a091f5-school-connect-4`
-**Result:** 830/830 tests pass (75 files) · `tsc --noEmit` clean · `npm run build` clean
+**Result:** 834/834 tests pass (75 files) · `tsc --noEmit` clean · `npm run build` clean
 
 ---
 
@@ -408,6 +408,43 @@ sakte the. Ye baat test me pin kar di gayi hai: agar koi nayi 5xx factory jude t
 fail hoga aur allowlist dobara sochni padegi. **4xx factories (400/401/403/404/413/429)
 message seedha bhejte hain** — wo allowed nahi.
 
+## 8e. CHAUTHA STAGE — service layer + `main` merge ke baad (5 findings)
+
+PR #45 merge ho chuka tha, aur uske **baad** `main` me PR #44 (kisi doosre session ka
+"AI 401 fix") aaya. Maine `origin/main` ko apni branch me merge kiya — warna naya PR
+kholne par diff PR #44 ka kaam ulta dikhta. Merge clean tha (`freeaiService.ts`
+auto-merge: mera choke-point gate aur unka `authorizedFetch` dono intact).
+
+Uske baad **wahi scans dobara** chalaye, ab PR #44 ke chhue hue files par bhi. Ye mila:
+
+| # | Jagah | Kya leak tha | Ab |
+|---|---|---|---|
+| 123 | `services/aiService.ts:243` | `askAI()` return karta `{ text: \`AI se jawab nahi mila — ${why}\`, error: why }` — `why` **raw**. `text` AI chat bubble me render hota hai, aur `askAI`/`generateStudyHelp`/`solveDoubt` exported public API hain, to koi bhi caller cause verbatim chaap deta | dono fields `forViewer()` se; raw cause pehle hi `console.error` me jaata hai |
+| 124 | `components/layout/SyncErrorBanner.tsx:42` | **Sabse visible leak.** Banner chaapta tha: `Sync issues: chat_messages (+2 more) — <raw Supabase error>`. Wo error `recordCollectionError(table, error.message)` se aata hai — matlab RLS denial, `column questions_safe.deleted_at does not exist`, PostgREST hint. File ka apna docblock kehta hai ye banner "permanent … over the app" pin ho sakta hai, to **poora app ek database-schema aur migration-state report ke neeche chalta** | `userFacingMessage()` se sanitize; table naam ko area label banaya (`chat_messages` → "chat messages", `questions` → "the question bank"), dev panel ko asli naam milta rahe |
+| 125 | `components/chat/DoubtChatSystem.tsx:420` | `setFileError(uploaded.error)` → `{fileError}` raw render (line 570). Is file me `displayError` import hi nahi tha | `displayError(uploaded.error, 'File could not be attached.')` |
+| 126 | `services/requestDeadline.ts:35` | `describeNetworkError()` — message khud visitor ke liye likha hai ("Internet check karke retry karein") par usme raw `reason` bracket me jod deta tha | `forViewer()`; cause poora dev-detail nikla to brackets hi nahi aate (khaali `()` se behtar) |
+| 127 | `services/freeaiStudyService.ts:131` | Raw network reason throw karta hai | **Jaanch ke chhoda** — iska ek hi caller hai (`AIStudyTools.tsx:612`) jo `forViewer()` lagata hai, aur StudyContext bhi. Repo ke established pattern ke mutabik `@dev-text-gated-downstream` marker + reason de diya, pinned list me add kiya |
+
+### Guard ka scope gap — asli wajah ye leaks kaise bache
+
+`rawErrorRender.test.ts` sirf `src/components` + `src/context` scan karta tha, aur uska
+walk sirf `.tsx` uthata tha. **`src/services` poora bahar tha** — isliye #123 aur #127
+dono invisible the. Ye tab hi pakda gaya jab ek *unrelated* PR ne un files ko chhua
+aur maine scan dobara chalaya.
+
+Ab:
+- `SCAN_DIRS` me `src/services` add, aur walk `.ts` bhi uthata hai.
+- Service files ke liye rule alag hai: wahan koi JSX nahi hota, isliye "render site
+  par sanitize" wala raasta exist hi nahi karta. Ek service ya to **capture site par**
+  sanitize kare, ya `@dev-text-gated-downstream` marker rakhe (jiska reason likhna
+  zaroori hai, aur jiski list `devTextHidden.test.tsx` me exact-match pinned hai —
+  matlab koi file chup-chaap opt-out nahi kar sakti).
+- **Mutation-verified**: `aiService` ka fix revert karne par naya test fail hua.
+
+Empirical scan `src/services` par: 57 raw-error captures, 40 already gated/marked,
+17 unmarked — unme se 12 `dataService.ts` me internal detection (`isRowLevelRejection`,
+`parseMissingColumn`) ya `console.warn` the, aur 5 asli render-path (#123-127).
+
 ## 9. Kya NAHI chheda (jaan-boojh kar)
 
 - **`console.warn/info` dev logs** (`main.tsx` ka LOCAL-mode warning, `storage.ts`,
@@ -429,7 +466,7 @@ message seedha bhejte hain** — wo allowed nahi.
 
 ```
 npx tsc --noEmit                         → clean
-npx vitest run                           → 75 files, 830 tests PASS  (baseline 69/775)
+npx vitest run                           → 75 files, 834 tests PASS  (baseline 69/775)
 npm run build                            → vite + esbuild clean
 NODE_ENV=production node dist/server.cjs
   curl /api/auth/diagnostics             → 404 ✅ (pehle 200 tha, tumhara Gmail leak karta tha)

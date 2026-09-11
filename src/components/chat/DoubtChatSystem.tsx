@@ -5,6 +5,7 @@ import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationC
 import { AudioPlayerBubble } from './AudioPlayerBubble';
 import { MediaLightboxModal } from './MediaLightboxModal';
 import { refreshUploadUrl, uploadChatFile, validateUploadFile } from '../../services/uploadService';
+import { displayError } from '../../lib/userFacingError';
 import { AddClassmateModal } from './AddClassmateModal';
 import { AddTeacherModal } from './AddTeacherModal';
 import { AddParentModal } from './AddParentModal';
@@ -417,7 +418,10 @@ export const DoubtChatSystem: React.FC = () => {
     const uploaded = selectedFile ? await uploadChatFile(selectedFile) : null;
     if (uploaded && uploaded.ok === false) {
       setIsUploadingAttachment(false);
-      setFileError(uploaded.error || 'File could not be attached.');
+      // `{fileError}` renders raw below. uploadService hands back whatever the
+      // server or the FileReader threw, which can name a credential or a storage
+      // path — the visitor only needs to know the attach failed.
+      setFileError(displayError(uploaded.error, 'File could not be attached.'));
       return;
     }
     const realUrl = uploaded?.url || '';
