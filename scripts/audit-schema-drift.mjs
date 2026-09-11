@@ -16,6 +16,9 @@
  *   node scripts/audit-schema-drift.mjs            # migrations/ vs the code
  *   node scripts/audit-schema-drift.mjs --setup    # dashboard_setup.sql vs the code
  *
+ * Covers TABLE_MAP/WRITABLE_COLUMNS (dataService) AND the tables written
+ * directly by their own services (calls, profiles.preferences).
+ *
  * Exit code: 0 = no drift, 1 = drift found.
  */
 
@@ -41,8 +44,16 @@ function addCol(table, col, type) {
 }
 
 for (const file of files) {
-  // Block comments contain prose that mentions column names — strip it.
-  const sql = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  // Comments contain prose that mentions column names — strip both kinds.
+  //
+  // `--` line comments MUST go too, not just `/* */`: a column that follows a
+  // comment ends up in the same comma-separated chunk as that comment, and the
+  // chunk then starts with `--`, so it never matched the column regex. That
+  // silently dropped real columns (e.g. `calls.kind`, which sits directly under
+  // `-- 'audio' | 'video'`) and reported them as missing.
+  const sql = readFileSync(file, 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/--[^\n]*/g, '');
   let m;
 
   // CREATE TABLE [IF NOT EXISTS] name ( ... );
@@ -117,6 +128,31 @@ const EXTRA = {
   profiles: ['preferences'], // src/lib/preferences.ts (migration 020)
 };
 
+/**
+ * Tables that are NOT in TABLE_MAP because they are written by a dedicated
+ * service rather than dataService — the call schema
+ * (src/services/callService.ts, migration 025) above all.
+ *
+ * They still have to exist. Without this list the guard would report CLEAN on a
+ * `dashboard_setup.sql` that never created `calls`, and calling would fail at
+ * runtime with `relation "calls" does not exist` — the exact blind spot that let
+ * migrations 020 and 021 go missing for weeks.
+ */
+const REQUIRED_TABLES = {
+  calls: [
+    'id', 'channel_id', 'kind', 'status', 'caller_id', 'caller_name',
+    'institution_id', 'created_at', 'answered_at', 'ended_at',
+    'duration_seconds', 'end_reason',
+  ],
+  call_participants: [
+    'id', 'call_id', 'user_id', 'user_name', 'user_role', 'role', 'state',
+    'is_muted', 'is_video_on', 'joined_at', 'left_at', 'created_at',
+  ],
+  call_signals: [
+    'id', 'call_id', 'from_user_id', 'to_user_id', 'kind', 'payload', 'created_at',
+  ],
+};
+
 // ---- Report -----------------------------------------------------------------
 const source = useSetup ? 'supabase/dashboard_setup.sql' : `${MIG_DIR}/*.sql`;
 console.log(`\nSchema drift audit — frontend vs ${source}\n${'-'.repeat(60)}`);
@@ -140,6 +176,24 @@ for (const [key, fields] of Object.entries(writable)) {
     problems += missing.length;
   } else {
     console.log(`✅ ${key.padEnd(24)} -> ${table.padEnd(26)} ${wanted.length} columns ok`);
+  }
+}
+
+// Tables no collection maps to, but the app still reads/writes directly.
+for (const [table, columns] of Object.entries(REQUIRED_TABLES)) {
+  const db = schema.get(table);
+  if (!db) {
+    console.log(`\n❌ ${table}: TABLE MISSING ENTIRELY (migration 025 not applied)`);
+    problems++;
+    continue;
+  }
+  const missing = columns.filter((c) => !db.has(c));
+  if (missing.length) {
+    console.log(`\n❌ ${table}: ${missing.length} column(s) missing`);
+    for (const c of missing) console.log(`     - ${c}`);
+    problems += missing.length;
+  } else {
+    console.log(`✅ ${'(direct)'.padEnd(24)} -> ${table.padEnd(26)} ${columns.length} columns ok`);
   }
 }
 

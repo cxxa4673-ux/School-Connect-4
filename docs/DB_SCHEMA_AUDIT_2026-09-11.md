@@ -240,9 +240,17 @@ Isme hai: `profiles.preferences`, 3 × `institution_id`, backfill, 3 triggers,
 > khud save ho jaata tha. Bucket **private** rehta hai (server signed URL deta
 > hai), to permanent public listing ka risk nahi.
 
-### `supabase/dashboard_setup.sql` — 020 aur 021 ab include hain
+### `supabase/dashboard_setup.sql` — ab 020, 021, 024(bucket) aur 025 sab included
 
-Ab fresh project sahi banta hai. Order: … 019 → **020 → 021** → 022 → 023.
+Ab fresh project sahi banta hai. Order:
+
+```
+… 019 → 020 → 021 → 022 → 023 → 024 (uploads bucket) → 025 (call schema)
+```
+
+Pehle is script me **020, 021, uploads bucket aur 025 — chaaron** missing the.
+Script bina error ke chal jaati thi, isliye kisi ko pata hi nahi chalta. Ab
+`npm run check:schema -- --setup` in sabko cover karta hai.
 
 ### `scripts/audit-schema-drift.mjs` + `npm run check:schema`
 
