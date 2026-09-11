@@ -64,7 +64,21 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
+
+/** The page asks /api/ai/status once so it can warn before the student waits. */
+function stubAiStatus(payload: unknown) {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url: any) => {
+      if (String(url).includes('/api/ai/status')) {
+        return { ok: true, json: async () => payload } as unknown as Response;
+      }
+      throw new Error(`unexpected fetch: ${url}`);
+    })
+  );
+}
 
 describe('AIStudyTools', () => {
   it('builds the subject list from the student’s own data', () => {
@@ -103,6 +117,20 @@ describe('AIStudyTools', () => {
       expect(after.value).toBe('Computer Science');
       expect(Array.from(after.options).map((o) => o.value)).toContain('Computer Science');
     });
+  });
+
+  it('warns up front when no AI provider is configured on the server', async () => {
+    stubAiStatus({ configured: false });
+    render(<AIStudyTools />);
+    await waitFor(() => expect(screen.getByText(/AI is server par abhi configured nahi hai/)).toBeTruthy());
+  });
+
+  it('stays quiet when a provider is configured', async () => {
+    stubAiStatus({ configured: true, model: 'qwen7b' });
+    render(<AIStudyTools />);
+    // Give the status call a chance to land before asserting it said nothing.
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.queryByText(/AI is server par abhi configured nahi hai/)).toBeNull();
   });
 
   it('sends the chosen tool, subject, level and topic to the server route', async () => {

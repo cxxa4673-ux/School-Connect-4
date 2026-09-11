@@ -482,6 +482,12 @@ export const AIStudyTools: React.FC = () => {
   const [busy, setBusy] = useState(false);
   /** Controller for the request currently in flight (if any). */
   const inFlightRef = useRef<AbortController | null>(null);
+  /**
+   * Whether the server actually has a working AI provider. Without this the
+   * student only finds out after clicking Generate and waiting — so the page
+   * asks once, quietly, and says so up front when nothing is configured.
+   */
+  const [aiStatus, setAiStatus] = useState<{ configured: boolean; model?: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<StudyResult | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
@@ -633,6 +639,23 @@ export const AIStudyTools: React.FC = () => {
   };
 
   useEffect(() => () => inFlightRef.current?.abort(), []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10_000);
+    fetch('/api/ai/status', { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.configured === 'boolean') {
+          setAiStatus({ configured: Boolean(data.configured), model: typeof data.model === 'string' ? data.model : undefined });
+        }
+      })
+      .catch(() => {
+        /* The status line is a courtesy — never let it break the page. */
+      })
+      .finally(() => clearTimeout(timer));
+    return () => controller.abort();
+  }, []);
 
   const copyResult = async () => {
     if (!resultText) return;
@@ -969,6 +992,17 @@ export const AIStudyTools: React.FC = () => {
             </select>
           </div>
         </div>
+
+        {aiStatus && !aiStatus.configured && (
+          <p
+            role="status"
+            className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-amber-200"
+          >
+            AI is server par abhi configured nahi hai — Generate dabane par jawab nahi aayega. Admin ko
+            <code className="mx-1 font-mono text-amber-100">FREEAI_API_KEY</code> (ya GEMINI_API_KEY / NVIDIA_API_KEY)
+            .env me set karke server restart karna hoga.
+          </p>
+        )}
 
         {/* Topic */}
         <div>
