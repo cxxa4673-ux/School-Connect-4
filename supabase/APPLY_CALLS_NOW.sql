@@ -18,7 +18,9 @@
 --
 -- YE FILE KYA KARTI HAI
 --   * `uploads` storage bucket (agar nahi hai to) — voice notes ke liye,
---     PRIVATE rakha gaya hai (public bucket = sab purane uploads enumerable)
+--     PRIVATE banaya gaya hai (public bucket = har purana upload kisi bhi link
+--     wale ke liye hamesha khula). PUBLIC chahiye to section 0 me `false` ko
+--     `true` kar do — dono tarah app chalta hai.
 --   * `calls`, `call_participants`, `call_signals` + indexes
 --   * RLS policies (TO authenticated)
 --   * tables ko `supabase_realtime` publication me daalna — iske bina doosra
@@ -50,6 +52,18 @@ END $$;
 
 -- ----------------------------------------------------------------------------
 -- 0. uploads bucket (voice notes / attachments) — 024 se liya, idempotent
+--
+-- PUBLIC ya PRIVATE?  Niche `false` likha hai = PRIVATE (recommended).
+--   * App kahin bhi getPublicUrl use nahi karta — sab kuch SIGNED URL se chalta
+--     hai (server.ts:4752), aur signed URL private bucket me bhi kaam karta hai.
+--     Isliye private rakhne se kuch nahi tootega, purane uploads sirf
+--     authorized users ko milenge.
+--   * Phir bhi PUBLIC chahiye to niche `false` ki jagah `true` kar do — app
+--     waise bhi chalega (signed URL public bucket par bhi valid hota hai).
+--     Farq sirf itna: public me link milte hi wo hamesha ke liye chal jata hai.
+--   * NOTE: agar bucket PEHLE SE maujood hai to ye block use CHHOTA nahi karega
+--     (ON CONFLICT DO NOTHING). Public/private badalna ho to dashboard se karo:
+--     Storage → buckets → uploads → "Public" toggle.
 -- ----------------------------------------------------------------------------
 DO $$
 BEGIN
