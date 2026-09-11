@@ -42,7 +42,7 @@ import {
   TeacherDirectoryItem,
   StudentParentDirectoryItem,
 } from '../data/mockData';
-import { signup, signin, signout, signInWithGoogle, signInWithGithub, restoreLocalSession, clearSession, ensureProfile, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, patchLocalProfileById, SignupPayload, AuthResult } from '../services/authService';
+import { signup, signin, signout, signInWithGoogle, signInWithGithub, restoreLocalSession, clearSession, ensureProfile, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, patchLocalProfileById, hasLocalFallbackSession, markSessionSupabaseBacked, upgradeLocalSessionToSupabase, SignupPayload, AuthResult } from '../services/authService';
 import { requestParentLink, respondParentLink } from '../services/parentLinkService';
 import { VIEW_PARAM, syncViewToUrl, viewFromUrl } from '../lib/viewRoute';
 import { sendAIChatMessage } from '../services/aiService';
@@ -196,6 +196,25 @@ interface AppContextType {
   // Auth (real via Supabase when configured; local demo fallback otherwise)
   isAuthLoading: boolean;
   isAuthenticated: boolean;
+  /**
+   * WHAT the signed-in shell is backed by.
+   *   'supabase' → a real Supabase JWT: every server-backed feature works.
+   *   'local'    → a device-only session (a Google/phone sign-in whose server
+   *                bridge could not mint a Supabase token). The user stays
+   *                signed in and `upgradeLocalSessionToSupabase()` keeps trying
+   *                to repair it in the background — this is NEVER a reason to
+   *                log them out (that was the auto-logout loop).
+   *   'none'     → signed out.
+   */
+  sessionBacking: 'supabase' | 'local' | 'none';
+  /**
+   * True while a signed-in shell has no Supabase session behind it, i.e. the
+   * repair attempts have not succeeded yet. The UI says so honestly instead of
+   * letting every server-backed feature fail with a mystery error.
+   */
+  isSessionDegraded: boolean;
+  /** Ask for the silent Supabase-session repair again right now. */
+  retrySessionUpgrade: () => Promise<boolean>;
   registerAccount: (payload: SignupPayload) => Promise<AuthResult>;
   loginAccount: (email: string, password: string) => Promise<AuthResult>;
   /** Push a successful AuthResult (password / Google / email code / login OTP) into app state. */
@@ -507,12 +526,42 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isAuthLoading, setIsAuthLoading] = useState<boolean>(true);
 
   // Real authentication flag — true only after a successful sign-in / sign-up.
-  // In Supabase mode a `mode:'local'` sc_auth_session is NOT authentication (it
-  // has no Supabase token), so it must not flip this flag on. The real Supabase
-  // session is applied by subscribeAuth / ensureProfile after mount.
+  // The INITIAL value is deliberately conservative in Supabase mode: the boot
+  // effect below decides what the visitor actually has (a real Supabase session,
+  // a device-only fallback session, or nothing) and stamps `sessionBacking`.
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() =>
     getStorageModeFromConfig() === 'supabase' ? false : !!restoreLocalSession()
   );
+
+  /**
+   * WHAT the signed-in shell is backed by (see AppContextType.sessionBacking).
+   *
+   * The bug this exists to prevent — "website apne aap logout ho jaata hai":
+   * the shell said "signed in" while nothing server-verifiable existed, and the
+   * session watchdog read that exact state as "the server rejected this
+   * session" and logged the user out. Both readings were defensible on their
+   * own. Only an explicit record of WHICH KIND of session we hold makes the two
+   * agree, so the watchdog can never again mistake a device-only session for a
+   * dead account.
+   */
+  const [sessionBacking, setSessionBacking] = useState<'supabase' | 'local' | 'none'>(() =>
+    getStorageModeFromConfig() === 'supabase' ? 'none' : restoreLocalSession() ? 'local' : 'none'
+  );
+  /** Mirror for interval/event closures, which must read the LATEST value. */
+  const sessionBackingRef = useRef(sessionBacking);
+  /** Signed in on this device but no Supabase session behind it (yet). */
+  const [isSessionDegraded, setIsSessionDegraded] = useState(false);
+
+  /** One place sets all three, so they can never disagree. */
+  const noteSessionBacking = (kind: 'supabase' | 'local' | 'none') => {
+    // Ref first: a watchdog tick can run before React re-renders.
+    sessionBackingRef.current = kind;
+    setSessionBacking(kind);
+    // "Degraded" means: this build HAS a Supabase backend, but this session does
+    // not. In local mode (no backend configured) a device session is the whole
+    // story — nothing is degraded and no banner should claim otherwise.
+    setIsSessionDegraded(kind === 'local' && getStorageModeFromConfig() === 'supabase');
+  };
 
   // Seed from the address bar so a refresh or a shared link lands on the right
   // screen instead of always resetting to the dashboard.
@@ -1686,6 +1735,68 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   // ---------------------------------------------------------------------------
+  // Silent session repair — "device-only session → real Supabase session".
+  //
+  // A Google/phone sign-in whose server bridge could not mint a Supabase token
+  // leaves the app signed in with nothing server-verifiable behind it. That is
+  // a REPAIRABLE state, not a dead account: Firebase still holds the verified
+  // identity, so `upgradeLocalSessionToSupabase()` can re-run the bridge with a
+  // fresh ID token. Until it succeeds the user keeps working on this device —
+  // the app must never log them out for it (that was the auto-logout loop).
+  // ---------------------------------------------------------------------------
+
+  /** Is the signed-in shell backed only by a device-local session? */
+  const isLocalBackedShell = (): boolean => {
+    if (getStorageModeFromConfig() !== 'supabase') return false;
+    // Both sources: what THIS mount decided, and what is actually in storage (a
+    // session another tab — or an older build — wrote).
+    return sessionBackingRef.current === 'local' || hasLocalFallbackSession();
+  };
+
+  /** One repair attempt per 5 minutes; the watchdog ticks far more often. */
+  const SESSION_UPGRADE_MIN_INTERVAL_MS = 5 * 60_000;
+  const sessionUpgradeAtRef = useRef(0);
+  const sessionUpgradeInFlightRef = useRef(false);
+
+  const attemptSessionUpgrade = async (source: string, force = false): Promise<boolean> => {
+    if (getStorageModeFromConfig() !== 'supabase') return false;
+    // A real session already backs the shell — nothing to repair.
+    if (sessionBackingRef.current === 'supabase') return false;
+    if (sessionUpgradeInFlightRef.current) return false;
+    const now = Date.now();
+    if (!force && now - sessionUpgradeAtRef.current < SESSION_UPGRADE_MIN_INTERVAL_MS) return false;
+
+    sessionUpgradeInFlightRef.current = true;
+    sessionUpgradeAtRef.current = now;
+    try {
+      const result = await upgradeLocalSessionToSupabase(source);
+      if (result.ok) {
+        // Either we just minted one, or one appeared meanwhile (another tab).
+        // supabase-js fires SIGNED_IN and the normal hydration path takes over.
+        noteSessionBacking('supabase');
+        return true;
+      }
+      // `no-persisted-firebase-user` is the ordinary case for an email/password
+      // account — not worth a warning on every tick.
+      if (result.reason && result.reason !== 'no-persisted-firebase-user') {
+        console.warn(
+          `[auth] device session could not be upgraded to a Supabase session (${source}): ${result.reason}`
+        );
+      }
+      return false;
+    } catch (err) {
+      console.warn('[auth] session upgrade attempt threw; keeping the device session:', err);
+      return false;
+    } finally {
+      sessionUpgradeInFlightRef.current = false;
+    }
+  };
+
+  /** The banner's "Connect now" button: retry immediately, ignoring the throttle. */
+  const retrySessionUpgrade = async (): Promise<boolean> =>
+    attemptSessionUpgrade('manual-retry', true);
+
+  // ---------------------------------------------------------------------------
   // Server-side session verification — the "account deleted in the Supabase
   // dashboard" case.
   //
@@ -1725,11 +1836,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * row (~400ms apart). A network failure is NEVER treated as dead — that
    * distinction is what caused the "baar baar logout ho jaata hai" bug — and
    * the second opinion also absorbs a token that expires between the two calls.
+   *
+   * THIRD VERDICT (`unsupported`): there is no Supabase session at all AND the
+   * signed-in shell is backed by a device-only session. Nothing was rejected —
+   * there was nothing to ask about — so this is NOT dead. Reporting it as dead
+   * is precisely what logged Google/phone fallback users out every two minutes.
    */
   const confirmSessionIsDead = async (): Promise<{
     dead: boolean;
     reason?: string;
     noLocalSession?: boolean;
+    /** Signed in on this device, but no Supabase session exists to validate. */
+    unsupported?: boolean;
   }> => {
     if (getStorageModeFromConfig() !== 'supabase') return { dead: false };
     // One answer per 15s. Boot and onAuthStateChange's INITIAL_SESSION fire
@@ -1741,6 +1859,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       dead: boolean;
       reason?: string;
       noLocalSession?: boolean;
+      unsupported?: boolean;
     }> => {
       const first = await revalidateSession();
       if (first.valid || first.transient) {
@@ -1753,10 +1872,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (second.valid) sessionVerifiedAtRef.current = Date.now();
         return { dead: false, reason: second.reason };
       }
+      const noLocalSession = Boolean(first.noLocalSession && second.noLocalSession);
+      // No Supabase session behind a device-backed shell is NOT a rejection:
+      // the account was never asked about. Keep the user signed in and let the
+      // repair path (attemptSessionUpgrade) do its job.
+      if (noLocalSession && isLocalBackedShell()) {
+        return {
+          dead: false,
+          unsupported: true,
+          reason: second.reason || first.reason,
+          noLocalSession: true,
+        };
+      }
       return {
         dead: true,
         reason: second.reason || first.reason,
-        noLocalSession: Boolean(first.noLocalSession && second.noLocalSession),
+        noLocalSession,
       };
     };
 
@@ -1802,6 +1933,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
     clearSession();
     sessionVerifiedAtRef.current = 0;
+    // The shell is signed out: nothing backs it any more, and a later repair
+    // attempt must not be blocked by the throttle from the session we just
+    // threw away.
+    noteSessionBacking('none');
+    sessionUpgradeAtRef.current = 0;
     setIsAuthenticated(false);
     setNeedsOnboarding(false);
     setCurrentUser(INITIAL_PROFILES.student);
@@ -1857,6 +1993,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
       hasSeenSession = true;
       const authId = activeSession.user.id;
+
+      // A real, server-confirmed Supabase session backs the shell from here on.
+      // Stamped BEFORE the profile fetch so a slow/failing ensureProfile round
+      // trip can never leave the watchdog thinking this is a device-only session.
+      noteSessionBacking('supabase');
+      markSessionSupabaseBacked(authId, activeSession.user.email);
 
       // Route EVERY hydration through ensureProfile — never
       // `getProfileByUserId() || ensureProfile()`. The `||` short-circuits,
@@ -1930,15 +2072,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // phone/google that fell back to sc_auth_session because server did
           // not mint a Supabase token). Keeping that user signed in on refresh
           // is better than a mysterious logout, even though Supabase RLS won't
-          // work until they re-authenticate.
+          // work until the session is repaired.
           try {
             const fallback = restoreLocalSession();
             if (fallback && !shouldClearStaleDemoOnMount(fallback, false)) {
               console.info('[auth] subscribeAuth: no Supabase session, restoring local fallback');
               setCurrentUser(fallback);
               setIsAuthenticated(true);
+              // Say out loud what this shell is backed by, so the session
+              // watchdog reads "device-only session" instead of "the server
+              // rejected this account" — and then try to repair it.
+              noteSessionBacking('local');
               setNeedsOnboarding(!isOnboardingComplete(fallback.id));
               if (mounted) setIsAuthLoading(false);
+              void attemptSessionUpgrade('subscribeAuth-fallback');
               return;
             }
           } catch {
@@ -1962,13 +2109,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                 if (fb2 && !shouldClearStaleDemoOnMount(fb2, false)) {
                   setCurrentUser(fb2);
                   setIsAuthenticated(true);
+                  noteSessionBacking('local');
                   setNeedsOnboarding(!isOnboardingComplete(fb2.id));
                   setIsAuthLoading(false);
+                  void attemptSessionUpgrade('subscribeAuth-retry');
                   return;
                 }
               } catch {}
               // Truly no session after retry
               if (mounted) {
+                noteSessionBacking('none');
                 setIsAuthenticated(false);
                 setIsAuthLoading(false);
               }
@@ -1992,6 +2142,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
         // No Supabase session on this device and no local fallback.
         if (import.meta.env.DEV) console.info(`[auth] no Supabase session (event=${event}) — real sign-in required`);
+        noteSessionBacking('none');
         setIsAuthenticated(false);
         if (mounted) setIsAuthLoading(false);
       } catch (err) {
@@ -2033,6 +2184,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // effect closure, so every page refresh reset it to 0 and a user who kept
   // refreshing never reached the third strike.
   //
+  // WHAT THIS POLL MAY NEVER DO: sign out a shell that is backed by a
+  // DEVICE-ONLY session (Google/phone sign-in whose server bridge could not
+  // mint a Supabase token). There is no session for the server to reject, so
+  // "No local session" is not a verdict on the account — and boot restores that
+  // very session on the next load, so signing out here produced an endless
+  // "signed in → logged out ~2 minutes later → signed in again" loop
+  // (`[auth] no Supabase session behind the signed-in shell, tick 1/3 …`).
+  // `confirmSessionIsDead()` reports that state as `unsupported` instead of
+  // `dead`, and this poll answers it with a background repair attempt.
+  //
   // Runs only in Supabase mode; local/demo mode has no server to ask and
   // revalidateSession() reports valid immediately there.
 
@@ -2046,20 +2207,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     let cancelled = false;
     let inFlight = false;
-    // Only used for the "there is no Supabase session at all" verdict, which is
-    // what a Firebase/Google fallback login (`sc_auth_session`, no Supabase
-    // token) looks like. That session is restored on purpose by the boot effect,
-    // so it keeps the historical 3-tick patience instead of the immediate
-    // sign-out a real server rejection gets.
+    // Only used for the "there is no Supabase session at all" verdict WHILE the
+    // shell is NOT device-backed — i.e. a Supabase session that vanished from
+    // under a signed-in shell (expired refresh token, storage cleared by the
+    // browser). That gets 3 ticks of patience, then an honest single sign-out.
+    // A device-backed shell never reaches this counter: it is `unsupported`.
     let noSessionTicks = 0;
 
     const check = async () => {
       // Runs only in Supabase mode. A `mode:'local'` sc_auth_session must NOT
-      // skip this poll here: in Supabase mode such a session has no Supabase
-      // token, and skipping validation is exactly what lets a stale local
-      // profile hold the app "signed in" with no usable token (the account
-      // deletion "session has expired" dead-end). Local mode has no server to
-      // ask, so there we return early and stay as-is.
+      // skip this poll here: the poll is also what keeps repairing it. Local
+      // mode has no server to ask, so there we return early and stay as-is.
       if (getStorageModeFromConfig() !== 'supabase') return;
 
       // Not signed in (or never restored) → nothing to revalidate; stay silent.
@@ -2075,6 +2233,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       try {
         const verdict = await confirmSessionIsDead();
         if (cancelled) return;
+
+        // Signed in on this device with no Supabase session behind it. Keep the
+        // user signed in and try to repair the session (rate-limited to one
+        // attempt per 5 minutes inside attemptSessionUpgrade).
+        if (verdict.unsupported) {
+          noSessionTicks = 0;
+          if (sessionBackingRef.current !== 'local') noteSessionBacking('local');
+          void attemptSessionUpgrade('watchdog');
+          return;
+        }
+
         if (!verdict.dead) {
           noSessionTicks = 0;
           return;
@@ -2083,11 +2252,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           noSessionTicks += 1;
           if (noSessionTicks < 3) {
             console.warn(
-              `[auth] no Supabase session behind the signed-in shell, tick ${noSessionTicks}/3`
+              `[auth] Supabase session disappeared behind the signed-in shell, tick ${noSessionTicks}/3`
             );
             return;
           }
         }
+        // The SERVER rejected a real session (deleted account, revoked/expired
+        // JWT), or a session vanished with nothing on this device to fall back
+        // to. Either way this is an honest, single sign-out — and because
+        // hardSignOutDeadSession() clears the stored session and stamps the
+        // backing 'none', nothing restores it, so it cannot loop.
         await hardSignOutDeadSession(verdict.reason);
       } finally {
         inFlight = false;
@@ -2251,6 +2425,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               (authUser.user_metadata as Record<string, unknown>) || null
             );
             if (cancelled) return;
+            // A real Supabase session backs this shell (see sessionBacking).
+            noteSessionBacking('supabase');
+            markSessionSupabaseBacked(authUser.id, authUser.email);
             if (profile) {
               setCurrentUser(profile);
               setIsAuthenticated(true);
@@ -2276,10 +2453,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               if (cancelled) return;
               setCurrentUser(fallback);
               setIsAuthenticated(true);
+              // Device-only session: the watchdog must read it as "no Supabase
+              // session to validate" and NEVER as "the server rejected this
+              // account" — that misreading logged these users out on a timer.
+              noteSessionBacking('local');
               setNeedsOnboarding(!isOnboardingComplete(fallback.id));
               bootResolved = true;
               if (!cancelled) setIsAuthLoading(false);
               console.info('[auth] boot: restored local fallback session in supabase mode');
+              // Repair it in the background: Firebase still holds the verified
+              // identity, so the bridge can usually mint a real Supabase session.
+              void attemptSessionUpgrade('boot');
               return;
             }
           } catch {
@@ -2310,11 +2494,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       };
     }
 
-    // LOCAL MODE — a `mode:'local'` session (a Firebase/local-mode profile in
-    // sc_auth_session) is ONLY valid here, where there is no Supabase backend.
-    // In Supabase mode it carries no real Supabase access token, so honouring it
-    // would render a signed-in shell that server-backed features can never
-    // satisfy — the permanent "Your session has expired" dead-end.
+    // LOCAL MODE — no Supabase project is configured, so a `mode:'local'`
+    // session in sc_auth_session IS the session: there is no server to mint a
+    // JWT and nothing to revalidate against. (In Supabase mode the same marker
+    // means "device-only session": it is restored above as `sessionBacking:
+    // 'local'` and repaired in the background, never treated as authenticated
+    // by the watchdog.)
     const restored = restoreLocalSession();
 
     // If the stored session is the seeded demo profile (Aarav), drop it: demo
@@ -2325,6 +2510,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // genuine accounts are untouched.
     if (shouldClearStaleDemoOnMount(restored, false)) {
       clearSession();
+      noteSessionBacking('none');
       setIsAuthenticated(false);
       setCurrentUser(INITIAL_PROFILES.student);
       setIsAuthLoading(false);
@@ -2337,7 +2523,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (restored) {
       setCurrentUser(restored);
       setIsAuthenticated(true);
+      noteSessionBacking('local');
       setNeedsOnboarding(!isOnboardingComplete(restored.id));
+    } else {
+      noteSessionBacking('none');
     }
     setIsAuthLoading(false);
   }, []);
@@ -2407,6 +2596,45 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       markOnboardingComplete(profile.id);
       setNeedsOnboarding(false);
     }
+    // Record WHAT backs this new session. Supabase sign-ins are followed by
+    // SIGNED_IN → hydrateSupabaseSession (which stamps 'supabase'); a Google or
+    // phone sign-in whose bridge could not mint a token has only a device
+    // session, and the watchdog must be told that instead of discovering it two
+    // minutes later and logging the user out.
+    void resolveSessionBackingAfterSignIn();
+  };
+
+  /**
+   * Look at what the just-finished sign-in actually produced and stamp
+   * `sessionBacking` accordingly.
+   *
+   * The delay absorbs the magic-link exchange (`verifyOtp`) that the Google and
+   * phone bridges run right before returning: reading the session in the same
+   * tick would report "no session" for a sign-in that is one await away from
+   * having a real one.
+   */
+  const resolveSessionBackingAfterSignIn = async (): Promise<void> => {
+    if (getStorageModeFromConfig() !== 'supabase') {
+      noteSessionBacking('local');
+      return;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    let hasSupabaseSession = false;
+    try {
+      const supabase = getSupabase();
+      hasSupabaseSession = Boolean(supabase && (await supabase.auth.getSession()).data.session);
+    } catch {
+      hasSupabaseSession = false;
+    }
+    if (hasSupabaseSession) {
+      noteSessionBacking('supabase');
+      return;
+    }
+    if (!isAuthenticatedRef.current) return; // signed out again meanwhile
+    noteSessionBacking('local');
+    // The sign-in path itself just tried the bridge, so don't hammer it again —
+    // only remember when it was tried. The watchdog/boot retries on schedule.
+    sessionUpgradeAtRef.current = Date.now();
   };
 
   // When Firebase Google sign-in used the REDIRECT flow (because the browser
@@ -2586,6 +2814,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // Scrub any leftover demo flag from an older build so sign-out always
     // returns to the clean login page.
     sessionStorage.removeItem('sc_dev_demo');
+    noteSessionBacking('none');
+    sessionUpgradeAtRef.current = 0;
     setIsAuthenticated(false);
     // Reset to the default guest template so no private data lingers on screen.
     setCurrentUser(INITIAL_PROFILES.student);
@@ -2743,6 +2973,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     // Reset in-memory state to EMPTY (not the demo seed) and, critically, mark
     // the session signed out — that is what renders the login page.
+    noteSessionBacking('none');
+    sessionUpgradeAtRef.current = 0;
     setIsAuthenticated(false);
     setNeedsOnboarding(false);
     setCurrentUser(INITIAL_PROFILES.student);
@@ -4344,6 +4576,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         deleteCurrentUserData,
         isAuthLoading,
         isAuthenticated,
+        sessionBacking,
+        isSessionDegraded,
+        retrySessionUpgrade,
         registerAccount,
         loginAccount,
         applyAuthResult,

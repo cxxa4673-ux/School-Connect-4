@@ -165,3 +165,71 @@ Shown data may be cached. Your work is safe on this device.
 4. Monitor करें कि logout issues कम हुए या नहीं
 
 **All fixes are production-ready! 🎯**
+
+---
+
+# 🔁 2026-09-11 — "Website apne aap logout ho ja rahi hai" — PERMANENTLY FIXED
+
+## आपका symptom (console में यही दिख रहा था)
+
+```
+[auth] no Supabase session behind the signed-in shell, tick 1/3
+[auth] no Supabase session behind the signed-in shell, tick 2/3
+[auth] server rejected this session (No local session) — signing out
+Cross-Origin-Opener-Policy policy would block the window.closed call.
+```
+…और फिर वही cycle दोबारा शुरू। यानी login करो → 1-2 मिनट में अपने आप logout।
+
+## असली वजह (2 गलतियाँ मिलकर यह कर रही थीं)
+
+**1. App को पता ही नहीं था कि session किस चीज़ पर टिका है।**
+Google / Phone-OTP sign-in में अगर server Supabase का token नहीं बना पाता, तो app
+सिर्फ़ **device-only session** (`sc_auth_session`) रखता है — Supabase का JWT नहीं।
+Boot उस session को जान-बूझकर restore करता है (ताकि refresh पर logout न हो), लेकिन
+session-watchdog उसी state को "server ने session reject कर दिया" समझकर `signout()`
+बुला देता था। अगली बार फिर वही session restore → **endless logout loop**।
+
+**2. `Cross-Origin-Opener-Policy` header Google popup को तोड़ रहा था।**
+`helmet()` का default (`same-origin`) + `vercel.json` का दूसरा COOP header — इससे
+Google का popup window opener से कट जाता है (console की `window.closed` warning),
+sign-in ठीक से complete नहीं होता, और user बार-बार उसी टूटी state में पहुँचता है।
+
+## अब क्या होगा (fix)
+
+- ✅ **COOP header हटाया** — `vercel.json` से removed, `server.ts` में helmet का
+  `crossOriginOpenerPolicy: false`. Google popup अब ठीक से चलेगा।
+- ✅ **`sessionBacking`** — app अब साफ़-साफ़ याद रखता है कि signed-in shell
+  `'supabase'` (असली token) पर है, `'local'` (सिर्फ़ device) पर, या `'none'` पर।
+- ✅ **Watchdog कभी device-only session पर logout नहीं करेगा** — उसे "dead account"
+  नहीं, "unsupported" माना जाता है। Logout अब सिर्फ़ तभी होता है जब **server सच में
+  reject करे** (account delete हो गया, JWT revoke/expired) या device पर कुछ भी न बचा हो।
+- ✅ **Automatic repair** — Firebase के पास आपकी verified identity पहले से होती है,
+  तो app चुपचाप नया ID token लेकर server bridge दोबारा चलाता है और असली Supabase
+  session बना लेता है (boot पर, हर 5 मिनट में, और banner के "Connect now" बटन से)।
+- ✅ **Phone/Email-OTP पर भी वही behaviour** — पहले ये sign-in "कुछ भी save किए बिना"
+  signed-in दिखते थे, इसलिए refresh पर भी logout हो जाता था। अब device session save
+  होता है और वह बाद में अपने आप upgrade हो जाता है।
+- ✅ **नया banner** (`SessionNoticeBanner`) — अगर session device-only है तो साफ़ बताता
+  है: "आप signed in हैं, पर sync सीमित है" + retry बटन। कोई mystery logout नहीं।
+- ✅ **Logout अब सच में logout** — Firebase की persisted identity भी खत्म होती है,
+  तो पुरानी session दोबारा ज़िंदा नहीं हो सकती।
+
+## क्या पहले जैसा ही काम करता रहेगा
+
+- Supabase dashboard से **user delete** करने पर site अब भी तुरंत logout करेगी
+  (यह fix उस behaviour को छूता नहीं)।
+- Network slow / server busy / offline → पहले की तरह **logout नहीं** होगा।
+
+## Tests (ताकि यह दोबारा कभी न टूटे)
+
+नई फाइल `src/lib/__tests__/autoLogoutLoop.test.tsx` — 12 tests:
+loop खुद, repair path, "deleted account पर logout अब भी होता है", और दोनों COOP
+headers पर source-level guard (कोई गलती से वापस जोड़ दे तो test fail होगा)।
+
+**Verified:** `tsc --noEmit` 0 errors · `npx vitest run` **787/787 pass (70 files)** ·
+`npm run build` PASS.
+
+> अगर deploy के बाद banner दिखे ("Device session"), इसका मतलब आपके server पर
+> `SUPABASE_SERVICE_ROLE_KEY` नहीं है — वही key Google/Phone/OTP sign-in के लिए
+> असली Supabase session बनाती है। Key डालकर redeploy करते ही banner अपने आप हट
+> जाएगा (session खुद upgrade हो जाता है, दोबारा login करने की ज़रूरत नहीं)।
