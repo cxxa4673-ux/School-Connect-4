@@ -12,6 +12,14 @@ import {questionsCache, testsCache, userProgressCache} from './lib/cacheManager'
 import './index.css';
 import { configuredValue } from './lib/envValue';
 import { getStorageMode, loadRuntimeConfig } from './lib/config';
+import { syncDevPanelFromUrl } from './lib/devPanel';
+
+// Read `?dev=1` / `?devkey=…` ONCE, before anything renders: every developer-only
+// panel in the app (login diagnostics, redirect-URI checklist, raw error text,
+// "demo inbox" wording) asks `isDevPanelEnabled()`, and a normal visitor's URL
+// never carries those params — so for them all of it stays unrendered and the
+// `/api/auth/diagnostics` call is never even made.
+syncDevPanelFromUrl();
 
 // Initialise product analytics (no-op unless VITE_ANALYTICS_KEY is configured).
 initAnalytics();

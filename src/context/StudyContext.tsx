@@ -28,6 +28,7 @@ import {
   sessionFromAttempt,
   sortFriends,
 } from '../lib/studyKit';
+import { AI_UNAVAILABLE, forViewer } from '../lib/userFacingError';
 
 /**
  * StudyContext — the state behind the study-layer features:
@@ -612,7 +613,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           added: 0,
           message:
             res.reason === 'no-provider'
-              ? 'AI provider not configured — set GEMINI_API_KEY or FREEAI_API_KEY in .env, restart the server, then try again.'
+              ? forViewer(
+                  'AI provider not configured — set GEMINI_API_KEY or FREEAI_API_KEY in .env, restart the server, then try again.',
+                  AI_UNAVAILABLE
+                )
               : res.error || 'Nothing came back. Try a narrower topic.',
         };
       }
@@ -737,7 +741,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           ok: false,
           message:
             res.reason === 'no-provider'
-              ? 'AI provider not configured — set GEMINI_API_KEY or FREEAI_API_KEY in .env to enable map generation.'
+              ? forViewer(
+                  'AI provider not configured — set GEMINI_API_KEY or FREEAI_API_KEY in .env to enable map generation.',
+                  AI_UNAVAILABLE
+                )
               : res.error || 'Nothing came back. Try a narrower topic.',
         };
       }

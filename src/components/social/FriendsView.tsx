@@ -3,6 +3,7 @@ import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { CLASSMATE_DIRECTORY } from '../../data/mockData';
 import { isDemoUser } from '../../lib/userScope';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 import { computeStreak, dayKey, formatMinutes, timeAgo } from '../../lib/studyKit';
 import { copyText } from '../../lib/clipboard';
 import {
@@ -398,8 +399,8 @@ export const FriendsView: React.FC = () => {
               <UserPlus className="w-4 h-4 text-blue-400" /> Add by School-Connect ID
             </h2>
             <p className="text-[11px] text-slate-400 mt-1 mb-3">
-              Format <span className="font-mono text-cyan-300">SC-STU-1234</span>. With Supabase configured the ID is
-              checked against real accounts and the request lands in their inbox.
+              Format <span className="font-mono text-cyan-300">SC-STU-1234</span>. The ID is checked against real
+              accounts, and your request lands in their inbox.
             </p>
             <div className="space-y-2">
               <input
@@ -413,7 +414,7 @@ export const FriendsView: React.FC = () => {
               />
               <input
                 className={`${inputCls} w-full`}
-                placeholder="Their name (optional — helps in demo mode)"
+                placeholder="Their name (optional)"
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
               />
@@ -442,10 +443,13 @@ export const FriendsView: React.FC = () => {
 
           {isDemoAccount ? (
           <div className={card}>
-            <h2 className="text-sm font-bold text-white mb-1">Class directory suggestions (demo)</h2>
+            <h2 className="text-sm font-bold text-white mb-1">
+              {isDevPanelEnabled() ? 'Class directory suggestions (demo)' : 'Class directory suggestions'}
+            </h2>
             <p className="text-[11px] text-slate-400 mb-3">
-              Seeded for the demo batch so the flow is testable without a second account. Real accounts search the
-              profiles table by ID instead.
+              {isDevPanelEnabled()
+                ? 'Seeded for the demo batch so the flow is testable without a second account. Real accounts search the profiles table by ID instead.'
+                : 'A few classmates from your batch, so you can start a conversation right away.'}
             </p>
             <input
               className={`${inputCls} w-full mb-3`}
@@ -454,7 +458,13 @@ export const FriendsView: React.FC = () => {
               onChange={(e) => setQuery(e.target.value)}
             />
             <div className="space-y-2 max-h-[320px] overflow-y-auto custom-scrollbar pr-1">
-              {suggestions.length === 0 && <p className="text-[11px] text-slate-400">Everyone in the demo directory is already added.</p>}
+              {suggestions.length === 0 && (
+                <p className="text-[11px] text-slate-400">
+                  {isDevPanelEnabled()
+                    ? 'Everyone in the demo directory is already added.'
+                    : 'You have already added everyone from your batch.'}
+                </p>
+              )}
               {suggestions.map((cm) => (
                 <div key={cm.id} className="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800">
                   <Avatar src={cm.avatar} name={cm.name} size={36} />

@@ -3,6 +3,7 @@
 
 import { authJsonHeaders } from './serverAuth';
 import type { StudyLanguageId, StudyToolId } from '../lib/studyTools';
+import { AI_UNAVAILABLE, forViewer } from '../lib/userFacingError';
 
 export interface StudyQuizQuestion {
   question: string;
@@ -43,7 +44,10 @@ export interface StudyToolInput {
 function messageFor(status: number, payload: unknown): string {
   const serverMessage = (payload as { error?: string; message?: string } | null)?.error;
   if (status === 503) {
-    return 'AI Study Tools is band hai: FREEAI_API_KEY server par set nahi hai (.env me daal kar server restart karein).';
+    return forViewer(
+      'AI Study Tools is band hai: FREEAI_API_KEY server par set nahi hai (.env me daal kar server restart karein).',
+      AI_UNAVAILABLE
+    );
   }
   if (status === 429) {
     return 'Bahut saare requests ho gaye — thodi der baad try karein.';

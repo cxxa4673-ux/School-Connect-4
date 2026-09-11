@@ -1609,6 +1609,48 @@ app.get('/api/public-config', (_req: Request, res: Response) => {
   });
 });
 
+// ---------------------------------------------------------------------------
+// Developer-only diagnostic endpoints.
+//
+// `/api/auth/diagnostics` and `/api/chat/health` answer "is my deployment wired
+// up?" — and to answer honestly they name the email provider, the verified sender
+// address, the OAuth client ids, whether a service-role key exists, and whether
+// the browser bundle is in Supabase or LOCAL mode. That is exactly the picture an
+// attacker wants and a student never needs. It used to be world-readable, and the
+// login page rendered it to every visitor.
+//
+// So in production these routes need `AUTH_DIAGNOSTICS_KEY`:
+//   • browser: open the site once with `?dev=1&devkey=<key>` — the client stores
+//     the key for that tab (src/lib/devPanel.ts) and sends it as `x-dev-key`;
+//   • curl:    `curl -H 'x-dev-key: <key>' https://<host>/api/auth/diagnostics`.
+// Without the key the route 404s like any other unknown path (it does not admit
+// that it exists). Non-production stays open, because that is where the panel is
+// actually used while wiring a deployment up.
+//
+// `/api/auth/google-check` deliberately stays public: `signInWithGoogle()` reads
+// its `prefer` verdict to choose a route Google will accept, so hiding it would
+// cost real logins. It returns nothing secret — an OAuth client id and its
+// redirect URIs are visible to anyone who clicks the button.
+// ---------------------------------------------------------------------------
+const devDiagnosticsGate = (req: Request, res: Response, next: NextFunction) => {
+  if (!IS_PROD) return next();
+
+  const expected = envValue('AUTH_DIAGNOSTICS_KEY');
+  const provided = String(req.header('x-dev-key') || req.query.devkey || '');
+  if (!expected || !provided) {
+    return res.status(404).json({ error: 'Not Found', message: 'Resource not available.' });
+  }
+
+  // Constant-time compare: a byte-by-byte `===` leaks the key's length/prefix.
+  const a = Buffer.from(provided);
+  const b = Buffer.from(expected);
+  const ok = a.length === b.length && crypto.timingSafeEqual(a, b);
+  if (!ok) {
+    return res.status(404).json({ error: 'Not Found', message: 'Resource not available.' });
+  }
+  return next();
+};
+
 // 6a-ii. Login channel diagnostics — GET /api/auth/diagnostics
 //
 // "Gmail/number par OTP ja raha hai ya nahi?" ka jawab env var names se nahi
@@ -1637,7 +1679,7 @@ const authDiagLimiter = rateLimit({
   message: { ok: false, error: 'Too many checks. Try again shortly — the last verdict is cached.' },
 });
 
-app.get('/api/auth/diagnostics', authDiagLimiter, async (req: Request, res: Response) => {
+app.get('/api/auth/diagnostics', devDiagnosticsGate, authDiagLimiter, async (req: Request, res: Response) => {
   const refresh = String(req.query.refresh || '') === '1';
   const client = {
     storageMode: String(req.query.clientMode || '') || undefined,
@@ -1730,7 +1772,7 @@ const chatHealthLimiter = rateLimit({
 const CHAT_HEALTH_TTL_MS = 60_000;
 let chatHealthCache: { at: number; value: Awaited<ReturnType<typeof runChatDeliveryHealth>> } | null = null;
 
-app.get('/api/chat/health', chatHealthLimiter, async (_req: Request, res: Response) => {
+app.get('/api/chat/health', devDiagnosticsGate, chatHealthLimiter, async (_req: Request, res: Response) => {
   if (chatHealthCache && Date.now() - chatHealthCache.at < CHAT_HEALTH_TTL_MS) {
     return res.json({ ...chatHealthCache.value, cached: true });
   }

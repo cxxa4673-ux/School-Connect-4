@@ -1,4 +1,15 @@
 /**
+ * @dev-text-gated-downstream
+ * redirect_uri_mismatch ka poora Google Cloud Console walkthrough deployer ke liye banta hai — ye sab DEPLOYER ke liye hai, visitor ke liye nahi.
+ *
+ * Contract: is file ki koi bhi dev-facing string UI tak SIRF sanitizer se
+ * pahunchti hai — `displayError()` / `userFacingMessage()` / `forViewer()`
+ * (src/lib/userFacingError.ts). Dev gate band hone par (normal visitor) wo
+ * helper dev hissa hata kar saaf copy, ya diye gaye fallback, ko render karta
+ * hai. Yahan detailed string add karna theek hai; use bina sanitizer ke render
+ * karna nahi — src/lib/__tests__/devTextHidden.test.tsx pakad lega.
+ */
+/**
  * OAuth redirect errors, parsed and classified in one place.
  *
  * When Supabase's Google provider is misconfigured (switched off, wrong client

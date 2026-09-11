@@ -1,3 +1,10 @@
+/* @dev-panel-only
+ * Ye poora component developer ke liye hai: `isDevPanelEnabled()` false hone par
+ * component `null` return karta hai aur /api/auth/diagnostics call hi nahi karta.
+ * Isliye andar ki saari copy (provider verdicts, redirect URIs, OAuth client ids,
+ * console steps) intentionally dev-facing hai. Static sweep is marker ko padh kar
+ * file ko exempt karta hai — marker hataya to test fail hoga.
+ */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   AlertTriangle,
@@ -12,15 +19,16 @@ import {
 } from 'lucide-react';
 import { fetchAuthPanel, getCachedAuthPanel, type AuthPanel } from '../../lib/authDiagnostics';
 import type { ChannelCheck, ChannelVerdict } from '../../lib/authCheckTypes';
-import { clearRememberedBrokenRoute } from '../../lib/googleLoginCheck';
+import { clearRememberedBrokenRoute, prefetchGoogleLoginCheck } from '../../lib/googleLoginCheck';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 import type { GoogleRouteCheck } from '../../lib/googleCheckTypes';
 
 /**
  * "Login check" — the on-screen half of the server-side diagnostics
  * (GET /api/auth/diagnostics, src/server/authDiagnostics.ts).
  *
- * Three questions a visitor cannot answer for themselves, and that this app used
- * to answer wrongly:
+ * Three questions a *deployer* cannot answer by eye, and that this app used to
+ * answer wrongly:
  *   • Google  — `Error 400: redirect_uri_mismatch` happens on GOOGLE's page, so
  *               the browser never sees it. The server asks Google directly.
  *   • Email   — an API key can be present and still rejected, and a sender that
@@ -28,8 +36,16 @@ import type { GoogleRouteCheck } from '../../lib/googleCheckTypes';
  *   • SMS     — Firebase's Phone provider can be switched off (or the project on
  *               the wrong plan) while every env var looks right.
  *
- * It is a small link under the Google button: it opens itself when something is
- * verifiably broken, and stays out of the way when everything is fine.
+ * WHO SEES IT — this is a developer tool, not product UI. It renders only when
+ * `isDevPanelEnabled()` (a local dev build, or `?dev=1`); for every normal
+ * visitor the component returns `null` and never even calls the endpoint, which
+ * otherwise publishes the deployment's email provider, sender address, OAuth
+ * client ids and storage mode on the login page.
+ *
+ * The one piece that is NOT dev-only is the route *decision*: signInWithGoogle()
+ * needs the Google verdict to pick a route that Google will accept. That is
+ * warmed by `prefetchGoogleLoginCheck()` below, which stays on for everyone and
+ * carries no deployment details into the UI.
  */
 
 const VERDICT_META: Record<ChannelVerdict, { icon: 'ok' | 'bad' | 'warn'; label: string }> = {
@@ -61,16 +77,40 @@ const CHANNEL_ICON = {
 } as const;
 
 export const GoogleLoginDoctor: React.FC = () => {
+  /** False for every normal visitor → the whole panel (and its fetch) is skipped. */
+  const devPanel = isDevPanelEnabled();
+
   const [panel, setPanel] = useState<AuthPanel | null>(() => getCachedAuthPanel());
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState('');
   const [failed, setFailed] = useState(false);
 
-  // Warm the cache as soon as the auth screen is on screen: signInWithGoogle()
-  // reads the Google verdict from it to pick a route, and it must not wait on the
-  // network while the browser is still willing to open a popup.
+  // Warm the route cache as soon as the auth screen is on screen:
+  // signInWithGoogle() reads the Google verdict from it to pick a route, and it
+  // must not wait on the network while the browser is still willing to open a
+  // popup. This runs for EVERY visitor — it is what keeps Google login working —
+  // and it asks only /api/auth/google-check, which returns routing, not config.
   useEffect(() => {
+    let alive = true;
+    void prefetchGoogleLoginCheck().then((route) => {
+      if (!alive || !route) return;
+      // The console may have been fixed since a failure was remembered, and a
+      // normal visitor never opens the panel below — so the "stop avoiding that
+      // route" decision has to be taken here, from the routing report itself.
+      const stillBad = route.routes?.some(
+        (r) => r.verdict === 'mismatch' || r.verdict === 'provider_disabled'
+      );
+      if (!stillBad) clearRememberedBrokenRoute();
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // The full diagnostics panel is developer-only: no fetch, no state, no render.
+  useEffect(() => {
+    if (!devPanel) return;
     let alive = true;
     void fetchAuthPanel().then((fresh) => {
       if (alive && fresh) setPanel(fresh);
@@ -78,7 +118,7 @@ export const GoogleLoginDoctor: React.FC = () => {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [devPanel]);
 
   const report = panel?.google ?? null;
   const channels = panel?.channels ?? [];
@@ -101,6 +141,7 @@ export const GoogleLoginDoctor: React.FC = () => {
   }, [panel, broken]);
 
   const runCheck = useCallback(async () => {
+    if (!devPanel) return;
     setBusy(true);
     setFailed(false);
     const fresh = await fetchAuthPanel({ refresh: true });
@@ -112,7 +153,7 @@ export const GoogleLoginDoctor: React.FC = () => {
       setFailed(true);
       setOpen(true);
     }
-  }, []);
+  }, [devPanel]);
 
   const copy = useCallback(async (text: string) => {
     try {
@@ -200,6 +241,9 @@ export const GoogleLoginDoctor: React.FC = () => {
       </div>
     );
   };
+
+  // Nothing at all for a normal visitor — not even the little link.
+  if (!devPanel) return null;
 
   return (
     <div className="space-y-2" data-testid="google-login-doctor">

@@ -47,6 +47,7 @@ import { renderRichText } from '../../utils/mathRenderer';
 import { copyText } from '../../lib/clipboard';
 import { AnimatedButton, PageLoadFade, StaggerItem, StaggerList, buttonSpring, cardSpring } from '../ui/animations';
 import type { SubjectName } from '../../types';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 
 /**
  * AI Study Tools — the main AI surface of the AI Tools page.
@@ -1015,9 +1016,18 @@ export const AIStudyTools: React.FC = () => {
             role="status"
             className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-amber-200"
           >
-            AI is server par abhi configured nahi hai — Generate dabane par jawab nahi aayega. Admin ko
-            <code className="mx-1 font-mono text-amber-100">FREEAI_API_KEY</code> (ya GEMINI_API_KEY / NVIDIA_API_KEY)
-            .env me set karke server restart karna hoga.
+            {isDevPanelEnabled() ? (
+              <>
+                AI is server par abhi configured nahi hai — Generate dabane par jawab nahi aayega. Admin ko
+                <code className="mx-1 font-mono text-amber-100">FREEAI_API_KEY</code> (ya GEMINI_API_KEY / NVIDIA_API_KEY)
+                .env me set karke server restart karna hoga.
+              </>
+            ) : (
+              <>
+                AI tools are temporarily unavailable, so Generate will not return an answer right now.
+                Everything else on this page keeps working — please try again later.
+              </>
+            )}
           </p>
         )}
 

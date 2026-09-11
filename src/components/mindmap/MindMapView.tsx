@@ -20,6 +20,7 @@ import {
   CornerDownRight,
   PanelLeft,
 } from 'lucide-react';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 
 /**
  * Mind Maps — a real, editable radial concept map.
@@ -585,7 +586,11 @@ export const MindMapView: React.FC = () => {
                 <div className="flex flex-col sm:flex-row gap-2 pt-1 border-t border-slate-800">
                   <input
                     className={`${inputCls} flex-1`}
-                    placeholder="Generate a draft map for a topic (needs GEMINI_API_KEY or FREEAI_API_KEY)"
+                    placeholder={
+                      isDevPanelEnabled()
+                        ? 'Generate a draft map for a topic (needs GEMINI_API_KEY or FREEAI_API_KEY)'
+                        : 'Generate a draft map for a topic…'
+                    }
                     value={aiTopic}
                     onChange={(e) => setAiTopic(e.target.value)}
                     onKeyDown={(e) => {

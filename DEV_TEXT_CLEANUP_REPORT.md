@@ -1,0 +1,225 @@
+# Dev / Demo / Diagnostic Text Cleanup — Poori List
+
+**Date:** 2026-09-11 · **Branch:** `arena/01a091f5-school-connect-4`
+**Result:** 788/788 tests pass · `tsc --noEmit` clean · `npm run build` clean
+
+---
+
+## 0. Sawal: login page par wo sab kyu dikh raha tha?
+
+Wo **product UI nahi** tha — wo **deployment-debugging panel** tha, jo galti se har
+visitor ke liye render ho raha tha. Do cheezein mili:
+
+1. `GoogleLoginDoctor` component login card ke andar mount tha. Wo
+   `GET /api/auth/diagnostics` call karke server ka poora verdict screen par
+   print kar deta tha — provider ke naam, **tumhara Brevo sender email
+   (`cxxa4673@gmail.com`)**, OAuth client id, Supabase callback URL, Firebase
+   handler URL, "Raw verdict", "Re-check".
+2. Usi tarah ka deployment-guidance text app ke **23 aur jagah** bikhra hua tha
+   (demo-mode leftovers, `.env` ke naam, Google Cloud Console ke steps,
+   vendor names).
+
+Ye sab **delete nahi kiya** — **ek dev gate ke peeche band kiya** hai, taaki
+tumhe debugging ki taakat mile rahe aur user ko kuch na dikhe:
+
+| Kaun | Kya dikhta hai |
+|---|---|
+| Normal visitor | Sirf product copy. Panel render hi nahi hota, `/api/auth/diagnostics` call hi nahi hoti. |
+| Tum (deployer) | Poora panel, bilkul pehle jaisa — `?dev=1` se. |
+
+**Panel wapas kholne ka tareeka:**
+```
+https://<tumhara-domain>/?dev=1&devkey=<AUTH_DIAGNOSTICS_KEY>
+```
+`?dev=0` se band. Key `.env` me `AUTH_DIAGNOSTICS_KEY` me set karo
+(`openssl rand -hex 24`). Key khali chhodi to production me endpoint hamesha
+404 dega.
+
+---
+
+## 1. LOGIN PAGE — screenshot wala poora panel (25 items)
+
+| # | File:line (pehle) | Kya dikh raha tha | Ab |
+|---|---|---|---|
+| 1 | `auth/GoogleLoginDoctor.tsx` (poora file) | "Login check karo (Google / Email / SMS)", "Login diagnosis", "Re-check", teeno channel verdicts, `(firebase)` / `(brevo)` provider tags, "kaam kar raha hai", "BLOCKED — config provider ne reject ki" | Component `null` return karta hai jab dev gate band ho; fetch bhi nahi hoti |
+| 2 | `auth/GoogleLoginDoctor.tsx:246-250` | "Google routes (detail)", "Supabase OAuth route — Google accept kar raha hai", "Firebase popup route" | dev gate |
+| 3 | `auth/GoogleLoginDoctor.tsx:251-253` | `https://igntipwjfzrcyvzikjql.supabase.co/auth/v1/callback` + copy button | dev gate |
+| 4 | `auth/GoogleLoginDoctor.tsx:254` | `https://school-connect-4-8e187.firebaseapp.com/__/auth/handler` | dev gate |
+| 5 | `auth/GoogleLoginDoctor.tsx:256` | `OAuth client: 393213791581-lcdrndrprrrtfecv75iq6kvet4q0r6gp.apps.googleusercontent.com` | dev gate |
+| 6 | `auth/GoogleLoginDoctor.tsx:243-262` | "Google Cloud Console → Credentials → OAuth client → Authorized redirect URIs me add karo:", "SAVE → 5 minute wait…", "Open Google Cloud Console" link | dev gate |
+| 7 | `auth/GoogleLoginDoctor.tsx:272-279` | "Is browser ka build: **Supabase mode** — accounts database me bante hain." / "LOCAL mode (Supabase connect nahi) … `/api/public-config` … `SUPABASE_URL` + `SUPABASE_ANON_KEY` daal kar Redeploy karo." | dev gate |
+| 8 | `auth/GoogleLoginDoctor.tsx:282-284` | "Raw verdict: `/api/auth/diagnostics` · checked 12:30:35 pm" | dev gate |
+| 9 | `auth/GoogleLoginDoctor.tsx:229-233` | "Server se verdict nahi mil paya (endpoint unavailable…). Deployment purani ho sakti hai — latest build deploy karo." | dev gate |
+| 10 | `auth/GoogleLoginDoctor.tsx:286-289` | "Check chal raha hai… (server Google, email provider aur Firebase Phone se pooch raha hai)" | dev gate |
+| 11 | `auth/AuthCard.tsx:313` | `<GoogleLoginDoctor />` Google button ke neeche mount | `<DevOnly>` me |
+| 12 | `auth/AuthCard.tsx:296-302` | "Google login uses **Firebase in this deployment**… enable Google under Firebase Authentication → Sign-in method and add this domain in **Authorized domains**." | `<DevOnly>` |
+| 13 | `auth/AuthCard.tsx:303-309` | "Google login turns on once this deployment is connected to **Supabase or Firebase** (set **VITE_SUPABASE_URL** and **VITE_SUPABASE_ANON_KEY**…)" | `<DevOnly>` |
+| 14 | `auth/AuthCard.tsx:334` | Heading "Error 400: **redirect_uri_mismatch**" + raw error | User ko: "Google sign-in could not be completed" + sanitized text |
+| 15 | `auth/AuthCard.tsx:339-356` | "In URLs ko Google Cloud me add karo:", redirect-URI copy rows, "Supabase OAuth callback", console link | `<DevOnly>` |
+| 16 | `auth/AuthCard.tsx:357-364` | "Quick check: **Supabase Dashboard → Authentication → Providers → Google** me Client ID/Secret sahi hai? **Authorized JavaScript origins**…" | `<DevOnly>` |
+| 17 | `auth/AuthCard.tsx:667-675` | "**Demo inbox** — no real email is sent here. Your code:" + `aria-label="Fill in the demo code …"` | User ko: "No email could be delivered in this session. Your code:" |
+| 18 | `auth/LoginPage.tsx:274-278` | "Error 400: redirect_uri_mismatch kya hai?" + "Google Cloud Console me OAuth client me Supabase ka callback URL add nahi hai…" | `<DevOnly>` |
+| 19 | `auth/LoginPage.tsx:286-307` | "Step 1 — Ye URLs copy karo:" + dono redirect URIs + "Google Cloud Console → Credentials → tumhara Web OAuth client → 'Authorized redirect URIs' me paste karo" | `<DevOnly>` |
+| 20 | `auth/LoginPage.tsx:310` | `<GoogleLoginDoctor />` (live verdict) | `<DevOnly>` |
+| 21 | `auth/LoginPage.tsx:313-340` | "🔧 Thik kaise kare (2 minute):" — 6-step console walkthrough + Authorized JavaScript origins copy rows | `<DevOnly>` |
+| 22 | `auth/LoginPage.tsx:343-351` | "Supabase me bhi check karo:" + **hardcoded link jisme tumhara project ref tha** (`supabase.com/dashboard/project/igntipwjfzrcyvzikjql/…`) | `<DevOnly>` |
+| 23 | `auth/LoginPage.tsx:355-362` | "Temporary workaround: … Firebase backup se Google try kar sakte ho" | `<DevOnly>` (user ko alag saaf box) |
+| 24 | `auth/LoginPage.tsx:411` | Button "🔄 **Firebase** se Google try karo (backup)" | User ko: "🔄 Try Google again (alternate route)" |
+| 25 | `auth/LoginPage.tsx:265-267` | Heading "Google Redirect Error (**Fix Required**)" | User ko: "Google sign-in did not complete" |
+
+### Login page ke OTP / SMS hisse
+
+| # | File:line | Kya | Ab |
+|---|---|---|---|
+| 26 | `auth/PhoneOtpForm.tsx:104-111` | Chip: "**Supabase SMS**" / "**Firebase SMS · reCAPTCHA**" / "**Demo SMS** · local inbox" / "No SMS provider" | User ko: "Secure SMS verification" |
+| 27 | `auth/PhoneOtpForm.tsx:146-160` | "**Demo inbox** — no real SMS is sent here. Your code:" | User ko: "No SMS could be delivered in this session. Your code:" |
+| 28 | `auth/PhoneOtpForm.tsx:336-346` | "This is a **configuration gap on this deployment**… Fix it in `.env` (see `.env.example`), then restart `npm run dev` — **Vite only reads env vars at startup**." | User ko: "Mobile OTP is not available… Please sign in with your email and password instead." |
+| 29 | `auth/PhoneOtpForm.tsx:231-235, 297-301` | Raw `{otp.error}` (isme Firebase console steps + `VITE_FIREBASE_API_KEY` aate the) | `displayError(otp.error, SMS_UNAVAILABLE)` |
+| 30 | `auth/PhoneOtpForm.tsx:311` | `{otp.message}` → "**Demo SMS** — no real text is sent here…" | sanitized |
+| 31 | `auth/AuthForm.tsx:792` | "A 6-digit code, sent by **Supabase / Firebase** — no password to reset" | User ko: "A 6-digit code, sent to your mobile number — no password needed" |
+| 32 | `auth/AuthForm.tsx:620-631` | "**Demo inbox** — no real email is sent here." | gated wording |
+| 33 | `auth/AuthForm.tsx:1148-1165` | "**Sandbox Dev OTP Helper** / Verification Code / Auto-fill" | gated wording |
+| 34 | `auth/AuthForm.tsx` 6 jagah | Raw `{error}` | `displayError(error)` |
+| 35 | `auth/AuthForm.tsx` 5 jagah | Raw `{successMsg}` (server message) | `displayError(successMsg, NOTICE_OK)` |
+| 36 | `components/AuthForm.tsx:501-505` | "No SMS provider is enabled **on this deployment** yet… set the Supabase Phone provider or the Firebase keys in `.env`" | User ko: "Mobile OTP is not available right now. Please use Email + Password instead." |
+| 37 | `components/AuthForm.tsx:346` | "**Demo inbox** — no real email is sent here." | gated wording |
+| 38 | `components/AuthForm.tsx:296-312` | Raw `{error}` / `{successMsg}` | sanitized |
+| 39 | `auth/AuthCard.tsx:231, 246-249` | `setNotice(res.message)` — server ka raw message | `displayError(...)` |
+| 40 | `auth/AuthCard.tsx:329` | Raw `{error}` | `displayError(error)` |
+| 41 | `modals/ProfileModal.tsx:597` | "**Demo inbox** — no real email/SMS is sent. Your code:" | gated wording |
+| 42 | `modals/ProfileModal.tsx:1538` | "**Demo inbox** — tap to fill:" | gated wording |
+
+---
+
+## 2. SERVER — endpoints jo config leak kar rahe the (2 items)
+
+| # | Endpoint | Kya leak ho raha tha | Ab |
+|---|---|---|---|
+| 43 | `GET /api/auth/diagnostics` | **Anonymous tha.** Lauta ta tha: email provider (`brevo`), **verified sender address = tumhara personal Gmail**, OAuth client ids, `supabaseServiceRoleKey` present/absent, SMTP/Twilio/Redis state, browser bundle ka storage mode | `devDiagnosticsGate` — production me sirf `AUTH_DIAGNOSTICS_KEY` par 200, warna **404** (route ke existence ko admit bhi nahi karta). Constant-time compare. Verified: no-key → 404, wrong-key → 404, right-key → 200 |
+| 44 | `GET /api/chat/health` | Anonymous tha. Migration file names, RLS/publication state, Supabase URL ke bare me batata tha | Same gate |
+| — | `GET /api/auth/google-check` | — | **Jaan-boojh kar public rakha**: `signInWithGoogle()` iske `prefer` verdict se wo route chunta hai jo Google accept karega. Ise gate karna = real Google logins toot jaate. Isme koi secret nahi (OAuth client id aur redirect URI to Google ke flow me waise hi public hain). Ye decision test me pin kiya gaya hai. |
+
+---
+
+## 3. DEMO-MODE LEFTOVERS (demo mode pehle se OFF tha, text bacha tha) — 15 items
+
+| # | File:line | Kya | Ab |
+|---|---|---|---|
+| 45 | `chat/DoubtChatSystem.tsx:297` | Mic error: "**Demo Mode** — real recording not available." | "Could not start recording. Please allow microphone access…" |
+| 46 | `chat/DoubtChatSystem.tsx:345` | Attachment title: "Voice Note (**Demo Mode** — real recording not available)" | "Voice Note" |
+| 47 | `chat/DoubtChatSystem.tsx:350` | **Chat message body**: "🎙️ Voice Note (**Demo Mode** — real recording not available)" — ye database me permanently save hota tha | "🎙️ Voice Note" |
+| 48 | `chat/DoubtChatSystem.tsx:560` | "With **Supabase** configured it uploads to your storage bucket; **in demo mode** it uses a local preview." | "Choose a file from this device to send. Max 10MB…" |
+| 49 | `chat/DoubtChatSystem.tsx:1165` | Tooltip: "No Supabase backend is configured for this build… Set **VITE_SUPABASE_URL** and **VITE_SUPABASE_ANON_KEY** (`docs/DEPLOY_CHECKLIST.md`)" | User ko: "These messages are saved on this device only…" |
+| 50 | `chat/DoubtChatSystem.tsx:1242` | Tooltip "Audio Call (Coming Soon — **real WebRTC calling not wired yet**)" | "Audio call — coming soon" |
+| 51 | `chat/DoubtChatSystem.tsx:1258` | Tooltip "Video Call (Coming Soon — real WebRTC calling not wired yet)" | "Video call — coming soon" |
+| 52 | `layout/ErrorBoundary.tsx:83` | Button "**Reset demo data**" | "Reset app data" |
+| 53 | `layout/ErrorBoundary.tsx:70` | Raw exception message mono font me har user ko | dev gate |
+| 54 | `layout/LegalPages.tsx:63` | **Privacy Policy**: "Data is stored on our backend (**Supabase**) with Row Level Security and, **in demo mode**, locally on your device." | "…on our secured backend with row-level access control…" (legal page se demo/vendor zikr hata) |
+| 55 | `social/FriendsView.tsx:416` | Placeholder "Their name (optional — **helps in demo mode**)" | "Their name (optional)" |
+| 56 | `social/FriendsView.tsx:445` | Heading "Class directory suggestions **(demo)**" | gated |
+| 57 | `social/FriendsView.tsx:446-449` | "**Seeded for the demo batch** so the flow is testable without a second account. Real accounts search the **profiles table** by ID instead." | "A few classmates from your batch…" |
+| 58 | `social/FriendsView.tsx:457` | "Everyone in the **demo directory** is already added." | gated |
+| 59 | `social/FriendsView.tsx:402-403` | "With **Supabase** configured the ID is checked against real accounts…" | "The ID is checked against real accounts…" |
+
+---
+
+## 4. MARKETPLACE — "demo purchase" (3 items)
+
+| # | File:line | Kya | Ab |
+|---|---|---|---|
+| 60 | `marketplace/StudentMarketplaceView.tsx:132` | "paid ones after the **(demo)** checkout" | "paid ones appear here after checkout" |
+| 61 | `marketplace/StudentMarketplaceView.tsx:304-306` | "Payment integration coming soon" / "Live **Razorpay / Stripe** checkout is **outside this demo's scope**. Use the **demo purchase** below…" | User ko: "Online payments coming soon / Card and UPI payments are not open yet… no charge is made." |
+| 62 | `marketplace/StudentMarketplaceView.tsx:344` | Button "**Confirm Demo Purchase**" | "Add to my library" |
+
+---
+
+## 5. ENV-VAR / API-KEY NAAM USER KO DIKH RAHE THE (9 items)
+
+| # | File:line | Kya | Ab |
+|---|---|---|---|
+| 63 | `ai/AIStudyTools.tsx:1013-1021` | "AI is server par abhi configured nahi hai… Admin ko `FREEAI_API_KEY` (ya **GEMINI_API_KEY / NVIDIA_API_KEY**) `.env` me set karke server restart karna hoga." | User ko: "AI tools are temporarily unavailable… please try again later." |
+| 64 | `ai/AITools.tsx:81` | "… free.ai API se (**key server par, `.env` me**)." | "… sab ek jagah." |
+| 65 | `ai/AITools.tsx:96` | Raw `{error}` | `displayError(error, AI_UNAVAILABLE)` |
+| 66 | `mindmap/MindMapView.tsx:588` | Placeholder "Generate a draft map for a topic (**needs GEMINI_API_KEY or FREEAI_API_KEY**)" | "Generate a draft map for a topic…" |
+| 67 | `study/FlashcardStudio.tsx:514` | Placeholder "Generate a deck for a topic (**needs GEMINI_API_KEY or FREEAI_API_KEY**)" | "Generate a deck for a topic…" |
+| 68 | `context/StudyContext.tsx:615` | "AI provider not configured — set **GEMINI_API_KEY or FREEAI_API_KEY in `.env`**, restart the server…" | `forViewer(dev, AI_UNAVAILABLE)` |
+| 69 | `context/StudyContext.tsx:740` | Same, mindmap wala | `forViewer(...)` |
+| 70 | `context/AppContext.tsx:4291` | **AI chat bubble**: "…or set **GEMINI_API_KEY / FREEAI_API_KEY in `.env`** and restart the server." | `forViewer(dev, "…Please ask again in a moment.")` |
+| 71 | `services/freeaiService.ts:43` | "**FREEAI_API_KEY** server par configured nahi hai (`.env` me daalein)." | `forViewer(dev, AI_UNAVAILABLE)` |
+| 72 | `services/freeaiStudyService.ts:46` | "AI Study Tools is band hai: **FREEAI_API_KEY** server par set nahi hai (`.env` me daal kar server restart karein)." | `forViewer(dev, AI_UNAVAILABLE)` |
+
+---
+
+## 6. DASHBOARD / ANALYTICS — vendor names (2 items)
+
+| # | File:line | Kya | Ab |
+|---|---|---|---|
+| 73 | `dashboard/InstitutionDashboard.tsx:438` | "No admin actions have been logged yet. Actions appear here **once Supabase is configured**." | "…Everything you change here will show up in this log." |
+| 74 | `dashboard/PerformanceTrendsAnalytics.tsx:306` | Tooltip "Pull latest attempt logs **from Supabase**" | "Refresh with your latest test attempts" |
+
+---
+
+## 7. SERVICE-LAYER STRINGS (render-time sanitize hue) — 3 files, ~50 strings
+
+Ye files deliberately detailed hain (deployer ko console steps chahiye). Ab har
+UI render path sanitizer se guzarta hai, isliye visitor ko sirf saaf copy milti
+hai. Har file par `@dev-text-gated-downstream` marker + reason laga hai, aur wo
+marker list test me **pin** ki gayi hai (nayi file chup-chaap add nahi ho sakti).
+
+| # | File | Example strings jo pehle UI tak pahunchti thi |
+|---|---|---|
+| 75 | `services/authService.ts` | "Error 400: **redirect_uri_mismatch** — Google ne is app ki request block kar di", "Live verify: apni site par **`/api/auth/google-check`** kholo", "Add the **VITE_FIREBASE_\*** values to your deployment", "Enable Google in **Supabase Dashboard → Authentication → Providers**", "**Supabase** is not reachable." (×7), "No matching **demo account**.", "Contact linking runs on **demo deployments**; on Supabase use the provider dashboard." (×2), "Set **VITE_SUPABASE_URL** and **VITE_SUPABASE_ANON_KEY** in `.env`, or keep using the **demo account** flow." |
+| 76 | `services/phoneAuthService.ts` | "**Demo SMS** — no real text is sent here", "SMS sign-in is not configured **on this deployment**. Enable **Supabase Phone auth** (Dashboard → …) plus a **Twilio or MessageBird** account, or add **VITE_FIREBASE_\*** to `.env`", "(A) **Firebase Console** → Authentication → … (+ **Blaze plan** + SMS region India allow)", "**reCAPTCHA** container `#recaptcha-container` was missing", "Check karo ki **VITE_FIREBASE_API_KEY / VITE_FIREBASE_AUTH_DOMAIN** sahi hain", "**Supabase** client unavailable.", "**Firebase** returned no phone number for this sign-in." |
+| 77 | `lib/oauthErrors.ts` | "🔧 Google login fix — Error 400: **redirect_uri_mismatch**", "1) `https://console.cloud.google.com/apis/credentials` kholo", "3) '**Authorized redirect URIs**' → + ADD URI → upar wala URL EXACTLY paste karo", "'**Authorized JavaScript origins**' me ye hone chahiye:", "Agar **Supabase** route use ho raha hai to **Client ID/Secret** bhi check karo", "Live verification: apni site par **`/api/auth/google-check`** kholo", "**Supabase OAuth route** / **Firebase popup route**" |
+
+> Note: ye strings **jaan-boojh kar source me barkaraar** hain kyunki
+> `isRedirectUriMismatch()` isi text se detect karta hai ki Google ne request
+> roki hai, aur `googleRouteAdvice` / auto-Firebase-fallback usi par chalta hai.
+> Detection raw string par hota hai, **display sanitized** hoti hai — isliye
+> Google login ki reliability par zero asar.
+
+---
+
+## 8. Naye files (machinery)
+
+| File | Kaam |
+|---|---|
+| `src/lib/devPanel.ts` | Ek hi gate: `isDevPanelEnabled()`. Local dev build **ya** `?dev=1`/`?diagnostics=1`/`?debug=1` (tab me yaad rehta hai, `?dev=0` se band). `?devkey=…` server key store karta hai. |
+| `src/lib/userFacingError.ts` | `userFacingMessage()` (dev sentences hata kar saaf copy), `displayError()` (render-time choke point), `forViewer(dev, user)`, aur ready-made `GOOGLE_UNAVAILABLE` / `EMAIL_UNAVAILABLE` / `SMS_UNAVAILABLE` / `AI_UNAVAILABLE` / `NOTICE_OK`. |
+| `src/components/auth/DevOnly.tsx` | `<DevOnly>` / `<NotDev>` JSX wrappers. |
+| `src/lib/__tests__/devTextHidden.test.tsx` | **Guard.** (A) Static sweep — poore `src/components` + `services` + `context` + `lib` + `utils` ke har rendered string par 10 marker rules; ungated dev text mila to file:line ke saath fail. DOM attributes (`title`/`placeholder`/`aria-label`/`alt`) bhi. (B) Runtime — poora login page production-mode me render karke 23 banned strings + attribute leak check, aur assert ki `/api/auth/diagnostics` call hi nahi hui. |
+| `src/server/__tests__/devDiagnosticsGate.test.ts` | Gate ki wiring pin: IS_PROD + key + `timingSafeEqual` + 404 (401/403 nahi), dono routes gated, `google-check` public (accidental "fix" se bachane ke liye), `.env.example` documented. |
+
+---
+
+## 9. Kya NAHI chheda (jaan-boojh kar)
+
+- **`console.warn/info` dev logs** (`main.tsx` ka LOCAL-mode warning, `storage.ts`,
+  `firebaseClient.ts`) — console me jaate hain, screen par nahi. Deployer ke liye
+  zaroori hain.
+- **`/api/dev-login`, `/download`** — pehle se `!IS_PROD` gated the.
+- **`isDemoUser()` / `mockData.ts` scoping logic** — demo mode pehle se OFF hai
+  (`demoModeOff.test.tsx` guard karta hai); sirf uska *text* bacha hua tha, jo ab
+  saaf hai.
+- **Product copy jisme "diagnostic" shabd feature ka naam hai** — "AI Diagnostic",
+  "Weakness Diagnostic", "exam-trap diagnostics", chemistry ka "diagnostic test
+  distinctions". Ye dev text nahi; test ki allowlist me reason ke saath pinned.
+- **`server/authDiagnostics.ts` / `server/googleLoginCheck.ts` ki Hindi fix
+  steps** — ye *data* hai jo panel dikhata hai; panel hi ab gated hai.
+
+---
+
+## 10. Verify (sab kuch actually chala kar dekha)
+
+```
+npx tsc --noEmit                         → clean
+npx vitest run                           → 71 files, 788 tests PASS  (baseline 69/775)
+npm run build                            → vite + esbuild clean
+NODE_ENV=production node dist/server.cjs
+  curl /api/auth/diagnostics             → 404 ✅ (pehle 200 tha, tumhara Gmail leak karta tha)
+  curl -H 'x-dev-key: wrong' …           → 404 ✅
+  curl -H 'x-dev-key: <right>' …         → 200 ✅
+  curl /api/chat/health                  → 404 ✅
+  curl /api/auth/google-check            → 200 ✅ (login routing ke liye public)
+  curl /                                 → 200 ✅
+```

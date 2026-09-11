@@ -1,4 +1,15 @@
 /**
+ * @dev-text-gated-downstream
+ * ye module developer-only Google-route check ka client hai (endpoint naam zaroori hain) — ye sab DEPLOYER ke liye hai, visitor ke liye nahi.
+ *
+ * Contract: is file ki koi bhi dev-facing string UI tak SIRF sanitizer se
+ * pahunchti hai — `displayError()` / `userFacingMessage()` / `forViewer()`
+ * (src/lib/userFacingError.ts). Dev gate band hone par (normal visitor) wo
+ * helper dev hissa hata kar saaf copy, ya diye gaye fallback, ko render karta
+ * hai. Yahan detailed string add karna theek hai; use bina sanitizer ke render
+ * karna nahi — src/lib/__tests__/devTextHidden.test.tsx pakad lega.
+ */
+/**
  * Browser side of the "Google login doctor" (see src/server/googleLoginCheck.ts).
  *
  * The point of this module is a decision, not a display: when Google is going to
@@ -98,10 +109,17 @@ export async function fetchGoogleLoginCheck(options?: {
   return request;
 }
 
-/** Warm the cache while the login screen renders, so the click is instant. */
-export function prefetchGoogleLoginCheck(): void {
-  if (readStored()) return;
-  void fetchGoogleLoginCheck().catch(() => null);
+/**
+ * Warm the cache while the login screen renders, so the click is instant.
+ *
+ * Runs for EVERY visitor (it is what lets signInWithGoogle() pick a route Google
+ * will accept), unlike the diagnostics panel which is developer-only. Resolves to
+ * the report so a caller can react to it without a second request.
+ */
+export function prefetchGoogleLoginCheck(): Promise<GoogleLoginCheckReport | null> {
+  const cached = readStored();
+  if (cached) return Promise.resolve(cached.report);
+  return fetchGoogleLoginCheck().catch(() => null);
 }
 
 /** Forget the cached verdict (after a console change, or in tests). */

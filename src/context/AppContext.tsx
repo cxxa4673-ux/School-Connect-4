@@ -71,6 +71,7 @@ import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresen
 import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive, clearDemoArtifacts } from '../lib/config';
 import { preloadFirebaseAuth } from '../firebaseClient';
 import { trackEvent } from '../lib/analytics';
+import { forViewer, userFacingMessage } from '../lib/userFacingError';
 
 /**
  * Onboarding completion is persisted per user id (D).
@@ -4288,7 +4289,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const why = String((err as Error)?.message || 'the AI service did not respond').slice(0, 160);
       addAIMessage({
         sender: 'ai',
-        text: `That request did not go through — ${why}. Ask again, or set GEMINI_API_KEY / FREEAI_API_KEY in .env and restart the server.`,
+        // The env-var instruction is for whoever runs the server; a student only
+        // needs to know it was not their prompt and that they can ask again.
+        text: forViewer(
+          `That request did not go through — ${why}. Ask again, or set GEMINI_API_KEY / FREEAI_API_KEY in .env and restart the server.`,
+          `That request did not go through — ${userFacingMessage(why, 'the AI service did not respond')}. Please ask again in a moment.`
+        ),
       });
     } finally {
       setIsAILoading(false);

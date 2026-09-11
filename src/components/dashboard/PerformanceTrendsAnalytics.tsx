@@ -36,6 +36,7 @@ import { useApp } from '../../context/AppContext';
 import { fetchCollection } from '../../services/dataService';
 import { getScopedQueryFilter, filterScopedAttempts } from '../../lib/userScope';
 import { TestAttempt } from '../../types';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 
 type MetricMode = 'score' | 'accuracy' | 'percentile' | 'subject';
 
@@ -303,7 +304,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
             onClick={handleRefreshData}
             disabled={isRefreshing}
             className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium flex items-center gap-1.5 transition disabled:opacity-50"
-            title="Pull latest attempt logs from Supabase"
+            title={isDevPanelEnabled() ? 'Pull latest attempt logs from Supabase' : 'Refresh with your latest test attempts'}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-blue-400' : ''}`} />
             <span className="hidden xs:inline">{isRefreshing ? 'Syncing...' : 'Sync Data'}</span>
