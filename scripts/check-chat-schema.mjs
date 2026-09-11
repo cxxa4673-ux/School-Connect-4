@@ -1,0 +1,206 @@
+#!/usr/bin/env node
+/**
+ * Chat delivery check — kya aapka message dost ke device tak pahunch sakta hai?
+ *
+ * Aapko Supabase dashboard me kahin bhi jaane ki zaroorat nahi: ye script sirf
+ * PUBLIC info poochhti hai (anon key + `limit=0` reads, yaani ek bhi row read
+ * nahi hoti) aur batati hai ki deployment me kya-kya missing hai:
+ *
+ *   1. Supabase configured hai bhi ya nahi            (site → /api/public-config)
+ *   2. chat tables + migration 20260908120000 ke columns  (sent_at_iso, is_edited,
+ *      is_deleted, last_read_at)
+ *   3. realtime publication + RLS + reaction function + unique school_connect_id
+ *      (ye tab, jab 022_chat_delivery_guard.sql lagi ho)
+ *
+ * Usage:
+ *   node scripts/check-chat-schema.mjs
+ *       (reads .env / .env.local, ya phir Vercel ke values flags se do)
+ *   node scripts/check-chat-schema.mjs --site https://school-connect-4-bvtv.vercel.app
+ *   node scripts/check-chat-schema.mjs --url https://abcdefgh.supabase.co --anon <ANON_KEY>
+ *   node scripts/check-chat-schema.mjs --json      # CI ke liye
+ *
+ * Exit code: 0 = sab theek, 1 = kuch blocking hai, 2 = pooch hi nahi sake.
+ */
+
+import { readFileSync, existsSync } from 'node:fs';
+import path from 'node:path';
+
+const args = process.argv.slice(2);
+const flag = (name) => {
+  const i = args.indexOf(`--${name}`);
+  return i !== -1 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : null;
+};
+const asJson = args.includes('--json');
+
+/** Minimal .env reader — no dependency, ignores comments/blanks, strips quotes. */
+function readDotEnv(file) {
+  const out = {};
+  if (!existsSync(file)) return out;
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);
+    if (!m || m[1].startsWith('#')) continue;
+    out[m[1]] = m[2].trim().replace(/^["']|["']$/g, '');
+  }
+  return out;
+}
+
+const env = { ...readDotEnv('.env'), ...readDotEnv('.env.local'), ...process.env };
+
+const site = (flag('site') || env.VITE_PUBLIC_SITE_URL || '').replace(/\/+$/, '');
+const url = (flag('url') || env.SUPABASE_URL || env.VITE_SUPABASE_URL || '')
+  .trim()
+  .replace(/\/rest\/v1\/?$/, '')
+  .replace(/\/+$/, '');
+const anon = (flag('anon') || env.SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY || '').trim();
+
+const rows = [];
+const fixes = [];
+const add = (label, value, hint) => {
+  rows.push({ label, value, hint: value === false ? hint : undefined });
+  if (value === false && hint) fixes.push(hint);
+};
+const MARK = { true: '✅', false: '❌', null: '❔ (pata nahi chala)' };
+
+async function get(target) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const res = await fetch(target, {
+      headers: { apikey: anon, Authorization: `Bearer ${anon}` },
+      signal: controller.signal,
+    });
+    const text = await res.text().catch(() => '');
+    return { status: res.status, ok: res.ok, text };
+  } catch (err) {
+    return { status: 0, ok: false, text: String(err?.message || err) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function main() {
+  // 1) Kya deployment me backend configured hai hi?
+  if (site) {
+    const cfg = await get(`${site}/api/public-config`);
+    if (cfg.ok) {
+      let parsed = null;
+      try {
+        parsed = JSON.parse(cfg.text);
+      } catch {
+        /* older builds without the endpoint */
+      }
+      if (parsed) {
+        const hasUrl = Boolean(parsed.supabaseUrl);
+        const hasKey = Boolean(parsed.supabaseAnonKey);
+        add('Site → /api/public-config me Supabase URL', hasUrl, `Vercel → Settings → Environment Variables me VITE_SUPABASE_URL daalo, phir Redeploy.`);
+        add('Site → /api/public-config me Anon key', hasKey, `Vercel → Environment Variables me VITE_SUPABASE_ANON_KEY daalo, phir Redeploy.`);
+        if (!hasUrl || !hasKey) {
+          add(
+            'Result: is site ka build backend ke bina chal raha hai',
+            false,
+            'Backend ke bina chat sirf isi browser me rehti hai — message kisi tak nahi jayega. Ye #1 fix hai; baaki sab checks uske baad hi matter karte hain.'
+          );
+        }
+      } else {
+        rows.push({ label: 'Site → /api/public-config', value: null, hint: 'Ye endpoint purane build me nahi tha — site ko ek baar redeploy karo (latest main).' });
+      }
+    } else {
+      rows.push({ label: 'Site → /api/public-config', value: null, hint: `Site jawab nahi diya (HTTP ${cfg.status}).` });
+    }
+  } else {
+    rows.push({ label: 'Site check', value: null, hint: '--site <apki-deployment-url> do, tab ye check bhi ho jayega.' });
+  }
+
+  if (!url || !anon) {
+    add('SUPABASE_URL + SUPABASE_ANON_KEY mile', false, '.env me SUPABASE_URL / SUPABASE_ANON_KEY daalo, ya flags se do: --url https://<ref>.supabase.co --anon <anon-key>');
+    return;
+  }
+
+  // 2) Tables + columns: ek bhi row padhe bina, sirf schema cache se poochna.
+  const columnChecks = [
+    ['chat table: chat_channels', 'chat_channels', 'id', 'table'],
+    ['chat table: chat_messages', 'chat_messages', 'id', 'table'],
+    ['column: chat_messages.sent_at_iso', 'chat_messages', 'sent_at_iso', 'column'],
+    ['column: chat_messages.is_edited', 'chat_messages', 'is_edited', 'column'],
+    ['column: chat_messages.is_deleted', 'chat_messages', 'is_deleted', 'column'],
+    ['column: chat_channels.last_read_at', 'chat_channels', 'last_read_at', 'column'],
+  ];
+  for (const [label, table, column, kind] of columnChecks) {
+    const res = await get(`${url}/rest/v1/${table}?select=${column}&limit=0`);
+    let value;
+    if (res.ok) value = true;
+    else if (/could not find the table/i.test(res.text)) value = kind === 'table' ? false : null;
+    else if (/does not exist|could not find the/i.test(res.text) && res.text.toLowerCase().includes(column)) value = false;
+    else if (res.status === 0) value = null;
+    else value = null;
+    add(label, value, 'supabase/migrations/022_chat_delivery_guard.sql ko Supabase → SQL Editor me paste karke Run karo (ye idempotent hai, 2 baar chalane se kuch nahi bigdega).');
+  }
+
+  // 3) Deep checks — sirf tab jab 022 lagi ho.
+  const health = await get(`${url}/rest/v1/rpc/chat_delivery_health`);
+  if (health.ok) {
+    let report = null;
+    try {
+      const json = JSON.parse(health.text);
+      report = Array.isArray(json) ? json[0] : json;
+    } catch {
+      /* not json */
+    }
+    if (report?.checks) {
+      const nice = {
+        published_chat_channels: 'Realtime publication me chat_channels',
+        published_chat_messages: 'Realtime publication me chat_messages (live delivery ke liye ZAROORI)',
+        rls_chat_channels: 'RLS ON: chat_channels',
+        rls_chat_messages: 'RLS ON: chat_messages',
+        policy_channel_member_insert: 'Policy: channel_member_insert',
+        policy_message_insert: 'Policy: message insert (member/own)',
+        fn_toggle_message_reaction: 'Function: toggle_message_reaction (do accounts ke beech reactions)',
+        unique_school_connect_id: 'UNIQUE(profiles.school_connect_id) — ID se galat bande ki chat na khule',
+      };
+      for (const [key, label] of Object.entries(nice)) {
+        add(label, typeof report.checks[key] === 'boolean' ? report.checks[key] : null,
+          key.startsWith('published_')
+            ? '022_chat_delivery_guard.sql chalao, ya: Supabase → Database → Publications → supabase_realtime → dono chat tables tick karo.'
+            : (report.fixes || []).join(' '));
+      }
+    }
+  } else {
+    rows.push({
+      label: 'Deep checks (publication / RLS / policies)',
+      value: null,
+      hint: 'public.chat_delivery_health() abhi DB me nahi hai → Supabase → SQL Editor me 022_chat_delivery_guard.sql paste karke Run karo, phir ye script dobara.',
+    });
+  }
+}
+
+await main();
+
+if (asJson) {
+  console.log(JSON.stringify({ url, rows, fixes }, null, 2));
+} else {
+  const width = Math.max(...rows.map((r) => r.label.length), 20);
+  console.log('\nChat delivery check\n' + '-'.repeat(width + 24));
+  for (const r of rows) {
+    console.log(`${MARK[String(r.value)] || r.value}  ${r.label.padEnd(width)}${r.hint ? '' : ''}`);
+    if (r.hint) console.log(`${' '.repeat(4)}↳ ${r.hint}`);
+  }
+  console.log('-'.repeat(width + 24));
+  if (fixes.length) {
+    console.log('\nKarne ke liye (pehle ye):');
+    fixes.forEach((f, i) => console.log(`  ${i + 1}. ${f}`));
+  }
+  const blocked = rows.some((r) => r.value === false);
+  const unknown = rows.some((r) => r.value === null);
+  console.log(
+    blocked
+      ? '\nVERDICT: ❌ abhi message doosre device tak nahi (ya guarantee ke saath nahi) pahunchega. Upar wale fix karo.'
+      : unknown
+      ? '\nVERDICT: ⚠️ kuch cheezein verify hi nahi ho payin. Ek baar redeploy/022 ke baad dobara chalao.'
+      : '\nVERDICT: ✅ schema + realtime + policies ready. Do alg devices pe do real accounts se test karo.'
+  );
+  console.log('');
+}
+
+const anyFalse = rows.some((r) => r.value === false);
+const allUnknown = rows.every((r) => r.value === null);
+process.exit(allUnknown ? 2 : anyFalse ? 1 : 0);

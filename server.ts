@@ -38,6 +38,7 @@ import { verifyFirebaseIdToken } from './src/server/firebaseAuth';
 import { uploadToFirebaseStorage } from './src/server/firebaseStorage';
 import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
+import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
 import { sendSmsViaTwilio, twilioConfigured } from './src/server/smsSender';
 import { planLinkRequest, planLinkResponse } from './src/server/parentLink';
 import { normalizePhoneE164 } from './src/lib/phoneE164';
@@ -1704,6 +1705,52 @@ app.get('/api/auth/diagnostics', authDiagLimiter, async (req: Request, res: Resp
   } catch (err: any) {
     console.warn('[auth-diagnostics] failed:', err?.message || err);
     return res.status(503).json({ ok: false, error: 'SERVICE_UNAVAILABLE' });
+  }
+});
+
+// 6a. Chat delivery health — “mera message doosre device tak pahunchega?”
+//
+// Same idea as /api/auth/diagnostics: ask the real backend instead of reading
+// env var names. This checks the three things a peer DM actually depends on —
+// the columns the client writes on every message (migration 20260908120000),
+// the `supabase_realtime` publication (live delivery), and the RLS/policy and
+// unique-ID pieces the conversation is addressed through.
+//
+// Read-only and safe to expose: booleans, column names and fix hints. No rows,
+// no counts, no keys. Cached for 60 s like the auth report, `?refresh=1` to
+// force a re-check.
+const chatHealthLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  validate: { trustProxy: false, xForwardedForHeader: false, forwardedHeader: false },
+  message: { ok: false, error: 'Too many checks. Try again shortly — the last verdict is cached.' },
+});
+const CHAT_HEALTH_TTL_MS = 60_000;
+let chatHealthCache: { at: number; value: Awaited<ReturnType<typeof runChatDeliveryHealth>> } | null = null;
+
+app.get('/api/chat/health', chatHealthLimiter, async (_req: Request, res: Response) => {
+  if (chatHealthCache && Date.now() - chatHealthCache.at < CHAT_HEALTH_TTL_MS) {
+    return res.json({ ...chatHealthCache.value, cached: true });
+  }
+  try {
+    const report = await runChatDeliveryHealth({
+      supabaseUrl: envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL'),
+      supabaseAnonKey: envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY'),
+      supabaseServiceRoleKey: envValue('SUPABASE_SERVICE_ROLE_KEY'),
+    });
+    chatHealthCache = { at: Date.now(), value: report };
+    const summary =
+      report.storageMode === 'local'
+        ? '❌ backend-config-missing — is build me Supabase connect hi nahi hai, isliye koi message doosre device tak ja hi nahi sakta.'
+        : report.ok
+        ? '✅ chat-delivery-ready — columns, realtime publication aur policies sab jagah hain.'
+        : `⚠️ ${report.fixes.length} item(s) adhoore — fixes[0] pehle karo.`;
+    return res.json({ ...report, summary });
+  } catch (err: any) {
+    console.warn('[chat-health] failed:', err?.message || err);
+    return res.status(503).json({ ok: false, error: 'CHAT_HEALTH_UNAVAILABLE' });
   }
 });
 

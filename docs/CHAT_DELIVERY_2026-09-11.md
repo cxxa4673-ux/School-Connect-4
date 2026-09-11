@@ -23,6 +23,23 @@ between two devices that share a backend; with no backend, "chat works" means
 Both accounts must also stay signed in somewhere; the receiving side learns
 about the conversation from Realtime, or from the 5 s / 20 s poll fallback.
 
+**Checking those three does not need dashboards any more** — see
+[`CHAT_SCHEMA_CHECK_HOWTO.md`](./CHAT_SCHEMA_CHECK_HOWTO.md) for the step-by-step, and:
+
+* `GET /api/chat/health` on the deployment — backend, columns, publication, RLS,
+  unique-ID constraint, as booleans + fixes (60 s cached, rate-limited, returns no
+  row data). Backed by `src/server/chatDeliveryHealth.ts`.
+* `npm run check:chat` — the same questions from a laptop, against a URL + anon key
+  (`scripts/check-chat-schema.mjs`; `--site` also checks what the deployed build was
+  configured with).
+* `select * from chat_delivery_health();` in the Supabase SQL editor, once
+  `supabase/migrations/022_chat_delivery_guard.sql` has been run — that file also
+  re-applies migration `20260908120000`'s columns and the publication membership,
+  idempotently, and decides publication from the catalog instead of relying on
+  `EXCEPTION WHEN duplicate_object OR undefined_object` (which does NOT catch
+  `undefined_table`, so the original block would abort the whole script on a
+  project where the chat tables were missing).
+
 ---
 
 ## 2. Defects found in this pass, and what changed
