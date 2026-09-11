@@ -702,6 +702,22 @@ export const AIStudyTools: React.FC = () => {
 
   useEffect(() => () => { if (audioUrl) URL.revokeObjectURL(audioUrl); }, [audioUrl]);
 
+  /**
+   * "Sunen" means listen. Building the clip and then leaving a silent player on
+   * screen made the student press play a second time, so play it as soon as the
+   * clip exists — and if the browser refuses, say so instead of doing nothing.
+   */
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  useEffect(() => {
+    if (!audioUrl) return;
+    const el = audioRef.current;
+    if (!el) return;
+    const started = el.play();
+    if (started && typeof started.catch === 'function') {
+      started.catch(() => setError('Audio tayyar hai — neeche play dabayein (browser ne auto-play rok diya).'));
+    }
+  }, [audioUrl]);
+
   const saveCards = (cards: StudyFlashcard[]): number => {
     let added = 0;
     cards.forEach((card) => {
@@ -1174,7 +1190,7 @@ export const AIStudyTools: React.FC = () => {
             <AnimatePresence>
               {audioUrl && (
                 <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
-                  <audio controls src={audioUrl} className="w-full mb-4" />
+                  <audio ref={audioRef} controls src={audioUrl} className="w-full mb-4" />
                 </motion.div>
               )}
             </AnimatePresence>

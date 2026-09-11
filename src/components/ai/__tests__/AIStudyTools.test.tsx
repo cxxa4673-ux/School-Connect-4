@@ -60,6 +60,9 @@ beforeEach(() => {
     });
   }
   window.localStorage.clear();
+  // jsdom does not implement media playback; the component relies on play().
+  (window as any).HTMLMediaElement.prototype.play = vi.fn(() => Promise.resolve());
+  (window as any).HTMLMediaElement.prototype.pause = vi.fn();
 });
 
 afterEach(() => {
@@ -213,5 +216,27 @@ describe('AIStudyTools', () => {
 
     const alert = await screen.findByRole('alert');
     expect(alert.textContent).toContain('FREEAI_API_KEY');
+  });
+
+  it('plays the clip after Sunen instead of leaving a silent player', async () => {
+    stubAiStatus({ configured: true, model: 'qwen7b' });
+    runStudyTool.mockResolvedValue({
+      task: 'explain',
+      kind: 'text',
+      subject: 'Physics',
+      level: 'Class 11',
+      model: 'qwen7b',
+      text: 'Torque is the turning effect of a force.',
+    });
+
+    render(<AIStudyTools />);
+    fireEvent.change(screen.getByLabelText('Topic / Question'), { target: { value: 'torque' } });
+    fireEvent.click(screen.getByRole('button', { name: /Generate Explain/i }));
+    await waitFor(() => expect(screen.getByRole('button', { name: /Sunen/i })).toBeTruthy());
+
+    fireEvent.click(screen.getByRole('button', { name: /Sunen/i }));
+
+    // "Listen" should actually start playback, not just mount a <audio> tag.
+    await waitFor(() => expect((window as any).HTMLMediaElement.prototype.play).toHaveBeenCalled());
   });
 });

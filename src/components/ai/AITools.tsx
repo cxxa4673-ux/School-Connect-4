@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AudioLines, Image as ImageIcon, Languages, Loader2, Sparkles } from 'lucide-react';
 import { freeaiTts, freeaiImage, freeaiTranslate } from '../../services/freeaiService';
 import { AIStudyTools } from './AIStudyTools';
@@ -19,6 +19,16 @@ const btn =
 export const AITools: React.FC = () => {
   const [ttsText, setTtsText] = useState('Namaste! Main aapka AI study assistant hoon.');
   const [ttsUrl, setTtsUrl] = useState<string | null>(null);
+  const ttsAudioRef = useRef<HTMLAudioElement | null>(null);
+  // "Listen" should start playback, not just mount a silent player. If the
+  // browser blocks autoplay, the controls are right there — say so quietly.
+  useEffect(() => {
+    if (!ttsUrl) return;
+    const started = ttsAudioRef.current?.play();
+    if (started && typeof started.catch === 'function') {
+      started.catch(() => setError('Audio tayyar hai — play dabayein (browser ne auto-play rok diya).'));
+    }
+  }, [ttsUrl]);
   const [busyTts, setBusyTts] = useState(false);
 
   const [imgPrompt, setImgPrompt] = useState('A serene study desk at sunrise');
@@ -96,7 +106,7 @@ export const AITools: React.FC = () => {
           <button className={`${btn} mt-3`} onClick={runTts} disabled={busyTts || !ttsText.trim()}>
             {busyTts ? <Loader2 className="animate-spin" /> : <AudioLines />} Sunen
           </button>
-          {ttsUrl && <audio controls src={ttsUrl} className="w-full mt-3" />}
+          {ttsUrl && <audio ref={ttsAudioRef} controls src={ttsUrl} className="w-full mt-3" />}
         </div>
 
         {/* Image */}
