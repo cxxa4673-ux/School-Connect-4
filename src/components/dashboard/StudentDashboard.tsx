@@ -291,7 +291,7 @@ export const StudentDashboard: React.FC = () => {
           {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
           <AnimatedButton
             onClick={() => setCurrentView('pyq')}
-            className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-xs transition"
+            className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium text-xs transition"
           >
             <span>Solve PYQs</span>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
@@ -359,7 +359,7 @@ export const StudentDashboard: React.FC = () => {
             {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
             <AnimatedButton
               onClick={() => triggerAIQuickPrompt('Analyze my mistakes in ' + (weakSubject || 'my weakest topics') + ' and suggest 5 high-yield shortcut formulas.')}
-              className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium transition"
+              className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium transition"
             >
               Ask Tutor
             </AnimatedButton>

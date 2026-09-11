@@ -13,6 +13,7 @@ import {
 } from '../ui/animations';
 // ✨ Animation: motion itself is needed for <motion.tr> table rows
 import { motion } from 'motion/react';
+import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 
 interface ParentDashboardProps {
   initialTab?: 'overview' | 'reports' | 'link' | 'tests';
@@ -106,7 +107,12 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       setAiReport(res);
     } catch (err) {
       console.error(err);
-      setReportError(String((err as Error)?.message || err || 'unknown error'));
+      // Rendered verbatim inside a role="alert" ("Report nahi ban paya — …"), so
+      // a provider/credential failure used to be read aloud to the parent.
+      const rawReportErr = String((err as Error)?.message || err || 'unknown error');
+      setReportError(
+        forViewer(rawReportErr, userFacingMessage(rawReportErr, 'report service se jawab nahi aaya.'))
+      );
     } finally {
       setIsGeneratingReport(false);
     }
@@ -164,7 +170,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
           <AnimatedButton
             onClick={generateAIProgressGuard}
             disabled={isGeneratingReport}
-            className="flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-md shadow-emerald-600/30 disabled:opacity-50"
+            className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-md shadow-emerald-600/30 disabled:opacity-50"
           >
             <Sparkles className="w-4 h-4 text-emerald-200" />
             <span>{isGeneratingReport ? 'Generating AI Guard...' : 'AI Guard Report'}</span>

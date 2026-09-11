@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import { PhoneOtpForm } from './PhoneOtpForm';
 import { activePhoneProvider } from '../../services/phoneAuthService';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 import { UserRole } from '../../types';
 import { validatePassword, validateLinkedId } from '../../lib/validate';
 import {
@@ -34,6 +35,7 @@ import {
   Smartphone,
   ExternalLink,
 } from 'lucide-react';
+import { displayError, NOTICE_OK } from '../../lib/userFacingError';
 
 /**
  * Single shared Login / Sign-up / Password Recovery / OTP Login / Email Verification form.
@@ -619,7 +621,11 @@ export const AuthForm: React.FC<{
 
         {devOtp && (
           <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs flex items-center justify-between gap-2">
-            <span>Demo inbox — no real email is sent here. Your code:</span>
+            <span>
+              {isDevPanelEnabled()
+                ? 'Demo inbox — no real email is sent here. Your code:'
+                : 'No email could be delivered in this session. Your code:'}
+            </span>
             <button
               type="button"
               onClick={() => setEmailVerifyCode(devOtp)}
@@ -651,14 +657,14 @@ export const AuthForm: React.FC<{
 
           {error && (
             <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
-              {error}
+              {displayError(error)}
             </div>
           )}
 
           {successMsg && (
             <div className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>{successMsg}</span>
+              <span>{displayError(successMsg, NOTICE_OK)}</span>
             </div>
           )}
 
@@ -790,7 +796,9 @@ export const AuthForm: React.FC<{
                 Sign In with Mobile OTP
               </h2>
               <p className="text-xs text-slate-400">
-                A 6-digit code, sent by {phoneProvider === 'supabase' ? 'Supabase' : 'Firebase'} — no password to reset
+                {isDevPanelEnabled()
+                  ? `A 6-digit code, sent by ${phoneProvider === 'supabase' ? 'Supabase' : 'Firebase'} — no password to reset`
+                  : 'A 6-digit code, sent to your mobile number — no password needed'}
               </p>
             </div>
           </div>
@@ -912,7 +920,7 @@ export const AuthForm: React.FC<{
 
             {error && (
               <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
-                {error}
+                {displayError(error)}
               </div>
             )}
 
@@ -976,14 +984,14 @@ export const AuthForm: React.FC<{
 
             {error && (
               <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
-                {error}
+                {displayError(error)}
               </div>
             )}
 
             {successMsg && (
               <div className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>{successMsg}</span>
+                <span>{displayError(successMsg, NOTICE_OK)}</span>
               </div>
             )}
 
@@ -1069,14 +1077,14 @@ export const AuthForm: React.FC<{
 
           {error && (
             <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
-              {error}
+              {displayError(error)}
             </div>
           )}
 
           {successMsg && (
             <div className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>{successMsg}</span>
+              <span>{displayError(successMsg, NOTICE_OK)}</span>
             </div>
           )}
 
@@ -1145,13 +1153,16 @@ export const AuthForm: React.FC<{
           </button>
         </div>
 
-        {/* Sandbox Dev OTP Helper */}
+        {/* Sandbox Dev OTP Helper — only ever populated when the server has no
+            email provider (never in production); the "sandbox" framing stays
+            behind the dev gate so a real user just sees their code. */}
         {devOtp && (
           <div className="p-2.5 rounded-xl bg-cyan-950/40 border border-cyan-500/40 text-cyan-200 text-xs flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-cyan-400 shrink-0" />
               <span>
-                Verification Code: <strong className="font-mono text-sm tracking-widest text-white">{devOtp}</strong>
+                {isDevPanelEnabled() ? 'Verification Code: ' : 'Your code: '}
+                <strong className="font-mono text-sm tracking-widest text-white">{devOtp}</strong>
               </span>
             </div>
             <button
@@ -1219,14 +1230,14 @@ export const AuthForm: React.FC<{
 
           {error && (
             <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
-              {error}
+              {displayError(error)}
             </div>
           )}
 
           {successMsg && (
             <div className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>{successMsg}</span>
+              <span>{displayError(successMsg, NOTICE_OK)}</span>
             </div>
           )}
 
@@ -1523,7 +1534,7 @@ export const AuthForm: React.FC<{
         {/* Error */}
         {error && (
           <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
-            {error}
+            {displayError(error)}
           </div>
         )}
 
@@ -1531,7 +1542,7 @@ export const AuthForm: React.FC<{
         {successMsg && (
           <div className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
-            <span>{successMsg}</span>
+            <span>{displayError(successMsg, NOTICE_OK)}</span>
           </div>
         )}
 

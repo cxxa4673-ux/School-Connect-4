@@ -15,6 +15,7 @@ import {
   StudentParentDirectoryItem,
 } from '../../data/mockData';
 import { isDemoUser } from '../../lib/userScope';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 import { avatarSrc } from '../../lib/avatar';
 import { useCalls } from '../../context/CallContext';
 import { CallHistoryPanel } from './CallHistoryPanel';
@@ -258,7 +259,7 @@ export const DoubtChatSystem: React.FC = () => {
 
     if (!callsAvailable) {
       setCallNotice(
-        'Calls need a backend connection. In demo mode your chat stays on this device — ' +
+        'Calls need a signed-in account on the server — ' +
           'sign in from two devices to actually call someone.'
       );
       return;
@@ -377,9 +378,13 @@ export const DoubtChatSystem: React.FC = () => {
       setIsVoiceRecording(true);
       setRecordingSeconds(0);
     } catch (err) {
-      // Microphone permission/device unavailable — clearly label it as demo.
+      // Microphone permission/device unavailable. A visitor is told what THEY can
+      // do about it; the old copy called the whole app "Demo Mode", which reads
+      // like the product is fake.
       console.warn('[voice] mic unavailable:', err);
-      setMicError('Demo Mode — real recording not available. Microphone permission is required to record a voice note.');
+      setMicError(
+        'Could not start recording. Please allow microphone access for this site (or check that a microphone is connected) and try again.'
+      );
     }
   };
 
@@ -427,12 +432,12 @@ export const DoubtChatSystem: React.FC = () => {
       const audioAttachment: ChatAttachment = {
         id: `att_voice_${Date.now()}`,
         type: 'audio',
-        title: 'Voice Note (Demo Mode — real recording not available)',
+        title: 'Voice Note',
         duration,
       };
       sendMessage(
         activeChannel.id,
-        `🎙️ Voice Note (Demo Mode — real recording not available)`,
+        `🎙️ Voice Note`,
         [audioAttachment],
         { isDoubt: activeChannel.type === 'student_teacher', subject: activeChannel.subject }
       );
@@ -642,7 +647,7 @@ export const DoubtChatSystem: React.FC = () => {
           </div>
         ) : (
           <p className="text-[10px] text-slate-500">
-            Selects a real file from this device. With Supabase configured it uploads to your storage bucket; in demo mode it uses a local preview. Max 10MB. Images, PDF, short video/audio only.
+            Choose a file from this device to send. Max 10MB — images, PDF, or a short video/audio clip.
           </p>
         )}
         {fileError && (
@@ -1016,7 +1021,7 @@ export const DoubtChatSystem: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTeacherTab('all')}
-                  className={`px-2.5 py-1 rounded-full font-bold whitespace-nowrap transition ${
+                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition ${
                     teacherTab === 'all'
                       ? 'bg-indigo-600 text-white shadow-sm'
                       : 'bg-slate-900 text-slate-400 hover:text-slate-200'
@@ -1027,7 +1032,7 @@ export const DoubtChatSystem: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTeacherTab('parents')}
-                  className={`px-2.5 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
+                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
                     teacherTab === 'parents'
                       ? 'bg-blue-600 text-white shadow-sm'
                       : 'bg-slate-900 text-slate-400 hover:text-slate-200'
@@ -1038,7 +1043,7 @@ export const DoubtChatSystem: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTeacherTab('students')}
-                  className={`px-2.5 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
+                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
                     teacherTab === 'students'
                       ? 'bg-emerald-600 text-white shadow-sm'
                       : 'bg-slate-900 text-slate-400 hover:text-slate-200'
@@ -1049,7 +1054,7 @@ export const DoubtChatSystem: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTeacherTab('groups')}
-                  className={`px-2.5 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
+                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
                     teacherTab === 'groups'
                       ? 'bg-purple-600 text-white shadow-sm'
                       : 'bg-slate-900 text-slate-400 hover:text-slate-200'
@@ -1247,7 +1252,11 @@ export const DoubtChatSystem: React.FC = () => {
                       {chatRealtimeStatus === 'local' ? (
                         <span
                           className="inline-flex items-center gap-1 rounded-full bg-rose-500/10 border border-rose-500/30 px-1.5 py-[1px] text-[10px] font-bold text-rose-300 shrink-0"
-                          title="No Supabase backend is configured for this build, so nothing you send is uploaded anywhere. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (docs/DEPLOY_CHECKLIST.md) for messages to reach other accounts."
+                          title={
+                            isDevPanelEnabled()
+                              ? 'No Supabase backend is configured for this build, so nothing you send is uploaded anywhere. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (docs/DEPLOY_CHECKLIST.md) for messages to reach other accounts.'
+                              : 'These messages are saved on this device only, so the other person will not receive them. Please check your connection and try again.'
+                          }
                         >
                           <span className="inline-block w-1.5 h-1.5 rounded-full bg-rose-400" />
                           This device only
@@ -1299,7 +1308,7 @@ export const DoubtChatSystem: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleTogglePersonalOrGroup}
-                      className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs font-bold border border-slate-700 transition flex items-center gap-1.5 shadow-sm"
+                      className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs font-bold border border-slate-700 transition flex items-center gap-1.5 shadow-sm"
                       title={
                         activeChannel.type === 'student_teacher'
                           ? `Switch to ${activeChannel.subject || ''} Class Group`
@@ -1546,7 +1555,8 @@ export const DoubtChatSystem: React.FC = () => {
                                       </div>
                                       <div className="absolute bottom-0 inset-x-0 p-1.5 bg-slate-950/80 flex items-center justify-between text-[10px] text-white">
                                         <span className="font-semibold truncate">{att.title}</span>
-                                        <span className="font-mono text-indigo-300">{att.duration || '02:40'}</span>
+                                        {/* Only show a duration we actually know — never a fake "02:40". */}
+                                        {att.duration && <span className="font-mono text-indigo-300">{att.duration}</span>}
                                       </div>
                                     </div>
                                   );
@@ -1570,14 +1580,20 @@ export const DoubtChatSystem: React.FC = () => {
                                           </span>
                                         </div>
                                       </div>
-                                      <button
-                                        type="button"
-                                        onClick={() => alert(`Opening document: ${att.title}`)}
-                                        className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold"
-                                        title="Download/View PDF"
-                                      >
-                                        <Download className="w-3.5 h-3.5" />
-                                      </button>
+                                      {/* Open the REAL file when a URL exists; hide the button
+                                          otherwise — a fake alert() pretending to open it is a bug. */}
+                                      {(att.mediaUrl || att.previewUrl) && (
+                                        <a
+                                          href={att.mediaUrl || att.previewUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          download={att.title}
+                                          className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold inline-flex items-center"
+                                          title="Download/View PDF"
+                                        >
+                                          <Download className="w-3.5 h-3.5" />
+                                        </a>
+                                      )}
                                     </div>
                                   );
                                 }
@@ -2075,7 +2091,7 @@ export const DoubtChatSystem: React.FC = () => {
                 type="button"
                 onClick={handleSendAttachment}
                 disabled={!selectedAttachType || isUploadingAttachment}
-                className="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition shadow-md flex items-center gap-1.5"
+                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition shadow-md flex items-center gap-1.5"
               >
                 {isUploadingAttachment ? (
                   <>

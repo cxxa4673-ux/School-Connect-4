@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AudioLines, Image as ImageIcon, Languages, Loader2, Sparkles } from 'lucide-react';
 import { freeaiTts, freeaiImage, freeaiTranslate } from '../../services/freeaiService';
 import { AIStudyTools } from './AIStudyTools';
+import { isDevPanelEnabled } from '../../lib/devPanel';
+import { AI_UNAVAILABLE, displayError } from '../../lib/userFacingError';
 
 // AI Tools — thin client UI over the server's free.ai proxies (/api/freeai/*).
 // The API key lives only on the server (.env); these call same-origin endpoints.
@@ -78,7 +80,9 @@ export const AITools: React.FC = () => {
           <Sparkles className="text-purple-400" /> AI Tools
         </h1>
         <p className="text-sm text-slate-400 mt-1">
-          Study tools, Text-to-Speech, Image generation aur Translation — free.ai API se (key server par, .env me).
+          {isDevPanelEnabled()
+            ? 'Study tools, Text-to-Speech, Image generation aur Translation — free.ai API se (key server par, .env me).'
+            : 'Study tools, Text-to-Speech, Image generation aur Translation — sab ek jagah.'}
         </p>
       </div>
 
@@ -92,7 +96,10 @@ export const AITools: React.FC = () => {
 
       {error && (
         <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-300 text-sm px-4 py-3">
-          {error}
+          {/* free.ai ke failure upstream quota/model ki baat karte hain — dev gate
+              khula ho to poori detail, warna sirf itna ki AI abhi jawab nahi de
+              paya (server ki API key ki charcha visitor ke liye nahi). */}
+          {displayError(error, AI_UNAVAILABLE)}
         </div>
       )}
 

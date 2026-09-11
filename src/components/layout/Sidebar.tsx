@@ -2,7 +2,7 @@ import React from 'react';
 import { useApp, AppView } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { todaysGoals } from '../../lib/dailyGoals';
-import { LayoutDashboard, BookOpen, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Activity, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings, Network, BarChart3, UserPlus, MessagesSquare } from 'lucide-react';
+import { LayoutDashboard, BookOpen, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings, Network, BarChart3, UserPlus, MessagesSquare } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 
 interface NavItem {
@@ -86,6 +86,16 @@ export const Sidebar: React.FC = () => {
     }
   };
 
+  // Escape closes the mobile drawer (matches the backdrop tap + close button).
+  React.useEffect(() => {
+    if (!isSidebarOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && window.innerWidth < 1024) setIsSidebarOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isSidebarOpen, setIsSidebarOpen]);
+
   // Student Core Navigation Items
   const studentPrimaryItems: NavItem[] = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -108,10 +118,12 @@ export const Sidebar: React.FC = () => {
     { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare, badge: forumThreads.length > 0 ? forumThreads.length : 'Start one' },
   ];
 
+  // Note: no duplicate "Preparation Tracker" → dashboard entry here — two nav
+  // items pointing at the same view both highlighted as active at once and
+  // confused users about where they were.
   const studentToolsItems: NavItem[] = [
     { id: 'daily-goals', label: 'Daily Goals', icon: CheckSquare, badge: activeGoalsCount > 0 ? `${activeGoalsCount} Left` : 'Done', badgeColor: activeGoalsCount > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'analytics', label: 'Study Analytics', icon: BarChart3, badge: 'Heatmap', badgeColor: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' },
-    { id: 'dashboard', label: 'Preparation Tracker', icon: Activity },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
   ];
 
@@ -122,7 +134,9 @@ export const Sidebar: React.FC = () => {
     { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'parent-reports', label: 'AI Progress Guard Reports', icon: Sparkles, badge: 'AI', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'parent-tests', label: 'CBT Test Scorecards', icon: Award, badge: totalAttempts },
-    { id: 'parent-link', label: 'Linked Child Accounts', icon: Link2, badge: currentUser.linkedChildIds?.length || 1 },
+    // Badge shows the REAL number of linked children — the old `|| 1` fallback
+    // claimed a link existed even for a parent with no child linked yet.
+    { id: 'parent-link', label: 'Linked Child Accounts', icon: Link2, badge: (currentUser.linkedChildIds?.length || 0) > 0 ? currentUser.linkedChildIds!.length : undefined },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
     { id: 'study-groups', label: 'Study Groups', icon: Users },
     { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare },
@@ -132,7 +146,8 @@ export const Sidebar: React.FC = () => {
   const teacherMenuItems: NavItem[] = [
     { id: 'teacher-portal', label: 'Faculty Overview', icon: GraduationCap },
     { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
-    { id: 'syllabus', label: 'Student Syllabus Mastery Matrix', icon: MapPin, badge: 'Physics', badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
+    // Badge is the teacher's REAL subject (profile) — not a hardcoded "Physics".
+    { id: 'syllabus', label: 'Student Syllabus Mastery Matrix', icon: MapPin, badge: currentUser.subject || currentUser.subjects?.[0], badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
     { id: 'teacher-batches', label: 'My Batches & Students', icon: Users, badge: teacherBatchBadge, badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
     { id: 'teacher-create-question', label: '+ Add Question / PYQ', icon: FilePlus },
     { id: 'teacher-create-test', label: '+ Compose Test', icon: Timer },
@@ -401,7 +416,9 @@ export const Sidebar: React.FC = () => {
               <span>Institute Hub</span>
             </div>
             <p className="text-[11px] text-slate-400 leading-snug">
-              Managing <strong className="text-slate-200">Apex Science Academy</strong> • 1,450 enrolled aspirants.
+              {/* Real institution name + live roster count — no hardcoded academy/figures. */}
+              Managing <strong className="text-slate-200">{currentUser.institutionName || institution?.name || 'your institution'}</strong>
+              {institution?.totalStudents > 0 && <> • {institution.totalStudents.toLocaleString('en-IN')} enrolled aspirants</>}.
             </p>
           </div>
         )}

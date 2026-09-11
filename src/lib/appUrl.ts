@@ -1,0 +1,65 @@
+import { configuredValue, envValue } from './envValue';
+
+/**
+ * App ka public URL — ek jagah se.
+ *
+ * Pehle `whatsappShare.ts` me `const APP_URL = 'https://school-connect-4.vercel.app'`
+ * hardcoded tha, aur wahi domain `pdfExport.ts` ke footer me bhi likha tha. Dono
+ * USER ko dikhte hain: APP_URL har WhatsApp share/invite message ke end me jaata
+ * hai (10 alag templates), aur footer har exported PDF me print hota hai.
+ *
+ * Matlab custom domain par deploy karte hi har invite link purane vercel.app
+ * address par jaata — jo ya to 404 deta ya kisi aur ke project par le jaata.
+ *
+ * Ab URL us origin se banta hai jis par app sach me chal rahi hai. Loopback
+ * (localhost / 127.0.0.1 / preview sandbox) par fallback use hota hai, kyunki
+ * `http://localhost:3000` kisi dost ke WhatsApp me kisi kaam ka nahi.
+ */
+
+/**
+ * Production domain fallback. `VITE_APP_URL` set ho to wahi jeetega — custom
+ * domain par deploy karte waqt bas ye ek variable daalna hai.
+ */
+const FALLBACK_APP_URL = 'https://school-connect-4.vercel.app';
+
+/**
+ * Build-time (`import.meta.env`) aur server-side (`process.env`) dono jagah se
+ * padhta hai — repo ke existing `configuredValue`/`envValue` helpers ke saath,
+ * taaki placeholder (`your_url`, `<paste>`…) values real na maani jaayein.
+ */
+function readEnv(name: string): string {
+  let raw = '';
+  try {
+    const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
+    raw = configuredValue(env?.[name]);
+  } catch {
+    raw = '';
+  }
+  return (raw || envValue(name)).replace(/\/+$/, '');
+}
+
+function isLoopback(origin: string): boolean {
+  return /^(https?:\/\/)?(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)(:\d+)?/i.test(origin);
+}
+
+/** Trailing slash ke bina, share/print ke liye ready URL. */
+export function getAppUrl(): string {
+  const fromEnv = readEnv('VITE_APP_URL');
+  if (fromEnv) return fromEnv;
+
+  try {
+    if (typeof window !== 'undefined' && window.location?.origin) {
+      const origin = window.location.origin.replace(/\/+$/, '');
+      // `null` origin (sandboxed iframe / file://) aur loopback par fallback.
+      if (origin && origin !== 'null' && !isLoopback(origin)) return origin;
+    }
+  } catch {
+    /* SSR ya private mode — fallback hi sahi */
+  }
+  return FALLBACK_APP_URL;
+}
+
+/** Bare host (PDF footer jaisi jagah `https://` ke bina chahiye hota hai). */
+export function getAppHost(): string {
+  return getAppUrl().replace(/^https?:\/\//, '');
+}

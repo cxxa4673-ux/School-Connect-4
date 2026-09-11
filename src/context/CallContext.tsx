@@ -340,7 +340,7 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
     async (options: StartCallOptions) => {
       setError(null);
       if (!areCallsAvailable()) {
-        setError('Calls need a backend connection. In demo mode your chat stays on this device.');
+        setError('Calls need a signed-in account on the server. Your messages are unaffected.');
         return;
       }
       if (!currentUser?.id) return;

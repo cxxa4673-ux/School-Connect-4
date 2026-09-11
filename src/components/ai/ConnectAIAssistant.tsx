@@ -35,6 +35,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { learnerAiContext } from '../../lib/studyKit';
+import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 
 export const ConnectAIAssistant: React.FC = () => {
   const {
@@ -58,6 +59,16 @@ export const ConnectAIAssistant: React.FC = () => {
   const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
   const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null);
   const [isListening, setIsListening] = useState(false);
+  // Non-blocking inline notice — replaces the old window.alert() calls, which
+  // froze the whole app and looked broken inside the assistant drawer.
+  const [notice, setNotice] = useState<string | null>(null);
+  const noticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const showNotice = (text: string) => {
+    setNotice(text);
+    if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
+    noticeTimerRef.current = setTimeout(() => setNotice(null), 4000);
+  };
+  useEffect(() => () => { if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current); }, []);
   const [isExamDropdownOpen, setIsExamDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -148,7 +159,7 @@ export const ConnectAIAssistant: React.FC = () => {
 
   const toggleVoiceInput = () => {
     if (!recognitionRef.current) {
-      alert('Voice dictation is not supported on this browser. Please type your query.');
+      showNotice('Voice dictation is not supported on this browser. Please type your query.');
       return;
     }
     if (isListening) {
@@ -167,11 +178,11 @@ export const ConnectAIAssistant: React.FC = () => {
   // Process file upload (gallery or camera snap)
   const handleImageFile = (file: File) => {
     if (!file || !file.type.startsWith('image/')) {
-      alert('Please select an image file (PNG, JPG, WEBP).');
+      showNotice('Please select an image file (PNG, JPG, WEBP).');
       return;
     }
     if (file.size > 10 * 1024 * 1024) {
-      alert('Image size exceeds 10MB limit. Please upload a smaller photo.');
+      showNotice('Image size exceeds 10MB limit. Please upload a smaller photo.');
       return;
     }
 
@@ -218,7 +229,7 @@ export const ConnectAIAssistant: React.FC = () => {
   // Robust text-to-speech with fallback if speechSynthesis is unavailable.
   const handleSpeakMessage = (msgId: string, text: string) => {
     if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-      alert('Voice playback is not supported on this browser/device.');
+      showNotice('Voice playback is not supported on this browser/device.');
       return;
     }
     if (speakingMsgId === msgId) {
@@ -243,7 +254,7 @@ export const ConnectAIAssistant: React.FC = () => {
       window.speechSynthesis.speak(utterance);
     } catch {
       setSpeakingMsgId(null);
-      alert('Voice playback failed on this device.');
+      showNotice('Voice playback failed on this device.');
     }
   };
 
@@ -275,10 +286,12 @@ export const ConnectAIAssistant: React.FC = () => {
     };
 
     const ok = await copyToClipboard(text || '');
-    setCopiedMsgId(msgId);
-    setTimeout(() => setCopiedMsgId(null), 2500);
-    if (!ok) {
-      alert('Could not copy automatically. Please long-press the text and copy manually.');
+    if (ok) {
+      // Only flip to the "copied" tick when the copy actually landed.
+      setCopiedMsgId(msgId);
+      setTimeout(() => setCopiedMsgId(null), 2500);
+    } else {
+      showNotice('Could not copy automatically. Please long-press the text and copy manually.');
     }
   };
 
@@ -382,7 +395,12 @@ export const ConnectAIAssistant: React.FC = () => {
     } catch (err) {
       // Honest, role-aware offline fallback — never invent a score or accuracy,
       // and say *why* the call failed instead of a generic "try again".
-      const why = String((err as Error)?.message || 'the AI service did not respond').slice(0, 160);
+      // `why` is interpolated straight into the chat bubble below, and the raw
+      // cause can name the missing provider key or a quota limit — deployer
+      // information a student cannot act on. Dev panel keeps the full text; the
+      // bubble gets the clean reason.
+      const rawWhy = String((err as Error)?.message || 'the AI service did not respond').slice(0, 160);
+      const why = forViewer(rawWhy, userFacingMessage(rawWhy, 'the AI service did not respond'));
       let fallbackText = `I'm having trouble reaching the AI service right now (${why}), but I can still guide you for ${currentExam}. Try: (1) review your last mock's incorrect questions topic-by-topic, (2) spend 20 minutes on spaced revision of those topics, and (3) attempt a short booster test. Tap "Diagnose My Mistakes" above once you've taken a mock.`;
       if (currentUser.role === 'parent') {
         fallbackText = `I couldn't reach the AI service just now (${why}). Once back online I can analyse ${childDisplayName}'s recent ${currentExam} tests and pinpoint weak chapters. In the meantime, encourage consistent revision and adequate sleep — steady daily practice beats last-minute cramming.`;
@@ -478,7 +496,7 @@ export const ConnectAIAssistant: React.FC = () => {
         'Make a 45-day Biology NCERT line-by-line revision strategy',
         'Mnemonics to remember Plant Kingdom classification',
         'High-yield Physics formula sheet for NEET',
-        'How to score 160+ in Chemistry for NEET 2026',
+        'How to score 160+ in Chemistry for NEET',
         'Give a 10-question quiz on Genetics & Inheritance',
         'Explain negative marking elimination techniques',
       ];
@@ -647,6 +665,19 @@ export const ConnectAIAssistant: React.FC = () => {
                 : 'w-full sm:w-[480px] md:w-[520px] lg:w-[560px]'
             }`}
           >
+            {/* Inline notice toast (replaces blocking window.alert) */}
+            {notice && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="absolute top-3 left-1/2 -translate-x-1/2 z-[70] max-w-[90%] px-3.5 py-2 rounded-xl bg-slate-900/95 border border-amber-500/40 text-amber-200 text-xs font-medium shadow-2xl flex items-center gap-2 animate-fadeIn"
+              >
+                <span>{notice}</span>
+                <button onClick={() => setNotice(null)} className="text-slate-400 hover:text-white shrink-0" aria-label="Dismiss notice">
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
             {/* 1. TOP HEADER REGION */}
             {!isFullChatView ? (
               /* HOME / HUB HEADER WITH GRADIENT, GREETING, START CHAT & MASCOT */

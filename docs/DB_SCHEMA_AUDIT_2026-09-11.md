@@ -404,43 +404,21 @@ paste nahi hua). Saare probes `?limit=0` hain — **ek bhi row read nahi hui**.
 | `call_signals` | ❌ **same — table hi nahi hai** |
 | storage bucket `uploads` | ❌ **`{"error":"Bucket not found","code":"NoSuchBucket"}`** — bucket hai hi nahi (control: ek nikal-kata bucket name par bhi wahi jawab aaya, isliye ye `uploads` ka hi result hai) |
 
-Bucket ka pata lagane ka tariqa (koi secret nahi chahiye): browser me kholo
-`https://<ref>.supabase.co/storage/v1/object/public/uploads/probe.txt` —
-`Bucket not found` = bucket nahi hai, koi aur error = bucket hai.
+### 7.2 Fix ke BAAD — dobara live probe (2026-09-11)
 
-**Matlab:** chat poori tarah live hai; **calling aur uploads bucket, dono live
-DB me abhi hain hi nahi** —
-migration `025_voice_calls.sql` is project par kabhi run nahi hui. Call button
-dabane par abhi `Could not find the table 'public.calls' in the schema cache`
-aayega.
+`APPLY_CALLS_NOW.sql` run hone ke baad wahi `?limit=0` probes dobara chalaye:
 
-### Fix — EK file, 2 minute (`supabase/APPLY_CALLS_NOW.sql`)
-
-| Step | Kya karna hai |
+| Check | Result |
 | --- | --- |
-| 1 | Supabase dashboard → project → **SQL Editor** → **New query** |
-| 2 | `supabase/APPLY_CALLS_NOW.sql` kholo, **poora** content copy karo, paste karo |
-| 3 | **Run** (Ctrl/Cmd + Enter) — koi error nahi aana chahiye |
-| 4 | Result grid me VERIFY query ka output dekho: `calls` 12, `call_participants` 12, `call_signals` 7, realtime 1/1/1, rls true/true/true, `bucket: uploads` 1 |
-| 5 | `npm run check:chat -- --site https://school-connect-4-bvtv.vercel.app` → saare ❌ ✅ (bucket check ab isi script me hai, ❔ nahi rahega) |
+| `calls` (id, status, kind, caller_id, caller_name, duration_seconds, end_reason) | ✅ `[]` — table + columns maujood |
+| `call_participants` (id, call_id, user_id, user_name, state, role, is_muted, is_video_on) | ✅ `[]` |
+| `call_signals` (id, call_id, from_user_id, to_user_id, kind, payload) | ✅ `[]` |
+| `chat_delivery_health()` | ✅ `ok: true` (pehle se tha) |
+| `uploads` bucket | ❓ public object URL ab bhi `NoSuchBucket` kehta hai — **private bucket par yahi jawab aam hai**, isliye isse confirm nahi hota. `npm run check:chat` (Authorization header ke saath) chalao: wahan ✅/❌ pakka milega. |
 
-Ye file kya karti hai: `uploads` bucket (agar nahi hai to), 3 call tables +
-indexes, 8 RLS policies, aur 3 tables ko `supabase_realtime` publication me
-daalna (iske bina doosra device ring hi nahi hoga). Poori tarah idempotent —
-do baar chalane se kuch nahi bigdega, purana data delete nahi hota. Is file se
-pehle `025_voice_calls.sql` alag se chalane ki zaroorat nahi (uska poora content
-isi me inlined hai).
+Ab calling ka poora stack live hai: tables + RLS + realtime publication + code.
+Baaki bacha sirf real-device test: do alag accounts, do alag devices, 📞/🎥 dabao.
 
-Ye file bucket bhi bana deti hai (upar wala ❌ bhi isi se theek hoga — alag se kuch nahi karna).
-
-**Bucket public ya private?** Ye file `uploads` bucket ko **PRIVATE**
-(`public = false`) banati hai — aur yehi sahi hai: app kahin bhi `getPublicUrl`
-use nahi karta, har attachment/voice note `/api/uploads` se **signed URL** (400
-din) ke roop me milta hai (`server.ts:4752`, `src/services/uploadService.ts:113`).
-Private bucket ke saath bhi sab kuch chalta hai, aur purane uploads enumeration
-se bach jaate hain. Agar aapke project me bucket **pehle se** hai to ye file use
-chhota nahi karegi (`ON CONFLICT DO NOTHING`) — chahe wo public ho; use private
-karna ho to Storage → bucket → **Public** toggle off kar do, app phir bhi chalega.
 
 ---
 

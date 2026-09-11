@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, Search, Users, MessageSquare, CircleCheck as CheckCircle2, ShieldCheck, Sparkles, Phone, Send, UserCheck, Award, CalendarCheck } from 'lucide-react';
 import {
   STUDENT_PARENT_DIRECTORY,
@@ -31,11 +31,22 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
   const [uniqueIdInput, setUniqueIdInput] = useState('');
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
+  // Escape closes the modal — declared before the early return (hooks rule).
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   // STUDENT_PARENT_DIRECTORY is seeded demo content (Aarav Sharma's class).
   // A real user must not browse or contact those people.
-  const directory = isDemoUser(currentUser) ? STUDENT_PARENT_DIRECTORY : [];
+  const isDemoAccount = isDemoUser(currentUser);
+  const directory = isDemoAccount ? STUDENT_PARENT_DIRECTORY : [];
 
   const filteredItems = directory.filter((item) => {
     const matchesClass = selectedClassId === 'all' || item.classId === selectedClassId;
@@ -68,6 +79,9 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
   return (
     <div
       id="add-parent-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Student parents directory"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs animate-in fade-in duration-150"
       onClick={onClose}
     >
@@ -144,7 +158,13 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
             </div>
           )}
 
-          {/* Search and Class Filter Tabs */}
+          {/* Search and Class Filter Tabs.
+              TEACHER_CLASSES is the same seeded showcase batch list the directory
+              comes from ("Class 12-A (JEE Alpha)", studentCount 45, …). The
+              directory above is already demo-gated, but these chips were not — so
+              a real user saw fake coaching batches filtering an empty list. Hide
+              the whole row outside a demo session. */}
+          {isDemoAccount && (
           <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -186,6 +206,7 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
               ))}
             </div>
           </div>
+          )}
         </div>
 
         {/* Directory List with Prominent Student-Parent Relationship */}

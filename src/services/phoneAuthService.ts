@@ -1,4 +1,15 @@
 /**
+ * @dev-text-gated-downstream
+ * Firebase/Supabase Phone provider ke console steps, env-var naam aur reCAPTCHA internals — ye sab DEPLOYER ke liye hai, visitor ke liye nahi.
+ *
+ * Contract: is file ki koi bhi dev-facing string UI tak SIRF sanitizer se
+ * pahunchti hai — `displayError()` / `userFacingMessage()` / `forViewer()`
+ * (src/lib/userFacingError.ts). Dev gate band hone par (normal visitor) wo
+ * helper dev hissa hata kar saaf copy, ya diye gaye fallback, ko render karta
+ * hai. Yahan detailed string add karna theek hai; use bina sanitizer ke render
+ * karna nahi — src/lib/__tests__/devTextHidden.test.tsx pakad lega.
+ */
+/**
  * Phone / SMS OTP sign-in, with two interchangeable providers:
  *
  *   'firebase'  Firebase Phone Auth (invisible reCAPTCHA + Firebase SMS), then

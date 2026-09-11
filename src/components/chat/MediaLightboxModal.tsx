@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, ZoomIn, ZoomOut, Play, Pause } from 'lucide-react';
 import { ChatAttachment } from '../../types';
 
@@ -11,8 +11,25 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachme
   const [zoomLevel, setZoomLevel] = useState(1);
   const [isPlaying, setIsPlaying] = useState(true);
 
+  // Escape closes the lightbox; click on the dark backdrop closes it too.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
   return (
-    <div className="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex flex-col items-center justify-center p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={attachment.title || 'Media preview'}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex flex-col items-center justify-center p-4"
+    >
       {/* Top Controls Bar */}
       <div className="w-full max-w-4xl flex items-center justify-between py-3 px-4 bg-slate-900/80 border border-slate-800 rounded-2xl mb-3 text-white">
         <div className="flex items-center gap-2">

@@ -248,7 +248,7 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
 
           <button
             onClick={() => setIsRoleSheetOpen(false)}
-            className="py-2.5 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition active:scale-95 min-h-[44px]"
+            className="py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition active:scale-95 min-h-[44px]"
           >
             Done
           </button>

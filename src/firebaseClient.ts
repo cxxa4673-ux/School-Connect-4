@@ -1,4 +1,13 @@
 /**
+ * @dev-text-gated-downstream
+ * Firebase config missing hone par throw hone wali error me env-var naam jaan-boojh kar hain (deployer ko batana zaroori hai); ye error authService/phoneAuthService me catch hokar UI tak sirf `displayError()` sanitizer se pahunchti hai.
+ *
+ * Contract: dev-facing string UI tak SIRF sanitizer se pahunchti hai —
+ * `displayError()` / `userFacingMessage()` / `forViewer()`
+ * (src/lib/userFacingError.ts). Bina sanitizer ke render karna nahi —
+ * devTextHidden.test.tsx pakad lega.
+ */
+/**
  * Firebase client for phone / SMS OTP sign-in.
  *
  * Design notes (these differ from a copy-paste snippet on purpose):

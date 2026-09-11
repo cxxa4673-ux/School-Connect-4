@@ -1,8 +1,9 @@
 // Client wrapper for the server's AI Study Tools endpoint (POST /api/freeai/study).
 // The free.ai key never reaches the browser — this only calls a same-origin route.
 
-import { authJsonHeaders } from './serverAuth';
+import { authorizedFetch } from './serverAuth';
 import type { StudyLanguageId, StudyToolId } from '../lib/studyTools';
+import { AI_UNAVAILABLE, forViewer } from '../lib/userFacingError';
 
 export interface StudyQuizQuestion {
   question: string;
@@ -43,13 +44,21 @@ export interface StudyToolInput {
 function messageFor(status: number, payload: unknown): string {
   const serverMessage = (payload as { error?: string; message?: string } | null)?.error;
   if (status === 503) {
-    return 'AI Study Tools is band hai: FREEAI_API_KEY server par set nahi hai (.env me daal kar server restart karein).';
+    return forViewer(
+      'AI Study Tools is band hai: FREEAI_API_KEY server par set nahi hai (.env me daal kar server restart karein).',
+      AI_UNAVAILABLE
+    );
   }
   if (status === 429) {
     return 'Bahut saare requests ho gaye — thodi der baad try karein.';
   }
   if (status === 401) {
-    return 'AI features ke liye sign-in zaroori hai. Please log in and retry.';
+    // NOT just "not signed in": the app session can exist while the Supabase
+    // session it needs is missing/expired (e.g. a login whose Google/OTP →
+    // Supabase exchange failed silently). authorizedFetch() already retried
+    // once with a fresh token — reaching here means re-login is genuinely
+    // required, so say that instead of a wall of confusion.
+    return 'AI features ke liye valid sign-in zaroori hai. Aap app me ho, par session AI tak nahi pahuncha — logout karke dobara sign-in karein (Google ya email/phone OTP se).';
   }
   if (status === 400) {
     return serverMessage || 'Request galat bheji gayi hai. Topic likh kar dobara try karein.';
@@ -80,9 +89,8 @@ export async function runStudyTool(
 
   let res: Response;
   try {
-    res = await fetch('/api/freeai/study', {
+    res = await authorizedFetch('/api/freeai/study', {
       method: 'POST',
-      headers: await authJsonHeaders(),
       signal: controller.signal,
       body: JSON.stringify({
         task: input.task,

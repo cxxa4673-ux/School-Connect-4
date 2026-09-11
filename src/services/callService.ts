@@ -47,7 +47,7 @@ import {
  * in completely the wrong place.
  */
 export const CALLS_NOT_PROVISIONED =
-  'Calling is not set up on this project yet. Run supabase/APPLY_CALLS_NOW.sql in the Supabase SQL Editor, then try again.';
+  'Calling is not set up on this project yet. Ask your administrator to enable calls, then try again.';
 
 /**
  * Does this error mean "the call tables are missing" (as opposed to a dropped

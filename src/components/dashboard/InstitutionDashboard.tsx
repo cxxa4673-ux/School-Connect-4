@@ -17,6 +17,7 @@ import {
 } from '../ui/animations';
 // ✨ Animation: motion for <motion.tr> staggered table rows
 import { motion } from 'motion/react';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 
 interface AuditEntry {
   id: string;
@@ -436,7 +437,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
             <div className="p-8 text-center text-slate-400 text-xs">Loading activity log…</div>
           ) : auditLogs.length === 0 ? (
             <div className="p-8 text-center text-slate-400 text-xs">
-              No admin actions have been logged yet. Actions appear here once Supabase is configured.
+              {isDevPanelEnabled()
+                ? 'No admin actions have been logged yet. Actions appear here once Supabase is configured.'
+                : 'No admin actions have been recorded yet. Everything you change here will show up in this log.'}
             </div>
           ) : (
             // ✨ Animation: audit entries stagger in one-by-one (0.1s, slide from left)

@@ -1,4 +1,13 @@
 /**
+ * @dev-text-gated-downstream
+ * upload/token-exchange errors API response me jaate hain aur UI tak sirf `displayError()` sanitizer se pahunchte hain.
+ *
+ * Contract: dev-facing string UI tak SIRF sanitizer se pahunchti hai —
+ * `displayError()` / `userFacingMessage()` / `forViewer()`
+ * (src/lib/userFacingError.ts). Bina sanitizer ke render karna nahi —
+ * devTextHidden.test.tsx pakad lega.
+ */
+/**
  * Server-side Firebase Storage uploads — Tarika 1 (no `firebase-admin` dep).
  *
  * This repo deliberately avoids the `firebase-admin` dependency on the server

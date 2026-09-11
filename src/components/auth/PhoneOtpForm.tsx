@@ -2,6 +2,7 @@ import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { usePhoneOtp } from '../../lib/usePhoneOtp';
 import type { PhoneOtpVerifyResult } from '../../services/phoneAuthService';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,6 +13,7 @@ import {
   ShieldCheck,
   Smartphone,
 } from 'lucide-react';
+import { displayError, SMS_UNAVAILABLE } from '../../lib/userFacingError';
 
 /**
  * Mobile number sign-in / sign-up with a one-time SMS code.
@@ -101,14 +103,26 @@ export const PhoneOtpForm: React.FC<{
   const [touched, setTouched] = React.useState(false);
 
   const stage = otp.status === 'sent' || otp.status === 'signed-in' ? 'code' : 'phone';
-  const providerLabel =
-    otp.provider === 'supabase'
+  /**
+   * The chip beside the heading. A visitor only needs to know the code is real
+   * and on its way — WHICH vendor delivers it (and that Firebase's route rides
+   * on an invisible reCAPTCHA) is deployment detail, so it stays behind the dev
+   * gate and users get plain copy instead.
+   */
+  const devPanel = isDevPanelEnabled();
+  const providerLabel = devPanel
+    ? otp.provider === 'supabase'
       ? 'Supabase SMS'
       : otp.provider === 'firebase'
       ? 'Firebase SMS · reCAPTCHA'
       : otp.provider === 'local'
       ? 'Demo SMS · local inbox'
-      : 'No SMS provider';
+      : 'No SMS provider'
+    : otp.provider === 'supabase' || otp.provider === 'firebase'
+    ? 'Secure SMS verification'
+    : otp.provider === 'local'
+    ? 'Verification code'
+    : 'SMS unavailable';
 
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -151,12 +165,16 @@ export const PhoneOtpForm: React.FC<{
               : 'p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2'
           }
         >
-          <span>Demo inbox — no real SMS is sent here. Your code:</span>
+          <span>
+            {devPanel
+              ? 'Demo inbox — no real SMS is sent here. Your code:'
+              : 'No SMS could be delivered in this session. Your code:'}
+          </span>
           <button
             type="button"
             onClick={() => otp.setCode(otp.devOtp)}
             title="Tap to fill the code"
-            aria-label={`Fill in the demo code ${otp.devOtp}`}
+            aria-label={`Fill in the code ${otp.devOtp}`}
             className={`font-mono tracking-[0.3em] text-sm font-bold shrink-0 ${variant === 'light' ? 'hover:text-indigo-900' : 'text-amber-100 hover:text-white'}`}
           >
             {otp.devOtp}
@@ -214,7 +232,7 @@ export const PhoneOtpForm: React.FC<{
               role="alert"
               className={c.error}
             >
-              {otp.error}
+              {displayError(otp.error, SMS_UNAVAILABLE)}
             </div>
           )}
 
@@ -280,7 +298,7 @@ export const PhoneOtpForm: React.FC<{
               role="alert"
               className={c.error}
             >
-              {otp.error}
+              {displayError(otp.error, SMS_UNAVAILABLE)}
             </div>
           )}
 
@@ -290,7 +308,7 @@ export const PhoneOtpForm: React.FC<{
               className={c.status}
             >
               <CheckCircle2 className="w-4 h-4" />
-              {otp.message}
+              {displayError(otp.message, 'Signed in successfully.')}
             </div>
           )}
 
@@ -333,9 +351,22 @@ export const PhoneOtpForm: React.FC<{
  * Turns the provider's raw code into the setting that would fix it, when we know
  * the mapping. A bare `auth/invalid-api-key` is not actionable for whoever is
  * deploying this, so the sentence has to name the env var.
+ *
+ * Deployer-only by definition: it prints `.env`, `.env.example` and `npm run dev`
+ * on the login screen. Behind the dev gate it stays; for a visitor the plain
+ * "SMS is not available right now" line is shown instead, which is the only part
+ * of that sentence that was ever about them.
  */
 const AuthErrorNote: React.FC<{ error: string }> = ({ error }) => {
   if (!error || !/VITE_FIREBASE|FIREBASE_PROJECT_ID|Providers/i.test(error)) return null;
+  if (!isDevPanelEnabled()) {
+    return (
+      <p className="text-[11px] text-amber-300/90 leading-relaxed">
+        Mobile OTP is not available on this device right now. Please sign in with your email and
+        password instead — that works immediately.
+      </p>
+    );
+  }
   return (
     <p className="text-[11px] text-amber-300/90 leading-relaxed">
       This is a configuration gap on this deployment, not a problem with the number. Fix it in

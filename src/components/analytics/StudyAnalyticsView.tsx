@@ -50,7 +50,9 @@ const inputCls =
 const btnPrimary =
   'inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl px-4 py-2.5 text-sm font-semibold shadow-lg shadow-blue-600/30 active:scale-95 disabled:opacity-50 transition';
 const btnDanger =
-  'inline-flex items-center justify-center gap-2 bg-rose-600/90 hover:bg-rose-500 text-white rounded-xl px-3 py-2 text-xs font-bold transition';
+  // Same vertical metric as btnPrimary (py-2.5) so the Pause / Stop / Discard
+  // row is one even height — the discard button used to sit visibly shorter.
+  'inline-flex items-center justify-center gap-2 bg-rose-600/90 hover:bg-rose-500 text-white rounded-xl px-3 py-2.5 text-xs font-bold active:scale-95 transition';
 
 const HOUR_LABELS = ['00', '03', '06', '09', '12', '15', '18', '21'];
 
@@ -161,7 +163,7 @@ export const StudyAnalyticsView: React.FC = () => {
           </h1>
           <p className="text-xs text-slate-300 max-w-2xl">
             Heatmap calendar, time tracking and pattern analysis — all computed from your real sessions and
-            finished CBT attempts, never from seeded numbers.
+            finished CBT attempts.
           </p>
         </div>
 

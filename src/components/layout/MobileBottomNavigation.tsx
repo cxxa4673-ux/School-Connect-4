@@ -13,8 +13,11 @@ export const MobileBottomNavigation: React.FC = () => {
     setIsProfileModalOpen,
   } = useApp();
 
-  // If in active full CBT test simulation mode, hide the bottom bar for 100% focus
-  if (currentView === 'cbt-live') return null;
+  // If in active full CBT test simulation mode, hide the bottom bar for 100%
+  // focus. `startCBTTest` routes to 'cbt-engine' (not only 'cbt-live'), so both
+  // views must hide it — otherwise a stray tab-tap could yank a student out of
+  // a running, timed exam.
+  if (currentView === 'cbt-live' || currentView === 'cbt-engine') return null;
 
   
   // Calculate role-appropriate home destination
@@ -73,10 +76,11 @@ export const MobileBottomNavigation: React.FC = () => {
         </span>
       </button>
 
-      {/* 2. STUDY / PYQs / TESTS TAB */}
+      {/* 2. STUDY / PYQs / TESTS TAB — non-students see a "Syllabus" label, so
+          the tap must actually open the syllabus (it used to open PYQs). */}
       <button
         id="mobile-nav-study-tab"
-        onClick={() => setCurrentView('pyq')}
+        onClick={() => setCurrentView(currentUser.role === 'student' ? 'pyq' : 'syllabus')}
         className={`flex flex-col items-center justify-center py-1 px-2 rounded-2xl transition-all duration-200 min-w-[56px] min-h-[44px] active:scale-95 relative cursor-pointer ${
           isStudyActive
             ? 'text-cyan-400 font-bold'

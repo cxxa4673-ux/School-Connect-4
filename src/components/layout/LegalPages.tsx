@@ -60,7 +60,7 @@ export const LegalPage: React.FC<LegalProps> = ({ kind }) => {
         },
         {
           title: '3. Data Storage & Security',
-          body: 'Data is stored on our backend (Supabase) with Row Level Security and, in demo mode, locally on your device. We never store your password in plain text.',
+          body: 'Data is stored on our secured backend with row-level access control, so only you and the people you link (family, teachers, institution) can see it. We never store your password in plain text.',
         },
         {
           title: '4. Sharing',

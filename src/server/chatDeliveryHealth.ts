@@ -1,4 +1,13 @@
 /**
+ * @dev-panel-only
+ * ye module sirf developer-only `/api/chat/health` panel ka PAYLOAD banata hai (endpoint production me `devDiagnosticsGate` ke peeche 404 deta hai).
+ *
+ * Isliye andar ki saari copy (provider names, env-var naam, console steps,
+ * sender address) intentionally dev-facing hai — visitor tak ye pahunchta hi
+ * nahi. Static sweep (devTextHidden.test.tsx) is marker ko padh kar file ko
+ * exempt karta hai; marker hataya to test fail hoga.
+ */
+/**
  * Chat delivery health: can a message typed on one device reach another?
  *
  * "Mera msg dost tak jayega?" cannot be answered by reading the code — it is a

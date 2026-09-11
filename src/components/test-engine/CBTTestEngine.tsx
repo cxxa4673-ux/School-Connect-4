@@ -640,7 +640,7 @@ export const CBTTestEngine: React.FC = () => {
           {/* Mobile Palette Toggle Button */}
           <button
             onClick={() => setIsMobilePaletteOpen(!isMobilePaletteOpen)}
-            className="lg:hidden flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600/20 text-blue-300 border border-blue-500/40 text-xs font-semibold"
+            className="lg:hidden flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-300 border border-blue-500/40 text-xs font-semibold"
             title="Toggle Question Palette"
           >
             <Layers className="w-3.5 h-3.5" />
@@ -947,7 +947,7 @@ export const CBTTestEngine: React.FC = () => {
               <button
                 disabled={isSubmitting}
                 onClick={() => setIsSubmitModalOpen(false)}
-                className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
+                className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
               >
                 Back to Test
               </button>

@@ -30,6 +30,9 @@ import {
   verifyEmailOtp,
 } from '../../services/authService';
 import { getExpectedSupabaseCallbackUrl, googleOriginChecklist, googleRedirectUriChecklist } from '../../lib/oauthErrors';
+import { GOOGLE_UNAVAILABLE, displayError, userFacingMessage } from '../../lib/userFacingError';
+import { isDevPanelEnabled } from '../../lib/devPanel';
+import { DevOnly } from './DevOnly';
 import { GoogleLoginDoctor } from './GoogleLoginDoctor';
 import { PhoneOtpForm } from './PhoneOtpForm';
 
@@ -225,7 +228,7 @@ export const AuthCard: React.FC = () => {
     setBusy('');
     if (res.ok) {
       if (res.devOtp) setDevCode(res.devOtp);
-      setNotice(res.message || 'Confirmation code sent again.');
+      setNotice(displayError(res.message || 'Confirmation code sent again.', 'Confirmation code sent again.'));
     } else {
       setError(res.error || 'Could not resend the code.');
     }
@@ -240,7 +243,12 @@ export const AuthCard: React.FC = () => {
     setBusy('');
     if (res.ok) {
       setResetSent(true);
-      setNotice(res.message || 'A 6-digit reset code is on its way to your inbox.');
+      setNotice(
+        displayError(
+          res.message || 'A 6-digit reset code is on its way to your inbox.',
+          'A 6-digit reset code is on its way to your inbox.'
+        )
+      );
     } else {
       setError(res.error || 'Could not send a reset code.');
     }
@@ -291,26 +299,26 @@ export const AuthCard: React.FC = () => {
         Continue with Google
       </button>
 
-      {/* Heads-up so the button is never a dead-end without context. Shown only
-          when this deployment has no Supabase project wired up. */}
-      {getStorageMode() === 'local' && isFirebaseConfigured() && (
-        <p className="text-[10px] leading-relaxed text-slate-500">
-          Google login uses Firebase in this deployment. If the popup does not open, enable
-          Google under Firebase Authentication → Sign-in method and add this domain in
-          Authorized domains. Email and mobile OTP below also work right now.
-        </p>
-      )}
-      {getStorageMode() === 'local' && !isFirebaseConfigured() && (
-        <p className="text-[10px] leading-relaxed text-slate-500">
-          Google login turns on once this deployment is connected to Supabase or Firebase
-          (set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then enable the Google provider).
-          Email and mobile OTP below work fully right now.
-        </p>
-      )}
-
-      {/* Live diagnosis — the server asks Google which route it will accept.
-          Small on purpose, but it opens itself when something is blocked. */}
-      <GoogleLoginDoctor />
+      {/* Deployment heads-up + live diagnosis: both are written for whoever is
+          deploying this app, so both render only behind the dev gate
+          (`?dev=1` or a local dev build). A visitor just gets the button. */}
+      <DevOnly>
+        {getStorageMode() === 'local' && isFirebaseConfigured() && (
+          <p className="text-[10px] leading-relaxed text-slate-500">
+            Google login uses Firebase in this deployment. If the popup does not open, enable
+            Google under Firebase Authentication → Sign-in method and add this domain in
+            Authorized domains. Email and mobile OTP below also work right now.
+          </p>
+        )}
+        {getStorageMode() === 'local' && !isFirebaseConfigured() && (
+          <p className="text-[10px] leading-relaxed text-slate-500">
+            Google login turns on once this deployment is connected to Supabase or Firebase
+            (set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then enable the Google provider).
+            Email and mobile OTP below work fully right now.
+          </p>
+        )}
+        <GoogleLoginDoctor />
+      </DevOnly>
 
       {/* or divider */}
       <div className="flex items-center gap-3" aria-hidden="true">
@@ -323,7 +331,7 @@ export const AuthCard: React.FC = () => {
       {error && !isRedirectMismatch && (
         <div role="alert" aria-live="assertive" className="p-3 bg-rose-500/10 border border-rose-500/40 text-rose-300 rounded-lg text-xs flex items-start gap-2">
           <ShieldAlert className="w-4 h-4 shrink-0 mt-px text-rose-400" />
-          <span className="whitespace-pre-wrap break-words">{error}</span>
+          <span className="whitespace-pre-wrap break-words">{displayError(error)}</span>
         </div>
       )}
       {error && isRedirectMismatch && (
@@ -331,10 +339,15 @@ export const AuthCard: React.FC = () => {
           <div className="flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-px text-amber-400" />
             <div className="space-y-2">
-              <p className="text-xs font-bold text-amber-200">Error 400: redirect_uri_mismatch</p>
-              <p className="text-[11px] leading-relaxed text-rose-200 whitespace-pre-wrap">{error}</p>
+              <p className="text-xs font-bold text-amber-200">
+                {isDevPanelEnabled() ? 'Error 400: redirect_uri_mismatch' : 'Google sign-in could not be completed'}
+              </p>
+              <p className="text-[11px] leading-relaxed text-rose-200 whitespace-pre-wrap">
+                {isDevPanelEnabled() ? error : userFacingMessage(error, GOOGLE_UNAVAILABLE)}
+              </p>
             </div>
           </div>
+          <DevOnly>
           <div className="rounded-lg bg-slate-800/80 border border-slate-700 p-2.5 space-y-2">
             <p className="text-[11px] font-bold text-slate-200">In URLs ko Google Cloud me add karo:</p>
             {(checklist.length
@@ -361,8 +374,13 @@ export const AuthCard: React.FC = () => {
               Authorized JavaScript origins me{originList.length ? ` ${originList.join(', ')}` : ' is site ka domain'} bhi add hona chahiye.
             </p>
           </div>
+          </DevOnly>
           <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-2">
-            <p className="text-[11px] leading-relaxed text-emerald-200">Jab tak fix nahi hota, Email + Password ya Mobile OTP se login turant ho jayega — wo methods abhi working hai.</p>
+            <p className="text-[11px] leading-relaxed text-emerald-200">
+              {isDevPanelEnabled()
+                ? 'Jab tak fix nahi hota, Email + Password ya Mobile OTP se login turant ho jayega — wo methods abhi working hai.'
+                : 'Email + Password ya Mobile OTP se login turant ho jayega — wo methods abhi kaam kar rahe hain.'}
+            </p>
           </div>
         </div>
       )}
@@ -664,12 +682,16 @@ export const AuthCard: React.FC = () => {
         <form onSubmit={handleConfirm} className="space-y-4">
           {devCode && getStorageMode() === 'local' && (
             <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
-              <span>Demo inbox — no real email is sent here. Your code:</span>
+              <span>
+                {isDevPanelEnabled()
+                  ? 'Demo inbox — no real email is sent here. Your code:'
+                  : 'No email could be delivered in this session. Your code:'}
+              </span>
               <button
                 type="button"
                 onClick={() => setConfirmCode(devCode)}
                 title="Tap to fill the code"
-                aria-label={`Fill in the demo code ${devCode}`}
+                aria-label={`Fill in the code ${devCode}`}
                 className="font-mono tracking-[0.3em] text-sm font-bold shrink-0 text-amber-100 hover:text-white"
               >
                 {devCode}
@@ -710,7 +732,7 @@ export const AuthCard: React.FC = () => {
             type="button"
             onClick={handleResendConfirmation}
             disabled={busy !== ''}
-            className="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[11px] font-semibold transition disabled:opacity-60 flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition disabled:opacity-60 flex items-center justify-center gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Send the code again

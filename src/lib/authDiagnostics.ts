@@ -1,4 +1,15 @@
 /**
+ * @dev-text-gated-downstream
+ * ye module khud developer-only diagnostics panel ka client hai (endpoint naam zaroori hain) — ye sab DEPLOYER ke liye hai, visitor ke liye nahi.
+ *
+ * Contract: is file ki koi bhi dev-facing string UI tak SIRF sanitizer se
+ * pahunchti hai — `displayError()` / `userFacingMessage()` / `forViewer()`
+ * (src/lib/userFacingError.ts). Dev gate band hone par (normal visitor) wo
+ * helper dev hissa hata kar saaf copy, ya diye gaye fallback, ko render karta
+ * hai. Yahan detailed string add karna theek hai; use bina sanitizer ke render
+ * karna nahi — src/lib/__tests__/devTextHidden.test.tsx pakad lega.
+ */
+/**
  * Browser side of the login-channel diagnostics
  * (GET /api/auth/diagnostics — see src/server/authDiagnostics.ts).
  *
@@ -16,6 +27,7 @@
  */
 
 import { getStorageMode, isFirebaseConfigured, isSupabaseConfigured } from './config';
+import { devPanelKey, isDevPanelEnabled } from './devPanel';
 import type { AuthDiagnostics, ChannelCheck } from './authCheckTypes';
 import type { GoogleLoginCheckReport } from './googleCheckTypes';
 import { seedGoogleLoginCheckCache } from './googleLoginCheck';
@@ -109,16 +121,26 @@ function store(panel: AuthPanel): void {
   }
 }
 
-/** The cached panel, or null. Never performs I/O. */
+/** The cached panel, or null. Never performs I/O. Developer-only, like the fetch. */
 export function getCachedAuthPanel(): AuthPanel | null {
+  if (!isDevPanelEnabled()) return null;
   return readStored()?.panel ?? null;
 }
 
-/** Fetch (or reuse) the diagnostics panel. */
+/**
+ * Fetch (or reuse) the diagnostics panel.
+ *
+ * Developer-only. A normal visitor never triggers this call at all: the report
+ * names the deployment's email provider, sender address, OAuth client ids and
+ * bundle storage mode, which is exactly what an outsider should not see on a
+ * login page. `isDevPanelEnabled()` is the single gate (see src/lib/devPanel.ts).
+ */
 export async function fetchAuthPanel(options?: {
   refresh?: boolean;
   timeoutMs?: number;
 }): Promise<AuthPanel | null> {
+  if (!isDevPanelEnabled()) return null;
+
   const timeoutMs = options?.timeoutMs ?? 15000;
   const refresh = Boolean(options?.refresh);
 
@@ -133,9 +155,17 @@ export async function fetchAuthPanel(options?: {
 
   const request = (async (): Promise<AuthPanel | null> => {
     try {
+      // The dev key travels as a header (never a query param, so it does not end
+      // up in proxy/server access logs). Production answers only with a key that
+      // matches AUTH_DIAGNOSTICS_KEY — an anonymous visitor gets a 404 instead of
+      // the deployment's provider, sender address and client ids.
+      const headers: Record<string, string> = { Accept: 'application/json' };
+      const key = devPanelKey();
+      if (key) headers['x-dev-key'] = key;
+
       const res = await fetch(`/api/auth/diagnostics${queryFor(clientAuthFlags(), refresh)}`, {
         signal: controller?.signal,
-        headers: { Accept: 'application/json' },
+        headers,
       });
       if (!res.ok) return null; // 404 on an older deployment, 429 when rate-limited
       const panel = toPanel(await res.json());

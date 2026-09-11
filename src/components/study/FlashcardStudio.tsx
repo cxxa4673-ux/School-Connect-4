@@ -3,6 +3,7 @@ import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import type { Flashcard, ReviewGrade } from '../../types';
 import { isDue, studyQueue, timeAgo } from '../../lib/studyKit';
+import { copyText } from '../../lib/clipboard';
 import {
   Layers,
   Plus,
@@ -23,6 +24,7 @@ import {
   Zap,
   Copy,
 } from 'lucide-react';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 
 /**
  * Flashcard Studio — real decks with spaced repetition.
@@ -248,14 +250,14 @@ export const FlashcardStudio: React.FC = () => {
           <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
             <button
               onClick={() => setMode('study')}
-              className={`px-3 py-1.5 rounded text-[11px] font-bold transition ${mode === 'study' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+              className={`px-3 py-1.5 rounded-md text-[11px] font-bold transition ${mode === 'study' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
             >
               <Brain className="w-3 h-3 inline mr-1" />
               Study {dueCount > 0 && <span className="text-amber-300">({dueCount})</span>}
             </button>
             <button
               onClick={() => setMode('browse')}
-              className={`px-3 py-1.5 rounded text-[11px] font-bold transition ${mode === 'browse' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+              className={`px-3 py-1.5 rounded-md text-[11px] font-bold transition ${mode === 'browse' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
             >
               <Layers className="w-3 h-3 inline mr-1" />
               Manage decks
@@ -510,7 +512,11 @@ export const FlashcardStudio: React.FC = () => {
           <div className="flex flex-col sm:flex-row gap-2 p-3 rounded-xl bg-slate-900 border border-slate-800">
             <input
               className={`${inputCls} flex-1`}
-              placeholder="Generate a deck for a topic (needs GEMINI_API_KEY or FREEAI_API_KEY)"
+              placeholder={
+                isDevPanelEnabled()
+                  ? 'Generate a deck for a topic (needs GEMINI_API_KEY or FREEAI_API_KEY)'
+                  : 'Generate a deck for a topic…'
+              }
               value={aiTopic}
               onChange={(e) => setAiTopic(e.target.value)}
             />
@@ -555,7 +561,7 @@ export const FlashcardStudio: React.FC = () => {
                       )}
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
-                      <button className="p-1.5 rounded text-slate-500 hover:text-white hover:bg-slate-800" title="Copy question" onClick={() => navigator.clipboard?.writeText(`${c.front}\n\n${c.back}`)}>
+                      <button className="p-1.5 rounded text-slate-500 hover:text-white hover:bg-slate-800" title="Copy question" onClick={() => void copyText(`${c.front}\n\n${c.back}`)}>
                         <Copy className="w-3.5 h-3.5" />
                       </button>
                       <button className="p-1.5 rounded text-slate-500 hover:text-white hover:bg-slate-800" title="Edit" onClick={() => startEditing(c)}>

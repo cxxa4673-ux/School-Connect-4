@@ -3,6 +3,7 @@ import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import type { MindMap } from '../../types';
 import { edgePath, layoutRadialTree, nodeSize, paddingFor } from '../../lib/mindMapLayout';
+import { copyText } from '../../lib/clipboard';
 import {
   Network,
   Plus,
@@ -19,6 +20,7 @@ import {
   CornerDownRight,
   PanelLeft,
 } from 'lucide-react';
+import { isDevPanelEnabled } from '../../lib/devPanel';
 
 /**
  * Mind Maps — a real, editable radial concept map.
@@ -160,9 +162,15 @@ export const MindMapView: React.FC = () => {
     const out: string[] = [];
     walk('root', 0, out);
     const text = out.join('\n');
-    navigator.clipboard?.writeText(text).then(
-      () => setToast({ kind: 'ok', text: 'Outline copied — paste it into Notes or the AI tutor.' }),
-      () => setToast({ kind: 'err', text: 'Clipboard blocked by the browser.' })
+    // copyText never throws — the old `navigator.clipboard?.writeText(...).then`
+    // crashed with a TypeError on browsers without the async clipboard API
+    // (optional chaining left `undefined.then(...)`).
+    void copyText(text).then((ok) =>
+      setToast(
+        ok
+          ? { kind: 'ok', text: 'Outline copied — paste it into Notes or the AI tutor.' }
+          : { kind: 'err', text: 'Clipboard blocked by the browser.' }
+      )
     );
   };
 
@@ -578,7 +586,11 @@ export const MindMapView: React.FC = () => {
                 <div className="flex flex-col sm:flex-row gap-2 pt-1 border-t border-slate-800">
                   <input
                     className={`${inputCls} flex-1`}
-                    placeholder="Generate a draft map for a topic (needs GEMINI_API_KEY or FREEAI_API_KEY)"
+                    placeholder={
+                      isDevPanelEnabled()
+                        ? 'Generate a draft map for a topic (needs GEMINI_API_KEY or FREEAI_API_KEY)'
+                        : 'Generate a draft map for a topic…'
+                    }
                     value={aiTopic}
                     onChange={(e) => setAiTopic(e.target.value)}
                     onKeyDown={(e) => {
