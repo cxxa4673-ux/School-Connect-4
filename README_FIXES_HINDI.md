@@ -233,3 +233,35 @@ headers पर source-level guard (कोई गलती से वापस �
 > `SUPABASE_SERVICE_ROLE_KEY` नहीं है — वही key Google/Phone/OTP sign-in के लिए
 > असली Supabase session बनाती है। Key डालकर redeploy करते ही banner अपने आप हट
 > जाएगा (session खुद upgrade हो जाता है, दोबारा login करने की ज़रूरत नहीं)।
+
+---
+
+## और दो चीज़ें जो इसी problem को वापस ला सकती थीं (ठीक कर दी गईं)
+
+### 1. URL में बचा हुआ Google login code (`?code=…`)
+
+पहले यह code सिर्फ़ login page पर साफ़ होता था। जो user Google से login होकर
+**session के साथ** वापस आता था, उसके address bar में `?code=…` हमेशा के लिए बचा
+रहता — और हर reload पर वही पुराना code दोबारा use होने की कोशिश करता।
+
+Supabase की library उस हालत में session की normal recovery **और token का
+auto-refresh दोनों skip** कर देती है। नतीजा: token चुपचाप expire हो जाता है और
+अगली check पर वही message आता है — "server rejected this session" — जबकि आपने
+logout किया ही नहीं था।
+
+- ✅ अब boot पूरा होते ही (signed-in shell बनते ही) ये सारे OAuth params address bar
+  से हट जाते हैं। App के अपने params (`?view=…` वगैरह) सुरक्षित रहते हैं।
+- ✅ हटाए गए params एक जगह save होते हैं, तो `redirect_uri_mismatch` जैसी error का
+  साफ़-सुथरा explanation पहले की तरह दिखता रहता है।
+
+### 2. "Login check" में अब चौथा check: session bridge
+
+- ✅ Login page के "Login check" बटन में अब यह भी दिखता है कि server असली Supabase
+  session **बना पा रहा है या नहीं**।
+- अगर `SUPABASE_SERVICE_ROLE_KEY` missing / revoked / गलत project की है, तो यही
+  check साफ़ बताएगा कि कौन-सी env variable डालनी है — यह सबसे आम वजह है जिससे
+  "device-only session" और बार-बार logout की शिकायत आती थी।
+- Key server पर ही check होती है; response में कोई secret वापस नहीं जाता।
+
+**Verified:** `tsc --noEmit` 0 errors · `npx vitest run` **802/802 pass (71 files)** ·
+`npm run build` PASS.

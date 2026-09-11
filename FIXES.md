@@ -820,3 +820,64 @@ including the new `src/lib/__tests__/autoLogoutLoop.test.tsx` (12 tests: the loo
 itself, the repair path, the still-works sign-out cases, and source-level guards
 on both COOP headers so neither can be reintroduced silently) · `npm run build`
 PASS.
+
+---
+
+## Follow-up: the two remaining ways the same logout came back
+
+### 1. A replayed OAuth callback URL (`?code=` / `#access_token=`)
+
+`LoginPage` cleaned the address bar, but only when `LoginPage` was mounted — i.e.
+only while signed out. A user who came back from a Google redirect **with a
+session** never rendered `LoginPage`, so `?code=…` stayed in the URL forever
+(bookmarks, share links, and the service worker's `controllerchange` reload all
+replay it).
+
+What auth-js does with that URL is the problem: `_initialize()` sees a callback,
+tries to exchange the code, the code is already spent, and the failure branch
+returns **before `_recoverAndRefresh()`**. For the whole page lifetime the app
+then has no `INITIAL_SESSION` event (`subscribeAuth` stays silent — the shell only
+learns of the session from a manual `getSession()` read) and **no token
+auto-refresh timer**. The JWT quietly ages out; the next `revalidateSession()`
+tick reads "server rejected this session" for somebody who never signed out — the
+exact log line this bug was reported with.
+
+* **Fix:** `consumeOAuthCallbackParams()` (`src/lib/oauthErrors.ts`) removes every
+  callback param from search *and* hash via `history.replaceState`, keeping the
+  app's own params (`?view=…`, `?topic=…`) and `history.state` untouched, and
+  stashes what it removed in `sessionStorage` (`sc_oauth_callback`, 5-minute TTL)
+  so `readOAuthErrorFromUrl()` can still explain a `redirect_uri_mismatch` after
+  the bar is clean.
+* **Wiring:** a one-shot effect in `AppContext` runs it as soon as boot has
+  decided a shell exists (`isAuthLoading === false && isAuthenticated`). While
+  signed out `LoginPage` keeps doing its own cleanup, because it still needs the
+  params for the handshake UI and the Firebase fallback.
+* **Tests:** `src/lib/__tests__/oauthCallbackCleanup.test.ts` (9) — code/state
+  removal, hash-token removal, "our own params survive", no-op on a plain URL,
+  stashed error still readable, stashed `redirect_uri_mismatch` still readable,
+  live URL wins over the stash, explicit args bypass the stash, plus a source
+  guard that the effect stays behind both flags.
+
+### 2. Diagnostics couldn't answer "sessions device-only kyun hain?"
+
+The other three channels explained Google/Email/SMS sign-in, but the thing that
+actually produces this bug report is the **bridge**: `mintSupabaseSession()` needs
+`SUPABASE_SERVICE_ROLE_KEY`, and without it every sign-in returns
+`supabaseTokenHash: null` — the browser keeps a device-only session, RLS/chat/
+scoring fail, and the owner has no way to see why.
+
+* **Fix:** a fourth channel, `session`, in `GET /api/auth/diagnostics`
+  (`checkSessionChannel`, `src/server/authDiagnostics.ts`):
+  no Supabase on the server → `missing-config` ("accounts browser-only");
+  Supabase present but no service key → `missing-config` naming the exact env var
+  and the Vercel path to set it; key present → verified with a **read-only** admin
+  call (`GET /auth/v1/admin/users?per_page=1`), because a revoked, rotated or
+  wrong-project key looks identical in the dashboard; Supabase unreachable →
+  `unknown`, never a guess. The service key is never echoed back (asserted).
+* **UI:** `GoogleLoginDoctor` renders it with a key icon and auto-opens when it is
+  broken, so the live site answers the question in one click.
+* **Tests:** 6 new cases in `src/lib/__tests__/authDiagnostics.test.ts` (36 total),
+  and both branches were checked end-to-end against a running server.
+
+**Verified:** `tsc --noEmit` exit 0 · `npx vitest run` **802/802 (71 files)** ·
+`npm run build` exit 0 · `npm run build:vercel` exit 0.

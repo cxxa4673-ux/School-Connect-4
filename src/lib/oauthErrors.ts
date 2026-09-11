@@ -261,8 +261,22 @@ const USER_CANCELLED = /access_denied|user_cancelled|cancel|denied|consent_requi
 /** Reads an OAuth failure the provider returned in the redirect URL. */
 export function readOAuthErrorFromUrl(search?: string, hash?: string): OAuthUrlError {
   if (typeof window === 'undefined' && search === undefined) return { code: '', message: '', description: '' };
-  const rawSearch = search ?? window.location.search;
-  const rawHash = (hash ?? window.location.hash ?? '').replace(/^#/, '');
+  const live = parseOAuthError(
+    search ?? window.location.search,
+    (hash ?? window.location.hash ?? '').replace(/^#/, '')
+  );
+  if (live.code) return live;
+  // The address bar is cleaned as soon as boot finishes (see
+  // consumeOAuthCallbackParams), so a failure the provider returned is read back
+  // from the stash instead of being lost with the params.
+  if (search === undefined && hash === undefined) {
+    const stashed = readStashedCallback();
+    if (stashed) return parseOAuthError(stashed.search, stashed.hash.replace(/^#/, ''));
+  }
+  return live;
+}
+
+function parseOAuthError(rawSearch: string, rawHash: string): OAuthUrlError {
   const params = new URLSearchParams(`${rawSearch}&${rawHash}`);
   const code = params.get('error_code') || params.get('error') || '';
   if (!code) return { code: '', message: '', description: '' };
@@ -283,6 +297,103 @@ export function readOAuthErrorFromUrl(search?: string, hash?: string): OAuthUrlE
     message: FRIENDLY[code] || description.replace(/\+/g, ' ') || `Google sign-in failed (${code}).`,
     description,
   };
+}
+
+/* ------------------------------------------------------------------ *
+ * Cleaning the callback URL — and why it is not cosmetic
+ * ------------------------------------------------------------------ */
+
+/** sessionStorage key holding the callback URL after it was stripped. */
+const OAUTH_CALLBACK_KEY = 'sc_oauth_callback';
+/** A stashed callback is only meaningful for the page load that produced it. */
+const OAUTH_CALLBACK_TTL_MS = 5 * 60_000;
+
+/** Every param that marks a URL as an OAuth / OTP redirect callback. */
+const OAUTH_CALLBACK_PARAMS = [
+  'code',
+  'state',
+  'scope',
+  'error',
+  'error_description',
+  'error_code',
+  'code_challenge_method',
+  'access_token',
+  'refresh_token',
+  'id_token',
+  'token_type',
+  'expires_in',
+  'expires_at',
+  'type',
+] as const;
+
+function carriesOAuthCallback(rawSearch: string, rawHash: string): boolean {
+  const params = new URLSearchParams(
+    `${rawSearch.replace(/^\?/, '')}&${rawHash.replace(/^#/, '')}`
+  );
+  return OAUTH_CALLBACK_PARAMS.some((key) => params.has(key));
+}
+
+function readStashedCallback(): { search: string; hash: string } | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.sessionStorage.getItem(OAUTH_CALLBACK_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { search?: string; hash?: string; at?: number };
+    if (typeof parsed.at !== 'number' || Date.now() - parsed.at > OAUTH_CALLBACK_TTL_MS) return null;
+    return { search: parsed.search ?? '', hash: parsed.hash ?? '' };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Strips OAuth/OTP callback params from the address bar once they have been
+ * consumed, stashing them first so the UI can still explain a failure.
+ *
+ * This is not tidiness. auth-js `_initialize()` treats a URL carrying `?code=`
+ * or `#access_token=` as an OAuth callback, and a code that was already
+ * exchanged ALWAYS fails on replay — i.e. on every reload, every service-worker
+ * reload, every reopened tab. On that failure `_initialize()` returns early and
+ * never runs `_recoverAndRefresh()`, which costs the whole page lifetime two
+ * things: the INITIAL_SESSION event (so `subscribeAuth` stays silent and the
+ * shell only learns of the session from a manual `getSession()` read) and the
+ * auto-refresh timer (so the JWT simply ages out; the next `revalidateSession()`
+ * tick then reports "server rejected this session" for a user who never signed
+ * out). Cleaning the address bar puts the next load back on the recovery path.
+ *
+ * Call it only after the Supabase client has had its turn with the URL (i.e.
+ * after the first awaited `getSession()`), and only when a shell exists —
+ * LoginPage does its own cleanup while signed out, because it still needs the
+ * params to show the handshake and to run the Firebase fallback.
+ */
+export function consumeOAuthCallbackParams(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const url = new URL(window.location.href);
+    const rawSearch = url.search;
+    const rawHash = url.hash;
+    if (!carriesOAuthCallback(rawSearch, rawHash)) return false;
+
+    try {
+      window.sessionStorage.setItem(
+        OAUTH_CALLBACK_KEY,
+        JSON.stringify({ search: rawSearch, hash: rawHash, at: Date.now() })
+      );
+    } catch {
+      /* storage disabled — cleaning the URL still matters more */
+    }
+
+    OAUTH_CALLBACK_PARAMS.forEach((key) => url.searchParams.delete(key));
+    url.hash = rawHash
+      .replace(/^#/, '')
+      .split('&')
+      .filter((part) => !OAUTH_CALLBACK_PARAMS.some((key) => part.startsWith(`${key}=`)))
+      .join('&');
+    window.history.replaceState(window.history.state ?? {}, '', url.toString());
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /**

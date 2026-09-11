@@ -70,6 +70,7 @@ import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive, clearDemoArtifacts } from '../lib/config';
 import { preloadFirebaseAuth } from '../firebaseClient';
+import { consumeOAuthCallbackParams } from '../lib/oauthErrors';
 import { trackEvent } from '../lib/analytics';
 import { forViewer, userFacingMessage } from '../lib/userFacingError';
 
@@ -1757,6 +1758,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const SESSION_UPGRADE_MIN_INTERVAL_MS = 5 * 60_000;
   const sessionUpgradeAtRef = useRef(0);
   const sessionUpgradeInFlightRef = useRef(false);
+
+  // One-shot URL cleanup, and the reason is not cosmetic: a replayed OAuth
+  // callback (?code= / #access_token=) always fails its exchange, and auth-js
+  // then returns from _initialize() without ever running _recoverAndRefresh().
+  // The page loses INITIAL_SESSION (subscribeAuth stays silent) and, worse, the
+  // token auto-refresh timer — so the JWT ages out and the next revalidate tick
+  // reports "server rejected this session" for somebody who never signed out.
+  // Cleaning the address bar once boot has decided there IS a shell puts the
+  // next load back on the normal recovery path.
+  // Runs only when signed in: LoginPage does its own cleanup while signed out,
+  // because it still needs those params to show the handshake and to fall back
+  // to Firebase.
+  useEffect(() => {
+    if (isAuthLoading || !isAuthenticated) return;
+    if (consumeOAuthCallbackParams() && import.meta.env.DEV) {
+      console.info('[auth] OAuth callback params cleaned from the address bar');
+    }
+  }, [isAuthLoading, isAuthenticated]);
 
   const attemptSessionUpgrade = async (source: string, force = false): Promise<boolean> => {
     if (getStorageModeFromConfig() !== 'supabase') return false;
