@@ -1,7 +1,7 @@
 // Client-side wrappers for the server's free.ai proxies (/api/freeai/*).
 // The API key never reaches the browser; these only call same-origin endpoints.
 
-import { authJsonHeaders } from './serverAuth';
+import { authorizedFetch } from './serverAuth';
 import { deadlineSignal, describeNetworkError, DEFAULT_AI_TIMEOUT_MS } from './requestDeadline';
 import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../lib/userFacingError';
 
@@ -46,7 +46,9 @@ async function assertOk(res: Response, label: string): Promise<void> {
     : '';
 
   if (res.status === 401) {
-    throw new Error('AI features need sign-in on this server. Please log in and retry.');
+    // authorizedFetch() already retried once with a freshly refreshed token —
+    // this is a genuinely missing/invalid Supabase session, so name the fix.
+    throw new Error('AI features ke liye valid sign-in zaroori hai. Logout karke dobara sign-in karein (Google ya email/phone OTP se).');
   }
   if (res.status === 503) {
     throw new Error(
@@ -69,9 +71,8 @@ async function assertOk(res: Response, label: string): Promise<void> {
 async function callProxy(path: string, body: unknown, label: string): Promise<Response> {
   let res: Response;
   try {
-    res = await fetch(path, {
+    res = await authorizedFetch(path, {
       method: 'POST',
-      headers: await authJsonHeaders(),
       body: JSON.stringify(body),
       signal: deadlineSignal(),
     });

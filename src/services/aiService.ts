@@ -46,7 +46,7 @@ export interface WeaknessAnalysis {
   suggestedRevisionQueue: string[];
 }
 
-import { authJsonHeaders } from './serverAuth';
+import { authorizedFetch } from './serverAuth';
 import { deadlineSignal, describeNetworkError, DEFAULT_AI_TIMEOUT_MS } from './requestDeadline';
 
 const JSON_HEADERS = { 'Content-Type': 'application/json' };
@@ -60,9 +60,8 @@ async function postJson<T>(path: string, body: unknown, opts?: { signal?: AbortS
 
   let res: Response;
   try {
-    res = await fetch(path, {
+    res = await authorizedFetch(path, {
       method: 'POST',
-      headers: await authJsonHeaders(),
       body: JSON.stringify(body),
       // Belt and braces: our own timer aborts even where AbortSignal.timeout
       // is missing, and a caller's signal can cancel the wait early.
@@ -91,7 +90,8 @@ async function postJson<T>(path: string, body: unknown, opts?: { signal?: AbortS
 
   if (!res.ok) {
     if (res.status === 401) {
-      throw new Error('AI features need sign-in on this server. Please log in and retry.');
+      // authorizedFetch() already retried once with a refreshed token.
+      throw new Error('AI features ke liye valid sign-in zaroori hai. Logout karke dobara sign-in karein (Google ya email/phone OTP se).');
     }
     if (res.status === 429) {
       throw new Error('Bahut saare requests ho gaye — thodi der baad try karein.');
@@ -302,9 +302,8 @@ export async function generateStudyContent(input: {
 }): Promise<StudyContentResult> {
   const empty: StudyContentResult = { ok: false, flashcards: [], mindmap: null };
   try {
-    const res = await fetch('/api/ai/study-content', {
+    const res = await authorizedFetch('/api/ai/study-content', {
       method: 'POST',
-      headers: await authJsonHeaders(),
       signal: deadlineSignal(DEFAULT_AI_TIMEOUT_MS),
       body: JSON.stringify({
         topic: input.topic.slice(0, 160),
@@ -315,7 +314,7 @@ export async function generateStudyContent(input: {
       }),
     });
     const data = (await res.json().catch(() => null)) as Partial<StudyContentResult> | null;
-    if (!res.ok || !data) return { ...empty, error: res.status === 401 ? 'AI features need sign-in on this server. Please log in and retry.' : `AI request failed (${res.status})` };
+    if (!res.ok || !data) return { ...empty, error: res.status === 401 ? 'AI features ke liye valid sign-in zaroori hai. Logout karke dobara sign-in karein (Google ya email/phone OTP se).' : `AI request failed (${res.status})` };
     const cards = Array.isArray(data.flashcards) ? data.flashcards : [];
     const map = data.mindmap && Array.isArray(data.mindmap.nodes) ? data.mindmap : null;
     return {
