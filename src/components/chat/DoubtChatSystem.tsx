@@ -931,7 +931,7 @@ export const DoubtChatSystem: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTeacherTab('all')}
-                  className={`px-2.5 py-1 rounded-full font-bold whitespace-nowrap transition ${
+                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition ${
                     teacherTab === 'all'
                       ? 'bg-indigo-600 text-white shadow-sm'
                       : 'bg-slate-900 text-slate-400 hover:text-slate-200'
@@ -942,7 +942,7 @@ export const DoubtChatSystem: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTeacherTab('parents')}
-                  className={`px-2.5 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
+                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
                     teacherTab === 'parents'
                       ? 'bg-blue-600 text-white shadow-sm'
                       : 'bg-slate-900 text-slate-400 hover:text-slate-200'
@@ -953,7 +953,7 @@ export const DoubtChatSystem: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTeacherTab('students')}
-                  className={`px-2.5 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
+                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
                     teacherTab === 'students'
                       ? 'bg-emerald-600 text-white shadow-sm'
                       : 'bg-slate-900 text-slate-400 hover:text-slate-200'
@@ -964,7 +964,7 @@ export const DoubtChatSystem: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTeacherTab('groups')}
-                  className={`px-2.5 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
+                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
                     teacherTab === 'groups'
                       ? 'bg-purple-600 text-white shadow-sm'
                       : 'bg-slate-900 text-slate-400 hover:text-slate-200'
@@ -1214,7 +1214,7 @@ export const DoubtChatSystem: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleTogglePersonalOrGroup}
-                      className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs font-bold border border-slate-700 transition flex items-center gap-1.5 shadow-sm"
+                      className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs font-bold border border-slate-700 transition flex items-center gap-1.5 shadow-sm"
                       title={
                         activeChannel.type === 'student_teacher'
                           ? `Switch to ${activeChannel.subject || ''} Class Group`
@@ -1997,7 +1997,7 @@ export const DoubtChatSystem: React.FC = () => {
                 type="button"
                 onClick={handleSendAttachment}
                 disabled={!selectedAttachType || isUploadingAttachment}
-                className="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition shadow-md flex items-center gap-1.5"
+                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white rounded-xl text-xs font-bold transition shadow-md flex items-center gap-1.5"
               >
                 {isUploadingAttachment ? (
                   <>

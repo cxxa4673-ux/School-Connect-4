@@ -200,7 +200,7 @@ export const Navbar: React.FC = () => {
           <button
             id="sidebar-hamburger-toggle-button"
             onClick={toggleSidebar}
-            className={`p-2 rounded-lg border transition-all duration-200 flex items-center justify-center ${
+            className={`w-9 h-9 rounded-lg border transition-all duration-200 flex items-center justify-center ${
               isSidebarOpen
                 ? 'bg-blue-600/20 text-blue-300 border-blue-500/40 hover:bg-blue-600/30'
                 : 'bg-slate-800/90 text-slate-300 border-slate-700 hover:bg-slate-700 hover:text-white'
@@ -276,7 +276,7 @@ export const Navbar: React.FC = () => {
             <div className="relative hidden md:block" ref={examDropdownRef}>
               <button
                 onClick={() => setIsExamDropdownOpen(!isExamDropdownOpen)}
-                className="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-slate-200 transition"
+                className="flex items-center gap-1.5 text-xs font-semibold h-9 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-slate-200 transition"
                 title="Change Target Exam"
                 aria-haspopup="menu"
                 aria-expanded={isExamDropdownOpen}
@@ -369,9 +369,11 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center gap-2">
           {/* Unique School-Connect ID Pill */}
           {/* ✨ Animation: spring ID pill button (hover 1.05 / tap 0.95, stiffness 400) */}
+          {/* All right-cluster controls share the same h-9 + rounded-lg metric so
+              the row reads as one even strip (they used to be 4 different heights). */}
           <AnimatedButton
             onClick={copyConnectId}
-            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-blue-500/30 text-xs font-mono text-blue-300 group"
+            className="hidden sm:flex items-center gap-1.5 h-9 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-blue-500/30 text-xs font-mono text-blue-300 group"
             title="Click to copy your unique School-Connect ID for Parents or Institutions"
           >
             <span className="text-[10px] text-slate-400">ID:</span>
@@ -387,7 +389,7 @@ export const Navbar: React.FC = () => {
           {/* ✨ Animation: spring Connect AI button (hover 1.05 / tap 0.95) */}
           {!NO_ASSISTANT_VIEWS.has(currentView) && <AnimatedButton
             onClick={() => setIsAIAssistantOpen(!isAIAssistantOpen)}
-            className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border ${
+            className={`hidden md:flex items-center gap-1.5 h-9 px-3 rounded-lg text-xs font-medium border ${
               isAIAssistantOpen
                 ? 'bg-blue-600 border-blue-500 text-white shadow-lg shadow-blue-500/20'
                 : 'bg-gradient-to-r from-blue-900/50 to-indigo-900/50 border-blue-500/40 text-blue-200 hover:border-blue-400'
@@ -403,7 +405,7 @@ export const Navbar: React.FC = () => {
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="relative flex items-center justify-center w-9 h-9 min-h-[38px] rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition overflow-hidden"
+            className="relative flex items-center justify-center w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition overflow-hidden"
           >
             <AnimatePresence mode="wait" initial={false}>
               {theme === 'dark' ? (
@@ -440,7 +442,7 @@ export const Navbar: React.FC = () => {
           <div className="relative" ref={roleDropdownRef}>
             <button
               onClick={handleRoleButtonClick}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-xs font-medium text-slate-200 transition min-h-[38px]"
+              className="flex items-center gap-1.5 h-9 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-xs font-medium text-slate-200 transition"
               title="Switch role view (Student, Parent, Teacher, Institution)"
               aria-haspopup="menu"
               aria-expanded={isRoleDropdownOpen}
@@ -490,7 +492,7 @@ export const Navbar: React.FC = () => {
                       setIsAuthModalOpen(true);
                       setIsRoleDropdownOpen(false);
                     }}
-                    className="w-full text-left px-3 py-1.5 text-blue-400 hover:bg-slate-700 flex items-center gap-1.5"
+                    className="w-full text-left px-3 py-2 text-blue-400 hover:bg-slate-700 flex items-center gap-2"
                   >
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>Create Custom Account</span>
@@ -505,7 +507,7 @@ export const Navbar: React.FC = () => {
           {/* ✨ Animation: spring avatar button (hover 1.05 / tap 0.95) */}
           <AnimatedButton
             onClick={() => setIsProfileModalOpen(true)}
-            className="flex items-center gap-2 p-1 pl-1.5 rounded-md hover:bg-slate-800 border border-transparent hover:border-slate-700"
+            className="flex items-center justify-center w-9 h-9 rounded-lg hover:bg-slate-800 border border-transparent hover:border-slate-700"
             title="Edit Profile"
           >
             <img
@@ -522,7 +524,7 @@ export const Navbar: React.FC = () => {
             /* ✨ Animation: spring sign-out button (hover 1.05 / tap 0.95) */
             <AnimatedButton
               onClick={() => logoutAccount()}
-              className="p-1.5 rounded-md text-slate-500 hover:text-rose-400 hover:bg-slate-800 border border-transparent hover:border-slate-700"
+              className="flex items-center justify-center w-9 h-9 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800 border border-transparent hover:border-slate-700"
               title="Sign Out"
               aria-label="Sign Out"
             >

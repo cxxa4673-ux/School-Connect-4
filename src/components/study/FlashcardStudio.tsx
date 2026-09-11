@@ -249,14 +249,14 @@ export const FlashcardStudio: React.FC = () => {
           <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
             <button
               onClick={() => setMode('study')}
-              className={`px-3 py-1.5 rounded text-[11px] font-bold transition ${mode === 'study' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+              className={`px-3 py-1.5 rounded-md text-[11px] font-bold transition ${mode === 'study' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
             >
               <Brain className="w-3 h-3 inline mr-1" />
               Study {dueCount > 0 && <span className="text-amber-300">({dueCount})</span>}
             </button>
             <button
               onClick={() => setMode('browse')}
-              className={`px-3 py-1.5 rounded text-[11px] font-bold transition ${mode === 'browse' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+              className={`px-3 py-1.5 rounded-md text-[11px] font-bold transition ${mode === 'browse' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
             >
               <Layers className="w-3 h-3 inline mr-1" />
               Manage decks

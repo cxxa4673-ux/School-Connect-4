@@ -141,7 +141,7 @@ export const ForumView: React.FC = () => {
               <button
                 key={s}
                 onClick={() => setSort(s)}
-                className={`px-2.5 py-1.5 rounded text-[11px] font-bold capitalize transition ${
+                className={`px-3 py-1.5 rounded-md text-[11px] font-bold capitalize transition ${
                   sort === s ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >

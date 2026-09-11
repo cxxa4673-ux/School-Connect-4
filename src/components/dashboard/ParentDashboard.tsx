@@ -164,7 +164,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
           <AnimatedButton
             onClick={generateAIProgressGuard}
             disabled={isGeneratingReport}
-            className="flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-md shadow-emerald-600/30 disabled:opacity-50"
+            className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-md shadow-emerald-600/30 disabled:opacity-50"
           >
             <Sparkles className="w-4 h-4 text-emerald-200" />
             <span>{isGeneratingReport ? 'Generating AI Guard...' : 'AI Guard Report'}</span>

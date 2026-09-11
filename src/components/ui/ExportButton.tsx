@@ -127,7 +127,7 @@ export const ExportButton: React.FC<{ className?: string; label?: string }> = ({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition min-h-[38px]"
+        className="flex items-center gap-1.5 px-3 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
         aria-haspopup="menu"
         aria-expanded={open}
         title="Download PDF report"

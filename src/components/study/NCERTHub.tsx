@@ -366,7 +366,7 @@ export const NCERTHub: React.FC = () => {
             <button
               key={sub}
               onClick={() => setSelectedSubject(sub)}
-              className={`px-3 py-1 rounded transition whitespace-nowrap ${
+              className={`px-3 py-1 rounded-md transition whitespace-nowrap ${
                 selectedSubject === sub ? 'bg-slate-700 text-emerald-300 font-bold' : 'text-slate-400 hover:text-slate-200'
               }`}
             >

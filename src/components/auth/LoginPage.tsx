@@ -384,7 +384,7 @@ export const LoginPage: React.FC = () => {
                 setOauthErrorCode('');
                 clearOAuthUrl();
               }}
-              className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition"
+              className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold border border-slate-700 transition"
             >
               Use email &amp; password instead
             </button>
@@ -407,7 +407,7 @@ export const LoginPage: React.FC = () => {
                     }
                   })();
                 }}
-                className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition flex items-center justify-center gap-2"
               >
                 🔄 Firebase se Google try karo (backup)
               </button>
