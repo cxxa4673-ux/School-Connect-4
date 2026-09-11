@@ -39,6 +39,9 @@ GRANT INSERT, UPDATE, DELETE ON questions TO authenticated;
 
 -- 3. Create a safe view that the client uses to list questions during a test.
 --    It NEVER exposes answer columns.
+--    (DROP first: later migrations 016/019 recreate this view with extra
+--     columns, and CREATE OR REPLACE VIEW cannot drop columns on re-run.)
+DROP VIEW IF EXISTS public.questions_safe;
 CREATE OR REPLACE VIEW public.questions_safe AS
   SELECT id, test_id, subject, chapter, topic, exam_type, year, shift_or_set,
          question_text, question_type, options, difficulty, tags
