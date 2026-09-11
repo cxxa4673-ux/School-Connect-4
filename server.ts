@@ -37,6 +37,7 @@ import {
 import { verifyFirebaseIdToken } from './src/server/firebaseAuth';
 import { uploadToFirebaseStorage } from './src/server/firebaseStorage';
 import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
+import type { GoogleRouteName, GoogleVerdict } from './src/lib/googleCheckTypes';
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
 import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
 import { sendSmsViaTwilio, twilioConfigured } from './src/server/smsSender';
@@ -104,6 +105,18 @@ const SOURCE_DOWNLOAD_ENABLED =
 // image, translate) are enabled. The key lives ONLY on the server (env var);
 // it is never sent to the browser.
 const FREEAI_API_KEY = envValue('FREEAI_API_KEY') || '';
+/**
+ * Response body for "the AI provider is not wired up on this server".
+ *
+ * This used to read `'FREEAI_API_KEY is not configured on the server.'` at four
+ * endpoints. An API response body is readable by any signed-in client, and
+ * `src/services/freeaiService.ts` joins `error` + `detail` into the very string
+ * that gets thrown into a rendered alert — so the env-var name travelled all the
+ * way to a student's screen. The deployer already learns this at boot from the
+ * "[Security Notice] No AI provider key is set" log line, which names every
+ * variable it looked for; the response only needs to say the feature is off.
+ */
+const AI_NOT_CONFIGURED = 'AI_SERVICE_UNAVAILABLE';
 /**
  * Base URL for the free.ai proxies. Read lazily (and overridable) so a local
  * mock or a regional endpoint can be pointed at without editing code — and so
@@ -582,7 +595,7 @@ async function claimAiBudgetMw(req: Request, res: Response, next: NextFunction):
 
 // --- free.ai proxies (TTS / image / translate). Enabled only with a key. ---
 app.post('/api/freeai/tts', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
-  if (!FREEAI_API_KEY) return res.status(503).json({ error: 'FREEAI_API_KEY is not configured on the server.' });
+  if (!FREEAI_API_KEY) return res.status(503).json({ error: AI_NOT_CONFIGURED });
   try {
     const text = sanitizeString(req.body?.text, 2000);
     if (!text) return res.status(400).json({ error: 'text is required' });
@@ -607,7 +620,7 @@ app.post('/api/freeai/tts', requireAiAuth, claimAiBudgetMw, async (req: Request,
 });
 
 app.post('/api/freeai/image', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
-  if (!FREEAI_API_KEY) return res.status(503).json({ error: 'FREEAI_API_KEY is not configured on the server.' });
+  if (!FREEAI_API_KEY) return res.status(503).json({ error: AI_NOT_CONFIGURED });
   try {
     const prompt = sanitizeString(req.body?.prompt, 1000);
     if (!prompt) return res.status(400).json({ error: 'prompt is required' });
@@ -625,7 +638,7 @@ app.post('/api/freeai/image', requireAiAuth, claimAiBudgetMw, async (req: Reques
 });
 
 app.post('/api/freeai/translate', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
-  if (!FREEAI_API_KEY) return res.status(503).json({ error: 'FREEAI_API_KEY is not configured on the server.' });
+  if (!FREEAI_API_KEY) return res.status(503).json({ error: AI_NOT_CONFIGURED });
   try {
     const text = sanitizeString(req.body?.text, 4000);
     const target = sanitizeString(req.body?.target, 10) || 'en';
@@ -653,7 +666,7 @@ app.post('/api/freeai/translate', requireAiAuth, claimAiBudgetMw, async (req: Re
 // from the signed-in student's own profile/syllabus, and they can add their own,
 // so nothing about a student's subjects is hardcoded here.
 app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
-  if (!FREEAI_API_KEY) return res.status(503).json({ error: 'FREEAI_API_KEY is not configured on the server.' });
+  if (!FREEAI_API_KEY) return res.status(503).json({ error: AI_NOT_CONFIGURED });
   try {
     const task = String(req.body?.task || '');
     if (!isStudyTaskId(task)) {
@@ -1520,8 +1533,13 @@ app.get('/api/ai/status', (_req: Request, res: Response) => {
 // `prefer` to pick a route Google will actually accept (see
 // src/lib/googleLoginCheck.ts), and the auth card shows the verdicts.
 //
-// Nothing secret is returned: OAuth client ids, redirect URIs and authorized
-// domains are all values Google already exposes to anyone who clicks the button.
+// OAuth client ids, redirect URIs and authorized domains are values Google
+// already exposes to anyone who clicks the button, so those are not the problem.
+// The rest of the report IS: `detail` and `steps` spell out which env vars this
+// deployment is missing and how to configure Supabase/Firebase/Google Cloud —
+// a reconnaissance map served to every anonymous caller. Since this route must
+// stay public (login routing depends on it), it answers with the routing half
+// only, and hands the deployer half to a caller holding AUTH_DIAGNOSTICS_KEY.
 const GOOGLE_CHECK_TTL_MS = 5 * 60 * 1000;
 let googleCheckCache: { at: number; value: Awaited<ReturnType<typeof runGoogleLoginCheck>> } | null = null;
 
@@ -1534,10 +1552,46 @@ const googleCheckLimiter = rateLimit({
   message: { ok: false, error: 'Too many checks. The last verdict is cached — try again shortly.' },
 });
 
+/**
+ * The half of the report a visitor's login button actually needs.
+ *
+ * `preferredGoogleRoute()`, `routeIsWorking()` and `routeIsMismatched()` — the
+ * only three consumers outside the dev panel — read exactly `prefer` and
+ * `routes[].{route,verdict,configured}`. The deployer-only fields are kept as
+ * empty values rather than dropped so the client's `GoogleLoginCheckReport`
+ * shape still type-checks and the panel (which asks with the dev key, and so
+ * receives the full report) is unaffected.
+ */
+const publicGoogleCheck = (report: {
+  checkedAt?: string;
+  prefer?: GoogleRouteName | null;
+  routes?: Array<{ route?: GoogleRouteName; configured?: boolean; verdict?: GoogleVerdict }>;
+}) => ({
+  checkedAt: report.checkedAt,
+  prefer: report.prefer ?? null,
+  routes: Array.isArray(report.routes)
+    ? report.routes.map((r) => ({
+        route: r.route,
+        configured: Boolean(r.configured),
+        verdict: r.verdict,
+        clientId: '',
+        redirectUri: '',
+        detail: '',
+      }))
+    : [],
+  addRedirectUris: [] as string[],
+  addOrigins: [] as string[],
+  steps: [] as string[],
+});
+
 app.get('/api/auth/google-check', googleCheckLimiter, async (req: Request, res: Response) => {
   const refresh = String(req.query.refresh || '') === '1';
+  // The dev panel asks with `x-dev-key` and gets the full report; everyone else
+  // gets the routing decision only.
+  const maySeeDetail = devKeyMatches(req);
   if (!refresh && googleCheckCache && Date.now() - googleCheckCache.at < GOOGLE_CHECK_TTL_MS) {
-    return res.json({ ...googleCheckCache.value, cached: true });
+    const cached = { ...googleCheckCache.value, cached: true };
+    return res.json(maySeeDetail ? cached : { ...publicGoogleCheck(cached), cached: true });
   }
 
   // The origin the button is clicked from decides which JavaScript origins and
@@ -1558,7 +1612,7 @@ app.get('/api/auth/google-check', googleCheckLimiter, async (req: Request, res: 
       appOrigin: appOrigin.replace(/\/+$/, ''),
     });
     googleCheckCache = { at: Date.now(), value: report };
-    return res.json(report);
+    return res.json(maySeeDetail ? report : publicGoogleCheck(report));
   } catch (err: any) {
     console.warn('[google-check] diagnosis failed:', err?.message || err);
     return res.status(503).json({ ok: false, error: 'SERVICE_UNAVAILABLE' });
@@ -1632,23 +1686,45 @@ app.get('/api/public-config', (_req: Request, res: Response) => {
 // cost real logins. It returns nothing secret — an OAuth client id and its
 // redirect URIs are visible to anyone who clicks the button.
 // ---------------------------------------------------------------------------
-const devDiagnosticsGate = (req: Request, res: Response, next: NextFunction) => {
-  if (!IS_PROD) return next();
+/**
+ * True when this caller may see deployment internals.
+ *
+ * Everything is open in local dev; in production only a caller presenting
+ * AUTH_DIAGNOSTICS_KEY qualifies. The compare is constant-time — a byte-by-byte
+ * `===` leaks the key's length and prefix through timing.
+ */
+const devKeyMatches = (req: Request): boolean => {
+  if (!IS_PROD) return true;
 
   const expected = envValue('AUTH_DIAGNOSTICS_KEY');
   const provided = String(req.header('x-dev-key') || req.query.devkey || '');
-  if (!expected || !provided) {
-    return res.status(404).json({ error: 'Not Found', message: 'Resource not available.' });
-  }
+  if (!expected || !provided) return false;
 
-  // Constant-time compare: a byte-by-byte `===` leaks the key's length/prefix.
   const a = Buffer.from(provided);
   const b = Buffer.from(expected);
-  const ok = a.length === b.length && crypto.timingSafeEqual(a, b);
-  if (!ok) {
-    return res.status(404).json({ error: 'Not Found', message: 'Resource not available.' });
-  }
-  return next();
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+};
+
+const devDiagnosticsGate = (req: Request, res: Response, next: NextFunction) => {
+  if (devKeyMatches(req)) return next();
+  // 404, not 401/403: an auth error admits the route exists.
+  return res.status(404).json({ error: 'Not Found', message: 'Resource not available.' });
+};
+
+/**
+ * Log a deployment gap server-side and echo it back ONLY to a caller holding the
+ * diagnostics key.
+ *
+ * These strings used to BE the `error`/`message` field, so every response told
+ * any signed-in client which env vars the deployment was missing — and
+ * `src/services/freeaiService.ts` joins `error` + `detail` into the very string
+ * that gets thrown into a rendered alert, so the text travelled to a student's
+ * screen. The user-facing field now says only what the visitor can act on; the
+ * cause stays in the log, and in `detail` for whoever is fixing the deployment.
+ */
+const deployerDetail = (req: Request, tag: string, detail: string): { detail?: string } => {
+  console.warn(`[${tag}] ${detail}`);
+  return devKeyMatches(req) ? { detail } : {};
 };
 
 // 6a-ii. Login channel diagnostics — GET /api/auth/diagnostics
@@ -2645,15 +2721,20 @@ app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
         ok: false,
         emailSent: false,
         error:
+          'We could not send a reset code right now. Please try again in a little while, or ask your institution administrator for help.',
+        ...deployerDetail(
+          req,
+          'forgot-password',
           emailFailureReason === 'no-provider'
-            ? `This server has no email provider configured (EMAIL_API_KEY)${
+            ? `No email provider configured (EMAIL_API_KEY)${
                 supabaseEmailFallbackAvailable()
                   ? ` and the Supabase fallback failed (${supabaseFailure})`
                   : ' and SUPABASE_URL/SUPABASE_ANON_KEY are not set either'
               }, so a reset code cannot be delivered.`
-            : `The email provider was configured but the send failed (${emailFailureDetail})${
+            : `Email provider configured but the send failed (${emailFailureDetail})${
                 supabaseFailure ? ` and the Supabase fallback failed too (${supabaseFailure})` : ''
-              }, so no reset code was delivered. Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`,
+              }. Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`
+        ),
       });
     }
 
@@ -2788,7 +2869,12 @@ app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
         return res.status(503).json({
           ok: false,
           error:
-            'Password reset is unavailable: the server is missing SUPABASE_SERVICE_ROLE_KEY, so the credential cannot be updated.',
+            'Password reset is not available on this server right now. Please ask an administrator for help.',
+          ...deployerDetail(
+            req,
+            'reset-password',
+            'SUPABASE_SERVICE_ROLE_KEY is not set, so the credential cannot be updated.'
+          ),
         });
       }
       const password = String(newPassword || '');
@@ -2934,7 +3020,12 @@ app.post('/api/auth/phone-session', phoneSessionLimiter, async (req: Request, re
       return res.status(503).json({
         ok: false,
         error:
-          'Phone sign-in is not enabled on this server. Set FIREBASE_PROJECT_ID (the Firebase project id) in .env and restart, or enable Supabase Auth → Providers → Phone.',
+          'Phone sign-in is not available on this server right now. Please sign in with your email instead.',
+        ...deployerDetail(
+          req,
+          'phone-session',
+          'FIREBASE_PROJECT_ID (or VITE_FIREBASE_PROJECT_ID) is not set, and Supabase Auth → Providers → Phone is not enabled.'
+        ),
       });
     }
 
@@ -3073,7 +3164,12 @@ app.post('/api/auth/google-session', googleSessionLimiter, async (req: Request, 
       return res.status(503).json({
         ok: false,
         error:
-          'Google sign-in is not enabled on this server. Set FIREBASE_PROJECT_ID (the Firebase project id) in .env and restart.',
+          'Google sign-in is not available on this server right now. Please use email or mobile OTP instead.',
+        ...deployerDetail(
+          req,
+          'google-session',
+          'FIREBASE_PROJECT_ID (or VITE_FIREBASE_PROJECT_ID) is not set.'
+        ),
       });
     }
 
@@ -3252,7 +3348,12 @@ app.post('/api/auth/send-login-otp', loginOtpSendLimiter, async (req: Request, r
         return res.status(503).json({
           ok: false,
           error:
-            'This server cannot send SMS. Use Supabase phone auth (Dashboard → Authentication → Providers → Phone + a Twilio/MessageBird sender) or Firebase phone auth (VITE_FIREBASE_* + FIREBASE_PROJECT_ID), which delivers the code directly to the device.',
+            'This server cannot text a code right now. Please sign in with your email instead.',
+          ...deployerDetail(
+            req,
+            'send-login-otp',
+            'No SMS sender: enable Supabase phone auth (Dashboard → Authentication → Providers → Phone + a Twilio/MessageBird sender) or Firebase phone auth (VITE_FIREBASE_* + FIREBASE_PROJECT_ID).'
+          ),
         });
       }
       return res.json({
@@ -3296,7 +3397,12 @@ app.post('/api/auth/send-login-otp', loginOtpSendLimiter, async (req: Request, r
     if (!sent && !loginDevOtp) {
       await loginOtpStore.delete(cleanIdentifier);
       /** Why nothing was delivered, distinguishing "no provider at all" from
-       *  "provider and/or fallback rejected the send". */
+       *  "provider and/or fallback rejected the send". This is the OPERATOR's
+       *  answer: it names the credential and the fallback, so it goes to the log
+       *  and to a dev-keyed `detail` — never into `error`, which the login screen
+       *  renders to whoever is trying to sign in. (Because it was built here as a
+       *  local variable rather than inline in the payload, a payload-only scan
+       *  missed it; see apiResponseBody.test.ts.) */
       const emailDeadEnd = emailFailure
         ? `The email provider was configured but the send failed (${emailFailure})${
             supabaseFailure ? ` and the Supabase fallback failed too (${supabaseFailure})` : ' and no Supabase fallback is configured (SUPABASE_URL + SUPABASE_ANON_KEY)'
@@ -3310,8 +3416,13 @@ app.post('/api/auth/send-login-otp', loginOtpSendLimiter, async (req: Request, r
         smsSent: false,
         channel: isEmail ? 'email' : 'phone',
         error: isEmail
-          ? emailDeadEnd
-          : `The SMS provider was configured but the send failed (${smsFailure || 'unknown reason'}), so no code was delivered to ${cleanIdentifier}.`,
+          ? `We could not send a code to ${cleanIdentifier} right now. Please try again in a little while.`
+          : `We could not text a code to ${cleanIdentifier} right now. Please try again in a little while.`,
+        ...deployerDetail(
+          req,
+          'send-login-otp',
+          isEmail ? emailDeadEnd : `SMS send failed (${smsFailure || 'unknown reason'}).`
+        ),
       });
     }
 
@@ -3321,21 +3432,37 @@ app.post('/api/auth/send-login-otp', loginOtpSendLimiter, async (req: Request, r
       smsSent: !isEmail && sent,
       channel: isEmail ? 'email' : 'phone',
       deliveredVia: supabaseDelivered ? 'supabase' : undefined,
+      // Honest about WHAT the visitor should expect, silent about which
+      // provider or credential failed — that part goes to the log and to a
+      // dev-keyed `detail` below.
       message: isEmail
         ? supabaseDelivered
-          ? `A 6-digit login code has been sent to ${cleanIdentifier} by the Supabase mail service (the custom email provider is unavailable).`
+          ? `A 6-digit login code has been sent to ${cleanIdentifier}.`
           : sent
           ? `A 6-digit login code has been sent to ${cleanIdentifier}.`
-          : emailFailure
-            ? `The email provider was configured but the send failed (${emailFailure}), so nothing reached ${cleanIdentifier}. Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`
-            : `No email provider is configured (EMAIL_API_KEY), so nothing was actually sent to ${cleanIdentifier}.`
+          : `We could not send a code to ${cleanIdentifier} right now. Please try again in a little while.`
         : sent
-          ? `A 6-digit code was sent to ${cleanIdentifier} by SMS (Twilio).`
-          : smsFailure
-            ? `The SMS provider was configured but the send failed (${smsFailure}), so nothing reached ${cleanIdentifier}.`
-            : `No SMS sender is configured, so nothing was texted to ${cleanIdentifier}.`,
+        ? `A 6-digit code was sent to ${cleanIdentifier} by SMS.`
+        : `We could not text a code to ${cleanIdentifier} right now. Please try again in a little while.`,
       // FIX (A3.1): dev-only, never in production — see devOtpForResponse().
       devOtp: loginDevOtp,
+      ...deployerDetail(
+        req,
+        'send-login-otp',
+        isEmail
+          ? supabaseDelivered
+            ? `Delivered via the Supabase mail service; the custom email provider is unavailable (${emailFailure || 'no-provider'}).`
+            : sent
+            ? 'Delivered via the configured email provider.'
+            : emailFailure
+            ? `Email provider configured but the send failed (${emailFailure}). Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`
+            : 'No email provider is configured (EMAIL_API_KEY), so nothing was sent.'
+          : sent
+          ? 'Delivered via the SMS sender (Twilio).'
+          : smsFailure
+          ? `SMS provider configured but the send failed (${smsFailure}).`
+          : 'No SMS sender is configured, so nothing was texted.'
+      ),
     });
   } catch (err: any) {
     console.error('[send-login-otp] Error:', err);
@@ -3456,8 +3583,12 @@ app.post('/api/auth/resend-verification', async (req: Request, res: Response) =>
       return res.status(503).json({
         ok: false,
         error:
-          'This server cannot resend verification emails: SUPABASE_SERVICE_ROLE_KEY is not configured. ' +
-          'Sign up again to receive a fresh code, or ask an administrator to configure the key.',
+          'We could not resend that verification email. Please sign up again to receive a fresh code.',
+        ...deployerDetail(
+          req,
+          'resend-verification',
+          'SUPABASE_SERVICE_ROLE_KEY is not configured, so the verification email cannot be resent.'
+        ),
       });
     }
     if (resendError) {
@@ -3722,16 +3853,32 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
       smsSent: !isEmail && sent,
       channel: isEmail ? 'email' : 'phone',
       deliveredVia: supabaseDelivered ? 'supabase' : undefined,
+      // Same rule as send-login-otp: say WHAT the visitor should expect, never
+      // which vendor or credential was involved. "(Twilio)" and "by the Supabase
+      // mail service" named the plumbing, and interpolating `emailFailure` /
+      // `smsFailure` printed the provider's own rejection text into the account
+      // deletion screen.
       message: isEmail
-        ? supabaseDelivered
-          ? `A 6-digit deletion code has been sent to ${cleanContact} by the Supabase mail service (the custom email provider is unavailable).`
-          : sent
+        ? sent
           ? `A 6-digit deletion code has been sent to ${cleanContact}.`
-          : `The email could not be delivered (${emailFailure || 'no provider'}).`
+          : `We could not send a deletion code to ${cleanContact} right now. Please try again in a little while.`
         : sent
-          ? `A 6-digit code was sent to ${cleanContact} by SMS (Twilio).`
-          : `The SMS could not be delivered (${smsFailure || 'no sender'}).`,
+        ? `A 6-digit deletion code was sent to ${cleanContact} by SMS.`
+        : `We could not text a deletion code to ${cleanContact} right now. Please try again in a little while.`,
       devOtp: deleteDevOtp,
+      ...deployerDetail(
+        req,
+        'delete-account/send-code',
+        isEmail
+          ? supabaseDelivered
+            ? `Delivered via the Supabase mail service; the custom email provider is unavailable (${emailFailure || 'no-provider'}).`
+            : sent
+            ? 'Delivered via the configured email provider.'
+            : `Email not delivered (${emailFailure || 'no provider'}).`
+          : sent
+          ? 'Delivered via the SMS sender (Twilio).'
+          : `SMS not delivered (${smsFailure || 'no sender'}).`
+      ),
     });
   } catch (err: any) {
     console.error('[delete-account/send-code] Error:', err);
@@ -3807,7 +3954,12 @@ app.post('/api/auth/delete-account/verify-password', async (req: Request, res: R
     if (!anon) {
       return res.status(503).json({
         ok: false,
-        error: 'The server cannot verify passwords (SUPABASE_ANON_KEY is not configured). Confirm with the OTP code instead.',
+        error: 'Password checking is not available right now. Please confirm with the OTP code instead.',
+        ...deployerDetail(
+          req,
+          'verify-delete-password',
+          'SUPABASE_ANON_KEY is not configured, so the password cannot be verified.'
+        ),
       });
     }
 
@@ -3855,7 +4007,13 @@ app.delete('/api/auth/account', async (req: Request, res: Response) => {
     if (!admin) {
       return res.status(503).json({
         ok: false,
-        error: 'The server cannot delete accounts (SUPABASE_SERVICE_ROLE_KEY is not configured).',
+        error:
+          'Account deletion is not available on this server right now. Please contact an administrator.',
+        ...deployerDetail(
+          req,
+          'delete-account',
+          'SUPABASE_SERVICE_ROLE_KEY is not configured, so accounts cannot be deleted.'
+        ),
       });
     }
 
@@ -3975,7 +4133,12 @@ app.post('/api/parent-link/request', requireSupabaseAuth, parentLinkLimiter, asy
       return res.status(503).json({
         ok: false,
         code: 'BACKEND_NOT_CONFIGURED',
-        message: 'Linking needs SUPABASE_SERVICE_ROLE_KEY on the server. Set it and retry.',
+        message: 'Parent linking is not available on this server right now. Please try again later.',
+        ...deployerDetail(
+          req,
+          'parent-link',
+          'SUPABASE_SERVICE_ROLE_KEY is not set, so the link cannot be stored.'
+        ),
       });
     }
     const childCode = sanitizeString(req.body?.childCode, 20).toUpperCase();
@@ -4038,7 +4201,12 @@ app.post('/api/parent-link/respond', requireSupabaseAuth, parentLinkLimiter, asy
       return res.status(503).json({
         ok: false,
         code: 'BACKEND_NOT_CONFIGURED',
-        message: 'Linking needs SUPABASE_SERVICE_ROLE_KEY on the server. Set it and retry.',
+        message: 'Parent linking is not available on this server right now. Please try again later.',
+        ...deployerDetail(
+          req,
+          'parent-link',
+          'SUPABASE_SERVICE_ROLE_KEY is not set, so the link cannot be stored.'
+        ),
       });
     }
     const childUid = sanitizeString(req.body?.childUid, 120);
@@ -4180,11 +4348,15 @@ app.post('/api/tests/:testId/start', async (req: Request, res: Response) => {
       return res.status(503).json({
         error: 'Backend not configured',
         code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Tests are not available on this server right now. Please try again later.',
         // This used to read "Supabase is not configured", which was simply false
         // on a deployment that had a project URL and anon key but no secret key —
         // the exact configuration a public, read-only route like this one needs.
-        message:
-          'No Supabase credentials on the server. Set SUPABASE_URL + SUPABASE_ANON_KEY (or SUPABASE_SERVICE_ROLE_KEY) to serve real tests, or run in demo mode instead.',
+        ...deployerDetail(
+          req,
+          'public-tests',
+          'No Supabase credentials on the server. Set SUPABASE_URL + SUPABASE_ANON_KEY (or SUPABASE_SERVICE_ROLE_KEY) to serve real tests.'
+        ),
       });
     }
     // Fetch the test metadata (no answers). M8: this route is public by design
@@ -4244,7 +4416,13 @@ app.post('/api/tests/:testId/submit', requireSupabaseAuth, submitLimiter, async 
         evaluated: false,
         code: 'BACKEND_NOT_CONFIGURED',
         error: 'Backend not configured',
-        message: 'Server-side scoring needs SUPABASE_SERVICE_ROLE_KEY. Set it and retry.',
+        message:
+          'Test scoring is not available on this server right now. Your attempt was not scored — please try again later.',
+        ...deployerDetail(
+          req,
+          'test-submit',
+          'SUPABASE_SERVICE_ROLE_KEY is not set, so the attempt cannot be scored server-side.'
+        ),
       });
     }
 
@@ -4432,7 +4610,12 @@ app.post('/api/pyq/check', requireSupabaseAuth, pyqCheckLimiter, async (req: Req
       return res.status(503).json({
         ok: false,
         code: 'BACKEND_NOT_CONFIGURED',
-        message: 'Answer checking needs SUPABASE_SERVICE_ROLE_KEY on the server.',
+        message: 'Answer checking is not available on this server right now. Please try again later.',
+        ...deployerDetail(
+          req,
+          'check-answer',
+          'SUPABASE_SERVICE_ROLE_KEY is not set, so the answer cannot be checked.'
+        ),
       });
     }
     const questionId = sanitizeString(req.body?.questionId, 120);
@@ -4838,7 +5021,15 @@ app.get('/api/uploads/signed', requireSupabaseAuth, async (req: Request, res: Re
     const key = envValue('SUPABASE_SERVICE_ROLE_KEY');
     const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'uploads';
     if (!url || !key) {
-      return res.status(503).json({ ok: false, error: 'Upload signing is not configured on this server.' });
+      return res.status(503).json({
+        ok: false,
+        error: 'File uploads are not available on this server right now. Please try again later.',
+        ...deployerDetail(
+          req,
+          'storage-sign',
+          'SUPABASE_URL (or VITE_SUPABASE_URL) and SUPABASE_SERVICE_ROLE_KEY are required to sign uploads.'
+        ),
+      });
     }
 
     let allowed = objectPath === callerId || objectPath.startsWith(`${callerId}/`);
@@ -5007,7 +5198,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
       if (hasImage) {
         if (role === 'teacher') {
           return {
-            reply: `📸 **[Class Question Image Analyzed for Faculty]**\n\nI have reviewed the uploaded question for **${subject} (${batchName})**:\n\n1. **Core Syllabus Classification**: ${subject} — ${targetExam} syllabus.\n2. **Pedagogical Breakdown**: Tests multi-step derivation and boundary condition recognition.\n3. **Key Student Pitfalls**: Students commonly commit algebraic/sign errors in the second step.\n4. **Recommended Homework Action**: You can include this in tomorrow's DPP or create a 3-question variant drill for your batch.\n\n*(Connect an AI key on the server — NVIDIA_API_KEY or GEMINI_API_KEY — for live OCR & solution generation!)*`,
+            reply: `📸 **[Class Question Image Analyzed for Faculty]**\n\nI have reviewed the uploaded question for **${subject} (${batchName})**:\n\n1. **Core Syllabus Classification**: ${subject} — ${targetExam} syllabus.\n2. **Pedagogical Breakdown**: Tests multi-step derivation and boundary condition recognition.\n3. **Key Student Pitfalls**: Students commonly commit algebraic/sign errors in the second step.\n4. **Recommended Homework Action**: You can include this in tomorrow's DPP or create a 3-question variant drill for your batch.\n\n*(AI vision is not available on this server right now, so this is general teaching guidance for the topic — not a reading of your uploaded image.)*`,
             source: 'fallback',
             suggestedActions: [
               { label: 'Create 3 Variants for Batch', action: 'OPEN_CREATE_TEST' },
@@ -5017,7 +5208,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
         }
         if (role === 'parent') {
           return {
-            reply: `📸 **[Image Received — Problem Review for Parent]**\n\nI have reviewed this question that **${childName}** is practicing for **${targetExam}**:\n\n• **Subject & Level**: High-yield problem in ${targetExam} syllabus.\n• **Difficulty**: Moderate-to-Advanced numerical.\n• **Parent Guidance**: If ${childName} finds this challenging, reassuring them that multi-concept questions take 2–3 attempts is normal. They can practice similar problems in the AI Booster section.\n\n*(Connect an AI key on the server — NVIDIA_API_KEY or GEMINI_API_KEY — for full real-time visual analysis!)*`,
+            reply: `📸 **[Image Received — Problem Review for Parent]**\n\nI have reviewed this question that **${childName}** is practicing for **${targetExam}**:\n\n• **Subject & Level**: High-yield problem in ${targetExam} syllabus.\n• **Difficulty**: Moderate-to-Advanced numerical.\n• **Parent Guidance**: If ${childName} finds this challenging, reassuring them that multi-concept questions take 2–3 attempts is normal. They can practice similar problems in the AI Booster section.\n\n*(AI vision is not available on this server right now, so this is general guidance — not a reading of the uploaded image.)*`,
             source: 'fallback',
             suggestedActions: [
               { label: "View Child's Report Card", action: 'OPEN_PARENT_REPORTS' },
@@ -5026,7 +5217,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
           };
         }
         return {
-          reply: `📸 **[Image Received & Analyzed]**\n\nI have reviewed your uploaded question for **${targetExam}**:\n\n1. **Concept Identification**: This problem evaluates core principles in ${targetExam} syllabus with dimensional and sign conventions.\n2. **Governing Formula**: Apply standard SI parameters and establish algebraic equations.\n3. **Step-by-Step Approach**: Simplify by resolving vectors/components or isolating the target variable.\n4. **Exam Pro-Tip**: In CBT exams, always cross-verify numerical units and boundary limits to eliminate incorrect options rapidly.\n\n*(Connect an AI key on the server — NVIDIA_API_KEY or GEMINI_API_KEY — for real-time live vision derivations!)*`,
+          reply: `📸 **[Image Received & Analyzed]**\n\nI have reviewed your uploaded question for **${targetExam}**:\n\n1. **Concept Identification**: This problem evaluates core principles in ${targetExam} syllabus with dimensional and sign conventions.\n2. **Governing Formula**: Apply standard SI parameters and establish algebraic equations.\n3. **Step-by-Step Approach**: Simplify by resolving vectors/components or isolating the target variable.\n4. **Exam Pro-Tip**: In CBT exams, always cross-verify numerical units and boundary limits to eliminate incorrect options rapidly.\n\n*(AI vision is not available on this server right now, so this is general exam technique — not a worked solution of your uploaded image.)*`,
           source: 'fallback',
           suggestedActions: [
             { label: 'Practice Similar PYQs', action: 'OPEN_PYQS' },
@@ -5601,8 +5792,15 @@ ${subject} concept from the ${examType} syllabus (formulae, laws, named reaction
       ok: false,
       reason: hasAnyAiProvider() ? 'failed' : 'no-provider',
       error: hasAnyAiProvider()
-        ? 'An AI provider is configured but returned no usable content for this topic. Try again in a moment.'
-        : 'AI provider not configured. Add NVIDIA_API_KEY, GEMINI_API_KEY or FREEAI_API_KEY to .env to enable generation.',
+        ? 'The AI assistant could not produce anything useful for this topic. Please try again in a moment.'
+        : 'AI generation is not available on this server right now. Everything else keeps working — please try again later.',
+      ...deployerDetail(
+        req,
+        'study-content',
+        hasAnyAiProvider()
+          ? 'A provider answered but returned no usable content.'
+          : 'No AI provider configured — add NVIDIA_API_KEY, GEMINI_API_KEY or FREEAI_API_KEY to .env.'
+      ),
     });
   } catch (err) {
     console.warn('[study-content] Error:', err);
@@ -5759,7 +5957,7 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
     if (!hasAnyAiProvider()) {
       return res.json({
         conceptTitle: `${subject} - ${chapter}`,
-        note: 'No AI provider is configured on this server (set NVIDIA_API_KEY, GEMINI_API_KEY or FREEAI_API_KEY in .env and restart), so this is general exam technique — not a worked solution of your question.',
+        note: 'AI is not available right now, so this is general exam technique — not a worked solution of your question.',
         intuition: 'This question tests direct physical reasoning coupled with dimensional sanity checking and boundary condition application.',
         stepByStepSolution: [
           'Step 1: Identify the given values and standard SI units.',
