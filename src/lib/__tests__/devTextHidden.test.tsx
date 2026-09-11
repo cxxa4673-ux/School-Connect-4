@@ -45,9 +45,15 @@ const COMPONENTS = path.join(ROOT, 'src/components');
  * (`displayError` / `userFacingMessage` / `forViewer`) ya string sirf console me
  * jaati ho. Neeche wale file-markers wahi contract declare karte hain.
  */
-const SOURCES = ['src/services', 'src/context', 'src/lib', 'src/utils']
-  .map((d) => path.join(ROOT, d))
-  .filter((d) => fs.existsSync(d));
+const SOURCES = [
+  'src/services',
+  'src/context',
+  'src/lib',
+  'src/utils',
+  'src/data',
+  'src/server',
+  'src', // root-level files: App.tsx, main.tsx, firebaseClient.ts, supabaseClient.ts…
+].map((d) => path.join(ROOT, d));
 
 /**
  * `@dev-text-gated-downstream` — is file ki dev copy UI tak sirf sanitizer se
@@ -62,11 +68,28 @@ const DOWNSTREAM_MARKER = /@dev-text-gated-downstream\s*\n([^]*?)\*\//;
  * karni padegi, chup-chaap nahi.
  */
 const DOWNSTREAM_FILES: string[] = [
+  'src/firebaseClient.ts',
   'src/lib/authDiagnostics.ts',
   'src/lib/googleLoginCheck.ts',
   'src/lib/oauthErrors.ts',
+  'src/server/authCore.ts',
+  'src/server/firebaseAuth.ts',
+  'src/server/firebaseStorage.ts',
+  'src/server/smsSender.ts',
   'src/services/authService.ts',
   'src/services/phoneAuthService.ts',
+];
+
+/**
+ * Poore-ke-poore developer-only files: ya to component gate band hone par `null`
+ * return karta hai, ya module sirf ek aise diagnostic endpoint ka payload
+ * banata hai jo production me `devDiagnosticsGate` ke peeche 404 deta hai.
+ */
+const PANEL_ONLY_FILES: string[] = [
+  'src/components/auth/GoogleLoginDoctor.tsx',
+  'src/server/authDiagnostics.ts',
+  'src/server/chatDeliveryHealth.ts',
+  'src/server/googleLoginCheck.ts',
 ];
 
 /**
@@ -242,9 +265,15 @@ function isGated(lines: string[], lineIdx: number, ranges: Array<[number, number
 }
 
 /** Line console.log/warn/error par hai? — wo UI me render nahi hota. */
+/**
+ * Line console.* par hai? — wo screen par render nahi hota.
+ * Window jaan-boojh kar ±8 hai: `console.warn('a' + 'b' + 'c')` jaisi multi-line
+ * concatenation me string call se kai line door hoti hai (src/main.tsx ka
+ * LOCAL-mode boot warning exactly aisa hi hai).
+ */
 function isConsoleLine(lines: string[], lineIdx: number): boolean {
-  const from = Math.max(0, lineIdx - 2);
-  const to = Math.min(lines.length, lineIdx + 2);
+  const from = Math.max(0, lineIdx - 8);
+  const to = Math.min(lines.length, lineIdx + 3);
   return /console\.(log|warn|error|info|debug)/.test(lines.slice(from, to).join('\n'));
 }
 
@@ -261,12 +290,15 @@ function walk(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-function walkSources(dir: string, out: string[] = []): string[] {
+function walkSources(dir: string, out: string[] = [], depth = 0): string[] {
+  const isSrcRoot = dir === path.join(ROOT, 'src');
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (entry.name === '__tests__') continue;
-      walkSources(full, out);
+      // `src` root sirf apni FILES ke liye list hua hai — uske sub-dirs
+      // (components/services/…) alag se sweep hote hain, dobara nahi.
+      if (isSrcRoot || entry.name === '__tests__') continue;
+      walkSources(full, out, depth + 1);
     } else if (/\.(ts|tsx)$/.test(entry.name) && !/\.test\.|\.spec\./.test(entry.name)) {
       out.push(full);
     }
@@ -274,7 +306,9 @@ function walkSources(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-const files = [...walk(COMPONENTS), ...SOURCES.flatMap((d) => walkSources(d))];
+const files = [
+  ...new Set([...walk(COMPONENTS), ...SOURCES.flatMap((d) => walkSources(d))]),
+];
 const offenders: string[] = [];
 const exemptFiles: string[] = [];
 const downstreamFiles: string[] = [];
@@ -320,9 +354,9 @@ for (const file of files) {
 
 describe('A) static sweep — deployment internals rendered copy me nahi', () => {
   it('poora src tree scan hua (test khali na ho jaaye)', () => {
-    expect(files.length).toBeGreaterThan(100);
-    // Exactly ek file dev-panel-only declare karti hai — wo bhi track rahe.
-    expect(exemptFiles).toEqual(['src/components/auth/GoogleLoginDoctor.tsx']);
+    expect(files.length).toBeGreaterThan(120);
+    // dev-panel-only files bhi pinned — nayi file chup-chaap exempt na ho jaaye.
+    expect(exemptFiles.sort()).toEqual(PANEL_ONLY_FILES);
     // Downstream-gated files ki list bhi pinned: nayi file add karni ho to
     // consciously karni padegi, chup-chaap nahi.
     expect(downstreamFiles.sort()).toEqual(DOWNSTREAM_FILES);

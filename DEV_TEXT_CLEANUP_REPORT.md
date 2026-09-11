@@ -187,8 +187,47 @@ marker list test me **pin** ki gayi hai (nayi file chup-chaap add nahi ho sakti)
 | `src/lib/devPanel.ts` | Ek hi gate: `isDevPanelEnabled()`. Local dev build **ya** `?dev=1`/`?diagnostics=1`/`?debug=1` (tab me yaad rehta hai, `?dev=0` se band). `?devkey=…` server key store karta hai. |
 | `src/lib/userFacingError.ts` | `userFacingMessage()` (dev sentences hata kar saaf copy), `displayError()` (render-time choke point), `forViewer(dev, user)`, aur ready-made `GOOGLE_UNAVAILABLE` / `EMAIL_UNAVAILABLE` / `SMS_UNAVAILABLE` / `AI_UNAVAILABLE` / `NOTICE_OK`. |
 | `src/components/auth/DevOnly.tsx` | `<DevOnly>` / `<NotDev>` JSX wrappers. |
-| `src/lib/__tests__/devTextHidden.test.tsx` | **Guard.** (A) Static sweep — poore `src/components` + `services` + `context` + `lib` + `utils` ke har rendered string par 10 marker rules; ungated dev text mila to file:line ke saath fail. DOM attributes (`title`/`placeholder`/`aria-label`/`alt`) bhi. (B) Runtime — poora login page production-mode me render karke 23 banned strings + attribute leak check, aur assert ki `/api/auth/diagnostics` call hi nahi hui. |
+| `src/lib/__tests__/devTextHidden.test.tsx` | **Guard.** (A) Static sweep — **poore `src` tree** (components + services + context + lib + utils + data + server + root-level `App.tsx`/`main.tsx`/`firebaseClient.ts`/`supabaseClient.ts`) ke har rendered string par 10 marker rules; ungated dev text mila to file:line ke saath fail. DOM attributes (`title`/`placeholder`/`aria-label`/`alt`) bhi. (B) Runtime — poora login page production-mode me render karke 23 banned strings + attribute leak check, aur assert ki `/api/auth/diagnostics` call hi nahi hui. |
 | `src/server/__tests__/devDiagnosticsGate.test.ts` | Gate ki wiring pin: IS_PROD + key + `timingSafeEqual` + 404 (401/403 nahi), dono routes gated, `google-check` public (accidental "fix" se bachane ke liye), `.env.example` documented. |
+
+---
+
+## 8b. Server / boot layer — markers ke saath pin kiya (9 files)
+
+Sweep jab `src/server`, `src/data` aur root-level files tak faila to 9 aur files
+mili jinki copy legitimately dev-facing hai. Inhe chup-chaap exempt nahi kiya —
+har file par **marker + likha hua reason** hai, aur dono marker ki file-list test
+me **pinned** hai (nayi file add karni ho to consciously karni padegi).
+
+`@dev-panel-only` — poora module developer-only surface hai:
+
+| # | File | Reason |
+|---|---|---|
+| 78 | `src/server/authDiagnostics.ts` (66 strings) | Sirf `/api/auth/diagnostics` panel ka payload banata hai — endpoint production me gate ke peeche 404, aur client render/fetch hi nahi karta |
+| 79 | `src/server/googleLoginCheck.ts` (25 strings) | Google-route report; `steps`/`detail` sirf gated panel me render hota hai, `prefer`/`verdict` routing ke liye hai (UI text nahi) |
+| 80 | `src/server/chatDeliveryHealth.ts` (7 strings) | Sirf `/api/chat/health` panel ka payload — endpoint gated |
+| — | `src/components/auth/GoogleLoginDoctor.tsx` | (pehle se, item #1) gate band → `null` |
+
+`@dev-text-gated-downstream` — strings dev-facing hain, par UI tak sirf sanitizer se pahunchti hain:
+
+| # | File | Reason |
+|---|---|---|
+| 81 | `src/firebaseClient.ts` (3) | `loadFirebaseAuth()` ka throw (`VITE_FIREBASE_*` + `.env` + `npm run dev`) — authService/phoneAuthService me catch hokar `displayError()` se guzarta hai |
+| 82 | `src/server/authCore.ts` (4) | `undeliverableOtpWarning()` sirf `console.error` me jaata hai; `SUPABASE_SERVICE_ROLE_KEY` wale 503 API responses `displayError()` se guzarte hain |
+| 83 | `src/server/firebaseAuth.ts` (3) | ID-token verification errors → API response → `displayError()` |
+| 84 | `src/server/firebaseStorage.ts` (7) | Upload / token-exchange errors → API response → `displayError()` |
+| 85 | `src/server/smsSender.ts` (10) | Twilio credential/sender errors — do jagah: gated panel payload, aur API response → `displayError()` |
+| — | `authService.ts`, `phoneAuthService.ts`, `oauthErrors.ts`, `authDiagnostics.ts` (lib), `googleLoginCheck.ts` (lib) | (pehle se, item #75-77) |
+
+**`src/main.tsx` ka boot warning** (`[config] No Supabase project in this build OR
+on the server … VITE_SUPABASE_URL … redeploy.`) — ye `console.warn` hai, screen
+par render nahi hota. Sweep ki console-detection window ±8 lines kar di gayi taaki
+multi-line concatenation bhi pakdi jaaye.
+
+**`src/App.tsx`, `src/supabaseClient.ts`, `src/types.ts`, `src/data/mockData.ts`,
+`index.html`** — scan hue, **zero offender**.
+
+**Total findings: 85.**
 
 ---
 

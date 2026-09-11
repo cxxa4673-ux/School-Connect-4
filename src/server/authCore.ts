@@ -1,4 +1,13 @@
 /**
+ * @dev-text-gated-downstream
+ * server-side OTP/reset errors me env-var naam deployer ke liye hain; `undeliverableOtpWarning` sirf console.error me jaata hai aur API error responses UI tak `displayError()` se pahunchte hain.
+ *
+ * Contract: dev-facing string UI tak SIRF sanitizer se pahunchti hai —
+ * `displayError()` / `userFacingMessage()` / `forViewer()`
+ * (src/lib/userFacingError.ts). Bina sanitizer ke render karna nahi —
+ * devTextHidden.test.tsx pakad lega.
+ */
+/**
  * Server-side auth core — the *logic* behind the OTP / password-reset endpoints.
  *
  * Why this file exists
