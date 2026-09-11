@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo, useLayoutEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { SubjectName, ChatChannelType, ChatAttachment } from '../../types';
-import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, AlertTriangle, MessageSquare } from 'lucide-react';
+import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, History, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, AlertTriangle, MessageSquare } from 'lucide-react';
 import { AudioPlayerBubble } from './AudioPlayerBubble';
 import { MediaLightboxModal } from './MediaLightboxModal';
 import { refreshUploadUrl, uploadChatFile, validateUploadFile } from '../../services/uploadService';
@@ -17,6 +17,7 @@ import {
 import { isDemoUser } from '../../lib/userScope';
 import { avatarSrc } from '../../lib/avatar';
 import { useCalls } from '../../context/CallContext';
+import { CallHistoryPanel } from './CallHistoryPanel';
 
 export const DoubtChatSystem: React.FC = () => {
   const {
@@ -85,6 +86,7 @@ export const DoubtChatSystem: React.FC = () => {
   
   // Shown when calling is unavailable (demo/local mode or no peer to ring).
   const [callNotice, setCallNotice] = useState<string | null>(null);
+  const [isCallHistoryOpen, setIsCallHistoryOpen] = useState(false);
 
   // Voice recording state (real MediaRecorder)
   const [isVoiceRecording, setIsVoiceRecording] = useState(false);
@@ -231,6 +233,25 @@ export const DoubtChatSystem: React.FC = () => {
    *   3. the browser denied the mic/camera — surfaced by CallContext as `callError`.
    * None of them pretend to dial; each explains itself instead.
    */
+  /**
+   * Best-effort display name for a participant of this channel.
+   *
+   * `chat_channels` carries `participantIds` and `participantSchoolConnectIds`
+   * as parallel arrays, and the SC id encodes the role (SC-TCH-…, SC-PAR-…,
+   * SC-STU-…). Matching the prefix to the channel's teacher/parent/student name
+   * is the only way to label a call tile without a profiles lookup — which this
+   * component does not have. Falls back to ''.
+   */
+  const participantName = (channel: typeof activeChannel, userId: string): string => {
+    if (!channel) return '';
+    const index = (channel.participantIds || []).indexOf(userId);
+    const scId = index >= 0 ? (channel.participantSchoolConnectIds || [])[index] : '';
+    if (scId.startsWith('SC-TCH')) return channel.teacherName || '';
+    if (scId.startsWith('SC-PAR')) return channel.parentName || '';
+    if (scId.startsWith('SC-STU')) return channel.studentName || '';
+    return '';
+  };
+
   const handleStartCall = (kind: 'audio' | 'video') => {
     clearCallError();
     if (!activeChannel) return;
@@ -254,10 +275,19 @@ export const DoubtChatSystem: React.FC = () => {
       return;
     }
 
+    // Send the names we can resolve, so the callee's ring screen and everyone's
+    // group grid show a person instead of an anonymous tile.
+    const calleeNames: Record<string, string> = {};
+    for (const id of calleeIds) {
+      const name = participantName(activeChannel, id);
+      if (name) calleeNames[id] = name;
+    }
+
     void startCall({
       channelId: activeChannel.id,
       kind,
       calleeIds,
+      calleeNames,
       peerName: activeChannel.title,
       peerAvatar: activeChannel.avatar,
       institutionId: activeChannel.institutionId,
@@ -1283,6 +1313,18 @@ export const DoubtChatSystem: React.FC = () => {
                     </button>
                   )}
 
+                  {/* Call history — the call log is written to `calls`; this is
+                      the screen that finally lets you read it back. */}
+                  <button
+                    type="button"
+                    onClick={() => setIsCallHistoryOpen(true)}
+                    className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition"
+                    title="Call history"
+                    aria-label="Call history"
+                  >
+                    <History className="w-4 h-4" />
+                  </button>
+
                   {/* Audio Call — real WebRTC (see src/lib/webrtc.ts) */}
                   <button
                     type="button"
@@ -2088,6 +2130,15 @@ export const DoubtChatSystem: React.FC = () => {
         <MediaLightboxModal
           attachment={activeLightboxMedia}
           onClose={() => setActiveLightboxMedia(null)}
+        />
+      )}
+
+      {/* MODAL 5b: Call history for this conversation */}
+      {isCallHistoryOpen && activeChannel && (
+        <CallHistoryPanel
+          channelId={activeChannel.id}
+          channelTitle={activeChannel.title}
+          onClose={() => setIsCallHistoryOpen(false)}
         />
       )}
 

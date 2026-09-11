@@ -398,6 +398,10 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
         remoteStream: null,
         remoteStreams: [],
         participantCount: 1,
+        participantNames: {
+          ...options.calleeNames,
+          [currentUser.id]: currentUser.name || 'You',
+        },
         isMuted: false,
         isVideoOn: options.kind === 'video',
         durationSeconds: 0,
@@ -485,6 +489,10 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
       remoteStream: null,
       remoteStreams: [],
       participantCount: 1,
+      participantNames: {
+        [incoming.call.callerId]: incoming.call.callerName,
+        [currentUser.id]: currentUser.name || 'You',
+      },
       isMuted: false,
       isVideoOn: incoming.call.kind === 'video',
       durationSeconds: 0,
@@ -530,6 +538,14 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // connect to everyone who is here — not just the caller.
     const roster = await fetchParticipants(incoming.call.id);
     await connectToPeers(roster.filter((p) => p.state === 'joined').map((p) => p.userId));
+
+    // Label the grid: `user_name` is whatever the caller knew, so only fill in
+    // the blanks — never overwrite a name we already have.
+    const names: Record<string, string> = {};
+    for (const p of roster) if (p.userName) names[p.userId] = p.userName;
+    setActiveCall((prev) =>
+      prev ? { ...prev, participantNames: { ...names, ...prev.participantNames } } : prev
+    );
 
     // If nothing connects, say so instead of hanging silently.
     ringTimerRef.current = setTimeout(() => {

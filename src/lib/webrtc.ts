@@ -21,10 +21,54 @@
 
 import type { CallSignalKind } from '../types';
 
-/** Public STUN — enough for peers on the same/simple NAT, not for symmetric NAT. */
-const ICE_SERVERS: RTCIceServer[] = [
-  { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] },
-];
+/**
+ * Safely read a VITE_ env var (undefined outside a Vite bundle, e.g. in tests).
+ */
+function envValue(key: string): string {
+  try {
+    const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
+    const raw = env?.[key];
+    return typeof raw === 'string' ? raw.trim() : '';
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * ICE servers: public STUN by default, plus an optional TURN relay.
+ *
+ * STUN alone is enough for two peers on home/simple NATs, and NOT for symmetric
+ * NATs or most mobile/corporate networks — there, signalling completes (rows are
+ * written, both sides show "connected") but no media ever arrives. That failure
+ * looks identical to a broken app, so it needs a real fix: a TURN server.
+ *
+ * TURN is not bundled because relaying media costs bandwidth and money. Set
+ *   VITE_TURN_URL         e.g. turn:turn.example.com:3478  (or turns: for TLS)
+ *   VITE_TURN_USERNAME
+ *   VITE_TURN_CREDENTIAL
+ * in .env / your host's environment variables and redeploy — no code change.
+ */
+function buildIceServers(): RTCIceServer[] {
+  const servers: RTCIceServer[] = [
+    { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] },
+  ];
+
+  const url = envValue('VITE_TURN_URL');
+  if (url) {
+    const username = envValue('VITE_TURN_USERNAME');
+    const credential = envValue('VITE_TURN_CREDENTIAL');
+    servers.push(
+      username && credential ? { urls: url, username, credential } : { urls: url }
+    );
+  }
+
+  return servers;
+}
+
+/** True when a TURN relay is configured (i.e. media can survive symmetric NAT). */
+export function hasTurnServer(): boolean {
+  return Boolean(envValue('VITE_TURN_URL'));
+}
 
 export interface PeerHandlers {
   /** Fired for every trickled ICE candidate. */
@@ -57,7 +101,7 @@ export class CallPeer {
       throw new Error('This browser does not support WebRTC (RTCPeerConnection is missing).');
     }
 
-    this.pc = new RTCPeerConnectionCtor({ iceServers: ICE_SERVERS });
+    this.pc = new RTCPeerConnectionCtor({ iceServers: buildIceServers() });
 
     this.pc.onicecandidate = (event) => {
       if (event.candidate) this.handlers.onIceCandidate(event.candidate.toJSON());

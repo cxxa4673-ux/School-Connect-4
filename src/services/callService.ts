@@ -475,3 +475,26 @@ export async function fetchParticipants(callId: string): Promise<CallParticipant
   if (error || !data) return [];
   return (data as Row[]).map(participantFromRow);
 }
+
+/**
+ * Recent calls for one conversation, newest first.
+ *
+ * Everything needed to render it (`status`, `duration_seconds`, `end_reason`,
+ * `caller_name`) lives on the `calls` row, so this is a single read with no
+ * join. RLS (`call_member_select`) already limits it to calls this account was
+ * part of, so there is no extra filter to get wrong here.
+ */
+export async function fetchCallHistory(channelId: string, limit = 25): Promise<CallRecord[]> {
+  const supabase = getSupabase();
+  if (!supabase || !channelId) return [];
+
+  const { data, error } = await supabase
+    .from('calls')
+    .select('*')
+    .eq('channel_id', channelId)
+    .order('created_at', { ascending: false })
+    .limit(limit);
+
+  if (error || !data) return [];
+  return (data as Row[]).map(callFromRow);
+}

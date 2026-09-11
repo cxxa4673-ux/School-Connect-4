@@ -389,3 +389,62 @@ Sirf ek bhi row padhe bina — sab `?limit=0` schema-cache probes hain.
 > **Note:** call tables ki zaroorat tabhi hai jab aap audio/video calling use kar
 > rahe ho. Nahi chahiye to `025_voice_calls.sql` mat chalao — us check ko ignore
 > kar do, baaki sab theek rahega.
+
+---
+
+## 8. "Sab kuch hai?" — poori checklist
+
+### Database (migration 025 + 024)
+
+| Cheez | Status |
+| --- | --- |
+| `calls` (12 cols: kind, status, caller, duration, end_reason…) | ✅ |
+| `call_participants` (12 cols — per-user state) | ✅ |
+| `call_signals` (7 cols — SDP offer/answer + ICE) | ✅ |
+| RLS on teeno tables, 8 policies (sirf participant hi dekh/likh sake) | ✅ |
+| Realtime publication me teeno tables | ✅ |
+| Indexes (channel, caller, status+time, inbox) | ✅ |
+| `uploads` storage bucket (private, signed URLs) | ✅ |
+| `dashboard_setup.sql` me sab folded | ✅ |
+| `check:schema` guard call tables ko cover karta hai | ✅ |
+
+### Frontend
+
+| Cheez | File |
+| --- | --- |
+| DB layer (call banana, roster, signalling, history) | `services/callService.ts` |
+| WebRTC (RTCPeerConnection, mesh, ICE buffering, getUserMedia) | `lib/webrtc.ts` |
+| Orchestration (socket, media lifecycle, mute/camera/hangup) | `context/CallContext.tsx` |
+| Incoming ring / dialling / connected UI | `components/chat/CallOverlay.tsx` |
+| Call history panel | `components/chat/CallHistoryPanel.tsx` |
+| 📞 / 🎥 / history buttons | `components/chat/DoubtChatSystem.tsx` |
+| Provider + overlay mount (har screen pe ring) | `App.tsx` |
+
+### UX jo hai
+
+incoming ring (caller ka naam) · dialling · connected timer · mute · camera
+toggle · hangup (Esc bhi) · group grid (1/2/2×2/3-col) · har peer ka apna
+`<audio>` · **group tiles me naam** · call history (missed/answered alag) ·
+error notices (permission denied, no backend, no peer) · 8 log ki cap ka reason.
+
+### Backend
+
+`server.ts` me calling ke liye kuch nahi chahiye — signalling aur state sidha
+Supabase (PostgREST + Realtime) se hoti hain, RLS ke neeche. Attachments ke liye
+`/api/uploads` pehle se maujood hai.
+
+### Ab bhi jo intentionally nahi hai (aur kyu)
+
+| Gap | Kyu | Fix kaise |
+| --- | --- | --- |
+| **TURN server** | Relayed media ka bandwidth kharcha hota hai; project ke saath bundle nahi kar sakte. Bina iske symmetric NAT (4G, school/corporate wifi) pe **media nahi aayega** — signalling chalegi, call "connected" dikhegi | `VITE_TURN_URL` / `VITE_TURN_USERNAME` / `VITE_TURN_CREDENTIAL` set karo, redeploy. Code change nahi |
+| **8 se zyada log** | Mesh O(n²). Poori class (45) caller ki laptop uda degi | SFU chahiye — alag media server |
+| **Push notification** | Missed call tab dikhega jab app khula ho | Edge Function + Web Push |
+| **`call_signals` safai** | Rows hamesha badhti hain (post-call garbage) | Cron: `DELETE FROM call_signals WHERE created_at < now() - interval '24 hours'` |
+| **ICE restart** | Network badle (wifi→4G) to call dead ho sakti hai | `restartIce()` — abhi nahi |
+
+### Deployment verify
+
+```bash
+npm run check:chat -- --url https://<ref>.supabase.co --anon <key>
+```

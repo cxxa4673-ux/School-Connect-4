@@ -64,6 +64,7 @@ function makeClient() {
         return api;
       },
       gt: () => api,
+      limit: () => api,
       order: (col: string) => {
         state.order = col;
         return api;
@@ -93,6 +94,7 @@ function makeClient() {
 import {
   areCallsAvailable,
   callFromRow,
+  fetchCallHistory,
   fetchSignals,
   participantFromRow,
   sendSignal,
@@ -324,5 +326,40 @@ describe('row mapping', () => {
     });
     expect(p).toMatchObject({ callId: 'c1', userId: 'u2', userName: 'Priya', role: 'callee' });
     expect(p.userRole).toBe('student');
+  });
+});
+
+describe('call history', () => {
+  it('reads the call log newest first, mapped to camelCase', async () => {
+    mock.selectRows = [
+      { id: 'c2', kind: 'video', status: 'ended', caller_name: 'Aarav', duration_seconds: 90, created_at: 'later' },
+      { id: 'c1', kind: 'audio', status: 'missed', caller_name: 'Priya', created_at: 'earlier' },
+    ];
+    const rows = await fetchCallHistory('thread');
+    expect(rows.map((r) => r.id)).toEqual(['c2', 'c1']);
+    expect(rows[0]).toMatchObject({ kind: 'video', callerName: 'Aarav', durationSeconds: 90 });
+    // A missed call has no duration — the UI must not print "0s" for it.
+    expect(rows[1].durationSeconds).toBeUndefined();
+  });
+
+  it('asks for nothing without a channel id', async () => {
+    expect(await fetchCallHistory('')).toEqual([]);
+  });
+
+  it('returns empty instead of throwing when the read fails', async () => {
+    mock.client = null; // no backend
+    expect(await fetchCallHistory('thread')).toEqual([]);
+  });
+
+  it('renders a missed call differently from an answered one', async () => {
+    mock.selectRows = [
+      { id: 'c1', kind: 'audio', status: 'missed', caller_name: 'Priya', created_at: 't' },
+      { id: 'c2', kind: 'audio', status: 'ended', caller_name: 'Priya', duration_seconds: 42, created_at: 't' },
+    ];
+    const rows = await fetchCallHistory('thread');
+    const missed = rows.find((r) => r.status === 'missed');
+    const ended = rows.find((r) => r.status === 'ended');
+    expect(missed?.durationSeconds).toBeUndefined();
+    expect(ended?.durationSeconds).toBe(42);
   });
 });

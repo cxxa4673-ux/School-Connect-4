@@ -202,8 +202,12 @@ export const CallOverlay: React.FC = () => {
             style={{ gridTemplateColumns: `repeat(${gridCols}, minmax(0, 1fr))` }}
           >
             {peers.map((p) => (
-              <div key={p.userId} className="overflow-hidden rounded-lg bg-black">
+              <div key={p.userId} className="relative overflow-hidden rounded-lg bg-black">
                 <RemoteVideo stream={p.stream} />
+                <span className="absolute bottom-1 left-1 rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] font-semibold text-slate-100">
+                  {activeCall.participantNames?.[p.userId] ||
+                    `Participant ${p.userId.slice(0, 4)}`}
+                </span>
               </div>
             ))}
           </div>
@@ -224,7 +228,16 @@ export const CallOverlay: React.FC = () => {
             >
               <AvatarTile name="You" avatar="" muted={activeCall.isMuted} isSelf />
               {peers.map((p) => (
-                <AvatarTile key={p.userId} name="" avatar="" />
+                <AvatarTile
+                  key={p.userId}
+                  // A group of anonymous grey tiles is useless — you cannot tell
+                  // who is talking. Fall back to a short id rather than nothing.
+                  name={
+                    activeCall.participantNames?.[p.userId] ||
+                    `Participant ${p.userId.slice(0, 4)}`
+                  }
+                  avatar=""
+                />
               ))}
               {!connected ? (
                 <AvatarTile

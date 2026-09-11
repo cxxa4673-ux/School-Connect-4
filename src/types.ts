@@ -550,6 +550,14 @@ export interface ActiveCall {
   remoteStreams: RemotePeerStream[];
   /** Everyone currently connected, so the grid can render placeholders too. */
   participantCount: number;
+  /**
+   * userId → display name for everyone on the call.
+   *
+   * Without this a group grid is a wall of identical grey tiles and nobody can
+   * tell who is talking. Filled from `call_participants.user_name`, the caller's
+   * name on the `calls` row, and whatever the starter knew about their peers.
+   */
+  participantNames: Record<string, string>;
   /** Derived from `localStream`, so the toggle reflects reality not intent. */
   isMuted: boolean;
   isVideoOn: boolean;
