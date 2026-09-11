@@ -207,6 +207,36 @@ async function main() {
       hint: 'public.chat_delivery_health() abhi DB me nahi hai → Supabase → SQL Editor me 023_chat_delivery_guard.sql paste karke Run karo, phir ye script dobara.',
     });
   }
+
+  // 4) Storage bucket `uploads` — voice notes / attachments isi me jaate hain.
+  //    Storage API ko `Authorization` header chahiye (sirf `apikey` kaafi nahi),
+  //    jo `get()` pehle se bhejta hai. Bina is bucket ke upload "Bucket not
+  //    found" deta hai jabki message khud save ho jata hai.
+  const FIX_BUCKET =
+    'supabase/APPLY_CALLS_NOW.sql run karo — usi file me `uploads` bucket bhi banaya gaya hai (private).';
+  const bucketRes = await get(`${url}/storage/v1/bucket/uploads`);
+  if (bucketRes.ok) {
+    let bucket = null;
+    try {
+      bucket = JSON.parse(bucketRes.text);
+    } catch {
+      /* not json */
+    }
+    add('storage bucket: uploads (voice notes / attachments)', true);
+    add(
+      'uploads bucket PRIVATE hai (recommended — app sirf signed URL use karta hai)',
+      bucket ? bucket.public === false : null,
+      'Bucket PUBLIC hai. App phir bhi chalega (signed URL public par bhi valid hai), par har purana link hamesha ke liye khula rahega. Private karna ho to: Storage → buckets → uploads → "Public" toggle OFF.'
+    );
+  } else if (/bucket not found|NoSuchBucket/i.test(bucketRes.text)) {
+    add('storage bucket: uploads (voice notes / attachments)', false, FIX_BUCKET);
+  } else {
+    rows.push({
+      label: 'storage bucket: uploads',
+      value: null,
+      hint: `Storage API ne jawab nahi diya (HTTP ${bucketRes.status}). Supabase → Storage → buckets me dekho ki \`uploads\` hai ya nahi.`,
+    });
+  }
 }
 
 await main();

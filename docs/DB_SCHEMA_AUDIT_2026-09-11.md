@@ -402,9 +402,14 @@ paste nahi hua). Saare probes `?limit=0` hain — **ek bhi row read nahi hui**.
 | `calls` | ❌ **`Could not find the table 'public.calls' in the schema cache`** |
 | `call_participants` | ❌ **same — table hi nahi hai** |
 | `call_signals` | ❌ **same — table hi nahi hai** |
-| storage bucket `uploads` | ❔ verify nahi ho paya (storage API ko `Authorization` header chahiye, sirf `apikey` se nahi hota) |
+| storage bucket `uploads` | ❌ **`{"error":"Bucket not found","code":"NoSuchBucket"}`** — bucket hai hi nahi (control: ek nikal-kata bucket name par bhi wahi jawab aaya, isliye ye `uploads` ka hi result hai) |
 
-**Matlab:** chat poori tarah live hai; **calling live DB me abhi hai hi nahi** —
+Bucket ka pata lagane ka tariqa (koi secret nahi chahiye): browser me kholo
+`https://<ref>.supabase.co/storage/v1/object/public/uploads/probe.txt` —
+`Bucket not found` = bucket nahi hai, koi aur error = bucket hai.
+
+**Matlab:** chat poori tarah live hai; **calling aur uploads bucket, dono live
+DB me abhi hain hi nahi** —
 migration `025_voice_calls.sql` is project par kabhi run nahi hui. Call button
 dabane par abhi `Could not find the table 'public.calls' in the schema cache`
 aayega.
@@ -417,7 +422,7 @@ aayega.
 | 2 | `supabase/APPLY_CALLS_NOW.sql` kholo, **poora** content copy karo, paste karo |
 | 3 | **Run** (Ctrl/Cmd + Enter) — koi error nahi aana chahiye |
 | 4 | Result grid me VERIFY query ka output dekho: `calls` 12, `call_participants` 12, `call_signals` 7, realtime 1/1/1, rls true/true/true, `bucket: uploads` 1 |
-| 5 | `npm run check:chat -- --site https://school-connect-4-bvtv.vercel.app` → saare ❌ ✅ |
+| 5 | `npm run check:chat -- --site https://school-connect-4-bvtv.vercel.app` → saare ❌ ✅ (bucket check ab isi script me hai, ❔ nahi rahega) |
 
 Ye file kya karti hai: `uploads` bucket (agar nahi hai to), 3 call tables +
 indexes, 8 RLS policies, aur 3 tables ko `supabase_realtime` publication me
@@ -425,6 +430,8 @@ daalna (iske bina doosra device ring hi nahi hoga). Poori tarah idempotent —
 do baar chalane se kuch nahi bigdega, purana data delete nahi hota. Is file se
 pehle `025_voice_calls.sql` alag se chalane ki zaroorat nahi (uska poora content
 isi me inlined hai).
+
+Ye file bucket bhi bana deti hai (upar wala ❌ bhi isi se theek hoga — alag se kuch nahi karna).
 
 **Bucket public ya private?** Ye file `uploads` bucket ko **PRIVATE**
 (`public = false`) banati hai — aur yehi sahi hai: app kahin bhi `getPublicUrl`
