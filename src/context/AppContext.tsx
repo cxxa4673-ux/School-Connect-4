@@ -1533,6 +1533,130 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     intentionalSignOutUntilRef.current = Date.now() + 10_000;
   };
 
+  // ---------------------------------------------------------------------------
+  // Server-side session verification — the "account deleted in the Supabase
+  // dashboard" case.
+  //
+  // WHY THIS HAS TO EXIST AT ALL
+  // ----------------------------
+  // `supabase.auth.getSession()` is a **localStorage read**. In auth-js 2.112.4
+  // `GoTrueClient.__loadSession()` hands back the stored session untouched
+  // whenever `expires_at` is still in the future — it makes NO network call.
+  // Deleting the user from the dashboard changes nothing in this browser: the
+  // JWT stays cryptographically valid until it expires, so every refresh
+  // re-authenticates an account that no longer exists. `onAuthStateChange`
+  // never fires either, because supabase-js only emits SIGNED_OUT when *it*
+  // removes the session.
+  //
+  // Worse, the still-valid JWT means PostgREST still accepts writes, so
+  // `ensureProfile()` would silently RE-CREATE the deleted `profiles` row
+  // (`profile_insert_own`, migration 017: `WITH CHECK (id = auth.uid())`).
+  //
+  // The only call that actually asks the server is `auth.getUser()`, so the
+  // shell asks it before it trusts a cached session.
+  // ---------------------------------------------------------------------------
+  const sessionVerifiedAtRef = useRef(0);
+  /**
+   * Hard ceiling on one verification. This gate sits ON the boot path, so a
+   * slow or hanging `/auth/v1/user` must never hold the spinner hostage —
+   * without a ceiling the app would sit on the loading screen for as long as
+   * the browser is willing to wait on the socket. On timeout we answer "not
+   * dead" and let the 2-minute poll / tab-focus check catch it later, which is
+   * the same optimistic trade the rest of the auth layer already makes.
+   */
+  const SESSION_VERIFY_TIMEOUT_MS = 4000;
+
+  /**
+   * Confirm with Supabase that the cached JWT still belongs to a LIVE account.
+   *
+   * Returns `dead: true` only when the server rejected the session TWICE in a
+   * row (~400ms apart). A network failure is NEVER treated as dead — that
+   * distinction is what caused the "baar baar logout ho jaata hai" bug — and
+   * the second opinion also absorbs a token that expires between the two calls.
+   */
+  const confirmSessionIsDead = async (): Promise<{
+    dead: boolean;
+    reason?: string;
+    noLocalSession?: boolean;
+  }> => {
+    if (getStorageModeFromConfig() !== 'supabase') return { dead: false };
+    // One answer per 15s. Boot and onAuthStateChange's INITIAL_SESSION fire
+    // back-to-back for the same session; without this each would run its own
+    // pair of round-trips, and a tab-focus storm would hammer /auth/v1/user.
+    if (Date.now() - sessionVerifiedAtRef.current < 15_000) return { dead: false };
+
+    const verify = async (): Promise<{
+      dead: boolean;
+      reason?: string;
+      noLocalSession?: boolean;
+    }> => {
+      const first = await revalidateSession();
+      if (first.valid || first.transient) {
+        if (first.valid) sessionVerifiedAtRef.current = Date.now();
+        return { dead: false, reason: first.reason };
+      }
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      const second = await revalidateSession();
+      if (second.valid || second.transient) {
+        if (second.valid) sessionVerifiedAtRef.current = Date.now();
+        return { dead: false, reason: second.reason };
+      }
+      return {
+        dead: true,
+        reason: second.reason || first.reason,
+        noLocalSession: Boolean(first.noLocalSession && second.noLocalSession),
+      };
+    };
+
+    let ceiling: ReturnType<typeof setTimeout> | undefined;
+    try {
+      return await Promise.race([
+        verify(),
+        new Promise<{ dead: boolean; reason: string }>((resolve) => {
+          ceiling = setTimeout(
+            () => resolve({ dead: false, reason: 'session check timed out' }),
+            SESSION_VERIFY_TIMEOUT_MS
+          );
+        }),
+      ]);
+    } catch (err) {
+      // A throwing check is not proof the account is gone.
+      console.warn('[auth] session verification threw; keeping the session:', err);
+      return { dead: false, reason: (err as Error)?.message || 'verification error' };
+    } finally {
+      if (ceiling) clearTimeout(ceiling);
+    }
+  };
+
+  /**
+   * Tear the session down after the server proved it is dead.
+   *
+   * `signout()` calls `auth.signOut()`, and auth-js clears `sb-*-auth-token`
+   * even when GoTrue answers "User from sub claim in JWT does not exist" (its
+   * `_signOut` treats 401/403/404 as "already gone"). That matters: leaving the
+   * stale JWT in storage would let the very next refresh sign the deleted
+   * account straight back in.
+   */
+  const hardSignOutDeadSession = async (reason?: string): Promise<void> => {
+    console.warn(
+      `[auth] server rejected this session${reason ? ` (${reason})` : ''} — signing out`
+    );
+    markIntentionalSignOut();
+    try {
+      await signout();
+    } catch {
+      // Network error on /logout — clearSession() below still drops the local
+      // copy, which is what stops the next refresh from re-hydrating.
+    }
+    clearSession();
+    sessionVerifiedAtRef.current = 0;
+    setIsAuthenticated(false);
+    setNeedsOnboarding(false);
+    setCurrentUser(INITIAL_PROFILES.student);
+    setCurrentView('dashboard');
+    setIsAuthLoading(false);
+  };
+
   useEffect(() => {
     let mounted = true;
     // Track whether we have ever seen a valid session in this mount. If we
@@ -1568,6 +1692,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     const hydrateSupabaseSession = async (activeSession: Session, source: string): Promise<boolean> => {
       if (!activeSession?.user) return false;
+
+      // GATE: never trust a session the server has not confirmed. Without this
+      // a deleted account keeps getting hydrated on every INITIAL_SESSION /
+      // TOKEN_REFRESHED, because getSession() only reads localStorage.
+      const verdict = await confirmSessionIsDead();
+      if (!mounted) return true;
+      if (verdict.dead) {
+        await hardSignOutDeadSession(verdict.reason);
+        return true;
+      }
+
       hasSeenSession = true;
       const authId = activeSession.user.id;
 
@@ -1732,14 +1867,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Server-side session revalidation (issue: "user deleted from Supabase but the
   // app still shows them logged in").
   //
-  // onAuthStateChange never fires for an account deletion, and getSession() only
-  // reads the cached JWT, so neither can notice. getUser() asks the server, so
-  // this polls it on mount and then every 2 minutes — which also covers the
-  // "deleted in another tab" case, since every open tab runs its own poll.
+  // Boot already asks the server once (see confirmSessionIsDead above), so this
+  // poll is the BACKSTOP for a tab that stays open: it re-asks every 2 minutes
+  // and, critically, every time the tab becomes visible again — which is exactly
+  // the "delete the user in the Supabase dashboard, switch back to the app"
+  // flow. Without the focus check that flow could sit unnoticed for 2 minutes.
   //
-  // GRACE PERIOD: Only sign out after 3 CONSECUTIVE definitive failures.
-  // A single network hiccup or transient 500 must NOT kick the user out — that
-  // was the root cause of the "baar baar logout ho jaata hai" bug.
+  // GRACE PERIOD: `confirmSessionIsDead()` is the grace period now. It only
+  // reports dead after TWO server rejections in a row, and never counts a
+  // network failure — so a hiccup or a transient 500 cannot kick the user out
+  // (that was the root cause of the "baar baar logout ho jaata hai" bug). The
+  // old "3 consecutive failures" counter could not work at all: it lived in the
+  // effect closure, so every page refresh reset it to 0 and a user who kept
+  // refreshing never reached the third strike.
   //
   // Runs only in Supabase mode; local/demo mode has no server to ask and
   // revalidateSession() reports valid immediately there.
@@ -1753,8 +1893,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   useEffect(() => {
     let cancelled = false;
-    let consecutiveFailures = 0;
-    const MAX_FAILURES_BEFORE_LOGOUT = 3;
+    let inFlight = false;
+    // Only used for the "there is no Supabase session at all" verdict, which is
+    // what a Firebase/Google fallback login (`sc_auth_session`, no Supabase
+    // token) looks like. That session is restored on purpose by the boot effect,
+    // so it keeps the historical 3-tick patience instead of the immediate
+    // sign-out a real server rejection gets.
+    let noSessionTicks = 0;
 
     const check = async () => {
       // Runs only in Supabase mode. A `mode:'local'` sc_auth_session must NOT
@@ -1767,53 +1912,62 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
       // Not signed in (or never restored) → nothing to revalidate; stay silent.
       if (!isAuthenticatedRef.current) {
-        consecutiveFailures = 0;
+        noSessionTicks = 0;
         return;
       }
 
-      const { valid, reason, transient } = await revalidateSession();
-      if (cancelled) return;
-
-      if (valid) {
-        // Reset the counter on any successful check (including transient network
-        // failures that don't prove the session is invalid).
-        consecutiveFailures = 0;
-        if (transient) {
-          if (import.meta.env.DEV) console.info(`[auth] session check: network issue (${reason}), keeping session`);
+      // The 15s cache inside confirmSessionIsDead already de-dupes rapid
+      // focus/visibility storms; this guard just stops two overlapping calls.
+      if (inFlight) return;
+      inFlight = true;
+      try {
+        const verdict = await confirmSessionIsDead();
+        if (cancelled) return;
+        if (!verdict.dead) {
+          noSessionTicks = 0;
+          return;
         }
-        return;
+        if (verdict.noLocalSession) {
+          noSessionTicks += 1;
+          if (noSessionTicks < 3) {
+            console.warn(
+              `[auth] no Supabase session behind the signed-in shell, tick ${noSessionTicks}/3`
+            );
+            return;
+          }
+        }
+        await hardSignOutDeadSession(verdict.reason);
+      } finally {
+        inFlight = false;
       }
-
-      // Definitive failure — server explicitly rejected the session.
-      consecutiveFailures++;
-      console.warn(`[auth] session validation failed (${reason}), attempt ${consecutiveFailures}/${MAX_FAILURES_BEFORE_LOGOUT}`);
-
-      if (consecutiveFailures < MAX_FAILURES_BEFORE_LOGOUT) return;
-
-      console.warn(`[auth] ${MAX_FAILURES_BEFORE_LOGOUT} consecutive session failures — signing out`);
-      markIntentionalSignOut();
-      await signout();
-      if (cancelled) return;
-
-      // Same reset logoutAccount() does, so no private data lingers on screen.
-      setIsAuthenticated(false);
-      setCurrentUser(INITIAL_PROFILES.student);
-      setNeedsOnboarding(false);
-      setCurrentView('dashboard');
     };
 
     // Delay the first check by 5 seconds to give the session time to fully
     // hydrate (token refresh etc.) before we ask the server about it.
     const initialTimer = setTimeout(() => {
-      if (!cancelled) check();
+      if (!cancelled) void check();
     }, 5000);
 
-    const id = setInterval(check, 120_000); // every 2 minutes instead of 1
+    const id = setInterval(() => void check(), 120_000);
+
+    // "Deleted the account in another tab, came back here" must not wait for
+    // the next 2-minute tick. Guarded the same way the chat-poll wake listeners
+    // are (above), so a non-DOM render never throws on `window`/`document`.
+    const onFocus = () => {
+      if (!cancelled) void check();
+    };
+    const onVisibility = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'visible') onFocus();
+    };
+    if (typeof window !== 'undefined') window.addEventListener('focus', onFocus);
+    if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisibility);
 
     return () => {
       cancelled = true;
       clearTimeout(initialTimer);
       clearInterval(id);
+      if (typeof window !== 'undefined') window.removeEventListener('focus', onFocus);
+      if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
 
@@ -1920,6 +2074,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
           const authUser = data.session?.user;
           if (authUser) {
+            // Ask the server BEFORE hydrating. This is the fix for "Supabase
+            // mein user delete kiya, refresh karne par bhi logged in dikha":
+            // getSession() above never left the browser, so on its own it would
+            // happily re-authenticate a deleted account — and ensureProfile()
+            // would then re-create the deleted `profiles` row.
+            const verdict = await confirmSessionIsDead();
+            if (cancelled) return;
+            if (verdict.dead) {
+              await hardSignOutDeadSession(verdict.reason);
+              bootResolved = true;
+              return;
+            }
+
             const profile = await ensureProfile(
               authUser.id,
               authUser.email || undefined,

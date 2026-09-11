@@ -192,6 +192,24 @@ export interface TestAttempt {
   userId: string;
   userName: string;
   userSchoolConnectId?: string;
+  /**
+   * Institution the ATTEMPT'S AUTHOR belongs to, denormalised onto the row.
+   *
+   * Why it lives here: staff scoping ("a teacher sees only their own school's
+   * attempts") is enforced in the database by `attempt_select_staff`
+   * (migration 016), which resolves the student's school through a `profiles`
+   * join. The client filter cannot do that join — it only has the rows already
+   * in memory — so without this column `filterScopedAttempts` had nothing to
+   * compare against and fell back to "show every non-demo attempt", which is
+   * LOOSER than the database. Any row that reaches the client down a path RLS
+   * does not cover (local/demo storage mode, a relaxed policy, Realtime) was
+   * rendered to the wrong school.
+   *
+   * Absent for independent (non-institutional) students and for rows written
+   * before migration 021 backfilled it — both mean "belongs to no school", so
+   * the staff filters treat `undefined` as not-mine rather than as a wildcard.
+   */
+  institutionId?: string;
   targetExam: ExamType;
   startedAt: string;
   completedAt: string;
@@ -389,12 +407,33 @@ export interface ChatChannel {
   isResolved?: boolean;
   isOnline?: boolean;
   isPinned?: boolean;
+  /**
+   * Owning institution, denormalised onto the channel.
+   *
+   * Same reason as `TestAttempt.institutionId`: the client-side staff filter
+   * has no `profiles` join available, so without this it could not tell a
+   * West High class group from an East High one and showed EVERY `class_group`
+   * to every teacher who happened to have an institution. `undefined` means
+   * "not a school channel" (peer DMs, doubt threads), so staff filters must
+   * never treat it as a wildcard.
+   */
+  institutionId?: string;
   /** When this account last opened the channel — drives the unread divider. */
   lastReadAt?: string;
 }
 
 export interface StudentSyllabusProgress {
   studentId: string;
+  /**
+   * The school the student belongs to, denormalised onto the row so staff
+   * scoping can compare it client-side (migration 021).
+   *
+   * `student_syllabus_records` RLS is owner-only (`ssr_select_own`), so in
+   * Supabase mode a teacher already receives no rows for anyone else and the
+   * client filter is defense-in-depth. It still matters for local/demo storage,
+   * a relaxed policy, and cached offline bundles.
+   */
+  institutionId?: string;
   studentName: string;
   schoolConnectId: string;
   avatar: string;

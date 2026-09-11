@@ -1163,6 +1163,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         classId: group.id,
         moderatorId: group.userId,
         moderatorName: currentUser.name || 'Group owner',
+        // Migration 021: a class group belongs to its creator's school. Without
+        // this the channel has no school and no teacher's staff filter can claim
+        // it — the group would be invisible to staff instead of scoped to them.
+        institutionId: currentUser.institutionId,
         participantIds: group.memberIds,
         avatar: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=150&auto=format&fit=crop&q=80',
         lastMessage: 'Group created — say hello 👋',

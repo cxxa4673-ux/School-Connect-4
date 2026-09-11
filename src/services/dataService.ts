@@ -189,6 +189,10 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
   ],
   testAttempts: [
     'id', 'testId', 'testTitle', 'userId', 'userName', 'userSchoolConnectId',
+    // Migration 021: denormalised school of the attempt's author, so the
+    // client-side staff filter can match the DB rule instead of showing every
+    // non-demo attempt to every teacher.
+    'institutionId',
     'targetExam', 'startedAt', 'completedAt', 'totalQuestions',
     'attemptedQuestions', 'correctAnswers', 'incorrectAnswers', 'unattempted',
     'score', 'maxScore', 'accuracy', 'percentile', 'timeSpentSeconds',
@@ -211,6 +215,9 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'participantIds', 'participantSchoolConnectIds', 'avatar', 'lastMessage',
     'lastMessageTime', 'unreadCount', 'isDoubtChannel', 'isResolved', 'isOnline',
     'isPinned', 'lastReadAt', 'createdAt',
+    // Migration 021: owning school, so a teacher is not shown every class group
+    // in the platform.
+    'institutionId',
   ],
   chatMessages: [
     'id', 'channelId', 'senderId', 'senderName', 'senderRole', 'senderAvatar',
@@ -229,8 +236,8 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'establishedYear', 'batches', 'teachers', 'enrolledStudents', 'createdAt',
   ],
   studentSyllabusRecords: [
-    'id', 'studentId', 'studentName', 'schoolConnectId', 'avatar', 'targetExam',
-    'standardClass', 'enrolledBatch', 'enrolledBatchName', 'subjectProgress',
+    'id', 'studentId', 'institutionId', 'studentName', 'schoolConnectId', 'avatar',
+    'targetExam', 'standardClass', 'enrolledBatch', 'enrolledBatchName', 'subjectProgress',
     'chapters', 'createdAt',
   ],
   auditLogs: [

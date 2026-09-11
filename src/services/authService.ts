@@ -30,7 +30,7 @@ import {
   getSupabaseUrl,
   getSupabaseAnonKey,
 } from '../lib/config';
-import { getSupabase } from '../lib/supabase';
+import { getSupabase, createEphemeralAuthClient } from '../lib/supabase';
 import { validatePassword } from '../lib/validate';
 import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
 import { normalizePhoneE164 } from './phoneAuthService';
@@ -1416,7 +1416,24 @@ export async function ensureProfile(
   }
 }
 
-/** Re-verify the current password (used before destructive actions). */
+/**
+ * Re-verify the current password (used before destructive actions).
+ *
+ * The password is checked on a THROWAWAY client, not the app's session client.
+ * Using the app client meant every password check called
+ * `signInWithPassword`, which:
+ *
+ *   1. overwrote the stored session — a second login for the same user,
+ *   2. rotated the refresh token, invalidating tokens held by other
+ *      devices/tabs of the same account,
+ *   3. fired a `SIGNED_IN` event that every `onAuthStateChange` subscriber
+ *      reacted to, causing profile refetches from a modal that only wanted a
+ *      yes/no answer.
+ *
+ * The ephemeral client persists nothing and refreshes nothing, so the check
+ * stays a read-only round trip. Its one-shot session is revoked on the way out
+ * so the account does not accumulate orphan refresh tokens.
+ */
 export async function verifyCurrentUserPassword(password: string): Promise<{ ok: boolean; error?: string }> {
   if (getStorageMode() !== 'supabase') {
     // Local/demo mode never stores a password, so there is nothing to verify.
@@ -1424,15 +1441,28 @@ export async function verifyCurrentUserPassword(password: string): Promise<{ ok:
   }
   const supabase = getSupabase();
   if (!supabase) return { ok: false, error: 'Supabase is not reachable.' };
+
+  let probe: ReturnType<typeof createEphemeralAuthClient> = null;
   try {
+    // Reading the email from the live session is side-effect free.
     const { data } = await supabase.auth.getUser();
     const email = data.user?.email;
     if (!email) return { ok: false, error: 'No signed-in account found.' };
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+    probe = createEphemeralAuthClient();
+    if (!probe) return { ok: false, error: 'Supabase is not reachable.' };
+
+    const { error } = await probe.auth.signInWithPassword({ email, password });
     if (error) return { ok: false, error: 'Incorrect password.' };
     return { ok: true };
   } catch (err) {
     return { ok: false, error: (err as Error)?.message || 'Verification failed.' };
+  } finally {
+    // Best effort: revoke the throwaway session so no refresh token is left
+    // behind on the account. A failure here must never mask the verdict.
+    if (probe) {
+      await probe.auth.signOut().catch(() => undefined);
+    }
   }
 }
 
@@ -1446,7 +1476,19 @@ export async function verifyCurrentUserPassword(password: string): Promise<{ ok:
  * Network errors produce `valid: true` with a `transient: true` flag so the
  * caller can log but NOT sign the user out.
  */
-export async function revalidateSession(): Promise<{ valid: boolean; reason?: string; transient?: boolean }> {
+export async function revalidateSession(): Promise<{
+  valid: boolean;
+  reason?: string;
+  transient?: boolean;
+  /**
+   * True when the verdict comes from the ABSENCE of a stored Supabase session
+   * rather than from the server rejecting one. The two need different handling
+   * upstream: a server rejection means the account is gone, while "no Supabase
+   * session" is also what a Firebase/Google fallback login (which writes only
+   * `sc_auth_session`) looks like — and that session is restored on purpose.
+   */
+  noLocalSession?: boolean;
+}> {
   if (getStorageMode() !== 'supabase') return { valid: true };
   const supabase = getSupabase();
   if (!supabase) return { valid: true };
@@ -1456,7 +1498,7 @@ export async function revalidateSession(): Promise<{ valid: boolean; reason?: st
   try {
     const { data: sessionData } = await supabase.auth.getSession();
     if (!sessionData.session) {
-      return { valid: false, reason: 'No local session' };
+      return { valid: false, reason: 'No local session', noLocalSession: true };
     }
   } catch {
     // Even getSession failing is a transient issue (storage access denied etc.)
@@ -1467,16 +1509,35 @@ export async function revalidateSession(): Promise<{ valid: boolean; reason?: st
     const { data, error } = await supabase.auth.getUser();
     if (error) {
       const msg = (error.message || '').toLowerCase();
-      const code = (error as { status?: number; code?: string }).status
-        || (error as { code?: string }).code
-        || '';
-      // These errors mean the session is genuinely invalid — the user should
-      // be signed out so they can re-authenticate.
-      const isAuthError =
-        /invalid.*(token|claim|jwt|session)|user.*not found|session.*expired|not.*authenticated|email.*not confirmed/i.test(msg)
-        || code === 401
-        || code === 403;
-      if (isAuthError) {
+      const status = (error as { status?: number }).status;
+      const code = String((error as { code?: string }).code || '').toLowerCase();
+
+      // GoTrue's explicit "this session can never work again" answers. The one
+      // that matters for the dashboard-delete flow is 403 `user_deleted`,
+      // whose message is "User from sub claim in JWT does not exist" — note it
+      // does NOT contain "invalid" or "not found", so matching the MESSAGE
+      // alone silently misses it and the deleted account stays signed in.
+      //   401 → JWT expired / bad signature / no longer an active session
+      //   403 → user_deleted, user_banned, session_expired
+      //   400 → some deployments report invalid_grant for a purged refresh token
+      const DEFINITIVE_CODES = [
+        'user_deleted',
+        'user_not_found',
+        'session_not_found',
+        'session_expired',
+        'refresh_token_not_found',
+        'bad_jwt',
+        'invalid_jwt',
+      ];
+      const definitive =
+        status === 401 ||
+        status === 403 ||
+        DEFINITIVE_CODES.includes(code) ||
+        /user.*(deleted|not found|does not exist|is banned)|invalid.*(token|claim|jwt|session)|session.*(expired|not found)|refresh[_ ]token.*not found|not.*authenticated|email.*not confirmed/.test(
+          msg
+        );
+
+      if (definitive) {
         return { valid: false, reason: error.message };
       }
       // Any other error (network timeout, 500, DNS failure, etc.) is transient.
