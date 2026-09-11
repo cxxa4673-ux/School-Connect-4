@@ -1,25 +1,22 @@
 -- ============================================================================
--- 025 — Voice / video call tables  (OPTIONAL — READ FIRST)
+-- 025 — Voice / video call tables  (1:1 AUR GROUP DONO KE LIYE ZAROORI)
 --
--- ⚠️  IMPORTANT: NO APPLICATION CODE READS OR WRITES THESE TABLES YET.
+-- Ye schema AB live code se juda hua hai (pehle nahi tha).
 -- ----------------------------------------------------------------------------
--- This migration exists because the schema question was asked ("are the
--- `calls` / VC tables built?"). The honest answer on 2026-09-11 was NO — and
--- the reason matters: there is no calling feature in this codebase at all.
+-- 2026-09-11 se pehle ye file sach me "optional" thi: src/components/chat/
+-- DoubtChatSystem.tsx ke 📞 / 🎥 button sirf ek "Coming soon" panel dikhate
+-- the. Ab nahi. Ab ye tables real WebRTC calling ke state + signalling ka
+-- backbone hain:
 --
--- What exists today in src/components/chat/DoubtChatSystem.tsx:
---   * the 📞 / 🎥 header buttons set local React state (`activeCall`) and show a
---     "Video calls / Audio calls aren't available yet" panel. No network call,
---     no WebRTC, no persistence.
---   * "Voice" in this app means VOICE NOTES — a MediaRecorder blob uploaded to
---     the `uploads` storage bucket and stored as a `chat_messages.attachments`
---     jsonb entry (type: 'audio'). That path needs NO new table; it already
---     works off `chat_messages` + the `uploads` bucket (see migration 024 §6).
+--   src/lib/webrtc.ts              → CallPeer / CallMesh (1:1 aur group mesh)
+--   src/context/CallContext.tsx    → startCall / acceptIncoming / endCall
+--   src/services/callService.ts    → createCall, participants, signals,
+--                                    endCall, fetchCallHistory
+--   src/components/chat/CallOverlay.tsx      → audio/video tiles
+--   src/components/chat/CallHistoryPanel.tsx → call history UI
 --
--- So: DO NOT run this file expecting calls to start working. It is the schema
--- you will need when the WebRTC feature is built. Running it is harmless
--- (additive only, RLS on, nothing else reads it) but it changes no behaviour.
--- If you are not building calls yet, you can delete this file.
+-- In tables ke bina call button dabane par PostgREST bolega:
+--   "Could not find the table 'public.calls' in the schema cache"  (PGRST205)
 --
 -- WHY THREE TABLES AND NOT ONE
 -- ----------------------------
@@ -41,6 +38,8 @@
 --   * tables added to the `supabase_realtime` publication so the callee's open
 --     client rings WITHOUT polling (this is the same lesson as migration
 --     20260908120000: a table outside the publication is invisible live)
+--   * idempotent: `IF NOT EXISTS` / `ON CONFLICT DO NOTHING` — 2 baar chalane
+--     se kuch nahi bigdega
 -- ============================================================================
 
 

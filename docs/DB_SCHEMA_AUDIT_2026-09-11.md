@@ -406,23 +406,34 @@ paste nahi hua). Saare probes `?limit=0` hain — **ek bhi row read nahi hui**.
 
 **Matlab:** chat poori tarah live hai; **calling live DB me abhi hai hi nahi** —
 migration `025_voice_calls.sql` is project par kabhi run nahi hui. Call button
-dabane par abhi `relation "calls" does not exist` aayega. Fix = niche §6 / §8 ke
-steps: SQL Editor me `025_voice_calls.sql` run karo, phir ye script dobara chalao
-(7 ❌ → ✅).
+dabane par abhi `Could not find the table 'public.calls' in the schema cache`
+aayega.
 
-Ye ab check karta hai:
+### Fix — EK file, 2 minute (`supabase/APPLY_CALLS_NOW.sql`)
 
-| Group | Kya check hota hai | Fix |
-| --- | --- | --- |
-| Chat | `chat_channels` / `chat_messages` + `sent_at_iso`, `is_edited`, `is_deleted`, `last_read_at` | `023_chat_delivery_guard.sql` |
-| **Calls** | `calls` / `call_participants` / `call_signals` + `status`, `kind`, `state`, `to_user_id` | `025_voice_calls.sql` |
-| Deep | realtime publication, RLS, policies, `toggle_message_reaction`, unique SC-ID | `023_chat_delivery_guard.sql` |
+| Step | Kya karna hai |
+| --- | --- |
+| 1 | Supabase dashboard → project → **SQL Editor** → **New query** |
+| 2 | `supabase/APPLY_CALLS_NOW.sql` kholo, **poora** content copy karo, paste karo |
+| 3 | **Run** (Ctrl/Cmd + Enter) — koi error nahi aana chahiye |
+| 4 | Result grid me VERIFY query ka output dekho: `calls` 12, `call_participants` 12, `call_signals` 7, realtime 1/1/1, rls true/true/true, `bucket: uploads` 1 |
+| 5 | `npm run check:chat -- --site https://school-connect-4-bvtv.vercel.app` → saare ❌ ✅ |
 
-Sirf ek bhi row padhe bina — sab `?limit=0` schema-cache probes hain.
+Ye file kya karti hai: `uploads` bucket (agar nahi hai to), 3 call tables +
+indexes, 8 RLS policies, aur 3 tables ko `supabase_realtime` publication me
+daalna (iske bina doosra device ring hi nahi hoga). Poori tarah idempotent —
+do baar chalane se kuch nahi bigdega, purana data delete nahi hota. Is file se
+pehle `025_voice_calls.sql` alag se chalane ki zaroorat nahi (uska poora content
+isi me inlined hai).
 
-> **Note:** call tables ki zaroorat tabhi hai jab aap audio/video calling use kar
-> rahe ho. Nahi chahiye to `025_voice_calls.sql` mat chalao — us check ko ignore
-> kar do, baaki sab theek rahega.
+**Bucket public ya private?** Ye file `uploads` bucket ko **PRIVATE**
+(`public = false`) banati hai — aur yehi sahi hai: app kahin bhi `getPublicUrl`
+use nahi karta, har attachment/voice note `/api/uploads` se **signed URL** (400
+din) ke roop me milta hai (`server.ts:4752`, `src/services/uploadService.ts:113`).
+Private bucket ke saath bhi sab kuch chalta hai, aur purane uploads enumeration
+se bach jaate hain. Agar aapke project me bucket **pehle se** hai to ye file use
+chhota nahi karegi (`ON CONFLICT DO NOTHING`) — chahe wo public ho; use private
+karna ho to Storage → bucket → **Public** toggle off kar do, app phir bhi chalega.
 
 ---
 
