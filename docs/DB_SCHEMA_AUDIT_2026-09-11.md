@@ -326,7 +326,8 @@ wo sab kuch include karta hai. 024 ki zaroorat nahi (par chalane se nuksan nahi)
 tsc --noEmit               -> clean
 npm test                   -> 806 passed (70 files)
 npm run build              -> success
-npm run check:schema       -> CLEAN (dono modes)
+npm run check:schema       -> CLEAN (dono modes)   [repo: code vs migrations]
+npm run check:chat         -> deployment pe chat + CALL tables verify karta hai
 ```
 
 Naye tests:
@@ -346,3 +347,37 @@ Naye tests:
   Is test ne ek asli bug pakda: ring screen callee ko **uska apna naam**
   dikha rahi thi (`participant.userName` uski apni row hai) — ab caller ka
   naam dikhta hai.
+
+---
+
+## 7. Apne deployment pe verify kaise karein
+
+Repo ke andar ke checks (`check:schema`) ye batate hain ki **code aur migrations**
+ek doosre se match karte hain. Ye **nahi** batate ki aapke live Supabase project
+me wo migrations actually chal gayi hain ya nahi. Uske liye:
+
+```bash
+# .env me SUPABASE_URL / SUPABASE_ANON_KEY daalo, phir:
+npm run check:chat
+
+# ya bina .env ke:
+node scripts/check-chat-schema.mjs \
+  --url https://<ref>.supabase.co --anon <anon-key>
+
+# site ke build ke saath (kya deployment me backend configured hai?):
+node scripts/check-chat-schema.mjs --site https://your-app.vercel.app
+```
+
+Ye ab check karta hai:
+
+| Group | Kya check hota hai | Fix |
+| --- | --- | --- |
+| Chat | `chat_channels` / `chat_messages` + `sent_at_iso`, `is_edited`, `is_deleted`, `last_read_at` | `023_chat_delivery_guard.sql` |
+| **Calls** | `calls` / `call_participants` / `call_signals` + `status`, `kind`, `state`, `to_user_id` | `025_voice_calls.sql` |
+| Deep | realtime publication, RLS, policies, `toggle_message_reaction`, unique SC-ID | `023_chat_delivery_guard.sql` |
+
+Sirf ek bhi row padhe bina — sab `?limit=0` schema-cache probes hain.
+
+> **Note:** call tables ki zaroorat tabhi hai jab aap audio/video calling use kar
+> rahe ho. Nahi chahiye to `025_voice_calls.sql` mat chalao — us check ko ignore
+> kar do, baaki sab theek rahega.

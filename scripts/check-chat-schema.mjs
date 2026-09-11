@@ -9,6 +9,9 @@
  *   1. Supabase configured hai bhi ya nahi            (site → /api/public-config)
  *   2. chat tables + migration 20260908120000 ke columns  (sent_at_iso, is_edited,
  *      is_deleted, last_read_at)
+ *   2b. call tables (migration 025) — calls / call_participants / call_signals.
+ *      Inke bina call button "relation does not exist" dega. Sirf tab zaroori
+ *      hai jab aap audio/video calling use kar rahe ho.
  *   3. realtime publication + RLS + reaction function + unique school_connect_id
  *      (ye tab, jab 023_chat_delivery_guard.sql lagi ho)
  *
@@ -117,15 +120,31 @@ async function main() {
   }
 
   // 2) Tables + columns: ek bhi row padhe bina, sirf schema cache se poochna.
+  //
+  // `fix` batata hai ki kaunsi migration lagani hai — chat ke liye 023, calls ke
+  // liye 025. Ek hi hint sabko dena galat salha hota (025 lagane se chat ke
+  // missing columns theek nahi hote, aur ulta).
+  const FIX_CHAT = 'supabase/migrations/023_chat_delivery_guard.sql ko Supabase → SQL Editor me paste karke Run karo (idempotent hai, 2 baar chalane se kuch nahi bigdega).';
+  const FIX_CALLS = 'supabase/migrations/025_voice_calls.sql ko Supabase → SQL Editor me paste karke Run karo. Iske bina call button dabane par "relation \"calls\" does not exist" aayega. (Agar calling chahiye hi nahi, to ye check ignore kar do.)';
+
   const columnChecks = [
-    ['chat table: chat_channels', 'chat_channels', 'id', 'table'],
-    ['chat table: chat_messages', 'chat_messages', 'id', 'table'],
-    ['column: chat_messages.sent_at_iso', 'chat_messages', 'sent_at_iso', 'column'],
-    ['column: chat_messages.is_edited', 'chat_messages', 'is_edited', 'column'],
-    ['column: chat_messages.is_deleted', 'chat_messages', 'is_deleted', 'column'],
-    ['column: chat_channels.last_read_at', 'chat_channels', 'last_read_at', 'column'],
+    // --- chat (migration 023 + usse pehle ke) ---
+    ['chat table: chat_channels', 'chat_channels', 'id', 'table', FIX_CHAT],
+    ['chat table: chat_messages', 'chat_messages', 'id', 'table', FIX_CHAT],
+    ['column: chat_messages.sent_at_iso', 'chat_messages', 'sent_at_iso', 'column', FIX_CHAT],
+    ['column: chat_messages.is_edited', 'chat_messages', 'is_edited', 'column', FIX_CHAT],
+    ['column: chat_messages.is_deleted', 'chat_messages', 'is_deleted', 'column', FIX_CHAT],
+    ['column: chat_channels.last_read_at', 'chat_channels', 'last_read_at', 'column', FIX_CHAT],
+    // --- calls (migration 025) ---
+    ['call table: calls', 'calls', 'id', 'table', FIX_CALLS],
+    ['call table: call_participants', 'call_participants', 'id', 'table', FIX_CALLS],
+    ['call table: call_signals', 'call_signals', 'id', 'table', FIX_CALLS],
+    ['column: calls.status', 'calls', 'status', 'column', FIX_CALLS],
+    ['column: calls.kind', 'calls', 'kind', 'column', FIX_CALLS],
+    ['column: call_participants.state', 'call_participants', 'state', 'column', FIX_CALLS],
+    ['column: call_signals.to_user_id', 'call_signals', 'to_user_id', 'column', FIX_CALLS],
   ];
-  for (const [label, table, column, kind] of columnChecks) {
+  for (const [label, table, column, kind, fix] of columnChecks) {
     const res = await get(`${url}/rest/v1/${table}?select=${column}&limit=0`);
     let value;
     if (res.ok) value = true;
@@ -133,7 +152,7 @@ async function main() {
     else if (/does not exist|could not find the/i.test(res.text) && res.text.toLowerCase().includes(column)) value = false;
     else if (res.status === 0) value = null;
     else value = null;
-    add(label, value, 'supabase/migrations/023_chat_delivery_guard.sql ko Supabase → SQL Editor me paste karke Run karo (ye idempotent hai, 2 baar chalane se kuch nahi bigdega).');
+    add(label, value, fix);
   }
 
   // 3) Deep checks — sirf tab jab 023 lagi ho.
