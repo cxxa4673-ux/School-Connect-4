@@ -11,7 +11,7 @@ hain unke CREATE / ALTER statements do.*
 | Chat messages | `chat_messages` | ✅ hai, aur poora hai (18/18 columns) |
 | Conversations | `chat_channels` | ✅ hai, aur poora hai (34/34 columns) |
 | Voice notes ("VC") | `chat_messages.attachments` + `uploads` bucket | ✅ table hai — **bucket missing tha**, ab fix |
-| **Audio/video CALLS** | `calls` + `call_participants` + `call_signals` | ✅ **ab implemented hai** — real WebRTC, migration 025 |
+| **Audio/video CALLS** | `calls` + `call_participants` + `call_signals` | ✅ **1:1 + GROUP** — real WebRTC mesh, migration 025 |
 | Staff scoping | `institution_id` × 3 tables | ❌ **missing tha** — ab fix (021 bugfix + 024) |
 | Cross-device prefs | `profiles.preferences` | ❌ **missing tha** — ab fix (020 folded in + 024) |
 
@@ -56,7 +56,7 @@ app `local` mode me chal raha hai aur kuch bhi browser se bahar nahi jaata).
 
 ---
 
-## 2. Calls / "VC" — ab real WebRTC se implemented
+## 2. Calls / "VC" — 1:1 aur group, dono real WebRTC se
 
 Yeh sabse important clarification hai. Maine pure repo scan kiya:
 
@@ -104,12 +104,37 @@ Kaise chalta hai: caller `calls` + `call_participants` rows banata hai, phir
 Callee ka client `call_participants` par subscribe hai, jisse turant ring hoti
 hai — chahe wo kisi bhi screen par ho.
 
+### Group calls — kaise kaam karte hain
+
+`src/lib/webrtc.ts` ka `CallMesh` ek **full mesh** chalata hai: har participant
+ka doosre har participant se apna `RTCPeerConnection`. Koi media server nahi —
+app ke paas Postgres ke alawa koi infrastructure hai hi nahi.
+
+Do cheezein is liye zaroori hain:
+
+1. **Deterministic offerer.** Dono taraf se ek saath offer aaye (glare) to koi
+   answer nahi karta aur call "connecting…" pe atak jaati hai — bina kisi error
+   ke. Isliye har pair me wahi offer karta hai jiska userId sort order me pehle
+   hai (`shouldOfferTo`). Ek device pe bhi, doosre pe bhi, hamesha ek hi offerer.
+   Perfect negotiation ke rollbacks ki zaroorat hi nahi padti.
+2. **Har signal ek specific peer ko address hota hai.** Group me bina address ke
+   ICE candidate bekaar hai — wo ek particular connection ka hota hai. Isliye
+   `call_signals.to_user_id` group call me hamesha bharaa jaata hai.
+
+UI (`CallOverlay.tsx`) apne aap badal jaata hai: 1 remote ho to full-screen, 2
+ho to side-by-side, 3-4 ho to 2x2, usse zyada ho to 3-column grid. Audio call
+me har participant ka avatar tile, aur har remote stream ke liye alag hidden
+`<audio>` (warna group call silent rahega).
+
 **Limitations (jaan ke rakho):**
 * sirf STUN hai, **TURN nahi** — symmetric NAT wale network par media connect
   nahi hoga (signalling chalu rahega). TURN server alag se host karna padega.
 * demo/local mode (koi Supabase nahi) me calls kaam nahi karte — doosra device
   hi nahi hai ring karne ke liye. Button honest notice dikhata hai.
-* group call nahi, **1:1 call** hai (jo channel me doosre participant hon).
+* mesh **O(n²)** connections hai, isliye cap hai **`MAX_MESH_PARTICIPANTS = 8`**.
+  Ek "class group" channel me 45 students ho sakte hain; 45 peers mesh karna
+  caller ki laptop ko uda dega. Cap se upar call refuse ho jaati hai with reason.
+  Bade group (poori class) ke liye SFU chahiye — alag infrastructure hai.
 
 ---
 
@@ -299,7 +324,7 @@ wo sab kuch include karta hai. 024 ki zaroorat nahi (par chalane se nuksan nahi)
 
 ```
 tsc --noEmit               -> clean
-npm test                   -> 793 passed (69 files)
+npm test                   -> 806 passed (70 files)
 npm run build              -> success
 npm run check:schema       -> CLEAN (dono modes)
 ```
@@ -309,7 +334,14 @@ Naye tests:
   banata hai, failed insert par call `failed` mark hoti hai (warna hamesha
   ring karti rahegi), updates call_id **aur** user_id dono se scoped hain,
   doosre peer ke signals filter hote hain.
-* `src/lib/__tests__/incomingCall.test.tsx` (7) — ring aati hai, Accept par
+* `src/lib/__tests__/callMesh.test.ts` (10) — glare guard (ek hi offerer),
+  ek peer = ek connection, group me 2 remote streams, sirf jaane wala peer
+  drop hota hai, hangup par sab close.
+* `src/lib/__tests__/incomingCall.test.tsx` (10, group ke 3 naye) — Accept karte
+  hi call me maujood SABHI logon se connect hota hai (sirf caller se nahi),
+  har offer kisi ek peer ko address hota hai, aur jo `left` ho chuka hai use
+  dial nahi kiya jaata.
+* (pehle ke 7) — ring aati hai, Accept par
   `joined` + `active`, Decline par mic khula bhi nahi, ended call par ring nahi.
   Is test ne ek asli bug pakda: ring screen callee ko **uska apna naam**
   dikha rahi thi (`participant.userName` uski apni row hai) — ab caller ka

@@ -28,6 +28,7 @@ import { useApp } from './AppContext';
 import {
   areCallsAvailable,
   fetchCallById,
+  fetchParticipants,
   fetchSignals,
   sendSignal,
   setCallStatus,
@@ -46,7 +47,8 @@ import {
   UserRole,
 } from '../types';
 import {
-  CallPeer,
+  CallMesh,
+  MAX_MESH_PARTICIPANTS,
   getLocalMedia,
   mediaErrorMessage,
   stopStream,
@@ -113,7 +115,7 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Refs hold everything that must survive a re-render but must NOT trigger
   // one: the peer connection, the streams, and the timers.
-  const peerRef = useRef<CallPeer | null>(null);
+  const meshRef = useRef<CallMesh | null>(null);
   const localStreamRef = useRef<MediaStream | null>(null);
   const callIdRef = useRef<string | null>(null);
   const unsubscribeRef = useRef<(() => void) | null>(null);
@@ -143,9 +145,9 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
       clearInterval(durationTimerRef.current);
       durationTimerRef.current = null;
     }
-    if (peerRef.current) {
-      peerRef.current.close();
-      peerRef.current = null;
+    if (meshRef.current) {
+      meshRef.current.close();
+      meshRef.current = null;
     }
     stopStream(localStreamRef.current);
     localStreamRef.current = null;
@@ -173,81 +175,115 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   // -------------------------------------------------------------------------
-  // Shared: handle a signalling message from the peer
+  // Shared: signalling + the peer mesh
   // -------------------------------------------------------------------------
   const handleSignal = useCallback(
     async (signal: CallSignal) => {
-      const peer = peerRef.current;
-      if (!peer || signal.fromUserId === userIdRef.current) return;
+      const mesh = meshRef.current;
+      if (!mesh || signal.fromUserId === userIdRef.current) return;
+      // A signal is only useful to the ONE connection it was addressed to.
+      if (signal.toUserId && signal.toUserId !== userIdRef.current) return;
       if (appliedSignalIdsRef.current.has(signal.id)) return;
       appliedSignalIdsRef.current.add(signal.id);
 
       try {
-        if (signal.kind === 'offer') {
-          // Callee path: answer the offer, then send the answer back.
-          await peer.applyRemoteDescription(signal.payload as unknown as RTCSessionDescriptionInit);
-          const answer = await peer.createAnswer();
-          await sendSignal({
-            callId: signal.callId,
-            fromUserId: userIdRef.current,
-            toUserId: signal.fromUserId,
-            kind: 'answer',
-            payload: answer as unknown as Record<string, unknown>,
-          });
-        } else if (signal.kind === 'answer') {
-          // Caller path: the peer accepted.
-          await peer.applyRemoteDescription(signal.payload as unknown as RTCSessionDescriptionInit);
-        } else if (signal.kind === 'ice-candidate') {
-          await peer.addIceCandidate(signal.payload as unknown as RTCIceCandidateInit);
-        } else if (signal.kind === 'hangup') {
-          teardown();
-          setActiveCall(null);
-          setIncomingCall(null);
+        if (signal.kind === 'hangup') {
+          // The other side ended it. Drop just that peer in a group call —
+          // everyone else stays connected.
+          mesh.removePeer(signal.fromUserId);
+          syncStreams();
+          return;
         }
+        await mesh.handleSignal(signal.fromUserId, signal.kind, signal.payload);
+        syncStreams();
       } catch (err) {
         console.warn('[calls] signal handling failed:', err);
         setError('The connection could not be completed.');
       }
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [teardown]
   );
 
-  /** Build the RTCPeerConnection for this device and wire its callbacks. */
-  const createPeer = useCallback(
-    (callId: string, kind: CallKind, stream: MediaStream | null) => {
-      const peer = new CallPeer({
-        onLocalDescription: (description) => {
-          void sendSignal({
-            callId,
-            fromUserId: userIdRef.current,
-            kind: description.type === 'offer' ? 'offer' : 'answer',
-            payload: description as unknown as Record<string, unknown>,
-          });
-        },
-        onIceCandidate: (candidate) => {
-          void sendSignal({
-            callId,
-            fromUserId: userIdRef.current,
-            kind: 'ice-candidate',
-            payload: candidate as unknown as Record<string, unknown>,
-          });
-        },
-        onRemoteStream: (remote) => {
-          patchActive({ remoteStream: remote });
-        },
-        onConnectionState: (state) => {
-          if (state === 'connected') startDurationTicker();
-          if (state === 'failed') {
-            setError('Could not connect the call — your network is blocking the media path.');
+  /** Push the mesh's current streams into React state. */
+  const syncStreams = useCallback(() => {
+    const mesh = meshRef.current;
+    if (!mesh) return;
+    const streams = mesh.getRemoteStreams();
+    setActiveCall((prev) =>
+      prev
+        ? {
+            ...prev,
+            remoteStreams: streams,
+            // `remoteStream` stays as the primary feed so the 1:1 and
+            // audio-only paths never have to unwrap an array.
+            remoteStream: streams[0]?.stream ?? null,
+            participantCount: streams.length + 1,
           }
+        : prev
+    );
+    if (mesh.isConnected()) startDurationTicker();
+  }, [startDurationTicker]);
+
+  /**
+   * Build the mesh and wire it to the signalling table.
+   *
+   * Every outgoing payload is addressed to a specific peer. That is what makes
+   * more than two people possible: in a group, an unaddressed ICE candidate is
+   * meaningless because it belongs to one particular connection.
+   */
+  const createMesh = useCallback(
+    (callId: string, stream: MediaStream | null) => {
+      const mesh = new CallMesh(userIdRef.current, stream, {
+        onOutgoingSignal: (toUserId, kind, payload) => {
+          void sendSignal({
+            callId,
+            fromUserId: userIdRef.current,
+            toUserId,
+            kind,
+            payload,
+          });
+        },
+        onRemoteStream: () => syncStreams(),
+        onPeerClosed: (userId) => {
+          setActiveCall((prev) => {
+            if (!prev) return prev;
+            const streams = prev.remoteStreams.filter((s) => s.userId !== userId);
+            return {
+              ...prev,
+              remoteStreams: streams,
+              remoteStream: streams[0]?.stream ?? null,
+              participantCount: streams.length + 1,
+            };
+          });
         },
       });
-
-      if (stream) peer.addLocalStream(stream);
-      peerRef.current = peer;
-      return peer;
+      meshRef.current = mesh;
+      return mesh;
     },
-    [patchActive, startDurationTicker]
+    [syncStreams]
+  );
+
+  /**
+   * Open a connection to everyone already on the call, and let them open one
+   * to us. Idempotent: calling it with the same roster twice is harmless, which
+   * matters because a late `fetchSignals` and a Realtime event can both deliver
+   * the same "someone joined".
+   */
+  const connectToPeers = useCallback(
+    async (peerIds: string[]) => {
+      const mesh = meshRef.current;
+      if (!mesh) return;
+      for (const peerId of peerIds) {
+        if (!peerId || peerId === userIdRef.current) continue;
+        try {
+          await mesh.connectTo(peerId);
+        } catch (err) {
+          console.warn('[calls] could not open a connection to', peerId, err);
+        }
+      }
+    },
+    []
   );
 
   // -------------------------------------------------------------------------
@@ -307,6 +343,21 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
       if (!currentUser?.id) return;
 
+      // A mesh is O(n^2) connections and O(n) upstream per device. Past the cap
+      // the caller's own uplink is the bottleneck and everyone degrades into a
+      // slideshow, so refuse with a reason instead of dialling something that
+      // cannot work.
+      if (options.calleeIds.length + 1 > MAX_MESH_PARTICIPANTS) {
+        setError(
+          'Group calls support up to ' +
+            MAX_MESH_PARTICIPANTS +
+            ' people. This conversation has ' +
+            (options.calleeIds.length + 1) +
+            ' — start a smaller group and it will actually connect.'
+        );
+        return;
+      }
+
       let stream: MediaStream | null = null;
       try {
         stream = await getLocalMedia(options.kind);
@@ -345,12 +396,14 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
         peerAvatar: options.peerAvatar,
         localStream: stream,
         remoteStream: null,
+        remoteStreams: [],
+        participantCount: 1,
         isMuted: false,
         isVideoOn: options.kind === 'video',
         durationSeconds: 0,
       });
 
-      const peer = createPeer(started.call.id, options.kind, stream);
+      createMesh(started.call.id, stream);
 
       // Drain anything that arrived before this subscription opened, then
       // listen. Without the drain, an answer sent in the same second we
@@ -362,34 +415,41 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
         onSignal: (signal) => void handleSignal(signal),
         onParticipant: (participant) => {
           if (participant.state === 'declined') {
-            void endCall('callee_declined');
-          } else if (participant.state === 'joined' && participant.role === 'callee') {
+            // In a group, one person declining must not end everyone's call —
+            // only a 1:1 call has nobody left to talk to.
+            if (options.calleeIds.length <= 1) void endCall('callee_declined');
+            return;
+          }
+          if (participant.state === 'joined') {
             patchActive({ record: { ...started.call, status: 'active' } });
+            // Someone accepted, or a third person joined. Idempotent, so this
+            // cannot double-offer when the drain and the live event both fire.
+            void connectToPeers([participant.userId]);
+          }
+          if (participant.state === 'left' || participant.state === 'missed') {
+            meshRef.current?.removePeer(participant.userId);
+            syncStreams();
           }
         },
         onStatus: setRealtimeStatus,
       });
 
-      // The caller offers; the callee answers.
-      if (isCallerRef.current) {
-        const offer = await peer.createOffer();
-        await sendSignal({
-          callId: started.call.id,
-          fromUserId: currentUser.id,
-          kind: 'offer',
-          payload: offer as unknown as Record<string, unknown>,
-        });
-      }
+      await connectToPeers(options.calleeIds);
 
       // Ring timeout: nobody answered, so stop burning the caller's mic.
       ringTimerRef.current = setTimeout(() => {
-        setActiveCall((prev) => {
-          if (prev && !prev.remoteStream) void endCall('no_answer');
-          return prev;
-        });
+        if (meshRef.current && !meshRef.current.isConnected()) void endCall('no_answer');
       }, RING_TIMEOUT_MS);
     },
-    [createPeer, currentUser, endCall, handleSignal, patchActive]
+    [
+      connectToPeers,
+      createMesh,
+      currentUser,
+      endCall,
+      handleSignal,
+      patchActive,
+      syncStreams,
+    ]
   );
 
   // -------------------------------------------------------------------------
@@ -423,13 +483,15 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
       peerAvatar: incoming.peerAvatar,
       localStream: stream,
       remoteStream: null,
+      remoteStreams: [],
+      participantCount: 1,
       isMuted: false,
       isVideoOn: incoming.call.kind === 'video',
       durationSeconds: 0,
     });
     setIncomingCall(null);
 
-    const peer = createPeer(incoming.call.id, incoming.call.kind, stream);
+    createMesh(incoming.call.id, stream);
 
     // The offer was written before we subscribed — read it back explicitly.
     // This is the single most important line for an incoming call: relying on
@@ -448,18 +510,43 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
           patchActive({ record: call });
         }
       },
+      onParticipant: (participant) => {
+        if (participant.state === 'joined') {
+          void connectToPeers([participant.userId]);
+        }
+        if (
+          participant.state === 'left' ||
+          participant.state === 'missed' ||
+          participant.state === 'declined'
+        ) {
+          meshRef.current?.removePeer(participant.userId);
+          syncStreams();
+        }
+      },
       onStatus: setRealtimeStatus,
     });
 
-    // If the offer somehow never lands, say so instead of hanging silently.
+    // A third person may already be on the call by the time I accept, so
+    // connect to everyone who is here — not just the caller.
+    const roster = await fetchParticipants(incoming.call.id);
+    await connectToPeers(roster.filter((p) => p.state === 'joined').map((p) => p.userId));
+
+    // If nothing connects, say so instead of hanging silently.
     ringTimerRef.current = setTimeout(() => {
-      if (peerRef.current && peerRef.current.connectionState !== 'connected') {
+      if (meshRef.current && !meshRef.current.isConnected()) {
         setError('The call did not connect in time.');
       }
     }, RING_TIMEOUT_MS);
-
-    void peer;
-  }, [createPeer, currentUser, handleSignal, incomingCall, patchActive, teardown]);
+  }, [
+    connectToPeers,
+    createMesh,
+    currentUser,
+    handleSignal,
+    incomingCall,
+    patchActive,
+    syncStreams,
+    teardown,
+  ]);
 
   const declineIncoming = useCallback(async () => {
     const incoming = incomingCall;

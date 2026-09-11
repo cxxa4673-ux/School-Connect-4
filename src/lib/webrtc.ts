@@ -19,14 +19,14 @@
  *     1:1 call started from a chat thread.
  */
 
+import type { CallSignalKind } from '../types';
+
 /** Public STUN — enough for peers on the same/simple NAT, not for symmetric NAT. */
 const ICE_SERVERS: RTCIceServer[] = [
   { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] },
 ];
 
 export interface PeerHandlers {
-  /** Fired when we need the other side to receive an SDP description. */
-  onLocalDescription: (description: RTCSessionDescriptionInit) => void;
   /** Fired for every trickled ICE candidate. */
   onIceCandidate: (candidate: RTCIceCandidateInit) => void;
   /** Remote media arrived — the UI attaches this to a <video>. */
@@ -152,6 +152,171 @@ export class CallPeer {
     } catch {
       /* closing an already-closed connection throws in some browsers */
     }
+  }
+}
+
+/**
+ * Mesh group calling — one RTCPeerConnection per remote participant.
+ *
+ * Why a mesh and not an SFU: an SFU (a server that forwards media) is real
+ * infrastructure — a media server to run, pay for and keep up. This app has a
+ * Postgres database and nothing else, so the honest option for a small group is
+ * a full mesh: every participant connects directly to every other one.
+ *
+ * The cost is O(n²) connections and O(n) upstream bandwidth per device, which
+ * is why `MAX_MESH_PARTICIPANTS` exists. A school "class group" channel can
+ * name 45 students; silently trying to mesh 45 peers would melt the caller's
+ * laptop. Past the cap the call is refused with an explanation instead.
+ */
+export const MAX_MESH_PARTICIPANTS = 8;
+
+export interface MeshHandlers {
+  /** Send an SDP/ICE payload to exactly one peer. */
+  onOutgoingSignal: (
+    toUserId: string,
+    kind: 'offer' | 'answer' | 'ice-candidate',
+    payload: Record<string, unknown>
+  ) => void;
+  /** A peer's media started flowing. */
+  onRemoteStream: (userId: string, stream: MediaStream) => void;
+  /** A peer's connection died (they hung up, or ICE failed). */
+  onPeerClosed: (userId: string) => void;
+}
+
+export class CallMesh {
+  private peers = new Map<string, CallPeer>();
+  private remoteStreams = new Map<string, MediaStream>();
+  private closed = false;
+
+  constructor(
+    private readonly localUserId: string,
+    private localStream: MediaStream | null,
+    private readonly handlers: MeshHandlers
+  ) {}
+
+  /**
+   * Deterministic offerer, so two peers never offer at the same instant.
+   *
+   * Perfect negotiation (polite/impolite peers with rollback) is the textbook
+   * answer to glare, but it is a lot of state to get right for no benefit here:
+   * comparing user ids gives exactly one offerer per pair, always, on every
+   * device, with no coordination.
+   */
+  shouldOfferTo(peerId: string): boolean {
+    return this.localUserId < peerId;
+  }
+
+  /** Create the connection to a peer if it does not exist yet. */
+  private ensurePeer(peerId: string): CallPeer {
+    const existing = this.peers.get(peerId);
+    if (existing) return existing;
+
+    const peer = new CallPeer({
+      // The mesh knows which peer each connection belongs to, so the payload
+      // can be addressed here rather than making CallPeer carry an id.
+      onIceCandidate: (candidate) => {
+        this.handlers.onOutgoingSignal(
+          peerId,
+          'ice-candidate',
+          candidate as unknown as Record<string, unknown>
+        );
+      },
+      onRemoteStream: (stream) => {
+        this.remoteStreams.set(peerId, stream);
+        this.handlers.onRemoteStream(peerId, stream);
+      },
+      onConnectionState: (state) => {
+        if (state === 'failed' || state === 'closed') {
+          this.removePeer(peerId);
+        }
+      },
+    });
+
+    if (this.localStream) peer.addLocalStream(this.localStream);
+    this.peers.set(peerId, peer);
+    return peer;
+  }
+
+  /** Open (or re-open) the connection to a peer, offering if it is our turn. */
+  async connectTo(peerId: string): Promise<void> {
+    if (this.closed || peerId === this.localUserId) return;
+    const peer = this.ensurePeer(peerId);
+    if (!this.shouldOfferTo(peerId)) return; // they will offer; we answer
+    // Guard against re-offering an already-connected peer: a second offer on a
+    // stable connection forces a needless renegotiation on both ends.
+    if (peer.connectionState === 'connected') return;
+    const offer = await peer.createOffer();
+    // `createOffer()` only RETURNS the description — nothing transmits it. The
+    // mesh has to send it explicitly, addressed to this one peer.
+    this.handlers.onOutgoingSignal(
+      peerId,
+      'offer',
+      offer as unknown as Record<string, unknown>
+    );
+  }
+
+  /** Apply a signalling payload that arrived from `fromUserId`. */
+  async handleSignal(
+    fromUserId: string,
+    kind: CallSignalKind,
+    payload: Record<string, unknown>
+  ): Promise<void> {
+    if (this.closed || fromUserId === this.localUserId) return;
+    const peer = this.ensurePeer(fromUserId);
+
+    if (kind === 'offer') {
+      await peer.applyRemoteDescription(payload as unknown as RTCSessionDescriptionInit);
+      const answer = await peer.createAnswer();
+      this.handlers.onOutgoingSignal(fromUserId, 'answer', answer as unknown as Record<string, unknown>);
+    } else if (kind === 'answer') {
+      await peer.applyRemoteDescription(payload as unknown as RTCSessionDescriptionInit);
+    } else if (kind === 'ice-candidate') {
+      await peer.addIceCandidate(payload as unknown as RTCIceCandidateInit);
+    }
+  }
+
+  /** A peer left — tear down just their connection. */
+  removePeer(peerId: string): void {
+    const peer = this.peers.get(peerId);
+    if (peer) {
+      peer.close();
+      this.peers.delete(peerId);
+    }
+    this.remoteStreams.delete(peerId);
+    this.handlers.onPeerClosed(peerId);
+  }
+
+  /** Swap the outgoing track for every peer (mute / camera toggle). */
+  replaceTrack(kind: 'audio' | 'video', track: MediaStreamTrack | null): void {
+    for (const peer of this.peers.values()) peer.replaceTrack(kind, track);
+  }
+
+  /** Attach a local stream that became available after the mesh was built. */
+  setLocalStream(stream: MediaStream): void {
+    this.localStream = stream;
+    for (const peer of this.peers.values()) peer.addLocalStream(stream);
+  }
+
+  getRemoteStreams(): Array<{ userId: string; stream: MediaStream }> {
+    return [...this.remoteStreams.entries()].map(([userId, stream]) => ({ userId, stream }));
+  }
+
+  get peerCount(): number {
+    return this.peers.size;
+  }
+
+  isConnected(): boolean {
+    for (const peer of this.peers.values()) {
+      if (peer.connectionState === 'connected') return true;
+    }
+    return false;
+  }
+
+  close(): void {
+    this.closed = true;
+    for (const peer of this.peers.values()) peer.close();
+    this.peers.clear();
+    this.remoteStreams.clear();
   }
 }
 

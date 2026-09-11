@@ -519,6 +519,12 @@ export interface CallSignal {
   createdAt: string;
 }
 
+/** One remote participant's media, in a group call. */
+export interface RemotePeerStream {
+  userId: string;
+  stream: MediaStream;
+}
+
 /**
  * The call this device is currently involved in, in the shape the UI renders.
  *
@@ -535,6 +541,15 @@ export interface ActiveCall {
   localStream: MediaStream | null;
   /** Remote audio+video received from the peer. */
   remoteStream: MediaStream | null;
+  /**
+   * Every remote participant's media. Group calls are a MESH: this device
+   * holds one peer connection per other participant, so there is one entry per
+   * person. `remoteStream` stays as the (first) primary feed so the 1:1 path
+   * and the audio-only path do not need to special-case arrays.
+   */
+  remoteStreams: RemotePeerStream[];
+  /** Everyone currently connected, so the grid can render placeholders too. */
+  participantCount: number;
   /** Derived from `localStream`, so the toggle reflects reality not intent. */
   isMuted: boolean;
   isVideoOn: boolean;

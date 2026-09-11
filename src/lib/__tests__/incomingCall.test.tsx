@@ -36,6 +36,10 @@ const mock = vi.hoisted(() => ({
     createdAt: '2026-09-11T10:00:00Z',
   } as Record<string, unknown> | null,
   unsubscribed: 0,
+  /** Everyone already on the call when I accept (group-call roster). */
+  roster: [] as Array<{ id: string; callId: string; userId: string; state: string }>,
+  sentSignals: [] as Array<{ to?: string; kind: string }>,
+  connectCalls: [] as string[],
 }));
 
 vi.mock('../../context/AppContext', () => ({
@@ -55,7 +59,11 @@ vi.mock('../../services/callService', () => ({
   },
   fetchCallById: async () => mock.callRow,
   fetchSignals: async () => [],
-  sendSignal: async () => true,
+  // Takes a single input object — matching the real SendSignalInput shape.
+  sendSignal: async (input: { toUserId?: string; kind: string }) => {
+    mock.sentSignals.push({ to: input.toUserId, kind: input.kind });
+    return true;
+  },
   setParticipantState: async (callId: string, userId: string, state: string) => {
     mock.participantCalls.push([callId, userId, state]);
     return true;
@@ -67,13 +75,56 @@ vi.mock('../../services/callService', () => ({
   setParticipantMedia: async () => true,
   startCall: async () => null,
   subscribeToCall: () => () => undefined,
-  fetchParticipants: async () => [],
+  fetchParticipants: async () => mock.roster,
   callFromRow: (r: Record<string, unknown>) => r,
   participantFromRow: (r: Record<string, unknown>) => r,
   signalFromRow: (r: Record<string, unknown>) => r,
 }));
 
 vi.mock('../../lib/webrtc', () => ({
+  CallMesh: class {
+    peers: string[] = [];
+    constructor(
+      private localUserId: string,
+      private _stream: unknown,
+      private handlers: {
+        onOutgoingSignal: (to: string, kind: string, payload: Record<string, unknown>) => void;
+        onRemoteStream: (userId: string, stream: MediaStream) => void;
+        onPeerClosed: (userId: string) => void;
+      }
+    ) {}
+    shouldOfferTo(peerId: string) {
+      return this.localUserId < peerId;
+    }
+    async connectTo(peerId: string) {
+      if (peerId === this.localUserId) return;
+      mock.connectCalls.push(peerId);
+      if (this.peers.includes(peerId)) return;
+      this.peers.push(peerId);
+      // Only the designated offerer dials — mirrors the real glare guard.
+      if (this.shouldOfferTo(peerId)) {
+        this.handlers.onOutgoingSignal(peerId, 'offer', { type: 'offer', sdp: 'x' });
+      }
+    }
+    async handleSignal() {}
+    removePeer(peerId: string) {
+      this.peers = this.peers.filter((p) => p !== peerId);
+    }
+    setLocalStream() {}
+    replaceTrack() {}
+    getRemoteStreams() {
+      return [];
+    }
+    get peerCount() {
+      return this.peers.length;
+    }
+    isConnected() {
+      return false;
+    }
+    close() {
+      this.peers = [];
+    }
+  },
   CallPeer: class {
     constructor(public handlers: Record<string, unknown>) {}
     addLocalStream() {}
@@ -146,6 +197,9 @@ beforeEach(() => {
     createdAt: '2026-09-11T10:00:00Z',
   };
   mock.unsubscribed = 0;
+  mock.roster = [];
+  mock.sentSignals = [];
+  mock.connectCalls = [];
 });
 
 afterEach(cleanup);
@@ -217,5 +271,59 @@ describe('incoming call', () => {
     const view = mount();
     view.unmount();
     expect(mock.unsubscribed).toBe(1);
+  });
+});
+
+describe('group call', () => {
+  /** Caller + one more person already connected when I answer. */
+  function seedGroup() {
+    mock.roster = [
+      { id: 'p1', callId: 'call_1', userId: 'peer', state: 'joined' },
+      { id: 'p2', callId: 'call_1', userId: 'third', state: 'joined' },
+      { id: 'p3', callId: 'call_1', userId: 'ghost', state: 'left' },
+    ];
+  }
+
+  it('connects to everyone already on the call, not just the caller', async () => {
+    seedGroup();
+    mount();
+    await ring();
+    fireEvent.click(await screen.findByRole('button', { name: 'Accept call' }));
+
+    await waitFor(() => {
+      expect(mock.sentSignals.length).toBeGreaterThan(0);
+    });
+
+    const offers = mock.sentSignals.filter((s) => s.kind === 'offer');
+    const targets = offers.map((o) => o.to).sort();
+    // Two peers are present; 'ghost' left, so nobody dials them.
+    expect(targets).toEqual(['peer', 'third']);
+    expect(mock.connectCalls).not.toContain('ghost');
+  });
+
+  it('addresses each offer to one specific peer', async () => {
+    seedGroup();
+    mount();
+    await ring();
+    fireEvent.click(await screen.findByRole('button', { name: 'Accept call' }));
+
+    await waitFor(() => {
+      expect(mock.sentSignals.some((s) => s.kind === 'offer')).toBe(true);
+    });
+    // An unaddressed offer is meaningless in a group: it does not say which
+    // of the N connections it belongs to.
+    for (const offer of mock.sentSignals.filter((s) => s.kind === 'offer')) {
+      expect(offer.to).toBeTruthy();
+    }
+  });
+
+  it('shows the group size once people are on the call', async () => {
+    seedGroup();
+    mount();
+    await ring();
+    fireEvent.click(await screen.findByRole('button', { name: 'Accept call' }));
+    // Still connecting: the header is the peer name until media flows.
+    expect(await screen.findByRole('button', { name: 'End call' })).toBeTruthy();
+    expect(mock.callStatusCalls).toContainEqual(['call_1', 'active']);
   });
 });

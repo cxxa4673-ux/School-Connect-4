@@ -1,5 +1,5 @@
 /**
- * The call UI: incoming ring, dialling, and the connected call.
+ * The call UI: incoming ring, dialling, and the connected call (1:1 or group).
  *
  * Rendered once at app level (inside CallProvider) so a call keeps ringing no
  * matter which screen the user is on — the same reasoning that put the incoming
@@ -18,10 +18,12 @@ import {
   Video,
   VideoOff,
   User,
+  Users,
   Loader2,
 } from 'lucide-react';
 import { useCalls } from '../../context/CallContext';
 import { avatarSrc } from '../../lib/avatar';
+import type { RemotePeerStream } from '../../types';
 
 /** `0:07`, `1:02`, `1:02:33` — a call can legitimately run for hours. */
 function formatDuration(totalSeconds: number): string {
@@ -34,47 +36,68 @@ function formatDuration(totalSeconds: number): string {
 }
 
 /** A short label telling the user what the call is doing right now. */
-function statusLine(
-  direction: 'incoming' | 'outgoing',
-  connected: boolean,
-  durationSeconds: number
-): string {
+function statusLine(connected: boolean, durationSeconds: number, outgoing: boolean): string {
   if (connected) return formatDuration(durationSeconds);
-  return direction === 'outgoing' ? 'Ringing…' : 'Connecting…';
+  return outgoing ? 'Ringing…' : 'Connecting…';
 }
 
+/**
+ * One remote participant's video.
+ *
+ * `srcObject` cannot be set through JSX, so it has to be bound in an effect —
+ * and each tile needs its own, hence a component rather than an inline effect.
+ */
+const RemoteVideo: React.FC<{ stream: MediaStream; muted?: boolean }> = ({ stream, muted }) => {
+  const ref = useRef<HTMLVideoElement | null>(null);
+  useEffect(() => {
+    if (ref.current) ref.current.srcObject = stream;
+  }, [stream]);
+  return (
+    <video
+      ref={ref}
+      autoPlay
+      playsInline
+      muted={muted}
+      className="h-full w-full object-cover bg-black"
+    />
+  );
+};
+
+/** One remote participant's audio. Without this a group call is silent. */
+const RemoteAudio: React.FC<{ stream: MediaStream }> = ({ stream }) => {
+  const ref = useRef<HTMLAudioElement | null>(null);
+  useEffect(() => {
+    if (!ref.current) return;
+    ref.current.srcObject = stream;
+    // Autoplay policies can reject this; the user can still press play, and the
+    // call is otherwise fully connected, so a rejection is not fatal.
+    void ref.current.play().catch(() => {});
+  }, [stream]);
+  return <audio ref={ref} autoPlay playsInline className="hidden" />;
+};
+
+/** Local preview (always muted, or the user hears themselves echo). */
+const LocalVideo: React.FC<{ stream: MediaStream }> = ({ stream }) => {
+  const ref = useRef<HTMLVideoElement | null>(null);
+  useEffect(() => {
+    if (ref.current) ref.current.srcObject = stream;
+  }, [stream]);
+  return (
+    <video ref={ref} autoPlay playsInline muted className="h-full w-full object-cover" />
+  );
+};
+
 export const CallOverlay: React.FC = () => {
-  const { activeCall, incomingCall, acceptIncoming, declineIncoming, endCall, toggleMute, toggleVideo, error } =
-    useCalls();
-
-  const localVideoRef = useRef<HTMLVideoElement | null>(null);
-  const remoteVideoRef = useRef<HTMLVideoElement | null>(null);
-
-  // Attach streams whenever they change. `srcObject` cannot be set through JSX,
-  // so an effect is the only way to bind a MediaStream to a <video>.
-  useEffect(() => {
-    if (localVideoRef.current && activeCall?.localStream) {
-      localVideoRef.current.srcObject = activeCall.localStream;
-    }
-  }, [activeCall?.localStream]);
-
-  useEffect(() => {
-    if (remoteVideoRef.current && activeCall?.remoteStream) {
-      remoteVideoRef.current.srcObject = activeCall.remoteStream;
-    }
-  }, [activeCall?.remoteStream]);
-
-  // Remote <audio> for audio-only calls: a video element would render a black
-  // rectangle, so audio calls need a detached audio element instead.
-  const remoteAudioRef = useRef<HTMLAudioElement | null>(null);
-  useEffect(() => {
-    if (remoteAudioRef.current && activeCall?.remoteStream) {
-      remoteAudioRef.current.srcObject = activeCall.remoteStream;
-      // Autoplay policies can reject this; the user can still press play, and
-      // the call is otherwise fully connected, so a rejection is not fatal.
-      void remoteAudioRef.current.play().catch(() => {});
-    }
-  }, [activeCall?.remoteStream]);
+  const {
+    activeCall,
+    incomingCall,
+    acceptIncoming,
+    declineIncoming,
+    endCall,
+    toggleMute,
+    toggleVideo,
+    error,
+  } = useCalls();
 
   // Escape ends the call — expected in every calling UI.
   useEffect(() => {
@@ -147,12 +170,18 @@ export const CallOverlay: React.FC = () => {
   }
 
   // -------------------------------------------------------------------------
-  // Dialling / connected
+  // Dialling / connected (1:1 or group)
   // -------------------------------------------------------------------------
   if (!activeCall) return null;
 
-  const connected = Boolean(activeCall.remoteStream);
+  const peers: RemotePeerStream[] = activeCall.remoteStreams ?? [];
+  const connected = peers.length > 0;
   const isVideo = activeCall.record.kind === 'video';
+  const isGroup = peers.length > 1;
+  const totalPeople = peers.length + 1;
+
+  // 1 tile → full width; 2 → side by side; 3-4 → 2x2; more → 3 columns.
+  const gridCols = peers.length <= 1 ? 1 : peers.length === 2 ? 2 : peers.length <= 4 ? 2 : 3;
 
   return (
     <div
@@ -161,69 +190,63 @@ export const CallOverlay: React.FC = () => {
       aria-modal="true"
       aria-label="Call in progress"
     >
-      {/* Hidden audio sink — an audio-only call still has to be heard. */}
-      {!isVideo && <audio ref={remoteAudioRef} autoPlay playsInline className="hidden" />}
+      {/* Every remote stream needs an audio sink, or the call is silent. */}
+      {peers.map((p) => (
+        <RemoteAudio key={`a-${p.userId}`} stream={p.stream} />
+      ))}
 
       <div className="relative flex-1 overflow-hidden">
         {isVideo && connected ? (
-          <video
-            ref={remoteVideoRef}
-            autoPlay
-            playsInline
-            className="h-full w-full object-cover bg-black"
-          />
-        ) : null}
-
-        {isVideo && !connected ? (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-4">
-            <div className="flex h-24 w-24 items-center justify-center rounded-full border border-slate-700 bg-slate-800">
-              {activeCall.peerAvatar ? (
-                <img
-                  src={avatarSrc(activeCall.peerAvatar)}
-                  alt=""
-                  className="h-full w-full rounded-full object-cover"
-                />
-              ) : (
-                <User className="h-10 w-10 text-slate-400" />
-              )}
-            </div>
-            <div className="flex items-center gap-2 text-sm text-slate-400">
-              <Loader2 className="h-4 w-4 animate-spin" />
-              {statusLine(activeCall.direction, connected, activeCall.durationSeconds)}
-            </div>
+          <div
+            className="grid h-full w-full gap-1 bg-black p-1"
+            style={{ gridTemplateColumns: `repeat(${gridCols}, minmax(0, 1fr))` }}
+          >
+            {peers.map((p) => (
+              <div key={p.userId} className="overflow-hidden rounded-lg bg-black">
+                <RemoteVideo stream={p.stream} />
+              </div>
+            ))}
           </div>
-        ) : null}
-
-        {!isVideo ? (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-4">
-            <div className="flex h-24 w-24 items-center justify-center rounded-full border border-slate-700 bg-slate-800">
-              {activeCall.peerAvatar ? (
-                <img
-                  src={avatarSrc(activeCall.peerAvatar)}
-                  alt=""
-                  className="h-full w-full rounded-full object-cover"
+        ) : isVideo && !connected ? (
+          <WaitingRoom
+            name={activeCall.peerName}
+            avatar={activeCall.peerAvatar}
+            label={statusLine(connected, activeCall.durationSeconds, activeCall.direction === 'outgoing')}
+          />
+        ) : (
+          // Audio call: avatar tiles, one per participant.
+          <div className="flex h-full w-full flex-col items-center justify-center gap-6 p-6">
+            <div
+              className="grid w-full max-w-2xl gap-4"
+              style={{
+                gridTemplateColumns: `repeat(${Math.min(totalPeople, 4)}, minmax(0, 1fr))`,
+              }}
+            >
+              <AvatarTile name="You" avatar="" muted={activeCall.isMuted} isSelf />
+              {peers.map((p) => (
+                <AvatarTile key={p.userId} name="" avatar="" />
+              ))}
+              {!connected ? (
+                <AvatarTile
+                  name={activeCall.peerName}
+                  avatar={activeCall.peerAvatar}
+                  pulsing
                 />
-              ) : (
-                <User className="h-10 w-10 text-slate-400" />
-              )}
+              ) : null}
             </div>
-            <h2 className="text-xl font-black text-white">{activeCall.peerName}</h2>
+            <h2 className="text-xl font-black text-white">
+              {isGroup ? `Group call · ${totalPeople} people` : activeCall.peerName}
+            </h2>
             <p className="text-sm text-slate-400">
-              {statusLine(activeCall.direction, connected, activeCall.durationSeconds)}
+              {statusLine(connected, activeCall.durationSeconds, activeCall.direction === 'outgoing')}
             </p>
           </div>
-        ) : null}
+        )}
 
-        {/* Local preview, picture-in-picture, only for video calls. */}
+        {/* Local preview, picture-in-picture, video calls only. */}
         {isVideo && activeCall.localStream ? (
           <div className="absolute bottom-4 right-4 h-32 w-24 overflow-hidden rounded-xl border border-slate-700 bg-black shadow-lg">
-            <video
-              ref={localVideoRef}
-              autoPlay
-              playsInline
-              muted
-              className="h-full w-full object-cover"
-            />
+            <LocalVideo stream={activeCall.localStream} />
           </div>
         ) : null}
       </div>
@@ -275,9 +298,63 @@ export const CallOverlay: React.FC = () => {
         </button>
       </div>
 
-      <p className="pb-4 text-center text-[11px] text-slate-500">
-        Press Esc to hang up
-      </p>
+      <p className="pb-4 text-center text-[11px] text-slate-500">Press Esc to hang up</p>
     </div>
   );
 };
+
+/** Big avatar + spinner, shown while a video call has no media yet. */
+const WaitingRoom: React.FC<{ name: string; avatar: string; label: string }> = ({
+  name,
+  avatar,
+  label,
+}) => (
+  <div className="flex h-full w-full flex-col items-center justify-center gap-4">
+    <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-slate-700 bg-slate-800">
+      {avatar ? (
+        <img src={avatarSrc(avatar)} alt="" className="h-full w-full rounded-full object-cover" />
+      ) : (
+        <User className="h-10 w-10 text-slate-400" />
+      )}
+    </div>
+    <h2 className="text-lg font-black text-white">{name}</h2>
+    <div className="flex items-center gap-2 text-sm text-slate-400">
+      <Loader2 className="h-4 w-4 animate-spin" />
+      {label}
+    </div>
+  </div>
+);
+
+/** One participant's tile in an audio call. */
+const AvatarTile: React.FC<{
+  name: string;
+  avatar: string;
+  muted?: boolean;
+  isSelf?: boolean;
+  pulsing?: boolean;
+}> = ({ name, avatar, muted, isSelf, pulsing }) => (
+  <div className="flex flex-col items-center gap-2">
+    <div
+      className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border bg-slate-800 ${
+        pulsing ? 'animate-pulse border-indigo-500/40' : 'border-slate-700'
+      }`}
+    >
+      {avatar ? (
+        <img src={avatarSrc(avatar)} alt="" className="h-full w-full object-cover" />
+      ) : (
+        <User className="h-8 w-8 text-slate-400" />
+      )}
+      {muted ? (
+        <span className="absolute bottom-1 right-1 rounded-full bg-slate-900/80 p-1">
+          <MicOff className="h-3 w-3 text-rose-300" />
+        </span>
+      ) : null}
+      {isSelf ? (
+        <span className="absolute bottom-1 left-1 rounded bg-slate-900/80 px-1.5 py-0.5 text-[10px] font-bold text-slate-300">
+          You
+        </span>
+      ) : null}
+    </div>
+    {name ? <span className="truncate text-xs text-slate-300">{name}</span> : null}
+  </div>
+);
