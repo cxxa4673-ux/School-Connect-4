@@ -58,6 +58,10 @@ Settings → Environment Variables → add both → **Redeploy**. See
 ## Project map
 
 - `server.ts` — Express + AI routes + security middleware
+- `landing.html` — standalone marketing landing page for FREE student
+  sign-up: one self-contained file (Tailwind Play CDN + vanilla JS, no build
+  step). Open it directly in a browser or host it as a static file — it is
+  independent of the React app and talks to nothing else.
 - `src/lib/config.ts` — env reading + mode detection
 - `src/services/` — auth, data, and AI service layers
 - `src/context/AppContext.tsx` — global state

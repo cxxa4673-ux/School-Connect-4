@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<!-- ==========================================================================
+     SCHOOL CONNECT — LANDING PAGE (single file)
+     --------------------------------------------------------------------------
+     Stack   : HTML5 + Tailwind CSS (Play CDN) + Vanilla JS
+     Fonts   : Inter (body) + Poppins (headings) via Google Fonts
+     Icons   : Font Awesome 6 (CDN)
+     Images  : Unsplash direct URLs (see IMAGES note at the bottom of the file)
+     Goal    : FREE STUDENT SIGN-UP  →  one main CTA: "Join Free Today"
+     --------------------------------------------------------------------------
+     HOW TO EDIT (quick map — search for the SECTION comments):
+       SECTION 1  Sticky navbar        SECTION 6  Testimonials
+       SECTION 2  Hero                 SECTION 7  About / trust
+       SECTION 3  Stats bar            SECTION 8  Final CTA
+       SECTION 4  Features             SECTION 9  Footer
+       SECTION 5  How it works         MODAL      Sign-up form
+       FLOATING   WhatsApp + Back-to-top
+       SCRIPTS    All JS at the very bottom, also split by comment blocks
+     ========================================================================== -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <!-- ===================== SEO (edit title + description only) ============== -->
+  <!-- Title: 57 characters -->
+  <title>School Connect — Free Online Study Platform for Students</title>
+  <!-- Meta description: 152 characters -->
+  <meta name="description" content="School Connect pe free join karo. Live classes, expert teachers, study notes aur practice tests — sab ek jagah. 10,000+ students already joined!" />
+  <meta name="keywords" content="online study platform, free live classes, study notes, practice tests, school connect, free student registration, class 10 12 notes, exam preparation" />
+  <meta name="author" content="School Connect" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#4F46E5" />
+  <link rel="canonical" href="https://www.schoolconnect.in/" />
+
+  <!-- Google Search Console verification (placeholder — apna code daalein)
+  <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE_HERE" />
+  -->
+
+  <!-- Open Graph (WhatsApp / Facebook share preview) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="School Connect" />
+  <meta property="og:title" content="School Connect — Free Online Study Platform for Students" />
+  <meta property="og:description" content="Live classes, expert teachers, notes aur practice tests — bilkul free. Aaj hi free account banao!" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:url" content="https://www.schoolconnect.in/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="School Connect — Free Online Study Platform" />
+  <meta name="twitter:description" content="Live classes, expert teachers, notes aur practice tests — bilkul free." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80" />
+
+  <!-- ===================== Favicon (graduation cap emoji, no extra file) ==== -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>" />
+
+  <!-- ===================== Fonts (Inter + Poppins) ========================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ===================== Icons (Font Awesome 6) ========================== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
+
+  <!-- ===================== Hero image preload (faster LCP) ================= -->
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80" />
+
+  <!-- ===================== Tailwind CSS (Play CDN) ========================= -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* ---- Tailwind design tokens: colors, fonts, shadows, animations ----
+       Edit these values to re-skin the whole page at once. */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            /* PRIMARY — Indigo Blue */
+            brand: { 50:'#EEF2FF', 100:'#E0E7FF', 200:'#C7D2FE', 400:'#818CF8', 500:'#6366F1', 600:'#4F46E5', 700:'#4338CA', 800:'#3730A3', 900:'#312E81' },
+            /* SECONDARY — Vibrant Orange (CTA) */
+            accent: { 50:'#FFF7ED', 100:'#FFEDD5', 300:'#FDBA74', 500:'#F97316', 600:'#EA580C', 700:'#C2410C' },
+            /* TEXT + SURFACES */
+            ink: '#1F2937',
+            accentBg: '#EEF2FF'
+          },
+          fontFamily: {
+            heading: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 18px 40px -20px rgba(79,70,229,0.35)',
+            card: '0 12px 30px -18px rgba(15,23,42,0.25)',
+            cta: '0 12px 26px -10px rgba(249,115,22,0.55)'
+          },
+          animation: {
+            'float-slow': 'floatY 6s ease-in-out infinite',
+            'float-slower': 'floatY 8s ease-in-out infinite',
+            'pop-in': 'popIn .45s cubic-bezier(.22,1,.36,1) both',
+            'pulse-ring': 'pulseRing 2.4s cubic-bezier(.4,0,.6,1) infinite'
+          },
+          keyframes: {
+            floatY: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-12px)' } },
+            popIn: { '0%': { opacity: '0', transform: 'scale(.92)' }, '100%': { opacity: '1', transform: 'scale(1)' } },
+            pulseRing: { '0%': { transform: 'scale(.9)', opacity: '.7' }, '70%': { transform: 'scale(1.6)', opacity: '0' }, '100%': { opacity: '0' } }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- ===================== Base styles (load even before Tailwind) ========= -->
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; color: #1F2937; background: #fff; overflow-x: hidden; }
+    h1,h2,h3,h4,.font-heading { font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif; }
+
+    /* Sticky-nav offset so anchored sections never hide behind the navbar */
+    section[id] { scroll-margin-top: 5.5rem; }
+
+    /* Scroll reveal: JS adds .is-visible via IntersectionObserver */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); will-change: opacity, transform; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* Accessible focus ring on every interactive element */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid #4F46E5; outline-offset: 2px; border-radius: 6px;
+    }
+    /* Active nav link (scroll-spy) — own class so it can't clash with Tailwind utilities */
+    .nav-link.is-active { color: #4338CA; background-color: #EEF2FF; }
+
+    /* Skip link for keyboard users */
+    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; padding: .6rem 1rem; background: #4F46E5; color: #fff; border-radius: .5rem; }
+
+    /* Respect users who ask for less motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .animate-float-slow, .animate-float-slower, .animate-pulse-ring { animation: none !important; }
+    }
+  </style>
+  <noscript>
+    <!-- Without JS the reveal animations must not hide the content -->
+    <style>.reveal{opacity:1 !important;transform:none !important;}</style>
+  </noscript>
+
+  <!-- Google Analytics (placeholder — GA4 script yahan paste karein)
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+
+  <!-- Structured data: helps Google understand the brand (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "School Connect",
+    "url": "https://www.schoolconnect.in/",
+    "description": "Free online study platform for school and college students — live classes, expert teachers, study notes and practice tests.",
+    "sameAs": [
+      "https://www.instagram.com/schoolconnect",
+      "https://www.youtube.com/@schoolconnect",
+      "https://t.me/schoolconnect",
+      "https://twitter.com/schoolconnect"
+    ],
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "2140" }
+  }
+  </script>
+</head>
+
+<body class="font-body text-ink antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- Accessibility: first stop for keyboard/screen-reader users -->
+  <a href="#home" class="skip-link">Skip to main content</a>
+
+  <!-- =======================================================================
+       SECTION 1 — STICKY NAVIGATION BAR
+       Transparent at the top → white + blur + shadow after scrolling (JS adds
+       the .nav-scrolled state further below).
+       ======================================================================= -->
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 border-b border-transparent">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8" aria-label="Main navigation">
+
+      <!-- Logo (icon + text) -->
+      <a href="#home" class="group flex items-center gap-2.5" aria-label="School Connect — home">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-soft transition-transform duration-300 group-hover:scale-105">
+          <i class="fa-solid fa-graduation-cap text-lg" aria-hidden="true"></i>
+        </span>
+        <span class="font-heading text-lg font-extrabold tracking-tight sm:text-xl">
+          School<span class="text-brand-600">Connect</span>
+        </span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden items-center gap-1 lg:flex">
+        <li><a href="#home"         class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-gray-600 transition hover:bg-brand-50 hover:text-brand-700">Home</a></li>
+        <li><a href="#features"     class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-gray-600 transition hover:bg-brand-50 hover:text-brand-700">Features</a></li>
+        <li><a href="#how-it-works" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-gray-600 transition hover:bg-brand-50 hover:text-brand-700">How It Works</a></li>
+        <li><a href="#reviews"      class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-gray-600 transition hover:bg-brand-50 hover:text-brand-700">Reviews</a></li>
+        <li><a href="#contact"      class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-gray-600 transition hover:bg-brand-50 hover:text-brand-700">Contact</a></li>
+      </ul>
+
+      <!-- Right side: main CTA + hamburger -->
+      <div class="flex items-center gap-2">
+        <button type="button" data-open-signup
+                class="hidden items-center gap-2 rounded-xl bg-gradient-to-r from-accent-500 to-accent-600 px-5 py-2.5 text-sm font-bold text-white shadow-cta transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:brightness-105 active:translate-y-0 sm:inline-flex">
+          <i class="fa-solid fa-user-plus text-xs" aria-hidden="true"></i>
+          Sign Up Free
+        </button>
+
+        <button type="button" id="menu-toggle"
+                class="grid h-10 w-10 place-items-center rounded-xl border border-gray-200 bg-white/80 text-ink transition hover:bg-brand-50 lg:hidden"
+                aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i class="fa-solid fa-bars text-lg" id="menu-icon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu (hamburger panel) -->
+    <div id="mobile-menu" class="hidden border-t border-gray-100 bg-white/95 backdrop-blur lg:hidden">
+      <ul class="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6">
+        <li><a href="#home"         class="mobile-nav-link block rounded-xl px-4 py-3 font-medium text-gray-700 transition hover:bg-brand-50 hover:text-brand-700">Home</a></li>
+        <li><a href="#features"     class="mobile-nav-link block rounded-xl px-4 py-3 font-medium text-gray-700 transition hover:bg-brand-50 hover:text-brand-700">Features</a></li>
+        <li><a href="#how-it-works" class="mobile-nav-link block rounded-xl px-4 py-3 font-medium text-gray-700 transition hover:bg-brand-50 hover:text-brand-700">How It Works</a></li>
+        <li><a href="#reviews"      class="mobile-nav-link block rounded-xl px-4 py-3 font-medium text-gray-700 transition hover:bg-brand-50 hover:text-brand-700">Reviews</a></li>
+        <li><a href="#contact"      class="mobile-nav-link block rounded-xl px-4 py-3 font-medium text-gray-700 transition hover:bg-brand-50 hover:text-brand-700">Contact</a></li>
+        <li class="pt-2">
+          <button type="button" data-open-signup
+                  class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-500 to-accent-600 px-5 py-3.5 font-bold text-white shadow-cta transition hover:brightness-105">
+            <i class="fa-solid fa-user-plus text-xs" aria-hidden="true"></i> Sign Up Free
+          </button>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         SECTION 2 — HERO (above the fold)
+         Left: headline + subtext + main CTA. Right: photo + floating cards.
+         ===================================================================== -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-b from-white via-white to-accentBg pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24">
+      <!-- Soft decorative blobs -->
+      <div class="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-brand-200/40 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -right-20 top-40 h-80 w-80 rounded-full bg-accent-100/60 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8">
+
+        <!-- ---------- Left column: copy ---------- -->
+        <div class="text-center lg:text-left">
+          <span class="reveal inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white px-4 py-1.5 text-xs font-semibold text-brand-700 shadow-sm sm:text-sm">
+            <span class="flex h-2 w-2 rounded-full bg-accent-500"></span>
+            Class 8–12 &amp; College students ke liye — 100% Free
+          </span>
+
+          <h1 class="reveal mt-5 font-heading text-4xl font-extrabold leading-[1.15] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]" data-delay="60">
+            Apni Padhai Ko
+            <span class="relative whitespace-nowrap">
+              <span class="bg-gradient-to-r from-brand-600 to-accent-500 bg-clip-text text-transparent">Agle Level</span>
+              <svg class="absolute -bottom-2 left-0 h-3 w-full text-accent-300" viewBox="0 0 300 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 9C60 3 120 3 178 6c40 2 80 3 120-1" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </span>
+            Pe Le Jaao 🚀
+          </h1>
+
+          <p class="reveal mx-auto mt-6 max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg lg:mx-0" data-delay="120">
+            Live classes, expert teachers ke notes aur practice tests — sab kuch ek hi jagah.
+            Bilkul free, apne ghar se. Ab topper banne ka time hai!
+          </p>
+
+          <!-- Primary + secondary CTA -->
+          <div class="reveal mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start" data-delay="180">
+            <!-- MAIN CTA — ise har section mein repeat kiya gaya hai -->
+            <button type="button" data-open-signup
+                    class="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-accent-500 to-accent-600 px-7 py-4 text-base font-bold text-white shadow-cta transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:brightness-105 active:translate-y-0 sm:w-auto">
+              Join Free Today
+              <i class="fa-solid fa-arrow-right text-sm transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"></i>
+            </button>
+
+            <!-- TODO: apne live login page ka URL yahan daalein (jaise https://app.schoolconnect.in/login).
+                 Filhaal ye sign-up form kholta hai taaki demo mein kuch clickable ho. -->
+            <a href="/login" data-open-signup class="text-sm font-semibold text-gray-500 underline decoration-brand-200 decoration-2 underline-offset-4 transition hover:text-brand-700">
+              Already a member? Login
+            </a>
+          </div>
+
+          <!-- Small trust row -->
+          <ul class="reveal mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-gray-500 sm:text-sm lg:justify-start" data-delay="240">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-600" aria-hidden="true"></i> No credit card</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-600" aria-hidden="true"></i> 2 minute mein account</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-600" aria-hidden="true"></i> Lifetime free</li>
+          </ul>
+        </div>
+
+        <!-- ---------- Right column: image + floating cards ---------- -->
+        <div class="reveal relative mx-auto w-full max-w-lg lg:max-w-none" data-delay="140">
+          <div class="relative">
+            <!-- Main photo -->
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80"
+                 data-fallback="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=1000&q=80"
+                 alt="School Connect ke students ek saath laptops aur notes ke saath padhai karte hue"
+                 width="1000" height="667" loading="eager" fetchpriority="high" decoding="async"
+                 class="w-full rounded-3xl object-cover shadow-soft ring-1 ring-brand-100/70" />
+
+            <!-- Floating card: live class -->
+            <div class="animate-float-slow absolute left-3 top-4 flex items-center gap-2.5 rounded-2xl bg-white/95 px-3 py-2.5 shadow-card ring-1 ring-gray-100 backdrop-blur sm:-left-6 sm:top-6 sm:gap-3 sm:px-4 sm:py-3">
+              <span class="grid h-8 w-8 place-items-center rounded-xl bg-accent-50 text-accent-600 sm:h-9 sm:w-9">
+                <i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i>
+              </span>
+              <span class="leading-tight">
+                <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-accent-600 sm:text-[11px]">
+                  <span class="relative flex h-1.5 w-1.5">
+                    <span class="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-accent-500"></span>
+                    <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-500"></span>
+                  </span>
+                  Live now
+                </span>
+                <span class="block text-xs font-semibold text-ink sm:text-sm">Class 10 · Maths</span>
+              </span>
+            </div>
+
+            <!-- Floating card: progress -->
+            <div class="animate-float-slower absolute -bottom-5 right-0 w-[12rem] rounded-2xl bg-white/95 p-3.5 shadow-card ring-1 ring-gray-100 backdrop-blur sm:-right-6 sm:w-[15rem] sm:p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-gray-500">Aapka progress</span>
+                <span class="text-xs font-bold text-brand-700">92%</span>
+              </div>
+              <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-brand-50">
+                <div class="h-full w-[92%] rounded-full bg-gradient-to-r from-brand-600 to-accent-500"></div>
+              </div>
+              <p class="mt-2.5 flex items-center gap-1.5 text-xs font-medium text-gray-500">
+                <i class="fa-solid fa-arrow-trend-up text-brand-600" aria-hidden="true"></i>
+                Score 68 → 91 is month
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3 — STATS BAR (numbers animate on scroll)
+         Edit the data-target values to change the counters.
+         ===================================================================== -->
+    <section aria-label="School Connect ke aankde" class="relative bg-accentBg pb-16 lg:pb-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal -mt-8 grid grid-cols-2 gap-6 rounded-3xl border border-white bg-white px-6 py-8 shadow-soft sm:gap-8 sm:px-10 lg:-mt-14 lg:grid-cols-4">
+
+          <!-- Stat 1 -->
+          <div class="text-center">
+            <p class="font-heading text-3xl font-extrabold text-brand-700 sm:text-4xl">
+              <span class="counter" data-target="10000" data-suffix="+">0</span>
+            </p>
+            <p class="mt-1.5 text-xs font-semibold uppercase tracking-wide text-gray-500 sm:text-sm">Students</p>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="text-center">
+            <p class="font-heading text-3xl font-extrabold text-brand-700 sm:text-4xl">
+              <span class="counter" data-target="500" data-suffix="+">0</span>
+            </p>
+            <p class="mt-1.5 text-xs font-semibold uppercase tracking-wide text-gray-500 sm:text-sm">Courses</p>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="text-center">
+            <p class="font-heading text-3xl font-extrabold text-brand-700 sm:text-4xl">
+              <span class="counter" data-target="50" data-suffix="+">0</span>
+            </p>
+            <p class="mt-1.5 text-xs font-semibold uppercase tracking-wide text-gray-500 sm:text-sm">Expert Teachers</p>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="text-center">
+            <p class="font-heading text-3xl font-extrabold text-brand-700 sm:text-4xl">
+              <span class="counter" data-target="4.9" data-decimals="1" data-suffix="★">0</span>
+            </p>
+            <p class="mt-1.5 text-xs font-semibold uppercase tracking-wide text-gray-500 sm:text-sm">Student Rating</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4 — FEATURES (6 cards: icon + title + description)
+         To add/remove a card, copy one full <article> block below.
+         ===================================================================== -->
+    <section id="features" class="bg-white py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <!-- Section heading -->
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="reveal inline-block rounded-full bg-brand-50 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-brand-700 sm:px-4 sm:text-xs">Features</span>
+          <h2 class="reveal mt-4 font-heading text-3xl font-extrabold tracking-tight text-ink sm:text-4xl" data-delay="60">
+            School Connect Kyun Choose Karein?
+          </h2>
+          <p class="reveal mt-4 text-base leading-relaxed text-gray-600 sm:text-lg" data-delay="120">
+            Sab kuch jo aapko padhai mein aage badhne ke liye chahiye — ek hi platform par, bilkul free.
+          </p>
+        </div>
+
+        <!-- Cards grid -->
+        <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+          <!-- Feature 1: Live Classes -->
+          <article class="reveal group rounded-3xl border border-gray-100 bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1.5 hover:border-brand-100 hover:shadow-soft">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-2xl text-brand-600 transition duration-300 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white">
+              <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
+            </span>
+            <h3 class="mt-5 font-heading text-xl font-bold text-ink">📚 Live Classes</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-gray-600 sm:text-base">
+              Roz live classes jo aapke school time se match karti hain. Class miss ho gayi? Koi baat nahi — recording baad mein dekh lo.
+            </p>
+          </article>
+
+          <!-- Feature 2: Expert Teachers -->
+          <article class="reveal group rounded-3xl border border-gray-100 bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1.5 hover:border-brand-100 hover:shadow-soft" data-delay="60">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-accent-50 text-2xl text-accent-600 transition duration-300 group-hover:scale-110 group-hover:bg-accent-600 group-hover:text-white">
+              <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+            </span>
+            <h3 class="mt-5 font-heading text-xl font-bold text-ink">👨‍🏫 Expert Teachers</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-gray-600 sm:text-base">
+              IIT, DU aur top institutes ke teachers se padho. Har doubt ka simple answer — chahe raat ho ya din.
+            </p>
+          </article>
+
+          <!-- Feature 3: Study Material -->
+          <article class="reveal group rounded-3xl border border-gray-100 bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1.5 hover:border-brand-100 hover:shadow-soft" data-delay="120">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-2xl text-brand-600 transition duration-300 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white">
+              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+            </span>
+            <h3 class="mt-5 font-heading text-xl font-bold text-ink">📝 Study Material (PDF/Notes)</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-gray-600 sm:text-base">
+              Chapter-wise notes, formula sheets aur PDF download — exam se pehle quick revision ke liye ekdum ready.
+            </p>
+          </article>
+
+          <!-- Feature 4: Practice Tests -->
+          <article class="reveal group rounded-3xl border border-gray-100 bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1.5 hover:border-brand-100 hover:shadow-soft" data-delay="180">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-accent-50 text-2xl text-accent-600 transition duration-300 group-hover:scale-110 group-hover:bg-accent-600 group-hover:text-white">
+              <i class="fa-solid fa-square-check" aria-hidden="true"></i>
+            </span>
+            <h3 class="mt-5 font-heading text-xl font-bold text-ink">📊 Practice Tests &amp; Quizzes</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-gray-600 sm:text-base">
+              Har chapter ke baad test do. Instant result, detailed solutions aur apni galtiyon ka easy analysis.
+            </p>
+          </article>
+
+          <!-- Feature 5: Learn Anywhere -->
+          <article class="reveal group rounded-3xl border border-gray-100 bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1.5 hover:border-brand-100 hover:shadow-soft" data-delay="240">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-2xl text-brand-600 transition duration-300 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white">
+              <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+            </span>
+            <h3 class="mt-5 font-heading text-xl font-bold text-ink">📱 Learn Anywhere</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-gray-600 sm:text-base">
+              Mobile, tablet ya laptop — kahin bhi padho. Data-saving mode bhi hai, isliye slow internet bhi chalega.
+            </p>
+          </article>
+
+          <!-- Feature 6: Certificates -->
+          <article class="reveal group rounded-3xl border border-gray-100 bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1.5 hover:border-brand-100 hover:shadow-soft" data-delay="300">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-accent-50 text-2xl text-accent-600 transition duration-300 group-hover:scale-110 group-hover:bg-accent-600 group-hover:text-white">
+              <i class="fa-solid fa-award" aria-hidden="true"></i>
+            </span>
+            <h3 class="mt-5 font-heading text-xl font-bold text-ink">🏆 Certificates &amp; Rewards</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-gray-600 sm:text-base">
+              Course complete karo aur certificate pao. Weekly top students ko rewards, badges aur shout-out milta hai.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5 — HOW IT WORKS (3 steps + connector line on desktop)
+         ===================================================================== -->
+    <section id="how-it-works" class="relative overflow-hidden bg-accentBg py-20 lg:py-24">
+      <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-200/40 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="reveal inline-block rounded-full bg-white px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-brand-700 sm:px-4 sm:text-xs">How it works</span>
+          <h2 class="reveal mt-4 font-heading text-3xl font-extrabold tracking-tight text-ink sm:text-4xl" data-delay="60">
+            Shuru Karna Hai Bahut Aasaan!
+          </h2>
+          <p class="reveal mt-4 text-base leading-relaxed text-gray-600 sm:text-lg" data-delay="120">
+            Sirf 3 simple steps — aur aapki padhai shuru. Na koi formality, na koi fees.
+          </p>
+        </div>
+
+        <div class="relative mt-14">
+          <!-- Connector line (desktop only) -->
+          <div class="pointer-events-none absolute left-[16%] right-[16%] top-16 hidden border-t-2 border-dashed border-brand-200 lg:block" aria-hidden="true"></div>
+
+          <ol class="grid gap-8 lg:grid-cols-3 lg:gap-10">
+
+            <!-- Step 1 -->
+            <li class="reveal relative rounded-3xl border border-white bg-white p-8 text-center shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-soft">
+              <div class="relative mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-soft">
+                <i class="fa-solid fa-user-plus text-2xl" aria-hidden="true"></i>
+                <span class="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-accent-500 text-xs font-bold text-white ring-4 ring-white">1</span>
+              </div>
+              <h3 class="mt-6 font-heading text-xl font-bold text-ink">Free Account Banao</h3>
+              <p class="mt-3 text-sm leading-relaxed text-gray-600 sm:text-base">
+                Naam, email aur password daalo — 2 minute mein account ready. Koi fees nahi, koi card detail nahi.
+              </p>
+            </li>
+
+            <!-- Step 2 -->
+            <li class="reveal relative rounded-3xl border border-white bg-white p-8 text-center shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-soft" data-delay="100">
+              <div class="relative mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-accent-500 to-accent-600 text-white shadow-cta">
+                <i class="fa-solid fa-book-open-reader text-2xl" aria-hidden="true"></i>
+                <span class="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-brand-600 text-xs font-bold text-white ring-4 ring-white">2</span>
+              </div>
+              <h3 class="mt-6 font-heading text-xl font-bold text-ink">Apna Course Choose Karo</h3>
+              <p class="mt-3 text-sm leading-relaxed text-gray-600 sm:text-base">
+                Apni class, subject aur goal select karo. Hum turant aapke liye best study plan tayyar kar denge.
+              </p>
+            </li>
+
+            <!-- Step 3 -->
+            <li class="reveal relative rounded-3xl border border-white bg-white p-8 text-center shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-soft" data-delay="200">
+              <div class="relative mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-accent-500 text-white shadow-soft">
+                <i class="fa-solid fa-rocket text-2xl" aria-hidden="true"></i>
+                <span class="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-accent-500 text-xs font-bold text-white ring-4 ring-white">3</span>
+              </div>
+              <h3 class="mt-6 font-heading text-xl font-bold text-ink">Padhna Shuru Karo!</h3>
+              <p class="mt-3 text-sm leading-relaxed text-gray-600 sm:text-base">
+                Live class join karo, notes padho, test do aur apna progress roz track karo. Bas itna hi!
+              </p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- CTA under the steps -->
+        <div class="reveal mt-12 text-center" data-delay="120">
+          <button type="button" data-open-signup
+                  class="group inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-accent-500 to-accent-600 px-7 py-4 text-base font-bold text-white shadow-cta transition duration-300 hover:-translate-y-1 hover:brightness-105">
+            Join Free Today
+            <i class="fa-solid fa-arrow-right text-sm transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"></i>
+          </button>
+          <p class="mt-3 text-xs font-medium text-gray-500">Free account · Koi card detail nahi · Kabhi bhi cancel</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6 — STUDENT TESTIMONIALS
+         Each card: photo + name + class + 5-star rating + short review.
+         ===================================================================== -->
+    <section id="reviews" class="bg-white py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="reveal inline-block rounded-full bg-brand-50 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-brand-700 sm:px-4 sm:text-xs">Reviews</span>
+          <h2 class="reveal mt-4 font-heading text-3xl font-extrabold tracking-tight text-ink sm:text-4xl" data-delay="60">
+            Hamare Students Kya Kehte Hain?
+          </h2>
+          <p class="reveal mt-4 text-base leading-relaxed text-gray-600 sm:text-lg" data-delay="120">
+            10,000+ students ne School Connect se padhai ki hai. Ye rahi unki sachhi baatein.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 lg:grid-cols-3">
+
+          <!-- Review 1 -->
+          <figure class="reveal relative flex h-full flex-col rounded-3xl border border-gray-100 bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-soft">
+            <span class="pointer-events-none absolute right-6 top-4 font-heading text-6xl leading-none text-brand-50 select-none" aria-hidden="true">&rdquo;</span>
+            <div class="flex items-center gap-1 text-accent-500" role="img" aria-label="5 mein se 5 star rating">
+              <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+            </div>
+            <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-gray-600 sm:text-base">
+              "Maths mujhe sabse mushkil lagta tha. Live classes ke baad basics ekdum clear ho gaye — half-yearly mein mere 68 se 91 marks aaye!"
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3 border-t border-gray-100 pt-5">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&h=160&q=80"
+                   data-fallback="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&h=160&q=80"
+                   alt="Riya Sharma, Class 10 student" width="160" height="160" loading="lazy" decoding="async"
+                   class="h-12 w-12 rounded-full object-cover ring-2 ring-brand-100" />
+              <span>
+                <span class="block font-heading text-sm font-bold text-ink">Riya Sharma</span>
+                <span class="block text-xs font-medium text-gray-500">Class 10 · CBSE</span>
+              </span>
+              <i class="fa-solid fa-circle-check ml-auto text-brand-600" aria-hidden="true"></i>
+              <span class="sr-only">Verified student</span>
+            </figcaption>
+          </figure>
+
+          <!-- Review 2 -->
+          <figure class="reveal relative flex h-full flex-col rounded-3xl border border-gray-100 bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-soft" data-delay="100">
+            <span class="pointer-events-none absolute right-6 top-4 font-heading text-6xl leading-none text-brand-50 select-none" aria-hidden="true">&rdquo;</span>
+            <div class="flex items-center gap-1 text-accent-500" role="img" aria-label="5 mein se 5 star rating">
+              <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+            </div>
+            <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-gray-600 sm:text-base">
+              "Daily quizzes aur ready-made notes se revision bahut easy ho gaya. Board se pehle 30 mock tests diye — confidence hi confidence!"
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3 border-t border-gray-100 pt-5">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&h=160&q=80"
+                   data-fallback="https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=160&h=160&q=80"
+                   alt="Arjun Mehta, Class 12 Science student" width="160" height="160" loading="lazy" decoding="async"
+                   class="h-12 w-12 rounded-full object-cover ring-2 ring-brand-100" />
+              <span>
+                <span class="block font-heading text-sm font-bold text-ink">Arjun Mehta</span>
+                <span class="block text-xs font-medium text-gray-500">Class 12 · Science</span>
+              </span>
+              <i class="fa-solid fa-circle-check ml-auto text-brand-600" aria-hidden="true"></i>
+              <span class="sr-only">Verified student</span>
+            </figcaption>
+          </figure>
+
+          <!-- Review 3 -->
+          <figure class="reveal relative flex h-full flex-col rounded-3xl border border-gray-100 bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-soft" data-delay="200">
+            <span class="pointer-events-none absolute right-6 top-4 font-heading text-6xl leading-none text-brand-50 select-none" aria-hidden="true">&rdquo;</span>
+            <div class="flex items-center gap-1 text-accent-500" role="img" aria-label="5 mein se 5 star rating">
+              <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+            </div>
+            <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-gray-600 sm:text-base">
+              "College ke saath coaching manage karna mushkil tha. Yahan recorded classes aur notes se apne time par padhai karti hoon."
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3 border-t border-gray-100 pt-5">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&h=160&q=80"
+                   data-fallback="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=160&h=160&q=80"
+                   alt="Sneha Patel, B.Tech first year student" width="160" height="160" loading="lazy" decoding="async"
+                   class="h-12 w-12 rounded-full object-cover ring-2 ring-brand-100" />
+              <span>
+                <span class="block font-heading text-sm font-bold text-ink">Sneha Patel</span>
+                <span class="block text-xs font-medium text-gray-500">B.Tech · 1st Year</span>
+              </span>
+              <i class="fa-solid fa-circle-check ml-auto text-brand-600" aria-hidden="true"></i>
+              <span class="sr-only">Verified student</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 7 — ABOUT US / TRUST
+         Short paragraph + 3 trust points + legal links.
+         ===================================================================== -->
+    <section id="about" class="bg-accentBg py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+
+          <!-- Image -->
+          <div class="reveal relative order-2 lg:order-1">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
+                 data-fallback="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80"
+                 alt="Students ek table par saath baith kar padhai karte hue — School Connect learning community"
+                 width="900" height="600" loading="lazy" decoding="async"
+                 class="w-full rounded-3xl object-cover shadow-soft ring-1 ring-white" />
+            <div class="animate-float-slow absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-card ring-1 ring-gray-100 sm:left-6">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-600">
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+              </span>
+              <span class="leading-tight">
+                <span class="block font-heading text-sm font-bold text-ink">10,000+ Students</span>
+                <span class="block text-xs text-gray-500">Har mahine judte hain</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Copy -->
+          <div class="order-1 lg:order-2">
+            <span class="reveal inline-block rounded-full bg-white px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-brand-700 sm:px-4 sm:text-xs">About us</span>
+            <h2 class="reveal mt-4 font-heading text-3xl font-extrabold tracking-tight text-ink sm:text-4xl" data-delay="60">
+              Padhai, jo sabke liye aasaan ho
+            </h2>
+            <p class="reveal mt-5 text-base leading-relaxed text-gray-600 sm:text-lg" data-delay="120">
+              School Connect ek simple soch se shuru hua — achhi padhai har student ko milni chahiye,
+              chahe woh kisi bhi shehar ya gaon se ho. Aaj hum 10,000+ students ko free live classes,
+              expert teachers ke notes aur practice tests de rahe hain, taaki koi bhi peeche na chhoote.
+            </p>
+
+            <!-- 3 trust points -->
+            <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+              <li class="reveal rounded-2xl border border-white bg-white p-4 text-center shadow-card sm:text-left">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-600 mx-auto sm:mx-0">
+                  <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                </span>
+                <p class="mt-3 font-heading text-sm font-bold text-ink">🔒 Secure</p>
+                <p class="mt-1 text-xs leading-relaxed text-gray-500">Aapka data safe aur private rehta hai.</p>
+              </li>
+              <li class="reveal rounded-2xl border border-white bg-white p-4 text-center shadow-card sm:text-left" data-delay="80">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-600 mx-auto sm:mx-0">
+                  <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+                </span>
+                <p class="mt-3 font-heading text-sm font-bold text-ink">✅ Verified Teachers</p>
+                <p class="mt-1 text-xs leading-relaxed text-gray-500">Har teacher background-verified hai.</p>
+              </li>
+              <li class="reveal rounded-2xl border border-white bg-white p-4 text-center shadow-card sm:text-left" data-delay="160">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-accent-50 text-accent-600 mx-auto sm:mx-0">
+                  <i class="fa-solid fa-gift" aria-hidden="true"></i>
+                </span>
+                <p class="mt-3 font-heading text-sm font-bold text-ink">🆓 Free to Start</p>
+                <p class="mt-1 text-xs leading-relaxed text-gray-500">Registration aur live classes free hain.</p>
+              </li>
+            </ul>
+
+            <!-- Legal links -->
+            <p class="reveal mt-7 text-sm text-gray-500" data-delay="200">
+              Aapki privacy hamare liye important hai —
+              <a href="#" class="font-semibold text-brand-700 underline decoration-brand-200 decoration-2 underline-offset-4 transition hover:text-brand-800">Privacy Policy</a>
+              aur
+              <a href="#" class="font-semibold text-brand-700 underline decoration-brand-200 decoration-2 underline-offset-4 transition hover:text-brand-800">Terms &amp; Conditions</a>
+              padhein.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 8 — FINAL CTA (indigo gradient)
+         ===================================================================== -->
+    <section id="join" class="relative overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-brand-800 py-20 lg:py-24">
+      <!-- Decorative shapes -->
+      <div class="pointer-events-none absolute -left-16 -top-16 h-72 w-72 rounded-full bg-white/10 blur-2xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-24 -right-10 h-80 w-80 rounded-full bg-accent-500/20 blur-3xl" aria-hidden="true"></div>
+      <i class="fa-solid fa-graduation-cap pointer-events-none absolute right-8 top-10 hidden text-7xl text-white/10 lg:block" aria-hidden="true"></i>
+
+      <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+        <span class="reveal inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-white ring-1 ring-inset ring-white/25">
+          <i class="fa-solid fa-bolt text-accent-300" aria-hidden="true"></i> Free registration
+        </span>
+
+        <h2 class="reveal mt-5 font-heading text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl" data-delay="60">
+          Aaj Hi Sign Up Karo — Bilkul Free!
+        </h2>
+        <p class="reveal mx-auto mt-5 max-w-xl text-base leading-relaxed text-brand-100 sm:text-lg" data-delay="120">
+          10,000+ students already joined. Tum kab aa rahe ho?
+        </p>
+
+        <div class="reveal mt-9" data-delay="180">
+          <button type="button" data-open-signup
+                  class="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-white px-8 py-4 text-base font-bold text-brand-700 shadow-xl transition duration-300 hover:-translate-y-1 hover:bg-accent-50 sm:w-auto">
+            Create Free Account
+            <i class="fa-solid fa-arrow-right text-sm transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <ul class="reveal mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-brand-100 sm:text-sm" data-delay="240">
+          <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 2 minute mein signup</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Koi payment nahi</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Turant classes access</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       SECTION 9 — FOOTER
+       Logo + tagline | Quick links | Legal links | Social icons | Copyright
+       #contact lives here (email + WhatsApp) so the nav "Contact" link works.
+       ======================================================================= -->
+  <footer id="contact" class="bg-[#0F172A] pt-16 text-gray-300">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
+
+        <!-- Brand + tagline -->
+        <div class="lg:col-span-1">
+          <a href="#home" class="flex items-center gap-2.5" aria-label="School Connect — home">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white">
+              <i class="fa-solid fa-graduation-cap text-lg" aria-hidden="true"></i>
+            </span>
+            <span class="font-heading text-lg font-extrabold text-white">School<span class="text-brand-400">Connect</span></span>
+          </a>
+          <p class="mt-4 text-sm leading-relaxed text-gray-400">
+            Padhai ka smart tarika — free live classes, notes aur practice tests, sabke liye.
+          </p>
+          <!-- Social icons -->
+          <div class="mt-5 flex items-center gap-3">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="School Connect on Instagram"
+               class="grid h-10 w-10 place-items-center rounded-xl bg-white/5 text-gray-300 ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:bg-accent-500 hover:text-white">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="School Connect on YouTube"
+               class="grid h-10 w-10 place-items-center rounded-xl bg-white/5 text-gray-300 ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:bg-accent-500 hover:text-white">
+              <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+            </a>
+            <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="School Connect on Telegram"
+               class="grid h-10 w-10 place-items-center rounded-xl bg-white/5 text-gray-300 ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:bg-accent-500 hover:text-white">
+              <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+            </a>
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="School Connect on X (Twitter)"
+               class="grid h-10 w-10 place-items-center rounded-xl bg-white/5 text-gray-300 ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:bg-accent-500 hover:text-white">
+              <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick links -->
+        <nav aria-label="Quick links">
+          <h3 class="font-heading text-sm font-bold uppercase tracking-widest text-white">Quick Links</h3>
+          <ul class="mt-3 space-y-1 text-sm">
+            <li><a href="#home" class="inline-block py-2 text-gray-400 transition hover:text-white">Home</a></li>
+            <li><a href="#features" class="inline-block py-2 text-gray-400 transition hover:text-white">Features</a></li>
+            <li><a href="#join" class="inline-block py-2 text-gray-400 transition hover:text-white">Courses</a></li>
+            <li><a href="#contact" class="inline-block py-2 text-gray-400 transition hover:text-white">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Legal -->
+        <nav aria-label="Legal links">
+          <h3 class="font-heading text-sm font-bold uppercase tracking-widest text-white">Legal</h3>
+          <ul class="mt-3 space-y-1 text-sm">
+            <li><a href="#" class="inline-block py-2 text-gray-400 transition hover:text-white">Privacy Policy</a></li>
+            <li><a href="#" class="inline-block py-2 text-gray-400 transition hover:text-white">Terms &amp; Conditions</a></li>
+            <li><a href="#" class="inline-block py-2 text-gray-400 transition hover:text-white">Refund Policy</a></li>
+            <li><a href="#" class="inline-block py-2 text-gray-400 transition hover:text-white">Disclaimer</a></li>
+          </ul>
+        </nav>
+
+        <!-- Contact -->
+        <div>
+          <h3 class="font-heading text-sm font-bold uppercase tracking-widest text-white">Contact</h3>
+          <ul class="mt-3 space-y-1 text-sm">
+            <li>
+              <a href="mailto:support@schoolconnect.in" class="flex items-center gap-2.5 py-2 text-gray-400 transition hover:text-white">
+                <i class="fa-solid fa-envelope text-brand-400" aria-hidden="true"></i> support@schoolconnect.in
+              </a>
+            </li>
+            <li>
+              <!-- TODO: apna WhatsApp number yahan daalein (country code ke saath, + ke bina) -->
+              <a href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 py-2 text-gray-400 transition hover:text-white">
+                <i class="fa-brands fa-whatsapp text-brand-400" aria-hidden="true"></i> +91 99999 99999
+              </a>
+            </li>
+            <li class="flex items-start gap-2.5 py-2 text-gray-400">
+              <i class="fa-solid fa-location-dot mt-0.5 text-brand-400" aria-hidden="true"></i> India
+            </li>
+          </ul>
+
+          <button type="button" data-open-signup
+                  class="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent-500 to-accent-600 px-5 py-3 text-sm font-bold text-white shadow-cta transition hover:-translate-y-0.5 hover:brightness-105">
+            <i class="fa-solid fa-user-plus text-xs" aria-hidden="true"></i> Join Free Today
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 sm:flex-row">
+        <p class="text-xs text-gray-400">
+          &copy; <span id="year">2026</span> School Connect. All rights reserved.
+        </p>
+        <p class="text-xs text-gray-400">
+          Made with <span class="text-accent-500" aria-hidden="true">❤</span> for students in India
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       MODAL — FREE SIGN-UP FORM (opens from every CTA button)
+       Fields : Name (required) · Email (valid format) · Password (min 8)
+       On success a thank-you panel shows — the page never reloads.
+       ======================================================================= -->
+  <div id="signup-modal" class="fixed inset-0 z-[80] hidden" role="dialog" aria-modal="true" aria-labelledby="signup-title">
+    <!-- Backdrop -->
+    <div id="signup-backdrop" class="absolute inset-0 bg-ink/60 backdrop-blur-sm"></div>
+
+    <!-- Panel -->
+    <div class="relative flex min-h-full items-center justify-center p-4">
+      <div id="signup-panel" class="animate-pop-in w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl">
+
+        <!-- Header -->
+        <div class="relative bg-gradient-to-br from-brand-600 to-brand-800 px-6 py-5 text-white">
+          <h2 id="signup-title" class="font-heading text-xl font-bold">Free Account Banao 🎓</h2>
+          <p class="mt-1 text-sm text-brand-100">2 minute mein ready — koi fees nahi, koi card nahi.</p>
+          <button type="button" id="signup-close"
+                  class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
+                  aria-label="Close sign-up form">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Form -->
+        <form id="signup-form" class="px-6 py-6" novalidate>
+          <!-- Name -->
+          <div class="mb-4">
+            <label for="su-name" class="mb-1.5 block text-sm font-semibold text-ink">Aapka Naam</label>
+            <div class="relative">
+              <i class="fa-solid fa-user pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-gray-400" aria-hidden="true"></i>
+              <input type="text" id="su-name" name="name" autocomplete="name" placeholder="Jaise: Riya Sharma"
+                     class="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-gray-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20"
+                     aria-describedby="su-name-error" aria-invalid="false" />
+            </div>
+            <p id="su-name-error" class="mt-1.5 hidden text-xs font-medium text-red-600" role="alert"></p>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-4">
+            <label for="su-email" class="mb-1.5 block text-sm font-semibold text-ink">Email</label>
+            <div class="relative">
+              <i class="fa-solid fa-envelope pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-gray-400" aria-hidden="true"></i>
+              <input type="email" id="su-email" name="email" autocomplete="email" placeholder="aap@example.com" inputmode="email"
+                     class="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-4 text-sm text-ink outline-none transition placeholder:text-gray-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20"
+                     aria-describedby="su-email-error" aria-invalid="false" />
+            </div>
+            <p id="su-email-error" class="mt-1.5 hidden text-xs font-medium text-red-600" role="alert"></p>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-5">
+            <label for="su-password" class="mb-1.5 block text-sm font-semibold text-ink">Password</label>
+            <div class="relative">
+              <i class="fa-solid fa-lock pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-gray-400" aria-hidden="true"></i>
+              <input type="password" id="su-password" name="password" autocomplete="new-password" placeholder="Kam se kam 8 characters"
+                     class="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-12 text-sm text-ink outline-none transition placeholder:text-gray-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20"
+                     aria-describedby="su-password-error su-password-hint" aria-invalid="false" />
+              <!-- Show / hide password -->
+              <button type="button" id="toggle-password"
+                      class="absolute right-2 top-1/2 grid h-8 w-9 -translate-y-1/2 place-items-center rounded-lg text-gray-400 transition hover:bg-gray-100 hover:text-ink"
+                      aria-label="Show password" aria-pressed="false">
+                <i class="fa-solid fa-eye text-sm" id="toggle-password-icon" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p id="su-password-hint" class="mt-1.5 text-xs text-gray-500">Min 8 characters — letters aur numbers mix karein.</p>
+            <p id="su-password-error" class="mt-1.5 hidden text-xs font-medium text-red-600" role="alert"></p>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" id="signup-submit"
+                  class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-500 to-accent-600 px-6 py-3.5 text-base font-bold text-white shadow-cta transition duration-300 hover:-translate-y-0.5 hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-70">
+            <span id="signup-submit-text">Join Free</span>
+            <i class="fa-solid fa-arrow-right text-sm" id="signup-submit-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-circle-notch hidden animate-spin text-sm" id="signup-submit-spinner" aria-hidden="true"></i>
+          </button>
+
+          <p class="mt-4 text-center text-xs leading-relaxed text-gray-500">
+            Sign up karke aap hamari Terms &amp; Conditions aur
+            <a href="#" class="font-semibold text-brand-700 underline underline-offset-2">Privacy Policy</a> se sehmat hote hain.
+          </p>
+        </form>
+
+        <!-- Thank-you state (shown after a valid submit) -->
+        <div id="signup-success" class="hidden px-6 py-10 text-center">
+          <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-green-50 text-3xl text-green-600">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+          </div>
+          <h3 class="mt-5 font-heading text-xl font-bold text-ink">Welcome, <span id="success-name">Student</span>! 🎉</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-600">
+            Aapka free account ban gaya hai. Ab hum aapko email par login details aur classes ka schedule bhej rahe hain.
+            <br /><span class="text-xs text-gray-400">(Ye demo message hai — form backend se connect karne ke baad real email jayega.)</span>
+          </p>
+          <button type="button" id="signup-done"
+                  class="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-700">
+            <i class="fa-solid fa-arrow-right-from-bracket text-xs" aria-hidden="true"></i> Dashboard par jaayein
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       FLOATING BUTTONS
+       1. WhatsApp chat (bottom-right, always visible)
+       2. Back to top (appears after scrolling 400px)
+       ======================================================================= -->
+
+  <!-- WhatsApp -->
+  <!-- TODO: apna WhatsApp number yahan daalein (country code ke saath, + ke bina) -->
+  <a href="https://wa.me/919999999999?text=Hi%20School%20Connect!%20Mujhe%20free%20account%20ke%20baare%20mein%20jaanna%20hai."
+     target="_blank" rel="noopener noreferrer" id="whatsapp-btn"
+     class="group fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full bg-[#25D366] px-4 py-3.5 text-white shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl"
+     aria-label="WhatsApp par baat karein">
+    <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
+    <span class="hidden max-w-0 overflow-hidden whitespace-nowrap text-sm font-bold transition-all duration-300 group-hover:max-w-[9rem] sm:block">Chat with us</span>
+  </a>
+
+  <!-- Back to top -->
+  <button type="button" id="back-to-top"
+          class="fixed bottom-[5.75rem] right-5 z-40 hidden h-12 w-12 place-items-center rounded-full bg-brand-600 text-white shadow-xl ring-4 ring-white/70 transition duration-300 hover:-translate-y-1 hover:bg-brand-700"
+          aria-label="Page ke top par jaayein">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+
+  <!-- =======================================================================
+       SCRIPTS — all interactivity (vanilla JS, no libraries)
+       Blocks: 1) helpers  1b) scroll-spy  2) navbar  3) mobile menu
+               4) smooth scroll  5) reveal on scroll  6) counters
+               7) sign-up modal + validation  8) floating buttons
+               9) image fallback  10) current year
+       ======================================================================= -->
+  <script>
+  (function () {
+    'use strict';
+
+    /* ---------- 1. Tiny helpers ------------------------------------------ */
+    const $  = (sel, ctx) => (ctx || document).querySelector(sel);
+    const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
+
+    /* ---------- 1b. Scroll-spy: highlight the nav link of the section in view
+       (declared early — onScroll() below calls it on init) ---------------- */
+    const sections = ['home', 'features', 'how-it-works', 'reviews', 'contact']
+      .map(id => document.getElementById(id)).filter(Boolean);
+
+    function highlightActiveLink() {
+      const probe = window.scrollY + 140;
+      let currentId = 'home';
+      sections.forEach(sec => { if (sec.offsetTop <= probe) currentId = sec.id; });
+      $$('.nav-link').forEach(link => {
+        link.classList.toggle('is-active', link.getAttribute('href') === '#' + currentId);
+      });
+    }
+
+    /* ---------- 2. Sticky navbar: white + blur after scrolling ------------ */
+    const navbar = $('#navbar');
+    const BACK_TO_TOP = $('#back-to-top');
+
+    function onScroll() {
+      const y = window.scrollY || window.pageYOffset;
+
+      if (y > 20) {
+        navbar.classList.add('bg-white/85', 'backdrop-blur-md', 'shadow-sm', 'border-gray-100');
+        navbar.classList.remove('border-transparent');
+      } else {
+        navbar.classList.remove('bg-white/85', 'backdrop-blur-md', 'shadow-sm', 'border-gray-100');
+        navbar.classList.add('border-transparent');
+      }
+
+      /* Back-to-top appears after 400px of scrolling */
+      BACK_TO_TOP.classList.toggle('hidden', y <= 400);
+      BACK_TO_TOP.classList.toggle('grid', y > 400);
+
+      highlightActiveLink();
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ---------- 3. Mobile hamburger menu --------------------------------- */
+    const menuToggle = $('#menu-toggle');
+    const menuIcon = $('#menu-icon');
+    const mobileMenu = $('#mobile-menu');
+
+    function setMenu(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menuIcon.className = open ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-lg';
+    }
+    menuToggle.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
+    $$('.mobile-nav-link').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth >= 1024) setMenu(false); });
+
+    /* ---------- 4. Smooth scroll (with sticky-nav offset) ----------------- */
+    $$('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const id = link.getAttribute('href');
+        if (!id || id === '#') return;                 // placeholder links (#) do nothing
+        const target = document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const top = target.getBoundingClientRect().top + window.scrollY - 72; // 72px = navbar
+        window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+        // Keep the URL in sync (guarded: file:// throws in some browsers)
+        try { history.replaceState(null, '', id); } catch (err) { /* ignore */ }
+      });
+    });
+
+    /* ---------- 5. Reveal on scroll (IntersectionObserver) ---------------- */
+    const revealItems = $$('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const delay = parseInt(entry.target.dataset.delay || '0', 10);
+          setTimeout(() => entry.target.classList.add('is-visible'), delay);
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+      revealItems.forEach(el => revealObserver.observe(el));
+    } else {
+      revealItems.forEach(el => el.classList.add('is-visible')); // old browsers: show everything
+    }
+
+    /* ---------- 6. Animated stat counters --------------------------------- */
+    function finalValue(el) {
+      const d = parseInt(el.dataset.decimals || '0', 10);
+      return parseFloat(el.dataset.target || '0').toLocaleString('en-IN', {
+        minimumFractionDigits: d, maximumFractionDigits: d
+      }) + (el.dataset.suffix || '');
+    }
+
+    function animateCounter(el) {
+      const target   = parseFloat(el.dataset.target || '0');
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const suffix   = el.dataset.suffix || '';
+      const duration = 1600;
+      const start    = performance.now();
+
+      // Reduced motion: show the final number right away, no counting animation
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = finalValue(el);
+        return;
+      }
+
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);           // easeOutCubic
+        const value = target * eased;
+        el.textContent = value.toLocaleString('en-IN', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        }) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    const counters = $$('.counter');
+    if ('IntersectionObserver' in window) {
+      const counterObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          animateCounter(entry.target);
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.5 });
+      counters.forEach(el => counterObserver.observe(el));
+    } else {
+      counters.forEach(el => { el.textContent = finalValue(el); }); // old browsers: no animation
+    }
+
+    /* ---------- 7. Sign-up modal + form validation ------------------------ */
+    const modal    = $('#signup-modal');
+    const panel    = $('#signup-panel');
+    const form     = $('#signup-form');
+    const success  = $('#signup-success');
+    const nameInput = $('#su-name'), emailInput = $('#su-email'), passInput = $('#su-password');
+    let lastFocused = null;
+
+    function openModal() {
+      lastFocused = document.activeElement;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      form.classList.remove('hidden');
+      success.classList.add('hidden');
+      setTimeout(() => nameInput.focus(), 50);
+      document.addEventListener('keydown', onModalKeydown);
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onModalKeydown);
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      // Reset back to a blank form for the next visitor
+      form.reset();
+      resetField(nameInput, 'su-name-error');
+      resetField(emailInput, 'su-email-error');
+      resetField(passInput, 'su-password-error');
+      setLoading(false);
+    }
+
+    /* Every element with data-open-signup opens the form.
+       Links like "Already a member? Login" can point at your real login page:
+       just give that <a> a real href and remove its data-open-signup attribute. */
+    $$('[data-open-signup]').forEach(btn => {
+      btn.addEventListener('click', e => { e.preventDefault(); openModal(); });
+    });
+
+    $('#signup-close').addEventListener('click', closeModal);
+    $('#signup-backdrop').addEventListener('click', closeModal);
+    $('#signup-done').addEventListener('click', closeModal);
+
+    /* Focus trap + ESC to close */
+    function onModalKeydown(e) {
+      if (e.key === 'Escape') { closeModal(); return; }
+      if (e.key !== 'Tab') return;
+      const focusables = $$('a[href], button:not([disabled]), input, select, textarea', panel)
+        .filter(el => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+
+    /* --- Field-level validation helpers --- */
+    function showError(input, errorId, message) {
+      const box = $('#' + errorId);
+      box.textContent = message;
+      box.classList.remove('hidden');
+      input.classList.add('border-red-400', 'bg-red-50');
+      input.classList.remove('border-gray-200', 'bg-gray-50');
+      input.setAttribute('aria-invalid', 'true');
+    }
+    function resetField(input, errorId) {
+      const box = $('#' + errorId);
+      box.textContent = '';
+      box.classList.add('hidden');
+      input.classList.remove('border-red-400', 'bg-red-50');
+      input.classList.add('border-gray-200', 'bg-gray-50');
+      input.setAttribute('aria-invalid', 'false');
+    }
+
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+
+    function validateName() {
+      const value = nameInput.value.trim();
+      if (!value)               { showError(nameInput, 'su-name-error', 'Naam likhna zaroori hai.'); return false; }
+      if (value.length < 2)     { showError(nameInput, 'su-name-error', 'Naam kam se kam 2 characters ka ho.'); return false; }
+      resetField(nameInput, 'su-name-error'); return true;
+    }
+    function validateEmail() {
+      const value = emailInput.value.trim();
+      if (!value)                      { showError(emailInput, 'su-email-error', 'Email address daalein.'); return false; }
+      if (!EMAIL_RE.test(value))       { showError(emailInput, 'su-email-error', 'Email sahi format mein nahi hai (jaise: name@gmail.com).'); return false; }
+      resetField(emailInput, 'su-email-error'); return true;
+    }
+    function validatePassword() {
+      const value = passInput.value;
+      if (!value)                { showError(passInput, 'su-password-error', 'Password daalein.'); return false; }
+      if (value.length < 8)      { showError(passInput, 'su-password-error', 'Password kam se kam 8 characters ka hona chahiye.'); return false; }
+      resetField(passInput, 'su-password-error'); return true;
+    }
+
+    /* Live validation once the user has typed (friendlier than waiting) */
+    nameInput.addEventListener('blur', validateName);
+    emailInput.addEventListener('blur', validateEmail);
+    passInput.addEventListener('blur', validatePassword);
+    [nameInput, emailInput, passInput].forEach(input => {
+      input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true') input.dispatchEvent(new Event('blur')); });
+    });
+
+    /* Show / hide password */
+    const togglePassword = $('#toggle-password');
+    const toggleIcon = $('#toggle-password-icon');
+    togglePassword.addEventListener('click', () => {
+      const showing = passInput.type === 'text';
+      passInput.type = showing ? 'password' : 'text';
+      togglePassword.setAttribute('aria-pressed', String(!showing));
+      togglePassword.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+      toggleIcon.className = showing ? 'fa-solid fa-eye text-sm' : 'fa-solid fa-eye-slash text-sm';
+      passInput.focus();
+    });
+
+    /* Loading state on the submit button */
+    const submitBtn = $('#signup-submit');
+    const submitSpinner = $('#signup-submit-spinner');
+    const submitIcon = $('#signup-submit-icon');
+    const submitText = $('#signup-submit-text');
+    function setLoading(isLoading) {
+      submitBtn.disabled = isLoading;
+      submitSpinner.classList.toggle('hidden', !isLoading);
+      submitIcon.classList.toggle('hidden', isLoading);
+      submitText.textContent = isLoading ? 'Account ban raha hai…' : 'Join Free';
+    }
+
+    /* Submit → validate → (send to backend) → thank-you message (no reload) */
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      const okName = validateName();
+      const okEmail = validateEmail();
+      const okPassword = validatePassword();
+
+      if (!(okName && okEmail && okPassword)) {
+        // Move focus to the first field with an error
+        const firstBad = [nameInput, emailInput, passInput].find(i => i.getAttribute('aria-invalid') === 'true');
+        if (firstBad) firstBad.focus();
+        return;
+      }
+
+      setLoading(true);
+
+      /* ------------------------------------------------------------------
+         TODO — BACKEND CONNECT (yahan apna API call lagayein), example:
+
+         fetch('/api/signup', {
+           method: 'POST',
+           headers: { 'Content-Type': 'application/json' },
+           body: JSON.stringify({
+             name: nameInput.value.trim(),
+             email: emailInput.value.trim(),
+             password: passInput.value
+           })
+         })
+           .then(r => r.json())
+           .then(() => showSuccess())
+           .catch(() => { setLoading(false); alert('Kuch problem ho gayi. Thodi der baad try karein.'); });
+         ------------------------------------------------------------------ */
+
+      // Demo ke liye 900ms ka chhota delay (real API call ise replace kar dega)
+      setTimeout(showSuccess, 900);
+
+      function showSuccess() {
+        setLoading(false);
+        $('#success-name').textContent = nameInput.value.trim().split(' ')[0];
+        form.classList.add('hidden');
+        success.classList.remove('hidden');
+        success.querySelector('h3').setAttribute('tabindex', '-1');
+        success.querySelector('h3').focus();
+      }
+    });
+
+    /* ---------- 8. Floating buttons --------------------------------------- */
+    /* The back-to-top button sits above WhatsApp on small screens so both
+       stay tappable. WhatsApp stays bottom-right (see layout above). */
+    BACK_TO_TOP.addEventListener('click', () => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    /* (the button already sits above WhatsApp — see its bottom-[5.75rem] class) */
+
+    /* ---------- 9. Image fallback ---------------------------------------- */
+    /* If an Unsplash link ever fails to load, swap in the backup photo, and
+       if that also fails show a branded placeholder — never a broken icon. */
+    const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600">' +
+      '<rect width="800" height="600" fill="#EEF2FF"/>' +
+      '<circle cx="400" cy="270" r="70" fill="#4F46E5" opacity="0.15"/>' +
+      '<text x="400" y="295" font-size="70" text-anchor="middle">🎓</text>' +
+      '<text x="400" y="420" font-size="32" fill="#4F46E5" text-anchor="middle" font-family="sans-serif">School Connect</text>' +
+      '</svg>'
+    );
+
+    document.addEventListener('error', e => {
+      const el = e.target;
+      if (!el || el.tagName !== 'IMG') return;
+      const backup = el.dataset.fallback;
+      if (backup && el.src !== backup) { el.src = backup; return; }   // try backup once
+      el.src = PLACEHOLDER;                                          // last resort
+    }, true);
+
+    /* ---------- 10. Footer year ------------------------------------------ */
+    $('#year').textContent = new Date().getFullYear();
+  })();
+  </script>
+
+  <!-- =======================================================================
+       IMAGES USED (all Unsplash direct links — replace anytime)
+       hero      : photo-1523240795612-9a054b0db644  (students + laptops)
+       about     : photo-1522202176988-66273c2fd55f  (group study)
+       avatars   : photo-1494790108377-be9c29b29330 / photo-1507003211169-0a1dd7228f2d
+                   photo-1534528741775-53994a69daeb
+       Tip: har image ka `data-fallback` attribute ek backup photo rakhta hai.
+       ======================================================================= -->
+</body>
+</html>
