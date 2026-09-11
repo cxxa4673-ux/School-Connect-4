@@ -8,9 +8,25 @@ import { SearchX, House, ArrowLeft } from 'lucide-react';
  * blank screen. Provides a clear "Go Home" action.
  */
 export const NotFoundView: React.FC = () => {
-  const { setCurrentView } = useApp();
+  const { setCurrentView, currentUser } = useApp();
 
-  const handleHome = () => setCurrentView('dashboard');
+  // Role-aware home: a parent/teacher/admin landing on a bad URL must return
+  // to THEIR portal, not the student dashboard.
+  const handleHome = () => {
+    switch (currentUser?.role) {
+      case 'parent':
+        setCurrentView('parent-mirror');
+        break;
+      case 'teacher':
+        setCurrentView('teacher-portal');
+        break;
+      case 'institution_admin':
+        setCurrentView('institution-batches');
+        break;
+      default:
+        setCurrentView('dashboard');
+    }
+  };
   const handleBack = () => {
     if (window.history.length > 1) window.history.back();
     else handleHome();

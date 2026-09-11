@@ -42,7 +42,7 @@ export const TestHistoryView: React.FC = () => {
           {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
           <AnimatedButton
             onClick={() => setCurrentView('test-series')}
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold"
+            className="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold shadow-md"
           >
             Explore Test Series
           </AnimatedButton>

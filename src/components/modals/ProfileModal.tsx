@@ -46,12 +46,15 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
+import { copyText } from '../../lib/clipboard';
 
 const SUBJECT_OPTIONS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
 const RELATIONSHIPS: ParentRelationship[] = ['Father', 'Mother', 'Guardian', 'Sibling', 'Other'];
 const DESIGNATIONS = ['Principal', 'Director', 'Coordinator', 'Administrator', 'Owner'];
-const ATTEMPT_YEARS = ['2026', '2027', '2028', '2029', '2030'];
+// Attempt years roll forward from the CURRENT year — a fixed list starting at
+// 2026 would go stale (and even offer past years) as time passes.
+const ATTEMPT_YEARS = Array.from({ length: 5 }, (_, i) => String(new Date().getFullYear() + i));
 const INSTITUTION_TYPES: Institution['type'][] = ['School', 'Coaching Institute', 'Tuition Center'];
 
 /** `SC-INS-1234` — the shape every institution ID is issued in. */
@@ -250,10 +253,13 @@ export const ProfileModal: React.FC = () => {
   const set = <K extends keyof UserProfile>(key: K, value: UserProfile[K]) =>
     setDraft((prev) => ({ ...prev, [key]: value }));
 
-  const handleCopyId = () => {
-    navigator.clipboard.writeText(currentUser.schoolConnectId);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopyId = async () => {
+    // Only claim "Copied!" when the copy actually succeeded.
+    const ok = await copyText(currentUser.schoolConnectId);
+    if (ok) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   const toggleSubject = (subject: SubjectName) => {
@@ -516,7 +522,7 @@ export const ProfileModal: React.FC = () => {
             </span>
             <button
               onClick={handleCopyId}
-              className="flex items-center gap-1 px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition"
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold transition"
             >
               {copied ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copied!' : 'Copy ID'}</span>
@@ -1507,7 +1513,7 @@ export const ProfileModal: React.FC = () => {
                   <button
                     type="button"
                     onClick={resetDeleteFlow}
-                    className="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] transition"
+                    className="w-full px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[11px] font-semibold transition"
                   >
                     Cancel
                   </button>
@@ -1683,7 +1689,7 @@ export const ProfileModal: React.FC = () => {
           </button>
           <button
             onClick={() => setIsProfileModalOpen(false)}
-            className="w-full py-2 rounded-lg text-slate-500 hover:text-slate-300 text-[11px] font-medium transition"
+            className="w-full py-2.5 rounded-xl text-slate-500 hover:text-slate-300 text-xs font-medium transition"
           >
             Close Profile
           </button>

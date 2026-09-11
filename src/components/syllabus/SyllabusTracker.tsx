@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { SubjectName } from '../../types';
+import { examTargetLabel } from '../../lib/examSchedule';
 import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, ChevronUp, User, Users, Heart, GraduationCap, MessageSquare, ShieldAlert, ArrowRight, RefreshCw, Search } from 'lucide-react';
 
 export const SyllabusTracker: React.FC = () => {
@@ -137,7 +138,7 @@ export const SyllabusTracker: React.FC = () => {
               {activeChildRecord?.studentName || childDisplayName}'s Academic Syllabus Tracker
             </h1>
             <p className="text-xs text-slate-300">
-              Real-time chapter completion, micro-topic milestones, and subject preparedness for {activeChildRecord?.targetExam || 'JEE Advanced 2026'}.
+              Real-time chapter completion, micro-topic milestones, and subject preparedness for {activeChildRecord?.targetExam || examTargetLabel(currentExam)}.
             </p>
           </div>
 
@@ -668,7 +669,7 @@ export const SyllabusTracker: React.FC = () => {
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
               Personal Syllabus Tracker
             </span>
-            <span className="text-xs text-slate-400 font-mono">{currentExam} 2026</span>
+            <span className="text-xs text-slate-400 font-mono">{examTargetLabel(currentExam)}</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
             Complete Syllabus & Topic Completion Tracker

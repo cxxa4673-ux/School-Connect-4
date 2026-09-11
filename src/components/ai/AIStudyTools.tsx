@@ -44,6 +44,7 @@ import {
 import { freeaiTts } from '../../services/freeaiService';
 import { runStudyTool, type StudyFlashcard, type StudyQuizQuestion, type StudyResult } from '../../services/freeaiStudyService';
 import { renderRichText } from '../../utils/mathRenderer';
+import { copyText } from '../../lib/clipboard';
 import { AnimatedButton, PageLoadFade, StaggerItem, StaggerList, buttonSpring, cardSpring } from '../ui/animations';
 import type { SubjectName } from '../../types';
 
@@ -659,12 +660,12 @@ export const AIStudyTools: React.FC = () => {
 
   const copyResult = async () => {
     if (!resultText) return;
-    try {
-      await navigator.clipboard.writeText(resultText);
+    const ok = await copyText(resultText);
+    if (ok) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setError('Clipboard access nahi mila — text select karke copy kar lein.');
+    } else {
+      setError('Clipboard access was blocked — select the text and copy it manually.');
     }
   };
 

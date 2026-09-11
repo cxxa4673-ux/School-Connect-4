@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { FlashcardStudio } from './FlashcardStudio';
 import { useStudy } from '../../context/StudyContext';
+import { examTargetLabel } from '../../lib/examSchedule';
 import { RotateCcw, Zap, Bookmark, CircleCheck as CheckCircle2, Circle as XCircle, TriangleAlert as AlertTriangle, Sparkles, ChevronRight, Flame, Search, Check, Brain, FileText } from 'lucide-react';
 
 export const RevisionHub: React.FC = () => {
@@ -102,7 +103,7 @@ export const RevisionHub: React.FC = () => {
                 Rapid Revision Engine
               </span>
               <span className="text-xs text-cyan-100 font-mono">
-                {currentExam} 2026 Target
+                {examTargetLabel(currentExam)} Target
               </span>
             </div>
 
@@ -125,7 +126,7 @@ export const RevisionHub: React.FC = () => {
             </button>
             <button
               onClick={() => setCurrentView('bookmarks')}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs border border-white/30 backdrop-blur-md transition active:scale-95"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs border border-white/30 backdrop-blur-md transition active:scale-95"
             >
               <Bookmark className="w-3.5 h-3.5 text-amber-300" />
               <span>Saved Doubts ({bookmarks.length})</span>
@@ -295,7 +296,7 @@ export const RevisionHub: React.FC = () => {
             </div>
             <button
               onClick={() => setCurrentView('test-series')}
-              className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs transition active:scale-95"
+              className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs transition active:scale-95"
             >
               Take Mock Test
             </button>
@@ -428,7 +429,7 @@ export const RevisionHub: React.FC = () => {
                 <div className="flex justify-end pt-2">
                   <button
                     onClick={handleNextQuiz}
-                    className="px-5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-md shadow-cyan-600/30"
+                    className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-md shadow-cyan-600/30"
                   >
                     <span>{quizIndex < revisionQuizQuestions.length - 1 ? 'Next Question' : 'View Drill Results'}</span>
                     <ChevronRight className="w-4 h-4" />

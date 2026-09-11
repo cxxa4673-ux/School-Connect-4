@@ -3,6 +3,7 @@ import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import type { MindMap } from '../../types';
 import { edgePath, layoutRadialTree, nodeSize, paddingFor } from '../../lib/mindMapLayout';
+import { copyText } from '../../lib/clipboard';
 import {
   Network,
   Plus,
@@ -160,9 +161,15 @@ export const MindMapView: React.FC = () => {
     const out: string[] = [];
     walk('root', 0, out);
     const text = out.join('\n');
-    navigator.clipboard?.writeText(text).then(
-      () => setToast({ kind: 'ok', text: 'Outline copied — paste it into Notes or the AI tutor.' }),
-      () => setToast({ kind: 'err', text: 'Clipboard blocked by the browser.' })
+    // copyText never throws — the old `navigator.clipboard?.writeText(...).then`
+    // crashed with a TypeError on browsers without the async clipboard API
+    // (optional chaining left `undefined.then(...)`).
+    void copyText(text).then((ok) =>
+      setToast(
+        ok
+          ? { kind: 'ok', text: 'Outline copied — paste it into Notes or the AI tutor.' }
+          : { kind: 'err', text: 'Clipboard blocked by the browser.' }
+      )
     );
   };
 

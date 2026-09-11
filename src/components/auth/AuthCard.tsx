@@ -710,7 +710,7 @@ export const AuthCard: React.FC = () => {
             type="button"
             onClick={handleResendConfirmation}
             disabled={busy !== ''}
-            className="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[11px] font-semibold transition disabled:opacity-60 flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition disabled:opacity-60 flex items-center justify-center gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Send the code again
