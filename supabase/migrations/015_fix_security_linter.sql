@@ -157,6 +157,10 @@ CREATE POLICY "study_friends_update_either_side" ON study_friends FOR UPDATE
 -- 5. Study groups — owner or listed member
 -- ------------------------------------------------------------
 DROP POLICY IF EXISTS "study_groups_all" ON study_groups;
+DROP POLICY IF EXISTS "study_groups_select" ON study_groups;
+DROP POLICY IF EXISTS "study_groups_insert" ON study_groups;
+DROP POLICY IF EXISTS "study_groups_update" ON study_groups;
+DROP POLICY IF EXISTS "study_groups_delete" ON study_groups;
 CREATE POLICY "study_groups_select" ON study_groups FOR SELECT
   TO anon, authenticated
   USING (true);
