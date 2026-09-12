@@ -52,7 +52,14 @@ import { getStorageMode, isFirebaseConfigured, isSupabaseConfigured } from '../l
 import { getSupabase } from '../lib/supabase';
 import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
 import type { AuthResult } from './authService';
-import { ensureProfile, findLocalPhoneAccount, rememberLocalPhoneAccount, writeSession } from './authService';
+import {
+  absorbLoginServerSession,
+  ensureProfile,
+  findLocalPhoneAccount,
+  rememberLocalPhoneAccount,
+  syncServerSession,
+  writeSession,
+} from './authService';
 import type { UserProfile } from '../types';
 import { loadFirebaseAuth, type FirebaseConfirmationResult, type FirebaseRecaptchaVerifier } from '../firebaseClient';
 import { normalizePhoneE164 } from '../lib/phoneE164';
@@ -439,6 +446,9 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
       const existing = findLocalPhoneAccount(phone);
       if (existing) {
         writeSession(JSON.stringify({ mode: 'local', profile: existing.profile, email: existing.key }));
+        // Give the API a credential for this phone login too — otherwise every
+        // protected endpoint answered 401 for a user who had just verified a code.
+        await syncServerSession(existing.profile);
         return { ok: true, provider: 'local', user: existing.profile, newAccount: false };
       }
 
@@ -457,6 +467,7 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
       };
       rememberLocalPhoneAccount(profile);
       writeSession(JSON.stringify({ mode: 'local', profile, email: `phone:${digitsOnly}` }));
+      await syncServerSession(profile);
       return { ok: true, provider: 'local', user: profile, newAccount: true };
     }
     return { ok: false, error: 'SMS sign-in is not configured on this deployment.' };
@@ -533,6 +544,9 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
           message?: string;
           supabaseTokenHash?: string | null;
           supabaseRedirectTo?: string | null;
+          appToken?: string | null;
+          appRefreshToken?: string | null;
+          appTokenExpiresAt?: number | null;
         }
       | null;
 
@@ -543,6 +557,12 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
         error: payload?.error || `The server could not open a session (HTTP ${res.status}).`,
       };
     }
+
+    // The server verified this phone identity itself, so it signed an app
+    // session for it. Phone accounts have no email, so the Supabase magic-link
+    // exchange below is frequently unavailable — without this token the user was
+    // signed in everywhere except the API.
+    absorbLoginServerSession(payload, payload.user ?? null);
 
     // FIREBASE-FIRST bridge: when the server could mint a Supabase session for
     // this verified phone identity, exchange the one-time magic-link token so

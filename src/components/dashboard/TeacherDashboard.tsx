@@ -30,7 +30,29 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     addMarketplaceItem,
     removeMarketplaceItem,
     channels,
+    tests,
+    testAttempts,
+    deleteTest,
+    startCBTTest,
   } = useApp();
+
+  /** Tests this teacher authored — the ones they are allowed to withdraw. */
+  const myTests = tests.filter(
+    (t) => t.authorId === currentUser.id || (t.authorName && t.authorName === currentUser.name)
+  );
+  const [pendingDeleteTestId, setPendingDeleteTestId] = useState<string | null>(null);
+  const [testDeleteMsg, setTestDeleteMsg] = useState<string | null>(null);
+  const confirmDeleteTest = (testId: string) => {
+    const before = tests.length;
+    deleteTest(testId);
+    setPendingDeleteTestId(null);
+    // `tests` is the pre-render snapshot, so compare against the state setter's
+    // next value rather than reading it back synchronously.
+    setTestDeleteMsg(
+      before > 0 ? 'Test withdrawn from the series. Recorded attempts are kept.' : 'Test withdrawn.'
+    );
+    setTimeout(() => setTestDeleteMsg(null), 4000);
+  };
 
   // Real doubts queue: unresolved doubt channels this teacher participates
   // in (a student asked, nobody resolved it yet). Empty for a fresh teacher
@@ -852,6 +874,73 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
               Publish Test to Test Series
             </AnimatedButton>
           </form>
+
+          {/* My published tests — the author can withdraw one for real.
+              `deleteTest` enforces ownership (author or institution admin),
+              soft-deletes in Supabase mode and writes an admin audit row. */}
+          <div className="pt-4 border-t border-slate-800 space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wide">
+                My Published Tests ({myTests.length})
+              </h3>
+              {testDeleteMsg && <span className="text-[11px] text-amber-300">{testDeleteMsg}</span>}
+            </div>
+
+            {myTests.length === 0 ? (
+              <p className="text-[11px] text-slate-500">
+                Nothing published by you yet. Compose a test above and it will appear here.
+              </p>
+            ) : (
+              <div className="divide-y divide-slate-800 rounded-lg border border-slate-800 overflow-hidden">
+                {myTests.map((t) => {
+                  const attempts = (testAttempts || []).filter((a) => a.testId === t.id).length;
+                  return (
+                    <div key={t.id} className="flex items-center justify-between gap-3 p-3 bg-slate-900/70 hover:bg-slate-800/60 transition">
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-white truncate">{t.title}</p>
+                        <p className="text-[10px] text-slate-400 mt-0.5">
+                          {t.targetExam} · {t.testType} · {t.durationMinutes} min · {attempts} attempt{attempts === 1 ? '' : 's'}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          onClick={() => startCBTTest(t)}
+                          className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
+                          title="Preview this test in the CBT engine"
+                        >
+                          Preview
+                        </button>
+                        {pendingDeleteTestId === t.id ? (
+                          <>
+                            <button
+                              onClick={() => confirmDeleteTest(t.id)}
+                              className="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold transition"
+                            >
+                              Confirm
+                            </button>
+                            <button
+                              onClick={() => setPendingDeleteTestId(null)}
+                              className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition"
+                            >
+                              Cancel
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            onClick={() => setPendingDeleteTestId(t.id)}
+                            className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-400 hover:text-white text-[10px] font-bold transition border border-slate-700"
+                            title="Withdraw this test from the series"
+                          >
+                            Delete
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
       )}
 

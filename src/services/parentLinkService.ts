@@ -13,39 +13,64 @@ export interface ParentLinkResult {
   code?: string;
 }
 
-import { authJsonHeaders } from './serverAuth';
+import { authorizedFetch, explainAuthFailure } from './serverAuth';
 
-async function postJson(path: string, body: Record<string, unknown>): Promise<ParentLinkResult> {
+async function postJson(
+  path: string,
+  body: Record<string, unknown>,
+  profile?: Record<string, unknown> | null
+): Promise<ParentLinkResult> {
   let res: Response;
   try {
-    res = await fetch(path, {
-      method: 'POST',
-      headers: await authJsonHeaders(),
-      body: JSON.stringify(body),
-    });
+    // authorizedFetch() attaches the caller's session (Supabase JWT or the
+    // server's own app session) and retries once after a refresh, so a token
+    // that expired while the tab slept no longer turns "Link my child" into a
+    // dead button with a 401 behind it.
+    res = await authorizedFetch(
+      path,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      },
+      { profile }
+    );
   } catch {
     return { ok: false, code: 'NETWORK_ERROR', message: 'Could not reach the server. Check your connection and retry.' };
   }
-  let data: { ok?: boolean; message?: string; code?: string } = {};
+  let data: { ok?: boolean; message?: string; code?: string; error?: string } = {};
   try {
     data = (await res.json()) as typeof data;
   } catch {
     // Non-JSON answer (proxy / gateway error page) — stay honest about it.
     return { ok: false, code: 'BAD_RESPONSE', message: `Server answered with status ${res.status}. Please retry.` };
   }
+  if (data.ok === true) return { ok: true, message: data.message || 'Done.', code: data.code };
   return {
-    ok: data.ok === true,
-    message: data.message || (data.ok ? 'Done.' : 'Something went wrong. Please retry.'),
+    ok: false,
     code: data.code,
+    message:
+      res.status === 401 || res.status === 403
+        ? explainAuthFailure(res.status, data)
+        : data.message || data.error || 'Something went wrong. Please retry.',
   };
 }
 
 /** Queue a link request from the signed-in parent to the child holding `childCode`. */
-export function requestParentLink(childCode: string, parentUid: string): Promise<ParentLinkResult> {
-  return postJson('/api/parent-link/request', { childCode, parentUid });
+export function requestParentLink(
+  childCode: string,
+  parentUid: string,
+  profile?: Record<string, unknown> | null
+): Promise<ParentLinkResult> {
+  return postJson('/api/parent-link/request', { childCode, parentUid }, profile);
 }
 
 /** Record the student's accept/decline of a pending link request. */
-export function respondParentLink(childUid: string, requestId: string, accept: boolean): Promise<ParentLinkResult> {
-  return postJson('/api/parent-link/respond', { childUid, requestId, accept });
+export function respondParentLink(
+  childUid: string,
+  requestId: string,
+  accept: boolean,
+  profile?: Record<string, unknown> | null
+): Promise<ParentLinkResult> {
+  return postJson('/api/parent-link/respond', { childUid, requestId, accept }, profile);
 }

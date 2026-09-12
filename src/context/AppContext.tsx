@@ -21,6 +21,7 @@ import {
   ResourceItem,
   ChildLinkRequest,
   EnrolledStudent,
+  EnrolledTeacher,
 } from '../types';
 import {
   INITIAL_PROFILES,
@@ -44,6 +45,7 @@ import {
 } from '../data/mockData';
 import { signup, signin, signout, signInWithGoogle, signInWithGithub, restoreLocalSession, clearSession, ensureProfile, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, patchLocalProfileById, SignupPayload, AuthResult } from '../services/authService';
 import { requestParentLink, respondParentLink } from '../services/parentLinkService';
+import { adoptServerSessionFor } from '../services/authService';
 import { VIEW_PARAM, syncViewToUrl, viewFromUrl } from '../lib/viewRoute';
 import { sendAIChatMessage } from '../services/aiService';
 import { validateLinkedId } from '../lib/validate';
@@ -203,8 +205,6 @@ interface AppContextType {
   loginWithGoogle: () => Promise<AuthResult>;
   loginWithGithub: () => Promise<AuthResult>;
   logoutAccount: () => Promise<void>;
-  /** True when the dev-only auto-login signed the developer in (never true in a prod build). */
-  isDevAutoLogin: boolean;
   // Onboarding: true after a brand-new Google sign-in so the app asks role/class
   // before dropping the user on a role-specific dashboard.
   needsOnboarding: boolean;
@@ -245,7 +245,9 @@ interface AppContextType {
   acceptChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
   rejectChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
   addStudentToInstitution: (studentId: string, batchId: string) => Promise<{ ok: boolean; message: string }>;
-  addTeacherToInstitution: (teacherId: string) => boolean;
+  addTeacherToInstitution: (teacherId: string) => Promise<{ ok: boolean; message: string }>;
+  /** Inverse of `addTeacherToInstitution` — removes a roster row. */
+  removeTeacherFromInstitution: (teacherId: string) => { ok: boolean; message: string };
 
   // Tests & CBT Engine
   tests: Test[];
@@ -302,7 +304,12 @@ interface AppContextType {
   ) => void;
   resolveDoubt: (channelId: string, messageId?: string) => void;
   openChatWithTeacher: (subject: SubjectName, teacherName?: string, doubtText?: string, questionRef?: Question) => { ok: boolean; message: string };
-  openChatWithParent: () => void;
+  /**
+   * Student → their linked parent. Opens the existing `student_parent` channel,
+   * creates one from an accepted parent link when there is none, and otherwise
+   * reports exactly what is missing instead of silently doing nothing.
+   */
+  openParentChat: () => Promise<{ ok: boolean; message: string }>;
   /**
    * Open (or create) a direct chat with a real peer by School-Connect ID.
    * Always either opens the conversation or explains why it cannot — never a
@@ -315,7 +322,6 @@ interface AppContextType {
   ) => Promise<{ ok: boolean; message: string }>;
   openClassGroupChat: (subject?: SubjectName) => void;
   addPeerChatByUniqueId: (uniqueId: string) => Promise<{ success: boolean; channelId?: string; message: string }>;
-  openChatWithClassmate: (channelId: string) => void;
   openChatWithTeacherForParent: (teacher: TeacherDirectoryItem) => void;
   openChatWithParentForTeacher: (item: StudentParentDirectoryItem) => void;
   addTeacherChatByUniqueId: (uniqueId: string) => Promise<{ success: boolean; channelId?: string; message: string }>;
@@ -382,8 +388,6 @@ interface AppContextType {
   addAIMessage: (msg: Omit<AIChatMessage, 'id' | 'timestamp'>) => void;
   /** Forget the persisted conversation and start from the greeting again. */
   clearAiChat: () => void;
-  activeAIWeakness: string | null;
-  setActiveAIWeakness: (topic: string | null) => void;
   triggerAIQuickPrompt: (promptText: string) => void;
   isAILoading: boolean;
   setIsAILoading: (loading: boolean) => void;
@@ -691,7 +695,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [isRoleSheetOpen, setIsRoleSheetOpen] = useState(false);
   const [isAIAssistantOpen, setIsAIAssistantOpen] = useState(false);
-  const [activeAIWeakness, setActiveAIWeakness] = useState<string | null>(null);
   // Onboarding flag — true right after a fresh Google sign-in.
   const [needsOnboarding, setNeedsOnboarding] = useState(false);
   // Used by the AI assistant to show a "working..." state while it fetches a
@@ -1939,6 +1942,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               setIsAuthenticated(true);
               setNeedsOnboarding(!isOnboardingComplete(fallback.id));
               if (mounted) setIsAuthLoading(false);
+              void adoptServerSessionFor(fallback);
               return;
             }
           } catch {
@@ -2197,7 +2201,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // this browser, and (b) let a genuine local session (used when no Supabase
   // project is configured) through without re-authenticating.
   // -------------------------------------------------------------------------
-  const [isDevAutoLogin] = useState(false);
   useEffect(() => {
     // Intentionally NO "run once" ref here. React StrictMode mounts, unmounts
     // and remounts effects in development/live preview; a ref guard cancels the
@@ -2280,6 +2283,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               bootResolved = true;
               if (!cancelled) setIsAuthLoading(false);
               console.info('[auth] boot: restored local fallback session in supabase mode');
+              // Re-attach the API credential the login route signed for this
+              // identity (a no-op when the stored token is still valid).
+              void adoptServerSessionFor(fallback);
               return;
             }
           } catch {
@@ -2338,6 +2344,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setCurrentUser(restored);
       setIsAuthenticated(true);
       setNeedsOnboarding(!isOnboardingComplete(restored.id));
+      // Hand the API a credential for this restored session. Without it a
+      // returning (remembered) user was signed in everywhere except the server,
+      // and the first protected button they pressed answered "Invalid or expired
+      // session token." Fire-and-forget: local data works either way.
+      void adoptServerSessionFor(restored);
     }
     setIsAuthLoading(false);
   }, []);
@@ -2802,7 +2813,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (alreadyPending) return { ok: false, message: 'Request already sent. Waiting for the student to accept.' };
 
     if (getStorageModeFromConfig() === 'supabase') {
-      const res = await requestParentLink(cleanId, currentUser.id);
+      const res = await requestParentLink(cleanId, currentUser.id, currentUser as unknown as Record<string, unknown>);
       if (res.ok) {
         // Optimistic copy — the server copy is authoritative and arrives on
         // the next profile load; this keeps the UI truthful right now.
@@ -2862,7 +2873,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!req) return { ok: false, message: 'This request no longer exists. It may already be handled.' };
 
     if (getStorageModeFromConfig() === 'supabase') {
-      const res = await respondParentLink(currentUser.id, requestId, true);
+      const res = await respondParentLink(currentUser.id, requestId, true, currentUser as unknown as Record<string, unknown>);
       if (res.ok) {
         updateUserProfile({
           incomingChildRequests: (currentUser.incomingChildRequests || []).filter((r) => r.id !== requestId),
@@ -2899,7 +2910,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!req) return { ok: false, message: 'This request no longer exists. It may already be handled.' };
 
     if (getStorageModeFromConfig() === 'supabase') {
-      const res = await respondParentLink(currentUser.id, requestId, false);
+      const res = await respondParentLink(currentUser.id, requestId, false, currentUser as unknown as Record<string, unknown>);
       if (res.ok) {
         updateUserProfile({
           incomingChildRequests: (currentUser.incomingChildRequests || []).filter((r) => r.id !== requestId),
@@ -2989,22 +3000,99 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return { ok: true, message: `Enrolled ${record.studentName} (${cleanId}) into ${batch.name}.` };
   };
 
-  const addTeacherToInstitution = (teacherId: string): boolean => {
-    // `teachers` can still be null on a row hydrated before normalisation, so
-    // read it defensively instead of throwing on `.includes`.
+  /**
+   * Real faculty onboarding, mirroring `addStudentToInstitution`: the ID is
+   * verified against a real profile, the role must actually be a teacher,
+   * duplicates are rejected, and one roster row is written so the Faculty tab
+   * has something true to render (the old version returned a bare boolean and
+   * stored only an ID, so no name ever appeared).
+   */
+  const addTeacherToInstitution = async (
+    teacherId: string
+  ): Promise<{ ok: boolean; message: string }> => {
+    const cleanId = teacherId.trim().toUpperCase();
+    if (!cleanId) return { ok: false, message: 'Enter the teacher’s School-Connect ID.' };
+
+    const roster = institution.enrolledTeachers || [];
     const current = Array.isArray(institution.teachers) ? institution.teachers : [];
-    if (!current.includes(teacherId)) {
-      setInstitution((prev) => {
-        const prevTeachers = Array.isArray(prev.teachers) ? prev.teachers : [];
+    const already =
+      roster.find((r) => (r.teacherId || '').toUpperCase() === cleanId) ||
+      current.find((id) => (id || '').toUpperCase() === cleanId);
+    if (already) return { ok: false, message: `${cleanId} is already on this institution’s faculty roster.` };
+
+    // Verify the teacher exists. Local mode checks the on-device registry;
+    // demo sessions may also onboard from the showcase directory; Supabase mode
+    // checks the real profiles table.
+    type FacultyHit = {
+      name?: string;
+      subject?: string;
+      qualifications?: string;
+      experience?: string;
+      avatar?: string;
+    };
+    let profile: FacultyHit | null = null;
+    if (getStorageModeFromConfig() === 'supabase') {
+      const hit = await findProfileBySchoolConnectId(cleanId);
+      if (!hit) return { ok: false, message: `No account found with ID ${cleanId}.` };
+      if (hit.role !== 'teacher' && hit.role !== 'institution_admin') {
+        return { ok: false, message: `${cleanId} belongs to a ${hit.role} account, not a teacher.` };
+      }
+      profile = hit as unknown as FacultyHit;
+    } else {
+      const local = findLocalProfileBySchoolConnectId(cleanId);
+      if (local) {
+        if (local.role !== 'teacher' && local.role !== 'institution_admin') {
+          return { ok: false, message: `${cleanId} belongs to a ${local.role} account, not a teacher.` };
+        }
+        profile = local as unknown as FacultyHit;
+      } else if (isDemoUser(currentUser)) {
+        const dirHit = TEACHERS_DIRECTORY.find((t) => (t.schoolConnectId || '').toUpperCase() === cleanId);
+        if (!dirHit) return { ok: false, message: `No account found with ID ${cleanId}.` };
+        profile = dirHit as FacultyHit;
+      } else {
         return {
-          ...prev,
-          totalTeachers: prevTeachers.length + 1,
-          teachers: [...prevTeachers, teacherId],
+          ok: false,
+          message: `No account found with ID ${cleanId}. The teacher must register on this device first.`,
         };
-      });
-      return true;
+      }
     }
-    return false;
+
+    const record: EnrolledTeacher = {
+      teacherId: cleanId,
+      teacherName: profile?.name || cleanId,
+      subject: profile?.subject,
+      qualifications: profile?.qualifications,
+      experience: profile?.experience,
+      avatar: profile?.avatar,
+      addedAt: new Date().toISOString(),
+    };
+
+    setInstitution((prev) => {
+      const prevTeachers = Array.isArray(prev.teachers) ? prev.teachers : [];
+      return {
+        ...prev,
+        totalTeachers: prevTeachers.length + 1,
+        teachers: [...prevTeachers, record.teacherId],
+        enrolledTeachers: [...(prev.enrolledTeachers || []), record],
+      };
+    });
+    logAdminAction('add_teacher', 'institution_profile', institution.id, undefined, record, currentUser.id, currentUser.role);
+    return { ok: true, message: `Added ${record.teacherName} (${cleanId}) to the faculty roster.` };
+  };
+
+  /** Remove a faculty member from this institution's roster (the inverse). */
+  const removeTeacherFromInstitution = (teacherId: string): { ok: boolean; message: string } => {
+    const cleanId = teacherId.trim().toUpperCase();
+    const row = (institution.enrolledTeachers || []).find((r) => (r.teacherId || '').toUpperCase() === cleanId);
+    if (!row) return { ok: false, message: `${cleanId} is not on the faculty roster.` };
+    setInstitution((prev) => ({
+      ...prev,
+      totalTeachers: Math.max(0, (Array.isArray(prev.teachers) ? prev.teachers : []).length - 1),
+      teachers: (Array.isArray(prev.teachers) ? prev.teachers : []).filter((id) => (id || '').toUpperCase() !== cleanId),
+      enrolledTeachers: (prev.enrolledTeachers || []).filter((r) => (r.teacherId || '').toUpperCase() !== cleanId),
+    }));
+    logAdminAction('remove_teacher', 'institution_profile', institution.id, row, undefined, currentUser.id, currentUser.role);
+    return { ok: true, message: `${row.teacherName} removed from the faculty roster.` };
   };
 
   // Test Actions
@@ -3642,12 +3730,97 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return { ok: true, message: exact ? 'opened' : `No ${subject} faculty chat — routed via “${chan.title}”.` };
   };
 
-  const openChatWithParent = () => {
-    const chan = channels.find((c) => c.type === 'student_parent');
-    if (chan) {
-      setActiveChannelId(chan.id);
+  /**
+   * Internal building block for `openParentChat` (the published entry point).
+   * Student → their linked parent.
+   *
+   * This used to be `() => void` and silently did nothing whenever no
+   * `student_parent` channel happened to exist — i.e. for every student who had
+   * never been added by a teacher first. A button wired to it could only ever
+   * look broken. It now opens the existing channel, CREATES one from an accepted
+   * parent link when there is none, and otherwise says exactly what is missing.
+   */
+  const openChatWithParent = (): { ok: boolean; message: string } => {
+    const existing = channels.find((c) => c.type === 'student_parent');
+    if (existing) {
+      setActiveChannelId(existing.id);
       setCurrentView('doubt-chat');
+      return { ok: true, message: `Chat with ${existing.title} opened.` };
     }
+
+    // An accepted parent link carries everything needed to start the chat.
+    const accepted = (currentUser.incomingChildRequests || []).find(
+      (r) => r.status === 'accepted' && (r.parentSchoolConnectId || r.parentId)
+    );
+    if (accepted?.parentSchoolConnectId) {
+      // Reuse the generic peer opener: it resolves the real profile (name +
+      // avatar) by School-Connect ID in both modes and reconciles the channel so
+      // the parent actually sees it.
+      return {
+        ok: true,
+        message: 'Opening the chat with your parent…',
+        // The caller awaits `openDirectChat` for the real result; see
+        // `openParentChat()` below which chains the two.
+        pendingParentId: accepted.parentSchoolConnectId,
+      } as { ok: boolean; message: string };
+    }
+    if (accepted?.parentName) {
+      const chanId = 'chan_parent_' + Date.now();
+      const channel: ChatChannel = {
+        id: chanId,
+        type: 'student_parent',
+        title: accepted.parentName,
+        subtitle: 'Parent',
+        participantIds: [currentUser.id, accepted.parentId].filter(Boolean) as string[],
+        participantSchoolConnectIds: [currentUser.schoolConnectId, accepted.parentSchoolConnectId].filter(
+          Boolean
+        ) as string[],
+        avatar: 'https://api.dicebear.com/7.x/bottts/svg?seed=' + (accepted.parentId || accepted.parentName),
+        lastMessage: 'Chat started.',
+        lastMessageTime: 'Just now',
+        unreadCount: 0,
+      };
+      setChannels((prev) => [channel, ...prev]);
+      setChatMessages((prev) => ({
+        ...prev,
+        [chanId]: [
+          {
+            id: 'msg_init_' + Date.now(),
+            channelId: chanId,
+            senderId: currentUser.id,
+            senderName: currentUser.name,
+            senderRole: currentUser.role,
+            senderAvatar: currentUser.avatar,
+            text: `Hi ${accepted.parentName}, this is ${currentUser.name}.`,
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            sentAtIso: new Date().toISOString(),
+          },
+        ],
+      }));
+      setActiveChannelId(chanId);
+      setCurrentView('doubt-chat');
+      return { ok: true, message: `Chat with ${accepted.parentName} started.` };
+    }
+
+    return {
+      ok: false,
+      message:
+        'No parent is linked to your account yet. Ask them to sign in as a Parent and send a link request with your School-Connect ID (' +
+        (currentUser.schoolConnectId || 'your ID') +
+        '); you will see it here to accept.',
+    };
+  };
+
+  /**
+   * Async wrapper the UI actually calls: opens the parent chat, creating the
+   * channel through the peer resolver when we only have their School-Connect ID.
+   */
+  const openParentChat = async (): Promise<{ ok: boolean; message: string }> => {
+    const first = openChatWithParent() as { ok: boolean; message: string; pendingParentId?: string };
+    if (first.pendingParentId) {
+      return openDirectChat(first.pendingParentId, undefined, `Hi! This is ${currentUser.name}.`);
+    }
+    return first;
   };
 
   const openDirectChat = async (
@@ -3742,11 +3915,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setActiveChannelId(chan.id);
       setCurrentView('doubt-chat');
     }
-  };
-
-  const openChatWithClassmate = (channelId: string) => {
-    setActiveChannelId(channelId);
-    setCurrentView('doubt-chat');
   };
 
   /**
@@ -4350,7 +4518,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         loginWithGoogle,
         loginWithGithub,
         logoutAccount,
-        isDevAutoLogin,
         needsOnboarding,
         completeOnboarding,
         isAuthModalOpen,
@@ -4368,6 +4535,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         rejectChildLinkRequest,
         addStudentToInstitution,
         addTeacherToInstitution,
+        removeTeacherFromInstitution,
         tests,
         activeTest,
         startCBTTest,
@@ -4408,11 +4576,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         chatRealtimeStatus,
         resolveDoubt,
         openChatWithTeacher,
-        openChatWithParent,
+        openParentChat,
         openDirectChat,
         openClassGroupChat,
         addPeerChatByUniqueId,
-        openChatWithClassmate,
         openChatWithTeacherForParent,
         openChatWithParentForTeacher,
         addTeacherChatByUniqueId,
@@ -4441,8 +4608,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         aiMessages,
         clearAiChat,
         addAIMessage,
-        activeAIWeakness,
-        setActiveAIWeakness,
         triggerAIQuickPrompt,
         isAILoading,
         setIsAILoading,

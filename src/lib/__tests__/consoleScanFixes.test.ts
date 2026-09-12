@@ -24,21 +24,29 @@ const code = (text: string): string =>
 
 // ---------------------------------------------------------------------------
 // P0: Supabase-mode scoring/answer endpoints must carry the session token.
-// The submit + pyq-check fetches omitted authJsonHeaders(), so every call
-// answered 401 ("We could not score this attempt" / "Answer check failed").
+// The submit + pyq-check fetches originally omitted auth entirely, so every
+// call answered 401 ("We could not score this attempt" / "Answer check
+// failed"). They now go through authorizedFetch(), which is strictly stronger
+// than the old authJsonHeaders() fix: it attaches whichever credential this
+// login actually has (Supabase JWT *or* the server-minted app session) and
+// transparently refreshes + retries once on a 401 instead of surfacing it.
 // ---------------------------------------------------------------------------
 describe('authed API calls carry the Supabase session', () => {
-  it('CBT submit uses authJsonHeaders()', () => {
+  it('CBT submit goes through authorizedFetch()', () => {
     const src = code(read('src', 'components', 'test-engine', 'CBTTestEngine.tsx'));
-    expect(src).toContain('authJsonHeaders()');
-    // The old bare-JSON header on the submit POST must not come back.
-    expect(src).not.toMatch(/\/api\/tests\/\$\{activeTest\.id\}\/submit[\s\S]{0,200}headers: \{\s*'Content-Type'/);
+    expect(src).toMatch(/authorizedFetch\(\s*`\/api\/tests\/\$\{activeTest\.id\}\/submit`/);
+    // A 401 must be explained, not swallowed into a generic failure string.
+    expect(src).toContain('explainAuthFailure');
+    // The submit POST must never go back to a bare fetch (Content-Type only,
+    // no credential) — that is what produced the original 401s.
+    expect(src.replace(/authorizedFetch/g, '@AUTH@')).not.toMatch(/\bfetch\(\s*`\/api\/tests\//);
   });
 
-  it('PYQ check uses authJsonHeaders()', () => {
+  it('PYQ check goes through authorizedFetch()', () => {
     const src = code(read('src', 'components', 'pyq', 'PYQExplorer.tsx'));
-    expect(src).toContain('authJsonHeaders()');
-    expect(src).not.toMatch(/\/api\/pyq\/check[\s\S]{0,200}headers: \{\s*'Content-Type'/);
+    expect(src).toMatch(/authorizedFetch\(\s*'\/api\/pyq\/check'/);
+    expect(src).toContain('explainAuthFailure');
+    expect(src.replace(/authorizedFetch/g, '@AUTH@')).not.toMatch(/\bfetch\(\s*'\/api\/pyq\/check'/);
   });
 
   it('authJsonHeaders() attaches a Bearer token when a session exists', async () => {

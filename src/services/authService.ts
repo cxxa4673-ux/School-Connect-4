@@ -59,6 +59,13 @@ import {
   resolveProfileName,
   shouldReplaceStoredName,
 } from '../lib/profileName';
+import {
+  absorbServerAuthPayload,
+  clearStoredServerSession,
+  mintServerSession,
+  readStoredServerSession,
+  serverTokenIsValid,
+} from '../lib/appSessionClient';
 
 const SESSION_KEY = 'sc_auth_session';
 const PENDING_SIGNUP_KEY = 'sc_pending_signup';
@@ -113,6 +120,74 @@ export function clearSession(): void {
   } catch {
     /* ignore */
   }
+  // The API credential belongs to the same login — dropping one without the
+  // other left a signed-out browser still able to call protected endpoints.
+  clearStoredServerSession();
+}
+
+// ---------------------------------------------------------------------------
+// Server session (the API credential)
+//
+// Every protected endpoint needs a bearer token. Supabase mode gets one from
+// supabase-js; every other login — a backend-less deployment, a Google/phone
+// fallback, an OTP login whose Supabase exchange failed — gets one the SERVER
+// signed for the identity it just verified. Keeping that in step with the app
+// session is what stops a visibly signed-in user from being told their session
+// is invalid the moment they press a button that talks to the API.
+// ---------------------------------------------------------------------------
+
+/** The non-secret slice of a profile the server is willing to keep. */
+function sessionProfilePayload(profile: UserProfile): Record<string, unknown> {
+  const p = profile as unknown as Record<string, unknown>;
+  const keys = [
+    'id', 'name', 'email', 'phone', 'role', 'accountType', 'schoolConnectId', 'avatar',
+    'targetExam', 'standardClass', 'subject', 'subjects', 'institutionId',
+    'institutionName', 'linkedChildIds', 'purchasedItems', 'createdAt',
+  ];
+  const out: Record<string, unknown> = {};
+  for (const k of keys) if (p[k] !== undefined && p[k] !== null) out[k] = p[k];
+  return out;
+}
+
+/**
+ * Make sure the API has a credential for this signed-in profile.
+ *
+ * Best effort and never fatal: with no server reachable the app still runs on
+ * local data exactly as before. `credentials` (email + password) lets a
+ * backend-less deployment register/verify the account properly; without them we
+ * fall back to adopting the profile this device is already signed in as.
+ */
+export async function syncServerSession(
+  profile: UserProfile | null | undefined,
+  opts: { credentials?: { email: string; password: string }; kind?: 'signup' | 'signin' } = {}
+): Promise<boolean> {
+  if (!profile) return false;
+  try {
+    const slim = sessionProfilePayload(profile);
+    const creds = opts.credentials;
+    const result = creds
+      ? await mintServerSession({
+          [opts.kind === 'signup' ? 'signup' : 'signin']: {
+            email: creds.email,
+            password: creds.password,
+            profile: slim,
+          },
+          profile: slim,
+          remember: rememberMe,
+        } as Parameters<typeof mintServerSession>[0])
+      : await mintServerSession({ profile: slim, remember: rememberMe });
+    return result.ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Store a session a login route already returned (Google / phone / OTP / dev). */
+export function absorbLoginServerSession(payload: unknown, profile?: UserProfile | null): boolean {
+  return absorbServerAuthPayload(payload, {
+    remember: rememberMe,
+    profile: profile ? sessionProfilePayload(profile) : null,
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -739,6 +814,10 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
   const profile = buildProfile(payload);
   await saveDemoAccount(email, profile, payload.password, existing, false);
   writePendingSignup(email, payload.name, payload.role, payload.accountType);
+  // Register the account on the server too, so the API knows this login exists
+  // (and so the protected endpoints have a credential once the code is
+  // redeemed). Best effort — an unreachable server must not block sign-up.
+  await syncServerSession(profile, { credentials: { email, password: payload.password }, kind: 'signup' });
   const code = issueLocalConfirmationCode(email);
   return { ok: true, needsConfirmation: true, devOtp: code };
 }
@@ -794,6 +873,10 @@ export async function signin(email: string, password: string): Promise<AuthResul
         if (session?.mode === 'local' && session?.profile?.id === record.profile.id) {
           await saveDemoAccount(cleanEmail, session.profile as UserProfile, password, record);
           writeSession(JSON.stringify({ ...session, email: cleanEmail }));
+          await syncServerSession(session.profile as UserProfile, {
+            credentials: { email: cleanEmail, password },
+            kind: 'signin',
+          });
           return { ok: true, user: session.profile as UserProfile };
         }
       } catch {
@@ -801,6 +884,9 @@ export async function signin(email: string, password: string): Promise<AuthResul
       }
     }
     writeSession(JSON.stringify({ mode: 'local', profile: record.profile, email: cleanEmail }));
+    // The API credential for this login. Without it every protected button in a
+    // backend-less deployment answered "Invalid or expired session token."
+    await syncServerSession(record.profile, { credentials: { email: cleanEmail, password }, kind: 'signin' });
     return { ok: true, user: record.profile };
   }
 
@@ -821,6 +907,7 @@ export async function signin(email: string, password: string): Promise<AuthResul
         const profile = session.profile as UserProfile;
         // Re-register so the next sign-out is not the last chance to get back in.
         await saveDemoAccount(cleanEmail, profile, password);
+        await syncServerSession(profile, { credentials: { email: cleanEmail, password }, kind: 'signin' });
         return { ok: true, user: profile };
       }
     } catch {
@@ -882,6 +969,7 @@ async function exchangeFirebaseGoogleSession(
   if (!idToken || getStorageMode() !== 'supabase') {
     rememberLocalGoogleAccount(localProfile);
     writeSession(JSON.stringify({ mode: 'local', profile: localProfile, email: localProfile.email || `google:${googleUser.uid}` }));
+    await syncServerSession(localProfile);
     return { ok: true, user: localProfile };
   }
 
@@ -900,6 +988,9 @@ async function exchangeFirebaseGoogleSession(
           newAccount?: boolean;
           supabaseTokenHash?: string | null;
           supabaseRedirectTo?: string | null;
+          appToken?: string | null;
+          appRefreshToken?: string | null;
+          appTokenExpiresAt?: number | null;
         }
       | null;
 
@@ -910,6 +1001,7 @@ async function exchangeFirebaseGoogleSession(
       // 503 / server gap: degrade to the local session instead of locking out.
       rememberLocalGoogleAccount(localProfile);
       writeSession(JSON.stringify({ mode: 'local', profile: localProfile, email: localProfile.email || `google:${googleUser.uid}` }));
+      await syncServerSession(localProfile);
       return { ok: true, user: localProfile };
     }
 
@@ -936,6 +1028,13 @@ async function exchangeFirebaseGoogleSession(
       }
     }
 
+    // The server verified this Google identity, so it also signed an app
+    // session for it. Storing that is what keeps a Google user authenticated to
+    // the API when the Supabase magic-link exchange below fails or is absent —
+    // previously they were signed in everywhere except the endpoints, and every
+    // protected button answered "Invalid or expired session token."
+    absorbLoginServerSession(payload, profile);
+
     // Keep the local session as a fallback cache (used when Supabase is not
     // configured server-side, i.e. no token hash came back).
     if (!payload.supabaseTokenHash) {
@@ -947,6 +1046,7 @@ async function exchangeFirebaseGoogleSession(
     // Network/bridge unavailable — keep the local app session.
     rememberLocalGoogleAccount(localProfile);
     writeSession(JSON.stringify({ mode: 'local', profile: localProfile, email: localProfile.email || `google:${googleUser.uid}` }));
+    await syncServerSession(localProfile);
     return { ok: true, user: localProfile };
   }
 }
@@ -1331,6 +1431,28 @@ export function restoreLocalSession(): UserProfile | null {
 /** Persist a local session for a profile (local/no-backend mode and tests). */
 export function createLocalDevSession(profile: UserProfile): void {
   writeSession(JSON.stringify({ mode: 'local', profile, email: profile.email }));
+  // Fire-and-forget: the caller stays synchronous, but the API still learns
+  // about the session so protected endpoints accept it.
+  void syncServerSession(profile);
+}
+
+/**
+ * Adopt a restored local session with the API.
+ *
+ * Called once on boot when the app wakes up already signed in (a remembered
+ * session, a Google/phone fallback, or an account created before the server
+ * registry existed). Without it a returning user had a token-less session and
+ * hit "Invalid or expired session token." on the first protected button they
+ * pressed — the exact complaint this whole path exists to remove.
+ */
+export async function adoptServerSessionFor(profile: UserProfile | null): Promise<boolean> {
+  if (!profile?.id) return false;
+  // Already holding a valid token for THIS account? Then there is nothing to do
+  // — posting on every boot meant a network round-trip per page load (and a new
+  // server record write) for a session that was perfectly good.
+  const existing = readStoredServerSession();
+  if (existing && serverTokenIsValid(existing) && existing.userId === profile.id) return true;
+  return syncServerSession(profile);
 }
 
 // ---------------------------------------------------------------------------
@@ -1690,10 +1812,20 @@ export async function verifyLoginOtp(
     // Supabase is configured) to establish a real, persistent Supabase session.
     supabaseTokenHash?: string | null;
     supabaseRedirectTo?: string | null;
+    // The server's own signed session — always present, and the ONLY credential
+    // a phone OTP login or a backend-less deployment gets.
+    appToken?: string | null;
+    appRefreshToken?: string | null;
+    appTokenExpiresAt?: number | null;
   }>('/api/auth/verify-login-otp', { identifier, otp: code, channel });
 
   if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
   if (data.ok === false) return { ok: false, error: data.error || 'Invalid or expired login code.' };
+
+  // Store the app session the server signed for this verified identity BEFORE
+  // the Supabase exchange (which can fail silently) so the API credential never
+  // depends on it.
+  absorbLoginServerSession(data, data.user ?? null);
 
   // Exchange the server-minted, single-use token for a real Supabase session.
   // This is the secure replacement for "signInWithPassword with a dummy
@@ -1766,6 +1898,11 @@ export async function verifyEmailOtp(email: string, code: string): Promise<AuthR
   writeDemoAccounts(accounts);
   writeSession(JSON.stringify({ mode: 'local', profile: record.profile, email: cleanEmail }));
   clearPendingSignup(cleanEmail);
+  // The account is confirmed, so the API may now vouch for it too. Sign-up
+  // already registered it with its password (and stored the session); this call
+  // covers the legacy path where the record predates the server registry, and
+  // re-mints a token if the earlier one was dropped.
+  await syncServerSession(record.profile);
   return { ok: true, user: record.profile };
 }
 

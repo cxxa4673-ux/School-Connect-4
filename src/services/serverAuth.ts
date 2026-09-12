@@ -1,32 +1,44 @@
 /**
- * Shared helper: attach the caller's Supabase session to same-origin API calls.
+ * Shared helper: attach the caller's session to same-origin API calls.
  *
- * Several server endpoints (AI, parent-link, purchase, scoring) require a
- * signed-in user so abuse is attributable. The SPA holds its session in
- * localStorage (supabase-js default); this reads the access token (if any) and
- * returns JSON headers carrying it. No session → plain JSON headers, and the
- * server answers 401 which each caller surfaces honestly.
+ * Several server endpoints (AI, parent-link, purchase, scoring, uploads) require
+ * a signed-in user so abuse is attributable. This module is the ONE place that
+ * decides which credential the browser sends, and it now has two, in order:
+ *
+ *   1. the Supabase access token (real backend → real JWT, RLS-scoped);
+ *   2. the server's own app session (`scs1.…`), minted by whichever login route
+ *      verified the identity — see `src/lib/appSessionClient.ts` and
+ *      `src/server/appSession.ts`.
  *
  * WHY THERE IS MORE THAN "JUST READ THE TOKEN"
  * --------------------------------------------
- * The app-level session (sc_auth_session) and the Supabase session are two
- * different things. A user can look fully signed in (avatar, sidebar, streak)
- * while the Supabase JWT those endpoints need is missing or expired — the
- * login flows tolerate a failed Google/OTP → Supabase exchange with only a
- * console.warn, and a token that expired while the tab slept is never
- * proactively refreshed. That combination is what produced the confusing
- * "AI features ke liye sign-in zaroori hai" for a visibly logged-in user.
+ * The app-level session (sc_auth_session) and the credential the API accepts are
+ * two different things. A user can look fully signed in (avatar, sidebar, streak)
+ * while the token those endpoints need is missing or expired — the login flows
+ * tolerate a failed Google/OTP → Supabase exchange with only a console.warn, and
+ * a token that expired while the tab slept is never proactively refreshed. That
+ * combination is what produced "Invalid or expired session token." on buttons for
+ * a visibly logged-in user, and "AI features ke liye sign-in zaroori hai" for the
+ * AI ones.
  *
- * So this module now:
- *   1. refreshes an EXPIRED session quietly before handing out the token
- *      (getSession() does not reliably do this on every supabase-js version);
- *   2. offers authorizedFetch(), which on a 401 forces ONE refreshSession()
- *      and retries — healing the "token expired in flight / rotated elsewhere"
- *      case without any user-visible error.
+ * So this module:
+ *   1. refreshes an EXPIRED Supabase session quietly before handing out a token;
+ *   2. falls back to (and silently re-mints) the app session;
+ *   3. offers authorizedFetch(), which on a 401 forces ONE recovery — a Supabase
+ *      refreshSession() and/or an app-session re-mint — and retries, healing the
+ *      "token expired in flight / rotated elsewhere / server restarted" cases
+ *      without any user-visible error.
  */
 
+import {
+  ensureServerToken,
+  getServerTokenSync,
+  readStoredServerSession,
+  recoverServerToken,
+} from '../lib/appSessionClient';
+
 /** The current Supabase session, refreshed if its access token has expired. */
-async function currentSession(): Promise<import('@supabase/supabase-js').Session | null> {
+async function currentSupabaseSession(): Promise<import('@supabase/supabase-js').Session | null> {
   try {
     const { getSupabase } = await import('../lib/supabase');
     const supabase = getSupabase();
@@ -43,7 +55,7 @@ async function currentSession(): Promise<import('@supabase/supabase-js').Session
         const { data: refreshed } = await supabase.auth.refreshSession();
         session = refreshed.session ?? session;
       } catch {
-        /* keep the session we have — the server will 401 and callers speak up */
+        /* keep the session we have — the app session below may still cover us */
       }
     }
     return session;
@@ -52,9 +64,44 @@ async function currentSession(): Promise<import('@supabase/supabase-js').Session
   }
 }
 
-/** The caller's Supabase access token, or null when signed out / unconfigured. */
+/**
+ * The credential to send as `Authorization: Bearer …`, or null when signed out.
+ *
+ * Supabase first (it is the stronger credential — RLS trusts it), then the
+ * server's own app session, which is what a backend-less deployment, a Google /
+ * phone fallback login, or a slept-through JWT expiry leaves the user with.
+ */
 export async function getAccessToken(): Promise<string | null> {
-  return (await currentSession())?.access_token ?? null;
+  const supabaseToken = (await currentSupabaseSession())?.access_token ?? null;
+  if (supabaseToken) return supabaseToken;
+  return (await ensureServerToken()) ?? getServerTokenSync();
+}
+
+/** The token we already hold, without waiting on a refresh (sync callers). */
+export function getAccessTokenSync(): string | null {
+  return getServerTokenSync();
+}
+
+/**
+ * The profile this browser is signed in as, for session recovery.
+ *
+ * Imported lazily: `authService` sits at the top of the auth import graph and a
+ * static edge back from here would make the module order fragile. Returns null
+ * whenever there is no app session to read (pure Supabase logins), which is
+ * fine — those recover through `refreshSession()` instead.
+ */
+async function currentProfile(): Promise<Record<string, unknown> | null> {
+  try {
+    const mod = (await import('./authService')) as {
+      readSession: () => string | null;
+    };
+    const raw = mod.readSession();
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { mode?: string; profile?: Record<string, unknown> };
+    return parsed?.profile && typeof parsed.profile === 'object' ? parsed.profile : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function authJsonHeaders(): Promise<Record<string, string>> {
@@ -64,17 +111,60 @@ export async function authJsonHeaders(): Promise<Record<string, string>> {
     : { 'Content-Type': 'application/json' };
 }
 
+/** True when the browser holds ANY credential the API can accept. */
+export function hasAnySessionToken(): boolean {
+  return Boolean(getServerTokenSync());
+}
+
 /**
- * fetch() that carries the Supabase session and self-heals a stale one.
- *
- * First attempt uses the stored (refreshed-if-expired) token. On a 401 we
- * force ONE refreshSession() and retry — the stored token may have been
- * rotated in another tab or invalidated server-side while a valid refresh
- * token still exists. If the retry also 401s (or no session could be minted),
- * the original 401 response is returned and the CALLER turns it into the
- * honest, actionable message — this helper never hides the outcome.
+ * Which credential would be sent right now? Used by the login doctor so a
+ * "why is this button 401ing?" question has a factual answer instead of a guess.
  */
-export async function authorizedFetch(url: string, init: RequestInit = {}): Promise<Response> {
+export async function sessionDiagnostics(): Promise<{
+  kind: 'supabase' | 'app-session' | 'none';
+  appSessionStored: boolean;
+  appSessionExpired: boolean;
+  canRecover: boolean;
+}> {
+  const stored = readStoredServerSession();
+  const supabaseToken = (await currentSupabaseSession())?.access_token ?? null;
+  if (supabaseToken) {
+    return {
+      kind: 'supabase',
+      appSessionStored: Boolean(stored?.token),
+      appSessionExpired: Boolean(stored?.expiresAt && stored.expiresAt <= Date.now()),
+      canRecover: true,
+    };
+  }
+  return {
+    kind: stored?.token ? 'app-session' : 'none',
+    appSessionStored: Boolean(stored?.token),
+    appSessionExpired: Boolean(stored?.expiresAt && stored.expiresAt <= Date.now()),
+    canRecover: Boolean(stored?.refreshToken),
+  };
+}
+
+/**
+ * fetch() that carries a session and self-heals a stale one.
+ *
+ * First attempt uses the best stored credential. On a 401 we force ONE recovery
+ * — a Supabase refreshSession(), and/or re-minting the app session from its
+ * refresh token or from the profile the app is already showing — and retry. The
+ * stored token may have been rotated in another tab, invalidated server-side, or
+ * simply outlived its 12 hours while the laptop slept.
+ *
+ * If the retry also 401s (or nothing could be minted), the ORIGINAL 401 response
+ * is returned and the CALLER turns it into the honest, actionable message — this
+ * helper never hides the outcome, and never invents a success.
+ *
+ * `profile` is optional: passing the signed-in profile lets a backend-less
+ * deployment re-adopt its session instead of forcing a re-login.
+ */
+export async function authorizedFetch(
+  url: string,
+  init: RequestInit = {},
+  opts: { profile?: Record<string, unknown> | null } = {}
+): Promise<Response> {
   const headers = new Headers(init.headers);
   if (!headers.has('Content-Type') && typeof init.body === 'string') {
     headers.set('Content-Type', 'application/json');
@@ -82,21 +172,101 @@ export async function authorizedFetch(url: string, init: RequestInit = {}): Prom
   const token = await getAccessToken();
   if (token) headers.set('Authorization', `Bearer ${token}`);
 
-  let res = await fetch(url, { ...init, headers });
+  let res: Response;
+  try {
+    res = await fetch(url, { ...init, headers });
+  } catch (err) {
+    // A dead network is not a 401 — hand the caller a response-shaped failure it
+    // can report honestly instead of letting `fetch failed` reach the UI.
+    throw err;
+  }
 
-  if (res.status === 401) {
+  if (res.status !== 401) return res;
+
+  // --- one recovery attempt -------------------------------------------------
+  let fresh: string | null = null;
+  try {
+    const { getSupabase } = await import('../lib/supabase');
+    const supabase = getSupabase();
+    if (supabase) {
+      const { data } = await supabase.auth.refreshSession();
+      const supaToken = data.session?.access_token;
+      if (supaToken && supaToken !== token) fresh = supaToken;
+    }
+  } catch {
+    /* no Supabase here — the app session is the only credential */
+  }
+  if (!fresh) {
+    fresh = await recoverServerToken(opts.profile ?? (await currentProfile()));
+  }
+
+  if (fresh && fresh !== token) {
+    headers.set('Authorization', `Bearer ${fresh}`);
     try {
-      const { getSupabase } = await import('../lib/supabase');
-      const supabase = getSupabase();
-      const { data } = (await supabase?.auth.refreshSession()) ?? { data: { session: null } };
-      const fresh = data.session?.access_token;
-      if (fresh && fresh !== token) {
-        headers.set('Authorization', `Bearer ${fresh}`);
-        res = await fetch(url, { ...init, headers });
-      }
+      res = await fetch(url, { ...init, headers });
     } catch {
       /* fall through with the original 401 */
     }
   }
   return res;
+}
+
+/**
+ * Turn a 401 body into a message a person can act on.
+ *
+ * The server now distinguishes the causes (SESSION_EXPIRED,
+ * SERVER_AUTH_NOT_CONFIGURED, AUTH_UPSTREAM_UNAVAILABLE …). Flattening all of
+ * them into "session expired" is what sent users on a pointless logout loop for
+ * a problem that was on the server, so callers use this instead of guessing.
+ */
+export function explainAuthFailure(
+  status: number,
+  body: unknown,
+  /**
+   * Caller's own wording for an *uncoded* 401/403. The AI services have a
+   * specific message for "your session never reached the AI backend"; without
+   * this hook they would fall back to the server's bare diagnostic text
+   * ("unauthorized", "nope"), which tells a student nothing to do.
+   */
+  unauthorizedFallback?: string
+): string {
+  const data = (body && typeof body === 'object' ? body : {}) as {
+    code?: string;
+    message?: string;
+    error?: string;
+  };
+  const text = data.message || data.error || '';
+  switch (data.code) {
+    case 'SERVER_AUTH_NOT_CONFIGURED':
+      // The deployer detail (which variables are missing, plus the server's own
+      // explanation) belongs in the console, not in a student's error toast —
+      // rendered copy must stay actionable for the person who cannot fix a
+      // server config. The user still gets an honest, non-blaming message.
+      console.warn('[serverAuth] SERVER_AUTH_NOT_CONFIGURED:', text || 'server cannot verify logins');
+      return (
+        'Is kaam ke liye server par login verify karne ki service chalu nahi hai. ' +
+        'Aapka account theek hai — email/OTP ya Google se sign in karein, ya thodi der me dobara koshish karein.'
+      );
+    case 'AUTH_UPSTREAM_UNAVAILABLE':
+      return 'Login service abhi jawab nahi de rahi. Aapka session theek hai — thodi der me dobara koshish karein.';
+    case 'SESSION_EXPIRED':
+      return 'Aapka session samay pura hone se khatm ho gaya. Kripya dobara sign in karein.';
+    case 'SESSION_MISSING':
+      return 'Ye kaam karne ke liye sign in zaroori hai. Sign in karke dobara koshish karein.';
+    case 'SESSION_INVALID':
+      return 'Session token maany nahi hai. Logout karke dobara sign in karein.';
+    default:
+      if (status === 401 || status === 403) {
+        // No `code` means the server only sent a diagnostic string. That is
+        // detail for whoever is debugging, not guidance for the person staring
+        // at the screen — authorizedFetch() has already refreshed and retried
+        // once, so reaching here means a real re-login is needed. Say so.
+        if (text) console.warn(`[serverAuth] ${status} from server:`, text);
+        return (
+          unauthorizedFallback ||
+          'Sign in session verify nahi ho paya. Logout karke dobara sign-in karein (Google ya email/phone OTP se).'
+        );
+      }
+      return text || `Request fail hui (HTTP ${status}).`;
+  }
 }

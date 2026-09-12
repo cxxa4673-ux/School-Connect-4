@@ -1,7 +1,7 @@
 // Client wrapper for the server's AI Study Tools endpoint (POST /api/freeai/study).
 // The free.ai key never reaches the browser — this only calls a same-origin route.
 
-import { authorizedFetch } from './serverAuth';
+import { authorizedFetch, explainAuthFailure } from './serverAuth';
 import type { StudyLanguageId, StudyToolId } from '../lib/studyTools';
 import { AI_UNAVAILABLE, forViewer } from '../lib/userFacingError';
 
@@ -40,9 +40,25 @@ export interface StudyToolInput {
   count?: number;
 }
 
+/**
+ * What a student reads when a study-tool call is rejected for auth reasons and
+ * the server gave no machine-readable cause.
+ */
+const AI_SIGNIN_FAILURE =
+  'AI features ke liye valid sign-in zaroori hai. Aap app me ho, par session AI tak nahi pahuncha — logout karke dobara sign-in karein (Google ya email/phone OTP se).';
+
 /** Turn an HTTP failure into something a student can act on. */
 function messageFor(status: number, payload: unknown): string {
-  const serverMessage = (payload as { error?: string; message?: string } | null)?.error;
+  const body = payload as { error?: string; message?: string; code?: string } | null;
+  const serverMessage = body?.error;
+  // A session/auth verdict is the server's to explain — it knows whether the
+  // token expired or the deployment simply cannot verify logins yet. When it
+  // sends no code, AI_SIGNIN_FAILURE keeps the message actionable: the app
+  // session can exist while the credential the AI backend needs never arrived,
+  // and authorizedFetch() has already refreshed + retried once before this.
+  if (status === 401 || status === 403 || body?.code === 'SERVER_AUTH_NOT_CONFIGURED') {
+    return explainAuthFailure(status, payload, AI_SIGNIN_FAILURE);
+  }
   if (status === 503) {
     return forViewer(
       'AI Study Tools is band hai: FREEAI_API_KEY server par set nahi hai (.env me daal kar server restart karein).',
@@ -51,14 +67,6 @@ function messageFor(status: number, payload: unknown): string {
   }
   if (status === 429) {
     return 'Bahut saare requests ho gaye — thodi der baad try karein.';
-  }
-  if (status === 401) {
-    // NOT just "not signed in": the app session can exist while the Supabase
-    // session it needs is missing/expired (e.g. a login whose Google/OTP →
-    // Supabase exchange failed silently). authorizedFetch() already retried
-    // once with a fresh token — reaching here means re-login is genuinely
-    // required, so say that instead of a wall of confusion.
-    return 'AI features ke liye valid sign-in zaroori hai. Aap app me ho, par session AI tak nahi pahuncha — logout karke dobara sign-in karein (Google ya email/phone OTP se).';
   }
   if (status === 400) {
     return serverMessage || 'Request galat bheji gayi hai. Topic likh kar dobara try karein.';

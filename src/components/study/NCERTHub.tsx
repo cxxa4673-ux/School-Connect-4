@@ -18,7 +18,7 @@ interface NCERTChapterData {
 }
 
 export const NCERTHub: React.FC = () => {
-  const { triggerAIQuickPrompt } = useApp();
+  const { triggerAIQuickPrompt, launchAIFormulaSheet, ncertResources } = useApp();
 
   const [selectedClass, setSelectedClass] = useState<'Class 12' | 'Class 11'>('Class 12');
   const [selectedSubject, setSelectedSubject] = useState<'Physics' | 'Chemistry' | 'Mathematics' | 'Biology'>('Physics');
@@ -285,7 +285,58 @@ export const NCERTHub: React.FC = () => {
     },
   ];
 
-  const filteredChapters = ncertChapters.filter((c) => {
+  /**
+   * The shared NCERT library lives in AppContext (`ncertResources`, loaded from
+   * the same place every other collection is). This component used to render a
+   * private hardcoded list and ignore it entirely, so chapters that exist in
+   * the app's data never showed up here. Merge the two: local capsules keep
+   * their richer narrative fields, context rows are adapted into the same
+   * shape, and a chapter already present locally is never duplicated.
+   */
+  const localKey = (subject: string, chapterNumber: number | null, title: string) => {
+    // Match on the chapter number when the title carries one ("... (Chapter 9)"),
+    // otherwise fall back to a normalised title so renames don't create dupes.
+    const numInTitle = title.match(/chapter\s*(\d+)/i);
+    const num = chapterNumber ?? (numInTitle ? Number(numInTitle[1]) : null);
+    if (num) return `${subject.toLowerCase()}::${num}`;
+    return `${subject.toLowerCase()}::${title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()}`;
+  };
+
+  const fromContext: NCERTChapterData[] = (ncertResources || [])
+    .map((r) => {
+      const numInTitle = r.chapterTitle.match(/chapter\s*(\d+)/i);
+      const title = numInTitle
+        ? r.chapterTitle
+        : `${r.chapterTitle} (Chapter ${r.chapterNumber})`;
+      return {
+        id: r.id,
+        title,
+        subject: r.subject,
+        classLevel: r.standardClass === 'Class 11' ? ('Class 11' as const) : ('Class 12' as const),
+        // The shared rows carry formulas + key points rather than an editor's
+        // trap note, so surface the read time and derive an honest hint.
+        aiTrapWarning: `NCERT-exam focus: ${r.importantFormulas.length} formulae and ${r.keyPoints.length} key points are directly tested. ~${r.readTimeMinutes} min read.`,
+        readSnippet: r.keyPoints[0] || r.importantFormulas[0] || `${r.chapterTitle} — NCERT ${r.standardClass}.`,
+        highYieldPoints: [...r.importantFormulas, ...r.keyPoints],
+        exemplarProblems: r.exemplarProblems.map((e) => ({
+          question: e.question,
+          // The shared shape stores one worked `solution`; split the final
+          // result from the reasoning only when the author separated them.
+          answer: e.solution.split(/\.\s+/)[0] ? `${e.solution.split(/\.\s+/)[0]}.` : e.solution,
+          explanation: e.solution,
+        })),
+      } satisfies NCERTChapterData;
+    })
+    // Never shadow a locally authored capsule for the same chapter.
+    .filter((r) => {
+      const numInTitle = r.title.match(/chapter\s*(\d+)/i);
+      const key = localKey(r.subject, numInTitle ? Number(numInTitle[1]) : null, r.title);
+      return !ncertChapters.some((c) => localKey(c.subject, null, c.title) === key);
+    });
+
+  const allChapters = [...ncertChapters, ...fromContext];
+
+  const filteredChapters = allChapters.filter((c) => {
     if (c.classLevel !== selectedClass) return false;
     if (c.subject !== selectedSubject) return false;
     if (searchQuery.trim()) {
@@ -308,7 +359,7 @@ export const NCERTHub: React.FC = () => {
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
               NCERT Textbook & Exemplar Hub
             </span>
-            <span className="text-xs text-slate-400 font-mono">{ncertChapters.length} curated chapter capsules (growing)</span>
+            <span className="text-xs text-slate-400 font-mono">{allChapters.length} curated chapter capsules (growing)</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
             Line-by-Line NCERT Highlights & Exemplars
@@ -319,7 +370,7 @@ export const NCERTHub: React.FC = () => {
         </div>
 
         <button
-          onClick={() => triggerAIQuickPrompt('Explain NCERT Chapter 9 Ray Optics line-by-line summary and critical formulas for NEET/JEE.')}
+          onClick={() => launchAIFormulaSheet('NCERT')}
           className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition"
         >
           <Sparkles className="w-4 h-4 text-emerald-200" />
@@ -421,6 +472,13 @@ export const NCERTHub: React.FC = () => {
                   >
                     <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Read Theory</span>
+                  </button>
+                  <button
+                    onClick={() => launchAIFormulaSheet(`NCERT ${ch.title}`)}
+                    className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition"
+                    title="Generate an AI formula sheet for this chapter"
+                  >
+                    Formula Sheet
                   </button>
                   <button
                     onClick={() => triggerAIQuickPrompt(`Generate 5 NCERT Exemplar type questions with detailed solutions for ${ch.title}`)}

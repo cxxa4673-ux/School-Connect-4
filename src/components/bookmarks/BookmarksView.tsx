@@ -34,7 +34,7 @@ const inputCls =
   'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500';
 
 export const BookmarksView: React.FC = () => {
-  const { bookmarks, toggleBookmark, updateBookmark, createTest, startCBTTest, triggerAIQuickPrompt, setCurrentView, currentUser, currentExam } = useApp();
+  const { bookmarks, toggleBookmark, removeBookmark, updateBookmark, createTest, startCBTTest, triggerAIQuickPrompt, setCurrentView, currentUser, currentExam } = useApp();
   const { importQuestionAsCard } = useStudy();
 
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
@@ -150,10 +150,7 @@ export const BookmarksView: React.FC = () => {
     say('ok', 'CSV exported.');
   };
 
-  const removeById = (id: string) => {
-    const row = bookmarks.find((b) => b.id === id);
-    if (row) toggleBookmark(row.question);
-  };
+  const removeById = (id: string) => removeBookmark(id);
 
   const saveNote = (id: string, text: string, tag: string) => {
     updateBookmark(id, { note: text.trim().slice(0, 500), tag: tag || 'Important' });
@@ -383,7 +380,7 @@ export const BookmarksView: React.FC = () => {
                   </div>
 
                   <button
-                    onClick={() => toggleBookmark(q)}
+                    onClick={() => removeBookmark(bookmarkId)}
                     className="text-slate-400 hover:text-rose-400 flex items-center gap-1 text-xs transition shrink-0"
                     title="Remove from bookmarks"
                   >

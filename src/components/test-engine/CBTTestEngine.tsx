@@ -3,7 +3,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, QuestionResponse, TestAttempt, SubjectName } from '../../types';
 import { getWeaknessAnalysis } from '../../services/aiService';
-import { authJsonHeaders } from '../../services/serverAuth';
+import { authorizedFetch, explainAuthFailure } from '../../services/serverAuth';
+import { serverDataPlaneAvailable } from '../../lib/config';
 import confetti from 'canvas-confetti';
 import { Clock, ChevronLeft, ChevronRight, FileText, Send, Layers } from 'lucide-react';
 
@@ -395,26 +396,40 @@ export const CBTTestEngine: React.FC = () => {
 
     // Try SERVER-SIDE evaluation first (answers never leave the server).
     let scoringFailure = 'The scoring service did not return a result.';
+    // A backend-less deployment has no answer key to score against, so asking it
+    // could only produce an error the student cannot act on (it used to answer
+    // 401 "Invalid or expired session token." on every Submit). Skip straight to
+    // the honest local scoring below, which this client CAN do because the
+    // seeded questions carry their key.
+    const serverScoring = serverDataPlaneAvailable();
     try {
-      // The submit endpoint requires the signed-in Supabase session
-      // (requireSupabaseAuth). Without these headers every Supabase-mode
-      // submit answered 401 and the user always saw "We could not score this
-      // attempt" — local mode masked it via the local-scoring fallback below.
-      const res = await fetch(`/api/tests/${activeTest.id}/submit`, {
-        method: 'POST',
-        headers: await authJsonHeaders(),
-        body: JSON.stringify({
-          responses,
-          marksPerQuestion: activeTest.marksPerQuestion ?? 4,
-          negativeMarks: activeTest.negativeMarks ?? 1,
-        }),
-      });
+      if (!serverScoring) throw new Error('__local_scoring__');
+      // The submit endpoint requires a signed-in session. authorizedFetch()
+      // carries whichever credential exists (Supabase JWT or the server's own
+      // app session) and retries once after a refresh, so a token that expired
+      // while the tab slept no longer costs the student their attempt.
+      const res = await authorizedFetch(
+        `/api/tests/${activeTest.id}/submit`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            responses,
+            startedAt: new Date(startTsRef.current).toISOString(),
+            marksPerQuestion: activeTest.marksPerQuestion ?? 4,
+            negativeMarks: activeTest.negativeMarks ?? 1,
+          }),
+        },
+        { profile: currentUser as unknown as Record<string, unknown> }
+      );
       const data = await res.json().catch(() => null);
       // A5.2: the endpoint now answers `{ evaluated: false, code, message }` on
       // every failure path, so we can tell the user exactly what went wrong.
       if (!res.ok || !data?.evaluated) {
         scoringFailure =
-          data?.message || `The scoring service responded with HTTP ${res.status}.`;
+          res.status === 401 || res.status === 403
+            ? explainAuthFailure(res.status, data)
+            : data?.message || `The scoring service responded with HTTP ${res.status}.`;
       } else {
         const r = data.result;
         // Merge the server's verdict into each response: per-question
@@ -467,8 +482,11 @@ export const CBTTestEngine: React.FC = () => {
         clearSaved(activeTest.id);
         return;
       }
-    } catch {
-      scoringFailure = 'Could not reach the scoring service. Check your connection and retry.';
+    } catch (err) {
+      // The deliberate local-mode skip is not a failure — say nothing scary.
+      if ((err as Error)?.message !== '__local_scoring__') {
+        scoringFailure = 'Could not reach the scoring service. Check your connection and retry.';
+      }
     }
 
     // A5.3: local scoring is only honest when THIS client holds the answer key

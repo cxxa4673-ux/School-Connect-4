@@ -13,6 +13,15 @@ import { UserRole, ExamType, TestAttempt, UserProfile, SyllabusChapter, SubjectN
 
 export type { ChatImagePayload } from '../types';
 
+/**
+ * What a student should read when an AI call is rejected for auth reasons and
+ * the server gave no machine-readable cause. `authorizedFetch()` has already
+ * refreshed the credential and retried once by the time this is shown, so the
+ * only remaining fix is a real re-login — say that instead of "unauthorized".
+ */
+const AI_SIGNIN_FAILURE =
+  'AI features ke liye valid sign-in zaroori hai. Logout karke dobara sign-in karein (Google ya email/phone OTP se).';
+
 export interface ProgressReportResponse {
   reportTitle: string;
   generatedDate: string;
@@ -46,7 +55,7 @@ export interface WeaknessAnalysis {
   suggestedRevisionQueue: string[];
 }
 
-import { authorizedFetch } from './serverAuth';
+import { authorizedFetch, explainAuthFailure } from './serverAuth';
 import { deadlineSignal, describeNetworkError, DEFAULT_AI_TIMEOUT_MS } from './requestDeadline';
 
 const JSON_HEADERS = { 'Content-Type': 'application/json' };
@@ -89,14 +98,23 @@ async function postJson<T>(path: string, body: unknown, opts?: { signal?: AbortS
   }
 
   if (!res.ok) {
-    if (res.status === 401) {
-      // authorizedFetch() already retried once with a refreshed token.
-      throw new Error('AI features ke liye valid sign-in zaroori hai. Logout karke dobara sign-in karein (Google ya email/phone OTP se).');
+    if (res.status === 401 || res.status === 403) {
+      // authorizedFetch() already retried once with a refreshed credential, so
+      // this is a genuinely dead session — and explainAuthFailure() says WHICH
+      // kind (expired vs. a server that cannot verify logins at all) instead of
+      // blaming the student for a deployment gap. When the server sent no code
+      // at all, AI_SIGNIN_FAILURE keeps the wording actionable rather than
+      // echoing a bare diagnostic like "unauthorized".
+      throw new Error(explainAuthFailure(res.status, data, AI_SIGNIN_FAILURE));
     }
     if (res.status === 429) {
       throw new Error('Bahut saare requests ho gaye — thodi der baad try karein.');
     }
-    const message = (data as { message?: string } | null)?.message || (data as { error?: string } | null)?.error;
+    const body = data as { message?: string; error?: string; code?: string } | null;
+    if (body?.code === 'SERVER_AUTH_NOT_CONFIGURED' || body?.code === 'AUTH_UPSTREAM_UNAVAILABLE') {
+      throw new Error(explainAuthFailure(res.status, data));
+    }
+    const message = body?.message || body?.error;
     if (res.status === 504) {
       throw new Error(message || 'AI ne time limit ke andar jawab nahi diya. Thodi der baad try karein.');
     }
@@ -314,7 +332,15 @@ export async function generateStudyContent(input: {
       }),
     });
     const data = (await res.json().catch(() => null)) as Partial<StudyContentResult> | null;
-    if (!res.ok || !data) return { ...empty, error: res.status === 401 ? 'AI features ke liye valid sign-in zaroori hai. Logout karke dobara sign-in karein (Google ya email/phone OTP se).' : `AI request failed (${res.status})` };
+    if (!res.ok || !data) {
+      return {
+        ...empty,
+        error:
+          res.status === 401 || res.status === 403
+            ? explainAuthFailure(res.status, data, AI_SIGNIN_FAILURE)
+            : `AI request failed (${res.status})`,
+      };
+    }
     const cards = Array.isArray(data.flashcards) ? data.flashcards : [];
     const map = data.mindmap && Array.isArray(data.mindmap.nodes) ? data.mindmap : null;
     return {

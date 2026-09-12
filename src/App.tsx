@@ -245,7 +245,22 @@ const AppShell: React.FC = () => {
   // starts at the top instead of inheriting the previous view's position.
   const mainRef = React.useRef<HTMLElement>(null);
   React.useEffect(() => {
-    mainRef.current?.scrollTo({ top: 0 });
+    // Feature-detect, don't assume: `Element.scrollTo` is missing in older
+    // WebViews (and in jsdom), and an unguarded call threw inside the effect —
+    // which surfaced as *navigation itself* breaking when a sidebar link was
+    // clicked. Scrolling to the top is a nicety; it must never cost a click.
+    const el = mainRef.current;
+    if (!el) return;
+    try {
+      if (typeof el.scrollTo === 'function') el.scrollTo({ top: 0 });
+      else el.scrollTop = 0;
+    } catch {
+      try {
+        el.scrollTop = 0;
+      } catch {
+        /* nothing to scroll — carry on */
+      }
+    }
   }, [currentView]);
 
   // Initialize preferences when user logs in

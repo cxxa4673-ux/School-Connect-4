@@ -71,7 +71,7 @@ export const FriendsView: React.FC = () => {
     allSessions,
     friendRows,
   } = useStudy();
-  const { currentUser, sendMessage, channels, setActiveChannelId, setCurrentView } = useApp();
+  const { currentUser, sendMessage, channels, setCurrentView, openDirectChat } = useApp();
 
   const [tab, setTab] = useState<Tab>('friends');
   const [query, setQuery] = useState('');
@@ -503,12 +503,26 @@ export const FriendsView: React.FC = () => {
                     Add
                   </button>
                   <button
-                    className="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
-                    onClick={() => {
-                      setActiveChannelId('');
-                      setCurrentView('doubt-chat');
+                    className="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition disabled:opacity-50"
+                    disabled={busy}
+                    onClick={async () => {
+                      // This used to blank the active channel (`setActiveChannelId('')`)
+                      // and jump to an empty chat list — a button that looked like
+                      // "message this person" and did the opposite. openDirectChat
+                      // reuses an existing conversation or opens a real one with
+                      // this person's School-Connect ID, and says so if the ID
+                      // cannot be resolved.
+                      setBusy(true);
+                      try {
+                        const res = await openDirectChat(cm.schoolConnectId, cm.name);
+                        setFeedback({ kind: res.ok ? 'ok' : 'err', text: res.message });
+                      } catch {
+                        setFeedback({ kind: 'err', text: 'Could not open that chat. Try again in a moment.' });
+                      } finally {
+                        setBusy(false);
+                      }
                     }}
-                    title="Open in chat"
+                    title={`Open a chat with ${cm.name}`}
                   >
                     Chat
                   </button>

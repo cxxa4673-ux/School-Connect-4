@@ -42,11 +42,24 @@ describe('app shell: sidebar and dashboard scroll independently', () => {
     expect(text).toMatch(/<main[^>]*overflow-y-auto/);
     // Navigation resets scroll on the CONTENT area only — proof the design
     // treats <main> as the scrolling surface.
-    expect(text).toContain("mainRef.current?.scrollTo({ top: 0 })");
+    expect(text).toContain('mainRef');
+    expect(text).toMatch(/scrollTo\(\{ top: 0 \}\)/);
   });
 
   it('every navigation starts the dashboard at the top, not at the sidebar', () => {
     const text = app();
-    expect(text).toMatch(/useEffect\(\(\) => \{\s*mainRef\.current\?\.scrollTo/);
+    // The reset lives in an effect keyed on `currentView`, so it runs on every
+    // route change rather than once at mount.
+    expect(text).toMatch(/React\.useEffect\(\(\) => \{[\s\S]*?mainRef\.current[\s\S]*?\}, \[currentView\]\)/);
+  });
+
+  it('a missing/broken scrollTo can never swallow the click that caused the navigation', () => {
+    // Regression guard: `Element.scrollTo` does not exist in older WebViews (or
+    // in jsdom). An unguarded call threw inside the effect, which users saw as
+    // "the sidebar link does nothing". The reset must feature-detect, fall back
+    // to `scrollTop`, and be wrapped so a throw cannot escape.
+    const text = app();
+    expect(text).toContain("typeof el.scrollTo === 'function'");
+    expect(text).toMatch(/catch\s*\{[\s\S]*?el\.scrollTop = 0/);
   });
 });

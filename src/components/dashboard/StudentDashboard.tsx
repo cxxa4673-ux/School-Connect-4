@@ -38,7 +38,33 @@ export const StudentDashboard: React.FC = () => {
     triggerAIQuickPrompt,
     acceptChildLinkRequest,
     rejectChildLinkRequest,
+    openParentChat,
+    openClassGroupChat,
+    openChatWithTeacher,
+    channels,
   } = useApp();
+
+  /** Feedback line for the "My people" quick actions (they are async). */
+  const [peopleMsg, setPeopleMsg] = useState<string | null>(null);
+  const [peopleBusy, setPeopleBusy] = useState<string | null>(null);
+
+  const linkedParent = (currentUser.incomingChildRequests || []).find((r) => r.status === 'accepted');
+  const parentChannel = channels.find((c) => c.type === 'student_parent');
+  const classGroupChannel = channels.find((c) => c.type === 'class_group');
+  const facultyChannel = channels.find((c) => c.type === 'student_teacher');
+
+  const runPeopleAction = async (key: string, fn: () => Promise<{ ok: boolean; message: string }> | { ok: boolean; message: string }) => {
+    setPeopleBusy(key);
+    setPeopleMsg(null);
+    try {
+      const res = await fn();
+      setPeopleMsg(res.message);
+    } catch {
+      setPeopleMsg('Could not open that chat. Please try again.');
+    } finally {
+      setPeopleBusy(null);
+    }
+  };
 
   // Inject standard SEO Meta & Open Graph Tags for Student Dashboard discoverability
   useSEOMeta({
@@ -367,6 +393,91 @@ export const StudentDashboard: React.FC = () => {
         </div>
       </div>
       )}
+
+      {/* My people — the role-to-role links a student actually needs.
+          Every button here resolves to a real conversation (or says exactly why
+          it cannot yet); none of them is decorative. */}
+      <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-md">
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <div className="flex items-center gap-2 text-sm font-bold text-white">
+            <MessageCircle className="w-4 h-4 text-cyan-400" />
+            <span>My people</span>
+          </div>
+          <button
+            onClick={() => setCurrentView('doubt-chat')}
+            className="text-[11px] font-bold text-cyan-300 hover:text-cyan-200 inline-flex items-center gap-1 transition"
+          >
+            All chats <ChevronRight className="w-3 h-3" />
+          </button>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <AnimatedButton
+            onClick={() => void runPeopleAction('parent', openParentChat)}
+            disabled={peopleBusy === 'parent'}
+            className="p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-left transition disabled:opacity-60"
+            title={
+              parentChannel || linkedParent
+                ? 'Open the chat with your linked parent'
+                : 'A parent must link your School-Connect ID first'
+            }
+          >
+            <span className="flex items-center gap-2 text-xs font-bold text-emerald-300">
+              <UsersRoundIcon className="w-3.5 h-3.5" />
+              {parentChannel ? parentChannel.title : linkedParent ? linkedParent.parentName : 'My parent'}
+            </span>
+            <span className="block text-[10px] text-slate-400 mt-0.5">
+              {peopleBusy === 'parent'
+                ? 'Opening…'
+                : parentChannel || linkedParent
+                ? 'Message your parent directly'
+                : 'Not linked yet — share your ID ' + currentUser.schoolConnectId}
+            </span>
+          </AnimatedButton>
+
+          <AnimatedButton
+            onClick={() => {
+              if (classGroupChannel) {
+                openClassGroupChat(classGroupChannel.subject);
+                setPeopleMsg(`Opened “${classGroupChannel.title}”.`);
+              } else {
+                setPeopleMsg('No class group chat exists for your batch yet — ask your institution to add one.');
+              }
+            }}
+            className="p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-left transition"
+            title="Open your batch's class group chat"
+          >
+            <span className="flex items-center gap-2 text-xs font-bold text-blue-300">
+              <UsersRoundIcon className="w-3.5 h-3.5" />
+              {classGroupChannel ? classGroupChannel.title : 'Class group'}
+            </span>
+            <span className="block text-[10px] text-slate-400 mt-0.5">
+              {classGroupChannel ? 'Batch announcements & group doubts' : 'No batch group yet'}
+            </span>
+          </AnimatedButton>
+
+          <AnimatedButton
+            onClick={() => {
+              if (facultyChannel) {
+                const res = openChatWithTeacher(facultyChannel.subject || ('Physics' as never));
+                setPeopleMsg(res.message === 'opened' ? `Opened “${facultyChannel.title}”.` : res.message);
+              } else {
+                setPeopleMsg('No faculty chat is set up for your subjects yet — ask your institution to add one.');
+              }
+            }}
+            className="p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-left transition"
+            title="Open your 1-on-1 teacher doubt chat"
+          >
+            <span className="flex items-center gap-2 text-xs font-bold text-purple-300">
+              <Sparkles className="w-3.5 h-3.5" />
+              {facultyChannel ? facultyChannel.title : 'My teacher'}
+            </span>
+            <span className="block text-[10px] text-slate-400 mt-0.5">
+              {facultyChannel ? 'Ask a subject doubt 1-on-1' : 'No faculty chat yet'}
+            </span>
+          </AnimatedButton>
+        </div>
+        {peopleMsg && <p className="text-[11px] text-slate-300 mt-2.5">{peopleMsg}</p>}
+      </div>
 
       {/* 4 Core Metric Cards - Stacks vertically on mobile */}
       {/* ✨ Animation: grid staggers each stats card in 0.1s apart */}

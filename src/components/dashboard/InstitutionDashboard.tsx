@@ -36,7 +36,76 @@ interface InstitutionDashboardProps {
 }
 
 export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ initialTab = 'batches' }) => {
-  const { institution, updateInstitution, addStudentToInstitution, currentUser, tests, testAttempts, setCurrentView } = useApp();
+  const {
+    institution,
+    updateInstitution,
+    addStudentToInstitution,
+    addTeacherToInstitution,
+    removeTeacherFromInstitution,
+    openDirectChat,
+    deleteTest,
+    currentUser,
+    tests,
+    testAttempts,
+    setCurrentView,
+  } = useApp();
+
+  // --- Real test-catalog deletion (deleteTest enforces owner/admin + audit log) ---
+  const [pendingDeleteTest, setPendingDeleteTest] = useState<string | null>(null);
+  const [testMsg, setTestMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const confirmDeleteTest = (testId: string) => {
+    deleteTest(testId);
+    setPendingDeleteTest(null);
+    setTestMsg({ ok: true, text: 'Test removed from the catalog. Recorded attempts are kept for the audit trail.' });
+    setTimeout(() => setTestMsg(null), 4000);
+  };
+
+  // --- Real faculty onboarding (addTeacherToInstitution resolves the profile) ---
+  const [showAddFaculty, setShowAddFaculty] = useState(false);
+  const [facultyIdInput, setFacultyIdInput] = useState('');
+  const [facultyMsg, setFacultyMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [isAddingFaculty, setIsAddingFaculty] = useState(false);
+
+  /** Busy flag for async row actions (chat opening, roster writes). */
+  const [peopleBusy, setPeopleBusy] = useState<string | null>(null);
+  const runPeopleAction = async (
+    key: string,
+    fn: () => Promise<{ ok: boolean; message: string }>
+  ) => {
+    setPeopleBusy(key);
+    setFacultyMsg(null);
+    try {
+      const res = await fn();
+      setFacultyMsg({ ok: res.ok, text: res.message });
+    } catch {
+      setFacultyMsg({ ok: false, text: 'Could not reach the server. Please try again.' });
+    } finally {
+      setPeopleBusy(null);
+    }
+  };
+
+  const handleAddFaculty = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const teacherId = facultyIdInput.trim();
+    if (!teacherId) {
+      setFacultyMsg({ ok: false, text: 'Enter the faculty member’s School-Connect ID.' });
+      return;
+    }
+    setIsAddingFaculty(true);
+    setFacultyMsg(null);
+    try {
+      const res = await addTeacherToInstitution(teacherId);
+      setFacultyMsg({ ok: res.ok, text: res.message });
+      if (res.ok) {
+        setFacultyIdInput('');
+        setShowAddFaculty(false);
+      }
+    } catch {
+      setFacultyMsg({ ok: false, text: 'Could not reach the server. Please try again.' });
+    } finally {
+      setIsAddingFaculty(false);
+    }
+  };
 
   const [studentIdInput, setStudentIdInput] = useState('');
   const [selectedBatch, setSelectedBatch] = useState(institution.batches[0]?.id || '');
@@ -206,7 +275,26 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   // Headline count: demo keeps the seeded 480-student showcase; real admins
   // see their true roster size instead of a fake baseline.
   const rosterCount = isDemoUser(currentUser) ? institution.totalStudents : realEnrollments.length;
-  const visibleFaculty = isDemoUser(currentUser) ? facultyProfiles : [];
+  // Real faculty rows come from actual onboarding (this admin's own data); the
+  // seeded showcase profiles are dev/demo-only content on top.
+  const realFaculty = (institution.enrolledTeachers || []).map((r) => ({
+    id: r.teacherId,
+    name: r.teacherName,
+    subject: r.subject || 'Faculty',
+    qualifications: r.qualifications || 'Details pending',
+    experience: r.experience || '—',
+    rating: '—' as string | number,
+    reviews: 0,
+    avatar:
+      r.avatar ||
+      `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(r.teacherId || r.teacherName)}`,
+    specialty: `Onboarded ${new Date(r.addedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`,
+    isReal: true,
+  }));
+  const visibleFaculty = [
+    ...realFaculty,
+    ...(isDemoUser(currentUser) ? facultyProfiles.map((f) => ({ ...f, isReal: false })) : []),
+  ];
 
   return (
     // ✨ Animation: page load — fade in + slide up (0.5s)
@@ -482,6 +570,32 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
             </AnimatedButton>
           </div>
 
+          {pendingDeleteTest && (
+            <div className="p-3.5 rounded-xl bg-rose-950/40 border border-rose-500/40 flex items-center justify-between gap-3">
+              <p className="text-xs text-rose-200">
+                Remove “{tests.find((t) => t.id === pendingDeleteTest)?.title}” from the catalog? Recorded attempts stay in the audit log.
+              </p>
+              <div className="flex gap-2 shrink-0">
+                <button
+                  onClick={() => confirmDeleteTest(pendingDeleteTest)}
+                  className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
+                >
+                  Yes, delete
+                </button>
+                <button
+                  onClick={() => setPendingDeleteTest(null)}
+                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
+
+          {testMsg && (
+            <p className={`text-xs font-medium ${testMsg.ok ? 'text-emerald-300' : 'text-rose-300'}`}>{testMsg.text}</p>
+          )}
+
           {tests.length === 0 ? (
             <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
               <Award className="w-8 h-8 text-slate-600 mx-auto" />
@@ -512,7 +626,16 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                     </span>
                     <h3 className="text-sm font-bold text-white mt-1.5">{t.title}</h3>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-400 shrink-0">Duration: {t.durationMinutes} mins</span>
+                  <div className="flex items-start gap-2 shrink-0">
+                    <span className="text-[11px] font-mono text-slate-400">Duration: {t.durationMinutes} mins</span>
+                    <button
+                      onClick={() => setPendingDeleteTest(t.id)}
+                      className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-400 hover:text-white text-[10px] font-bold transition border border-slate-700"
+                      title="Remove this test from the institutional catalog"
+                    >
+                      Delete
+                    </button>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 py-2 border-y border-slate-800 text-xs">
@@ -663,6 +786,51 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       {/* Tab 3: Faculty Showcase */}
       {/* ✨ Animation: faculty cards stagger in + lift on hover */}
       {activeTab === 'faculty' && (
+        <div className="space-y-4">
+          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wide flex items-center gap-2">
+                <Users className="w-4 h-4 text-purple-400" />
+                <span>Faculty Onboarding</span>
+              </h2>
+              <AnimatedButton
+                onClick={() => setShowAddFaculty((v) => !v)}
+                className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold"
+              >
+                {showAddFaculty ? 'Cancel' : '+ Add Faculty'}
+              </AnimatedButton>
+            </div>
+
+            {showAddFaculty && (
+              <form onSubmit={handleAddFaculty} className="space-y-2.5">
+                <p className="text-[11px] text-slate-400">
+                  Enter the School-Connect ID of a registered teacher. They are verified against the account registry and
+                  added to this institution’s faculty roster.
+                </p>
+                <div className="flex gap-2">
+                  <input
+                    value={facultyIdInput}
+                    onChange={(e) => setFacultyIdInput(e.target.value)}
+                    placeholder="e.g. SC-TEACH-2025-001"
+                    className="flex-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs font-mono focus:outline-none focus:border-purple-500"
+                    aria-label="Faculty School-Connect ID"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isAddingFaculty || !facultyIdInput.trim()}
+                    className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold disabled:opacity-50 transition"
+                  >
+                    {isAddingFaculty ? 'Adding…' : 'Add to Roster'}
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {facultyMsg && (
+              <p className={`text-xs font-medium ${facultyMsg.ok ? 'text-emerald-300' : 'text-amber-300'}`}>{facultyMsg.text}</p>
+            )}
+          </div>
+
         <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {visibleFaculty.map((fac) => (
             <StaggerItem key={fac.id}>
@@ -684,19 +852,52 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               </p>
 
               <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-xs">
-                <div className="flex items-center gap-1 text-amber-400 font-bold">
-                  <Star className="w-3.5 h-3.5 fill-amber-400" />
-                  <span>{fac.rating}</span>
-                  <span className="text-[10px] text-slate-400 font-normal">({fac.reviews} reviews)</span>
-                </div>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">
-                  Verified Faculty
-                </span>
+                {fac.isReal ? (
+                  <div className="flex items-center gap-2 w-full justify-between">
+                    <button
+                      onClick={() =>
+                        void runPeopleAction(
+                          fac.id,
+                          () => openDirectChat(fac.id, fac.name, `Hello ${fac.name}, this is ${currentUser.name} from ${institution.name}.`)
+                        )
+                      }
+                      disabled={peopleBusy === fac.id}
+                      className="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[10px] font-bold transition disabled:opacity-50"
+                    >
+                      {peopleBusy === fac.id ? 'Opening…' : 'Message'}
+                    </button>
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold">
+                      On Your Roster
+                    </span>
+                    <button
+                      onClick={() => {
+                        const res = removeTeacherFromInstitution(fac.id);
+                        setFacultyMsg({ ok: res.ok, text: res.message });
+                      }}
+                      className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-400 hover:text-white text-[10px] font-bold transition border border-slate-700"
+                      title="Remove this teacher from the faculty roster"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <div className="flex items-center gap-1 text-amber-400 font-bold">
+                      <Star className="w-3.5 h-3.5 fill-amber-400" />
+                      <span>{fac.rating}</span>
+                      <span className="text-[10px] text-slate-400 font-normal">({fac.reviews} reviews)</span>
+                    </div>
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">
+                      Showcase Faculty
+                    </span>
+                  </>
+                )}
               </div>
             </AnimatedCard>
             </StaggerItem>
           ))}
         </StaggerList>
+        </div>
       )}
     </div>
     </PageLoadFade>

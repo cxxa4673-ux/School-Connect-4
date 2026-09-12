@@ -9,6 +9,10 @@ node_modules/
 .env.prod
 .env.staging
 
+# Server-generated app-session signing key (src/server/appSession.ts).
+# Committing it would let anyone forge a session token for any account.
+.server/
+
 # Build output
 dist/
 build/

@@ -2,12 +2,13 @@ import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, SubjectName } from '../../types';
 import { explainQuestionAI, QuestionExplanationResponse } from '../../services/aiService';
-import { authJsonHeaders } from '../../services/serverAuth';
+import { authorizedFetch, explainAuthFailure } from '../../services/serverAuth';
+import { serverDataPlaneAvailable } from '../../lib/config';
 import { RichText } from '../../utils/mathRenderer';
 import { Search, CircleCheck as CheckCircle2, Circle as XCircle, Bookmark, Sparkles, BookOpen } from 'lucide-react';
 
 export const PYQExplorer: React.FC = () => {
-  const { questions, toggleBookmark, isBookmarked } = useApp();
+  const { questions, toggleBookmark, isBookmarked, currentUser } = useApp();
 
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
   const [selectedExam, setSelectedExam] = useState<string>('All');
@@ -62,13 +63,20 @@ export const PYQExplorer: React.FC = () => {
   const runServerCheck = async (q: Question, selectedOption?: number) => {
     setCheckingId(q.id);
     try {
-      // /api/pyq/check sits behind requireSupabaseAuth: without the session
-      // headers every Supabase-mode check answered 401 ("Answer check failed").
-      const res = await fetch('/api/pyq/check', {
-        method: 'POST',
-        headers: await authJsonHeaders(),
-        body: JSON.stringify({ questionId: q.id, selectedOption }),
-      });
+      // /api/pyq/check needs a signed-in session AND a backend that holds the
+      // answer key. authorizedFetch() supplies whichever credential this login
+      // produced (Supabase JWT or the server's own app session) and retries once
+      // after a refresh — without it every check answered 401 and the student
+      // just saw "Answer check failed".
+      const res = await authorizedFetch(
+        '/api/pyq/check',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ questionId: q.id, selectedOption }),
+        },
+        { profile: currentUser as unknown as Record<string, unknown> }
+      );
       const data = await res.json().catch(() => null);
       if (data?.ok) {
         setServerChecks((prev) => ({
@@ -82,7 +90,13 @@ export const PYQExplorer: React.FC = () => {
       } else {
         setServerChecks((prev) => ({
           ...prev,
-          [q.id]: { isCorrect: false, error: data?.message || `Answer check failed (HTTP ${res.status}).` },
+          [q.id]: {
+            isCorrect: false,
+            error:
+              res.status === 401 || res.status === 403
+                ? explainAuthFailure(res.status, data)
+                : data?.message || `Answer check failed (HTTP ${res.status}).`,
+          },
         }));
       }
     } catch {
@@ -98,7 +112,9 @@ export const PYQExplorer: React.FC = () => {
   const handleSelectOption = (q: Question, optIdx: number) => {
     setUserSelectedOptions((prev) => ({ ...prev, [q.id]: optIdx }));
     // Local mode holds the key on the question; server mode must ask for it.
-    if (q.correctOptionIndex === undefined) void runServerCheck(q, optIdx);
+    // `serverDataPlaneAvailable()` keeps a backend-less deployment from asking a
+    // server that has no answer key at all (it could only answer with an error).
+    if (q.correctOptionIndex === undefined && serverDataPlaneAvailable()) void runServerCheck(q, optIdx);
   };
 
   const handleToggleExplanation = (q: Question) => {
@@ -106,7 +122,13 @@ export const PYQExplorer: React.FC = () => {
     setShowExplanations((prev) => ({ ...prev, [q.id]: !prev[q.id] }));
     // Opening the solution with no key yet (server mode, unanswered): fetch
     // the key without a verdict so the solution box is not empty.
-    if (opening && q.correctOptionIndex === undefined && !serverChecks[q.id] && checkingId !== q.id) {
+    if (
+      opening &&
+      q.correctOptionIndex === undefined &&
+      serverDataPlaneAvailable() &&
+      !serverChecks[q.id] &&
+      checkingId !== q.id
+    ) {
       void runServerCheck(q);
     }
   };
