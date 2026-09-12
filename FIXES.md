@@ -7,7 +7,7 @@
 **Input:** two database-linter dumps, observed 2026-09-08 — 18:15 UTC
 (security WARNs) and 18:29 UTC (performance WARNs + INFOs). Both were captured
 against the live project **before** migrations `015_fix_security_linter.sql`
-and `016_questions_safe_security_invoker.sql` were applied — repo HEAD already
+and `20260912100002_questions_safe_security_invoker.sql` (was `016_questions_safe_security_invoker.sql`) were applied — repo HEAD already
 fixes the whole security half (0011 search_path, 0024 always-true RLS, 0025
 bucket listing, 0028/0029 definer grants, questions_safe view). The performance
 half was not addressed anywhere, so this round adds migration
