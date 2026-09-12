@@ -20,7 +20,6 @@ import { createClient as createSupabaseClient, type SupabaseClient } from '@supa
 //      dev server into the deployed function bundle.
 import multer from 'multer';
 import {
-  consumeOtp,
   consumeOtpAsync,
   makeSchoolConnectId,
   mapProfileRow,
@@ -43,7 +42,6 @@ import { runAuthDiagnostics } from './src/server/authDiagnostics';
 import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
 import { sendSmsViaTwilio, twilioConfigured } from './src/server/smsSender';
 import { planLinkRequest, planLinkResponse } from './src/server/parentLink';
-import { normalizePhoneE164 } from './src/lib/phoneE164';
 import { validatePassword } from './src/lib/validate';
 import { envValue } from './src/lib/envValue';
 import helmet from 'helmet';
@@ -58,7 +56,7 @@ import {
   type AuthedUser,
   type RedisLike,
 } from './src/server/core';
-import { logger, requestLogger } from './src/server/logger';
+import { requestLogger } from './src/server/logger';
 import {
   isStudyTaskId,
   runFreeaiStudy,
@@ -72,6 +70,7 @@ import {
   hasAnyAiProvider,
 } from './src/server/aiProvider';
 import { jobQueue } from './src/server/queue';
+import { normalizeExplanation, normalizeProgressReport, normalizeRevisionPlan } from './src/server/aiResponse';
 import { validate, purchaseBodyDto, type PurchaseBody } from './src/server/validation';
 
 dotenv.config();
@@ -993,7 +992,7 @@ const parseAiJson = (text: string | undefined | null): Record<string, any> => {
   try {
     const parsed = JSON.parse(raw);
     return parsed && typeof parsed === 'object' ? parsed : {};
-  } catch (err) {
+  } catch {
     console.warn('[parseAiJson] could not parse model output:', String(text ?? '').slice(0, 300));
     return {};
   }
@@ -1514,9 +1513,6 @@ const fallbackRoleReply = (rawMessage: string, context: Record<string, any> = {}
     ],
   };
 };
-
-// Backwards-compatible alias for existing call sites
-const fallbackTutorReply = (rawMessage: string, targetExam: string) => fallbackRoleReply(rawMessage, { targetExam });
 
 // 6. Health Check Endpoint
 app.get('/api/health', (req: Request, res: Response) => {
@@ -3636,7 +3632,7 @@ app.post('/api/auth/resend-verification', async (req: Request, res: Response) =>
       ok: true,
       message: `Verification instructions sent to ${cleanEmail}. Please check your inbox and spam folder.`,
     });
-  } catch (err: any) {
+  } catch {
     res.status(500).json({ ok: false, error: 'Failed to resend verification email.' });
   }
 });
@@ -5668,7 +5664,13 @@ Output valid JSON with structure:
         label: 'smart-revision',
       });
       if (!result) throw new Error('no AI provider could answer');
-      res.json({ ...(parseAiJson(result.text) || {}), source: result.provider });
+      // Unreadable model output must not ship as a 200 with no `days` —
+      // fall through to the data-derived week, labelled `local`.
+      const norm = normalizeRevisionPlan(parseAiJson(result.text));
+      if (!norm.ok) {
+        return res.json({ ...buildRevisionWeek(weakTopics, targetExam), source: 'local' });
+      }
+      res.json({ ...norm.plan, source: result.provider });
     } catch (err) {
       console.warn('[smart-revision] AI call failed:', err);
       // Fall back to the data-derived week, labelled as such.
@@ -5959,7 +5961,15 @@ Return valid JSON with keys:
         label: 'progress-report',
       });
       if (!result) throw new Error('no AI provider could answer');
-      res.json(parseAiJson(result.text));
+      // Shape-guard (BUG-AI-1): a model reply that is not a report must not
+      // reach the client as `{}` — ParentDashboard renders `.map()` over
+      // keyStrengths/areasNeedingSupport and would crash. Serve the local
+      // data-derived report instead, with an honest note.
+      res.json(
+        normalizeProgressReport(parseAiJson(result.text), () =>
+          localProgressReport({ studentName, testHistory, syllabusProgress })
+        )
+      );
     } catch (err) {
       console.warn('[progress-report] AI call failed:', err);
       // Same honesty rule as the no-key path: derive from the rows, never narrate.
@@ -6029,7 +6039,22 @@ Provide JSON:
     });
     if (!result) throw new Error('no AI provider could answer');
 
-    res.json(parseAiJson(result.text));
+    // Shape-guard (BUG-AI-1): garbage model output falls back to the same
+    // general-technique block the no-provider path uses — never an empty {}.
+    res.json(
+      normalizeExplanation(parseAiJson(result.text), {
+        conceptTitle: `${subject} - Core Concept`,
+        intuition: 'Apply fundamental definition and substitute standard values.',
+        stepByStepSolution: [
+          'Step 1: Recall governing formula for this topic.',
+          'Step 2: Substitute given values with proper sign conventions.',
+          'Step 3: Simplify the algebraic expression to match the correct option.',
+        ],
+        shortcutTrick: 'Dimensional analysis: check unit dimensions of given choices to eliminate wrong options immediately.',
+        commonPitfall: 'Calculation error or wrong unit conversion.',
+        note: 'The AI model returned no readable explanation, so this is general exam technique — not a worked solution of your question.',
+      })
+    );
   } catch (err) {
     console.warn('[explain-question] AI call failed:', err);
     res.json({

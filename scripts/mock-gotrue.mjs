@@ -26,7 +26,6 @@ const server = http.createServer((req, res) => {
       return send(200, {});
     }
     if (url.pathname === '/auth/v1/verify' && req.method === 'POST') {
-      const expected = accepted.get(json.email) || '';
       const isRecovery = json.type === 'recovery';
       const expectedToken = isRecovery ? `rec-${json.email}` : `otp-${json.email}`;
       if (json.token === expectedToken) {

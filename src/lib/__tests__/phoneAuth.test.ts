@@ -115,7 +115,6 @@ import {
   initRecaptcha,
   normalizePhoneE164,
   phoneOtpPendingFor,
-  resetPhoneOtpFlow,
   sendSmsOtp,
   verifySmsOtp,
   __resetPhoneAuthForTests,

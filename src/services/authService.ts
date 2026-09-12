@@ -39,7 +39,6 @@ import {
   isFirebaseConfigured,
   isSupabaseConfigured,
   getSupabaseUrl,
-  getSupabaseAnonKey,
 } from '../lib/config';
 import { getSupabase, createEphemeralAuthClient } from '../lib/supabase';
 import { validatePassword } from '../lib/validate';

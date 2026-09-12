@@ -197,7 +197,6 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     currentUser,
     currentExam,
     testAttempts,
-    bookmarks,
     channels,
     addPeerChatByUniqueId,
     setActiveChannelId,

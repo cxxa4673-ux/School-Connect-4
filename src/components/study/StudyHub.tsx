@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, FileText, GraduationCap, Network, Eye, ChevronRight } from 'lucide-react';
+import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, FileText, GraduationCap, Network, Eye } from 'lucide-react';
 import { SubjectName } from '../../types';
 
 interface StudyResourceItem {

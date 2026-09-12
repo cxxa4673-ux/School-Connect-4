@@ -43,9 +43,6 @@ interface CacheMeta {
 // Default cache duration: 1 hour
 const DEFAULT_MAX_AGE = 60 * 60 * 1000;
 
-// Maximum storage to use (100MB)
-const MAX_STORAGE_BYTES = 100 * 1024 * 1024;
-
 // Warning threshold (80% of max)
 const STORAGE_WARNING_THRESHOLD = 0.8;
 

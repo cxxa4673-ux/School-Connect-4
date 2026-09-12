@@ -104,12 +104,6 @@ async function request(
   }
 }
 
-function worksFrom(verdict: ChannelVerdict): boolean | null {
-  if (verdict === 'ok') return true;
-  if (verdict === 'missing-config' || verdict === 'rejected') return false;
-  return null;
-}
-
 // --------------------------------------------------------------------- email
 
 /**
