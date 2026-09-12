@@ -26,8 +26,23 @@ import { describe, expect, it } from 'vitest';
 
 const ROOT = path.resolve(__dirname, '../../..');
 
-/** Render layer: components + the two contexts that feed them. */
-const SCAN_DIRS = ['src/components', 'src/context'];
+/**
+ * Render layer, plus the service layer that feeds it.
+ *
+ * `src/services` was NOT in the original scope, and that gap is exactly how two
+ * leaks survived an audit that believed it was finished — both surfaced only
+ * after an unrelated PR touched those files:
+ *
+ *   - aiService.ts  askAI() returned `text: `AI se jawab nahi mila — ${why}``
+ *                   with `why` raw. `text` is rendered as an AI chat bubble, and
+ *                   askAI / generateStudyHelp / solveDoubt are exported public
+ *                   API, so any caller would print the cause verbatim.
+ *   - freeaiStudyService.ts  throws the raw network reason. Sanitized by its one
+ *                   caller (AIStudyTools.tsx:612) and by StudyContext, so it
+ *                   carries the pinned `@dev-text-gated-downstream` marker
+ *                   instead — the contract authService/phoneAuthService use.
+ */
+const SCAN_DIRS = ['src/components', 'src/context', 'src/services'];
 
 /** Catches `err.message`, `String(err …)`, `(err as Error)?.message`, `e.message`. */
 const RAW_CAPTURE =
@@ -68,7 +83,9 @@ function walk(dir: string, out: string[] = []): string[] {
     if (entry.isDirectory()) {
       if (entry.name === '__tests__' || entry.name === 'node_modules') continue;
       walk(full, out);
-    } else if (entry.name.endsWith('.tsx')) {
+    } else if (/\.tsx?$/.test(entry.name)) {
+      // .ts too: the service layer has no JSX, and scoping this walk to .tsx was
+      // the reason aiService.ts went unaudited.
       out.push(full);
     }
   }
@@ -110,8 +127,11 @@ type Finding = { file: string; line: number; stateVar: string; text: string };
 function scanFile(full: string): Finding[] {
   const rel = relOf(full);
   const src = fs.readFileSync(full, 'utf8');
-  // Service-layer files legitimately keep detail strings for detection; their
-  // display path is sanitized downstream and pinned in devTextHidden.test.tsx.
+  // A service may keep raw detail for detection/logging as long as its display
+  // path is sanitized downstream. That contract is declared with the pinned
+  // `@dev-text-gated-downstream` marker (a written reason is mandatory), and
+  // devTextHidden.test.tsx asserts the marker list matches exactly — so a file
+  // cannot opt out of this scan without also being pinned there.
   if (src.includes('@dev-text-gated-downstream')) return [];
 
   const lines = src.split('\n');
@@ -140,9 +160,18 @@ function scanFile(full: string): Finding[] {
     if (!vars.length) return; // no render path identified — not this rule's business
 
     const captureSanitized = windowHas(lines, i, 8, SANITIZER);
+    const isService = rel.startsWith('src/services/');
 
     for (const stateVar of vars) {
       if (captureSanitized) continue;
+
+      if (isService) {
+        // No JSX here: a service reaches the screen through whatever it returns
+        // or throws, and this scan cannot follow that across files. So a service
+        // without the downstream marker must sanitize at the capture site.
+        findings.push({ file: rel, line: i + 1, stateVar, text: line.trim().slice(0, 120) });
+        continue;
+      }
 
       const sites = renderSites(lines, stateVar);
       // No render site at all => never printed (e.g. only logged).
@@ -189,6 +218,26 @@ describe('raw exception text never reaches a render expression unsanitized', () 
       expect(fs.existsSync(full), `${entry.file} no longer exists — drop the allowlist entry`).toBe(true);
       expect(entry.why.length, `${entry.file}/${entry.stateVar} needs a real reason`).toBeGreaterThan(20);
     }
+  });
+
+  it('the service layer is in scope and both known sites are resolved', () => {
+    // Scope guard: without src/services these two leaks were invisible.
+    expect(SCAN_DIRS).toContain('src/services');
+    expect(files.some((f) => relOf(f) === 'src/services/aiService.ts')).toBe(true);
+
+    // aiService sanitizes at the source, because `text` is a rendered bubble.
+    const ai = fs.readFileSync(path.join(ROOT, 'src/services/aiService.ts'), 'utf8');
+    expect(ai).toMatch(/text: forViewer\(/);
+    expect(ai).toMatch(/error: forViewer\(why, userFacingMessage\(why, AI_UNAVAILABLE\)\)/);
+
+    // freeaiStudyService keeps its raw reason under the pinned downstream marker,
+    // with the gated caller named in the reason.
+    const study = fs.readFileSync(
+      path.join(ROOT, 'src/services/freeaiStudyService.ts'),
+      'utf8'
+    );
+    expect(study).toContain('@dev-text-gated-downstream');
+    expect(study).toMatch(/AIStudyTools\.tsx:612/);
   });
 
   it('the four fixed sites keep their sanitizer', () => {

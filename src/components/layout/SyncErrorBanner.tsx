@@ -11,6 +11,42 @@
  */
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { forViewer, userFacingMessage } from '../../lib/userFacingError';
+
+/**
+ * `dataSyncErrors` is keyed by the SUPABASE TABLE NAME and its `message` is the
+ * driver's own text — an RLS denial, `column questions_safe.deleted_at does not
+ * exist`, a PostgREST hint. Both were printed verbatim into this banner, which
+ * the docblock below notes can stay pinned over the whole app, so every user
+ * read the database schema and the deployment's migration state.
+ *
+ * The table name becomes an area label (with the real name kept for the dev
+ * panel) and the message goes through the same sanitizer every other rendered
+ * error uses. The banner's JOB — "this data may be stale, your work is safe,
+ * here is a retry" — is unchanged, and so is the soft-retry behaviour.
+ */
+const AREA_LABELS: Record<string, string> = {
+  tests: 'tests',
+  questions: 'the question bank',
+  test_attempts: 'your test attempts',
+  profiles: 'profiles',
+  flashcards: 'flashcards',
+  mind_maps: 'mind maps',
+  study_sessions: 'study sessions',
+  daily_goals: 'daily goals',
+  bookmarks: 'bookmarks',
+  chat_channels: 'chats',
+  chat_messages: 'chat messages',
+  marketplace_items: 'marketplace listings',
+  student_syllabus: 'syllabus progress',
+  friend_requests: 'friends',
+  ncert_resources: 'NCERT resources',
+};
+
+const areaLabel = (table: string): string =>
+  forViewer(table, AREA_LABELS[table] || 'some of your data');
+
+const SYNC_FALLBACK = 'it could not be reached just now.';
 
 export function SyncErrorBanner(): React.ReactElement | null {
   const { dataSyncErrors, refreshSyncErrors } = useApp();
@@ -38,8 +74,9 @@ export function SyncErrorBanner(): React.ReactElement | null {
     <div className="mx-4 sm:mx-6 lg:mx-8 mt-3 rounded-lg border border-amber-500/40 bg-amber-950/40 px-4 py-2.5 text-sm text-amber-200 flex items-center gap-3">
       <span aria-hidden>⚠️</span>
       <p className="flex-1 min-w-0 truncate">
-        <strong>Sync issue{more > 0 ? 's' : ''}:</strong> {table}
-        {more > 0 ? ` (+${more} more)` : ''} — {first.message} Shown data may be
+        <strong>Sync issue{more > 0 ? 's' : ''}:</strong> {areaLabel(table)}
+        {more > 0 ? ` (+${more} more)` : ''} —{' '}
+        {userFacingMessage(first.message, SYNC_FALLBACK)} Shown data may be
         cached. Your work is safe on this device.
       </p>
       <button
