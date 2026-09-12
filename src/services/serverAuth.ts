@@ -57,6 +57,13 @@ async function currentSupabaseSession(): Promise<import('@supabase/supabase-js')
       } catch {
         /* keep the session we have — the app session below may still cover us */
       }
+    } else if (!session) {
+      try {
+        const { data: refreshed } = await supabase.auth.refreshSession();
+        session = refreshed.session ?? null;
+      } catch {
+        /* keep null if no refresh token */
+      }
     }
     return session;
   } catch {
@@ -212,21 +219,28 @@ export async function authorizedFetch(
 }
 
 /**
- * Turn a 401 body into a message a person can act on.
+ * Turn a failed auth response into a message a person can act on.
  *
- * The server now distinguishes the causes (SESSION_EXPIRED,
- * SERVER_AUTH_NOT_CONFIGURED, AUTH_UPSTREAM_UNAVAILABLE …). Flattening all of
- * them into "session expired" is what sent users on a pointless logout loop for
- * a problem that was on the server, so callers use this instead of guessing.
+ * Callers used to surface the raw server text ("Invalid or expired session
+ * token.") — cryptic, and it leaked internal RBAC/deployment wording. The
+ * server now distinguishes the causes (SESSION_EXPIRED,
+ * SERVER_AUTH_NOT_CONFIGURED, AUTH_UPSTREAM_UNAVAILABLE …), and flattening all
+ * of them into "session expired" is what sent users on a pointless logout loop
+ * for a problem that was on the server.
+ *
+ * Two failure modes stay distinct:
+ *   • 401 → the session died; the fix is to sign in again.
+ *   • 403 → signed in, but this account's role cannot do that action; signing
+ *     in again would not help, so say what would.
  */
 export function explainAuthFailure(
   status: number,
   body: unknown,
   /**
-   * Caller's own wording for an *uncoded* 401/403. The AI services have a
-   * specific message for "your session never reached the AI backend"; without
-   * this hook they would fall back to the server's bare diagnostic text
-   * ("unauthorized", "nope"), which tells a student nothing to do.
+   * Caller's own wording for an *uncoded* 401. The AI services have a specific
+   * message for "your session never reached the AI backend"; without this hook
+   * they would fall back to the server's bare diagnostic text ("unauthorized",
+   * "nope"), which tells a student nothing to do.
    */
   unauthorizedFallback?: string
 ): string {
@@ -256,17 +270,39 @@ export function explainAuthFailure(
     case 'SESSION_INVALID':
       return 'Session token maany nahi hai. Logout karke dobara sign in karein.';
     default:
-      if (status === 401 || status === 403) {
+      if (status === 403) {
+        // Signed in, wrong role. Re-login cannot fix this, so do not suggest it.
+        if (text) console.warn('[serverAuth] 403 from server:', text);
+        return (
+          'Aapke account ko ye kaam karne ki permission nahi hai. ' +
+          'Sahi role wale account se sign in karein (student / parent / teacher / institution).'
+        );
+      }
+      if (status === 401) {
         // No `code` means the server only sent a diagnostic string. That is
         // detail for whoever is debugging, not guidance for the person staring
         // at the screen — authorizedFetch() has already refreshed and retried
         // once, so reaching here means a real re-login is needed. Say so.
-        if (text) console.warn(`[serverAuth] ${status} from server:`, text);
+        if (text) console.warn(`[serverAuth] 401 from server:`, text);
         return (
           unauthorizedFallback ||
-          'Sign in session verify nahi ho paya. Logout karke dobara sign-in karein (Google ya email/phone OTP se).'
+          'Your session has expired. Please sign in again and retry. (Session verify nahi hua — logout karke dobara sign-in karein.)'
         );
       }
       return text || `Request fail hui (HTTP ${status}).`;
   }
+}
+
+/**
+ * Sync convenience wrapper over {@link explainAuthFailure} for callers that
+ * only hold the `Response` and have not (or cannot) read its body.
+ *
+ * Returns null for any non-auth status so the caller keeps its own wording —
+ * that contract is what the PYQ / CBT / upload / parent-link call sites rely
+ * on. When the body IS available, prefer explainAuthFailure(status, body): it
+ * can read the server's `code` and name the exact cause.
+ */
+export function authFailureMessage(res: Response): string | null {
+  if (res.status !== 401 && res.status !== 403) return null;
+  return explainAuthFailure(res.status, null);
 }

@@ -13,7 +13,7 @@ export interface ParentLinkResult {
   code?: string;
 }
 
-import { authorizedFetch, explainAuthFailure } from './serverAuth';
+import { authorizedFetch, authFailureMessage, explainAuthFailure } from './serverAuth';
 
 async function postJson(
   path: string,
@@ -22,10 +22,11 @@ async function postJson(
 ): Promise<ParentLinkResult> {
   let res: Response;
   try {
-    // authorizedFetch() attaches the caller's session (Supabase JWT or the
-    // server's own app session) and retries once after a refresh, so a token
-    // that expired while the tab slept no longer turns "Link my child" into a
-    // dead button with a 401 behind it.
+    // authorizedFetch() attaches whichever credential this login produced
+    // (Supabase JWT or the server's own app session) and retries once after a
+    // refresh, so a token that expired while the tab slept no longer turns
+    // "Link my child" into a dead button with a 401 behind it. `profile` is
+    // what lets it re-mint an app session when that is the credential in play.
     res = await authorizedFetch(
       path,
       {
@@ -42,13 +43,28 @@ async function postJson(
   try {
     data = (await res.json()) as typeof data;
   } catch {
-    // Non-JSON answer (proxy / gateway error page) — stay honest about it.
+    // Non-JSON answer (proxy / gateway error page). An auth status still gets
+    // its actionable wording here — the body-aware mapping below has no body to
+    // read, so this is the only place a gateway-produced 401 can be explained.
+    const authMessage = authFailureMessage(res);
+    if (authMessage) {
+      return {
+        ok: false,
+        code: res.status === 401 ? 'SESSION_EXPIRED' : 'FORBIDDEN',
+        message: authMessage,
+      };
+    }
     return { ok: false, code: 'BAD_RESPONSE', message: `Server answered with status ${res.status}. Please retry.` };
   }
   if (data.ok === true) return { ok: true, message: data.message || 'Done.', code: data.code };
   return {
     ok: false,
-    code: data.code,
+    // The UI branches on this code (show "Sign in" for a dead session vs.
+    // "wrong account" for a role problem), so never leave it empty on an auth
+    // status just because the server body omitted it.
+    code:
+      data.code ||
+      (res.status === 401 ? 'SESSION_EXPIRED' : res.status === 403 ? 'FORBIDDEN' : undefined),
     message:
       res.status === 401 || res.status === 403
         ? explainAuthFailure(res.status, data)

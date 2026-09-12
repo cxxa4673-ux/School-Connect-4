@@ -8,7 +8,7 @@
  */
 
 import { getStorageMode, serverDataPlaneAvailable } from '../lib/config';
-import { authJsonHeaders, authorizedFetch } from './serverAuth';
+import { authorizedFetch, authFailureMessage } from './serverAuth';
 
 const MAX_BYTES = 10 * 1024 * 1024; // 10MB
 
@@ -60,20 +60,22 @@ export async function uploadChatFile(file: File): Promise<UploadResult> {
       form.append('file', file);
       // M4: /api/uploads requires the uploader's session (and now returns a
       // time-boxed signed URL, not a permanent public one). FormData sets its
-      // own Content-Type, so only the Authorization header is attached.
-      // authorizedFetch() supplies whichever credential this login produced and
-      // retries once after a refresh, so an attachment no longer dies with
-      // "Invalid or expired session token." when the JWT went stale mid-chat.
-      const headers = await authJsonHeaders();
-      const { Authorization } = headers as { Authorization?: string };
+      // own Content-Type; authorizedFetch attaches whichever credential this
+      // login produced (Supabase JWT or the server's own app session) and
+      // self-heals a stale one (refresh + retry on 401), so an overnight tab
+      // never fails an upload with a raw session-token error.
       const res = await authorizedFetch('/api/uploads', {
         method: 'POST',
         body: form,
-        ...(Authorization ? { headers: { Authorization } } : {}),
       });
       const data = await res.json().catch(() => null);
       if (!res.ok) {
-        return { ok: false, error: (data as { message?: string } | null)?.message || `Upload failed (HTTP ${res.status}).` };
+        const friendly = authFailureMessage(res);
+        if (friendly) return { ok: false, error: friendly };
+        return {
+          ok: false,
+          error: (data as { message?: string } | null)?.message || `Upload failed (HTTP ${res.status}).`,
+        };
       }
       const url = (data as { url?: string } | null)?.url;
       if (!url) return { ok: false, error: 'Upload succeeded but returned no URL.' };
@@ -113,10 +115,11 @@ export async function refreshUploadUrl(storedUrl: string, channelId: string): Pr
     const full = (q === -1 ? after : after.slice(0, q)).split('/').filter(Boolean);
     if (full.length < 2) return storedUrl;
     const objectPath = full.slice(1).join('/');
-    const headers = await authJsonHeaders();
+    // authorizedFetch attaches the credential and refreshes a stale session
+    // before giving up — a media bubble stays viewable instead of dying on an
+    // expired access token.
     const res = await authorizedFetch(
-      `/api/uploads/signed?path=${encodeURIComponent(objectPath)}&channelId=${encodeURIComponent(channelId)}`,
-      { headers }
+      `/api/uploads/signed?path=${encodeURIComponent(objectPath)}&channelId=${encodeURIComponent(channelId)}`
     );
     const data = (await res.json().catch(() => null)) as { ok?: boolean; url?: string } | null;
     return data?.ok && data.url ? data.url : storedUrl;

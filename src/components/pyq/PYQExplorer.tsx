@@ -63,11 +63,30 @@ export const PYQExplorer: React.FC = () => {
   const runServerCheck = async (q: Question, selectedOption?: number) => {
     setCheckingId(q.id);
     try {
+      // The question may already carry its key on-device (local/demo mode);
+      // the server is only the source of truth when this client does not have
+      // it. Prefer the local key — it can never 401. Without a selectedOption
+      // this is just a key reveal (no verdict yet), same as the server path.
+      if (q.correctOptionIndex !== undefined || (q.questionType === 'numerical' && q.numericalAnswer !== undefined)) {
+        const hasChoice = selectedOption !== undefined;
+        const isCorrect = !hasChoice
+          ? false
+          : q.questionType === 'numerical'
+          ? Math.abs(selectedOption - (q.numericalAnswer ?? 0)) <= (q.numericalTolerance || 0)
+          : selectedOption === q.correctOptionIndex;
+        setServerChecks((prev) => ({
+          ...prev,
+          [q.id]: { isCorrect, correctOptionIndex: q.correctOptionIndex, explanation: q.explanation },
+        }));
+        setCheckingId((cur) => (cur === q.id ? null : cur));
+        return;
+      }
       // /api/pyq/check needs a signed-in session AND a backend that holds the
       // answer key. authorizedFetch() supplies whichever credential this login
       // produced (Supabase JWT or the server's own app session) and retries once
       // after a refresh — without it every check answered 401 and the student
-      // just saw "Answer check failed".
+      // just saw "Answer check failed". `profile` is what lets it re-mint an
+      // app session when that is the credential in play.
       const res = await authorizedFetch(
         '/api/pyq/check',
         {
@@ -90,6 +109,10 @@ export const PYQExplorer: React.FC = () => {
       } else {
         setServerChecks((prev) => ({
           ...prev,
+          // explainAuthFailure (not the status-only authFailureMessage) because
+          // the parsed body is right here, and its `code` is what separates
+          // "your session died" from "this server cannot verify logins" —
+          // two different fixes for the student.
           [q.id]: {
             isCorrect: false,
             error:

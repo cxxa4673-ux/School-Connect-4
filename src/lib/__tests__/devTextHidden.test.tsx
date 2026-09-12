@@ -77,6 +77,7 @@ const DOWNSTREAM_FILES: string[] = [
   'src/server/firebaseStorage.ts',
   'src/server/smsSender.ts',
   'src/services/authService.ts',
+  'src/services/freeaiStudyService.ts',
   'src/services/phoneAuthService.ts',
 ];
 
@@ -489,6 +490,12 @@ describe('B) runtime — login page jo visitor dekhta hai', () => {
     const { resetDevPanelCache, isDevPanelEnabled } = await import('../devPanel');
     resetDevPanelCache();
     expect(isDevPanelEnabled()).toBe(true);
+
+    // Pichhle test ka diagnostics cache (sessionStorage) is test ko corrupt
+    // karta tha: fetchAuthPanel() fresh fetch ke bajaye PURANA panel lauta
+    // deta, jisme rejected channel nahi tha → panel auto-open nahi hota.
+    const { clearAuthPanelCache } = await import('../authDiagnostics');
+    clearAuthPanelCache();
 
     vi.stubGlobal(
       'fetch',

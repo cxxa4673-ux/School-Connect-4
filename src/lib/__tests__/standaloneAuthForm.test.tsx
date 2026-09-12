@@ -79,6 +79,31 @@ const PHONE_PROFILE = {
 };
 
 describe('standalone AuthForm — email tab', () => {
+  it('prefills the sign-up panel from the landing page (?signup=1&…) and keeps the chosen role', async () => {
+    // The marketing page hands off like this:
+    window.history.replaceState(
+      {},
+      '',
+      '/?signup=1&name=Isha%20Verma&email=isha%40example.com&role=parent&exam=NEET%20UG'
+    );
+    await boot();
+    await waitFor(() => expect(screen.getByRole('tab', { name: /Phone OTP/i })).toBeTruthy(), { timeout: 15000 });
+
+    // Lands on the SIGN-UP panel (not login), with name + email prefilled.
+    expect(screen.getByRole('heading', { name: /Email Sign Up/i })).toBeTruthy();
+    expect((screen.getByLabelText('Full name') as HTMLInputElement).value).toBe('Isha Verma');
+    expect((screen.getByLabelText('Email Address') as HTMLInputElement).value).toBe('isha@example.com');
+
+    // The parent pill is the selected one — the role choice was not dropped.
+    const parentPill = screen.getByRole('button', { name: /^parent$/i });
+    expect(parentPill.getAttribute('aria-pressed')).toBe('true');
+    // Parent is not a student → no exam selector shown.
+    expect(screen.queryByLabelText('Target exam')).toBeNull();
+
+    // One-shot: the prefill params are stripped from the address bar.
+    expect(window.location.search).not.toContain('signup=1');
+  }, 40000);
+
   it('renders the spec card, not the app tabset, and needs a name to sign up', async () => {
     await boot();
     await waitFor(() => expect(screen.getByRole('tab', { name: /Phone OTP/i })).toBeTruthy(), { timeout: 15000 });

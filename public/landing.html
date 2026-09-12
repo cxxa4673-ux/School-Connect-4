@@ -46,7 +46,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#020617" />
   <meta name="color-scheme" content="dark" />
-  <link rel="canonical" href="https://school-connect-4.vercel.app/landing.html" />
+  <link rel="canonical" href="https://school-connect-4-bvtv.vercel.app/landing.html" />
 
   <!-- Google Search Console verification (replace with your own token)
   <meta name="google-site-verification" content="YOUR_VERIFICATION_TOKEN" />
@@ -57,7 +57,7 @@
   <meta property="og:site_name" content="School-Connect" />
   <meta property="og:title" content="School-Connect — CBT &amp; AI Academic Ecosystem" />
   <meta property="og:description" content="NTA-pattern CBT mock tests, a filterable PYQ bank, AI weakness tracking and spaced revision. Free to start." />
-  <meta property="og:url" content="https://school-connect-4.vercel.app/landing.html" />
+  <meta property="og:url" content="https://school-connect-4-bvtv.vercel.app/landing.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="School-Connect — CBT &amp; AI Academic Ecosystem" />
   <meta name="twitter:description" content="NTA-pattern CBT mock tests, PYQ bank, AI weakness tracking and spaced revision. Free to start." />
@@ -162,7 +162,7 @@
     "@type": "EducationalOrganization",
     "name": "School-Connect",
     "alternateName": "School-Connect — CBT & AI Academic Ecosystem",
-    "url": "https://school-connect-4.vercel.app/",
+    "url": "https://school-connect-4-bvtv.vercel.app/",
     "description": "Exam-preparation platform with an NTA-pattern CBT test engine, previous-year question bank, AI weakness tracking and spaced revision, plus separate portals for students, parents, teachers and institutions.",
     "applicationCategory": "EducationApplication",
     "operatingSystem": "Web, Android, iOS (installable PWA)"
@@ -246,9 +246,10 @@
         <li><a href="#faq" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800/60 hover:text-white">FAQ</a></li>
       </ul>
 
-      <!-- Actions: sign in (existing users) + primary CTA (new users) -->
+      <!-- Actions: sign in (existing users) + primary CTA (new users).
+           "/" is the app itself — the same origin serves this page and the
+           product, so these never need a hardcoded domain. -->
       <div class="flex items-center gap-2">
-        <!-- TODO: point at your live sign-in URL (e.g. https://app.yourdomain.com/) -->
         <a href="/" class="hidden rounded-xl border border-slate-700/80 bg-slate-900/50 px-4 py-2.5 text-sm font-semibold text-slate-200 transition duration-200 hover:border-slate-600 hover:bg-slate-800 hover:text-white sm:inline-flex">
           Sign in
         </a>
@@ -1080,38 +1081,19 @@
         <div>
           <h3 class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">Contact</h3>
           <ul class="mt-4 space-y-1 text-sm">
-            <!-- TODO: replace with your real support address -->
             <li>
               <a href="mailto:support@school-connect.app" class="flex items-center gap-2.5 py-1.5 text-slate-400 transition hover:text-white">
                 <svg class="h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-mail"/></svg>
                 support@school-connect.app
               </a>
             </li>
-            <!-- TODO: replace with your real WhatsApp number (country code, no +) -->
             <li>
-              <a href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 py-1.5 text-slate-400 transition hover:text-white">
+              <a href="#faq" class="flex items-center gap-2.5 py-1.5 text-slate-400 transition hover:text-white">
                 <svg class="h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-message"/></svg>
-                Chat on WhatsApp
+                Read the FAQ
               </a>
             </li>
           </ul>
-
-          <!-- TODO: add your social profiles, then remove this note.
-               Kept as placeholders so we never link to accounts you do not own. -->
-          <div class="mt-5 flex items-center gap-2" role="group" aria-label="Social profiles (to be added)">
-            <span class="grid h-9 w-9 place-items-center rounded-lg border border-slate-800 text-slate-600" title="Instagram — link to be added">
-              <span class="text-[11px] font-bold">IG</span>
-            </span>
-            <span class="grid h-9 w-9 place-items-center rounded-lg border border-slate-800 text-slate-600" title="YouTube — link to be added">
-              <span class="text-[11px] font-bold">YT</span>
-            </span>
-            <span class="grid h-9 w-9 place-items-center rounded-lg border border-slate-800 text-slate-600" title="Telegram — link to be added">
-              <span class="text-[11px] font-bold">TG</span>
-            </span>
-            <span class="grid h-9 w-9 place-items-center rounded-lg border border-slate-800 text-slate-600" title="X — link to be added">
-              <span class="text-[11px] font-bold">X</span>
-            </span>
-          </div>
         </div>
       </div>
 
@@ -1130,11 +1112,10 @@
 
   <!-- =====================================================================
        MODAL — CREATE FREE ACCOUNT
-       Mirrors the app's auth card (AuthCard.tsx): Google first, then role
-       selection, then the email form. Validation: name required, email format,
-       password >= 8 characters. Success shows in place — the page never
-       reloads. Wire the real signup by following the TODO in the submit
-       handler at the bottom of this file.
+       Collects name / email / role / exam and hands them to the app at
+       /?signup=1&… — the shared <AuthForm /> prefills those values and runs
+       the REAL sign-up (password + 6-digit email verification, Supabase or
+       local mode). No fake confirmation, no dead endpoint.
        ===================================================================== -->
   <div id="signup-modal" class="fixed inset-0 z-[80] hidden" role="dialog" aria-modal="true" aria-labelledby="signup-title">
     <div id="signup-backdrop" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
@@ -1158,8 +1139,7 @@
         <!-- Form -->
         <form id="signup-form" class="px-6 py-5" novalidate>
 
-          <!-- Google (the app's only social provider) -->
-          <!-- TODO: point this at your Google sign-in route -->
+          <!-- Google (the app's real sign-in page offers Google auth) -->
           <a href="/"
              class="flex w-full items-center justify-center gap-3 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100">
             <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-google"/></svg>
@@ -1221,33 +1201,20 @@
             </select>
           </div>
 
-          <!-- Password -->
-          <div class="mt-4">
-            <label for="su-password" class="mb-1.5 block text-[11px] font-semibold text-slate-400">Password</label>
-            <div class="relative">
-              <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true"><use href="#i-lock"/></svg>
-              <input type="password" id="su-password" name="password" autocomplete="new-password" placeholder="At least 8 characters"
-                     class="w-full rounded-xl border border-slate-700 bg-slate-800/80 py-2.5 pl-10 pr-11 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-blue-500/60 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
-                     aria-describedby="su-password-error su-password-hint" aria-invalid="false" />
-              <button type="button" id="toggle-password"
-                      class="absolute right-2 top-1/2 grid h-8 w-9 -translate-y-1/2 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-700/50 hover:text-slate-300"
-                      aria-label="Show password" aria-pressed="false">
-                <svg class="h-4 w-4" id="toggle-password-icon" aria-hidden="true"><use href="#i-eye"/></svg>
-              </button>
-            </div>
-            <p id="su-password-hint" class="mt-1.5 text-xs text-slate-500">Use at least 8 characters, mixing letters and numbers.</p>
-            <p id="su-password-error" class="mt-1.5 hidden text-xs font-medium text-rose-400" role="alert"></p>
-          </div>
-
-          <!-- Submit -->
+          <!-- Submit → hands off to the app's REAL sign-up flow (password +
+               email verification happen there — no fake "demo confirmation"). -->
           <button type="submit" id="signup-submit"
                   class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition duration-200 hover:bg-blue-500 active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-70">
-            <span id="signup-submit-text">Create free account</span>
+            <span id="signup-submit-text">Continue to sign up</span>
             <svg class="h-4 w-4" id="signup-submit-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             <svg class="hidden h-4 w-4 animate-spin" id="signup-submit-spinner" aria-hidden="true"><use href="#i-loader"/></svg>
           </button>
 
-          <p class="mt-4 text-center text-xs leading-relaxed text-slate-500">
+          <p class="mt-3 text-center text-xs leading-relaxed text-slate-500">
+            You will finish creating the account (password + email verification) in the app.
+          </p>
+
+          <p class="mt-2 text-center text-xs leading-relaxed text-slate-500">
             By continuing you agree to our
             <a href="/?view=tos" class="font-semibold text-slate-400 underline underline-offset-2 transition hover:text-white">Terms of Service</a>
             and
@@ -1255,19 +1222,19 @@
           </p>
         </form>
 
-        <!-- Success state -->
+        <!-- Success state (redirect helper — the real flow lives in the app) -->
         <div id="signup-success" class="hidden px-6 py-10 text-center">
-          <span class="mx-auto grid h-14 w-14 place-items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+          <span class="mx-auto grid h-14 w-14 place-items-center rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400">
             <svg class="h-6 w-6" aria-hidden="true"><use href="#i-check-circle"/></svg>
           </span>
-          <h3 class="mt-5 text-lg font-bold text-white">Account request received</h3>
+          <h3 class="mt-5 text-lg font-bold text-white">Taking you to sign up…</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-400">
             Thanks, <span id="success-name" class="font-semibold text-slate-200">there</span>.
-            We have your details as an <span id="success-role" class="font-semibold text-slate-200">student</span>.
-            <br /><span class="text-xs text-slate-500">(Demo confirmation — connect the form to your signup API to send a real verification email.)</span>
+            Your details are prefilled as an <span id="success-role" class="font-semibold text-slate-200">student</span> —
+            set a password in the app to finish.
           </p>
           <a href="/" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500">
-            Go to sign in
+            Open sign up
             <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
           </a>
         </div>
@@ -1276,15 +1243,15 @@
   </div>
 
   <!-- =====================================================================
-       FLOATING BUTTONS — support chat + back to top
+       FLOATING BUTTONS — support + back to top
        ===================================================================== -->
-  <!-- TODO: replace with your real WhatsApp number (country code, no +) -->
-  <a href="https://wa.me/910000000000?text=Hi%2C%20I%20have%20a%20question%20about%20School-Connect."
-     target="_blank" rel="noopener noreferrer" id="whatsapp-btn"
+  <!-- No placeholder numbers: support routes to the real support inbox. -->
+  <a href="mailto:support@school-connect.app?subject=School-Connect%20question"
+     id="whatsapp-btn"
      class="group fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-slate-900/95 px-3.5 py-3 text-slate-200 shadow-panel backdrop-blur transition duration-200 hover:border-emerald-500/60 hover:text-white sm:bottom-6"
-     aria-label="Chat with support on WhatsApp">
+     aria-label="Email support">
     <span class="grid h-7 w-7 place-items-center rounded-full bg-emerald-500 text-white">
-      <svg class="h-4 w-4" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+      <svg class="h-4 w-4" aria-hidden="true"><use href="#i-mail"/></svg>
     </span>
     <span class="hidden text-sm font-semibold sm:inline">Support</span>
   </a>
@@ -1399,7 +1366,7 @@
     const panel = $('#signup-panel');
     const form = $('#signup-form');
     const successPanel = $('#signup-success');
-    const nameInput = $('#su-name'), emailInput = $('#su-email'), passInput = $('#su-password');
+    const nameInput = $('#su-name'), emailInput = $('#su-email');
     const examField = $('#exam-field');
     let lastFocused = null;
     let selectedRole = 'student';
@@ -1409,7 +1376,6 @@
       form.reset();
       resetField(nameInput, 'su-name-error');
       resetField(emailInput, 'su-email-error');
-      resetField(passInput, 'su-password-error');
       setLoading(false);
     }
 
@@ -1501,34 +1467,15 @@
       if (!EMAIL_RE.test(v))  { showError(emailInput, 'su-email-error', 'That email address looks incomplete.'); return false; }
       resetField(emailInput, 'su-email-error'); return true;
     }
-    function validatePassword() {
-      const v = passInput.value;
-      if (!v)            { showError(passInput, 'su-password-error', 'Please choose a password.'); return false; }
-      if (v.length < 8)  { showError(passInput, 'su-password-error', 'Password must be at least 8 characters.'); return false; }
-      resetField(passInput, 'su-password-error'); return true;
-    }
 
-    [nameInput, emailInput, passInput].forEach(input => {
+    [nameInput, emailInput].forEach(input => {
       input.addEventListener('blur', () => {
         if (input === nameInput) validateName();
-        else if (input === emailInput) validateEmail();
-        else validatePassword();
+        else validateEmail();
       });
       input.addEventListener('input', () => {
         if (input.getAttribute('aria-invalid') === 'true') input.dispatchEvent(new Event('blur'));
       });
-    });
-
-    /* Show / hide password */
-    const togglePassword = $('#toggle-password');
-    const toggleIcon = $('#toggle-password-icon');
-    togglePassword.addEventListener('click', () => {
-      const showing = passInput.type === 'text';
-      passInput.type = showing ? 'password' : 'text';
-      togglePassword.setAttribute('aria-pressed', String(!showing));
-      togglePassword.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
-      toggleIcon.innerHTML = '<use href="#i-' + (showing ? 'eye' : 'eye-off') + '"/>';
-      passInput.focus();
     });
 
     /* Submit → validate → (POST to your API) → in-place confirmation */
@@ -1547,9 +1494,9 @@
     form.addEventListener('submit', e => {
       e.preventDefault();
 
-      const okName = validateName(), okEmail = validateEmail(), okPass = validatePassword();
-      if (!(okName && okEmail && okPass)) {
-        const firstBad = [nameInput, emailInput, passInput].find(i => i.getAttribute('aria-invalid') === 'true');
+      const okName = validateName(), okEmail = validateEmail();
+      if (!(okName && okEmail)) {
+        const firstBad = [nameInput, emailInput].find(i => i.getAttribute('aria-invalid') === 'true');
         if (firstBad) firstBad.focus();
         return;
       }
@@ -1557,40 +1504,20 @@
       setLoading(true);
 
       /* ------------------------------------------------------------------
-         TODO — CONNECT YOUR SIGNUP API HERE. The payload the app expects:
-
-         fetch('/api/signup', {                 // or your Supabase endpoint
-           method: 'POST',
-           headers: { 'Content-Type': 'application/json' },
-           body: JSON.stringify({
-             name:  nameInput.value.trim(),
-             email: emailInput.value.trim(),
-             password: passInput.value,
-             role:  selectedRole,               // student | parent | teacher
-             exam:  selectedRole === 'student' ? $('#su-exam').value : null
-           })
-         })
-           .then(r => { if (!r.ok) throw new Error('signup failed'); return r.json(); })
-           .then(showSuccess)
-           .catch(() => {
-             setLoading(false);
-             showError(emailInput, 'su-email-error', 'We could not create the account. Please try again.');
-           });
-
-         The demo below just waits briefly, then shows the confirmation.
+         REAL SIGN-UP WIRING
+         The landing page never fakes an account: it hands the validated
+         details to the app at /?signup=1&…, where the shared <AuthForm />
+         prefills them and runs the actual sign-up (password + 6-digit email
+         verification, Supabase or local mode). No password ever travels in
+         the URL — it is only ever typed inside the app.
          ------------------------------------------------------------------ */
-      setTimeout(showSuccess, 700);
-
-      function showSuccess() {
-        setLoading(false);
-        $('#success-name').textContent = nameInput.value.trim().split(' ')[0];
-        $('#success-role').textContent = selectedRole;
-        form.classList.add('hidden');
-        successPanel.classList.remove('hidden');
-        const heading = successPanel.querySelector('h3');
-        heading.setAttribute('tabindex', '-1');
-        heading.focus();
-      }
+      const params = new URLSearchParams();
+      params.set('signup', '1');
+      params.set('name', nameInput.value.trim());
+      params.set('email', emailInput.value.trim());
+      params.set('role', selectedRole);
+      if (selectedRole === 'student') params.set('exam', $('#su-exam').value);
+      window.location.href = '/?' + params.toString();
     });
 
     /* ---------- 8. Floating buttons --------------------------------------- */

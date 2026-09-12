@@ -403,11 +403,16 @@ export const CBTTestEngine: React.FC = () => {
     // seeded questions carry their key.
     const serverScoring = serverDataPlaneAvailable();
     try {
+      // A backend-less deployment has no answer key and no scoring service, so
+      // asking it could only produce an error — bail out to the local scoring
+      // path below instead of costing the student their attempt.
       if (!serverScoring) throw new Error('__local_scoring__');
       // The submit endpoint requires a signed-in session. authorizedFetch()
       // carries whichever credential exists (Supabase JWT or the server's own
       // app session) and retries once after a refresh, so a token that expired
       // while the tab slept no longer costs the student their attempt.
+      // `startedAt` is what lets the server compute the real duration, and
+      // `profile` is what lets it re-mint an app session when needed.
       const res = await authorizedFetch(
         `/api/tests/${activeTest.id}/submit`,
         {
@@ -427,6 +432,9 @@ export const CBTTestEngine: React.FC = () => {
       // every failure path, so we can tell the user exactly what went wrong.
       if (!res.ok || !data?.evaluated) {
         scoringFailure =
+          // Body-aware on purpose: the parsed `code` is what separates "your
+          // session died" from "this server cannot verify logins" — two
+          // different fixes, and one of them is not the student's to make.
           res.status === 401 || res.status === 403
             ? explainAuthFailure(res.status, data)
             : data?.message || `The scoring service responded with HTTP ${res.status}.`;
@@ -568,7 +576,7 @@ export const CBTTestEngine: React.FC = () => {
     if (accuracy >= 70) {
       try {
         confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
-      } catch (e) {
+      } catch {
         // ignore
       }
     }

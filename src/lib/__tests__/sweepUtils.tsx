@@ -1,0 +1,193 @@
+/**
+ * Shared helpers for the har-role / har-view click-through sweeps.
+ *
+ * These boots the REAL app (no mocks beyond analytics) with a confirmed local
+ * session, drives the real onboarding wizard, and clicks every reachable
+ * button — asserting after every single click that:
+ *
+ *   1. no dead-end copy appears ("coming soon", "not available",
+ *      "on the roadmap") — a button must never lead to a wall;
+ *   2. no raw session-token error text appears ("Invalid or expired session",
+ *      "session has expired", the old "Missing Authorization" text);
+ *   3. every <a> carries a real href (no '', '#', 'javascript:');
+ *   4. the error boundary never fires (no "Something went wrong").
+ */
+import React from 'react';
+import { ThemeProvider } from '../../context/ThemeContext';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import { expect } from 'vitest';
+import { rmSync, readdirSync } from 'node:fs';
+import type { AppView } from '../../context/AppContext';
+import { ALL_APP_VIEWS } from '../viewRoute';
+
+export const PASSWORD = 'Str0ng!passw0rd';
+
+/**
+ * The sweeps click REAL buttons, including report exporters — jsPDF's
+ * doc.save() writes the generated PDF into the repo root under jsdom. Delete
+ * those artifacts so test runs never dirty the working tree.
+ */
+export function cleanPdfArtifacts() {
+  try {
+    for (const f of readdirSync(process.cwd())) {
+      if (/_(progress_report|test_result)_\d+\.pdf$/.test(f)) {
+        rmSync(`${process.cwd()}/${f}`, { force: true });
+      }
+    }
+  } catch {
+    /* never let cleanup fail a test */
+  }
+}
+
+/** Copy that must NEVER appear — dead-ends, raw auth errors, crash fallback.
+ *  ("not available yet", not the bare phrase: honest feature-detection copy
+ *  like "…is not available on this device" points at a working alternative.) */
+export const DEAD_END_TEXT =
+  /coming soon|not available yet|aren['’]t available|on the roadmap|Invalid or expired session|session has expired|Missing "Authorization|Something went wrong|Failed to load/i;
+
+/** Create + confirm a real local account for the given role (session written). */
+export async function signupConfirmed(role: string, email: string, name: string) {
+  const auth = await import('../../services/authService');
+  const res = await auth.signup({
+    email,
+    password: PASSWORD,
+    name,
+    role: role as 'student' | 'parent' | 'teacher' | 'institution_admin',
+    accountType: role === 'institution_admin' ? 'institution' : 'independent',
+    institutionName: role === 'institution_admin' ? 'Arena Public School' : undefined,
+    targetExam: 'JEE Main',
+  });
+  expect(res.ok).toBe(true);
+  expect(res.needsConfirmation).toBe(true);
+  const verified = await auth.verifyEmailOtp(email, res.devOtp as string);
+  expect(verified.ok).toBe(true);
+}
+
+/** Sign back IN to an account created by signupConfirmed (same credentials). */
+export async function signIn(email: string) {
+  const auth = await import('../../services/authService');
+  const res = await auth.signin(email, PASSWORD);
+  expect(res.ok).toBe(true);
+}
+
+export const boot = async () => {
+  const App = (await import('../../App')).default;
+  await act(async () => {
+    render(
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
+    );
+  });
+};
+
+/** Role → home-view marker that proves the portal (not the login page) is up. */
+export const ROLE_MARKER: Record<string, RegExp> = {
+  student: /Launch Live CBT Mock Test|Solve PYQs|Daily Prep Streak/i,
+  parent: /Child Live Overview|Link child to view details/i,
+  teacher: /Faculty Overview|\+ Compose Test|My Batches & Students/i,
+  institution_admin: /Admin Activity Log|Add Student by Unique School-Connect ID/i,
+};
+
+/**
+ * Every fresh account lands on the real 3-step onboarding wizard (name → role
+ * → role-specific details → review). Complete it for the role under test —
+ * this is itself a wiring check: each of its buttons/inputs must work.
+ */
+export async function completeOnboarding(role: string) {
+  await waitFor(() => expect(screen.getByLabelText('Your Name')).toBeTruthy(), { timeout: 20000 });
+
+  // Step 1 — pick the matching role card, then Next. (The card's accessible
+  // name concatenates title+description without a space: "StudentPrepare for…",
+  // so match on the bare title prefix.)
+  const cardTitle = role === 'institution_admin' ? 'Institution' : (role[0].toUpperCase() + role.slice(1));
+  fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${cardTitle}`) }));
+  fireEvent.click(screen.getByRole('button', { name: /Next/ }));
+
+  // Step 2 — role-specific required fields.
+  if (role === 'teacher') {
+    await waitFor(() => expect(screen.getByLabelText('Qualifications')).toBeTruthy(), { timeout: 10000 });
+    fireEvent.change(screen.getByLabelText('Qualifications'), { target: { value: 'M.Sc Physics, B.Ed' } });
+    fireEvent.change(screen.getByLabelText('Experience'), { target: { value: '6 years teaching JEE Physics' } });
+  }
+  if (role === 'institution_admin') {
+    await waitFor(() => expect(screen.getByLabelText('Institution Name')).toBeTruthy(), { timeout: 10000 });
+    fireEvent.change(screen.getByLabelText('Institution Name'), { target: { value: 'Apex Science Academy' } });
+    fireEvent.change(screen.getByLabelText('City'), { target: { value: 'Kolkata' } });
+    fireEvent.change(screen.getByLabelText('Contact Email'), { target: { value: 'office@apex.in' } });
+  }
+  fireEvent.click(screen.getByRole('button', { name: /Next/ }));
+
+  // Step 3 — review + finish.
+  const done = await screen.findByRole('button', { name: /Continue to (Dashboard|Parent Mirror|Teacher Portal|Institution Portal)/ }, { timeout: 10000 });
+  fireEvent.click(done);
+}
+
+/** Every <a> on screen must point somewhere real. */
+export function assertLinksReal() {
+  const anchors = Array.from(document.querySelectorAll('a'));
+  for (const a of anchors) {
+    const href = a.getAttribute('href') || '';
+    expect(href, `dead link: ${a.textContent?.slice(0, 40)}`).not.toBe('');
+    expect(href).not.toBe('#');
+    expect(href).not.toMatch(/^javascript:/i);
+  }
+}
+
+/** The golden assertion bundle run after every click and every view visit. */
+export function assertCleanScreen() {
+  expect(document.body.textContent, 'dead-end copy on screen').not.toMatch(DEAD_END_TEXT);
+  assertLinksReal();
+}
+
+/** A stable identity for a button across re-renders (element objects are recreated). */
+function buttonKey(b: Element): string {
+  return (
+    b.getAttribute('aria-label') ||
+    b.getAttribute('title') ||
+    b.textContent?.trim().slice(0, 60) ||
+    'btn'
+  );
+}
+
+/** Click every reachable enabled button until none are left (or the guard). */
+export async function clickEveryButton() {
+  const clicked = new Set<string>();
+  let guard = 0;
+  while (guard++ < 600) {
+    const next = Array.from(document.querySelectorAll('button')).find((b) => {
+      if ((b as HTMLButtonElement).disabled) return false;
+      return !clicked.has(buttonKey(b));
+    });
+    if (!next) break;
+    clicked.add(buttonKey(next));
+    fireEvent.click(next);
+
+    // The golden assertions after EVERY click.
+    assertCleanScreen();
+
+    // Close whatever the click opened (sheet / dialog / modal), then sweep
+    // the just-opened UI in the next loop iterations.
+    fireEvent.keyDown(window, { key: 'Escape' });
+    const closeBtn = Array.from(document.querySelectorAll('button')).find(
+      (b) => b.getAttribute('aria-label')?.toLowerCase() === 'close' && !clicked.has(buttonKey(b))
+    );
+    if (closeBtn) {
+      clicked.add(buttonKey(closeBtn));
+      fireEvent.click(closeBtn);
+    }
+  }
+  expect(guard).toBeLessThan(600); // loop terminated because buttons ran out
+}
+
+/** Navigate to a view exactly like the browser Back/Forward does (?view=… + popstate). */
+export async function goToView(view: AppView) {
+  await act(async () => {
+    window.history.pushState({}, '', `/?view=${view}`);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    await new Promise((r) => setTimeout(r, 50));
+  });
+}
+
+/** Every view the app can render, for full-coverage sweeps. */
+export const EVERY_VIEW = ALL_APP_VIEWS as readonly AppView[];

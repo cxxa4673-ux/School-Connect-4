@@ -7,7 +7,7 @@
 **Input:** two database-linter dumps, observed 2026-09-08 — 18:15 UTC
 (security WARNs) and 18:29 UTC (performance WARNs + INFOs). Both were captured
 against the live project **before** migrations `015_fix_security_linter.sql`
-and `016_questions_safe_security_invoker.sql` were applied — repo HEAD already
+and `20260912100002_questions_safe_security_invoker.sql` (was `016_questions_safe_security_invoker.sql`) were applied — repo HEAD already
 fixes the whole security half (0011 search_path, 0024 always-true RLS, 0025
 bucket listing, 0028/0029 definer grants, questions_safe view). The performance
 half was not addressed anywhere, so this round adds migration
@@ -734,3 +734,192 @@ defaults; teacher papers `negativeMarks: 0`, server clamps 0–10).
 
 **Verified:** `tsc --noEmit` exit 0 · `npx vitest run` **479/479 (39 files)** ·
 `npm run build` PASS · dev smoke: `/api/health` 200, OTP round-trip OK.
+
+---
+
+# 2026-09-11 — "website apne aap logout ho jaata hai" (auto-logout loop) — branch `arena/01a091f2-school-connect-4`
+
+**Reported console output (live site, after a deploy):**
+
+```
+[auth] no Supabase session behind the signed-in shell, tick 1/3
+[auth] no Supabase session behind the signed-in shell, tick 2/3
+[auth] server rejected this session (No local session) — signing out
+Cross-Origin-Opener-Policy policy would block the window.closed call.
+Cross-Origin-Opener-Policy policy would block the window.close call.
+[auth] no Supabase session behind the signed-in shell, tick 1/3   ← loop restarts
+```
+
+## Root cause — two independent defects, one symptom
+
+**(1) The signed-in shell and the session watchdog disagreed about what a
+session IS.** A Google/phone (and email-OTP) sign-in whose server bridge could
+not mint a Supabase token leaves the app signed in with a *device-only* session
+(`sc_auth_session`, `mode:'local'`, no Supabase JWT). The boot effect restores
+that session on purpose. The revalidation watchdog then asked
+`revalidateSession()`, which answered `{valid:false, reason:'No local session'}`
+— a true statement that is **not** a rejection — and after 3 ticks called
+`hardSignOutDeadSession()`. The next load restored the same session, so the
+visitor was logged out on a timer, forever. The "3-tick patience" never helped:
+`noSessionTicks` lived in the effect closure, so every reload/focus storm reset
+it, and `AppContext` even documented the two readings as opposites (the
+`isAuthenticated` initializer said a `mode:'local'` session "is NOT
+authentication" while the boot effect set `isAuthenticated = true` for exactly
+that session).
+
+**(2) `Cross-Origin-Opener-Policy` broke the Google popup, which is how users
+kept landing in that state.** `helmet()`'s default sends
+`Cross-Origin-Opener-Policy: same-origin` (this Express app also serves the
+SPA), and `vercel.json` added a second COOP header on every route. COOP severs
+the opener ↔ popup channel once the popup navigates cross-origin, so Firebase's
+popup poller could not see the window (`…would block the window.closed call`)
+and Google sign-in came back with no usable session.
+
+## Fix
+
+* **`vercel.json`** — COOP header removed. **`server.ts`** — helmet now sets
+  `crossOriginOpenerPolicy: false` (documented inline; nothing here needs
+  cross-origin isolation — COEP was already off).
+* **`AppContext.tsx`** — an explicit `sessionBacking: 'supabase' | 'local' |
+  'none'` (+ `isSessionDegraded`) records WHAT backs the signed-in shell, set in
+  one place (`noteSessionBacking`) by every path that signs in or out.
+  `confirmSessionIsDead()` now returns a THIRD verdict, `unsupported`, for "no
+  Supabase session exists AND the shell is device-backed" — never `dead`. The
+  watchdog answers `unsupported` with a background repair attempt instead of a
+  sign-out; a genuine server rejection (deleted account, revoked JWT) or a
+  session that vanished with nothing on the device still signs out exactly once.
+* **Silent repair** — `upgradeLocalSessionToSupabase()` (authService) takes the
+  still-persisted Firebase identity (`getPersistedFirebaseUser()`, new in
+  firebaseClient, which waits for Firebase's own async storage read), posts a
+  FRESH ID token to the existing bridge (`/api/auth/google-session` or
+  `/api/auth/phone-session`) and exchanges the single-use magic-link token for a
+  real Supabase session. Attempted at boot, on every watchdog tick (max 1/5 min)
+  and from the new banner's "Connect now" button. On success supabase-js fires
+  SIGNED_IN and the normal hydration path takes over.
+* **No more half sessions** — the phone (`verifySmsOtp`) and email-OTP
+  (`verifyLoginOtp`) paths now persist a device session via the shared
+  `writeFallbackSession()` when the bridge mints nothing, matching Google;
+  before, those users were signed in with *nothing* stored, so a refresh or a
+  watchdog tick dropped them. `markSessionSupabaseBacked()` overwrites the marker
+  whenever a real session hydrates, so a healthy session can never be re-read as
+  device-only. `signout()` also ends the persisted Firebase identity, and
+  `origin:'supabase-fallback'` markers are excluded from local mode's legacy
+  any-password recovery path in `signin()`.
+* **`SessionNoticeBanner`** (new, wired in `App.tsx`) tells a device-only session
+  the truth — signed in, sync limited, retry button — instead of letting every
+  server-backed feature fail mysteriously.
+
+## Unchanged on purpose
+
+Deleted-account detection still signs out (`getUser()` 401/403 → `dead`, not
+`unsupported`), transient/network failures are still never fatal, INITIAL_SESSION
+recovery and StrictMode double-mount behaviour are untouched.
+
+**Verified:** `tsc --noEmit` exit 0 · `npx vitest run` **787/787 (70 files)** —
+including the new `src/lib/__tests__/autoLogoutLoop.test.tsx` (12 tests: the loop
+itself, the repair path, the still-works sign-out cases, and source-level guards
+on both COOP headers so neither can be reintroduced silently) · `npm run build`
+PASS.
+
+---
+
+## Follow-up: the two remaining ways the same logout came back
+
+### 1. A replayed OAuth callback URL (`?code=` / `#access_token=`)
+
+`LoginPage` cleaned the address bar, but only when `LoginPage` was mounted — i.e.
+only while signed out. A user who came back from a Google redirect **with a
+session** never rendered `LoginPage`, so `?code=…` stayed in the URL forever
+(bookmarks, share links, and the service worker's `controllerchange` reload all
+replay it).
+
+What auth-js does with that URL is the problem: `_initialize()` sees a callback,
+tries to exchange the code, the code is already spent, and the failure branch
+returns **before `_recoverAndRefresh()`**. For the whole page lifetime the app
+then has no `INITIAL_SESSION` event (`subscribeAuth` stays silent — the shell only
+learns of the session from a manual `getSession()` read) and **no token
+auto-refresh timer**. The JWT quietly ages out; the next `revalidateSession()`
+tick reads "server rejected this session" for somebody who never signed out — the
+exact log line this bug was reported with.
+
+* **Fix:** `consumeOAuthCallbackParams()` (`src/lib/oauthErrors.ts`) removes every
+  callback param from search *and* hash via `history.replaceState`, keeping the
+  app's own params (`?view=…`, `?topic=…`) and `history.state` untouched, and
+  stashes what it removed in `sessionStorage` (`sc_oauth_callback`, 5-minute TTL)
+  so `readOAuthErrorFromUrl()` can still explain a `redirect_uri_mismatch` after
+  the bar is clean.
+* **Wiring:** a one-shot effect in `AppContext` runs it as soon as boot has
+  decided a shell exists (`isAuthLoading === false && isAuthenticated`). While
+  signed out `LoginPage` keeps doing its own cleanup, because it still needs the
+  params for the handshake UI and the Firebase fallback.
+* **Tests:** `src/lib/__tests__/oauthCallbackCleanup.test.ts` (9) — code/state
+  removal, hash-token removal, "our own params survive", no-op on a plain URL,
+  stashed error still readable, stashed `redirect_uri_mismatch` still readable,
+  live URL wins over the stash, explicit args bypass the stash, plus a source
+  guard that the effect stays behind both flags.
+
+### 2. Diagnostics couldn't answer "sessions device-only kyun hain?"
+
+The other three channels explained Google/Email/SMS sign-in, but the thing that
+actually produces this bug report is the **bridge**: `mintSupabaseSession()` needs
+`SUPABASE_SERVICE_ROLE_KEY`, and without it every sign-in returns
+`supabaseTokenHash: null` — the browser keeps a device-only session, RLS/chat/
+scoring fail, and the owner has no way to see why.
+
+* **Fix:** a fourth channel, `session`, in `GET /api/auth/diagnostics`
+  (`checkSessionChannel`, `src/server/authDiagnostics.ts`):
+  no Supabase on the server → `missing-config` ("accounts browser-only");
+  Supabase present but no service key → `missing-config` naming the exact env var
+  and the Vercel path to set it; key present → verified with a **read-only** admin
+  call (`GET /auth/v1/admin/users?per_page=1`), because a revoked, rotated or
+  wrong-project key looks identical in the dashboard; Supabase unreachable →
+  `unknown`, never a guess. The service key is never echoed back (asserted).
+* **UI:** `GoogleLoginDoctor` renders it with a key icon and auto-opens when it is
+  broken, so the live site answers the question in one click.
+* **Tests:** 6 new cases in `src/lib/__tests__/authDiagnostics.test.ts` (36 total),
+  and both branches were checked end-to-end against a running server.
+
+**Verified:** `tsc --noEmit` exit 0 · `npx vitest run` **802/802 (71 files)** ·
+`npm run build` exit 0 · `npm run build:vercel` exit 0.
+
+---
+
+## Follow-up 2: a circuit breaker, so no future trigger can loop again
+
+Every fix so far removes one *trigger*. None of them stopped a new trigger from
+producing the same visible symptom, because the symptom was never the trigger — it
+was the repetition: signed in → tick → signed out → boot restores → signed in → …
+
+So the decision to sign somebody out **without them asking** is now budgeted:
+`src/lib/autoSignoutGuard.ts` allows **2 automatic sign-outs per browser per 30
+minutes**.
+
+* A genuine "this account was deleted" verdict still signs the user out
+  immediately — that is budget entry one, and `deletedAccountLogout` behaviour is
+  untouched (its tests still pass).
+* The third automatic sign-out inside the window is **refused**: the device
+  session is put up (`restoreLocalSession()`), `sessionBacking` becomes `local` so
+  `SessionNoticeBanner` explains the limited sync, the verify clock backs off, and
+  `attemptSessionUpgrade('signout-guard')` keeps trying to repair in the
+  background. `console.error` says exactly what was refused and when automatic
+  sign-out resumes.
+* The budget resets **only on a server-confirmed healthy session**
+  (`revalidateSession()` → `valid && !transient`). Deliberately *not* on
+  hydration: a loop re-hydrates the same session on every boot, so resetting there
+  would let the loop run forever. A transient/network answer is not proof either.
+* Fails **open**: blocked or corrupt storage behaves as "no history", so the
+  breaker can never trap someone in a signed-out state.
+
+Audit that went with it — every `setIsAuthenticated(false)` in `AppContext` is now
+either user-initiated (sign-out button, signup pending, account deletion, stale
+demo artifact) or gated by the breaker (`hardSignOutDeadSession`). The remaining
+automatic paths (subscribeAuth's "no session, no device fallback, no raw token")
+fire only when there is genuinely nothing to restore, so they cannot repeat.
+
+**Tests:** `src/lib/__tests__/autoSignoutGuard.test.ts` (9) plus a behavioural
+test in `autoLogoutLoop.test.tsx` — *a rejection that keeps repeating cannot loop,
+the budget runs out first* (three boots with the same "account is gone" verdict:
+the first two sign out, the third refuses and keeps the degraded shell up).
+
+**Verified:** `tsc --noEmit` exit 0 · `npx vitest run` **812/812 (72 files)** ·
+`npm run build` exit 0 · `npm run build:vercel` exit 0.

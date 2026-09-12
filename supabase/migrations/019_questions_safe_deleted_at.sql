@@ -19,10 +19,13 @@ PostgREST surfaced that as the app's sync banner
 1. Adds `deleted_at` to `questions` if migration 009 has not run yet (no-op
    otherwise), so this file is safe on its own.
 2. GRANTs SELECT on that ONE extra column. `questions_safe` is
-   `security_invoker = true` (migration 016), so the querying role needs a
-   column grant for every column the view exposes — without this GRANT the
-   recreated view would fail with "permission denied" instead.
+   `security_invoker = true` (migration 20260912100002, formerly 016), so the
+   querying role needs a column grant for every column the view exposes —
+   without this GRANT the recreated view would fail with "permission denied"
+   instead.
 3. Recreates the view with `deleted_at` at the end of the column list.
+   (20260912100002 carries the same 14-column definition and runs after this
+   file, so the final view is identical either way.)
 
 The answer-key columns (correct_option_index, numerical_answer,
 numerical_tolerance, explanation, formula_used, key_concept) stay OUT of the

@@ -1,3 +1,16 @@
+/**
+ * @dev-text-gated-downstream
+ * Network/upstream failure ka raw reason (`fetch failed`, timeout, provider ka apna
+ * wording) — ye DEPLOYER ke liye useful hai, visitor ke liye nahi.
+ *
+ * Contract: is file ka har thrown message UI tak SIRF sanitizer se pahunchta hai.
+ * `runStudyTool()` ka ek hi caller hai — src/components/ai/AIStudyTools.tsx:612 —
+ * aur uska catch `forViewer(raw, userFacingMessage(raw, AI_UNAVAILABLE))` lagata
+ * hai, isliye dev panel ko poora cause milta hai aur student ko saaf line.
+ * StudyContext ke flashcard/mindmap paths bhi `forViewer()` se guzarte hain.
+ * Yahan detail rakhna theek hai; use bina sanitizer ke render karna nahi —
+ * src/lib/__tests__/devTextHidden.test.tsx aur rawErrorRender.test.tsx pakad lenge.
+ */
 // Client wrapper for the server's AI Study Tools endpoint (POST /api/freeai/study).
 // The free.ai key never reaches the browser — this only calls a same-origin route.
 

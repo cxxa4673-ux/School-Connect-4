@@ -140,9 +140,10 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
         onTouchEnd={handleTouchEnd}
         className="relative z-10 w-full max-w-xl mx-auto bg-slate-900 border-t border-slate-700/80 rounded-t-3xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col animate-slideUp"
       >
-        {/* Drag Handle Bar */}
-        <div className="pt-3 pb-2 flex flex-col items-center justify-center cursor-pointer">
-          <div className="w-12 h-1.5 rounded-full bg-slate-700 hover:bg-slate-600 transition" />
+        {/* Drag Handle Bar — swipe-to-dismiss affordance, not a button, so it
+            must not advertise a click target with cursor-pointer. */}
+        <div className="pt-3 pb-2 flex flex-col items-center justify-center">
+          <div className="w-12 h-1.5 rounded-full bg-slate-700 transition" />
         </div>
 
         {/* Header */}

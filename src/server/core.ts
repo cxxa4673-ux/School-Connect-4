@@ -117,12 +117,19 @@ export function makeErrorHandler(options: {
       }
     }
 
+    // ApiError messages are written for clients on purpose (even 503s like
+    // "Uploads need SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY"), so they pass
+    // through verbatim. Only NON-ApiError 5xx get masked — internal details
+    // must never leak from an unexpected failure.
+    const isApiError = e instanceof ApiError;
     const body: Record<string, unknown> = {
       success: false,
       error: STATUS_TEXT[status] || 'Error',
-      code: e instanceof ApiError ? e.code : DEFAULT_CODES[status] || 'ERROR',
+      code: isApiError ? e.code : DEFAULT_CODES[status] || 'ERROR',
       message:
-        status >= 500 ? 'An unexpected error occurred.' : e?.message || STATUS_TEXT[status] || 'Error',
+        !isApiError && status >= 500
+          ? 'An unexpected error occurred.'
+          : e?.message || STATUS_TEXT[status] || 'Error',
       correlationId: req.correlationId,
     };
     if (e instanceof ApiError && e.details !== undefined) body.details = e.details;
@@ -177,9 +184,13 @@ export function requireAuth(resolve: TokenResolver) {
   ): Promise<void> {
     const token = bearerToken(req);
     if (!token) {
+      // Both halves of this were worth keeping: main's wording (a raw
+      // 'Missing "Authorization: Bearer <token>" header' was never something a
+      // person could act on) and this branch's machine-readable code, which is
+      // what lets the client's explainAuthFailure() name the exact cause.
       next(
         ApiError.unauthorized(
-          'Missing "Authorization: Bearer <token>" header.',
+          'Sign in is required for this action. Please sign in and try again.',
           'SESSION_MISSING'
         )
       );
@@ -198,7 +209,10 @@ export function requireAuth(resolve: TokenResolver) {
       return;
     }
     if (!user) {
-      next(ApiError.unauthorized('Invalid or expired session token.', 'SESSION_INVALID'));
+      // "Invalid or expired session token." is the exact string users reported
+      // seeing, so main's plainer wording wins; the SESSION_INVALID code stays
+      // for the client.
+      next(ApiError.unauthorized('Your session has expired. Please sign in again.', 'SESSION_INVALID'));
       return;
     }
     req.user = user;

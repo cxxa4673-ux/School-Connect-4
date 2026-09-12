@@ -4,7 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { CLASSMATE_DIRECTORY } from '../../data/mockData';
 import { isDemoUser } from '../../lib/userScope';
 import { isDevPanelEnabled } from '../../lib/devPanel';
-import { computeStreak, dayKey, formatMinutes, timeAgo } from '../../lib/studyKit';
+import { computeStreak, formatMinutes, timeAgo } from '../../lib/studyKit';
 import { copyText } from '../../lib/clipboard';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import {
@@ -535,8 +535,7 @@ export const FriendsView: React.FC = () => {
             <h2 className="text-sm font-bold text-white mb-1">Find classmates</h2>
             <p className="text-[11px] text-slate-400">
               There is no public directory — ask your classmate for the School-Connect ID on
-              their profile and add them with the form. Friend suggestions from your enrolled
-              batch are coming soon.
+              their profile and add them with the form.
             </p>
           </div>
           )}

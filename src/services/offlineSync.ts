@@ -43,6 +43,8 @@ const logSyncInfo = (...args: unknown[]) => {
 
 class OfflineSyncService {
   private isOnline: boolean = navigator.onLine;
+  /** Sync actions that permanently failed — surfaced to the user, not just the log. */
+  private dropped: string[] = [];
   private isProcessing: boolean = false;
   private listeners: Set<(status: SyncStatus) => void> = new Set();
 
@@ -105,15 +107,28 @@ class OfflineSyncService {
     if (this.isProcessing || !this.isOnline) return;
 
     this.isProcessing = true;
+    let nextWakeAt = 0;
 
     try {
       const actions = await this.getQueue();
       if (actions.length > 0) {
         logSyncInfo('[sync] Processing queue...');
       }
-      
+
       for (const action of actions) {
         if (!this.isOnline) break;
+
+        // Exponential backoff (this is what BASE_DELAY/MAX_DELAY exist for):
+        // a failing action must not be retried on every online flap or queue
+        // write — wait BASE_DELAY * 2^(attempts-1), capped at MAX_DELAY.
+        if (action.attempts > 0) {
+          const backoff = Math.min(MAX_DELAY, BASE_DELAY * 2 ** (action.attempts - 1));
+          const due = (action.lastAttempt ?? 0) + backoff;
+          if (Date.now() < due) {
+            nextWakeAt = nextWakeAt ? Math.min(nextWakeAt, due) : due;
+            continue;
+          }
+        }
 
         const success = await this.processAction(action);
         
@@ -127,8 +142,11 @@ class OfflineSyncService {
           
           if (action.attempts >= MAX_ATTEMPTS) {
             console.error(`[sync] ✗ Failed after ${MAX_ATTEMPTS} attempts: ${action.type}`);
+            // A write the user made OFFLINE is being discarded — tell them
+            // instead of letting it vanish silently. OfflineIndicator renders
+            // this list with a dismiss button.
+            this.dropped.push(action.type);
             await this.removeFromQueue(action.id);
-            // TODO: Notify user about failed sync
           } else {
             // Update in queue with new attempt count
             await this.updateInQueue(action);
@@ -142,6 +160,13 @@ class OfflineSyncService {
       console.error('[sync] Queue processing failed:', error);
     } finally {
       this.isProcessing = false;
+      // Retry-after-backoff must actually happen even without another online
+      // event; a timer per pass is bounded by MAX_ATTEMPTS (each failure
+      // increments attempts, the action is dropped at the budget).
+      if (nextWakeAt && this.isOnline) {
+        const delay = Math.max(1000, nextWakeAt - Date.now());
+        window.setTimeout(() => { void this.processQueue(); }, Math.min(delay, MAX_DELAY));
+      }
     }
   }
 
@@ -166,7 +191,14 @@ class OfflineSyncService {
       isProcessing: this.isProcessing,
       queueLength: queue.length,
       pendingActions: queue,
+      droppedActions: [...this.dropped],
     };
+  }
+
+  /** User acknowledged the dropped-action warning. */
+  clearDropped(): void {
+    this.dropped = [];
+    this.notifyListeners();
   }
 
   /**
@@ -297,6 +329,8 @@ export interface SyncStatus {
   isProcessing: boolean;
   queueLength: number;
   pendingActions: SyncAction[];
+  /** Actions that gave up after MAX_ATTEMPTS — the user must be told. */
+  droppedActions: string[];
 }
 
 // Singleton instance
@@ -315,6 +349,7 @@ export function useSyncStatus() {
     isProcessing: false,
     queueLength: 0,
     pendingActions: [],
+    droppedActions: [],
   });
 
   useEffect(() => {

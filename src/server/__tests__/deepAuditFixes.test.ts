@@ -6,7 +6,7 @@
  * answer-key strip (M12). Server wiring (Express routes, RLS) is verified by
  * `tsc` + review, not here — server.ts cannot be unit-tested directly.
  */
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   consumeOtpAsync,
   performPasswordResetAsync,
@@ -15,6 +15,9 @@ import {
 } from '../authCore';
 import { planLinkRequest } from '../parentLink';
 import { stripEmbeddedAnswers } from '../../services/dataService';
+import { extractGenerateLinkTokenHash, isDuplicateEmailError } from '../supabaseMint';
+import { exchangeMintedTokenHash } from '../../services/supabaseSessionExchange';
+import { createClient } from '@supabase/supabase-js';
 
 /** Map-backed AsyncOtpStore fake (same contract as the shared stores). */
 function fakeStore(entries: Record<string, OtpEntry> = {}): AsyncOtpStore & { map: Map<string, OtpEntry> } {
@@ -160,5 +163,173 @@ describe('M12 — stripEmbeddedAnswers', () => {
 
   it('passes through non-objects untouched', () => {
     expect(stripEmbeddedAnswers([null as unknown as Record<string, unknown>])).toEqual([null]);
+  });
+});
+
+describe('mintSupabaseSession token extraction (the REAL extractGenerateLinkTokenHash)', () => {
+  // These tests import the shipping helper from src/server/supabaseMint.ts —
+  // the same function server.ts runs. An earlier fix tested a copy-paste of
+  // this logic, which could (and did) drift from the real code.
+
+  it('extracts token from supabase-js v2 link.properties.hashed_token', () => {
+    const link = {
+      properties: {
+        action_link: 'https://example.supabase.co/auth/v1/verify?token=pkce123&type=magiclink',
+        hashed_token: 'hash_abc_123',
+        verification_type: 'magiclink',
+      },
+      user: { id: 'u1' },
+    };
+    expect(extractGenerateLinkTokenHash(link)).toBe('hash_abc_123');
+  });
+
+  it('extracts token from flat hashed_token if properties is absent', () => {
+    expect(extractGenerateLinkTokenHash({ hashed_token: 'flat_hash_456' })).toBe('flat_hash_456');
+  });
+
+  it('extracts token from action_link fallback if hashed_token is omitted', () => {
+    const link = {
+      properties: {
+        action_link:
+          'https://example.supabase.co/auth/v1/verify?token=url_token_789&type=magiclink',
+      },
+    };
+    expect(extractGenerateLinkTokenHash(link)).toBe('url_token_789');
+  });
+
+  it('URL-decodes the action_link fallback', () => {
+    const link = {
+      properties: { action_link: 'https://x.supabase.co/auth/v1/verify?token=a%2Fb%2Bc&type=magiclink' },
+    };
+    expect(extractGenerateLinkTokenHash(link)).toBe('a/b+c');
+  });
+
+  it('returns null when no token is present', () => {
+    expect(extractGenerateLinkTokenHash(null)).toBeNull();
+    expect(extractGenerateLinkTokenHash(undefined)).toBeNull();
+    expect(extractGenerateLinkTokenHash({})).toBeNull();
+    expect(extractGenerateLinkTokenHash({ properties: {} })).toBeNull();
+    expect(extractGenerateLinkTokenHash({ properties: { action_link: 'https://x/verify?type=magiclink' } })).toBeNull();
+    // Blank strings are not tokens.
+    expect(extractGenerateLinkTokenHash({ properties: { hashed_token: '   ' } })).toBeNull();
+  });
+});
+
+describe('isDuplicateEmailError', () => {
+  it('recognises GoTrue duplicate-email messages as tolerable createUser failures', () => {
+    expect(isDuplicateEmailError('User already registered')).toBe(true);
+    expect(isDuplicateEmailError('A user with this email address has already been registered')).toBe(true);
+    expect(isDuplicateEmailError('Email address is already in use')).toBe(true);
+    expect(isDuplicateEmailError('already exists')).toBe(true);
+  });
+
+  it('does not swallow unrelated createUser failures', () => {
+    expect(isDuplicateEmailError('Database timeout')).toBe(false);
+    expect(isDuplicateEmailError('Password should be at least 6 characters')).toBe(false);
+    expect(isDuplicateEmailError('')).toBe(false);
+  });
+});
+
+describe('exchangeMintedTokenHash (wire-level, real supabase-js client)', () => {
+  type Call = { url: string; body: Record<string, unknown> };
+  let calls: Call[] = [];
+
+  /** Minimal GoTrue mock: /verify honours token_hash+type and returns a session. */
+  function stubGoTrue(verify: (body: Call) => { status: number; payload: unknown }) {
+    calls = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        const body = init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : {};
+        calls.push({ url, body });
+        if (url.endsWith('/verify')) {
+          const { status, payload } = verify({ url, body });
+          return {
+            ok: status >= 200 && status < 300,
+            status,
+            headers: new Headers({ 'content-type': 'application/json' }),
+            json: async () => payload,
+          } as Response;
+        }
+        return {
+          ok: false,
+          status: 404,
+          headers: new Headers(),
+          json: async () => ({ msg: 'unexpected endpoint' }),
+        } as Response;
+      })
+    );
+  }
+
+  // GoTrue's POST /verify answers with the session FLAT (access_token at the
+  // top level next to `user`) — auth-js 2.112.4's `_sessionResponse` only
+  // builds a session when `access_token`/`refresh_token`/`expires_in` sit at
+  // the top level of the payload.
+  const SESSION = {
+    access_token: 'aat',
+    refresh_token: 'art',
+    expires_in: 3600,
+    token_type: 'bearer',
+    expires_at: Math.floor(Date.now() / 1000) + 3600,
+    user: { id: 'u1', email: 'kid@example.com', aud: 'authenticated' },
+  };
+  const verifyPayload = () => ({ ...SESSION });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    try {
+      localStorage.clear();
+    } catch { /* jsdom always has it */ }
+  });
+
+  it('succeeds on the first (magiclink) attempt and persists the session', async () => {
+    stubGoTrue(({ body }) =>
+      body.type === 'magiclink' && body.token_hash === 'tok1'
+        ? { status: 200, payload: verifyPayload() }
+        : { status: 403, payload: { msg: 'Email link is invalid or has expired', code: 'otp_expired' } }
+    );
+
+    const supabase = createClient('https://fake.supabase.co', 'anon-key');
+    const result = await exchangeMintedTokenHash(supabase, 'tok1');
+
+    expect(result.ok).toBe(true);
+    expect(calls).toHaveLength(1); // no wasted retry
+    const { data } = await supabase.auth.getSession();
+    expect(data.session?.access_token).toBe('aat'); // a REAL session now backs the app
+  });
+
+  it('retries with type "email" when the magiclink bucket does not know the token', async () => {
+    stubGoTrue(({ body }) =>
+      body.type === 'magiclink'
+        ? { status: 403, payload: { msg: 'Email link is invalid or has expired', code: 'otp_expired' } }
+        : body.type === 'email' && body.token_hash === 'tok2'
+          ? { status: 200, payload: verifyPayload() }
+          : { status: 403, payload: { msg: 'nope', code: 'otp_expired' } }
+    );
+
+    const supabase = createClient('https://fake.supabase.co', 'anon-key');
+    const result = await exchangeMintedTokenHash(supabase, 'tok2');
+
+    expect(result.ok).toBe(true);
+    expect(calls).toHaveLength(2);
+    expect(calls[0].body.type).toBe('magiclink');
+    expect(calls[1].body.type).toBe('email');
+  });
+
+  it('reports the honest error when both attempts fail', async () => {
+    stubGoTrue(() => ({
+      status: 403,
+      payload: { msg: 'Email link is invalid or has expired', code: 'otp_expired' },
+    }));
+
+    const supabase = createClient('https://fake.supabase.co', 'anon-key');
+    const result = await exchangeMintedTokenHash(supabase, 'dead');
+
+    expect(result.ok).toBe(false);
+    expect(result.error).toContain('invalid or has expired');
+    expect(calls).toHaveLength(2);
+    const { data } = await supabase.auth.getSession();
+    expect(data.session).toBeNull(); // no half-session left behind
   });
 });

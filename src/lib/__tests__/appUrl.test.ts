@@ -13,7 +13,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * link purane address par jaate.
  */
 
-const FALLBACK = 'https://school-connect-4.vercel.app';
+// The REAL production deploy of this repository (the Vercel project the GitHub
+// repo is connected to). The old `school-connect-4.vercel.app` URL belongs to a
+// stale, backend-less Vercel project — share/PDF links pointing there would
+// 404, which is exactly the 2026-09-12 "OTP band" incident.
+const FALLBACK = 'https://school-connect-4-bvtv.vercel.app';
 
 function setOrigin(url: string) {
   // jsdom `history.replaceState` ko cross-origin URL par SecurityError deta hai,

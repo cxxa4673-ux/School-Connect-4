@@ -22,6 +22,7 @@ import {
   Mic,
   MicOff,
   RotateCcw,
+  Trash2,
   CheckCircle2,
   XCircle,
   Award,
@@ -31,7 +32,6 @@ import {
   Camera,
   Maximize2,
   Minimize2,
-  Trash2,
   Zap,
 } from 'lucide-react';
 import { learnerAiContext } from '../../lib/studyKit';
@@ -142,7 +142,14 @@ export const ConnectAIAssistant: React.FC = () => {
   // Scroll to bottom when messages update
   useEffect(() => {
     if (isFullChatView || aiMessages.length > 0) {
-      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+      // Guarded like the shell scroll reset: environments without
+      // Element#scrollIntoView (jsdom, very old WebViews) must not crash the
+      // chat — fall back to scrollTop.
+      const el = messagesEndRef.current;
+      if (el) {
+        if (typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth' });
+        else el.scrollTop = el.scrollHeight;
+      }
     }
   }, [aiMessages, isFullChatView, effectiveLoading]);
 

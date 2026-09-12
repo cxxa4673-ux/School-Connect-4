@@ -1,3 +1,4 @@
+import { forViewer, userFacingMessage } from '../lib/userFacingError';
 /**
  * One place that decides how long the browser waits for an AI answer, and how
  * a failure is described.
@@ -32,6 +33,14 @@ export function describeNetworkError(err: unknown, ms: number = DEFAULT_AI_TIMEO
   if (isAbort(err)) {
     return new Error(`Server ne ${Math.round(ms / 1000)} second me jawab nahi diya — thodi der baad try karein.`);
   }
+  // This message is written FOR the visitor ("Internet check karke retry karein"),
+  // so the raw cause does not belong in it: a fetch failure can carry a proxy or
+  // TLS detail, and an upstream proxy can echo server wording. Dev panel keeps it.
   const reason = String((err as Error)?.message || err);
-  return new Error(`Server se connect nahi ho paya${reason ? ` (${reason})` : ''}. Internet check karke retry karein.`);
+  // Empty when the raw cause is nothing but deployment detail — a bare
+  // "Server se connect nahi ho paya. Internet check karke retry karein." is a
+  // better sentence than one with empty brackets bolted on.
+  const clean = userFacingMessage(reason, '');
+  const because = forViewer(reason ? ` (${reason})` : '', clean ? ` (${clean})` : '');
+  return new Error(`Server se connect nahi ho paya${because}. Internet check karke retry karein.`);
 }

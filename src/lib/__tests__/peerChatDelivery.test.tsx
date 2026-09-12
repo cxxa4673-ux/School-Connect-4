@@ -64,6 +64,12 @@ vi.mock('../../services/authService', () => ({
   signInWithGoogle: vi.fn(),
   signInWithGithub: vi.fn(),
   restoreLocalSession: vi.fn(() => null),
+  hasLocalFallbackSession: vi.fn(() => false),
+  markSessionSupabaseBacked: vi.fn(),
+  upgradeLocalSessionToSupabase: vi.fn(async () => ({
+    ok: false,
+    reason: 'no-persisted-firebase-user',
+  })),
   clearSession: vi.fn(),
   ensureProfile: mocks.ensureProfile,
   revalidateSession: mocks.revalidateSession,

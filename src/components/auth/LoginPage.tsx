@@ -9,7 +9,6 @@ import {
   shouldAutoFallbackToFirebase,
   getExpectedSupabaseCallbackUrl,
   isRedirectUriMismatch,
-  getRedirectMismatchHelp,
   googleRedirectUriChecklist,
   googleOriginChecklist,
 } from '../../lib/oauthErrors';

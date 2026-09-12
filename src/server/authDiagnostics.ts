@@ -29,6 +29,10 @@
  *           answers the same question for the Supabase route.
  *   google→ src/server/googleLoginCheck.ts (asks Google which redirect URIs it
  *           accepts).
+ *   session→ can this server mint a REAL Supabase session for those sign-ins?
+ *           Verified against Supabase's admin API with the service-role key
+ *           (read-only). Without it every Google/phone/OTP sign-in lands on a
+ *           device-only session — the state behind the "apne aap logout" reports.
  *
  * SECURITY: nothing secret is returned — provider names, booleans and HTTP
  * statuses only. Keys stay on the server.
@@ -98,12 +102,6 @@ async function request(
   } finally {
     clearTimeout(timer);
   }
-}
-
-function worksFrom(verdict: ChannelVerdict): boolean | null {
-  if (verdict === 'ok') return true;
-  if (verdict === 'missing-config' || verdict === 'rejected') return false;
-  return null;
 }
 
 // --------------------------------------------------------------------- email
@@ -519,13 +517,124 @@ export async function checkSmsChannel(cfg: AuthDiagConfig): Promise<ChannelCheck
   };
 }
 
+// ------------------------------------------------------------------- session
+
+/**
+ * Can this server mint a REAL Supabase session for a Google / phone / email-OTP
+ * sign-in?
+ *
+ * WHY THIS CHANNEL EXISTS — it is the direct answer to "website apne aap logout
+ * ho jaata hai": `mintSupabaseSession()` in server.ts needs the SERVICE-ROLE key
+ * to call Supabase's admin API (`generateLink`). Without it, every Firebase-side
+ * sign-in comes back with `supabaseTokenHash: null`, so the browser keeps only a
+ * DEVICE session and every RLS-backed feature (chat, scoring, progress sync)
+ * fails. The app no longer logs those users out (see `sessionBacking` in
+ * AppContext + SessionNoticeBanner), but the owner still has to know WHICH env
+ * var is missing — that is this row.
+ *
+ * A key that is merely PRESENT is not proof it works (revoked / rotated / from
+ * another project all look identical in the dashboard), so it is verified with a
+ * READ-ONLY admin call — the same one `mintSupabaseSession()` makes first. No
+ * user is created, no mail is sent, and no secret is ever returned.
+ */
+export async function checkSessionChannel(cfg: AuthDiagConfig): Promise<ChannelCheck> {
+  const base = { channel: 'session' as const, label: 'Supabase session bridge' };
+  const url = String(cfg.supabaseUrl || '').replace(/\/+$/, '');
+  const anon = String(cfg.supabaseAnonKey || '').trim();
+  const serviceKey = String(cfg.supabaseServiceRoleKey || '').trim();
+  const doFetch = cfg.fetchImpl || fetch;
+  const timeout = cfg.timeoutMs || 8000;
+
+  const FIX_ADD_KEY = [
+    'Supabase Dashboard → Project Settings → API → "service_role" (secret) key copy karo.',
+    'Vercel → Project → Settings → Environment Variables → SUPABASE_SERVICE_ROLE_KEY add karo (Production aur Preview dono me).',
+    'Redeploy karo. Jo users pehle se "device-only session" par hain, unka session apne aap upgrade ho jayega — dobara login karne ki zaroorat nahi.',
+  ];
+
+  if (!url || !anon) {
+    return {
+      ...base,
+      provider: 'none',
+      verdict: 'missing-config',
+      works: false,
+      detail:
+        'Server par Supabase hi configure nahi hai (SUPABASE_URL / SUPABASE_ANON_KEY), isliye koi bhi sign-in asli Supabase session nahi de sakta — accounts sirf isi browser me rehte hain.',
+      fix: [
+        'Vercel → Settings → Environment Variables me SUPABASE_URL aur SUPABASE_ANON_KEY daalo.',
+        ...FIX_ADD_KEY,
+      ],
+    };
+  }
+
+  if (!serviceKey) {
+    return {
+      ...base,
+      provider: 'supabase (service key missing)',
+      verdict: 'missing-config',
+      works: false,
+      detail:
+        'SUPABASE_SERVICE_ROLE_KEY set nahi hai: Google / Phone / Email-OTP sign-in par server Supabase session mint nahi kar sakta, isliye user "device-only session" par rehta hai (site par banner dikhta hai) aur chat / scoring / progress-sync jaise server features fail hote hain.',
+      fix: FIX_ADD_KEY,
+    };
+  }
+
+  const probe = await request(
+    doFetch,
+    `${url}/auth/v1/admin/users?page=1&per_page=1`,
+    {
+      method: 'GET',
+      headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
+    },
+    timeout
+  );
+
+  if (!probe) {
+    return {
+      ...base,
+      provider: 'supabase admin api (unreachable)',
+      verdict: 'unknown',
+      works: null,
+      detail:
+        'Supabase ke admin API tak pahunch nahi bani (network/timeout), isliye confirm nahi ho saka ki service-role key chalti hai ya nahi.',
+      fix: [
+        'Thodi der baad "Login check" dobara chalao.',
+        'Baar-baar unknown aaye to SUPABASE_URL isi project ka hai ya nahi, verify karo.',
+      ],
+    };
+  }
+
+  if (probe.ok) {
+    return {
+      ...base,
+      provider: 'supabase admin api',
+      verdict: 'ok',
+      works: true,
+      detail:
+        'Service-role key kaam kar rahi hai — Google / Phone / Email-OTP sign-in par server asli Supabase session (magic-link token) mint kar sakta hai.',
+      fix: [],
+    };
+  }
+
+  return {
+    ...base,
+    provider: `supabase admin api (HTTP ${probe.status})`,
+    verdict: 'rejected',
+    works: false,
+    detail:
+      `SUPABASE_SERVICE_ROLE_KEY set hai lekin Supabase ne use reject kiya (HTTP ${probe.status}) — ` +
+      'key rotate/revoke ho chuki hai ya kisi doosre project ki hai. Isi wajah se sign-in "device-only session" par atakte hain.',
+    fix: FIX_ADD_KEY,
+  };
+}
+
 // --------------------------------------------------------------------- all
 
 /** Run every channel check (in parallel) and assemble the report. */
 export async function runAuthDiagnostics(cfg: AuthDiagConfig): Promise<AuthDiagnostics> {
-  const [emailRaw, sms, google] = await Promise.all([
+  const [emailRaw, sms, session, google] = await Promise.all([
     checkEmailChannel(cfg),
     checkSmsChannel(cfg),
+    checkSessionChannel(cfg),
     runGoogleLoginCheck({
       supabaseUrl: cfg.supabaseUrl,
       supabaseAnonKey: cfg.supabaseAnonKey,
@@ -564,7 +673,9 @@ export async function runAuthDiagnostics(cfg: AuthDiagConfig): Promise<AuthDiagn
       : emailRaw;
 
   const googleChannel: ChannelCheck = googleRouteChannel(google);
-  const channels = [googleChannel, email, sms];
+  // `session` last: it explains WHY the other channels' sign-ins end up
+  // device-only, so it reads as the conclusion of the report.
+  const channels = [googleChannel, email, sms, session];
 
   return {
     checkedAt: new Date().toISOString(),

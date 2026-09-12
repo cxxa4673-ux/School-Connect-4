@@ -446,6 +446,145 @@ export interface ChatChannel {
   lastReadAt?: string;
 }
 
+// ---------------------------------------------------------------------------
+// Voice / video calls
+//
+// Backed by `calls`, `call_participants` and `call_signals`
+// (supabase/migrations/025_voice_calls.sql).
+//
+// Why three tables and not one is explained in that migration: per-viewer state
+// ("did *I* accept, am *I* muted") must have its own rows, because a single
+// shared row is last-write-wins across two devices — the very bug documented for
+// `chat_channels.unread_count` in docs/CHAT_DELIVERY_2026-09-11.md §4.1.
+// ---------------------------------------------------------------------------
+
+/** Audio-only or with camera. */
+export type CallKind = 'audio' | 'video';
+
+/** Lifecycle of a call session (shared facts on the `calls` row). */
+export type CallStatus =
+  | 'ringing' // dialling, nobody has answered yet
+  | 'active' // at least one participant joined
+  | 'ended' // finished normally
+  | 'missed' // nobody answered before the ring timeout
+  | 'declined' // the callee rejected it
+  | 'failed'; // media or connection error
+
+/** Per-user state — one `call_participants` row per person per call. */
+export type CallParticipantState =
+  | 'invited' // seeded by the caller, not yet delivered
+  | 'ringing' // delivered; the callee's device is ringing
+  | 'joined'
+  | 'left'
+  | 'declined'
+  | 'missed';
+
+export type CallEndReason =
+  | 'completed'
+  | 'caller_hangup'
+  | 'callee_hangup'
+  | 'callee_declined'
+  | 'no_answer'
+  | 'error';
+
+/** What a WebRTC signalling row carries. */
+export type CallSignalKind =
+  | 'offer'
+  | 'answer'
+  | 'ice-candidate'
+  | 'hangup'
+  | 'renegotiate';
+
+export interface CallRecord {
+  id: string;
+  channelId?: string;
+  kind: CallKind;
+  status: CallStatus;
+  callerId: string;
+  callerName: string;
+  /** Owning school; NULL for peer/independent calls. */
+  institutionId?: string;
+  createdAt: string;
+  answeredAt?: string;
+  endedAt?: string;
+  durationSeconds?: number;
+  endReason?: CallEndReason;
+}
+
+export interface CallParticipantEntry {
+  id: string;
+  callId: string;
+  userId: string;
+  userName: string;
+  userRole: UserRole;
+  role: 'caller' | 'callee';
+  state: CallParticipantState;
+  isMuted: boolean;
+  isVideoOn: boolean;
+  joinedAt?: string;
+  leftAt?: string;
+  createdAt: string;
+}
+
+export interface CallSignal {
+  id: string;
+  callId: string;
+  fromUserId: string;
+  /** NULL = broadcast to every other participant. */
+  toUserId?: string;
+  kind: CallSignalKind;
+  payload: Record<string, unknown>;
+  createdAt: string;
+}
+
+/** One remote participant's media, in a group call. */
+export interface RemotePeerStream {
+  userId: string;
+  stream: MediaStream;
+}
+
+/**
+ * The call this device is currently involved in, in the shape the UI renders.
+ *
+ * `direction` is derived, not stored: the caller's UI shows "Ringing…" while the
+ * callee's shows "Incoming call" — same DB rows, opposite screens.
+ */
+export interface ActiveCall {
+  record: CallRecord;
+  direction: 'outgoing' | 'incoming';
+  /** The OTHER side of the call (or the channel title for a group). */
+  peerName: string;
+  peerAvatar: string;
+  /** Local media stream (mic / camera) owned by this device. */
+  localStream: MediaStream | null;
+  /** Remote audio+video received from the peer. */
+  remoteStream: MediaStream | null;
+  /**
+   * Every remote participant's media. Group calls are a MESH: this device
+   * holds one peer connection per other participant, so there is one entry per
+   * person. `remoteStream` stays as the (first) primary feed so the 1:1 path
+   * and the audio-only path do not need to special-case arrays.
+   */
+  remoteStreams: RemotePeerStream[];
+  /** Everyone currently connected, so the grid can render placeholders too. */
+  participantCount: number;
+  /**
+   * userId → display name for everyone on the call.
+   *
+   * Without this a group grid is a wall of identical grey tiles and nobody can
+   * tell who is talking. Filled from `call_participants.user_name`, the caller's
+   * name on the `calls` row, and whatever the starter knew about their peers.
+   */
+  participantNames: Record<string, string>;
+  /** Derived from `localStream`, so the toggle reflects reality not intent. */
+  isMuted: boolean;
+  isVideoOn: boolean;
+  /** Seconds since the call went active, ticked by the overlay. */
+  durationSeconds: number;
+  /** Set when something broke, so the UI can explain instead of hanging. */
+  error?: string;
+}
+
 export interface StudentSyllabusProgress {
   studentId: string;
   /**

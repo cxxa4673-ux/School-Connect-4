@@ -2,8 +2,10 @@
 // The API key never reaches the browser; these only call same-origin endpoints.
 
 import { authorizedFetch, explainAuthFailure } from './serverAuth';
-import { deadlineSignal, describeNetworkError, DEFAULT_AI_TIMEOUT_MS } from './requestDeadline';
-import { AI_UNAVAILABLE, forViewer } from '../lib/userFacingError';
+// DEFAULT_AI_TIMEOUT_MS is not imported here on purpose: deadlineSignal()
+// already defaults to it, and an unused import only invites drift.
+import { deadlineSignal, describeNetworkError } from './requestDeadline';
+import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../lib/userFacingError';
 
 /**
  * Shown when a free.ai proxy call is rejected for auth reasons and the server
@@ -42,13 +44,23 @@ export interface FreeAIResponse {
 async function assertOk(res: Response, label: string): Promise<void> {
   if (res.ok) return;
 
+  // `message` / `code` are read by explainAuthFailure() below to name the exact
+  // auth cause; `error` / `detail` are the human-facing text.
   const body = (await res.json().catch(() => null)) as {
     error?: string;
     detail?: string;
     message?: string;
     code?: string;
   } | null;
-  const serverMessage = [body?.error, body?.detail].filter(Boolean).join(' — ');
+  // `detail` is the upstream free.ai error verbatim (up to 300 chars) and `error`
+  // is the server's own wording — together they can name an account, a quota or a
+  // model the student cannot act on. Every caller throws this string straight
+  // into a rendered alert, so gate it HERE at the choke point instead of relying
+  // on each of the five call sites remembering to sanitize.
+  const rawMessage = [body?.error, body?.detail].filter(Boolean).join(' — ');
+  const serverMessage = rawMessage
+    ? forViewer(rawMessage, userFacingMessage(rawMessage, AI_UNAVAILABLE))
+    : '';
 
   if (res.status === 401 || res.status === 403 || body?.code === 'SERVER_AUTH_NOT_CONFIGURED') {
     // authorizedFetch() already retried once with a freshly refreshed credential.

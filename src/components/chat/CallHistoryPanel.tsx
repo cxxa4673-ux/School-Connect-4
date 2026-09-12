@@ -1,0 +1,158 @@
+/**
+ * Call history for one conversation.
+ *
+ * The database has recorded every call since migration 025 (status, duration,
+ * who started it, why it ended) — but nothing surfaced it, so a missed call was
+ * invisible unless you happened to be staring at the screen when it rang. This
+ * is the missing read side of that write.
+ */
+
+import React, { useCallback, useEffect, useState } from 'react';
+import { Phone, PhoneIncoming, PhoneOutgoing, PhoneMissed, Video, X, Loader2 } from 'lucide-react';
+import { fetchCallHistory } from '../../services/callService';
+import { areCallsAvailable } from '../../services/callService';
+import { CallRecord } from '../../types';
+
+/** `1:02`, `1:02:33`, or `42s` — a call log reads better without a leading zero. */
+function duration(seconds?: number): string {
+  if (!seconds && seconds !== 0) return '';
+  const s = Math.max(0, Math.floor(seconds));
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  if (m < 60) return `${m}:${String(rem).padStart(2, '0')}`;
+  return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+}
+
+/** "Today 10:34", "Yesterday 18:02", "12 Sep 09:15". */
+function when(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const now = new Date();
+  const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
+  const yesterday = new Date(now);
+  yesterday.setDate(now.getDate() - 1);
+  const time = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  if (sameDay(d, now)) return `Today ${time}`;
+  if (sameDay(d, yesterday)) return `Yesterday ${time}`;
+  return `${d.toLocaleDateString([], { day: 'numeric', month: 'short' })} ${time}`;
+}
+
+export const CallHistoryPanel: React.FC<{
+  channelId: string;
+  channelTitle: string;
+  onClose: () => void;
+}> = ({ channelId, channelTitle, onClose }) => {
+  const [calls, setCalls] = useState<CallRecord[] | null>(null);
+
+  const load = useCallback(async () => {
+    if (!channelId) return;
+    const rows = await fetchCallHistory(channelId);
+    setCalls(rows);
+  }, [channelId]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Call history"
+    >
+      <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl">
+        <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3">
+          <div>
+            <h3 className="text-sm font-black text-white">Call history</h3>
+            <p className="text-[11px] text-slate-400">{channelTitle}</p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+            aria-label="Close call history"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="max-h-80 overflow-y-auto px-2 py-2">
+          {calls === null ? (
+            <div className="flex items-center justify-center gap-2 py-10 text-sm text-slate-400">
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Loading…
+            </div>
+          ) : calls.length === 0 ? (
+            <p className="px-3 py-10 text-center text-sm text-slate-400">
+              {areCallsAvailable()
+                ? 'No calls yet in this conversation.'
+                : 'Call history needs a backend connection.'}
+            </p>
+          ) : (
+            <ul className="space-y-1">
+              {calls.map((call) => {
+                const missed = call.status === 'missed' || call.status === 'failed';
+                const declined = call.status === 'declined';
+                const Icon =
+                  call.status === 'missed'
+                    ? PhoneMissed
+                    : call.callerName
+                      ? PhoneIncoming
+                      : PhoneOutgoing;
+                return (
+                  <li
+                    key={call.id}
+                    className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-slate-800/60"
+                  >
+                    <span
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
+                        missed
+                          ? 'bg-rose-500/15 text-rose-300'
+                          : declined
+                            ? 'bg-slate-700 text-slate-300'
+                            : 'bg-emerald-500/15 text-emerald-300'
+                      }`}
+                    >
+                      {call.kind === 'video' ? (
+                        <Video className="h-4 w-4" />
+                      ) : (
+                        <Icon className="h-4 w-4" />
+                      )}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold text-white">
+                        {call.callerName || 'Call'}
+                        <span className="ml-1.5 text-[11px] font-normal text-slate-400">
+                          {call.kind === 'video' ? 'video' : 'audio'}
+                        </span>
+                      </p>
+                      <p className="text-[11px] text-slate-400">
+                        {when(call.createdAt)}
+                        {missed ? ' · Missed' : declined ? ' · Declined' : ''}
+                      </p>
+                    </div>
+                    {!missed && !declined ? (
+                      <span className="shrink-0 text-[11px] text-slate-400">
+                        {duration(call.durationSeconds) || '—'}
+                      </span>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};

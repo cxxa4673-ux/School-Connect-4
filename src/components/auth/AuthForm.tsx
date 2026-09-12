@@ -110,6 +110,34 @@ export const AuthForm: React.FC<{
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // Landing page wiring: the marketing page's "Create free account" form
+  // redirects to /?signup=1&name=..&email=..&role=..&exam=.. — apply those
+  // values ONCE so the visitor lands directly in the real sign-up flow
+  // (password + email confirmation included) instead of a decorative form.
+  // The params are stripped afterwards so a refresh cannot replay them.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('signup') !== '1') return;
+    const pName = params.get('name');
+    const pEmail = params.get('email');
+    const pRole = params.get('role');
+    const pExam = params.get('exam');
+    setName((cur) => (pName && !cur ? pName.slice(0, 120) : cur));
+    setEmail((cur) => (pEmail && !cur ? pEmail.slice(0, 254) : cur));
+    if (pRole === 'student' || pRole === 'parent' || pRole === 'teacher') setSelectedRole(pRole);
+    if (pExam === 'JEE Main' || pExam === 'JEE Advanced' || pExam === 'NEET UG' || pExam === 'CBSE Class 12') {
+      setTargetExam(pExam);
+    }
+    try {
+      const url = new URL(window.location.href);
+      for (const k of ['signup', 'name', 'email', 'role', 'exam']) url.searchParams.delete(k);
+      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+    } catch {
+      /* URL rewriting is cosmetic — the prefill already landed */
+    }
+  }, []);
+
   // Resend OTP countdown timer
   useEffect(() => {
     if (resendCooldown <= 0) return;
