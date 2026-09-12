@@ -20,7 +20,6 @@ import { createClient as createSupabaseClient, type SupabaseClient } from '@supa
 //      dev server into the deployed function bundle.
 import multer from 'multer';
 import {
-  consumeOtp,
   consumeOtpAsync,
   makeSchoolConnectId,
   mapProfileRow,
@@ -41,7 +40,6 @@ import { runAuthDiagnostics } from './src/server/authDiagnostics';
 import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
 import { sendSmsViaTwilio, twilioConfigured } from './src/server/smsSender';
 import { planLinkRequest, planLinkResponse } from './src/server/parentLink';
-import { normalizePhoneE164 } from './src/lib/phoneE164';
 import { validatePassword } from './src/lib/validate';
 import { envValue } from './src/lib/envValue';
 import helmet from 'helmet';
@@ -56,7 +54,7 @@ import {
   type AuthedUser,
   type RedisLike,
 } from './src/server/core';
-import { logger, requestLogger } from './src/server/logger';
+import { requestLogger } from './src/server/logger';
 import {
   isStudyTaskId,
   runFreeaiStudy,
@@ -961,7 +959,7 @@ const parseAiJson = (text: string | undefined | null): Record<string, any> => {
   try {
     const parsed = JSON.parse(raw);
     return parsed && typeof parsed === 'object' ? parsed : {};
-  } catch (err) {
+  } catch {
     console.warn('[parseAiJson] could not parse model output:', String(text ?? '').slice(0, 300));
     return {};
   }
@@ -1482,9 +1480,6 @@ const fallbackRoleReply = (rawMessage: string, context: Record<string, any> = {}
     ],
   };
 };
-
-// Backwards-compatible alias for existing call sites
-const fallbackTutorReply = (rawMessage: string, targetExam: string) => fallbackRoleReply(rawMessage, { targetExam });
 
 // 6. Health Check Endpoint
 app.get('/api/health', (req: Request, res: Response) => {
@@ -3472,7 +3467,7 @@ app.post('/api/auth/resend-verification', async (req: Request, res: Response) =>
       ok: true,
       message: `Verification instructions sent to ${cleanEmail}. Please check your inbox and spam folder.`,
     });
-  } catch (err: any) {
+  } catch {
     res.status(500).json({ ok: false, error: 'Failed to resend verification email.' });
   }
 });

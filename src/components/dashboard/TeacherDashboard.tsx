@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, Test, ResourceItem } from '../../types';
 import { validateMarketplaceItem, validateQuestion } from '../../lib/validate';
-import { Plus, Star, CircleCheck as CheckCircle2, Circle as HelpCircle, Sparkles, Award } from 'lucide-react';
+import { Plus, Star, CircleCheck as CheckCircle2, Circle as HelpCircle, Award } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
 import {

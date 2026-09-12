@@ -4,7 +4,6 @@ import {
   checkSmsChannel,
   googleRouteChannel,
   runAuthDiagnostics,
-  summarize,
   type AuthDiagConfig,
 } from '../../server/authDiagnostics';
 import type { GoogleLoginCheckReport } from '../googleCheckTypes';
@@ -25,7 +24,7 @@ const BREVO_KEY = 'xkeysib-test-key';
 function fakeFetch(
   rules: Array<{ match: RegExp | string; status?: number; json?: unknown; text?: string; finalUrl?: string }>
 ) {
-  return vi.fn(async (input: unknown, init?: RequestInit) => {
+  return vi.fn(async (input: unknown, _init?: RequestInit) => {
     const url = String(typeof input === 'string' ? input : (input as { url?: string })?.url || '');
     const rule = rules.find((r) =>
       typeof r.match === 'string' ? url.includes(r.match) : r.match.test(url)

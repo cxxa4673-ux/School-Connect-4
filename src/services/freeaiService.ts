@@ -2,7 +2,7 @@
 // The API key never reaches the browser; these only call same-origin endpoints.
 
 import { authorizedFetch } from './serverAuth';
-import { deadlineSignal, describeNetworkError, DEFAULT_AI_TIMEOUT_MS } from './requestDeadline';
+import { deadlineSignal, describeNetworkError } from './requestDeadline';
 import { AI_UNAVAILABLE, forViewer } from '../lib/userFacingError';
 
 export interface FreeaiImageResult {

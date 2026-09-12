@@ -23,7 +23,6 @@
  */
 
 import { readFileSync, existsSync } from 'node:fs';
-import path from 'node:path';
 
 const args = process.argv.slice(2);
 const flag = (name) => {

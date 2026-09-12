@@ -3,7 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { FlashcardStudio } from './FlashcardStudio';
 import { useStudy } from '../../context/StudyContext';
 import { examTargetLabel } from '../../lib/examSchedule';
-import { RotateCcw, Zap, Bookmark, CircleCheck as CheckCircle2, Circle as XCircle, TriangleAlert as AlertTriangle, Sparkles, ChevronRight, Flame, Search, Check, Brain, FileText } from 'lucide-react';
+import { RotateCcw, Zap, Bookmark, CircleCheck as CheckCircle2, Circle as XCircle, TriangleAlert as AlertTriangle, Sparkles, ChevronRight, Flame, Brain, FileText } from 'lucide-react';
 
 export const RevisionHub: React.FC = () => {
   const {
@@ -18,8 +18,8 @@ export const RevisionHub: React.FC = () => {
   const { flashcards: savedCards, dueCount } = useStudy();
 
   const [activeTab, setActiveTab] = useState<'flashcards' | 'formulas' | 'mistakes' | 'shortnotes' | 'quick-quiz'>('flashcards');
-  const [selectedSubject, setSelectedSubject] = useState<string>('All');
-  const [searchQuery, setSearchQuery] = useState('');
+  // (the old selectedSubject/searchQuery states were never wired to any input —
+  // removed by the 2026-09-12 sweep; FlashcardStudio owns its own search state)
 
   // Quick Quiz State
   const [quizIndex, setQuizIndex] = useState(0);

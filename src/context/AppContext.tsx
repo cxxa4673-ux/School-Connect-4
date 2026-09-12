@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import {
   UserProfile,
@@ -44,7 +44,7 @@ import {
 } from '../data/mockData';
 import { signup, signin, signout, signInWithGoogle, signInWithGithub, restoreLocalSession, clearSession, ensureProfile, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, patchLocalProfileById, SignupPayload, AuthResult } from '../services/authService';
 import { requestParentLink, respondParentLink } from '../services/parentLinkService';
-import { VIEW_PARAM, syncViewToUrl, viewFromUrl } from '../lib/viewRoute';
+import { syncViewToUrl, viewFromUrl } from '../lib/viewRoute';
 import { sendAIChatMessage } from '../services/aiService';
 import { validateLinkedId } from '../lib/validate';
 import {
@@ -55,8 +55,6 @@ import {
   filterScopedTests,
   filterScopedAttempts,
   filterScopedChannels,
-  filterScopedBookmarks,
-  filterScopedDailyGoals,
   filterScopedSyllabusRecords,
   filterScopedMarketplace,
   getScopedQueryFilter,

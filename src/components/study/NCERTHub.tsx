@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, ChevronRight, Bookmark } from 'lucide-react';
+import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, Bookmark } from 'lucide-react';
 
 interface NCERTChapterData {
   id: string;

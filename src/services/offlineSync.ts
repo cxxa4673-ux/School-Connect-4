@@ -105,15 +105,28 @@ class OfflineSyncService {
     if (this.isProcessing || !this.isOnline) return;
 
     this.isProcessing = true;
+    let nextWakeAt = 0;
 
     try {
       const actions = await this.getQueue();
       if (actions.length > 0) {
         logSyncInfo('[sync] Processing queue...');
       }
-      
+
       for (const action of actions) {
         if (!this.isOnline) break;
+
+        // Exponential backoff (this is what BASE_DELAY/MAX_DELAY exist for):
+        // a failing action must not be retried on every online flap or queue
+        // write — wait BASE_DELAY * 2^(attempts-1), capped at MAX_DELAY.
+        if (action.attempts > 0) {
+          const backoff = Math.min(MAX_DELAY, BASE_DELAY * 2 ** (action.attempts - 1));
+          const due = (action.lastAttempt ?? 0) + backoff;
+          if (Date.now() < due) {
+            nextWakeAt = nextWakeAt ? Math.min(nextWakeAt, due) : due;
+            continue;
+          }
+        }
 
         const success = await this.processAction(action);
         
@@ -142,6 +155,13 @@ class OfflineSyncService {
       console.error('[sync] Queue processing failed:', error);
     } finally {
       this.isProcessing = false;
+      // Retry-after-backoff must actually happen even without another online
+      // event; a timer per pass is bounded by MAX_ATTEMPTS (each failure
+      // increments attempts, the action is dropped at the budget).
+      if (nextWakeAt && this.isOnline) {
+        const delay = Math.max(1000, nextWakeAt - Date.now());
+        window.setTimeout(() => { void this.processQueue(); }, Math.min(delay, MAX_DELAY));
+      }
     }
   }
 

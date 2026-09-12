@@ -96,7 +96,7 @@ export function layoutRadialTree(nodes: MindMapNode[]): MindMapLayout {
       const usable = Math.max(0.08, sweep - gap * (kids.length - 1));
       const step = usable / kids.length;
       let cursor = startAngle + (gap * (kids.length - 1)) / kids.length / 2;
-      kids.forEach((kid, i) => {
+      kids.forEach((kid) => {
         const kidSweep = depth === 0 ? step : Math.min(step, sweep);
         visit(kid, depth + 1, cursor, kidSweep, node.id);
         cursor += step + gap;

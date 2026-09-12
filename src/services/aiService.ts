@@ -51,7 +51,6 @@ export interface WeaknessAnalysis {
 import { authorizedFetch } from './serverAuth';
 import { deadlineSignal, describeNetworkError, DEFAULT_AI_TIMEOUT_MS } from './requestDeadline';
 
-const JSON_HEADERS = { 'Content-Type': 'application/json' };
 
 async function postJson<T>(path: string, body: unknown, opts?: { signal?: AbortSignal; timeoutMs?: number }): Promise<T> {
   const ms = opts?.timeoutMs ?? DEFAULT_AI_TIMEOUT_MS;
