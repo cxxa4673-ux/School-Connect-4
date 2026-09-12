@@ -15,6 +15,8 @@ export type { ChatImagePayload } from '../types';
 
 export interface ProgressReportResponse {
   reportTitle: string;
+  /** Present when the server fell back to data-derived content (BUG-AI-1). */
+  note?: string;
   generatedDate: string;
   executiveSummary: string;
   attendanceAndEffort: string;
