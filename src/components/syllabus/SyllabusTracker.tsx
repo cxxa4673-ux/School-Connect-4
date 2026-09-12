@@ -11,6 +11,7 @@ export const SyllabusTracker: React.FC = () => {
     syllabus,
     studentSyllabusRecords,
     toggleTopicCompletion,
+    updateChapterStatus,
     updateStudentSyllabusTopic,
     triggerAIQuickPrompt,
     openChatWithTeacher,
@@ -769,6 +770,36 @@ export const SyllabusTracker: React.FC = () => {
               {/* Topics Breakdown */}
               {isExpanded && (
                 <div className="p-4 bg-slate-950/60 border-t border-slate-800 space-y-2.5">
+                  {/* Chapter status — a real control, not a badge. Ticking every
+                      topic can only ever compute Not Started / In Progress /
+                      Completed, so "Needs Revision" is something only the student
+                      can set, and this is the only place it can be set. */}
+                  <div className="flex flex-wrap items-center gap-2 pb-1">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      Chapter status:
+                    </span>
+                    {(['Not Started', 'In Progress', 'Completed', 'Needs Revision'] as const).map((st) => (
+                      <button
+                        key={st}
+                        onClick={() => updateChapterStatus(ch.id, st)}
+                        aria-pressed={ch.status === st}
+                        className={`text-[10px] font-bold px-2.5 py-1 rounded-full border transition active:scale-95 ${
+                          ch.status === st
+                            ? st === 'Completed'
+                              ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/60'
+                              : st === 'Needs Revision'
+                              ? 'bg-amber-500/20 text-amber-200 border-amber-400/60'
+                              : st === 'In Progress'
+                              ? 'bg-blue-500/20 text-blue-200 border-blue-400/60'
+                              : 'bg-slate-700/60 text-slate-200 border-slate-500/60'
+                            : 'bg-slate-900 text-slate-500 border-slate-800 hover:text-slate-300 hover:border-slate-700'
+                        }`}
+                      >
+                        {st}
+                      </button>
+                    ))}
+                  </div>
+
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
                     Micro-Topics Checklist:
                   </span>

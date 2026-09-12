@@ -24,26 +24,40 @@ const code = (text: string): string =>
 
 // ---------------------------------------------------------------------------
 // P0: Supabase-mode scoring/answer endpoints must carry the session token.
-// The submit + pyq-check fetches used to omit auth headers entirely, so every
-// call answered 401 ("We could not score this attempt" / "Answer check
-// failed"). They now go through authorizedFetch(), which attaches the live
-// session AND self-heals a stale token (refresh + retry on 401).
+// The submit + pyq-check fetches used to omit auth entirely, so every call
+// answered 401 ("We could not score this attempt" / "Answer check failed").
+// They now go through authorizedFetch(), which attaches whichever credential
+// this login actually has (Supabase JWT *or* the server-minted app session) and
+// transparently refreshes + retries once on a 401 instead of surfacing it.
+//
+// A 401 that survives that retry is explained with explainAuthFailure(status,
+// body) rather than the status-only authFailureMessage(res): these two call
+// sites have already parsed the body, and its `code` is what separates "your
+// session died" from "this server cannot verify logins" — two different fixes,
+// and only one of them is the student's to make. authFailureMessage stays the
+// right tool where no body is parsed (see the upload test below).
 // ---------------------------------------------------------------------------
 describe('authed API calls carry the Supabase session', () => {
   it('CBT submit goes through authorizedFetch() with the raw-fetch pattern gone', () => {
     const src = code(read('src', 'components', 'test-engine', 'CBTTestEngine.tsx'));
-    expect(src).toContain('authorizedFetch(`/api/tests/${activeTest.id}/submit`');
-    expect(src).toContain('authFailureMessage(res)');
+    expect(src).toMatch(/authorizedFetch\(\s*`\/api\/tests\/\$\{activeTest\.id\}\/submit`/);
+    expect(src).toContain('explainAuthFailure(res.status, data)');
     // The old bare-fetch on the submit POST must not come back (negative
     // lookbehind so the authorizedFetch call itself doesn't trip the guard).
-    expect(src).not.toMatch(/(?<!authorized)fetch\(`\/api\/tests\/\$\{activeTest\.id\}\/submit`/);
+    expect(src).not.toMatch(/(?<!authorized)fetch\(\s*`\/api\/tests\/\$\{activeTest\.id\}\/submit`/);
   });
 
   it('PYQ check goes through authorizedFetch() with the raw-fetch pattern gone', () => {
     const src = code(read('src', 'components', 'pyq', 'PYQExplorer.tsx'));
-    expect(src).toContain("authorizedFetch('/api/pyq/check'");
+    expect(src).toMatch(/authorizedFetch\(\s*'\/api\/pyq\/check'/);
+    expect(src).toContain('explainAuthFailure(res.status, data)');
+    expect(src).not.toMatch(/(?<!authorized)fetch\(\s*'\/api\/pyq\/check'/);
+  });
+
+  it('uploads use the status-only helper, because no body is parsed there', () => {
+    const src = code(read('src', 'services', 'uploadService.ts'));
     expect(src).toContain('authFailureMessage(res)');
-    expect(src).not.toMatch(/(?<!authorized)fetch\('\/api\/pyq\/check'/);
+    expect(src).toMatch(/authorizedFetch\(\s*'\/api\/uploads'/);
   });
 
   it('authJsonHeaders() attaches a Bearer token when a session exists', async () => {

@@ -256,6 +256,25 @@ export const getStorageMode = (): 'supabase' | 'local' =>
   isSupabaseConfigured() ? 'supabase' : 'local';
 
 /**
+ * Can the SERVER fulfil a data-plane call (scoring, answer-key checks, signed
+ * uploads, cross-profile writes)?
+ *
+ * Those endpoints need a Supabase project on the server — the answer key, the
+ * storage bucket and the `profiles` rows all live there. In a backend-less
+ * deployment the browser holds everything itself, so calling them can only
+ * produce an error the visitor cannot act on. That mismatch is what put
+ * "Invalid or expired session token." behind the Submit button of every test:
+ * the client asked a server that had no way to score anything.
+ *
+ * Callers use this to pick the path that actually works instead of the one that
+ * merely exists:
+ *   • CBT submit / PYQ check → score locally from the key this client holds;
+ *   • uploads → local preview URL;
+ *   • parent linking → the on-device account registry.
+ */
+export const serverDataPlaneAvailable = (): boolean => getStorageMode() === 'supabase';
+
+/**
  * Demo mode is OFF — permanently, in every build.
  *
  * This used to return true for local/demo data mode, for any dev build, and for

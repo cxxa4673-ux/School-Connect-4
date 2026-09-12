@@ -19,7 +19,7 @@ interface StudyResourceItem {
 }
 
 export const StudyHub: React.FC = () => {
-  const { currentExam, triggerAIQuickPrompt } = useApp();
+  const { currentExam, triggerAIQuickPrompt, launchAIFormulaSheet } = useApp();
 
   const [activeTab, setActiveTab] = useState<'all' | 'formulas' | 'mindmaps' | 'lectures'>('all');
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
@@ -200,7 +200,7 @@ export const StudyHub: React.FC = () => {
         </div>
 
         <button
-          onClick={() => triggerAIQuickPrompt('Provide a concise formula sheet with key derivation tricks for the chapter I am studying.')}
+          onClick={() => launchAIFormulaSheet(currentExam)}
           className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition"
         >
           <Sparkles className="w-4 h-4 text-blue-200" />

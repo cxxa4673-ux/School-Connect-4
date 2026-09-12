@@ -52,6 +52,7 @@ import {
   cachedJson,
   makeErrorHandler,
   redisKVStore,
+  requireAuth,
   requireRole,
   type AuthedUser,
   type RedisLike,
@@ -72,6 +73,14 @@ import {
 import { jobQueue } from './src/server/queue';
 import { normalizeExplanation, normalizeProgressReport, normalizeRevisionPlan } from './src/server/aiResponse';
 import { validate, purchaseBodyDto, type PurchaseBody } from './src/server/validation';
+import {
+  ACCESS_TTL_SECONDS,
+  createAppSessionManager,
+  isAppSessionToken,
+  REFRESH_TTL_SECONDS,
+  type AppSessionManager,
+  type AppSessionUser,
+} from './src/server/appSession';
 
 dotenv.config();
 
@@ -502,16 +511,39 @@ function sharedLimitStore(prefix: string): Store {
 // ---------------------------------------------------------------------------
 // Auth middleware, defined up here (it used to live at the bottom of the file,
 // so routes above it could not use it without a TDZ crash).
+//
+// TWO credential kinds are accepted, because a signed-in visitor does not always
+// hold a Supabase JWT (see src/server/appSession.ts for the full story):
+//
+//   1. a Supabase GoTrue JWT  — verified against the project's /auth/v1/user;
+//   2. an app session (`scs1.…`) — HMAC-signed by THIS server for an identity
+//      it verified itself (OTP, Google, phone, password, dev login).
+//
+// Accepting only #1 is what made half the app answer "Invalid or expired session
+// token." to a user who was visibly logged in: no Supabase project configured,
+// server missing SUPABASE_URL while the bundle had it, a Google/phone fallback
+// session, or a JWT that expired while the tab slept.
 // ---------------------------------------------------------------------------
-// Delegates to `supabaseAuthMiddleware` (function declaration further down —
-// hoisted, and only invoked at request time, so ordering is safe). It answers:
-//   • local/demo deploy (no Supabase) → pass-through local identity
-//   • missing token                    → 401 sign-in required
-//   • invalid/expired token            → 401 "session expired, sign in again"
-//   • GoTrue unreachable               → 503 (never a false 401)
-const requireSupabaseAuth = (req: Request, res: Response, next: NextFunction): void => {
-  void supabaseAuthMiddleware(req, res, next);
-};
+// `requireAuth(resolveAppUser)` accepts BOTH credentials this app can present:
+//   1. a Supabase JWT — verified offline with SUPABASE_JWT_SECRET when set, else
+//      through GoTrue (with a bounded timeout), and
+//   2. an app session (`scs1.…`) — HMAC-signed by THIS server for an identity it
+//      verified itself (OTP, Google, GitHub, phone, password).
+//
+// It answers the same four cases the Supabase-only middleware did, plus the one
+// that mattered most: a local/demo deploy where no Supabase project exists now
+// resolves the REAL user from their app session instead of either rejecting
+// every protected call or collapsing everyone into one shared "local" identity
+// (which made uploads, parent-links and test submissions unattributable).
+//   • missing token         → 401 SESSION_MISSING
+//   • invalid/expired token → 401 SESSION_INVALID / SESSION_EXPIRED
+//   • GoTrue unreachable    → 503 AUTH_UPSTREAM_UNAVAILABLE (never a false 401)
+//   • server cannot verify  → 503 SERVER_AUTH_NOT_CONFIGURED
+const requireAppAuth = requireAuth(resolveAppUser) as unknown as (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => void;
 
 // Per-endpoint limiters (all on the shared store so they hold serverless-wide).
 function makeLimiter(
@@ -592,10 +624,15 @@ function supabaseAuthConfigured(): boolean {
   return Boolean(url && anonKey);
 }
 function requireAiAuth(req: Request, res: Response, next: NextFunction): void {
-  // supabaseAuthMiddleware already passes through on deployments without
-  // Supabase (demo/local) and enforces the bearer token where it exists —
-  // abuse of paid AI quota stays attributable + per-user-capped.
-  requireSupabaseAuth(req, res, next);
+  // Paid AI quota stays attributable + per-user-capped, so wherever a
+  // credential exists it is resolved. A local/demo deploy with no Supabase and
+  // no app session yet has nothing to resolve — that visitor keeps working
+  // under the shared IP/server budgets instead of being locked out of the demo.
+  const hasCredential = Boolean(
+    bearerToken({ headers: req.headers as Record<string, string | string[] | undefined> })
+  );
+  if (!supabaseAuthConfigured() && !hasCredential) return next();
+  (requireAppAuth as unknown as (req: Request, res: Response, next: NextFunction) => void)(req, res, next);
 }
 // M3: per-route budget claim for the AI/freeai routes that call the paid model
 // directly (only /api/ai/chat went through aiGuard). Over budget → honest 429,
@@ -1682,6 +1719,20 @@ app.get('/api/public-config', (_req: Request, res: Response) => {
     supabaseUrl,
     supabaseAnonKey,
     firebase: Object.keys(firebase).length ? firebase : undefined,
+    // Tells the browser which credential the API will actually accept, so the
+    // client can stop sending a Supabase JWT to a server that has no way to
+    // verify one (the mismatch that read as "Invalid or expired session token."
+    // on every protected button).
+    auth: {
+      /** The server can verify Supabase JWTs itself. */
+      supabaseOnServer: Boolean(supabaseUrl && supabaseAnonKey),
+      /** The server issues its own signed sessions (always true). */
+      appSessions: true,
+      /** Backend-less email/password + device adoption routes are open. */
+      localAccounts: !supabaseAuthConfigured(),
+      /** Server-side scoring / answer-key routes can work. */
+      privilegedBackend: hasPrivilegedBackend(),
+    },
   });
 });
 
@@ -2094,25 +2145,300 @@ app.post('/api/dev-login', devLoginLimiter, (req: Request, res: Response) => {
   const { email, password } = req.body || {};
   const clean = String(email || '').trim().toLowerCase();
   if (clean === devEmail.trim().toLowerCase() && password === devPassword) {
-    res.json({
-      ok: true,
-      user: {
-        id: `user_devtest_${Date.now()}`,
-        name: 'Dev Test Student',
-        email: devEmail,
-        role: 'student',
-        accountType: 'independent',
-        // 4-digit suffix so the ID satisfies isValidIdFormat() in src/lib/validate.ts
-        schoolConnectId: makeSchoolConnectId('STU'),
-        avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
-        targetExam: 'JEE Main',
-        standardClass: 'Class 12',
-        createdAt: new Date().toISOString(),
-      },
-    });
+    const devUser = {
+      // Stable id (it used to embed Date.now(), so every dev login was a new
+      // account and the app session below could never be re-minted for it).
+      id: `user_devtest_${crypto.createHash('sha1').update(clean).digest('hex').slice(0, 12)}`,
+      name: 'Dev Test Student',
+      email: devEmail,
+      role: 'student',
+      accountType: 'independent',
+      // 4-digit suffix so the ID satisfies isValidIdFormat() in src/lib/validate.ts
+      schoolConnectId: makeSchoolConnectId('STU'),
+      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
+      targetExam: 'JEE Main',
+      standardClass: 'Class 12',
+      createdAt: new Date().toISOString(),
+    };
+    void appSessions()
+      .createAccount({ email: clean, profile: devUser as unknown as Record<string, unknown>, confirmed: true })
+      .catch(() => null);
+    res.json({ ok: true, user: devUser, ...issueAppSessionFor(devUser, 'dev') });
   } else {
     res.status(401).json({ ok: false, error: 'Invalid dev credentials.' });
   }
+});
+
+// ---------------------------------------------------------------------------
+// LOCAL (backend-less) ACCOUNTS + APP SESSIONS
+//
+// When no Supabase project is configured the browser keeps its own account
+// registry, and the server used to know nothing about it — so every protected
+// endpoint answered 401 and features like test scoring, PYQ answer checks,
+// marketplace receipts and AI tools were dead buttons with an "Invalid or
+// expired session token." message behind them.
+//
+// These routes give a backend-less deployment a real credential: the password is
+// checked HERE (scrypt, per-account salt) and the server issues the same signed
+// app session every other login route issues. `/api/auth/local/session` re-mints
+// it from the refresh token, so a restart or a slept-through night never logs a
+// working session out.
+//
+// Gate: sign-up/sign-in are only offered when the server cannot verify Supabase
+// tokens. With a real Supabase project, email+password belongs to Supabase Auth
+// (which hashes and stores the credential properly) and a JWT already exists —
+// a parallel password file here would only be a second, weaker copy.
+// ---------------------------------------------------------------------------
+const localAuthLimiter = makeLimiter(
+  'rl:localauth',
+  60 * 1000,
+  20,
+  'Too many sign-in attempts. Please wait a minute and retry.',
+  (req: Request) =>
+    `${ipKeyGenerator(req.ip as string)}:${String((req.body as { email?: unknown } | undefined)?.email || '')
+      .trim()
+      .toLowerCase()
+      .slice(0, 120)}`
+);
+
+/** True when this server has no Supabase project to verify logins against. */
+function localAuthEnabled(): boolean {
+  return !supabaseAuthConfigured();
+}
+
+/** The subset of a browser profile we are willing to store server-side. */
+function publicProfileFields(raw: unknown): Record<string, unknown> {
+  const p = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+  const pick = (k: string): unknown => (p[k] === undefined || p[k] === null ? undefined : p[k]);
+  const out: Record<string, unknown> = {};
+  for (const key of [
+    'id', 'name', 'email', 'phone', 'role', 'accountType', 'schoolConnectId', 'avatar',
+    'targetExam', 'standardClass', 'subject', 'subjects', 'institutionId', 'institutionName',
+    'linkedChildIds', 'purchasedItems', 'createdAt',
+  ]) {
+    const v = pick(key);
+    if (v !== undefined) out[key] = v;
+  }
+  return out;
+}
+
+/**
+ * POST /api/auth/local/signup — create (or adopt) a backend-less account.
+ * Body: { email, password, profile }. Password is optional for OTP/Google
+ * identities that were already verified elsewhere; when present it is checked
+ * against the app's own password rule.
+ */
+app.post('/api/auth/local/signup', localAuthLimiter, async (req: Request, res: Response) => {
+  if (!localAuthEnabled()) {
+    return res.status(409).json({
+      ok: false,
+      code: 'SUPERSEDED_BY_SUPABASE',
+      error:
+        'This deployment uses Supabase Auth — sign up with email/password, Google or an OTP instead. Local accounts are only for a server with no Supabase project.',
+    });
+  }
+  const email = sanitizeString(req.body?.email, 160).toLowerCase();
+  const password = typeof req.body?.password === 'string' ? req.body.password : '';
+  const profile = publicProfileFields(req.body?.profile);
+  if (!email || !email.includes('@')) {
+    return res.status(400).json({ ok: false, code: 'BAD_EMAIL', error: 'A valid email address is required.' });
+  }
+  if (password) {
+    const check = validatePassword(password);
+    if (!check.valid) return res.status(400).json({ ok: false, code: 'WEAK_PASSWORD', error: check.message });
+  }
+  try {
+    const existing = await appSessions().findAccountByEmail(email);
+    if (existing?.hasPassword && password) {
+      // Re-signing-up with a password on an account that already has one is a
+      // login, not a signup — say so instead of silently overwriting the hash.
+      return res.status(409).json({
+        ok: false,
+        code: 'ACCOUNT_EXISTS',
+        error: 'That email already has an account here. Sign in instead.',
+      });
+    }
+    const merged: Record<string, unknown> = {
+      ...profile,
+      email,
+      id: String(profile.id || existing?.id || `local_${crypto.randomBytes(9).toString('base64url')}`),
+    };
+    const account = await appSessions().createAccount({
+      email,
+      password: password || undefined,
+      phone: typeof merged.phone === 'string' ? merged.phone : undefined,
+      profile: merged,
+      confirmed: true,
+    });
+    if (!account) return res.status(500).json({ ok: false, code: 'ACCOUNT_FAILED', error: 'Could not create the account.' });
+    return res.json({
+      ok: true,
+      user: account.profile,
+      newAccount: !existing,
+      ...issueAppSessionFor(
+        {
+          id: account.id,
+          email: account.email,
+          phone: account.phone,
+          role: account.role,
+          name: account.name,
+        },
+        password ? 'local-password' : 'local-device'
+      ),
+    });
+  } catch (err: unknown) {
+    console.error('[local-signup] Error:', (err as Error)?.message);
+    return res.status(500).json({ ok: false, code: 'SIGNUP_FAILED', error: 'Could not create the account. Please retry.' });
+  }
+});
+
+/** POST /api/auth/local/signin — { email, password } → app session. */
+app.post('/api/auth/local/signin', localAuthLimiter, async (req: Request, res: Response) => {
+  if (!localAuthEnabled()) {
+    return res.status(409).json({
+      ok: false,
+      code: 'SUPERSEDED_BY_SUPABASE',
+      error: 'This deployment signs in through Supabase Auth. Use email/password, Google or an OTP.',
+    });
+  }
+  const email = sanitizeString(req.body?.email, 160).toLowerCase();
+  const password = typeof req.body?.password === 'string' ? req.body.password : '';
+  if (!email || !password) {
+    return res.status(400).json({ ok: false, code: 'BAD_REQUEST', error: 'Email and password are required.' });
+  }
+  try {
+    const account = await appSessions().verifyPassword(email, password);
+    if (!account) {
+      const known = await appSessions().findAccountByEmail(email);
+      return res.status(401).json({
+        ok: false,
+        code: known ? 'BAD_PASSWORD' : 'NO_ACCOUNT',
+        error: known
+          ? 'Incorrect password for this account.'
+          : 'No account with that email on this server. Create one first.',
+      });
+    }
+    return res.json({
+      ok: true,
+      user: account.profile,
+      ...issueAppSessionFor(
+        { id: account.id, email: account.email, phone: account.phone, role: account.role, name: account.name },
+        'local-password'
+      ),
+    });
+  } catch (err: unknown) {
+    console.error('[local-signin] Error:', (err as Error)?.message);
+    return res.status(500).json({ ok: false, code: 'SIGNIN_FAILED', error: 'Could not sign you in. Please retry.' });
+  }
+});
+
+/**
+ * POST /api/auth/local/session — exchange a REFRESH token for a fresh access
+ * token, or (backend-less only) adopt an already-signed-in device profile.
+ *
+ * `{ refreshToken }`  → new access token. Always available: the refresh token is
+ *   HMAC-signed by this server, so it is already proof of the earlier login.
+ *   This is what stops "Invalid or expired session token." after a tab sleeps
+ *   past the 12-hour access-token life, and after a server restart (the signing
+ *   key is persisted — see resolveSigningKey()).
+ * `{ profile }`       → adopt a browser-local session. Backend-less deployments
+ *   only: there is no server-side user data to protect, and refusing would leave
+ *   every protected button dead for the visitor who is already signed in.
+ */
+app.post('/api/auth/local/session', localAuthLimiter, async (req: Request, res: Response) => {
+  try {
+    const refreshToken = typeof req.body?.refreshToken === 'string' ? req.body.refreshToken.trim() : '';
+    if (refreshToken) {
+      const claims = appSessions().verify(refreshToken, 'refresh');
+      if (!claims) {
+        const why = appSessions().describe(refreshToken);
+        return res.status(401).json({
+          ok: false,
+          code: why.expired ? 'REFRESH_EXPIRED' : 'REFRESH_INVALID',
+          error: why.expired
+            ? 'Your session is older than 30 days. Please sign in again.'
+            : 'That session refresh token is not valid here. Please sign in again.',
+        });
+      }
+      // Prefer the live profile row so a role change is reflected immediately.
+      const account = await appSessions().findAccountById(claims.id);
+      const role = (await refreshRole(claims.id, claims.role)) || account?.role || claims.role;
+      return res.json({
+        ok: true,
+        user: account?.profile ?? undefined,
+        ...issueAppSessionFor(
+          { id: claims.id, email: claims.email, phone: claims.phone, role, name: claims.name },
+          claims.source || 'refresh'
+        ),
+      });
+    }
+
+    if (!localAuthEnabled()) {
+      return res.status(409).json({
+        ok: false,
+        code: 'SUPERSEDED_BY_SUPABASE',
+        error: 'This deployment verifies sessions through Supabase Auth; device adoption is disabled.',
+      });
+    }
+    const profile = publicProfileFields(req.body?.profile);
+    const email = String(profile.email || '').trim().toLowerCase();
+    const id = String(profile.id || '').trim();
+    if (!id || (!email && !profile.phone)) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', error: 'A profile with an id and an email or phone is required.' });
+    }
+    const account =
+      (email ? await appSessions().findAccountByEmail(email) : null) ||
+      (await appSessions().findAccountById(id));
+    const created = await appSessions().createAccount({
+      email: email || `${id}@device.schoolconnect.local`,
+      phone: typeof profile.phone === 'string' ? profile.phone : undefined,
+      profile: { ...(account?.profile || {}), ...profile },
+      confirmed: true,
+    });
+    if (!created) {
+      return res.status(500).json({ ok: false, code: 'ADOPT_FAILED', error: 'Could not open a server session for this device.' });
+    }
+    return res.json({
+      ok: true,
+      adopted: true,
+      user: created.profile,
+      ...issueAppSessionFor(
+        { id: created.id, email: created.email, phone: created.phone, role: created.role, name: created.name },
+        'local-device'
+      ),
+    });
+  } catch (err: unknown) {
+    console.error('[local-session] Error:', (err as Error)?.message);
+    return res.status(500).json({ ok: false, code: 'SESSION_FAILED', error: 'Could not open that session. Please retry.' });
+  }
+});
+
+/**
+ * GET /api/auth/whoami — "is this token still good, and who does it belong to?"
+ *
+ * The client calls it on boot and after any 401 so it can tell a dead session
+ * from a live one instead of guessing (and instead of showing a signed-in user
+ * an "Invalid or expired session token." toast from some unrelated button).
+ */
+app.get('/api/auth/whoami', requireAppAuth, async (req: Request, res: Response) => {
+  const user = (req as Request & { user?: AuthedUser }).user;
+  if (!user) return res.status(401).json({ ok: false, code: 'SESSION_INVALID', error: 'Not signed in.' });
+  let profile: Record<string, unknown> | undefined;
+  try {
+    const account = await appSessions().findAccountById(user.id);
+    profile = account?.profile;
+  } catch {
+    /* profile is a convenience, never a failure reason */
+  }
+  res.json({ ok: true, user: { id: user.id, email: user.email, role: user.role }, profile });
+});
+
+/** POST /api/auth/local/signout — best-effort: drop the server-side account row? No. */
+app.post('/api/auth/local/signout', requireAppAuth, async (req: Request, res: Response) => {
+  // App sessions are stateless, so signing out is a client-side act (the token
+  // simply stops being sent and expires on its own). The route exists so the
+  // client's sign-out can be honest about it rather than hitting a 404.
+  res.json({ ok: true, stateless: true });
 });
 
 // ---------------------------------------------------------------------------
@@ -3099,6 +3425,21 @@ app.post('/api/auth/phone-session', phoneSessionLimiter, async (req: Request, re
     const supaSession = await mintSupabaseSession(phoneLoginEmail);
 
     console.info(`[auth] phone sign-in for ${resolved.user.id} (${resolved.existing ? 'existing' : 'new'} profile)`);
+    // Same reasoning as google-session: this identity was verified HERE, so the
+    // server issues its own session for it (phone accounts have no email, so the
+    // Supabase magic-link path is often null and they were left token-less).
+    const appSession = issueAppSessionFor(
+      { ...resolved.user, phone: phone || resolved.user.phone },
+      'phone'
+    );
+    void appSessions()
+      .createAccount({
+        email: phoneLoginEmail,
+        phone,
+        profile: resolved.user as unknown as Record<string, unknown>,
+        confirmed: true,
+      })
+      .catch(() => null);
     res.json({
       ok: true,
       provider: 'firebase',
@@ -3107,6 +3448,7 @@ app.post('/api/auth/phone-session', phoneSessionLimiter, async (req: Request, re
       newAccount: !resolved.existing,
       supabaseTokenHash: supaSession?.tokenHash ?? null,
       supabaseRedirectTo: supaSession?.redirectTo ?? null,
+      ...appSession,
       message: resolved.existing
         ? 'Phone number verified. Welcome back.'
         : 'Phone number verified — a new account has been created for it.',
@@ -3231,6 +3573,16 @@ app.post('/api/auth/google-session', googleSessionLimiter, async (req: Request, 
     const supaSession = await mintSupabaseSession(email);
 
     console.info(`[auth] google sign-in for ${redactIdentifier(user.email)} (${existing ? 'existing' : 'new'} profile)`);
+    // The server verified this Google identity itself, so it can vouch for it:
+    // hand back an app session too. Without one, a Google user whose Supabase
+    // magic-link exchange failed was signed in everywhere EXCEPT the API, and
+    // every protected button answered "Invalid or expired session token."
+    const appSession = issueAppSessionFor(user, 'google');
+    // Keep the server-side local directory in step, so parent↔child linking and
+    // the account registry work for Google users on a backend-less deployment.
+    void appSessions()
+      .createAccount({ email, profile: user as unknown as Record<string, unknown>, confirmed: true })
+      .catch(() => null);
     res.json({
       ok: true,
       provider: 'firebase',
@@ -3239,6 +3591,7 @@ app.post('/api/auth/google-session', googleSessionLimiter, async (req: Request, 
       newAccount: !existing,
       supabaseTokenHash: supaSession?.tokenHash ?? null,
       supabaseRedirectTo: supaSession?.redirectTo ?? null,
+      ...appSession,
       message: existing ? 'Google sign-in successful. Welcome back.' : 'Google sign-in successful — your account is ready.',
     });
   } catch (err: any) {
@@ -3538,6 +3891,7 @@ app.post('/api/auth/verify-login-otp', loginOtpVerifyLimiter, async (req: Reques
         newAccount: !resolvedSupa.existing,
         supabaseTokenHash: supaSession?.tokenHash ?? null,
         supabaseRedirectTo: supaSession?.redirectTo ?? null,
+        ...issueAppSessionFor(resolvedSupa.user, 'otp'),
       });
     }
 
@@ -3573,6 +3927,22 @@ app.post('/api/auth/verify-login-otp', loginOtpVerifyLimiter, async (req: Reques
       ? await mintSupabaseSession(cleanIdentifier)
       : null;
 
+    // The OTP proved ownership of this identifier, so the server vouches for it
+    // with its own session as well. This is the token a phone login (which never
+    // gets a Supabase magic link) and a backend-less deployment actually use.
+    const appSession = issueAppSessionFor(
+      { ...resolved.user, phone: isEmail ? undefined : cleanIdentifier },
+      'otp'
+    );
+    void appSessions()
+      .createAccount({
+        email: isEmail ? cleanIdentifier : `${cleanIdentifier.replace(/[^0-9+]/g, '') || 'phone'}@mobile.schoolconnect.in`,
+        phone: isEmail ? undefined : cleanIdentifier,
+        profile: resolved.user as unknown as Record<string, unknown>,
+        confirmed: true,
+      })
+      .catch(() => null);
+
     res.json({
       ok: true,
       message: resolved.existing ? 'Login successful.' : 'Login successful. Welcome — your new account is ready.',
@@ -3581,6 +3951,7 @@ app.post('/api/auth/verify-login-otp', loginOtpVerifyLimiter, async (req: Reques
       // One-time token the client exchanges via supabase.auth.verifyOtp.
       supabaseTokenHash: supabaseSession?.tokenHash ?? null,
       supabaseRedirectTo: supabaseSession?.redirectTo ?? null,
+      ...appSession,
     });
   } catch (err: any) {
     console.error('[verify-login-otp] Error:', err);
@@ -3682,24 +4053,33 @@ async function mintDeleteToken(userId: string): Promise<string> {
   return token;
 }
 
-/** Bearer token → authed user, or null (the 401 is already answered). */
+/** Bearer token → authed user, or null (the 401/503 is already answered). */
 async function authedDeleteUser(req: Request, res: Response): Promise<AuthedUser | null> {
-  const header = String(req.headers.authorization || '');
-  const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
+  const token =
+    bearerToken({ headers: req.headers as Record<string, string | string[] | undefined> }) || '';
   if (!token) {
-    res.status(401).json({ ok: false, error: 'Sign in required.' });
+    res.status(401).json({ ok: false, error: 'Sign in required.', code: 'SESSION_MISSING' });
     return null;
   }
-  const { user, unavailable } = await resolveSupabaseUserDetailed(token);
-  if (unavailable) {
-    res.status(503).json({ ok: false, error: 'Sign-in service is temporarily unreachable. Please try again in a moment.' });
+  // resolveAppUser accepts the server's own app session as well as a Supabase
+  // JWT, and reports WHY it refused via an ApiError that already carries the
+  // right status + code — so a GoTrue outage answers 503 here instead of
+  // telling someone their session expired. Account deletion is destructive and
+  // irreversible, so it must never run on a misdiagnosed identity.
+  const resolved = await resolveAppUser(token);
+  if (resolved instanceof ApiError) {
+    res.status(resolved.status).json({ ok: false, error: resolved.message, code: resolved.code });
     return null;
   }
-  if (!user) {
-    res.status(401).json({ ok: false, error: 'Your session has expired. Sign in again and retry.' });
+  if (!resolved) {
+    res.status(401).json({
+      ok: false,
+      error: 'Your session has expired. Sign in again and retry.',
+      code: 'SESSION_INVALID',
+    });
     return null;
   }
-  return user;
+  return resolved;
 }
 
 /** The contacts an account provably owns: auth email + profile email/phone. */
@@ -4166,7 +4546,7 @@ function linkColumnsMissing(err: unknown): boolean {
   return msg.includes('sent_child_requests') || msg.includes('incoming_child_requests') || /column .* does not exist/.test(msg);
 }
 
-app.post('/api/parent-link/request', requireSupabaseAuth, parentLinkLimiter, async (req: Request, res: Response) => {
+app.post('/api/parent-link/request', requireAppAuth, parentLinkLimiter, async (req: Request, res: Response) => {
   try {
     const supabase = getSupabaseRest();
     if (!supabase) {
@@ -4234,7 +4614,7 @@ app.post('/api/parent-link/request', requireSupabaseAuth, parentLinkLimiter, asy
   }
 });
 
-app.post('/api/parent-link/respond', requireSupabaseAuth, parentLinkLimiter, async (req: Request, res: Response) => {
+app.post('/api/parent-link/respond', requireAppAuth, parentLinkLimiter, async (req: Request, res: Response) => {
   try {
     const supabase = getSupabaseRest();
     if (!supabase) {
@@ -4319,7 +4699,7 @@ app.post('/api/parent-link/respond', requireSupabaseAuth, parentLinkLimiter, asy
 // (checklist item 8 — background jobs).
 app.post(
   '/api/marketplace/purchase',
-  requireSupabaseAuth,
+  requireAppAuth,
   purchaseLimiter,
   validate(purchaseBodyDto) as unknown as (req: Request, res: Response, next: NextFunction) => void,
   async (req: Request, res: Response) => {
@@ -4438,7 +4818,7 @@ app.post('/api/tests/:testId/start', async (req: Request, res: Response) => {
   }
 });
 
-app.post('/api/tests/:testId/submit', requireSupabaseAuth, submitLimiter, async (req: Request, res: Response) => {
+app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req: Request, res: Response) => {
   try {
     const testId = sanitizeString(req.params.testId, 120);
     const responses = req.body?.responses || {};
@@ -4643,7 +5023,7 @@ app.post('/api/tests/:testId/submit', requireSupabaseAuth, submitLimiter, async 
 // question and returns the verdict + solution for THAT question only —
 // requesting the key without an attempted question is not possible.
 // ---------------------------------------------------------------------------
-app.post('/api/pyq/check', requireSupabaseAuth, pyqCheckLimiter, async (req: Request, res: Response) => {
+app.post('/api/pyq/check', requireAppAuth, pyqCheckLimiter, async (req: Request, res: Response) => {
   try {
     const supabase = getSupabaseRest();
     if (!supabase) {
@@ -4798,106 +5178,253 @@ if (REDIS_URL) {
 // stolen-token attacker gains nothing extra versus the SPA itself.
 const authUserCache = new MemoryKVStore(1000);
 
-/** Raised inside the cache producer when GoTrue cannot be reached. The caller
- *  converts it into an honest 503 instead of a misleading 401, and nothing is
- *  cached — a transient network blip must not pin the token as "invalid" for
- *  the next minute (the old code cached null for ANY failure). */
-class AuthUnavailableError extends Error {}
+function supabaseAuthBase(): string {
+  const raw = envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL') || '';
+  return raw.trim().replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
+}
 
-interface SupabaseUserResolution {
-  user: AuthedUser | null;
-  unavailable: boolean;
+function supabaseAnonKeyForAuth(): string {
+  return envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY') || '';
+}
+
+/** Can this server verify a Supabase JWT at all? */
+function canVerifySupabaseTokens(): boolean {
+  return Boolean(supabaseAuthBase() && supabaseAnonKeyForAuth());
 }
 
 /**
- * Bearer token → Supabase user. Unlike the old single-null resolver this
- * distinguishes "the token is invalid/expired" (user: null, unavailable:
- * false → 401) from "the auth service could not be reached" (unavailable:
- * true → 503). Transient failures are NOT cached.
+ * Verify an HS256 Supabase JWT OFFLINE with the project's JWT secret.
+ *
+ * Why: GoTrue is a network hop, and when it is slow/down (or the server simply
+ * has no SUPABASE_URL) a signed-in visitor used to be told their session was
+ * invalid. With `SUPABASE_JWT_SECRET` set (Supabase Dashboard → Settings → API)
+ * the signature can be checked locally, so auth survives a GoTrue outage.
+ * Optional — when the secret is absent this returns null and the online path is
+ * the only one.
  */
-async function resolveSupabaseUserDetailed(token: string): Promise<SupabaseUserResolution> {
-  const rawUrl = envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL') || '';
-  const url = rawUrl.trim().replace(/\/+$/, '');
-  const anonKey = envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY') || '';
-  if (!url || !anonKey) return { user: null, unavailable: false }; // auth API not configured
+function verifySupabaseJwtOffline(token: string): AuthedUser | null {
+  const secret = envValue('SUPABASE_JWT_SECRET');
+  if (!secret) return null;
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  try {
+    const header = JSON.parse(Buffer.from(parts[0], 'base64url').toString('utf8')) as { alg?: string };
+    if ((header.alg || '').toUpperCase() !== 'HS256') return null;
+    const expected = crypto
+      .createHmac('sha256', secret)
+      .update(`${parts[0]}.${parts[1]}`)
+      .digest('base64url');
+    const a = Buffer.from(expected);
+    const b = Buffer.from(parts[2]);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+    const claims = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as {
+      sub?: string;
+      email?: string;
+      phone?: string;
+      exp?: number;
+      role?: string;
+      user_metadata?: { role?: string };
+      app_metadata?: { role?: string };
+    };
+    if (!claims?.sub) return null;
+    if (typeof claims.exp === 'number' && claims.exp * 1000 <= Date.now()) return null;
+    return {
+      id: String(claims.sub),
+      email: claims.email || undefined,
+      role:
+        (typeof claims.user_metadata?.role === 'string' && claims.user_metadata.role) ||
+        (typeof claims.app_metadata?.role === 'string' && claims.app_metadata.role) ||
+        undefined,
+    };
+  } catch {
+    return null;
+  }
+}
+
+type SupabaseLookup = { kind: 'user'; user: AuthedUser } | { kind: 'invalid' } | { kind: 'unavailable' };
+
+async function lookupSupabaseUser(token: string): Promise<SupabaseLookup> {
+  const url = supabaseAuthBase();
+  const anonKey = supabaseAnonKeyForAuth();
+  if (!url || !anonKey) return { kind: 'unavailable' };
 
   const cacheKey = `auth:${crypto.createHash('sha256').update(token).digest('hex')}`;
-  try {
-    const { value } = await cachedJson<AuthedUser | null>(authUserCache, cacheKey, 60_000, async () => {
-      // NOTE: globalThis.Response — inside server.ts the bare name `Response`
-      // is Express's response type, not the fetch payload type.
-      let resp: globalThis.Response;
-      try {
-        resp = await fetch(`${url}/auth/v1/user`, {
-          headers: { apikey: anonKey, Authorization: `Bearer ${token}` },
-        });
-      } catch {
-        throw new AuthUnavailableError('GoTrue unreachable');
-      }
-      // 5xx = GoTrue hiccup, not a verdict on the token → retry next call.
-      if (resp.status >= 500) throw new AuthUnavailableError(`GoTrue error ${resp.status}`);
-      if (!resp.ok) return null; // 401/403 → definitively invalid or expired
-      const u: any = await resp.json().catch(() => null);
-      if (!u?.id) return null;
+  // NEGATIVE results are cached for 3s, not 60s. Caching a `null` for a minute
+  // turned one GoTrue blip into a full minute of "Invalid or expired session
+  // token." for that user, across every button in the app.
+  const { value } = await cachedJson<SupabaseLookup>(authUserCache, cacheKey, 60_000, async () => {
+    const resp = await fetchWithTimeout(
+      `${url}/auth/v1/user`,
+      { headers: { apikey: anonKey, Authorization: `Bearer ${token}` } },
+      Number(envValue('SUPABASE_AUTH_TIMEOUT_MS') || 8000)
+    );
+    if (!resp) return { kind: 'unavailable' };
+    // 5xx / 429 = GoTrue is having a moment, not "this token is bad".
+    if (resp.status >= 500 || resp.status === 429) return { kind: 'unavailable' };
+    if (!resp.ok) return { kind: 'invalid' };
+    const u = (await resp.json().catch(() => null)) as {
+      id?: string;
+      email?: string;
+      user_metadata?: { role?: string };
+    } | null;
+    if (!u?.id) return { kind: 'invalid' };
 
-      // Role source of truth is the profiles row; user_metadata is the fallback
-      // for accounts whose profile write is still pending.
-      let role: string | undefined =
-        typeof u.user_metadata?.role === 'string' ? u.user_metadata.role : undefined;
-      const admin = getSupabaseRest();
-      if (admin) {
-        try {
-          const { data } = await admin.from('profiles').select('role').eq('id', u.id).maybeSingle();
-          if (data && typeof (data as any).role === 'string') role = (data as any).role;
-        } catch {
-          // keep the metadata role — never fail auth because a lookup hiccuped
+    // Role source of truth is the profiles row; user_metadata is the fallback
+    // for accounts whose profile write is still pending.
+    let role: string | undefined =
+      typeof u.user_metadata?.role === 'string' ? u.user_metadata.role : undefined;
+    const admin = getSupabaseRest();
+    if (admin) {
+      try {
+        const { data } = await admin.from('profiles').select('role').eq('id', u.id).maybeSingle();
+        if (data && typeof (data as { role?: unknown }).role === 'string') {
+          role = (data as { role: string }).role;
         }
+      } catch {
+        // keep the metadata role — never fail auth because a lookup hiccuped
       }
-      return { id: String(u.id), email: u.email || undefined, role };
-    });
-    return { user: value, unavailable: false };
-  } catch (err) {
-    if (err instanceof AuthUnavailableError) return { user: null, unavailable: true };
-    throw err;
+    }
+    return { kind: 'user', user: { id: String(u.id), email: u.email || undefined, role } };
+  });
+
+  // Re-cache a negative verdict with the short TTL (cachedJson stored it for 60s).
+  if (value.kind !== 'user') {
+    try {
+      await authUserCache.set(cacheKey, JSON.stringify(value), 3_000);
+    } catch {
+      /* cache is best-effort */
+    }
   }
+  return value;
+}
+
+/** Kept for the delete-account routes, which resolve a token themselves. */
+async function resolveSupabaseUser(token: string): Promise<AuthedUser | null> {
+  const offline = verifySupabaseJwtOffline(token);
+  if (offline) return offline;
+  const found = await lookupSupabaseUser(token);
+  return found.kind === 'user' ? found.user : null;
+}
+
+// ---------------------------------------------------------------------------
+// App sessions — the server's own signed token (src/server/appSession.ts).
+//
+// Lazily built because `kvStore` (Redis or memory) is only decided further down
+// the file; nothing here runs before the first request.
+// ---------------------------------------------------------------------------
+let appSessionManager: AppSessionManager | null = null;
+function appSessions(): AppSessionManager {
+  if (!appSessionManager) {
+    appSessionManager = createAppSessionManager({ store: kvStore });
+  }
+  return appSessionManager;
+}
+/** Test hook: drop the memoised manager (and therefore the signing key). */
+export function __resetAppSessions(): void {
+  appSessionManager = null;
+}
+
+/** Mint the token pair a login route hands back alongside its own response. */
+function issueAppSessionFor(user: {
+  id: string;
+  email?: string;
+  phone?: string;
+  role?: string;
+  name?: string;
+}, source: string): { appToken: string; appRefreshToken: string; appTokenExpiresAt: number } {
+  const identity: AppSessionUser = {
+    id: String(user.id),
+    email: user.email || undefined,
+    phone: user.phone || undefined,
+    role: user.role || undefined,
+    name: user.name || undefined,
+    source,
+  };
+  const pair = appSessions().issuePair(identity);
+  return {
+    appToken: pair.token,
+    appRefreshToken: pair.refreshToken,
+    appTokenExpiresAt: pair.expiresAt,
+  };
 }
 
 /**
- * Bearer-token auth middleware with honest failure modes:
- *   - no Supabase configured   → local pass-through identity (demo/dev deploy)
- *   - missing header           → 401 "sign in required"
- *   - invalid/expired token    → 401 "your session has expired"
- *   - GoTrue unreachable/5xx   → 503 "try again shortly" (NOT a false 401)
+ * The one resolver every protected route uses.
+ *
+ * Order: an app session is checked first (it is a local HMAC — no network), then
+ * the Supabase JWT (offline with the JWT secret when available, else GoTrue).
+ * A failure is reported with the REAL reason, so a server-side configuration gap
+ * never again masquerades as "your session expired".
  */
-async function supabaseAuthMiddleware(req: Request, res: Response, next: NextFunction): Promise<void> {
-  // Demo/local deployments have no GoTrue to verify against, and the SPA has no
-  // token to send. Rejecting everything with "Invalid or expired session
-  // token." made every protected feature dead in that mode — mirror
-  // requireAiAuth's pass-through instead.
-  if (!supabaseAuthConfigured()) {
-    (req as Request & { user?: AuthedUser }).user = { id: 'local', role: 'local' };
-    next();
-    return;
+async function resolveAppUser(token: string): Promise<AuthedUser | null | ApiError> {
+  if (isAppSessionToken(token)) {
+    const claims = appSessions().verify(token, 'access');
+    if (claims) {
+      return {
+        id: claims.id,
+        email: claims.email,
+        // The role on the token is what the login route proved; refresh it from
+        // the profiles row when we have privileged access, so an admin demotion
+        // takes effect without waiting for the token to expire.
+        role: await refreshRole(claims.id, claims.role),
+      };
+    }
+    const why = appSessions().describe(token);
+    if (why.expired) {
+      return ApiError.unauthorized(
+        'Your session expired. Please sign in again.',
+        'SESSION_EXPIRED'
+      );
+    }
+    return ApiError.unauthorized('Invalid or expired session token.', 'SESSION_INVALID');
   }
-  const token = bearerToken(req);
-  if (!token) {
-    next(ApiError.unauthorized('Sign in is required for this action. Please sign in and try again.'));
-    return;
+
+  // A Supabase JWT (or anything else the client sent).
+  const offline = verifySupabaseJwtOffline(token);
+  if (offline) return { ...offline, role: await refreshRole(offline.id, offline.role) };
+
+  const found = await lookupSupabaseUser(token);
+  if (found.kind === 'user') return found.user;
+  if (found.kind === 'unavailable') {
+    // Distinguish the two causes — this is the exact message the user kept
+    // seeing for a problem that was never theirs.
+    if (!canVerifySupabaseTokens()) {
+      // The two variable names are for whoever operates this server, so they go
+      // to the log. errorHandler passes an ApiError's message through verbatim
+      // (503s included), which means a credential name written into `message`
+      // really does reach a student's screen — apiResponseBody.test.ts pins
+      // that. The client still learns the exact cause from the CODE and maps it
+      // to its own wording via explainAuthFailure().
+      console.warn(
+        '[auth] cannot verify Supabase tokens: SUPABASE_URL / SUPABASE_ANON_KEY are not set on the server (the browser may have them, the API does not).'
+      );
+      return new ApiError(
+        503,
+        'This server cannot verify logins yet. Sign in with email/OTP or Google so the server can issue its own session — or ask whoever runs this site to finish its setup.',
+        undefined,
+        'SERVER_AUTH_NOT_CONFIGURED'
+      );
+    }
+    return new ApiError(
+      503,
+      'The login service did not answer in time. Your session is fine — please retry in a moment.',
+      undefined,
+      'AUTH_UPSTREAM_UNAVAILABLE'
+    );
   }
+  return ApiError.unauthorized('Invalid or expired session token.', 'SESSION_INVALID');
+}
+
+/** Re-read the authoritative role from `profiles` when we can. */
+async function refreshRole(userId: string, fallback?: string): Promise<string | undefined> {
+  const admin = getSupabaseRest();
+  if (!admin) return fallback;
   try {
-    const { user, unavailable } = await resolveSupabaseUserDetailed(token);
-    if (unavailable) {
-      next(ApiError.serviceUnavailable('Sign-in service is temporarily unreachable. Please try again in a moment.'));
-      return;
-    }
-    if (!user) {
-      next(ApiError.unauthorized('Your session has expired. Please sign in again.'));
-      return;
-    }
-    (req as Request & { user?: AuthedUser }).user = user;
-    next();
+    const { data } = await admin.from('profiles').select('role').eq('id', userId).maybeSingle();
+    const role = (data as { role?: unknown } | null)?.role;
+    return typeof role === 'string' && role ? role : fallback;
   } catch {
-    next(ApiError.serviceUnavailable('Sign-in service is temporarily unreachable. Please try again in a moment.'));
+    return fallback;
   }
 }
 
@@ -4920,7 +5447,7 @@ async function supabaseAuthMiddleware(req: Request, res: Response, next: NextFun
 // --- RBAC-protected admin overview (feature 2) -------------------------------
 app.get(
   '/api/admin/overview',
-  requireSupabaseAuth,
+  requireAppAuth,
   requireRole('institution_admin', 'teacher') as unknown as (req: Request, res: Response, next: NextFunction) => void,
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -5007,7 +5534,7 @@ const upload = multer({
 
 app.post(
   '/api/uploads',
-  requireSupabaseAuth,
+  requireAppAuth,
   upload.single('file'),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -5124,7 +5651,7 @@ app.post(
 // the attachment was shared in (channelId is verified against membership, so a
 // picked-up path alone buys nothing without belonging to the conversation).
 // ---------------------------------------------------------------------------
-app.get('/api/uploads/signed', requireSupabaseAuth, async (req: Request, res: Response) => {
+app.get('/api/uploads/signed', requireAppAuth, async (req: Request, res: Response) => {
   try {
     const caller = (req as Request & { user?: { id?: string } }).user;
     const callerId = String(caller?.id || '');

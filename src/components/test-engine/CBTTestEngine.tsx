@@ -3,7 +3,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, QuestionResponse, TestAttempt, SubjectName } from '../../types';
 import { getWeaknessAnalysis } from '../../services/aiService';
-import { authorizedFetch, authFailureMessage } from '../../services/serverAuth';
+import { authorizedFetch, explainAuthFailure } from '../../services/serverAuth';
+import { serverDataPlaneAvailable } from '../../lib/config';
 import confetti from 'canvas-confetti';
 import { Clock, ChevronLeft, ChevronRight, FileText, Send, Layers } from 'lucide-react';
 
@@ -395,27 +396,48 @@ export const CBTTestEngine: React.FC = () => {
 
     // Try SERVER-SIDE evaluation first (answers never leave the server).
     let scoringFailure = 'The scoring service did not return a result.';
+    // A backend-less deployment has no answer key to score against, so asking it
+    // could only produce an error the student cannot act on (it used to answer
+    // 401 "Invalid or expired session token." on every Submit). Skip straight to
+    // the honest local scoring below, which this client CAN do because the
+    // seeded questions carry their key.
+    const serverScoring = serverDataPlaneAvailable();
     try {
-      // authorizedFetch attaches the live session and self-heals a stale token
-      // (one forced refresh + retry on 401). An expired session no longer
-      // prints the raw "Invalid or expired session token." — it comes back as
-      // plain guidance, and local mode falls back to local scoring below.
-      const res = await authorizedFetch(`/api/tests/${activeTest.id}/submit`, {
-        method: 'POST',
-        body: JSON.stringify({
-          responses,
-          marksPerQuestion: activeTest.marksPerQuestion ?? 4,
-          negativeMarks: activeTest.negativeMarks ?? 1,
-        }),
-      });
+      // A backend-less deployment has no answer key and no scoring service, so
+      // asking it could only produce an error — bail out to the local scoring
+      // path below instead of costing the student their attempt.
+      if (!serverScoring) throw new Error('__local_scoring__');
+      // The submit endpoint requires a signed-in session. authorizedFetch()
+      // carries whichever credential exists (Supabase JWT or the server's own
+      // app session) and retries once after a refresh, so a token that expired
+      // while the tab slept no longer costs the student their attempt.
+      // `startedAt` is what lets the server compute the real duration, and
+      // `profile` is what lets it re-mint an app session when needed.
+      const res = await authorizedFetch(
+        `/api/tests/${activeTest.id}/submit`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            responses,
+            startedAt: new Date(startTsRef.current).toISOString(),
+            marksPerQuestion: activeTest.marksPerQuestion ?? 4,
+            negativeMarks: activeTest.negativeMarks ?? 1,
+          }),
+        },
+        { profile: currentUser as unknown as Record<string, unknown> }
+      );
       const data = await res.json().catch(() => null);
       // A5.2: the endpoint now answers `{ evaluated: false, code, message }` on
       // every failure path, so we can tell the user exactly what went wrong.
       if (!res.ok || !data?.evaluated) {
         scoringFailure =
-          authFailureMessage(res) ||
-          data?.message ||
-          `The scoring service responded with HTTP ${res.status}.`;
+          // Body-aware on purpose: the parsed `code` is what separates "your
+          // session died" from "this server cannot verify logins" — two
+          // different fixes, and one of them is not the student's to make.
+          res.status === 401 || res.status === 403
+            ? explainAuthFailure(res.status, data)
+            : data?.message || `The scoring service responded with HTTP ${res.status}.`;
       } else {
         const r = data.result;
         // Merge the server's verdict into each response: per-question
@@ -468,8 +490,11 @@ export const CBTTestEngine: React.FC = () => {
         clearSaved(activeTest.id);
         return;
       }
-    } catch {
-      scoringFailure = 'Could not reach the scoring service. Check your connection and retry.';
+    } catch (err) {
+      // The deliberate local-mode skip is not a failure — say nothing scary.
+      if ((err as Error)?.message !== '__local_scoring__') {
+        scoringFailure = 'Could not reach the scoring service. Check your connection and retry.';
+      }
     }
 
     // A5.3: local scoring is only honest when THIS client holds the answer key

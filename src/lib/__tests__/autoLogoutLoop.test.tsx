@@ -91,6 +91,13 @@ vi.mock('../../services/authService', () => ({
   hasLocalFallbackSession: mocks.hasLocalFallbackSession,
   markSessionSupabaseBacked: mocks.markSessionSupabaseBacked,
   upgradeLocalSessionToSupabase: mocks.upgradeLocalSessionToSupabase,
+  // AppContext hands a restored fallback profile to adoptServerSessionFor() so
+  // the browser holds a credential for the Express API, and only THEN starts the
+  // Supabase upgrade. Leaving it out of the mock made that first call throw
+  // (undefined is not a function) inside a try/catch that swallows fallback-read
+  // errors, so attemptSessionUpgrade never ran and the repair-loop assertions
+  // below timed out.
+  adoptServerSessionFor: vi.fn(async () => true),
   clearSession: mocks.clearSession,
   ensureProfile: mocks.ensureProfile,
   revalidateSession: mocks.revalidateSession,

@@ -2,12 +2,13 @@ import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, SubjectName } from '../../types';
 import { explainQuestionAI, QuestionExplanationResponse } from '../../services/aiService';
-import { authorizedFetch, authFailureMessage } from '../../services/serverAuth';
+import { authorizedFetch, explainAuthFailure } from '../../services/serverAuth';
+import { serverDataPlaneAvailable } from '../../lib/config';
 import { RichText } from '../../utils/mathRenderer';
 import { Search, CircleCheck as CheckCircle2, Circle as XCircle, Bookmark, Sparkles, BookOpen } from 'lucide-react';
 
 export const PYQExplorer: React.FC = () => {
-  const { questions, toggleBookmark, isBookmarked } = useApp();
+  const { questions, toggleBookmark, isBookmarked, currentUser } = useApp();
 
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
   const [selectedExam, setSelectedExam] = useState<string>('All');
@@ -80,14 +81,21 @@ export const PYQExplorer: React.FC = () => {
         setCheckingId((cur) => (cur === q.id ? null : cur));
         return;
       }
-      // /api/pyq/check requires the signed-in Supabase session.
-      // authorizedFetch self-heals a stale token (refresh + retry on 401);
-      // a genuinely dead session becomes plain guidance, not the raw
-      // "Invalid or expired session token." string.
-      const res = await authorizedFetch('/api/pyq/check', {
-        method: 'POST',
-        body: JSON.stringify({ questionId: q.id, selectedOption }),
-      });
+      // /api/pyq/check needs a signed-in session AND a backend that holds the
+      // answer key. authorizedFetch() supplies whichever credential this login
+      // produced (Supabase JWT or the server's own app session) and retries once
+      // after a refresh — without it every check answered 401 and the student
+      // just saw "Answer check failed". `profile` is what lets it re-mint an
+      // app session when that is the credential in play.
+      const res = await authorizedFetch(
+        '/api/pyq/check',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ questionId: q.id, selectedOption }),
+        },
+        { profile: currentUser as unknown as Record<string, unknown> }
+      );
       const data = await res.json().catch(() => null);
       if (data?.ok) {
         setServerChecks((prev) => ({
@@ -101,7 +109,17 @@ export const PYQExplorer: React.FC = () => {
       } else {
         setServerChecks((prev) => ({
           ...prev,
-          [q.id]: { isCorrect: false, error: authFailureMessage(res) || data?.message || `Answer check failed (HTTP ${res.status}).` },
+          // explainAuthFailure (not the status-only authFailureMessage) because
+          // the parsed body is right here, and its `code` is what separates
+          // "your session died" from "this server cannot verify logins" —
+          // two different fixes for the student.
+          [q.id]: {
+            isCorrect: false,
+            error:
+              res.status === 401 || res.status === 403
+                ? explainAuthFailure(res.status, data)
+                : data?.message || `Answer check failed (HTTP ${res.status}).`,
+          },
         }));
       }
     } catch {
@@ -117,7 +135,9 @@ export const PYQExplorer: React.FC = () => {
   const handleSelectOption = (q: Question, optIdx: number) => {
     setUserSelectedOptions((prev) => ({ ...prev, [q.id]: optIdx }));
     // Local mode holds the key on the question; server mode must ask for it.
-    if (q.correctOptionIndex === undefined) void runServerCheck(q, optIdx);
+    // `serverDataPlaneAvailable()` keeps a backend-less deployment from asking a
+    // server that has no answer key at all (it could only answer with an error).
+    if (q.correctOptionIndex === undefined && serverDataPlaneAvailable()) void runServerCheck(q, optIdx);
   };
 
   const handleToggleExplanation = (q: Question) => {
@@ -125,7 +145,13 @@ export const PYQExplorer: React.FC = () => {
     setShowExplanations((prev) => ({ ...prev, [q.id]: !prev[q.id] }));
     // Opening the solution with no key yet (server mode, unanswered): fetch
     // the key without a verdict so the solution box is not empty.
-    if (opening && q.correctOptionIndex === undefined && !serverChecks[q.id] && checkingId !== q.id) {
+    if (
+      opening &&
+      q.correctOptionIndex === undefined &&
+      serverDataPlaneAvailable() &&
+      !serverChecks[q.id] &&
+      checkingId !== q.id
+    ) {
       void runServerCheck(q);
     }
   };

@@ -59,8 +59,20 @@ vi.mock('../../lib/supabase', () => ({
 
 // `ensureProfile` hits the network in the real app; the phone path only needs
 // "a profile came back".
+//
+// The mock has to cover the WHOLE surface phoneAuthService imports, not just
+// ensureProfile. A successful Firebase verify also writes the local session and
+// adopts the server-minted app session; with those imports left undefined the
+// call threw a TypeError *inside* the verify try-block, which the catch read as
+// an unrecoverable error and reported as a failed login — so "wrong code, then
+// retry" looked broken when the retry had actually succeeded.
 vi.mock('../../services/authService', () => ({
   ensureProfile: vi.fn(async (id: string) => ({ id, name: 'Test User', email: '', role: 'student' })),
+  writeSession: vi.fn(),
+  syncServerSession: vi.fn(async () => ({ ok: true })),
+  absorbLoginServerSession: vi.fn(),
+  findLocalPhoneAccount: vi.fn(() => null),
+  rememberLocalPhoneAccount: vi.fn(),
 }));
 
 // Fake Firebase SDK: records calls, lets a test decide whether a send succeeds.

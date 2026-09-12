@@ -22,6 +22,7 @@ import {
   Mic,
   MicOff,
   RotateCcw,
+  Trash2,
   CheckCircle2,
   XCircle,
   Award,
@@ -50,8 +51,30 @@ export const ConnectAIAssistant: React.FC = () => {
     currentView,
     testAttempts,
     launchAIBoosterPractice,
+    launchAIFormulaSheet,
+    clearAiChat,
     childDisplayName,
   } = useApp();
+
+  /**
+   * "New Topic" only hides earlier turns; this actually wipes the stored AI
+   * history (context + localStorage) so nothing is replayed as memory on the
+   * next login. Two-step confirm because it is destructive and irreversible.
+   */
+  const [confirmClear, setConfirmClear] = useState(false);
+  const handleClearHistory = () => {
+    if (!confirmClear) {
+      setConfirmClear(true);
+      setTimeout(() => setConfirmClear(false), 4000);
+      return;
+    }
+    clearAiChat();
+    setThreadStartCount(0);
+    setIsFullChatView(false);
+    setInputMessage('');
+    setAttachedImage(null);
+    setConfirmClear(false);
+  };
 
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -1045,9 +1068,28 @@ export const ConnectAIAssistant: React.FC = () => {
                   <button
                     onClick={startNewTopic}
                     className="p-2 rounded-full bg-white/20 hover:bg-white/30 text-white transition active:scale-95"
-                    title="New topic (clear this conversation)"
+                    title="New topic (hide earlier turns, keep them in memory)"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
+                  </button>
+
+                  {/* Real "clear history": deletes the stored AI conversation. */}
+                  <button
+                    onClick={handleClearHistory}
+                    disabled={aiMessages.length <= 1}
+                    className={`p-2 rounded-full transition active:scale-95 disabled:opacity-40 ${
+                      confirmClear
+                        ? 'bg-rose-500 text-white'
+                        : 'bg-white/20 hover:bg-rose-500/60 text-white'
+                    }`}
+                    title={
+                      confirmClear
+                        ? 'Click again to permanently erase the stored AI history'
+                        : 'Clear stored AI history'
+                    }
+                    aria-label={confirmClear ? 'Confirm clearing AI history' : 'Clear AI history'}
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
                   </button>
 
                   <button

@@ -87,6 +87,24 @@ export interface Institution {
    * (verified against a real profile) instead of only bumping a counter.
    */
   enrolledStudents?: EnrolledStudent[];
+  /**
+   * Real faculty roster, written by "Add Faculty". Mirrors
+   * `enrolledStudents`: an admin onboards a teacher by School-Connect ID and
+   * the verified row lands here (previously `teachers` held bare IDs with no
+   * name, so a real institution's Faculty tab rendered empty).
+   */
+  enrolledTeachers?: EnrolledTeacher[];
+}
+
+/** One row of an institution's faculty roster. */
+export interface EnrolledTeacher {
+  teacherId: string; // teacher's School-Connect ID (e.g. SC-TCH-4412)
+  teacherName: string;
+  subject?: string;
+  qualifications?: string;
+  experience?: string;
+  avatar?: string;
+  addedAt: string; // ISO timestamp
 }
 
 /** One row of an institution's enrollment roster. */

@@ -71,6 +71,11 @@ export const Sidebar: React.FC = () => {
   const chatUnreadTotal = channels.reduce((sum, c) => sum + (c.unreadCount || 0), 0);
   const chatUnreadBadge = chatUnreadTotal > 0 ? (chatUnreadTotal > 99 ? '99+' : `${chatUnreadTotal} new`) : undefined;
 
+  // Doubt queue = doubt threads nobody has resolved yet. Real count from the
+  // channel list, so the badge disappears when the queue is actually clear.
+  const openDoubtCount = channels.filter((c) => c.isDoubtChannel && !c.isResolved).length;
+  const teacherDoubtBadge = openDoubtCount > 0 ? `${openDoubtCount} open` : undefined;
+
   // Institution counts come straight from the institution state.
   const institutionBatchBadge = institution.batches.length > 0 ? `${institution.batches.length} Active` : undefined;
   const institutionStudentBadge = institution.totalStudents > 0 ? institution.totalStudents.toLocaleString('en-IN') : undefined;
@@ -149,6 +154,7 @@ export const Sidebar: React.FC = () => {
     // Badge is the teacher's REAL subject (profile) — not a hardcoded "Physics".
     { id: 'syllabus', label: 'Student Syllabus Mastery Matrix', icon: MapPin, badge: currentUser.subject || currentUser.subjects?.[0], badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
     { id: 'teacher-batches', label: 'My Batches & Students', icon: Users, badge: teacherBatchBadge, badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
+    { id: 'teacher-doubts', label: 'Doubt Resolution Queue', icon: HelpCircle, badge: teacherDoubtBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'teacher-create-question', label: '+ Add Question / PYQ', icon: FilePlus },
     { id: 'teacher-create-test', label: '+ Compose Test', icon: Timer },
     { id: 'teacher-marketplace', label: 'Content Marketplace', icon: ShoppingBag, badge: marketplaceBadge, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
@@ -159,6 +165,7 @@ export const Sidebar: React.FC = () => {
 
   // Institution Admin Navigation Items
   const institutionMenuItems: NavItem[] = [
+    { id: 'institution-portal', label: 'Campus Overview', icon: LayoutDashboard, badge: institution.type, badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30' },
     { id: 'institution-batches', label: 'Active Batches', icon: Building2, badge: institutionBatchBadge, badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30' },
     { id: 'institution-students', label: 'Enrolled Students', icon: Users, badge: institutionStudentBadge, badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'institution-faculty', label: 'Faculty Showcase', icon: GraduationCap, badge: institutionTeacherBadge, badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },

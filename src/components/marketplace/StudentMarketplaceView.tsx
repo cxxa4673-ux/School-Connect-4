@@ -53,17 +53,26 @@ export const StudentMarketplaceView: React.FC = () => {
     trackEvent('marketplace_purchase', { itemId: confirmItem.id, price: confirmItem.price });
     // Fire a (best-effort) receipt email to the buyer if their email is set.
     // M5: the endpoint requires the buyer's own session (receipts only go to
-    // the signed-in account's address), so the call carries auth headers.
+    // the signed-in account's address), so authorizedFetch() carries whichever
+    // credential this login produced and retries once if it went stale — a
+    // receipt used to fail silently with a 401 for exactly that reason.
     if (currentUser.email) {
+      const item = confirmItem;
       void (async () => {
         try {
           const { authorizedFetch } = await import('../../services/serverAuth');
-          // Best-effort receipt email. authorizedFetch also self-heals a stale
-          // session, but even a 401 must never block the purchase itself.
-          await authorizedFetch('/api/marketplace/purchase', {
-            method: 'POST',
-            body: JSON.stringify({ email: currentUser.email, itemTitle: confirmItem.title, price: confirmItem.price }),
-          }).catch(() => {});
+          // Best-effort receipt email: even a 401 must never block the purchase
+          // itself. `profile` is what lets authorizedFetch re-mint an app
+          // session when that (not a Supabase JWT) is the credential in play.
+          await authorizedFetch(
+            '/api/marketplace/purchase',
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: currentUser.email, itemTitle: item.title, price: item.price }),
+            },
+            { profile: currentUser as unknown as Record<string, unknown> }
+          ).catch(() => {});
         } catch {
           // ignore — email is best-effort, never break the purchase UI
         }

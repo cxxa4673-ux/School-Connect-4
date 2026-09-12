@@ -7,7 +7,7 @@
  * local preview (data URL for images, object URL otherwise).
  */
 
-import { getStorageMode } from '../lib/config';
+import { getStorageMode, serverDataPlaneAvailable } from '../lib/config';
 import { authorizedFetch, authFailureMessage } from './serverAuth';
 
 const MAX_BYTES = 10 * 1024 * 1024; // 10MB
@@ -54,15 +54,16 @@ export async function uploadChatFile(file: File): Promise<UploadResult> {
   const invalid = validateUploadFile(file);
   if (invalid) return { ok: false, error: invalid };
 
-  if (getStorageMode() === 'supabase') {
+  if (serverDataPlaneAvailable()) {
     try {
       const form = new FormData();
       form.append('file', file);
       // M4: /api/uploads requires the uploader's session (and now returns a
       // time-boxed signed URL, not a permanent public one). FormData sets its
-      // own Content-Type; authorizedFetch attaches the bearer token and
-      // self-heals a stale session (refresh + retry on 401) so an overnight
-      // tab never fails an upload with a raw session-token error.
+      // own Content-Type; authorizedFetch attaches whichever credential this
+      // login produced (Supabase JWT or the server's own app session) and
+      // self-heals a stale one (refresh + retry on 401), so an overnight tab
+      // never fails an upload with a raw session-token error.
       const res = await authorizedFetch('/api/uploads', {
         method: 'POST',
         body: form,
@@ -71,13 +72,18 @@ export async function uploadChatFile(file: File): Promise<UploadResult> {
       if (!res.ok) {
         const friendly = authFailureMessage(res);
         if (friendly) return { ok: false, error: friendly };
-        return { ok: false, error: (data as { message?: string } | null)?.message || 'Upload failed.' };
+        return {
+          ok: false,
+          error: (data as { message?: string } | null)?.message || `Upload failed (HTTP ${res.status}).`,
+        };
       }
       const url = (data as { url?: string } | null)?.url;
       if (!url) return { ok: false, error: 'Upload succeeded but returned no URL.' };
       return { ok: true, url };
     } catch (err) {
-      return { ok: false, error: (err as Error)?.message || 'Upload failed.' };
+      // The storage backend refused or is missing — a local preview still lets
+      // the message go out on this device, which beats a dead attach button.
+      console.warn('[upload] server upload failed, falling back to a local preview:', (err as Error)?.message);
     }
   }
 
@@ -109,8 +115,9 @@ export async function refreshUploadUrl(storedUrl: string, channelId: string): Pr
     const full = (q === -1 ? after : after.slice(0, q)).split('/').filter(Boolean);
     if (full.length < 2) return storedUrl;
     const objectPath = full.slice(1).join('/');
-    // authorizedFetch refreshes a stale session before giving up — a media
-    // bubble stays viewable instead of dying on an expired access token.
+    // authorizedFetch attaches the credential and refreshes a stale session
+    // before giving up — a media bubble stays viewable instead of dying on an
+    // expired access token.
     const res = await authorizedFetch(
       `/api/uploads/signed?path=${encodeURIComponent(objectPath)}&channelId=${encodeURIComponent(channelId)}`
     );

@@ -148,7 +148,17 @@ export interface AuthedUser {
   role?: string;
 }
 
-export type TokenResolver = (token: string) => Promise<AuthedUser | null>;
+/**
+ * Turns a bearer token into the caller's identity.
+ *
+ * Returning `null` means "this token is not one I can vouch for" and the
+ * middleware answers the generic 401. Returning an `ApiError` lets the resolver
+ * say WHY — which matters, because the single most confusing failure this app
+ * ever shipped was blaming the visitor's session for a *server* misconfiguration
+ * ("Invalid or expired session token." when the server had no Supabase env at
+ * all and could not have verified anything).
+ */
+export type TokenResolver = (token: string) => Promise<AuthedUser | null | ApiError>;
 
 export interface RbacRequest {
   headers: Record<string, string | string[] | undefined>;
@@ -174,19 +184,35 @@ export function requireAuth(resolve: TokenResolver) {
   ): Promise<void> {
     const token = bearerToken(req);
     if (!token) {
-      // Same friendly wording as supabaseAuthMiddleware — a raw
-      // "Missing Authorization header" was never something a user could act on.
-      next(ApiError.unauthorized('Sign in is required for this action. Please sign in and try again.'));
+      // Both halves of this were worth keeping: main's wording (a raw
+      // 'Missing "Authorization: Bearer <token>" header' was never something a
+      // person could act on) and this branch's machine-readable code, which is
+      // what lets the client's explainAuthFailure() name the exact cause.
+      next(
+        ApiError.unauthorized(
+          'Sign in is required for this action. Please sign in and try again.',
+          'SESSION_MISSING'
+        )
+      );
       return;
     }
-    let user: AuthedUser | null = null;
+    let user: AuthedUser | null | ApiError = null;
     try {
       user = await resolve(token);
     } catch {
       user = null;
     }
+    // The resolver diagnosed the failure itself — pass its honest message on
+    // instead of flattening it into "your session expired".
+    if (user instanceof ApiError) {
+      next(user);
+      return;
+    }
     if (!user) {
-      next(ApiError.unauthorized('Your session has expired. Please sign in again.'));
+      // "Invalid or expired session token." is the exact string users reported
+      // seeing, so main's plainer wording wins; the SESSION_INVALID code stays
+      // for the client.
+      next(ApiError.unauthorized('Your session has expired. Please sign in again.', 'SESSION_INVALID'));
       return;
     }
     req.user = user;

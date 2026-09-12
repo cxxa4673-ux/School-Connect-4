@@ -1,9 +1,19 @@
 // Client-side wrappers for the server's free.ai proxies (/api/freeai/*).
 // The API key never reaches the browser; these only call same-origin endpoints.
 
-import { authorizedFetch } from './serverAuth';
+import { authorizedFetch, explainAuthFailure } from './serverAuth';
+// DEFAULT_AI_TIMEOUT_MS is not imported here on purpose: deadlineSignal()
+// already defaults to it, and an unused import only invites drift.
 import { deadlineSignal, describeNetworkError } from './requestDeadline';
 import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../lib/userFacingError';
+
+/**
+ * Shown when a free.ai proxy call is rejected for auth reasons and the server
+ * sent no machine-readable cause. `authorizedFetch()` already refreshed and
+ * retried once, so the only fix left is a real re-login.
+ */
+const AI_SIGNIN_FAILURE =
+  'AI features ke liye valid sign-in zaroori hai. Logout karke dobara sign-in karein (Google ya email/phone OTP se).';
 
 export interface FreeaiImageResult {
   url?: string;
@@ -34,7 +44,14 @@ export interface FreeAIResponse {
 async function assertOk(res: Response, label: string): Promise<void> {
   if (res.ok) return;
 
-  const body = (await res.json().catch(() => null)) as { error?: string; detail?: string } | null;
+  // `message` / `code` are read by explainAuthFailure() below to name the exact
+  // auth cause; `error` / `detail` are the human-facing text.
+  const body = (await res.json().catch(() => null)) as {
+    error?: string;
+    detail?: string;
+    message?: string;
+    code?: string;
+  } | null;
   // `detail` is the upstream free.ai error verbatim (up to 300 chars) and `error`
   // is the server's own wording — together they can name an account, a quota or a
   // model the student cannot act on. Every caller throws this string straight
@@ -45,10 +62,13 @@ async function assertOk(res: Response, label: string): Promise<void> {
     ? forViewer(rawMessage, userFacingMessage(rawMessage, AI_UNAVAILABLE))
     : '';
 
-  if (res.status === 401) {
-    // authorizedFetch() already retried once with a freshly refreshed token —
-    // this is a genuinely missing/invalid Supabase session, so name the fix.
-    throw new Error('AI features ke liye valid sign-in zaroori hai. Logout karke dobara sign-in karein (Google ya email/phone OTP se).');
+  if (res.status === 401 || res.status === 403 || body?.code === 'SERVER_AUTH_NOT_CONFIGURED') {
+    // authorizedFetch() already retried once with a freshly refreshed credential.
+    // explainAuthFailure() keeps the two causes apart: a dead session (re-login
+    // fixes it) vs. a server that cannot verify logins at all (re-login cannot).
+    // With no code from the server, AI_SIGNIN_FAILURE supplies the actionable
+    // wording instead of the bare diagnostic the proxy returned.
+    throw new Error(explainAuthFailure(res.status, body, AI_SIGNIN_FAILURE));
   }
   if (res.status === 503) {
     throw new Error(
