@@ -13,14 +13,17 @@ export interface ParentLinkResult {
   code?: string;
 }
 
-import { authJsonHeaders } from './serverAuth';
+import { authorizedFetch, describeAuthFailure } from './serverAuth';
 
 async function postJson(path: string, body: Record<string, unknown>): Promise<ParentLinkResult> {
   let res: Response;
   try {
-    res = await fetch(path, {
+    // authorizedFetch() carries the Supabase session and, on a 401, refreshes
+    // the token and retries once — a parent whose JWT expired between sending
+    // the OTP and tapping "Link" gets a real result instead of the raw
+    // "Invalid or expired session token." the server's RBAC middleware emits.
+    res = await authorizedFetch(path, {
       method: 'POST',
-      headers: await authJsonHeaders(),
       body: JSON.stringify(body),
     });
   } catch {
@@ -33,9 +36,13 @@ async function postJson(path: string, body: Record<string, unknown>): Promise<Pa
     // Non-JSON answer (proxy / gateway error page) — stay honest about it.
     return { ok: false, code: 'BAD_RESPONSE', message: `Server answered with status ${res.status}. Please retry.` };
   }
+  const failed = data.ok !== true;
   return {
-    ok: data.ok === true,
-    message: data.message || (data.ok ? 'Done.' : 'Something went wrong. Please retry.'),
+    ok: !failed,
+    message:
+      failed
+        ? describeAuthFailure(res.status, data)
+        : data.message || 'Done.',
     code: data.code,
   };
 }

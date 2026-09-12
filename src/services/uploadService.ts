@@ -8,7 +8,7 @@
  */
 
 import { getStorageMode } from '../lib/config';
-import { authJsonHeaders } from './serverAuth';
+import { authorizedFetch, describeAuthFailure } from './serverAuth';
 
 const MAX_BYTES = 10 * 1024 * 1024; // 10MB
 
@@ -59,18 +59,22 @@ export async function uploadChatFile(file: File): Promise<UploadResult> {
       const form = new FormData();
       form.append('file', file);
       // M4: /api/uploads requires the uploader's session (and now returns a
-      // time-boxed signed URL, not a permanent public one). FormData sets its
-      // own Content-Type, so only the Authorization header is attached.
-      const headers = await authJsonHeaders();
-      const { Authorization } = headers as { Authorization?: string };
-      const res = await fetch('/api/uploads', {
+      // time-boxed signed URL, not a permanent public one). authorizedFetch()
+      // attaches the Supabase session and self-heals a 401 by refreshing the
+      // token and retrying once, so an attachment sent after the JWT expired
+      // does not fail with the raw "Invalid or expired session token.".
+      // FormData sets its own Content-Type, so none is forced here.
+      const res = await authorizedFetch('/api/uploads', {
         method: 'POST',
         body: form,
-        ...(Authorization ? { headers: { Authorization } } : {}),
       });
       const data = await res.json().catch(() => null);
       if (!res.ok) {
-        return { ok: false, error: (data as { message?: string } | null)?.message || 'Upload failed.' };
+        const msg =
+          res.status === 401
+            ? describeAuthFailure(res.status, data as { message?: string } | null)
+            : (data as { message?: string } | null)?.message || 'Upload failed.';
+        return { ok: false, error: msg };
       }
       const url = (data as { url?: string } | null)?.url;
       if (!url) return { ok: false, error: 'Upload succeeded but returned no URL.' };
@@ -108,10 +112,8 @@ export async function refreshUploadUrl(storedUrl: string, channelId: string): Pr
     const full = (q === -1 ? after : after.slice(0, q)).split('/').filter(Boolean);
     if (full.length < 2) return storedUrl;
     const objectPath = full.slice(1).join('/');
-    const headers = await authJsonHeaders();
-    const res = await fetch(
-      `/api/uploads/signed?path=${encodeURIComponent(objectPath)}&channelId=${encodeURIComponent(channelId)}`,
-      { headers }
+    const res = await authorizedFetch(
+      `/api/uploads/signed?path=${encodeURIComponent(objectPath)}&channelId=${encodeURIComponent(channelId)}`
     );
     const data = (await res.json().catch(() => null)) as { ok?: boolean; url?: string } | null;
     return data?.ok && data.url ? data.url : storedUrl;

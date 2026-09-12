@@ -26,18 +26,21 @@ const code = (text: string): string =>
 // P0: Supabase-mode scoring/answer endpoints must carry the session token.
 // The submit + pyq-check fetches omitted authJsonHeaders(), so every call
 // answered 401 ("We could not score this attempt" / "Answer check failed").
+// They now go through authorizedFetch(), which attaches the same session AND
+// self-heals a stale token (refresh + one retry) so an expired JWT no longer
+// surfaces as "Invalid or expired session token.".
 // ---------------------------------------------------------------------------
 describe('authed API calls carry the Supabase session', () => {
-  it('CBT submit uses authJsonHeaders()', () => {
+  it('CBT submit uses authorizedFetch()', () => {
     const src = code(read('src', 'components', 'test-engine', 'CBTTestEngine.tsx'));
-    expect(src).toContain('authJsonHeaders()');
+    expect(src).toContain('authorizedFetch');
     // The old bare-JSON header on the submit POST must not come back.
     expect(src).not.toMatch(/\/api\/tests\/\$\{activeTest\.id\}\/submit[\s\S]{0,200}headers: \{\s*'Content-Type'/);
   });
 
-  it('PYQ check uses authJsonHeaders()', () => {
+  it('PYQ check uses authorizedFetch()', () => {
     const src = code(read('src', 'components', 'pyq', 'PYQExplorer.tsx'));
-    expect(src).toContain('authJsonHeaders()');
+    expect(src).toContain('authorizedFetch');
     expect(src).not.toMatch(/\/api\/pyq\/check[\s\S]{0,200}headers: \{\s*'Content-Type'/);
   });
 

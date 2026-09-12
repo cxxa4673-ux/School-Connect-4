@@ -57,10 +57,9 @@ export const StudentMarketplaceView: React.FC = () => {
     if (currentUser.email) {
       void (async () => {
         try {
-          const { authJsonHeaders } = await import('../../services/serverAuth');
-          await fetch('/api/marketplace/purchase', {
+          const { authorizedFetch } = await import('../../services/serverAuth');
+          await authorizedFetch('/api/marketplace/purchase', {
             method: 'POST',
-            headers: await authJsonHeaders(),
             body: JSON.stringify({ email: currentUser.email, itemTitle: confirmItem.title, price: confirmItem.price }),
           }).catch(() => {});
         } catch {

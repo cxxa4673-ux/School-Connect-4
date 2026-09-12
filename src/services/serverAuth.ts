@@ -65,6 +65,27 @@ export async function authJsonHeaders(): Promise<Record<string, string>> {
 }
 
 /**
+ * A user-facing message for a failed auth-gated API call.
+ *
+ * The server's RBAC middleware answers 401 with a raw technical string
+ * ("Invalid or expired session token.", "Missing Authorization header…").
+ * That text is meant for logs, not for a student staring at a button that just
+ * "broke". Every client caller should hand its failed response through here so
+ * a 401 becomes an actionable "sign in again" instead of that raw string, while
+ * every other status keeps the server's own honest explanation (which is
+ * already written for people).
+ */
+export function describeAuthFailure(
+  status: number,
+  data: { message?: string; error?: string; code?: string } | null
+): string {
+  if (status === 401) {
+    return 'Your session has expired. Please sign in again to continue.';
+  }
+  return data?.message || data?.error || `Request failed (HTTP ${status}). Please retry.`;
+}
+
+/**
  * fetch() that carries the Supabase session and self-heals a stale one.
  *
  * First attempt uses the stored (refreshed-if-expired) token. On a 401 we
