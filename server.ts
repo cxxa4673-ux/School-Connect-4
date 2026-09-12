@@ -3958,10 +3958,19 @@ app.post('/api/auth/verify-login-otp', loginOtpVerifyLimiter, async (req: Reques
     // SECURE SESSION: when Supabase is configured, mint a single-use magic-link
     // token so the client can establish a real Supabase auth session. No
     // predictable/dummy password is ever used. Null in local/demo mode.
+    //
+    // Phone logins have no email, so they use the same bridge identity the
+    // Firebase phone flow (/api/auth/phone-session) uses
+    // (`<phone>@mobile.schoolconnect.in`). Without this a server-OTP phone user
+    // would sign in locally but every RLS-protected read (tests, chat,
+    // bookmarks) would fail as anonymous.
     const isEmail = String(cleanIdentifier).includes('@');
-    const supabaseSession = isEmail
-      ? await mintSupabaseSession(cleanIdentifier)
-      : null;
+    const sessionEmail = isEmail
+      ? cleanIdentifier
+      : resolved.user.email && resolved.user.email.includes('@')
+        ? resolved.user.email
+        : `${cleanIdentifier.replace(/[^0-9+]/g, '') || 'phone'}@mobile.schoolconnect.in`;
+    const supabaseSession = await mintSupabaseSession(sessionEmail);
 
     // The OTP proved ownership of this identifier, so the server vouches for it
     // with its own session as well. This is the token a phone login (which never

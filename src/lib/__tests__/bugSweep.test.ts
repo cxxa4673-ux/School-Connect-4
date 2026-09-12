@@ -436,6 +436,17 @@ describe('endpoints never report success for work that did not happen', () => {
     expect(text).toContain('const cleanIdentifier = normalizeIdentifier(rawId);');
   });
 
+  it('verify-login-otp mints a Supabase session for phone logins too (bridge email)', () => {
+    const text = server();
+    // The server-OTP phone flow ends here. If phone identifiers got
+    // `supabaseTokenHash: null`, the user would sign in locally but every
+    // RLS-protected read (tests, chat, bookmarks) would fail as anonymous —
+    // while Firebase-phone users (same bridge identity) worked fine.
+    expect(text).toContain('const supabaseSession = await mintSupabaseSession(sessionEmail);');
+    expect(text).toContain("|| 'phone'}@mobile.schoolconnect.in`;");
+    expect(text).not.toMatch(/supabaseSession = isEmail\s*\?\s*await mintSupabaseSession\(cleanIdentifier\)\s*:\s*null/);
+  });
+
   it('forgot-password cannot claim a reset code was delivered when it was not', () => {
     const text = server();
     // In production no devOtp is exposed, so a failed send (provider AND the
