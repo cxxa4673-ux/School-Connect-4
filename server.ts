@@ -528,7 +528,7 @@ function sharedLimitStore(prefix: string): Store {
 //   1. a Supabase JWT — verified offline with SUPABASE_JWT_SECRET when set, else
 //      through GoTrue (with a bounded timeout), and
 //   2. an app session (`scs1.…`) — HMAC-signed by THIS server for an identity it
-//      verified itself (OTP, Google, GitHub, phone, password).
+//      verified itself (OTP, Google, phone, password).
 //
 // It answers the same four cases the Supabase-only middleware did, plus the one
 // that mattered most: a local/demo deploy where no Supabase project exists now
@@ -3767,6 +3767,10 @@ app.post('/api/auth/send-login-otp', loginOtpSendLimiter, async (req: Request, r
         await loginOtpStore.delete(cleanIdentifier);
         return res.status(503).json({
           ok: false,
+          // Machine-readable: the UI renders the owner setup guide for this
+          // exact state (no channel exists → the owner is the only one who can
+          // fix it), while visitors keep the plain "use email" sentence.
+          smsUnavailable: true,
           error:
             'This server cannot text a code right now. Please sign in with your email instead.',
           ...deployerDetail(

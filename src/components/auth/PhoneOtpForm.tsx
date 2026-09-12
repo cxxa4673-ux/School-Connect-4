@@ -2,6 +2,8 @@ import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { usePhoneOtp } from '../../lib/usePhoneOtp';
 import type { PhoneOtpVerifyResult } from '../../services/phoneAuthService';
+import { setPhoneOtpProviderPreference } from '../../services/authService';
+import { isServerSmsAvailable } from '../../lib/config';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import {
   ArrowLeft,
@@ -101,6 +103,21 @@ export const PhoneOtpForm: React.FC<{
 
   const [country, setCountry] = React.useState('+91');
   const [touched, setTouched] = React.useState(false);
+
+  /**
+   * "SMS nahi aaya" rescue: the pending code went out via the browser-side
+   * provider (which may silently not deliver — free-plan blocks, DLT filtering,
+   * carrier delays), and the server has its OWN SMS sender configured. Let the
+   * user re-send through that channel: the pinning in `sendSmsOtp` routes the
+   * next verify against the server too, so the two codes never cross.
+   */
+  const canResendViaServer =
+    (otp.provider === 'firebase' || otp.provider === 'supabase') && isServerSmsAvailable();
+
+  const handleResendViaServer = async () => {
+    setPhoneOtpProviderPreference('server');
+    await otp.send();
+  };
 
   const stage = otp.status === 'sent' || otp.status === 'signed-in' ? 'code' : 'phone';
   /**
@@ -238,6 +255,11 @@ export const PhoneOtpForm: React.FC<{
             </div>
           )}
 
+          {/* No channel could text anywhere on this deployment → a retry alone
+              is a dead end. Visitors still just see the error above; the owner
+              gets the exact fix-path in a collapsed panel below. */}
+          {otp.sendUnavailable && <SmsOwnerSetup />}
+
           <button
             type="submit"
             disabled={otp.isBusy}
@@ -341,6 +363,27 @@ export const PhoneOtpForm: React.FC<{
             </button>
             <span>Codes expire in 10 minutes</span>
           </div>
+
+          {/* Code "sent" but nothing on the phone? When the server has its own
+              SMS sender, offer it as the second channel (verify follows the
+              channel that sent the pending code, so this stays consistent). */}
+          {canResendViaServer && (
+            <button
+              type="button"
+              onClick={() => void handleResendViaServer()}
+              disabled={otp.isBusy}
+              className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-2 disabled:opacity-60"
+            >
+              {otp.isBusy ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  Sending via server SMS…
+                </>
+              ) : (
+                <>SMS nahi aaya? Server SMS se code bhejo</>
+              )}
+            </button>
+          )}
         </form>
       )}
 
@@ -348,6 +391,48 @@ export const PhoneOtpForm: React.FC<{
     </div>
   );
 };
+
+/**
+ * The dead-end fix-path, written for the one person who can actually act on it:
+ * the site's OWNER. It renders ONLY when a send failed with "no channel can
+ * text anywhere" (otp.sendUnavailable) — never on a healthy deployment — and it
+ * is collapsed by default, so a student just sees the plain error above.
+ *
+ * Words are chosen deliberately: the exact names the owner must paste
+ * (TWOFACTOR_API_KEY, SMS_PROVIDER) are allowed because without them the guide
+ * is useless, while everything else stays plain ("hosting dashboard", not a
+ * vendor name). The static-sweep allowlist in devTextHidden.test.tsx covers
+ * exactly these strings, with the reason on record.
+ */
+const SmsOwnerSetup: React.FC = () => (
+  <details className="rounded-xl border border-amber-500/30 bg-amber-500/5 text-left">
+    <summary className="cursor-pointer select-none px-3 py-2.5 text-[11px] font-semibold text-amber-200">
+      Website ke owner hain? Mobile OTP chalu karne ke 4 steps (~2 minute)
+    </summary>
+    <ol className="list-decimal space-y-1.5 px-6 pb-3 text-[11px] leading-relaxed text-amber-100/90">
+      <li>
+        <a
+          href="https://2factor.in"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:text-amber-50"
+        >
+          2factor.in
+        </a>{' '}
+        par free account banayein — card ki zarurat nahi (shuru ke SMS credit free milte hain).
+      </li>
+      <li>Login ke baad apni SMS API key dashboard se copy kar lein.</li>
+      <li>
+        Apni site ke hosting dashboard → Settings → Environment Variables me ye do values add
+        karein: <code className="rounded bg-slate-800 px-1 text-amber-200">TWOFACTOR_API_KEY</code>{' '}
+        = (apni key) aur{' '}
+        <code className="rounded bg-slate-800 px-1 text-amber-200">SMS_PROVIDER</code> ={' '}
+        <code className="rounded bg-slate-800 px-1 text-amber-200">twofactor</code>
+      </li>
+      <li>Save karke site dobara deploy karein — 2-3 minute me number par OTP aana shuru ho jayega.</li>
+    </ol>
+  </details>
+);
 
 /**
  * Turns the provider's raw code into the setting that would fix it, when we know
@@ -381,3 +466,4 @@ const AuthErrorNote: React.FC<{ error: string }> = ({ error }) => {
 };
 
 export default PhoneOtpForm;
+export { SmsOwnerSetup };
