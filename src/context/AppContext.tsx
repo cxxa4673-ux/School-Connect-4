@@ -66,7 +66,7 @@ import { uniqueLocalId } from '../lib/localId';
 import { fetchCollection, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
-import { getStorageMode as getStorageModeFromConfig, isDemoSessionActive, clearDemoArtifacts } from '../lib/config';
+import { getStorageMode as getStorageModeFromConfig, canSwitchRoles, clearDemoArtifacts } from '../lib/config';
 import { preloadFirebaseAuth } from '../firebaseClient';
 import { consumeOAuthCallbackParams } from '../lib/oauthErrors';
 import { requestAutomaticSignOut, clearAutomaticSignOutLog } from '../lib/autoSignoutGuard';
@@ -2605,22 +2605,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Switch role helper
   const switchRole = (role: UserRole) => {
-    // Role switching is now ONLY an institution admin's control — a real
-    // account's role comes from its authenticated profile. (It used to be open
-    // to any demo/dev session; demo mode is gone.) The exact rule is mirrored by
-    // the UI gates (Navbar role button, ProfileModal "Switch Role") so they
-    // never disagree.
-    if (!isDemoSessionActive() && currentUser.role !== 'institution_admin') return;
-    // M10: in Supabase mode the RLS identity is the JWT, but role-switch swaps
-    // in a demo preset id — every subsequent write fails RLS (or misattributes).
-    // Impersonation stays available in demo/local sessions only.
-    if (getStorageModeFromConfig() === 'supabase' && !isDemoSessionActive()) {
+    // Role preview exists ONLY where there is no real Supabase backend (local
+    // mode): the account is on this device, so swapping in another role's
+    // local profile is safe and instantly reachable. In Supabase mode the role
+    // comes from the authenticated JWT and RLS enforces it — impersonation
+    // there would either break every write or fake access the account must not
+    // have, so the switcher is hidden there entirely (canSwitchRoles(), the
+    // exact rule the Navbar / ProfileModal / RoleSwitcherBottomSheet gates use,
+    // so the UI and the action never disagree — no button that silently does
+    // nothing).
+    if (!canSwitchRoles()) {
       console.warn('[switchRole] Role switching is disabled in Supabase mode — sign in as that role instead.');
       return;
     }
     if (INITIAL_PROFILES[role]) {
       setCurrentUser(INITIAL_PROFILES[role]);
-      // Demo preset = immediate access (no credentials needed in demo mode).
+      // Local preview profile = immediate access (no credentials needed —
+      // everything stays on this device).
       setIsAuthenticated(true);
       // Adjust view if needed
       if (role === 'parent') setCurrentView('parent-mirror');

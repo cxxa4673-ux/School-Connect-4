@@ -2,7 +2,7 @@ import { AccessibleDialog } from '../ui/AccessibleDialog';
 import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import { getWriteStatus, getWriteVersion, subscribeWriteStatus } from '../../lib/writeStatus';
 import { useApp } from '../../context/AppContext';
-import { isDemoSessionActive } from '../../lib/config';
+import { canSwitchRoles } from '../../lib/config';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import {
   confirmContactLink,
@@ -1668,10 +1668,12 @@ export const ProfileModal: React.FC = () => {
 
         {/* Account actions -------------------------------------------------
             Sign Out: real sign-out, available to every signed-in user.
-            Switch Role: ONLY for institution admins or demo/dev sessions —
-            the same rule switchRole() enforces. Regular users never see it. */}
+            Switch Role: shown ONLY where it actually works — local mode with
+            no Supabase backend (canSwitchRoles(), the same rule switchRole()
+            enforces). In Supabase mode the control is hidden, so no button
+            exists that silently does nothing. */}
         <div className="space-y-2 pt-1 border-t border-slate-800">
-          {(isAdmin || isDemoSessionActive()) && (
+          {canSwitchRoles() && (
             <button
               type="button"
               onClick={() => {

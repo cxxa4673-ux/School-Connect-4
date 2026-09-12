@@ -48,7 +48,7 @@ export const StudentDashboard: React.FC = () => {
     ogTitle: `Student Academic Dashboard · ${currentExam || 'JEE / NEET'} CBT & AI Mentor`,
     ogDescription: `Track syllabus progress, take timed CBT mock tests, and optimize your study routine with AI-guided weak chapter drills on School-Connect.`,
     ogType: 'website',
-    ogUrl: typeof window !== 'undefined' ? window.location.href : 'https://school-connect.example.com/dashboard',
+    ogUrl: typeof window !== 'undefined' ? window.location.href : 'https://school-connect-4.vercel.app/dashboard',
     twitterCard: 'summary_large_image',
     twitterTitle: `Student Academic Dashboard · ${currentExam || 'JEE / NEET'} CBT & AI Mentor`,
     twitterDescription: `Track syllabus progress, take timed CBT mock tests, and fix weaknesses with AI-guided practice on School-Connect.`,

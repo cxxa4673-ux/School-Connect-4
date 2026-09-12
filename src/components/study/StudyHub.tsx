@@ -195,7 +195,7 @@ export const StudyHub: React.FC = () => {
             Study Guides, Formula Sheets & Lecture Notes
           </h1>
           <p className="text-xs text-slate-300">
-            Text-based chapter guides and formula sheets with AI assistance. Video library coming soon.
+            Text-based chapter guides and formula sheets with AI assistance.
           </p>
         </div>
 

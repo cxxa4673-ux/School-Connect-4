@@ -21,7 +21,7 @@ import {
 } from '../services/authService';
 import { getStorageMode } from '../lib/config';
 import { isDevPanelEnabled } from '../lib/devPanel';
-import type { UserProfile } from '../types';
+import type { UserProfile, UserRole } from '../types';
 import { displayError, NOTICE_OK } from '../lib/userFacingError';
 
 /**
@@ -91,6 +91,8 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
+  const [signupRole, setSignupRole] = useState<UserRole>('student');
+  const [signupExam, setSignupExam] = useState<'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12'>('JEE Main');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [otpCode, setOtpCode] = useState('');
   const [otpSent, setOtpSent] = useState(false);
@@ -105,6 +107,35 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+
+  // Landing-page wiring: the marketing page's "Create free account" form
+  // redirects to /?signup=1&name=..&email=..&role=..&exam=.. — apply those
+  // values ONCE, jump to the sign-up panel, then strip the params so a
+  // refresh cannot replay them. The password is never in the URL; it is only
+  // ever typed here.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('signup') !== '1') return;
+    const pName = params.get('name');
+    const pEmail = params.get('email');
+    const pRole = params.get('role');
+    const pExam = params.get('exam');
+    if (pName) setName(pName.slice(0, 120));
+    if (pEmail) setEmail(pEmail.slice(0, 254));
+    if (pRole === 'student' || pRole === 'parent' || pRole === 'teacher') setSignupRole(pRole);
+    if (pExam === 'JEE Main' || pExam === 'JEE Advanced' || pExam === 'NEET UG' || pExam === 'CBSE Class 12') {
+      setSignupExam(pExam);
+    }
+    setIsLogin(false); // the visitor asked to CREATE an account
+    try {
+      const url = new URL(window.location.href);
+      for (const k of ['signup', 'name', 'email', 'role', 'exam']) url.searchParams.delete(k);
+      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+    } catch {
+      /* URL rewriting is cosmetic — the prefill already landed */
+    }
+  }, []);
 
   const mounted = useRef(true);
   useEffect(() => {
@@ -154,7 +185,14 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
         finish(data.profile, 'Logged in successfully!');
       } else {
         if (!name.trim()) throw new AuthError('Enter your full name.', { code: 'auth/missing-name' });
-        const data = await signUpWithEmail(email, password, { name: name.trim(), role: 'student' });
+        // The role the visitor picked (landing page prefill or the pills below)
+        // rides along so the account is created as the right role — a parent
+        // who chose "Parent" must not end up with a student account.
+        const data = await signUpWithEmail(email, password, {
+          name: name.trim(),
+          role: signupRole,
+          targetExam: signupRole === 'student' ? signupExam : undefined,
+        });
         if (data.needsEmailConfirmation) {
           // Not signed in: the mailbox has the code/link and there is no session
           // yet. Saying "success" here would put a dashboard in front of an
@@ -430,6 +468,46 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
                 className={inputCls}
                 placeholder="Isha Verma"
               />
+            </div>
+          )}
+          {!isLogin && (
+            <fieldset>
+              <legend className={labelCls}>I am a</legend>
+              <div className="mt-1.5 grid grid-cols-3 gap-2" role="radiogroup" aria-label="Select your role">
+                {(['student', 'parent', 'teacher'] as const).map((role) => (
+                  <button
+                    key={role}
+                    type="button"
+                    aria-pressed={signupRole === role}
+                    onClick={() => setSignupRole(role)}
+                    className={`rounded-lg border py-2 text-xs font-semibold capitalize transition ${
+                      signupRole === role
+                        ? 'border-blue-500/60 bg-blue-500/10 text-blue-300'
+                        : 'border-slate-700 bg-slate-800/60 text-slate-300 hover:bg-slate-800'
+                    }`}
+                  >
+                    {role}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          {!isLogin && signupRole === 'student' && (
+            <div>
+              <label className={labelCls} htmlFor="auth-exam">
+                Target exam
+              </label>
+              <select
+                id="auth-exam"
+                value={signupExam}
+                onChange={(e) => setSignupExam(e.target.value as typeof signupExam)}
+                className={`${inputCls} capitalize`}
+              >
+                <option>JEE Main</option>
+                <option>JEE Advanced</option>
+                <option>NEET UG</option>
+                <option>CBSE Class 12</option>
+              </select>
             </div>
           )}
           <div>

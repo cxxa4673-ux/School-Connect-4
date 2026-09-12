@@ -32,3 +32,7 @@ pnpm-debug.log*
 .idea/
 .vscode/
 server-build/
+
+# PDFs exported by in-app report buttons (sweep tests trigger real exports)
+/*_progress_report_*.pdf
+/*_test_result_*.pdf

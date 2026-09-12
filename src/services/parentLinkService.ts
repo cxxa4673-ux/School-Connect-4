@@ -13,19 +13,24 @@ export interface ParentLinkResult {
   code?: string;
 }
 
-import { authJsonHeaders } from './serverAuth';
+import { authorizedFetch, authFailureMessage } from './serverAuth';
 
 async function postJson(path: string, body: Record<string, unknown>): Promise<ParentLinkResult> {
   let res: Response;
   try {
-    res = await fetch(path, {
+    // authorizedFetch() attaches the live session and self-heals a stale
+    // token (one forced refresh + retry on 401), so a link request never
+    // dies with a raw "Invalid or expired session token." just because the
+    // tab slept past the access-token expiry.
+    res = await authorizedFetch(path, {
       method: 'POST',
-      headers: await authJsonHeaders(),
       body: JSON.stringify(body),
     });
   } catch {
     return { ok: false, code: 'NETWORK_ERROR', message: 'Could not reach the server. Check your connection and retry.' };
   }
+  const authMessage = authFailureMessage(res);
+  if (authMessage) return { ok: false, code: res.status === 401 ? 'SESSION_EXPIRED' : 'FORBIDDEN', message: authMessage };
   let data: { ok?: boolean; message?: string; code?: string } = {};
   try {
     data = (await res.json()) as typeof data;

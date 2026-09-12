@@ -48,10 +48,10 @@ import helmet from 'helmet';
 import {
   ApiError,
   MemoryKVStore,
+  bearerToken,
   cachedJson,
   makeErrorHandler,
   redisKVStore,
-  requireAuth,
   requireRole,
   type AuthedUser,
   type RedisLike,
@@ -503,11 +503,15 @@ function sharedLimitStore(prefix: string): Store {
 // Auth middleware, defined up here (it used to live at the bottom of the file,
 // so routes above it could not use it without a TDZ crash).
 // ---------------------------------------------------------------------------
-const requireSupabaseAuth = requireAuth(resolveSupabaseUser) as unknown as (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => void;
+// Delegates to `supabaseAuthMiddleware` (function declaration further down —
+// hoisted, and only invoked at request time, so ordering is safe). It answers:
+//   • local/demo deploy (no Supabase) → pass-through local identity
+//   • missing token                    → 401 sign-in required
+//   • invalid/expired token            → 401 "session expired, sign in again"
+//   • GoTrue unreachable               → 503 (never a false 401)
+const requireSupabaseAuth = (req: Request, res: Response, next: NextFunction): void => {
+  void supabaseAuthMiddleware(req, res, next);
+};
 
 // Per-endpoint limiters (all on the shared store so they hold serverless-wide).
 function makeLimiter(
@@ -588,8 +592,10 @@ function supabaseAuthConfigured(): boolean {
   return Boolean(url && anonKey);
 }
 function requireAiAuth(req: Request, res: Response, next: NextFunction): void {
-  if (!supabaseAuthConfigured()) return next();
-  (requireSupabaseAuth as unknown as (req: Request, res: Response, next: NextFunction) => void)(req, res, next);
+  // supabaseAuthMiddleware already passes through on deployments without
+  // Supabase (demo/local) and enforces the bearer token where it exists —
+  // abuse of paid AI quota stays attributable + per-user-capped.
+  requireSupabaseAuth(req, res, next);
 }
 // M3: per-route budget claim for the AI/freeai routes that call the paid model
 // directly (only /api/ai/chat went through aiGuard). Over budget → honest 429,
@@ -3684,7 +3690,11 @@ async function authedDeleteUser(req: Request, res: Response): Promise<AuthedUser
     res.status(401).json({ ok: false, error: 'Sign in required.' });
     return null;
   }
-  const user = await resolveSupabaseUser(token);
+  const { user, unavailable } = await resolveSupabaseUserDetailed(token);
+  if (unavailable) {
+    res.status(503).json({ ok: false, error: 'Sign-in service is temporarily unreachable. Please try again in a moment.' });
+    return null;
+  }
   if (!user) {
     res.status(401).json({ ok: false, error: 'Your session has expired. Sign in again and retry.' });
     return null;
@@ -4788,37 +4798,107 @@ if (REDIS_URL) {
 // stolen-token attacker gains nothing extra versus the SPA itself.
 const authUserCache = new MemoryKVStore(1000);
 
-async function resolveSupabaseUser(token: string): Promise<AuthedUser | null> {
+/** Raised inside the cache producer when GoTrue cannot be reached. The caller
+ *  converts it into an honest 503 instead of a misleading 401, and nothing is
+ *  cached — a transient network blip must not pin the token as "invalid" for
+ *  the next minute (the old code cached null for ANY failure). */
+class AuthUnavailableError extends Error {}
+
+interface SupabaseUserResolution {
+  user: AuthedUser | null;
+  unavailable: boolean;
+}
+
+/**
+ * Bearer token → Supabase user. Unlike the old single-null resolver this
+ * distinguishes "the token is invalid/expired" (user: null, unavailable:
+ * false → 401) from "the auth service could not be reached" (unavailable:
+ * true → 503). Transient failures are NOT cached.
+ */
+async function resolveSupabaseUserDetailed(token: string): Promise<SupabaseUserResolution> {
   const rawUrl = envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL') || '';
   const url = rawUrl.trim().replace(/\/+$/, '');
   const anonKey = envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY') || '';
-  if (!url || !anonKey) return null; // auth API not configured → reject
+  if (!url || !anonKey) return { user: null, unavailable: false }; // auth API not configured
 
   const cacheKey = `auth:${crypto.createHash('sha256').update(token).digest('hex')}`;
-  const { value } = await cachedJson<AuthedUser | null>(authUserCache, cacheKey, 60_000, async () => {
-    const resp = await fetch(`${url}/auth/v1/user`, {
-      headers: { apikey: anonKey, Authorization: `Bearer ${token}` },
-    });
-    if (!resp.ok) return null;
-    const u: any = await resp.json().catch(() => null);
-    if (!u?.id) return null;
-
-    // Role source of truth is the profiles row; user_metadata is the fallback
-    // for accounts whose profile write is still pending.
-    let role: string | undefined =
-      typeof u.user_metadata?.role === 'string' ? u.user_metadata.role : undefined;
-    const admin = getSupabaseRest();
-    if (admin) {
+  try {
+    const { value } = await cachedJson<AuthedUser | null>(authUserCache, cacheKey, 60_000, async () => {
+      // NOTE: globalThis.Response — inside server.ts the bare name `Response`
+      // is Express's response type, not the fetch payload type.
+      let resp: globalThis.Response;
       try {
-        const { data } = await admin.from('profiles').select('role').eq('id', u.id).maybeSingle();
-        if (data && typeof (data as any).role === 'string') role = (data as any).role;
+        resp = await fetch(`${url}/auth/v1/user`, {
+          headers: { apikey: anonKey, Authorization: `Bearer ${token}` },
+        });
       } catch {
-        // keep the metadata role — never fail auth because a lookup hiccuped
+        throw new AuthUnavailableError('GoTrue unreachable');
       }
+      // 5xx = GoTrue hiccup, not a verdict on the token → retry next call.
+      if (resp.status >= 500) throw new AuthUnavailableError(`GoTrue error ${resp.status}`);
+      if (!resp.ok) return null; // 401/403 → definitively invalid or expired
+      const u: any = await resp.json().catch(() => null);
+      if (!u?.id) return null;
+
+      // Role source of truth is the profiles row; user_metadata is the fallback
+      // for accounts whose profile write is still pending.
+      let role: string | undefined =
+        typeof u.user_metadata?.role === 'string' ? u.user_metadata.role : undefined;
+      const admin = getSupabaseRest();
+      if (admin) {
+        try {
+          const { data } = await admin.from('profiles').select('role').eq('id', u.id).maybeSingle();
+          if (data && typeof (data as any).role === 'string') role = (data as any).role;
+        } catch {
+          // keep the metadata role — never fail auth because a lookup hiccuped
+        }
+      }
+      return { id: String(u.id), email: u.email || undefined, role };
+    });
+    return { user: value, unavailable: false };
+  } catch (err) {
+    if (err instanceof AuthUnavailableError) return { user: null, unavailable: true };
+    throw err;
+  }
+}
+
+/**
+ * Bearer-token auth middleware with honest failure modes:
+ *   - no Supabase configured   → local pass-through identity (demo/dev deploy)
+ *   - missing header           → 401 "sign in required"
+ *   - invalid/expired token    → 401 "your session has expired"
+ *   - GoTrue unreachable/5xx   → 503 "try again shortly" (NOT a false 401)
+ */
+async function supabaseAuthMiddleware(req: Request, res: Response, next: NextFunction): Promise<void> {
+  // Demo/local deployments have no GoTrue to verify against, and the SPA has no
+  // token to send. Rejecting everything with "Invalid or expired session
+  // token." made every protected feature dead in that mode — mirror
+  // requireAiAuth's pass-through instead.
+  if (!supabaseAuthConfigured()) {
+    (req as Request & { user?: AuthedUser }).user = { id: 'local', role: 'local' };
+    next();
+    return;
+  }
+  const token = bearerToken(req);
+  if (!token) {
+    next(ApiError.unauthorized('Sign in is required for this action. Please sign in and try again.'));
+    return;
+  }
+  try {
+    const { user, unavailable } = await resolveSupabaseUserDetailed(token);
+    if (unavailable) {
+      next(ApiError.serviceUnavailable('Sign-in service is temporarily unreachable. Please try again in a moment.'));
+      return;
     }
-    return { id: String(u.id), email: u.email || undefined, role };
-  });
-  return value;
+    if (!user) {
+      next(ApiError.unauthorized('Your session has expired. Please sign in again.'));
+      return;
+    }
+    (req as Request & { user?: AuthedUser }).user = user;
+    next();
+  } catch {
+    next(ApiError.serviceUnavailable('Sign-in service is temporarily unreachable. Please try again in a moment.'));
+  }
 }
 
 
@@ -4845,7 +4925,12 @@ app.get(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const admin = getSupabaseRest();
-      if (!admin) throw ApiError.serviceUnavailable('Admin API needs SUPABASE_SERVICE_ROLE_KEY.');
+      if (!admin) {
+        // The cause stays in the server log; the client gets visitor-safe
+        // prose (no env-var names — see apiResponseBody.test.ts).
+        console.warn('[admin-overview] SUPABASE_SERVICE_ROLE_KEY is not set — endpoint unavailable.');
+        throw ApiError.serviceUnavailable('Admin overview is temporarily unavailable. Please try again later.');
+      }
       const [students, tests, questions] = await Promise.all([
         admin.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'student'),
         admin.from('tests').select('id', { count: 'exact', head: true }),
@@ -4969,11 +5054,13 @@ app.post(
       const key = envValue('SUPABASE_SERVICE_ROLE_KEY');
       const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'uploads';
       if (!url || !key) {
-        throw ApiError.serviceUnavailable(
-          firebase.error
-            ? `Firebase upload unavailable (${firebase.error}); Supabase uploads need SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY.`
-            : 'Uploads need SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY.'
+        // The storage/credential cause stays in the server log; the client
+        // gets visitor-safe prose (no env-var names — apiResponseBody.test.ts).
+        console.warn(
+          '[uploads] storage not configured:',
+          firebase.error || 'no SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY'
         );
+        throw ApiError.serviceUnavailable('File uploads are temporarily unavailable on this server. Please try again later.');
       }
 
       const resp = await fetch(`${url}/storage/v1/object/${bucket}/${objectPath}`, {
@@ -6078,6 +6165,23 @@ app.all('/api/*', (req: Request, res: Response) => {
     message: 'The requested API endpoint does not exist.',
     correlationId: (req as any).correlationId,
   });
+});
+
+// 12b. Multer upload errors happen INSIDE its middleware, before the route
+// handler's try/catch runs, so they used to land in the central handler as a
+// confusing 500. Map them here to their real statuses: wrong file type → 400,
+// over the size limit → 413, anything else multer-specific → 400.
+app.use((err: unknown, req: Request, res: Response, next: NextFunction) => {
+  const code = (err as Error & { code?: string })?.code;
+  if (code === 'INVALID_FILE_TYPE' || code === 'LIMIT_UNEXPECTED_FILE') {
+    next(ApiError.badRequest((err as Error)?.message || 'That file is not allowed.'));
+    return;
+  }
+  if (code === 'LIMIT_FILE_SIZE') {
+    next(ApiError.payloadTooLarge(`File exceeds the ${UPLOAD_MAX_MB} MB limit.`));
+    return;
+  }
+  next(err);
 });
 
 // 13. Central error-handling middleware (feature 9).

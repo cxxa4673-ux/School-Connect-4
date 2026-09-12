@@ -117,12 +117,19 @@ export function makeErrorHandler(options: {
       }
     }
 
+    // ApiError messages are written for clients on purpose (even 503s like
+    // "Uploads need SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY"), so they pass
+    // through verbatim. Only NON-ApiError 5xx get masked — internal details
+    // must never leak from an unexpected failure.
+    const isApiError = e instanceof ApiError;
     const body: Record<string, unknown> = {
       success: false,
       error: STATUS_TEXT[status] || 'Error',
-      code: e instanceof ApiError ? e.code : DEFAULT_CODES[status] || 'ERROR',
+      code: isApiError ? e.code : DEFAULT_CODES[status] || 'ERROR',
       message:
-        status >= 500 ? 'An unexpected error occurred.' : e?.message || STATUS_TEXT[status] || 'Error',
+        !isApiError && status >= 500
+          ? 'An unexpected error occurred.'
+          : e?.message || STATUS_TEXT[status] || 'Error',
       correlationId: req.correlationId,
     };
     if (e instanceof ApiError && e.details !== undefined) body.details = e.details;
@@ -167,7 +174,9 @@ export function requireAuth(resolve: TokenResolver) {
   ): Promise<void> {
     const token = bearerToken(req);
     if (!token) {
-      next(ApiError.unauthorized('Missing "Authorization: Bearer <token>" header.'));
+      // Same friendly wording as supabaseAuthMiddleware — a raw
+      // "Missing Authorization header" was never something a user could act on.
+      next(ApiError.unauthorized('Sign in is required for this action. Please sign in and try again.'));
       return;
     }
     let user: AuthedUser | null = null;
@@ -177,7 +186,7 @@ export function requireAuth(resolve: TokenResolver) {
       user = null;
     }
     if (!user) {
-      next(ApiError.unauthorized('Invalid or expired session token.'));
+      next(ApiError.unauthorized('Your session has expired. Please sign in again.'));
       return;
     }
     req.user = user;

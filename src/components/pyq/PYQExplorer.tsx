@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, SubjectName } from '../../types';
 import { explainQuestionAI, QuestionExplanationResponse } from '../../services/aiService';
-import { authJsonHeaders } from '../../services/serverAuth';
+import { authorizedFetch, authFailureMessage } from '../../services/serverAuth';
 import { RichText } from '../../utils/mathRenderer';
 import { Search, CircleCheck as CheckCircle2, Circle as XCircle, Bookmark, Sparkles, BookOpen } from 'lucide-react';
 
@@ -62,11 +62,30 @@ export const PYQExplorer: React.FC = () => {
   const runServerCheck = async (q: Question, selectedOption?: number) => {
     setCheckingId(q.id);
     try {
-      // /api/pyq/check sits behind requireSupabaseAuth: without the session
-      // headers every Supabase-mode check answered 401 ("Answer check failed").
-      const res = await fetch('/api/pyq/check', {
+      // The question may already carry its key on-device (local/demo mode);
+      // the server is only the source of truth when this client does not have
+      // it. Prefer the local key — it can never 401. Without a selectedOption
+      // this is just a key reveal (no verdict yet), same as the server path.
+      if (q.correctOptionIndex !== undefined || (q.questionType === 'numerical' && q.numericalAnswer !== undefined)) {
+        const hasChoice = selectedOption !== undefined;
+        const isCorrect = !hasChoice
+          ? false
+          : q.questionType === 'numerical'
+          ? Math.abs(selectedOption - (q.numericalAnswer ?? 0)) <= (q.numericalTolerance || 0)
+          : selectedOption === q.correctOptionIndex;
+        setServerChecks((prev) => ({
+          ...prev,
+          [q.id]: { isCorrect, correctOptionIndex: q.correctOptionIndex, explanation: q.explanation },
+        }));
+        setCheckingId((cur) => (cur === q.id ? null : cur));
+        return;
+      }
+      // /api/pyq/check requires the signed-in Supabase session.
+      // authorizedFetch self-heals a stale token (refresh + retry on 401);
+      // a genuinely dead session becomes plain guidance, not the raw
+      // "Invalid or expired session token." string.
+      const res = await authorizedFetch('/api/pyq/check', {
         method: 'POST',
-        headers: await authJsonHeaders(),
         body: JSON.stringify({ questionId: q.id, selectedOption }),
       });
       const data = await res.json().catch(() => null);
@@ -82,7 +101,7 @@ export const PYQExplorer: React.FC = () => {
       } else {
         setServerChecks((prev) => ({
           ...prev,
-          [q.id]: { isCorrect: false, error: data?.message || `Answer check failed (HTTP ${res.status}).` },
+          [q.id]: { isCorrect: false, error: authFailureMessage(res) || data?.message || `Answer check failed (HTTP ${res.status}).` },
         }));
       }
     } catch {
