@@ -16,7 +16,7 @@
 
 import type { GoogleLoginCheckReport } from './googleCheckTypes';
 
-export type ChannelName = 'google' | 'email' | 'sms';
+export type ChannelName = 'google' | 'email' | 'sms' | 'session';
 
 /**
  *   'ok'             → verified working (the provider accepted our credentials)

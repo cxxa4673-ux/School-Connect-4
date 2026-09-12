@@ -402,8 +402,15 @@ describe('endpoints never report success for work that did not happen', () => {
     // SMS send through as `ok: true` ("a code was sent to …") — the exact lie the
     // phone branch is pinned against below.
     expect(text).toContain('if (!sent && !loginDevOtp) {');
+    // The operator's cause is still written down — it moved into deployerDetail()
+    // (logged, and echoed only to a caller holding AUTH_DIAGNOSTICS_KEY) because
+    // naming EMAIL_API_KEY / SUPABASE_URL in `error` put it on the login screen.
     expect(text).toContain('so no login code was delivered');
-    expect(text).toContain('so no code was delivered to');
+    // And the visitor-facing text must still be a FAILURE, never a claim that a
+    // code is on its way — that lie is the whole point of this test.
+    expect(text).toMatch(/error: isEmail\s*\n\s*\? `We could not send a code to \$\{cleanIdentifier\} right now\./);
+    expect(text).toContain('We could not text a code to ${cleanIdentifier} right now.');
+    expect(text).not.toContain('so no code was delivered to');
   });
 
   it('the phone branch really texts, instead of trusting TWILIO_* env vars', () => {
@@ -414,7 +421,10 @@ describe('endpoints never report success for work that did not happen', () => {
     expect(text).toContain('const smsResult = await sendSmsViaTwilio(');
     expect(text).toContain('sent = smsResult.ok;');
     // Success may only be claimed when the send actually succeeded.
-    expect(text).toContain('? `A 6-digit code was sent to ${cleanIdentifier} by SMS (Twilio).`');
+    // "(Twilio)" named the vendor to the person waiting for a text; the success
+    // claim itself is unchanged and still only fires on a real send.
+    expect(text).toContain('? `A 6-digit code was sent to ${cleanIdentifier} by SMS.`');
+    expect(text).not.toContain('by SMS (Twilio)');
     expect(text).not.toContain('via the configured SMS sender');
     // And the store key must match what verify-login-otp looks up, or a delivered
     // code is reported back as "invalid or expired".
@@ -436,7 +446,12 @@ describe('endpoints never report success for work that did not happen', () => {
 
   it('resend-verification cannot say "sent" when no client existed to send it', () => {
     const text = server();
-    expect(text).toContain('This server cannot resend verification emails');
+    // The 503 (not a false "sent") is the property being pinned; the sentence
+    // moved to user-facing copy, with SUPABASE_SERVICE_ROLE_KEY named only in the
+    // deployerDetail() that gets logged / dev-key echoed.
+    expect(text).toMatch(/if \(!supabase\) \{\s*\n\s*return res\.status\(503\)\.json\(\{\s*\n\s*ok: false,\s*\n\s*error:\s*\n\s*'We could not resend that verification email\./);
+    expect(text).toContain('SUPABASE_SERVICE_ROLE_KEY is not configured, so the verification email cannot be resent.');
+    expect(text).not.toContain('This server cannot resend verification emails');
     // supabase-js reports a rejected resend as { error }, not a throw.
     expect(text).toContain('if (r?.error) resendError = String(r.error.message || r.error);');
     expect(text).toContain('if (resendError) {');

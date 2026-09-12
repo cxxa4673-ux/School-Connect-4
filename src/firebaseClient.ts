@@ -66,6 +66,26 @@ export interface FirebaseAuthModule {
   signInWithGoogleRedirect(): Promise<void>;
   /** Read the result after a redirect sign-in completes. */
   getGoogleRedirectResult(): Promise<FirebaseGoogleUser | null>;
+  /**
+   * The Firebase user this browser still has persisted (Firebase keeps its own
+   * session in IndexedDB, independent of our `sc_auth_session`), or null.
+   * Used to silently re-mint a Supabase session — see
+   * `upgradeLocalSessionToSupabase()` in services/authService.
+   */
+  getPersistedUser(): Promise<FirebasePersistedUser | null>;
+  /** End the Firebase session (app sign-out must not leave one behind). */
+  signOutFirebase(): Promise<void>;
+}
+
+/** A persisted Firebase identity plus the provider that created it. */
+export interface FirebasePersistedUser extends FirebaseGoogleUser {
+  phoneNumber?: string | null;
+  /**
+   * `'google.com'`, `'phone'`, … — decides WHICH server bridge can turn this
+   * identity into a Supabase session (`/api/auth/google-session` vs
+   * `/api/auth/phone-session`). Empty when Firebase reports no provider.
+   */
+  providerId: string;
 }
 
 export interface FirebaseConfirmationResult {
@@ -106,6 +126,121 @@ export const firebaseProjectId = (): string => getFirebaseProjectId();
 export function preloadFirebaseAuth(): Promise<FirebaseAuthModule | null> | null {
   if (!isFirebaseConfigured()) return null;
   return loadFirebaseAuth().catch(() => null);
+}
+
+/**
+ * `firebase/auth`'s `onAuthStateChanged`, typed for this module.
+ *
+ * The `auth` parameter is `never` on purpose: the SDK declares it as `Auth`,
+ * and a function that accepts `Auth` is assignable to one that accepts `never`
+ * (never is assignable to everything), which is how this structural module
+ * keeps working without importing the SDK's own types at the top level.
+ */
+type OnAuthStateChanged = (
+  auth: never,
+  next: (user: FirebaseUserLike | null) => void,
+  error?: (err: unknown) => void,
+  completed?: () => void
+) => () => void;
+
+/** The slice of a Firebase `User` this module reads. */
+interface FirebaseUserLike {
+  uid: string;
+  email?: string | null;
+  displayName?: string | null;
+  photoURL?: string | null;
+  phoneNumber?: string | null;
+  providerId?: string;
+  providerData?: Array<{ providerId?: string } | null>;
+  getIdToken(forceRefresh?: boolean): Promise<string>;
+}
+
+/**
+ * Wait for Firebase to finish reading its OWN persisted session.
+ *
+ * `auth.currentUser` is null in the same tick as `getAuth()` — the SDK loads
+ * the stored user out of IndexedDB asynchronously — so reading it immediately
+ * reports "no user" for a user who IS signed in. The first
+ * `onAuthStateChanged` callback fires once that read settles; this waits for it
+ * behind a hard deadline so a slow or broken IndexedDB can never hang a caller
+ * (the app-boot path uses this, and boot must not stall).
+ */
+function waitForPersistedUser(
+  authMod: { onAuthStateChanged: OnAuthStateChanged },
+  auth: unknown,
+  timeoutMs = 2000
+): Promise<FirebaseUserLike | null> {
+  const read = (): FirebaseUserLike | null => {
+    try {
+      return ((auth as { currentUser?: FirebaseUserLike | null })?.currentUser as FirebaseUserLike | null) ?? null;
+    } catch {
+      return null;
+    }
+  };
+
+  return new Promise((resolve) => {
+    let settled = false;
+    let unsubscribe: (() => void) | null = null;
+    const finish = (user: FirebaseUserLike | null) => {
+      if (settled) return;
+      settled = true;
+      try {
+        if (unsubscribe) unsubscribe();
+      } catch {
+        /* already torn down */
+      }
+      resolve(user);
+    };
+    try {
+      unsubscribe = authMod.onAuthStateChanged(
+        auth as never,
+        (user) => finish(user),
+        () => finish(read()),
+        () => finish(read())
+      );
+    } catch {
+      finish(read());
+      return;
+    }
+    setTimeout(() => finish(read()), timeoutMs);
+  });
+}
+
+/**
+ * The Firebase identity this browser still holds, or null.
+ *
+ * WHY THIS EXISTS — the "website apne aap logout ho jaata hai" fix:
+ * a Google/phone sign-in whose server bridge could not mint a Supabase token
+ * leaves the app signed in with a DEVICE-ONLY session (no Supabase JWT). The
+ * session watchdog then found nothing to validate and signed the user out —
+ * on every load, forever. Firebase, however, still has the real persisted
+ * identity, so the app can ask it for a fresh ID token and re-run the bridge
+ * instead of throwing the user out. Never throws; null means "no upgrade
+ * available right now".
+ */
+export async function getPersistedFirebaseUser(): Promise<FirebasePersistedUser | null> {
+  if (!isFirebaseConfigured()) return null;
+  try {
+    const fb = await loadFirebaseAuth();
+    return await fb.getPersistedUser();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * End Firebase's own persisted session. Called from the app's sign-out so a
+ * logout really logs out — leaving Firebase signed in would let the next boot
+ * silently re-mint a session for an account the user (or the server) just left.
+ */
+export async function signOutOfFirebase(): Promise<void> {
+  if (!isFirebaseConfigured()) return;
+  try {
+    const fb = await loadFirebaseAuth();
+    await fb.signOutFirebase();
+  } catch {
+    /* SDK not loadable / nothing persisted — the app session is already gone */
+  }
 }
 
 /** The cached SDK load. A rejected load is cleared so a retry can succeed. */
@@ -193,6 +328,36 @@ export async function loadFirebaseAuth(): Promise<FirebaseAuthModule> {
           photoURL: result.user.photoURL,
           idToken,
         };
+      },
+      getPersistedUser: async () => {
+        const user = await waitForPersistedUser(authMod, auth);
+        if (!user) return null;
+        let idToken = '';
+        try {
+          idToken = await user.getIdToken();
+        } catch {
+          /* offline / revoked — the caller reports "cannot upgrade right now" */
+        }
+        return {
+          uid: user.uid,
+          email: user.email,
+          displayName: user.displayName,
+          photoURL: user.photoURL,
+          phoneNumber: user.phoneNumber,
+          providerId: String(
+            (user.providerData && user.providerData[0] && user.providerData[0].providerId) ||
+              user.providerId ||
+              ''
+          ),
+          idToken,
+        };
+      },
+      signOutFirebase: async () => {
+        try {
+          await authMod.signOut(auth);
+        } catch {
+          /* nothing persisted, or offline — the app session is already gone */
+        }
       },
     };
   })().catch((err: unknown) => {

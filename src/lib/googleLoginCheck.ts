@@ -28,6 +28,7 @@ import type {
   GoogleRouteName,
 } from './googleCheckTypes';
 import { preferredGoogleRoute } from './googleCheckTypes';
+import { devPanelKey } from './devPanel';
 
 const CACHE_KEY = 'sc_google_login_check';
 /** Ten minutes: long enough to survive a login attempt, short enough to notice a console fix. */
@@ -88,9 +89,20 @@ export async function fetchGoogleLoginCheck(options?: {
 
   const request = (async (): Promise<GoogleLoginCheckReport | null> => {
     try {
+      // The route is public because login routing needs its `prefer` verdict, so
+      // in production it answers with the ROUTING half only — `detail`, `steps`,
+      // `clientId`, `redirectUri` and the Console copy-paste lists are withheld
+      // from anonymous callers (they map out which credentials the deployment is
+      // missing). The dev panel is the only consumer of that half, so it presents
+      // the key, as a header rather than a query param: query strings land in
+      // proxy and server access logs.
+      const headers: Record<string, string> = { Accept: 'application/json' };
+      const key = devPanelKey();
+      if (key) headers['x-dev-key'] = key;
+
       const res = await fetch(`/api/auth/google-check${options?.refresh ? '?refresh=1' : ''}`, {
         signal: controller?.signal,
-        headers: { Accept: 'application/json' },
+        headers,
       });
       if (!res.ok) return null; // 404 on an older deployment, 429 when rate-limited
       const report = (await res.json()) as GoogleLoginCheckReport;

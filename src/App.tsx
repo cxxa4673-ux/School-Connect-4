@@ -11,12 +11,17 @@ import { AppProvider, useApp } from './context/AppContext';
 // Study layer (flashcards / mind maps / sessions / goals) lives in its own
 // provider so a dashboard mount never waits on it.
 import { StudyProvider } from './context/StudyContext';
+// Voice/video calls: own provider so a call keeps ringing on any screen and
+// the WebRTC lifecycle is torn down in exactly one place.
+import { CallProvider } from './context/CallContext';
+import { CallOverlay } from './components/chat/CallOverlay';
 // ✨ Animation: AnimatePresence drives smooth fade transitions between views (spec #8)
 import { AnimatePresence } from 'motion/react';
 import { PageTransition } from './components/ui/animations';
 
 import { Navbar } from './components/layout/Navbar';
 import { SyncErrorBanner } from './components/layout/SyncErrorBanner';
+import { SessionNoticeBanner } from './components/layout/SessionNoticeBanner';
 import { Sidebar } from './components/layout/Sidebar';
 import { MobileBottomNavigation } from './components/layout/MobileBottomNavigation';
 import { OfflineIndicator } from './components/layout/OfflineIndicator';
@@ -293,6 +298,8 @@ const AppShell: React.FC = () => {
       <Navbar />
       {/* M16: honest backend-failure banner (never fake-empty screens) */}
       <SyncErrorBanner />
+      {/* Device-only session notice (signed in, but no Supabase session yet) */}
+      <SessionNoticeBanner />
       {/* Offline/Sync status indicator */}
       <OfflineIndicator />
 
@@ -329,9 +336,16 @@ const AppShell: React.FC = () => {
 export default function App() {
   return (
     <AppProvider>
-      <StudyProvider>
-        <AppShell />
-      </StudyProvider>
+      {/* CallProvider sits INSIDE AppProvider: it reads currentUser/channels
+          from useApp() to know who is signed in and which thread to ring. */}
+      <CallProvider>
+        <StudyProvider>
+          <AppShell />
+        </StudyProvider>
+        {/* Rendered once, above every screen, so an incoming call rings no
+            matter where the user is. */}
+        <CallOverlay />
+      </CallProvider>
     </AppProvider>
   );
 }

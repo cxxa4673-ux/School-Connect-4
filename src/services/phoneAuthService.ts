@@ -52,10 +52,17 @@ import { getStorageMode, isFirebaseConfigured, isSupabaseConfigured } from '../l
 import { getSupabase } from '../lib/supabase';
 import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
 import type { AuthResult } from './authService';
-import { ensureProfile, findLocalPhoneAccount, rememberLocalPhoneAccount, writeSession } from './authService';
+import {
+  ensureProfile,
+  findLocalPhoneAccount,
+  rememberLocalPhoneAccount,
+  writeSession,
+  writeFallbackSession,
+} from './authService';
 import type { UserProfile } from '../types';
 import { loadFirebaseAuth, type FirebaseConfirmationResult, type FirebaseRecaptchaVerifier } from '../firebaseClient';
 import { normalizePhoneE164 } from '../lib/phoneE164';
+import { exchangeMintedTokenHash } from './supabaseSessionExchange';
 
 export type PhoneOtpProvider = 'supabase' | 'firebase' | 'local';
 
@@ -548,20 +555,37 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
     // this verified phone identity, exchange the one-time magic-link token so
     // owner-RLS tables (tests, bookmarks, chat, etc.) work — not just the local
     // app session. Non-blocking: the app session still works without it.
+    let supabaseSessionReady = false;
     if (payload.supabaseTokenHash && getStorageMode() === 'supabase') {
       const supabase = getSupabase();
       if (supabase) {
-        try {
-          const { error: verifyErr } = await supabase.auth.verifyOtp({
-            token_hash: payload.supabaseTokenHash,
-            type: 'magiclink',
-          });
-          if (verifyErr) {
-            console.warn('[phone-auth] Supabase session exchange failed:', verifyErr.message);
-          }
-        } catch (err) {
-          console.warn('[phone-auth] Supabase session exchange error:', (err as Error)?.message);
+        const exchange = await exchangeMintedTokenHash(supabase, payload.supabaseTokenHash);
+        if (exchange.ok) {
+          supabaseSessionReady = true;
+        } else {
+          console.warn('[phone-auth] Supabase session exchange failed:', exchange.error);
         }
+      }
+    }
+
+    // The bridge did NOT produce a Supabase session (no service-role key on this
+    // deployment, or the exchange failed). Persist the verified identity as a
+    // device session anyway — this is exactly what the Google path does. Without
+    // it the shell is signed in with NOTHING stored, so the session watchdog
+    // finds no Supabase token and logs the user out a couple of minutes later,
+    // and a refresh drops them too. `upgradeLocalSessionToSupabase()` retries
+    // the bridge on every boot, so this session is a floor, not a dead end.
+    if (!supabaseSessionReady && getStorageMode() === 'supabase' && payload.user?.id) {
+      const fallback = payload.user;
+      try {
+        rememberLocalPhoneAccount(fallback);
+        writeFallbackSession(fallback, fallback.email || `phone:${phone.replace(/\D/g, '')}`);
+        console.warn(
+          '[phone-auth] no Supabase session from the bridge — keeping a device session ' +
+            '(it will be upgraded automatically on the next boot)'
+        );
+      } catch (err) {
+        console.warn('[phone-auth] could not persist the device session:', err);
       }
     }
 

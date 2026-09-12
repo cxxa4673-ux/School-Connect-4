@@ -12,6 +12,7 @@ import {
   Copy,
   ExternalLink,
   HelpCircle,
+  KeyRound,
   Loader2,
   Mail,
   MessageSquare,
@@ -27,7 +28,7 @@ import type { GoogleRouteCheck } from '../../lib/googleCheckTypes';
  * "Login check" — the on-screen half of the server-side diagnostics
  * (GET /api/auth/diagnostics, src/server/authDiagnostics.ts).
  *
- * Three questions a *deployer* cannot answer by eye, and that this app used to
+ * Four questions a *deployer* cannot answer by eye, and that this app used to
  * answer wrongly:
  *   • Google  — `Error 400: redirect_uri_mismatch` happens on GOOGLE's page, so
  *               the browser never sees it. The server asks Google directly.
@@ -35,6 +36,9 @@ import type { GoogleRouteCheck } from '../../lib/googleCheckTypes';
  *               is not verified with the provider delivers nothing.
  *   • SMS     — Firebase's Phone provider can be switched off (or the project on
  *               the wrong plan) while every env var looks right.
+ *   • Session — can the server actually mint a Supabase session for those
+ *               sign-ins? Without SUPABASE_SERVICE_ROLE_KEY they all land on a
+ *               device-only session (the "apne aap logout ho jaata hai" reports).
  *
  * WHO SEES IT — this is a developer tool, not product UI. It renders only when
  * `isDevPanelEnabled()` (a local dev build, or `?dev=1`); for every normal
@@ -74,6 +78,8 @@ const CHANNEL_ICON = {
   google: HelpCircle,
   email: Mail,
   sms: MessageSquare,
+  // The session bridge is about credentials, so it gets the key.
+  session: KeyRound,
 } as const;
 
 export const GoogleLoginDoctor: React.FC = () => {
