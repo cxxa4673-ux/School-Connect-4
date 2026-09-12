@@ -116,7 +116,11 @@ export const PhoneOtpForm: React.FC<{
 
   const handleResendViaServer = async () => {
     setPhoneOtpProviderPreference('server');
-    await otp.send();
+    const res = await otp.send();
+    // The rescue pin is ONE-SHOT: if the server channel also fails, hand the
+    // normal provider chain (Firebase → Supabase → server) back to the next
+    // retry, instead of leaving the user pinned to a channel that just failed.
+    if (!res.ok) setPhoneOtpProviderPreference('auto');
   };
 
   const stage = otp.status === 'sent' || otp.status === 'signed-in' ? 'code' : 'phone';

@@ -28,6 +28,7 @@ import {
   sendPhoneOTP,
   verifyPhoneOTP,
   type PhoneOtpProvider,
+  type PhoneOtpSendResult,
   type PhoneOtpVerifyResult,
 } from '../services/authService';
 import { getStorageMode } from './config';
@@ -66,7 +67,8 @@ export interface PhoneOtpController {
   isBusy: boolean;
   cooldownSec: number;
   canSubmitCode: boolean;
-  send: () => Promise<void>;
+  /** Resolves with the send result (the UI decides what a failure means for it). */
+  send: () => Promise<PhoneOtpSendResult>;
   verify: () => Promise<void>;
   reset: () => void;
 }
@@ -161,7 +163,9 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
   }, [safeSet]);
 
   const send = useCallback(async () => {
-    if (statusRef.current === 'sending') return;
+    // Concurrent guard: the button is disabled while busy, so this is belt-and-
+    // braces — answer with a no-op failure rather than `undefined`.
+    if (statusRef.current === 'sending') return { ok: false, error: 'A send is already in progress.' };
     setError('');
     setMessage('');
     safeSet(setSendUnavailable, false);
@@ -175,7 +179,7 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
       safeSet(setSentTo, res.sentTo || '');
       safeSet(setDevOtp, res.devOtp || '');
       safeSet(setCooldownSec, resendAfter);
-      return;
+      return res;
     }
     safeSet(setStatus, 'error');
     safeSet(setError, res.error || 'Could not send the code.');
@@ -184,6 +188,7 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
     safeSet(setSendUnavailable, res.providerUnavailable === true);
     safeSet(setDevOtp, '');
     safeSet(setCooldownSec, 0);
+    return res;
   }, [resendAfter, safeSet]);
 
   const verify = useCallback(async () => {

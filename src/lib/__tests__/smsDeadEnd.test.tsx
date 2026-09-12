@@ -154,6 +154,31 @@ describe('"SMS nahi aaya" second-channel rescue', () => {
     await waitFor(() => expect(phone.send).toHaveBeenCalledTimes(2));
   });
 
+  it('unpins the rescue when the server channel ALSO fails (next retry re-runs the chain)', async () => {
+    phone.send.mockResolvedValue({ ok: true, message: 'Sent.', sentTo: '+919876543210' });
+    applyRuntimeConfig({ smsAvailable: true });
+
+    const { container } = renderForm();
+    await fillAndSubmit(container);
+
+    expect(await screen.findByLabelText('6-digit code')).toBeTruthy();
+
+    // The rescue's send fails (server sender rejects at send time).
+    phone.send.mockResolvedValueOnce({
+      ok: false,
+      provider: 'server',
+      error: '2Factor rejected the send.',
+    });
+
+    const rescue = screen.getByText(/SMS nahi aaya\? Server SMS se code bhejo/);
+    fireEvent.click(rescue.closest('button')!);
+
+    await waitFor(() => expect(phone.setPreference).toHaveBeenCalledWith('server'));
+    await waitFor(() => expect(phone.send).toHaveBeenCalledTimes(2));
+    // One-shot pin: the failure hands the normal chain back to the next retry.
+    await waitFor(() => expect(phone.setPreference).toHaveBeenCalledWith('auto'));
+  });
+
   it('stays hidden when the server has no SMS sender', async () => {
     phone.send.mockResolvedValue({ ok: true, message: 'Sent.', sentTo: '+919876543210' });
     // No applyRuntimeConfig({ smsAvailable: true }) — the server cannot text.
