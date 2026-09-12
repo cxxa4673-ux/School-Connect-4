@@ -43,6 +43,8 @@ const logSyncInfo = (...args: unknown[]) => {
 
 class OfflineSyncService {
   private isOnline: boolean = navigator.onLine;
+  /** Sync actions that permanently failed — surfaced to the user, not just the log. */
+  private dropped: string[] = [];
   private isProcessing: boolean = false;
   private listeners: Set<(status: SyncStatus) => void> = new Set();
 
@@ -140,8 +142,11 @@ class OfflineSyncService {
           
           if (action.attempts >= MAX_ATTEMPTS) {
             console.error(`[sync] ✗ Failed after ${MAX_ATTEMPTS} attempts: ${action.type}`);
+            // A write the user made OFFLINE is being discarded — tell them
+            // instead of letting it vanish silently. OfflineIndicator renders
+            // this list with a dismiss button.
+            this.dropped.push(action.type);
             await this.removeFromQueue(action.id);
-            // TODO: Notify user about failed sync
           } else {
             // Update in queue with new attempt count
             await this.updateInQueue(action);
@@ -186,7 +191,14 @@ class OfflineSyncService {
       isProcessing: this.isProcessing,
       queueLength: queue.length,
       pendingActions: queue,
+      droppedActions: [...this.dropped],
     };
+  }
+
+  /** User acknowledged the dropped-action warning. */
+  clearDropped(): void {
+    this.dropped = [];
+    this.notifyListeners();
   }
 
   /**
@@ -317,6 +329,8 @@ export interface SyncStatus {
   isProcessing: boolean;
   queueLength: number;
   pendingActions: SyncAction[];
+  /** Actions that gave up after MAX_ATTEMPTS — the user must be told. */
+  droppedActions: string[];
 }
 
 // Singleton instance
@@ -335,6 +349,7 @@ export function useSyncStatus() {
     isProcessing: false,
     queueLength: 0,
     pendingActions: [],
+    droppedActions: [],
   });
 
   useEffect(() => {
