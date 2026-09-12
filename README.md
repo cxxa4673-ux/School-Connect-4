@@ -58,6 +58,13 @@ Settings → Environment Variables → add both → **Redeploy**. See
 ## Project map
 
 - `server.ts` — Express + AI routes + security middleware
+- `public/landing.html` — public marketing landing page: one self-contained
+  file (Tailwind Play CDN + vanilla JS, no build step). It lives in `public/`,
+  so it ships with the app and is served at **`/landing.html`** in dev and in
+  production. It reuses the app's own design tokens (dark slate surfaces,
+  blue-600 primary, the indigo→purple→pink brand gradient) and links to the
+  app's real pages — `Sign in` → `/`, and the legal pages →
+  `/?view=tos` / `/?view=privacy`.
 - `src/lib/config.ts` — env reading + mode detection
 - `src/services/` — auth, data, and AI service layers
 - `src/context/AppContext.tsx` — global state

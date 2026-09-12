@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ==========================================================================
+     SCHOOL-CONNECT — PUBLIC LANDING PAGE
+     --------------------------------------------------------------------------
+     Standalone marketing page for the School-Connect platform. No build step:
+     Tailwind (Play CDN) + vanilla JS. Lives in `public/`, so it ships with the
+     site and is reachable at `/landing.html` in dev AND production.
+
+     DESIGN NOTES — this page deliberately reuses the app's own design system
+     (see DESIGN_MAP.md and src/index.css) so the marketing site and the product
+     look like one product:
+       • Dark-first: page #020617 (slate-950) → surfaces slate-900/800
+       • Primary action: blue-600 (#2563eb) with a blue glow — same as the app
+       • Accents: cyan (info), emerald (success), amber (revision/due),
+         purple (AI / marked-for-review), rose (danger)
+       • Brand gradient: indigo → purple → pink (used for hero headwords only)
+       • Cards: rounded-2xl · border-slate-800 · bg-slate-900/60 · backdrop-blur
+       • Buttons: rounded-xl · font-semibold · active:scale — matches the app
+       • Icons: inline SVG, 24px grid, stroke-width 2, round caps — the same
+         geometry as the app's lucide-react icons (no icon font needed)
+       • Type: Inter, 400–800, tight tracking on headings
+       • Motion: 150–300ms ease-out, hover lift, honours prefers-reduced-motion
+       • No stock photography and no invented statistics: the visuals are
+         product UI previews, and every number shown is inside a labelled
+         "Product preview" frame (see the honesty note in CLAUDE.md).
+
+     PAGE MAP (search these comments to edit):
+       HEAD · ICON SPRITE · SECTION 1 Navbar · SECTION 2 Hero
+       SECTION 3 Exam coverage · SECTION 4 Platform features
+       SECTION 5 Role portals · SECTION 6 How it works · SECTION 7 Trust
+       SECTION 8 Reviews · SECTION 9 FAQ · SECTION 10 Final CTA
+       SECTION 11 Footer · MODAL sign-up · FLOATING buttons · SCRIPTS
+     ========================================================================== -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <!-- ============================ SEO ==================================== -->
+  <!-- Title: 45 characters -->
+  <title>School-Connect — CBT &amp; AI Exam Preparation Platform</title>
+  <!-- Meta description: 152 characters -->
+  <meta name="description" content="NTA-pattern CBT mock tests, a filterable PYQ bank, AI weakness tracking and spaced revision — with portals for students, parents, teachers and institutions." />
+  <meta name="keywords" content="CBT mock test, NTA pattern test engine, PYQ bank, JEE Main, JEE Advanced, NEET UG, CBSE Class 12, AI weakness tracker, spaced revision, school connect" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://school-connect-4.vercel.app/landing.html" />
+
+  <!-- Google Search Console verification (replace with your own token)
+  <meta name="google-site-verification" content="YOUR_VERIFICATION_TOKEN" />
+  -->
+
+  <!-- Open Graph / Twitter — matches the app's own metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="School-Connect" />
+  <meta property="og:title" content="School-Connect — CBT &amp; AI Academic Ecosystem" />
+  <meta property="og:description" content="NTA-pattern CBT mock tests, a filterable PYQ bank, AI weakness tracking and spaced revision. Free to start." />
+  <meta property="og:url" content="https://school-connect-4.vercel.app/landing.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="School-Connect — CBT &amp; AI Academic Ecosystem" />
+  <meta name="twitter:description" content="NTA-pattern CBT mock tests, PYQ bank, AI weakness tracking and spaced revision. Free to start." />
+
+  <!-- Favicon: the app's own graduation-cap mark (identical data URI) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2338bdf8'><path d='M12 2L1 7l11 5 9-4.09V17h2V7L12 2zm-8.2 8.7L12 14.3l8.2-3.6-2.2 6.7c-.3.9-1.2 1.6-2.2 1.6H8.2c-1 0-1.9-.7-2.2-1.6L3.8 10.7z'/></svg>" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2338bdf8'><path d='M12 2L1 7l11 5 9-4.09V17h2V7L12 2z'/></svg>" />
+
+  <!-- Type: Inter only — the app's recommended face -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ======================= Tailwind (Play CDN) ========================== -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Design tokens — kept in sync with src/index.css + DESIGN_MAP.md.
+       Edit here to re-skin the page. */
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          colors: {
+            /* One accent per semantic meaning, exactly like the app */
+            canvas: '#020617',   // page background (slate-950)
+            surface: '#0f172a',  // raised surface  (slate-900)
+            brand: {             // primary action + links (blue-600 in the app)
+              400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8'
+            }
+          },
+          boxShadow: {
+            /* Glow shadows on CTAs, as used across the app */
+            'glow-blue': '0 12px 32px -12px rgba(37, 99, 235, 0.55)',
+            'glow-cyan': '0 12px 32px -12px rgba(6, 182, 212, 0.45)',
+            panel: '0 24px 60px -30px rgba(2, 6, 23, 0.9)'
+          },
+          animation: {
+            'fade-in': 'fadeIn .45s ease-out both',
+            'scale-up': 'scaleUp .28s ease-out both',
+            'float-y': 'floatY 7s ease-in-out infinite',
+            'pulse-soft': 'pulseSoft 2.6s ease-in-out infinite'
+          },
+          keyframes: {
+            fadeIn: { '0%': { opacity: '0', transform: 'translateY(10px)' }, '100%': { opacity: '1', transform: 'none' } },
+            scaleUp: { '0%': { opacity: '0', transform: 'scale(.96)' }, '100%': { opacity: '1', transform: 'scale(1)' } },
+            floatY: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+            pulseSoft: { '0%,100%': { opacity: '.55' }, '50%': { opacity: '1' } }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- ========================= Base styles =============================== -->
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #020617; overflow-x: hidden; }
+
+    /* Sticky-nav offset for anchored sections */
+    section[id] { scroll-margin-top: 5rem; }
+
+    /* Scroll reveal (JS adds .is-visible) */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease-out, transform .6s cubic-bezier(.22,1,.36,1); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* Accessible focus ring, visible on the dark canvas */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 2px solid #60a5fa; outline-offset: 2px; border-radius: 8px;
+    }
+    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; padding: .6rem 1rem; background: #2563eb; color: #fff; border-radius: .5rem; }
+
+    /* Subtle grid + radial glows used behind the hero */
+    .grid-lines {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+              mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    }
+
+    /* FAQ: use native <details> so it works without JS and is screen-reader friendly */
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .faq-icon { transform: rotate(180deg); }
+    .faq-icon { transition: transform .2s ease-out; }
+
+    /* Honours the user's motion preference (app does the same) */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .animate-float-y, .animate-pulse-soft { animation: none !important; }
+    }
+  </style>
+  <noscript><style>.reveal{opacity:1 !important;transform:none !important;}</style></noscript>
+
+  <!-- ========================= Structured data =========================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "School-Connect",
+    "alternateName": "School-Connect — CBT & AI Academic Ecosystem",
+    "url": "https://school-connect-4.vercel.app/",
+    "description": "Exam-preparation platform with an NTA-pattern CBT test engine, previous-year question bank, AI weakness tracking and spaced revision, plus separate portals for students, parents, teachers and institutions.",
+    "applicationCategory": "EducationApplication",
+    "operatingSystem": "Web, Android, iOS (installable PWA)"
+  }
+  </script>
+
+  <!-- Google Analytics (GA4) — paste your measurement ID to enable
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+</head>
+
+<body class="bg-canvas font-sans text-slate-300 antialiased selection:bg-brand-600 selection:text-white">
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- =====================================================================
+       ICON SPRITE — inline SVG symbols drawn on the same 24px / stroke-2 /
+       round-cap grid as the app's lucide-react icons. Reuse anywhere with:
+         <svg class="h-5 w-5" aria-hidden="true"><use href="#i-timer"/></svg>
+       ===================================================================== -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false" role="presentation">
+    <defs>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-graduation-cap"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-arrow-up"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-check"><path d="M20 6 9 17l-5-5"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-check-circle"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-timer"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-file-text"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><path d="M8 13h8"/><path d="M8 17h5"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-sparkles"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.29 1.29L3 12l5.8 1.9a2 2 0 0 1 1.29 1.29L12 21l1.9-5.8a2 2 0 0 1 1.29-1.29L21 12l-5.8-1.9a2 2 0 0 1-1.29-1.29Z"/><path d="M5 3v4"/><path d="M3 5h4"/><path d="M19 17v4"/><path d="M17 19h4"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-bar-chart"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-layout"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-building"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-shield"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-smartphone"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-message"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-chevron-down"><path d="m6 9 6 6 6-6"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-menu"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-eye"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-eye-off"><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="m2 2 20 20"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-lock"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-loader"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-whatsapp"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.9c.2-.5.5-.5.7-.5h.6c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.5l-.5.6c-.1.1-.2.3-.1.5a6 6 0 0 0 2.7 2.4c.2.1.4.1.5 0l.6-.6c.1-.2.3-.2.5-.1l1.7.8c.2.1.3.3.3.5 0 .8-.5 1.6-1.3 1.8-1.7.4-4-.6-5.7-2.5-1.5-1.7-2.1-3.6-1.9-5.1 0-.4.2-.8.4-1.1z"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-google"><path fill="#EA4335" stroke="none" d="M12 4.75c1.77 0 3.35.61 4.6 1.81l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.69 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"/><path fill="#4285F4" stroke="none" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.86c2.26-2.09 3.56-5.17 3.56-8.87z"/><path fill="#34A853" stroke="none" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A11.99 11.99 0 0 0 12 24z"/><path fill="#FBBC05" stroke="none" d="M5.27 14.29A7.2 7.2 0 0 1 4.89 12c0-.8.14-1.57.38-2.29V6.62H1.29A11.99 11.99 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38z"/></g>
+    </defs>
+  </svg>
+
+  <!-- =====================================================================
+       SECTION 1 — STICKY NAVIGATION
+       Transparent over the hero → frosted white-less dark blur after scroll.
+       ===================================================================== -->
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-all duration-300">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8" aria-label="Main">
+
+      <!-- Brand -->
+      <a href="#top" class="group flex items-center gap-2.5">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 text-white shadow-lg shadow-blue-600/30 transition-transform duration-200 group-hover:scale-105">
+          <svg class="h-5 w-5" aria-hidden="true"><use href="#i-graduation-cap"/></svg>
+        </span>
+        <span class="text-[17px] font-extrabold tracking-tight text-white">School-Connect</span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden items-center gap-1 lg:absolute lg:left-1/2 lg:flex lg:-translate-x-1/2">
+        <li><a href="#features" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800/60 hover:text-white">Features</a></li>
+        <li><a href="#portals" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800/60 hover:text-white">Portals</a></li>
+        <li><a href="#how-it-works" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800/60 hover:text-white">How it works</a></li>
+        <li><a href="#safety" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800/60 hover:text-white">Safety</a></li>
+        <li><a href="#faq" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800/60 hover:text-white">FAQ</a></li>
+      </ul>
+
+      <!-- Actions: sign in (existing users) + primary CTA (new users) -->
+      <div class="flex items-center gap-2">
+        <!-- TODO: point at your live sign-in URL (e.g. https://app.yourdomain.com/) -->
+        <a href="/" class="hidden rounded-xl border border-slate-700/80 bg-slate-900/50 px-4 py-2.5 text-sm font-semibold text-slate-200 transition duration-200 hover:border-slate-600 hover:bg-slate-800 hover:text-white sm:inline-flex">
+          Sign in
+        </a>
+        <button type="button" data-open-signup
+                class="hidden items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition duration-200 hover:bg-blue-500 active:scale-[.98] sm:inline-flex">
+          Create free account
+        </button>
+
+        <button type="button" id="menu-toggle"
+                class="grid h-10 w-10 place-items-center rounded-xl border border-slate-700/80 bg-slate-900/50 text-slate-200 transition hover:bg-slate-800 lg:hidden"
+                aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="h-5 w-5" id="menu-icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-md lg:hidden">
+      <ul class="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6">
+        <li><a href="#features"     class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-white">Features</a></li>
+        <li><a href="#portals"      class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-white">Portals</a></li>
+        <li><a href="#how-it-works" class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-white">How it works</a></li>
+        <li><a href="#safety"       class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-white">Safety</a></li>
+        <li><a href="#faq"          class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-white">FAQ</a></li>
+        <li class="grid grid-cols-2 gap-2 pt-2">
+          <a href="/" class="flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900/60 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:bg-slate-800">Sign in</a>
+          <button type="button" data-open-signup class="flex items-center justify-center rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-500">Create free account</button>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- =====================================================================
+         SECTION 2 — HERO
+         Copy is capability-based (what the platform does) rather than
+         stat-based — the visual on the right is a product UI preview.
+         ===================================================================== -->
+    <section id="top" class="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-20">
+      <!-- Background: radial glow + masked grid -->
+      <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div class="absolute inset-0 grid-lines"></div>
+        <div class="absolute left-1/2 top-[-10rem] h-[32rem] w-[52rem] -translate-x-1/2 rounded-full bg-blue-600/12 blur-[120px]"></div>
+        <div class="absolute right-[-6rem] top-24 h-[22rem] w-[22rem] rounded-full bg-cyan-500/10 blur-[100px]"></div>
+      </div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:px-8">
+
+        <!-- ---------- Copy ---------- -->
+        <div class="text-center lg:text-left">
+          <span class="reveal inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/70 px-3.5 py-1.5 text-xs font-medium text-slate-300 backdrop-blur">
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="absolute inline-flex h-full w-full animate-pulse-soft rounded-full bg-emerald-400"></span>
+              <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            </span>
+            NTA-pattern CBT engine &middot; AI-powered insights
+          </span>
+
+          <h1 class="reveal mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]" data-delay="60">
+            Prepare for JEE, NEET &amp; Boards
+            <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent"> with an engine built for the real exam.</span>
+          </h1>
+
+          <p class="reveal mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg lg:mx-0" data-delay="120">
+            School-Connect brings an NTA-pattern CBT test engine, a filterable
+            previous-year question bank, AI weakness tracking and spaced revision
+            into one workspace — with separate portals for students, parents,
+            teachers and institutions.
+          </p>
+
+          <div class="reveal mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start" data-delay="180">
+            <button type="button" data-open-signup
+                    class="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-blue-600/25 transition duration-200 hover:bg-blue-500 hover:shadow-glow-blue active:scale-[.98] sm:w-auto">
+              Create free account
+              <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+            <a href="#how-it-works"
+               class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/50 px-6 py-3.5 text-[15px] font-semibold text-slate-200 transition duration-200 hover:border-slate-600 hover:bg-slate-800 sm:w-auto">
+              See how it works
+            </a>
+          </div>
+
+          <!-- Capability strip (no invented metrics) -->
+          <ul class="reveal mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[13px] text-slate-400 lg:justify-start" data-delay="240">
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg>
+              Free to start
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg>
+              Google, email or mobile OTP sign-in
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-cyan-400" aria-hidden="true"><use href="#i-check"/></svg>
+              Installable, works offline
+            </li>
+          </ul>
+        </div>
+
+        <!-- ---------- Product preview ----------
+             A faithful preview of the CBT engine: timer, question palette with
+             the app's real status colours (emerald = answered, rose = not
+             answered, purple = marked for review, slate = not visited). -->
+        <div class="reveal relative mx-auto w-full max-w-xl lg:max-w-none" data-delay="140">
+          <div class="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-blue-600/20 via-transparent to-cyan-500/15 blur-2xl" aria-hidden="true"></div>
+
+          <figure class="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80 shadow-panel backdrop-blur">
+            <!-- Frame header -->
+            <div class="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3">
+              <div class="flex items-center gap-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-500/70"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400/70"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/70"></span>
+                <span class="ml-2 text-xs font-semibold text-slate-400">CBT Test Engine — Full Syllabus Mock 04</span>
+              </div>
+              <span class="rounded-full border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Product preview</span>
+            </div>
+
+            <div class="grid gap-0 sm:grid-cols-[1fr_9.5rem]">
+              <!-- Question area -->
+              <div class="order-2 p-4 sm:order-1 sm:border-r sm:border-slate-800">
+                <!-- Exam status bar -->
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1.5 font-mono text-xs font-bold text-amber-300">
+                    <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-timer"/></svg>
+                    02:41:07
+                  </span>
+                  <span class="rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1.5 text-xs font-semibold text-slate-300">Question 7 of 30</span>
+                  <span class="rounded-lg border border-blue-500/30 bg-blue-500/10 px-2.5 py-1.5 text-xs font-semibold text-blue-300">Physics &middot; +4 / &minus;1</span>
+                </div>
+
+                <!-- Question -->
+                <p class="mt-4 text-sm font-medium leading-relaxed text-slate-200">
+                  A body of mass 2&nbsp;kg moves with a velocity of 5&nbsp;m/s. What is its kinetic energy?
+                </p>
+
+                <!-- Options (one selected) -->
+                <div class="mt-3.5 space-y-2">
+                  <div class="flex items-center gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5">
+                    <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full border border-emerald-400 bg-emerald-500 text-[10px] font-bold text-white">A</span>
+                    <span class="text-sm text-slate-200">12.5 J</span>
+                  </div>
+                  <div class="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-800/40 px-3.5 py-2.5">
+                    <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full border border-slate-600 text-[10px] font-bold text-slate-400">B</span>
+                    <span class="text-sm text-slate-300">25 J</span>
+                  </div>
+                  <div class="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-800/40 px-3.5 py-2.5">
+                    <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full border border-slate-600 text-[10px] font-bold text-slate-400">C</span>
+                    <span class="text-sm text-slate-300">50 J</span>
+                  </div>
+                  <div class="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-800/40 px-3.5 py-2.5">
+                    <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full border border-slate-600 text-[10px] font-bold text-slate-400">D</span>
+                    <span class="text-sm text-slate-300">100 J</span>
+                  </div>
+                </div>
+
+                <!-- Engine actions (real labels from CBTTestEngine.tsx) -->
+                <div class="mt-4 flex flex-wrap items-center gap-2">
+                  <span class="rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-2 text-xs font-semibold text-slate-300">Clear response</span>
+                  <span class="rounded-lg border border-purple-500/40 bg-purple-500/10 px-3 py-2 text-xs font-semibold text-purple-300">Mark for review &amp; next</span>
+                  <span class="rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white">Save &amp; next</span>
+                </div>
+              </div>
+
+              <!-- Question palette -->
+              <div class="order-1 border-b border-slate-800 p-4 sm:order-2 sm:border-b-0">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Question palette</p>
+
+                <div class="mt-3 grid grid-cols-5 gap-1.5 sm:grid-cols-4">
+                  <span class="grid h-7 place-items-center rounded bg-emerald-600 text-[10px] font-bold text-white">1</span>
+                  <span class="grid h-7 place-items-center rounded bg-emerald-600 text-[10px] font-bold text-white">2</span>
+                  <span class="grid h-7 place-items-center rounded bg-purple-600 text-[10px] font-bold text-white">3</span>
+                  <span class="grid h-7 place-items-center rounded bg-slate-800 text-[10px] font-bold text-slate-400">4</span>
+                  <span class="grid h-7 place-items-center rounded bg-rose-600 text-[10px] font-bold text-white">5</span>
+                  <span class="grid h-7 place-items-center rounded bg-slate-800 text-[10px] font-bold text-slate-400">6</span>
+                  <span class="grid h-7 place-items-center rounded bg-emerald-600 text-[10px] font-bold text-white ring-2 ring-white">7</span>
+                  <span class="grid h-7 place-items-center rounded bg-slate-800 text-[10px] font-bold text-slate-400">8</span>
+                </div>
+
+                <!-- Legend -->
+                <dl class="mt-4 space-y-2 border-t border-slate-800 pt-3 text-[11px]">
+                  <div class="flex items-center gap-2">
+                    <span class="h-3.5 w-3.5 shrink-0 rounded bg-emerald-600"></span>
+                    <dt class="text-slate-400">Answered</dt>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="h-3.5 w-3.5 shrink-0 rounded bg-rose-600"></span>
+                    <dt class="text-slate-400">Not answered</dt>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="h-3.5 w-3.5 shrink-0 rounded bg-purple-600"></span>
+                    <dt class="text-slate-400">Marked for review</dt>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="h-3.5 w-3.5 shrink-0 rounded bg-slate-800"></span>
+                    <dt class="text-slate-400">Not visited</dt>
+                  </div>
+                </dl>
+              </div>
+            </div>
+            <!-- Post-test AI insight — part of the panel, so it never covers the question -->
+            <div class="flex items-start gap-3 border-t border-slate-800 bg-purple-500/[0.06] px-4 py-3.5">
+              <span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-purple-500/15 text-purple-300">
+                <svg class="h-4 w-4" aria-hidden="true"><use href="#i-sparkles"/></svg>
+              </span>
+              <p class="text-xs leading-relaxed text-slate-300">
+                <span class="font-semibold text-purple-300">Weakness report</span> &middot;
+                Rotational motion at <span class="font-semibold text-white">42%</span> first-try accuracy
+                &mdash; 6 revision cards queued automatically.
+              </p>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3 — EXAM COVERAGE
+         Factual: these are the exam tracks the app ships with (see
+         AuthCard.tsx EXAMS + the NCERT / syllabus modules).
+         ===================================================================== -->
+    <section aria-label="Exam coverage" class="border-y border-slate-800/80 bg-slate-900/30">
+      <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col items-center gap-5 sm:flex-row sm:justify-between">
+          <p class="text-center text-sm font-medium text-slate-400 sm:text-left">
+            Built around the exams you are actually sitting for
+          </p>
+          <ul class="flex flex-wrap items-center justify-center gap-2.5">
+            <li class="rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200">JEE Main</li>
+            <li class="rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200">JEE Advanced</li>
+            <li class="rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200">NEET UG</li>
+            <li class="rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200">CBSE Class 12</li>
+            <li class="rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200">NCERT</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4 — PLATFORM FEATURES
+         Six capability cards, one accent each — the same mapping the app uses.
+         ===================================================================== -->
+    <section id="features" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl">
+          <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">Platform</p>
+          <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-delay="60">
+            Everything the exam demands, in one workspace
+          </h2>
+          <p class="reveal mt-4 text-base leading-relaxed text-slate-400 sm:text-lg" data-delay="120">
+            No scattered PDFs, no guesswork about what to study next. Each module
+            feeds the next — practice produces data, data drives revision.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+          <!-- Feature 1 -->
+          <article class="reveal group rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur transition duration-200 hover:-translate-y-1 hover:border-slate-700 hover:bg-slate-900/80">
+            <span class="grid h-11 w-11 place-items-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-400 transition-colors group-hover:border-blue-500/40">
+              <svg class="h-5 w-5" aria-hidden="true"><use href="#i-timer"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-bold text-white">NTA-pattern CBT engine</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+              A timed interface that mirrors the real exam: question palette,
+              save &amp; next, mark for review, and sectional navigation.
+            </p>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="reveal group rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur transition duration-200 hover:-translate-y-1 hover:border-slate-700 hover:bg-slate-900/80" data-delay="60">
+            <span class="grid h-11 w-11 place-items-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-400 transition-colors group-hover:border-emerald-500/40">
+              <svg class="h-5 w-5" aria-hidden="true"><use href="#i-file-text"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-bold text-white">Previous-year question bank</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+              Filter previous-year questions by exam, year and subject, practise
+              them topic-wise, and bookmark the ones you keep getting wrong.
+            </p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="reveal group rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur transition duration-200 hover:-translate-y-1 hover:border-slate-700 hover:bg-slate-900/80" data-delay="120">
+            <span class="grid h-11 w-11 place-items-center rounded-xl border border-purple-500/20 bg-purple-500/10 text-purple-400 transition-colors group-hover:border-purple-500/40">
+              <svg class="h-5 w-5" aria-hidden="true"><use href="#i-sparkles"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-bold text-white">AI weakness tracking</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+              Every submitted test is analysed topic-by-topic, so you know exactly
+              which chapters are costing you marks — and what to fix first.
+            </p>
+          </article>
+
+          <!-- Feature 4 -->
+          <article class="reveal group rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur transition duration-200 hover:-translate-y-1 hover:border-slate-700 hover:bg-slate-900/80" data-delay="180">
+            <span class="grid h-11 w-11 place-items-center rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-400 transition-colors group-hover:border-amber-500/40">
+              <svg class="h-5 w-5" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-bold text-white">Spaced revision &amp; flashcards</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+              A revision queue that resurfaces topics at the right interval, with
+              flashcards and mind maps built from your own syllabus.
+            </p>
+          </article>
+
+          <!-- Feature 5 -->
+          <article class="reveal group rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur transition duration-200 hover:-translate-y-1 hover:border-slate-700 hover:bg-slate-900/80" data-delay="240">
+            <span class="grid h-11 w-11 place-items-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-400 transition-colors group-hover:border-cyan-500/40">
+              <svg class="h-5 w-5" aria-hidden="true"><use href="#i-map-pin"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-bold text-white">Syllabus tracker &amp; NCERT hub</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+              Mark chapters as you finish them and read NCERT material in the app,
+              so your coverage is visible instead of assumed.
+            </p>
+          </article>
+
+          <!-- Feature 6 -->
+          <article class="reveal group rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur transition duration-200 hover:-translate-y-1 hover:border-slate-700 hover:bg-slate-900/80" data-delay="300">
+            <span class="grid h-11 w-11 place-items-center rounded-xl border border-indigo-500/20 bg-indigo-500/10 text-indigo-400 transition-colors group-hover:border-indigo-500/40">
+              <svg class="h-5 w-5" aria-hidden="true"><use href="#i-bar-chart"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-bold text-white">Study analytics</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+              Accuracy trends, attempt history and a study heatmap — your effort
+              and your results, side by side and honest.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5 — ROLE PORTALS (the real differentiator)
+         Portals and bullet points come from the app's own navigation
+         (src/components/layout/Sidebar.tsx).
+         ===================================================================== -->
+    <section id="portals" class="border-y border-slate-800/80 bg-slate-900/25 py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl">
+          <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">Portals</p>
+          <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-delay="60">
+            One platform, four points of view
+          </h2>
+          <p class="reveal mt-4 text-base leading-relaxed text-slate-400 sm:text-lg" data-delay="120">
+            Students, parents, teachers and institutions see the same progress —
+            each through a portal built for what they actually need to do.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-5 md:grid-cols-2">
+
+          <!-- Student -->
+          <article class="reveal rounded-2xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur transition duration-200 hover:border-slate-700">
+            <div class="flex items-center gap-3">
+              <span class="grid h-10 w-10 place-items-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-400">
+                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-layout"/></svg>
+              </span>
+              <h3 class="text-lg font-bold text-white">Student</h3>
+            </div>
+            <ul class="mt-5 space-y-3 text-sm text-slate-400">
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg> Live dashboard with streaks, daily goals and recent accuracy</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg> Full-syllabus CBT mocks plus topic-wise practice from PYQs</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg> AI weakness alerts, flashcards, mind maps and analytics</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" aria-hidden="true"><use href="#i-check"/></svg> Doubt chat with teachers, study groups and a discussion forum</li>
+            </ul>
+          </article>
+
+          <!-- Parent -->
+          <article class="reveal rounded-2xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur transition duration-200 hover:border-slate-700" data-delay="60">
+            <div class="flex items-center gap-3">
+              <span class="grid h-10 w-10 place-items-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
+                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-users"/></svg>
+              </span>
+              <h3 class="text-lg font-bold text-white">Parent</h3>
+            </div>
+            <ul class="mt-5 space-y-3 text-sm text-slate-400">
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> A live overview of your child's activity — not a monthly surprise</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> Syllabus progress synced from the student's own tracker</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> AI progress-guard reports written in plain language</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true"><use href="#i-check"/></svg> CBT scorecards, and child linking via their School-Connect ID</li>
+            </ul>
+          </article>
+
+          <!-- Teacher -->
+          <article class="reveal rounded-2xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur transition duration-200 hover:border-slate-700" data-delay="120">
+            <div class="flex items-center gap-3">
+              <span class="grid h-10 w-10 place-items-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-400">
+                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-graduation-cap"/></svg>
+              </span>
+              <h3 class="text-lg font-bold text-white">Teacher</h3>
+            </div>
+            <ul class="mt-5 space-y-3 text-sm text-slate-400">
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true"><use href="#i-check"/></svg> Batch overview with a per-student mastery matrix</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true"><use href="#i-check"/></svg> Compose tests and add questions or PYQs to the bank</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true"><use href="#i-check"/></svg> A doubt queue, so questions get answered instead of lost</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true"><use href="#i-check"/></svg> Share or sell study material through the content marketplace</li>
+            </ul>
+          </article>
+
+          <!-- Institution -->
+          <article class="reveal rounded-2xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur transition duration-200 hover:border-slate-700" data-delay="180">
+            <div class="flex items-center gap-3">
+              <span class="grid h-10 w-10 place-items-center rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-400">
+                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-building"/></svg>
+              </span>
+              <h3 class="text-lg font-bold text-white">Institution</h3>
+            </div>
+            <ul class="mt-5 space-y-3 text-sm text-slate-400">
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg> Active batches, enrolled students and faculty in one console</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg> Campus-wide CBT exams with ranks and scorecards</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg> Configure classes, exams and academic settings centrally</li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true"><use href="#i-check"/></svg> Enroll students directly into the batches they belong to</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6 — HOW IT WORKS
+         ===================================================================== -->
+    <section id="how-it-works" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl">
+          <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">Getting started</p>
+          <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-delay="60">
+            From sign-up to your first mock in minutes
+          </h2>
+          <p class="reveal mt-4 text-base leading-relaxed text-slate-400 sm:text-lg" data-delay="120">
+            Three steps. No card details, no waiting for approval.
+          </p>
+        </div>
+
+        <ol class="mt-14 grid gap-5 lg:grid-cols-3">
+          <!-- Step 1 -->
+          <li class="reveal relative rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur">
+            <div class="flex items-center gap-3">
+              <span class="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/30">1</span>
+              <h3 class="text-base font-bold text-white">Create your account</h3>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-slate-400">
+              Sign up with Google, an email address or a mobile number (OTP), then
+              pick your role — student, parent, teacher or institution.
+            </p>
+          </li>
+
+          <!-- Step 2 -->
+          <li class="reveal relative rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur" data-delay="80">
+            <div class="flex items-center gap-3">
+              <span class="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/30">2</span>
+              <h3 class="text-base font-bold text-white">Set your exam &amp; syllabus</h3>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-slate-400">
+              Choose your target — JEE Main, JEE Advanced, NEET UG or CBSE Class 12 —
+              and map the chapters you need to cover in the syllabus tracker.
+            </p>
+          </li>
+
+          <!-- Step 3 -->
+          <li class="reveal relative rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur" data-delay="160">
+            <div class="flex items-center gap-3">
+              <span class="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-600/30">3</span>
+              <h3 class="text-base font-bold text-white">Practise, analyse, revise</h3>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-slate-400">
+              Take a CBT mock, read the AI weakness report, then clear the revision
+              queue it builds for you. Repeat until the marks move.
+            </p>
+          </li>
+        </ol>
+
+        <div class="reveal mt-10" data-delay="80">
+          <button type="button" data-open-signup
+                  class="group inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-blue-600/25 transition duration-200 hover:bg-blue-500 hover:shadow-glow-blue active:scale-[.98]">
+            Create free account
+            <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 7 — TRUST & SAFETY
+         Statements here reflect what the platform actually does (server-side
+         AI keys, row-level security, no ad tracking). Legal links point at the
+         app's own pages: /?view=tos and /?view=privacy.
+         ===================================================================== -->
+    <section id="safety" class="border-y border-slate-800/80 bg-slate-900/25 py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+
+          <div>
+            <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">Safety</p>
+            <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-delay="60">
+              Built to hold a student's academic record
+            </h2>
+            <p class="reveal mt-4 text-base leading-relaxed text-slate-400 sm:text-lg" data-delay="120">
+              Progress data is only useful if it is trustworthy. Security and
+              privacy decisions sit in the core of the platform, not in a settings
+              page — and we never sell student data or run ad trackers.
+            </p>
+
+            <p class="reveal mt-8 text-sm text-slate-400" data-delay="160">
+              Read the full
+              <a href="/?view=tos" class="font-semibold text-blue-400 underline decoration-blue-500/30 underline-offset-4 transition hover:text-blue-300">Terms of Service</a>
+              and
+              <a href="/?view=privacy" class="font-semibold text-blue-400 underline decoration-blue-500/30 underline-offset-4 transition hover:text-blue-300">Privacy Policy</a>.
+            </p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="reveal rounded-2xl border border-slate-800 bg-slate-900/60 p-5 backdrop-blur">
+              <span class="grid h-10 w-10 place-items-center rounded-xl border border-blue-500/20 bg-blue-500/10 text-blue-400">
+                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-lock"/></svg>
+              </span>
+              <h3 class="mt-4 text-sm font-bold text-white">Secure sessions</h3>
+              <p class="mt-2 text-[13px] leading-relaxed text-slate-400">
+                Authenticated access with row-level database policies, so an account
+                can only ever read its own data.
+              </p>
+            </div>
+
+            <div class="reveal rounded-2xl border border-slate-800 bg-slate-900/60 p-5 backdrop-blur" data-delay="60">
+              <span class="grid h-10 w-10 place-items-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
+                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-shield"/></svg>
+              </span>
+              <h3 class="mt-4 text-sm font-bold text-white">Verified faculty</h3>
+              <p class="mt-2 text-[13px] leading-relaxed text-slate-400">
+                Teachers join through a verified role, and question papers stay
+                answer-key protected on the server.
+              </p>
+            </div>
+
+            <div class="reveal rounded-2xl border border-slate-800 bg-slate-900/60 p-5 backdrop-blur" data-delay="120">
+              <span class="grid h-10 w-10 place-items-center rounded-xl border border-purple-500/20 bg-purple-500/10 text-purple-400">
+                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-sparkles"/></svg>
+              </span>
+              <h3 class="mt-4 text-sm font-bold text-white">Private-by-design AI</h3>
+              <p class="mt-2 text-[13px] leading-relaxed text-slate-400">
+                AI features run through our own server — API keys are never exposed
+                in the browser, and study data is not used to train models.
+              </p>
+            </div>
+
+            <div class="reveal rounded-2xl border border-slate-800 bg-slate-900/60 p-5 backdrop-blur" data-delay="180">
+              <span class="grid h-10 w-10 place-items-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-400">
+                <svg class="h-5 w-5" aria-hidden="true"><use href="#i-smartphone"/></svg>
+              </span>
+              <h3 class="mt-4 text-sm font-bold text-white">Works on any device</h3>
+              <p class="mt-2 text-[13px] leading-relaxed text-slate-400">
+                Installable as an app on phone, tablet or laptop, with offline
+                access to the pages you have already loaded.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 8 — REVIEWS
+         ⚠️ PLACEHOLDER CONTENT: these three quotes are samples written for the
+         layout. Replace them with real, attributable student reviews (with
+         permission) before you promote the page, and update the parenthetical
+         details. Initials are used instead of stock portraits on purpose.
+         ===================================================================== -->
+    <section id="reviews" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl">
+          <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">Early feedback</p>
+          <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-delay="60">
+            What early users say
+          </h2>
+        </div>
+
+        <div class="mt-12 grid gap-5 lg:grid-cols-3">
+          <figure class="reveal flex h-full flex-col rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur">
+            <div class="flex gap-1 text-amber-400" role="img" aria-label="Rated 5 out of 5">
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+            </div>
+            <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-slate-300">
+              "The CBT interface is what sold me. Solving a paper with the same
+              palette and timer as the real thing takes away half the exam-day
+              panic."
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3 border-t border-slate-800 pt-5">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-blue-500/30 to-indigo-500/30 text-xs font-bold text-blue-200 ring-1 ring-blue-500/30">RS</span>
+              <span>
+                <span class="block text-sm font-semibold text-white">R. Sharma</span>
+                <span class="block text-xs text-slate-500">Class 12 &middot; JEE aspirant</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="reveal flex h-full flex-col rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur" data-delay="60">
+            <div class="flex gap-1 text-amber-400" role="img" aria-label="Rated 5 out of 5">
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+            </div>
+            <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-slate-300">
+              "The weakness report is blunt in a good way. I thought my problem was
+              organic chemistry; it was actually a handful of thermodynamics
+              topics."
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3 border-t border-slate-800 pt-5">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-emerald-500/30 to-teal-500/30 text-xs font-bold text-emerald-200 ring-1 ring-emerald-500/30">AM</span>
+              <span>
+                <span class="block text-sm font-semibold text-white">A. Mehta</span>
+                <span class="block text-xs text-slate-500">Dropper year &middot; NEET aspirant</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="reveal flex h-full flex-col rounded-2xl border border-slate-800 bg-slate-900/50 p-6 backdrop-blur" data-delay="120">
+            <div class="flex gap-1 text-amber-400" role="img" aria-label="Rated 5 out of 5">
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+              <svg class="h-4 w-4" fill="currentColor" stroke="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+            </div>
+            <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-slate-300">
+              "As a parent I stopped asking 'did you study?'. The live overview and
+              the weekly report tell me what actually happened, without nagging."
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3 border-t border-slate-800 pt-5">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-amber-500/30 to-orange-500/30 text-xs font-bold text-amber-200 ring-1 ring-amber-500/30">SP</span>
+              <span>
+                <span class="block text-sm font-semibold text-white">S. Patel</span>
+                <span class="block text-xs text-slate-500">Parent of a Class 11 student</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 9 — FAQ
+         Native <details> — accessible and functional without JavaScript.
+         ===================================================================== -->
+    <section id="faq" class="border-y border-slate-800/80 bg-slate-900/25 py-20 sm:py-28">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <p class="reveal text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">FAQ</p>
+        <h2 class="reveal mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-delay="60">
+          Questions students and parents ask
+        </h2>
+
+        <div class="reveal mt-10 divide-y divide-slate-800 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50 backdrop-blur" data-delay="120">
+
+          <details class="group">
+            <summary class="flex items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white transition hover:bg-slate-800/40">
+              Is School-Connect free to use?
+              <svg class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </summary>
+            <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">
+              Creating an account and starting with the core study modules is free.
+              If we introduce paid plans later, anything you already use stays
+              available, and no payment details are ever collected at sign-up.
+            </p>
+          </details>
+
+          <details class="group">
+            <summary class="flex items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white transition hover:bg-slate-800/40">
+              Which exams and classes are covered?
+              <svg class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </summary>
+            <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">
+              The platform ships with tracks for JEE Main, JEE Advanced, NEET UG and
+              CBSE Class 12, plus NCERT material. Teachers and institutions can also
+              build their own tests and question sets inside the platform.
+            </p>
+          </details>
+
+          <details class="group">
+            <summary class="flex items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white transition hover:bg-slate-800/40">
+              Do parents and teachers get their own logins?
+              <svg class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </summary>
+            <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">
+              Yes. Every account chooses a role — student, parent, teacher or
+              institution — and sees only the portal built for it. Parents link to
+              their child with the student's School-Connect ID; teachers see the
+              batches they teach.
+            </p>
+          </details>
+
+          <details class="group">
+            <summary class="flex items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white transition hover:bg-slate-800/40">
+              Does it work on a phone, and without internet?
+              <svg class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </summary>
+            <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">
+              The platform is responsive and installable as an app on phones,
+              tablets and laptops. Pages you have already opened remain available
+              offline, and tests synchronise when you are back online.
+            </p>
+          </details>
+
+          <details class="group">
+            <summary class="flex items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white transition hover:bg-slate-800/40">
+              How is my data handled?
+              <svg class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </summary>
+            <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">
+              Accounts are protected by row-level database policies, AI features run
+              server-side so no API keys reach your browser, and student data is
+              never sold or used for advertising. The full detail is in our
+              <a href="/?view=privacy" class="font-semibold text-blue-400 underline decoration-blue-500/30 underline-offset-2 hover:text-blue-300">Privacy Policy</a>.
+            </p>
+          </details>
+
+          <details class="group">
+            <summary class="flex items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white transition hover:bg-slate-800/40">
+              Can a school or coaching institute use it?
+              <svg class="faq-icon h-4 w-4 shrink-0 text-slate-500" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </summary>
+            <p class="px-5 pb-5 text-sm leading-relaxed text-slate-400">
+              Yes. Institutions get a console for batches, enrolled students,
+              faculty and campus-wide CBT exams with ranks — and students enrolled
+              by an institution keep the same study workspace.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 10 — FINAL CTA
+         ===================================================================== -->
+    <section class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 px-6 py-14 text-center backdrop-blur sm:px-12">
+          <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+            <div class="absolute left-1/2 top-[-8rem] h-72 w-[38rem] -translate-x-1/2 rounded-full bg-blue-600/20 blur-[100px]"></div>
+            <div class="absolute bottom-[-6rem] right-[-4rem] h-56 w-56 rounded-full bg-purple-600/15 blur-[90px]"></div>
+          </div>
+
+          <div class="relative">
+            <h2 class="mx-auto max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Start with your next mock test
+            </h2>
+            <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-400">
+              Create an account, pick your exam, and see where you actually stand.
+              Free to start — no card, no lock-in.
+            </p>
+
+            <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <button type="button" data-open-signup
+                      class="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-blue-600/25 transition duration-200 hover:bg-blue-500 hover:shadow-glow-blue active:scale-[.98] sm:w-auto">
+                Create free account
+                <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+              <a href="/" class="inline-flex w-full items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900/50 px-6 py-3.5 text-[15px] font-semibold text-slate-200 transition duration-200 hover:border-slate-600 hover:bg-slate-800 sm:w-auto">
+                Sign in instead
+              </a>
+            </div>
+
+            <p class="mt-6 text-xs text-slate-500">
+              Free to start &middot; Google, email or mobile OTP &middot; Works offline once installed
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       SECTION 11 — FOOTER
+       Legal links point at the app's own pages (?view=tos / ?view=privacy).
+       ===================================================================== -->
+  <footer class="border-t border-slate-800 bg-slate-950">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+        <!-- Brand -->
+        <div class="lg:col-span-1">
+          <a href="#top" class="flex items-center gap-2.5">
+            <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 text-white">
+              <svg class="h-5 w-5" aria-hidden="true"><use href="#i-graduation-cap"/></svg>
+            </span>
+            <span class="text-[17px] font-extrabold tracking-tight text-white">School-Connect</span>
+          </a>
+          <p class="mt-4 text-sm leading-relaxed text-slate-400">
+            CBT &amp; AI academic ecosystem for JEE, NEET and Board aspirants —
+            with portals for students, parents, teachers and institutions.
+          </p>
+          <p class="mt-5 flex items-center gap-2 text-xs text-slate-500">
+            <svg class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><use href="#i-shield"/></svg>
+            Secure academic CBT platform
+          </p>
+        </div>
+
+        <!-- Platform -->
+        <nav aria-label="Platform">
+          <h3 class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">Platform</h3>
+          <ul class="mt-4 space-y-1 text-sm">
+            <li><a href="#features" class="inline-block py-1.5 text-slate-400 transition hover:text-white">Features</a></li>
+            <li><a href="#portals" class="inline-block py-1.5 text-slate-400 transition hover:text-white">Portals</a></li>
+            <li><a href="#how-it-works" class="inline-block py-1.5 text-slate-400 transition hover:text-white">How it works</a></li>
+            <li><a href="#faq" class="inline-block py-1.5 text-slate-400 transition hover:text-white">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <!-- Account -->
+        <nav aria-label="Account">
+          <h3 class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">Account</h3>
+          <ul class="mt-4 space-y-1 text-sm">
+            <li><button type="button" data-open-signup class="inline-block py-1.5 text-slate-400 transition hover:text-white">Create free account</button></li>
+            <li><a href="/" class="inline-block py-1.5 text-slate-400 transition hover:text-white">Sign in</a></li>
+            <li><a href="/?view=tos" class="inline-block py-1.5 text-slate-400 transition hover:text-white">Terms of Service</a></li>
+            <li><a href="/?view=privacy" class="inline-block py-1.5 text-slate-400 transition hover:text-white">Privacy Policy</a></li>
+          </ul>
+        </nav>
+
+        <!-- Contact -->
+        <div>
+          <h3 class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">Contact</h3>
+          <ul class="mt-4 space-y-1 text-sm">
+            <!-- TODO: replace with your real support address -->
+            <li>
+              <a href="mailto:support@school-connect.app" class="flex items-center gap-2.5 py-1.5 text-slate-400 transition hover:text-white">
+                <svg class="h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-mail"/></svg>
+                support@school-connect.app
+              </a>
+            </li>
+            <!-- TODO: replace with your real WhatsApp number (country code, no +) -->
+            <li>
+              <a href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 py-1.5 text-slate-400 transition hover:text-white">
+                <svg class="h-4 w-4 text-slate-500" aria-hidden="true"><use href="#i-message"/></svg>
+                Chat on WhatsApp
+              </a>
+            </li>
+          </ul>
+
+          <!-- TODO: add your social profiles, then remove this note.
+               Kept as placeholders so we never link to accounts you do not own. -->
+          <div class="mt-5 flex items-center gap-2" role="group" aria-label="Social profiles (to be added)">
+            <span class="grid h-9 w-9 place-items-center rounded-lg border border-slate-800 text-slate-600" title="Instagram — link to be added">
+              <span class="text-[11px] font-bold">IG</span>
+            </span>
+            <span class="grid h-9 w-9 place-items-center rounded-lg border border-slate-800 text-slate-600" title="YouTube — link to be added">
+              <span class="text-[11px] font-bold">YT</span>
+            </span>
+            <span class="grid h-9 w-9 place-items-center rounded-lg border border-slate-800 text-slate-600" title="Telegram — link to be added">
+              <span class="text-[11px] font-bold">TG</span>
+            </span>
+            <span class="grid h-9 w-9 place-items-center rounded-lg border border-slate-800 text-slate-600" title="X — link to be added">
+              <span class="text-[11px] font-bold">X</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- pb-24 on phones / pr-44 on desktop keeps this row clear of the fixed
+             support + back-to-top buttons in the bottom-right corner -->
+      <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pb-24 pt-6 sm:flex-row sm:pb-0 sm:pr-44">
+        <p class="text-xs text-slate-500">
+          &copy; <span id="year">2026</span> School-Connect &middot; Secure academic CBT platform
+        </p>
+        <p class="text-xs text-slate-500">
+          Made for students in India
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL — CREATE FREE ACCOUNT
+       Mirrors the app's auth card (AuthCard.tsx): Google first, then role
+       selection, then the email form. Validation: name required, email format,
+       password >= 8 characters. Success shows in place — the page never
+       reloads. Wire the real signup by following the TODO in the submit
+       handler at the bottom of this file.
+       ===================================================================== -->
+  <div id="signup-modal" class="fixed inset-0 z-[80] hidden" role="dialog" aria-modal="true" aria-labelledby="signup-title">
+    <div id="signup-backdrop" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
+
+    <div class="relative flex min-h-full items-center justify-center p-4">
+      <div id="signup-panel" class="animate-scale-up w-full max-w-md overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-panel">
+
+        <!-- Header -->
+        <div class="flex items-start justify-between gap-4 border-b border-slate-800 px-6 py-5">
+          <div>
+            <h2 id="signup-title" class="text-lg font-bold text-white">Create your free account</h2>
+            <p class="mt-1 text-sm text-slate-400">Choose a role, then sign up in under a minute.</p>
+          </div>
+          <button type="button" id="signup-close"
+                  class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-700 bg-slate-800/60 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                  aria-label="Close sign-up form">
+            <svg class="h-4 w-4" aria-hidden="true"><use href="#i-x"/></svg>
+          </button>
+        </div>
+
+        <!-- Form -->
+        <form id="signup-form" class="px-6 py-5" novalidate>
+
+          <!-- Google (the app's only social provider) -->
+          <!-- TODO: point this at your Google sign-in route -->
+          <a href="/"
+             class="flex w-full items-center justify-center gap-3 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100">
+            <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-google"/></svg>
+            Continue with Google
+          </a>
+
+          <div class="my-4 flex items-center gap-3">
+            <span class="h-px flex-1 bg-slate-800"></span>
+            <span class="text-[11px] font-medium uppercase tracking-wider text-slate-500">or</span>
+            <span class="h-px flex-1 bg-slate-800"></span>
+          </div>
+
+          <!-- Role selection (Student / Parent / Teacher) -->
+          <fieldset>
+            <legend class="mb-1.5 block text-[11px] font-semibold text-slate-400">I am a</legend>
+            <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Select your role">
+              <button type="button" data-role="student" aria-pressed="true"
+                      class="role-pill rounded-lg border border-blue-500/60 bg-blue-500/10 py-2.5 text-xs font-bold text-blue-300 transition">Student</button>
+              <button type="button" data-role="parent" aria-pressed="false"
+                      class="role-pill rounded-lg border border-slate-700 bg-slate-800/60 py-2.5 text-xs font-bold text-slate-300 transition hover:bg-slate-800">Parent</button>
+              <button type="button" data-role="teacher" aria-pressed="false"
+                      class="role-pill rounded-lg border border-slate-700 bg-slate-800/60 py-2.5 text-xs font-bold text-slate-300 transition hover:bg-slate-800">Teacher</button>
+            </div>
+          </fieldset>
+
+          <!-- Full name -->
+          <div class="mt-4">
+            <label for="su-name" class="mb-1.5 block text-[11px] font-semibold text-slate-400">Full name</label>
+            <div class="relative">
+              <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true"><use href="#i-user"/></svg>
+              <input type="text" id="su-name" name="name" autocomplete="name" placeholder="Your name"
+                     class="w-full rounded-xl border border-slate-700 bg-slate-800/80 py-2.5 pl-10 pr-3 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-blue-500/60 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                     aria-describedby="su-name-error" aria-invalid="false" />
+            </div>
+            <p id="su-name-error" class="mt-1.5 hidden text-xs font-medium text-rose-400" role="alert"></p>
+          </div>
+
+          <!-- Email -->
+          <div class="mt-4">
+            <label for="su-email" class="mb-1.5 block text-[11px] font-semibold text-slate-400">Email address</label>
+            <div class="relative">
+              <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true"><use href="#i-mail"/></svg>
+              <input type="email" id="su-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com"
+                     class="w-full rounded-xl border border-slate-700 bg-slate-800/80 py-2.5 pl-10 pr-3 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-blue-500/60 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                     aria-describedby="su-email-error" aria-invalid="false" />
+            </div>
+            <p id="su-email-error" class="mt-1.5 hidden text-xs font-medium text-rose-400" role="alert"></p>
+          </div>
+
+          <!-- Exam (students only) -->
+          <div class="mt-4" id="exam-field">
+            <label for="su-exam" class="mb-1.5 block text-[11px] font-semibold text-slate-400">Target exam</label>
+            <select id="su-exam" name="exam"
+                    class="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2.5 text-sm text-slate-100 transition focus:border-blue-500/60 focus:outline-none focus:ring-2 focus:ring-blue-500/40">
+              <option>JEE Main</option>
+              <option>JEE Advanced</option>
+              <option>NEET UG</option>
+              <option>CBSE Class 12</option>
+            </select>
+          </div>
+
+          <!-- Password -->
+          <div class="mt-4">
+            <label for="su-password" class="mb-1.5 block text-[11px] font-semibold text-slate-400">Password</label>
+            <div class="relative">
+              <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true"><use href="#i-lock"/></svg>
+              <input type="password" id="su-password" name="password" autocomplete="new-password" placeholder="At least 8 characters"
+                     class="w-full rounded-xl border border-slate-700 bg-slate-800/80 py-2.5 pl-10 pr-11 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-blue-500/60 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                     aria-describedby="su-password-error su-password-hint" aria-invalid="false" />
+              <button type="button" id="toggle-password"
+                      class="absolute right-2 top-1/2 grid h-8 w-9 -translate-y-1/2 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-700/50 hover:text-slate-300"
+                      aria-label="Show password" aria-pressed="false">
+                <svg class="h-4 w-4" id="toggle-password-icon" aria-hidden="true"><use href="#i-eye"/></svg>
+              </button>
+            </div>
+            <p id="su-password-hint" class="mt-1.5 text-xs text-slate-500">Use at least 8 characters, mixing letters and numbers.</p>
+            <p id="su-password-error" class="mt-1.5 hidden text-xs font-medium text-rose-400" role="alert"></p>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" id="signup-submit"
+                  class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition duration-200 hover:bg-blue-500 active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-70">
+            <span id="signup-submit-text">Create free account</span>
+            <svg class="h-4 w-4" id="signup-submit-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            <svg class="hidden h-4 w-4 animate-spin" id="signup-submit-spinner" aria-hidden="true"><use href="#i-loader"/></svg>
+          </button>
+
+          <p class="mt-4 text-center text-xs leading-relaxed text-slate-500">
+            By continuing you agree to our
+            <a href="/?view=tos" class="font-semibold text-slate-400 underline underline-offset-2 transition hover:text-white">Terms of Service</a>
+            and
+            <a href="/?view=privacy" class="font-semibold text-slate-400 underline underline-offset-2 transition hover:text-white">Privacy Policy</a>.
+          </p>
+        </form>
+
+        <!-- Success state -->
+        <div id="signup-success" class="hidden px-6 py-10 text-center">
+          <span class="mx-auto grid h-14 w-14 place-items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+            <svg class="h-6 w-6" aria-hidden="true"><use href="#i-check-circle"/></svg>
+          </span>
+          <h3 class="mt-5 text-lg font-bold text-white">Account request received</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Thanks, <span id="success-name" class="font-semibold text-slate-200">there</span>.
+            We have your details as an <span id="success-role" class="font-semibold text-slate-200">student</span>.
+            <br /><span class="text-xs text-slate-500">(Demo confirmation — connect the form to your signup API to send a real verification email.)</span>
+          </p>
+          <a href="/" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500">
+            Go to sign in
+            <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FLOATING BUTTONS — support chat + back to top
+       ===================================================================== -->
+  <!-- TODO: replace with your real WhatsApp number (country code, no +) -->
+  <a href="https://wa.me/910000000000?text=Hi%2C%20I%20have%20a%20question%20about%20School-Connect."
+     target="_blank" rel="noopener noreferrer" id="whatsapp-btn"
+     class="group fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-slate-900/95 px-3.5 py-3 text-slate-200 shadow-panel backdrop-blur transition duration-200 hover:border-emerald-500/60 hover:text-white sm:bottom-6"
+     aria-label="Chat with support on WhatsApp">
+    <span class="grid h-7 w-7 place-items-center rounded-full bg-emerald-500 text-white">
+      <svg class="h-4 w-4" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+    </span>
+    <span class="hidden text-sm font-semibold sm:inline">Support</span>
+  </a>
+
+  <!-- Back to top (appears after 400px) -->
+  <button type="button" id="back-to-top"
+          class="fixed bottom-[5.5rem] right-5 z-40 hidden h-11 w-11 place-items-center rounded-full border border-slate-700 bg-slate-900/95 text-slate-200 shadow-panel backdrop-blur transition duration-200 hover:border-slate-600 hover:text-white sm:bottom-[6.5rem]"
+          aria-label="Back to top">
+    <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </button>
+
+  <!-- =====================================================================
+       SCRIPTS — vanilla JS, no dependencies
+       1 helpers · 2 navbar · 3 mobile menu · 4 smooth scroll · 5 reveal
+       6 counters-free · 7 sign-up modal + validation · 8 floating buttons
+       9 current year · 10 scroll-spy
+       ===================================================================== -->
+  <script>
+  (function () {
+    'use strict';
+
+    /* ---------- 1. Helpers ------------------------------------------------ */
+    const $  = (sel, ctx) => (ctx || document).querySelector(sel);
+    const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
+
+    /* ---------- 2. Scroll-spy (declared first: onScroll() calls it below) -- */
+    const sections = ['features', 'portals', 'how-it-works', 'safety', 'faq']
+      .map(id => document.getElementById(id)).filter(Boolean);
+
+    function highlightActiveLink() {
+      const probe = window.scrollY + 140;
+      let currentId = '';
+      sections.forEach(sec => { if (sec.offsetTop <= probe) currentId = sec.id; });
+      $$('.nav-link').forEach(link => {
+        link.classList.toggle('is-active', link.getAttribute('href') === '#' + currentId);
+      });
+    }
+
+    /* ---------- 3. Sticky navbar: solid + blur after scrolling ------------- */
+    const navbar = $('#navbar');
+    const backToTop = $('#back-to-top');
+
+    function onScroll() {
+      const y = window.scrollY || 0;
+
+      // Frosted bar once the hero starts scrolling away
+      const scrolled = y > 16;
+      navbar.classList.toggle('bg-slate-950/85', scrolled);
+      navbar.classList.toggle('backdrop-blur-md', scrolled);
+      navbar.classList.toggle('border-slate-800', scrolled);
+      navbar.classList.toggle('border-transparent', !scrolled);
+
+      // Back-to-top appears after 400px (it sits above the support button)
+      const show = y > 400;
+      backToTop.classList.toggle('hidden', !show);
+      backToTop.classList.toggle('grid', show);
+
+      highlightActiveLink();
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ---------- 4. Mobile menu ------------------------------------------- */
+    const menuToggle = $('#menu-toggle');
+    const menuIcon = $('#menu-icon');
+    const mobileMenu = $('#mobile-menu');
+
+    function setMenu(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menuIcon.innerHTML = '<use href="#i-' + (open ? 'x' : 'menu') + '"/>';
+    }
+    menuToggle.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
+    $$('.mobile-nav-link').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth >= 1024) setMenu(false); });
+
+    /* ---------- 5. Smooth scroll with sticky-nav offset ------------------- */
+    $$('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const id = link.getAttribute('href');
+        if (!id || id === '#') return;                      // placeholder links do nothing
+        const target = document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const top = target.getBoundingClientRect().top + window.scrollY - 68;
+        window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+        try { history.replaceState(null, '', id); } catch (err) { /* file:// */ }
+      });
+    });
+
+    /* ---------- 6. Reveal on scroll (IntersectionObserver) ---------------- */
+    const revealItems = $$('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const delay = parseInt(entry.target.dataset.delay || '0', 10);
+          setTimeout(() => entry.target.classList.add('is-visible'), delay);
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+      revealItems.forEach(el => io.observe(el));
+    } else {
+      revealItems.forEach(el => el.classList.add('is-visible'));
+    }
+
+    /* ---------- 7. Sign-up modal + validation ---------------------------- */
+    const modal = $('#signup-modal');
+    const panel = $('#signup-panel');
+    const form = $('#signup-form');
+    const successPanel = $('#signup-success');
+    const nameInput = $('#su-name'), emailInput = $('#su-email'), passInput = $('#su-password');
+    const examField = $('#exam-field');
+    let lastFocused = null;
+    let selectedRole = 'student';
+
+    /** Clear every field and error message. */
+    function resetForm() {
+      form.reset();
+      resetField(nameInput, 'su-name-error');
+      resetField(emailInput, 'su-email-error');
+      resetField(passInput, 'su-password-error');
+      setLoading(false);
+    }
+
+    function openModal() {
+      lastFocused = document.activeElement;
+      resetForm();                       // always start from a clean form
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      form.classList.remove('hidden');
+      successPanel.classList.add('hidden');
+      setTimeout(() => nameInput.focus(), 40);
+      document.addEventListener('keydown', onModalKeydown);
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onModalKeydown);
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      resetForm();
+    }
+
+    /* Every element with data-open-signup opens the form. "Sign in" links
+       carry no attribute, so they go straight to the app. */
+    $$('[data-open-signup]').forEach(btn => {
+      btn.addEventListener('click', e => { e.preventDefault(); openModal(); });
+    });
+
+    $('#signup-close').addEventListener('click', closeModal);
+    $('#signup-backdrop').addEventListener('click', closeModal);
+
+    /* Focus trap + ESC */
+    function onModalKeydown(e) {
+      if (e.key === 'Escape') { closeModal(); return; }
+      if (e.key !== 'Tab') return;
+      const focusables = $$('a[href], button:not([disabled]), input, select', panel)
+        .filter(el => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+
+    /* Role pills: Student shows the exam selector; parent/teacher do not. */
+    $$('.role-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        selectedRole = pill.dataset.role;
+        $$('.role-pill').forEach(p => {
+          const active = p === pill;
+          p.setAttribute('aria-pressed', String(active));
+          p.classList.toggle('border-blue-500/60', active);
+          p.classList.toggle('bg-blue-500/10', active);
+          p.classList.toggle('text-blue-300', active);
+          p.classList.toggle('border-slate-700', !active);
+          p.classList.toggle('bg-slate-800/60', !active);
+          p.classList.toggle('text-slate-300', !active);
+        });
+        examField.classList.toggle('hidden', selectedRole !== 'student');
+      });
+    });
+
+    /* Field-level validation */
+    function showError(input, errorId, message) {
+      const box = $('#' + errorId);
+      box.textContent = message;
+      box.classList.remove('hidden');
+      input.classList.add('border-rose-500/60');
+      input.setAttribute('aria-invalid', 'true');
+    }
+    function resetField(input, errorId) {
+      const box = $('#' + errorId);
+      box.textContent = '';
+      box.classList.add('hidden');
+      input.classList.remove('border-rose-500/60');
+      input.setAttribute('aria-invalid', 'false');
+    }
+
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+
+    function validateName() {
+      const v = nameInput.value.trim();
+      if (!v)           { showError(nameInput, 'su-name-error', 'Please enter your name.'); return false; }
+      if (v.length < 2) { showError(nameInput, 'su-name-error', 'Name must be at least 2 characters.'); return false; }
+      resetField(nameInput, 'su-name-error'); return true;
+    }
+    function validateEmail() {
+      const v = emailInput.value.trim();
+      if (!v)                 { showError(emailInput, 'su-email-error', 'Please enter your email address.'); return false; }
+      if (!EMAIL_RE.test(v))  { showError(emailInput, 'su-email-error', 'That email address looks incomplete.'); return false; }
+      resetField(emailInput, 'su-email-error'); return true;
+    }
+    function validatePassword() {
+      const v = passInput.value;
+      if (!v)            { showError(passInput, 'su-password-error', 'Please choose a password.'); return false; }
+      if (v.length < 8)  { showError(passInput, 'su-password-error', 'Password must be at least 8 characters.'); return false; }
+      resetField(passInput, 'su-password-error'); return true;
+    }
+
+    [nameInput, emailInput, passInput].forEach(input => {
+      input.addEventListener('blur', () => {
+        if (input === nameInput) validateName();
+        else if (input === emailInput) validateEmail();
+        else validatePassword();
+      });
+      input.addEventListener('input', () => {
+        if (input.getAttribute('aria-invalid') === 'true') input.dispatchEvent(new Event('blur'));
+      });
+    });
+
+    /* Show / hide password */
+    const togglePassword = $('#toggle-password');
+    const toggleIcon = $('#toggle-password-icon');
+    togglePassword.addEventListener('click', () => {
+      const showing = passInput.type === 'text';
+      passInput.type = showing ? 'password' : 'text';
+      togglePassword.setAttribute('aria-pressed', String(!showing));
+      togglePassword.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+      toggleIcon.innerHTML = '<use href="#i-' + (showing ? 'eye' : 'eye-off') + '"/>';
+      passInput.focus();
+    });
+
+    /* Submit → validate → (POST to your API) → in-place confirmation */
+    const submitBtn = $('#signup-submit');
+    const submitText = $('#signup-submit-text');
+    const submitIcon = $('#signup-submit-icon');
+    const submitSpinner = $('#signup-submit-spinner');
+
+    function setLoading(loading) {
+      submitBtn.disabled = loading;
+      submitSpinner.classList.toggle('hidden', !loading);
+      submitIcon.classList.toggle('hidden', loading);
+      submitText.textContent = loading ? 'Creating account…' : 'Create free account';
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      const okName = validateName(), okEmail = validateEmail(), okPass = validatePassword();
+      if (!(okName && okEmail && okPass)) {
+        const firstBad = [nameInput, emailInput, passInput].find(i => i.getAttribute('aria-invalid') === 'true');
+        if (firstBad) firstBad.focus();
+        return;
+      }
+
+      setLoading(true);
+
+      /* ------------------------------------------------------------------
+         TODO — CONNECT YOUR SIGNUP API HERE. The payload the app expects:
+
+         fetch('/api/signup', {                 // or your Supabase endpoint
+           method: 'POST',
+           headers: { 'Content-Type': 'application/json' },
+           body: JSON.stringify({
+             name:  nameInput.value.trim(),
+             email: emailInput.value.trim(),
+             password: passInput.value,
+             role:  selectedRole,               // student | parent | teacher
+             exam:  selectedRole === 'student' ? $('#su-exam').value : null
+           })
+         })
+           .then(r => { if (!r.ok) throw new Error('signup failed'); return r.json(); })
+           .then(showSuccess)
+           .catch(() => {
+             setLoading(false);
+             showError(emailInput, 'su-email-error', 'We could not create the account. Please try again.');
+           });
+
+         The demo below just waits briefly, then shows the confirmation.
+         ------------------------------------------------------------------ */
+      setTimeout(showSuccess, 700);
+
+      function showSuccess() {
+        setLoading(false);
+        $('#success-name').textContent = nameInput.value.trim().split(' ')[0];
+        $('#success-role').textContent = selectedRole;
+        form.classList.add('hidden');
+        successPanel.classList.remove('hidden');
+        const heading = successPanel.querySelector('h3');
+        heading.setAttribute('tabindex', '-1');
+        heading.focus();
+      }
+    });
+
+    /* ---------- 8. Floating buttons --------------------------------------- */
+    backToTop.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+
+    /* ---------- 9. Footer year ------------------------------------------- */
+    $('#year').textContent = new Date().getFullYear();
+  })();
+  </script>
+
+  <!-- =====================================================================
+       NOTES FOR WHOEVER EDITS THIS PAGE
+       • This file lives in `public/`, so it ships with the app and is served
+         at /landing.html in development and production.
+       • Links written as `/?view=tos` and `/?view=privacy` open the app's own
+         legal pages (see src/lib/viewRoute.ts). If you host this page on a
+         different domain, replace those with the absolute app URLs.
+       • All icons come from the inline sprite at the top of <body>. The groups
+         already carry fill/stroke, so a new icon only needs its <g id="i-name">
+         plus a <use href="#i-name"> at the call site.
+       • No external images, no icon font, no tracking scripts: the only
+         third-party requests are Tailwind's CDN and Google Fonts.
+       ===================================================================== -->
+</body>
+</html>
