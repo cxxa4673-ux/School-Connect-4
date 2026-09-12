@@ -2417,11 +2417,11 @@ async function mintSupabaseSession(
         password: randomPassword,
         email_confirm: true,
       });
-      if (createErr) {
+      if (createErr && !/already.*registered|already.*exists/i.test(createErr.message)) {
         console.warn('[mintSession] createUser failed:', createErr.message);
         return null;
       }
-      userId = created?.id;
+      userId = created?.user?.id || created?.id || userId;
     }
 
     // 2. Mint a single-use magic link token.
@@ -2432,12 +2432,19 @@ async function mintSupabaseSession(
       email: cleanEmail,
       options: { redirectTo: '/' },
     });
-    if (linkErr || !link?.hashed_token) {
-      console.warn('[mintSession] generateLink failed:', linkErr?.message);
+    const tokenHash =
+      link?.properties?.hashed_token ||
+      link?.hashed_token ||
+      (typeof link?.properties?.action_link === 'string'
+        ? link.properties.action_link.match(/token=([^&]+)/)?.[1]
+        : null);
+
+    if (linkErr || !tokenHash) {
+      console.warn('[mintSession] generateLink failed:', linkErr?.message || 'no hashed_token found');
       return null;
     }
 
-    return { tokenHash: link.hashed_token, redirectTo: '/' };
+    return { tokenHash, redirectTo: '/' };
   } catch (err: any) {
     console.warn('[mintSession] error:', err?.message || err);
     return null;

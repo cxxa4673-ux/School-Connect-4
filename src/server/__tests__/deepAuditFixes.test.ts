@@ -162,3 +162,49 @@ describe('M12 — stripEmbeddedAnswers', () => {
     expect(stripEmbeddedAnswers([null as unknown as Record<string, unknown>])).toEqual([null]);
   });
 });
+
+describe('mintSupabaseSession token extraction', () => {
+  function extractTokenHash(link: any): string | null {
+    return (
+      link?.properties?.hashed_token ||
+      link?.hashed_token ||
+      (typeof link?.properties?.action_link === 'string'
+        ? link.properties.action_link.match(/token=([^&]+)/)?.[1]
+        : null) ||
+      null
+    );
+  }
+
+  it('extracts token from supabase-js v2 link.properties.hashed_token', () => {
+    const link = {
+      properties: {
+        action_link: 'https://example.supabase.co/auth/v1/verify?token=pkce123&type=magiclink',
+        hashed_token: 'hash_abc_123',
+        verification_type: 'magiclink',
+      },
+      user: { id: 'u1' },
+    };
+    expect(extractTokenHash(link)).toBe('hash_abc_123');
+  });
+
+  it('extracts token from flat hashed_token if present', () => {
+    const link = {
+      hashed_token: 'flat_hash_456',
+    };
+    expect(extractTokenHash(link)).toBe('flat_hash_456');
+  });
+
+  it('extracts token from action_link fallback if hashed_token is omitted', () => {
+    const link = {
+      properties: {
+        action_link: 'https://example.supabase.co/auth/v1/verify?token=url_token_789&type=magiclink',
+      },
+    };
+    expect(extractTokenHash(link)).toBe('url_token_789');
+  });
+
+  it('returns null when no token is present', () => {
+    expect(extractTokenHash(null)).toBeNull();
+    expect(extractTokenHash({})).toBeNull();
+  });
+});

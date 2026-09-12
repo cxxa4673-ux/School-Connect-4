@@ -923,10 +923,17 @@ async function exchangeFirebaseGoogleSession(
       const supabase = getSupabase();
       if (supabase) {
         try {
-          const { error: verifyErr } = await supabase.auth.verifyOtp({
+          let { error: verifyErr } = await supabase.auth.verifyOtp({
             token_hash: payload.supabaseTokenHash,
             type: 'magiclink',
           });
+          if (verifyErr) {
+            const retry = await supabase.auth.verifyOtp({
+              token_hash: payload.supabaseTokenHash,
+              type: 'email',
+            });
+            verifyErr = retry.error;
+          }
           if (verifyErr) {
             console.warn('[auth] Google → Supabase session exchange failed:', verifyErr.message);
           }
@@ -1703,10 +1710,17 @@ export async function verifyLoginOtp(
     const supabase = getSupabase();
     if (supabase) {
       try {
-        const { error: verifyErr } = await supabase.auth.verifyOtp({
+        let { error: verifyErr } = await supabase.auth.verifyOtp({
           token_hash: data.supabaseTokenHash,
           type: 'magiclink',
         });
+        if (verifyErr) {
+          const retry = await supabase.auth.verifyOtp({
+            token_hash: data.supabaseTokenHash,
+            type: 'email',
+          });
+          verifyErr = retry.error;
+        }
         if (verifyErr) {
           console.warn('[auth] Supabase session exchange failed:', verifyErr.message);
         }
