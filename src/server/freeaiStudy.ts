@@ -384,7 +384,6 @@ export async function runFreeaiStudy(req: StudyRequest): Promise<StudyResult> {
   if (!topic) throw new Error('topic is required');
 
   const { system, user } = buildStudyPrompt(req);
-  const wanted = Math.min(15, Math.max(3, Math.round(req.count || 5)));
 
   // No free.ai key: go straight to the chain when the fallback is enabled.
   if (!cfg.key) {

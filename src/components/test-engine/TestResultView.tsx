@@ -482,7 +482,16 @@ export const TestResultView: React.FC = () => {
                 {isExp && (
                   <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200 space-y-2 mt-2">
                     <span className="font-bold text-white block">Step-by-step Solution:</span>
-                    <p className="whitespace-pre-line leading-relaxed">{q.explanation}</p>
+                    {/* BUG-FIX (2026-09-12 audit): this rendered the raw `q.explanation`
+                        and ignored the computed `explanation` above — in Supabase mode
+                        the local question bank carries no answer keys (safe view), so
+                        the review screen showed an empty solution even though the
+                        server's post-submit snapshot had one. */}
+                    {explanation ? (
+                      <p className="whitespace-pre-line leading-relaxed">{explanation}</p>
+                    ) : (
+                      <p className="italic text-slate-400">No written solution is available for this question yet.</p>
+                    )}
                     {q.formulaUsed && (
                       <span className="inline-block text-[11px] font-mono bg-slate-900 text-slate-300 px-2 py-0.5 rounded border border-slate-800 mt-1">
                         Formula: {q.formulaUsed}

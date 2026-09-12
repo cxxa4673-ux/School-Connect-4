@@ -39,13 +39,17 @@ import {
   isFirebaseConfigured,
   isSupabaseConfigured,
   getSupabaseUrl,
-  getSupabaseAnonKey,
 } from '../lib/config';
 import { getSupabase, createEphemeralAuthClient } from '../lib/supabase';
 import { validatePassword } from '../lib/validate';
 import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
 import { normalizePhoneE164 } from './phoneAuthService';
-import { loadFirebaseAuth, type FirebaseGoogleUser } from '../firebaseClient';
+import {
+  loadFirebaseAuth,
+  getPersistedFirebaseUser,
+  signOutOfFirebase,
+  type FirebaseGoogleUser,
+} from '../firebaseClient';
 import { upsertCollection } from './dataService';
 import { googleRedirectUriChecklist } from '../lib/oauthErrors';
 import {
@@ -59,6 +63,7 @@ import {
   resolveProfileName,
   shouldReplaceStoredName,
 } from '../lib/profileName';
+import { exchangeMintedTokenHash } from './supabaseSessionExchange';
 
 const SESSION_KEY = 'sc_auth_session';
 const PENDING_SIGNUP_KEY = 'sc_pending_signup';
@@ -817,7 +822,17 @@ export async function signin(email: string, password: string): Promise<AuthResul
   if (raw) {
     try {
       const session = JSON.parse(raw);
-      if (session?.mode === 'local' && session?.email === cleanEmail && session?.profile) {
+      // `origin: 'supabase-fallback'` markers are written by a Supabase-mode
+      // sign-in the SERVER verified (Google / phone / email OTP) whose Supabase
+      // token could not be minted. They are not demo accounts, and this branch
+      // accepts ANY password — so they are explicitly out of scope here.
+      const isServerVerifiedFallback = session?.origin === 'supabase-fallback';
+      if (
+        session?.mode === 'local' &&
+        !isServerVerifiedFallback &&
+        session?.email === cleanEmail &&
+        session?.profile
+      ) {
         const profile = session.profile as UserProfile;
         // Re-register so the next sign-out is not the last chance to get back in.
         await saveDemoAccount(cleanEmail, profile, password);
@@ -881,7 +896,7 @@ async function exchangeFirebaseGoogleSession(
   // No token to exchange (older firebase build) → keep the purely local session.
   if (!idToken || getStorageMode() !== 'supabase') {
     rememberLocalGoogleAccount(localProfile);
-    writeSession(JSON.stringify({ mode: 'local', profile: localProfile, email: localProfile.email || `google:${googleUser.uid}` }));
+    writeFallbackSession(localProfile, localProfile.email || `google:${googleUser.uid}`);
     return { ok: true, user: localProfile };
   }
 
@@ -909,7 +924,7 @@ async function exchangeFirebaseGoogleSession(
     if (!res.ok || !payload || payload.ok === false) {
       // 503 / server gap: degrade to the local session instead of locking out.
       rememberLocalGoogleAccount(localProfile);
-      writeSession(JSON.stringify({ mode: 'local', profile: localProfile, email: localProfile.email || `google:${googleUser.uid}` }));
+      writeFallbackSession(localProfile, localProfile.email || `google:${googleUser.uid}`);
       return { ok: true, user: localProfile };
     }
 
@@ -922,16 +937,9 @@ async function exchangeFirebaseGoogleSession(
     if (payload.supabaseTokenHash) {
       const supabase = getSupabase();
       if (supabase) {
-        try {
-          const { error: verifyErr } = await supabase.auth.verifyOtp({
-            token_hash: payload.supabaseTokenHash,
-            type: 'magiclink',
-          });
-          if (verifyErr) {
-            console.warn('[auth] Google → Supabase session exchange failed:', verifyErr.message);
-          }
-        } catch (err) {
-          console.warn('[auth] Google → Supabase session exchange error:', (err as Error)?.message);
+        const exchange = await exchangeMintedTokenHash(supabase, payload.supabaseTokenHash);
+        if (!exchange.ok) {
+          console.warn('[auth] Google → Supabase session exchange failed:', exchange.error);
         }
       }
     }
@@ -940,13 +948,13 @@ async function exchangeFirebaseGoogleSession(
     // configured server-side, i.e. no token hash came back).
     if (!payload.supabaseTokenHash) {
       rememberLocalGoogleAccount(profile);
-      writeSession(JSON.stringify({ mode: 'local', profile, email: profile.email || `google:${googleUser.uid}` }));
+      writeFallbackSession(profile, profile.email || `google:${googleUser.uid}`);
     }
     return { ok: true, user: profile, newAccount: Boolean(payload.newAccount) };
   } catch {
     // Network/bridge unavailable — keep the local app session.
     rememberLocalGoogleAccount(localProfile);
-    writeSession(JSON.stringify({ mode: 'local', profile: localProfile, email: localProfile.email || `google:${googleUser.uid}` }));
+    writeFallbackSession(localProfile, localProfile.email || `google:${googleUser.uid}`);
     return { ok: true, user: localProfile };
   }
 }
@@ -1309,6 +1317,15 @@ export async function signout(): Promise<void> {
     const supabase = getSupabase();
     if (supabase) await supabase.auth.signOut();
   }
+  // Firebase keeps its OWN persisted identity (IndexedDB), completely separate
+  // from `sc_auth_session`. Leaving it signed in would let the next boot
+  // silently re-mint a session for an account the user just left, so a logout
+  // ends both. The `typeof` guard keeps partially-mocked test harnesses safe.
+  try {
+    if (typeof signOutOfFirebase === 'function') await signOutOfFirebase();
+  } catch {
+    /* a Firebase teardown failure must never keep the local session alive */
+  }
   clearSession();
 }
 
@@ -1328,9 +1345,153 @@ export function restoreLocalSession(): UserProfile | null {
   }
 }
 
+/**
+ * True when the signed-in shell is backed ONLY by a device-local session.
+ *
+ * This is the state the session watchdog used to mistake for a dead account:
+ * in Supabase mode such a session carries no Supabase JWT, so
+ * `revalidateSession()` answers "No local session". That answer is TRUE, and it
+ * is NOT evidence that the server rejected anything. Callers must be able to
+ * tell the two apart — otherwise a Google/phone fallback user is logged out
+ * every couple of minutes (the "website apne aap logout ho jaata hai" loop).
+ */
+export function hasLocalFallbackSession(): boolean {
+  return restoreLocalSession() !== null;
+}
+
+/**
+ * Record that the session on this device IS Supabase-backed.
+ *
+ * Called whenever a real Supabase session hydrates. It overwrites any leftover
+ * `mode:'local'` marker a Google/phone fallback wrote earlier, so
+ * `hasLocalFallbackSession()` can never again report a server-backed session as
+ * "device-only" — the misreading that made the watchdog log healthy users out.
+ * The shape matches what `signup` already stores.
+ */
+export function markSessionSupabaseBacked(userId: string, email?: string | null): void {
+  if (!userId) return;
+  writeSession(JSON.stringify({ mode: 'supabase', userId, email: email || '' }));
+}
+
+/** Result of a silent "device session → real Supabase session" upgrade. */
+export interface SessionUpgradeResult {
+  ok: boolean;
+  /** Why it did not work. A retry reason, never a user-facing error. */
+  reason?: string;
+  /** A real Supabase session already existed; nothing needed doing. */
+  alreadySignedIn?: boolean;
+}
+
+/**
+ * Turn a device-only session into a REAL Supabase session without asking the
+ * user to sign in again.
+ *
+ * HOW: Firebase still holds the verified identity (Google popup/redirect or
+ * phone OTP) in its own persisted storage. We take a FRESH Firebase ID token,
+ * post it to the same bridge the original sign-in used
+ * (`/api/auth/google-session` or `/api/auth/phone-session`), and exchange the
+ * single-use magic-link token that comes back for a Supabase session. The
+ * server re-verifies the token signature on every call — no credential is
+ * trusted from localStorage and nothing is derived from an email address.
+ *
+ * WHEN: on boot, and from the session watchdog whenever it finds a signed-in
+ * shell with no Supabase session behind it. On success supabase-js fires
+ * SIGNED_IN and the normal hydration path takes over (profile row, RLS,
+ * realtime — all of it).
+ *
+ * On failure the caller MUST keep the user signed in: this is a repair attempt,
+ * not a verdict on the account.
+ */
+export async function upgradeLocalSessionToSupabase(
+  source = 'unknown'
+): Promise<SessionUpgradeResult> {
+  if (getStorageMode() !== 'supabase') return { ok: false, reason: 'not-supabase-mode' };
+  const supabase = getSupabase();
+  if (!supabase) return { ok: false, reason: 'no-supabase-client' };
+
+  // Already server-backed? Nothing to repair — and re-running the bridge would
+  // rotate a perfectly good session (and its refresh token) for no reason.
+  try {
+    const { data } = await supabase.auth.getSession();
+    if (data.session) return { ok: true, alreadySignedIn: true };
+  } catch {
+    return { ok: false, reason: 'session-read-failed' };
+  }
+
+  const fbUser = await getPersistedFirebaseUser();
+  if (!fbUser) return { ok: false, reason: 'no-persisted-firebase-user' };
+  if (!fbUser.idToken) return { ok: false, reason: 'no-firebase-id-token' };
+
+  const isPhone =
+    Boolean(fbUser.phoneNumber) || String(fbUser.providerId || '').toLowerCase() === 'phone';
+  const endpoint = isPhone ? '/api/auth/phone-session' : '/api/auth/google-session';
+
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken: fbUser.idToken }),
+    });
+    const payload = (await res.json().catch(() => null)) as
+      | { ok?: boolean; error?: string; supabaseTokenHash?: string | null }
+      | null;
+
+    if (!res.ok || !payload || payload.ok === false) {
+      return { ok: false, reason: payload?.error || `bridge answered HTTP ${res.status}` };
+    }
+    if (!payload.supabaseTokenHash) {
+      // This deployment cannot mint Supabase sessions (no
+      // SUPABASE_SERVICE_ROLE_KEY on the server). The device session stays —
+      // it is the honest best available, and it must not be logged out.
+      return { ok: false, reason: 'bridge-has-no-supabase-token' };
+    }
+
+    // Same exchange the inline sign-in flows use (magiclink first, then the
+    // 'email' bucket retry). This is the repair path the "Device session"
+    // banner's automatic retry leans on — keeping it in lock-step with the
+    // sign-in flows is the whole point of the shared helper.
+    const exchange = await exchangeMintedTokenHash(supabase, payload.supabaseTokenHash);
+    if (!exchange.ok) return { ok: false, reason: exchange.error || 'token exchange failed' };
+
+    console.info(`[auth] device session upgraded to a real Supabase session (via ${source})`);
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, reason: (err as Error)?.message || 'upgrade-failed' };
+  }
+}
+
 /** Persist a local session for a profile (local/no-backend mode and tests). */
 export function createLocalDevSession(profile: UserProfile): void {
   writeSession(JSON.stringify({ mode: 'local', profile, email: profile.email }));
+}
+
+/**
+ * Persist a DEVICE-ONLY session for an identity that WAS verified, but whose
+ * Supabase session could not be minted (server bridge down / no
+ * SUPABASE_SERVICE_ROLE_KEY on this deployment).
+ *
+ * Every sign-in path that can end up in that state uses this, so the shell and
+ * the session watchdog always agree on what backs the session:
+ *   - Google (Firebase)  — `exchangeFirebaseGoogleSession`
+ *   - Phone / SMS OTP    — `phoneAuthService.verifySmsOtp`
+ *   - Email login OTP    — `verifyLoginOtp` (server channel)
+ *
+ * `origin: 'supabase-fallback'` marks it as "born in Supabase mode". Local
+ * mode's legacy recovery (see `signin`) hands a stored `mode:'local'` profile
+ * to anyone who types the matching email — correct for a demo-mode sign-up,
+ * wrong for an identity this server verified — so that path skips these.
+ */
+export function writeFallbackSession(profile: UserProfile, emailKey?: string): void {
+  if (!profile?.id) return;
+  writeSession(
+    JSON.stringify({
+      mode: 'local',
+      origin: getStorageMode() === 'supabase' ? 'supabase-fallback' : 'local-signin',
+      profile,
+      email: emailKey || profile.email || '',
+    })
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -1699,20 +1860,33 @@ export async function verifyLoginOtp(
   // This is the secure replacement for "signInWithPassword with a dummy
   // password": the token is random, one-time, and never derivable from email.
   // Non-blocking — the app session still works if Supabase isn't configured.
+  let supabaseSessionReady = false;
   if (data.supabaseTokenHash && getStorageMode() === 'supabase') {
     const supabase = getSupabase();
     if (supabase) {
-      try {
-        const { error: verifyErr } = await supabase.auth.verifyOtp({
-          token_hash: data.supabaseTokenHash,
-          type: 'magiclink',
-        });
-        if (verifyErr) {
-          console.warn('[auth] Supabase session exchange failed:', verifyErr.message);
-        }
-      } catch (err) {
-        console.warn('[auth] Supabase session exchange error:', (err as Error)?.message);
+      const exchange = await exchangeMintedTokenHash(supabase, data.supabaseTokenHash);
+      if (exchange.ok) {
+        supabaseSessionReady = true;
+      } else {
+        console.warn('[auth] Supabase session exchange failed:', exchange.error);
       }
+    }
+  }
+
+  // The server verified the code but could not hand back a Supabase session.
+  // Persist the verified identity as a device session (same as the Google and
+  // phone paths) so a refresh — and the session watchdog — do not drop a user
+  // who just proved ownership of this inbox. `upgradeLocalSessionToSupabase()`
+  // retries the bridge on every boot.
+  if (!supabaseSessionReady && getStorageMode() === 'supabase' && data.user?.id) {
+    try {
+      writeFallbackSession(data.user, data.user.email || identifier.trim().toLowerCase());
+      console.warn(
+        '[auth] no Supabase session from the OTP bridge — keeping a device session ' +
+          '(it will be upgraded automatically on the next boot)'
+      );
+    } catch (err) {
+      console.warn('[auth] could not persist the device session:', err);
     }
   }
 

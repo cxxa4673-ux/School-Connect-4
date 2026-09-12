@@ -31,7 +31,6 @@ import {
   Camera,
   Maximize2,
   Minimize2,
-  Trash2,
   Zap,
 } from 'lucide-react';
 import { learnerAiContext } from '../../lib/studyKit';

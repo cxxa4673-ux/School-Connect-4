@@ -66,7 +66,7 @@ export const FlashcardStudio: React.FC = () => {
     importQuestionAsCard,
     generateCardsWithAI,
   } = useStudy();
-  const { bookmarks, currentExam, triggerAIQuickPrompt } = useApp();
+  const { bookmarks, triggerAIQuickPrompt } = useApp();
 
   const [mode, setMode] = useState<Mode>('study');
   const [deck, setDeck] = useState<string>('All');

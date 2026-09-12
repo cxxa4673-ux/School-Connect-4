@@ -189,7 +189,7 @@ self.addEventListener('push', (event) => {
   let data = { title: 'School-Connect', body: 'You have a new update.', url: '/', tag: 'sc-push' };
   try {
     if (event.data) data = { ...data, ...event.data.json() };
-  } catch (e) {
+  } catch {
     if (event.data) data.body = event.data.text();
   }
   event.waitUntil(

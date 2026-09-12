@@ -219,7 +219,7 @@ export function exportProgressReport(report: ProgressReportInput, studentName: s
       doc.setTextColor(...BRAND.slate);
       doc.text('Accuracy at a glance', PAGE.margin, y);
       y += 6;
-      report.subjects.forEach((s, i) => {
+      report.subjects.forEach((s) => {
         const barX = PAGE.margin + 40;
         const barW = PAGE.usable - 44;
         doc.setFillColor(...BRAND.light);

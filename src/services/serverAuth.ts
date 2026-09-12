@@ -45,6 +45,13 @@ async function currentSession(): Promise<import('@supabase/supabase-js').Session
       } catch {
         /* keep the session we have — the server will 401 and callers speak up */
       }
+    } else if (!session) {
+      try {
+        const { data: refreshed } = await supabase.auth.refreshSession();
+        session = refreshed.session ?? null;
+      } catch {
+        /* keep null if no refresh token */
+      }
     }
     return session;
   } catch {

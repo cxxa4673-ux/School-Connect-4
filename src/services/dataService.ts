@@ -283,14 +283,6 @@ function toCamel(key: string): string {
   return key.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
 }
 
-/** True when the value is a valid UUID (used by `created_by`/`updated_by` FK columns). */
-function isUuid(value: unknown): boolean {
-  return (
-    typeof value === 'string' &&
-    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)
-  );
-}
-
 /** Convert an app collection row into a DB-safe snake_case object. */
 const EMBEDDED_ANSWER_KEYS = new Set([
   'correctOptionIndex', 'correct_option_index',

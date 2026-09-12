@@ -18,13 +18,14 @@ npm run build      # production build
 - **Always deploy the PRODUCTION build**: `npm run build` then `npm start`
   (`NODE_ENV=production`; the server also reads `PORT` from env). Never point a
   public host at `npm run dev`.
-- The **`/download`** route, `/download/zip`, and `/download/school-connect-final.zip`
-  are **DEV-ONLY** (the in-app "Download Project ZIP" button too). In `production`
-  they return **404**, and the button is compiled out — so **no one can download
-  your source** through them. Verified: with `NODE_ENV=production`, all of these
-  return `404` while the SPA still serves.
-- The ZIP is **token-protected in dev** (`SCHOOL_CONNECT_ZIP_TOKEN`, or a random
-  per-start token) so a stray public dev server can't be scraped easily.
+- The **`/download`** and **`/download/file`** routes are **DEV-ONLY and off by
+  default**: they return `404` unless BOTH `NODE_ENV !== "production"` AND
+  `ENABLE_SOURCE_DOWNLOAD=true` hold, so no one can pull your source through
+  them. (The old `/download/zip`, `/download/school-connect-final.zip` and the
+  in-app "Download Project ZIP" button no longer exist as routes at all — those
+  URLs just fall through to the SPA shell like any other unknown path. Verified
+  2026-09-12: in production the shell is served, no archive exists, and
+  `.env`, `.git/*`, `server.ts`, `dist/*` and traversal probes are denied.)
 - **Remember:** any website's client bundle (HTML/JS/CSS) is technically readable
   by anyone via DevTools — that's normal for a browser app. Your real secret
   source (server.ts, Supabase `service_role`, `.env`, migrations) never ships to

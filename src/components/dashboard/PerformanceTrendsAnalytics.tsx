@@ -21,7 +21,6 @@ import {
 import {
   TrendingUp,
   Award,
-  Clock,
   Target,
   BarChart2,
   Calendar,

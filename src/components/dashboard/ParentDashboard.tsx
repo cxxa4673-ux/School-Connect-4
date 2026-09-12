@@ -386,6 +386,11 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                 </div>
                 <span className="text-xs text-slate-400 font-mono">{aiReport.generatedDate}</span>
               </div>
+              {aiReport.note && (
+                <p className="text-[11px] leading-relaxed text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-lg p-2">
+                  {aiReport.note}
+                </p>
+              )}
 
               <div className="p-3.5 rounded-lg bg-slate-800/80 border border-slate-700/80 text-xs text-slate-200 leading-relaxed">
                 <p className="font-semibold text-blue-300 mb-1">Executive Summary:</p>
@@ -399,7 +404,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                     Key Academic Strengths:
                   </span>
                   <ul className="list-disc list-inside text-slate-300 space-y-1">
-                    {aiReport.keyStrengths.map((s, idx) => (
+                    {(aiReport.keyStrengths || []).map((s, idx) => (
                       <li key={idx}>{s}</li>
                     ))}
                   </ul>
@@ -411,7 +416,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                     Areas Needing Support:
                   </span>
                   <ul className="list-disc list-inside text-slate-300 space-y-1">
-                    {aiReport.areasNeedingSupport.map((a, idx) => (
+                    {(aiReport.areasNeedingSupport || []).map((a, idx) => (
                       <li key={idx}>{a}</li>
                     ))}
                   </ul>

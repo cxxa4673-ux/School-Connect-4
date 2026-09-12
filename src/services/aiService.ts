@@ -10,11 +10,14 @@
  */
 
 import { UserRole, ExamType, TestAttempt, UserProfile, SyllabusChapter, SubjectName, AIChatMessage } from '../types';
+import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../lib/userFacingError';
 
 export type { ChatImagePayload } from '../types';
 
 export interface ProgressReportResponse {
   reportTitle: string;
+  /** Present when the server fell back to data-derived content (BUG-AI-1). */
+  note?: string;
   generatedDate: string;
   executiveSummary: string;
   attendanceAndEffort: string;
@@ -49,7 +52,6 @@ export interface WeaknessAnalysis {
 import { authorizedFetch } from './serverAuth';
 import { deadlineSignal, describeNetworkError, DEFAULT_AI_TIMEOUT_MS } from './requestDeadline';
 
-const JSON_HEADERS = { 'Content-Type': 'application/json' };
 
 async function postJson<T>(path: string, body: unknown, opts?: { signal?: AbortSignal; timeoutMs?: number }): Promise<T> {
   const ms = opts?.timeoutMs ?? DEFAULT_AI_TIMEOUT_MS;
@@ -238,12 +240,18 @@ export async function askAI(
     return { text: reply };
   } catch (error) {
     // A bare "temporarily unavailable" hid why it failed — the reason is the
-    // only useful part (no key, quota, timeout, offline).
+    // only useful part (no key, quota, timeout, offline). It goes to the console
+    // in full, because `text` is rendered as an AI chat bubble and `error` is
+    // surfaced by callers: neither field is a place to name a missing
+    // FREEAI_API_KEY or a Supabase RLS denial to a student.
     console.error('AI Service Error:', error);
     const why = String((error as Error)?.message || error || 'unknown error');
     return {
-      text: `AI se jawab nahi mila — ${why}`,
-      error: why,
+      text: forViewer(
+        `AI se jawab nahi mila — ${why}`,
+        `AI se jawab nahi mila — ${userFacingMessage(why, 'thodi der baad phir koshish karein.')}`
+      ),
+      error: forViewer(why, userFacingMessage(why, AI_UNAVAILABLE)),
     };
   }
 }

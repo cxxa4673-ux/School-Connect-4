@@ -95,13 +95,23 @@ UPDATE test_attempts a
 -- chat_channels: a school channel belongs to the school of the staff member who
 -- owns it — the assigned teacher first, then the moderator. Peer DMs and doubt
 -- threads have neither and correctly stay NULL.
+-- BUGFIX 2026-09-11: the previous form joined `profiles m ON m.id = c.moderator_id`
+-- and then referenced `c` inside that JOIN's ON clause. Postgres rejects that
+-- with `invalid reference to FROM-clause entry for table "c"`, which aborted
+-- the WHOLE migration (the SQL editor runs it as one transaction) — so this
+-- file never once applied successfully and `institution_id` was never created
+-- on any project. Resolved via a sub-select so the target table is joined last.
 UPDATE chat_channels c
-   SET institution_id = COALESCE(t.institution_id, m.institution_id)
-  FROM profiles t
-  LEFT JOIN profiles m ON m.id = c.moderator_id
- WHERE (c.teacher_id IS NOT NULL AND t.id = c.teacher_id)
-    OR (c.teacher_id IS NULL AND c.moderator_id IS NOT NULL AND m.id = c.moderator_id)
-   AND c.institution_id IS DISTINCT FROM COALESCE(t.institution_id, m.institution_id);
+   SET institution_id = v.institution_id
+  FROM (
+    SELECT ch.id,
+           COALESCE(t.institution_id, m.institution_id) AS institution_id
+      FROM chat_channels ch
+      LEFT JOIN profiles t ON t.id = ch.teacher_id
+      LEFT JOIN profiles m ON m.id = ch.moderator_id
+  ) v
+ WHERE v.id = c.id
+   AND c.institution_id IS DISTINCT FROM v.institution_id;
 
 -- student_syllabus_records: the owner IS the student, so their school is the
 -- row's school. Same shape as test_attempts.
@@ -120,6 +130,7 @@ UPDATE student_syllabus_records s
 CREATE OR REPLACE FUNCTION public.stamp_attempt_institution()
 RETURNS trigger
 LANGUAGE plpgsql
+SET search_path = public
 AS $$
 DECLARE
   v_inst text;
@@ -137,6 +148,7 @@ $$;
 CREATE OR REPLACE FUNCTION public.stamp_channel_institution()
 RETURNS trigger
 LANGUAGE plpgsql
+SET search_path = public
 AS $$
 DECLARE
   v_inst text;
@@ -164,6 +176,7 @@ CREATE TRIGGER trg_stamp_channel_institution
 CREATE OR REPLACE FUNCTION public.stamp_syllabus_institution()
 RETURNS trigger
 LANGUAGE plpgsql
+SET search_path = public
 AS $$
 DECLARE
   v_inst text;

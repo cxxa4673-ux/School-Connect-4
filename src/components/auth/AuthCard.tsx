@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
-  GraduationCap,
   KeyRound,
   Loader2,
   Lock,
@@ -26,7 +25,6 @@ import {
   confirmPasswordReset,
   requestPasswordReset,
   resendVerificationEmail,
-  setRememberMe,
   verifyEmailOtp,
 } from '../../services/authService';
 import { getExpectedSupabaseCallbackUrl, googleOriginChecklist, googleRedirectUriChecklist } from '../../lib/oauthErrors';
