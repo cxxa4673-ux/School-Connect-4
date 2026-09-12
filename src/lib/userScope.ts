@@ -5,7 +5,6 @@ import {
   ChatChannel,
   BookmarkItem,
   DailyGoal,
-  Institution,
   StudentSyllabusProgress,
   ResourceItem,
   SyllabusChapter,

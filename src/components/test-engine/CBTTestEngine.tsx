@@ -550,7 +550,7 @@ export const CBTTestEngine: React.FC = () => {
     if (accuracy >= 70) {
       try {
         confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
-      } catch (e) {
+      } catch {
         // ignore
       }
     }
