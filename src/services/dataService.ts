@@ -391,6 +391,26 @@ export function parseMissingColumn(message: unknown): string | null {
   return null;
 }
 
+/**
+ * True when the backend has no such RPC — i.e. the migration that defines it was
+ * never applied to this deployment.
+ *
+ * Both real wordings are handled:
+ *   PostgREST    → `Could not find the function public.get_my_profile() in the
+ *                   schema cache`                              (code PGRST202)
+ *   raw Postgres → `function public.get_my_profile() does not exist`  (42883)
+ *
+ * Callers use it to decide between "fall back to the older path" and "the newer
+ * path exists but refused me" — which must NOT be retried the old way.
+ */
+export function isFunctionMissingError(error: unknown): boolean {
+  if (error === null || error === undefined) return false;
+  const e = error as { code?: unknown };
+  if (e.code === 'PGRST202' || e.code === '42883') return true;
+  const text = errorMessage(error);
+  return /could not find the function/i.test(text) || /function [^\s]* ?does not exist/i.test(text);
+}
+
 function rowToDb<RowType extends Record<string, unknown>>(
   collection: CollectionKey,
   row: RowType
@@ -468,12 +488,51 @@ const ROW_LEVEL_PATTERNS = [
 ];
 
 /**
+ * Errors meaning "this ROLE may not run this statement on this table AT ALL" —
+ * SQLSTATE 42501 `permission denied for table …`, i.e. a missing GRANT (table-
+ * or column-level) rather than a row that RLS refused.
+ *
+ * It shares the 42501 code with an RLS rejection but is the opposite kind of
+ * failure: NO row in the batch can ever land, so re-splitting it (see
+ * `upsertWithIsolation`) only multiplies a doomed request. Distinguishing the
+ * two by message is what keeps a permission problem from turning into 2·log₂(n)
+ * identical errors on a 200-row batch.
+ *
+ * The wording is Postgres': `permission denied for table profiles`
+ * (PostgREST passes it through verbatim, sometimes with the schema prefix).
+ */
+const GRANT_DENIED_PATTERN = /permission denied for (?:table|view|relation|column|sequence|function)\b/i;
+const DUPLICATE_KEY_PATTERN = /duplicate key value violates unique constraint/i;
+
+function errorMessage(error: unknown): string {
+  if (typeof error === 'string') return error;
+  const message = (error as { message?: unknown } | null)?.message;
+  return typeof message === 'string' ? message : '';
+}
+
+/** True when the backend refused the statement for want of a table-level GRANT. */
+export function isGrantRejection(error: unknown): boolean {
+  if (error === null || error === undefined) return false;
+  return GRANT_DENIED_PATTERN.test(errorMessage(error));
+}
+
+/** True when the backend refused the statement as a duplicate primary key. */
+function isDuplicateKeyRejection(error: unknown): boolean {
+  if (error === null || error === undefined) return false;
+  const e = error as { code?: unknown };
+  return e.code === '23505' || DUPLICATE_KEY_PATTERN.test(errorMessage(error));
+}
+
+/**
  * True when a rejection can be blamed on a single row (RLS, FK, not-null,
- * check, unique) rather than on the request itself (network, 5xx, bad schema).
- * Only the former is worth re-splitting.
+ * check, unique) rather than on the request itself (network, 5xx, bad schema,
+ * missing GRANT). Only the former is worth re-splitting.
  */
 export function isRowLevelRejection(error: unknown): boolean {
   if (error === null || error === undefined) return false;
+  // 42501 covers BOTH "row-level security" and "permission denied" — only the
+  // first one is about a row.
+  if (isGrantRejection(error)) return false;
   if (typeof error === 'string') {
     return ROW_LEVEL_PATTERNS.some((re) => re.test(error));
   }
@@ -491,21 +550,291 @@ export function isRowLevelRejection(error: unknown): boolean {
  */
 const QUARANTINE_MAX_ROWS = 200;
 
-/** One bulk upsert, including the unknown-column retry loop. */
-async function upsertRowsOnce<RowType extends Record<string, unknown>>(
+// ---------------------------------------------------------------------------
+// Tables a signed-in client must write with UPDATE-then-INSERT, never UPSERT.
+// ---------------------------------------------------------------------------
+/**
+ * `INSERT … ON CONFLICT DO UPDATE` (what `.upsert()` sends) reads the columns it
+ * writes — every `SET col = excluded.col` is a SELECT on `col` — so Postgres
+ * demands SELECT privilege on each of them and answers
+ *
+ *     42501  permission denied for table profiles
+ *
+ * for the first one the role may not read, rolling the WHOLE write back. Verified
+ * against a real PostgreSQL 18 (see docs/FIX_PROFILES_PERMISSION_DENIED.md):
+ *
+ *     ON CONFLICT … SET name = excluded.name                  → OK   (granted)
+ *     ON CONFLICT … SET name = …, email = excluded.email      → 42501
+ *     plain INSERT (id, name, email, phone, preferences)      → OK
+ *     plain UPDATE SET email = …, preferences = …             → OK
+ *     SELECT email FROM profiles                              → 42501
+ *
+ * Two of our tables are deliberately in that shape, and BOTH are written by the
+ * client with `.upsert(…, { onConflict: 'id' })`:
+ *
+ *   profiles  — migration 018 revoked table-level SELECT from anon +
+ *               authenticated and granted back only the public directory columns
+ *               (id, name, role, school_connect_id, avatar, standard_class,
+ *               institution_id, institution_name, linked_child_ids), so a
+ *               signed-in user cannot dump everybody's email / phone / bio.
+ *               A profile payload always carries at least `email`, so the upsert
+ *               could never work. Own-row reads go through `get_my_profile()`.
+ *   questions — migration 004 did the same for the answer key
+ *               (correct_option_index, explanation, formula_used, key_concept, …),
+ *               with `questions_safe` as the client's read surface. A teacher's
+ *               question payload always carries the answer, so ditto.
+ *
+ * The result was the banner production showed on every profile save:
+ *
+ *     ⚠️ Sync issue: profiles — permission denied for table profiles
+ *     [dataService] Upsert to profiles rejected: permission denied for table profiles
+ *     [prefs] Failed to sync from server: …
+ *
+ * …while INSERT and UPDATE privileges were perfectly fine, and so was every RLS
+ * policy. A plain `UPDATE … WHERE id = …` needs only UPDATE, and a plain `INSERT`
+ * only INSERT — neither reads a column — so writing the row as "update it, and
+ * insert it when nothing matched" keeps migration 018/004's lockdown exactly as
+ * it is and works on the database as deployed. Do NOT "fix" the banner with
+ * `GRANT SELECT ON profiles TO authenticated` — that re-opens the HIGH finding
+ * 018 closed (see migration 027 for why a narrower policy is not an option
+ * either).
+ *
+ * One statement per row is not free, so the path is capped (see
+ * ROW_BY_ROW_MAX_ROWS): `profiles` is always a single own row, but a whole
+ * question bank is not, and 800 PATCHes per edit is worse than an honest
+ * "this collection is too large to sync from the browser".
+ */
+const UPSERT_BLOCKED_TABLES: ReadonlySet<string> = new Set(['profiles', 'questions']);
+
+/**
+ * Tables DISCOVERED at runtime to reject `ON CONFLICT`.
+ *
+ * The static list above covers the two tables we know about; this covers an
+ * operator who narrows a third table's SELECT the same way (or a deployment
+ * whose migrations ran in a different order). Persisted with a re-probe window,
+ * so a single doomed request per table per day is the whole cost, and a database
+ * that later widens the grant again goes back to the efficient bulk upsert by
+ * itself.
+ */
+const NO_UPSERT_STORAGE_KEY = 'sc_no_upsert_tables_v1';
+const NO_UPSERT_REPROBE_MS = 24 * 60 * 60 * 1000;
+
+const tablesWithoutUpsert = new Map<string, number>(
+  ((): [string, number][] => {
+    try {
+      if (typeof localStorage === 'undefined') return [];
+      const parsed = JSON.parse(localStorage.getItem(NO_UPSERT_STORAGE_KEY) || 'null');
+      if (!parsed || typeof parsed !== 'object') return [];
+      return Object.entries(parsed).map(([k, v]) => [k, Number(v)] as [string, number]);
+    } catch {
+      return [];
+    }
+  })()
+);
+
+function persistTablesWithoutUpsert(): void {
+  try {
+    if (typeof localStorage === 'undefined') return;
+    localStorage.setItem(NO_UPSERT_STORAGE_KEY, JSON.stringify(Object.fromEntries(tablesWithoutUpsert)));
+  } catch {
+    /* storage full/denied — the in-memory probe still covers this session */
+  }
+}
+
+function markTableWithoutUpsert(table: string): void {
+  tablesWithoutUpsert.set(table, Date.now());
+  persistTablesWithoutUpsert();
+}
+
+/** True when this table must be written row-by-row instead of with ON CONFLICT. */
+function tableBlocksUpsert(table: string): boolean {
+  if (UPSERT_BLOCKED_TABLES.has(table)) return true;
+  const at = tablesWithoutUpsert.get(table);
+  if (!at) return false;
+  if (Date.now() - at > NO_UPSERT_REPROBE_MS) {
+    // Stale knowledge: forget it so one live probe re-checks the grants.
+    tablesWithoutUpsert.delete(table);
+    persistTablesWithoutUpsert();
+    return false;
+  }
+  return true;
+}
+
+/** Test hook — forgets every runtime probe so each case starts clean. */
+export function __resetNoUpsertProbeForTests(): void {
+  tablesWithoutUpsert.clear();
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.removeItem(NO_UPSERT_STORAGE_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Tables currently written with UPDATE-then-INSERT. Diagnostics only. */
+export function getTablesWithoutUpsert(): string[] {
+  return [...tablesWithoutUpsert.keys()];
+}
+
+/**
+ * Largest batch the row-by-row path will write.
+ *
+ * One statement per row is exactly right for `profiles` (always a single own
+ * row) and fine for a small question bank, but AppContext re-pushes the WHOLE
+ * collection on every change — a deployment with 800 questions would fire 800
+ * PATCHes per edit. Trading a visible "cannot sync this" for an invisible
+ * request storm is a bad trade, so past this size the write is refused with an
+ * explanation instead. The rows stay in localStorage and the next change (or the
+ * banner's Retry) tries again.
+ */
+const ROW_BY_ROW_MAX_ROWS = 50;
+
+/**
+ * Write one row without `ON CONFLICT`: UPDATE it, and INSERT it when nothing
+ * matched. Neither statement reads a column, so neither needs SELECT privilege —
+ * see UPSERT_BLOCKED_TABLES for why that matters.
+ *
+ * `count: 'exact'` is what tells the two cases apart. When the deployed
+ * PostgREST is too old to answer with a count, the INSERT still makes the
+ * outcome correct: a `23505 duplicate key` means the row was there all along,
+ * so the UPDATE had already landed it.
+ */
+async function writeRowWithoutUpsert(
+  table: string,
+  row: Record<string, unknown>,
+  supabase: NonNullable<ReturnType<typeof getSupabase>>
+): Promise<{ ok: true } | { ok: false; error: string; grant: boolean }> {
+  // Nothing to write (every column was filtered out) — not an error.
+  if (Object.keys(row).length === 0) return { ok: true };
+
+  const id = row.id;
+  // No key to match on → a plain INSERT is the only statement that can work.
+  if (typeof id !== 'string' && typeof id !== 'number') {
+    const { error } = await supabase.from(table).insert(row, { defaultToNull: false });
+    if (!error) return { ok: true };
+    return { ok: false, error: errorMessage(error), grant: isGrantRejection(error) };
+  }
+
+  // Never rewrite the column we match on (and `profiles.role` is trigger-locked
+  // anyway — migration 016 silently restores it for non-service-role callers).
+  const patch = { ...row };
+  delete patch.id;
+
+  const updated = await supabase
+    .from(table)
+    .update(patch, { count: 'exact' })
+    .eq('id', id);
+
+  if (updated.error) {
+    return {
+      ok: false,
+      error: errorMessage(updated.error),
+      grant: isGrantRejection(updated.error),
+    };
+  }
+  if (typeof updated.count === 'number' && updated.count > 0) return { ok: true };
+
+  const inserted = await supabase.from(table).insert(row, { defaultToNull: false });
+  if (!inserted.error) return { ok: true };
+  // The row exists (so the UPDATE above wrote it) but the server did not report
+  // a count. Nothing more to do.
+  if (isDuplicateKeyRejection(inserted.error)) return { ok: true };
+  return {
+    ok: false,
+    error: errorMessage(inserted.error),
+    grant: isGrantRejection(inserted.error),
+  };
+}
+
+/**
+ * UPDATE-then-INSERT for a whole batch, one statement per row.
+ *
+ * Failures are already per-row here (unlike a bulk `ON CONFLICT`, where one bad
+ * row sinks everything), so the caller gets an exact `failed` list and never has
+ * to bisect. A GRANT or unknown-column rejection is the exception: it will hit
+ * every row identically, so we stop at once instead of firing n doomed requests.
+ */
+async function writeRowsWithoutUpsert(
+  table: string,
+  payload: Record<string, unknown>[],
+  supabase: NonNullable<ReturnType<typeof getSupabase>>
+): Promise<
+  | { ok: true }
+  | { ok: false; error: string; rowLevel: false; failed?: { id: string; error: string }[] }
+> {
+  // Refuse a batch that would mean one request per row for rows and rows —
+  // see ROW_BY_ROW_MAX_ROWS. Honest failure beats a silent request storm.
+  if (payload.length > ROW_BY_ROW_MAX_ROWS) {
+    return {
+      ok: false,
+      error:
+        `${payload.length} rows would each need their own request ` +
+        `(ON CONFLICT is refused on this table for columns the role cannot SELECT) — ` +
+        `write the changed rows only. Nothing was sent.`,
+      rowLevel: false,
+    };
+  }
+
+  const failed: { id: string; error: string }[] = [];
+  for (const row of payload) {
+    const outcome = await writeRowWithoutUpsert(table, row, supabase);
+    if (outcome.ok) continue;
+    if (outcome.grant) {
+      // Whole-table problem: report it, let the caller decide, do not keep going.
+      return { ok: false, error: outcome.error, rowLevel: false };
+    }
+    const missing = parseMissingColumn(outcome.error);
+    if (missing !== null && payload.some((r) => Object.prototype.hasOwnProperty.call(r, missing))) {
+      // Schema is behind the client — the retry loop drops the column and
+      // re-sends the whole batch.
+      return { ok: false, error: outcome.error, rowLevel: false };
+    }
+    failed.push({ id: String(row.id ?? ''), error: outcome.error });
+  }
+  if (failed.length === 0) return { ok: true };
+  return { ok: false, error: failed[0].error, rowLevel: false, failed };
+}
+
+/** One write attempt (bulk upsert, or row-by-row when ON CONFLICT is refused). */
+async function writeRowsOnce<RowType extends Record<string, unknown>>(
   collection: CollectionKey,
   rows: RowType[],
   supabase: NonNullable<ReturnType<typeof getSupabase>>,
   table: string
-): Promise<{ ok: true } | { ok: false; error: string; rowLevel: boolean }> {
+): Promise<
+  | { ok: true }
+  | { ok: false; error: string; rowLevel: boolean; failed?: { id: string; error: string }[] }
+> {
   const MAX_COLUMN_RETRIES = 8;
   // One retry per unknown column, bounded so a pathological schema can never
   // loop. Each retry rewrites the payload through `rowToDb`, which now skips
   // every column the live database has told us it does not have.
+  let grantRetried = false;
   for (let attempt = 0; ; attempt++) {
     const payload = rows.map((r) => rowToDb(collection, r));
 
     try {
+      // Column-restricted tables can never take an `ON CONFLICT` from a client
+      // (see UPSERT_BLOCKED_TABLES) — write them row-by-row instead.
+      if (tableBlocksUpsert(table)) {
+        const outcome = await writeRowsWithoutUpsert(table, payload, supabase);
+        if (outcome.ok) return { ok: true };
+        // Same "the deployed schema is behind this client" retry as below: one
+        // row already told us a column does not exist, so drop it and re-send.
+        const missing = parseMissingColumn(outcome.error);
+        if (
+          missing !== null &&
+          attempt < MAX_COLUMN_RETRIES &&
+          payload.some((row) => Object.prototype.hasOwnProperty.call(row, missing))
+        ) {
+          markColumnUnsupported(table, missing);
+          console.warn(
+            `[dataService] ${table} has no column "${missing}" (migration missing?) — retrying without it.`
+          );
+          continue;
+        }
+        return { ok: false, error: outcome.error, rowLevel: false, failed: outcome.failed };
+      }
+
       const { error } = await supabase.from(table).upsert(payload, {
         onConflict: 'id',
         // PostgREST fills JSON keys missing from some rows of a bulk upsert
@@ -521,7 +850,23 @@ async function upsertRowsOnce<RowType extends Record<string, unknown>>(
 
       // supabase-js does NOT throw on a 4xx — without this check a rejected
       // batch (e.g. an unknown column) failed silently forever.
-      const missing = parseMissingColumn(error.message);
+      const message = errorMessage(error);
+
+      // The table's SELECT is revoked (column grants only), so `ON CONFLICT` is
+      // refused outright. Remember that and rewrite the batch as
+      // UPDATE-then-INSERT — once per table per re-probe window, so no doomed
+      // request is fired on later boots.
+      if (!grantRetried && isGrantRejection(error)) {
+        grantRetried = true;
+        markTableWithoutUpsert(table);
+        console.warn(
+          `[dataService] ${table} refuses ON CONFLICT for this role ("${message}") — the ` +
+            `payload writes a column this role cannot SELECT, so writing with UPDATE/INSERT instead.`
+        );
+        continue;
+      }
+
+      const missing = parseMissingColumn(message);
       const isOurs =
         missing !== null &&
         attempt < MAX_COLUMN_RETRIES &&
@@ -540,7 +885,7 @@ async function upsertRowsOnce<RowType extends Record<string, unknown>>(
 
       return {
         ok: false,
-        error: String(error?.message || `Upsert to ${table} was rejected.`),
+        error: String(message || `Upsert to ${table} was rejected.`),
         rowLevel: isRowLevelRejection(error),
       };
     } catch (err) {
@@ -568,6 +913,10 @@ interface Isolated<RowType> {
  * every message this account owns, so a linear scan costs one request per row on
  * EVERY send. Halving costs O(bad × log n): a poisoned row among 200 channels is
  * found in ~8 requests and the other 199 still arrive in the first one.
+ *
+ * Tables that cannot be upserted at all (see UPSERT_BLOCKED_TABLES) are the
+ * exception: they are already written one statement per row, so they hand back a
+ * finished `failed` list and skip the bisection entirely.
  */
 async function upsertWithIsolation<RowType extends Record<string, unknown>>(
   collection: CollectionKey,
@@ -575,8 +924,20 @@ async function upsertWithIsolation<RowType extends Record<string, unknown>>(
   supabase: NonNullable<ReturnType<typeof getSupabase>>,
   table: string
 ): Promise<Isolated<RowType>> {
-  const first = await upsertRowsOnce(collection, rows, supabase, table);
+  const first = await writeRowsOnce(collection, rows, supabase, table);
   if (first.ok) return { ok: true, failed: [], landed: rows };
+
+  // The row-by-row write path already knows exactly which rows were refused, so
+  // there is nothing to bisect.
+  if (first.failed && first.failed.length > 0) {
+    const refused = new Set(first.failed.map((f) => f.id));
+    return {
+      ok: false,
+      error: first.error,
+      failed: first.failed,
+      landed: rows.filter((row) => !refused.has(String(row.id ?? ''))),
+    };
+  }
 
   const isolatable =
     first.rowLevel && rows.length > 1 && rows.length <= QUARANTINE_MAX_ROWS;
