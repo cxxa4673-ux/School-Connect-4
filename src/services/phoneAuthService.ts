@@ -62,6 +62,7 @@ import {
 import type { UserProfile } from '../types';
 import { loadFirebaseAuth, type FirebaseConfirmationResult, type FirebaseRecaptchaVerifier } from '../firebaseClient';
 import { normalizePhoneE164 } from '../lib/phoneE164';
+import { exchangeMintedTokenHash } from './supabaseSessionExchange';
 
 export type PhoneOtpProvider = 'supabase' | 'firebase' | 'local';
 
@@ -558,25 +559,11 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
     if (payload.supabaseTokenHash && getStorageMode() === 'supabase') {
       const supabase = getSupabase();
       if (supabase) {
-        try {
-          let { error: verifyErr } = await supabase.auth.verifyOtp({
-            token_hash: payload.supabaseTokenHash,
-            type: 'magiclink',
-          });
-          if (verifyErr) {
-            const retry = await supabase.auth.verifyOtp({
-              token_hash: payload.supabaseTokenHash,
-              type: 'email',
-            });
-            verifyErr = retry.error;
-          }
-          if (verifyErr) {
-            console.warn('[phone-auth] Supabase session exchange failed:', verifyErr.message);
-          } else {
-            supabaseSessionReady = true;
-          }
-        } catch (err) {
-          console.warn('[phone-auth] Supabase session exchange error:', (err as Error)?.message);
+        const exchange = await exchangeMintedTokenHash(supabase, payload.supabaseTokenHash);
+        if (exchange.ok) {
+          supabaseSessionReady = true;
+        } else {
+          console.warn('[phone-auth] Supabase session exchange failed:', exchange.error);
         }
       }
     }

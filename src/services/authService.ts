@@ -64,6 +64,7 @@ import {
   resolveProfileName,
   shouldReplaceStoredName,
 } from '../lib/profileName';
+import { exchangeMintedTokenHash } from './supabaseSessionExchange';
 
 const SESSION_KEY = 'sc_auth_session';
 const PENDING_SIGNUP_KEY = 'sc_pending_signup';
@@ -937,23 +938,9 @@ async function exchangeFirebaseGoogleSession(
     if (payload.supabaseTokenHash) {
       const supabase = getSupabase();
       if (supabase) {
-        try {
-          let { error: verifyErr } = await supabase.auth.verifyOtp({
-            token_hash: payload.supabaseTokenHash,
-            type: 'magiclink',
-          });
-          if (verifyErr) {
-            const retry = await supabase.auth.verifyOtp({
-              token_hash: payload.supabaseTokenHash,
-              type: 'email',
-            });
-            verifyErr = retry.error;
-          }
-          if (verifyErr) {
-            console.warn('[auth] Google → Supabase session exchange failed:', verifyErr.message);
-          }
-        } catch (err) {
-          console.warn('[auth] Google → Supabase session exchange error:', (err as Error)?.message);
+        const exchange = await exchangeMintedTokenHash(supabase, payload.supabaseTokenHash);
+        if (!exchange.ok) {
+          console.warn('[auth] Google → Supabase session exchange failed:', exchange.error);
         }
       }
     }
@@ -1461,11 +1448,12 @@ export async function upgradeLocalSessionToSupabase(
       return { ok: false, reason: 'bridge-has-no-supabase-token' };
     }
 
-    const { error } = await supabase.auth.verifyOtp({
-      token_hash: payload.supabaseTokenHash,
-      type: 'magiclink',
-    });
-    if (error) return { ok: false, reason: error.message };
+    // Same exchange the inline sign-in flows use (magiclink first, then the
+    // 'email' bucket retry). This is the repair path the "Device session"
+    // banner's automatic retry leans on — keeping it in lock-step with the
+    // sign-in flows is the whole point of the shared helper.
+    const exchange = await exchangeMintedTokenHash(supabase, payload.supabaseTokenHash);
+    if (!exchange.ok) return { ok: false, reason: exchange.error || 'token exchange failed' };
 
     console.info(`[auth] device session upgraded to a real Supabase session (via ${source})`);
     return { ok: true };
@@ -1877,25 +1865,11 @@ export async function verifyLoginOtp(
   if (data.supabaseTokenHash && getStorageMode() === 'supabase') {
     const supabase = getSupabase();
     if (supabase) {
-      try {
-        let { error: verifyErr } = await supabase.auth.verifyOtp({
-          token_hash: data.supabaseTokenHash,
-          type: 'magiclink',
-        });
-        if (verifyErr) {
-          const retry = await supabase.auth.verifyOtp({
-            token_hash: data.supabaseTokenHash,
-            type: 'email',
-          });
-          verifyErr = retry.error;
-        }
-        if (verifyErr) {
-          console.warn('[auth] Supabase session exchange failed:', verifyErr.message);
-        } else {
-          supabaseSessionReady = true;
-        }
-      } catch (err) {
-        console.warn('[auth] Supabase session exchange error:', (err as Error)?.message);
+      const exchange = await exchangeMintedTokenHash(supabase, data.supabaseTokenHash);
+      if (exchange.ok) {
+        supabaseSessionReady = true;
+      } else {
+        console.warn('[auth] Supabase session exchange failed:', exchange.error);
       }
     }
   }

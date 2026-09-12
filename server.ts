@@ -36,6 +36,7 @@ import {
 } from './src/server/authCore';
 import { verifyFirebaseIdToken } from './src/server/firebaseAuth';
 import { uploadToFirebaseStorage } from './src/server/firebaseStorage';
+import { extractGenerateLinkTokenHash, isDuplicateEmailError } from './src/server/supabaseMint';
 import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
 import type { GoogleRouteName, GoogleVerdict } from './src/lib/googleCheckTypes';
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
@@ -2504,6 +2505,12 @@ async function mintSupabaseSession(
     if (!userId) {
       // New user: create with a cryptographically random password they never
       // see, and mark the email as already confirmed (OTP verified ownership).
+      // BEST-EFFORT by design: GoTrue's admin generateLink auto-creates a
+      // missing user for a `magiclink` mint (with its own random password), so
+      // ANY createUser failure — duplicate email, transient 500, rate limit —
+      // must log and fall through to generateLink, never abort the mint. The
+      // old `return null` here turned one createUser hiccup into a whole
+      // device-only session for the user.
       const randomPassword = crypto.randomBytes(32).toString('base64url');
       const { data: created, error: createErr } = await (
         supabase.auth.admin as any
@@ -2512,9 +2519,15 @@ async function mintSupabaseSession(
         password: randomPassword,
         email_confirm: true,
       });
-      if (createErr && !/already.*registered|already.*exists/i.test(createErr.message)) {
-        console.warn('[mintSession] createUser failed:', createErr.message);
-        return null;
+      if (createErr) {
+        if (isDuplicateEmailError(String(createErr.message || createErr))) {
+          console.info('[mintSession] user already exists — minting link for the existing account');
+        } else {
+          console.warn(
+            '[mintSession] createUser failed (continuing — generateLink can mint for the existing/auto-created user):',
+            createErr.message
+          );
+        }
       }
       userId = created?.user?.id || created?.id || userId;
     }
@@ -2527,12 +2540,7 @@ async function mintSupabaseSession(
       email: cleanEmail,
       options: { redirectTo: '/' },
     });
-    const tokenHash =
-      link?.properties?.hashed_token ||
-      link?.hashed_token ||
-      (typeof link?.properties?.action_link === 'string'
-        ? link.properties.action_link.match(/token=([^&]+)/)?.[1]
-        : null);
+    const tokenHash = extractGenerateLinkTokenHash(link);
 
     if (linkErr || !tokenHash) {
       console.warn('[mintSession] generateLink failed:', linkErr?.message || 'no hashed_token found');
