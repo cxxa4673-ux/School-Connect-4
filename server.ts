@@ -4925,7 +4925,12 @@ app.get(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const admin = getSupabaseRest();
-      if (!admin) throw ApiError.serviceUnavailable('Admin API needs SUPABASE_SERVICE_ROLE_KEY.');
+      if (!admin) {
+        // The cause stays in the server log; the client gets visitor-safe
+        // prose (no env-var names — see apiResponseBody.test.ts).
+        console.warn('[admin-overview] SUPABASE_SERVICE_ROLE_KEY is not set — endpoint unavailable.');
+        throw ApiError.serviceUnavailable('Admin overview is temporarily unavailable. Please try again later.');
+      }
       const [students, tests, questions] = await Promise.all([
         admin.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'student'),
         admin.from('tests').select('id', { count: 'exact', head: true }),
@@ -5049,11 +5054,13 @@ app.post(
       const key = envValue('SUPABASE_SERVICE_ROLE_KEY');
       const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'uploads';
       if (!url || !key) {
-        throw ApiError.serviceUnavailable(
-          firebase.error
-            ? `Firebase upload unavailable (${firebase.error}); Supabase uploads need SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY.`
-            : 'Uploads need SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY.'
+        // The storage/credential cause stays in the server log; the client
+        // gets visitor-safe prose (no env-var names — apiResponseBody.test.ts).
+        console.warn(
+          '[uploads] storage not configured:',
+          firebase.error || 'no SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY'
         );
+        throw ApiError.serviceUnavailable('File uploads are temporarily unavailable on this server. Please try again later.');
       }
 
       const resp = await fetch(`${url}/storage/v1/object/${bucket}/${objectPath}`, {

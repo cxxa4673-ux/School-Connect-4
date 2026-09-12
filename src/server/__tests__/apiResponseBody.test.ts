@@ -76,9 +76,29 @@ const isDeployerText = (t: string): boolean => {
   return DEPLOYER_PROSE.test(t);
 };
 
+/**
+ * Every literal message handed to an ApiError 5xx factory across the given
+ * files — `ApiError.serviceUnavailable('…')` and `new ApiError(5xx, '…')`
+ * (single/double/template literals, single-line). Each one must be
+ * visitor-safe: the test asserts none of them is deployer prose.
+ */
+function collectApiError5xxMessages(files: string[]): Array<{ file: string; line: number; message: string }> {
+  const out: Array<{ file: string; line: number; message: string }> = [];
+  for (const file of files) {
+    const src = read(file);
+    const re = /ApiError\.serviceUnavailable\(\s*(['"`])([\s\S]*?)\1|new ApiError\((5\d\d),\s*(['"`])([\s\S]*?)\4/g;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(src)) !== null) {
+      const message = m[2] ?? m[5] ?? '';
+      const line = src.slice(0, m.index).split('\n').length;
+      out.push({ file, line, message });
+    }
+  }
+  return out;
+}
+
 /** Balanced-paren capture of every `res…json( … )` payload in a file. */
-function responsePayloads(src: string): Array<{ line: number; payload: string }> {
-  const out: Array<{ line: number; payload: string }> = [];
+function responsePayloads(src: string): Array<{ line: number; payload: string }> {  const out: Array<{ line: number; payload: string }> = [];
   const re = /res(?:ponse)?\s*\.\s*(?:status\([^)]*\)\s*\.\s*)?json\s*\(/g;
   for (const m of src.matchAll(re)) {
     const line = src.slice(0, m.index!).split('\n').length;
@@ -311,17 +331,26 @@ describe('API response bodies carry no deployment internals', () => {
     }
   });
 
-  it('errorHandler masks 5xx messages but passes 4xx ones through (why the rule above is narrow)', () => {
+  it('errorHandler passes deliberate ApiError messages through but masks unexpected 5xx (why the rule above is narrow)', () => {
     const core = read('src/server/core.ts');
-    // 5xx: the client gets a fixed sentence; the real message only goes to the log.
-    expect(core).toMatch(/status >= 500 \? 'An unexpected error occurred\.' : e\?\.message/);
+    // Unexpected 5xx: the client gets a fixed sentence; the real message only
+    // goes to the log. Deliberate ApiError messages (even 503s like "Sign-in
+    // service is temporarily unreachable…") are written FOR clients, so they
+    // pass through — they are what lets a user act instead of staring at a
+    // wall. The safety net below makes sure those ApiError texts never carry
+    // deployer prose.
+    expect(core).toMatch(/!isApiError && status >= 500[\s\S]{0,80}'An unexpected error occurred\.'/);
     expect(core).toMatch(/if \(status >= 500\) \{\s*console\.error/);
-    // serviceUnavailable is the ONLY 5xx factory, so it is the only one the
-    // credential scan may allow. If another 5xx factory is added, this fails and
-    // the allowlist above must be revisited deliberately.
-    expect(core).toMatch(/static serviceUnavailable[\s\S]{0,120}new ApiError\(503/);
-    const fiveXx = core.match(/return new ApiError\((5\d\d)/g) || [];
-    expect(fiveXx.length).toBe(1);
+    // The security half of the same rule: EVERY ApiError 5xx message is
+    // visitor-safe prose. No env-var names inside sentences, no deployer
+    // instructions ("configure on the server", "restart", ".env") — the cause
+    // belongs in console.warn (see the uploads/admin-overview routes).
+    const fiveXxMessages = collectApiError5xxMessages(['server.ts', 'src/server/core.ts']);
+    expect(fiveXxMessages.length).toBeGreaterThan(0);
+    for (const { file, line, message } of fiveXxMessages) {
+      expect(isDeployerText(message), `${file}:${line} leaks deployer text in an ApiError 5xx: "${message}"`).toBe(false);
+      expect(message.length).toBeGreaterThan(5);
+    }
   });
 
   it('every pinned log-only throw still has the mask that hides it', () => {
