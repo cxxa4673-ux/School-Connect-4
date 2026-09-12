@@ -19,8 +19,17 @@ import { configuredValue, envValue } from './envValue';
 /**
  * Production domain fallback. `VITE_APP_URL` set ho to wahi jeetega — custom
  * domain par deploy karte waqt bas ye ek variable daalna hai.
+ *
+ * IMPORTANT (2026-09-12): the ACTUAL production deployment of this repository
+ * lives at `school-connect-4-bvtv.vercel.app` — the Vercel project the GitHub
+ * repo is connected to (team `scoll-connect-4`, project `school-connect-4-bvtv`;
+ * Vercel added the `-bvtv` suffix because the bare name was already taken).
+ * The old `school-connect-4.vercel.app` URL belongs to a DIFFERENT, stale
+ * Vercel project with no backend — every `/api/*` 404s there, so no OTP
+ * email/SMS can ever be sent from it. That is exactly why "Gmail par OTP jana
+ * band" looked like a code bug when the real problem was the wrong URL.
  */
-const FALLBACK_APP_URL = 'https://school-connect-4.vercel.app';
+const FALLBACK_APP_URL = 'https://school-connect-4-bvtv.vercel.app';
 
 /**
  * Build-time (`import.meta.env`) aur server-side (`process.env`) dono jagah se

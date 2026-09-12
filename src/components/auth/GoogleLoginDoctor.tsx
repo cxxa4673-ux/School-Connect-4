@@ -21,6 +21,7 @@ import { fetchAuthPanel, getCachedAuthPanel, type AuthPanel } from '../../lib/au
 import type { ChannelCheck, ChannelVerdict } from '../../lib/authCheckTypes';
 import { clearRememberedBrokenRoute, prefetchGoogleLoginCheck } from '../../lib/googleLoginCheck';
 import { isDevPanelEnabled } from '../../lib/devPanel';
+import { isBackendMissing } from '../../lib/config';
 import type { GoogleRouteCheck } from '../../lib/googleCheckTypes';
 
 /**
@@ -123,7 +124,13 @@ export const GoogleLoginDoctor: React.FC = () => {
   const report = panel?.google ?? null;
   const channels = panel?.channels ?? [];
 
+  // A missing backend (404 on public-config) outranks every channel verdict:
+  // without a server none of the channels can work, so the panel opens for it
+  // even before any fetch result arrives.
+  const backendMissing = isBackendMissing();
+
   const broken =
+    backendMissing ||
     channels.some((c) => c.verdict === 'rejected' || c.verdict === 'missing-config') ||
     Boolean(
       report?.routes?.some((r) => r.verdict === 'mismatch' || r.verdict === 'provider_disabled')
@@ -270,6 +277,30 @@ export const GoogleLoginDoctor: React.FC = () => {
               Re-check
             </button>
           </div>
+
+          {/* The 2026-09-12 incident, made un-missable: /api/public-config 404ing
+              means this deployment has no backend at all, so NO email or SMS OTP
+              can ever leave this site — regardless of every provider key below. */}
+          {isBackendMissing() ? (
+            <div
+              className="rounded-lg bg-rose-500/10 border border-rose-500/40 p-2.5 space-y-1"
+              data-testid="backend-missing"
+            >
+              <p className="text-[11px] font-bold text-rose-200">
+                BACKEND MISSING (404) — is page serve karne wala Vercel project is repo se connected nahi hai
+              </p>
+              <p className="text-[10px] leading-relaxed text-rose-200/85">
+                <code className="font-mono">/api/public-config</code> 404 deta hai, matlab yahan koi backend function
+                deploy hi nahi hai — isliye EMAIL aur SMS OTP dono yahin se kabhi nahi jayenge (provider keys sahi ho
+                ya nahi). Asli deployment jahan ye repo deploy hota hai:{' '}
+                <code className="font-mono">school-connect-4-bvtv.vercel.app</code> (Vercel team{' '}
+                <code className="font-mono">scoll-connect-4</code> → project <code className="font-mono">school-connect-4-bvtv</code>).
+                Usi URL par login try karo — ya Vercel dashboard me ye project rename/domain-swap kar lo. Env vars
+                (SUPABASE_*, VITE_SUPABASE_*, VITE_FIREBASE_*, EMAIL_*, TWILIO_*, REDIS_URL) us project me bhi hone
+                chahiye, phir Redeploy karo.
+              </p>
+            </div>
+          ) : null}
 
           {failed ? (
             <p className="text-[10px] leading-relaxed text-amber-300">

@@ -53,6 +53,19 @@ interface RuntimePublicConfig {
 
 let runtimeConfig: RuntimePublicConfig = {};
 let runtimeConfigLoaded = false;
+/**
+ * 404 (NOT a network error) on GET /api/public-config means the deployment
+ * serving this page has NO backend at all — every /api/* 404s, so no OTP
+ * email or SMS can ever be sent from it and no runtime config can arrive.
+ *
+ * Why this flag exists: the 2026-09-12 "Gmail/number par OTP band" incident.
+ * The live URL was a STALE Vercel project (school-connect-4.vercel.app) while
+ * the GitHub repo deployed to a DIFFERENT project (school-connect-4-bvtv).
+ * The app booted into LOCAL mode silently — no backend, no mailer, no SMS —
+ * and nothing on screen said why. A 404 from public-config is now reported
+ * loudly (console + the dev-panel login doctor) instead of vanishing.
+ */
+let backendMissing = false;
 
 /** Merge a server-provided public config into the runtime layer (empty values ignored). */
 export function applyRuntimeConfig(cfg: Partial<RuntimePublicConfig> | null | undefined): void {
@@ -83,6 +96,15 @@ export function isRuntimeConfigLoaded(): boolean {
 export function resetRuntimeConfig(): void {
   runtimeConfig = {};
   runtimeConfigLoaded = false;
+  backendMissing = false;
+}
+
+/**
+ * True when the boot-time probe answered 404: this deployment has no backend.
+ * (A network failure is NOT this — offline is a different, recoverable state.)
+ */
+export function isBackendMissing(): boolean {
+  return backendMissing;
 }
 
 /**
@@ -101,7 +123,19 @@ export async function loadRuntimeConfig(timeoutMs = 3000): Promise<void> {
         headers: { accept: 'application/json' },
         signal: controller?.signal,
       });
-      if (res.ok) {
+      if (res.status === 404) {
+        // A 404 is a VERDICT, not a hiccup: the platform serving this page
+        // has no /api function at all. Every OTP send (email or SMS) that
+        // needs this backend is dead on arrival, so say so where a deployer
+        // will actually look (devtools console + the ?dev=1 login doctor).
+        backendMissing = true;
+        console.warn(
+          '[config] /api/public-config answered 404 — this deployment has NO backend. ' +
+            'No OTP email or SMS can be sent from this site, and the app is running in LOCAL mode. ' +
+            'Check that the Vercel project serving THIS URL is the one connected to this repository ' +
+            '(it may be a stale project from an earlier import).'
+        );
+      } else if (res.ok) {
         const data = (await res.json().catch(() => null)) as Partial<RuntimePublicConfig> | null;
         applyRuntimeConfig(data);
       }
