@@ -48,20 +48,23 @@
  * `resetPhoneOtpFlow()` is the explicit, testable way to drop that state.
  */
 
-import { getStorageMode, isFirebaseConfigured, isSupabaseConfigured } from '../lib/config';
+import { getStorageMode, isFirebaseConfigured, isServerSmsAvailable, isSupabaseConfigured } from '../lib/config';
 import { getSupabase } from '../lib/supabase';
 import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
 import type { AuthResult } from './authService';
 import {
   // Union of both branches' needs: absorbLoginServerSession + syncServerSession
   // adopt the server-minted app session a phone login is handed (without it the
-  // user was signed in everywhere except the API), and writeFallbackSession is
-  // the local-registry fallback for a verified number.
+  // user was signed in everywhere except the API), writeFallbackSession is the
+  // local-registry fallback for a verified number, and requestLoginOtp /
+  // verifyLoginOtp drive the 'server' SMS channel (Twilio/2Factor).
   absorbLoginServerSession,
   ensureProfile,
   findLocalPhoneAccount,
   rememberLocalPhoneAccount,
+  requestLoginOtp,
   syncServerSession,
+  verifyLoginOtp,
   writeFallbackSession,
   writeSession,
 } from './authService';
@@ -70,7 +73,7 @@ import { loadFirebaseAuth, type FirebaseConfirmationResult, type FirebaseRecaptc
 import { normalizePhoneE164 } from '../lib/phoneE164';
 import { exchangeMintedTokenHash } from './supabaseSessionExchange';
 
-export type PhoneOtpProvider = 'supabase' | 'firebase' | 'local';
+export type PhoneOtpProvider = 'supabase' | 'firebase' | 'server' | 'local';
 
 export interface PhoneOtpSendResult {
   ok: boolean;
@@ -122,15 +125,23 @@ export type { NormalizedPhone } from '../lib/phoneE164';
  * provider (Twilio/MessageBird sender in the Supabase dashboard).
  *
  * Send-time safety net: even on the Firebase-first path, if Firebase itself
- * reports the Phone provider is unusable (provider OFF, or the SMS region is
- * not allowed — the exact "OTP box aata hai par SMS nahi aata" trap) and a
- * usable Supabase Phone provider exists, `sendSmsOtp` tries that instead of
- * handing the user a dead end. `null` means phone sign-in is not wired up on
- * this deployment at all — the UI must say so rather than pretend.
+ * reports the Phone provider is unusable (provider OFF, the SMS region is not
+ * allowed, or the Spark/free-plan billing block — the exact "OTP box aata hai
+ * par SMS nahi aata" trap), `sendSmsOtp` walks the remaining channels
+ * (Supabase Phone, then the server's own SMS sender) instead of handing the
+ * user a dead end. `null` means phone sign-in is not wired up on this
+ * deployment at all — the UI must say so rather than pretend.
+ *
+ * 'server' — OUR server mints the 6-digit code and texts it itself (Twilio or
+ * 2Factor per SMS_PROVIDER), then verifies it at /api/auth/verify-login-otp.
+ * Last in line, but the one that works with NO card and NO Firebase Blaze:
+ * a 2Factor key (UPI recharge) is enough. Available when the boot-time
+ * /api/public-config reported `smsAvailable` (see isServerSmsAvailable).
  */
 export function activePhoneProvider(): PhoneOtpProvider | null {
   if (isFirebaseConfigured()) return 'firebase';
   if (getStorageMode() === 'supabase' && isSupabaseConfigured()) return 'supabase';
+  if (isServerSmsAvailable()) return 'server';
   return null;
 }
 
@@ -150,6 +161,7 @@ export function setPhoneOtpProviderPreference(pref: PhoneOtpProvider | 'auto'): 
 export function resolvePhoneProvider(): PhoneOtpProvider | null {
   if (forcedProvider === 'supabase' && isSupabaseConfigured()) return 'supabase';
   if (forcedProvider === 'firebase' && isFirebaseConfigured()) return 'firebase';
+  if (forcedProvider === 'server' && isServerSmsAvailable()) return 'server';
   return activePhoneProvider();
 }
 
@@ -297,30 +309,43 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
       // A failed send consumes the reCAPTCHA token; reset so the retry can work.
       resetPhoneOtpFlow();
       const msg = readable(err, 'Could not send the SMS code.');
-      // REVERSE FALLBACK: Firebase's Phone provider can itself be switched off
-      // ("OPERATION_NOT_ALLOWED : SMS unable to be sent until this region
-      // enabled…" — the login doctor's "Mobile OTP configured nahi hai" case).
-      // When the app was PINNED to Firebase but Supabase is also configured and
-      // was NOT the route that just failed, try Supabase's Phone provider before
-      // handing the user a dead end. (If Supabase already failed above, its
-      // reason is merged into the combined message below instead.)
+      // REVERSE FALLBACK: Firebase's Phone provider can itself be unusable —
+      // switched off, region-blocked, or billing-blocked on the Spark/free plan
+      // (the live project's "Mobile OTP configured nahi hai" case). Walk the
+      // remaining channels (Supabase Phone, then the server's own SMS sender)
+      // before handing the user a dead end; every failure is merged into ONE
+      // combined message so the deployer sees ALL of them, not just the last.
+      // (Deliberately NOT triggered by rate limits: a `too-many-requests` must
+      // not silently burn a paid send on another provider.)
       const providerDead =
-        /operation-not-allowed|configuration-not-found|provider.*(disabled|not enabled)|not enabled.*provider|until this region enabled|api-key-not-valid/i.test(
+        /operation-not-allowed|configuration-not-found|provider.*(disabled|not enabled)|not enabled.*provider|until this region enabled|api-key-not-valid|billing|quota-exceeded|quota exceeded|permission-denied/i.test(
           msg
         );
-      if (providerDead && isSupabaseConfigured() && resolvePhoneProvider() !== 'supabase') {
-        const viaSupabase = await sendViaSupabase();
-        if (viaSupabase.ok) return viaSupabase;
-        return {
-          ok: false,
-          provider: 'firebase',
-          providerUnavailable: true,
-          error:
-            `Firebase SMS: ${firebaseHint(msg)} · Supabase SMS: ${viaSupabase.error} — ` +
-            'dono SMS providers is deployment par kaam nahi kar rahe. Koi EK enable karo: ' +
-            '(A) Firebase Console → Authentication → Sign-in method → Phone → ENABLE (+ Blaze plan + SMS region India allow), ya ' +
-            '(B) Supabase Dashboard → Authentication → Providers → Phone (+ SMS sender).',
-        };
+      if (providerDead) {
+        const tried: string[] = [`Firebase SMS: ${firebaseHint(msg)}`];
+        if (isSupabaseConfigured() && resolvePhoneProvider() !== 'supabase') {
+          const viaSupabase = await sendViaSupabase();
+          if (viaSupabase.ok) return viaSupabase;
+          tried.push(`Supabase SMS: ${viaSupabase.error}`);
+        }
+        if (isServerSmsAvailable()) {
+          const viaServer = await sendViaServer();
+          if (viaServer.ok) return viaServer;
+          tried.push(`Server SMS: ${viaServer.error}`);
+        }
+        if (tried.length > 1) {
+          return {
+            ok: false,
+            provider: 'firebase',
+            providerUnavailable: true,
+            error:
+              tried.join(' · ') +
+              ' — koi bhi SMS channel is deployment par kaam nahi kar raha. Koi EK enable karo: ' +
+              '(A) Firebase Console → Authentication → Sign-in method → Phone → ENABLE (+ Blaze plan + SMS region India allow), ya ' +
+              '(B) Supabase Dashboard → Authentication → Providers → Phone (+ SMS sender), ya ' +
+              '(C) server SMS: TWOFACTOR_API_KEY set karo (+ SMS_PROVIDER=twofactor) — bina card, UPI recharge.',
+          };
+        }
       }
       return { ok: false, provider: 'firebase', error: firebaseHint(msg) };
     }
@@ -368,22 +393,61 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
     }
   };
 
+  /** Server send: OUR server mints the code and texts it itself (Twilio/2Factor).
+   *  Used as the primary when neither Firebase nor Supabase Phone exists, and
+   *  as the last fallback when they report themselves unusable. */
+  const sendViaServer = async (): Promise<PhoneOtpSendResult> => {
+    try {
+      const res = await requestLoginOtp(phone.value, 'phone');
+      if (!res.ok) {
+        return { ok: false, provider: 'server', error: res.error || 'Could not send the SMS code.' };
+      }
+      pendingPhone = phone.value;
+      sentVia = 'server';
+      return {
+        ok: true,
+        provider: 'server',
+        needsCode: true,
+        sentTo: phone.value,
+        devOtp: res.devOtp,
+        message: res.message || `OTP sent to ${phone.value} — enter the 6-digit code below.`,
+      };
+    } catch (err) {
+      return { ok: false, provider: 'server', error: readable(err, 'Could not send the SMS code.') };
+    }
+  };
+
   if (provider === 'firebase') {
     // FIREBASE-FIRST (owner's rule: "pehle Firebase, agar na ho to Supabase").
     // Firebase sends the real SMS directly to the device. Its catch block (see
-    // sendViaFirebase) already performs the reverse fallback to Supabase when
-    // Firebase reports the Phone provider is switched off / the SMS region is
-    // not allowed, so nothing more is needed here.
+    // sendViaFirebase) already walks the remaining channels (Supabase Phone,
+    // then the server's own SMS sender) when Firebase reports itself unusable,
+    // so nothing more is needed here.
     return await sendViaFirebase();
+  }
+
+  if (provider === 'server') {
+    // No Firebase and no Supabase Phone — the server's own sender (Twilio /
+    // 2Factor) is the only channel. Works with no card and no Firebase Blaze.
+    return await sendViaServer();
   }
 
   // --- Supabase (only reached when this build has NO Firebase config) ---
   const result = await sendViaSupabase();
   if (result.ok) return result;
 
-  // No-Firebase build: if Supabase's Phone provider is switched off there is
-  // no other channel, so surface Supabase's reason (the not-enabled branch
-  // already names the exact dashboard switch).
+  // Supabase's Phone provider switched off: the server's own SMS sender is the
+  // last channel before a dead end (same rule as the Firebase path above).
+  if (result.providerUnavailable && isServerSmsAvailable()) {
+    const viaServer = await sendViaServer();
+    if (viaServer.ok) return viaServer;
+    return {
+      ok: false,
+      provider: 'supabase',
+      providerUnavailable: true,
+      error: `Supabase SMS: ${result.error} · Server SMS: ${viaServer.error}`,
+    };
+  }
   return result;
 }
 
@@ -406,6 +470,18 @@ function firebaseHint(message: string): string {
       '2) Authentication → Settings → SMS region policy → "Allow for specific regions" me India (IN) add karo; ' +
       '3) Project Blaze (pay-as-you-go) plan par hona chahiye — free Spark plan ab phone-SMS nahi bhej sakta; ' +
       '4) Authentication → App Check enable karo. Save karke 2-5 minute wait karo, phir dobara Send code dabao.'
+    );
+  }
+  if (/billing|quota-exceeded|quota exceeded/i.test(message)) {
+    // The Spark (free) plan block: Firebase refuses to text until the project
+    // is on Blaze with a billing card — Google/Supabase email keep working,
+    // only SMS stops, which is exactly why "sab chalta hai, number par OTP
+    // nahi aata". There is a no-card way out (the server sender below).
+    return (
+      `Firebase ne billing/quota ki wajah se SMS rok diya (Firebase ka error: "${message}"). ` +
+      'Theek karne ke liye (code me kuch nahi badalna) — do me se EK: ' +
+      '(1) Firebase project ko Blaze (pay-as-you-go) plan par upgrade karo + SMS region me India allow; ' +
+      '(2) bina card: server SMS enable karo (TWOFACTOR_API_KEY + SMS_PROVIDER=twofactor) — phir number-par-OTP usi se jayega.'
     );
   }
   if (/operation-not-allowed|provider.*(disabled|not enabled)|not enabled.*provider/i.test(message)) {
@@ -480,6 +556,27 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
   }
   if (!pendingPhone) return { ok: false, error: 'No code is pending. Request one first.' };
   const phone = pendingPhone;
+
+  // --- Server: the code was minted by OUR server, so it is verified there too.
+  // verifyLoginOtp also exchanges the Supabase magic-link token when the server
+  // minted one, so RLS/data works — not just the local app session.
+  if (provider === 'server') {
+    try {
+      const res = await verifyLoginOtp(phone, digits, 'phone');
+      if (!res.ok) {
+        if (/expired/i.test(res.error || '')) {
+          pendingPhone = null;
+          sentVia = null;
+        }
+        return { ok: false, provider, error: res.error || 'Verification failed.' };
+      }
+      pendingPhone = null;
+      sentVia = null;
+      return { ok: true, provider, user: res.user, newAccount: res.newAccount };
+    } catch (err) {
+      return { ok: false, provider, error: readable(err, 'Verification failed.') };
+    }
+  }
 
   if (provider === 'supabase') {
     const supabase = getSupabase();

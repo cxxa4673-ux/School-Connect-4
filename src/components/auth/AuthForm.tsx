@@ -842,7 +842,7 @@ export const AuthForm: React.FC<{
               </h2>
               <p className="text-xs text-slate-400">
                 {isDevPanelEnabled()
-                  ? `A 6-digit code, sent by ${phoneProvider === 'supabase' ? 'Supabase' : 'Firebase'} — no password to reset`
+                  ? `A 6-digit code, sent by ${phoneProvider === 'supabase' ? 'Supabase' : phoneProvider === 'server' ? 'Server SMS' : 'Firebase'} — no password to reset`
                   : 'A 6-digit code, sent to your mobile number — no password needed'}
               </p>
             </div>

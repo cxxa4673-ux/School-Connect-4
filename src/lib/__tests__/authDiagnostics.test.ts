@@ -258,6 +258,33 @@ describe('checkSmsChannel', () => {
     expect(res.fix.join('\n')).toMatch(/TWILIO_FROM/);
   });
 
+  it('verifies a 2Factor key live via the balance API (sends nothing)', async () => {
+    const doFetch = fakeFetch([
+      { match: '/BAL/SMS', json: { Status: 'Success', Details: 'SMS: 482' } },
+    ]);
+
+    const res = await checkSmsChannel(cfg({ twofactorApiKey: 'KEY123', ...withFetch(doFetch) }));
+
+    expect(res.provider).toBe('twofactor');
+    expect(res.verdict).toBe('ok');
+    expect(res.works).toBe(true);
+    // Read-only probe: the check itself must never text anyone.
+    expect(doFetch.mock.calls.every((c) => !String(c[0]).includes('/SMS/'))).toBe(true);
+  });
+
+  it('reports a rejected 2Factor key with the dashboard fix', async () => {
+    const doFetch = fakeFetch([
+      { match: '/BAL/SMS', status: 401, json: { Status: 'Error', Details: 'Invalid API Key' } },
+    ]);
+
+    const res = await checkSmsChannel(cfg({ twofactorApiKey: 'WRONG', ...withFetch(doFetch) }));
+
+    expect(res.provider).toBe('twofactor');
+    expect(res.verdict).toBe('rejected');
+    expect(res.works).toBe(false);
+    expect(res.fix.join('\n')).toMatch(/TWOFACTOR_API_KEY/);
+  });
+
   it('warns that a Twilio trial account only texts verified numbers', async () => {
     const doFetch = fakeFetch([
       { match: 'Accounts/AC123.json', json: { status: 'active', type: 'Trial' } },
