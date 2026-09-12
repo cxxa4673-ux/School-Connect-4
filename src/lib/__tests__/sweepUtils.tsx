@@ -16,10 +16,28 @@ import React from 'react';
 import { ThemeProvider } from '../../context/ThemeContext';
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import { expect } from 'vitest';
+import { rmSync, readdirSync } from 'node:fs';
 import type { AppView } from '../../context/AppContext';
 import { ALL_APP_VIEWS } from '../viewRoute';
 
 export const PASSWORD = 'Str0ng!passw0rd';
+
+/**
+ * The sweeps click REAL buttons, including report exporters — jsPDF's
+ * doc.save() writes the generated PDF into the repo root under jsdom. Delete
+ * those artifacts so test runs never dirty the working tree.
+ */
+export function cleanPdfArtifacts() {
+  try {
+    for (const f of readdirSync(process.cwd())) {
+      if (/_(progress_report|test_result)_\d+\.pdf$/.test(f)) {
+        rmSync(`${process.cwd()}/${f}`, { force: true });
+      }
+    }
+  } catch {
+    /* never let cleanup fail a test */
+  }
+}
 
 /** Copy that must NEVER appear — dead-ends, raw auth errors, crash fallback.
  *  ("not available yet", not the bare phrase: honest feature-detection copy

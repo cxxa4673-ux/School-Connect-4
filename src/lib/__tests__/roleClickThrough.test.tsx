@@ -20,6 +20,7 @@ import {
   signupConfirmed,
   completeOnboarding,
   clickEveryButton,
+  cleanPdfArtifacts,
   ROLE_MARKER,
 } from './sweepUtils';
 
@@ -27,11 +28,13 @@ beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
   window.history.replaceState({}, '', '/');
+  cleanPdfArtifacts();
 });
 
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  cleanPdfArtifacts();
 });
 
 describe('every role — every button clicks through to something real', () => {

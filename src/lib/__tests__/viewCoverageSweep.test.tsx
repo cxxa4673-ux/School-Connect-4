@@ -32,6 +32,7 @@ import {
   clickEveryButton,
   goToView,
   assertCleanScreen,
+  cleanPdfArtifacts,
   ROLE_MARKER,
   EVERY_VIEW,
 } from './sweepUtils';
@@ -40,11 +41,13 @@ beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
   window.history.replaceState({}, '', '/');
+  cleanPdfArtifacts();
 });
 
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  cleanPdfArtifacts();
 });
 
 describe('every role — every view renders clean and every button works', () => {
