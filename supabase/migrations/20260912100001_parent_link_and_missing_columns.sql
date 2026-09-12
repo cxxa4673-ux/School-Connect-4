@@ -21,6 +21,14 @@ upsert carrying them failed (silently — `upsertCollection` only console.warns)
 
 All idempotent (`IF NOT EXISTS`). Safe to run multiple times.
 
+## Renamed 2026-09-12 (was 015_parent_link_and_missing_columns.sql)
+`015` was already recorded in supabase_migrations by
+015_fix_security_linter.sql, so a second file at version 015 made the
+Supabase migration runner abort with a duplicate-key on
+schema_migrations_pkey and nothing after it would ever apply. This file now
+runs LAST in the chain; its changes are purely additive columns, so the
+later position is safe.
+
 ## Apply
 Supabase Dashboard → SQL Editor → paste → Run.
 Until applied, the server's `/api/parent-link/request` and `/api/parent-link/respond`

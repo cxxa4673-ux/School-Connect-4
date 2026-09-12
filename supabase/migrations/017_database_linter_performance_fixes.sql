@@ -32,9 +32,10 @@ NOT changed here (deliberate):
 
 The 18:15 UTC security findings (0011 search_path, 0024 always-true RLS,
 0025 public bucket listing, 0028/0029, view privilege) are fixed by
-015_fix_security_linter.sql + 016_questions_safe_security_invoker.sql —
-apply those migrations too. This file is safe to run with or without them
-(every policy is DROP-IF-EXISTS + re-CREATE).
+015_fix_security_linter.sql + 20260912100002_questions_safe_security_invoker.sql
+(formerly 016_questions_safe_security_invoker.sql) — apply those migrations
+too. This file is safe to run with or without them (every policy is
+DROP-IF-EXISTS + re-CREATE).
 */
 
 -- ============================================================

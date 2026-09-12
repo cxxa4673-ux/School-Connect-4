@@ -2060,7 +2060,11 @@ REVOKE ALL ON FUNCTION public.toggle_message_reaction(text, text) FROM anon;
 GRANT EXECUTE ON FUNCTION public.toggle_message_reaction(text, text) TO authenticated;
 
 -- ============================================================
--- FILE: 016_questions_safe_security_invoker.sql
+-- FILE: 20260912100002_questions_safe_security_invoker.sql
+--      (formerly 016_questions_safe_security_invoker.sql — renamed 2026-09-12;
+--       version 016 was already recorded in supabase_migrations by
+--       016_deep_audit_fixes.sql, which broke the Supabase migration runner
+--       with a duplicate key on schema_migrations_pkey)
 -- ============================================================
 /*
 # School-Connect: questions_safe must not run as SECURITY DEFINER
@@ -2090,8 +2094,12 @@ SELECT
   question_type,
   options,
   difficulty,
-  tags
+  tags,
+  deleted_at
 FROM public.questions;
+
+-- security_invoker views need a column grant for EVERY column they expose.
+GRANT SELECT (deleted_at) ON public.questions TO anon, authenticated;
 
 GRANT SELECT ON public.questions_safe TO anon, authenticated;
 
@@ -2132,7 +2140,8 @@ NOT changed here (deliberate):
 
 The 18:15 UTC security findings (0011 search_path, 0024 always-true RLS,
 0025 public bucket listing, 0028/0029, view privilege) are fixed by
-015_fix_security_linter.sql + 016_questions_safe_security_invoker.sql —
+015_fix_security_linter.sql + 20260912100002_questions_safe_security_invoker.sql
+(formerly 016_questions_safe_security_invoker.sql) —
 apply those migrations too. This file is safe to run with or without them
 (every policy is DROP-IF-EXISTS + re-CREATE).
 */
@@ -2634,7 +2643,8 @@ CREATE INDEX IF NOT EXISTS idx_class_options_updated_by ON class_options(updated
 -- ============================================================================
 
 -- ============================================================================
--- FILE: 015_parent_link_and_missing_columns.sql
+-- FILE: 20260912100001_parent_link_and_missing_columns.sql
+--      (formerly 015_parent_link_and_missing_columns.sql — renamed 2026-09-12, see 20260912100002 header)
 -- ============================================================================
 /*
 # School-Connect: parent-link columns + missing profile/attempt/question columns (Round 5)
@@ -3107,7 +3117,8 @@ WHERE jsonb_typeof(questions) = 'array' AND questions <> '[]'::jsonb;
 
 
 -- ============================================================================
--- FILE: 017_test_marking_scheme.sql
+-- FILE: 20260912100003_test_marking_scheme.sql
+--      (formerly 017_test_marking_scheme.sql — renamed 2026-09-12, see 20260912100002 header)
 -- ============================================================================
 -- ============================================================
 -- 017 — M1: test-level marking scheme columns.
