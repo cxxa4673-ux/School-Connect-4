@@ -8,7 +8,7 @@
  */
 
 import { getStorageMode } from '../lib/config';
-import { authJsonHeaders } from './serverAuth';
+import { authorizedFetch, authFailureMessage } from './serverAuth';
 
 const MAX_BYTES = 10 * 1024 * 1024; // 10MB
 
@@ -60,16 +60,17 @@ export async function uploadChatFile(file: File): Promise<UploadResult> {
       form.append('file', file);
       // M4: /api/uploads requires the uploader's session (and now returns a
       // time-boxed signed URL, not a permanent public one). FormData sets its
-      // own Content-Type, so only the Authorization header is attached.
-      const headers = await authJsonHeaders();
-      const { Authorization } = headers as { Authorization?: string };
-      const res = await fetch('/api/uploads', {
+      // own Content-Type; authorizedFetch attaches the bearer token and
+      // self-heals a stale session (refresh + retry on 401) so an overnight
+      // tab never fails an upload with a raw session-token error.
+      const res = await authorizedFetch('/api/uploads', {
         method: 'POST',
         body: form,
-        ...(Authorization ? { headers: { Authorization } } : {}),
       });
       const data = await res.json().catch(() => null);
       if (!res.ok) {
+        const friendly = authFailureMessage(res);
+        if (friendly) return { ok: false, error: friendly };
         return { ok: false, error: (data as { message?: string } | null)?.message || 'Upload failed.' };
       }
       const url = (data as { url?: string } | null)?.url;
@@ -108,10 +109,10 @@ export async function refreshUploadUrl(storedUrl: string, channelId: string): Pr
     const full = (q === -1 ? after : after.slice(0, q)).split('/').filter(Boolean);
     if (full.length < 2) return storedUrl;
     const objectPath = full.slice(1).join('/');
-    const headers = await authJsonHeaders();
-    const res = await fetch(
-      `/api/uploads/signed?path=${encodeURIComponent(objectPath)}&channelId=${encodeURIComponent(channelId)}`,
-      { headers }
+    // authorizedFetch refreshes a stale session before giving up — a media
+    // bubble stays viewable instead of dying on an expired access token.
+    const res = await authorizedFetch(
+      `/api/uploads/signed?path=${encodeURIComponent(objectPath)}&channelId=${encodeURIComponent(channelId)}`
     );
     const data = (await res.json().catch(() => null)) as { ok?: boolean; url?: string } | null;
     return data?.ok && data.url ? data.url : storedUrl;

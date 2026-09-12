@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo, useLayoutEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { SubjectName, ChatChannelType, ChatAttachment } from '../../types';
-import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, AlertTriangle, MessageSquare } from 'lucide-react';
+import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, AlertTriangle, MessageSquare } from 'lucide-react';
 import { AudioPlayerBubble } from './AudioPlayerBubble';
 import { MediaLightboxModal } from './MediaLightboxModal';
 import { refreshUploadUrl, uploadChatFile, validateUploadFile } from '../../services/uploadService';
@@ -80,7 +80,7 @@ export const DoubtChatSystem: React.FC = () => {
   
   // Which (unavailable) call type the notice dialog is shown for — real
   // calling is not wired, so this never renders a fake in-call screen.
-  const [activeCall, setActiveCall] = useState<{ type: 'audio' | 'video'; name: string; avatar: string } | null>(null);
+
 
   // Voice recording state (real MediaRecorder)
   const [isVoiceRecording, setIsVoiceRecording] = useState(false);
@@ -1237,39 +1237,10 @@ export const DoubtChatSystem: React.FC = () => {
                     </button>
                   )}
 
-                  {/* Audio Call (simulation — WebRTC not wired yet) */}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveCall({
-                        type: 'audio',
-                        name: activeChannel.title,
-                        avatar: activeChannel.avatar,
-                      })
-                    }
-                    className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition"
-                    title={isDevPanelEnabled() ? 'Audio Call (Coming Soon — real WebRTC calling not wired yet)' : 'Audio call — coming soon'}
-                  >
-                    <Phone className="w-4 h-4" />
-                  </button>
-
-                  {/* Video Call (simulation — WebRTC not wired yet) */}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveCall({
-                        type: 'video',
-                        name: activeChannel.title,
-                        avatar: activeChannel.avatar,
-                      })
-                    }
-                    className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition"
-                    title={isDevPanelEnabled() ? 'Video Call (Coming Soon — real WebRTC calling not wired yet)' : 'Video call — coming soon'}
-                  >
-                    <Video className="w-4 h-4" />
-                  </button>
-
-                  {/* Resolve Doubt button for teachers */}
+                  {/* Resolve Doubt button for teachers — one of the header's real
+                      actions (chat, voice notes and resolve). No call buttons are
+                      rendered: real-time calling is not wired, so there is nothing
+                      to click that cannot do its real job. */}
                   {activeChannel.type === 'student_teacher' && (
                     <button
                       type="button"
@@ -2064,35 +2035,10 @@ export const DoubtChatSystem: React.FC = () => {
         />
       )}
 
-      {/* MODAL 6: Calling is not available — an honest notice, not a fake call.
-          The old overlay ran a pretend timer with dead mute/video buttons. */}
-      {activeCall && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
-            <div className="w-12 h-12 mx-auto rounded-full bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center">
-              {activeCall.type === 'video'
-                ? <Video className="w-6 h-6 text-indigo-400" />
-                : <Phone className="w-6 h-6 text-indigo-400" />}
-            </div>
-            <div>
-              <h3 className="text-base font-black text-white">
-                {activeCall.type === 'video' ? 'Video calls' : 'Audio calls'} aren&apos;t available yet
-              </h3>
-              <p className="text-xs text-slate-400 mt-1">
-                Real-time calling is on the roadmap. For now, please use chat messages
-                and voice notes with {activeCall.name}.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setActiveCall(null)}
-              className="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold"
-            >
-              Back to chat
-            </button>
-          </div>
-        </div>
-      )}
+      {/* MODAL 6: (removed) — the old "calling not available" notice is gone.
+          Its two triggers (audio/video call buttons) were removed from the
+          channel header as well, so no button in the chat leads to a
+          not-available screen any more. */}
     </div>
   );
 };

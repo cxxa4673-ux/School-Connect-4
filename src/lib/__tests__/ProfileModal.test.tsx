@@ -12,9 +12,6 @@ import { ThemeProvider } from '../../context/ThemeContext';
 const state = vi.hoisted(() => ({
   isOpen: false,
   storageMode: 'local',
-  // Drives the mocked isDemoSessionActive() so tests can cover both the
-  // demo/dev gate and the real-admin gate for role switching.
-  demoActive: true,
   currentUser: null as unknown as UserProfile,
   setIsProfileModalOpen: vi.fn(),
   setCurrentUser: vi.fn(),
@@ -93,13 +90,13 @@ vi.mock('../../context/AppContext', () => ({
 }));
 
 // Navbar + ProfileModal read the storage mode to decide what to render;
-// keep it deterministic (demo flag is flip-able via state.demoActive).
+// keep it deterministic — the role-switch gate follows storageMode directly.
 vi.mock('../../lib/config', () => ({
   getStorageMode: () => state.storageMode,
   isSupabaseConfigured: () => false,
   getSupabaseUrl: () => '',
   getSupabaseAnonKey: () => '',
-  isDemoSessionActive: () => state.demoActive,
+  canSwitchRoles: () => state.storageMode !== 'supabase',
 }));
 
 vi.mock('../../services/authService', () => ({
@@ -131,7 +128,6 @@ describe('ProfileModal', () => {
     cleanup();
     state.isOpen = false;
     state.storageMode = 'local';
-    state.demoActive = true;
     state.currentUser = makeUser();
     state.setIsProfileModalOpen = vi.fn();
     state.setCurrentUser = vi.fn();
@@ -373,7 +369,9 @@ describe('ProfileModal', () => {
     });
   });
 
-  // ---- Account actions: Sign Out for everyone, Switch Role for admin/dev ----
+  // ---- Account actions: Sign Out for everyone; Switch Role only where it
+  //      actually works — local mode (no Supabase backend). In Supabase mode
+  //      the control is hidden, so no dead button exists. ----
   describe('account actions', () => {
     beforeEach(() => {
       state.testAttempts = [];
@@ -393,28 +391,28 @@ describe('ProfileModal', () => {
       expect(state.logoutAccount).toHaveBeenCalledTimes(1);
     });
 
-    it('shows Switch Role to a student in a demo/dev session', () => {
-      state.demoActive = true;
+    it('shows Switch Role to any signed-in user in local mode', () => {
+      state.storageMode = 'local';
       openFor('student');
       expect(screen.getByText('Switch Role')).toBeTruthy();
     });
 
-    it('hides Switch Role from a student in a real (non-demo) session', () => {
-      state.demoActive = false;
+    it('hides Switch Role from every user in Supabase mode (role is bound to the account)', () => {
+      state.storageMode = 'supabase';
       openFor('student');
       expect(screen.queryByText('Switch Role')).toBeNull();
       // Sign Out stays available either way.
       expect(screen.getByText('Sign Out')).toBeTruthy();
     });
 
-    it('shows Switch Role to a real admin even without demo mode', () => {
-      state.demoActive = false;
+    it('shows Switch Role to an admin in local mode', () => {
+      state.storageMode = 'local';
       openFor('institution_admin');
       expect(screen.getByText('Switch Role')).toBeTruthy();
     });
 
     it('Switch Role closes the profile and opens the role sheet', () => {
-      state.demoActive = true;
+      state.storageMode = 'local';
       openFor('institution_admin');
       fireEvent.click(screen.getByText('Switch Role'));
       expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(false);

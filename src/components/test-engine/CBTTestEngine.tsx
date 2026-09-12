@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, QuestionResponse, TestAttempt, SubjectName } from '../../types';
 import { getWeaknessAnalysis } from '../../services/aiService';
-import { authJsonHeaders } from '../../services/serverAuth';
+import { authorizedFetch, authFailureMessage } from '../../services/serverAuth';
 import confetti from 'canvas-confetti';
 import { Clock, ChevronLeft, ChevronRight, FileText, Send, Layers } from 'lucide-react';
 
@@ -396,13 +396,12 @@ export const CBTTestEngine: React.FC = () => {
     // Try SERVER-SIDE evaluation first (answers never leave the server).
     let scoringFailure = 'The scoring service did not return a result.';
     try {
-      // The submit endpoint requires the signed-in Supabase session
-      // (requireSupabaseAuth). Without these headers every Supabase-mode
-      // submit answered 401 and the user always saw "We could not score this
-      // attempt" — local mode masked it via the local-scoring fallback below.
-      const res = await fetch(`/api/tests/${activeTest.id}/submit`, {
+      // authorizedFetch attaches the live session and self-heals a stale token
+      // (one forced refresh + retry on 401). An expired session no longer
+      // prints the raw "Invalid or expired session token." — it comes back as
+      // plain guidance, and local mode falls back to local scoring below.
+      const res = await authorizedFetch(`/api/tests/${activeTest.id}/submit`, {
         method: 'POST',
-        headers: await authJsonHeaders(),
         body: JSON.stringify({
           responses,
           marksPerQuestion: activeTest.marksPerQuestion ?? 4,
@@ -414,7 +413,9 @@ export const CBTTestEngine: React.FC = () => {
       // every failure path, so we can tell the user exactly what went wrong.
       if (!res.ok || !data?.evaluated) {
         scoringFailure =
-          data?.message || `The scoring service responded with HTTP ${res.status}.`;
+          authFailureMessage(res) ||
+          data?.message ||
+          `The scoring service responded with HTTP ${res.status}.`;
       } else {
         const r = data.result;
         // Merge the server's verdict into each response: per-question

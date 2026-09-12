@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Building2,
   CheckCircle2,
@@ -110,6 +110,35 @@ export const AuthCard: React.FC = () => {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [copied, setCopied] = useState('');
+
+  // Landing-page wiring: the marketing page's "Create free account" form
+  // redirects to /?signup=1&name=..&email=..&role=..&exam=.. — prefill the
+  // sign-up card ONCE (this card is the app's default auth surface) and strip
+  // the params so a refresh cannot replay them. The password is never in the
+  // URL; it is only ever typed here.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('signup') !== '1') return;
+    const pName = params.get('name');
+    const pEmail = params.get('email');
+    const pRole = params.get('role');
+    const pExam = params.get('exam');
+    if (pName) setName(pName.slice(0, 120));
+    if (pEmail) setIdentifier(pEmail.slice(0, 254));
+    if (pRole === 'student' || pRole === 'parent' || pRole === 'teacher') setRole(pRole);
+    if (pExam === 'JEE Main' || pExam === 'JEE Advanced' || pExam === 'NEET UG' || pExam === 'CBSE Class 12') {
+      setTargetExam(pExam);
+    }
+    setMode('signup'); // the visitor asked to CREATE an account
+    try {
+      const url = new URL(window.location.href);
+      for (const k of ['signup', 'name', 'email', 'role', 'exam']) url.searchParams.delete(k);
+      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+    } catch {
+      /* URL rewriting is cosmetic — the prefill already landed */
+    }
+  }, []);
 
   const strength = validatePassword(password);
   const effectiveRole: UserRole = entryType === 'institution' ? 'institution_admin' : role;

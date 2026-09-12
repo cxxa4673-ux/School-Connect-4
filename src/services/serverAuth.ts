@@ -100,3 +100,24 @@ export async function authorizedFetch(url: string, init: RequestInit = {}): Prom
   }
   return res;
 }
+
+/**
+ * Map an auth-related HTTP response to an honest, actionable message.
+ *
+ * Callers used to surface the raw server text ("Invalid or expired session
+ * token.") — cryptic, and it also leaked the internal RBAC wording. This turns
+ * the two auth failure modes into plain user guidance:
+ *   • 401 → the session died; the fix is to sign in again (the UI shows a
+ *     Sign in button for this case).
+ *   • 403 → signed in, but the account's role cannot do that action.
+ * Returns null for any other status so the caller keeps its own wording.
+ */
+export function authFailureMessage(res: Response): string | null {
+  if (res.status === 401) {
+    return 'Your session has expired. Please sign in again and retry.';
+  }
+  if (res.status === 403) {
+    return 'Your account does not have permission for this action. Switch to the right account and retry.';
+  }
+  return null;
+}

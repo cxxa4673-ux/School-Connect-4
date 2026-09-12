@@ -57,10 +57,11 @@ export const StudentMarketplaceView: React.FC = () => {
     if (currentUser.email) {
       void (async () => {
         try {
-          const { authJsonHeaders } = await import('../../services/serverAuth');
-          await fetch('/api/marketplace/purchase', {
+          const { authorizedFetch } = await import('../../services/serverAuth');
+          // Best-effort receipt email. authorizedFetch also self-heals a stale
+          // session, but even a 401 must never block the purchase itself.
+          await authorizedFetch('/api/marketplace/purchase', {
             method: 'POST',
-            headers: await authJsonHeaders(),
             body: JSON.stringify({ email: currentUser.email, itemTitle: confirmItem.title, price: confirmItem.price }),
           }).catch(() => {});
         } catch {

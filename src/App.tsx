@@ -243,9 +243,14 @@ const AppShell: React.FC = () => {
   const activeView = useActiveViewElement();
   // The content column owns its own scroll (see below) — every navigation
   // starts at the top instead of inheriting the previous view's position.
+  // Guarded: environments without Element#scrollTo (jsdom, very old WebViews)
+  // must not crash the whole app on every navigation — fall back to scrollTop.
   const mainRef = React.useRef<HTMLElement>(null);
   React.useEffect(() => {
-    mainRef.current?.scrollTo({ top: 0 });
+    const el = mainRef.current;
+    if (!el) return;
+    if (typeof el.scrollTo === 'function') el.scrollTo({ top: 0 });
+    else el.scrollTop = 0;
   }, [currentView]);
 
   // Initialize preferences when user logs in

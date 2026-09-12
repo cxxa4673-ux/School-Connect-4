@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
-import { isDemoSessionActive } from '../../lib/config';
+import { canSwitchRoles } from '../../lib/config';
 import { nextExamDate } from '../../lib/examSchedule';
 import { copyText } from '../../lib/clipboard';
 import { ExamType, UserRole } from '../../types';
@@ -434,11 +434,12 @@ export const Navbar: React.FC = () => {
             </AnimatePresence>
           </button>
 
-          {/* Role Switcher — institution admins only. It used to be open to
-              any demo/dev session; demo mode has been removed, so
-              isDemoSessionActive() is always false now. Matches switchRole()
-              enforcement exactly. */}
-          {(isDemoSessionActive() || currentUser.role === 'institution_admin') && (
+          {/* Role Switcher — visible ONLY where switching actually works
+              (local mode, no Supabase backend). In Supabase mode the role is
+              bound to the authenticated account, so hiding the control here
+              means there is never a button that silently does nothing —
+              it matches switchRole() enforcement exactly. */}
+          {canSwitchRoles() && (
           <div className="relative" ref={roleDropdownRef}>
             <button
               onClick={handleRoleButtonClick}

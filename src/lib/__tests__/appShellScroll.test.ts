@@ -42,11 +42,13 @@ describe('app shell: sidebar and dashboard scroll independently', () => {
     expect(text).toMatch(/<main[^>]*overflow-y-auto/);
     // Navigation resets scroll on the CONTENT area only — proof the design
     // treats <main> as the scrolling surface.
-    expect(text).toContain("mainRef.current?.scrollTo({ top: 0 })");
+    expect(text).toContain("el.scrollTo({ top: 0 })");
+    expect(text).toContain('el.scrollTop = 0');
   });
 
   it('every navigation starts the dashboard at the top, not at the sidebar', () => {
     const text = app();
-    expect(text).toMatch(/useEffect\(\(\) => \{\s*mainRef\.current\?\.scrollTo/);
+    expect(text).toMatch(/useEffect\(\(\) => \{\s*const el = mainRef\.current/);
+    expect(text).toContain("typeof el.scrollTo === 'function'");
   });
 });
