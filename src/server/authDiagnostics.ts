@@ -47,7 +47,7 @@ import type {
 } from '../lib/authCheckTypes';
 import type { GoogleLoginCheckReport } from '../lib/googleCheckTypes';
 import { runGoogleLoginCheck } from './googleLoginCheck';
-import { verifyTwilioCredentials } from './smsSender';
+import { verify2FactorCredentials, verifyTwilioCredentials } from './smsSender';
 
 export type { AuthDiagnostics, ChannelCheck, ChannelName, ChannelVerdict, ClientFlags };
 
@@ -65,6 +65,8 @@ export interface AuthDiagConfig {
   twilioSid?: string;
   twilioToken?: string;
   twilioFrom?: string;
+  /** 2Factor.in API key (Indian OTP gateway — server-side SMS sender). */
+  twofactorApiKey?: string;
   /** Region the app's users are in (default +91). Firebase's SMS region policy
    *  is per-region, so the probe must use the region that actually matters. */
   smsDefaultCountryCode?: string;
@@ -304,6 +306,44 @@ export async function checkSmsChannel(cfg: AuthDiagConfig): Promise<ChannelCheck
   const timeoutMs = cfg.timeoutMs ?? 8000;
   const base = { channel: 'sms' as const, label: 'Mobile OTP (SMS code)' };
 
+  // 2Factor (Indian OTP gateway, UPI recharge — no card needed): the key is
+  // verified against the read-only balance API, so a wrong key is caught here
+  // instead of failing silently at send time. No message is sent, no credit used.
+  if (cfg.twofactorApiKey) {
+    const two = await verify2FactorCredentials({
+      apiKey: cfg.twofactorApiKey,
+      fetchImpl: doFetch,
+      timeoutMs,
+    });
+    if (two.verdict === 'ok') {
+      return {
+        ...base,
+        provider: 'twofactor',
+        verdict: 'ok',
+        works: true,
+        detail: two.detail,
+        fix: [
+          'Agar SMS phir bhi na aaye: number +91 ka 10-digit hona chahiye (2Factor sirf Indian numbers par bhejta hai), aur 2Factor dashboard → Logs me delivery status dikhta hai.',
+        ],
+      };
+    }
+    return {
+      ...base,
+      provider: 'twofactor',
+      verdict: two.verdict === 'rejected' ? 'rejected' : 'unknown',
+      works: two.verdict === 'rejected' ? false : null,
+      detail: two.detail,
+      fix:
+        two.verdict === 'rejected'
+          ? [
+              '2factor.in dashboard se API key dobara copy karo (aage-peechhe space na aaye).',
+              'Vercel → Settings → Environment Variables me TWOFACTOR_API_KEY update karke Redeploy karo.',
+              'Production SMS ke liye DLT template approval zaroori hai — 2Factor dashboard → DLT se kara lo (trial key se pehle apne number par test karo).',
+            ]
+          : ['Thodi der baad Re-check dabao (2Factor tak pahunch nahi ho payi).'],
+    };
+  }
+
   // Twilio: the server really does send now (src/server/smsSender.ts), so ask
   // Twilio whether these credentials and this From number can — read-only, no
   // message is sent and no quota is used. Before that sender existed this branch
@@ -383,12 +423,12 @@ export async function checkSmsChannel(cfg: AuthDiagConfig): Promise<ChannelCheck
       verdict: 'missing-config',
       works: false,
       detail:
-        'Na Supabase Phone ON hai, na VITE_FIREBASE_API_KEY set hai — SMS bhejne ka koi rasta nahi. ' +
-        'App is case me demo (on-screen) code dikha sakti hai, asli SMS nahi bhejti.',
+        'Na server SMS (2Factor/Twilio) configured hai, na Supabase Phone ON hai, na VITE_FIREBASE_API_KEY set hai — ' +
+        'SMS bhejne ka koi rasta nahi. App is case me demo (on-screen) code dikha sakti hai, asli SMS nahi bhejti.',
       fix: [
-        'Firebase Console → Authentication → Sign-in method → Phone → ENABLE.',
-        'Project Blaze plan par hona chahiye (Spark par phone auth chalta hi nahi).',
-        'Vercel me saare VITE_FIREBASE_* + FIREBASE_PROJECT_ID set karke Redeploy karo.',
+        'Sabse sasta rasta (bina card): 2factor.in se free API key lekar Vercel → Environment Variables me TWOFACTOR_API_KEY set karo + SMS_PROVIDER=twofactor, phir Redeploy.',
+        'Ya Firebase Console → Authentication → Sign-in method → Phone → ENABLE (project Blaze plan par hona chahiye — Spark par phone auth chalta hi nahi).',
+        'Firebase wale raste par: Vercel me saare VITE_FIREBASE_* + FIREBASE_PROJECT_ID set karke Redeploy karo.',
       ],
     };
   }

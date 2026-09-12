@@ -49,6 +49,8 @@ interface RuntimePublicConfig {
     messagingSenderId: string;
     appId: string;
   }>;
+  /** True when the server can text an SMS (Twilio or 2Factor wired up). */
+  smsAvailable?: boolean;
 }
 
 let runtimeConfig: RuntimePublicConfig = {};
@@ -73,6 +75,7 @@ export function applyRuntimeConfig(cfg: Partial<RuntimePublicConfig> | null | un
   const next: RuntimePublicConfig = { ...runtimeConfig };
   if (cfg.supabaseUrl && typeof cfg.supabaseUrl === 'string') next.supabaseUrl = cfg.supabaseUrl.trim();
   if (cfg.supabaseAnonKey && typeof cfg.supabaseAnonKey === 'string') next.supabaseAnonKey = cfg.supabaseAnonKey.trim();
+  if (typeof cfg.smsAvailable === 'boolean') next.smsAvailable = cfg.smsAvailable;
   if (cfg.firebase && typeof cfg.firebase === 'object') {
     next.firebase = { ...(next.firebase || {}) };
     for (const [k, v] of Object.entries(cfg.firebase)) {
@@ -152,6 +155,15 @@ export async function loadRuntimeConfig(timeoutMs = 3000): Promise<void> {
 /** True when a real Supabase project has been wired up. */
 export const isSupabaseConfigured = (): boolean =>
   Boolean(getSupabaseUrl() && getSupabaseAnonKey());
+
+/**
+ * True when the SERVER can text an SMS itself (Twilio or 2Factor wired up in
+ * its env). Known after the boot-time `GET /api/public-config` fetch — the
+ * phone flow's 'server' provider (see phoneAuthService) reads this to decide
+ * whether the server OTP channel exists. A bare boolean by design: the key
+ * itself never leaves the server.
+ */
+export const isServerSmsAvailable = (): boolean => runtimeConfig.smsAvailable === true;
 
 /** Supabase project URL, normalized without trailing slashes or /rest/v1 suffixes. */
 export const getSupabaseUrl = (): string => {

@@ -19,6 +19,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const config = vi.hoisted(() => ({
   supabase: false,
   firebase: false,
+  /** The server's own SMS sender (Twilio/2Factor) — from /api/public-config. */
+  serverSms: false,
   storageMode: 'local' as 'local' | 'supabase',
   /** What `supabase.auth.signInWithOtp` resolves to for the next call. */
   supabaseOtp: { error: null as { message: string } | null },
@@ -28,6 +30,7 @@ vi.mock('../../lib/config', () => ({
   getStorageMode: () => config.storageMode,
   isSupabaseConfigured: () => config.supabase,
   isFirebaseConfigured: () => config.firebase,
+  isServerSmsAvailable: () => config.serverSms,
   getFirebaseConfig: () =>
     config.firebase
       ? {
@@ -66,6 +69,15 @@ vi.mock('../../lib/supabase', () => ({
 // call threw a TypeError *inside* the verify try-block, which the catch read as
 // an unrecoverable error and reported as a failed login — so "wrong code, then
 // retry" looked broken when the retry had actually succeeded.
+//
+// The server-OTP channel goes through requestLoginOtp / verifyLoginOtp, driven
+// by `serverOtp` below.
+const serverOtp = vi.hoisted(() => ({
+  send: { ok: true, message: 'sent', devOtp: '', error: '' },
+  verify: { ok: true, user: null as unknown, error: '' },
+  calls: [] as Array<{ fn: string; a1: string; a2: string }>,
+}));
+
 vi.mock('../../services/authService', () => ({
   ensureProfile: vi.fn(async (id: string) => ({ id, name: 'Test User', email: '', role: 'student' })),
   writeSession: vi.fn(),
@@ -73,6 +85,18 @@ vi.mock('../../services/authService', () => ({
   absorbLoginServerSession: vi.fn(),
   findLocalPhoneAccount: vi.fn(() => null),
   rememberLocalPhoneAccount: vi.fn(),
+  requestLoginOtp: vi.fn(async (identifier: string, channel: string) => {
+    serverOtp.calls.push({ fn: 'send', a1: identifier, a2: channel });
+    return serverOtp.send.ok
+      ? { ok: true, message: serverOtp.send.message, devOtp: serverOtp.send.devOtp || undefined }
+      : { ok: false, error: serverOtp.send.error || 'send failed' };
+  }),
+  verifyLoginOtp: vi.fn(async (identifier: string, code: string, channel: string) => {
+    serverOtp.calls.push({ fn: 'verify', a1: identifier, a2: `${code}/${channel}` });
+    return serverOtp.verify.ok
+      ? { ok: true, user: (serverOtp.verify.user as never) || { id: 'u9', name: 'Server User', role: 'student' } }
+      : { ok: false, error: serverOtp.verify.error || 'bad code' };
+  }),
 }));
 
 // Fake Firebase SDK: records calls, lets a test decide whether a send succeeds.
@@ -137,8 +161,12 @@ const fetchMock = vi.fn();
 beforeEach(() => {
   config.supabase = false;
   config.firebase = false;
+  config.serverSms = false;
   config.storageMode = 'local';
   config.supabaseOtp = { error: null };
+  serverOtp.send = { ok: true, message: 'sent', devOtp: '', error: '' };
+  serverOtp.verify = { ok: true, user: null, error: '' };
+  serverOtp.calls = [];
   firebaseState.constructed = 0;
   firebaseState.cleared = 0;
   firebaseState.sendError = null;
@@ -426,5 +454,158 @@ describe('the exchange request itself', () => {
     const res = await verifySmsOtp('654321');
     expect(res.ok).toBe(false);
     expect(String(res.error)).toMatch(/signature is not valid/i);
+  });
+});
+
+/**
+ * SERVER provider — the server mints the code and texts it itself (Twilio or
+ * 2Factor per SMS_PROVIDER). Last in the selection order, but the one that
+ * works with NO card and NO Firebase Blaze: a 2Factor key is enough.
+ */
+describe('server SMS provider (no card, no Blaze)', () => {
+  it('is selected only when Firebase and Supabase Phone are both absent', () => {
+    config.storageMode = 'supabase';
+    config.serverSms = true;
+    expect(activePhoneProvider()).toBe('server');
+
+    config.supabase = true;
+    expect(activePhoneProvider()).toBe('supabase');
+
+    config.firebase = true;
+    expect(activePhoneProvider()).toBe('firebase'); // Firebase-first preserved
+  });
+
+  it('sends through the server OTP endpoint with the E.164 number', async () => {
+    config.storageMode = 'supabase';
+    config.serverSms = true;
+    serverOtp.send = { ok: true, message: 'A 6-digit code was sent by SMS (2Factor).', devOtp: '', error: '' };
+
+    const res = await sendSmsOtp('98765 43210');
+
+    expect(res.ok).toBe(true);
+    expect(res.provider).toBe('server');
+    expect(res.sentTo).toBe('+919876543210');
+    expect(res.message).toMatch(/2Factor/);
+    expect(phoneOtpPendingFor()).toBe('+919876543210');
+    expect(serverOtp.calls).toEqual([{ fn: 'send', a1: '+919876543210', a2: 'phone' }]);
+  });
+
+  it('passes the dev code through in development instead of pretending', async () => {
+    config.storageMode = 'supabase';
+    config.serverSms = true;
+    serverOtp.send = { ok: true, message: 'dev code', devOtp: '445566', error: '' };
+
+    const res = await sendSmsOtp('9876543210');
+
+    expect(res.ok).toBe(true);
+    expect(res.devOtp).toBe('445566');
+  });
+
+  it('reports the server reason when the server cannot text', async () => {
+    config.storageMode = 'supabase';
+    config.serverSms = true;
+    serverOtp.send = { ok: false, message: '', devOtp: '', error: '2Factor ne API key reject ki.' };
+
+    const res = await sendSmsOtp('9876543210');
+
+    expect(res.ok).toBe(false);
+    expect(res.provider).toBe('server');
+    expect(String(res.error)).toMatch(/2Factor/);
+    expect(phoneOtpPendingFor()).toBeNull();
+  });
+
+  it('verifies through the server and consumes the challenge on success', async () => {
+    config.storageMode = 'supabase';
+    config.serverSms = true;
+
+    await sendSmsOtp('9876543210');
+    const res = await verifySmsOtp('123456');
+
+    expect(res.ok).toBe(true);
+    expect(res.provider).toBe('server');
+    expect(res.user?.id).toBe('u9');
+    expect(phoneOtpPendingFor()).toBeNull();
+    expect(serverOtp.calls.at(-1)).toEqual({ fn: 'verify', a1: '+919876543210', a2: '123456/phone' });
+  });
+
+  it('keeps a mistyped code retryable, but drops an expired one', async () => {
+    config.storageMode = 'supabase';
+    config.serverSms = true;
+
+    await sendSmsOtp('9876543210');
+    serverOtp.verify = { ok: false, user: null, error: 'Invalid code.' };
+    const wrong = await verifySmsOtp('111111');
+    expect(wrong.ok).toBe(false);
+    expect(phoneOtpPendingFor()).toBe('+919876543210'); // retry allowed
+
+    serverOtp.verify = { ok: false, user: null, error: 'That code has expired. Request a new one.' };
+    const expired = await verifySmsOtp('222222');
+    expect(expired.ok).toBe(false);
+    expect(phoneOtpPendingFor()).toBeNull(); // must request a new code
+  });
+
+  it('carries the send when Firebase is billing-blocked (Spark/free plan)', async () => {
+    // The live project's exact case: Firebase configured, but the free plan
+    // refuses to text. Supabase Phone is off too — the server sender (2Factor)
+    // must carry it instead of dead-ending.
+    for (const message of [
+      'auth/quota-exceeded: Quota exceeded for phone auth (Spark plan billing required).',
+      'auth/operation-not-allowed: Billing account required for phone authentication.',
+    ]) {
+      config.firebase = true;
+      config.supabase = false;
+      config.serverSms = true;
+      config.storageMode = 'supabase';
+      firebaseState.sendError = new Error(message);
+      __resetPhoneAuthForTests();
+
+      const res = await sendSmsOtp('9876543210');
+      expect(res.ok, message).toBe(true);
+      expect(res.provider, message).toBe('server');
+      expect(phoneOtpPendingFor(), message).toBe('+919876543210');
+    }
+  });
+
+  it('names the server channel in the combined message when everything is dead', async () => {
+    config.firebase = true;
+    config.supabase = false;
+    config.serverSms = true;
+    config.storageMode = 'supabase';
+    firebaseState.sendError = new Error('auth/quota-exceeded: Quota exceeded.');
+    serverOtp.send = { ok: false, message: '', devOtp: '', error: 'No SMS sender is configured.' };
+    __resetPhoneAuthForTests();
+
+    const res = await sendSmsOtp('9876543210');
+    expect(res.ok).toBe(false);
+    expect(res.providerUnavailable).toBe(true);
+    expect(String(res.error)).toMatch(/Firebase SMS/i);
+    expect(String(res.error)).toMatch(/Server SMS/i);
+    expect(phoneOtpPendingFor()).toBeNull();
+  });
+
+  it('carries the send when Supabase Phone is off and there is no Firebase', async () => {
+    config.supabase = true;
+    config.storageMode = 'supabase';
+    config.supabaseOtp = { error: { message: 'Phone provider is not enabled' } };
+    config.serverSms = true;
+
+    const res = await sendSmsOtp('9876543210');
+    expect(res.ok).toBe(true);
+    expect(res.provider).toBe('server');
+  });
+
+  it('does NOT burn a paid server send on a Firebase rate limit', async () => {
+    config.firebase = true;
+    config.supabase = false;
+    config.serverSms = true;
+    config.storageMode = 'supabase';
+    firebaseState.sendError = new Error('auth/too-many-requests: We have blocked all requests.');
+    __resetPhoneAuthForTests();
+
+    const res = await sendSmsOtp('9876543210');
+    expect(res.ok).toBe(false);
+    expect(String(res.error)).toMatch(/too many codes|too-many-requests/i);
+    expect(serverOtp.calls).toHaveLength(0); // no paid fallback send
+    expect(phoneOtpPendingFor()).toBeNull();
   });
 });

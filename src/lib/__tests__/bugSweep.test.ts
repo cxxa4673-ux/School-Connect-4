@@ -413,22 +413,38 @@ describe('endpoints never report success for work that did not happen', () => {
     expect(text).not.toContain('so no code was delivered to');
   });
 
-  it('the phone branch really texts, instead of trusting TWILIO_* env vars', () => {
+  it('the phone branch really texts, instead of trusting SMS env vars', () => {
     const text = server();
-    // smsProviderConfigured() only proves three env vars are non-empty. For a
-    // long time that was the whole "SMS sender": the response claimed a code had
-    // been sent while no Twilio request existed anywhere in the repo.
-    expect(text).toContain('const smsResult = await sendSmsViaTwilio(');
+    // smsProviderConfigured() only proves env vars are non-empty. For a long
+    // time that was the whole "SMS sender": the response claimed a code had
+    // been sent while no SMS request existed anywhere in the repo. The send must
+    // go through the real dispatcher (Twilio or 2Factor per SMS_PROVIDER).
+    expect(text).toContain('const smsResult = await sendSmsText(');
     expect(text).toContain('sent = smsResult.ok;');
     // Success may only be claimed when the send actually succeeded.
     // "(Twilio)" named the vendor to the person waiting for a text; the success
-    // claim itself is unchanged and still only fires on a real send.
+    // claim itself is unchanged and still only fires on a real send. WHICH
+    // sender delivered it (Twilio vs 2Factor) goes to the dev-keyed
+    // deployerDetail instead — the visitor never needs the vendor's name.
     expect(text).toContain('? `A 6-digit code was sent to ${cleanIdentifier} by SMS.`');
     expect(text).not.toContain('by SMS (Twilio)');
+    expect(text).toContain('Delivered via the SMS sender (${smsProviderUsed ===');
+    expect(text).toContain("'2Factor'");
     expect(text).not.toContain('via the configured SMS sender');
     // And the store key must match what verify-login-otp looks up, or a delivered
     // code is reported back as "invalid or expired".
     expect(text).toContain('const cleanIdentifier = normalizeIdentifier(rawId);');
+  });
+
+  it('verify-login-otp mints a Supabase session for phone logins too (bridge email)', () => {
+    const text = server();
+    // The server-OTP phone flow ends here. If phone identifiers got
+    // `supabaseTokenHash: null`, the user would sign in locally but every
+    // RLS-protected read (tests, chat, bookmarks) would fail as anonymous —
+    // while Firebase-phone users (same bridge identity) worked fine.
+    expect(text).toContain('const supabaseSession = await mintSupabaseSession(sessionEmail);');
+    expect(text).toContain("|| 'phone'}@mobile.schoolconnect.in`;");
+    expect(text).not.toMatch(/supabaseSession = isEmail\s*\?\s*await mintSupabaseSession\(cleanIdentifier\)\s*:\s*null/);
   });
 
   it('forgot-password cannot claim a reset code was delivered when it was not', () => {

@@ -40,7 +40,7 @@ import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
 import type { GoogleRouteName, GoogleVerdict } from './src/lib/googleCheckTypes';
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
 import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
-import { sendSmsViaTwilio, twilioConfigured } from './src/server/smsSender';
+import { smsSendingAvailable, sendSmsText } from './src/server/smsSender';
 import { planLinkRequest, planLinkResponse } from './src/server/parentLink';
 import { validatePassword } from './src/lib/validate';
 import { envValue } from './src/lib/envValue';
@@ -1733,6 +1733,10 @@ app.get('/api/public-config', (_req: Request, res: Response) => {
       /** Server-side scoring / answer-key routes can work. */
       privilegedBackend: hasPrivilegedBackend(),
     },
+    // A bare boolean, not the credentials: it tells the login card whether the
+    // server can text an SMS (Twilio or 2Factor wired up), so the Mobile OTP
+    // panel can use the 'server' provider instead of a dead end.
+    smsAvailable: smsProviderConfigured(),
   });
 });
 
@@ -1808,8 +1812,10 @@ const deployerDetail = (req: Request, tag: string, detail: string): { detail?: s
 // har channel apne asli provider se verify hota hai (src/server/authDiagnostics.ts):
 //
 //   email → Brevo/Resend/SendGrid ka apna API (koi mail nahi bhejta)
-//   sms   → Firebase Identity Toolkit, deliberately INVALID reCAPTCHA token ke
-//           saath (koi SMS nahi jata, sirf provider on/off pata chalta hai)
+//   sms   → 2Factor balance API / Twilio account API (keys set hon to, koi SMS
+//           nahi jata) → Supabase Phone setting → Firebase Identity Toolkit,
+//           deliberately INVALID reCAPTCHA token ke saath (koi SMS nahi jata,
+//           sirf provider on/off pata chalta hai)
 //   google→ /api/auth/google-check wala logic
 //
 // The browser passes its OWN bundle state as query flags, because the server
@@ -1882,6 +1888,7 @@ app.get('/api/auth/diagnostics', devDiagnosticsGate, authDiagLimiter, async (req
       twilioSid: envValue('TWILIO_ACCOUNT_SID'),
       twilioToken: envValue('TWILIO_AUTH_TOKEN'),
       twilioFrom: envValue('TWILIO_FROM'),
+      twofactorApiKey: envValue('TWOFACTOR_API_KEY'),
       // The region the app's users are actually in: Firebase's SMS region policy
       // is per-region, so probing a US number says nothing about Indian users.
       smsDefaultCountryCode: envValue('SMS_DEFAULT_COUNTRY_CODE') || '+91',
@@ -3334,10 +3341,34 @@ function twilioEnv() {
   };
 }
 
+/** 2Factor (Indian OTP gateway) credentials for this deployment. */
+function twofactorEnv() {
+  return {
+    apiKey: envValue('TWOFACTOR_API_KEY'),
+    template: envValue('TWOFACTOR_TEMPLATE'),
+    defaultCountryCode: envValue('SMS_DEFAULT_COUNTRY_CODE') || '+91',
+  };
+}
+
 /**
- * Can this server text a message? Only with a Twilio account wired up; Firebase
- * phone auth does NOT need this (the browser talks to Firebase directly and the
- * server only verifies the resulting ID token).
+ * Which SMS sender the server uses (see .env.example → SMS_PROVIDER):
+ * 'twilio' (card + dollar billing) or 'twofactor' (2factor.in — UPI recharge,
+ * no card). The dispatcher falls back to whichever sender IS complete, so a
+ * deployment with only a 2Factor key just works.
+ */
+function smsEnv() {
+  return {
+    provider: envValue('SMS_PROVIDER'),
+    defaultCountryCode: envValue('SMS_DEFAULT_COUNTRY_CODE') || '+91',
+    twilio: twilioEnv(),
+    twofactor: twofactorEnv(),
+  };
+}
+
+/**
+ * Can this server text a message? With EITHER a Twilio account or a 2Factor key
+ * wired up; Firebase phone auth does NOT need this (the browser talks to
+ * Firebase directly and the server only verifies the resulting ID token).
  *
  * FIX: this used to be the ONLY thing standing between the user and a response
  * that claimed "a 6-digit code was sent to …". It checks that three env vars are
@@ -3346,7 +3377,7 @@ function twilioEnv() {
  * predicate is only used to decide which honest message to answer with.
  */
 function smsProviderConfigured(): boolean {
-  return twilioConfigured(twilioEnv());
+  return smsSendingAvailable(smsEnv());
 }
 
 /**
@@ -3758,21 +3789,26 @@ app.post('/api/auth/send-login-otp', loginOtpSendLimiter, async (req: Request, r
 
     // FIX: TWILIO_* being present used to be enough for this handler to claim the
     // code had been texted — with no Twilio call anywhere in the codebase. The
-    // code now really goes out (src/server/smsSender.ts), and a rejection is
-    // reported with Twilio's own reason instead of a success message.
+    // code now really goes out (src/server/smsSender.ts dispatcher: Twilio or
+    // 2Factor per SMS_PROVIDER), and a rejection is reported with the sender's
+    // own reason instead of a success message.
     let smsFailure: string | null = null;
+    let smsProviderUsed: 'twilio' | 'twofactor' | null = null;
     if (!isEmail && smsProviderConfigured()) {
-      const smsResult = await sendSmsViaTwilio(
+      const smsResult = await sendSmsText(
         cleanIdentifier,
         `${otp} is your School-Connect login code. It is valid for 10 minutes. Never share it with anyone.`,
-        twilioEnv()
+        smsEnv(),
+        otp
       );
+      smsProviderUsed = smsResult.provider;
       sent = smsResult.ok;
       if (!smsResult.ok) {
+        const who = smsResult.provider === 'twofactor' ? '2Factor' : 'Twilio';
         smsFailure =
           smsResult.reason === 'invalid-number'
             ? `${smsResult.detail || 'Invalid mobile number'} (E.164 chahiye, e.g. +919876543210)`
-            : smsResult.detail || 'Twilio rejected the request';
+            : smsResult.detail || `${who} rejected the request`;
         console.warn(`[send-login-otp] SMS send failed for ${cleanIdentifier}: ${smsFailure}`);
       }
     }
@@ -3847,7 +3883,7 @@ app.post('/api/auth/send-login-otp', loginOtpSendLimiter, async (req: Request, r
             ? `Email provider configured but the send failed (${emailFailure}). Check EMAIL_API_KEY and that EMAIL_FROM_EMAIL is a sender verified with your provider.`
             : 'No email provider is configured (EMAIL_API_KEY), so nothing was sent.'
           : sent
-          ? 'Delivered via the SMS sender (Twilio).'
+          ? `Delivered via the SMS sender (${smsProviderUsed === 'twofactor' ? '2Factor' : 'Twilio'}).`
           : smsFailure
           ? `SMS provider configured but the send failed (${smsFailure}).`
           : 'No SMS sender is configured, so nothing was texted.'
@@ -3922,10 +3958,19 @@ app.post('/api/auth/verify-login-otp', loginOtpVerifyLimiter, async (req: Reques
     // SECURE SESSION: when Supabase is configured, mint a single-use magic-link
     // token so the client can establish a real Supabase auth session. No
     // predictable/dummy password is ever used. Null in local/demo mode.
+    //
+    // Phone logins have no email, so they use the same bridge identity the
+    // Firebase phone flow (/api/auth/phone-session) uses
+    // (`<phone>@mobile.schoolconnect.in`). Without this a server-OTP phone user
+    // would sign in locally but every RLS-protected read (tests, chat,
+    // bookmarks) would fail as anonymous.
     const isEmail = String(cleanIdentifier).includes('@');
-    const supabaseSession = isEmail
-      ? await mintSupabaseSession(cleanIdentifier)
-      : null;
+    const sessionEmail = isEmail
+      ? cleanIdentifier
+      : resolved.user.email && resolved.user.email.includes('@')
+        ? resolved.user.email
+        : `${cleanIdentifier.replace(/[^0-9+]/g, '') || 'phone'}@mobile.schoolconnect.in`;
+    const supabaseSession = await mintSupabaseSession(sessionEmail);
 
     // The OTP proved ownership of this identifier, so the server vouches for it
     // with its own session as well. This is the token a phone login (which never
@@ -4228,18 +4273,22 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
     }
 
     let smsFailure: string | null = null;
+    let smsProviderUsed: 'twilio' | 'twofactor' | null = null;
     if (!isEmail && smsProviderConfigured()) {
-      const smsResult = await sendSmsViaTwilio(
+      const smsResult = await sendSmsText(
         cleanContact,
         `${otp} is your School-Connect ACCOUNT DELETION code. It is valid for 10 minutes. If you did not request this, ignore it — nothing will be deleted.`,
-        twilioEnv()
+        smsEnv(),
+        otp
       );
+      smsProviderUsed = smsResult.provider;
       sent = smsResult.ok;
       if (!smsResult.ok) {
+        const who = smsResult.provider === 'twofactor' ? '2Factor' : 'Twilio';
         smsFailure =
           smsResult.reason === 'invalid-number'
             ? `${smsResult.detail || 'Invalid mobile number'} (E.164 chahiye, e.g. +919876543210)`
-            : smsResult.detail || 'Twilio rejected the request';
+            : smsResult.detail || `${who} rejected the request`;
         console.warn(`[delete-account/send-code] SMS send failed for ${cleanContact}: ${smsFailure}`);
       }
     }
@@ -4296,7 +4345,7 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
             ? 'Delivered via the configured email provider.'
             : `Email not delivered (${emailFailure || 'no provider'}).`
           : sent
-          ? 'Delivered via the SMS sender (Twilio).'
+          ? `Delivered via the SMS sender (${smsProviderUsed === 'twofactor' ? '2Factor' : 'Twilio'}).`
           : `SMS not delivered (${smsFailure || 'no sender'}).`
       ),
     });
