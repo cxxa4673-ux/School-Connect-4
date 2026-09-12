@@ -521,8 +521,7 @@ export const FriendsView: React.FC = () => {
             <h2 className="text-sm font-bold text-white mb-1">Find classmates</h2>
             <p className="text-[11px] text-slate-400">
               There is no public directory — ask your classmate for the School-Connect ID on
-              their profile and add them with the form. Friend suggestions from your enrolled
-              batch are coming soon.
+              their profile and add them with the form.
             </p>
           </div>
           )}

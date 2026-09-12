@@ -304,11 +304,11 @@ export const StudentMarketplaceView: React.FC = () => {
                   <span className="text-xs font-bold uppercase tracking-wider text-blue-300">Checkout</span>
                 </div>
                 <h3 className="text-base font-black text-white mt-1">
-                  {isDevPanelEnabled() ? 'Payment integration coming soon' : 'Online payments coming soon'}
+                  {isDevPanelEnabled() ? 'Checkout — demo purchase (no charge)' : 'Add to your library (no charge)'}
                 </h3>
                 <p className="text-xs text-slate-400 mt-1">
                   {isDevPanelEnabled()
-                    ? "Live Razorpay / Stripe checkout is outside this demo's scope. Use the demo purchase below to add it to your library."
+                    ? "Live Razorpay / Stripe checkout is outside this demo's scope. Confirm below to add this title to your library."
                     : 'Card and UPI payments are not open yet. Confirm below to add this title to your library for now — no charge is made.'}
                 </p>
               </div>
