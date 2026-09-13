@@ -22,9 +22,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 // surface; they re-export the implementations below without wrapping them, so
 // there is still exactly one place where a reCAPTCHA verifier is built.
 import {
-  activePhoneProvider,
   initRecaptcha,
   resetRecaptcha,
+  resolvePhoneProvider,
   sendPhoneOTP,
   verifyPhoneOTP,
   type PhoneOtpProvider,
@@ -88,7 +88,12 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
   const [sendUnavailable, setSendUnavailable] = useState(false);
   const [devOtp, setDevOtp] = useState('');
 
-  const provider = activePhoneProvider() ?? (getStorageMode() === 'local' ? 'local' : null);
+  // `resolvePhoneProvider`, not `activePhoneProvider`: when the deployment pins
+  // the SMS channel (PHONE_OTP_PROVIDER=sms) the flow must not initialise a
+  // reCAPTCHA verifier or label itself "Firebase SMS" — that provider is not
+  // being used, and a stale label is how "SMS kyun nahi aaya" becomes a
+  // half-hour of reading Firebase logs.
+  const provider = resolvePhoneProvider() ?? (getStorageMode() === 'local' ? 'local' : null);
   const busy = status === 'sending' || status === 'verifying';
 
   // Latest values for callbacks that outlive a render (the interval, the

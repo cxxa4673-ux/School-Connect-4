@@ -37,6 +37,7 @@ const sms = vi.hoisted(() => ({
 vi.mock('../../services/phoneAuthService', () => ({
   isPhoneOtpUsable: () => true,
   activePhoneProvider: () => 'firebase',
+  resolvePhoneProvider: () => 'firebase',
   initRecaptcha: vi.fn(async () => undefined),
   resetPhoneOtpFlow: vi.fn(),
   phoneOtpPendingFor: () => '+919876543210',

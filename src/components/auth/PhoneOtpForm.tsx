@@ -388,6 +388,21 @@ export const PhoneOtpForm: React.FC<{
               )}
             </button>
           )}
+
+          {/* The rescue above is one attempt. Who is stuck on Google's channel
+              (an OTP that arrives by CALL because Firebase lets Google pick) is
+              a deployment setting, so the permanent switch is shown to the
+              person who can set it — behind the dev gate, never to a student. */}
+          {devPanel && canResendViaServer && (
+            <p className="text-[11px] leading-relaxed text-slate-400">
+              Ye rescue ek baar ke liye hai. Hamesha SMS chahiye to hosting dashboard ke environment
+              variable me{' '}
+              <code className="rounded bg-slate-800 px-1 text-amber-200">PHONE_OTP_PROVIDER</code> ={' '}
+              <code className="rounded bg-slate-800 px-1 text-amber-200">sms</code> set karke redeploy
+              karein — tab code seedha server ke SMS sender se jayega, aur call fallback ka moka hi
+              nahi bachega.
+            </p>
+          )}
         </form>
       )}
 

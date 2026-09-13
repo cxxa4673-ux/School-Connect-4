@@ -72,6 +72,7 @@ const DOWNSTREAM_FILES: string[] = [
   'src/lib/authDiagnostics.ts',
   'src/lib/googleLoginCheck.ts',
   'src/lib/oauthErrors.ts',
+  'src/lib/phoneOtpChannel.ts',
   'src/server/authCore.ts',
   'src/server/firebaseAuth.ts',
   'src/server/firebaseStorage.ts',

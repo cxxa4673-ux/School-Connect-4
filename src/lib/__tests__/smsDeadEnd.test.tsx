@@ -38,6 +38,9 @@ const phone = vi.hoisted(() => ({
 
 vi.mock('../../services/phoneAuthService', () => ({
   activePhoneProvider: () => phone.provider,
+  // The hook and AuthForm read the RESOLVED provider (deployment pin included),
+  // so the mock answers both — see resolvePhoneProvider in phoneAuthService.
+  resolvePhoneProvider: () => phone.provider,
   initRecaptcha: phone.init,
   sendSmsOtp: phone.send,
   verifySmsOtp: phone.verify,

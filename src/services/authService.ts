@@ -2783,6 +2783,11 @@ export {
   verifySmsOtp as verifyPhoneOTP,
   resetPhoneOtpFlow as resetRecaptcha,
   activePhoneProvider,
+  // The channel THIS deployment will actually use (pin from PHONE_OTP_PROVIDER
+  // + availability). Anything that labels or branches on the provider must read
+  // this and not `activePhoneProvider`, or a pinned SMS channel is displayed as
+  // "Firebase SMS" and the reCAPTCHA verifier is built for nothing.
+  resolvePhoneProvider,
   isPhoneOtpUsable,
   phoneOtpPendingFor,
   normalizePhoneE164,

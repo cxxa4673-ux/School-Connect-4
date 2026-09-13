@@ -48,6 +48,7 @@ import type {
 import type { GoogleLoginCheckReport } from '../lib/googleCheckTypes';
 import { runGoogleLoginCheck } from './googleLoginCheck';
 import { verify2FactorCredentials, verifyTwilioCredentials } from './smsSender';
+import { describePhoneOtpChannel, normalizePhoneOtpChannel } from '../lib/phoneOtpChannel';
 
 export type { AuthDiagnostics, ChannelCheck, ChannelName, ChannelVerdict, ClientFlags };
 
@@ -67,6 +68,10 @@ export interface AuthDiagConfig {
   twilioFrom?: string;
   /** 2Factor.in API key (Indian OTP gateway — server-side SMS sender). */
   twofactorApiKey?: string;
+  /** Raw PHONE_OTP_PROVIDER value: which channel the phone form should prefer.
+   *  Reported on the sms row, because "the sender works" and "the app uses it"
+   *  are different facts (see phoneChannelSelectionNote). */
+  phoneOtpProvider?: string;
   /** Region the app's users are in (default +91). Firebase's SMS region policy
    *  is per-region, so the probe must use the region that actually matters. */
   smsDefaultCountryCode?: string;
@@ -300,8 +305,52 @@ export async function checkEmailChannel(cfg: AuthDiagConfig): Promise<ChannelChe
  * the request is rejected before any SMS is sent, but the error code still tells
  * us whether the provider exists (`OPERATION_NOT_ALLOWED` = off) or is on and
  * merely refused our fake token (`INVALID_TEMPORARY_PROOF` / captcha errors).
+ *
+ * WHAT THIS ROW ALSO HAS TO ANSWER (2026-09-13): "OTP call par aa raha hai, SMS
+ * par nahi — code ki galti hai ya provider ki?" A sender that WORKS and an app
+ * that USES it are two different facts, and this row used to report only the
+ * first. A deployment with a healthy 2Factor key still texts nobody from it when
+ * the login card defaults to Firebase, because on that path GOOGLE picks the
+ * channel — SMS, an invisible reCAPTCHA challenge, or a voice call — and no
+ * Firebase setting changes that. So every verdict here is followed by which
+ * channel the phone form will actually take, and by the pin that fixes it
+ * (`PHONE_OTP_PROVIDER=sms`). See src/lib/phoneOtpChannel.ts.
  */
 export async function checkSmsChannel(cfg: AuthDiagConfig): Promise<ChannelCheck> {
+  const res = await smsChannelVerdict(cfg);
+  const note = phoneChannelSelectionNote(cfg);
+  return note ? { ...res, fix: [...res.fix, note] } : res;
+}
+
+/**
+ * One line for the sms row: which channel the login card will use, and what to
+ * set if that is not the one the owner expects. `null` when the app is already
+ * pinned to a channel that can deliver (nothing to explain).
+ */
+function phoneChannelSelectionNote(cfg: AuthDiagConfig): string | null {
+  const pinned = normalizePhoneOtpChannel(cfg.phoneOtpProvider);
+  const serverSenderReady = Boolean(
+    cfg.twofactorApiKey || (cfg.twilioSid && cfg.twilioToken && cfg.twilioFrom)
+  );
+  if (pinned === 'server') {
+    return serverSenderReady
+      ? 'Phone form PINNED hai: ' +
+          describePhoneOtpChannel('server') +
+          ' — code SMS hi jayega (sender fail ho tabhi app doosre channel par jayega).'
+      : 'PHONE_OTP_PROVIDER=sms pin set hai, lekin is server par koi SMS sender (TWOFACTOR_API_KEY / TWILIO_*) nahi mila — app Firebase/Supabase par wapas chala jayega. Pehle sender set karo.';
+  }
+  if (pinned) return 'Phone form is channel par PINNED hai: ' + describePhoneOtpChannel(pinned) + '.';
+  if (!serverSenderReady) return null;
+  return (
+    'NOTE: sender kaam kar raha hai, par phone form default order me ' +
+    describePhoneOtpChannel(cfg.firebaseApiKey ? 'firebase' : null) +
+    ' use karega. Google channel khud chunta hai (SMS / reCAPTCHA / voice CALL) — ye "OTP call par aa gaya" ' +
+    'ka standard reason hai, code ki galti nahi. SMS guaranteed chahiye: Vercel → Settings → Environment ' +
+    'Variables → PHONE_OTP_PROVIDER=sms → Redeploy.'
+  );
+}
+
+async function smsChannelVerdict(cfg: AuthDiagConfig): Promise<ChannelCheck> {
   const doFetch = cfg.fetchImpl || fetch;
   const timeoutMs = cfg.timeoutMs ?? 8000;
   const base = { channel: 'sms' as const, label: 'Mobile OTP (SMS code)' };
