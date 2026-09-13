@@ -119,6 +119,27 @@ jaata hai, kisi ko button nahi dabana, aur call-fallback ka moka hi nahi bachta.
 apne aap chhup jaata hai (provider already `server`). `?dev=1` kholne par button ke neeche ek line
 pin lagane ka exact env var bhi dikhati hai.
 
+### ⚠️ Preview deployment par `smsAvailable: false` mila, production par `true` (2026-09-13)
+
+PR #61 ke Vercel preview ko check karne par:
+
+```
+GET https://<preview>.vercel.app/api/public-config
+→ { "firebase": { … }, "smsAvailable": false }        ← preview
+GET https://school-connect-4-bvtv.vercel.app/api/public-config
+→ { "firebase": { … }, "smsAvailable": true }         ← production
+```
+
+Matlab `TWOFACTOR_API_KEY` / `SMS_PROVIDER` Vercel me **sirf Production scope** me hain. Iska asar:
+preview/branch deployments par `server` channel available hi nahi, to pin wahan silently ignore ho
+jaata hai (bilkul designed behaviour — "pin is a preference") aur test **Firebase/call par chala jaata
+hai**. So:
+
+- `PHONE_OTP_PROVIDER=sms` add karte waqt **Production + Preview (+ Development)** teeno tick karein,
+  aur `TWOFACTOR_API_KEY` / `SMS_PROVIDER` ko bhi Preview scope de dein — warna "preview par OTP
+  call par aa gaya, PR ka fix kaam nahi kar raha" jaisa galat निष्कर्ष निकलेगा।
+- Preview par `smsAvailable: false` hona bug की सूचना नहीं, env scoping की सूचना है।
+
 ## 5. Code me kya badla (is session me)
 
 - **`src/lib/phoneOtpChannel.ts`** *(new)* — ek parser + ek store; `PHONE_OTP_PROVIDER` ka matlab
