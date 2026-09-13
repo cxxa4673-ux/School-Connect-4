@@ -1,7 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mock=vi.hoisted(()=>({mode:'supabase',upsert:vi.fn(),available:true,session:true}));
 vi.mock('../config',()=>({getStorageMode:()=>mock.mode}));
-vi.mock('../supabase',()=>({getSupabase:()=>mock.available ? {from:()=>({upsert:mock.upsert}),auth:{getSession:async()=>({data:{session:mock.session?{}:null}})}}:null}));
+// `profiles` is written UPDATE-then-INSERT, never ON CONFLICT: migration 018
+// revoked its table-level SELECT and Postgres requires SELECT on the relation
+// for `INSERT … ON CONFLICT DO UPDATE`. All three verbs are the same "backend
+// write" as far as these acknowledgement cases are concerned.
+vi.mock('../supabase',()=>({getSupabase:()=>mock.available ? {from:()=>({upsert:(...a:unknown[])=>mock.upsert(...a),update:(...a:unknown[])=>({eq:()=>mock.upsert(...a)}),insert:(...a:unknown[])=>mock.upsert(...a)}),auth:{getSession:async()=>({data:{session:mock.session?{}:null}})}}:null}));
 import { upsertCollection } from '../../services/dataService';
 import { beginWrite, getWriteStatus, subscribeWriteStatus } from '../writeStatus';
 beforeEach(()=>{mock.mode='supabase';mock.available=true;mock.session=true;mock.upsert.mockReset();});
