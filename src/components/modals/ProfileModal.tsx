@@ -905,6 +905,7 @@ export const ProfileModal: React.FC = () => {
                   <label htmlFor="profile-field-1" className={labelCls}>Full Name</label>
                   <input id="profile-field-1"
                     className={inputCls}
+                    maxLength={80}
                     value={draft.name}
                     onChange={(e) => set('name', e.target.value)}
                   />
@@ -1017,7 +1018,7 @@ export const ProfileModal: React.FC = () => {
                   <div className="space-y-1.5">
                     {([
                       ['testScore', 'Test score published'],
-                      ['lowAttendance', 'Low attendance alert'],
+                      ['linkUpdates', 'Link requests accepted / declined'],
                       ['doubtRaised', 'Child raised a doubt'],
                     ] as const).map(([key, text]) => {
                       // Absent means "on", so accounts created before this field
@@ -1046,6 +1047,25 @@ export const ProfileModal: React.FC = () => {
                         </label>
                       );
                     })}
+                    {/* NH2: no attendance data source exists anywhere in the app,
+                        so a working toggle is impossible — shown disabled and
+                        labelled instead of the old placebo switch that silently
+                        did nothing when flipped. */}
+                    <label
+                      className="flex cursor-not-allowed items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2 opacity-60"
+                      title="Attendance tracking is not available yet — this alert cannot fire until the app records attendance."
+                    >
+                      <span className="text-slate-400">
+                        Low attendance alert <span className="text-[10px]">(coming soon)</span>
+                      </span>
+                      <input
+                        type="checkbox"
+                        className="h-4 w-4 accent-blue-500"
+                        checked={false}
+                        disabled
+                        aria-label="Low attendance alert (unavailable — no attendance data yet)"
+                      />
+                    </label>
                   </div>
                 </div>
               )}
@@ -1113,6 +1133,7 @@ export const ProfileModal: React.FC = () => {
                     <label htmlFor="profile-field-12" className={labelCls}>Bio</label>
                     <textarea id="profile-field-12"
                       className={`${inputCls} min-h-[72px] resize-y`}
+                      maxLength={300}
                       value={draft.bio || ''}
                       onChange={(e) => set('bio', e.target.value)}
                       placeholder="A short intro students and parents will see."
@@ -1407,9 +1428,9 @@ export const ProfileModal: React.FC = () => {
                 required
               />
               <div className="relative">
-                <input aria-label="New password (min 6 chars)"
+                <input aria-label="New password (min 8 chars, letter + number)"
                   type={showPw ? 'text' : 'password'}
-                  placeholder="New password (min 6 chars)"
+                  placeholder="New password (min 8 chars, letter + number)"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   className="w-full py-2 px-3 pr-9 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"

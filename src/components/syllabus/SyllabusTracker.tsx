@@ -10,6 +10,7 @@ export const SyllabusTracker: React.FC = () => {
     currentUser,
     currentExam,
     syllabus,
+    childMirror,
     studentSyllabusRecords,
     toggleTopicCompletion,
     updateChapterStatus,
@@ -107,6 +108,32 @@ export const SyllabusTracker: React.FC = () => {
   // 2. PARENT VIEW (Live Child Syllabus Progress)
   // ==========================================
   if (currentUser.role === 'parent') {
+    const isLocalMirror = getStorageMode() !== 'supabase';
+    // NH1: the roster is the LINK state (accepted-request codes + linked ids),
+    // never the records bucket — in local mode the parent's own per-user
+    // bucket can never hold the child's rows, so building anything from it
+    // left the selector empty and every control below fell back to the
+    // parent's own data. This mirrors ParentDashboard's roster exactly.
+    const roster: { code: string; name: string }[] = (() => {
+      const seen = new Set<string>();
+      const out: { code: string; name: string }[] = [];
+      const push = (rawCode: string | undefined, name?: string) => {
+        const code = (rawCode || '').trim().toUpperCase();
+        if (!/^SC-STU-\d+$/.test(code) || seen.has(code)) return;
+        seen.add(code);
+        out.push({ code, name: (name || '').trim() || code });
+      };
+      for (const r of currentUser.sentChildRequests || []) {
+        if (r.status === 'accepted') push(r.studentSchoolConnectId || r.childId, r.childName);
+      }
+      for (const c of currentUser.linkedChildIds || []) push(c);
+      return out;
+    })();
+    const activeCode = roster.some((r) => r.code === selectedChildId.trim().toUpperCase())
+      ? selectedChildId.trim().toUpperCase()
+      : roster[0]?.code || '';
+    const activeRosterName = roster.find((r) => r.code === activeCode)?.name || '';
+
     // linkedChildIds holds SC-ID codes — match the record's code field (the old
     // check compared codes against the internal user-id field and never hit).
     const linkedChildRecords = studentSyllabusRecords.filter((rec) =>
@@ -114,11 +141,15 @@ export const SyllabusTracker: React.FC = () => {
         (c) => c.trim().toUpperCase() === (rec.schoolConnectId || '').trim().toUpperCase()
       )
     );
-
     const activeChildRecord =
-      linkedChildRecords.find((r) => r.schoolConnectId === selectedChildId) || linkedChildRecords[0];
+      linkedChildRecords.find((r) => (r.schoolConnectId || '').trim().toUpperCase() === activeCode) || linkedChildRecords[0];
 
-    const childChapters = activeChildRecord?.chapters || syllabus;
+    // NH1: local mode reads the LINKED CHILD's on-device bucket (childMirror),
+    // exactly like ParentDashboard — the old `|| syllabus` fallback rendered
+    // the PARENT's own curriculum under the child's name. No record + no mirror
+    // rows = honest empty list, never someone else's chapters.
+    const mirrorChapters = activeCode ? childMirror[activeCode]?.syllabus || [] : [];
+    const childChapters = isLocalMirror ? mirrorChapters : activeChildRecord?.chapters || [];
     const filteredChildChapters = childChapters.filter((ch) => {
       if (selectedSubject !== 'All' && ch.subject !== selectedSubject) return false;
       return true;
@@ -130,6 +161,25 @@ export const SyllabusTracker: React.FC = () => {
       0
     );
     const childSyllabusPercent = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
+
+    // Display identity: roster (server-stamped on accept) first, then the
+    // record name, then the global fallback. Never a blank "completed by".
+    const displayChildName = (activeRosterName && activeRosterName !== activeCode ? activeRosterName : '') || activeChildRecord?.studentName || (activeCode || childDisplayName);
+    const displayChildFirst = displayChildName.split(' ')[0] || displayChildName;
+    // Local subject cards derive from the mirrored chapters (the record's
+    // subjectProgress only exists in Supabase mode).
+    const localSubjectStats = (sub: string) => {
+      let total = 0;
+      let done = 0;
+      for (const ch of childChapters) {
+        if (ch.subject !== sub) continue;
+        for (const t of ch.topics || []) {
+          total += 1;
+          if (t.completed) done += 1;
+        }
+      }
+      return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+    };
 
     return (
       <div className="space-y-6 max-w-7xl mx-auto pb-12">
@@ -150,7 +200,7 @@ export const SyllabusTracker: React.FC = () => {
               </span>
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
-              {activeChildRecord?.studentName || childDisplayName}'s Academic Syllabus Tracker
+              {displayChildName}'s Academic Syllabus Tracker
             </h1>
             <p className="text-xs text-slate-300">
               Real-time chapter completion, micro-topic milestones, and subject preparedness for {activeChildRecord?.targetExam || examTargetLabel(currentExam)}.
@@ -168,25 +218,49 @@ export const SyllabusTracker: React.FC = () => {
           </div>
         </div>
 
+        {/* NH1: unlinked parents get a link prompt, never the parent's own curriculum. */}
+        {roster.length === 0 && (
+          <div className="flex flex-wrap items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs rounded-xl px-4 py-3">
+            <span className="font-semibold">No child linked yet —</span>
+            <button
+              onClick={() => setCurrentView('parent-link')}
+              className="font-bold underline underline-offset-2 hover:text-amber-100"
+            >
+              Link your child
+            </button>
+            <span>to start monitoring their syllabus progress.</span>
+          </div>
+        )}
+
         {/* Child Selector & Quick Actions */}
         <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-slate-400">Monitoring Student:</span>
             <div className="flex items-center gap-2">
-              {linkedChildRecords.map((child) => (
+              {roster.length === 0 ? (
                 <button
-                  key={child.studentId}
-                  onClick={() => setSelectedChildId(child.schoolConnectId)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 transition ${
-                    selectedChildId === child.schoolConnectId
-                      ? 'bg-emerald-600 text-white shadow-sm'
-                      : 'bg-slate-800 text-slate-400 hover:text-slate-200'
-                  }`}
+                  onClick={() => setCurrentView('parent-link')}
+                  className="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 transition bg-emerald-600 text-white shadow-sm hover:bg-emerald-500"
                 >
                   <User className="w-3.5 h-3.5" />
-                  <span>{child.studentName} ({child.schoolConnectId})</span>
+                  <span>Link a child</span>
                 </button>
-              ))}
+              ) : (
+                roster.map((child) => (
+                  <button
+                    key={child.code}
+                    onClick={() => setSelectedChildId(child.code)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 transition ${
+                      activeCode === child.code
+                        ? 'bg-emerald-600 text-white shadow-sm'
+                        : 'bg-slate-800 text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    <User className="w-3.5 h-3.5" />
+                    <span>{child.name} ({child.code})</span>
+                  </button>
+                ))
+              )}
             </div>
           </div>
 
@@ -194,20 +268,20 @@ export const SyllabusTracker: React.FC = () => {
             <button
               onClick={async () => {
                 setChatError(null);
-                if (!activeChildRecord) {
+                if (!activeCode) {
                   setChatError('Link a child first — there is nobody to chat with yet.');
                   return;
                 }
                 const res = await openDirectChat(
-                  activeChildRecord.schoolConnectId,
-                  activeChildRecord.studentName
+                  activeCode,
+                  displayChildName
                 );
                 if (!res.ok) setChatError(res.message);
               }}
               className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition"
             >
               <MessageSquare className="w-4 h-4" />
-              <span>Chat with {activeChildRecord?.studentName?.split(' ')[0] || 'Child'}</span>
+              <span>Chat with {displayChildFirst}</span>
             </button>
             {chatError && <span className="text-[11px] text-rose-300">{chatError}</span>}
           </div>
@@ -216,8 +290,13 @@ export const SyllabusTracker: React.FC = () => {
         {/* Subject Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           {(['Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => {
+            // NH1: local cards derive from the child's mirrored chapters — the
+            // record's subjectProgress only exists with a live server.
+            const local = isLocalMirror ? localSubjectStats(sub) : null;
             const subData = activeChildRecord?.subjectProgress[sub];
-            const pct = subData?.percentage || 0;
+            const pct = local ? local.pct : subData?.percentage || 0;
+            const doneCount = local ? local.done : subData?.completedTopics || 0;
+            const totalCount = local ? local.total : subData?.totalTopics || 0;
             return (
               <div key={sub} className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
                 <div className="flex items-center justify-between">
@@ -231,7 +310,7 @@ export const SyllabusTracker: React.FC = () => {
                   />
                 </div>
                 <div className="flex justify-between text-[11px] text-slate-400 pt-1">
-                  <span>{subData?.completedTopics || 0} of {subData?.totalTopics || 0} topics</span>
+                  <span>{doneCount} of {totalCount} topics</span>
                   <span className="text-slate-500">{subData?.lastActiveDate ? `Active: ${subData.lastActiveDate}` : 'Not started yet'}</span>
                 </div>
               </div>
@@ -296,7 +375,7 @@ export const SyllabusTracker: React.FC = () => {
                       <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">
                         <span>Weightage: <strong className="text-amber-400">{ch.weightagePercent ?? '—'}%{ch.expectedQuestions != null ? ` (${ch.expectedQuestions} Qs)` : ''}</strong></span>
                         <span>•</span>
-                        <span>{completedCount}/{totalInChapter} topics completed by {activeChildRecord?.studentName?.split(' ')[0]}</span>
+                        <span>{completedCount}/{totalInChapter} topics completed by {displayChildFirst}</span>
                       </div>
                     </div>
                   </div>
@@ -376,6 +455,22 @@ export const SyllabusTracker: React.FC = () => {
               </div>
             );
           })}
+          {/* NH1: honest empty states — never a blank screen, never another user's chapters. */}
+          {filteredChildChapters.length === 0 && (
+            <div className="rounded-xl bg-slate-900 border border-slate-800 px-4 py-8 text-center">
+              <BookOpen className="w-6 h-6 text-slate-600 mx-auto mb-2" />
+              <p className="text-sm font-bold text-slate-300">
+                {roster.length === 0
+                  ? 'No child linked yet'
+                  : `No ${selectedSubject === 'All' ? '' : `${selectedSubject} `}chapters to show yet`}
+              </p>
+              <p className="text-xs text-slate-500 mt-1">
+                {roster.length === 0
+                  ? 'Link your child to start monitoring their syllabus progress.'
+                  : `Once ${displayChildFirst} starts tracking on this device, their chapters will appear here.`}
+              </p>
+            </div>
+          )}
         </div>
       </div>
     );

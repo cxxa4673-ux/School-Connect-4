@@ -170,6 +170,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
   const [resPrice, setResPrice] = useState('Free');
   const [resType, setResType] = useState<'Notes' | 'Course' | 'Test Series' | 'Formula Sheet' | 'Practice Set'>('Notes');
   const [showAddResource, setShowAddResource] = useState(false);
+  // F11: submitting-guard — bina iske tez double-click par do paper bante the.
+  const [isPublishing, setIsPublishing] = useState(false);
 
   const toggleQuestionSelection = (qid: string) => {
     setSelectedQuestionIds((prev) =>
@@ -179,13 +181,16 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
 
   const handleCreateTest = (e: React.FormEvent) => {
     e.preventDefault();
+    if (isPublishing) return;
     const chosen = questions.filter((q) => selectedQuestionIds.includes(q.id));
     if (!testTitle.trim() || chosen.length === 0) {
       setCreateTestMsg('⚠️ Enter a title and select at least 1 question.');
       return;
     }
+    setIsPublishing(true);
     const test: Test = {
-      id: `test_fac_${Date.now()}`,
+      // F11: random suffix — same-ms double submit par bhi id kabhi collide na ho.
+      id: `test_fac_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
       title: testTitle.trim(),
       durationMinutes: testDuration,
       totalMarks: testMarks,
@@ -207,7 +212,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     setTestTitle('');
     setSelectedQuestionIds([]);
     setShowAddResource(false);
-    setTimeout(() => setCreateTestMsg(null), 4000);
+    setTimeout(() => {
+      setCreateTestMsg(null);
+      setIsPublishing(false);
+    }, 4000);
   };
 
   const handleAddResource = (e: React.FormEvent) => {
@@ -870,8 +878,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             </div>
 
             {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
-            <AnimatedButton type="submit" className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs">
-              Publish Test to Test Series
+            <AnimatedButton
+              type="submit"
+              disabled={isPublishing}
+              className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {isPublishing ? 'Publishing…' : 'Publish Test to Test Series'}
             </AnimatedButton>
           </form>
 

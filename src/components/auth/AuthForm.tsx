@@ -111,7 +111,6 @@ export const AuthForm: React.FC<{
   const [teacherQual, setTeacherQual] = useState('');
   const [teacherExp, setTeacherExp] = useState('');
   const [parentChildId, setParentChildId] = useState('');
-  const [parentMsg, setParentMsg] = useState('');
   // H14: a parent account without a child is a dead dashboard. Signup used to
   // sail through with the child-ID box silently empty — now it takes an
   // explicit "Skip for now" so nobody drifts past verification unlinked.
@@ -339,7 +338,8 @@ export const AuthForm: React.FC<{
         if (selectedRole === 'parent' && parentChildId.trim()) {
           try {
             localStorage.setItem('sc_pending_child_link', parentChildId.trim().toUpperCase());
-            setParentMsg('Child ID saved — press Link ID on your dashboard to send the request.');
+            // NH8: no setParentMsg here — the signup form unmounts immediately
+            // and the confirmation lives on the verify screen above instead.
           } catch { /* private mode: parent can retype the ID */ }
         }
 
@@ -669,6 +669,16 @@ export const AuthForm: React.FC<{
             </p>
           </div>
         </div>
+
+        {/* NH8: the "Child ID saved" confirmation used to be set on the signup
+            form a split-second before this screen replaced it, so no parent
+            ever saw it. It now lives here — the screen they actually wait on. */}
+        {selectedRole === 'parent' && parentChildId.trim() && (
+          <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 text-xs leading-relaxed">
+            Child ID <strong className="font-mono">{parentChildId.trim().toUpperCase()}</strong> saved — after
+            verifying, press <strong>Link ID</strong> on your Parent Mirror dashboard to send the request.
+          </div>
+        )}
 
         {devOtp && (
           <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs flex items-center justify-between gap-2">
@@ -1252,9 +1262,9 @@ export const AuthForm: React.FC<{
             <label className="block text-slate-400 mb-1 text-xs">New Password</label>
             <div className="relative">
               <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input aria-label="New password (min 6 characters)"
+              <input aria-label="New password (min 8 chars, letter + number)"
                 type={showPassword ? 'text' : 'password'}
-                placeholder="New password (min 6 characters)"
+                placeholder="New password (min 8 chars, letter + number)"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 className={inputCls + ' pl-9 pr-10'}
@@ -1452,6 +1462,7 @@ export const AuthForm: React.FC<{
             {entryType === 'independent' && (
               <input aria-label="Full Name"
                 type="text"
+                maxLength={80}
                 placeholder="Full Name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -1485,8 +1496,10 @@ export const AuthForm: React.FC<{
               </>
             )}
 
-            {/* Parent: add child by unique ID (link request) */}
-            {entryType === 'independent' && selectedRole === 'parent' && (
+            {/* Parent: add child by unique ID (link request). NH7: entry-type
+                independent — institution-entry parents get the same box (the
+                validation + dashboard stash below never depended on entryType). */}
+            {selectedRole === 'parent' && (
               <div className="space-y-1.5">
                 <div className="relative">
                   <Hash className="w-4 h-4 text-emerald-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -1512,7 +1525,6 @@ export const AuthForm: React.FC<{
                     </button>
                   )
                 )}
-                {parentMsg && <p className={`text-[11px] ${parentMsg.toLowerCase().includes('sent') ? 'text-emerald-300' : 'text-amber-300'}`}>{parentMsg}</p>}
               </div>
             )}
           </>
@@ -1534,9 +1546,9 @@ export const AuthForm: React.FC<{
 
         <div className="relative">
           <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input aria-label="Password (min 6 chars)"
+          <input aria-label="Password (min 8 chars, letter + number)"
             type={showPassword ? 'text' : 'password'}
-            placeholder="Password (min 6 chars)"
+            placeholder="Password (min 8 chars, letter + number)"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className={inputCls + ' pl-9 pr-10'}

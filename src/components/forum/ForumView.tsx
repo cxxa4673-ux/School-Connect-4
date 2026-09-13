@@ -471,7 +471,14 @@ export const ForumView: React.FC = () => {
                 {isParent ? (
                   <p className="text-xs text-slate-400 bg-slate-800/60 border border-slate-700 rounded-xl px-4 py-3 leading-relaxed">
                     You’re reading along as a parent — only students and faculty can post answers here. To discuss
-                    this thread, open your teacher chat from the Parent Mirror dashboard.
+                    this thread, open{' '}
+                    <button
+                      onClick={() => setCurrentView('doubt-chat')}
+                      className="font-bold text-emerald-300 hover:text-emerald-200 underline underline-offset-2"
+                    >
+                      Chat → Add Teacher
+                    </button>{' '}
+                    and message your child’s teacher.
                   </p>
                 ) : (
                   <div className="flex flex-col sm:flex-row gap-2 pt-1">

@@ -122,7 +122,12 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
 
   const handleCreateBatch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!batchName.trim()) return;
+    // F7: the bare `return` left an empty submit looking broken-but-silent.
+    if (!batchName.trim()) {
+      setBatchMsg('⚠️ Enter a batch name first.');
+      setTimeout(() => setBatchMsg(null), 3500);
+      return;
+    }
     const newBatch = {
       id: `batch_fac_${Date.now()}`,
       institutionId: institution.id,

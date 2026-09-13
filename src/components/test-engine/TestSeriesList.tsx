@@ -5,7 +5,10 @@ import { Play, Search } from 'lucide-react';
 import { PageLoadFade, AnimatedButton, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 
 export const TestSeriesList: React.FC = () => {
-  const { tests, startCBTTest } = useApp();
+  const { tests, startCBTTest, currentUser, setCurrentView } = useApp();
+  // NH4: a parent can open this screen via URL even though it is not in the
+  // sidebar — the old Start buttons silently bounced back to the dashboard.
+  const isParent = currentUser.role === 'parent';
 
   const [selectedType, setSelectedType] = useState<'All' | 'Full Mock' | 'Chapter Test' | 'PYQ Paper' | 'AI Booster'>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -42,18 +45,41 @@ export const TestSeriesList: React.FC = () => {
 
         <div className="flex items-center gap-2">
           {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95, stiffness 400) */}
-          <AnimatedButton
-            onClick={() => {
-              const fullMock = tests.find((t) => t.testType === 'Full Mock') || tests[0];
-              startCBTTest(fullMock);
-            }}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-600/30"
-          >
-            <Play className="w-4 h-4 fill-white" />
-            <span>Launch Quick Mock Test</span>
-          </AnimatedButton>
+          {isParent ? (
+            <AnimatedButton
+              onClick={() => setCurrentView('parent-mirror')}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md shadow-emerald-600/30"
+            >
+              <span>View Child's Results</span>
+            </AnimatedButton>
+          ) : (
+            <AnimatedButton
+              onClick={() => {
+                const fullMock = tests.find((t) => t.testType === 'Full Mock') || tests[0];
+                startCBTTest(fullMock);
+              }}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-600/30"
+            >
+              <Play className="w-4 h-4 fill-white" />
+              <span>Launch Quick Mock Test</span>
+            </AnimatedButton>
+          )}
         </div>
       </div>
+
+      {/* NH4: role-note — tests are taken from the child's login; the scorecards live on the Parent Mirror. */}
+      {isParent && (
+        <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-100 leading-relaxed">
+          You’re signed in as a parent — mock tests are taken from your child’s login, so there’s nothing to start
+          here. Review their scorecards and AI diagnostics on the{' '}
+          <button
+            onClick={() => setCurrentView('parent-mirror')}
+            className="font-bold underline underline-offset-2 hover:text-emerald-50"
+          >
+            Parent Mirror dashboard
+          </button>.
+        </div>
+      )}
 
       {/* Filter & Search Bar */}
       <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -138,17 +164,26 @@ export const TestSeriesList: React.FC = () => {
                 </div>
 
                 {/* ✨ Animation: spring start button (hover 1.05 / tap 0.95) */}
-                <AnimatedButton
-                  onClick={() => startCBTTest(test)}
-                  className={`w-full py-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-2 shadow-md ${
-                    isAIBooster
-                      ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/20'
-                      : 'bg-blue-600 hover:bg-blue-500 text-white shadow-blue-600/30'
-                  }`}
-                >
-                  <Play className={`w-3.5 h-3.5 ${isAIBooster ? 'fill-slate-950' : 'fill-white'}`} />
-                  <span>Start CBT Test</span>
-                </AnimatedButton>
+                {isParent ? (
+                  <AnimatedButton
+                    onClick={() => setCurrentView('parent-mirror')}
+                    className="w-full py-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-2 shadow-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300"
+                  >
+                    <span>View Child's Results</span>
+                  </AnimatedButton>
+                ) : (
+                  <AnimatedButton
+                    onClick={() => startCBTTest(test)}
+                    className={`w-full py-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-2 shadow-md ${
+                      isAIBooster
+                        ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/20'
+                        : 'bg-blue-600 hover:bg-blue-500 text-white shadow-blue-600/30'
+                    }`}
+                  >
+                    <Play className={`w-3.5 h-3.5 ${isAIBooster ? 'fill-slate-950' : 'fill-white'}`} />
+                    <span>Start CBT Test</span>
+                  </AnimatedButton>
+                )}
               </div>
             </AnimatedCard>
             </StaggerItem>
