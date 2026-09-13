@@ -62,7 +62,6 @@ vi.mock('../../services/authService', () => ({
   signin: vi.fn(),
   signout: mocks.signout,
   signInWithGoogle: vi.fn(),
-  signInWithGithub: vi.fn(),
   restoreLocalSession: vi.fn(() => null),
   hasLocalFallbackSession: vi.fn(() => false),
   markSessionSupabaseBacked: vi.fn(),

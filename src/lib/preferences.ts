@@ -21,7 +21,7 @@
 import { useState, useEffect } from 'react';
 import { storage, STORES } from './storage';
 import { getSupabase } from './supabase';
-import { isMissingColumnError } from '../services/dataService';
+import { isMissingColumnError, isGrantRejection, isFunctionMissingError } from '../services/dataService';
 
 // Preference keys
 export const PREF_KEYS = {
@@ -284,6 +284,65 @@ class PreferencesManager {
       const { data: sessionData } = await supabase.auth.getSession();
       if (!sessionData.session) return;
 
+      const serverPrefs = await this.readServerPreferences(supabase, userId);
+      if (!serverPrefs) return;
+
+      // Merge: server wins if it's newer
+      const serverTime = serverPrefs.lastUpdatedAt || 0;
+      const localTime = this.preferences.lastUpdatedAt || 0;
+
+      if (serverTime > localTime) {
+        this.preferences = { ...DEFAULT_PREFERENCES, ...serverPrefs };
+        await this.saveToLocal();
+        this.notifyListeners();
+        console.info('[prefs] Synced from server (newer)');
+      }
+    } catch (error) {
+      console.warn('[prefs] Server sync failed:', error);
+    }
+  }
+
+  /**
+   * Read this account's `profiles.preferences` — or null when there is nothing
+   * to read (no row yet, no column yet, or the column is not readable).
+   *
+   * Migration 018 revoked table-level SELECT on `profiles` for `authenticated`
+   * and granted back only the public directory columns, so a direct
+   * `select('preferences')` is refused with
+   *
+   *     42501 permission denied for table profiles
+   *
+   * Own-row reads go through the SECURITY DEFINER `get_my_profile()` RPC that
+   * the same migration added: it returns the caller's FULL row and nobody
+   * else's. The direct read is kept as the fallback for a database that has not
+   * applied 018, where the RPC does not exist yet.
+   */
+  private async readServerPreferences(
+    supabase: NonNullable<ReturnType<typeof getSupabase>>,
+    userId: string
+  ): Promise<Partial<UserPreferences> | null> {
+    // 1. Own-row RPC (migration 018) — the only path that can see `preferences`
+    //    on a locked-down database.
+    try {
+      const { data, error } = await supabase.rpc('get_my_profile');
+      if (!error) {
+        const row = data as Record<string, unknown> | null;
+        const prefs = row?.preferences as Partial<UserPreferences> | undefined;
+        return prefs && typeof prefs === 'object' ? prefs : null;
+      }
+      // Anything but "no such function" means the RPC exists and answered; there
+      // is no better source, so do not fire the direct read as well.
+      if (!isFunctionMissingError(error)) {
+        if (isGrantRejection(error.message)) return null;
+        console.warn('[prefs] get_my_profile failed:', error.message);
+        return null;
+      }
+    } catch {
+      /* fall through to the direct read */
+    }
+
+    // 2. Direct own-row read (databases without migration 018).
+    try {
       const { data, error } = await supabase
         .from('profiles')
         .select('preferences')
@@ -294,27 +353,22 @@ class PreferencesManager {
         // The `preferences` column is added by migration 020; on a project that
         // has not applied it yet the column is absent, so the sync can never
         // work — treat it as "no server prefs yet" instead of a hard error.
-        if (isMissingColumnError(error.message, 'preferences')) return;
+        if (isMissingColumnError(error.message, 'preferences')) return null;
+        // Column-level grants (migration 018) hide it — same thing: no server
+        // prefs reachable, and no point alarming anyone about a setting that
+        // still works locally.
+        if (isGrantRejection(error.message)) return null;
         console.warn('[prefs] Failed to sync from server:', error);
-        return;
+        return null;
       }
 
-      if (data?.preferences) {
-        const serverPrefs = data.preferences as Partial<UserPreferences>;
-        
-        // Merge: server wins if it's newer
-        const serverTime = serverPrefs.lastUpdatedAt || 0;
-        const localTime = this.preferences.lastUpdatedAt || 0;
-
-        if (serverTime > localTime) {
-          this.preferences = { ...DEFAULT_PREFERENCES, ...serverPrefs };
-          await this.saveToLocal();
-          this.notifyListeners();
-          console.info('[prefs] Synced from server (newer)');
-        }
-      }
+      const prefs = (data as Record<string, unknown> | null)?.preferences as
+        | Partial<UserPreferences>
+        | undefined;
+      return prefs && typeof prefs === 'object' ? prefs : null;
     } catch (error) {
       console.warn('[prefs] Server sync failed:', error);
+      return null;
     }
   }
 

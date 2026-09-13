@@ -30,10 +30,14 @@ const phone = vi.hoisted(() => ({
 
 vi.mock('../../services/phoneAuthService', () => ({
   activePhoneProvider: () => phone.provider,
+  // The hook asks for the RESOLVED provider (deployment pin included), so the
+  // mock has to answer that too — see resolvePhoneProvider in phoneAuthService.
+  resolvePhoneProvider: () => phone.provider,
   initRecaptcha: phone.init,
   sendSmsOtp: phone.send,
   verifySmsOtp: phone.verify,
   resetPhoneOtpFlow: phone.reset,
+  setPhoneOtpProviderPreference: vi.fn(),
 }));
 
 import { AppProvider } from '../../context/AppContext';

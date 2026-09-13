@@ -21,6 +21,31 @@
  */
 
 import { configuredValue } from './envValue';
+import {
+  getPhoneOtpChannelPreference,
+  normalizePhoneOtpChannel,
+  resetPhoneOtpChannelPreference,
+  setPhoneOtpChannelPreference,
+  type PhoneOtpChannel,
+} from './phoneOtpChannel';
+
+// ---------------------------------------------------------------------------
+// PHONE-OTP CHANNEL PREFERENCE (PHONE_OTP_PROVIDER on the server, optional
+// VITE_PHONE_OTP_PROVIDER in the bundle)
+//
+// Read once at module load, and this is the ONLY place either name is touched.
+// WHY it exists at all: with Firebase Phone Auth, Google — not this app — picks
+// the delivery channel (SMS or an automated voice call), and in India the SMS
+// leg is commonly filtered by operators, so users hear "OTP call par aa raha
+// hai". Pinning `sms` routes the code through the server's own sender, which
+// texts. `resolvePhoneProvider()` in phoneAuthService is the consumer;
+// src/lib/phoneOtpChannel.ts holds the value (not this module) so tests and the
+// server can share one rule.
+// ---------------------------------------------------------------------------
+const bakedPhoneOtpChannel: PhoneOtpChannel | null = normalizePhoneOtpChannel(
+  configuredValue(import.meta.env?.VITE_PHONE_OTP_PROVIDER as string | undefined)
+);
+if (bakedPhoneOtpChannel) setPhoneOtpChannelPreference(bakedPhoneOtpChannel);
 
 // ---------------------------------------------------------------------------
 // RUNTIME PUBLIC CONFIG (fetched from the server at boot)
@@ -51,6 +76,12 @@ interface RuntimePublicConfig {
   }>;
   /** True when the server can text an SMS (Twilio or 2Factor wired up). */
   smsAvailable?: boolean;
+  /**
+   * Which phone-OTP channel the deployment pins (server's own SMS sender vs
+   * Firebase). Comes from `PHONE_OTP_PROVIDER` server-side, so the browser does
+   * not need a VITE_ var at build time. See src/lib/phoneOtpChannel.ts.
+   */
+  phoneOtpProvider?: string;
 }
 
 let runtimeConfig: RuntimePublicConfig = {};
@@ -76,6 +107,14 @@ export function applyRuntimeConfig(cfg: Partial<RuntimePublicConfig> | null | un
   if (cfg.supabaseUrl && typeof cfg.supabaseUrl === 'string') next.supabaseUrl = cfg.supabaseUrl.trim();
   if (cfg.supabaseAnonKey && typeof cfg.supabaseAnonKey === 'string') next.supabaseAnonKey = cfg.supabaseAnonKey.trim();
   if (typeof cfg.smsAvailable === 'boolean') next.smsAvailable = cfg.smsAvailable;
+  if (typeof cfg.phoneOtpProvider === 'string') {
+    // Normalised before it is stored, so a typo in Vercel cannot put the client
+    // and the server on different channels; an unusable value changes nothing.
+    // Same rule as every other value here: a VITE_ value baked into the bundle
+    // wins, the runtime layer only fills the gap.
+    const pref = normalizePhoneOtpChannel(cfg.phoneOtpProvider);
+    if (pref && getPhoneOtpChannelPreference() === null) setPhoneOtpChannelPreference(pref);
+  }
   if (cfg.firebase && typeof cfg.firebase === 'object') {
     next.firebase = { ...(next.firebase || {}) };
     for (const [k, v] of Object.entries(cfg.firebase)) {
@@ -100,6 +139,10 @@ export function resetRuntimeConfig(): void {
   runtimeConfig = {};
   runtimeConfigLoaded = false;
   backendMissing = false;
+  // The phone channel lives in src/lib/phoneOtpChannel, not in this module, so
+  // a test that forgets the runtime config must forget the pin with it —
+  // otherwise the next case silently inherits the previous one's channel.
+  resetPhoneOtpChannelPreference();
 }
 
 /**

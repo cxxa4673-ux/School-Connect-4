@@ -44,7 +44,7 @@ import {
   TeacherDirectoryItem,
   StudentParentDirectoryItem,
 } from '../data/mockData';
-import { signup, signin, signout, signInWithGoogle, signInWithGithub, restoreLocalSession, clearSession, ensureProfile, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, patchLocalProfileById, hasLocalFallbackSession, markSessionSupabaseBacked, upgradeLocalSessionToSupabase, SignupPayload, AuthResult } from '../services/authService';
+import { signup, signin, signout, signInWithGoogle, restoreLocalSession, clearSession, ensureProfile, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, patchLocalProfileById, hasLocalFallbackSession, markSessionSupabaseBacked, upgradeLocalSessionToSupabase, SignupPayload, AuthResult } from '../services/authService';
 import { requestParentLink, respondParentLink, cancelParentLink, unlinkParentLink } from '../services/parentLinkService';
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService } from '../services/notificationService';
@@ -225,7 +225,6 @@ interface AppContextType {
   /** Push a successful AuthResult (password / Google / email code / login OTP) into app state. */
   applyAuthResult: (result: AuthResult) => void;
   loginWithGoogle: () => Promise<AuthResult>;
-  loginWithGithub: () => Promise<AuthResult>;
   logoutAccount: () => Promise<void>;
   // Onboarding: true after a brand-new Google sign-in so the app asks role/class
   // before dropping the user on a role-specific dashboard.
@@ -2941,19 +2940,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return result;
   };
 
-  const loginWithGithub = async (): Promise<AuthResult> => {
-    const result = await signInWithGithub();
-    if (result.ok && result.user) {
-      applyAuthResult(result);
-      if (!isOnboardingComplete(result.user.id)) {
-        setNeedsOnboarding(true);
-      }
-      routeToRoleHome(result.user.role);
-      trackEvent('login', { method: 'github' });
-    }
-    return result;
-  };
-
   // Finish onboarding after Google sign-in: persist the chosen role/class and
   // route to the matching dashboard.
   const completeOnboarding = (data: {
@@ -5520,7 +5506,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         loginAccount,
         applyAuthResult,
         loginWithGoogle,
-        loginWithGithub,
         logoutAccount,
         needsOnboarding,
         completeOnboarding,

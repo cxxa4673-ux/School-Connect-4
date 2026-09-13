@@ -22,12 +22,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 // surface; they re-export the implementations below without wrapping them, so
 // there is still exactly one place where a reCAPTCHA verifier is built.
 import {
-  activePhoneProvider,
   initRecaptcha,
   resetRecaptcha,
+  resolvePhoneProvider,
   sendPhoneOTP,
   verifyPhoneOTP,
   type PhoneOtpProvider,
+  type PhoneOtpSendResult,
   type PhoneOtpVerifyResult,
 } from '../services/authService';
 import { getStorageMode } from './config';
@@ -54,12 +55,20 @@ export interface PhoneOtpController {
   error: string;
   /** The normalised number a code is pending for (display, not the raw input). */
   sentTo: string;
+  /**
+   * True when the last send failed because NO channel on this deployment can
+   * text (provider dead + every fallback dead/unavailable). The form renders
+   * the owner setup guide for this state — for everyone else a retry makes
+   * sense, so the guide stays hidden.
+   */
+  sendUnavailable: boolean;
   /** Demo/local mode only: the minted code for the "demo inbox" chip. */
   devOtp: string;
   isBusy: boolean;
   cooldownSec: number;
   canSubmitCode: boolean;
-  send: () => Promise<void>;
+  /** Resolves with the send result (the UI decides what a failure means for it). */
+  send: () => Promise<PhoneOtpSendResult>;
   verify: () => Promise<void>;
   reset: () => void;
 }
@@ -76,9 +85,15 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
   const [error, setError] = useState('');
   const [cooldownSec, setCooldownSec] = useState(0);
   const [sentTo, setSentTo] = useState('');
+  const [sendUnavailable, setSendUnavailable] = useState(false);
   const [devOtp, setDevOtp] = useState('');
 
-  const provider = activePhoneProvider() ?? (getStorageMode() === 'local' ? 'local' : null);
+  // `resolvePhoneProvider`, not `activePhoneProvider`: when the deployment pins
+  // the SMS channel (PHONE_OTP_PROVIDER=sms) the flow must not initialise a
+  // reCAPTCHA verifier or label itself "Firebase SMS" — that provider is not
+  // being used, and a stale label is how "SMS kyun nahi aaya" becomes a
+  // half-hour of reading Firebase logs.
+  const provider = resolvePhoneProvider() ?? (getStorageMode() === 'local' ? 'local' : null);
   const busy = status === 'sending' || status === 'verifying';
 
   // Latest values for callbacks that outlive a render (the interval, the
@@ -153,9 +168,12 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
   }, [safeSet]);
 
   const send = useCallback(async () => {
-    if (statusRef.current === 'sending') return;
+    // Concurrent guard: the button is disabled while busy, so this is belt-and-
+    // braces — answer with a no-op failure rather than `undefined`.
+    if (statusRef.current === 'sending') return { ok: false, error: 'A send is already in progress.' };
     setError('');
     setMessage('');
+    safeSet(setSendUnavailable, false);
     safeSet(setStatus, 'sending');
     const res = await sendPhoneOTP(phoneRef.current);
     if (res.ok) {
@@ -166,12 +184,16 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
       safeSet(setSentTo, res.sentTo || '');
       safeSet(setDevOtp, res.devOtp || '');
       safeSet(setCooldownSec, resendAfter);
-      return;
+      return res;
     }
     safeSet(setStatus, 'error');
     safeSet(setError, res.error || 'Could not send the code.');
+    // No channel exists on this deployment → a retry alone is a dead end; the
+    // form shows the owner setup guide alongside the error for this state.
+    safeSet(setSendUnavailable, res.providerUnavailable === true);
     safeSet(setDevOtp, '');
     safeSet(setCooldownSec, 0);
+    return res;
   }, [resendAfter, safeSet]);
 
   const verify = useCallback(async () => {
@@ -198,6 +220,7 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
     safeSet(setMessage, '');
     safeSet(setError, '');
     safeSet(setSentTo, '');
+    safeSet(setSendUnavailable, false);
     safeSet(setDevOtp, '');
     safeSet(setCooldownSec, 0);
   }, [safeSet]);
@@ -212,6 +235,7 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
     message,
     error,
     sentTo,
+    sendUnavailable,
     devOtp,
     isBusy: busy,
     cooldownSec,
