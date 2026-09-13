@@ -2372,6 +2372,26 @@ CREATE POLICY "ssr_delete_own" ON student_syllabus_records FOR DELETE
   TO authenticated
   USING (student_id = (select auth.uid())::text);
 
+-- 027 (parent mirror fix): a linked parent may SELECT the child's syllabus
+-- record. Without this the parent "Live Syllabus" query always comes back
+-- empty. Writes stay owner-only.
+DROP POLICY IF EXISTS "ssr_select_parent" ON student_syllabus_records;
+CREATE POLICY "ssr_select_parent" ON student_syllabus_records FOR SELECT
+  TO authenticated
+  USING (
+    EXISTS (
+      SELECT 1 FROM profiles p
+      WHERE p.id = (select auth.uid())::text
+        AND p.role = 'parent'
+        AND (
+          student_syllabus_records.school_connect_id = ANY (p.linked_child_ids)
+          OR student_syllabus_records.student_id IN (
+            SELECT c.id FROM profiles c WHERE c.school_connect_id = ANY (p.linked_child_ids)
+          )
+        )
+    )
+  );
+
 -- ------------------------------------------------------------
 -- 1.11 AUDIT_LOGS — audit_insert_own, audit_select_admin_or_own (2 flagged in the 2026-09-08 report)
 -- ------------------------------------------------------------

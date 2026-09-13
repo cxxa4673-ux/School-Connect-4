@@ -34,6 +34,13 @@ export interface ProgressReportResponse {
   areasNeedingSupport: string[];
   parentActionableAdvice: string;
   institutionRating: string;
+  /** Human sentence about syllabus coverage (local fallback always sends it). */
+  syllabusNote?: string;
+  /** Topic counts behind `syllabusNote` (local fallback). */
+  syllabusDone?: number;
+  syllabusTotal?: number;
+  /** 'ai' when a model wrote the report, 'local' for the data-derived fallback. */
+  source?: 'ai' | 'local' | string;
 }
 
 export interface QuestionExplanationResponse {

@@ -43,6 +43,8 @@ export interface LinkOutcome {
   message: string;
   parentPatch?: Record<string, unknown>;
   childPatch?: Record<string, unknown>;
+  /** Resolved child SC-ID (cancel/unlink paths), so the route can log it. */
+  childCode?: string;
 }
 
 const asArray = <T>(v: T[] | null | undefined): T[] => (Array.isArray(v) ? v : []);
@@ -187,5 +189,84 @@ export function planLinkResponse(
       incoming_child_requests: remaining,
       linked_child_ids: Array.from(new Set([...childLinked, parentCode].filter(Boolean))),
     },
+  };
+}
+
+/**
+ * Parent withdraws a still-pending request (the "Cancel" button on the pending
+ * list). Removes the parent's sent-entry AND the student's incoming-entry so
+ * the student never sees a stale card — and the parent may re-send afterwards
+ * (the REQUEST_PENDING guards key off these same arrays).
+ */
+export function planLinkCancel(
+  parentRow: LinkProfileRow | null,
+  childRow: LinkProfileRow | null,
+  requestId: string
+): LinkOutcome {
+  if (!parentRow) {
+    return { ok: false, code: 'PARENT_NOT_FOUND', message: 'Parent profile not found. Sign in again and retry.' };
+  }
+  const sent = asArray(parentRow.sent_child_requests);
+  const target = sent.find((r) => r.id === requestId);
+  if (!target) {
+    return { ok: false, code: 'REQUEST_NOT_FOUND', message: 'That link request no longer exists.' };
+  }
+  if (target.status === 'accepted') {
+    return { ok: false, code: 'ALREADY_LINKED', message: 'This child is already linked — use Remove to unlink instead.' };
+  }
+  const childCode = String(target.studentSchoolConnectId || target.childId || '').trim().toUpperCase();
+  return {
+    ok: true,
+    code: 'REQUEST_CANCELLED',
+    message: 'Link request withdrawn. You can send a fresh one any time.',
+    parentPatch: { sent_child_requests: sent.filter((r) => r.id !== requestId) },
+    childPatch: childRow
+      ? { incoming_child_requests: asArray(childRow.incoming_child_requests).filter((r) => r.id !== requestId) }
+      : undefined,
+    childCode: childCode || undefined,
+  };
+}
+
+/**
+ * Break an accepted link from EITHER side (parent "Remove" / student "Unlink
+ * parent"). Drops the code from both `linked_child_ids` lists and removes the
+ * accepted sent-entry, so the mirror stops showing the child and a future
+ * request starts from a clean slate (no phantom "already sent").
+ */
+export function planUnlink(
+  parentRow: LinkProfileRow | null,
+  childRow: LinkProfileRow | null,
+  childCode: string
+): LinkOutcome {
+  const cleanChild = String(childCode || '').trim().toUpperCase();
+  if (!parentRow) {
+    return { ok: false, code: 'PARENT_NOT_FOUND', message: 'Parent profile not found. Sign in again and retry.' };
+  }
+  if (!cleanChild) {
+    return { ok: false, code: 'BAD_REQUEST', message: 'A child ID is required.' };
+  }
+  const linked = asArray(parentRow.linked_child_ids);
+  const hadLink = linked.some((c) => String(c).trim().toUpperCase() === cleanChild);
+  const parentCode = String(parentRow.school_connect_id || '').trim().toUpperCase();
+  return {
+    ok: true,
+    code: hadLink ? 'UNLINKED' : 'NOT_LINKED',
+    message: hadLink
+      ? `${cleanChild} has been unlinked from this parent account.`
+      : `${cleanChild} was not linked to this parent account.`,
+    parentPatch: {
+      linked_child_ids: linked.filter((c) => String(c).trim().toUpperCase() !== cleanChild),
+      sent_child_requests: asArray(parentRow.sent_child_requests).filter(
+        (r) =>
+          String(r.studentSchoolConnectId || r.childId || '').trim().toUpperCase() !== cleanChild
+      ),
+    },
+    childPatch: childRow
+      ? {
+          linked_child_ids: asArray(childRow.linked_child_ids).filter(
+            (c) => !parentCode || String(c).trim().toUpperCase() !== parentCode
+          ),
+        }
+      : undefined,
   };
 }

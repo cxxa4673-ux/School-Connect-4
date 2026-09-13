@@ -122,6 +122,12 @@ interface StudyContextType {
 
   // ---- Study groups ----
   studyGroups: StudyGroup[];
+  /**
+   * Groups visible for browsing: my own plus other users' PUBLIC groups found
+   * by scanning on-device buckets (local mode). In Supabase mode this equals
+   * `studyGroups` (the server already returns every visible group).
+   */
+  discoverableGroups: StudyGroup[];
   createGroup: (input: { name: string; subject: StudyGroup['subject']; description: string; isPrivate: boolean; targetExam?: string }) => StudyGroup;
   joinGroupByCode: (code: string) => { ok: boolean; message: string };
   leaveGroup: (groupId: string) => void;
@@ -191,6 +197,74 @@ const MAP_COLORS = ['blue', 'emerald', 'amber', 'rose', 'purple', 'cyan'] as con
 
 const nowIso = () => new Date().toISOString();
 const rid = (prefix: string) => `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+
+/**
+ * LOCAL-mode cross-account group buckets (H11).
+ *
+ * Study groups persist per account (`sc_studyGroups_<uid>`; demo sessions
+ * share `sc_studyGroups`), so a code issued by another user on the same device
+ * used to be unfindable: joining only searched the joiner's own state and
+ * "browse public" only listed their own groups. These helpers scan every
+ * on-device group bucket so same-device codes work.
+ */
+interface ScannedGroupBucket {
+  key: string;
+  groups: StudyGroup[];
+}
+
+function readGroupBucket(key: string): StudyGroup[] {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return (parsed as StudyGroup[]).filter(
+      (g): g is StudyGroup => !!g && typeof g.id === 'string' && typeof g.joinCode === 'string' && Array.isArray(g.memberIds)
+    );
+  } catch {
+    return [];
+  }
+}
+
+function scanLocalGroupBuckets(ownKey: string): ScannedGroupBucket[] {
+  const out: ScannedGroupBucket[] = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key || !key.startsWith('sc_studyGroups') || key === ownKey) continue;
+      const groups = readGroupBucket(key);
+      if (groups.length) out.push({ key, groups });
+    }
+  } catch {
+    /* ignore — worst case only our own groups show */
+  }
+  return out;
+}
+
+/**
+ * Apply `patch` to every OTHER bucket's copy of a group (joiners hold copies
+ * in their own buckets). Returning null drops that copy. Keeps rosters and
+ * member counts honest after leave/delete instead of letting copies rot.
+ */
+function patchGroupAcrossLocalBuckets(
+  ownKey: string,
+  groupId: string,
+  patch: (g: StudyGroup) => StudyGroup | null
+): void {
+  for (const bucket of scanLocalGroupBuckets(ownKey)) {
+    if (!bucket.groups.some((g) => g.id === groupId)) continue;
+    const next = bucket.groups.flatMap((g) => {
+      if (g.id !== groupId) return [g];
+      const patched = patch(g);
+      return patched ? [patched] : [];
+    });
+    try {
+      localStorage.setItem(bucket.key, JSON.stringify(next));
+    } catch {
+      /* ignore */
+    }
+  }
+}
 
 export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const {
@@ -1088,43 +1162,86 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     (code) => {
       const wanted = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
       if (wanted.length < 4) return { ok: false, message: 'Join codes are 6 characters.' };
-      const group = studyGroups.find((g) => g.joinCode === wanted);
-      if (!group) return { ok: false, message: 'No group with that code. Codes are shown on the group card.' };
-      if (group.memberIds.includes(uid)) return { ok: false, message: 'You are already in this group.' };
-      setStudyGroups((prev) =>
-        prev.map((g) =>
-          g.id === group.id
-            ? {
-                ...g,
-                memberIds: [...g.memberIds, uid],
-                members: [...g.members, { id: uid, name: currentUser.name || 'You', avatar: currentUser.avatar, role: currentUser.role }],
-              }
-            : g
-        )
-      );
-      return { ok: true, message: `Joined “${group.name}”.` };
+      const me = { id: uid, name: currentUser.name || 'You', avatar: currentUser.avatar, role: currentUser.role };
+      const group = studyGroups.find((g) => (g.joinCode || '').toUpperCase() === wanted);
+      if (group) {
+        if ((group.memberIds || []).includes(uid)) return { ok: false, message: 'You are already in this group.' };
+        const joined: StudyGroup = {
+          ...group,
+          memberIds: [...group.memberIds, uid],
+          members: [...(group.members || []), me],
+        };
+        setStudyGroups((prev) => prev.map((g) => (g.id === group.id ? joined : g)));
+        return { ok: true, message: `Joined “${group.name}”.` };
+      }
+      if (getStorageMode() === 'supabase') {
+        return { ok: false, message: 'No group with that code. Codes are shown on the group card.' };
+      }
+      // ---- LOCAL-mode cross-bucket join (H11) ----
+      // The code may belong to another user's group on this same device —
+      // scan their buckets. Membership is written into the OWNER's bucket
+      // (or the owner never sees the new member) and a copy is kept locally.
+      const ownKey = `sc_${storageKey('studyGroups')}`;
+      for (const bucket of scanLocalGroupBuckets(ownKey)) {
+        const found = bucket.groups.find((g) => (g.joinCode || '').toUpperCase() === wanted);
+        if (!found) continue;
+        if ((found.memberIds || []).includes(uid)) {
+          // On the roster but not in my list (I removed it locally before) —
+          // re-adopt it instead of erroring.
+          setStudyGroups((prev) => (prev.some((g) => g.id === found.id) ? prev : [found, ...prev]));
+          return { ok: true, message: `Rejoined “${found.name}”.` };
+        }
+        const joined: StudyGroup = {
+          ...found,
+          memberIds: [...found.memberIds, uid],
+          members: [...(found.members || []), me],
+        };
+        try {
+          const ownerGroups = readGroupBucket(bucket.key).map((g) => (g.id === found.id ? joined : g));
+          localStorage.setItem(bucket.key, JSON.stringify(ownerGroups));
+        } catch {
+          return { ok: false, message: 'Could not save the membership on this device. Try again.' };
+        }
+        setStudyGroups((prev) => [joined, ...prev]);
+        return { ok: true, message: `Joined “${found.name}”.` };
+      }
+      return { ok: false, message: 'No group with that code on this device. Codes are shown on the group card.' };
     },
-    [studyGroups, uid, currentUser]
+    [studyGroups, uid, currentUser, storageKey]
   );
 
   const leaveGroup = useCallback(
     (groupId: string) => {
+      const group = studyGroups.find((g) => g.id === groupId);
+      if (!group) return;
+      const members = (group.members || []).filter((m) => m.id !== uid);
+      const memberIds = (group.memberIds || []).filter((m) => m !== uid);
+      // The owner leaving hands the group to the next member rather than
+      // deleting it under everybody's feet.
+      let next: StudyGroup | null;
+      if (group.userId === uid) {
+        next = members.length === 0 ? null : { ...group, userId: members[0].id, members, memberIds };
+      } else {
+        next = { ...group, members, memberIds };
+      }
       setStudyGroups((prev) =>
-        prev.flatMap((g) => {
-          if (g.id !== groupId) return [g];
-          const members = g.members.filter((m) => m.id !== uid);
-          const memberIds = g.memberIds.filter((m) => m !== uid);
-          // The owner leaving hands the group to the next member rather than
-          // deleting it under everybody's feet.
-          if (g.userId === uid) {
-            if (members.length === 0) return [];
-            return [{ ...g, userId: members[0].id, members, memberIds }];
-          }
-          return [{ ...g, members, memberIds }];
-        })
+        next ? prev.map((g) => (g.id === groupId ? next! : g)) : prev.filter((g) => g.id !== groupId)
       );
+      // Local coherence: joiners hold copies in their own buckets — apply the
+      // same leave to every copy, or rosters and counts rot (H11 companion).
+      if (getStorageMode() !== 'supabase') {
+        patchGroupAcrossLocalBuckets(`sc_${storageKey('studyGroups')}`, groupId, (g) => {
+          const ms = (g.members || []).filter((m) => m.id !== uid);
+          const ids = (g.memberIds || []).filter((m) => m !== uid);
+          if (g.userId === uid) {
+            if (!ms.length) return null;
+            return { ...g, userId: ms[0].id, members: ms, memberIds: ids };
+          }
+          return { ...g, members: ms, memberIds: ids };
+        });
+      }
     },
-    [uid]
+    [studyGroups, uid, storageKey]
   );
 
   const deleteGroup = useCallback(
@@ -1133,10 +1250,35 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       // Anyone may drop a group from their own list; only its owner may delete the
       // row, so the remote write is guarded instead of blindly attempted.
       setStudyGroups((prev) => prev.filter((g) => g.id !== groupId));
-      if (group && group.userId === uid) void deleteRow('studyGroups', groupId);
+      if (group && group.userId === uid) {
+        void deleteRow('studyGroups', groupId);
+        // Local coherence: an owner delete removes every joiner's copy too.
+        if (getStorageMode() !== 'supabase') {
+          patchGroupAcrossLocalBuckets(`sc_${storageKey('studyGroups')}`, groupId, () => null);
+        }
+      }
     },
-    [studyGroups, uid]
+    [studyGroups, uid, storageKey]
   );
+
+  /**
+   * Browsable groups (H11): my own plus other users' PUBLIC groups from
+   * on-device buckets (local mode). Private groups stay code-only. Recomputed
+   * on mount and whenever my own list changes.
+   */
+  const discoverableGroups = useMemo(() => {
+    if (getStorageMode() === 'supabase') return studyGroups;
+    const seen = new Set(studyGroups.map((g) => g.id));
+    const extra: StudyGroup[] = [];
+    for (const bucket of scanLocalGroupBuckets(`sc_${storageKey('studyGroups')}`)) {
+      for (const g of bucket.groups) {
+        if (g.isPrivate || seen.has(g.id)) continue;
+        seen.add(g.id);
+        extra.push(g);
+      }
+    }
+    return [...studyGroups, ...extra];
+  }, [studyGroups, storageKey]);
 
   const postGroupAnnouncement = useCallback(
     (groupId: string, text: string) => {
@@ -1355,6 +1497,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       removeFriend,
       messageFriend,
       studyGroups,
+      discoverableGroups,
       createGroup,
       joinGroupByCode,
       leaveGroup,
@@ -1377,7 +1520,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       deleteMindMap, renameMindMap, addMindMapNode, updateMindMapNode, deleteMindMapNode, generateMindMapWithAI, studySessions,
       allSessions, logSession, deleteSession, focus, startFocus, pauseFocus, resumeFocus, stopFocus, friendRows, friends,
       incomingRequests, outgoingRequests, sendFriendRequest, acceptFriendRequest, declineFriendRequest, removeFriend,
-      messageFriend, studyGroups, createGroup, joinGroupByCode, leaveGroup, deleteGroup, postGroupAnnouncement, openGroupChat,
+      messageFriend, studyGroups, discoverableGroups, createGroup, joinGroupByCode, leaveGroup, deleteGroup, postGroupAnnouncement, openGroupChat,
       forumThreads, createThread, replyToThread, upvoteThread, upvoteReply, acceptReply, deleteThread, registerThreadView,
     ]
   );

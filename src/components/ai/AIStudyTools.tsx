@@ -42,6 +42,7 @@ import {
   saveLastSelection,
 } from '../../lib/studyToolOptions';
 import { freeaiTts } from '../../services/freeaiService';
+import { getStorageMode } from '../../lib/config';
 import { runStudyTool, type StudyFlashcard, type StudyQuizQuestion, type StudyResult } from '../../services/freeaiStudyService';
 import { renderRichText } from '../../utils/mathRenderer';
 import { copyText } from '../../lib/clipboard';
@@ -463,7 +464,7 @@ function saveHistory(userId: string | undefined, entries: HistoryEntry[]): Histo
 // Main component
 // ---------------------------------------------------------------------------
 export const AIStudyTools: React.FC = () => {
-  const { currentUser, syllabus, testAttempts, questions } = useApp();
+  const { currentUser, syllabus, testAttempts, questions, childMirror, childDisplayName } = useApp();
   const { addFlashcard } = useStudy();
   const reduceMotion = useReducedMotion();
 
@@ -525,7 +526,14 @@ export const AIStudyTools: React.FC = () => {
     saveLastSelection(userId, { toolId, language, count });
   }, [userId, toolId, language, count]);
 
-  // Subjects / levels for THIS student — derived, never hardcoded.
+  // Subjects / levels for THIS learner — derived, never hardcoded.
+  // M3: a local-mode parent has no attempts of their own, so the "tested
+  // subjects" leg reads the LINKED CHILD's mirrored attempts (Supabase mode
+  // already scopes `testAttempts` to the child via RLS).
+  const attemptsForSubjects =
+    currentUser?.role === 'parent' && getStorageMode() !== 'supabase'
+      ? Object.values(childMirror || {}).flatMap((m) => m.testAttempts || [])
+      : testAttempts || [];
   const subjects = useMemo(
     () =>
       deriveSubjects(
@@ -533,15 +541,15 @@ export const AIStudyTools: React.FC = () => {
           profileSubject: currentUser?.subject,
           profileSubjects: currentUser?.subjects,
           syllabusSubjects: (syllabus || []).map((c) => c?.subject),
-          // What the student has actually been tested on, and what the question
+          // What the learner has actually been tested on, and what the question
           // bank holds — a new account often has an empty syllabus but a full
           // test history, and those subjects are the ones they study.
-          attemptSubjects: (testAttempts || []).flatMap((a) => Object.keys(a?.subjectScores || {})),
+          attemptSubjects: attemptsForSubjects.flatMap((a) => Object.keys(a?.subjectScores || {})),
           questionSubjects: (questions || []).map((q) => q?.subject),
         },
         custom.subjects
       ),
-    [currentUser?.subject, currentUser?.subjects, syllabus, testAttempts, questions, custom.subjects]
+    [currentUser?.subject, currentUser?.subjects, syllabus, attemptsForSubjects, questions, custom.subjects]
   );
 
   const levels = useMemo(
@@ -800,7 +808,9 @@ export const AIStudyTools: React.FC = () => {
           AI Study Tools
         </h2>
         <p className="relative text-sm text-slate-300 mt-1.5">
-          Apna subject, level aur topic chuno — Explain, Quiz, Notes, Flashcards jaise tools se turant study material ban jayega.
+          {currentUser?.role === 'parent'
+            ? `${childDisplayName} ke liye subject, level aur topic chuno — Explain, Quiz, Notes, Flashcards jaise tools se turant study material ban jayega, jise aap bachche ke saath revise kar sakte ho.`
+            : 'Apna subject, level aur topic chuno — Explain, Quiz, Notes, Flashcards jaise tools se turant study material ban jayega.'}
         </p>
         {currentUser && (
           <div className="relative mt-3 flex flex-wrap gap-1.5 text-[11px]">

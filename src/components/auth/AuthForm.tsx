@@ -112,6 +112,10 @@ export const AuthForm: React.FC<{
   const [teacherExp, setTeacherExp] = useState('');
   const [parentChildId, setParentChildId] = useState('');
   const [parentMsg, setParentMsg] = useState('');
+  // H14: a parent account without a child is a dead dashboard. Signup used to
+  // sail through with the child-ID box silently empty — now it takes an
+  // explicit "Skip for now" so nobody drifts past verification unlinked.
+  const [childIdSkipped, setChildIdSkipped] = useState(false);
   const [instName, setInstName] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -293,12 +297,18 @@ export const AuthForm: React.FC<{
         if (!teacherQual.trim()) return setError('Please enter your qualifications.');
         if (!teacherExp.trim()) return setError('Please enter your experience.');
       }
-      if (selectedRole === 'parent' && parentChildId.trim()) {
-        // Format-check only: no signed-in parent account exists yet to send
-        // from, so the real request is sent from the Parent Dashboard, which
-        // pre-fills this ID (see the sc_pending_child_link stash below).
-        const idCheck = validateLinkedId(parentChildId.trim().toUpperCase(), { expected: 'STU' });
-        if (!idCheck.valid) { setError(idCheck.message); return; }
+      if (selectedRole === 'parent') {
+        if (!parentChildId.trim() && !childIdSkipped) {
+          setError("Please enter your child's School-Connect ID — or tap “Skip for now” below the box to link later from your dashboard.");
+          return;
+        }
+        if (parentChildId.trim()) {
+          // Format-check only: no signed-in parent account exists yet to send
+          // from, so the real request is sent from the Parent Dashboard, which
+          // pre-fills this ID (see the sc_pending_child_link stash below).
+          const idCheck = validateLinkedId(parentChildId.trim().toUpperCase(), { expected: 'STU' });
+          if (!idCheck.valid) { setError(idCheck.message); return; }
+        }
       }
     }
 
@@ -655,7 +665,7 @@ export const AuthForm: React.FC<{
           <div className="flex items-start gap-2">
             <Mail className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
             <p className="leading-relaxed">
-              We dispatched a verification code and link to <strong>{email}</strong>. Please confirm your email address before accessing your student/teacher portal.
+              We dispatched a verification code and link to <strong>{email}</strong>. Please confirm your email address before accessing your {selectedRole === 'parent' ? 'Parent Mirror' : selectedRole === 'teacher' ? 'teacher' : 'student'} portal.
             </p>
           </div>
         </div>
@@ -1484,11 +1494,24 @@ export const AuthForm: React.FC<{
                     type="text"
                     placeholder="Add child by ID (e.g. SC-STU-4821)"
                     value={parentChildId}
-                    onChange={(e) => setParentChildId(e.target.value)}
+                    onChange={(e) => { setParentChildId(e.target.value); setChildIdSkipped(false); }}
                     className={inputCls + ' pl-9'}
                   />
                 </div>
-                <p className="text-[10px] text-slate-500">A link request is sent — your child appears once they accept.</p>
+                <p className="text-[10px] text-slate-500">Saved for now — the request is sent from your dashboard after signup. Your child appears once they accept.</p>
+                {!parentChildId.trim() && (
+                  childIdSkipped ? (
+                    <p className="text-[11px] text-slate-400">Skipped — you can link your child any time from the Parent Mirror dashboard.</p>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => { setChildIdSkipped(true); setError(''); }}
+                      className="text-[11px] text-blue-400 hover:text-blue-300 font-semibold"
+                    >
+                      Skip for now — I’ll link my child later
+                    </button>
+                  )
+                )}
                 {parentMsg && <p className={`text-[11px] ${parentMsg.toLowerCase().includes('sent') ? 'text-emerald-300' : 'text-amber-300'}`}>{parentMsg}</p>}
               </div>
             )}

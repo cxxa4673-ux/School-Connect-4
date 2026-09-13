@@ -22,6 +22,7 @@ import {
   ChildLinkRequest,
   EnrolledStudent,
   EnrolledTeacher,
+  ParentRelationship,
 } from '../types';
 import {
   INITIAL_PROFILES,
@@ -44,7 +45,9 @@ import {
   StudentParentDirectoryItem,
 } from '../data/mockData';
 import { signup, signin, signout, signInWithGoogle, restoreLocalSession, clearSession, ensureProfile, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, patchLocalProfileById, hasLocalFallbackSession, markSessionSupabaseBacked, upgradeLocalSessionToSupabase, SignupPayload, AuthResult } from '../services/authService';
-import { requestParentLink, respondParentLink } from '../services/parentLinkService';
+import { requestParentLink, respondParentLink, cancelParentLink, unlinkParentLink } from '../services/parentLinkService';
+import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
+import { notificationService } from '../services/notificationService';
 import { adoptServerSessionFor } from '../services/authService';
 import { syncViewToUrl, viewFromUrl } from '../lib/viewRoute';
 import { sendAIChatMessage } from '../services/aiService';
@@ -235,6 +238,8 @@ interface AppContextType {
     qualifications?: string;
     experience?: string;
     designation?: string;
+    /** Parent onboarding: how they are related to the child (M7). */
+    relationship?: ParentRelationship;
     institution?: {
       name: string;
       type: Institution['type'];
@@ -262,6 +267,35 @@ interface AppContextType {
   sendChildLinkRequest: (schoolConnectId: string) => Promise<{ ok: boolean; message: string }>;
   acceptChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
   rejectChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
+  /**
+   * Parent withdraws a still-pending request (both sides cleaned; the same ID
+   * can be re-sent afterwards). There was no way to do this before — a typo'd
+   * request sat in the list forever.
+   */
+  cancelChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
+  /**
+   * Break an accepted parent↔child link from the parent side. Removes the
+   * child from the parent's roster AND the parent from the child's incoming
+   * list, in both modes.
+   */
+  unlinkChild: (childSchoolConnectId: string) => Promise<{ ok: boolean; message: string }>;
+  /**
+   * Re-read link state (parent roster + pending statuses) without signing out.
+   * Before this, a child accepting on another device stayed "pending" on the
+   * parent's screen until a full logout-login. Also refreshes the local child
+   * data mirror and fires link-update notifications for new transitions.
+   */
+  refreshLinkStatus: () => Promise<{ ok: boolean; message: string }>;
+  /**
+   * LOCAL mode only: linked children's own study data, read straight from
+   * their on-device buckets and keyed by child School-Connect ID. Empty in
+   * Supabase mode (there `testAttempts` / `studentSyllabusRecords` already
+   * arrive child-scoped via RLS). Populated at sign-in and by
+   * `refreshLinkStatus`; use `refreshChildMirror` to re-read on demand.
+   */
+  childMirror: Record<string, { syllabus: SyllabusChapter[]; testAttempts: TestAttempt[] }>;
+  /** Re-read every linked child's local buckets into `childMirror`. */
+  refreshChildMirror: () => void;
   addStudentToInstitution: (studentId: string, batchId: string) => Promise<{ ok: boolean; message: string }>;
   addTeacherToInstitution: (teacherId: string) => Promise<{ ok: boolean; message: string }>;
   /** Inverse of `addTeacherToInstitution` — removes a roster row. */
@@ -437,6 +471,46 @@ export function shouldClearStaleDemoOnMount(
 }
 
 /**
+ * Mint a fresh, zero-progress syllabus record for a real student (C1).
+ *
+ * The demo seed is stripped for real accounts and nothing else ever created a
+ * record — so `toggleTopicCompletion`'s `.map()` updated nothing, the row was
+ * never written to Supabase, and the parent mirror (which reads these rows)
+ * stayed empty forever. The record carries the student's own identity fields
+ * so the parent's scoped filter can match it to the linked child.
+ */
+export function buildEmptyStudentSyllabusRecord(user: UserProfile): StudentSyllabusProgress {
+  const chapters = resetSyllabusProgress(INITIAL_SYLLABUS).map((ch) => ({
+    ...ch,
+    topics: ch.topics.map((t) => ({ ...t, completed: false })),
+  }));
+  const subjectProgress: StudentSyllabusProgress['subjectProgress'] = {};
+  for (const ch of chapters) {
+    const entry = subjectProgress[ch.subject] || {
+      totalTopics: 0,
+      completedTopics: 0,
+      percentage: 0,
+      needsRevisionCount: 0,
+      lastActiveDate: '',
+    };
+    entry.totalTopics += ch.topics.length;
+    subjectProgress[ch.subject] = entry;
+  }
+  return {
+    studentId: user.id,
+    studentName: user.name,
+    schoolConnectId: user.schoolConnectId,
+    avatar: user.avatar,
+    targetExam: user.targetExam || 'JEE Main',
+    standardClass: user.standardClass || 'Class 12',
+    enrolledBatch: user.enrolledBatches?.[0] || 'batch_default',
+    enrolledBatchName: 'Default Batch',
+    subjectProgress,
+    chapters,
+  };
+}
+
+/**
  * Fill in the fields an `institutions` row may legitimately lack.
  *
  * The row is cast straight from the database, so a NULL `teachers`/`batches`
@@ -589,6 +663,46 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [testAttempts, setTestAttempts] = useState<TestAttempt[]>(() =>
     loadLocal('testAttempts', seedIfDemo(INITIAL_TEST_ATTEMPTS, [] as TestAttempt[]))
   );
+
+  /**
+   * LOCAL-mode linked-child mirror (C2/C6): each linked child's OWN syllabus +
+   * attempts, read from their on-device buckets and keyed by child SC-ID. A
+   * parent's context `syllabus`/`testAttempts` are always the parent's own rows
+   * in local mode, so without this the dashboard showed the parent's data (or
+   * zeros) under the child's name. Empty for non-parents and in Supabase mode,
+   * where RLS already scopes those collections to the child.
+   */
+  const [childMirror, setChildMirror] = useState<Record<string, { syllabus: SyllabusChapter[]; testAttempts: TestAttempt[] }>>({});
+  const refreshChildMirror = useCallback(() => {
+    if (currentUser.role !== 'parent' || getStorageModeFromConfig() === 'supabase') {
+      setChildMirror((prev) => (Object.keys(prev).length ? {} : prev));
+      return;
+    }
+    // Roster = linked codes + accepted requests (either may lag the other).
+    // `childId` holds a UID in local mode, so only code-shaped values qualify.
+    const codes = new Set<string>();
+    for (const c of currentUser.linkedChildIds || []) {
+      const clean = (c || '').trim().toUpperCase();
+      if (/^SC-STU-\d+$/.test(clean)) codes.add(clean);
+    }
+    for (const r of currentUser.sentChildRequests || []) {
+      if (r.status !== 'accepted') continue;
+      for (const v of [r.studentSchoolConnectId, r.childId]) {
+        const clean = (v || '').trim().toUpperCase();
+        if (/^SC-STU-\d+$/.test(clean)) codes.add(clean);
+      }
+    }
+    const next: Record<string, { syllabus: SyllabusChapter[]; testAttempts: TestAttempt[] }> = {};
+    for (const code of codes) {
+      const snap = readLinkedChildLocalSnapshot(code);
+      next[code] = { syllabus: snap.syllabus, testAttempts: snap.testAttempts };
+    }
+    setChildMirror(next);
+  }, [currentUser.role, currentUser.linkedChildIds, currentUser.sentChildRequests]);
+  // Re-read whenever the roster can have changed (sign-in, link, accept, unlink).
+  useEffect(() => {
+    refreshChildMirror();
+  }, [refreshChildMirror, currentUser.id]);
 
   // L3: which conversation realtime presence is joined to (DoubtChatSystem sets
   // this to the open channel). Presence is per-conversation, never global.
@@ -2671,6 +2785,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * keeps rendering whatever was in localStorage (the demo "Aarav Sharma"
    * profile) and the Welcome screen shows the wrong email.
    */
+  // M7/M14: every sign-in/up used to land on the (student) 'dashboard' no
+  // matter the role — a parent had no path to Parent Mirror. Route to the
+  // role's home instead; an explicit ?view= deep link still wins.
+  const routeToRoleHome = (role: UserRole | undefined): void => {
+    if (viewFromUrl()) return;
+    if (role === 'parent') setCurrentView('parent-mirror');
+    else if (role === 'teacher') setCurrentView('teacher-portal');
+    else if (role === 'institution_admin') setCurrentView('institution-portal');
+    else setCurrentView('dashboard');
+  };
+
   const applyAuthResult = (result: AuthResult): void => {
     if (!result.ok || !result.user) return;
     const profile = result.user;
@@ -2741,7 +2866,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (!cancelled && result.ok && result.user) {
           applyAuthResult(result);
           if (!isOnboardingComplete(result.user.id)) setNeedsOnboarding(true);
-          setCurrentView('dashboard');
+          routeToRoleHome(result.user.role);
           trackEvent('login', { method: 'google' });
           setIsAuthLoading(false);
         }
@@ -2760,6 +2885,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (result.ok && result.user) {
       applyAuthResult(result);
       markOnboardingComplete(result.user.id);
+      routeToRoleHome(result.user.role);
       trackEvent('signup', { role: result.user.role });
       return result;
     }
@@ -2793,6 +2919,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const result = await signin(email, password);
     if (result.ok && result.user) {
       applyAuthResult(result);
+      routeToRoleHome(result.user.role);
       trackEvent('login', { method: 'email', role: result.user.role });
     }
     return result;
@@ -2807,7 +2934,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (!isOnboardingComplete(result.user.id)) {
         setNeedsOnboarding(true);
       }
-      setCurrentView('dashboard');
+      routeToRoleHome(result.user.role);
       trackEvent('login', { method: 'google' });
     }
     return result;
@@ -2824,6 +2951,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     qualifications?: string;
     experience?: string;
     designation?: string;
+    relationship?: ParentRelationship;
     /** Institution-admin onboarding: the institution record they run. */
     institution?: {
       name: string;
@@ -3234,6 +3362,302 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return { ok: true, message: 'Request declined.' };
   };
 
+  /**
+   * Parent-mirror event notifier (H8): test scores, link transitions, child
+   * doubts. Gated by the parent's OWN profile `notificationPrefs` — absent
+   * means ON (accounts predating the field keep every alert). The transport
+   * (`show`) applies quiet-hours + toast/browser delivery.
+   */
+  const notifyParentEvent = (
+    kind: 'testScore' | 'linkUpdates' | 'doubtRaised',
+    title: string,
+    body: string,
+    url?: string
+  ) => {
+    if (currentUser.role !== 'parent') return;
+    if (currentUser.notificationPrefs?.[kind] === false) return;
+    const type = kind === 'testScore' ? 'test_score' : kind === 'linkUpdates' ? 'link_update' : 'child_doubt';
+    notificationService.show(type, title, { body, tag: type, url });
+  };
+
+  // Parent withdraws a still-pending request. Both sides are cleaned (the
+  // child never sees a phantom request), and the same ID can be re-sent
+  // afterwards — before this a typo'd request sat in the list forever (C8).
+  const cancelChildLinkRequest = async (
+    requestId: string
+  ): Promise<{ ok: boolean; message: string }> => {
+    if (currentUser.role !== 'parent') {
+      return { ok: false, message: 'Only a parent account can cancel a link request.' };
+    }
+    const req = (currentUser.sentChildRequests || []).find((r) => r.id === requestId);
+    if (!req) return { ok: false, message: 'This request no longer exists.' };
+    if (req.status && req.status !== 'pending') {
+      return { ok: false, message: 'Only a pending request can be cancelled.' };
+    }
+
+    if (getStorageModeFromConfig() === 'supabase') {
+      const res = await cancelParentLink(currentUser.id, requestId, currentUser as unknown as Record<string, unknown>);
+      if (res.ok) {
+        updateUserProfile({
+          sentChildRequests: (currentUser.sentChildRequests || []).filter((r) => r.id !== requestId),
+        });
+      }
+      return res;
+    }
+
+    // Local: remove from the child's incoming list in the registry, then ours.
+    const childCode = (req.studentSchoolConnectId || req.childId || '').trim().toUpperCase();
+    const child = (/^SC-STU-/i.test(childCode) ? findLocalProfileBySchoolConnectId(childCode) : null)
+      || (req.childId ? findLocalProfileById(req.childId) : null);
+    if (child) {
+      patchLocalProfileById(child.id, {
+        incomingChildRequests: (child.incomingChildRequests || []).filter((r) => r.id !== requestId),
+      });
+    }
+    updateUserProfile({
+      sentChildRequests: (currentUser.sentChildRequests || []).filter((r) => r.id !== requestId),
+    });
+    return { ok: true, message: 'Request cancelled. You can send it again any time.' };
+  };
+
+  // Break an accepted parent↔child link from the parent side (C8): the child
+  // leaves the parent's roster AND the parent leaves the child's incoming
+  // list, in both modes. Chat history is intentionally kept.
+  const unlinkChild = async (
+    childSchoolConnectId: string
+  ): Promise<{ ok: boolean; message: string }> => {
+    if (currentUser.role !== 'parent') {
+      return { ok: false, message: 'Only a parent account can unlink a child.' };
+    }
+    const cleanId = (childSchoolConnectId || '').trim().toUpperCase();
+    if (!cleanId) return { ok: false, message: 'Pick a linked child to unlink.' };
+    const linked =
+      (currentUser.linkedChildIds || []).some((c) => (c || '').trim().toUpperCase() === cleanId) ||
+      (currentUser.sentChildRequests || []).some(
+        (r) =>
+          r.status === 'accepted' &&
+          ((r.studentSchoolConnectId || '').trim().toUpperCase() === cleanId ||
+            (r.childId || '').trim().toUpperCase() === cleanId)
+      );
+    if (!linked) return { ok: false, message: 'This child is not linked to your account.' };
+    const stripLocal = () => {
+      const keepCode = (c: string) => (c || '').trim().toUpperCase() !== cleanId;
+      const keepReq = (r: ChildLinkRequest) =>
+        (r.studentSchoolConnectId || '').trim().toUpperCase() !== cleanId &&
+        (r.childId || '').trim().toUpperCase() !== cleanId;
+      updateUserProfile({
+        linkedChildIds: (currentUser.linkedChildIds || []).filter(keepCode),
+        sentChildRequests: (currentUser.sentChildRequests || []).filter(keepReq),
+      });
+    };
+
+    if (getStorageModeFromConfig() === 'supabase') {
+      const res = await unlinkParentLink(currentUser.id, cleanId, currentUser as unknown as Record<string, unknown>);
+      if (res.ok) {
+        stripLocal();
+        // Re-hydrate so the child's attempts/syllabus rows leave state too.
+        setSyncRetryCount((c) => c + 1);
+      }
+      return res;
+    }
+
+    const child = findLocalProfileBySchoolConnectId(cleanId);
+    if (child) {
+      patchLocalProfileById(child.id, {
+        incomingChildRequests: (child.incomingChildRequests || []).filter(
+          (r) => r.parentId !== currentUser.id && (r.parentSchoolConnectId || '') !== currentUser.schoolConnectId
+        ),
+      });
+    }
+    stripLocal();
+    refreshChildMirror();
+    return { ok: true, message: 'Child unlinked. Their data no longer appears on your dashboard.' };
+  };
+
+  /**
+   * Re-read link state without signing out (C8/H20). A child accepting on
+   * another device used to stay "pending" on the parent's screen until a full
+   * logout-login; this pulls the fresh profile (Supabase RPC / local registry),
+   * applies newly-accepted/rejected transitions, refreshes the local data
+   * mirror, and notifies about transitions when the parent opted in.
+   */
+  const refreshLinkStatus = async (): Promise<{ ok: boolean; message: string }> => {
+    const role = currentUser.role;
+    if (role !== 'parent' && role !== 'student') {
+      return { ok: false, message: 'Link status only applies to parent and student accounts.' };
+    }
+    const beforeSent = currentUser.sentChildRequests || [];
+    const beforeIncoming = currentUser.incomingChildRequests || [];
+    let fresh: UserProfile | null = null;
+    if (getStorageModeFromConfig() === 'supabase') {
+      try {
+        fresh = await ensureProfile(currentUser.id, currentUser.email);
+      } catch {
+        fresh = null;
+      }
+      if (!fresh) return { ok: false, message: 'Could not reach the server. Check your connection and retry.' };
+    } else {
+      fresh = findLocalProfileById(currentUser.id);
+      if (!fresh) return { ok: false, message: 'Your on-device profile could not be read. Try signing in again.' };
+    }
+
+    const afterSent = fresh.sentChildRequests || [];
+    const afterIncoming = fresh.incomingChildRequests || [];
+    const notes: string[] = [];
+    if (role === 'parent') {
+      for (const after of afterSent) {
+        const before = beforeSent.find((r) => r.id === after.id);
+        const code = (after.studentSchoolConnectId || after.childId || '').trim().toUpperCase();
+        // The server mints its own request id on accept in some paths, so a
+        // "new" accepted row for a code we had pending also counts.
+        const wasPending =
+          before?.status === 'pending' ||
+          (!before && beforeSent.some((r) => (r.studentSchoolConnectId || r.childId) === code && (!r.status || r.status === 'pending')));
+        if (after.status === 'accepted' && wasPending) {
+          const who = after.childName || code || 'Your child';
+          notes.push(`${who} accepted your link request.`);
+          notifyParentEvent('linkUpdates', '✅ Child linked!', `${who} accepted your link request. Their progress is now on your dashboard.`, '/?view=parent-mirror');
+        } else if (after.status === 'rejected' && wasPending) {
+          notes.push(`The request to ${code || 'your child'} was declined.`);
+          notifyParentEvent('linkUpdates', 'Link request declined', `The student ${code} declined your link request. You can send it again later.`, '/?view=parent-link');
+        }
+      }
+      const linkedChanged =
+        JSON.stringify([...(currentUser.linkedChildIds || [])].sort()) !==
+        JSON.stringify([...(fresh.linkedChildIds || [])].sort());
+      updateUserProfile({
+        sentChildRequests: afterSent,
+        linkedChildIds: fresh.linkedChildIds || [],
+      });
+      refreshChildMirror();
+      if (linkedChanged && getStorageModeFromConfig() === 'supabase') {
+        // Newly linked child's rows are not in state yet — re-hydrate.
+        setSyncRetryCount((c) => c + 1);
+      }
+      if (notes.length) return { ok: true, message: notes.join(' ') };
+      const pending = afterSent.filter((r) => !r.status || r.status === 'pending').length;
+      return {
+        ok: true,
+        message: pending
+          ? `Link status is up to date — still waiting on ${pending} request${pending === 1 ? '' : 's'}.`
+          : 'Link status is up to date.',
+      };
+    }
+    // Student side: surface newly-arrived requests without a re-login.
+    const freshArrivals = afterIncoming.filter((r) => !beforeIncoming.some((b) => b.id === r.id));
+    updateUserProfile({ incomingChildRequests: afterIncoming });
+    if (freshArrivals.length) {
+      const names = freshArrivals.map((r) => r.parentName || 'A parent').join(', ');
+      return { ok: true, message: `${names} sent you a link request — review it below.` };
+    }
+    return { ok: true, message: 'Link status is up to date.' };
+  };
+  // Latest-closure ref so the auto-refresh interval below never runs stale.
+  const refreshLinkStatusRef = useRef(refreshLinkStatus);
+  refreshLinkStatusRef.current = refreshLinkStatus;
+
+  // Auto-refresh link state where it matters (C8): once whenever a parent
+  // opens the link page or dashboard, plus a quiet 60s poll while the link
+  // page stays open — an accept lands without a logout-login either way.
+  useEffect(() => {
+    if (currentUser.role !== 'parent') return;
+    if (currentView !== 'parent-link' && currentView !== 'parent-mirror') return;
+    void refreshLinkStatusRef.current();
+    if (currentView !== 'parent-link') return;
+    const timer = setInterval(() => {
+      void refreshLinkStatusRef.current();
+    }, 60000);
+    return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentView, currentUser.id, currentUser.role]);
+
+  // ---- H8: parent-mirror event triggers ----------------------------------
+  // The profile toggles (testScore / doubtRaised) used to be pure placebo —
+  // nothing ever read them. These fire real notifications for (a) a linked
+  // child's CBT attempt the parent has not been told about yet, and (b) an
+  // `isDoubt` message the child posted in the family channel. Both age-gate
+  // (72h) and id-dedupe through per-account stores, so linking a child never
+  // replays months of history as a toast flood.
+  const readNotifiedStore = (key: string): Set<string> => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(key) || '[]');
+      return new Set(Array.isArray(raw) ? raw.filter((v): v is string => typeof v === 'string') : []);
+    } catch {
+      return new Set();
+    }
+  };
+  const writeNotifiedStore = (key: string, seen: Set<string>) => {
+    try {
+      localStorage.setItem(key, JSON.stringify([...seen].slice(-300)));
+    } catch {
+      /* ignore */
+    }
+  };
+  const fireTestScoreTriggers = (attempts: TestAttempt[]) => {
+    if (currentUser.role !== 'parent' || !attempts.length) return;
+    const key = `sc_notified_scores_${currentUser.id}`;
+    const seen = readNotifiedStore(key);
+    const now = Date.now();
+    const windowMs = 72 * 3600 * 1000;
+    let fired = 0;
+    for (const a of attempts) {
+      if (!a?.id || seen.has(a.id)) continue;
+      seen.add(a.id);
+      if (fired >= 3) continue;
+      const at = Date.parse(a.completedAt || '');
+      if (!Number.isFinite(at) || now - at > windowMs || at > now + 60000) continue;
+      fired += 1;
+      const who = a.userName || 'Your child';
+      const pct = a.maxScore ? Math.round((a.score / a.maxScore) * 100) : Math.round(a.accuracy || 0);
+      notifyParentEvent(
+        'testScore',
+        `📊 ${who}'s test result`,
+        `${a.testTitle || 'Test'}: ${a.score}/${a.maxScore} (${pct}%) — ${a.correctAnswers}/${a.attemptedQuestions} correct.`,
+        '/?view=parent-mirror'
+      );
+    }
+    writeNotifiedStore(key, seen);
+  };
+  const fireDoubtTriggers = () => {
+    if (currentUser.role !== 'parent') return;
+    const famIds = new Set(channels.filter((c) => c.type === 'student_parent').map((c) => c.id));
+    if (!famIds.size) return;
+    const key = `sc_notified_doubts_${currentUser.id}`;
+    const seen = readNotifiedStore(key);
+    const now = Date.now();
+    const windowMs = 72 * 3600 * 1000;
+    let fired = 0;
+    for (const [chId, list] of Object.entries(chatMessages)) {
+      if (!famIds.has(chId) || !Array.isArray(list)) continue;
+      for (const m of list) {
+        if (!m?.id || m.senderId === currentUser.id || !m.isDoubt || seen.has(m.id)) continue;
+        seen.add(m.id);
+        if (fired >= 3) continue;
+        const at = Date.parse(m.sentAtIso || '');
+        if (!Number.isFinite(at) || now - at > windowMs || at > now + 60000) continue;
+        fired += 1;
+        notifyParentEvent(
+          'doubtRaised',
+          `❓ ${m.senderName || 'Your child'} raised a doubt`,
+          (m.text || '').slice(0, 140),
+          '/?view=doubt-chat'
+        );
+      }
+    }
+    writeNotifiedStore(key, seen);
+  };
+  useEffect(() => {
+    if (currentUser.role !== 'parent') return;
+    if (getStorageModeFromConfig() === 'supabase') {
+      // In Supabase mode `testAttempts` already arrive child-scoped via RLS.
+      fireTestScoreTriggers(testAttempts);
+    } else {
+      fireTestScoreTriggers(Object.values(childMirror).flatMap((m) => m.testAttempts));
+    }
+    fireDoubtTriggers();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser.id, currentUser.role, currentUser.notificationPrefs, testAttempts, childMirror, chatMessages, channels]);
+
   // Real enrollment: the student ID is verified against a real profile,
   // duplicates are rejected, and one roster row is written (plus the legacy
   // counters). The roster syncs to Supabase via the institution effect below.
@@ -3395,6 +3819,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Test Actions
   const startCBTTest = (test: Test) => {
+    // H9: a parent can never sit a CBT — an attempt written under a parent's
+    // id would pollute both the child's mirror and the parent's own history.
+    // (Teachers keep preview access; students are unaffected. The engine
+    // itself also guards, so a deep link can never bypass this.)
+    if (currentUser.role === 'parent') {
+      setCurrentView('parent-mirror');
+      return;
+    }
     setActiveTest(test);
     setCurrentView('cbt-engine');
   };
@@ -3496,9 +3928,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       })
     );
 
-    // Also sync to studentSyllabusRecords for the current student
-    setStudentSyllabusRecords((prev) =>
-      prev.map((record) => {
+    // Also sync to studentSyllabusRecords for the current student — creating my
+    // own record on first use. Without the bootstrap a real student never HAS
+    // a record (seed stripped, nothing mints one), so this `.map()` updated
+    // nothing, no row ever reached Supabase, and the parent mirror stayed
+    // empty. Students only: other roles tracking curricula must not mint rows.
+    setStudentSyllabusRecords((prev) => {
+      let rows = prev;
+      if (currentUser.role === 'student' && !prev.some((r) => r.studentId === currentUser.id)) {
+        rows = [...prev, buildEmptyStudentSyllabusRecord(currentUser)];
+      }
+      return rows.map((record) => {
         if (record.studentId !== currentUser.id) return record;
         const updatedChapters = record.chapters.map((ch) => {
           if (ch.id !== chapterId) return ch;
@@ -3538,8 +3978,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             },
           },
         };
-      })
-    );
+      });
+    });
   };
 
   const updateStudentSyllabusTopic = (studentId: string, chapterId: string, topicId: string) => {
@@ -3664,6 +4104,80 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser.id]);
 
+  /**
+   * LOCAL-mode cross-account delivery (the C4/C5 companion).
+   *
+   * Chat buckets are per-account (`sc_channels_<uid>`), so a message appended
+   * only to the sender's state sits in the sender's bucket forever — the peer
+   * (child, parent, group member) would never receive a single word. This
+   * mirrors the channel row + message into the peer's buckets: id-deduped, so
+   * re-delivery is harmless, and unread is bumped so the peer sees a badge.
+   * Supabase mode never calls this (the server + Realtime carry the traffic).
+   */
+  const mirrorChatToLocalPeer = (peerUid: string, channel: ChatChannel, message?: ChatMessage) => {
+    if (getStorageModeFromConfig() === 'supabase') return;
+    if (!peerUid || peerUid === currentUser.id || isDemoUser(currentUser)) return;
+    try {
+      const chanKey = `sc_channels_${peerUid}`;
+      const list: ChatChannel[] = JSON.parse(localStorage.getItem(chanKey) || '[]');
+      const rows = Array.isArray(list) ? list : [];
+      const idx = rows.findIndex((c) => c?.id === channel.id);
+      const prev = idx === -1 ? undefined : rows[idx];
+      const row: ChatChannel = {
+        ...channel,
+        lastMessage: message ? message.text || (message.attachments?.length ? '📎 Attachment' : channel.lastMessage) : channel.lastMessage,
+        lastMessageTime: message?.timestamp || channel.lastMessageTime,
+        unreadCount: (prev?.unreadCount || 0) + (message ? 1 : 0),
+      };
+      if (idx === -1) rows.unshift(row);
+      else rows[idx] = { ...prev, ...row };
+      localStorage.setItem(chanKey, JSON.stringify(rows));
+      if (message?.id) {
+        const msgKey = `sc_chatMessages_${peerUid}`;
+        const buckets = JSON.parse(localStorage.getItem(msgKey) || '{}') as Record<string, ChatMessage[]>;
+        const thread = Array.isArray(buckets[channel.id]) ? buckets[channel.id] : [];
+        if (!thread.some((m) => m?.id === message.id)) {
+          buckets[channel.id] = [...thread, message];
+          localStorage.setItem(msgKey, JSON.stringify(buckets));
+        }
+      }
+    } catch {
+      /* quota / private mode — the sender's own copy still works */
+    }
+  };
+
+  /**
+   * Pull-then-push: fold any peer-delivered messages waiting in MY bucket into
+   * state before appending. Normally the BroadcastChannel already delivered
+   * them live, but where it is unavailable (older Safari) the write-through
+   * save below would otherwise overwrite the peer's delivery with stale state.
+   */
+  const pullLocalPeerDeliveries = (channelId: string) => {
+    if (getStorageModeFromConfig() === 'supabase' || isDemoUser(currentUser)) return;
+    try {
+      const buckets = JSON.parse(
+        localStorage.getItem(`sc_chatMessages_${currentUser.id}`) || '{}'
+      ) as Record<string, ChatMessage[]>;
+      const waiting = buckets[channelId];
+      if (!Array.isArray(waiting) || !waiting.length) return;
+      setChatMessages((prev) => {
+        const have = new Set((prev[channelId] || []).map((m) => m.id));
+        const fresh = waiting.filter((m) => m?.id && !have.has(m.id));
+        return fresh.length ? { ...prev, [channelId]: [...(prev[channelId] || []), ...fresh] } : prev;
+      });
+    } catch {
+      /* ignore — worst case the live channel already has them */
+    }
+  };
+
+  /** Channel snapshot attached to the live `message` event so a peer tab that
+   * has never seen this conversation can absorb the channel, not just the text. */
+  const liveChannelSnapshot = (channelId: string, msg: ChatMessage): ChatChannel | undefined => {
+    const ch = channels.find((c) => c.id === channelId);
+    if (!ch) return undefined;
+    return { ...ch, lastMessage: msg.text || ch.lastMessage, lastMessageTime: msg.timestamp || ch.lastMessageTime };
+  };
+
   // Doubt Chat System Actions
   const sendMessage = (
     channelId: string,
@@ -3671,6 +4185,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     attachments?: ChatAttachment[],
     doubtMeta?: { isDoubt?: boolean; subject?: SubjectName; questionId?: string }
   ) => {
+    pullLocalPeerDeliveries(channelId);
     const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const newMsg: ChatMessage = {
       id: uniqueLocalId('msg'),
@@ -3695,7 +4210,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }));
 
     // Multi-tab / multi-device mirror, and reading is implicit in typing.
-    postLiveEvent({ type: 'message', message: newMsg });
+    // The channel snapshot lets a peer tab that has never seen this
+    // conversation absorb it (not just the text) — see applyRemoteMessage.
+    postLiveEvent({ type: 'message', message: newMsg, channel: liveChannelSnapshot(channelId, newMsg) });
     setChannels((prev) =>
       prev.map((ch) =>
         ch.id === channelId ? { ...ch, unreadCount: 0, lastReadAt: new Date().toISOString() } : ch
@@ -3721,6 +4238,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // DEMO/LOCAL-ONLY: never script a fake reply in Supabase (real) mode —
     // there the other real user answers instead.
     const targetChannel = channels.find((c) => c.id === channelId);
+    // LOCAL-mode duplex: hand every message to each peer's own buckets, or the
+    // conversation is one-sided (buckets are per-account — nothing else carries
+    // the traffic in local mode). Group channels fan out to all member uids.
+    if (getStorageModeFromConfig() !== 'supabase' && !isDemoUser(currentUser) && targetChannel) {
+      const delivered = {
+        ...targetChannel,
+        lastMessage: previewSnippet,
+        lastMessageTime: timeStr,
+        isResolved: doubtMeta?.isDoubt ? false : targetChannel.isResolved,
+      };
+      for (const pid of targetChannel.participantIds || []) {
+        if (pid && pid !== currentUser.id) mirrorChatToLocalPeer(pid, delivered, newMsg);
+      }
+    }
     // Demo sessions only: a real student's faculty chat must stay silent until
     // a real human answers — never a scripted 'Dr. Vandana Rao'.
     if (targetChannel && currentUser.role === 'student' && isDemoUser(currentUser)) {
@@ -3939,25 +4470,45 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }));
   };
 
-  const applyRemoteMessage = (incoming: ChatMessage) => {
+  const applyRemoteMessage = (incoming: ChatMessage, channel?: ChatChannel) => {
     if (!incoming?.id || incoming.senderId === currentUser.id) return;
     setChatMessages((prev) => {
       if ((prev[incoming.channelId] || []).some((m) => m.id === incoming.id)) return prev;
       return { ...prev, [incoming.channelId]: [...(prev[incoming.channelId] || []), incoming] };
     });
-    setChannels((prev) =>
-      prev.map((ch) =>
-        ch.id === incoming.channelId
-          ? {
-              ...ch,
-              lastMessage: incoming.text || '📎 Attachment',
-              lastMessageTime: incoming.timestamp,
-              // A message you are not looking at is an unread message.
-              unreadCount: ch.id === activeChannelIdRef.current ? ch.unreadCount : (ch.unreadCount || 0) + 1,
-            }
-          : ch
-      )
-    );
+    setChannels((prev) => {
+      if (prev.some((ch) => ch.id === incoming.channelId)) {
+        return prev.map((ch) =>
+          ch.id === incoming.channelId
+            ? {
+                ...ch,
+                lastMessage: incoming.text || '📎 Attachment',
+                lastMessageTime: incoming.timestamp,
+                // A message you are not looking at is an unread message.
+                unreadCount: ch.id === activeChannelIdRef.current ? ch.unreadCount : (ch.unreadCount || 0) + 1,
+              }
+            : ch
+        );
+      }
+      // A brand-new conversation from another tab (e.g. the child's first
+      // reply in a parent↔child DM): absorb the channel so the message has a
+      // home — but only when I am actually a participant of it.
+      if (
+        channel?.id === incoming.channelId &&
+        (channel.participantIds || []).includes(currentUser.id)
+      ) {
+        return [
+          {
+            ...channel,
+            lastMessage: incoming.text || '📎 Attachment',
+            lastMessageTime: incoming.timestamp,
+            unreadCount: incoming.channelId === activeChannelIdRef.current ? 0 : 1,
+          },
+          ...prev,
+        ];
+      }
+      return prev;
+    });
   };
 
   const applyRemotePatch = (channelId: string, messageId: string, patch: Partial<ChatMessage>) => {
@@ -4078,25 +4629,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         lastMessageTime: 'Just now',
         unreadCount: 0,
       };
+      // Built once so the sender's bubble and the peer's delivered copy share
+      // one id (reactions/edits key off it).
+      const firstMsg: ChatMessage = {
+        id: 'msg_init_' + Date.now(),
+        channelId: chanId,
+        senderId: currentUser.id,
+        senderName: currentUser.name,
+        senderRole: currentUser.role,
+        senderAvatar: currentUser.avatar,
+        text: `Hi ${accepted.parentName}, this is ${currentUser.name}.`,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        sentAtIso: new Date().toISOString(),
+      };
       setChannels((prev) => [channel, ...prev]);
-      setChatMessages((prev) => ({
-        ...prev,
-        [chanId]: [
-          {
-            id: 'msg_init_' + Date.now(),
-            channelId: chanId,
-            senderId: currentUser.id,
-            senderName: currentUser.name,
-            senderRole: currentUser.role,
-            senderAvatar: currentUser.avatar,
-            text: `Hi ${accepted.parentName}, this is ${currentUser.name}.`,
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-            sentAtIso: new Date().toISOString(),
-          },
-        ],
-      }));
+      setChatMessages((prev) => ({ ...prev, [chanId]: [firstMsg] }));
       setActiveChannelId(chanId);
       setCurrentView('doubt-chat');
+      // Local duplex for this path too: `parentId` is a uid here (the SC-ID
+      // path goes through openDirectChat instead), so deliver when it is
+      // uid-shaped rather than code-shaped.
+      if (accepted.parentId && !/^SC-/i.test(accepted.parentId)) {
+        mirrorChatToLocalPeer(accepted.parentId, channel, firstMsg);
+      }
       return { ok: true, message: `Chat with ${accepted.parentName} started.` };
     }
 
@@ -4143,18 +4698,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { ok: true, message: 'Chat opened.' };
     }
 
-    // Resolve a real display name: profile lookup first, showcase directory
-    // only inside demo sessions, caller hint / bare code as last resorts.
-    let peerName = (displayName || '').trim() || 'Student (' + cleanId + ')';
+    // Resolve the peer's REAL profile first (uid + role), in both modes: the
+    // channel type, the link requirement and the peer's bucket address all
+    // depend on knowing WHO the other side is — not just their display name.
+    let peerUid: string | null = null;
+    let peerRole: UserRole | null = null;
+    let peerName = (displayName || '').trim();
     let peerAvatar = 'https://api.dicebear.com/7.x/bottts/svg?seed=' + cleanId;
+    let demoDirectoryHit = false;
     if (getStorageModeFromConfig() === 'supabase') {
       const hit = await findProfileBySchoolConnectId(cleanId);
       if (!hit) return { ok: false, message: 'No account found with ID ' + cleanId + '.' };
+      peerUid = hit.id || null;
+      peerRole = (hit.role as UserRole) || null;
       peerName = hit.name || peerName;
       if (hit.avatar) peerAvatar = hit.avatar;
     } else {
       const local = findLocalProfileBySchoolConnectId(cleanId);
       if (local) {
+        peerUid = local.id || null;
+        peerRole = local.role || null;
         peerName = local.name || peerName;
         if (local.avatar) peerAvatar = local.avatar;
       } else if (isDemoUser(currentUser)) {
@@ -4162,22 +4725,98 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === cleanId)?.name ||
           STUDENT_PARENT_DIRECTORY.find((s) => s.studentSchoolConnectId === cleanId)?.studentName;
         const dirAvatar = CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === cleanId)?.avatar;
-        if (dirName) peerName = dirName;
+        if (dirName) {
+          peerName = dirName;
+          demoDirectoryHit = true;
+        }
         if (dirAvatar) peerAvatar = dirAvatar;
       } else if (!displayName) {
         return { ok: false, message: 'No account found with ID ' + cleanId + '. They must register on this device first.' };
       }
     }
+    // Scripted demo peers and legacy caller-hint peers carry no role; the ID
+    // prefix tells us which account type the code was issued for.
+    if (!peerRole && /^SC-STU-/i.test(cleanId)) peerRole = 'student';
+    if (!peerRole && /^SC-PAR-/i.test(cleanId)) peerRole = 'parent';
+    if (!peerRole && /^SC-TCH-/i.test(cleanId)) peerRole = 'teacher';
 
-    const peerKind = currentUser.role === 'teacher' ? 'Student' : currentUser.role === 'parent' ? 'Child' : 'Peer';
+    // ---- FAMILY + ROLE-AWARE CHANNEL TYPES (C5) ----
+    // A parent↔child DM must be `student_parent`: that is the only 1:1 type
+    // the parent's chat list renders AND the student's Family tab renders.
+    // The old code hardcoded `peer_student`, so the chat vanished from the
+    // parent's own list and landed in the student's Classmates tab.
+    const iAmParent = currentUser.role === 'parent';
+    const iAmStudent = currentUser.role === 'student';
+    const isFamilyPairing =
+      (iAmParent && peerRole === 'student') || (iAmStudent && peerRole === 'parent');
+    let channelType: ChatChannel['type'] = 'peer_student';
+    let peerKind = 'Peer';
+    if (isFamilyPairing) {
+      channelType = 'student_parent';
+      peerKind = iAmParent ? 'Child' : 'Parent';
+    } else if (iAmParent && peerRole === 'teacher') {
+      channelType = 'parent_teacher';
+      peerKind = 'Teacher';
+    } else if (iAmStudent && peerRole === 'teacher') {
+      channelType = 'student_teacher';
+      peerKind = 'Teacher';
+    } else if (currentUser.role === 'teacher') {
+      peerKind = 'Student';
+    } else if (iAmParent) {
+      peerKind = 'Child';
+    }
+    if (!peerName) peerName = peerKind + ' (' + cleanId + ')';
+
+    // ---- NO GHOST FAMILY CHATS (C4) ----
+    // A parent↔child conversation requires an ACCEPTED link in that direction.
+    // Before this, the caller always passed a display name (`childName`), which
+    // skipped the not-found guard and minted a channel with `participantIds:
+    // [parent]` only — a chat with nobody on the other side and no error.
+    // Scripted demo peers bypass the check (they can never be "linked").
+    if (isFamilyPairing && !demoDirectoryHit) {
+      if (iAmParent) {
+        const linked =
+          (currentUser.linkedChildIds || []).some((c) => (c || '').trim().toUpperCase() === cleanId) ||
+          (currentUser.sentChildRequests || []).some(
+            (r) =>
+              r.status === 'accepted' &&
+              ((r.studentSchoolConnectId || '').trim().toUpperCase() === cleanId ||
+                (r.childId || '').trim().toUpperCase() === cleanId)
+          );
+        if (!linked) {
+          return {
+            ok: false,
+            message:
+              'Link with this child first — send them a link request from Parent Link and they must accept it before you can chat.',
+          };
+        }
+      } else {
+        const linked = (currentUser.incomingChildRequests || []).some(
+          (r) =>
+            r.status === 'accepted' &&
+            ((r.parentSchoolConnectId || '').trim().toUpperCase() === cleanId ||
+              (r.parentId || '').trim().toUpperCase() === cleanId)
+        );
+        if (!linked) {
+          return {
+            ok: false,
+            message: 'This parent is not linked to your account, so the chat cannot be opened.',
+          };
+        }
+      }
+    }
+
     const newChannelId = 'chan_peer_' + Date.now();
     const newPeerChannel: ChatChannel = {
       id: newChannelId,
-      type: 'peer_student',
+      type: channelType,
       title: peerName,
       subtitle: peerKind + ' • ' + cleanId,
       peerSchoolConnectId: cleanId,
-      participantIds: [currentUser.id],
+      // The peer uid goes in UPFRONT (no reconcile wait): in Supabase mode RLS
+      // needs it for the peer to read the channel, and in local mode it is the
+      // peer's bucket address for delivery below.
+      participantIds: peerUid ? [currentUser.id, peerUid] : [currentUser.id],
       participantSchoolConnectIds: [currentUser.schoolConnectId, cleanId],
       avatar: peerAvatar,
       lastMessage: seedText || 'Chat initiated. Say hello!',
@@ -4200,6 +4839,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setChatMessages((prev) => ({ ...prev, [newChannelId]: [initialMsg] }));
     setActiveChannelId(newChannelId);
     setCurrentView('doubt-chat');
+    // Local mode: the peer's buckets would otherwise never see this channel.
+    if (peerUid) mirrorChatToLocalPeer(peerUid, newPeerChannel, initialMsg);
     reconcilePeerOnChannel(newPeerChannel, cleanId);
     return { ok: true, message: 'Chat with ' + peerName + ' opened.' };
   };
@@ -4225,6 +4866,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * effect re-saves the channel as soon as `participantIds` changes, so both
    * sides converge on `[uidA, uidB]` regardless of which one started it.
    */
+  // Channels whose peer-uid wiring FAILED and still needs a retry (M8). Without
+  // this the fire-and-forget reconcile below could fail silently and the peer
+  // would never receive the chat, with no error anywhere.
+  const pendingReconcilesRef = useRef<{ channelId: string; peerSc: string }[]>([]);
   const reconcilePeerOnChannel = (channel: ChatChannel, peerSchoolConnectId?: string) => {
     if (getStorageModeFromConfig() !== 'supabase') return;
     const cleanSc = (peerSchoolConnectId || '').trim().toUpperCase();
@@ -4233,10 +4878,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const channelId = channel.id;
     const existingParticipants = channel.participantIds || [];
     const existingScIds = channel.participantSchoolConnectIds || [];
+    const failReconcile = (why: string) => {
+      if (!pendingReconcilesRef.current.some((p) => p.channelId === channelId)) {
+        pendingReconcilesRef.current.push({ channelId, peerSc: cleanSc });
+      }
+      setChatSyncError({
+        message: `Chat with ${cleanSc} may not have reached them (${why}). Use Retry sync to try again.`,
+        at: Date.now(),
+      });
+    };
     void (async () => {
-      const peer = await findProfileBySchoolConnectId(cleanSc);
-      if (!peer) return;
-      if (existingParticipants.includes(peer.id)) return; // already resolved
+      let peer: { id: string; name?: string; avatar?: string } | null = null;
+      try {
+        peer = await findProfileBySchoolConnectId(cleanSc);
+      } catch {
+        failReconcile('profile lookup failed');
+        return;
+      }
+      if (!peer) {
+        failReconcile('profile lookup failed');
+        return;
+      }
+      // already resolved → drop any stale pending entry and stop.
+      pendingReconcilesRef.current = pendingReconcilesRef.current.filter((p) => p.channelId !== channelId);
+      if (existingParticipants.includes(peer.id)) return;
       const placeholder =
         !channel.title || /^(Student|Parent|Faculty)\s*\(/.test(channel.title) ||
         !channel.avatar || channel.avatar.includes('dicebear');
@@ -4255,6 +4920,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       );
     })();
   };
+
+  // Re-drive failed peer reconciles when the user hits "Retry sync" (M8).
+  // `retryChatSync` bumps `chatSyncNonce`; this picks up every channel that
+  // failed wiring and tries again with fresh closures.
+  useEffect(() => {
+    if (chatSyncNonce === 0) return;
+    const pending = pendingReconcilesRef.current.splice(0);
+    for (const p of pending) {
+      const ch = channelsRef.current.find((c) => c.id === p.channelId);
+      if (ch) reconcilePeerOnChannel(ch, p.peerSc);
+      else pendingReconcilesRef.current.push(p);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chatSyncNonce]);
 
   const addPeerChatByUniqueId = async (
     uniqueIdInput: string
@@ -4441,6 +5120,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     setActiveChannelId(newChanId);
     setCurrentView('doubt-chat');
+    // Local duplex: without this the teacher's buckets never see the channel.
+    if (teacher.id && !/^SC-/i.test(teacher.id)) mirrorChatToLocalPeer(teacher.id, newChannel, initialMsg);
     reconcilePeerOnChannel(newChannel, teacher.schoolConnectId);
   };
 
@@ -4509,6 +5190,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     setActiveChannelId(newChanId);
     setCurrentView('doubt-chat');
+    // Local duplex: without this the parent's buckets never see the channel.
+    if (item.parentId && !/^SC-/i.test(item.parentId)) mirrorChatToLocalPeer(item.parentId, newChannel, initialMsg);
     reconcilePeerOnChannel(newChannel, item.parentSchoolConnectId || item.studentSchoolConnectId);
   };
 
@@ -4783,10 +5466,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const launchAIBoosterPractice = (attempt: any) => {
     setIsAIAssistantOpen(true);
     const testTitle = attempt?.testTitle || 'Mock Test';
+    // M2: a parent tapping "Analyze" on the child's attempt must not send a
+    // first-person ("my performance / I scored") message as if they took it.
     const prompt =
-      `Analyze my performance in "${testTitle}" for ${currentExam}. ` +
-      `I scored ${attempt?.score ?? '?'} with ${attempt?.correctAnswers ?? 0} correct. ` +
-      `Give me targeted booster practice and a mistake-revision plan for my weak topics.`;
+      currentUser.role === 'parent'
+        ? `Analyze ${childDisplayName}'s performance in "${testTitle}" for ${currentExam}. ` +
+          `${childDisplayName} scored ${attempt?.score ?? '?'} with ${attempt?.correctAnswers ?? 0} correct. ` +
+          `Give targeted booster practice and a mistake-revision plan for ${childDisplayName}'s weak topics, written so I can guide my child.`
+        : `Analyze my performance in "${testTitle}" for ${currentExam}. ` +
+          `I scored ${attempt?.score ?? '?'} with ${attempt?.correctAnswers ?? 0} correct. ` +
+          `Give me targeted booster practice and a mistake-revision plan for my weak topics.`;
     runAIAssistant(prompt);
   };
 
@@ -4833,6 +5522,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         sendChildLinkRequest,
         acceptChildLinkRequest,
         rejectChildLinkRequest,
+        cancelChildLinkRequest,
+        unlinkChild,
+        refreshLinkStatus,
+        childMirror,
+        refreshChildMirror,
         addStudentToInstitution,
         addTeacherToInstitution,
         removeTeacherFromInstitution,

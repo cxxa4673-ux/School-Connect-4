@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { getStorageMode } from '../../lib/config';
 import { useApp } from '../../context/AppContext';
 import { SubjectName } from '../../types';
 import { examTargetLabel } from '../../lib/examSchedule';
@@ -32,6 +33,16 @@ export const SyllabusTracker: React.FC = () => {
   const [selectedChildId, setSelectedChildId] = useState<string>(
     currentUser.linkedChildIds?.[0] || ''
   );
+  // Keep the highlight truthful when the roster changes after mount (a link
+  // accepted while this screen is open used to leave `selectedChildId` stale
+  // at '' with no button highlighted — M4).
+  useEffect(() => {
+    if (currentUser.role !== 'parent') return;
+    const codes = (currentUser.linkedChildIds || []).map((c) => (c || '').trim().toUpperCase());
+    setSelectedChildId((prev) =>
+      prev && codes.includes(prev.trim().toUpperCase()) ? prev : codes[0] || ''
+    );
+  }, [currentUser.role, currentUser.linkedChildIds]);
 
   // For Teacher View: selected student for deep inspect (empty = first record)
   const [selectedStudentForTeacher, setSelectedStudentForTeacher] = useState<string>('');
@@ -130,9 +141,12 @@ export const SyllabusTracker: React.FC = () => {
                 <Heart className="w-3 h-3 text-emerald-400" />
                 <span>Parent Live Mirror • Syllabus Monitor</span>
               </span>
-              <span className="text-xs text-emerald-400 font-mono flex items-center gap-1">
-                <RefreshCw className="w-3 h-3 animate-spin" />
-                <span>Live Synced</span>
+              <span
+                className="text-xs text-emerald-400 font-mono flex items-center gap-1"
+                title={getStorageMode() === 'supabase' ? 'Syllabus rows synced from the server' : 'Same-device mirror — your child’s progress on this device'}
+              >
+                <RefreshCw className="w-3 h-3" />
+                <span>{getStorageMode() === 'supabase' ? 'Server synced' : 'On-device mirror'}</span>
               </span>
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
@@ -200,8 +214,8 @@ export const SyllabusTracker: React.FC = () => {
         </div>
 
         {/* Subject Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {(['Physics', 'Chemistry', 'Mathematics'] as const).map((sub) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          {(['Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => {
             const subData = activeChildRecord?.subjectProgress[sub];
             const pct = subData?.percentage || 0;
             return (
@@ -218,7 +232,7 @@ export const SyllabusTracker: React.FC = () => {
                 </div>
                 <div className="flex justify-between text-[11px] text-slate-400 pt-1">
                   <span>{subData?.completedTopics || 0} of {subData?.totalTopics || 0} topics</span>
-                  <span className="text-slate-500">Active: {subData?.lastActiveDate || 'Today'}</span>
+                  <span className="text-slate-500">{subData?.lastActiveDate ? `Active: ${subData.lastActiveDate}` : 'Not started yet'}</span>
                 </div>
               </div>
             );
@@ -227,7 +241,7 @@ export const SyllabusTracker: React.FC = () => {
 
         {/* Subject Filter Tabs */}
         <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-xs font-semibold">
-          {(['All', 'Physics', 'Chemistry', 'Mathematics'] as const).map((sub) => (
+          {(['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => (
             <button
               key={sub}
               onClick={() => setSelectedSubject(sub)}
@@ -255,7 +269,17 @@ export const SyllabusTracker: React.FC = () => {
                 className="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden shadow-sm transition"
               >
                 <div
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={!!isExpanded}
+                  aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${ch.name}`}
                   onClick={() => toggleChapterExpand(ch.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      toggleChapterExpand(ch.id);
+                    }
+                  }}
                   className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-slate-800/50 transition"
                 >
                   <div className="flex items-center gap-3">
@@ -270,7 +294,7 @@ export const SyllabusTracker: React.FC = () => {
                         <span className="text-xs font-bold text-white">{ch.name}</span>
                       </div>
                       <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">
-                        <span>Weightage: <strong className="text-amber-400">{ch.weightagePercent}% ({ch.expectedQuestions} Qs)</strong></span>
+                        <span>Weightage: <strong className="text-amber-400">{ch.weightagePercent ?? '—'}%{ch.expectedQuestions != null ? ` (${ch.expectedQuestions} Qs)` : ''}</strong></span>
                         <span>•</span>
                         <span>{completedCount}/{totalInChapter} topics completed by {activeChildRecord?.studentName?.split(' ')[0]}</span>
                       </div>
@@ -574,7 +598,17 @@ export const SyllabusTracker: React.FC = () => {
                     className="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden shadow-sm"
                   >
                     <div
+                      role="button"
+                      tabIndex={0}
+                      aria-expanded={!!expandedChapters[ch.id]}
+                      aria-label={`${expandedChapters[ch.id] ? 'Collapse' : 'Expand'} ${ch.name}`}
                       onClick={() => toggleChapterExpand(ch.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          toggleChapterExpand(ch.id);
+                        }
+                      }}
                       className="p-3.5 flex items-center justify-between cursor-pointer hover:bg-slate-900/50 transition"
                     >
                       <div className="flex items-center gap-3">
@@ -694,7 +728,7 @@ export const SyllabusTracker: React.FC = () => {
 
       {/* Filter Tabs - Horizontal Scrolling Carousel on Mobile */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 pt-1 border-b border-slate-800 text-xs font-semibold">
-        {(['All', 'Physics', 'Chemistry', 'Mathematics'] as const).map((sub) => (
+        {(['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => (
           <button
             key={sub}
             onClick={() => setSelectedSubject(sub)}
@@ -727,7 +761,17 @@ export const SyllabusTracker: React.FC = () => {
             >
               {/* Header */}
               <div
+                role="button"
+                tabIndex={0}
+                aria-expanded={!!isExpanded}
+                aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${ch.name}`}
                 onClick={() => toggleChapterExpand(ch.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleChapterExpand(ch.id);
+                  }
+                }}
                 className="p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition"
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -742,7 +786,7 @@ export const SyllabusTracker: React.FC = () => {
                       <span className="text-xs sm:text-sm font-bold text-white truncate">{ch.name}</span>
                     </div>
                     <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-1">
-                      <span className="text-amber-300 font-semibold">{ch.weightagePercent}% wt ({ch.expectedQuestions} Qs)</span>
+                      <span className="text-amber-300 font-semibold">{ch.weightagePercent ?? '—'}% wt{ch.expectedQuestions != null ? ` (${ch.expectedQuestions} Qs)` : ''}</span>
                       <span>•</span>
                       <span>{completedCount}/{totalInChapter} topics</span>
                     </div>

@@ -250,6 +250,18 @@ export const ProfileModal: React.FC = () => {
   const isAdmin = role === 'institution_admin';
   const isTeacher = role === 'teacher';
   const isParent = role === 'parent';
+  // H8: linked-child rows used to show bare SC-STU codes — with two children
+  // the parent couldn't tell them apart. Resolve the server-stamped accept
+  // name; unknown stays the code (never an invented name).
+  const childNameFor = (code: string): string => {
+    const clean = String(code || '').trim().toUpperCase();
+    const fromLink = (currentUser.sentChildRequests || []).find(
+      (r) =>
+        String(r.studentSchoolConnectId || r.childId || '').trim().toUpperCase() === clean &&
+        r.status === 'accepted'
+    )?.childName?.trim();
+    return fromLink || clean;
+  };
 
   const set = <K extends keyof UserProfile>(key: K, value: UserProfile[K]) =>
     setDraft((prev) => ({ ...prev, [key]: value }));
@@ -515,7 +527,7 @@ export const ProfileModal: React.FC = () => {
         {/* Unique School-Connect ID Display & Copy */}
         <div className="p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/40 space-y-1.5">
           <span className="text-[10px] font-bold text-blue-300 uppercase tracking-wider block">
-            Your Unique School-Connect ID (Share with Parents / Coaching):
+            Your Unique School-Connect ID{role === 'parent' ? ' (linking uses your CHILD’s Student ID, not this one)' : role === 'teacher' ? ' (share with your institution)' : ' (Share with Parents / Coaching)'}:
           </span>
           <div className="flex items-center justify-between bg-slate-900 p-2 rounded-lg border border-slate-700">
             <span className="font-mono font-bold text-sm text-emerald-400 tracking-wider">
@@ -822,9 +834,21 @@ export const ProfileModal: React.FC = () => {
                     Linked Children
                   </h4>
                   {!currentUser.linkedChildIds?.length ? (
-                    <p className="text-xs text-slate-500">
-                      No linked children yet. Send a request with the child&apos;s School-Connect ID.
-                    </p>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-xs text-slate-500">
+                        No linked children yet. Send a request with the child&apos;s School-Connect ID.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsProfileModalOpen(false);
+                          setCurrentView('parent-link');
+                        }}
+                        className="shrink-0 rounded-md border border-emerald-500/40 px-2 py-1 text-[10px] font-semibold text-emerald-300 hover:bg-emerald-500/10"
+                      >
+                        Link a child
+                      </button>
+                    </div>
                   ) : (
                     <div className="space-y-2">
                       {currentUser.linkedChildIds.map((childId) => (
@@ -834,9 +858,9 @@ export const ProfileModal: React.FC = () => {
                         >
                           <div className="min-w-0">
                             <div className="truncate text-xs font-semibold text-white">
-                              {childId}
+                              {childNameFor(childId)}
                             </div>
-                            <div className="text-[10px] text-slate-500">School-Connect ID</div>
+                            <div className="truncate text-[10px] text-slate-500 font-mono">{childId}</div>
                           </div>
                           <button
                             type="button"

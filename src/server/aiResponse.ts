@@ -83,6 +83,9 @@ export function normalizeProgressReport(
     areasNeedingSupport: support,
     parentActionableAdvice: asTrimmedString(parsed.parentActionableAdvice, 2000),
     institutionRating: asTrimmedString(parsed.institutionRating, 40),
+    // Honesty tag: the client shows whether a real model wrote this report or
+    // the data-derived local fallback did (which carries source: 'local').
+    source: 'ai',
   };
 }
 

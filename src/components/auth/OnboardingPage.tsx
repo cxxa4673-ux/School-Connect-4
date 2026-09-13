@@ -273,7 +273,7 @@ export const OnboardingPage: React.FC = () => {
                     className={inputCls}
                   />
                   <p className="text-[10px] text-emerald-200/70 mt-1.5">
-                    A link request will be sent. Your child will appear once they accept it. (Optional)
+                    Saved for now — press Link ID on your Parent Mirror dashboard to send the request. Your child appears once they accept it. (Optional)
                   </p>
                   {parentMsg && (
                     <p className={`text-[11px] mt-1.5 ${parentMsg.toLowerCase().includes('sent') ? 'text-emerald-300' : 'text-amber-300'}`}>

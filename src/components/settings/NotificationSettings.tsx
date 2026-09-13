@@ -13,10 +13,10 @@ import {
   notificationService,
   DEFAULT_PREFS,
   type NotificationPreferences,
-  type NotificationType,
+  type SchedulerNotificationType,
 } from '../../services/notificationService';
 
-const TOGGLES: { key: NotificationType; label: string; emoji: string }[] = [
+const TOGGLES: { key: SchedulerNotificationType; label: string; emoji: string }[] = [
   { key: 'daily_challenge', label: 'Daily challenge ready (9 AM)', emoji: '🎯' },
   { key: 'daily_reminder', label: 'Daily study reminder (8 PM)', emoji: '📚' },
   { key: 'streak_warning', label: 'Streak warning (10 PM)', emoji: '🔥' },

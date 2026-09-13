@@ -20,7 +20,20 @@ export type NotificationType =
   | 'new_test'
   | 'achievements'
   | 'daily_challenge'
-  | 'study_time';
+  | 'study_time'
+  // Parent-mirror events (H8): gated by the parent's own profile
+  // `notificationPrefs` (testScore/linkUpdates/doubtRaised), not the global
+  // scheduler prefs above — `show()` only applies quiet-hours + transport.
+  | 'test_score'
+  | 'link_update'
+  | 'child_doubt';
+
+/**
+ * Scheduler-owned types: the ones with on/off switches in the global
+ * `NotificationPreferences` (and the settings UI). Parent-mirror types are
+ * deliberately excluded — they are governed per-account by profile prefs.
+ */
+export type SchedulerNotificationType = Exclude<NotificationType, 'test_score' | 'link_update' | 'child_doubt'>;
 
 export interface NotificationPreferences {
   daily_reminder: boolean;

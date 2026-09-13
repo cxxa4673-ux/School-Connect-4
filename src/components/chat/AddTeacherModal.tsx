@@ -4,6 +4,9 @@ import { TEACHERS_DIRECTORY, TeacherDirectoryItem } from '../../data/mockData';
 import { SubjectName } from '../../types';
 import { useApp } from '../../context/AppContext';
 import { isDemoUser } from '../../lib/userScope';
+import { getStorageMode } from '../../lib/config';
+import { listLocalProfilesByRole } from '../../services/authService';
+import { findTeacherDirectory } from '../../services/dataService';
 
 interface AddTeacherModalProps {
   isOpen: boolean;
@@ -22,11 +25,13 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
   existingTeacherIds = [],
   childName = 'your child',
 }) => {
-  const { currentUser } = useApp();
+  const { currentUser, onlineUserIds } = useApp();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
   const [uniqueIdInput, setUniqueIdInput] = useState('');
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [realTeachers, setRealTeachers] = useState<TeacherDirectoryItem[]>([]);
+  const [dirLoading, setDirLoading] = useState(false);
 
   // Escape closes the modal — declared before the early return (hooks rule).
   useEffect(() => {
@@ -38,21 +43,83 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
     return () => document.removeEventListener('keydown', onKey);
   }, [isOpen, onClose]);
 
+  // Real faculty directory (H7): demo sessions browse the showcase; real
+  // users get REAL teacher accounts — on-device registrations in local mode,
+  // the cross-row-readable directory columns in Supabase mode. Unknowns stay
+  // unknown ('General' subject, 'Not shared' strings) instead of invented.
+  useEffect(() => {
+    if (!isOpen || isDemoUser(currentUser)) return;
+    let cancelled = false;
+    (async () => {
+      if (getStorageMode() === 'supabase') {
+        setDirLoading(true);
+        try {
+          const rows = await findTeacherDirectory(50);
+          if (cancelled) return;
+          setRealTeachers(
+            rows.map((r) => ({
+              id: r.id,
+              schoolConnectId: r.schoolConnectId,
+              name: r.name,
+              subject: 'General' as const,
+              qualifications: 'Not shared',
+              rating: 0,
+              totalReviews: 0,
+              avatar: r.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${r.schoolConnectId}`,
+              status: 'Offline' as const,
+              bio: r.institutionName ? `Faculty member · ${r.institutionName}` : 'Faculty member',
+              assignedChildName: childName,
+              experience: 'Not shared',
+            }))
+          );
+        } catch {
+          if (!cancelled) setRealTeachers([]);
+        } finally {
+          if (!cancelled) setDirLoading(false);
+        }
+      } else {
+        const locals = listLocalProfilesByRole('teacher');
+        setRealTeachers(
+          locals.map((p) => ({
+            id: p.id,
+            schoolConnectId: p.schoolConnectId,
+            name: p.name,
+            subject: p.subject || p.subjects?.[0] || ('General' as const),
+            qualifications: p.qualifications || 'Not shared',
+            rating: p.rating || 0,
+            totalReviews: p.totalRatings || 0,
+            avatar: p.avatar,
+            status: 'Offline' as const,
+            bio: p.bio || 'Faculty member',
+            assignedChildName: childName,
+            experience: p.experience || 'Not shared',
+          }))
+        );
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, currentUser, childName]);
+
   if (!isOpen) return null;
 
   const subjects: Array<SubjectName | 'All'> = ['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'];
 
   // TEACHERS_DIRECTORY is seeded demo content. A real user must not browse or
-  // message those teachers.
-  const directory = isDemoUser(currentUser) ? TEACHERS_DIRECTORY : [];
+  // message those teachers — they get the real directory loaded above.
+  const isRealDirectory = !isDemoUser(currentUser);
+  const directory = isRealDirectory ? realTeachers : TEACHERS_DIRECTORY;
 
   const filteredTeachers = directory.filter((tch) => {
     const matchesSubject = selectedSubject === 'All' || tch.subject === selectedSubject;
+    const q = searchQuery.toLowerCase();
     const matchesSearch =
-      tch.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      tch.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      tch.schoolConnectId.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      tch.qualifications.toLowerCase().includes(searchQuery.toLowerCase());
+      tch.name.toLowerCase().includes(q) ||
+      tch.subject.toLowerCase().includes(q) ||
+      tch.schoolConnectId.toLowerCase().includes(q) ||
+      (tch.qualifications || '').toLowerCase().includes(q) ||
+      (tch.bio || '').toLowerCase().includes(q);
     return matchesSubject && matchesSearch;
   });
 
@@ -217,6 +284,10 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
 
           {filteredTeachers.map((teacher) => {
             const hasChat = existingTeacherIds.includes(teacher.id) || existingTeacherIds.includes(teacher.schoolConnectId);
+            // Real rows use live presence (Supabase); demo rows keep scripted status.
+            const liveStatus = isRealDirectory
+              ? ((onlineUserIds || []).includes(teacher.id) ? 'Online' : 'Offline')
+              : teacher.status;
             return (
               <div
                 key={teacher.id}
@@ -233,13 +304,13 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                     />
                     <span
                       className={`absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full border-2 border-white ${
-                        teacher.status === 'Online'
+                        liveStatus === 'Online'
                           ? 'bg-emerald-500'
-                          : teacher.status === 'In Lecture'
+                          : liveStatus === 'In Lecture'
                           ? 'bg-amber-500'
                           : 'bg-slate-300'
                       }`}
-                      title={teacher.status}
+                      title={liveStatus}
                     />
                   </div>
 
@@ -252,16 +323,17 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                         className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${getSubjectBadgeColor(
                           teacher.subject
                         )}`}
+                        title={teacher.subject === 'General' ? 'Subject not shared by this teacher' : teacher.subject}
                       >
-                        {teacher.subject}
+                        {teacher.subject === 'General' ? 'Faculty' : teacher.subject}
                       </span>
                     </div>
 
                     <p className="text-xs text-slate-600 flex items-center gap-1.5 mt-0.5">
                       <BookOpen className="w-3 h-3 text-slate-400" />
-                      <span>{teacher.qualifications}</span>
+                      <span>{teacher.qualifications || 'Qualifications not shared'}</span>
                       <span className="text-slate-300">•</span>
-                      <span>{teacher.experience} Exp</span>
+                      <span>{teacher.experience && teacher.experience !== 'Not shared' ? `${teacher.experience} Exp` : 'Experience not shared'}</span>
                     </p>
 
                     <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
@@ -274,11 +346,11 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                       </span>
                       <span className="flex items-center gap-1 text-amber-600 font-sans font-medium">
                         <Star className="w-3 h-3 fill-amber-400 text-amber-500" />
-                        {teacher.rating} ({teacher.totalReviews})
+                        {teacher.rating > 0 ? `${teacher.rating} (${teacher.totalReviews})` : 'Unrated'}
                       </span>
                       <span className="flex items-center gap-1 text-slate-500 font-sans">
                         <Clock className="w-3 h-3 text-slate-400" />
-                        {teacher.status}
+                        {liveStatus}
                       </span>
                     </div>
                   </div>
@@ -312,9 +384,22 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
             );
           })}
 
-          {filteredTeachers.length === 0 && (
+          {dirLoading && (
+            <div className="py-12 text-center text-slate-400 text-xs">
+              Loading faculty directory…
+            </div>
+          )}
+
+          {!dirLoading && filteredTeachers.length === 0 && directory.length > 0 && (
             <div className="py-12 text-center text-slate-400 text-xs">
               No teachers found matching your search. Try searching by ID or selecting another subject.
+            </div>
+          )}
+
+          {!dirLoading && directory.length === 0 && (
+            <div className="py-12 text-center text-slate-400 text-xs space-y-1">
+              <p className="font-semibold text-slate-500">No teacher accounts found{getStorageMode() === 'local' ? ' on this device yet' : ''}.</p>
+              <p>{getStorageMode() === 'local' ? 'A teacher must register on this device first — or connect directly below if you know their School-Connect ID.' : 'You can still connect directly if you know their School-Connect ID.'}</p>
             </div>
           )}
         </div>

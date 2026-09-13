@@ -166,11 +166,16 @@ export const DoubtChatSystem: React.FC = () => {
         if (studentTab === 'classmates' && ch.type !== 'peer_student') return false;
         if (studentTab === 'family' && ch.type !== 'student_parent') return false;
       } else if (currentUser.role === 'parent') {
-        // Parents ONLY see: their child's teachers and their child's direct channel
+        // Parents see: their child's teachers, the parent↔child channel, and
+        // study-group channels they actually participate in (H10 — without the
+        // group clause an opened group chat vanished from the list the moment
+        // the parent switched away, with no way back). The old
+        // `student_teacher`-participant clause was dead code (a parent is never
+        // a participant of that type) and is gone (M13).
         const isParentRelevant =
           ch.type === 'parent_teacher' ||
-          (ch.type === 'student_teacher' && ch.participantIds?.includes(currentUser.id)) ||
-          ch.type === 'student_parent';
+          ch.type === 'student_parent' ||
+          (ch.type === 'class_group' && (ch.participantIds || []).includes(currentUser.id));
 
         if (!isParentRelevant) return false;
 

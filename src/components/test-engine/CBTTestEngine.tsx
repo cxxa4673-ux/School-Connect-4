@@ -69,7 +69,7 @@ function canScoreLocally(questions: Question[]): boolean {
 }
 
 export const CBTTestEngine: React.FC = () => {
-  const { activeTest, submitTestAttempt, currentUser, setCurrentView } = useApp();
+  const { activeTest, submitTestAttempt, currentUser, setCurrentView, childDisplayName } = useApp();
 
   const [currentIdx, setCurrentIdx] = useState(0);
   const [secondsRemaining, setSecondsRemaining] = useState(0);
@@ -190,6 +190,35 @@ export const CBTTestEngine: React.FC = () => {
   useEffect(() => {
     submitLatestRef.current = handleSubmitTest;
   });
+
+  // H9: a parent must never sit an attempt — submitting here would record the
+  // PARENT's userId as the test-taker and pollute their (and the mirror's)
+  // history. Block before init restores/saves anything.
+  if (currentUser.role === 'parent') {
+    return (
+      <div className="p-8 text-center space-y-4 max-w-md mx-auto">
+        <h2 className="text-lg font-bold text-white">Tests are taken from your child’s login</h2>
+        <p className="text-xs text-slate-400 leading-relaxed">
+          {childDisplayName}’s mock tests can only be attempted from their own account — attempts made here
+          would be recorded against you, not them.
+        </p>
+        <div className="flex items-center justify-center gap-2">
+          <button
+            onClick={() => setCurrentView('parent-mirror')}
+            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold"
+          >
+            Back to Parent Mirror
+          </button>
+          <button
+            onClick={() => setCurrentView('parent-reports')}
+            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-semibold"
+          >
+            See past results
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   if (!activeTest || !initialized) {
     return (

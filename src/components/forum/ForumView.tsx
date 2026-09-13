@@ -48,6 +48,9 @@ export const ForumView: React.FC = () => {
   const [isComposing, setIsComposing] = useState(false);
   const [draft, setDraft] = useState({ title: '', body: '', category: 'Doubts' as ForumThread['category'], tags: '' });
   const [replyText, setReplyText] = useState('');
+  // H12: the forum is a student/faculty doubt space — parents read along but
+  // cannot post threads, post answers, vote, or push threads into class chat.
+  const isParent = currentUser.role === 'parent';
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -78,6 +81,7 @@ export const ForumView: React.FC = () => {
   }, [forumThreads]);
 
   const publish = () => {
+    if (isParent) return;
     if (!draft.title.trim() || draft.title.trim().length < 8) return;
     const thread = createThread({
       title: draft.title,
@@ -124,9 +128,15 @@ export const ForumView: React.FC = () => {
             that solved it.
           </p>
         </div>
-        <button className={btnPrimary} onClick={() => setIsComposing(true)}>
-          <Plus className="w-4 h-4" /> New discussion
-        </button>
+        {isParent ? (
+          <span className="text-[11px] text-slate-300 bg-slate-800/70 border border-slate-700 rounded-xl px-4 py-2.5 font-semibold">
+            Read-only for parents — students &amp; faculty post here
+          </span>
+        ) : (
+          <button className={btnPrimary} onClick={() => setIsComposing(true)}>
+            <Plus className="w-4 h-4" /> New discussion
+          </button>
+        )}
       </div>
 
       {/* Filters */}
@@ -185,7 +195,7 @@ export const ForumView: React.FC = () => {
                 ? 'Post the doubt you were too shy to ask in class. It stays searchable and somebody will answer it.'
                 : 'Clear the search or pick another category.'}
             </p>
-            {forumThreads.length === 0 && (
+            {forumThreads.length === 0 && !isParent && (
               <button className={`${btnPrimary} mt-4`} onClick={() => setIsComposing(true)}>
                 <Plus className="w-4 h-4" /> Start the first thread
               </button>
@@ -209,9 +219,10 @@ export const ForumView: React.FC = () => {
                     }`}
                     onClick={(e) => {
                       e.stopPropagation();
-                      upvoteThread(t.id);
+                      if (!isParent) upvoteThread(t.id);
                     }}
-                    title={voted ? 'Remove your upvote' : 'Upvote'}
+                    disabled={isParent}
+                    title={isParent ? 'Parents read along — voting is for students & faculty' : voted ? 'Remove your upvote' : 'Upvote'}
                   >
                     <ArrowBigUp className="w-4 h-4" />
                     <span className="text-[11px] font-black leading-none">{t.upvotes.length}</span>
@@ -376,7 +387,11 @@ export const ForumView: React.FC = () => {
                       ? 'bg-blue-600/25 border-blue-500/50 text-blue-200'
                       : 'bg-slate-800 border-slate-700 text-slate-300 hover:border-blue-500/50'
                   }`}
-                  onClick={() => upvoteThread(openThread.id)}
+                  onClick={() => {
+                    if (!isParent) upvoteThread(openThread.id);
+                  }}
+                  disabled={isParent}
+                  title={isParent ? 'Parents read along — voting is for students & faculty' : 'Upvote'}
                 >
                   <ArrowBigUp className="w-3.5 h-3.5" /> {openThread.upvotes.length} found this useful
                 </button>
@@ -389,12 +404,14 @@ export const ForumView: React.FC = () => {
                 >
                   <Sparkles className="w-3.5 h-3.5" /> Explain to me
                 </button>
-                <button
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold transition"
-                  onClick={() => askInChat(openThread)}
-                >
-                  <CornerDownLeft className="w-3.5 h-3.5" /> Push to chat
-                </button>
+                {!isParent && (
+                  <button
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold transition"
+                    onClick={() => askInChat(openThread)}
+                  >
+                    <CornerDownLeft className="w-3.5 h-3.5" /> Push to chat
+                  </button>
+                )}
               </div>
 
               {/* replies */}
@@ -431,7 +448,11 @@ export const ForumView: React.FC = () => {
                           className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded border transition ${
                             r.upvotes.includes(currentUser.id) ? 'bg-blue-600/25 border-blue-500/50 text-blue-200' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-slate-200'
                           }`}
-                          onClick={() => upvoteReply(openThread.id, r.id)}
+                          onClick={() => {
+                            if (!isParent) upvoteReply(openThread.id, r.id);
+                          }}
+                          disabled={isParent}
+                          title={isParent ? 'Parents read along — voting is for students & faculty' : 'Upvote'}
                         >
                           <ArrowBigUp className="w-3 h-3" /> {r.upvotes.length}
                         </button>
@@ -447,25 +468,32 @@ export const ForumView: React.FC = () => {
                     </div>
                   ))}
 
-                <div className="flex flex-col sm:flex-row gap-2 pt-1">
-                  <textarea
-                    className={`${inputCls} w-full flex-1`}
-                    rows={3}
-                    placeholder={currentUser.id ? 'Write an answer — cite the NCERT page or the formula you used.' : 'Sign in to answer'}
-                    value={replyText}
-                    onChange={(e) => setReplyText(e.target.value)}
-                  />
-                  <button
-                    className={`${btnPrimary} self-end`}
-                    onClick={() => {
-                      if (!replyText.trim()) return;
-                      replyToThread(openThread.id, replyText);
-                      setReplyText('');
-                    }}
-                  >
-                    Post answer
-                  </button>
-                </div>
+                {isParent ? (
+                  <p className="text-xs text-slate-400 bg-slate-800/60 border border-slate-700 rounded-xl px-4 py-3 leading-relaxed">
+                    You’re reading along as a parent — only students and faculty can post answers here. To discuss
+                    this thread, open your teacher chat from the Parent Mirror dashboard.
+                  </p>
+                ) : (
+                  <div className="flex flex-col sm:flex-row gap-2 pt-1">
+                    <textarea
+                      className={`${inputCls} w-full flex-1`}
+                      rows={3}
+                      placeholder={currentUser.id ? 'Write an answer — cite the NCERT page or the formula you used.' : 'Sign in to answer'}
+                      value={replyText}
+                      onChange={(e) => setReplyText(e.target.value)}
+                    />
+                    <button
+                      className={`${btnPrimary} self-end`}
+                      onClick={() => {
+                        if (!replyText.trim()) return;
+                        replyToThread(openThread.id, replyText);
+                        setReplyText('');
+                      }}
+                    >
+                      Post answer
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           </div>

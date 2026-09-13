@@ -341,7 +341,22 @@ export function findLocalProfileById(id: string): UserProfile | null {
 }
 
 /**
- * Local-mode only: merge a patch into a registered profile (matched by user
+ * Local-mode only: every registered profile with a given role (detached
+ * copies). Powers real teacher discovery for parents on-device — the
+ * alternative was an empty directory with no way to find a teacher's ID.
+ */
+export function listLocalProfilesByRole(role: UserProfile['role']): UserProfile[] {
+  try {
+    return Object.values(readDemoAccounts())
+      .map((rec) => rec.profile)
+      .filter((p): p is UserProfile => !!p && p.role === role)
+      .map((p) => ({ ...p }));
+  } catch {
+    return [];
+  }
+}
+
+/** Local-mode only: merge a patch into a registered profile (matched by user
  * id) and persist it, so link requests/accepts and profile edits survive a
  * sign-out. Returns false when no record matched.
  */
