@@ -285,6 +285,44 @@ describe('checkSmsChannel', () => {
     expect(res.fix.join('\n')).toMatch(/TWOFACTOR_API_KEY/);
   });
 
+  it('says which channel the phone form will USE, not just which one works', async () => {
+    // "OTP call par aa raha hai" — the 2Factor key is healthy, yet nothing uses
+    // it: with Firebase configured the default order picks Firebase, and Google
+    // picks Google's channel. A row that only said "2Factor works" sent the
+    // owner hunting for an SMS bug that was never in the SMS sender.
+    const doFetch = fakeFetch([{ match: '/BAL/SMS', json: { Status: 'Success', Details: 'SMS: 482' } }]);
+
+    const unpinned = await checkSmsChannel(
+      cfg({ twofactorApiKey: 'KEY123', firebaseApiKey: 'AIzaTest', ...withFetch(doFetch) })
+    );
+    expect(unpinned.verdict).toBe('ok');
+    expect(unpinned.fix.join('\n')).toMatch(/voice CALL/i);
+    expect(unpinned.fix.join('\n')).toMatch(/PHONE_OTP_PROVIDER=sms/);
+
+    const pinned = await checkSmsChannel(
+      cfg({
+        twofactorApiKey: 'KEY123',
+        firebaseApiKey: 'AIzaTest',
+        phoneOtpProvider: 'sms',
+        ...withFetch(doFetch),
+      })
+    );
+    expect(pinned.fix.join('\n')).toMatch(/PINNED/i);
+    // Already pinned → no "go set it in Vercel" advice on top of it.
+    expect(pinned.fix.join('\n')).not.toMatch(/Redeploy/);
+  });
+
+  it('does not advise pinning the SMS channel when there is no SMS sender to pin', async () => {
+    const doFetch = fakeFetch([
+      { match: 'accounts:sendVerificationCode', status: 400, json: { error: { message: 'INVALID_TEMPORARY_PROOF : Invalid token.' } } },
+    ]);
+
+    const res = await checkSmsChannel(cfg({ firebaseApiKey: 'AIzaTest', ...withFetch(doFetch) }));
+
+    expect(res.verdict).toBe('ok');
+    expect(res.fix.join('\n')).not.toMatch(/PHONE_OTP_PROVIDER/);
+  });
+
   it('warns that a Twilio trial account only texts verified numbers', async () => {
     const doFetch = fakeFetch([
       { match: 'Accounts/AC123.json', json: { status: 'active', type: 'Trial' } },

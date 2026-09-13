@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import { PhoneOtpForm } from './PhoneOtpForm';
-import { activePhoneProvider } from '../../services/phoneAuthService';
+import { resolvePhoneProvider } from '../../services/phoneAuthService';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { UserRole } from '../../types';
 import { validatePassword, validateLinkedId } from '../../lib/validate';
@@ -238,7 +238,10 @@ export const AuthForm: React.FC<{
 
   // Null when neither Supabase Phone nor Firebase is configured, in which case
   // the panel below is not rendered and the server-side demo flow is used.
-  const phoneProvider = activePhoneProvider();
+  // resolvePhoneProvider, not activePhoneProvider: the chip and the panel must
+  // describe the channel THIS deployment will use, including a
+  // PHONE_OTP_PROVIDER=sms pin that sends it through the server's own sender.
+  const phoneProvider = resolvePhoneProvider();
 
   const inputCls =
     'w-full py-2.5 px-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-blue-500 transition';

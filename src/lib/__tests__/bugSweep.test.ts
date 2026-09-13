@@ -616,6 +616,11 @@ describe('runtime public config and the Supabase email fallback', () => {
     expect(route).not.toContain('SUPABASE_SERVICE_ROLE_KEY');
     expect(route).not.toContain('EMAIL_API_KEY');
     expect(route).not.toContain('TWILIO');
+    // …and it hands the browser the phone-OTP channel PIN, normalised. Without
+    // this line the client could never honour PHONE_OTP_PROVIDER=sms, and every
+    // phone login would keep going to Firebase, where Google is free to deliver
+    // the code by voice call instead of the SMS the owner asked for.
+    expect(route).toContain("normalizePhoneOtpChannel(envValue('PHONE_OTP_PROVIDER'))");
   });
 
   it('falls back to Supabase Auth mail for login / reset / delete codes', () => {

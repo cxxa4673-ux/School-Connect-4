@@ -83,7 +83,17 @@ pehli baar student role ke saath).
    karo (neeche Vercel list me)
 
 Code auto-detect karta hai: Supabase Phone (Twilio) off hai aur Firebase
-configured hai → **SMS Firebase se hi jayega** (reCAPTCHA bot-check ke saath).
+configured hai → **OTP Firebase se hi jayega** (reCAPTCHA bot-check ke saath).
+
+> ⚠️ **Firebase wale raste par "SMS aayega" ka waada nahi hai.** Firebase delivery Google ko de
+> deta hai, aur **channel Google chunta hai**: SMS, ya reCAPTCHA challenge, ya ek **automated call
+> jo code padh kar sunati hai**. Indian operators unregistered international SMS routes (TRAI/DLT)
+> filter kar dete hain, isliye "OTP call par aa raha hai, SMS par nahi" is path ka normal outcome
+> hai — Firebase console me iska koi toggle nahi.
+>
+> **SMS chahiye (recommended):** Firebase ko chhodo, server ka apna sender use karo —
+> Vercel me `PHONE_OTP_PROVIDER=sms` set karo (`SMS_PROVIDER=twofactor` + `TWOFACTOR_API_KEY` ke
+> saath) aur Redeploy. Poora explanation + verify steps: **`docs/PHONE_OTP_SMS_VS_CALL.md`**.
 
 ---
 
@@ -106,6 +116,11 @@ EMAIL_PROVIDER=brevo
 EMAIL_API_KEY=xkeysib-...               # Brevo → SMTP & API → API Keys (v3, "Send email" permission)
 EMAIL_FROM_EMAIL=aapka-verified-sender
 EMAIL_FROM_NAME=School-Connect
+
+# --- Phone OTP channel ---
+# auto (default) = Firebase-first, jahan Google SMS/call khud chunta hai.
+# 'sms' = server ka apna sender (2Factor/Twilio) — guaranteed SMS.
+PHONE_OTP_PROVIDER=sms
 
 # --- Firebase (SMS) ---
 VITE_FIREBASE_API_KEY=...

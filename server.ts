@@ -44,6 +44,7 @@ import { smsSendingAvailable, sendSmsText } from './src/server/smsSender';
 import { planLinkRequest, planLinkResponse } from './src/server/parentLink';
 import { validatePassword } from './src/lib/validate';
 import { envValue } from './src/lib/envValue';
+import { normalizePhoneOtpChannel } from './src/lib/phoneOtpChannel';
 import helmet from 'helmet';
 import {
   ApiError,
@@ -1737,6 +1738,13 @@ app.get('/api/public-config', (_req: Request, res: Response) => {
     // server can text an SMS (Twilio or 2Factor wired up), so the Mobile OTP
     // panel can use the 'server' provider instead of a dead end.
     smsAvailable: smsProviderConfigured(),
+    // Which phone channel the browser should use, as a NAME only ('server' |
+    // 'firebase' | 'supabase'). This is the knob that answers "OTP call par aa
+    // raha hai, SMS par nahi": Firebase lets GOOGLE pick the channel — and where
+    // its SMS leg is filtered (India's DLT rules), the code arrives by voice call
+    // instead. `PHONE_OTP_PROVIDER=sms` pins the flow to this server's own sender,
+    // which texts an SMS and nothing else. Unset/unknown = the default order.
+    phoneOtpProvider: normalizePhoneOtpChannel(envValue('PHONE_OTP_PROVIDER')) || undefined,
   });
 });
 
@@ -1889,6 +1897,9 @@ app.get('/api/auth/diagnostics', devDiagnosticsGate, authDiagLimiter, async (req
       twilioToken: envValue('TWILIO_AUTH_TOKEN'),
       twilioFrom: envValue('TWILIO_FROM'),
       twofactorApiKey: envValue('TWOFACTOR_API_KEY'),
+      // Which channel the phone form is pinned to. Reported so the sms row can
+      // say "the sender works" AND "the app uses it" — those are two facts.
+      phoneOtpProvider: envValue('PHONE_OTP_PROVIDER'),
       // The region the app's users are actually in: Firebase's SMS region policy
       // is per-region, so probing a US number says nothing about Indian users.
       smsDefaultCountryCode: envValue('SMS_DEFAULT_COUNTRY_CODE') || '+91',

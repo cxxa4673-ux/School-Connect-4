@@ -10,21 +10,35 @@
  * karna nahi — src/lib/__tests__/devTextHidden.test.tsx pakad lega.
  */
 /**
- * Phone / SMS OTP sign-in, with two interchangeable providers:
+ * Phone / SMS OTP sign-in, with three interchangeable providers:
  *
  *   'firebase'  Firebase Phone Auth (invisible reCAPTCHA + Firebase SMS), then
  *               the Firebase ID token is handed to OUR server, which verifies
  *               it and returns the app session (+ a one-time Supabase session
  *               token when Supabase is configured, so RLS/data work too).
- *               PRIMARY — the owner's rule is "pehle Firebase, agar Firebase na
- *               ho to Supabase". Firebase sends the SMS directly to the device
- *               with no paid Twilio/MessageBird sender needed.
+ *               PRIMARY by default — the owner's rule is "pehle Firebase, agar
+ *               Firebase na ho to Supabase", and it needs no paid sender.
+ *               ⚠️ It is NOT a promise of an SMS: Firebase asks Google to
+ *               deliver, and Google chooses the channel. Where its SMS route is
+ *               filtered (Indian operators + TRAI/DLT: the normal case here),
+ *               the code arrives as a reCAPTCHA challenge or an automated VOICE
+ *               CALL instead, and no setting in the Firebase console or this
+ *               codebase changes that. See PHONE_OTP_PROVIDER below.
  *
  *   'supabase'  Supabase's own phone provider: signInWithOtp({ phone }) +
  *               verifyOtp({ phone, token, type: 'sms' }). Produces a REAL
  *               Supabase session directly. Used only when this build has no
  *               Firebase config, or as the reverse-fallback when Firebase Phone
  *               is itself switched off / region-blocked.
+ *
+ *   'server'    OUR server mints the 6-digit code and texts it through
+ *               Twilio or 2Factor (`SMS_PROVIDER`), then verifies it at
+ *               /api/auth/verify-login-otp. The only channel that IS an SMS by
+ *               construction. LAST in the default order, but it becomes the
+ *               primary the moment the deployment sets `PHONE_OTP_PROVIDER=sms`
+ *               — the switch for "mujhe call nahi, SMS OTP chahiye". A pinned
+ *               channel is a preference, never a dead end: if it refuses, the
+ *               remaining channels are tried (and every refusal is reported).
  *
  * ── What this deliberately does NOT do ──────────────────────────────────────
  * A common snippet for this flow "syncs" Firebase with Supabase by signing in to
@@ -71,6 +85,7 @@ import {
 import type { UserProfile } from '../types';
 import { loadFirebaseAuth, type FirebaseConfirmationResult, type FirebaseRecaptchaVerifier } from '../firebaseClient';
 import { normalizePhoneE164 } from '../lib/phoneE164';
+import { getPhoneOtpChannelPreference } from '../lib/phoneOtpChannel';
 import { exchangeMintedTokenHash } from './supabaseSessionExchange';
 
 export type PhoneOtpProvider = 'supabase' | 'firebase' | 'server' | 'local';
@@ -115,28 +130,40 @@ export type { NormalizedPhone } from '../lib/phoneE164';
 // ---------------------------------------------------------------------------
 
 /**
- * Which provider to use.
+ * Which provider to use BY DEFAULT — and what that default costs.
  *
  * FIREBASE-FIRST (product decision — the owner asked for "pehle Firebase se
  * hoga, agar Firebase na ho tab Supabase se"): when the Firebase web config is
- * present, real SMS OTP goes through Firebase Phone Auth directly to the
- * device, regardless of whether a Supabase project is also configured. Only
- * when this build has no Firebase config do we fall back to Supabase's phone
- * provider (Twilio/MessageBird sender in the Supabase dashboard).
+ * present, the OTP goes through Firebase Phone Auth, regardless of whether a
+ * Supabase project is also configured. Only when this build has no Firebase
+ * config do we fall back to Supabase's phone provider (Twilio/MessageBird sender
+ * in the Supabase dashboard), and then to the server's own SMS sender.
  *
- * Send-time safety net: even on the Firebase-first path, if Firebase itself
- * reports the Phone provider is unusable (provider OFF, the SMS region is not
- * allowed, or the Spark/free-plan billing block — the exact "OTP box aata hai
- * par SMS nahi aata" trap), `sendSmsOtp` walks the remaining channels
- * (Supabase Phone, then the server's own SMS sender) instead of handing the
- * user a dead end. `null` means phone sign-in is not wired up on this
- * deployment at all — the UI must say so rather than pretend.
+ * ⚠️ This order chooses WHO SENDS, not HOW the code is delivered. Firebase Phone
+ * Auth sends nothing itself — it asks Google, and GOOGLE picks the channel: an
+ * SMS where the carrier accepts it, otherwise a reCAPTCHA challenge or an
+ * automated voice call that reads the code out. There is no setting for that, in
+ * the Firebase console or in the SDK, so an app on this path cannot promise an
+ * SMS. In India, where operators drop unregistered international SMS routes
+ * (TRAI/DLT), "OTP call par aa raha hai" is precisely what a WORKING Firebase
+ * setup looks like from the user's side: nothing fails loudly, the channel was
+ * simply never ours to choose.
  *
- * 'server' — OUR server mints the 6-digit code and texts it itself (Twilio or
- * 2Factor per SMS_PROVIDER), then verifies it at /api/auth/verify-login-otp.
- * Last in line, but the one that works with NO card and NO Firebase Blaze:
- * a 2Factor key (UPI recharge) is enough. Available when the boot-time
- * /api/public-config reported `smsAvailable` (see isServerSmsAvailable).
+ * 'server' is the only channel in this file that is SMS by construction: the
+ * server mints the 6-digit code and posts it to Twilio / 2Factor (an Indian DLT
+ * route that can legally text), then verifies it at
+ * /api/auth/verify-login-otp — the session bridge a Firebase login gets, it gets
+ * too (that mint was fixed in the previous audit). It works with no card and no
+ * Firebase Blaze (a 2Factor key + UPI recharge is enough), and it is available
+ * when the boot-time /api/public-config reported `smsAvailable`. Pin it with
+ * `PHONE_OTP_PROVIDER=sms` — see `resolvePhoneProvider()`.
+ *
+ * Send-time safety net: on any path, if the chosen provider reports itself
+ * unusable (provider OFF, the SMS region is not allowed, or the Spark/free-plan
+ * billing block — the exact "OTP box aata hai par SMS nahi aata" trap),
+ * `sendSmsOtp` walks the remaining channels instead of handing the user a dead
+ * end. `null` means phone sign-in is not wired up on this deployment at all —
+ * the UI must say so rather than pretend.
  */
 export function activePhoneProvider(): PhoneOtpProvider | null {
   if (isFirebaseConfigured()) return 'firebase';
@@ -153,15 +180,36 @@ export function isPhoneOtpUsable(): boolean {
   return activePhoneProvider() !== null;
 }
 
-/** Forced provider (a settings toggle can pin Firebase even with Supabase on). */
+/**
+ * Runtime override for this tab (a settings toggle / test seam). It wins over
+ * the deployment-level pin below.
+ */
 let forcedProvider: PhoneOtpProvider | 'auto' = 'auto';
 export function setPhoneOtpProviderPreference(pref: PhoneOtpProvider | 'auto'): void {
   forcedProvider = pref;
 }
+
+/**
+ * The channel to use HERE, honouring the deployment's `PHONE_OTP_PROVIDER` pin.
+ *
+ * Order of precedence:
+ *   1. `forcedProvider` — in-app override for this tab.
+ *   2. the pinned channel from `/api/public-config` (`PHONE_OTP_PROVIDER=sms` →
+ *      'server', i.e. a real SMS through the server's own sender).
+ *   3. `activePhoneProvider()` — the Firebase-first default above.
+ *
+ * A pin is honoured only when that channel can actually send on this build
+ * ('server' needs `smsAvailable`, 'firebase' needs the Firebase config,
+ * 'supabase' needs Supabase), so a wrong env value degrades to the default
+ * instead of breaking sign-in. `sendSmsOtp` then walks the remaining channels if
+ * the pinned one refuses, so pinning is a preference, never a dead end.
+ */
 export function resolvePhoneProvider(): PhoneOtpProvider | null {
-  if (forcedProvider === 'supabase' && isSupabaseConfigured()) return 'supabase';
-  if (forcedProvider === 'firebase' && isFirebaseConfigured()) return 'firebase';
-  if (forcedProvider === 'server' && isServerSmsAvailable()) return 'server';
+  const pinned: PhoneOtpProvider | 'auto' =
+    forcedProvider !== 'auto' ? forcedProvider : getPhoneOtpChannelPreference() ?? 'auto';
+  if (pinned === 'supabase' && isSupabaseConfigured()) return 'supabase';
+  if (pinned === 'firebase' && isFirebaseConfigured()) return 'firebase';
+  if (pinned === 'server' && isServerSmsAvailable()) return 'server';
   return activePhoneProvider();
 }
 
@@ -394,8 +442,11 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
   };
 
   /** Server send: OUR server mints the code and texts it itself (Twilio/2Factor).
-   *  Used as the primary when neither Firebase nor Supabase Phone exists, and
-   *  as the last fallback when they report themselves unusable. */
+   *  The only channel that is guaranteed to be an SMS — which is why
+   *  `PHONE_OTP_PROVIDER=sms` pins to it. Used as the primary when neither
+   *  Firebase nor Supabase Phone exists, as the pinned channel when the
+   *  deployment asks for it, and as the last fallback when the others report
+   *  themselves unusable. */
   const sendViaServer = async (): Promise<PhoneOtpSendResult> => {
     try {
       const res = await requestLoginOtp(phone.value, 'phone');
@@ -427,9 +478,36 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
   }
 
   if (provider === 'server') {
-    // No Firebase and no Supabase Phone — the server's own sender (Twilio /
-    // 2Factor) is the only channel. Works with no card and no Firebase Blaze.
-    return await sendViaServer();
+    // The server's own sender (Twilio / 2Factor) is the SMS-guaranteed channel:
+    // primary when neither Firebase nor Supabase Phone exists, and PINNED when
+    // the deployment set PHONE_OTP_PROVIDER=sms so that a user gets a text
+    // instead of whichever channel Google decides to use.
+    const viaServer = await sendViaServer();
+    if (viaServer.ok) return viaServer;
+
+    // A refused send (no 2Factor balance, Twilio trial rejection, a non-+91
+    // number on the 2Factor route) must not strand someone who is mid-login, so
+    // walk the remaining channels the same way the Firebase path walks down to
+    // this one. With no other channel configured, the server's own reason is
+    // returned untouched — this is not an error message worth rewriting.
+    const tried: string[] = [`Server SMS: ${viaServer.error || 'send failed'}`];
+    if (isFirebaseConfigured()) {
+      const viaFirebase = await sendViaFirebase();
+      if (viaFirebase.ok) return viaFirebase;
+      tried.push(`Firebase SMS: ${viaFirebase.error || 'send failed'}`);
+    }
+    if (isSupabaseConfigured() && getStorageMode() === 'supabase') {
+      const viaSupabase = await sendViaSupabase();
+      if (viaSupabase.ok) return viaSupabase;
+      tried.push(`Supabase SMS: ${viaSupabase.error || 'send failed'}`);
+    }
+    if (tried.length === 1) return viaServer;
+    return {
+      ok: false,
+      provider: 'server',
+      providerUnavailable: true,
+      error: `${tried.join(' · ')} — koi bhi channel code deliver nahi kar paya.`,
+    };
   }
 
   // --- Supabase (only reached when this build has NO Firebase config) ---

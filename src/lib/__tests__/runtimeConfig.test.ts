@@ -1,5 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import {
+  getPhoneOtpChannelPreference,
+  setPhoneOtpChannelPreference,
+} from '../../lib/phoneOtpChannel';
+import {
   applyRuntimeConfig,
   loadRuntimeConfig,
   resetRuntimeConfig,
@@ -49,6 +53,25 @@ describe('applyRuntimeConfig', () => {
   it('normalises a /rest/v1 suffix the same way the build path does', () => {
     applyRuntimeConfig({ supabaseUrl: 'https://rt.supabase.co/rest/v1' });
     expect(getSupabaseUrl()).toBe('https://rt.supabase.co');
+  });
+
+  it('learns the pinned phone-OTP channel, and only the channel', () => {
+    // The deployment's PHONE_OTP_PROVIDER arrives here; 'sms' is the value that
+    // makes a login code arrive as a text instead of Google's voice-call
+    // fallback. Anything unparseable must leave the default order alone.
+    applyRuntimeConfig({ phoneOtpProvider: 'sms' });
+    expect(getPhoneOtpChannelPreference()).toBe('server');
+
+    resetRuntimeConfig();
+    applyRuntimeConfig({ phoneOtpProvider: 'garbage-value' });
+    expect(getPhoneOtpChannelPreference()).toBeNull();
+
+    // A value baked into the bundle wins over the server's copy, same rule as
+    // every other field here — so the runtime layer fills the gap, once.
+    resetRuntimeConfig();
+    setPhoneOtpChannelPreference('firebase');
+    applyRuntimeConfig({ phoneOtpProvider: 'sms' });
+    expect(getPhoneOtpChannelPreference()).toBe('firebase');
   });
 
   it('ignores empty and non-string values instead of corrupting the config', () => {

@@ -151,10 +151,16 @@ import {
   initRecaptcha,
   normalizePhoneE164,
   phoneOtpPendingFor,
+  resolvePhoneProvider,
   sendSmsOtp,
   verifySmsOtp,
   __resetPhoneAuthForTests,
 } from '../../services/phoneAuthService';
+import {
+  normalizePhoneOtpChannel,
+  resetPhoneOtpChannelPreference,
+  setPhoneOtpChannelPreference,
+} from '../../lib/phoneOtpChannel';
 
 const fetchMock = vi.fn();
 
@@ -607,5 +613,104 @@ describe('server SMS provider (no card, no Blaze)', () => {
     expect(String(res.error)).toMatch(/too many codes|too-many-requests/i);
     expect(serverOtp.calls).toHaveLength(0); // no paid fallback send
     expect(phoneOtpPendingFor()).toBeNull();
+  });
+});
+
+
+/**
+ * PHONE_OTP_PROVIDER — the "mujhe SMS chahiye, call nahi" switch.
+ *
+ * WHY THIS IS PINNED BY A TEST: the voice-call OTP was never a broken SMS
+ * sender. With Firebase configured the app asks Firebase, Firebase asks Google,
+ * and GOOGLE decides whether the code goes as an SMS, a reCAPTCHA challenge or a
+ * voice call — Indian operators filter the SMS leg (TRAI/DLT), so "call par OTP"
+ * is the expected outcome of a healthy Firebase setup. Nothing in the app can
+ * choose Google's channel; the only lever is to stop routing the login through
+ * Google and use the server's own sender, which texts. That lever must keep
+ * working, and it must never become a dead end.
+ */
+describe('pinned phone channel (PHONE_OTP_PROVIDER)', () => {
+  afterEach(() => {
+    resetPhoneOtpChannelPreference();
+    __resetPhoneAuthForTests();
+  });
+
+  it('"sms" pins the server sender WITHOUT changing the default order', () => {
+    config.firebase = true;
+    config.serverSms = true;
+    config.storageMode = 'supabase';
+
+    // The default order is untouched (Firebase-first is still the product rule)…
+    expect(activePhoneProvider()).toBe('firebase');
+    // …but the deployment's pin wins for everything that sends or labels.
+    setPhoneOtpChannelPreference('sms');
+    expect(resolvePhoneProvider()).toBe('server');
+  });
+
+  it('sends through the server sender when pinned, and never touches Firebase', async () => {
+    config.firebase = true;
+    config.serverSms = true;
+    config.storageMode = 'supabase';
+    setPhoneOtpChannelPreference('sms');
+    serverOtp.send = { ok: true, message: 'A 6-digit code was sent to +919876543210 by SMS.', devOtp: '', error: '' };
+    __resetPhoneAuthForTests();
+
+    const res = await sendSmsOtp('9876543210');
+
+    expect(res.ok).toBe(true);
+    expect(res.provider).toBe('server');
+    expect(serverOtp.calls).toEqual([{ fn: 'send', a1: '+919876543210', a2: 'phone' }]);
+    // No reCAPTCHA verifier was built: this code does not come from Firebase.
+    expect(firebaseState.lastPhone).toBe('');
+    expect(firebaseState.constructed).toBe(0);
+  });
+
+  it('falls through to Firebase when the pinned sender refuses, so a pin is never a dead end', async () => {
+    config.firebase = true;
+    config.serverSms = true;
+    config.storageMode = 'supabase';
+    setPhoneOtpChannelPreference('sms');
+    serverOtp.send = { ok: false, message: '', devOtp: '', error: '2Factor ne API key reject ki' };
+    __resetPhoneAuthForTests();
+
+    const res = await sendSmsOtp('9876543210');
+
+    expect(res.ok).toBe(true);
+    expect(res.provider).toBe('firebase');
+    expect(firebaseState.lastPhone).toBe('+919876543210');
+  });
+
+  it('reports every channel that refused when the pin and the fallbacks all fail', async () => {
+    config.firebase = true;
+    config.serverSms = true;
+    config.storageMode = 'supabase';
+    setPhoneOtpChannelPreference('sms');
+    serverOtp.send = { ok: false, message: '', devOtp: '', error: 'balance khatam' };
+    firebaseState.sendError = new Error('auth/internal-error: SMS delivery failed.');
+    __resetPhoneAuthForTests();
+
+    const res = await sendSmsOtp('9876543210');
+
+    expect(res.ok).toBe(false);
+    expect(String(res.error)).toMatch(/Server SMS/i);
+    expect(String(res.error)).toMatch(/Firebase SMS/i);
+    expect(phoneOtpPendingFor()).toBeNull();
+  });
+
+  it('ignores a pin for a channel this build cannot use', () => {
+    config.firebase = true;
+    config.serverSms = false; // no sender on the server at all
+    config.storageMode = 'supabase';
+    setPhoneOtpChannelPreference('sms');
+    expect(resolvePhoneProvider()).toBe('firebase');
+  });
+
+  it('treats a typo or an unknown value as "no pin", never as "no SMS"', () => {
+    expect(normalizePhoneOtpChannel('totally-bogus')).toBeNull();
+    expect(normalizePhoneOtpChannel('')).toBeNull();
+    expect(normalizePhoneOtpChannel(undefined)).toBeNull();
+    config.firebase = true;
+    setPhoneOtpChannelPreference('twilio-otp-pls');
+    expect(resolvePhoneProvider()).toBe('firebase');
   });
 });
