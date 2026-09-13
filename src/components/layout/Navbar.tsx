@@ -316,10 +316,15 @@ export const Navbar: React.FC = () => {
 
           {/* Role Status Pills for Non-Student Roles */}
           {currentUser.role === 'parent' && (
-            <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
+            <button
+              type="button"
+              onClick={() => setCurrentView('parent-link')}
+              title="Manage linked children"
+              className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium hover:bg-emerald-500/20 transition"
+            >
               <Users className="w-3.5 h-3.5 text-emerald-400" />
               <span>Monitoring: <strong>{childDisplayName}</strong></span>
-            </div>
+            </button>
           )}
 
           {currentUser.role === 'teacher' && (

@@ -41,7 +41,7 @@ import type { GoogleRouteName, GoogleVerdict } from './src/lib/googleCheckTypes'
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
 import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
 import { smsSendingAvailable, sendSmsText } from './src/server/smsSender';
-import { planLinkRequest, planLinkResponse } from './src/server/parentLink';
+import { planLinkRequest, planLinkResponse, planLinkCancel, planUnlink } from './src/server/parentLink';
 import { validatePassword } from './src/lib/validate';
 import { envValue } from './src/lib/envValue';
 import helmet from 'helmet';
@@ -4738,6 +4738,142 @@ app.post('/api/parent-link/respond', requireAppAuth, parentLinkLimiter, async (r
   }
 });
 
+//   POST /api/parent-link/cancel { parentUid, requestId } → parent withdraws a
+//   still-pending request (both rows cleaned, re-send allowed afterwards).
+app.post('/api/parent-link/cancel', requireAppAuth, parentLinkLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Parent linking is not available on this server right now. Please try again later.',
+      });
+    }
+    const parentUid = sanitizeString(req.body?.parentUid, 120);
+    const requestId = sanitizeString(req.body?.requestId, 120);
+    if (!parentUid || !requestId) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'parentUid and requestId are required.' });
+    }
+    // Only the parent themself may withdraw their own outgoing request.
+    const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '');
+    if (!callerId || callerId !== parentUid) {
+      return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'You can only withdraw your own link requests.' });
+    }
+    const { data: parentRow } = await supabase.from('profiles').select(LINK_PROFILE_COLS).eq('id', parentUid).maybeSingle();
+    if ((parentRow as { role?: string } | null)?.role !== 'parent') {
+      return res.status(403).json({ ok: false, code: 'NOT_A_PARENT', message: 'Only parent accounts can withdraw link requests.' });
+    }
+    const sent = ((parentRow as { sent_child_requests?: { id: string; studentSchoolConnectId?: string; childId?: string }[] } | null)?.sent_child_requests || []);
+    const target = sent.find((r) => r.id === requestId);
+    const childCode = String(target?.studentSchoolConnectId || target?.childId || '').trim().toUpperCase();
+    let childRow: unknown = null;
+    if (childCode) {
+      const { data } = await supabase.from('profiles').select(LINK_PROFILE_COLS).eq('school_connect_id', childCode).limit(1);
+      childRow = ((data as unknown[])?.[0] as unknown) || null;
+    }
+    const outcome = planLinkCancel(
+      (parentRow as unknown as Parameters<typeof planLinkCancel>[0]) || null,
+      (childRow as unknown as Parameters<typeof planLinkCancel>[1]) || null,
+      requestId
+    );
+    if (!outcome.ok) {
+      return res.status(400).json({ ok: false, code: outcome.code, message: outcome.message });
+    }
+    const writes: PromiseLike<unknown>[] = [
+      supabase.from('profiles').update(outcome.parentPatch!).eq('id', parentUid) as unknown as PromiseLike<unknown>,
+    ];
+    if (outcome.childPatch && childCode) {
+      writes.push(
+        supabase.from('profiles').update(outcome.childPatch).eq('school_connect_id', childCode) as unknown as PromiseLike<unknown>
+      );
+    }
+    const results = (await Promise.all(writes)) as { error?: unknown }[];
+    const upErr = results.find((r) => r?.error)?.error;
+    if (upErr) {
+      if (linkColumnsMissing(upErr)) {
+        return res.status(503).json({
+          ok: false,
+          code: 'LINK_UNAVAILABLE',
+          message: 'Parent linking is not set up on this backend yet (migration 015). Ask the admin to apply it.',
+        });
+      }
+      console.error('[parent-link] cancel persist failed:', (upErr as { message?: string })?.message);
+      return res.status(500).json({ ok: false, code: 'PERSIST_FAILED', message: 'Could not withdraw the request. Please retry.' });
+    }
+    return res.json({ ok: true, code: outcome.code, message: outcome.message });
+  } catch (err: unknown) {
+    console.error('[parent-link] cancel error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'LINK_FAILED', message: 'Could not withdraw the request. Please retry.' });
+  }
+});
+
+//   POST /api/parent-link/unlink { parentUid, childCode } → breaks an accepted
+//   link from the parent side (both directions cleaned). The student keeps
+//   their data; only the mirror relationship is removed.
+app.post('/api/parent-link/unlink', requireAppAuth, parentLinkLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Parent linking is not available on this server right now. Please try again later.',
+      });
+    }
+    const parentUid = sanitizeString(req.body?.parentUid, 120);
+    const childCode = sanitizeString(req.body?.childCode, 20).toUpperCase();
+    if (!parentUid || !childCode) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'parentUid and childCode are required.' });
+    }
+    // Only the parent themself may break their own link.
+    const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '');
+    if (!callerId || callerId !== parentUid) {
+      return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'You can only remove links from your own parent account.' });
+    }
+    const [{ data: parentRow }, { data: childRows }] = await Promise.all([
+      supabase.from('profiles').select(LINK_PROFILE_COLS).eq('id', parentUid).maybeSingle(),
+      supabase.from('profiles').select(LINK_PROFILE_COLS).eq('school_connect_id', childCode).limit(1),
+    ]);
+    if ((parentRow as { role?: string } | null)?.role !== 'parent') {
+      return res.status(403).json({ ok: false, code: 'NOT_A_PARENT', message: 'Only parent accounts can remove child links.' });
+    }
+    const outcome = planUnlink(
+      (parentRow as unknown as Parameters<typeof planUnlink>[0]) || null,
+      ((childRows as unknown[])?.[0] as Parameters<typeof planUnlink>[1]) || null,
+      childCode
+    );
+    if (!outcome.ok) {
+      return res.status(400).json({ ok: false, code: outcome.code, message: outcome.message });
+    }
+    const writes: PromiseLike<unknown>[] = [
+      supabase.from('profiles').update(outcome.parentPatch!).eq('id', parentUid) as unknown as PromiseLike<unknown>,
+    ];
+    if (outcome.childPatch) {
+      writes.push(
+        supabase.from('profiles').update(outcome.childPatch).eq('school_connect_id', childCode) as unknown as PromiseLike<unknown>
+      );
+    }
+    const results = (await Promise.all(writes)) as { error?: unknown }[];
+    const upErr = results.find((r) => r?.error)?.error;
+    if (upErr) {
+      if (linkColumnsMissing(upErr)) {
+        return res.status(503).json({
+          ok: false,
+          code: 'LINK_UNAVAILABLE',
+          message: 'Parent linking is not set up on this backend yet (migration 015). Ask the admin to apply it.',
+        });
+      }
+      console.error('[parent-link] unlink persist failed:', (upErr as { message?: string })?.message);
+      return res.status(500).json({ ok: false, code: 'PERSIST_FAILED', message: 'Could not remove the link. Please retry.' });
+    }
+    return res.json({ ok: true, code: outcome.code, message: outcome.message });
+  } catch (err: unknown) {
+    console.error('[parent-link] unlink error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'LINK_FAILED', message: 'Could not remove the link. Please retry.' });
+  }
+});
+
 // ---------------------------------------------------------------------------
 // MARKETPLACE purchase — confirms an order and (if configured) sends a receipt
 // email. Item authoring/ownership is enforced client-side + RLS; this endpoint is
@@ -6535,10 +6671,29 @@ const localProgressReport = (input: {
   const trend = scores.length >= 2 ? scores[scores.length - 1] - scores[scores.length - 2] : null;
   const best = scores.length ? Math.max(...scores) : null;
 
-  const progressValues = Object.values(input.syllabusProgress || {})
-    .map((v: any) => Number(typeof v === 'object' ? v?.status ?? v?.pct : v))
-    .filter((n) => Number.isFinite(n));
-  const completedCount = progressValues.filter((n) => n >= 100 || n === 2).length;
+  // The client sends syllabus chapters as an ARRAY of { topics: [{completed}] };
+  // older callers sent an object map of status/pct numbers. Read both shapes —
+  // the array path used to fall through to NaN and the report always claimed
+  // "No syllabus tracker entries were supplied" even with a full tracker.
+  let syllabusTotal = 0;
+  let syllabusDone = 0;
+  const syllabusRaw: unknown = input.syllabusProgress;
+  if (Array.isArray(syllabusRaw)) {
+    for (const ch of syllabusRaw) {
+      const topics = (ch as { topics?: { completed?: boolean }[] } | null)?.topics;
+      if (!Array.isArray(topics)) continue;
+      for (const t of topics) {
+        syllabusTotal += 1;
+        if (t?.completed) syllabusDone += 1;
+      }
+    }
+  } else {
+    const progressValues = Object.values((syllabusRaw as Record<string, unknown>) || {})
+      .map((v: any) => Number(typeof v === 'object' ? v?.status ?? v?.pct : v))
+      .filter((n) => Number.isFinite(n));
+    syllabusTotal = progressValues.length;
+    syllabusDone = progressValues.filter((n) => n >= 100 || n === 2).length;
+  }
 
   const subjectRows = attempts
     .flatMap((a) => Object.entries((a?.subjectScores as Record<string, any>) || {}))
@@ -6582,9 +6737,11 @@ const localProgressReport = (input: {
     institutionRating: avgAcc != null
       ? `${avgAcc}% mean accuracy over ${attempts.length} attempt(s) — derived from recorded tests only, not a rank`
       : 'Not rated: no attempts on record',
-    syllabusNote: progressValues.length
-      ? `${completedCount} of ${progressValues.length} tracked syllabus item(s) marked complete`
+    syllabusNote: syllabusTotal
+      ? `${syllabusDone} of ${syllabusTotal} tracked syllabus topic(s) marked complete`
       : 'No syllabus tracker entries were supplied',
+    syllabusDone,
+    syllabusTotal,
     source: 'local',
   };
 };

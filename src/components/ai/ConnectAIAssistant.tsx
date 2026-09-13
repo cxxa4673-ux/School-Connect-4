@@ -36,6 +36,8 @@ import {
 } from 'lucide-react';
 import { learnerAiContext } from '../../lib/studyKit';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
+import { getStorageMode } from '../../lib/config';
+import { findLocalProfileBySchoolConnectId, patchLocalProfileById } from '../../services/authService';
 
 export const ConnectAIAssistant: React.FC = () => {
   const {
@@ -54,7 +56,17 @@ export const ConnectAIAssistant: React.FC = () => {
     launchAIFormulaSheet,
     clearAiChat,
     childDisplayName,
+    childMirror,
   } = useApp();
+
+  // Local-mode parents have no attempts of their own: every attempts-driven
+  // surface here (dropdown list, AI role context, latest-test card) reads the
+  // LINKED CHILD's mirrored attempts instead. Supabase mode already scopes
+  // `testAttempts` to the child via RLS, so no substitution is needed there.
+  const attemptsForDisplay =
+    currentUser?.role === 'parent' && getStorageMode() !== 'supabase'
+      ? Object.values(childMirror || {}).flatMap((m) => m.testAttempts || [])
+      : testAttempts || [];
 
   /**
    * "New Topic" only hides earlier turns; this actually wipes the stored AI
@@ -357,7 +369,7 @@ export const ConnectAIAssistant: React.FC = () => {
       // Build role context from the user's REAL data, not hardcoded numbers.
       // A brand-new user (no attempts) gets an empty picture, so the mentor can't
       // invent an 80% accuracy or a "weak" topic that doesn't exist.
-      const realAttempts = testAttempts || [];
+      const realAttempts = attemptsForDisplay;
       const totalAttempted = realAttempts.reduce(
         (s, a) => s + (a.correctAnswers || 0) + (a.incorrectAnswers || 0),
         0
@@ -466,7 +478,7 @@ export const ConnectAIAssistant: React.FC = () => {
         `Which subjects or chapters is ${child} losing marks in?`,
         `How can I support ${child} during exam stress and anxiety?`,
         `Is 80% accuracy good for securing a top rank in ${currentExam}?`,
-        `Check ${child}'s daily study hours and attendance consistency`,
+        `What do ${child}'s recent mock test scores say about their preparation?`,
         `Should we schedule a doubt clearing session with the teacher?`,
         `What is the best weekly revision and sleep routine for ${child}?`,
       ];
@@ -749,14 +761,14 @@ export const ConnectAIAssistant: React.FC = () => {
                             </span>
                           </div>
                           <span className="text-[10px] bg-cyan-100 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 px-2 py-0.5 rounded-full font-mono font-semibold">
-                            {testAttempts.length} Tests
+                            {attemptsForDisplay.length} Tests
                           </span>
                         </div>
 
                         {/* Attempted Tests List */}
                         <div className="max-h-48 overflow-y-auto space-y-2 custom-scrollbar pr-1">
-                          {testAttempts.length > 0 ? (
-                            testAttempts.map((att) => {
+                          {attemptsForDisplay.length > 0 ? (
+                            attemptsForDisplay.map((att) => {
                               const total = att.totalQuestions || 30;
                               const correct = att.correctAnswers;
                               const incorrect = att.incorrectAnswers || (total - correct - (att.unattempted || 0));
@@ -809,7 +821,7 @@ export const ConnectAIAssistant: React.FC = () => {
                         {/* Switch Target Exam */}
                         <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
-                            {currentUser?.role === 'parent' ? "Child's Target Exam:" : 'Change Target Exam:'}
+                            {currentUser?.role === 'parent' ? 'Exam focus:' : 'Change Target Exam:'}
                           </span>
                           <div className="grid grid-cols-2 gap-1.5">
                             {availableExams.slice(0, 6).map((exam) => (
@@ -817,6 +829,20 @@ export const ConnectAIAssistant: React.FC = () => {
                                 key={exam}
                                 onClick={() => {
                                   setCurrentExam(exam);
+                                  // H15: the old "Child's Target Exam" label promised the child's
+                                  // profile changes; it only re-labelled the parent's own screen.
+                                  // On this device (local mode) with exactly one linked child, the
+                                  // choice is now also written to the child's profile; otherwise
+                                  // the caption below says plainly that it is view-only.
+                                  if (currentUser?.role === 'parent' && getStorageMode() !== 'supabase') {
+                                    const childCodes = (currentUser.linkedChildIds || []).filter((id) =>
+                                      /^SC-STU-\d{4}$/i.test(String(id || '').trim())
+                                    );
+                                    if (childCodes.length === 1) {
+                                      const child = findLocalProfileBySchoolConnectId(childCodes[0]);
+                                      if (child) patchLocalProfileById(child.id, { targetExam: exam });
+                                    }
+                                  }
                                   setIsExamDropdownOpen(false);
                                 }}
                                 className={`text-[11px] px-2 py-1 rounded-lg text-left truncate transition ${
@@ -829,6 +855,20 @@ export const ConnectAIAssistant: React.FC = () => {
                               </button>
                             ))}
                           </div>
+                          {currentUser?.role === 'parent' && (
+                            <p className="text-[10px] text-slate-400 mt-1.5 leading-snug">
+                              {(() => {
+                                const childCodes = (currentUser.linkedChildIds || []).filter((id) =>
+                                  /^SC-STU-\d{4}$/i.test(String(id || '').trim())
+                                );
+                                if (getStorageMode() === 'supabase')
+                                  return 'Your view only — only your child can change their target exam from their own login.';
+                                if (childCodes.length === 1)
+                                  return `Also updates ${childDisplayName}'s profile on this device.`;
+                                return 'Your view only — each linked child sets their own exam from their login.';
+                              })()}
+                            </p>
+                          )}
                         </div>
                       </div>
                     )}
@@ -848,7 +888,10 @@ export const ConnectAIAssistant: React.FC = () => {
                       <button
                         onClick={() => {
                           if (currentUser?.role === 'parent') {
-                            handleSendMessage(`What is ${childDisplayName}'s upcoming mock test calendar and daily revision schedule?`);
+                            // M1: there is no calendar/schedule data source, so the old prompt
+                            // ("what is the calendar") could only invite invention — ask for
+                            // planning ADVICE grounded in the child's real attempts instead.
+                            handleSendMessage(`Based on ${childDisplayName}'s recent mock tests, how should we plan the next 7 days of revision before the next mock?`);
                           } else if (currentUser?.role === 'teacher') {
                             handleSendMessage('Show me this week\'s lecture and test schedule for my batch.');
                           } else {
@@ -860,8 +903,8 @@ export const ConnectAIAssistant: React.FC = () => {
                       >
                         <Calendar className="w-4 h-4" />
                       </button>
-                      {/* Red Notification Dot */}
-                      <span className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-rose-500 border border-white" />
+                      {/* M1: the old always-on red dot faked an unread notification — there
+                          is no calendar event source, so no dot is shown. */}
                     </div>
 
                     {/* Expand / Minimize Width Toggle (desktop) */}
@@ -1225,7 +1268,7 @@ export const ConnectAIAssistant: React.FC = () => {
                 /* HOMEPAGE SECTIONS: MISTAKE CARD + PROMPT ASSIST + CHAT HISTORY */
                 <>
                   {/* RECENT EXAM MISTAKE HELPER CARD (If tests exist) */}
-                  {testAttempts.length > 0 && (
+                  {attemptsForDisplay.length > 0 && (
                     <div className="p-3.5 rounded-2xl bg-gradient-to-br from-cyan-500/10 via-blue-500/5 to-transparent border border-cyan-500/20 text-slate-800 dark:text-slate-100">
                       <div className="flex items-center justify-between text-xs font-bold text-cyan-700 dark:text-cyan-300 mb-1.5">
                         <div className="flex items-center gap-1.5">
@@ -1247,7 +1290,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           <>
                             {childDisplayName} recently completed{' '}
                             <strong className="text-slate-800 dark:text-slate-200">
-                              {testAttempts[testAttempts.length - 1].testTitle || 'Full Mock Test'}
+                              {attemptsForDisplay[attemptsForDisplay.length - 1].testTitle || 'Full Mock Test'}
                             </strong>
                             . Click to review mistake patterns and get guided advice to help them improve!
                           </>
@@ -1255,7 +1298,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           <>
                             Batch recently attempted{' '}
                             <strong className="text-slate-800 dark:text-slate-200">
-                              {testAttempts[testAttempts.length - 1].testTitle || 'Full Mock Test'}
+                              {attemptsForDisplay[attemptsForDisplay.length - 1].testTitle || 'Full Mock Test'}
                             </strong>
                             . Click to analyze class error distribution and create targeted remedial questions!
                           </>
@@ -1263,14 +1306,14 @@ export const ConnectAIAssistant: React.FC = () => {
                           <>
                             You recently completed{' '}
                             <strong className="text-slate-800 dark:text-slate-200">
-                              {testAttempts[testAttempts.length - 1].testTitle || 'Full Mock Test'}
+                              {attemptsForDisplay[attemptsForDisplay.length - 1].testTitle || 'Full Mock Test'}
                             </strong>
                             . Click to get instant solutions and explanation for all incorrect questions!
                           </>
                         )}
                       </p>
                       <button
-                        onClick={() => handleAnalyzeAttempt(testAttempts[testAttempts.length - 1])}
+                        onClick={() => handleAnalyzeAttempt(attemptsForDisplay[attemptsForDisplay.length - 1])}
                         className="mt-2.5 w-full py-1.5 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-95 shadow-sm cursor-pointer"
                       >
                         <Sparkles className="w-3.5 h-3.5 text-amber-300" />

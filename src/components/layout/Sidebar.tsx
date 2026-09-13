@@ -4,6 +4,7 @@ import { useStudy } from '../../context/StudyContext';
 import { todaysGoals } from '../../lib/dailyGoals';
 import { LayoutDashboard, BookOpen, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings, Network, BarChart3, UserPlus, MessagesSquare } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
+import { getStorageMode } from '../../lib/config';
 
 interface NavItem {
   id: AppView;
@@ -30,6 +31,7 @@ export const Sidebar: React.FC = () => {
     marketplaceItems,
     channels,
     childDisplayName,
+    childMirror,
   } = useApp();
 
   // Study-layer badges come from the real saved data (decks, maps, requests,
@@ -39,7 +41,13 @@ export const Sidebar: React.FC = () => {
   // Pending goals for TODAY only — older unfinished goals are not today's debt.
   const activeGoalsCount = todaysGoals(dailyGoals).filter((g) => !g.isDone).length;
   const totalBookmarks = bookmarks.length;
-  const totalAttempts = testAttempts.length;
+  // C6: a local-mode parent's own `testAttempts` are always empty — the badge
+  // must count the LINKED CHILD's attempts (Supabase mode already scopes
+  // `testAttempts` to the child via RLS, so only local needs the mirror).
+  const totalAttempts =
+    currentUser.role === 'parent' && getStorageMode() !== 'supabase'
+      ? Object.values(childMirror).reduce((n, m) => n + (m.testAttempts?.length || 0), 0)
+      : testAttempts.length;
 
   // -- Real computed badge values (no hardcoded/misleading numbers) --
   // Syllabus completion % from the actual syllabus chapter/topic state.
@@ -133,9 +141,12 @@ export const Sidebar: React.FC = () => {
   ];
 
   // Parent Role Navigation Items
+  // H6: the old 'Live' / 'Live Sync' badges promised a realtime feed the app
+  // does not have (Supabase syncs on load/refresh; local mirrors one device).
+  const parentSyncBadge = getStorageMode() === 'supabase' ? 'Sync' : 'Mirror';
   const parentMenuItems: NavItem[] = [
-    { id: 'parent-mirror', label: 'Child Live Overview', icon: Users, badge: 'Live', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
-    { id: 'syllabus', label: 'Child Live Syllabus Progress', icon: MapPin, badge: 'Live Sync', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'parent-mirror', label: 'Child Live Overview', icon: Users, badge: parentSyncBadge, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'syllabus', label: 'Child Syllabus Progress', icon: MapPin, badge: parentSyncBadge, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'parent-reports', label: 'AI Progress Guard Reports', icon: Sparkles, badge: 'AI', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'parent-tests', label: 'CBT Test Scorecards', icon: Award, badge: totalAttempts },

@@ -1,7 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { getProgressReport, ProgressReportResponse } from '../../services/aiService';
-import { TrendingUp, Award, Clock, CircleCheck as CheckCircle2, TriangleAlert as AlertTriangle, Sparkles, Link2, ChartBar as BarChart2, Activity, Heart, MessageSquare, BookOpen } from 'lucide-react';
+import { getStorageMode } from '../../lib/config';
+import { exportProgressReport, ProgressReportInput } from '../../utils/pdfExport';
+import { shareToWhatsApp } from '../../utils/whatsappShare';
+import { TrendingUp, Award, Clock, CircleCheck as CheckCircle2, TriangleAlert as AlertTriangle, Sparkles, Link2, ChartBar as BarChart2, Activity, Heart, MessageSquare, BookOpen, RefreshCw, Download, Share2, RotateCcw, Users, X } from 'lucide-react';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
 import {
   PageLoadFade,
@@ -23,12 +26,18 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   const {
     currentUser,
     sendChildLinkRequest,
+    cancelChildLinkRequest,
+    unlinkChild,
+    refreshLinkStatus,
     testAttempts,
-    syllabus,
+    studentSyllabusRecords,
+    childMirror,
+    viewAttemptResult,
     setCurrentView,
     openDirectChat,
     childDisplayName,
   } = useApp();
+  const isSupabase = getStorageMode() === 'supabase';
 
   const [activeTab, setActiveTab] = useState<'overview' | 'reports' | 'link' | 'tests'>(initialTab);
   const [inputChildId, setInputChildId] = useState('');
@@ -50,12 +59,72 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     }
   }, [initialTab]);
 
-  const linkedId = currentUser.linkedChildIds?.[0] || null;
-  // B3: the real linked child's name, never a hardcoded demo student.
-  const childName = childDisplayName;
+  // ---- Linked-child roster + active child (H19) ----
+  // "Link Another Student" can link several children, but the dashboard used
+  // to render `linkedChildIds[0]` everywhere with no way to look at the rest.
+  const roster = useMemo(() => {
+    const codes = new Set<string>();
+    for (const c of currentUser.linkedChildIds || []) {
+      const clean = (c || '').trim().toUpperCase();
+      if (/^SC-STU-\d+$/.test(clean)) codes.add(clean);
+    }
+    for (const r of currentUser.sentChildRequests || []) {
+      if (r.status !== 'accepted') continue;
+      for (const v of [r.studentSchoolConnectId, r.childId]) {
+        const clean = (v || '').trim().toUpperCase();
+        if (/^SC-STU-\d+$/.test(clean)) codes.add(clean);
+      }
+    }
+    return [...codes];
+  }, [currentUser.linkedChildIds, currentUser.sentChildRequests]);
+  const [activeChildId, setActiveChildId] = useState<string | null>(null);
+  useEffect(() => {
+    setActiveChildId((prev) => (prev && roster.includes(prev) ? prev : roster[0] || null));
+  }, [roster]);
+  const linkedId = activeChildId || currentUser.linkedChildIds?.[0] || null;
 
-  // Real, dynamic child stats — zero-state when no linked child / no attempts.
-  const attempts = testAttempts || [];
+  /** Accepted sent-entries carry the server-stamped child name (H17). */
+  const nameForChild = (code: string): string => {
+    const fromLink = (currentUser.sentChildRequests || []).find(
+      (r) =>
+        r.status === 'accepted' &&
+        ((r.studentSchoolConnectId || r.childId || '').trim().toUpperCase() === code)
+    )?.childName;
+    if (fromLink) return fromLink;
+    if (code === currentUser.linkedChildIds?.[0]) return childDisplayName;
+    return code;
+  };
+  // B3: the real linked child's name, never a hardcoded demo student.
+  const childName = linkedId ? nameForChild(linkedId) : 'No child linked yet';
+
+  // ---- The ACTIVE child's data (C1/C2/C6) ----
+  // Supabase mode: `testAttempts` / `studentSyllabusRecords` already arrive
+  // child-scoped through RLS (attempt_select_parent / ssr_select_parent).
+  // Local mode: buckets are per-account, so the child's own rows come from
+  // `childMirror` (their on-device buckets) — the parent's own rows must
+  // never render under the child's name again.
+  const attempts = useMemo(() => {
+    if (!linkedId) return [];
+    if (isSupabase) {
+      const all = testAttempts || [];
+      const mine = all.filter((a) => (a.userSchoolConnectId || '').trim().toUpperCase() === linkedId);
+      if (mine.length || roster.length > 1) return mine;
+      // Legacy rows predate the author-code column: with a single linked
+      // child they can only be that child's.
+      return all.filter((a) => !a.userSchoolConnectId);
+    }
+    return childMirror[linkedId]?.testAttempts || [];
+  }, [linkedId, isSupabase, testAttempts, childMirror, roster.length]);
+  const childSyllabus = useMemo(() => {
+    if (!linkedId) return [];
+    if (isSupabase) {
+      const rec = (studentSyllabusRecords || []).find(
+        (r) => (r.schoolConnectId || '').trim().toUpperCase() === linkedId
+      );
+      return rec?.chapters || [];
+    }
+    return childMirror[linkedId]?.syllabus || [];
+  }, [linkedId, isSupabase, studentSyllabusRecords, childMirror]);
   const avgAccuracy = attempts.length
     ? Math.round(attempts.reduce((s, a) => s + (a.accuracy || 0), 0) / attempts.length)
     : 0;
@@ -64,6 +133,42 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     : '0.0';
 
   const [isLinking, setIsLinking] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  const flashLinkMsg = (message: string, isError: boolean) => {
+    setLinkSuccess(message);
+    setLinkSuccessIsError(isError);
+    setTimeout(() => { setLinkSuccess(null); setLinkSuccessIsError(false); }, 5000);
+  };
+
+  // Pull fresh link state without a logout-login (C8/H20): an accept on the
+  // child's device lands here instead of staying "pending" forever.
+  const handleRefreshLinks = async () => {
+    if (isRefreshing) return;
+    setIsRefreshing(true);
+    try {
+      const res = await refreshLinkStatus();
+      flashLinkMsg(res.message, !res.ok);
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
+
+  const handleCancelRequest = async (requestId: string) => {
+    const res = await cancelChildLinkRequest(requestId);
+    flashLinkMsg(res.message, !res.ok);
+  };
+
+  const handleResend = async (code: string) => {
+    const res = await sendChildLinkRequest(code);
+    flashLinkMsg(res.message, !res.ok);
+  };
+
+  const handleUnlink = async (code: string) => {
+    if (!window.confirm(`Unlink ${nameForChild(code)} (${code})? Their progress will leave your dashboard (chat history stays).`)) return;
+    const res = await unlinkChild(code);
+    flashLinkMsg(res.message, !res.ok);
+  };
 
   // If the parent typed a child ID during signup/onboarding, it was stashed
   // (no signed-in account existed yet to send from) — pre-fill it here.
@@ -99,11 +204,78 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
 
   const pendingSentRequests = (currentUser.sentChildRequests || []).filter((r) => r.status !== 'accepted' && r.status !== 'rejected');
 
+  // Aggregate stats for PDF export / WhatsApp share (M10) — derived only from
+  // the active child's real rows (attempt dates give a genuine activity count;
+  // there is no attendance source, so none is claimed).
+  const shareStats = useMemo(() => {
+    let totalTopics = 0;
+    let doneTopics = 0;
+    for (const ch of childSyllabus) {
+      for (const t of ch.topics || []) {
+        totalTopics += 1;
+        if (t.completed) doneTopics += 1;
+      }
+    }
+    const daySet = new Set<string>();
+    for (const a of attempts) {
+      const d = Date.parse(a.completedAt || '');
+      if (Number.isFinite(d)) daySet.add(new Date(d).toDateString());
+    }
+    const days = [...daySet].map((d) => new Date(d).getTime()).sort((x, y) => y - x);
+    let streak = 0;
+    if (days.length) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      let cursor = today.getTime();
+      // A test yesterday still counts as an unbroken streak today.
+      if (days[0] < cursor - 24 * 3600 * 1000) cursor = days[0];
+      for (const d of days) {
+        if (d >= cursor - 24 * 3600 * 1000 && d <= cursor + 24 * 3600 * 1000) {
+          streak += 1;
+          cursor -= 24 * 3600 * 1000;
+        } else break;
+      }
+    }
+    const bestPercentile = attempts.reduce<number | null>(
+      (best, a) => (a.percentile != null ? Math.max(best ?? a.percentile, a.percentile) : best),
+      null
+    );
+    return {
+      syllabusPercent: totalTopics ? Math.round((doneTopics / totalTopics) * 100) : 0,
+      totalTopics,
+      doneTopics,
+      activeDays: daySet.size,
+      streakDays: streak,
+      bestPercentile,
+    };
+  }, [childSyllabus, attempts]);
+
+  const buildPdfInput = (): ProgressReportInput => ({
+    targetExam: currentUser.targetExam,
+    totalTests: attempts.length,
+    avgScore: attempts.length ? Math.round(attempts.reduce((s, a) => s + (a.score || 0), 0) / attempts.length) : 0,
+    avgAccuracy,
+    bestPercentile: shareStats.bestPercentile ?? undefined,
+    syllabusPercent: shareStats.syllabusPercent,
+    completedTopics: shareStats.doneTopics,
+    totalTopics: shareStats.totalTopics,
+    streakDays: shareStats.streakDays,
+    activeDays: shareStats.activeDays,
+  });
+
   const generateAIProgressGuard = async () => {
+    // A report needs a child: unlinked, the old code reported on the
+    // PARENT's own syllabus under the child's name (C3).
+    if (!linkedId) {
+      setReportError('Link your child first — there is no student data to analyse yet.');
+      setActiveTab('reports');
+      return;
+    }
     setIsGeneratingReport(true);
     setReportError(null);
     try {
-      const res = await getProgressReport(childName, testAttempts, syllabus, 'parent');
+      // C3: the CHILD's attempts + the CHILD's syllabus — never the parent's.
+      const res = await getProgressReport(childName, attempts, childSyllabus, 'parent');
       setAiReport(res);
     } catch (err) {
       console.error(err);
@@ -129,15 +301,40 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
               Parent Mirror Portal
             </span>
-            <span className="text-xs text-slate-400 font-mono">Linked Child: {linkedId}</span>
+            <span className="text-xs text-slate-400 font-mono">Linked Child: {linkedId || 'none yet'}</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white flex items-center gap-2">
             <span>Tracking: {childName}</span>
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" title="Live Sync Active" />
+            {linkedId && (
+              <span
+                className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"
+                title={isSupabase ? 'Synced from the server' : 'Same-device mirror — updates when your child studies on this device'}
+              />
+            )}
           </h1>
           <p className="text-xs sm:text-sm text-slate-300">
-            Real-time CBT test logs, active study attendance, and AI-powered progress guard.
+            CBT test logs, syllabus progress and AI-powered progress guard for your child.
           </p>
+          {roster.length > 1 && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              <Users className="w-3.5 h-3.5 text-slate-400" />
+              <span className="text-[11px] text-slate-400">Viewing:</span>
+              {roster.map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setActiveChildId(code)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                    code === linkedId
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'
+                  }`}
+                >
+                  {nameForChild(code)}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -153,12 +350,11 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
           <AnimatedButton
             onClick={async () => {
               setChatError(null);
-              const childCode = currentUser.linkedChildIds?.[0];
-              if (!childCode) {
+              if (!linkedId) {
                 setChatError('Link a child first — there is nobody to chat with yet.');
                 return;
               }
-              const res = await openDirectChat(childCode, childName);
+              const res = await openDirectChat(linkedId, childName);
               if (!res.ok) setChatError(res.message);
             }}
             className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-md shadow-indigo-600/30"
@@ -209,7 +405,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
           }`}
         >
           <BarChart2 className="w-3.5 h-3.5" />
-          <span>CBT Test Scorecards ({testAttempts.length})</span>
+          <span>CBT Test Scorecards ({attempts.length})</span>
         </AnimatedButton>
         {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95) */}
         <AnimatedButton
@@ -276,11 +472,83 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
 
       {pendingSentRequests.length > 0 && (activeTab === 'link' || activeTab === 'overview') && (
         <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/30 space-y-2">
-          <p className="text-xs font-bold text-amber-300 uppercase tracking-wide">Pending requests — waiting for the student to accept</p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-xs font-bold text-amber-300 uppercase tracking-wide">Pending requests — waiting for the student to accept</p>
+            <button
+              type="button"
+              onClick={handleRefreshLinks}
+              disabled={isRefreshing}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 disabled:opacity-50 text-amber-200 text-[11px] font-bold border border-amber-500/30 transition"
+            >
+              <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`} />
+              {isRefreshing ? 'Checking…' : 'Refresh status'}
+            </button>
+          </div>
           {pendingSentRequests.map((r) => (
             <div key={r.id} className="flex items-center justify-between gap-3 text-xs">
               <span className="font-mono text-white">{r.studentSchoolConnectId || r.childId}</span>
-              <span className="text-amber-300/80">Sent{r.requestedAt ? ` · ${new Date(r.requestedAt).toLocaleDateString()}` : ''} — ask your child to tap Accept on their dashboard</span>
+              <span className="text-amber-300/80 hidden sm:inline">Sent{r.requestedAt ? ` · ${new Date(r.requestedAt).toLocaleDateString()}` : ''} — ask your child to tap Accept on their dashboard</span>
+              <button
+                type="button"
+                onClick={() => handleCancelRequest(r.id)}
+                className="flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-[11px] font-bold border border-slate-700 transition shrink-0"
+              >
+                <X className="w-3 h-3" />
+                Cancel
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {(currentUser.sentChildRequests || []).some((r) => r.status === 'rejected') && (activeTab === 'link' || activeTab === 'overview') && (
+        <div className="p-4 rounded-xl bg-rose-950/20 border border-rose-500/30 space-y-2">
+          <p className="text-xs font-bold text-rose-300 uppercase tracking-wide">Declined — you can send these again</p>
+          {(currentUser.sentChildRequests || []).filter((r) => r.status === 'rejected').map((r) => {
+            const code = (r.studentSchoolConnectId || r.childId || '').trim().toUpperCase();
+            return (
+              <div key={r.id} className="flex items-center justify-between gap-3 text-xs">
+                <span className="font-mono text-white">{code || 'Unknown ID'}</span>
+                <button
+                  type="button"
+                  onClick={() => code && handleResend(code)}
+                  disabled={!code}
+                  className="flex items-center gap-1 px-2 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-[11px] font-bold transition shrink-0"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  Send again
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {roster.length > 0 && activeTab === 'link' && (
+        <div className="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/30 space-y-2">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-xs font-bold text-emerald-300 uppercase tracking-wide">Linked children ({roster.length})</p>
+            <button
+              type="button"
+              onClick={handleRefreshLinks}
+              disabled={isRefreshing}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 disabled:opacity-50 text-emerald-200 text-[11px] font-bold border border-emerald-500/30 transition"
+            >
+              <RefreshCw className={`w-3 h-3 ${isRefreshing ? 'animate-spin' : ''}`} />
+              {isRefreshing ? 'Checking…' : 'Refresh status'}
+            </button>
+          </div>
+          {roster.map((code) => (
+            <div key={code} className="flex items-center justify-between gap-3 text-xs">
+              <span className="text-white font-semibold">{nameForChild(code)} <span className="font-mono font-normal text-slate-400">· {code}</span></span>
+              <button
+                type="button"
+                onClick={() => handleUnlink(code)}
+                className="flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-[11px] font-bold border border-slate-700 transition shrink-0"
+              >
+                <X className="w-3 h-3" />
+                Unlink
+              </button>
             </div>
           ))}
         </div>
@@ -311,7 +579,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
             </div>
             <div className="mt-2.5">
               <span className="text-2xl font-extrabold text-blue-400">—</span>
-              <p className="text-[10px] text-slate-400 mt-0.5">No attendance data yet</p>
+              <p className="text-[10px] text-slate-400 mt-0.5">Attendance tracking isn't available</p>
             </div>
           </AnimatedCard>
           </StaggerItem>
@@ -337,7 +605,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
             </div>
             <div className="mt-2.5">
               <span className="text-base font-extrabold text-purple-300 truncate block">{linkedId ? childName || 'Linked' : 'Not linked'}</span>
-              <p className="text-[10px] text-slate-400 mt-0.5">Link child to view details</p>
+              <p className="text-[10px] text-slate-400 mt-0.5">{linkedId ? `Tracking ${childName} · ${linkedId}` : 'Link child to view details'}</p>
             </div>
           </AnimatedCard>
           </StaggerItem>
@@ -347,6 +615,20 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       {/* AI Progress Guard Report Section */}
       {(activeTab === 'reports' || activeTab === 'overview') && (
         <>
+          {reportError && !aiReport && activeTab === 'overview' && (
+            <div role="alert" className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-[11px] text-rose-200 flex items-center justify-between gap-3">
+              <span>Report nahi ban paya — {reportError}</span>
+              <button
+                type="button"
+                onClick={generateAIProgressGuard}
+                disabled={isGeneratingReport}
+                className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white text-[11px] font-bold shrink-0"
+              >
+                {isGeneratingReport ? 'Retrying…' : 'Retry'}
+              </button>
+            </div>
+          )}
+
           {!aiReport && activeTab === 'reports' && (
             <div className="p-8 rounded-xl bg-slate-900 border border-slate-800 text-center space-y-4">
               <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
@@ -377,14 +659,65 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
 
           {aiReport && (
             <div className="p-5 rounded-xl bg-gradient-to-br from-slate-900 to-indigo-950/60 border border-blue-500/40 shadow-xl space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-blue-400" />
                   <h2 className="text-sm font-bold text-white uppercase tracking-wide">
                     {aiReport.reportTitle}
                   </h2>
                 </div>
-                <span className="text-xs text-slate-400 font-mono">{aiReport.generatedDate}</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {aiReport.source === 'ai' && (
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-200 border border-violet-500/40" title="A real AI model wrote this report from your child's data.">
+                      🤖 AI-written
+                    </span>
+                  )}
+                  {aiReport.source === 'local' && (
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/20 text-slate-300 border border-slate-500/40" title="The AI service was unreachable, so this summary was computed on-device from your child's data.">
+                      📴 Offline estimate
+                    </span>
+                  )}
+                  <span className="text-xs text-slate-400 font-mono">{aiReport.generatedDate}</span>
+                  <button
+                    type="button"
+                    onClick={generateAIProgressGuard}
+                    disabled={isGeneratingReport}
+                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-[11px] font-bold transition"
+                    title="Rebuild this report from the latest data"
+                  >
+                    <RotateCcw className={`w-3 h-3 ${isGeneratingReport ? 'animate-spin' : ''}`} />
+                    {isGeneratingReport ? 'Rebuilding…' : 'Regenerate'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => exportProgressReport(buildPdfInput(), childName)}
+                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold border border-slate-700 transition"
+                    title="Download a PDF summary of your child's stats"
+                  >
+                    <Download className="w-3 h-3" />
+                    PDF
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      shareToWhatsApp({
+                        type: 'progress',
+                        studentName: childName,
+                        data: {
+                          syllabusPercent: shareStats.syllabusPercent,
+                          totalTests: attempts.length,
+                          avgAccuracy,
+                          streakDays: shareStats.streakDays,
+                        },
+                      })
+                    }
+                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition"
+                    title="Share your child's progress on WhatsApp"
+                  >
+                    <Share2 className="w-3 h-3" />
+                    Share
+                  </button>
+                </div>
               </div>
               {aiReport.note && (
                 <p className="text-[11px] leading-relaxed text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-lg p-2">
@@ -396,6 +729,22 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                 <p className="font-semibold text-blue-300 mb-1">Executive Summary:</p>
                 {aiReport.executiveSummary}
               </div>
+
+              {aiReport.syllabusNote && (
+                <div className="p-3.5 rounded-lg bg-slate-800/80 border border-slate-700/80 text-xs text-slate-200 leading-relaxed">
+                  <p className="font-semibold text-emerald-300 mb-1">
+                    Syllabus Coverage{aiReport.syllabusTotal ? ` (${aiReport.syllabusDone ?? 0}/${aiReport.syllabusTotal} topics)` : ''}:
+                  </p>
+                  {aiReport.syllabusNote}
+                </div>
+              )}
+
+              {aiReport.attendanceAndEffort && (
+                <div className="p-3.5 rounded-lg bg-slate-800/80 border border-slate-700/80 text-xs text-slate-200 leading-relaxed">
+                  <p className="font-semibold text-amber-300 mb-1">Attendance &amp; Effort:</p>
+                  {aiReport.attendanceAndEffort}
+                </div>
+              )}
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div className="p-3.5 rounded-lg bg-emerald-950/30 border border-emerald-500/30 space-y-2">
@@ -430,6 +779,16 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                   {aiReport.parentActionableAdvice}
                 </div>
               </div>
+
+              {aiReport.institutionRating && (
+                <div className="p-3 rounded-lg bg-purple-950/30 border border-purple-500/30 text-xs text-purple-200 flex items-start gap-2.5">
+                  <Award className="w-4 h-4 text-purple-300 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="text-white">Institution Fit: </strong>
+                    {aiReport.institutionRating}
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </>
@@ -445,7 +804,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                 Child's Recent CBT Test Scorecards
               </h2>
             </div>
-            <span className="text-xs text-slate-400">Showing last {testAttempts.length} tests</span>
+            <span className="text-xs text-slate-400">Showing last {attempts.length} tests</span>
           </div>
 
           <div className="overflow-x-auto">
@@ -462,14 +821,32 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
               </thead>
               {/* ✨ Animation: scorecard rows stagger in one-by-one (0.1s, slide from left) */}
               <tbody className="divide-y divide-slate-800/60">
-                {testAttempts.map((att, idx) => (
+                {attempts.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="py-6 px-3 text-center text-xs text-slate-400">
+                      {linkedId
+                        ? `No CBT attempts yet — once ${childName} takes a test, the scorecard appears here.`
+                        : 'Link your child to see their CBT scorecards here.'}
+                    </td>
+                  </tr>
+                )}
+                {attempts.map((att, idx) => (
                   <motion.tr
                     key={att.id}
                     variants={staggerItemVariants}
                     initial="hidden"
                     animate="show"
                     transition={{ delay: idx * 0.1 }}
-                    className="hover:bg-slate-800/40 transition"
+                    className="hover:bg-slate-800/40 transition cursor-pointer"
+                    title="Open the full result"
+                    onClick={() => viewAttemptResult(att)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        viewAttemptResult(att);
+                      }
+                    }}
+                    tabIndex={0}
                   >
                     <td className="py-3 px-3 font-semibold text-white">{att.testTitle}</td>
                     <td className="py-3 px-3 text-slate-400 font-mono">
@@ -481,8 +858,8 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                     <td className="py-3 px-3 font-bold text-emerald-400">{att.accuracy}%</td>
                     <td className="py-3 px-3 font-mono text-purple-400">{att.percentile != null ? `${att.percentile} %ile` : '—'}</td>
                     <td className="py-3 px-3 text-slate-300">
-                      <span className="text-[11px] text-amber-300">
-                        {att.aiAnalysis?.weakTopics?.[0] || 'Good balance across sections'}
+                      <span className="text-[11px] text-amber-300" title={att.aiAnalysis?.weakTopics?.[0] ? undefined : 'AI diagnostic pending'}>
+                        {att.aiAnalysis?.weakTopics?.[0] || '—'}
                       </span>
                     </td>
                   </motion.tr>

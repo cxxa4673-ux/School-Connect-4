@@ -731,6 +731,39 @@ export async function findProfileBySchoolConnectId(
 }
 
 /**
+ * Real teacher directory (Supabase mode): id + name + avatar + SC-ID rows for
+ * every `role = 'teacher'` profile. Column list stays inside the migration-018
+ * directory grants (subject/qualifications are NOT cross-row readable, so the
+ * UI renders those as "not shared" instead of inventing them).
+ */
+export async function findTeacherDirectory(
+  limit = 50
+): Promise<{ id: string; name: string; avatar: string; schoolConnectId: string; institutionName?: string }[]> {
+  const supabase = getSupabase();
+  if (getStorageMode() !== 'supabase' || !supabase) return [];
+  try {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('id, name, avatar, school_connect_id, institution_name')
+      .eq('role', 'teacher')
+      .order('name', { ascending: true })
+      .limit(Math.max(1, Math.min(limit, 100)));
+    if (error || !Array.isArray(data)) return [];
+    return (data as Record<string, unknown>[])
+      .filter((row) => row && row.id && row.school_connect_id)
+      .map((row) => ({
+        id: String(row.id),
+        name: String(row.name || 'Faculty'),
+        avatar: String(row.avatar || ''),
+        schoolConnectId: String(row.school_connect_id),
+        institutionName: (row.institution_name as string) || undefined,
+      }));
+  } catch {
+    return [];
+  }
+}
+
+/**
  * Fetch a collection from the backend (returns [] in demo mode).
  *
  * `filter` is an optional map of `{ column: value }` equality filters. The

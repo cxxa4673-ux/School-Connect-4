@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { UserRole } from '../../types';
+import { getStorageMode } from '../../lib/config';
 import {
   GraduationCap,
   Users,
@@ -67,14 +68,14 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
       id: 'parent' as UserRole,
       title: 'Parent (Live Mirror)',
       subtitle: `${currentUser.name} • Monitoring ${currentUser.linkedChildIds?.length ? `${currentUser.linkedChildIds.length} linked child${currentUser.linkedChildIds.length === 1 ? '' : 'ren'}` : 'no linked child yet'}`,
-      description: 'Real-time child academic syllabus sync, test performance reports, and direct faculty chat.',
+      description: 'Child academic syllabus mirror, test performance reports, and direct faculty chat.',
       icon: Users,
-      badge: 'Live Sync',
+      badge: getStorageMode() === 'supabase' ? 'Sync' : 'Mirror',
       color: 'text-emerald-400',
       activeBorder: 'border-emerald-500/80 bg-emerald-950/30 ring-1 ring-emerald-500/50',
       activeGlow: 'shadow-lg shadow-emerald-500/20',
       iconBg: 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30',
-      highlights: ['Real-Time Child Mirror', 'Direct Teacher Connect', 'AI Progress Guard'],
+      highlights: ['Child Progress Mirror', 'Direct Teacher Connect', 'AI Progress Guard'],
     },
     {
       id: 'teacher' as UserRole,

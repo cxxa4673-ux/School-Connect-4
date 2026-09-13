@@ -90,3 +90,21 @@ export function respondParentLink(
 ): Promise<ParentLinkResult> {
   return postJson('/api/parent-link/respond', { childUid, requestId, accept }, profile);
 }
+
+/** Parent withdraws a still-pending request (both rows cleaned server-side). */
+export function cancelParentLink(
+  parentUid: string,
+  requestId: string,
+  profile?: Record<string, unknown> | null
+): Promise<ParentLinkResult> {
+  return postJson('/api/parent-link/cancel', { parentUid, requestId }, profile);
+}
+
+/** Break an accepted parent↔child link from the parent side. */
+export function unlinkParentLink(
+  parentUid: string,
+  childCode: string,
+  profile?: Record<string, unknown> | null
+): Promise<ParentLinkResult> {
+  return postJson('/api/parent-link/unlink', { parentUid, childCode }, profile);
+}

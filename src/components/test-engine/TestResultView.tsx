@@ -6,7 +6,8 @@ import { shareToWhatsApp } from '../../utils/whatsappShare';
 import { exportTestResults } from '../../utils/pdfExport';
 
 export const TestResultView: React.FC = () => {
-  const { testAttempts, currentAttempt, tests, startCBTTest, setCurrentView, triggerAIQuickPrompt, openChatWithTeacher, currentUser } = useApp();
+  const { testAttempts, currentAttempt, tests, startCBTTest, setCurrentView, triggerAIQuickPrompt, openChatWithTeacher, openDirectChat, currentUser } = useApp();
+  const isParentViewer = currentUser?.role === 'parent';
 
   const [filterSubject, setFilterSubject] = useState<string>('All');
   const [filterStatus, setFilterStatus] = useState<'All' | 'Correct' | 'Incorrect' | 'Unattempted'>('All');
@@ -20,10 +21,10 @@ export const TestResultView: React.FC = () => {
       <div className="p-8 text-center space-y-4 max-w-md mx-auto">
         <h2 className="text-lg font-bold text-white">No Test Results Found</h2>
         <button
-          onClick={() => setCurrentView('test-series')}
+          onClick={() => setCurrentView(isParentViewer ? 'parent-mirror' : 'test-series')}
           className="px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold"
         >
-          Take a CBT Mock Test
+          {isParentViewer ? 'Back to Dashboard' : 'Take a CBT Mock Test'}
         </button>
       </div>
     );
@@ -91,7 +92,7 @@ export const TestResultView: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            {testConfig && (
+            {testConfig && !isParentViewer && (
               <button
                 onClick={() => startCBTTest(testConfig)}
                 className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
@@ -105,7 +106,7 @@ export const TestResultView: React.FC = () => {
               onClick={() =>
                 shareToWhatsApp({
                   type: 'test_result',
-                  studentName: currentUser?.name || 'Student',
+                  studentName: latestAttempt.userName || currentUser?.name || 'Student',
                   data: {
                     subject: latestAttempt.targetExam,
                     testTitle: latestAttempt.testTitle,
@@ -123,17 +124,17 @@ export const TestResultView: React.FC = () => {
             </button>
             {/* Download PDF scorecard */}
             <button
-              onClick={() => exportTestResults(latestAttempt, currentUser?.name || 'Student')}
+              onClick={() => exportTestResults(latestAttempt, latestAttempt.userName || currentUser?.name || 'Student')}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>PDF</span>
             </button>
             <button
-              onClick={() => setCurrentView('test-series')}
+              onClick={() => setCurrentView(isParentViewer ? 'parent-mirror' : 'test-series')}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition"
             >
-              <span>Back to Tests</span>
+              <span>{isParentViewer ? 'Back to Dashboard' : 'Back to Tests'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -453,20 +454,43 @@ export const TestResultView: React.FC = () => {
                   </button>
 
                   <div className="flex items-center gap-3">
-                    <button
-                      onClick={() => {
-                        const res = openChatWithTeacher(
-                          q.subject,
-                          undefined,
-                          `Sir/Ma'am, I have a doubt regarding this ${q.subject} test question from chapter ${q.chapter} (${q.topic}): "${q.questionText}"`
-                        );
-                        if (!res.ok) setDoubtErr(res.message);
-                      }}
-                      className="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
-                    >
-                      <MessageSquare className="w-3.5 h-3.5" />
-                      <span>Ask Faculty Doubt</span>
-                    </button>
+                    {isParentViewer ? (
+                      <button
+                        onClick={async () => {
+                          setDoubtErr(null);
+                          const code = (latestAttempt.userSchoolConnectId || '').trim();
+                          if (!code) {
+                            setDoubtErr('This attempt has no student ID on it, so the chat cannot be opened.');
+                            return;
+                          }
+                          const res = await openDirectChat(
+                            code,
+                            latestAttempt.userName,
+                            `Hi ${latestAttempt.userName || 'beta'}, I was looking at your “${latestAttempt.testTitle}” result — let's discuss the ${q.subject} questions.`
+                          );
+                          if (!res.ok) setDoubtErr(res.message);
+                        }}
+                        className="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        <span>Discuss with Child</span>
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => {
+                          const res = openChatWithTeacher(
+                            q.subject,
+                            undefined,
+                            `Sir/Ma'am, I have a doubt regarding this ${q.subject} test question from chapter ${q.chapter} (${q.topic}): "${q.questionText}"`
+                          );
+                          if (!res.ok) setDoubtErr(res.message);
+                        }}
+                        className="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        <span>Ask Faculty Doubt</span>
+                      </button>
+                    )}
 
                     <button
                       onClick={() => triggerAIQuickPrompt(`Explain the solution and intuition for this question: "${q.questionText}"`)}
