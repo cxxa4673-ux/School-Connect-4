@@ -381,19 +381,23 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
           if (viaServer.ok) return viaServer;
           tried.push(`Server SMS: ${viaServer.error}`);
         }
-        if (tried.length > 1) {
-          return {
-            ok: false,
-            provider: 'firebase',
-            providerUnavailable: true,
-            error:
-              tried.join(' · ') +
-              ' — koi bhi SMS channel is deployment par kaam nahi kar raha. Koi EK enable karo: ' +
-              '(A) Firebase Console → Authentication → Sign-in method → Phone → ENABLE (+ Blaze plan + SMS region India allow), ya ' +
-              '(B) Supabase Dashboard → Authentication → Providers → Phone (+ SMS sender), ya ' +
-              '(C) server SMS: TWOFACTOR_API_KEY set karo (+ SMS_PROVIDER=twofactor) — bina card, UPI recharge.',
-          };
-        }
+        // providerUnavailable is the UI's "no channel worked on this
+        // deployment" signal (PhoneOtpForm renders the owner setup guide for
+        // it). It must fire even when NO other channel exists to try — that is
+        // the most common dead end (only Firebase, on the free plan) and the
+        // old `tried.length > 1` guard hid it, leaving the user a bare
+        // Firebase error with no way forward.
+        return {
+          ok: false,
+          provider: 'firebase',
+          providerUnavailable: true,
+          error:
+            tried.join(' · ') +
+            ' — koi bhi SMS channel is deployment par kaam nahi kar raha. Koi EK enable karo: ' +
+            '(A) Firebase Console → Authentication → Sign-in method → Phone → ENABLE (+ Blaze plan + SMS region India allow), ya ' +
+            '(B) Supabase Dashboard → Authentication → Providers → Phone (+ SMS sender), ya ' +
+            '(C) server SMS: TWOFACTOR_API_KEY set karo (+ SMS_PROVIDER=twofactor) — bina card, UPI recharge.',
+        };
       }
       return { ok: false, provider: 'firebase', error: firebaseHint(msg) };
     }
@@ -451,7 +455,14 @@ export async function sendSmsOtp(rawPhone: string): Promise<PhoneOtpSendResult> 
     try {
       const res = await requestLoginOtp(phone.value, 'phone');
       if (!res.ok) {
-        return { ok: false, provider: 'server', error: res.error || 'Could not send the SMS code.' };
+        return {
+          ok: false,
+          provider: 'server',
+          // The server's 503 "cannot text" carries smsUnavailable — surface it
+          // as providerUnavailable so the UI's owner setup guide appears.
+          providerUnavailable: res.smsUnavailable === true,
+          error: res.error || 'Could not send the SMS code.',
+        };
       }
       pendingPhone = phone.value;
       sentVia = 'server';

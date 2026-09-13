@@ -155,6 +155,16 @@ const ALLOWLIST: Array<{ match: RegExp; why: string }> = [
     match: /We also tried Firebase and it could not finish|Supabase did not finish the Google handshake in time/i,
     why: 'error SOURCE string — UI tak sirf userFacingMessage()/displayError() se pahunchti hai',
   },
+  {
+    // PhoneOtpForm ka OWNER setup guide (SmsOwnerSetup): tabhi render hoti hai
+    // jab SMS ka KOI channel is deployment par kaam na kare (sendUnavailable) —
+    // healthy login screen par kabhi nahi. Collapsed <details> hoti hai, aur
+    // owner ko EXACT paste karne layak naam chahiye (env var + setting), warna
+    // guide bekaar hai. Consciously allowlisted — visitor-facing dev text wapas
+    // aane ka is entry se koi rasta nahi khulta.
+    match: /TWOFACTOR_API_KEY|SMS_PROVIDER|Environment Variables/i,
+    why: 'OWNER setup guide (SmsOwnerSetup) — sirf no-SMS-channel dead-end par dikhti hai; owner ko exact env naam paste karne hote hain',
+  },
 ];
 
 /** Ye string code hai, copy nahi (harvester kabhi-kabhi JSX ke beech ka code utha leta hai). */

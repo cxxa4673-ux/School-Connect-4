@@ -37,6 +37,7 @@ vi.mock('../../services/phoneAuthService', () => ({
   normalizePhoneE164: (raw: string) => ({ ok: true, value: raw }),
   sendSmsOtp: sms.send,
   verifySmsOtp: sms.verify,
+  setPhoneOtpProviderPreference: vi.fn(),
 }));
 
 const boot = async () => {

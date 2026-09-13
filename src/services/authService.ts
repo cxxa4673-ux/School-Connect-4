@@ -1400,28 +1400,6 @@ export async function signInWithGoogle(): Promise<AuthResult> {
   return fbRes;
 }
 
-/** Sign in with GitHub (OAuth). */
-export async function signInWithGithub(): Promise<AuthResult> {
-  const supabase = getSupabase();
-  if (getStorageMode() !== 'supabase' || !supabase) {
-    return {
-      ok: false,
-      error:
-        'GitHub sign-in needs a connected Supabase project — set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env, then enable the GitHub provider in the Supabase dashboard. Until then, sign in with your mobile number or email instead.',
-    };
-  }
-  try {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'github',
-      options: { redirectTo: window.location.origin + '/' },
-    });
-    if (error) return { ok: false, error: error.message };
-    return { ok: true };
-  } catch (err) {
-    return { ok: false, error: (err as Error)?.message || 'GitHub sign-in failed.' };
-  }
-}
-
 /** Sign out and clear the local session (keeps the profile data intact). */
 export async function signout(): Promise<void> {
   if (getStorageMode() === 'supabase') {
@@ -1910,7 +1888,7 @@ export async function confirmPasswordReset(
 export async function requestLoginOtp(
   identifier: string,
   channel: 'email' | 'phone'
-): Promise<{ ok: boolean; error?: string; message?: string; devOtp?: string }> {
+): Promise<{ ok: boolean; error?: string; message?: string; devOtp?: string; smsUnavailable?: boolean }> {
   // ── Native Supabase Email OTP (official, secure passwordless flow) ──────────
   // Uses Supabase's built-in email service (no Brevo/Resend key needed). A new
   // user is auto-created on first verify, so this works for BOTH login & signup.
@@ -1932,12 +1910,26 @@ export async function requestLoginOtp(
   }
 
   // ── Fallback: server-side OTP (phone channel, or local/demo mode) ───────────
-  const data = await postJson<{ ok: boolean; error?: string; message?: string; devOtp?: string }>(
+  const data = await postJson<{
+    ok: boolean;
+    error?: string;
+    message?: string;
+    devOtp?: string;
+    smsUnavailable?: boolean;
+  }>(
     '/api/auth/send-login-otp',
     { identifier, channel }
   );
   if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
-  if (data.ok === false) return { ok: false, error: data.error || 'Failed to send login code.' };
+  if (data.ok === false) {
+    return {
+      ok: false,
+      error: data.error || 'Failed to send login code.',
+      // Server's "no SMS channel exists" 503 carries this flag; the login UI
+      // renders the owner setup guide for it instead of a bare retry loop.
+      smsUnavailable: data.smsUnavailable === true,
+    };
+  }
   return { ok: true, message: data.message, devOtp: data.devOtp };
 }
 

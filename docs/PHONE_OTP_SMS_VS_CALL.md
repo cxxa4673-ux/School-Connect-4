@@ -107,6 +107,18 @@ Twilio se sasta hai aur Indian delivery reliable hai.
    `POST /api/auth/send-login-otp` ka response `smsSent: true` + `delivered via the SMS sender
    (2Factor)`.
 
+## 4b. Rescue vs pin — dono ka farak
+
+Login card par ek **"SMS nahi aaya? Server SMS se code bhejo"** button pehle se hai (main branch, PR
+#59): wo *ek* resend ke liye `setPhoneOtpProviderPreference('server')` lagata hai, aur server bhi fail
+ho jaaye to pin wapas `auto` par chhodd deta hai. Ye per-user, per-attempt ka kaam hai — student ko
+Google ke channel par hi rehna padta hai, bas ek manual retry milta hai.
+
+`PHONE_OTP_PROVIDER=sms` **deployment-wide** pin hai: har phone login shuru se server ke sender par
+jaata hai, kisi ko button nahi dabana, aur call-fallback ka moka hi nahi bachta. Rescue button tab
+apne aap chhup jaata hai (provider already `server`). `?dev=1` kholne par button ke neeche ek line
+pin lagane ka exact env var bhi dikhati hai.
+
 ## 5. Code me kya badla (is session me)
 
 - **`src/lib/phoneOtpChannel.ts`** *(new)* — ek parser + ek store; `PHONE_OTP_PROVIDER` ka matlab

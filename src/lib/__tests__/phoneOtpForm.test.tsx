@@ -37,6 +37,7 @@ vi.mock('../../services/phoneAuthService', () => ({
   sendSmsOtp: phone.send,
   verifySmsOtp: phone.verify,
   resetPhoneOtpFlow: phone.reset,
+  setPhoneOtpProviderPreference: vi.fn(),
 }));
 
 import { AppProvider } from '../../context/AppContext';

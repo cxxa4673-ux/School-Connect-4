@@ -73,7 +73,13 @@ vi.mock('../../lib/supabase', () => ({
 // The server-OTP channel goes through requestLoginOtp / verifyLoginOtp, driven
 // by `serverOtp` below.
 const serverOtp = vi.hoisted(() => ({
-  send: { ok: true, message: 'sent', devOtp: '', error: '' },
+  send: {
+    ok: true,
+    message: 'sent',
+    devOtp: '',
+    error: '',
+    smsUnavailable: false,
+  } as { ok: boolean; message: string; devOtp: string; error: string; smsUnavailable?: boolean },
   verify: { ok: true, user: null as unknown, error: '' },
   calls: [] as Array<{ fn: string; a1: string; a2: string }>,
 }));
@@ -89,7 +95,13 @@ vi.mock('../../services/authService', () => ({
     serverOtp.calls.push({ fn: 'send', a1: identifier, a2: channel });
     return serverOtp.send.ok
       ? { ok: true, message: serverOtp.send.message, devOtp: serverOtp.send.devOtp || undefined }
-      : { ok: false, error: serverOtp.send.error || 'send failed' };
+      : {
+          ok: false,
+          error: serverOtp.send.error || 'send failed',
+          // The server's 503 "no SMS channel" body carries this flag; the send
+          // chain must surface it as providerUnavailable (owner-guide trigger).
+          smsUnavailable: serverOtp.send.smsUnavailable === true,
+        };
   }),
   verifyLoginOtp: vi.fn(async (identifier: string, code: string, channel: string) => {
     serverOtp.calls.push({ fn: 'verify', a1: identifier, a2: `${code}/${channel}` });
@@ -170,7 +182,7 @@ beforeEach(() => {
   config.serverSms = false;
   config.storageMode = 'local';
   config.supabaseOtp = { error: null };
-  serverOtp.send = { ok: true, message: 'sent', devOtp: '', error: '' };
+  serverOtp.send = { ok: true, message: 'sent', devOtp: '', error: '', smsUnavailable: false };
   serverOtp.verify = { ok: true, user: null, error: '' };
   serverOtp.calls = [];
   firebaseState.constructed = 0;
@@ -586,6 +598,54 @@ describe('server SMS provider (no card, no Blaze)', () => {
     expect(res.providerUnavailable).toBe(true);
     expect(String(res.error)).toMatch(/Firebase SMS/i);
     expect(String(res.error)).toMatch(/Server SMS/i);
+    expect(phoneOtpPendingFor()).toBeNull();
+  });
+
+  it('marks the dead end when Firebase is billing-blocked and NO other channel exists', async () => {
+    // The owner's live case: Firebase configured on the free plan, no Supabase
+    // phone, no server SMS key. The old `tried.length > 1` guard skipped the
+    // providerUnavailable flag when there was nothing to fall back TO, so the
+    // UI could not tell "no channel exists — owner must enable one" apart from
+    // an ordinary retryable failure, and the owner setup guide never showed.
+    config.firebase = true;
+    config.supabase = false;
+    config.serverSms = false;
+    config.storageMode = 'supabase';
+    firebaseState.sendError = new Error(
+      'auth/billing-not-configured: Billing must be enabled on the project to use Phone Authentication.'
+    );
+    __resetPhoneAuthForTests();
+
+    const res = await sendSmsOtp('9876543210');
+    expect(res.ok).toBe(false);
+    expect(res.providerUnavailable).toBe(true);
+    expect(String(res.error)).toMatch(/SMS channel/i);
+    // The message still names the exact fixes (dev panel renders them raw).
+    expect(String(res.error)).toMatch(/TWOFACTOR_API_KEY/i);
+    expect(phoneOtpPendingFor()).toBeNull();
+  });
+
+  it('propagates the server smsUnavailable flag as providerUnavailable', async () => {
+    // Server channel is the ONLY provider here, and the server answers its
+    // 503 "cannot text" (no sender in its env). That is a dead end, not a
+    // retryable failure — providerUnavailable must reach the UI.
+    config.firebase = false;
+    config.supabase = false;
+    config.serverSms = true;
+    config.storageMode = 'supabase';
+    serverOtp.send = {
+      ok: false,
+      message: '',
+      devOtp: '',
+      error: 'This server cannot text a code right now. Please sign in with your email instead.',
+      smsUnavailable: true,
+    };
+    __resetPhoneAuthForTests();
+
+    const res = await sendSmsOtp('9876543210');
+    expect(res.ok).toBe(false);
+    expect(res.provider).toBe('server');
+    expect(res.providerUnavailable).toBe(true);
     expect(phoneOtpPendingFor()).toBeNull();
   });
 
