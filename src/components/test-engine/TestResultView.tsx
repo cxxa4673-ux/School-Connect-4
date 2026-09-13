@@ -6,7 +6,7 @@ import { shareToWhatsApp } from '../../utils/whatsappShare';
 import { exportTestResults } from '../../utils/pdfExport';
 
 export const TestResultView: React.FC = () => {
-  const { testAttempts, currentAttempt, tests, startCBTTest, setCurrentView, triggerAIQuickPrompt, openChatWithTeacher, openDirectChat, currentUser } = useApp();
+  const { testAttempts, currentAttempt, tests, startCBTTest, setCurrentView, viewAttemptResult, triggerAIQuickPrompt, openChatWithTeacher, openDirectChat, currentUser } = useApp();
   const isParentViewer = currentUser?.role === 'parent';
 
   const [filterSubject, setFilterSubject] = useState<string>('All');
@@ -26,6 +26,45 @@ export const TestResultView: React.FC = () => {
         >
           {isParentViewer ? 'Back to Dashboard' : 'Take a CBT Mock Test'}
         </button>
+      </div>
+    );
+  }
+
+  // NM1: refresh / deep-link lands here with no currentAttempt. Showing
+  // testAttempts[0] silently was wrong whenever [0] wasn't the attempt the
+  // viewer meant (multi-child parent, or any user with 2+ papers) — so with
+  // more than one candidate, ask instead of guessing.
+  if (!currentAttempt && testAttempts.length > 1) {
+    return (
+      <div className="space-y-4 max-w-2xl mx-auto pb-10">
+        <div className="p-5 rounded-xl bg-slate-900 border border-slate-800">
+          <h2 className="text-base font-bold text-white">Which scorecard do you want to open?</h2>
+          <p className="text-xs text-slate-400 mt-1">
+            This page was opened directly, so pick the attempt to review.
+          </p>
+        </div>
+        <div className="space-y-2.5">
+          {testAttempts.map((att) => (
+            <button
+              key={att.id}
+              onClick={() => viewAttemptResult(att)}
+              className="w-full text-left p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-blue-500/60 transition flex items-center justify-between gap-3"
+            >
+              <span>
+                <span className="block text-sm font-bold text-white">{att.testTitle}</span>
+                <span className="block text-[11px] text-slate-400 font-mono mt-0.5">
+                  {new Date(att.completedAt).toLocaleDateString()} · {att.correctAnswers}/{att.totalQuestions} correct
+                </span>
+              </span>
+              <span className="text-right shrink-0">
+                <span className="block text-lg font-black text-blue-400">
+                  {att.score} <span className="text-[11px] font-normal text-slate-400">/ {att.maxScore}</span>
+                </span>
+                <span className="block text-[11px] font-bold text-emerald-400">{att.accuracy}%</span>
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
     );
   }
@@ -409,7 +448,10 @@ export const TestResultView: React.FC = () => {
                 {/* Options */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   {q.options.map((opt, optIdx) => {
-                    const isRight = optIdx === q.correctOptionIndex;
+                    // NH5: highlight from the snapshot-first key (Supabase mode
+                    // strips answer keys from the question bank, so the local
+                    // key alone left the right option unmarked forever).
+                    const isRight = optIdx === correctIdx;
                     const isChosen = optIdx === userChoice;
 
                     let badge = 'bg-slate-800/60 border-slate-700 text-slate-300';

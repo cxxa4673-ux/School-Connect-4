@@ -3,7 +3,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { localDayKey, todaysGoals } from '../../lib/dailyGoals';
 import { useSEOMeta } from '../../lib/seo';
-import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, ChartBar as BarChart3, Calendar, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle } from 'lucide-react';
+import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, ChartBar as BarChart3, Calendar, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle, Copy, Check } from 'lucide-react';
 import { PerformanceTrendsAnalytics } from './PerformanceTrendsAnalytics';
 import { HeatmapCalendar } from '../ui/HeatmapCalendar';
 import { ExportButton } from '../ui/ExportButton';
@@ -50,6 +50,23 @@ export const StudentDashboard: React.FC = () => {
 
   const linkedParent = (currentUser.incomingChildRequests || []).find((r) => r.status === 'accepted');
   const parentChannel = channels.find((c) => c.type === 'student_parent');
+  // NH2: an unlinked student has nobody to chat with — the old card rendered a
+  // live-looking "My parent" button whose only outcome was an error toast.
+  // The unlinked state is now an invite CTA: one tap copies the student's
+  // School-Connect ID so it can be sent to the parent.
+  const parentLinked = !!(parentChannel || linkedParent);
+  const [idCopied, setIdCopied] = useState(false);
+  const copyStudentId = async () => {
+    const id = currentUser.schoolConnectId || '';
+    try {
+      await navigator.clipboard.writeText(id);
+      setIdCopied(true);
+      setPeopleMsg('Your School-Connect ID was copied — send it to your parent so they can link you.');
+      window.setTimeout(() => setIdCopied(false), 2500);
+    } catch {
+      setPeopleMsg(`Copy this ID and send it to your parent: ${id}`);
+    }
+  };
   const classGroupChannel = channels.find((c) => c.type === 'class_group');
   const facultyChannel = channels.find((c) => c.type === 'student_teacher');
 
@@ -412,25 +429,33 @@ export const StudentDashboard: React.FC = () => {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <AnimatedButton
-            onClick={() => void runPeopleAction('parent', openParentChat)}
+            onClick={() => (parentLinked ? void runPeopleAction('parent', openParentChat) : void copyStudentId())}
             disabled={peopleBusy === 'parent'}
             className="p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-left transition disabled:opacity-60"
             title={
-              parentChannel || linkedParent
+              parentLinked
                 ? 'Open the chat with your linked parent'
-                : 'A parent must link your School-Connect ID first'
+                : 'No parent linked yet — tap to copy your School-Connect ID and send it to your parent'
             }
           >
             <span className="flex items-center gap-2 text-xs font-bold text-emerald-300">
-              <UsersRoundIcon className="w-3.5 h-3.5" />
-              {parentChannel ? parentChannel.title : linkedParent ? linkedParent.parentName : 'My parent'}
+              {parentLinked ? (
+                <UsersRoundIcon className="w-3.5 h-3.5" />
+              ) : idCopied ? (
+                <Check className="w-3.5 h-3.5 text-emerald-400" />
+              ) : (
+                <Copy className="w-3.5 h-3.5" />
+              )}
+              {parentChannel ? parentChannel.title : linkedParent ? linkedParent.parentName : 'No parent linked yet'}
             </span>
             <span className="block text-[10px] text-slate-400 mt-0.5">
               {peopleBusy === 'parent'
                 ? 'Opening…'
-                : parentChannel || linkedParent
+                : parentLinked
                 ? 'Message your parent directly'
-                : 'Not linked yet — share your ID ' + currentUser.schoolConnectId}
+                : idCopied
+                ? 'ID copied — send it to your parent'
+                : 'Tap to copy your ID ' + currentUser.schoolConnectId}
             </span>
           </AnimatedButton>
 

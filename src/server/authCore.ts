@@ -390,8 +390,14 @@ export interface ProfileLookup {
   createProfile?(profile: LoginProfile): Promise<void>;
 }
 
-const DEFAULT_AVATAR =
-  'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80';
+/**
+ * F8: a single shared stock photo made every user look identical in chats.
+ * Seed a DiceBear robot per identifier instead — stable for the same account.
+ */
+export function defaultAvatarFor(seed: string): string {
+  const clean = seed.trim().toLowerCase() || 'schoolconnect';
+  return `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(clean)}`;
+}
 
 /** snake_case DB row -> the camelCase shape the React app uses. */
 export function mapProfileRow(row: Record<string, unknown>): LoginProfile {
@@ -408,7 +414,7 @@ export function mapProfileRow(row: Record<string, unknown>): LoginProfile {
     role: String(pick('role') ?? 'student'),
     accountType: String(pick('account_type', 'accountType') ?? 'independent'),
     schoolConnectId: String(pick('school_connect_id', 'schoolConnectId') ?? ''),
-    avatar: (pick('avatar') as string) || DEFAULT_AVATAR,
+    avatar: (pick('avatar') as string) || defaultAvatarFor(String(pick('email') ?? pick('id') ?? '')),
     targetExam: pick('target_exam', 'targetExam') as string | undefined,
     standardClass: pick('standard_class', 'standardClass') as string | undefined,
     institutionId: pick('institution_id', 'institutionId') as string | undefined,
@@ -472,7 +478,7 @@ export async function resolveLoginUser(
     role: 'student',
     accountType: 'independent',
     schoolConnectId: makeSchoolConnectId('STU'),
-    avatar: DEFAULT_AVATAR,
+    avatar: defaultAvatarFor(key),
     targetExam: 'JEE Main',
     createdAt: new Date(now).toISOString(),
   };

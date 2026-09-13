@@ -17,6 +17,7 @@ import {
 // ✨ Animation: motion itself is needed for <motion.tr> table rows
 import { motion } from 'motion/react';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
+import { NotificationSettings } from '../settings/NotificationSettings';
 
 interface ParentDashboardProps {
   initialTab?: 'overview' | 'reports' | 'link' | 'tests';
@@ -869,6 +870,12 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
           </div>
         </div>
       )}
+
+      {/* NH3: parent-mirror events (test scores, link updates, child doubts)
+          honour quiet-hours, but until now a parent had no path to the
+          browser-permission button, quiet-hours editor, or Test alert — the
+          panel only existed on the student dashboard. */}
+      {activeTab === 'overview' && <NotificationSettings />}
     </div>
     </PageLoadFade>
   );

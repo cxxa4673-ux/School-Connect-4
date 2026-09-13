@@ -44,7 +44,7 @@ import {
   TeacherDirectoryItem,
   StudentParentDirectoryItem,
 } from '../data/mockData';
-import { signup, signin, signout, signInWithGoogle, restoreLocalSession, clearSession, ensureProfile, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, patchLocalProfileById, hasLocalFallbackSession, markSessionSupabaseBacked, upgradeLocalSessionToSupabase, SignupPayload, AuthResult } from '../services/authService';
+import { signup, signin, signout, signInWithGoogle, restoreLocalSession, clearSession, ensureProfile, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, purgeLinkCounterparts, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, patchLocalProfileById, hasLocalFallbackSession, markSessionSupabaseBacked, upgradeLocalSessionToSupabase, SignupPayload, AuthResult } from '../services/authService';
 import { requestParentLink, respondParentLink, cancelParentLink, unlinkParentLink } from '../services/parentLinkService';
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService } from '../services/notificationService';
@@ -175,6 +175,55 @@ export type AppView =
   | 'friends'
   | 'study-groups'
   | 'forum';
+
+// F2: every view has an owning role-set. There used to be NO role→view guard
+// anywhere — any signed-in user could open any portal with ?view= (a student
+// reached teacher-create-test and published PUBLIC papers; anyone reached
+// institution settings). The guarded setCurrentView below + the correction
+// effect enforce this map; data-layer scoping stays as defense-in-depth.
+export const ROLE_HOME: Record<UserRole, AppView> = {
+  student: 'dashboard',
+  parent: 'parent-mirror',
+  teacher: 'teacher-portal',
+  institution_admin: 'institution-portal',
+};
+
+const STUDENT_ONLY: AppView[] = [
+  'dashboard', 'study', 'revise', 'pyq', 'ncert', 'student-marketplace',
+  'bookmarks', 'daily-goals', 'ai-tools', 'mind-maps', 'analytics',
+  'friends', 'study-groups',
+];
+const TEST_VIEWS: AppView[] = ['test-series', 'history', 'test-result', 'cbt-engine', 'cbt-live'];
+const SOCIAL_VIEWS: AppView[] = ['doubt-chat', 'chat', 'forum'];
+const LEGAL_VIEWS: AppView[] = ['tos', 'privacy'];
+
+export const VIEW_ROLES: Record<UserRole, AppView[]> = {
+  // Test views stay open so teachers/admins keep today's flows (previewing the
+  // series, opening a scorecard); the portals and composers are locked down.
+  student: [...STUDENT_ONLY, ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, 'syllabus'],
+  // Parent test views are the NH4-framed screens (note + Mirror link), never
+  // the live engine; syllabus is the NH1 child tracker.
+  parent: [
+    'parent-mirror', 'parent-reports', 'parent-link', 'parent-tests',
+    'test-series', 'history', 'test-result', 'syllabus',
+    ...SOCIAL_VIEWS, ...LEGAL_VIEWS,
+  ],
+  teacher: [
+    'teacher-portal', 'teacher-batches', 'teacher-create-question',
+    'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
+    ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, 'syllabus',
+  ],
+  institution_admin: [
+    'institution-portal', 'institution-batches', 'institution-students',
+    'institution-faculty', 'institution-tests', 'institution-settings',
+    ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS,
+  ],
+};
+
+/** True when `role` may open `view`. Unknown roles see nothing but legal. */
+export function isViewAllowedForRole(view: AppView, role: UserRole): boolean {
+  return (VIEW_ROLES[role] || LEGAL_VIEWS).includes(view);
+}
 
 /**
  * Ownership proof the user must give before their account is wiped: either
@@ -642,7 +691,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Seed from the address bar so a refresh or a shared link lands on the right
   // screen instead of always resetting to the dashboard.
-  const [currentView, setCurrentView] = useState<AppView>(() => viewFromUrl() ?? 'dashboard');
+  const [currentView, setCurrentViewState] = useState<AppView>(() => viewFromUrl() ?? 'dashboard');
+  // F2: the ONLY navigation entry point. Cross-role views (?view= deep links
+  // included — popstate flows through here too) land on the role home instead
+  // of rendering a foreign portal. Internal callers keep working unchanged:
+  // every in-app navigation already targets a view its own role owns, except
+  // logout (logged-out → LoginPage shows regardless), which uses the raw
+  // setter directly — see logoutAccount.
+  const setCurrentView = React.useCallback(
+    (view: AppView) => {
+      const role = currentUser.role;
+      setCurrentViewState(isViewAllowedForRole(view, role) ? view : ROLE_HOME[role]);
+    },
+    [currentUser.role]
+  );
   const [currentExam, setCurrentExam] = useState<ExamType>(() =>
     loadLocal('currentExam', 'JEE Main')
   );
@@ -960,14 +1022,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // `syllabus` is deliberately NOT cleared: those are curriculum chapters
       // (ch_/top_), shared reference content every student needs.
       setCurrentAttempt((prev) => (prev && isDemoRecord(prev) ? null : prev));
-      setStudentSyllabusRecords((prev) => stripDemoRecords(prev, currentUser));
-      setMarketplaceItems((prev) => stripDemoRecords(prev, currentUser));
-      setQuestions((prev) => stripDemoRecords(prev, currentUser));
+      // NC2: reload every user-scoped collection from ITS OWN bucket (same key
+      // the persist effects write to), then strip demo rows. The old code
+      // stripped `prev` — whoever happened to be in memory (often the demo
+      // seed or a previous account) — and RESET syllabus outright, so a
+      // returning user lost saved syllabus progress on every login, and the
+      // persist effect wrote the 0% state back into their bucket, making the
+      // loss permanent. That also starved the parent's local-mode mirror,
+      // whose syllabus source IS the child's bucket.
+      setStudentSyllabusRecords(stripDemoRecords(loadLocal<StudentSyllabusProgress[]>(`studentSyllabusRecords_${currentUser.id}`, []), currentUser));
+      setMarketplaceItems(stripDemoRecords(loadLocal<ResourceItem[]>(`marketplaceItems_${currentUser.id}`, []), currentUser));
+      setQuestions(stripDemoRecords(loadLocal<Question[]>(`questions_${currentUser.id}`, []), currentUser));
 
       // Syllabus: the chapter/topic structure is shared curriculum and stays,
-      // but any progress on it belongs to whoever earned it. Reset it so a new
-      // user starts at 0% instead of inheriting the demo student's completions.
-      setSyllabus((prev) => resetSyllabusProgress(prev));
+      // but any progress on it belongs to whoever earned it. A fresh account
+      // (empty bucket) starts at 0%; a returning account keeps its completions.
+      setSyllabus(loadLocal<SyllabusChapter[]>(`syllabus_${currentUser.id}`, resetSyllabusProgress(INITIAL_SYLLABUS)));
 
       // Scoped institution representation
       if (currentUser.accountType === 'institution') {
@@ -2520,7 +2590,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, []);
+    // F2: re-subscribe when the guarded setter changes (role change) — a []
+    // here would pin the FIRST role's guard for the whole session, so Back
+    // after a role switch would navigate with stale permissions.
+  }, [setCurrentView]);
+
+  // F2: correct a disallowed deep link (?view=…) or a stale view after a role
+  // change. Skipped while logged out (LoginPage owns the screen) and during
+  // onboarding (the wizard owns the screen; completeOnboarding lands on the
+  // role home explicitly).
+  useEffect(() => {
+    if (!isAuthenticated || needsOnboarding) return;
+    if (!isViewAllowedForRole(currentView, currentUser.role)) {
+      setCurrentView(ROLE_HOME[currentUser.role]);
+    }
+  }, [isAuthenticated, needsOnboarding, currentUser.role, currentView, setCurrentView]);
 
   // B3: the name to show when a parent/teacher screen refers to "the child".
   // Derived from the linked child directory; falls back to the signed-in user so
@@ -3024,7 +3108,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setIsAuthenticated(false);
     // Reset to the default guest template so no private data lingers on screen.
     setCurrentUser(INITIAL_PROFILES.student);
-    setCurrentView('dashboard');
+    // Raw setter on purpose: the guarded one would read this render's STALE
+    // role (state updates queue) and bounce 'dashboard' to the old role's
+    // home. Cosmetic either way — logged-out always renders LoginPage — but
+    // the plain value keeps the next boot's deep-link logic honest.
+    setCurrentViewState('dashboard');
   };
 
   // Complete User Account & Data Deletion Flow (Privacy & Right to Erasure).
@@ -3109,6 +3197,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // Local/demo mode: the account itself lives in the on-device registry —
       // remove it, or the "deleted" account could sign straight back in.
       purgeLocalAccountRecords(departingProfile);
+      // F5: also scrub me from every SURVIVING profile's link state, or the
+      // other side keeps a ghost (an accepted entry + roster code pointing at
+      // an account that no longer exists).
+      purgeLinkCounterparts(departingProfile);
     }
 
     // --- Phase 2b: purge EVERYTHING this account owns on this device ---
@@ -3201,6 +3293,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const updateInstitution = (updates: Partial<Institution>) => {
+    // F2: admin-only. Both real callers are already admin-gated at the UI
+    // (InstitutionDashboard + ProfileModal's isAdmin section); this stops any
+    // future cross-role path from rewriting the shared institution.
+    if (currentUser.role !== 'institution_admin') return;
     setInstitution((prev) => ({ ...prev, ...updates }));
   };
 
@@ -3665,6 +3761,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     studentId: string,
     batchId: string
   ): Promise<{ ok: boolean; message: string }> => {
+    // F2: admin-only (the InstitutionDashboard caller is now view-guarded too).
+    if (currentUser.role !== 'institution_admin') {
+      return { ok: false, message: 'Only an institution admin can enroll students.' };
+    }
     const cleanId = studentId.trim().toUpperCase();
     const batch = institution.batches.find((b) => b.id === batchId);
     if (!batch) return { ok: false, message: 'Please choose a valid batch first.' };
@@ -3855,14 +3955,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // A4: author / institution / visibility must be set here — `filterScopedTests`
     // reads exactly these fields, and since migration 013 they survive the trip to
     // Supabase. Without them a freshly created test vanished from the Test Series.
+    // F2: only staff may publish. Students legitimately call this too (the
+    // bookmark practice-set builder), but their papers must stay private even
+    // if a future UI path forgets to say so — the old `??` default stamped
+    // every independent author's paper PUBLIC.
+    const isStaff = currentUser.role === 'teacher' || currentUser.role === 'institution_admin';
     const owned: Test = {
       ...test,
       authorId: test.authorId || currentUser.id,
       authorName: test.authorName || currentUser.name,
       institutionId: test.institutionId ?? currentUser.institutionId,
-      // Independent authors publish to everyone; institution authors stay scoped
-      // to their institution_id.
-      isPublic: test.isPublic ?? !currentUser.institutionId,
+      // Independent STAFF authors publish to everyone; institution authors stay
+      // scoped to their institution_id; everyone else is forced private.
+      isPublic: isStaff ? test.isPublic ?? !currentUser.institutionId : false,
     };
     setTests((prev) => [owned, ...prev]);
   };
@@ -3873,8 +3978,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const deleteTest = (testId: string) => {
     const target = tests.find((t) => t.id === testId);
     if (!target) return;
+    // F10: ownership by stable id only — the old display-name clause let any
+    // same-name local/demo user delete someone else's paper.
     const isOwner =
-      target.authorName === currentUser.name ||
       target.authorId === currentUser.id ||
       currentUser.role === 'institution_admin';
     if (!isOwner) return;
@@ -4185,6 +4291,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     attachments?: ChatAttachment[],
     doubtMeta?: { isDoubt?: boolean; subject?: SubjectName; questionId?: string }
   ) => {
+    // F6: never post a content-free bubble (no text + no attachments). Every
+    // caller already guards its own way; this is the backstop.
+    if (!text.trim() && !(attachments && attachments.length)) return;
     pullLocalPeerDeliveries(channelId);
     const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const newMsg: ChatMessage = {

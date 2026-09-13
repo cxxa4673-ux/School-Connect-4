@@ -5,7 +5,12 @@ import { ArrowRight } from 'lucide-react';
 import { PageLoadFade, AnimatedButton, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 
 export const TestHistoryView: React.FC = () => {
-  const { testAttempts, viewAttemptResult, setCurrentView } = useApp();
+  const { testAttempts, viewAttemptResult, setCurrentView, currentUser } = useApp();
+  // NH4: this list reads the viewer's OWN attempts bucket — for a parent that
+  // bucket is never the child's, so the old screen showed a misleading "you
+  // haven't completed any tests yet" plus a Take-Test button that silently
+  // bounced. Parents get a role-note + a link to the real scorecards instead.
+  const isParent = currentUser.role === 'parent';
 
   return (
     // ✨ Animation: page load — fade in + slide up (0.5s)
@@ -20,23 +25,41 @@ export const TestHistoryView: React.FC = () => {
             </span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
-            My Tests History & Scorecards
+            {isParent ? "Child's Tests History & Scorecards" : 'My Tests History & Scorecards'}
           </h1>
           <p className="text-xs text-slate-300">
-            Review detailed solutions, accuracy trends, and percentile growth over time.
+            {isParent
+              ? 'Your child’s scorecards live on the Parent Mirror — tests are taken from their login.'
+              : 'Review detailed solutions, accuracy trends, and percentile growth over time.'}
           </p>
         </div>
 
         {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95, stiffness 400) */}
         <AnimatedButton
-          onClick={() => setCurrentView('test-series')}
-          className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md"
+          onClick={() => setCurrentView(isParent ? 'parent-mirror' : 'test-series')}
+          className={`px-4 py-2.5 rounded-lg text-white font-bold text-xs shadow-md ${
+            isParent ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-blue-600 hover:bg-blue-500'
+          }`}
         >
-          Take New Test
+          {isParent ? 'Open Parent Mirror' : 'Take New Test'}
         </AnimatedButton>
       </div>
 
-      {testAttempts.length === 0 ? (
+      {isParent ? (
+        <div className="p-8 text-center bg-slate-900 border border-emerald-500/30 rounded-xl space-y-3">
+          <p className="text-emerald-100 text-xs leading-relaxed">
+            You’re signed in as a parent — mock tests are taken from your child’s login. Their scorecards, accuracy
+            trends, and AI diagnostics are on the Parent Mirror dashboard.
+          </p>
+          {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
+          <AnimatedButton
+            onClick={() => setCurrentView('parent-mirror')}
+            className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold shadow-md"
+          >
+            View Child's Scorecards
+          </AnimatedButton>
+        </div>
+      ) : testAttempts.length === 0 ? (
         <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-3">
           <p className="text-slate-400 text-xs">You haven't completed any tests yet.</p>
           {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
