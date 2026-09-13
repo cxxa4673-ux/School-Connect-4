@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Plus, Trash2, BookOpen, Layers } from 'lucide-react';
 
@@ -8,17 +8,74 @@ import { Plus, Trash2, BookOpen, Layers } from 'lucide-react';
  * Lets an institution admin add/remove the exams and classes that appear in the
  * sign-up / onboarding dropdowns. Changes persist in localStorage (and flow to
  * Supabase via the existing write-through effects).
+ *
+ * These two lists are GLOBAL reference rows — deleting "JEE Main" removes it
+ * from every account's dropdown, so both actions are explicit: duplicates say
+ * so instead of showing a fake success, an empty box explains itself, and a
+ * delete always asks first.
  */
 export const ExamClassManager: React.FC = () => {
   const { exams, classes, addExam, removeExam, addClass, removeClass } = useApp();
 
   const [examInput, setExamInput] = useState('');
   const [classInput, setClassInput] = useState('');
-  const [msg, setMsg] = useState('');
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  /** Row awaiting delete confirmation (global reference data — ask first). */
+  const [pending, setPending] = useState<{ kind: 'exam' | 'class'; value: string } | null>(null);
 
-  const flash = (text: string) => {
-    setMsg(text);
-    setTimeout(() => setMsg(''), 2500);
+  const flash = (ok: boolean, text: string) => setMsg({ ok, text });
+
+  // Clear the toast on a timer, and never after unmount.
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    if (!msg) return;
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setMsg(null), 3000);
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, [msg]);
+
+  const submitExam = () => {
+    const value = examInput.trim();
+    if (!value) {
+      flash(false, 'Type an exam name first (e.g. IIT JAM, GATE, Olympiad).');
+      return;
+    }
+    if ((exams as string[]).some((e) => e.toLowerCase() === value.toLowerCase())) {
+      flash(false, `"${value}" is already in the list.`);
+      return;
+    }
+    addExam(value);
+    setExamInput('');
+    flash(true, `Exam "${value}" added.`);
+  };
+
+  const submitClass = () => {
+    const value = classInput.trim();
+    if (!value) {
+      flash(false, 'Type a class name first (e.g. Class 9, Pre-University).');
+      return;
+    }
+    if (classes.some((c) => c.toLowerCase() === value.toLowerCase())) {
+      flash(false, `"${value}" is already in the list.`);
+      return;
+    }
+    addClass(value);
+    setClassInput('');
+    flash(true, `Class "${value}" added.`);
+  };
+
+  const confirmRemove = () => {
+    if (!pending) return;
+    if (pending.kind === 'exam') {
+      removeExam(pending.value);
+      flash(true, `Exam "${pending.value}" removed.`);
+    } else {
+      removeClass(pending.value);
+      flash(true, `Class "${pending.value}" removed.`);
+    }
+    setPending(null);
   };
 
   return (
@@ -30,11 +87,47 @@ export const ExamClassManager: React.FC = () => {
         <p className="text-[11px] text-slate-400 mt-1">
           Add or remove the exams and classes shown in the sign-up / onboarding forms. Changes apply instantly.
         </p>
+        <p className="text-[11px] text-amber-300/80 mt-1">
+          These lists are shared by every account on the platform — removing an entry removes it from everyone’s
+          dropdown.
+        </p>
       </div>
 
       {msg && (
-        <div className="py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs">
-          {msg}
+        <div
+          role="status"
+          className={`py-2.5 px-3 rounded-lg text-xs border ${
+            msg.ok
+              ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300'
+              : 'bg-amber-500/10 border-amber-500/40 text-amber-200'
+          }`}
+        >
+          {msg.text}
+        </div>
+      )}
+
+      {pending && (
+        <div className="py-3 px-3.5 rounded-lg bg-rose-950/40 border border-rose-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <p className="text-xs text-rose-200">
+            Remove <strong>{pending.value}</strong> from the shared {pending.kind === 'exam' ? 'exam' : 'class'} list?
+            Every account’s dropdown loses it.
+          </p>
+          <div className="flex gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={confirmRemove}
+              className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
+            >
+              Yes, remove
+            </button>
+            <button
+              type="button"
+              onClick={() => setPending(null)}
+              className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition border border-slate-700"
+            >
+              Cancel
+            </button>
+          </div>
         </div>
       )}
 
@@ -51,17 +144,20 @@ export const ExamClassManager: React.FC = () => {
             type="text"
             value={examInput}
             onChange={(e) => setExamInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                submitExam();
+              }
+            }}
             placeholder="e.g. IIT JAM, GATE, Olympiad..."
+            maxLength={60}
+            aria-label="New exam name"
             className="flex-1 py-2.5 px-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-blue-500"
           />
           <button
             type="button"
-            onClick={() => {
-              if (!examInput.trim()) return;
-              addExam(examInput);
-              setExamInput('');
-              flash('Exam added.');
-            }}
+            onClick={submitExam}
             className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold flex items-center gap-1.5"
           >
             <Plus className="w-4 h-4" /> Add
@@ -77,12 +173,10 @@ export const ExamClassManager: React.FC = () => {
               {ex}
               <button
                 type="button"
-                onClick={() => {
-                  removeExam(ex);
-                  flash('Exam removed.');
-                }}
+                onClick={() => setPending({ kind: 'exam', value: ex })}
                 className="text-slate-500 hover:text-rose-400 transition"
-                title="Remove"
+                title={`Remove ${ex}`}
+                aria-label={`Remove exam ${ex}`}
               >
                 <Trash2 className="w-3 h-3" />
               </button>
@@ -104,17 +198,20 @@ export const ExamClassManager: React.FC = () => {
             type="text"
             value={classInput}
             onChange={(e) => setClassInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                submitClass();
+              }
+            }}
             placeholder="e.g. Class 9, Pre-University..."
+            maxLength={60}
+            aria-label="New class name"
             className="flex-1 py-2.5 px-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-indigo-500"
           />
           <button
             type="button"
-            onClick={() => {
-              if (!classInput.trim()) return;
-              addClass(classInput);
-              setClassInput('');
-              flash('Class added.');
-            }}
+            onClick={submitClass}
             className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold flex items-center gap-1.5"
           >
             <Plus className="w-4 h-4" /> Add
@@ -130,12 +227,10 @@ export const ExamClassManager: React.FC = () => {
               {c}
               <button
                 type="button"
-                onClick={() => {
-                  removeClass(c);
-                  flash('Class removed.');
-                }}
+                onClick={() => setPending({ kind: 'class', value: c })}
                 className="text-slate-500 hover:text-rose-400 transition"
-                title="Remove"
+                title={`Remove ${c}`}
+                aria-label={`Remove class ${c}`}
               >
                 <Trash2 className="w-3 h-3" />
               </button>

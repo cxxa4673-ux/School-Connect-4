@@ -515,6 +515,7 @@ export const Navbar: React.FC = () => {
             onClick={() => setIsProfileModalOpen(true)}
             className="flex items-center justify-center w-9 h-9 rounded-lg hover:bg-slate-800 border border-transparent hover:border-slate-700"
             title="Edit Profile"
+            aria-label={`Edit profile for ${currentUser.name || 'your account'} (top bar)`}
           >
             <img
               src={avatarSrc(currentUser.avatar)}

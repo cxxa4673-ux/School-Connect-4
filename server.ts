@@ -570,6 +570,7 @@ const submitLimiter = makeLimiter('rl:submit', 60 * 1000, 30, 'Too many submissi
 const pyqCheckLimiter = makeLimiter('rl:pyq', 60 * 1000, 60, 'Too many answer checks. Please wait a minute and retry.');
 // H4 — parent-link endpoints.
 const parentLinkLimiter = makeLimiter('rl:plink', 60 * 1000, 20, 'Too many link requests. Please wait a minute and retry.');
+const institutionLimiter = makeLimiter('rl:inst', 60 * 1000, 30, 'Too many institution updates. Please wait a minute and retry.');
 // M5 — purchase receipt endpoint.
 const purchaseLimiter = makeLimiter('rl:buy', 60 * 1000, 10, 'Too many purchase confirmations. Please wait a minute and retry.');
 // M9 — verification-status oracle (kept unauthenticated for cross-device checks,
@@ -4956,6 +4957,100 @@ app.post(
 // clear message so the frontend falls back gracefully.
 // ---------------------------------------------------------------------------
 const ANSWER_COLUMNS_REMOVED = 'id,test_id,subject,chapter,topic,exam_type,year,shift_or_set,question_text,question_type,options,difficulty,tags';
+
+// ---------------------------------------------------------------------------
+// POST /api/institution/enroll
+//
+// Why this exists: an institution admin's roster (`institution_profile`) is a
+// row only THEY can write, but the student's side of the link lives on the
+// student's own `profiles` row — and RLS keeps every `profiles` row
+// owner-only, so the browser cannot stamp it. Without
+// `profiles.institution_id` on the student:
+//
+//   • `attempt_select_staff` (migration 016) never lets the admin read that
+//     student's attempts, and the client-side twin in `filterScopedAttempts`
+//     filters them out too — so "Appeared / Campus Avg / Campus Top Score"
+//     stayed at 0 / — forever;
+//   • the enrolled student's accuracy, tests-taken and last-active columns in
+//     the roster were permanently "—".
+//
+// The endpoint is the same shape as /api/parent-link/*: authenticated caller,
+// service-role write, and the caller must actually BE an institution_admin.
+// ---------------------------------------------------------------------------
+app.post('/api/institution/enroll', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Enrollment sync is not available on this server right now. Please try again later.',
+        ...deployerDetail(req, 'institution-enroll', 'SUPABASE_SERVICE_ROLE_KEY is not set.'),
+      });
+    }
+
+    const studentCode = sanitizeString(req.body?.studentCode, 20).toUpperCase();
+    const institutionId = sanitizeString(req.body?.institutionId, 120);
+    const batchId = sanitizeString(req.body?.batchId, 120);
+    if (!studentCode || !institutionId) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'studentCode and institutionId are required.' });
+    }
+
+    // The caller must be an institution_admin, and may only write its OWN
+    // institution id. Without both checks any signed-in student could park
+    // themselves inside (or out of) any school.
+    const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '');
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    const { data: callerRow } = await supabase
+      .from('profiles')
+      .select('id,role,institution_id')
+      .eq('id', callerId)
+      .maybeSingle();
+    const caller = callerRow as { id?: string; role?: string; institution_id?: string | null } | null;
+    if (!caller || caller.role !== 'institution_admin') {
+      return res.status(403).json({ ok: false, code: 'NOT_AN_ADMIN', message: 'Only an institution admin can enrol students.' });
+    }
+    if ((caller.institution_id || `inst_${callerId}`) !== institutionId) {
+      return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'You can only enrol students into your own institution.' });
+    }
+
+    const { data: studentRows } = await supabase
+      .from('profiles')
+      .select('id,role,enrolled_batches')
+      .eq('school_connect_id', studentCode)
+      .limit(1);
+    const student = (studentRows as unknown[] | null)?.[0] as
+      | { id?: string; role?: string; enrolled_batches?: string[] | null }
+      | undefined;
+    if (!student?.id) {
+      return res.status(404).json({ ok: false, code: 'STUDENT_NOT_FOUND', message: `No account found with ID ${studentCode}.` });
+    }
+    if (student.role !== 'student') {
+      return res.status(400).json({
+        ok: false,
+        code: 'NOT_A_STUDENT',
+        message: `${studentCode} belongs to a ${student.role} account, not a student.`,
+      });
+    }
+
+    const batches = Array.isArray(student.enrolled_batches) ? student.enrolled_batches : [];
+    const nextBatches = batchId && !batches.includes(batchId) ? [...batches, batchId] : batches;
+    const { error } = await supabase
+      .from('profiles')
+      .update({ institution_id: institutionId, enrolled_batches: nextBatches })
+      .eq('id', student.id);
+    if (error) {
+      console.error('[institution-enroll] persist failed:', (error as { message?: string }).message);
+      return res.status(500).json({ ok: false, code: 'PERSIST_FAILED', message: 'Could not save the enrollment. Please retry.' });
+    }
+    return res.json({ ok: true, code: 'ENROLLED', message: `${studentCode} is now linked to your institution.` });
+  } catch (err: unknown) {
+    console.error('[institution-enroll] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'ENROLL_FAILED', message: 'Could not complete the enrollment. Please retry.' });
+  }
+});
 
 app.post('/api/tests/:testId/start', async (req: Request, res: Response) => {
   try {

@@ -126,6 +126,12 @@ export interface Batch {
   teacherId: string;
   studentCount: number;
   schedule: string;
+  /**
+   * IDs of the institute's CBT tests assigned to this batch. Optional because
+   * batches created before assignments existed (and every seeded batch) have no
+   * such field — callers must treat a missing value as "nothing assigned".
+   */
+  assignedTests?: string[];
 }
 
 export interface Question {

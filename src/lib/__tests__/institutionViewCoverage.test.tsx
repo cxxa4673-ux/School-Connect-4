@@ -1,0 +1,335 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * Institution-role view coverage (M12 follow-up).
+ *
+ * The big `viewCoverageSweep` suite walks every `?view=` for every role but
+ * only asserts "nothing dead-endy on screen" — it never checked that the view
+ * it asked for actually rendered. Under jsdom the <AnimatePresence mode="wait">
+ * shell keeps the outgoing screen mounted until the *next* navigation, so a
+ * view that silently failed to render looked identical to one that worked, and
+ * the suite stayed green while the whole institution portal was broken (the QA
+ * pass found 25 issues "covered" by that test).
+ *
+ * This file closes the hole for the role that suffered from it:
+ *   1. every institution deep link must render that screen's own UI;
+ *   2. no other role may reach those screens at all (role gate → 404);
+ *   3. the batch-scoped actions on a batch card stay inside the portal (M7).
+ *
+ * Motion is stubbed to plain elements so a view switch is synchronous — the
+ * animation shell, not the app, was what made deep-link assertions unreliable.
+ */
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { screen, cleanup, waitFor, fireEvent } from '@testing-library/react';
+
+vi.mock('../../services/analytics', () => ({ trackEvent: vi.fn(), initAnalytics: vi.fn() }));
+vi.stubEnv('VITE_SUPABASE_URL', '');
+vi.stubEnv('VITE_SUPABASE_ANON_KEY', '');
+
+// ✨ Animation: replace motion elements with plain DOM elements. Animation
+// timing is irrelevant here and its exit animations never settle under jsdom,
+// which is exactly what hid the "view did not render" failures before.
+vi.mock('motion/react', async (importOriginal) => {
+  const actual = await importOriginal<Record<string, unknown>>();
+  const ReactMod = await import('react');
+  const ANIMATION_PROPS = new Set([
+    'initial', 'animate', 'exit', 'transition', 'variants', 'custom',
+    'whileHover', 'whileTap', 'whileInView', 'whileFocus', 'whileDrag',
+    'viewport', 'layout', 'layoutId', 'layoutDependency', 'onAnimationComplete',
+    'onAnimationStart', 'onHoverStart', 'onHoverEnd', 'onTap', 'onTapStart',
+    'onTapEnd', 'drag', 'dragConstraints', 'dragElastic', 'dragMomentum',
+    'dragSnapToOrigin', 'onDrag', 'onDragStart', 'onDragEnd',
+    'transformTemplate', '_motionName',
+  ]);
+  // Memoised per tag: returning a NEW component type on every property access
+  // would change the element type on every render, and React would then
+  // unmount/remount the whole subtree — wiping local state (toasts, open
+  // forms) on every state update.
+  const cache = new Map<string, unknown>();
+  const motion = new Proxy({} as Record<string, unknown>, {
+    get: (_target, tag: string) => {
+      if (!cache.has(tag)) {
+        const Component = ReactMod.forwardRef<HTMLElement, Record<string, unknown>>(
+          ({ children, ...rest }, ref) => {
+            const clean: Record<string, unknown> = {};
+            for (const [key, value] of Object.entries(rest)) {
+              if (!ANIMATION_PROPS.has(key)) clean[key] = value;
+            }
+            return ReactMod.createElement(tag, { ...clean, ref }, children as never);
+          }
+        );
+        Component.displayName = `motion.${tag}`;
+        cache.set(tag, Component);
+      }
+      return cache.get(tag);
+    },
+  });
+  return {
+    ...actual,
+    AnimatePresence: ({ children }: { children?: React.ReactNode }) =>
+      ReactMod.createElement(ReactMod.Fragment, null, children),
+    motion,
+  };
+});
+
+import type { AppView } from '../../context/AppContext';
+import { boot, signupConfirmed, completeOnboarding, goToView, assertCleanScreen, cleanPdfArtifacts, ROLE_MARKER, PASSWORD } from './sweepUtils';
+
+const log = (...a: unknown[]) => console.log('[V]', ...a);
+const errs: string[] = [];
+
+/** Every institution view, and the copy only that screen renders. */
+const INSTITUTION_VIEWS: Array<{ view: AppView; marker: RegExp }> = [
+  { view: 'institution-portal', marker: /Campus at a glance/i },
+  { view: 'institution-batches', marker: /Create New Batch/i },
+  { view: 'institution-students', marker: /Search enrolled students|No students enrolled yet/i },
+  { view: 'institution-faculty', marker: /Faculty Onboarding/i },
+  { view: 'institution-tests', marker: /Institutional Mock Test Series/i },
+  { view: 'institution-settings', marker: /Manage Exams & Classes/i },
+];
+
+beforeEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+  window.history.replaceState({}, '', '/');
+  cleanPdfArtifacts();
+  errs.length = 0;
+  vi.spyOn(console, 'error').mockImplementation((...a: unknown[]) => {
+    errs.push(a.map(String).join(' '));
+  });
+});
+
+afterEach(() => {
+  const real = errs.filter((e) => !e.includes('act('));
+  if (real.length) log('CONSOLE ERRORS:', JSON.stringify(real.slice(0, 4)));
+  cleanup();
+  vi.clearAllMocks();
+  vi.restoreAllMocks();
+  cleanPdfArtifacts();
+});
+
+describe('institution_admin — deep links render the screen they name', () => {
+  it('renders each institution view’s own content (not a silent fallback)', async () => {
+    await signupConfirmed('institution_admin', 'own.admin@example.com', 'Vikram Admin');
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+
+    for (const { view, marker } of INSTITUTION_VIEWS) {
+      await goToView(view);
+      await waitFor(
+        () => expect(document.body.textContent, `view "${view}" did not render its own UI`).toMatch(marker),
+        { timeout: 15000 }
+      );
+      assertCleanScreen();
+      log(`${view} → rendered`);
+    }
+  }, 300000);
+
+  it('keeps other roles out of the institution views (role gate)', async () => {
+    await signupConfirmed('teacher', 'gate.teacher@example.com', 'Tanay Teacher');
+    await boot();
+    await completeOnboarding('teacher');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.teacher), { timeout: 20000 });
+
+    for (const { view, marker } of INSTITUTION_VIEWS) {
+      await goToView(view);
+      await waitFor(
+        () => expect(document.body.textContent).toMatch(/404 · Page not found/),
+        { timeout: 15000 }
+      );
+      expect(document.body.textContent, `teacher was allowed into "${view}"`).not.toMatch(marker);
+      assertCleanScreen();
+      log(`${view} → blocked for teacher`);
+    }
+
+    // …and the teacher's own portal still works afterwards.
+    await goToView('teacher-portal');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.teacher), { timeout: 20000 });
+  }, 300000);
+});
+
+describe('institution_admin — batch actions stay batch-scoped (M7)', () => {
+  it('Report / Roster / Assign CBT Test carry the batch with them', async () => {
+    await signupConfirmed('institution_admin', 'm7.admin@example.com', 'Vikram Admin');
+
+    // A real student to enrol — a roster with rows is what proves the
+    // batch filter is actually bound (an empty roster shows no filter bar).
+    const auth = await import('../../services/authService');
+    const stu = await auth.signup({
+      email: 'm7.student@example.com',
+      password: PASSWORD,
+      name: 'Riya Student',
+      role: 'student',
+      accountType: 'independent',
+      targetExam: 'JEE Main',
+    });
+    await auth.verifyEmailOtp('m7.student@example.com', stu.devOtp as string);
+    // The School-Connect ID is minted by the profile, so read it back from the
+    // freshly confirmed account rather than from the sign-up response.
+    const signedIn = await auth.signin('m7.student@example.com', PASSWORD);
+    const studentId = signedIn.user?.schoolConnectId || '';
+    log('student to enrol:', studentId);
+    expect(studentId).toMatch(/^SC-STU-/);
+
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+
+    // Two batches so "scoped to one batch" is distinguishable from "all".
+    const createBatch = async (name: string) => {
+      fireEvent.click(
+        Array.from(document.querySelectorAll('button')).find((x) =>
+          /Create New Batch/.test(x.textContent || '')
+        )!
+      );
+      const input = await screen.findByPlaceholderText(/JEE 2027 Target 99\+ Alpha/i);
+      fireEvent.change(input, { target: { value: name } });
+      fireEvent.click(
+        Array.from(document.querySelectorAll('button')).find((x) =>
+          /^Create Batch$/.test(x.textContent || '')
+        )!
+      );
+      await waitFor(
+        () => expect(document.body.textContent).toMatch(new RegExp(`Batch .${name}. created`)),
+        { timeout: 10000 }
+      );
+    };
+    const buttonByText = (re: RegExp) =>
+      Array.from(document.querySelectorAll('button')).find((x) => re.test((x.textContent || '').trim()));
+
+    await createBatch('NEET 2026 Target AIIMS');
+    await createBatch('JEE 2027 Pinnacle');
+
+    // Enrol the student into the first batch (the dropdown defaults to it).
+    fireEvent.change(screen.getByPlaceholderText(/Student ID/i), { target: { value: studentId } });
+    fireEvent.click(buttonByText(/^Enroll Student$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/Enrolled .* into NEET 2026 Target AIIMS/), { timeout: 10000 });
+    log('enrolled:', (document.body.textContent || '').match(/Enrolled [^.]*\./)?.[0]);
+
+    // Batch cards live on the Active Batches tab. The tab is component state
+    // seeded from `initialTab`, so re-entering the same view does NOT move it —
+    // the tab button has to be pressed (exactly like a real admin does).
+    const openBatchesTab = async () => {
+      if (!/Lead Faculty/.test(document.body.textContent || '')) {
+        fireEvent.click(buttonByText(/^Active Batches \(\d+\)$/)!);
+      }
+      await waitFor(() => expect(document.body.textContent).toMatch(/Lead Faculty/), { timeout: 10000 });
+    };
+
+    await goToView('institution-batches');
+    await openBatchesTab();
+    log('batches on the card grid:', (document.body.textContent || '').match(/Lead Faculty/g)?.length);
+
+    // --- Report: the tests tab opens scoped to that batch ---
+    const firstBatchName = 'NEET 2026 Target AIIMS';
+    fireEvent.click(buttonByText(/^Report$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/Institutional Mock Test Series/i), { timeout: 10000 });
+    log('report banner:', (document.body.textContent || '').match(/Showing [^.)]*\)?/)?.[0]?.trim());
+    expect(document.body.textContent).toContain(firstBatchName);
+    expect(document.body.textContent).toMatch(/Showing .* only/i);
+    expect(document.body.textContent).toMatch(/Clear filter/);
+
+    // --- Roster: the roster opens filtered to that batch ---
+    await openBatchesTab();
+    fireEvent.click(buttonByText(/^Roster$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/Student Name & ID/), { timeout: 10000 });
+    const select = document.querySelector('select[aria-label="Filter roster by batch"]') as HTMLSelectElement | null;
+    log('roster batch filter bound to:', select?.selectedOptions[0]?.textContent);
+    expect(select).toBeTruthy();
+    expect(select!.value).not.toBe(''); // a batch is pre-selected, not "All batches"
+
+    // --- Assign CBT Test: the tests tab opens in assign mode ---
+    await openBatchesTab();
+    fireEvent.click(buttonByText(/^Assign CBT Test/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/Assigning to/i), { timeout: 10000 });
+    log('assign banner:', (document.body.textContent || '').match(/Assigning to [^—]*/)?.[0]?.trim());
+    expect(document.body.textContent).toMatch(/press .*Assign.* on a test card/i);
+    expect(document.body.textContent).toContain(firstBatchName);
+  }, 300000);
+});
+
+describe('institution_admin — onboarding details survive a reload (M2)', () => {
+  it('keeps the type / city / established year the admin typed', async () => {
+    await signupConfirmed('institution_admin', 'm2.admin@example.com', 'Vikram Admin');
+    await boot();
+
+    await waitFor(() => expect(screen.getByLabelText('Your Name')).toBeTruthy(), { timeout: 20000 });
+    fireEvent.click(screen.getByRole('button', { name: /^Institution/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Next/ }));
+
+    await waitFor(() => expect(screen.getByLabelText('Institution Name')).toBeTruthy(), { timeout: 10000 });
+    fireEvent.change(screen.getByLabelText('Institution Name'), { target: { value: 'Apex Science Academy' } });
+    fireEvent.change(screen.getByLabelText('Type'), { target: { value: 'Coaching Institute' } });
+    fireEvent.change(screen.getByLabelText('City'), { target: { value: 'Durgapur' } });
+    fireEvent.change(screen.getByLabelText('Contact Email'), { target: { value: 'office@apex.in' } });
+    fireEvent.change(screen.getByLabelText('Contact Phone'), { target: { value: '9876543210' } });
+    fireEvent.change(screen.getByLabelText('Established Year'), { target: { value: '2001' } });
+    fireEvent.click(screen.getByRole('button', { name: /Next/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Continue to / }, { timeout: 10000 }));
+
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+    const banner = () => (document.body.textContent || '').match(/Durgapur • Estd\.[^•]*• \d+ Enrolled/)?.[0];
+    log('banner before reload:', banner());
+    expect(banner()).toMatch(/Durgapur • Estd\. 2001/);
+    expect(document.body.textContent).toMatch(/Coaching Institute/);
+
+    // Reload: tear the tree down and boot the app again from storage.
+    cleanup();
+    await boot();
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+    log('banner after reload :', banner());
+    expect(banner(), 'onboarding values were discarded on reload').toMatch(/Durgapur • Estd\. 2001/);
+    expect(document.body.textContent).toMatch(/Coaching Institute/);
+  }, 300000);
+});
+
+describe('institution_admin — profile modal: logo upload + unique controls (M9 / L3)', () => {
+  it('uploads a logo file, rejects bad ones, and labels both Edit Profile buttons', async () => {
+    await signupConfirmed('institution_admin', 'm9.admin@example.com', 'Vikram Admin');
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+
+    // L3: the two Edit Profile entry points must not announce the same name.
+    const editLabels = Array.from(document.querySelectorAll('[aria-label^="Edit profile for"]')).map((el) =>
+      el.getAttribute('aria-label')
+    );
+    log('edit-profile controls:', JSON.stringify(editLabels));
+    expect(editLabels.length).toBeGreaterThanOrEqual(2);
+    expect(new Set(editLabels).size).toBe(editLabels.length); // no duplicates
+
+    fireEvent.click(screen.getAllByTitle('Edit Profile')[0]);
+    await waitFor(() => expect(screen.getByRole('button', { name: /^Edit$/ })).toBeTruthy(), { timeout: 10000 });
+    // The editable institution record (with the logo field) only renders once
+    // the modal is switched into edit mode.
+    fireEvent.click(screen.getByRole('button', { name: /^Edit$/ }));
+    await waitFor(() => expect(document.querySelector('#profile-logo-file')).toBeTruthy(), { timeout: 10000 });
+
+    const pick = async (name: string, type: string, bytes: number) => {
+      const file = new File([new Uint8Array(bytes)], name, { type });
+      const input = document.querySelector('#profile-logo-file') as HTMLInputElement;
+      fireEvent.change(input, { target: { files: [file] } });
+      await waitFor(() => expect(document.body.textContent).toMatch(/image attached|Please choose|larger than/), {
+        timeout: 10000,
+      });
+      return (document.body.textContent || '').match(
+        /Logo image attached[^.]*\.|Please choose an image file[^.]*\.|Image is larger than \d+MB[^.]*\./
+      )?.[0];
+    };
+
+    // 1. A file that is not an image is refused.
+    log('non-image  ->', await pick('notes.txt', 'text/plain', 10));
+    expect(document.body.textContent).toMatch(/Please choose an image file/i);
+
+    // 2. An oversized image is refused (2MB cap).
+    log('3MB image  ->', await pick('huge.png', 'image/png', 3 * 1024 * 1024));
+    expect(document.body.textContent).toMatch(/larger than 2MB/i);
+
+    // 3. A real logo lands in the Logo URL field as a local preview.
+    log('valid logo ->', await pick('logo.png', 'image/png', 64));
+    const logoField = document.querySelector('#profile-field-18') as HTMLInputElement;
+    log('logo field now:', logoField.value.slice(0, 40));
+    expect(logoField.value).toMatch(/^data:image\/png/);
+  }, 300000);
+});

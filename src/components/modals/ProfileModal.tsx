@@ -47,6 +47,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
+import { uploadImageFile } from '../../services/uploadService';
+import { displayError } from '../../lib/userFacingError';
 import { copyText } from '../../lib/clipboard';
 
 const SUBJECT_OPTIONS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
@@ -171,6 +173,39 @@ export const ProfileModal: React.FC = () => {
   const [instDraft, setInstDraft] = useState<Institution>(institution);
   const [savedFlash, setSavedFlash] = useState(false);
   const [savedInstitution, setSavedInstitution] = useState(false);
+  // Real file upload for the institution logo/banner (M9): until this existed
+  // the only way to set a logo was pasting an external URL by hand.
+  const [uploadBusy, setUploadBusy] = useState<'' | 'logo' | 'banner'>('');
+  const [uploadMsg, setUploadMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const handleBrandImageUpload = async (
+    field: 'logo' | 'banner',
+    file: File | null | undefined
+  ) => {
+    if (!file) return;
+    setUploadBusy(field);
+    setUploadMsg(null);
+    try {
+      const res = await uploadImageFile(file);
+      if (!res.ok || !res.url) {
+        setUploadMsg({ ok: false, text: res.error || 'Upload failed.' });
+        return;
+      }
+      setInstDraft((p) => ({ ...p, [field]: res.url as string }));
+      setUploadMsg({
+        ok: true,
+        text: `${field === 'logo' ? 'Logo' : 'Banner'} image attached — press Save to keep it.`,
+      });
+    } catch (err) {
+      // Never print a raw exception (it can name a bucket, a key or a quota):
+      // displayError() shows it only when the dev panel is open.
+      setUploadMsg({
+        ok: false,
+        text: displayError((err as Error)?.message, 'Upload failed. Please try again.'),
+      });
+    } finally {
+      setUploadBusy('');
+    }
+  };
   const [savedVersions, setSavedVersions] = useState({ profile: 0, institution: 0 });
   const editBase = React.useRef({ profile: currentUser, institution });
   // Send only fields edited in this form: a live contact/link update must not
@@ -1182,13 +1217,23 @@ export const ProfileModal: React.FC = () => {
                       </div>
                       <div>
                         <label htmlFor="profile-field-17" className={labelCls}>Institution ID</label>
+                        {/* Read-only on purpose: this code IS the scoping key —
+                            `profiles.institution_id` is what lets an admin see a
+                            student's attempts (attempt_select_staff) and what a
+                            student types into "Institution / Coaching
+                            Affiliation". A free-text box let an admin overwrite
+                            it with any string, which silently broke every
+                            student linked to the real code. */}
                         <input id="profile-field-17"
-                          className={`${inputCls} font-mono`}
+                          className={`${inputCls} font-mono opacity-70 cursor-not-allowed`}
                           value={instDraft.schoolConnectId}
-                          onChange={(e) =>
-                            setInstDraft((p) => ({ ...p, schoolConnectId: e.target.value.toUpperCase() }))
-                          }
+                          readOnly
+                          aria-readonly="true"
+                          title="Issued by School-Connect — share this code with your students and parents."
                         />
+                        <p className="text-[10px] text-slate-500 mt-1">
+                          Issued automatically. Share this code with students so they can link their account.
+                        </p>
                       </div>
                       <div>
                         <label htmlFor="profile-field-18" className={labelCls}>Logo URL</label>
@@ -1198,6 +1243,36 @@ export const ProfileModal: React.FC = () => {
                           onChange={(e) => setInstDraft((p) => ({ ...p, logo: e.target.value }))}
                           placeholder="https://…"
                         />
+                        <div className="mt-1.5 flex items-center gap-2">
+                          {instDraft.logo ? (
+                            <img
+                              src={avatarSrc(instDraft.logo)}
+                              alt="Institution logo preview"
+                              className="h-8 w-8 rounded object-cover border border-slate-700 shrink-0"
+                            />
+                          ) : (
+                            <span className="h-8 w-8 rounded border border-slate-700 bg-slate-800 shrink-0" aria-hidden="true" />
+                          )}
+                          {/* Real file picker (M9) — a URL box alone meant an
+                              admin with a logo on disk could never use it. */}
+                          <label
+                            htmlFor="profile-logo-file"
+                            className="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
+                          >
+                            {uploadBusy === 'logo' ? 'Uploading…' : 'Upload image'}
+                          </label>
+                          <input
+                            id="profile-logo-file"
+                            type="file"
+                            accept="image/*"
+                            className="sr-only"
+                            disabled={uploadBusy === 'logo'}
+                            onChange={(e) => {
+                              void handleBrandImageUpload('logo', e.target.files?.[0]);
+                              e.target.value = '';
+                            }}
+                          />
+                        </div>
                       </div>
                       <div>
                         <label htmlFor="profile-field-19" className={labelCls}>Banner URL</label>
@@ -1207,7 +1282,31 @@ export const ProfileModal: React.FC = () => {
                           onChange={(e) => setInstDraft((p) => ({ ...p, banner: e.target.value }))}
                           placeholder="https://…"
                         />
+                        <div className="mt-1.5 flex items-center gap-2">
+                          <label
+                            htmlFor="profile-banner-file"
+                            className="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
+                          >
+                            {uploadBusy === 'banner' ? 'Uploading…' : 'Upload image'}
+                          </label>
+                          <input
+                            id="profile-banner-file"
+                            type="file"
+                            accept="image/*"
+                            className="sr-only"
+                            disabled={uploadBusy === 'banner'}
+                            onChange={(e) => {
+                              void handleBrandImageUpload('banner', e.target.files?.[0]);
+                              e.target.value = '';
+                            }}
+                          />
+                        </div>
                       </div>
+                      {uploadMsg && (
+                        <p className={`col-span-2 text-[11px] ${uploadMsg.ok ? 'text-emerald-300' : 'text-rose-300'}`}>
+                          {uploadMsg.text}
+                        </p>
+                      )}
                       <div>
                         <label htmlFor="profile-field-20" className={labelCls}>City</label>
                         <input id="profile-field-20"
@@ -1222,8 +1321,12 @@ export const ProfileModal: React.FC = () => {
                           className={inputCls}
                           type="number"
                           value={instDraft.establishedYear || ''}
+                          min={1800}
+                          max={new Date().getFullYear()}
                           onChange={(e) =>
-                            setInstDraft((p) => ({ ...p, establishedYear: Number(e.target.value) }))
+                            // `Number('')` is 0, which rendered as "Estd. 0" on
+                            // the dashboard. Keep an empty box empty.
+                            setInstDraft((p) => ({ ...p, establishedYear: Number(e.target.value) || 0 }))
                           }
                         />
                       </div>
