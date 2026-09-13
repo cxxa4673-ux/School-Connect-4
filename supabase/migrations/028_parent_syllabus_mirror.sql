@@ -1,5 +1,5 @@
 -- ============================================================================
--- 027 — Let linked parents READ their child's syllabus mirror rows
+-- 028 — Let linked parents READ their child's syllabus mirror rows
 --
 -- WHY THIS FILE EXISTS
 -- --------------------
