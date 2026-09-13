@@ -137,7 +137,7 @@ hai**. So:
 
 - `PHONE_OTP_PROVIDER=sms` add karte waqt **Production + Preview (+ Development)** teeno tick karein,
   aur `TWOFACTOR_API_KEY` / `SMS_PROVIDER` ko bhi Preview scope de dein — warna "preview par OTP
-  call par aa gaya, PR ka fix kaam nahi kar raha" jaisa galat निष्कर्ष निकलेगा।
+  call par aa gaya, PR ka fix kaam nahi kar raha" jaisa galatnatija — jo asl me Vercel scoping ki baat hai, code ki nahi.
 - Preview par `smsAvailable: false` hona bug की सूचना नहीं, env scoping की सूचना है।
 
 ## 5. Code me kya badla (is session me)
