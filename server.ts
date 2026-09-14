@@ -4483,10 +4483,17 @@ app.delete('/api/auth/account', async (req: Request, res: Response) => {
         error: 'That verification has expired. Confirm again to delete your account.',
       });
     }
-    // Single-use — burn BEFORE wiping, so a retried request cannot wipe twice
-    // (or wipe an account the token was never meant for).
-    await deleteTokenStore.delete(deleteToken);
-
+    // Check the server can actually perform the wipe BEFORE burning the permit.
+    //
+    // The burn has to precede the wipe itself (a retried request must not wipe
+    // twice), but it must NOT precede this capability check. Without the service
+    // role key nothing is deleted at all, so consuming the single-use permit here
+    // would punish the caller for the deployer's misconfiguration: they would have
+    // done everything right — entered their password or the 6-digit code, received
+    // a permit — and then be forced to verify all over again to retry a request
+    // that provably changed nothing. Ordering it first keeps the anti-double-wipe
+    // guarantee intact (the burn is still ahead of every wipe call) while leaving
+    // the permit usable once the server is configured.
     const admin = getSupabaseRest();
     if (!admin) {
       return res.status(503).json({
@@ -4500,6 +4507,10 @@ app.delete('/api/auth/account', async (req: Request, res: Response) => {
         ),
       });
     }
+
+    // Single-use — burn BEFORE wiping, so a retried request cannot wipe twice
+    // (or wipe an account the token was never meant for).
+    await deleteTokenStore.delete(deleteToken);
 
     const uid = user.id;
     const wiped: Record<string, number> = {};

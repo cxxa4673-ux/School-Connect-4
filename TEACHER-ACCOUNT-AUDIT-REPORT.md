@@ -1391,3 +1391,134 @@ control, har bina-action empty state, har bina-route wala tab, har inline editor
 nahi hua tha — **sab fix ho chuka hai aur regression tests se pinned hai.**
 
 **Audit me ek bhi finding nahi bachi: 0 CRITICAL · 0 MAJOR · 0 MINOR · 0 INFO.**
+
+---
+
+# 🌐 PHASE 12 — LIVE SERVER PAR ASLI HTTP (ab tak sab mocked tha)
+
+Phase 11 tak ka poora audit **jsdom me mocked backend** par chala tha (`setTeacherHarnessApi`,
+`mockApi`). Iska matlab: UI side prove ho gayi thi, par **real Express server ka ek bhi endpoint
+kabhi exercise nahi hua tha.** Ek button UI me perfectly wired ho sakta hai aur production me 404/503
+maar sakta hai — aur wo class bilkul wahi thi jo user ne maangi thi ("har wo cheez jo broken hai").
+
+Isliye app ko actually chalaya gaya (`npm run dev`, port 3000) aur **asli HTTP round-trips** maare gaye.
+
+## 12.1 — Endpoint diff: frontend jo call karta hai vs server jo serve karta hai
+
+Script likhi jo `src/**` (tests chhod kar) se har `/api/...` literal nikaalti hai aur `server.ts` ke
+har registered route se match karti hai — **dono taraf param names normalize karke** aur **comments
+strip karke**.
+
+**Result: 34 frontend endpoints, 45 backend routes, 0 missing.** Har call site ka asli route maujood hai.
+
+Pehle run me 2 "miss" aaye the — **dono meri script ke bugs**:
+- `/api/...` — DevOnly.tsx ke ek **comment** me tha, call nahi.
+- `/api/tests/:x/submit` — asli route `/api/tests/:testId/submit` hai; meri normalization ne
+  `${testId}` ko `:x` bana diya tha jabki server `:testId` use karta hai, to param **naam** differ
+  kar gaye. Dono taraf `:PARAM` normalize karne se 0 miss.
+
+11 backend routes src/ se call nahi hote — wo diagnostics/health/admin hain (`/api/health`,
+`/api/auth/diagnostics`, `/api/admin/overview`), jo by-design curl se chalte hain. Dead code nahi.
+
+## 12.2 — Live round-trip: signup se deletion tak
+
+| Step | Result |
+|---|---|
+| `POST /api/auth/local/signup` (teacher) | **200** — real user record (`role: teacher`, `subject: Physics`), `appToken` + `appRefreshToken` mint hue |
+| `GET /api/auth/whoami` | **200** — profile sahi lautaa |
+| `GET /api/auth/check-verified` | **404** — **sahi**: route `POST` hai (server.ts:3187) aur frontend `postJson` use karta hai. Maine GET maara tha |
+| `POST /api/auth/check-verified` | **503 SERVICE_UNAVAILABLE** — Supabase admin key nahi; cross-device verification isi par depend karta hai. Fail-safe |
+| `verify-password` (galat **aur** sahi password) | **503** dono par — *"Password checking is not available right now. Please confirm with the OTP code instead."* Sahi: `SUPABASE_ANON_KEY` ke bina password verify ho hi nahi sakta, aur message **alternate path** batata hai |
+| `send-code` bina channel | **400** — *"Please choose where to receive the deletion code."* Actionable |
+| `verify-code` bina contact | **403** — *"That contact address is not linked to your account."* Own-contact-only rule kaam kar raha hai |
+| **`DELETE /api/auth/account` bina verification** | **403** — *"Verification required."* Account delete **nahi** hua (`whoami` abhi bhi 200) ✅ |
+| `send-code` (own contact) → `verify-code` | **200 → 200**, 43-char single-use `deleteToken` mila |
+
+## 🔴 12.3 — ASLI BUG MILA: 503 ne single-use permit jala diya
+
+Poora flow sahi chalane ke baad final delete par:
+
+```
+attempt 1  DELETE /api/auth/account  → 503  "Account deletion is not available on this server
+                                            right now. Please contact an administrator."
+attempt 2  DELETE (WAHI token)        → 403  "Verification required. Confirm your password or
+                                            the deletion code first."
+```
+
+Server log me bhi exact yahi sequence dikha (`19:49:38.388 → 503`, `19:49:38.407 → 403`).
+
+**Wajah** — handler ka order:
+
+```ts
+// Single-use — burn BEFORE wiping, so a retried request cannot wipe twice
+await deleteTokenStore.delete(deleteToken);   // ← BURN
+
+const admin = getSupabaseRest();
+if (!admin) return res.status(503).json({ ... });   // ← capability check BURN ke BAAD
+```
+
+Burn-before-wipe **deliberate aur sahi** hai (double-wipe rokta hai). Par capability check burn ke
+*baad* tha. Jab `getSupabaseRest()` null ho to **kuch delete hi nahi hua** — phir bhi permit jal
+chuka hota tha. Natija: jis insaan ne sab kuch sahi kiya tha (password ya 6-digit code daala, permit
+paaya, final delete dabaya), use **server ki apni misconfiguration** ki saza me poori verification
+dobara karni padti thi. 10-minute OTP window aur 6-digit code phir se maangna — ek dead end jo
+user ki galti nahi thi.
+
+**Fix:** capability check ko burn se **pehle** move kiya. Anti-double-wipe guarantee bilkul barkaraar
+hai — burn abhi bhi har `wipe()` call se pehle hai; sirf ek aisi request se pehle nahi hai jo
+provably kuch karti hi nahi.
+
+**Live proof (fix ke baad):**
+```
+attempt 1 → 503   attempt 2 (same token) → 503   attempt 3 (same token) → 503
+```
+Permit ab survive karta hai — deployer key configure karte hi wahi verification kaam aa jaayegi.
+
+## 12.4 — Regression test, aur uska mutation-proof
+
+Naya `src/server/__tests__/deleteAccountPermitOrder.test.ts` (5 tests). Repo convention ke mutabik
+server.ts directly unit-test nahi hota, isliye ye source padh kar **order** pin karta hai (wahi tarika
+jo `devDiagnosticsGate.test.ts` use karta hai):
+
+- permit lookup → 403 guard → expiry check → **capability check → main burn → pehla wipe**
+- anti-double-wipe bhi assert hota hai (`burn < firstWipe`), taaki fix ke naam par wo guarantee na toote
+
+**Ye test likhne me khud ek probe-bug pakda gaya:** `deleteTokenStore.delete(deleteToken)` handler me
+**do baar** aata hai — ek expired-permit branch me (jo legitimately capability check se pehle hai),
+ek main burn. Pehla version first-occurrence match kar raha tha aur galat cheez assert kar raha tha.
+Ab main burn us **comment se anchor** hota hai jo use introduce karta hai, aur test explicitly assert
+karta hai ki dono occurrences alag hain.
+
+**Guard asli hai, tautology nahi** — bug deliberately wapas daal kar verify kiya:
+```
+BUG reintroduced →  × checks the server can wipe BEFORE burning the permit (the fix)
+                    AssertionError: expected 1757 to be less than 1714
+                    (baaki 4 independent invariants pass rahe)
+FIX restored     →  5 passed (5)
+```
+
+## 12.5 — Do "bugs" jo false alarm nikle
+
+- **`devOtp` response me leak** — `send-code` ne `devOtp: "753247"` lautaya. Security bug laga, par
+  `shouldExposeDevOtp({isProd, hasEmailProvider})` = `!isProd && !hasEmailProvider` — **production me
+  fail-closed**, wahan code sirf log hota hai. Ye tagged `FIX (A3.1)` pehle se hai. Aur UI ise
+  **tap-to-fill chip** ke roop me render karta hai (`ProfileModal.tsx:1614`, `"Demo inbox — tap to
+  fill:"`), isliye preview me deletion flow complete ho sakta hai — dead end nahi.
+- **`check-verified` 404** — galat HTTP method meri taraf se (route `POST` hai).
+
+---
+
+# 📊 FINAL GATES — Phase 12 ke baad
+
+| Gate | Result |
+|---|---|
+| **Live server** | ✅ `http://0.0.0.0:3000` chal raha hai, preview active |
+| Endpoint diff (frontend ↔ backend) | **34 / 45 — 0 missing** |
+| Live HTTP round-trips | signup → whoami → OTP → deleteToken → DELETE, sab expected behaviour |
+| Main test suite | **92 files / 1053 tests — ALL PASS** (+1 file, +5 tests) |
+| Audit phases 1–11 | **73 tests — ALL PASS**, 0 findings |
+| `deleteAccountPermitOrder` | **5/5 PASS**, mutation-tested |
+| `npx tsc --noEmit` | **clean** |
+
+**Ab tak ke saare findings: 0 CRITICAL · 0 MAJOR · 0 MINOR · 0 INFO — plus Phase 12 ka 1 real
+server-side bug (permit burn order), jo fix ho chuka hai aur regression test se pinned hai.**
