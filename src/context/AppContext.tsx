@@ -305,6 +305,8 @@ interface AppContextType {
   removeStudentFromInstitution: (studentId: string) => { ok: boolean; message: string };
   /** Move an enrolled student to another batch of this institution. */
   moveStudentToBatch: (studentId: string, toBatchId: string) => Promise<{ ok: boolean; message: string }>;
+  /** Write an entry to the admin audit trail (institution actions). */
+  logInstitutionEvent: (action: string, entityId: string, before?: unknown, after?: unknown) => void;
 
   // Tests & CBT Engine
   tests: Test[];
@@ -845,7 +847,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const addExam = (exam: string) => {
     const trimmed = exam.trim();
     if (!trimmed) return;
+    // `exam_options` is a GLOBAL reference table: every account reads it in the
+    // sign-up and onboarding dropdowns, and migration 029 only lets an
+    // institution admin write to it. `removeExam` was gated but the ADD path
+    // was not — a student who reached this function (or a stale bundle) could
+    // inject an option into every school's dropdown.
+    if (currentUser.role !== 'institution_admin') return;
     setExams((prev) => (prev.includes(trimmed as ExamType) ? prev : [...prev, trimmed as ExamType]));
+    logAdminAction('add_exam', 'exam_options', trimmed, undefined, { label: trimmed }, currentUser.id, currentUser.role);
   };
   const removeExam = (exam: string) => {
     // `exam_options` is a GLOBAL reference table (migration 006): every account
@@ -858,7 +867,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const addClass = (cls: string) => {
     const trimmed = cls.trim();
     if (!trimmed) return;
+    // Global reference table — see addExam. Same missing role gate, same fix.
+    if (currentUser.role !== 'institution_admin') return;
     setClasses((prev) => (prev.includes(trimmed) ? prev : [...prev, trimmed]));
+    logAdminAction('add_class', 'class_options', trimmed, undefined, { label: trimmed }, currentUser.id, currentUser.role);
   };
   const removeClass = (cls: string) => {
     // Global reference table — see removeExam.
@@ -3843,6 +3855,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // roster row is already written and the admin can retry the sync later.
     }
 
+    // Mirror of `remove_student` in the audit trail — an enrollment is the most
+    // consequential thing an admin does, and it used to leave no trace.
+    logAdminAction('add_student', 'institution_profile', institution.id, undefined, record, currentUser.id, currentUser.role);
     return { ok: true, message: `Enrolled ${record.studentName} (${cleanId}) into ${batch.name}.` };
   };
 
@@ -4017,6 +4032,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     logAdminAction('move_student', 'institution_profile', institution.id, { ...row, batchId: fromBatchId }, { batchId: target.id }, currentUser.id, currentUser.role);
     return { ok: true, message: `${row.studentName} (${cleanId}) moved from ${fromName} to ${target.name}.` };
+  };
+
+  /**
+   * Record an institution action in the audit trail.
+   *
+   * The portal mutates batches through `updateInstitution`, so those writes had
+   * no way to reach `logAdminAction` and the Activity Log stayed empty for the
+   * most common admin actions (create / rename / delete a batch).
+   */
+  const logInstitutionEvent = (
+    action: string,
+    entityId: string,
+    before?: unknown,
+    after?: unknown
+  ): void => {
+    logAdminAction(
+      action,
+      'institution_profile',
+      entityId,
+      before,
+      after,
+      currentUser.id,
+      currentUser.role
+    );
   };
 
   const removeStudentFromInstitution = (studentId: string): { ok: boolean; message: string } => {
@@ -5769,6 +5808,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         removeTeacherFromInstitution,
         removeStudentFromInstitution,
         moveStudentToBatch,
+        logInstitutionEvent,
         tests,
         activeTest,
         startCBTTest,

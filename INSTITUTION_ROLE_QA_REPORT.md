@@ -662,6 +662,24 @@ Har fix ke saath ek runtime/unit proof hai — ab koi bhi claim sirf code-padhh 
 | 🟡 **L8** | Batch name ki koi length limit nahi — 90-character naam card/dropdown/roster sab tod deta | `BATCH_NAME_MAX = 60` (input `maxLength` + create/rename guard) | `Keep the batch name under 60 characters.` |
 | 🟡 **L9** | Demo showcase faculty ke avatars abhi bhi **Unsplash** pe the (offline broken image) | `avatar: ''` → local initials monogram | static (koi external URL bacha nahi) |
 
+### 10.1d Third pass (cont.) — teacher dashboard bhi
+
+| # | Kya tha | Fix | Proof |
+|---|---|---|---|
+| 🟠 **T1** | TeacherDashboard `institution` (shared state) se **“Assigned Institution: <name>”** aur **“Active Learners: N Students”** print karta tha — ek independent teacher ko doosre school ka naam aur uske students dikhte the (placeholder “Independent Candidate” row ke numbers) | Ab sirf tab dikhata hai jab teacher ki apni profile usi institution se linked ho (`currentUser.institutionId === institution.id`), warna `—` / “You are not attached to an institution” | naya test: `Active Learners: —` · `Assigned Institution: —` · `Independent (no institution)` |
+
+### 10.1c Third pass — security, audit trail, sorting, validation
+
+| # | Kya tha | Fix | Proof |
+|---|---|---|---|
+| 🔴 **C8** | `addExam` / `addClass` me **role guard nahi** tha (sirf `removeExam`/`removeClass` gated the). Ye global reference table hai — migration 029 ke hisaab se sirf institution_admin likh sakta hai, par client-side add path khula tha | Dono functions ab `role !== 'institution_admin'` pe refuse karte hain (defence in depth, RLS ke saath match) | static + tsc; UI sirf admin view se reachable |
+| 🟠 **M14** | Activity Log lagbhag khaali tha: batch create / rename / delete aur student enroll **audit trail me likhte hi nahi the** | `logInstitutionEvent()` context helper + `logAdminAction('add_student' | 'create_batch' | 'rename_batch' | 'delete_batch' | 'add_exam' | 'add_class')` | code path + existing audit tests |
+| 🟠 **M4c** | Roster me **koi sorting nahi** — 400-row table me kuch dhoondhna namumkin | 5 column headers ab sortable hain (name / batch / accuracy / tests / last-active) with `aria-sort`, `—` hamesha neeche | `default order: [Aarav, Bhavna]` → toggle → `[Bhavna, Aarav]`, `aria-sort=descending` |
+| 🟡 **L10** | Batch card `batch.studentCount` dikhata tha — ek haath se maintain hota number jo roster se drift kar sakta tha | Card ab **derived count** (roster se) dikhata hai; demo seed apna showcase number rakhta hai | `batch card count: 2 Students` |
+| 🟡 **L11** | Onboarding me contact email **format check nahi** (`office-at-apex` bhi chal jata tha), phone bilkul unvalidated | Email regex + phone `10-15 digits` check, step 2 aur finish dono pe | `Please enter a valid contact email…` · `Please enter a valid contact phone number…` |
+| 🟡 **L12** | Exam/Class manager me naam ki koi length limit nahi (dropdowns har account me dikhte hain) | `ENTRY_MAX = 60` guard (input pe `maxLength` pehle se tha) | static |
+| 🟡 **L13** | `+ Schedule Institute Test` CTA admin ko platform-wide Test Series me chhod deta tha, wapas aane ka koi raasta nahi (aur label bhi jhootha tha — kuch "schedule" nahi hota) | Label ab honest `+ Open Test Series` + tooltip jo batata hai ki publish karne ke baad campus report me aa jayega | static |
+
 ### 10.2 Naye tests (regression-proof)
 
 ```bash

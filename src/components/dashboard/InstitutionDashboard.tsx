@@ -48,6 +48,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     removeTeacherFromInstitution,
     removeStudentFromInstitution,
     moveStudentToBatch,
+    logInstitutionEvent,
     openDirectChat,
     deleteTest,
     currentUser,
@@ -131,6 +132,29 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   // unenrol flow.
   const [studentQuery, setStudentQuery] = useState('');
   const [rosterBatchFilter, setRosterBatchFilter] = useState('');
+  /** Roster sort: a 400-row table with no sortable columns was unnavigable. */
+  const [rosterSort, setRosterSort] = useState<{ key: string; dir: 'asc' | 'desc' }>({
+    key: 'name',
+    dir: 'asc',
+  });
+  const toggleRosterSort = (key: string) =>
+    setRosterSort((prev) =>
+      prev.key === key ? { key, dir: prev.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'asc' }
+    );
+  const sortValue = (row: Record<string, unknown>, key: string): string | number | null => {
+    switch (key) {
+      case 'accuracy':
+        return (row.accuracyValue as number | null) ?? null;
+      case 'tests':
+        return (row.testsValue as number | null) ?? null;
+      case 'lastActive':
+        return String(row.lastActiveTs || '');
+      case 'batch':
+        return String(row.batch || '').toLowerCase();
+      default:
+        return String(row.name || '').toLowerCase();
+    }
+  };
   const [rosterPage, setRosterPage] = useState(0);
   const [rosterMsg, setRosterMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pendingUnenroll, setPendingUnenroll] = useState<{ id: string; name: string; batch: string } | null>(null);
@@ -268,6 +292,14 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       setTimeout(() => setBatchMsg(null), 3500);
       return;
     }
+    const before = institution.batches.find((b) => b.id === batchId);
+    logInstitutionEvent('rename_batch', institution.id, before, {
+      ...before,
+      name,
+      targetExam: editBatchDraft.targetExam,
+      standardClass: editBatchDraft.standardClass.trim() || before?.standardClass,
+      schedule: editBatchDraft.schedule.trim() || before?.schedule,
+    });
     updateInstitution({
       batches: institution.batches.map((b) =>
         b.id === batchId
@@ -304,6 +336,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       return;
     }
     updateInstitution({ batches: institution.batches.filter((b) => b.id !== batchId) });
+    logInstitutionEvent('delete_batch', institution.id, batch, undefined);
     setPendingDeleteBatch(null);
     setBatchMsg(`Batch “${batch.name}” deleted.`);
     setTimeout(() => setBatchMsg(null), 3500);
@@ -341,6 +374,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       schedule: batchSchedule.trim() || 'Mon - Fri 09:00 AM',
     };
     updateInstitution({ batches: [...institution.batches, newBatch] });
+    logInstitutionEvent('create_batch', institution.id, undefined, newBatch);
     setBatchMsg(`✅ Batch "${name}" created.`);
     setBatchName('');
     setShowCreateBatch(false);
@@ -475,8 +509,13 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       batchId: r.batchId,
       batch: r.batchName || r.batchId,
       accuracy: mine.length > 0 && attQ > 0 ? `${Math.round((corQ / attQ) * 100)}%` : '—',
+      // Raw values for sorting: "—" must sort last, and a formatted date like
+      // "5 Sep" cannot be compared chronologically.
+      accuracyValue: attQ > 0 ? Math.round((corQ / attQ) * 100) : null,
       testsTaken: mine.length > 0 ? mine.length : '—',
+      testsValue: mine.length > 0 ? mine.length : null,
       lastActive: last ? new Date(last).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '—',
+      lastActiveTs: last || '',
       status: r.enrolledAt ? `Enrolled ${new Date(r.enrolledAt).toLocaleDateString()}` : 'Active',
       canRemove: true,
     };
@@ -484,7 +523,14 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   const visibleStudents = [
     ...realEnrollments,
     ...(isDemoUser(currentUser)
-      ? sampleEnrolledStudents.map((s) => ({ ...s, batchId: '', canRemove: false }))
+      ? sampleEnrolledStudents.map((s) => ({
+          ...s,
+          batchId: '',
+          canRemove: false,
+          accuracyValue: Number.parseInt(String(s.accuracy), 10) || null,
+          testsValue: typeof s.testsTaken === 'number' ? s.testsTaken : null,
+          lastActiveTs: '',
+        }))
       : []),
   ];
 
@@ -509,9 +555,20 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       String(s.batch).toLowerCase().includes(query)
     );
   });
-  const totalPages = Math.max(1, Math.ceil(filteredStudents.length / ROSTER_PAGE_SIZE));
+  const sortedStudents = [...filteredStudents].sort((a, b) => {
+    const dir = rosterSort.dir === 'asc' ? 1 : -1;
+    const av = sortValue(a as unknown as Record<string, unknown>, rosterSort.key);
+    const bv = sortValue(b as unknown as Record<string, unknown>, rosterSort.key);
+    // Rows with no value ("—") always sink to the bottom, whichever way the
+    // column is sorted — otherwise the empty half of the roster came first.
+    if (av === null || av === '' ) return 1;
+    if (bv === null || bv === '') return -1;
+    if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * dir;
+    return String(av).localeCompare(String(bv)) * dir;
+  });
+  const totalPages = Math.max(1, Math.ceil(sortedStudents.length / ROSTER_PAGE_SIZE));
   const safePage = Math.min(rosterPage, totalPages - 1);
-  const pageStudents = filteredStudents.slice(safePage * ROSTER_PAGE_SIZE, safePage * ROSTER_PAGE_SIZE + ROSTER_PAGE_SIZE);
+  const pageStudents = sortedStudents.slice(safePage * ROSTER_PAGE_SIZE, safePage * ROSTER_PAGE_SIZE + ROSTER_PAGE_SIZE);
 
   // A batch may only be deleted once it is empty — deleting one that still
   // holds students would orphan every roster row pointing at it.
@@ -538,6 +595,18 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
           (r) => (r.studentId || '').toUpperCase() === reportStudentId.toUpperCase()
         )?.studentName || reportStudentId
       : null;
+  /**
+   * The count a batch card should show. `batch.studentCount` is maintained by
+   * hand and drifts the moment a roster row is written any other way, so the
+   * real roster wins; only the demo seed (which has no roster rows) keeps its
+   * showcase number.
+   */
+  const displayBatchCount = (batch: (typeof institution.batches)[number]): number => {
+    const derived = batchStudentCount(batch.id);
+    if (isDemoUser(currentUser)) return derived > 0 ? derived : batch.studentCount || 0;
+    return derived;
+  };
+
   /** Batches a test is currently assigned to. */
   const batchesForTest = (testId: string) =>
     institution.batches.filter((b) => (b.assignedTests || []).includes(testId));
@@ -975,11 +1044,16 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               <span>Institutional Mock Test Series & Batch Leaderboard</span>
             </h2>
             {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
+            {/* Honest label: this opens the Test Series, where institute CBT
+                tests are authored. It used to read "+ Schedule Institute Test"
+                and then dump the admin on a platform-wide screen with no way
+                back to the campus report. */}
             <AnimatedButton
               onClick={() => setCurrentView('test-series')}
+              title="Opens the Test Series — publish the test there and it appears in this campus report"
               className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold"
             >
-              + Schedule Institute Test
+              + Open Test Series
             </AnimatedButton>
           </div>
 
@@ -1182,7 +1256,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                   </span>
                   <h3 className="text-sm font-bold text-white mt-1.5">{batch.name}</h3>
                 </div>
-                <span className="text-xs font-mono text-slate-400 font-bold">{batch.studentCount} Students</span>
+                <span className="text-xs font-mono text-slate-400 font-bold">
+                  {displayBatchCount(batch)} Student{displayBatchCount(batch) === 1 ? '' : 's'}
+                </span>
               </div>
 
               {editingBatchId === batch.id ? (
@@ -1433,11 +1509,37 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-slate-800 text-slate-400 uppercase text-[10px]">
-                    <th className="py-2.5 px-3">Student Name & ID</th>
-                    <th className="py-2.5 px-3">Assigned Batch</th>
-                    <th className="py-2.5 px-3">Avg Accuracy</th>
-                    <th className="py-2.5 px-3">Tests Taken</th>
-                    <th className="py-2.5 px-3">Last Active</th>
+                    {[
+                      { key: 'name', label: 'Student Name & ID' },
+                      { key: 'batch', label: 'Assigned Batch' },
+                      { key: 'accuracy', label: 'Avg Accuracy' },
+                      { key: 'tests', label: 'Tests Taken' },
+                      { key: 'lastActive', label: 'Last Active' },
+                    ].map((col) => {
+                      const active = rosterSort.key === col.key;
+                      return (
+                        <th
+                          key={col.key}
+                          className="py-2.5 px-3"
+                          aria-sort={active ? (rosterSort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => toggleRosterSort(col.key)}
+                            title={`Sort by ${col.label}`}
+                            aria-label={`Sort by ${col.label}`}
+                            className={`flex items-center gap-1 uppercase tracking-wide hover:text-blue-300 transition ${
+                              active ? 'text-blue-300' : ''
+                            }`}
+                          >
+                            {col.label}
+                            <span aria-hidden="true" className="text-[9px]">
+                              {active ? (rosterSort.dir === 'asc' ? '▲' : '▼') : '↕'}
+                            </span>
+                          </button>
+                        </th>
+                      );
+                    })}
                     <th className="py-2.5 px-3">Actions</th>
                   </tr>
                 </thead>

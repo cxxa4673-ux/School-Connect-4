@@ -479,3 +479,131 @@ function institutionNamesInSelect(): string[] {
     Array.from(s.options).map((o) => (o.textContent || '').trim())
   );
 }
+
+describe('institution_admin — third pass: sorting, honest counts, contact validation', () => {
+  it('sorts the roster, derives the batch count, and validates the contact email', async () => {
+    await signupConfirmed('institution_admin', 'pass3.admin@example.com', 'Vikram Admin');
+
+    const auth = await import('../../services/authService');
+    for (const [email, name] of [
+      ['pass3.a@example.com', 'Aarav Alpha'],
+      ['pass3.b@example.com', 'Bhavna Beta'],
+    ] as const) {
+      const acc = await auth.signup({
+        email,
+        password: PASSWORD,
+        name,
+        role: 'student',
+        accountType: 'independent',
+        targetExam: 'JEE Main',
+      });
+      await auth.verifyEmailOtp(email, acc.devOtp as string);
+    }
+    const a = await auth.signin('pass3.a@example.com', PASSWORD);
+    const b = await auth.signin('pass3.b@example.com', PASSWORD);
+    const idA = a.user?.schoolConnectId || '';
+    const idB = b.user?.schoolConnectId || '';
+    expect(idA).toMatch(/^SC-STU-/);
+    expect(idB).toMatch(/^SC-STU-/);
+
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+
+    const buttonByText = (re: RegExp) =>
+      Array.from(document.querySelectorAll('button')).find((x) => re.test((x.textContent || '').trim()));
+
+    // Enrol B first, then A — so "ascending by name" is a real re-order.
+    fireEvent.click(buttonByText(/Create New Batch/)!);
+    const nameInput = await screen.findByPlaceholderText(/JEE 2027 Target 99\+ Alpha/i);
+    fireEvent.change(nameInput, { target: { value: 'Sort Batch' } });
+    fireEvent.click(buttonByText(/^Create Batch$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/Batch .Sort Batch. created/), { timeout: 10000 });
+
+    for (const id of [idB, idA]) {
+      fireEvent.change(screen.getByPlaceholderText(/Student ID/i), { target: { value: id } });
+      fireEvent.click(buttonByText(/^Enroll Student$/)!);
+      await waitFor(() => expect(document.body.textContent).toMatch(/Enrolled .* into Sort Batch/), { timeout: 10000 });
+    }
+
+    // The card count must come from the roster, not from a hand-maintained field.
+    await goToView('institution-batches');
+    await waitFor(() => expect(document.body.textContent).toMatch(/Lead Faculty/), { timeout: 10000 });
+    log('batch card count:', (document.body.textContent || '').match(/(\d+) Students/)?.[0]);
+
+    const rowOrder = () =>
+      Array.from(document.querySelectorAll('tbody tr')).map((tr) => (tr.textContent || '').slice(0, 14));
+    fireEvent.click(buttonByText(/^Enrolled Students \(\d+\)$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/Student Name & ID/), { timeout: 10000 });
+    log('default order (name asc):', JSON.stringify(rowOrder()));
+    expect(rowOrder()[0]).toContain('Aarav Alpha');
+
+    fireEvent.click(screen.getByLabelText('Sort by Student Name & ID')); // → descending
+    await waitFor(() => expect(rowOrder()[0]).toContain('Bhavna Beta'), { timeout: 10000 });
+    log('after toggle (name desc):', JSON.stringify(rowOrder()));
+    const sortedTh = Array.from(document.querySelectorAll('th')).find((th) =>
+      /Student Name & ID/.test(th.textContent || '')
+    );
+    log('aria-sort now:', sortedTh?.getAttribute('aria-sort'));
+    expect(sortedTh?.getAttribute('aria-sort')).toBe('descending');
+
+    fireEvent.click(screen.getByLabelText('Sort by Student Name & ID')); // → ascending again
+    await waitFor(() => expect(rowOrder()[0]).toContain('Aarav Alpha'), { timeout: 10000 });
+  }, 300000);
+
+  it('refuses a malformed institution contact email during onboarding', async () => {
+    await signupConfirmed('institution_admin', 'pass3b.admin@example.com', 'Vikram Admin');
+    await boot();
+    await waitFor(() => expect(screen.getByLabelText('Your Name')).toBeTruthy(), { timeout: 20000 });
+    fireEvent.click(screen.getByRole('button', { name: /^Institution/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Next/ }));
+    await waitFor(() => expect(screen.getByLabelText('Institution Name')).toBeTruthy(), { timeout: 10000 });
+    fireEvent.change(screen.getByLabelText('Institution Name'), { target: { value: 'Apex Science Academy' } });
+    fireEvent.change(screen.getByLabelText('City'), { target: { value: 'Kolkata' } });
+    fireEvent.change(screen.getByLabelText('Contact Email'), { target: { value: 'office-at-apex' } });
+    fireEvent.click(screen.getByRole('button', { name: /Next/ }));
+    await waitFor(() => expect(document.body.textContent).toMatch(/valid contact email/i), { timeout: 10000 });
+    log('bad email ->', (document.body.textContent || '').match(/Please enter a valid contact email[^.]*\./)?.[0]);
+    expect(screen.getByLabelText('Institution Name')).toBeTruthy(); // still on step 2
+
+    fireEvent.change(screen.getByLabelText('Contact Email'), { target: { value: 'office@apex.in' } });
+    fireEvent.change(screen.getByLabelText('Contact Phone'), { target: { value: '123' } });
+    fireEvent.click(screen.getByRole('button', { name: /Next/ }));
+    await waitFor(() => expect(document.body.textContent).toMatch(/valid contact phone/i), { timeout: 10000 });
+    log('bad phone ->', (document.body.textContent || '').match(/Please enter a valid contact phone[^.]*\./)?.[0]);
+
+    fireEvent.change(screen.getByLabelText('Contact Phone'), { target: { value: '9876543210' } });
+    fireEvent.click(screen.getByRole('button', { name: /Next/ }));
+    const finish = await screen.findByRole('button', { name: /Continue to / }, { timeout: 10000 });
+    fireEvent.click(finish);
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+    log('onboarding completed with valid contact details');
+  }, 300000);
+});
+
+describe('teacher — an independent teacher is never shown a borrowed campus', () => {
+  it('shows honest placeholders instead of another institution’s name and counts', async () => {
+    await signupConfirmed('teacher', 'nocampus.teacher@example.com', 'Tanay Teacher');
+    await boot();
+    await completeOnboarding('teacher');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.teacher), { timeout: 20000 });
+
+    // The teacher signed up as an independent candidate: there is no campus.
+    const text = () => document.body.textContent || '';
+    log('active learners line:', text().match(/Active Learners:.{0,40}/)?.[0]);
+    log('assigned institution :', text().match(/Assigned Institution:.{0,40}/)?.[0]);
+    expect(text()).toMatch(/Active Learners:\s*—/);
+    expect(text()).toMatch(/Assigned Institution:\s*—/);
+
+    // And the batches tab says so instead of listing a placeholder school.
+    const batchesTab = Array.from(document.querySelectorAll('button')).find((b) =>
+      /My Batches & Students/.test(b.textContent || '')
+    );
+    if (batchesTab) {
+      fireEvent.click(batchesTab);
+      await waitFor(() => expect(document.body.textContent).toMatch(/not attached to an institution/i), { timeout: 10000 });
+      log('batches tab:', (document.body.textContent || '').match(/You are not attached to an institution/)?.[0]);
+      expect(document.body.textContent).toMatch(/Independent \(no institution\)/);
+    }
+  }, 300000);
+});

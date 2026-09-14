@@ -58,6 +58,24 @@ export const OnboardingPage: React.FC = () => {
   const [instYear, setInstYear] = useState('');
   const [designation, setDesignation] = useState('Principal');
 
+  /**
+   * Institution contact details. A contact email that is not an email (or a
+   * phone that is not a phone) used to be accepted silently, and then every
+   * student/parent who was told to "write to the office" got an address that
+   * bounced.
+   */
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const validateInstitutionContact = (): string | null => {
+    const email = instEmail.trim();
+    if (!email) return 'Please enter a contact email for the institution.';
+    if (!EMAIL_RE.test(email)) return 'Please enter a valid contact email (e.g. office@institution.in).';
+    const phone = instPhone.trim();
+    if (phone && !/^[+]?[0-9][0-9\s-]{7,14}$/.test(phone)) {
+      return 'Please enter a valid contact phone number (10-15 digits), or leave it empty.';
+    }
+    return null;
+  };
+
   const next = () => {
     setError('');
     if (step === 1) {
@@ -71,7 +89,8 @@ export const OnboardingPage: React.FC = () => {
       if (role === 'institution_admin') {
         if (!instName.trim()) return setError('Please enter your institution name.');
         if (!instCity.trim()) return setError('Please enter the institution city.');
-        if (!instEmail.trim()) return setError('Please enter a contact email for the institution.');
+        const problem = validateInstitutionContact();
+        if (problem) return setError(problem);
       }
       setStep(3);
     }
@@ -92,7 +111,8 @@ export const OnboardingPage: React.FC = () => {
     if (role === 'institution_admin') {
       if (!instName.trim()) return setError('Please enter your institution name.');
       if (!instCity.trim()) return setError('Please enter the institution city.');
-      if (!instEmail.trim()) return setError('Please enter a contact email for the institution.');
+      const problem = validateInstitutionContact();
+      if (problem) return setError(problem);
     }
     if (role === 'parent' && parentChildId.trim()) {
       // Format-check only: the parent role lands on the profile a moment

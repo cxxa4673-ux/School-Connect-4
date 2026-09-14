@@ -14,6 +14,9 @@ import { Plus, Trash2, BookOpen, Layers } from 'lucide-react';
  * so instead of showing a fake success, an empty box explains itself, and a
  * delete always asks first.
  */
+/** Reference-list entries appear in every dropdown — keep them short. */
+const ENTRY_MAX = 60;
+
 export const ExamClassManager: React.FC = () => {
   const { exams, classes, addExam, removeExam, addClass, removeClass } = useApp();
 
@@ -42,6 +45,10 @@ export const ExamClassManager: React.FC = () => {
       flash(false, 'Type an exam name first (e.g. IIT JAM, GATE, Olympiad).');
       return;
     }
+    if (value.length > ENTRY_MAX) {
+      flash(false, `Keep the exam name under ${ENTRY_MAX} characters.`);
+      return;
+    }
     if ((exams as string[]).some((e) => e.toLowerCase() === value.toLowerCase())) {
       flash(false, `"${value}" is already in the list.`);
       return;
@@ -55,6 +62,10 @@ export const ExamClassManager: React.FC = () => {
     const value = classInput.trim();
     if (!value) {
       flash(false, 'Type a class name first (e.g. Class 9, Pre-University).');
+      return;
+    }
+    if (value.length > ENTRY_MAX) {
+      flash(false, `Keep the class name under ${ENTRY_MAX} characters.`);
       return;
     }
     if (classes.some((c) => c.toLowerCase() === value.toLowerCase())) {
