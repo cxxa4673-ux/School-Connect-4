@@ -68,6 +68,25 @@ async function postJson(
  * Link `studentCode` to the caller's institution so their attempts become
  * visible in the campus roster and CBT analytics.
  */
+/**
+ * Move an already-enrolled student from one batch to another: updates the
+ * student's own `profiles.enrolled_batches` (RLS keeps that row owner-only, so
+ * it needs the server's service role, same as enrollment).
+ */
+export function moveStudentOnServer(
+  studentCode: string,
+  institutionId: string,
+  fromBatchId: string,
+  toBatchId: string,
+  profile?: Record<string, unknown> | null
+): Promise<InstitutionEnrollResult> {
+  return postJson(
+    '/api/institution/move',
+    { studentCode, institutionId, fromBatchId, toBatchId },
+    profile
+  );
+}
+
 export function enrollStudentOnServer(
   studentCode: string,
   institutionId: string,

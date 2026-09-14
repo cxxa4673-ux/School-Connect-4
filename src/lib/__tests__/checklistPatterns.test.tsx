@@ -55,7 +55,9 @@ describe('Institution safe destination', () => {
   it('keeps roster navigation within permitted institution tests, not restricted syllabus', () => {
     render(<InstitutionDashboard initialTab="students" />);
     expect(screen.getByText('Test Learner')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button',{name:'View Institution Tests'}));
+    // The row action is now student-scoped (M4): it opens this institution's
+    // own tests tab filtered to that student instead of navigating away.
+    fireEvent.click(screen.getByLabelText('View tests for Test Learner'));
     expect(state.setCurrentView).not.toHaveBeenCalled();
     expect(screen.queryByText('Student Syllabus Micro-Tracking Restricted')).toBeNull();
     expect(screen.getByText(/Schedule one from the Test Series/)).toBeTruthy();

@@ -47,6 +47,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     addTeacherToInstitution,
     removeTeacherFromInstitution,
     removeStudentFromInstitution,
+    moveStudentToBatch,
     openDirectChat,
     deleteTest,
     currentUser,
@@ -134,6 +135,10 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   const [rosterMsg, setRosterMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pendingUnenroll, setPendingUnenroll] = useState<{ id: string; name: string; batch: string } | null>(null);
   const ROSTER_PAGE_SIZE = 25;
+  /** Batch names are shown on cards, dropdowns and roster rows — a 500-character
+   *  name tore all three apart, so the field is capped and the guard repeats
+   *  server-side-style validation here (a paste can bypass maxLength). */
+  const BATCH_NAME_MAX = 60;
 
   // Batch-scoped navigation (M7). The batch card used to fire
   // `setCurrentView('test-series')` / `setCurrentView('history')`, which opened
@@ -142,6 +147,29 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   // batch's students, `assignBatchId` puts that tab into assign mode.
   const [reportBatchId, setReportBatchId] = useState<string | null>(null);
   const [assignBatchId, setAssignBatchId] = useState<string | null>(null);
+  // Student-scoped view: a roster row's "View tests" used to open the same
+  // campus-wide tab for every student (M4).
+  const [reportStudentId, setReportStudentId] = useState<string | null>(null);
+  /** Roster row whose "Move" picker is open. */
+  const [movingStudentId, setMovingStudentId] = useState<string | null>(null);
+  const [movingBusy, setMovingBusy] = useState(false);
+
+  /** Open the tests tab filtered to one student's attempts. */
+  const openStudentReport = (studentId: string) => {
+    setReportStudentId(studentId);
+    setReportBatchId(null);
+    setAssignBatchId(null);
+    setActiveTab('tests');
+  };
+
+  const confirmMoveStudent = async (studentId: string, toBatchId: string) => {
+    setMovingBusy(true);
+    const res = await moveStudentToBatch(studentId, toBatchId);
+    setMovingBusy(false);
+    setMovingStudentId(null);
+    setRosterMsg({ ok: res.ok, text: res.message });
+    setTimeout(() => setRosterMsg(null), 4000);
+  };
 
   /** Open the roster, optionally scoped to one batch. */
   const openRoster = (batchId?: string) => {
@@ -200,6 +228,68 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   const [batchMsg, setBatchMsg] = useState<string | null>(null);
   /** Batch awaiting delete confirmation (batches were create-only before). */
   const [pendingDeleteBatch, setPendingDeleteBatch] = useState<string | null>(null);
+  /** Batch being renamed/edited (M3 — a batch could be created but never fixed). */
+  const [editingBatchId, setEditingBatchId] = useState<string | null>(null);
+  const [editBatchDraft, setEditBatchDraft] = useState({
+    name: '',
+    targetExam: 'JEE Main' as 'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12',
+    standardClass: '',
+    schedule: '',
+  });
+
+  const startEditBatch = (batch: (typeof institution.batches)[number]) => {
+    setPendingDeleteBatch(null);
+    setEditingBatchId(batch.id);
+    setEditBatchDraft({
+      name: batch.name,
+      targetExam: batch.targetExam as typeof editBatchDraft.targetExam,
+      standardClass: batch.standardClass,
+      schedule: batch.schedule,
+    });
+  };
+
+  const saveEditBatch = (batchId: string) => {
+    const name = editBatchDraft.name.trim();
+    if (!name) {
+      setBatchMsg('A batch needs a name.');
+      setTimeout(() => setBatchMsg(null), 3000);
+      return;
+    }
+    const clash = institution.batches.find(
+      (b) => b.id !== batchId && b.name.trim().toLowerCase() === name.toLowerCase()
+    );
+    if (clash) {
+      setBatchMsg(`A batch called "${name}" already exists.`);
+      setTimeout(() => setBatchMsg(null), 3500);
+      return;
+    }
+    if (name.length > BATCH_NAME_MAX) {
+      setBatchMsg(`Keep the batch name under ${BATCH_NAME_MAX} characters.`);
+      setTimeout(() => setBatchMsg(null), 3500);
+      return;
+    }
+    updateInstitution({
+      batches: institution.batches.map((b) =>
+        b.id === batchId
+          ? {
+              ...b,
+              name,
+              targetExam: editBatchDraft.targetExam,
+              standardClass: editBatchDraft.standardClass.trim() || b.standardClass,
+              schedule: editBatchDraft.schedule.trim() || b.schedule,
+            }
+          : b
+      ),
+      // Roster rows cache the batch name, so a rename has to follow through or
+      // the students' table keeps showing the old one.
+      enrolledStudents: (institution.enrolledStudents || []).map((r) =>
+        r.batchId === batchId ? { ...r, batchName: name } : r
+      ),
+    });
+    setEditingBatchId(null);
+    setBatchMsg(`Batch renamed to "${name}".`);
+    setTimeout(() => setBatchMsg(null), 3500);
+  };
 
   const confirmDeleteBatch = (batchId: string) => {
     const enrolled = batchStudentCount(batchId);
@@ -225,6 +315,11 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     if (!name) {
       setBatchMsg('Enter a batch name first.');
       setTimeout(() => setBatchMsg(null), 3000);
+      return;
+    }
+    if (name.length > BATCH_NAME_MAX) {
+      setBatchMsg(`Keep the batch name under ${BATCH_NAME_MAX} characters.`);
+      setTimeout(() => setBatchMsg(null), 3500);
       return;
     }
     // Duplicate names make the enrol dropdown impossible to read and let an
@@ -332,7 +427,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       experience: '14+ Years',
       rating: 4.9,
       reviews: 184,
-      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
+      avatar: '',
       specialty: 'Optics, Electrodynamics & Modern Physics',
     },
     {
@@ -343,7 +438,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       experience: '11+ Years',
       rating: 4.8,
       reviews: 142,
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+      avatar: '',
       specialty: 'Reaction Mechanisms & Coordination Compounds',
     },
     {
@@ -354,7 +449,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       experience: '16+ Years',
       rating: 4.95,
       reviews: 230,
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+      avatar: '',
       specialty: 'Calculus, Definite Integrals & 3D Geometry',
     },
   ];
@@ -423,14 +518,26 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   const batchStudentCount = (batchId: string) =>
     (institution.enrolledStudents || []).filter((r) => r.batchId === batchId).length;
 
-  // School-Connect IDs of the students inside the batch whose Report is open.
-  // Attempt rows only carry the student's code, so this is what lets the tests
-  // tab narrow "Campus Avg" down to one batch (M7).
-  const batchRosterCodes = new Set(
-    (institution.enrolledStudents || [])
-      .filter((r) => r.batchId === reportBatchId)
-      .map((r) => (r.studentId || '').toUpperCase())
-  );
+  // Attempt rows only carry the student's code, so scope the tests tab by the
+  // codes it is allowed to count:
+  //   • a roster row's "View tests" → that one student (M4);
+  //   • a batch card's "Report"     → every student in that batch (M7);
+  //   • otherwise                   → the whole campus (no filter).
+  const scopedStudentCodes: Set<string> | null = reportStudentId
+    ? new Set([reportStudentId.trim().toUpperCase()])
+    : reportBatchId
+      ? new Set(
+          (institution.enrolledStudents || [])
+            .filter((r) => r.batchId === reportBatchId)
+            .map((r) => (r.studentId || '').toUpperCase())
+        )
+      : null;
+  const scopedStudentName =
+    reportStudentId
+      ? (institution.enrolledStudents || []).find(
+          (r) => (r.studentId || '').toUpperCase() === reportStudentId.toUpperCase()
+        )?.studentName || reportStudentId
+      : null;
   /** Batches a test is currently assigned to. */
   const batchesForTest = (testId: string) =>
     institution.batches.filter((b) => (b.assignedTests || []).includes(testId));
@@ -572,6 +679,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 value={batchName}
                 onChange={(e) => setBatchName(e.target.value)}
                 placeholder="e.g. JEE 2027 Target 99+ Alpha"
+                maxLength={BATCH_NAME_MAX}
                 className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-amber-500"
                 required
               />
@@ -899,13 +1007,18 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
 
           {/* Batch scope (M7): a batch card's Report / Assign buttons land
               here, and the numbers below follow the batch they picked. */}
-          {(reportBatchId || assignBatchId) && (
+          {(reportBatchId || assignBatchId || reportStudentId) && (
             <div className="p-3 rounded-xl bg-blue-950/40 border border-blue-500/40 flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs text-blue-200">
                 {assignBatchId ? (
                   <>
                     Assigning to <strong>{institution.batches.find((b) => b.id === assignBatchId)?.name}</strong> —
                     press <em>Assign</em> on a test card to add or remove it for this batch.
+                  </>
+                ) : reportStudentId ? (
+                  <>
+                    Showing <strong>{scopedStudentName}</strong> ({reportStudentId}) only — every number below is
+                    this student’s own attempts.
                   </>
                 ) : (
                   <>
@@ -917,7 +1030,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               </p>
               <button
                 type="button"
-                onClick={() => { setReportBatchId(null); setAssignBatchId(null); }}
+                onClick={() => { setReportBatchId(null); setAssignBatchId(null); setReportStudentId(null); }}
                 className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold border border-slate-700"
               >
                 {assignBatchId ? 'Done' : 'Clear filter'}
@@ -944,8 +1057,8 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               // enrolled in that batch (M7) — otherwise this is campus-wide.
               const rows = (testAttempts || []).filter((a) => {
                 if (a.testId !== t.id) return false;
-                if (!reportBatchId) return true;
-                return batchRosterCodes.has(
+                if (!scopedStudentCodes) return true;
+                return scopedStudentCodes.has(
                   (a.userSchoolConnectId || a.userId || '').toUpperCase()
                 );
               });
@@ -997,7 +1110,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 {leaders.length > 0 ? (
                   <div className="space-y-1 pt-1">
                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">
-                      {reportBatchId ? 'Batch Top 5' : 'Campus Top 5'}
+                      {reportStudentId ? 'This student’s attempts' : reportBatchId ? 'Batch Top 5' : 'Campus Top 5'}
                     </p>
                     {leaders.map((a, i) => (
                       <div key={a.id} className="flex items-center justify-between text-xs">
@@ -1013,7 +1126,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                   <p className="text-[11px] text-slate-500 pt-1">
                     {reportBatchId
                       ? 'No attempts from this batch for this test yet.'
-                      : 'No attempts recorded for this test yet.'}
+                      : reportStudentId
+                        ? 'This student has not attempted this test yet.'
+                        : 'No attempts recorded for this test yet.'}
                   </p>
                 )}
 
@@ -1070,6 +1185,80 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 <span className="text-xs font-mono text-slate-400 font-bold">{batch.studentCount} Students</span>
               </div>
 
+              {editingBatchId === batch.id ? (
+                <form
+                  onSubmit={(e) => { e.preventDefault(); saveEditBatch(batch.id); }}
+                  className="text-xs text-slate-300 space-y-2 pt-1 border-t border-slate-800"
+                >
+                  <label className="block">
+                    <span className="text-slate-400">Batch name</span>
+                    <input
+                      type="text"
+                      value={editBatchDraft.name}
+                      onChange={(e) => setEditBatchDraft((d) => ({ ...d, name: e.target.value }))}
+                      aria-label={`Rename batch ${batch.name}`}
+                      maxLength={BATCH_NAME_MAX}
+                      className="mt-0.5 w-full px-2 py-1 rounded bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-500"
+                    />
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <label className="block">
+                      <span className="text-slate-400">Target exam</span>
+                      <select
+                        value={editBatchDraft.targetExam}
+                        onChange={(e) =>
+                          setEditBatchDraft((d) => ({
+                            ...d,
+                            targetExam: e.target.value as typeof editBatchDraft.targetExam,
+                          }))
+                        }
+                        aria-label={`Target exam for batch ${batch.name}`}
+                        className="mt-0.5 w-full px-2 py-1 rounded bg-slate-800 border border-slate-700 text-white text-xs"
+                      >
+                        <option value="JEE Main">JEE Main</option>
+                        <option value="JEE Advanced">JEE Advanced</option>
+                        <option value="NEET UG">NEET UG</option>
+                        <option value="CBSE Class 12">CBSE Class 12</option>
+                      </select>
+                    </label>
+                    <label className="block">
+                      <span className="text-slate-400">Class</span>
+                      <input
+                        type="text"
+                        value={editBatchDraft.standardClass}
+                        onChange={(e) => setEditBatchDraft((d) => ({ ...d, standardClass: e.target.value }))}
+                        aria-label={`Class for batch ${batch.name}`}
+                        className="mt-0.5 w-full px-2 py-1 rounded bg-slate-800 border border-slate-700 text-white text-xs"
+                      />
+                    </label>
+                  </div>
+                  <label className="block">
+                    <span className="text-slate-400">Schedule</span>
+                    <input
+                      type="text"
+                      value={editBatchDraft.schedule}
+                      onChange={(e) => setEditBatchDraft((d) => ({ ...d, schedule: e.target.value }))}
+                      aria-label={`Schedule for batch ${batch.name}`}
+                      className="mt-0.5 w-full px-2 py-1 rounded bg-slate-800 border border-slate-700 text-white text-xs"
+                    />
+                  </label>
+                  <div className="flex items-center gap-2 pt-1">
+                    <button
+                      type="submit"
+                      className="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-500 text-slate-950 text-[10px] font-bold transition"
+                    >
+                      Save
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEditingBatchId(null)}
+                      className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </form>
+              ) : (
               <div className="text-xs text-slate-300 space-y-1 pt-1 border-t border-slate-800">
                 <p>
                   <span className="text-slate-400">Lead Faculty:</span> <strong>{batch.teacherName}</strong>
@@ -1079,8 +1268,11 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 </p>
                 <p className="text-[11px] text-slate-400 font-mono">{batch.schedule}</p>
               </div>
+              )}
 
-              <div className="flex items-center gap-2 pt-2">
+              <div className="flex flex-wrap items-center gap-2 pt-2">
+                {editingBatchId === batch.id ? null : (
+                <>
                 {/* Batch-scoped actions (M7): every one of these keeps the
                     batch it was pressed on — the previous versions opened a
                     platform-wide screen and dropped the batch entirely. */}
@@ -1135,6 +1327,17 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                   >
                     Delete
                   </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => startEditBatch(batch)}
+                  title="Rename this batch or change its exam / class / schedule"
+                  aria-label={`Edit batch ${batch.name}`}
+                  className="py-1.5 px-2 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
+                >
+                  Edit
+                </button>
+                </>
                 )}
               </div>
             </AnimatedCard>
@@ -1259,13 +1462,57 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                       <td className="py-3 px-3 text-slate-300">{stu.lastActive}</td>
                       <td className="py-3 px-3">
                         {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex flex-wrap items-center gap-1.5">
                           <AnimatedButton
-                            onClick={() => setActiveTab('tests')}
+                            onClick={() => openStudentReport(stu.id)}
+                            title={`Show only ${stu.name}’s attempts`}
+                            aria-label={`View tests for ${stu.name}`}
                             className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-blue-300"
                           >
-                            View Institution Tests
+                            View Tests
                           </AnimatedButton>
+                          {/* Move between batches (M4): inline picker so a
+                              mis- enrolled student can be corrected without
+                              removing and re-adding them. */}
+                          {stu.canRemove && institution.batches.length > 1 && (
+                            movingStudentId === stu.id ? (
+                              <span className="flex items-center gap-1">
+                                <select
+                                  aria-label={`Move ${stu.name} to another batch`}
+                                  defaultValue=""
+                                  disabled={movingBusy}
+                                  onChange={(e) => {
+                                    if (e.target.value) void confirmMoveStudent(stu.id, e.target.value);
+                                    else setMovingStudentId(null);
+                                  }}
+                                  className="px-1.5 py-1 rounded bg-slate-800 border border-slate-700 text-[11px] text-white"
+                                >
+                                  <option value="">Move to…</option>
+                                  {institution.batches
+                                    .filter((b) => b.name !== stu.batch)
+                                    .map((b) => (
+                                      <option key={b.id} value={b.id}>{b.name}</option>
+                                    ))}
+                                </select>
+                                <button
+                                  type="button"
+                                  onClick={() => setMovingStudentId(null)}
+                                  className="px-1.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] border border-slate-700"
+                                >
+                                  Cancel
+                                </button>
+                              </span>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => setMovingStudentId(stu.id)}
+                                className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 border border-slate-700"
+                                title={`Move ${stu.name} to another batch`}
+                              >
+                                Move
+                              </button>
+                            )
+                          )}
                           {/* Only rows that came from a real enrollment can be
                               removed — the seeded showcase rows cannot. */}
                           {stu.canRemove && (
@@ -1335,7 +1582,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                   <input
                     value={facultyIdInput}
                     onChange={(e) => setFacultyIdInput(e.target.value)}
-                    placeholder="e.g. SC-TEACH-2025-001"
+                    placeholder="e.g. SC-TCH-4412"
                     className="flex-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs font-mono focus:outline-none focus:border-purple-500"
                     aria-label="Faculty School-Connect ID"
                   />
@@ -1355,6 +1602,15 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
             )}
           </div>
 
+        {visibleFaculty.length === 0 ? (
+          <div className="py-10 text-center space-y-2 rounded-xl bg-slate-900 border border-slate-800">
+            <Users className="w-8 h-8 text-slate-600 mx-auto" />
+            <p className="text-sm font-bold text-white">No faculty on the roster yet</p>
+            <p className="text-xs text-slate-400">
+              Press “+ Add Faculty” and enter the teacher’s School-Connect ID — it is verified before anything is written.
+            </p>
+          </div>
+        ) : (
         <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {visibleFaculty.map((fac) => (
             <StaggerItem key={fac.id}>
@@ -1434,6 +1690,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
             </StaggerItem>
           ))}
         </StaggerList>
+        )}
         </div>
       )}
     </div>

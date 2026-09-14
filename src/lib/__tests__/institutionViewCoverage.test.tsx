@@ -333,3 +333,149 @@ describe('institution_admin — profile modal: logo upload + unique controls (M9
     expect(logoField.value).toMatch(/^data:image\/png/);
   }, 300000);
 });
+
+describe('institution_admin — batch rename + move student + student-scoped tests (M3 / M4)', () => {
+  it('renames a batch, moves a student, and scopes the tests tab to one student', async () => {
+    await signupConfirmed('institution_admin', 'm34.admin@example.com', 'Vikram Admin');
+
+    const auth = await import('../../services/authService');
+    const stu = await auth.signup({
+      email: 'm34.student@example.com',
+      password: PASSWORD,
+      name: 'Riya Student',
+      role: 'student',
+      accountType: 'independent',
+      targetExam: 'JEE Main',
+    });
+    await auth.verifyEmailOtp('m34.student@example.com', stu.devOtp as string);
+    const signedIn = await auth.signin('m34.student@example.com', PASSWORD);
+    const studentId = signedIn.user?.schoolConnectId || '';
+    expect(studentId).toMatch(/^SC-STU-/);
+
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+
+    const buttonByText = (re: RegExp) =>
+      Array.from(document.querySelectorAll('button')).find((x) => re.test((x.textContent || '').trim()));
+    const createBatch = async (name: string) => {
+      fireEvent.click(buttonByText(/Create New Batch/)!);
+      const input = await screen.findByPlaceholderText(/JEE 2027 Target 99\+ Alpha/i);
+      fireEvent.change(input, { target: { value: name } });
+      fireEvent.click(buttonByText(/^Create Batch$/)!);
+      await waitFor(() => expect(document.body.textContent).toMatch(new RegExp(`Batch .${name}. created`)), {
+        timeout: 10000,
+      });
+    };
+    const openBatchesTab = async () => {
+      if (!/Lead Faculty/.test(document.body.textContent || '')) {
+        fireEvent.click(buttonByText(/^Active Batches \(\d+\)$/)!);
+      }
+      await waitFor(() => expect(document.body.textContent).toMatch(/Lead Faculty/), { timeout: 10000 });
+    };
+
+    await createBatch('NEET 2026 Target AIIMS');
+    await createBatch('JEE 2027 Pinnacle');
+    fireEvent.change(screen.getByPlaceholderText(/Student ID/i), { target: { value: studentId } });
+    fireEvent.click(buttonByText(/^Enroll Student$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/Enrolled .* into NEET 2026 Target AIIMS/), { timeout: 10000 });
+
+    // --- 1. Rename the batch (M3) and prove the roster follows the new name ---
+    await goToView('institution-batches');
+    await openBatchesTab();
+    fireEvent.click(screen.getByLabelText('Edit batch NEET 2026 Target AIIMS'));
+    fireEvent.change(screen.getByLabelText('Rename batch NEET 2026 Target AIIMS'), {
+      target: { value: 'NEET 2026 AIIMS Pro' },
+    });
+    fireEvent.click(buttonByText(/^Save$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/Batch renamed to "NEET 2026 AIIMS Pro"/), { timeout: 10000 });
+    log('renamed ->', (document.body.textContent || '').match(/Batch renamed to [^.]*\./)?.[0]);
+
+    // A duplicate name must be refused.
+    fireEvent.click(screen.getByLabelText('Edit batch NEET 2026 AIIMS Pro'));
+    fireEvent.change(screen.getByLabelText('Rename batch NEET 2026 AIIMS Pro'), { target: { value: 'JEE 2027 Pinnacle' } });
+    fireEvent.click(buttonByText(/^Save$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/already exists/), { timeout: 10000 });
+    log('duplicate rename ->', (document.body.textContent || '').match(/A batch called [^.]*\./)?.[0]);
+    fireEvent.click(buttonByText(/^Cancel$/)!);
+
+    // --- 2. Move the student to the other batch (M4) ---
+    fireEvent.click(buttonByText(/^Enrolled Students \(\d+\)$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/Student Name & ID/), { timeout: 10000 });
+    log('row before move:', (document.body.textContent || '').match(/Riya StudentSC-STU-\d+[^A]*/)?.[0]?.slice(0, 60));
+    fireEvent.click(buttonByText(/^Move$/)!);
+    const moveSelect = document.querySelector('select[aria-label^="Move Riya Student"]') as HTMLSelectElement;
+    expect(moveSelect).toBeTruthy();
+    const targetOption = Array.from(moveSelect.options).find((o) => /JEE 2027 Pinnacle/.test(o.textContent || ''))!;
+    fireEvent.change(moveSelect, { target: { value: targetOption.value } });
+    await waitFor(() => expect(document.body.textContent).toMatch(/moved from .* to JEE 2027 Pinnacle/), { timeout: 10000 });
+    log('move ->', (document.body.textContent || '').match(/Riya Student[^.]*moved from [^.]*\./)?.[0]?.slice(0, 120));
+    // The roster row now shows the new batch.
+    await waitFor(() => expect(document.body.textContent).toMatch(/JEE 2027 Pinnacle/), { timeout: 10000 });
+    const rows = (document.body.textContent || '').match(/Riya StudentSC-STU-\d+(?<batch>[A-Za-z0-9 +·-]*)/);
+    log('row after move:', rows?.[0]?.slice(0, 60));
+
+    // --- 3. Student-scoped tests view (M4) ---
+    fireEvent.click(buttonByText(/^View Tests$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/Institutional Mock Test Series/i), { timeout: 10000 });
+    log('student scope:', (document.body.textContent || '').match(/Showing [^)]*\) only/)?.[0] || (document.body.textContent || '').match(/Showing [^.]*\./)?.[0]);
+    expect(document.body.textContent).toMatch(new RegExp(`Showing Riya Student \\(${studentId}\\) only`));
+    // With no institute test published yet the empty state is the honest
+    // screen — the point is that the scope banner survived the navigation.
+    expect(document.body.textContent).toMatch(/No institute tests yet|This student’s attempts/);
+    expect(document.body.textContent).toMatch(/Clear filter/);
+  }, 300000);
+});
+
+describe('institution_admin — honest empty states and input limits', () => {
+  it('never invents a founding year, an empty faculty roster, or accepts a giant batch name', async () => {
+    await signupConfirmed('institution_admin', 'honest.admin@example.com', 'Vikram Admin');
+    await boot();
+
+    // Onboard WITHOUT an established year — the portal must print "—", not the
+    // current year (it used to claim every new school was founded this year).
+    await waitFor(() => expect(screen.getByLabelText('Your Name')).toBeTruthy(), { timeout: 20000 });
+    fireEvent.click(screen.getByRole('button', { name: /^Institution/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Next/ }));
+    await waitFor(() => expect(screen.getByLabelText('Institution Name')).toBeTruthy(), { timeout: 10000 });
+    fireEvent.change(screen.getByLabelText('Institution Name'), { target: { value: 'Apex Science Academy' } });
+    fireEvent.change(screen.getByLabelText('City'), { target: { value: 'Kolkata' } });
+    fireEvent.change(screen.getByLabelText('Contact Email'), { target: { value: 'office@apex.in' } });
+    fireEvent.click(screen.getByRole('button', { name: /Next/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Continue to / }, { timeout: 10000 }));
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+
+    log('banner:', (document.body.textContent || '').match(/Kolkata • Estd\.[^•]*• \d+ Enrolled/)?.[0]);
+    expect(document.body.textContent).toMatch(/Estd\.\s*—/);
+    expect(document.body.textContent).not.toContain(`Estd. ${new Date().getFullYear()}`);
+
+    const buttonByText = (re: RegExp) =>
+      Array.from(document.querySelectorAll('button')).find((x) => re.test((x.textContent || '').trim()));
+
+    // A giant batch name must be refused, not silently break the card layout.
+    fireEvent.click(buttonByText(/Create New Batch/)!);
+    const nameInput = await screen.findByPlaceholderText(/JEE 2027 Target 99\+ Alpha/i);
+    fireEvent.change(nameInput, { target: { value: 'A'.repeat(90) } });
+    fireEvent.click(buttonByText(/^Create Batch$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/under 60 characters/), { timeout: 10000 });
+    log('long name ->', (document.body.textContent || '').match(/Keep the batch name [^.]*\./)?.[0]);
+    expect(institutionNamesInSelect()).not.toContain('A'.repeat(90));
+
+    // Faculty tab: empty state + a real rejection for an unknown teacher ID.
+    fireEvent.click(buttonByText(/^Showcase Faculty \(\d+\)$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/No faculty on the roster yet/), { timeout: 10000 });
+    log('faculty empty state shown');
+    fireEvent.click(buttonByText(/\+ Add Faculty/)!);
+    fireEvent.change(screen.getByLabelText('Faculty School-Connect ID'), { target: { value: 'SC-TCH-0001' } });
+    fireEvent.click(buttonByText(/^Add to Roster$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/No account found with ID SC-TCH-0001/), { timeout: 10000 });
+    log('bogus faculty ->', (document.body.textContent || '').match(/No account found with ID [^.]*\./)?.[0]);
+  }, 300000);
+});
+
+/** Batch names currently offered in the enrol dropdown. */
+function institutionNamesInSelect(): string[] {
+  return Array.from(document.querySelectorAll('select')).flatMap((s) =>
+    Array.from(s.options).map((o) => (o.textContent || '').trim())
+  );
+}

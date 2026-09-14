@@ -650,6 +650,18 @@ Har fix ke saath ek runtime/unit proof hai — ab koi bhi claim sirf code-padhh 
 | 🟡 **L5** | Naye institution ke liye hardcoded Unsplash logo hata kar empty + icon fallback | `AppContext.tsx`, `InstitutionDashboard` | `Building2` fallback |
 | 🟡 **L6** | Roster pagination (25/page) | `InstitutionDashboard` | `Page 1 / 1` controls |
 
+### 10.1b Second pass — aur issues jo fix-pass me mile (naye, report ke baad)
+
+| ID | Kya tha | Fix | Proof |
+|---|---|---|---|
+| 🟠 **M3b** | Batch banane ke baad uska naam/exam/class/schedule **badalna impossible** tha (sirf create + delete) | Batch card pe **Edit** → inline form (naam / target exam / class / schedule) + duplicate-name check; rename roster rows me bhi propagate hota hai | `Batch renamed to "NEET 2026 AIIMS Pro".` · duplicate → `A batch called "JEE 2027 Pinnacle" already exists.` |
+| 🟠 **M4b** | Roster row ka **“View Institution Tests”** har student ke liye same campus-wide tab kholta tha; **batch badalne** ka koi tareeqa nahi | Row ka action ab **student-scoped** (`Showing <name> (<id>) only`), aur naya **Move** picker student ko doosre batch me le jata hai (roster + student profile dono update; Supabase mode me naya `POST /api/institution/move`) | `Showing Riya Student (SC-STU-6735) only` · `moved from NEET 2026 AIIMS Pro to JEE 2027 Pinnacle` |
+| 🟠 **M1b** | Naye institution ka banner **“Estd. <current year>”** dikhata tha — admin ne kabhi year nahi bhara | `EMPTY_INSTITUTION.establishedYear` ab `0` (= “not on file”); independent placeholder row ke fake `totalStudents: 1` / `2026` / Unsplash logo bhi hata diye | `Kolkata • Estd. — • 0 Enrolled` |
+| 🟡 **M13** | Faculty tab me khaali roster pe **koi empty state nahi** — real admin ko blank grid | “No faculty on the roster yet” + add-faculty guidance | test: `faculty empty state shown` |
+| 🟡 **L7** | Faculty ID ka placeholder **galat format** batata tha (`SC-TEACH-2025-001`, validator `SC-XXX-1234` maangta hai) | `e.g. SC-TCH-4412` | static |
+| 🟡 **L8** | Batch name ki koi length limit nahi — 90-character naam card/dropdown/roster sab tod deta | `BATCH_NAME_MAX = 60` (input `maxLength` + create/rename guard) | `Keep the batch name under 60 characters.` |
+| 🟡 **L9** | Demo showcase faculty ke avatars abhi bhi **Unsplash** pe the (offline broken image) | `avatar: ''` → local initials monogram | static (koi external URL bacha nahi) |
+
 ### 10.2 Naye tests (regression-proof)
 
 ```bash

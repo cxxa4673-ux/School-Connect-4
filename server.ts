@@ -5052,6 +5052,103 @@ app.post('/api/institution/enroll', requireAppAuth, institutionLimiter, async (r
   }
 });
 
+// POST /api/institution/move
+//
+// The batch side of "move a student to another batch". The admin's roster is
+// theirs to write, but the batch list also lives on the STUDENT's own
+// `profiles` row, which RLS keeps owner-only — so the swap goes through the
+// service role, exactly like /api/institution/enroll.
+//
+// The caller must be an institution_admin, must own the institution, and the
+// student must already be linked to it: this endpoint changes WHICH batch a
+// student is in, it must never be a way to enrol someone new.
+// ---------------------------------------------------------------------------
+app.post('/api/institution/move', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Batch changes are not available on this server right now. Please try again later.',
+        ...deployerDetail(req, 'institution-move', 'SUPABASE_SERVICE_ROLE_KEY is not set.'),
+      });
+    }
+
+    const studentCode = sanitizeString(req.body?.studentCode, 20).toUpperCase();
+    const institutionId = sanitizeString(req.body?.institutionId, 120);
+    const fromBatchId = sanitizeString(req.body?.fromBatchId, 120);
+    const toBatchId = sanitizeString(req.body?.toBatchId, 120);
+    if (!studentCode || !institutionId || !toBatchId) {
+      return res.status(400).json({
+        ok: false,
+        code: 'BAD_REQUEST',
+        message: 'studentCode, institutionId and toBatchId are required.',
+      });
+    }
+
+    const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '');
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    const { data: callerRow } = await supabase
+      .from('profiles')
+      .select('id,role,institution_id')
+      .eq('id', callerId)
+      .maybeSingle();
+    const caller = callerRow as { id?: string; role?: string; institution_id?: string | null } | null;
+    if (!caller || caller.role !== 'institution_admin') {
+      return res.status(403).json({ ok: false, code: 'NOT_AN_ADMIN', message: 'Only an institution admin can move students between batches.' });
+    }
+    if ((caller.institution_id || `inst_${callerId}`) !== institutionId) {
+      return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'You can only move students inside your own institution.' });
+    }
+
+    const { data: studentRows } = await supabase
+      .from('profiles')
+      .select('id,role,institution_id,enrolled_batches')
+      .eq('school_connect_id', studentCode)
+      .limit(1);
+    const student = (studentRows as unknown[] | null)?.[0] as
+      | { id?: string; role?: string; institution_id?: string | null; enrolled_batches?: string[] | null }
+      | undefined;
+    if (!student?.id) {
+      return res.status(404).json({ ok: false, code: 'STUDENT_NOT_FOUND', message: `No account found with ID ${studentCode}.` });
+    }
+    if (student.role !== 'student') {
+      return res.status(400).json({
+        ok: false,
+        code: 'NOT_A_STUDENT',
+        message: `${studentCode} belongs to a ${student.role} account, not a student.`,
+      });
+    }
+    // Only an already-enrolled student may be moved — otherwise this would be
+    // a second, weaker enrollment endpoint.
+    if ((student.institution_id || '') !== institutionId) {
+      return res.status(409).json({
+        ok: false,
+        code: 'NOT_ENROLLED',
+        message: `${studentCode} is not enrolled in your institution yet.`,
+      });
+    }
+
+    const batches = Array.isArray(student.enrolled_batches) ? student.enrolled_batches : [];
+    const nextBatches = [...batches.filter((b) => b && b !== fromBatchId), toBatchId];
+    const { error } = await supabase
+      .from('profiles')
+      .update({ institution_id: institutionId, enrolled_batches: Array.from(new Set(nextBatches)) })
+      .eq('id', student.id);
+    if (error) {
+      console.error('[institution-move] persist failed:', (error as { message?: string }).message);
+      return res.status(500).json({ ok: false, code: 'PERSIST_FAILED', message: 'Could not save the batch change. Please retry.' });
+    }
+    return res.json({ ok: true, code: 'MOVED', message: `${studentCode} moved to the new batch.` });
+  } catch (err: unknown) {
+    console.error('[institution-move] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'MOVE_FAILED', message: 'Could not move the student. Please retry.' });
+  }
+});
+
 app.post('/api/tests/:testId/start', async (req: Request, res: Response) => {
   try {
     const testId = sanitizeString(req.params.testId, 120);

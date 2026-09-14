@@ -49,7 +49,7 @@ import { requestParentLink, respondParentLink, cancelParentLink, unlinkParentLin
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService } from '../services/notificationService';
 import { adoptServerSessionFor } from '../services/authService';
-import { enrollStudentOnServer } from '../services/institutionService';
+import { enrollStudentOnServer, moveStudentOnServer } from '../services/institutionService';
 import { syncViewToUrl, viewFromUrl } from '../lib/viewRoute';
 import { sendAIChatMessage } from '../services/aiService';
 import { validateLinkedId } from '../lib/validate';
@@ -303,6 +303,8 @@ interface AppContextType {
   removeTeacherFromInstitution: (teacherId: string) => { ok: boolean; message: string };
   /** Inverse of `addStudentToInstitution` — unenrol a student from a batch. */
   removeStudentFromInstitution: (studentId: string) => { ok: boolean; message: string };
+  /** Move an enrolled student to another batch of this institution. */
+  moveStudentToBatch: (studentId: string, toBatchId: string) => Promise<{ ok: boolean; message: string }>;
 
   // Tests & CBT Engine
   tests: Test[];
@@ -587,7 +589,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     contactPhone: '',
     totalStudents: 0,
     totalTeachers: 0,
-    establishedYear: new Date().getFullYear(),
+    // 0 means "not on file" — the dashboard prints "—" for it. It used to be
+    // `new Date().getFullYear()`, so every brand-new institution silently
+    // claimed it was founded this year.
+    establishedYear: 0,
     batches: [],
     teachers: [],
   };
@@ -1048,13 +1053,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           schoolConnectId: `SC-INS-${String(
             Math.abs(hashCode(currentUser.id)) % 9000 + 1000
           )}`,
-          logo: 'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=150&auto=format&fit=crop&q=80',
+          // Placeholder row for accounts that have no institution. It used to
+          // borrow a stock photo and claim 1 student and a 2026 founding year,
+          // which is the same invented-data bug this file was cleaned of for
+          // real institutions.
+          logo: '',
           city: 'Independent',
           contactEmail: currentUser.email,
           contactPhone: currentUser.phone || '',
-          totalStudents: 1,
+          totalStudents: 0,
           totalTeachers: 0,
-          establishedYear: 2026,
+          establishedYear: 0,
           batches: [],
           teachers: [],
         });
@@ -3941,6 +3950,75 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * previously had none — a student enrolled into the wrong batch was stuck
    * there permanently, with no way to move or remove them.
    */
+  /**
+   * Move an enrolled student to another batch of this institution (M4).
+   *
+   * Both sides of the link move: the roster row here, and the student's own
+   * `enrolled_batches` — otherwise the student's app would keep showing the old
+   * batch while the admin's roster showed the new one.
+   */
+  const moveStudentToBatch = async (
+    studentId: string,
+    toBatchId: string
+  ): Promise<{ ok: boolean; message: string }> => {
+    const cleanId = studentId.trim().toUpperCase();
+    if (currentUser.role !== 'institution_admin') {
+      return { ok: false, message: 'Only an institution admin can move students between batches.' };
+    }
+    const roster = institution.enrolledStudents || [];
+    const row = roster.find((r) => (r.studentId || '').toUpperCase() === cleanId);
+    if (!row) return { ok: false, message: `${cleanId} is not on this institution’s roster.` };
+    const target = institution.batches.find((b) => b.id === toBatchId);
+    if (!target) return { ok: false, message: 'Please choose a valid batch first.' };
+    if (row.batchId === toBatchId) {
+      return { ok: false, message: `${cleanId} is already in ${target.name}.` };
+    }
+    const fromBatchId = row.batchId;
+    const fromName = row.batchName || row.batchId;
+
+    setInstitution((prev) => ({
+      ...prev,
+      enrolledStudents: (prev.enrolledStudents || []).map((r) =>
+        (r.studentId || '').toUpperCase() === cleanId
+          ? { ...r, batchId: target.id, batchName: target.name }
+          : r
+      ),
+      batches: (prev.batches || []).map((b) => {
+        if (b.id === target.id) return { ...b, studentCount: (b.studentCount || 0) + 1 };
+        if (b.id === fromBatchId) return { ...b, studentCount: Math.max(0, (b.studentCount || 0) - 1) };
+        return b;
+      }),
+    }));
+
+    // Mirror onto the student's own profile (best effort, same as enrollment).
+    try {
+      if (getStorageModeFromConfig() === 'supabase') {
+        const res = await moveStudentOnServer(
+          cleanId,
+          institution.id,
+          fromBatchId,
+          target.id,
+          currentUser as unknown as Record<string, unknown>
+        );
+        if (!res.ok) console.warn('[institution] could not move the student profile:', res.message);
+      } else {
+        const local = findLocalProfileBySchoolConnectId(cleanId);
+        if (local) {
+          const batches = (local.enrolledBatches || []).filter((b) => b !== fromBatchId);
+          patchLocalProfileById(local.id, {
+            institutionId: institution.id,
+            enrolledBatches: batches.includes(target.id) ? batches : [...batches, target.id],
+          });
+        }
+      }
+    } catch {
+      /* the roster row already moved — the mirror is best-effort */
+    }
+
+    logAdminAction('move_student', 'institution_profile', institution.id, { ...row, batchId: fromBatchId }, { batchId: target.id }, currentUser.id, currentUser.role);
+    return { ok: true, message: `${row.studentName} (${cleanId}) moved from ${fromName} to ${target.name}.` };
+  };
+
   const removeStudentFromInstitution = (studentId: string): { ok: boolean; message: string } => {
     const cleanId = studentId.trim().toUpperCase();
     if (currentUser.role !== 'institution_admin') {
@@ -5690,6 +5768,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addTeacherToInstitution,
         removeTeacherFromInstitution,
         removeStudentFromInstitution,
+        moveStudentToBatch,
         tests,
         activeTest,
         startCBTTest,
