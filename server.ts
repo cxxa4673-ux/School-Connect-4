@@ -59,6 +59,7 @@ import {
   type RedisLike,
 } from './src/server/core';
 import { requestLogger } from './src/server/logger';
+import type { AuthedRequest } from './src/server/expressTypes';
 import {
   isStudyTaskId,
   runFreeaiStudy,
@@ -72,6 +73,8 @@ import {
   hasAnyAiProvider,
 } from './src/server/aiProvider';
 import { jobQueue } from './src/server/queue';
+import { requestTimeout, extendTimeout } from './src/server/requestTimeout';
+import { setupGracefulShutdown } from './src/server/gracefulShutdown';
 import { normalizeExplanation, normalizeProgressReport, normalizeRevisionPlan } from './src/server/aiResponse';
 import { validate, purchaseBodyDto, type PurchaseBody } from './src/server/validation';
 import {
@@ -288,7 +291,7 @@ app.use((req: Request, res: Response, next: NextFunction) => {
   ) {
     return res.status(404).json({
       error: 'Not Found',
-      correlationId: (req as any).correlationId,
+      correlationId: (req as AuthedRequest).correlationId,
     });
   }
   next();
@@ -322,7 +325,7 @@ app.use((req: Request, _res: Response, next: NextFunction) => {
 app.use((req: Request, res: Response, next: NextFunction) => {
   const correlationId = (req.headers['x-correlation-id'] as string) || crypto.randomUUID();
   res.setHeader('X-Correlation-ID', correlationId);
-  (req as any).correlationId = correlationId;
+  (req as AuthedRequest).correlationId = correlationId;
   next();
 });
 
@@ -424,7 +427,7 @@ const rateLimiter = (req: Request, res: Response, next: NextFunction) => {
     return res.status(429).json({
       error: 'Too Many Requests',
       message: 'Rate limit exceeded. Please wait a moment before sending more requests.',
-      correlationId: (req as any).correlationId,
+      correlationId: (req as AuthedRequest).correlationId,
     });
   }
 
@@ -432,6 +435,7 @@ const rateLimiter = (req: Request, res: Response, next: NextFunction) => {
   next();
 };
 
+app.use('/api/', requestTimeout());
 app.use('/api/', rateLimiter);
 
 // 8b. Dedicated, stricter rate limit for AI endpoints. These call the paid
@@ -1564,8 +1568,9 @@ app.get('/api/health', (req: Request, res: Response) => {
     status: 'healthy',
     environment: IS_PROD ? 'production' : 'development',
     timestamp: new Date().toISOString(),
-    correlationId: (req as any).correlationId,
+    correlationId: (req as AuthedRequest).correlationId,
     ai: aiProviderStatus(),
+    queue: jobQueue.getStats(),
   });
 });
 
@@ -2021,7 +2026,7 @@ app.get('/download/file', (req: Request, res: Response) => {
         error: 'Archive Failed',
         message: 'Could not build the download archive. Is the `zip` binary installed on the host?',
         detail: (stderr || err.message).slice(0, 400),
-        correlationId: (req as any).correlationId,
+        correlationId: (req as AuthedRequest).correlationId,
       });
     }
 
@@ -5718,7 +5723,7 @@ app.get(
       res.json({
         ok: true,
         counts: { students: students.count ?? 0, tests: tests.count ?? 0, questions: questions.count ?? 0 },
-        requestedBy: { id: (req as any).user?.id, role: (req as any).user?.role },
+        requestedBy: { id: (req as AuthedRequest).user?.id, role: (req as AuthedRequest).user?.role },
       });
     } catch (err) {
       next(err);
@@ -5790,7 +5795,7 @@ app.post(
   upload.single('file'),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const file = (req as any).file as Express.Multer.File | undefined;
+      const file = (req as AuthedRequest).file as Express.Multer.File | undefined;
       if (!file) throw ApiError.badRequest('Attach a file in the "file" field (multipart/form-data).');
 
       // Per-user folder + timestamp + crypto suffix keeps names collision-free AND
@@ -5798,7 +5803,7 @@ app.post(
       // enumerable, so "private" uploads were one guess away). The filename is
       // sanitized so it cannot escape the object path.
       const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-60) || 'file';
-      const objectPath = `${(req as any).user?.id || 'anon'}/${Date.now()}-${crypto.randomBytes(8).toString('base64url')}-${safeName}`;
+      const objectPath = `${(req as AuthedRequest).user?.id || 'anon'}/${Date.now()}-${crypto.randomBytes(8).toString('base64url')}-${safeName}`;
 
       // Tarika 1 (file storage on Firebase): try Firebase Storage first when it
       // is configured (bigger free file quota). On any failure — or when it is
@@ -5811,8 +5816,8 @@ app.post(
       });
       if (firebase.ok && firebase.url) {
         jobQueue.enqueue('upload-audit', {
-          actorId: (req as any).user?.id || 'anon',
-          actorRole: (req as any).user?.role || 'student',
+          actorId: (req as AuthedRequest).user?.id || 'anon',
+          actorRole: (req as AuthedRequest).user?.role || 'student',
           path: objectPath,
           size: file.size,
         });
@@ -5861,8 +5866,8 @@ app.post(
       // Supabase Storage, never in Postgres.
       // The audit write is non-critical → background queue (checklist item 8).
       jobQueue.enqueue('upload-audit', {
-        actorId: (req as any).user?.id || 'anon',
-        actorRole: (req as any).user?.role || 'student',
+        actorId: (req as AuthedRequest).user?.id || 'anon',
+        actorRole: (req as AuthedRequest).user?.role || 'student',
         path: `${bucket}/${objectPath}`,
         size: file.size,
       });
@@ -6066,7 +6071,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
       return res.status(400).json({
         error: 'Bad Request',
         message: 'Message or image parameter is required.',
-        correlationId: (req as any).correlationId,
+        correlationId: (req as AuthedRequest).correlationId,
       });
     }
 
@@ -6076,7 +6081,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
       return res.status(429).json({
         error: 'Too Many Requests',
         message: 'Daily AI usage limit reached. Please try again tomorrow.',
-        correlationId: (req as any).correlationId,
+        correlationId: (req as AuthedRequest).correlationId,
       });
     }
 
@@ -6881,7 +6886,7 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
       return res.status(400).json({
         error: 'Bad Request',
         message: 'questionText parameter is required.',
-        correlationId: (req as any).correlationId,
+        correlationId: (req as AuthedRequest).correlationId,
       });
     }
 
@@ -6963,7 +6968,7 @@ app.all('/api/*', (req: Request, res: Response) => {
   res.status(404).json({
     error: 'Not Found',
     message: 'The requested API endpoint does not exist.',
-    correlationId: (req as any).correlationId,
+    correlationId: (req as AuthedRequest).correlationId,
   });
 });
 
@@ -7027,6 +7032,11 @@ async function startServer() {
 
   const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`School-Connect server running on http://0.0.0.0:${PORT} [${IS_PROD ? 'PRODUCTION' : 'DEVELOPMENT'}]`);
+  });
+  // Graceful shutdown: drain in-flight requests and flush pending jobs before exit.
+  setupGracefulShutdown(server, {
+    forceExitAfterMs: 10_000,
+    flushJobs: async () => { await jobQueue.flush(); },
   });
   // F13: hand the owned socket to the crash handlers so a fatal error can
   // drain in-flight requests before the orchestrator restarts us.
