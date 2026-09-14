@@ -1522,3 +1522,101 @@ FIX restored     →  5 passed (5)
 
 **Ab tak ke saare findings: 0 CRITICAL · 0 MAJOR · 0 MINOR · 0 INFO — plus Phase 12 ka 1 real
 server-side bug (permit burn order), jo fix ho chuka hai aur regression test se pinned hai.**
+
+---
+
+# 🔐 PHASE 12.6 — Security probes: wahi bug class doosre endpoints par
+
+Phase 12.3 ka bug ek **class** tha: *one-time permit capability-check se pehle burn ho jaana.* Ek bug
+milne ka matlab hota hai wahi pattern kahin aur bhi ho sakta hai — isliye poore server par sweep kiya.
+
+## 12.6.1 — Wahi class kahin aur? Nahi.
+
+`server.ts` ke **48 handlers** parse karke har us handler ko nikala jo koi one-time store burn karta
+hai, aur dekha ki koi capability check (`getSupabaseRest` / `getAdminAuth`) burn ke **baad** to nahi
+aata:
+
+| Handler | Verdict |
+|---|---|
+| `POST /api/auth/reset-password` | ✅ **Pehle se sahi.** Capability check (`if (!deps.auth) → 503`) `consumeOtpAsync` se **pehle** hai, final burn sirf success par. Failure par 502 **bina burn** ke — code wahan explicit comment bhi hai: *"keeps the code valid"* |
+| `DELETE /api/auth/account` | 🔴 **Bug tha** → 12.3 me fix hua |
+| Baaki 46 | Koi one-time burn nahi |
+
+**Matlab:** repo ka correct convention `src/server/authCore.ts` me pehle se maujood tha
+(`performPasswordResetAsync`), aur `server.ts` ka delete-handler akela **outlier** tha. Mera fix use
+existing convention se align karta hai — koi naya pattern introduce nahi karta.
+
+Sweep ne 2 handlers flag kiye the; dono **false positive**:
+- `/api/auth/account` — script ne `deleteTokenStore.delete(deleteToken)` ka **first occurrence** pakda,
+  jo expired-permit branch ka hai (wo legitimately capability check se pehle hai aur turant 403 return
+  karta hai). Yahi trap regression test likhte waqt bhi aaya tha (12.4).
+- `/api/auth/reset-password` — flagged `getAdminAuth()` burn ke baad dikha, par wo
+  `performPasswordResetAsync` ko *argument* ke roop me jaata hai, jahan capability check sabse pehle
+  hota hai.
+
+## 12.6.2 — Rate limiting: live verify (ek aur false alarm)
+
+`localAuthLimiter` = **20 requests / 60s**, keyed `ip + email` (IP-only key shared-NAT par ek actor ko
+poora network lock out karne deta, aur identifier-only key har rotation par fresh bucket).
+
+Pehle burst me 26 attempts ke baad bhi 429 nahi aaya — **brute-force unlimited laga.** Par ye
+**window-boundary artifact** tha: counter already 18 par tha (pichhli alag-alag curl calls se
+accumulate hua), aur burst ne 60s window ko rollover kara diya.
+
+Clean test (fresh email, ek hi tight burst me 25 requests, ~0.5s):
+
+```
+ 1-20 → 401   remaining 19 → 0     reset=60
+   21 → 429   "Too many sign-in attempts. Please wait a minute and retry."
+ 22-25 → 429
+```
+
+✅ **Limiter sahi kaam karta hai.** Isse "fix" karna ek working security control tod deta.
+
+## 12.6.3 — Account enumeration
+
+| Endpoint | Existing vs non-existent | Verdict |
+|---|---|---|
+| `POST /api/auth/forgot-password` | **Identical** (200, `ok:true`, "Reset code generated for X") | ✅ No leak |
+| `POST /api/auth/send-login-otp` | **Identical** (200, same message shape) | ✅ No leak |
+| `POST /api/auth/local/signin` | `NO_ACCOUNT` vs `BAD_PASSWORD` — **distinguishable** | ⚠️ By design |
+| `POST /api/auth/local/signup` | **409 `ACCOUNT_EXISTS`** "That email already has an account here. Sign in instead." | ⚠️ By design |
+
+Signin ka distinguishable message enumeration allow karta hai — par **ise harden karna security
+theatre hota**, kyunki `signup` ka 409 pehle se wahi information deta hai, aur `appSessionClient.ts`
+**deliberately usi 409 par depend karta hai** (`// 409 = the account already exists → sign in instead
+of failing the user`) taaki signup-or-signin UX seamless rahe. Uniform message karne se leak band nahi
+hota, sirf UX tootta hai. Asli mitigation **rate limiting** hai — jo 12.6.2 me verify ho chuki hai
+(20/min per ip+email, 429 fire karta hai).
+
+## 12.6.4 — Baaki 13 endpoints live: sab imaandaar fail karte hain
+
+| Endpoint | Status | Response quality |
+|---|---|---|
+| `GET /api/health` | 200 | `status: healthy` |
+| `GET /api/chat/health` | 200 | `ok:false`, `storageMode:"local"`, `backendConfigured:false` — **khud honestly batata hai** |
+| `GET /api/auth/diagnostics` | 200 | Dev me khula by design; production me `devDiagnosticsGate` (pehle se tested) |
+| `POST /api/auth/verify-login-otp` (galat code) | 400 | *"Invalid code. (4 attempts remaining)"* — remaining count bhi |
+| `POST /api/auth/resend-verification` | 503 | *"Please sign up again to receive a fresh…"* — next step |
+| `POST /api/auth/google-session` | 503 | *"Please use email or mobile"* — alternate path |
+| `POST /api/auth/phone-session` | 503 | *"Please sign in with your email"* — alternate path |
+| `POST /api/tests/:id/submit` | 503 | `code: BACKEND_NOT_CONFIGURED` — machine-readable |
+| `GET /api/uploads/signed` (bina path) | 400 | *"A valid object path is required."* |
+| `POST /api/ai/smart-revision` | 200 | Real generated plan |
+
+**Ek bhi endpoint jhootha 200 nahi deta, koi 500/crash nahi** — har failure me ya to actionable next
+step hai ya alternate path.
+
+---
+
+## Phase 12 ka net result
+
+| | |
+|---|---|
+| Live endpoints exercised | **~22 of 48 handlers** (saare state-changing auth/delete/OTP/AI/test paths) |
+| Endpoint diff | 34 frontend ↔ 45 backend, **0 missing** |
+| **Real bugs mile** | **1** — permit burn order (12.3), **fixed + regression-tested + mutation-proven** |
+| Same-class sweep | 48 handlers, **0 aur** — reset-password already correct |
+| Rate limiting | ✅ verified working (20/min, 429 fires) |
+| Enumeration | ✅ forgot-password/login-OTP uniform; signin/signup by design, rate-limited |
+| False alarms | 4 — sab probe/methodology bugs, product theek tha |
