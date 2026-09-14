@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { UserRole } from '../../types';
 import { getStorageMode } from '../../lib/config';
+import { isDemoUser } from '../../lib/userScope';
 import {
   GraduationCap,
   Users,
@@ -105,8 +106,29 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
     },
   ];
 
+  // FIX(M11): switchRole() does NOT change your account's role — it swaps the
+  // live session for one of the canned sample personas in INITIAL_PROFILES. For
+  // a demo session that is the whole point. For somebody who really signed up,
+  // it silently replaced their session with a stranger's sample profile while
+  // the account registry still said "teacher" — so a reload flipped the portal
+  // back and any role check read a different answer depending on which copy it
+  // looked at. Ask first, and say plainly what happens.
+  const [pendingRole, setPendingRole] = useState<UserRole | null>(null);
+  const isRealAccount = !isDemoUser(currentUser);
+
   const handleSelectRole = (roleId: UserRole) => {
+    if (isRealAccount) {
+      setPendingRole(roleId);
+      return;
+    }
     switchRole(roleId);
+    setIsRoleSheetOpen(false);
+  };
+
+  const confirmSwitch = () => {
+    if (!pendingRole) return;
+    switchRole(pendingRole);
+    setPendingRole(null);
     setIsRoleSheetOpen(false);
   };
 
@@ -154,8 +176,13 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-white tracking-tight">Switch Persona / Role</h3>
-              <p className="text-[11px] text-slate-400">Experience School-Connect through any stakeholder lens</p>
+              <h3 className="text-base font-extrabold text-white tracking-tight">Preview another persona</h3>
+              {/* FIX(M11): "Switch Persona / Role" read like it changed YOUR
+                  role. It loads a sample profile; your own account is untouched. */}
+              <p className="text-[11px] text-slate-400">
+                Loads a sample {isRealAccount ? 'profile so you can look around another role' : 'stakeholder lens'}
+                {isRealAccount ? ' — your own account is not changed, and you sign back in to return to it.' : '.'}
+              </p>
             </div>
           </div>
 
@@ -234,6 +261,41 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
             );
           })}
         </div>
+
+        {/* FIX(M11): confirm before replacing a REAL signed-in session with a
+            sample persona. Without this a registered teacher could tap
+            "Student" and lose their session with no warning and no way back
+            except signing in again. */}
+        {pendingRole && (
+          <div
+            role="alertdialog"
+            aria-label="Confirm persona preview"
+            className="mx-4 mb-3 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/40 space-y-2.5"
+          >
+            <p className="text-xs text-amber-100 leading-relaxed">
+              You are signed in as{' '}
+              <span className="font-bold text-white">{currentUser.name}</span> ({currentUser.role}).
+              Previewing the <span className="font-bold text-white capitalize">{pendingRole.replace('_', ' ')}</span>{' '}
+              persona replaces this session with a sample profile. Your own account is
+              <span className="font-bold"> not</span> changed — sign back in with your email and
+              password to return to it.
+            </p>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={confirmSwitch}
+                className="flex-1 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition min-h-[40px]"
+              >
+                Yes, preview it
+              </button>
+              <button
+                onClick={() => setPendingRole(null)}
+                className="flex-1 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition min-h-[40px]"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Bottom Actions */}
         <div className="p-4 bg-slate-950/80 border-t border-slate-800 flex items-center justify-between gap-3 safe-area-pb">

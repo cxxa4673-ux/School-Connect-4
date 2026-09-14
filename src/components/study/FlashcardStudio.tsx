@@ -280,7 +280,12 @@ export const FlashcardStudio: React.FC = () => {
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 transition"
             onClick={importAllBookmarks}
             disabled={bookmarks.length === 0}
-            title="Turn bookmarked PYQs into flashcards"
+            /* FIX(INFO): explain the disabled state instead of only the action. */
+            title={
+              bookmarks.length === 0
+                ? 'Disabled — you have not bookmarked any PYQs yet. Bookmark a question from the PYQ bank and it becomes importable here.'
+                : 'Turn bookmarked PYQs into flashcards'
+            }
           >
             <Bookmark className="w-3.5 h-3.5 text-amber-300" /> Import {bookmarks.length} bookmark{bookmarks.length === 1 ? '' : 's'}
           </button>

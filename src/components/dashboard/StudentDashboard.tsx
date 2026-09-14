@@ -456,12 +456,16 @@ export const StudentDashboard: React.FC = () => {
           </AnimatedButton>
 
           <AnimatedButton
-            onClick={() => {
+            onClick={async () => {
+              // FIX(C5): openChatWithTeacher is async now — it resolves a real
+              // teacher and CREATES the channel when none exists, instead of
+              // dead-ending with "ask your institution".
               if (facultyChannel) {
-                const res = openChatWithTeacher(facultyChannel.subject || ('Physics' as never));
+                const res = await openChatWithTeacher(facultyChannel.subject || ('Physics' as never));
                 setPeopleMsg(res.message === 'opened' ? `Opened “${facultyChannel.title}”.` : res.message);
               } else {
-                setPeopleMsg('No faculty chat is set up for your subjects yet — ask your institution to add one.');
+                const res = await openChatWithTeacher('Physics' as never);
+                setPeopleMsg(res.message === 'opened' ? 'Opened your faculty doubt chat.' : res.message);
               }
             }}
             className="p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-left transition"

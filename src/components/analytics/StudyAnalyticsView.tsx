@@ -282,10 +282,11 @@ export const StudyAnalyticsView: React.FC = () => {
                   type="number"
                   min={1}
                   max={600}
+                  aria-label="Minutes studied"
                   value={manual.minutes}
                   onChange={(e) => setManual({ ...manual, minutes: e.target.value })}
                 />
-                <select className={inputCls} value={manual.subject} onChange={(e) => setManual({ ...manual, subject: e.target.value as SubjectName | 'General' })}>
+                <select className={inputCls} aria-label="Subject for this study log" value={manual.subject} onChange={(e) => setManual({ ...manual, subject: e.target.value as SubjectName | 'General' })}>
                   {['Physics', 'Chemistry', 'Mathematics', 'Biology', 'General'].map((s) => (
                     <option key={s} value={s}>{s}</option>
                   ))}
@@ -427,7 +428,7 @@ export const StudyAnalyticsView: React.FC = () => {
                       </button>
                     ))}
                   </div>
-                  <select className={inputCls} value={timerForm.subject} onChange={(e) => setTimerForm({ ...timerForm, subject: e.target.value as SubjectName | 'General' })}>
+                  <select className={inputCls} aria-label="Subject to time" value={timerForm.subject} onChange={(e) => setTimerForm({ ...timerForm, subject: e.target.value as SubjectName | 'General' })}>
                     {['Physics', 'Chemistry', 'Mathematics', 'Biology', 'General'].map((s) => (
                       <option key={s} value={s}>{s}</option>
                     ))}

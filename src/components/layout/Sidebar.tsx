@@ -5,6 +5,7 @@ import { todaysGoals } from '../../lib/dailyGoals';
 import { LayoutDashboard, BookOpen, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings, Network, BarChart3, UserPlus, MessagesSquare } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 import { getStorageMode } from '../../lib/config';
+import { primarySubject } from '../../lib/teacherSubject';
 
 interface NavItem {
   id: AppView;
@@ -67,12 +68,11 @@ export const Sidebar: React.FC = () => {
       ? `₹${marketplaceEarnings >= 1000 ? `${(marketplaceEarnings / 1000).toFixed(1)}k` : marketplaceEarnings}`
       : undefined;
 
-  // Teacher batch count = distinct batches the teacher is present in (channels).
-  const teacherBatchCount = new Set(
-    channels.filter((c) => c.type === 'class_group' || c.type === 'student_teacher' || c.type === 'parent_teacher')
-      .map((c) => c.batchName || c.classId)
-      .filter(Boolean)
-  ).size;
+  // FIX(m9): the badge counted distinct batch names across CHAT CHANNELS while
+  // the "My Batches & Students" page counts `institution.batches` — so the badge
+  // could read "1 Batch" while the page said "No batches assigned yet". Count
+  // the same array the page renders.
+  const teacherBatchCount = institution.batches.length;
   const teacherBatchBadge = teacherBatchCount > 0 ? `${teacherBatchCount} Batch${teacherBatchCount === 1 ? '' : 'es'}` : undefined;
   // Real unread total across visible channels (tracked in AppContext, cleared
   // on open) — no badge at all when everything is read.
@@ -163,7 +163,7 @@ export const Sidebar: React.FC = () => {
     { id: 'teacher-portal', label: 'Faculty Overview', icon: GraduationCap },
     { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     // Badge is the teacher's REAL subject (profile) — not a hardcoded "Physics".
-    { id: 'syllabus', label: 'Student Syllabus Mastery Matrix', icon: MapPin, badge: currentUser.subject || currentUser.subjects?.[0], badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
+    { id: 'syllabus', label: 'Student Syllabus Mastery Matrix', icon: MapPin, badge: primarySubject(currentUser), badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
     { id: 'teacher-batches', label: 'My Batches & Students', icon: Users, badge: teacherBatchBadge, badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
     { id: 'teacher-doubts', label: 'Doubt Resolution Queue', icon: HelpCircle, badge: teacherDoubtBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'teacher-create-question', label: '+ Add Question / PYQ', icon: FilePlus },

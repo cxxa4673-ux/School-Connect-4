@@ -48,6 +48,7 @@ import {
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 import { copyText } from '../../lib/clipboard';
+import { forViewer } from '../../lib/userFacingError';
 
 const SUBJECT_OPTIONS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
@@ -355,6 +356,16 @@ export const ProfileModal: React.FC = () => {
           setPwSuccess('');
         }, 2000);
       }
+    } catch (err) {
+      // FIX(M22): this was try/finally with NO catch. If verifyCurrentUserPassword()
+      // or updatePassword() rejected, the rejection escaped the async submit
+      // handler unhandled, pwError stayed empty, and the form just hung with the
+      // spinner cleared and nothing said.
+      // The raw message goes through forViewer(): a deployer on ?dev=1 sees the
+      // real exception, a visitor gets clean copy (rawErrorRender.test.tsx pins
+      // this — raw exception text must never reach the UI).
+      const why = (err as Error)?.message || String(err);
+      setPwError(forViewer(why, 'Could not update the password. Please try again.'));
     } finally {
       setPwLoading(false);
     }
@@ -571,6 +582,20 @@ export const ProfileModal: React.FC = () => {
             </div>
           </div>
 
+          {/* FIX(INFO): the audit noted there is no editable email field here.
+              That is deliberate — the email is the sign-in identifier, so letting
+              it be retyped like a nickname would silently move the account's
+              login. But the field was simply ABSENT as an input with nothing to
+              say why, which reads as an oversight rather than a decision. State
+              the reason, and point at what this section does allow. */}
+          {currentUser.email && !linkKind && (
+            <p className="text-[10px] text-slate-500 leading-relaxed">
+              Your email is your sign-in identifier, so it cannot be edited here. A mobile number
+              or an email you have not added yet can be linked below and verified with a 6-digit
+              code.
+            </p>
+          )}
+
           {linkOk && (
             <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-[11px] flex items-center gap-2">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
@@ -707,7 +732,11 @@ export const ProfileModal: React.FC = () => {
             <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs">
               <ReadOnlyField label="Phone" value={currentUser.phone} />
               <ReadOnlyField label="City" value={currentUser.city} />
-              <ReadOnlyField label="Blood Group" value={currentUser.bloodGroup} />
+              {/* FIX(m11): blood group is a student/parent field — asking a
+                  teacher or an institution admin for it is meaningless. */}
+              {(role === 'student' || role === 'parent') && (
+                <ReadOnlyField label="Blood Group" value={currentUser.bloodGroup} />
+              )}
 
               {role === 'student' && (
                 <>
@@ -768,7 +797,7 @@ export const ProfileModal: React.FC = () => {
               )}
             </div>
 
-            /* ---- Derived, read-only summaries ---- */
+            {/* ---- Derived, read-only summaries ---- */}
             <div className="mt-3 space-y-3">
               {role === 'student' && (
                 <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
@@ -926,21 +955,29 @@ export const ProfileModal: React.FC = () => {
                     onChange={(e) => set('city', e.target.value)}
                   />
                 </div>
-                <div>
-                  <label htmlFor="profile-field-4" className={labelCls}>Blood Group</label>
-                  <select id="profile-field-4"
-                    className={inputCls}
-                    value={draft.bloodGroup || ''}
-                    onChange={(e) => set('bloodGroup', e.target.value)}
-                  >
-                    <option value="">Not set</option>
-                    {BLOOD_GROUPS.map((b) => (
-                      <option key={b} value={b}>
-                        {b}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                {/* FIX(m11): this was className={... : 'hidden'} — CSS hid the box
+                    but the label and select stayed in the DOM, so the field was
+                    still in the document for anything reading text (and still
+                    shipped for faculty/admins). The read-only view above already
+                    renders it conditionally; do the same here so a teacher is
+                    never handed a Blood Group field at all. */}
+                {(role === 'student' || role === 'parent') && (
+                  <div>
+                    <label htmlFor="profile-field-4" className={labelCls}>Blood Group</label>
+                    <select id="profile-field-4"
+                      className={inputCls}
+                      value={draft.bloodGroup || ''}
+                      onChange={(e) => set('bloodGroup', e.target.value)}
+                    >
+                      <option value="">Not set</option>
+                      {BLOOD_GROUPS.map((b) => (
+                        <option key={b} value={b}>
+                          {b}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
               </div>
 
               {role === 'student' && (
@@ -1011,15 +1048,27 @@ export const ProfileModal: React.FC = () => {
                 </div>
               )}
 
-              {isParent && (
+              {(isParent || isTeacher) && (
                 <div>
                   <label className={labelCls}>Notification Preferences</label>
                   <div className="space-y-1.5">
-                    {([
-                      ['testScore', 'Test score published'],
-                      ['lowAttendance', 'Low attendance alert'],
-                      ['doubtRaised', 'Child raised a doubt'],
-                    ] as const).map(([key, text]) => {
+                    {/* FIX(M14): this block was gated on `isParent` alone, so a
+                        teacher — the person who RECEIVES doubt alerts, parent
+                        messages and test-published events — had no notification
+                        controls whatsoever. Teachers get their own keys. */}
+                    {(isParent
+                      ? ([
+                          ['testScore', 'Test score published'],
+                          ['lowAttendance', 'Low attendance alert'],
+                          ['doubtRaised', 'Child raised a doubt'],
+                        ] as const)
+                      : ([
+                          ['doubtRaised', 'A student raised a doubt'],
+                          ['parentMessage', 'A parent messaged me'],
+                          ['testPublished', 'My test was published to a batch'],
+                          ['lowAttendance', 'Low attendance in my batch'],
+                        ] as const)
+                    ).map(([key, text]) => {
                       // Absent means "on", so accounts created before this field
                       // existed keep getting every alert.
                       const on = draft.notificationPrefs?.[key] !== false;
@@ -1707,7 +1756,10 @@ export const ProfileModal: React.FC = () => {
               className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
             >
               <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
-              Switch Role
+              {/* FIX(M11): "Switch Role" implied the account's role changes. It
+                  opens the preview sheet, which only swaps the session lens and
+                  now asks for confirmation on a real account. */}
+              Preview another persona
             </button>
           )}
           <button

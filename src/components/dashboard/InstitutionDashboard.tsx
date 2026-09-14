@@ -347,8 +347,11 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
         <form onSubmit={handleCreateBatch} className="p-4 rounded-xl bg-slate-900 border border-slate-700 space-y-3 text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="sm:col-span-2">
-              <label className="block text-slate-400 mb-1">Batch Name</label>
+              {/* FIX(a4): none of these four labels had htmlFor, so the batch
+                  form's fields had no accessible name. */}
+              <label htmlFor="ib-batch-name" className="block text-slate-400 mb-1">Batch Name</label>
               <input
+                id="ib-batch-name"
                 type="text"
                 value={batchName}
                 onChange={(e) => setBatchName(e.target.value)}
@@ -358,8 +361,8 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Target Exam</label>
-              <select value={batchExam} onChange={(e: any) => setBatchExam(e.target.value)} className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
+              <label htmlFor="ib-batch-exam" className="block text-slate-400 mb-1">Target Exam</label>
+              <select id="ib-batch-exam" value={batchExam} onChange={(e: any) => setBatchExam(e.target.value)} className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
                 <option>JEE Main</option>
                 <option>JEE Advanced</option>
                 <option>NEET UG</option>
@@ -367,8 +370,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               </select>
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Class</label>
+              <label htmlFor="ib-batch-class" className="block text-slate-400 mb-1">Class</label>
               <input
+                id="ib-batch-class"
                 type="text"
                 value={batchClass}
                 onChange={(e) => setBatchClass(e.target.value)}
@@ -376,8 +380,9 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-slate-400 mb-1">Schedule</label>
+              <label htmlFor="ib-batch-schedule" className="block text-slate-400 mb-1">Schedule</label>
               <input
+                id="ib-batch-schedule"
                 type="text"
                 value={batchSchedule}
                 onChange={(e) => setBatchSchedule(e.target.value)}
@@ -413,13 +418,17 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
 
         <form onSubmit={handleEnrollStudent} className="flex flex-wrap items-center gap-2 w-full md:w-auto">
           <input
+            id="ib-student-id"
             type="text"
+            aria-label="Student School-Connect ID"
             placeholder="Student ID (e.g. SC-STU-4821)"
             value={studentIdInput}
             onChange={(e) => setStudentIdInput(e.target.value)}
             className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono text-white placeholder-slate-500 uppercase focus:outline-none focus:border-blue-500"
           />
           <select
+            id="ib-enrol-batch"
+            aria-label="Batch to enrol the student into"
             value={selectedBatch}
             onChange={(e) => setSelectedBatch(e.target.value)}
             className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-blue-500"

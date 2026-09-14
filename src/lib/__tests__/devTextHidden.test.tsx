@@ -125,7 +125,19 @@ const MARKERS: Array<[string, RegExp]> = [
     /(redirect_uri_mismatch|redirect URI|Authorized redirect|Authorized JavaScript origins|Authorized domains|OAuth client|client secret|anon key|service[ _-]role key|callback URL|whitelisted)/i,
   ],
   // "Resend" jaan-boojh kar nahi: "Resend code" normal English hai, vendor nahi.
-  ['vendor-name', /\b(Supabase|Firebase|Brevo|SendGrid|Twilio|Vercel|MessageBird|PostgREST|reCAPTCHA)\b/],
+  // FIX(M12): the AI vendors were missing, which is exactly why the ungated
+  // "Powered by free.ai (qwen7b)" footer in AIStudyTools.tsx shipped — this
+  // sweep looked straight at it and found nothing.
+  // Case-SENSITIVE on purpose: the brands are written capitalised in user-facing
+  // copy, while `supabase`, `cfg.nvidia.key` and "nvidia returned an empty
+  // completion" are ordinary code identifiers / server diagnostics. An /i flag
+  // here flags type annotations and server error text, which is not rendered copy.
+  ['vendor-name', /\b(Supabase|Firebase|Brevo|SendGrid|Twilio|Vercel|MessageBird|PostgREST|reCAPTCHA|free\.ai|qwen7b|Qwen|NVIDIA|Gemini)\b/],
+  // Owner/deployer talk about where secrets live. Never user-facing.
+  [
+    'secret-handling-talk',
+    /(key server par|surakshit hai|browser me kabhi nahi jati|\.env me set karke|server restart karna|API key)/i,
+  ],
   [
     'deployment-talk',
     /\b(this deployment|is deployment|this build|is build|redeploy|deployment purani|env var|environment variable|localhost|127\.0\.0\.1)\b/i,
@@ -162,7 +174,10 @@ const ALLOWLIST: Array<{ match: RegExp; why: string }> = [
     // owner ko EXACT paste karne layak naam chahiye (env var + setting), warna
     // guide bekaar hai. Consciously allowlisted — visitor-facing dev text wapas
     // aane ka is entry se koi rasta nahi khulta.
-    match: /TWOFACTOR_API_KEY|SMS_PROVIDER|Environment Variables/i,
+    // "SMS API key" bhi usi guide ki line hai ("Login ke baad apni SMS API key
+    // dashboard se copy kar lein") — widened secret-handling marker ne use
+    // pakda, isliye yahan add kiya. Reason wahi purana hai.
+    match: /TWOFACTOR_API_KEY|SMS_PROVIDER|Environment Variables|SMS API key/i,
     why: 'OWNER setup guide (SmsOwnerSetup) — sirf no-SMS-channel dead-end par dikhti hai; owner ko exact env naam paste karne hote hain',
   },
 ];

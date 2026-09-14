@@ -34,6 +34,8 @@ import { LegalPage } from './components/layout/LegalPages';
 import { NotFoundView } from './components/layout/NotFoundView';
 import { NO_ASSISTANT_VIEWS } from './lib/assistantVisibility';
 import { preferencesManager } from './lib/preferences';
+import { canAccessView } from './lib/viewRoute';
+import { RoleDeniedView } from './components/layout/RoleDeniedView';
 
 // Heavy / infrequently-visited views are lazy-loaded to keep the initial bundle lean.
 const StudentDashboard = lazy(() =>
@@ -99,7 +101,12 @@ const ConnectAIAssistant = lazy(() =>
 
 /** Centered spinner shown while a lazy view loads. */
 const ViewFallback: React.FC = () => (
-  <div className="flex items-center justify-center py-24">
+  // data-testid: tests navigate between lazy views and must be able to tell
+  // "still loading the chunk" from "the view rendered". Without a marker they
+  // fall back to fixed sleeps, which are too short for a lazy chunk and produce
+  // phantom findings ("no Send control", "no topic box") on screens that simply
+  // had not mounted yet.
+  <div className="flex items-center justify-center py-24" data-testid="view-fallback">
     <div className="h-10 w-10 animate-spin rounded-full border-2 border-slate-700 border-t-blue-400" />
   </div>
 );
@@ -109,7 +116,15 @@ const ViewFallback: React.FC = () => (
  * should fill the main content area. Called unconditionally (hooks rule).
  */
 const useActiveViewElement = (): React.ReactNode => {
-  const { currentView } = useApp();
+  const { currentView, currentUser } = useApp();
+
+  // FIX(C2): role guard. ?view= used to reach this switch unchecked, so any
+  // signed-in user could open another role's portal by editing the address bar
+  // (a teacher got the full institution-admin and parent UIs this way). The
+  // three role-owned prefixes are fenced here; shared screens pass through.
+  if (!canAccessView(currentUser?.role, currentView)) {
+    return <RoleDeniedView view={currentView} />;
+  }
 
   // Role-home aliases: parent / teacher / institution land in their own portal.
   switch (currentView) {
@@ -324,7 +339,22 @@ const AppShell: React.FC = () => {
         <Sidebar />
 
         <main ref={mainRef} className="flex-1 min-w-0 min-h-0 overflow-y-auto custom-scrollbar px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10">
-          {/* ✨ Animation: AnimatePresence cross-fades between dashboards/views; Suspense is inside the keyed transition so a loading chunk always shows a spinner, never a blank area */}
+          {/* ✨ Animation: AnimatePresence cross-fades between dashboards/views; Suspense is inside the keyed transition so a loading chunk always shows a spinner, never a blank area.
+              NOTE (M17, investigated — deliberately left as mode="wait"):
+              rapid back-to-back sidebar clicks could leave a view on its
+              Suspense spinner under jsdom, because mode="wait" will not mount
+              the incoming view until the outgoing exit animation finishes and
+              jsdom does not run framer-motion's animation clock like a browser.
+              It was NOT reproducible by URL navigation (every view renders), so
+              it is unconfirmed in a real browser.
+              mode="popLayout" was tried as the fix and REJECTED: it keeps the
+              leaving view mounted at position:fixed;left:-9999px, which leaves a
+              second copy of every screen in the DOM and the accessibility tree
+              during each transition (stale buttons remain clickable/focusable)
+              and made the view-coverage sweep ~10x slower. Not a good trade for
+              an unconfirmed animation-timing artifact. If it does reproduce in a
+              browser, the safer fix is a shorter/interruptible exit on
+              PageTransition rather than changing the presence mode. */}
           <AnimatePresence mode="wait">
             <PageTransition key={currentView}>
               <Suspense fallback={<ViewFallback />}>{activeView}</Suspense>

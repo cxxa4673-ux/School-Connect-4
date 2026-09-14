@@ -187,6 +187,36 @@ export async function goToView(view: AppView) {
     window.dispatchEvent(new PopStateEvent('popstate'));
     await new Promise((r) => setTimeout(r, 50));
   });
+  await waitForViewSettled();
+}
+
+/**
+ * Wait until the lazy view has actually mounted.
+ *
+ * Every screen is a `React.lazy` chunk behind one Suspense boundary whose
+ * fallback is `[data-testid="view-fallback"]`. A fixed sleep after navigating is
+ * a coin flip: too short and the audit inspects the spinner instead of the view
+ * and reports controls that DO exist as missing (that is exactly how "no Send
+ * control", "no way to START a conversation" and "no topic input box" were
+ * reported against a teacher chat screen that renders all three). Too long and
+ * the sweep crawls. Waiting on the marker gets both right.
+ */
+export async function waitForViewSettled(timeout = 20000) {
+  const deadline = Date.now() + timeout;
+  // The chunk may not have started yet — give React one tick to swap in the
+  // fallback before we start checking for it to disappear.
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 60));
+  });
+  while (document.querySelector('[data-testid="view-fallback"]') && Date.now() < deadline) {
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 120));
+    });
+  }
+  // Let the newly mounted view finish its own first-pass effects/animations.
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 350));
+  });
 }
 
 /** Every view the app can render, for full-coverage sweeps. */

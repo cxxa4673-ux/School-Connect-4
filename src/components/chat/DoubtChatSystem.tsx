@@ -84,6 +84,10 @@ export const DoubtChatSystem: React.FC = () => {
   const [isAddClassmateOpen, setIsAddClassmateOpen] = useState(false);
   const [isAddTeacherOpen, setIsAddTeacherOpen] = useState(false);
   const [isAddParentOpen, setIsAddParentOpen] = useState(false);
+  // FIX(M15): a teacher's only "Add" action used to be Add Parent. The teacher's
+  // whole job on this screen is answering student doubts, the 🎓 Students tab
+  // filters on `student_teacher` channels, and nothing let a teacher create one.
+  const [isAddStudentOpen, setIsAddStudentOpen] = useState(false);
   const [activeLightboxMedia, setActiveLightboxMedia] = useState<ChatAttachment | null>(null);
   
   // Shown when calling is unavailable (demo/local mode or no peer to ring).
@@ -789,16 +793,40 @@ export const DoubtChatSystem: React.FC = () => {
 
             {/* Role-Specific Action Button (Add Student, Add Teacher, or Add Parent) */}
             {currentUser.role === 'student' && (
-              <button
-                id="add-student-btn"
-                type="button"
-                onClick={() => setIsAddClassmateOpen(true)}
-                className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-indigo-600/30 shrink-0"
-                title="Add a classmate by Unique ID"
-              >
-                <UserPlus className="w-3.5 h-3.5" />
-                <span>Add Student</span>
-              </button>
+              <>
+                {/* FIX(N-2): this opens the ADD CLASSMATE modal but was labelled
+                    "Add Student" — the copy a teacher sees. A student adding a
+                    peer is adding a classmate, and the mismatch made the button
+                    look like it belonged to a teacher's roster. */}
+                <button
+                  id="add-student-btn"
+                  type="button"
+                  onClick={() => setIsAddClassmateOpen(true)}
+                  className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-indigo-600/30 shrink-0"
+                  title="Add a classmate by Unique ID"
+                >
+                  <UserPlus className="w-3.5 h-3.5" />
+                  <span>Add Classmate</span>
+                </button>
+                {/* FIX(N-1): the student's filter tabs include "Teachers", yet the
+                    only Add action a student had was for classmates. With no
+                    faculty registered the student hit a dead end that the
+                    openChatWithTeacher error message itself pointed at ("ask your
+                    teacher for their ID and add it under Chat → Teachers") — an
+                    instruction that was impossible to follow. Teachers could
+                    already add students and parents (M15); students can now add
+                    a teacher by ID the same way. */}
+                <button
+                  id="add-teacher-for-student-btn"
+                  type="button"
+                  onClick={() => setIsAddTeacherOpen(true)}
+                  className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-emerald-600/30 shrink-0"
+                  title="Add a teacher by their School-Connect ID"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add Teacher</span>
+                </button>
+              </>
             )}
 
             {currentUser.role === 'parent' && (
@@ -815,16 +843,29 @@ export const DoubtChatSystem: React.FC = () => {
             )}
 
             {currentUser.role === 'teacher' && (
-              <button
-                id="add-parent-btn"
-                type="button"
-                onClick={() => setIsAddParentOpen(true)}
-                className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-indigo-600/30 shrink-0"
-                title="Message Student's Parent"
-              >
-                <UserPlus className="w-3.5 h-3.5" />
-                <span>Add Parent</span>
-              </button>
+              <>
+                {/* FIX(M15): the missing action — reach a student directly. */}
+                <button
+                  id="add-student-for-teacher-btn"
+                  type="button"
+                  onClick={() => setIsAddStudentOpen(true)}
+                  className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-emerald-600/30 shrink-0"
+                  title="Add a student by their School-Connect ID"
+                >
+                  <UserPlus className="w-3.5 h-3.5" />
+                  <span>Add Student</span>
+                </button>
+                <button
+                  id="add-parent-btn"
+                  type="button"
+                  onClick={() => setIsAddParentOpen(true)}
+                  className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-indigo-600/30 shrink-0"
+                  title="Message Student's Parent"
+                >
+                  <UserPlus className="w-3.5 h-3.5" />
+                  <span>Add Parent</span>
+                </button>
+              </>
             )}
           </div>
 
@@ -836,7 +877,16 @@ export const DoubtChatSystem: React.FC = () => {
                 type="button"
                 onClick={() => setIsClassDropdownOpen((prev) => !prev)}
                 className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-slate-900 to-indigo-950/80 hover:from-slate-800 hover:to-indigo-900 text-slate-100 text-xs font-bold border border-indigo-500/30 hover:border-indigo-400 transition flex items-center justify-between shadow-sm"
-                title="Switch teaching class batch"
+                /* FIX(INFO): the title promised "Switch teaching class batch"
+                   even with zero batches, so the control looked actionable and
+                   then opened an empty list. Say what is actually true. */
+                title={
+                  teacherClasses.length === 0
+                    ? 'No teaching batch assigned yet — batches are assigned by your institution admin'
+                    : 'Switch teaching class batch'
+                }
+                aria-expanded={isClassDropdownOpen}
+                aria-haspopup="listbox"
               >
                 <div className="flex items-center gap-2 min-w-0">
                   <div className="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0">
@@ -867,8 +917,29 @@ export const DoubtChatSystem: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="max-h-56 overflow-y-auto p-1.5 space-y-1">
-                    {teacherClasses.map((cls) => {
+                  <div className="max-h-56 overflow-y-auto p-1.5 space-y-1" role="listbox" aria-label="Teaching batches">
+                    {/* FIX(INFO): with no batches this used to render a header
+                        reading "0 Classes Assigned" above a completely empty
+                        list — an honest count but a dead end, with nothing to do
+                        next. Batches are assigned by the institution admin (a
+                        teacher cannot open that portal), so point at the actions
+                        a batchless teacher DOES have: adding a student or a
+                        parent by School-Connect ID. */}
+                    {teacherClasses.length === 0 ? (
+                      <div className="p-3 space-y-2">
+                        <p className="text-[11px] text-slate-300 font-semibold">
+                          No batch has been assigned to you yet.
+                        </p>
+                        <p className="text-[10px] text-slate-400 leading-relaxed">
+                          Batches are created and assigned by your institution admin, and they will
+                          show up here as soon as one is. Meanwhile you can still reach anyone
+                          directly — use <span className="text-emerald-300 font-semibold">Add Student</span> or{' '}
+                          <span className="text-indigo-300 font-semibold">Add Parent</span> above and
+                          enter their School-Connect ID.
+                        </p>
+                      </div>
+                    ) : (
+                    teacherClasses.map((cls) => {
                       const isSelected = cls.id === selectedTeacherClassId;
                       return (
                         <button
@@ -890,7 +961,8 @@ export const DoubtChatSystem: React.FC = () => {
                           {isSelected && <Check className="w-4 h-4 text-white shrink-0" />}
                         </button>
                       );
-                    })}
+                    })
+                    )}
                   </div>
                 </div>
               )}
@@ -942,6 +1014,17 @@ export const DoubtChatSystem: React.FC = () => {
                 >
                   <span>👨‍🏫 Teachers</span>
                 </button>
+                {/* FIX(N-1): the Teachers tab had no "+" of its own, so a student
+                    staring at an empty Teachers list had no way to fill it. */}
+                <button
+                  type="button"
+                  onClick={() => setIsAddTeacherOpen(true)}
+                  className="w-6 h-6 rounded-full shrink-0 bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 flex items-center justify-center font-bold hover:bg-emerald-600 hover:text-white transition"
+                  title="Add Teacher by ID"
+                  aria-label="Add Teacher"
+                >
+                  +
+                </button>
                 <button
                   type="button"
                   onClick={() => setStudentTab('groups')}
@@ -979,8 +1062,8 @@ export const DoubtChatSystem: React.FC = () => {
                   type="button"
                   onClick={() => setIsAddClassmateOpen(true)}
                   className="w-6 h-6 rounded-full shrink-0 bg-indigo-600/20 text-indigo-300 border border-indigo-500/40 flex items-center justify-center font-bold hover:bg-indigo-600 hover:text-white transition"
-                  title="Add Student by ID"
-                  aria-label="Add Student"
+                  title="Add Classmate by ID"
+                  aria-label="Add Classmate"
                 >
                   +
                 </button>
@@ -1071,6 +1154,16 @@ export const DoubtChatSystem: React.FC = () => {
                 >
                   <span>👥 Class Group</span>
                 </button>
+                {/* FIX(M15): the 🎓 Students tab had no "+" of its own. */}
+                <button
+                  type="button"
+                  onClick={() => setIsAddStudentOpen(true)}
+                  className="w-6 h-6 rounded-full shrink-0 bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 flex items-center justify-center font-bold hover:bg-emerald-600 hover:text-white transition"
+                  title="Add Student"
+                  aria-label="Add Student"
+                >
+                  +
+                </button>
                 <button
                   type="button"
                   onClick={() => setIsAddParentOpen(true)}
@@ -1109,13 +1202,25 @@ export const DoubtChatSystem: React.FC = () => {
                   </button>
                 )}
                 {currentUser.role === 'teacher' && (
-                  <button
-                    type="button"
-                    onClick={() => setIsAddParentOpen(true)}
-                    className="mt-3 px-3 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-xl"
-                  >
-                    Message a Parent
-                  </button>
+                  <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                    {/* FIX(M15): an empty chat screen offered a teacher only
+                        "Message a Parent" — no way to reach a student, so the
+                        doubt queue could never fill from this side. */}
+                    <button
+                      type="button"
+                      onClick={() => setIsAddStudentOpen(true)}
+                      className="px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-xl"
+                    >
+                      Add a Student by Unique ID
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setIsAddParentOpen(true)}
+                      className="px-3 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-xl"
+                    >
+                      Message a Parent
+                    </button>
+                  </div>
                 )}
               </div>
             ) : (
@@ -1830,6 +1935,7 @@ export const DoubtChatSystem: React.FC = () => {
                       onClick={() => setIsAttachModalOpen(true)}
                       className="p-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-indigo-400 transition"
                       title="Attach Image, Video, File, Formula, Question"
+                      aria-label="Attach image, video, file, formula or question" // FIX(a7): icon-only control
                     >
                       <Paperclip className="w-4 h-4" />
                     </button>
@@ -1883,6 +1989,11 @@ export const DoubtChatSystem: React.FC = () => {
                         type="submit"
                         className="p-2.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/30 transition transform active:scale-95"
                         title="Send Message"
+                        // FIX(a5): icon-only control with no text node. `title` is
+                        // only a last-resort accessible name and is not reliably
+                        // exposed, so a screen reader could announce nothing but
+                        // "button". Same class as a1/a2 in ConnectAIAssistant.
+                        aria-label="Send message"
                       >
                         <Send className="w-4 h-4" />
                       </button>
@@ -1893,6 +2004,7 @@ export const DoubtChatSystem: React.FC = () => {
                         onClick={startVoiceRecording}
                         className="p-2.5 rounded-full bg-slate-900 hover:bg-rose-600 hover:text-white text-slate-400 transition transform active:scale-95 shadow-xs"
                         title="Record Voice Note (uses microphone)"
+                        aria-label="Record voice note" // FIX(a6): icon-only control
                       >
                         <Mic className="w-4 h-4" />
                       </button>
@@ -2120,6 +2232,9 @@ export const DoubtChatSystem: React.FC = () => {
       )}
 
       {/* MODAL 2: Add Classmate by Unique ID (For Students) */}
+      {isAddStudentOpen && (
+        <AddClassmateModal variant="student" onClose={() => setIsAddStudentOpen(false)} />
+      )}
       {isAddClassmateOpen && (
         <AddClassmateModal onClose={() => setIsAddClassmateOpen(false)} />
       )}
@@ -2130,10 +2245,18 @@ export const DoubtChatSystem: React.FC = () => {
           isOpen={isAddTeacherOpen}
           onClose={() => setIsAddTeacherOpen(false)}
           onSelectTeacher={(teacher: TeacherDirectoryItem) => {
-            openChatWithTeacherForParent(teacher);
+            // FIX(N-1): a student picking a faculty member must connect to THAT
+            // teacher. openChatWithTeacherForParent assumes a parent/child pair;
+            // addTeacherChatByUniqueId resolves the exact selected teacher and is
+            // role-agnostic, so it serves the student path correctly.
+            if (currentUser.role === 'student') {
+              void addTeacherChatByUniqueId(teacher.schoolConnectId);
+            } else {
+              openChatWithTeacherForParent(teacher);
+            }
           }}
           onAddByUniqueId={(id: string) => addTeacherChatByUniqueId(id)}
-          childName={childDisplayName}
+          childName={currentUser.role === 'student' ? currentUser.name : childDisplayName}
         />
       )}
 
