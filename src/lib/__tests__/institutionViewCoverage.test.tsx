@@ -20,7 +20,7 @@
  * animation shell, not the app, was what made deep-link assertions unreliable.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { screen, cleanup, waitFor, fireEvent } from '@testing-library/react';
+import { screen, cleanup, waitFor, fireEvent, act } from '@testing-library/react';
 
 vi.mock('../../services/analytics', () => ({ trackEvent: vi.fn(), initAnalytics: vi.fn() }));
 vi.stubEnv('VITE_SUPABASE_URL', '');
@@ -331,6 +331,23 @@ describe('institution_admin — profile modal: logo upload + unique controls (M9
     const logoField = document.querySelector('#profile-field-18') as HTMLInputElement;
     log('logo field now:', logoField.value.slice(0, 40));
     expect(logoField.value).toMatch(/^data:image\/png/);
+
+    // The profile modal used to be a way around the onboarding validation:
+    // type any string into the contact email, press Save, done.
+    const saveBtn = Array.from(document.querySelectorAll('button')).find((b) =>
+      /Save Changes/.test(b.textContent || '')
+    )!;
+    fireEvent.change(document.querySelector('#profile-field-22')!, { target: { value: 'office-at-apex' } });
+    fireEvent.click(saveBtn);
+    await waitFor(() => expect(document.body.textContent).toMatch(/valid contact email/i), { timeout: 10000 });
+    log('bad save ->', (document.body.textContent || '').match(/Please enter a valid contact email[^.]*\./)?.[0]);
+    const alert = document.querySelector('[role="alert"]');
+    expect(alert?.textContent || '').toMatch(/valid contact email/i);
+
+    fireEvent.change(document.querySelector('#profile-field-22')!, { target: { value: 'office@apex.in' } });
+    fireEvent.click(saveBtn);
+    await waitFor(() => expect(document.querySelector('[role="alert"]')).toBeNull(), { timeout: 10000 });
+    log('good save accepted, alert cleared');
   }, 300000);
 });
 
@@ -605,5 +622,67 @@ describe('teacher — an independent teacher is never shown a borrowed campus', 
       log('batches tab:', (document.body.textContent || '').match(/You are not attached to an institution/)?.[0]);
       expect(document.body.textContent).toMatch(/Independent \(no institution\)/);
     }
+  }, 300000);
+});
+
+describe('institution_admin — the student side of the link stays truthful', () => {
+  it('enrolment stamps the student, and removal clears the claim', async () => {
+    await signupConfirmed('institution_admin', 'link.admin@example.com', 'Vikram Admin');
+
+    const auth = await import('../../services/authService');
+    const stu = await auth.signup({
+      email: 'link.student@example.com',
+      password: PASSWORD,
+      name: 'Riya Student',
+      role: 'student',
+      accountType: 'independent',
+      targetExam: 'JEE Main',
+    });
+    await auth.verifyEmailOtp('link.student@example.com', stu.devOtp as string);
+    const signedIn = await auth.signin('link.student@example.com', PASSWORD);
+    const studentId = signedIn.user?.schoolConnectId || '';
+    expect(studentId).toMatch(/^SC-STU-/);
+
+    const stored = () => {
+      const registry = JSON.parse(localStorage.getItem('sc_demo_accounts') || '{}') as Record<
+        string,
+        { profile?: { institutionId?: string; institutionName?: string; enrolledBatches?: string[] } }
+      >;
+      return registry['link.student@example.com']?.profile || {};
+    };
+    log('before enrol:', JSON.stringify({ id: stored().institutionId, name: stored().institutionName }));
+    expect(stored().institutionId || '').toBe('');
+
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+
+    const buttonByText = (re: RegExp) =>
+      Array.from(document.querySelectorAll('button')).find((x) => re.test((x.textContent || '').trim()));
+    fireEvent.click(buttonByText(/Create New Batch/)!);
+    const nameInput = await screen.findByPlaceholderText(/JEE 2027 Target 99\+ Alpha/i);
+    fireEvent.change(nameInput, { target: { value: 'Link Batch' } });
+    fireEvent.click(buttonByText(/^Create Batch$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/Batch .Link Batch. created/), { timeout: 10000 });
+
+    fireEvent.change(screen.getByPlaceholderText(/Student ID/i), { target: { value: studentId } });
+    fireEvent.click(buttonByText(/^Enroll Student$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/Enrolled .* into Link Batch/), { timeout: 10000 });
+    await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
+    log('after enrol :', JSON.stringify({ id: stored().institutionId, batches: stored().enrolledBatches?.length }));
+    expect(stored().institutionId || '').not.toBe('');
+    expect((stored().enrolledBatches || []).length).toBe(1);
+
+    // Remove them: the roster row goes, and so must the student's own claim.
+    fireEvent.click(buttonByText(/^Enrolled Students \(\d+\)$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/Student Name & ID/), { timeout: 10000 });
+    fireEvent.click(buttonByText(/^Remove$/)!);
+    fireEvent.click(buttonByText(/^Yes, remove$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/removed from Link Batch/), { timeout: 10000 });
+    await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
+    log('after removal:', JSON.stringify({ id: stored().institutionId, name: stored().institutionName, batches: stored().enrolledBatches }));
+    expect(stored().enrolledBatches || []).toEqual([]);
+    expect(stored().institutionId || '').toBe('');
+    expect(stored().institutionName || '').toBe('');
   }, 300000);
 });

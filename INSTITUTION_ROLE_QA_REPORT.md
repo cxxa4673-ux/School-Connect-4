@@ -680,6 +680,15 @@ Har fix ke saath ek runtime/unit proof hai — ab koi bhi claim sirf code-padhh 
 | 🟡 **L12** | Exam/Class manager me naam ki koi length limit nahi (dropdowns har account me dikhte hain) | `ENTRY_MAX = 60` guard (input pe `maxLength` pehle se tha) | static |
 | 🟡 **L13** | `+ Schedule Institute Test` CTA admin ko platform-wide Test Series me chhod deta tha, wapas aane ka koi raasta nahi (aur label bhi jhootha tha — kuch "schedule" nahi hota) | Label ab honest `+ Open Test Series` + tooltip jo batata hai ki publish karne ke baad campus report me aa jayega | static |
 
+### 10.1e Fourth pass — cross-account truthfulness
+
+| # | Kya tha | Fix | Proof |
+|---|---|---|---|
+| 🔴 **C9** | **Unenrol ke baad bhi student ki profile “Enrolled at <school>” dikhati thi** — `removeStudentFromInstitution` sirf admin ka roster row hatata tha; student ka `profiles.institution_id` / `institution_name` waise hi rehta tha (RLS ke chalte client likh hi nahi sakta) | Naya `POST /api/institution/unenroll` (service-role write, admin + ownership + enrolled check) aur local-mode mirror me `institutionId` / `institutionName` clear jab koi batch bache hi na | naya test: `after removal: {"id":"","name":"","batches":[]}` |
+| 🔴 **C10** | Agar koi account **pehle independent** bana ho aur baad me institution_admin bane (onboarding / dev role switcher), to uski institution **“Independent Candidate” placeholder** (`id: 'indep'`) reh jaati thi → uske sare students `indep` se stamp hote, jo har aise account ke liye same hai (schools aapas me mix) | Institution isolation effect ab `currentUser.role` / `accountType` pe bhi depend karta hai, to role badalte hi sahi record scaffold hota hai | probe: student-turned-admin ab `inst_user_<uid>` pata hai, `indep` nahi |
+| 🟠 **M15** | Profile modal **onboarding validation ka bypass** tha — contact email me kuch bhi type karke Save kar do | `validateInstitutionDraft()`: sirf **jin fields me badlav hua** unki email / phone / year / name check; error `role="alert"` me dikhta hai aur save block | `bad save -> Please enter a valid contact email…` · theek karne ke baad alert clear |
+| 🟡 **L14** | Roster me `status` (enrolled date) calculate hota tha par **kabhi dikhaya hi nahi jata** (dead data), aur `<th>` me `scope` nahi tha | Naya sortable **“Enrolled”** column + `scope="col"` | test + static |
+
 ### 10.2 Naye tests (regression-proof)
 
 ```bash

@@ -177,6 +177,8 @@ export const ProfileModal: React.FC = () => {
   // the only way to set a logo was pasting an external URL by hand.
   const [uploadBusy, setUploadBusy] = useState<'' | 'logo' | 'banner'>('');
   const [uploadMsg, setUploadMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  /** Validation error that blocks a save — a silent no-op is worse than a message. */
+  const [editError, setEditError] = useState<string | null>(null);
   const handleBrandImageUpload = async (
     field: 'logo' | 'banner',
     file: File | null | undefined
@@ -233,6 +235,7 @@ export const ProfileModal: React.FC = () => {
     if (!isProfileModalOpen) return;
     setDraft(currentUser);
     setInstDraft(institution);
+    setEditError(null);
     setIsEditing(false);
     setSavedFlash(false);
   }, [isProfileModalOpen, currentUser.id]);
@@ -323,9 +326,50 @@ export const ProfileModal: React.FC = () => {
     }));
   };
 
+  /**
+   * The institution record is what students and parents are told to contact, so
+   * it gets the same checks the onboarding wizard applies — the profile modal
+   * used to be a way around them (type any string, press Save, done).
+   */
+  const validateInstitutionDraft = (): string | null => {
+    // Only the fields this save actually touches are checked: saving a banner
+    // during setup must not be blocked because the school has no name yet.
+    const changed = changedFields(instDraft, editBase.current.institution) as Partial<Institution>;
+    if ('contactEmail' in changed) {
+      const email = (instDraft.contactEmail || '').trim();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        return 'Please enter a valid contact email for the institution (e.g. office@institution.in).';
+      }
+    }
+    if ('contactPhone' in changed) {
+      const phone = (instDraft.contactPhone || '').trim();
+      if (phone && !/^[+]?[0-9][0-9\s-]{7,14}$/.test(phone)) {
+        return 'Please enter a valid contact phone number (10-15 digits), or leave it empty.';
+      }
+    }
+    if ('establishedYear' in changed) {
+      const year = instDraft.establishedYear || 0;
+      if (year && (year < 1800 || year > new Date().getFullYear())) {
+        return `Established year must be between 1800 and ${new Date().getFullYear()}.`;
+      }
+    }
+    if ('name' in changed && !(instDraft.name || '').trim()) {
+      return 'The institution needs a name.';
+    }
+    return null;
+  };
+
   const handleSave = () => {
     if (!dirty) return;
     const institutionChanged = isAdmin && JSON.stringify(instDraft) !== JSON.stringify(editBase.current.institution);
+    if (institutionChanged) {
+      const problem = validateInstitutionDraft();
+      if (problem) {
+        setEditError(problem);
+        return;
+      }
+    }
+    setEditError(null);
     setSavedInstitution(institutionChanged);
     setSavedVersions({ profile: getWriteVersion(`currentUser:${currentUser.id}`), institution: getWriteVersion(`institution:${institution.id}`) });
     updateUserProfile(changedFields(draft, editBase.current.profile));
@@ -1352,6 +1396,11 @@ export const ProfileModal: React.FC = () => {
                 </div>
               )}
 
+              {editError && (
+                <p role="alert" className="pt-1 text-[11px] text-rose-300">
+                  {editError}
+                </p>
+              )}
               <div className="flex items-center gap-2 pt-1">
                 <button
                   type="button"

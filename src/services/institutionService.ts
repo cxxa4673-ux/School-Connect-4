@@ -69,6 +69,20 @@ async function postJson(
  * visible in the campus roster and CBT analytics.
  */
 /**
+ * Remove an enrolled student: drops the batch (and, when no batch is left, the
+ * institution link) from the student's own `profiles` row. RLS keeps that row
+ * owner-only, so it needs the server's service role.
+ */
+export function unenrollStudentOnServer(
+  studentCode: string,
+  institutionId: string,
+  batchId: string,
+  profile?: Record<string, unknown> | null
+): Promise<InstitutionEnrollResult> {
+  return postJson('/api/institution/unenroll', { studentCode, institutionId, batchId }, profile);
+}
+
+/**
  * Move an already-enrolled student from one batch to another: updates the
  * student's own `profiles.enrolled_batches` (RLS keeps that row owner-only, so
  * it needs the server's service role, same as enrollment).

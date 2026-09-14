@@ -49,7 +49,7 @@ import { requestParentLink, respondParentLink, cancelParentLink, unlinkParentLin
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService } from '../services/notificationService';
 import { adoptServerSessionFor } from '../services/authService';
-import { enrollStudentOnServer, moveStudentOnServer } from '../services/institutionService';
+import { enrollStudentOnServer, moveStudentOnServer, unenrollStudentOnServer } from '../services/institutionService';
 import { syncViewToUrl, viewFromUrl } from '../lib/viewRoute';
 import { sendAIChatMessage } from '../services/aiService';
 import { validateLinkedId } from '../lib/validate';
@@ -1081,7 +1081,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         });
       }
     }
-  }, [currentUser.id]);
+    // `accountType` / `role` are part of the identity this effect scopes for:
+    // a user who signed up as an independent candidate and later became an
+    // institution admin (onboarding, or the dev role switcher) kept the
+    // "Independent Candidate" placeholder as their institution. Every student
+    // they enrolled was then stamped with that placeholder id ('indep'), which
+    // is shared by every such account.
+  }, [currentUser.id, currentUser.role, currentUser.accountType]);
 
   // Sync to local storage (user-scoped for real users, shared keys for demo testing)
   useEffect(() => saveLocal('currentUser', currentUser), [currentUser]);
@@ -4075,14 +4081,27 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         b.id === row.batchId ? { ...b, studentCount: Math.max(0, (b.studentCount || 0) - 1) } : b
       ),
     }));
-    // Best effort: drop the batch from the student's own profile so their
-    // account no longer claims to be enrolled here.
+    // Best effort: drop the batch from the student's own profile — and, when
+    // they have no batch left here, the institution link itself. Without the
+    // second half the student's dashboard kept saying "Enrolled at <school>"
+    // long after the admin had removed them.
     try {
-      if (getStorageModeFromConfig() !== 'supabase') {
+      if (getStorageModeFromConfig() === 'supabase') {
+        void unenrollStudentOnServer(
+          cleanId,
+          institution.id,
+          row.batchId,
+          currentUser as unknown as Record<string, unknown>
+        ).catch((err) => {
+          console.warn('[institution] could not unlink the student profile:', (err as Error)?.message);
+        });
+      } else {
         const local = findLocalProfileBySchoolConnectId(cleanId);
         if (local) {
+          const remaining = (local.enrolledBatches || []).filter((b) => b !== row.batchId);
           patchLocalProfileById(local.id, {
-            enrolledBatches: (local.enrolledBatches || []).filter((b) => b !== row.batchId),
+            enrolledBatches: remaining,
+            ...(remaining.length === 0 ? { institutionId: '', institutionName: '' } : {}),
           });
         }
       }

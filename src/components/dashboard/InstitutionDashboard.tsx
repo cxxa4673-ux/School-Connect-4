@@ -149,6 +149,8 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
         return (row.testsValue as number | null) ?? null;
       case 'lastActive':
         return String(row.lastActiveTs || '');
+      case 'enrolled':
+        return String(row.enrolledTs || '');
       case 'batch':
         return String(row.batch || '').toLowerCase();
       default:
@@ -516,7 +518,10 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       testsValue: mine.length > 0 ? mine.length : null,
       lastActive: last ? new Date(last).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '—',
       lastActiveTs: last || '',
-      status: r.enrolledAt ? `Enrolled ${new Date(r.enrolledAt).toLocaleDateString()}` : 'Active',
+      status: r.enrolledAt
+        ? new Date(r.enrolledAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: '2-digit' })
+        : '—',
+      enrolledTs: r.enrolledAt || '',
       canRemove: true,
     };
   });
@@ -528,6 +533,8 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
           batchId: '',
           canRemove: false,
           accuracyValue: Number.parseInt(String(s.accuracy), 10) || null,
+          status: 'Showcase',
+          enrolledTs: '',
           testsValue: typeof s.testsTaken === 'number' ? s.testsTaken : null,
           lastActiveTs: '',
         }))
@@ -1515,11 +1522,13 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                       { key: 'accuracy', label: 'Avg Accuracy' },
                       { key: 'tests', label: 'Tests Taken' },
                       { key: 'lastActive', label: 'Last Active' },
+                      { key: 'enrolled', label: 'Enrolled' },
                     ].map((col) => {
                       const active = rosterSort.key === col.key;
                       return (
                         <th
                           key={col.key}
+                          scope="col"
                           className="py-2.5 px-3"
                           aria-sort={active ? (rosterSort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
                         >
@@ -1540,7 +1549,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                         </th>
                       );
                     })}
-                    <th className="py-2.5 px-3">Actions</th>
+                    <th scope="col" className="py-2.5 px-3">Actions</th>
                   </tr>
                 </thead>
                 {/* ✨ Animation: student rows stagger in one-by-one (0.1s, slide from left) */}
@@ -1562,6 +1571,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                       <td className="py-3 px-3 font-bold text-emerald-400">{stu.accuracy}</td>
                       <td className="py-3 px-3 font-mono text-purple-400">{stu.testsTaken}</td>
                       <td className="py-3 px-3 text-slate-300">{stu.lastActive}</td>
+                      <td className="py-3 px-3 text-slate-400 text-[11px]">{stu.status}</td>
                       <td className="py-3 px-3">
                         {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
                         <div className="flex flex-wrap items-center gap-1.5">

@@ -5149,6 +5149,100 @@ app.post('/api/institution/move', requireAppAuth, institutionLimiter, async (req
   }
 });
 
+// POST /api/institution/unenroll
+//
+// The other half of removing a row from the roster. The admin's roster is
+// theirs to write, but the STUDENT's profile then still said
+// "Enrolled at <school>" forever — `profiles.institution_id` is owner-only, so
+// clearing it goes through the service role, exactly like enroll/move.
+//
+// Same authorization shape: caller must be an institution_admin, must own the
+// institution and the student must currently be linked to it. When the student
+// has no batch left here, the institution link itself is dropped.
+// ---------------------------------------------------------------------------
+app.post('/api/institution/unenroll', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Removing a student is not available on this server right now. Please try again later.',
+        ...deployerDetail(req, 'institution-unenroll', 'SUPABASE_SERVICE_ROLE_KEY is not set.'),
+      });
+    }
+
+    const studentCode = sanitizeString(req.body?.studentCode, 20).toUpperCase();
+    const institutionId = sanitizeString(req.body?.institutionId, 120);
+    const batchId = sanitizeString(req.body?.batchId, 120);
+    if (!studentCode || !institutionId) {
+      return res.status(400).json({
+        ok: false,
+        code: 'BAD_REQUEST',
+        message: 'studentCode and institutionId are required.',
+      });
+    }
+
+    const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '');
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    const { data: callerRow } = await supabase
+      .from('profiles')
+      .select('id,role,institution_id')
+      .eq('id', callerId)
+      .maybeSingle();
+    const caller = callerRow as { id?: string; role?: string; institution_id?: string | null } | null;
+    if (!caller || caller.role !== 'institution_admin') {
+      return res.status(403).json({ ok: false, code: 'NOT_AN_ADMIN', message: 'Only an institution admin can remove students.' });
+    }
+    if ((caller.institution_id || `inst_${callerId}`) !== institutionId) {
+      return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'You can only remove students from your own institution.' });
+    }
+
+    const { data: studentRows } = await supabase
+      .from('profiles')
+      .select('id,role,institution_id,enrolled_batches')
+      .eq('school_connect_id', studentCode)
+      .limit(1);
+    const student = (studentRows as unknown[] | null)?.[0] as
+      | { id?: string; role?: string; institution_id?: string | null; enrolled_batches?: string[] | null }
+      | undefined;
+    if (!student?.id) {
+      return res.status(404).json({ ok: false, code: 'STUDENT_NOT_FOUND', message: `No account found with ID ${studentCode}.` });
+    }
+    if ((student.institution_id || '') !== institutionId) {
+      return res.status(409).json({
+        ok: false,
+        code: 'NOT_ENROLLED',
+        message: `${studentCode} is not enrolled in your institution.`,
+      });
+    }
+
+    const batches = (Array.isArray(student.enrolled_batches) ? student.enrolled_batches : []).filter(
+      (b) => b && b !== batchId
+    );
+    const { error } = await supabase
+      .from('profiles')
+      .update({
+        // No batch left here ⇒ the student is no longer this school's student,
+        // and their dashboard must stop saying "Enrolled at …".
+        institution_id: batches.length ? institutionId : null,
+        institution_name: batches.length ? undefined : null,
+        enrolled_batches: batches,
+      })
+      .eq('id', student.id);
+    if (error) {
+      console.error('[institution-unenroll] persist failed:', (error as { message?: string }).message);
+      return res.status(500).json({ ok: false, code: 'PERSIST_FAILED', message: 'Could not save the removal. Please retry.' });
+    }
+    return res.json({ ok: true, code: 'UNENROLLED', message: `${studentCode} removed from your institution.` });
+  } catch (err: unknown) {
+    console.error('[institution-unenroll] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'UNENROLL_FAILED', message: 'Could not remove the student. Please retry.' });
+  }
+});
+
 app.post('/api/tests/:testId/start', async (req: Request, res: Response) => {
   try {
     const testId = sanitizeString(req.params.testId, 120);
