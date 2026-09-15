@@ -29,7 +29,10 @@ export const DailyChallenges: React.FC = () => {
         dailyGoals.filter((g) => g.isDone && g.date).map((g) => String(g.date).slice(0, 10))
       );
       if (!done.size) return 0;
-      const k = (d: Date) => d.toISOString().slice(0, 10);
+      // Local day keys everywhere: the goals are stored under `localDayKey`
+      // (see DailyGoalsTracker), so a UTC key here counted a goal completed
+      // after 5:30 AM IST as belonging to the previous day and broke the run.
+      const k = (d: Date) => localDayKey(d);
       let run = 0;
       const c = new Date();
       if (!done.has(k(c))) c.setDate(c.getDate() - 1);

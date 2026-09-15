@@ -109,6 +109,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     if (!newQuestionText) return;
 
     const isNumerical = newQuestionType === 'numerical';
+    // Guarded parse: Number('') is 0 but Number('abc') is NaN, and a NaN
+    // tolerance makes every submission wrong no matter what the student typed.
+    const parsedTolerance = Number(numericalTolerance.replace(',', '.'));
+    const safeTolerance = Number.isFinite(parsedTolerance) ? Math.max(0, parsedTolerance) : 0;
     // MCQ/assertion need all 4 options; numerical needs a numeric answer.
     if (!isNumerical && (!opt1 || !opt2 || !opt3 || !opt4)) return;
     if (isNumerical && numericalAnswer.trim() === '') return;
@@ -121,7 +125,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       options: isNumerical ? [] : [opt1, opt2, opt3, opt4],
       correctOptionIndex: isNumerical ? 0 : correctIdx,
       numericalAnswer: isNumerical ? Number(numericalAnswer) : undefined,
-      numericalTolerance: isNumerical ? Number(numericalTolerance || '0') : undefined,
+      numericalTolerance: isNumerical ? safeTolerance : undefined,
     });
     if (!check.valid) {
       setSavedMsg(check.message);
@@ -142,7 +146,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       options: isNumerical ? [] : [opt1, opt2, opt3, opt4],
       correctOptionIndex: isNumerical ? 0 : correctIdx,
       numericalAnswer: isNumerical ? Number(numericalAnswer) : undefined,
-      numericalTolerance: isNumerical ? Number(numericalTolerance || '0') : undefined,
+      numericalTolerance: isNumerical ? safeTolerance : undefined,
       explanation,
       formulaUsed,
       difficulty,

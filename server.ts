@@ -616,6 +616,50 @@ const loginOtpVerifyLimiter = makeLimiter(
   otpBodyKey
 );
 
+// Pass-5 (whole-app audit) — endpoints that were only covered by the shared
+// 60-req/min /api/ budget (or, for /download*, by nothing at all):
+//
+//   • /api/tests/:testId/start is public by design (question text is the
+//     product), but it is also the cheap way to walk the entire question bank,
+//     so it gets its own budget instead of eating the shared one.
+//   • /download + /download/file are NOT mounted under /api/, so the generic
+//     limiter never touched them — and /download/file zips the whole working
+//     tree per request, which is a one-line DoS when source download is on.
+//   • the mail-sending auth routes (forgot-password, resend-verification) cost
+//     money per hit and can be pointed at a third party's address, so they are
+//     capped per IP+address on top of the per-email cooldown inside the handler.
+const testStartLimiter = makeLimiter(
+  'rl:tstart',
+  60 * 1000,
+  20,
+  'Too many test starts from this address. Please wait a minute and try again.'
+);
+const downloadLimiter = makeLimiter(
+  'rl:download',
+  5 * 60 * 1000,
+  5,
+  'Too many archive downloads. Please wait a few minutes and try again.'
+);
+/** IP + target address, so one bad actor cannot exhaust a shared NAT's budget
+ *  and rotating the address does not buy a fresh bucket. */
+function mailBodyKey(req: Request): string {
+  const id = String((req.body as { email?: unknown } | undefined)?.email || '').trim().toLowerCase().slice(0, 160);
+  return `${ipKeyGenerator((req.ip || req.socket.remoteAddress) as string)}:${id}`;
+}
+const authMailLimiter = makeLimiter(
+  'rl:authmail',
+  5 * 60 * 1000,
+  5,
+  'Too many mail requests for this address. Please wait a few minutes and try again.',
+  mailBodyKey
+);
+const accountDeleteLimiter = makeLimiter(
+  'rl:accdel',
+  5 * 60 * 1000,
+  10,
+  'Too many account-deletion requests. Please wait a few minutes and try again.'
+);
+
 // M3 — AI routes burn paid quota, so on any deployment that HAS user auth they
 // require a signed-in user (abuse is then attributable + per-user-capped).
 // Deployments without Supabase configured (local demo) keep working under the
@@ -2002,7 +2046,7 @@ const DOWNLOAD_IGNORE = [
 // attachment just silently does nothing. The page pulls these bytes as a blob
 // and triggers the save itself, which is a same-origin, user-visible download
 // and therefore allowed.
-app.get('/download/file', (req: Request, res: Response) => {
+app.get('/download/file', downloadLimiter, (req: Request, res: Response) => {
   if (!SOURCE_DOWNLOAD_ENABLED) {
     return res.status(404).json({ error: 'Not Found', message: 'Resource not available.' });
   }
@@ -2141,7 +2185,7 @@ const DOWNLOAD_PAGE = `<!doctype html>
 </html>
 `;
 
-app.get('/download', (req: Request, res: Response) => {
+app.get('/download', downloadLimiter, (req: Request, res: Response) => {
   if (!SOURCE_DOWNLOAD_ENABLED) {
     return res.status(404).json({ error: 'Not Found', message: 'Resource not available.' });
   }
@@ -2990,7 +3034,7 @@ const resetPermitStore = makeSharedStore<ResetPermitEntry>('permit:reset', 15 * 
 // H6: no sweep intervals — expiry is enforced by store TTL + at read time, and
 // an un-unref'd interval would keep a serverless function from ever draining.
 
-app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
+app.post('/api/auth/forgot-password', authMailLimiter, async (req: Request, res: Response) => {
   try {
     const { email } = req.body || {};
     const cleanEmail = String(email || '').trim().toLowerCase();
@@ -4021,7 +4065,7 @@ app.post('/api/auth/verify-login-otp', loginOtpVerifyLimiter, async (req: Reques
 });
 
 // 3. Resend Confirmation Email
-app.post('/api/auth/resend-verification', async (req: Request, res: Response) => {
+app.post('/api/auth/resend-verification', authMailLimiter, async (req: Request, res: Response) => {
   try {
     const { email } = req.body || {};
     const cleanEmail = String(email || '').trim().toLowerCase();
@@ -4163,7 +4207,7 @@ async function ownedDeleteContacts(userId: string, authEmail?: string): Promise<
 }
 
 // 1. Send the deletion OTP to the account's OWN email/phone.
-app.post('/api/auth/delete-account/send-code', async (req: Request, res: Response) => {
+app.post('/api/auth/delete-account/send-code', accountDeleteLimiter, async (req: Request, res: Response) => {
   try {
     const user = await authedDeleteUser(req, res);
     if (!user) return;
@@ -4372,7 +4416,7 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
 });
 
 // 2. Verify the deletion OTP → mint a single-use deletion permit.
-app.post('/api/auth/delete-account/verify-code', async (req: Request, res: Response) => {
+app.post('/api/auth/delete-account/verify-code', accountDeleteLimiter, async (req: Request, res: Response) => {
   try {
     const user = await authedDeleteUser(req, res);
     if (!user) return;
@@ -4419,7 +4463,7 @@ app.post('/api/auth/delete-account/verify-code', async (req: Request, res: Respo
 // 3. Verify the current password → mint a single-use deletion permit.
 // (For accounts that signed in with email + password. OAuth/phone-only accounts
 // use the OTP path above instead.)
-app.post('/api/auth/delete-account/verify-password', async (req: Request, res: Response) => {
+app.post('/api/auth/delete-account/verify-password', accountDeleteLimiter, async (req: Request, res: Response) => {
   try {
     const user = await authedDeleteUser(req, res);
     if (!user) return;
@@ -4464,7 +4508,7 @@ app.post('/api/auth/delete-account/verify-password', async (req: Request, res: R
 
 // 4. Burn a deletion permit and wipe the account — every owned row, the profile
 // row, uploaded files, and finally the auth user itself.
-app.delete('/api/auth/account', async (req: Request, res: Response) => {
+app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: Response) => {
   try {
     const user = await authedDeleteUser(req, res);
     if (!user) return;
@@ -5243,7 +5287,7 @@ app.post('/api/institution/unenroll', requireAppAuth, institutionLimiter, async 
   }
 });
 
-app.post('/api/tests/:testId/start', async (req: Request, res: Response) => {
+app.post('/api/tests/:testId/start', testStartLimiter, async (req: Request, res: Response) => {
   try {
     const testId = sanitizeString(req.params.testId, 120);
     // Public metadata only, so the anon key is enough (see getSupabaseAnonRest).

@@ -689,6 +689,23 @@ Har fix ke saath ek runtime/unit proof hai — ab koi bhi claim sirf code-padhh 
 | 🟠 **M15** | Profile modal **onboarding validation ka bypass** tha — contact email me kuch bhi type karke Save kar do | `validateInstitutionDraft()`: sirf **jin fields me badlav hua** unki email / phone / year / name check; error `role="alert"` me dikhta hai aur save block | `bad save -> Please enter a valid contact email…` · theek karne ke baad alert clear |
 | 🟡 **L14** | Roster me `status` (enrolled date) calculate hota tha par **kabhi dikhaya hi nahi jata** (dead data), aur `<th>` me `scope` nahi tha | Naya sortable **“Enrolled”** column + `scope="col"` | test + static |
 
+### 10.1f Fifth pass — poori app ka audit (sirf institution role nahi)
+
+| # | Kya mila | Kahan | Fix |
+|---|---|---|---|
+| 🔴 **H1** | **`/download` aur `/download/file` pe koi rate limit hi nahi thi** — ye `/api/` ke neeche mount nahi hain, isliye generic `app.use('/api/', rateLimiter)` in par kabhi chala hi nahi. `/download/file` har request pe poori working tree ko zip karta hai (ek line ka DoS) | `server.ts` | Naya `downloadLimiter` (5 request / 5 min) dono routes par |
+| 🔴 **H2** | `POST /api/tests/:testId/start` public-by-design hai, par uska apna koi budget nahi tha — shared 60/min allowance se poora question bank ghoom kar scrape ho sakta tha | `server.ts` | `testStartLimiter` (20/min) |
+| 🟠 **H3** | `POST /api/auth/forgot-password` + `/resend-verification` paid mail bhejte hain caller ke diye hue address par; sirf shared IP budget tha | `server.ts` | `authMailLimiter` — IP **+ address** dono se keyed (5 / 5 min), taaki ek bura actor shared NAT ka budget khatam na kare aur address ghumane se naya bucket na mile |
+| 🟠 **H4** | Account-delete routes (`send-code` / `verify-code` / `verify-password` / `DELETE /api/auth/account`) bina kisi apne limit ke the | `server.ts` | `accountDeleteLimiter` (10 / 5 min) |
+| 🔴 **D1** | **Daily challenges UTC date use karte the** (`toISOString().slice(0,10)`) jabki Pomodoro stats **LOCAL** day key pe save hote hain → IST (UTC+5:30) me challenges subah 5:30 baje badalte the, aur raat 12:00–5:30 ke beech focus minutes hamesha 0 dikh te the (Deep Focus kabhi complete hi nahi hota) | `src/lib/dailyChallenges.ts` | `todayKey()` ab local date banata hai |
+| 🔴 **D2** | **Total XP/Coins har roz midnight ko 0 ho jate the** (state discard ho jati thi jab date match na kare) | `src/lib/dailyChallenges.ts` | `lifetimeXp` / `lifetimeCoins` carry-forward; `totalXp = lifetime + aaj` |
+| 🔴 **D3** | **Kamaya hua XP sirf ek render ke liye dikhta tha**, agle render me 0 — `saveState(state)` wo `state` likhta tha jiska `xp` kabhi update hi nahi hua tha (sirf local variable badhta tha) | `src/lib/dailyChallenges.ts` | `state.xp` / `state.coins` assign, aur poore pass me ek hi write |
+| 🟡 **D4** | Streak count bhi UTC key se hota tha jabki goals local key pe store hote hain → subah 5:30 se pehle kiya gaya goal pichhle din ka count hota tha | `src/components/dashboard/DailyChallenges.tsx` | `localDayKey()` |
+| 🟠 **T1** | Teacher numerical question me **tolerance `NaN` ban sakta tha** (garbage input) — `NaN < 0` false hai to validation pass kar jata tha, aur `Math.abs(ans - x) <= NaN` hamesha false → **sahi answer kabhi match hi nahi hota** | `src/lib/validate.ts`, `TeacherDashboard.tsx` | `Number.isFinite` check + guarded parse (`Number.isFinite(t) ? Math.max(0,t) : 0`) |
+
+Naye tests: `src/server/__tests__/routeHardening.test.ts` (route scan — koi bhi naya unthrottled public route aaye to fail),
+`src/lib/__tests__/dailyChallenges.test.ts` (5 tests), `src/lib/__tests__/validate.test.ts` (+6 tests).
+
 ### 10.2 Naye tests (regression-proof)
 
 ```bash
