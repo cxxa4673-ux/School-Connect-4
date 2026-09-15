@@ -35,6 +35,36 @@ export interface UploadResult {
   error?: string;
 }
 
+/** Branding images (avatar / institution logo / banner) are smaller than chat
+ *  attachments and must be images — a PDF logo makes no sense. */
+const MAX_IMAGE_BYTES = 2 * 1024 * 1024; // 2MB
+
+/** Client-side validation for a branding image. Null when the file is OK. */
+export function validateImageFile(file: File | null | undefined): string | null {
+  if (!file) return 'No file selected.';
+  if (!file.type.startsWith('image/')) {
+    return 'Please choose an image file (PNG, JPG, WEBP or SVG).';
+  }
+  if (file.size > MAX_IMAGE_BYTES) {
+    return `Image is larger than ${Math.round(MAX_IMAGE_BYTES / (1024 * 1024))}MB. Please choose a smaller file.`;
+  }
+  return null;
+}
+
+/**
+ * Upload a branding image (profile avatar, institution logo, institution
+ * banner). Supabase mode → `/api/uploads`; local/demo mode → a local data-URL
+ * preview, so the control still works with no backend.
+ */
+export async function uploadImageFile(file: File): Promise<UploadResult> {
+  const invalid = validateImageFile(file);
+  if (invalid) return { ok: false, error: invalid };
+  const res = await uploadChatFile(file);
+  return res.ok && res.url
+    ? { ok: true, url: res.url }
+    : { ok: false, error: res.error || 'Upload failed. Please try again.' };
+}
+
 /** Read a file as a data URL (demo-mode preview for images). */
 function readAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {

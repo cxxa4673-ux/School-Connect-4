@@ -283,19 +283,51 @@ describe('Teacher account — Phase 4: profile, preferences, sign-out, deletion'
     await act(async () => { await new Promise((r) => setTimeout(r, 400)); });
     const text = (document.body.textContent || '').replace(/\s+/g, ' ');
     if (/Notification Preferences/i.test(text)) {
-      const boxes = Array.from(document.querySelectorAll('input[type=checkbox]'));
+      const boxes = Array.from(document.querySelectorAll('input[type=checkbox]')) as HTMLInputElement[];
       count('prefs:checkboxes', boxes.length);
       if (!boxes.length) record({ severity: 'major', area: 'preferences', view: 'profile-modal', title: '"Notification Preferences" heading renders but there are no toggles under it', detail: 'Nothing to switch on or off.' });
-      for (const b of boxes.slice(0, 6)) {
-        const before = (b as HTMLInputElement).checked;
+
+      // A DISABLED toggle is not a broken toggle. Some rows here are disabled on
+      // purpose because nothing in the app consumes that preference — NH2 did it
+      // for the parent attendance alert ("no attendance data source exists
+      // anywhere in the app") and the teacher rows follow the same rule, since
+      // notifyParentEvent gates the PARENT's profile and no code reads a
+      // teacher's. Clicking one and reporting "does not switch" blames the
+      // product for being honest. What a disabled control MUST do is say why, so
+      // that is what gets asserted instead.
+      const enabled = boxes.filter((b) => !b.disabled);
+      const disabled = boxes.filter((b) => b.disabled);
+      count('prefs:enabled', enabled.length);
+      count('prefs:disabled', disabled.length);
+
+      for (const b of enabled.slice(0, 6)) {
+        const before = b.checked;
         fireEvent.click(b);
         await act(async () => { await new Promise((r) => setTimeout(r, 120)); });
-        if ((b as HTMLInputElement).checked === before) {
+        if (b.checked === before) {
           record({ severity: 'major', area: 'unfillable-box', view: 'profile-modal', title: 'A notification toggle does not switch when clicked', detail: `checked stayed ${before}`, evidence: b.outerHTML.slice(0, 160) });
         }
       }
+
+      for (const b of disabled) {
+        const label = b.closest('label');
+        const why = (label?.getAttribute('title') || b.getAttribute('aria-label') || label?.textContent || '');
+        const explains = /not available yet|not wired yet|cannot fire|coming soon|unavailable/i.test(why);
+        if (explains) count('prefs:disabled-explained', 1);
+        else record({
+          severity: 'minor', area: 'preferences', view: 'profile-modal',
+          title: 'A disabled notification toggle does not say why it is disabled',
+          detail: 'A switch that cannot work is fine only if it says so — otherwise it reads as broken.',
+          evidence: (label?.outerHTML || b.outerHTML).slice(0, 200),
+        });
+      }
     } else {
-      record({ severity: 'minor', area: 'preferences', view: 'profile-modal', title: 'No "Notification Preferences" section for a teacher', detail: 'Teachers receive doubt notifications — there is no way to control them.' });
+      // Not currently reachable: teachers DO get this section, with honestly
+      // disabled rows. Kept as a guard, with the old wording corrected — it used
+      // to claim "teachers receive doubt notifications", which is not true (no
+      // code reads a teacher's notificationPrefs). The real complaint would be
+      // silence, not a missing control for alerts that exist.
+      record({ severity: 'minor', area: 'preferences', view: 'profile-modal', title: 'No "Notification Preferences" section for a teacher', detail: 'A teacher cannot tell which alerts exist or are planned. If none are wired, the section should say so rather than vanish.' });
     }
 
     // Theme toggle in the navbar

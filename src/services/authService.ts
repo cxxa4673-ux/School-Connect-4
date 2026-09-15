@@ -567,6 +567,17 @@ export function demoAccountExists(email: string): boolean {
 }
 
 /** Build a profile for a brand-new account. */
+/**
+ * F8: every signup used to get the SAME stock photo as their avatar — the
+ * chat list then showed an identical face for every user. Seed a DiceBear
+ * robot per identifier instead (same style the chat already uses), stable
+ * across sessions for the same account.
+ */
+export function defaultAvatarFor(seed: string): string {
+  const clean = seed.trim().toLowerCase() || 'schoolconnect';
+  return `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(clean)}`;
+}
+
 /** Build a profile for a brand-new account. */
 function buildProfile(p: SignupPayload, id?: string): UserProfile {
   const randomSuffix = Math.floor(1000 + Math.random() * 9000);
@@ -577,7 +588,7 @@ function buildProfile(p: SignupPayload, id?: string): UserProfile {
     role: p.role,
     accountType: p.accountType,
     schoolConnectId: `SC-${roleCode(p.role)}-${randomSuffix}`,
-    avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
+    avatar: defaultAvatarFor(p.email),
     targetExam: (p.targetExam || 'JEE Main') as ExamType,
     institutionName: p.institutionName,
     institutionId: p.accountType === 'institution' ? `SC-INS-${randomSuffix}` : undefined,
@@ -891,13 +902,22 @@ export async function signin(email: string, password: string): Promise<AuthResul
       try {
         const session = JSON.parse(sessionRaw);
         if (session?.mode === 'local' && session?.profile?.id === record.profile.id) {
-          await saveDemoAccount(cleanEmail, session.profile as UserProfile, password, record);
-          writeSession(JSON.stringify({ ...session, email: cleanEmail }));
-          await syncServerSession(session.profile as UserProfile, {
+          // NC1: NEVER blind-write the session profile over the registry. The
+          // session is a login-time snapshot that in-app edits never refresh
+          // (updateUserProfile writes memory + registry only), while the
+          // registry holds newer cross-tab / cross-account state — an accepted
+          // child link lives ONLY there. The old write-back silently destroyed
+          // accepted links on any same-account re-sign-in (both sides ended up
+          // with no record of the link). Merge with the registry winning, and
+          // refresh the session to the merged profile so it stops being stale.
+          const merged = { ...(session.profile as UserProfile), ...record.profile };
+          await saveDemoAccount(cleanEmail, merged, password, record);
+          writeSession(JSON.stringify({ ...session, profile: merged, email: cleanEmail }));
+          await syncServerSession(merged, {
             credentials: { email: cleanEmail, password },
             kind: 'signin',
           });
-          return { ok: true, user: session.profile as UserProfile };
+          return { ok: true, user: merged };
         }
       } catch {
         /* fall through to the stored profile */
@@ -944,7 +964,10 @@ export async function signin(email: string, password: string): Promise<AuthResul
       /* corrupt session → fall through */
     }
   }
-  return { ok: false, error: 'No matching demo account. Create one first.' };
+  // Generic on purpose. The old wording ("No matching demo account") both
+  // confirmed to a stranger that an email is NOT registered (user enumeration)
+  // and leaked internal demo terminology into production.
+  return { ok: false, error: 'Incorrect email or password. Please check and try again.' };
 }
 
 function profileNameFromGoogle(user: FirebaseGoogleUser): string {
@@ -1702,7 +1725,7 @@ export async function ensureProfile(
       role: ((userMetadata?.role as UserRole) || 'student'),
       accountType: ((userMetadata?.accountType as 'independent' | 'institution') || 'independent'),
       schoolConnectId: `SC-${roleCode(((userMetadata?.role as UserRole) || 'student'))}-${Math.floor(1000 + Math.random() * 9000)}`,
-      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
+      avatar: defaultAvatarFor(existingEmail || userId),
       targetExam: ((userMetadata?.targetExam as ExamType) || 'JEE Main'),
       createdAt: new Date().toISOString(),
     };
@@ -2564,6 +2587,60 @@ export function purgeLocalAccountRecords(profile: UserProfile): void {
     }
   }
   if (changed) writeDemoAccounts(accounts);
+}
+
+/**
+ * F5: scrub a departing account from every OTHER profile's link state.
+ *
+ * Deletion used to remove only the departing rows — the counterpart kept its
+ * accepted `sentChildRequests` entry + `linkedChildIds` code forever, so the
+ * parent mirror (which renders purely from link state and never re-validates
+ * existence) showed the deleted child as a ghost: 0% progress, chat to
+ * nobody. Returns how many counterpart rows were touched.
+ */
+export function purgeLinkCounterparts(profile: UserProfile): number {
+  const myCode = (profile.schoolConnectId || '').trim().toUpperCase();
+  const myId = profile.id;
+  if (!myCode && !myId) return 0;
+  const accounts = readDemoAccounts();
+  let touched = 0;
+  for (const [key, rec] of Object.entries(accounts)) {
+    const p = rec.profile;
+    if (!p || p.id === myId) continue;
+    let changed = false;
+    // Somebody's parent-side entries pointing at me as the child.
+    const sent = (p.sentChildRequests || []).filter((r) => {
+      const hit =
+        (r.childId || '').trim().toUpperCase() === myCode ||
+        (r.studentSchoolConnectId || '').trim().toUpperCase() === myCode;
+      if (hit) changed = true;
+      return !hit;
+    });
+    // Somebody's student-side incoming entries from/about me.
+    const incoming = (p.incomingChildRequests || []).filter((r) => {
+      const hit =
+        (myId !== '' && r.parentId === myId) ||
+        (r.parentSchoolConnectId || '').trim().toUpperCase() === myCode;
+      if (hit) changed = true;
+      return !hit;
+    });
+    // Roster codes.
+    const linked = (p.linkedChildIds || []).filter((c) => {
+      const hit = (c || '').trim().toUpperCase() === myCode;
+      if (hit) changed = true;
+      return !hit;
+    });
+    if (changed) {
+      accounts[key] = {
+        ...rec,
+        profile: { ...p, sentChildRequests: sent, incomingChildRequests: incoming, linkedChildIds: linked },
+        updatedAt: new Date().toISOString(),
+      };
+      touched++;
+    }
+  }
+  if (touched) writeDemoAccounts(accounts);
+  return touched;
 }
 
 /** Forget the pending sign-up payload (account-deletion hygiene). */

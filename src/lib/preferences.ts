@@ -478,8 +478,9 @@ export const setTheme = (theme: Theme) => preferencesManager.set('theme', theme)
 export const getFontSize = () => preferencesManager.getValue('fontSize');
 export const setFontSize = (size: FontSize) => preferencesManager.set('fontSize', size);
 
-export const getLanguage = () => preferencesManager.getValue('language');
-export const setLanguage = (lang: Language) => preferencesManager.set('language', lang);
+// F9: getLanguage/setLanguage removed — they were write-only placebos with
+// zero readers (no applyLanguage exists anywhere). The stored `language` key
+// stays in the schema untouched so existing persisted prefs keep parsing.
 
 export const getNotifications = () => preferencesManager.getValue('notifications');
 export const setNotifications = (notif: UserPreferences['notifications']) =>

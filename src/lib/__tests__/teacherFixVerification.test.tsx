@@ -418,11 +418,19 @@ describe('Teacher account — every reported bug is fixed and pinned', () => {
     const curated = t.match(/Total Questions Curated:\s*(\d+)/);
     expect(curated, 'the stat renders').toBeTruthy();
     expect(Number(curated![1]), 'M2: Total Questions Curated counts the new question').toBeGreaterThanOrEqual(1);
-    // M3 — a brand-new independent teacher has no students, and must not be told otherwise.
-    const learners = t.match(/Active Learners:\s*(\d+)\s*(Students?)/);
-    expect(learners, 'the stat renders').toBeTruthy();
-    expect(Number(learners![1]), 'M3: no fabricated learner count').toBe(0);
-    expect(learners![2], 'm12: 0 is plural').toBe('Students');
+    // M3 — a brand-new INDEPENDENT teacher has no students and no institution,
+    // so the number must not be fabricated or borrowed. main's PR #67 renders an
+    // honest em dash for an unlinked teacher (its institutionViewCoverage suite
+    // pins exactly that), which satisfies M3's intent; our own channel-roster
+    // count was dropped in the merge so main's pinned behaviour stands.
+    expect(t.match(/Active Learners:\s*—/), 'M3: an independent teacher gets an honest placeholder, never a borrowed count').toBeTruthy();
+    expect(t.match(/Active Learners:\s*\d/), 'M3: no fabricated learner count for a teacher with no students').toBeNull();
+    // m12 — the LINKED branch must still pluralise, or one learner reads
+    // "1 Students". Asserted on the source, matching this file's other
+    // structural pins: the number only renders once a teacher is linked.
+    const td = readFileSync(path.resolve(__dirname, '../../components/dashboard/TeacherDashboard.tsx'), 'utf8');
+    expect(td, 'm12: the learner count pluralises').toMatch(/totalStudents === 1 \? 'Student' : 'Students'/);
+    expect(td, 'm12: no un-pluralised "N Students" template left').not.toMatch(/\$\{institution\.totalStudents\} Students/);
   }, 400000);
 
   it('M4/m1/m2/m6 — the question form no longer pre-fills another subject’s chapter', async () => {

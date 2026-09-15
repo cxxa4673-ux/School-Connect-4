@@ -293,11 +293,17 @@ export const Sidebar: React.FC = () => {
           </div>
 
           {/* User Profile Card - opens the same profile modal as the navbar
-              avatar, so both entry points behave identically. */}
-          <div
+              avatar, so both entry points behave identically. Rendered as a
+              real <button> (it used to be a click-only <div>, which keyboard
+              and screen-reader users could not reach) and given its own
+              aria-label so it is not announced as a duplicate of the navbar
+              control (L3). */}
+          <button
+            type="button"
             onClick={() => setIsProfileModalOpen(true)}
-            className="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-600 flex items-center gap-2.5 cursor-pointer active:scale-[0.98] transition group"
+            className="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-600 flex items-center gap-2.5 cursor-pointer active:scale-[0.98] transition group w-full text-left"
             title="Edit Profile"
+            aria-label={`Edit profile for ${currentUser.name || 'your account'} (sidebar)`}
           >
             <div className="w-9 h-9 rounded-full overflow-hidden bg-slate-700 shrink-0 border border-cyan-400/40 group-hover:border-cyan-400 transition">
               <img src={avatarSrc(currentUser.avatar)} alt={currentUser.name} className="w-full h-full object-cover" />
@@ -316,7 +322,7 @@ export const Sidebar: React.FC = () => {
                 <span className="font-mono text-[9px] text-slate-300">{currentUser.schoolConnectId}</span>
               </div>
             </div>
-          </div>
+          </button>
 
         {/* 1. STUDENT ONLY NAVIGATION */}
         {currentUser.role === 'student' && (

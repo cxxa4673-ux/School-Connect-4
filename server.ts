@@ -59,6 +59,7 @@ import {
   type RedisLike,
 } from './src/server/core';
 import { requestLogger } from './src/server/logger';
+import type { AuthedRequest } from './src/server/expressTypes';
 import {
   isStudyTaskId,
   runFreeaiStudy,
@@ -72,6 +73,8 @@ import {
   hasAnyAiProvider,
 } from './src/server/aiProvider';
 import { jobQueue } from './src/server/queue';
+import { requestTimeout, extendTimeout } from './src/server/requestTimeout';
+import { setupGracefulShutdown } from './src/server/gracefulShutdown';
 import { normalizeExplanation, normalizeProgressReport, normalizeRevisionPlan } from './src/server/aiResponse';
 import { validate, purchaseBodyDto, type PurchaseBody } from './src/server/validation';
 import {
@@ -288,7 +291,7 @@ app.use((req: Request, res: Response, next: NextFunction) => {
   ) {
     return res.status(404).json({
       error: 'Not Found',
-      correlationId: (req as any).correlationId,
+      correlationId: (req as AuthedRequest).correlationId,
     });
   }
   next();
@@ -322,7 +325,7 @@ app.use((req: Request, _res: Response, next: NextFunction) => {
 app.use((req: Request, res: Response, next: NextFunction) => {
   const correlationId = (req.headers['x-correlation-id'] as string) || crypto.randomUUID();
   res.setHeader('X-Correlation-ID', correlationId);
-  (req as any).correlationId = correlationId;
+  (req as AuthedRequest).correlationId = correlationId;
   next();
 });
 
@@ -424,7 +427,7 @@ const rateLimiter = (req: Request, res: Response, next: NextFunction) => {
     return res.status(429).json({
       error: 'Too Many Requests',
       message: 'Rate limit exceeded. Please wait a moment before sending more requests.',
-      correlationId: (req as any).correlationId,
+      correlationId: (req as AuthedRequest).correlationId,
     });
   }
 
@@ -432,6 +435,7 @@ const rateLimiter = (req: Request, res: Response, next: NextFunction) => {
   next();
 };
 
+app.use('/api/', requestTimeout());
 app.use('/api/', rateLimiter);
 
 // 8b. Dedicated, stricter rate limit for AI endpoints. These call the paid
@@ -570,6 +574,7 @@ const submitLimiter = makeLimiter('rl:submit', 60 * 1000, 30, 'Too many submissi
 const pyqCheckLimiter = makeLimiter('rl:pyq', 60 * 1000, 60, 'Too many answer checks. Please wait a minute and retry.');
 // H4 — parent-link endpoints.
 const parentLinkLimiter = makeLimiter('rl:plink', 60 * 1000, 20, 'Too many link requests. Please wait a minute and retry.');
+const institutionLimiter = makeLimiter('rl:inst', 60 * 1000, 30, 'Too many institution updates. Please wait a minute and retry.');
 // M5 — purchase receipt endpoint.
 const purchaseLimiter = makeLimiter('rl:buy', 60 * 1000, 10, 'Too many purchase confirmations. Please wait a minute and retry.');
 // M9 — verification-status oracle (kept unauthenticated for cross-device checks,
@@ -613,6 +618,50 @@ const loginOtpVerifyLimiter = makeLimiter(
   10,
   'Too many login-code attempts. Please wait a minute and try again.',
   otpBodyKey
+);
+
+// Pass-5 (whole-app audit) — endpoints that were only covered by the shared
+// 60-req/min /api/ budget (or, for /download*, by nothing at all):
+//
+//   • /api/tests/:testId/start is public by design (question text is the
+//     product), but it is also the cheap way to walk the entire question bank,
+//     so it gets its own budget instead of eating the shared one.
+//   • /download + /download/file are NOT mounted under /api/, so the generic
+//     limiter never touched them — and /download/file zips the whole working
+//     tree per request, which is a one-line DoS when source download is on.
+//   • the mail-sending auth routes (forgot-password, resend-verification) cost
+//     money per hit and can be pointed at a third party's address, so they are
+//     capped per IP+address on top of the per-email cooldown inside the handler.
+const testStartLimiter = makeLimiter(
+  'rl:tstart',
+  60 * 1000,
+  20,
+  'Too many test starts from this address. Please wait a minute and try again.'
+);
+const downloadLimiter = makeLimiter(
+  'rl:download',
+  5 * 60 * 1000,
+  5,
+  'Too many archive downloads. Please wait a few minutes and try again.'
+);
+/** IP + target address, so one bad actor cannot exhaust a shared NAT's budget
+ *  and rotating the address does not buy a fresh bucket. */
+function mailBodyKey(req: Request): string {
+  const id = String((req.body as { email?: unknown } | undefined)?.email || '').trim().toLowerCase().slice(0, 160);
+  return `${ipKeyGenerator((req.ip || req.socket.remoteAddress) as string)}:${id}`;
+}
+const authMailLimiter = makeLimiter(
+  'rl:authmail',
+  5 * 60 * 1000,
+  5,
+  'Too many mail requests for this address. Please wait a few minutes and try again.',
+  mailBodyKey
+);
+const accountDeleteLimiter = makeLimiter(
+  'rl:accdel',
+  5 * 60 * 1000,
+  10,
+  'Too many account-deletion requests. Please wait a few minutes and try again.'
 );
 
 // M3 — AI routes burn paid quota, so on any deployment that HAS user auth they
@@ -1564,8 +1613,9 @@ app.get('/api/health', (req: Request, res: Response) => {
     status: 'healthy',
     environment: IS_PROD ? 'production' : 'development',
     timestamp: new Date().toISOString(),
-    correlationId: (req as any).correlationId,
+    correlationId: (req as AuthedRequest).correlationId,
     ai: aiProviderStatus(),
+    queue: jobQueue.getStats(),
   });
 });
 
@@ -2001,7 +2051,7 @@ const DOWNLOAD_IGNORE = [
 // attachment just silently does nothing. The page pulls these bytes as a blob
 // and triggers the save itself, which is a same-origin, user-visible download
 // and therefore allowed.
-app.get('/download/file', (req: Request, res: Response) => {
+app.get('/download/file', downloadLimiter, (req: Request, res: Response) => {
   if (!SOURCE_DOWNLOAD_ENABLED) {
     return res.status(404).json({ error: 'Not Found', message: 'Resource not available.' });
   }
@@ -2021,7 +2071,7 @@ app.get('/download/file', (req: Request, res: Response) => {
         error: 'Archive Failed',
         message: 'Could not build the download archive. Is the `zip` binary installed on the host?',
         detail: (stderr || err.message).slice(0, 400),
-        correlationId: (req as any).correlationId,
+        correlationId: (req as AuthedRequest).correlationId,
       });
     }
 
@@ -2140,7 +2190,7 @@ const DOWNLOAD_PAGE = `<!doctype html>
 </html>
 `;
 
-app.get('/download', (req: Request, res: Response) => {
+app.get('/download', downloadLimiter, (req: Request, res: Response) => {
   if (!SOURCE_DOWNLOAD_ENABLED) {
     return res.status(404).json({ error: 'Not Found', message: 'Resource not available.' });
   }
@@ -2989,7 +3039,7 @@ const resetPermitStore = makeSharedStore<ResetPermitEntry>('permit:reset', 15 * 
 // H6: no sweep intervals — expiry is enforced by store TTL + at read time, and
 // an un-unref'd interval would keep a serverless function from ever draining.
 
-app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
+app.post('/api/auth/forgot-password', authMailLimiter, async (req: Request, res: Response) => {
   try {
     const { email } = req.body || {};
     const cleanEmail = String(email || '').trim().toLowerCase();
@@ -4020,7 +4070,7 @@ app.post('/api/auth/verify-login-otp', loginOtpVerifyLimiter, async (req: Reques
 });
 
 // 3. Resend Confirmation Email
-app.post('/api/auth/resend-verification', async (req: Request, res: Response) => {
+app.post('/api/auth/resend-verification', authMailLimiter, async (req: Request, res: Response) => {
   try {
     const { email } = req.body || {};
     const cleanEmail = String(email || '').trim().toLowerCase();
@@ -4162,7 +4212,7 @@ async function ownedDeleteContacts(userId: string, authEmail?: string): Promise<
 }
 
 // 1. Send the deletion OTP to the account's OWN email/phone.
-app.post('/api/auth/delete-account/send-code', async (req: Request, res: Response) => {
+app.post('/api/auth/delete-account/send-code', accountDeleteLimiter, async (req: Request, res: Response) => {
   try {
     const user = await authedDeleteUser(req, res);
     if (!user) return;
@@ -4371,7 +4421,7 @@ app.post('/api/auth/delete-account/send-code', async (req: Request, res: Respons
 });
 
 // 2. Verify the deletion OTP → mint a single-use deletion permit.
-app.post('/api/auth/delete-account/verify-code', async (req: Request, res: Response) => {
+app.post('/api/auth/delete-account/verify-code', accountDeleteLimiter, async (req: Request, res: Response) => {
   try {
     const user = await authedDeleteUser(req, res);
     if (!user) return;
@@ -4418,7 +4468,7 @@ app.post('/api/auth/delete-account/verify-code', async (req: Request, res: Respo
 // 3. Verify the current password → mint a single-use deletion permit.
 // (For accounts that signed in with email + password. OAuth/phone-only accounts
 // use the OTP path above instead.)
-app.post('/api/auth/delete-account/verify-password', async (req: Request, res: Response) => {
+app.post('/api/auth/delete-account/verify-password', accountDeleteLimiter, async (req: Request, res: Response) => {
   try {
     const user = await authedDeleteUser(req, res);
     if (!user) return;
@@ -4463,7 +4513,7 @@ app.post('/api/auth/delete-account/verify-password', async (req: Request, res: R
 
 // 4. Burn a deletion permit and wipe the account — every owned row, the profile
 // row, uploaded files, and finally the auth user itself.
-app.delete('/api/auth/account', async (req: Request, res: Response) => {
+app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: Response) => {
   try {
     const user = await authedDeleteUser(req, res);
     if (!user) return;
@@ -4555,6 +4605,58 @@ app.delete('/api/auth/account', async (req: Request, res: Response) => {
     await wipe('forum_threads', 'user_id', 'forumThreads');
     await wipe('student_syllabus_records', 'student_id', 'syllabusRecords');
     await wipe('ai_usage_log', 'user_id', 'aiUsage');
+    // F5: scrub me from every SURVIVING profile's link JSON — before my own
+    // profile row is wiped, because that row holds my school_connect_id. The
+    // parent mirror renders purely from link state and never re-validates
+    // existence, so without this the other side keeps a ghost child forever.
+    try {
+      const { data: me } = await admin.from('profiles').select('school_connect_id').eq('id', uid).single();
+      const myCode = String((me as { school_connect_id?: string } | null)?.school_connect_id || '')
+        .trim()
+        .toUpperCase();
+      if (myCode) {
+        const { data: rows } = await admin
+          .from('profiles')
+          .select('id, sent_child_requests, incoming_child_requests, linked_child_ids')
+          .neq('id', uid);
+        for (const row of (rows || []) as Array<{
+          id: string;
+          sent_child_requests?: Array<{ childId?: string; studentSchoolConnectId?: string }> | null;
+          incoming_child_requests?: Array<{ parentId?: string; parentSchoolConnectId?: string }> | null;
+          linked_child_ids?: string[] | null;
+        }>) {
+          const sent = (Array.isArray(row.sent_child_requests) ? row.sent_child_requests : []).filter(
+            (r) =>
+              String(r.childId || '').trim().toUpperCase() !== myCode &&
+              String(r.studentSchoolConnectId || '').trim().toUpperCase() !== myCode
+          );
+          const incoming = (Array.isArray(row.incoming_child_requests) ? row.incoming_child_requests : []).filter(
+            (r) => r.parentId !== uid && String(r.parentSchoolConnectId || '').trim().toUpperCase() !== myCode
+          );
+          const linked = (Array.isArray(row.linked_child_ids) ? row.linked_child_ids : []).filter(
+            (c) => String(c || '').trim().toUpperCase() !== myCode
+          );
+          const sentLen = Array.isArray(row.sent_child_requests) ? row.sent_child_requests.length : 0;
+          const incomingLen = Array.isArray(row.incoming_child_requests) ? row.incoming_child_requests.length : 0;
+          const linkedLen = Array.isArray(row.linked_child_ids) ? row.linked_child_ids.length : 0;
+          if (sent.length !== sentLen || incoming.length !== incomingLen || linked.length !== linkedLen) {
+            const { error: linkErr } = await admin
+              .from('profiles')
+              .update({ sent_child_requests: sent, incoming_child_requests: incoming, linked_child_ids: linked })
+              .eq('id', row.id);
+            if (linkErr) {
+              console.warn('[delete-account] counterpart scrub failed for', row.id, linkErr.message);
+              failures.push('linkCounterparts');
+            } else {
+              wiped.linkCounterparts = (wiped.linkCounterparts ?? 0) + 1;
+            }
+          }
+        }
+      }
+    } catch (err: any) {
+      console.warn('[delete-account] counterpart scrub threw:', err?.message || err);
+      failures.push('linkCounterparts');
+    }
     // The institution row is keyed by the auth uid (see AppContext write-through).
     await wipe('institution_profile', 'id', 'institution');
     await wipe('profiles', 'id', 'profile');
@@ -4968,7 +5070,292 @@ app.post(
 // ---------------------------------------------------------------------------
 const ANSWER_COLUMNS_REMOVED = 'id,test_id,subject,chapter,topic,exam_type,year,shift_or_set,question_text,question_type,options,difficulty,tags';
 
-app.post('/api/tests/:testId/start', async (req: Request, res: Response) => {
+// ---------------------------------------------------------------------------
+// POST /api/institution/enroll
+//
+// Why this exists: an institution admin's roster (`institution_profile`) is a
+// row only THEY can write, but the student's side of the link lives on the
+// student's own `profiles` row — and RLS keeps every `profiles` row
+// owner-only, so the browser cannot stamp it. Without
+// `profiles.institution_id` on the student:
+//
+//   • `attempt_select_staff` (migration 016) never lets the admin read that
+//     student's attempts, and the client-side twin in `filterScopedAttempts`
+//     filters them out too — so "Appeared / Campus Avg / Campus Top Score"
+//     stayed at 0 / — forever;
+//   • the enrolled student's accuracy, tests-taken and last-active columns in
+//     the roster were permanently "—".
+//
+// The endpoint is the same shape as /api/parent-link/*: authenticated caller,
+// service-role write, and the caller must actually BE an institution_admin.
+// ---------------------------------------------------------------------------
+app.post('/api/institution/enroll', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Enrollment sync is not available on this server right now. Please try again later.',
+        ...deployerDetail(req, 'institution-enroll', 'SUPABASE_SERVICE_ROLE_KEY is not set.'),
+      });
+    }
+
+    const studentCode = sanitizeString(req.body?.studentCode, 20).toUpperCase();
+    const institutionId = sanitizeString(req.body?.institutionId, 120);
+    const batchId = sanitizeString(req.body?.batchId, 120);
+    if (!studentCode || !institutionId) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'studentCode and institutionId are required.' });
+    }
+
+    // The caller must be an institution_admin, and may only write its OWN
+    // institution id. Without both checks any signed-in student could park
+    // themselves inside (or out of) any school.
+    const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '');
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    const { data: callerRow } = await supabase
+      .from('profiles')
+      .select('id,role,institution_id')
+      .eq('id', callerId)
+      .maybeSingle();
+    const caller = callerRow as { id?: string; role?: string; institution_id?: string | null } | null;
+    if (!caller || caller.role !== 'institution_admin') {
+      return res.status(403).json({ ok: false, code: 'NOT_AN_ADMIN', message: 'Only an institution admin can enrol students.' });
+    }
+    if ((caller.institution_id || `inst_${callerId}`) !== institutionId) {
+      return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'You can only enrol students into your own institution.' });
+    }
+
+    const { data: studentRows } = await supabase
+      .from('profiles')
+      .select('id,role,enrolled_batches')
+      .eq('school_connect_id', studentCode)
+      .limit(1);
+    const student = (studentRows as unknown[] | null)?.[0] as
+      | { id?: string; role?: string; enrolled_batches?: string[] | null }
+      | undefined;
+    if (!student?.id) {
+      return res.status(404).json({ ok: false, code: 'STUDENT_NOT_FOUND', message: `No account found with ID ${studentCode}.` });
+    }
+    if (student.role !== 'student') {
+      return res.status(400).json({
+        ok: false,
+        code: 'NOT_A_STUDENT',
+        message: `${studentCode} belongs to a ${student.role} account, not a student.`,
+      });
+    }
+
+    const batches = Array.isArray(student.enrolled_batches) ? student.enrolled_batches : [];
+    const nextBatches = batchId && !batches.includes(batchId) ? [...batches, batchId] : batches;
+    const { error } = await supabase
+      .from('profiles')
+      .update({ institution_id: institutionId, enrolled_batches: nextBatches })
+      .eq('id', student.id);
+    if (error) {
+      console.error('[institution-enroll] persist failed:', (error as { message?: string }).message);
+      return res.status(500).json({ ok: false, code: 'PERSIST_FAILED', message: 'Could not save the enrollment. Please retry.' });
+    }
+    return res.json({ ok: true, code: 'ENROLLED', message: `${studentCode} is now linked to your institution.` });
+  } catch (err: unknown) {
+    console.error('[institution-enroll] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'ENROLL_FAILED', message: 'Could not complete the enrollment. Please retry.' });
+  }
+});
+
+// POST /api/institution/move
+//
+// The batch side of "move a student to another batch". The admin's roster is
+// theirs to write, but the batch list also lives on the STUDENT's own
+// `profiles` row, which RLS keeps owner-only — so the swap goes through the
+// service role, exactly like /api/institution/enroll.
+//
+// The caller must be an institution_admin, must own the institution, and the
+// student must already be linked to it: this endpoint changes WHICH batch a
+// student is in, it must never be a way to enrol someone new.
+// ---------------------------------------------------------------------------
+app.post('/api/institution/move', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Batch changes are not available on this server right now. Please try again later.',
+        ...deployerDetail(req, 'institution-move', 'SUPABASE_SERVICE_ROLE_KEY is not set.'),
+      });
+    }
+
+    const studentCode = sanitizeString(req.body?.studentCode, 20).toUpperCase();
+    const institutionId = sanitizeString(req.body?.institutionId, 120);
+    const fromBatchId = sanitizeString(req.body?.fromBatchId, 120);
+    const toBatchId = sanitizeString(req.body?.toBatchId, 120);
+    if (!studentCode || !institutionId || !toBatchId) {
+      return res.status(400).json({
+        ok: false,
+        code: 'BAD_REQUEST',
+        message: 'studentCode, institutionId and toBatchId are required.',
+      });
+    }
+
+    const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '');
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    const { data: callerRow } = await supabase
+      .from('profiles')
+      .select('id,role,institution_id')
+      .eq('id', callerId)
+      .maybeSingle();
+    const caller = callerRow as { id?: string; role?: string; institution_id?: string | null } | null;
+    if (!caller || caller.role !== 'institution_admin') {
+      return res.status(403).json({ ok: false, code: 'NOT_AN_ADMIN', message: 'Only an institution admin can move students between batches.' });
+    }
+    if ((caller.institution_id || `inst_${callerId}`) !== institutionId) {
+      return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'You can only move students inside your own institution.' });
+    }
+
+    const { data: studentRows } = await supabase
+      .from('profiles')
+      .select('id,role,institution_id,enrolled_batches')
+      .eq('school_connect_id', studentCode)
+      .limit(1);
+    const student = (studentRows as unknown[] | null)?.[0] as
+      | { id?: string; role?: string; institution_id?: string | null; enrolled_batches?: string[] | null }
+      | undefined;
+    if (!student?.id) {
+      return res.status(404).json({ ok: false, code: 'STUDENT_NOT_FOUND', message: `No account found with ID ${studentCode}.` });
+    }
+    if (student.role !== 'student') {
+      return res.status(400).json({
+        ok: false,
+        code: 'NOT_A_STUDENT',
+        message: `${studentCode} belongs to a ${student.role} account, not a student.`,
+      });
+    }
+    // Only an already-enrolled student may be moved — otherwise this would be
+    // a second, weaker enrollment endpoint.
+    if ((student.institution_id || '') !== institutionId) {
+      return res.status(409).json({
+        ok: false,
+        code: 'NOT_ENROLLED',
+        message: `${studentCode} is not enrolled in your institution yet.`,
+      });
+    }
+
+    const batches = Array.isArray(student.enrolled_batches) ? student.enrolled_batches : [];
+    const nextBatches = [...batches.filter((b) => b && b !== fromBatchId), toBatchId];
+    const { error } = await supabase
+      .from('profiles')
+      .update({ institution_id: institutionId, enrolled_batches: Array.from(new Set(nextBatches)) })
+      .eq('id', student.id);
+    if (error) {
+      console.error('[institution-move] persist failed:', (error as { message?: string }).message);
+      return res.status(500).json({ ok: false, code: 'PERSIST_FAILED', message: 'Could not save the batch change. Please retry.' });
+    }
+    return res.json({ ok: true, code: 'MOVED', message: `${studentCode} moved to the new batch.` });
+  } catch (err: unknown) {
+    console.error('[institution-move] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'MOVE_FAILED', message: 'Could not move the student. Please retry.' });
+  }
+});
+
+// POST /api/institution/unenroll
+//
+// The other half of removing a row from the roster. The admin's roster is
+// theirs to write, but the STUDENT's profile then still said
+// "Enrolled at <school>" forever — `profiles.institution_id` is owner-only, so
+// clearing it goes through the service role, exactly like enroll/move.
+//
+// Same authorization shape: caller must be an institution_admin, must own the
+// institution and the student must currently be linked to it. When the student
+// has no batch left here, the institution link itself is dropped.
+// ---------------------------------------------------------------------------
+app.post('/api/institution/unenroll', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Removing a student is not available on this server right now. Please try again later.',
+        ...deployerDetail(req, 'institution-unenroll', 'SUPABASE_SERVICE_ROLE_KEY is not set.'),
+      });
+    }
+
+    const studentCode = sanitizeString(req.body?.studentCode, 20).toUpperCase();
+    const institutionId = sanitizeString(req.body?.institutionId, 120);
+    const batchId = sanitizeString(req.body?.batchId, 120);
+    if (!studentCode || !institutionId) {
+      return res.status(400).json({
+        ok: false,
+        code: 'BAD_REQUEST',
+        message: 'studentCode and institutionId are required.',
+      });
+    }
+
+    const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '');
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    const { data: callerRow } = await supabase
+      .from('profiles')
+      .select('id,role,institution_id')
+      .eq('id', callerId)
+      .maybeSingle();
+    const caller = callerRow as { id?: string; role?: string; institution_id?: string | null } | null;
+    if (!caller || caller.role !== 'institution_admin') {
+      return res.status(403).json({ ok: false, code: 'NOT_AN_ADMIN', message: 'Only an institution admin can remove students.' });
+    }
+    if ((caller.institution_id || `inst_${callerId}`) !== institutionId) {
+      return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'You can only remove students from your own institution.' });
+    }
+
+    const { data: studentRows } = await supabase
+      .from('profiles')
+      .select('id,role,institution_id,enrolled_batches')
+      .eq('school_connect_id', studentCode)
+      .limit(1);
+    const student = (studentRows as unknown[] | null)?.[0] as
+      | { id?: string; role?: string; institution_id?: string | null; enrolled_batches?: string[] | null }
+      | undefined;
+    if (!student?.id) {
+      return res.status(404).json({ ok: false, code: 'STUDENT_NOT_FOUND', message: `No account found with ID ${studentCode}.` });
+    }
+    if ((student.institution_id || '') !== institutionId) {
+      return res.status(409).json({
+        ok: false,
+        code: 'NOT_ENROLLED',
+        message: `${studentCode} is not enrolled in your institution.`,
+      });
+    }
+
+    const batches = (Array.isArray(student.enrolled_batches) ? student.enrolled_batches : []).filter(
+      (b) => b && b !== batchId
+    );
+    const { error } = await supabase
+      .from('profiles')
+      .update({
+        // No batch left here ⇒ the student is no longer this school's student,
+        // and their dashboard must stop saying "Enrolled at …".
+        institution_id: batches.length ? institutionId : null,
+        institution_name: batches.length ? undefined : null,
+        enrolled_batches: batches,
+      })
+      .eq('id', student.id);
+    if (error) {
+      console.error('[institution-unenroll] persist failed:', (error as { message?: string }).message);
+      return res.status(500).json({ ok: false, code: 'PERSIST_FAILED', message: 'Could not save the removal. Please retry.' });
+    }
+    return res.json({ ok: true, code: 'UNENROLLED', message: `${studentCode} removed from your institution.` });
+  } catch (err: unknown) {
+    console.error('[institution-unenroll] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'UNENROLL_FAILED', message: 'Could not remove the student. Please retry.' });
+  }
+});
+
+app.post('/api/tests/:testId/start', testStartLimiter, async (req: Request, res: Response) => {
   try {
     const testId = sanitizeString(req.params.testId, 120);
     // Public metadata only, so the anon key is enough (see getSupabaseAnonRest).
@@ -5677,7 +6064,7 @@ app.get(
       res.json({
         ok: true,
         counts: { students: students.count ?? 0, tests: tests.count ?? 0, questions: questions.count ?? 0 },
-        requestedBy: { id: (req as any).user?.id, role: (req as any).user?.role },
+        requestedBy: { id: (req as AuthedRequest).user?.id, role: (req as AuthedRequest).user?.role },
       });
     } catch (err) {
       next(err);
@@ -5749,7 +6136,7 @@ app.post(
   upload.single('file'),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const file = (req as any).file as Express.Multer.File | undefined;
+      const file = (req as AuthedRequest).file as Express.Multer.File | undefined;
       if (!file) throw ApiError.badRequest('Attach a file in the "file" field (multipart/form-data).');
 
       // Per-user folder + timestamp + crypto suffix keeps names collision-free AND
@@ -5757,7 +6144,7 @@ app.post(
       // enumerable, so "private" uploads were one guess away). The filename is
       // sanitized so it cannot escape the object path.
       const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-60) || 'file';
-      const objectPath = `${(req as any).user?.id || 'anon'}/${Date.now()}-${crypto.randomBytes(8).toString('base64url')}-${safeName}`;
+      const objectPath = `${(req as AuthedRequest).user?.id || 'anon'}/${Date.now()}-${crypto.randomBytes(8).toString('base64url')}-${safeName}`;
 
       // Tarika 1 (file storage on Firebase): try Firebase Storage first when it
       // is configured (bigger free file quota). On any failure — or when it is
@@ -5770,8 +6157,8 @@ app.post(
       });
       if (firebase.ok && firebase.url) {
         jobQueue.enqueue('upload-audit', {
-          actorId: (req as any).user?.id || 'anon',
-          actorRole: (req as any).user?.role || 'student',
+          actorId: (req as AuthedRequest).user?.id || 'anon',
+          actorRole: (req as AuthedRequest).user?.role || 'student',
           path: objectPath,
           size: file.size,
         });
@@ -5820,8 +6207,8 @@ app.post(
       // Supabase Storage, never in Postgres.
       // The audit write is non-critical → background queue (checklist item 8).
       jobQueue.enqueue('upload-audit', {
-        actorId: (req as any).user?.id || 'anon',
-        actorRole: (req as any).user?.role || 'student',
+        actorId: (req as AuthedRequest).user?.id || 'anon',
+        actorRole: (req as AuthedRequest).user?.role || 'student',
         path: `${bucket}/${objectPath}`,
         size: file.size,
       });
@@ -6025,7 +6412,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
       return res.status(400).json({
         error: 'Bad Request',
         message: 'Message or image parameter is required.',
-        correlationId: (req as any).correlationId,
+        correlationId: (req as AuthedRequest).correlationId,
       });
     }
 
@@ -6035,7 +6422,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
       return res.status(429).json({
         error: 'Too Many Requests',
         message: 'Daily AI usage limit reached. Please try again tomorrow.',
-        correlationId: (req as any).correlationId,
+        correlationId: (req as AuthedRequest).correlationId,
       });
     }
 
@@ -6840,7 +7227,7 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
       return res.status(400).json({
         error: 'Bad Request',
         message: 'questionText parameter is required.',
-        correlationId: (req as any).correlationId,
+        correlationId: (req as AuthedRequest).correlationId,
       });
     }
 
@@ -6922,7 +7309,7 @@ app.all('/api/*', (req: Request, res: Response) => {
   res.status(404).json({
     error: 'Not Found',
     message: 'The requested API endpoint does not exist.',
-    correlationId: (req as any).correlationId,
+    correlationId: (req as AuthedRequest).correlationId,
   });
 });
 
@@ -6984,10 +7371,56 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`School-Connect server running on http://0.0.0.0:${PORT} [${IS_PROD ? 'PRODUCTION' : 'DEVELOPMENT'}]`);
   });
+  // Graceful shutdown: drain in-flight requests and flush pending jobs before exit.
+  setupGracefulShutdown(server, {
+    forceExitAfterMs: 10_000,
+    flushJobs: async () => { await jobQueue.flush(); },
+  });
+  // F13: hand the owned socket to the crash handlers so a fatal error can
+  // drain in-flight requests before the orchestrator restarts us.
+  installCrashHandlers(server);
 }
+
+/**
+ * F13: process-level crash handlers. Request-context errors are already
+ * covered by the central `ApiError` middleware, but a throw OUTSIDE any
+ * request (bad await, timer callback, driver hiccup) used to kill the
+ * process with no log line at all. Now: always log; when this file owns the
+ * listening socket, also drain + exit(1) so PM2/systemd restarts cleanly.
+ * When merely mounted (Vercel adapter), just log — the platform owns the
+ * socket and recycles the instance itself.
+ */
+let ownedServer: { close: (cb?: () => void) => void } | undefined;
+let crashHandlersInstalled = false;
+function installCrashHandlers(server?: { close: (cb?: () => void) => void }): void {
+  if (server) ownedServer = server;
+  if (crashHandlersInstalled) return;
+  crashHandlersInstalled = true;
+  const fatal = (origin: string, err: unknown) => {
+    console.error(`[fatal] ${origin}:`, err);
+    if (!ownedServer) return;
+    ownedServer.close(() => process.exit(1));
+    // Never hang the restart on a sticky keep-alive connection.
+    setTimeout(() => process.exit(1), 5000).unref();
+  };
+  process.on('unhandledRejection', (reason) => fatal('unhandledRejection', reason));
+  process.on('uncaughtException', (err) => fatal('uncaughtException', err));
+  const graceful = (signal: string) => {
+    console.log(`[shutdown] ${signal} received`);
+    if (!ownedServer) {
+      process.exit(0);
+      return;
+    }
+    ownedServer.close(() => process.exit(0));
+    setTimeout(() => process.exit(0), 5000).unref();
+  };
+  process.on('SIGTERM', () => graceful('SIGTERM'));
+  process.on('SIGINT', () => graceful('SIGINT'));
+}
+installCrashHandlers();
 
 /**
  * The Express app, exported so a platform that owns the listening socket

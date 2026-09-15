@@ -47,7 +47,6 @@ export const OnboardingPage: React.FC = () => {
 
   // Parent-specific: add child by unique ID (creates a LINK REQUEST)
   const [parentChildId, setParentChildId] = useState('');
-  const [parentMsg, setParentMsg] = useState('');
 
   // Institution-admin specific.
   const [instName, setInstName] = useState('');
@@ -57,6 +56,24 @@ export const OnboardingPage: React.FC = () => {
   const [instPhone, setInstPhone] = useState('');
   const [instYear, setInstYear] = useState('');
   const [designation, setDesignation] = useState('Principal');
+
+  /**
+   * Institution contact details. A contact email that is not an email (or a
+   * phone that is not a phone) used to be accepted silently, and then every
+   * student/parent who was told to "write to the office" got an address that
+   * bounced.
+   */
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const validateInstitutionContact = (): string | null => {
+    const email = instEmail.trim();
+    if (!email) return 'Please enter a contact email for the institution.';
+    if (!EMAIL_RE.test(email)) return 'Please enter a valid contact email (e.g. office@institution.in).';
+    const phone = instPhone.trim();
+    if (phone && !/^[+]?[0-9][0-9\s-]{7,14}$/.test(phone)) {
+      return 'Please enter a valid contact phone number (10-15 digits), or leave it empty.';
+    }
+    return null;
+  };
 
   const next = () => {
     setError('');
@@ -71,7 +88,8 @@ export const OnboardingPage: React.FC = () => {
       if (role === 'institution_admin') {
         if (!instName.trim()) return setError('Please enter your institution name.');
         if (!instCity.trim()) return setError('Please enter the institution city.');
-        if (!instEmail.trim()) return setError('Please enter a contact email for the institution.');
+        const problem = validateInstitutionContact();
+        if (problem) return setError(problem);
       }
       setStep(3);
     }
@@ -92,7 +110,8 @@ export const OnboardingPage: React.FC = () => {
     if (role === 'institution_admin') {
       if (!instName.trim()) return setError('Please enter your institution name.');
       if (!instCity.trim()) return setError('Please enter the institution city.');
-      if (!instEmail.trim()) return setError('Please enter a contact email for the institution.');
+      const problem = validateInstitutionContact();
+      if (problem) return setError(problem);
     }
     if (role === 'parent' && parentChildId.trim()) {
       // Format-check only: the parent role lands on the profile a moment
@@ -102,7 +121,8 @@ export const OnboardingPage: React.FC = () => {
       if (!idCheck.valid) { setError(idCheck.message); return; }
       try {
         localStorage.setItem('sc_pending_child_link', parentChildId.trim().toUpperCase());
-        setParentMsg('Child ID saved — press Link ID on your dashboard to send the request.');
+        // NH8: no setParentMsg here — finish jumps straight to the dashboard,
+        // so the confirmation lives on the step-3 review below instead.
       } catch { /* private mode: parent can retype the ID */ }
     }
 
@@ -275,11 +295,6 @@ export const OnboardingPage: React.FC = () => {
                   <p className="text-[10px] text-emerald-200/70 mt-1.5">
                     Saved for now — press Link ID on your Parent Mirror dashboard to send the request. Your child appears once they accept it. (Optional)
                   </p>
-                  {parentMsg && (
-                    <p className={`text-[11px] mt-1.5 ${parentMsg.toLowerCase().includes('sent') ? 'text-emerald-300' : 'text-amber-300'}`}>
-                      {parentMsg}
-                    </p>
-                  )}
                 </div>
               )}
 
@@ -353,6 +368,22 @@ export const OnboardingPage: React.FC = () => {
               )}
               {role === 'institution_admin' && (
                 <div className="flex justify-between"><span className="text-slate-400">Institution</span><span className="text-white">{instName || '—'}</span></div>
+              )}
+              {/* NH8 (+NM4 bonus): the typed child ID is reviewable here before
+                  finish — previously it never appeared on this screen, so a
+                  typo flowed silently into the dashboard stash. */}
+              {role === 'parent' && (
+                <div className="flex justify-between gap-3">
+                  <span className="text-slate-400">Child ID</span>
+                  <span className="text-white font-mono text-[13px] text-right">
+                    {parentChildId.trim() ? parentChildId.trim().toUpperCase() : '— skipped (link later)'}
+                  </span>
+                </div>
+              )}
+              {role === 'parent' && parentChildId.trim() && (
+                <p className="text-[11px] text-emerald-300/90 pt-1">
+                  Child ID saved — press Link ID on your dashboard to send the request.
+                </p>
               )}
               <p className="text-[11px] text-slate-500 pt-1">Review your details, then finish to open your dashboard.</p>
             </div>

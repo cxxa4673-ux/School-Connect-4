@@ -106,12 +106,12 @@ describe('login card — design & auto-detect', () => {
 
     // Typing an email keeps the password flow…
     fireEvent.change(field, { target: { value: 'isha@example.com' } });
-    expect(screen.getByLabelText('Password (min 6 chars)')).toBeTruthy();
+    expect(screen.getByLabelText('Password (min 8 chars, letter + number)')).toBeTruthy();
 
     // …typing a number hands over to the SMS OTP flow.
     fireEvent.change(field, { target: { value: '9876543210' } });
     await waitFor(() => expect(screen.getByLabelText('Mobile number')).toBeTruthy(), { timeout: 15000 });
-    expect(screen.queryByLabelText('Password (min 6 chars)')).toBeNull();
+    expect(screen.queryByLabelText('Password (min 8 chars, letter + number)')).toBeNull();
   }, 40000);
 
   it('email signup gates on the 6-digit code before any dashboard', async () => {
@@ -120,7 +120,7 @@ describe('login card — design & auto-detect', () => {
 
     fireEvent.change(screen.getByLabelText('Full Name'), { target: { value: 'Isha Verma' } });
     fireEvent.change(screen.getByLabelText('Email or mobile number'), { target: { value: 'isha@example.com' } });
-    fireEvent.change(screen.getByLabelText('Password (min 6 chars)'), { target: { value: 'Str0ng!passw0rd' } });
+    fireEvent.change(screen.getByLabelText('Password (min 8 chars, letter + number)'), { target: { value: 'Str0ng!passw0rd' } });
     fireEvent.change(screen.getByLabelText('Confirm password'), { target: { value: 'Str0ng!passw0rd' } });
     fireEvent.click(screen.getByRole('button', { name: /Create Account/ }));
 
@@ -154,7 +154,7 @@ describe('login card — design & auto-detect', () => {
     await waitFor(() => expect(document.body.textContent).toMatch(/Continue with Google/i), { timeout: 15000 });
     fireEvent.change(screen.getByLabelText('Full Name'), { target: { value: 'Rohan Das' } });
     fireEvent.change(screen.getByLabelText('Email or mobile number'), { target: { value: 'rohan@example.com' } });
-    fireEvent.change(screen.getByLabelText('Password (min 6 chars)'), { target: { value: 'Str0ng!passw0rd' } });
+    fireEvent.change(screen.getByLabelText('Password (min 8 chars, letter + number)'), { target: { value: 'Str0ng!passw0rd' } });
     fireEvent.change(screen.getByLabelText('Confirm password'), { target: { value: 'Str0ng!passw0rd' } });
     fireEvent.click(screen.getByRole('button', { name: /Create Account/ }));
     await waitFor(() => expect(document.body.textContent).toMatch(/Demo inbox/i), { timeout: 15000 });

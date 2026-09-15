@@ -164,6 +164,7 @@ export const DailyGoalsTracker: React.FC = () => {
               <label className="block text-slate-400 mb-1">Goal Description</label>
               <input
                 type="text"
+                maxLength={140}
                 placeholder="e.g. Solve 25 Organic Chemistry PYQs"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
@@ -201,6 +202,7 @@ export const DailyGoalsTracker: React.FC = () => {
               <label className="block text-slate-400 mb-1">Unit</label>
               <input
                 type="text"
+                maxLength={24}
                 value={unit}
                 onChange={(e) => setUnit(e.target.value)}
                 className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-white"

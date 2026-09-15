@@ -47,6 +47,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
+import { uploadImageFile } from '../../services/uploadService';
+import { displayError } from '../../lib/userFacingError';
 import { copyText } from '../../lib/clipboard';
 import { forViewer } from '../../lib/userFacingError';
 
@@ -172,6 +174,41 @@ export const ProfileModal: React.FC = () => {
   const [instDraft, setInstDraft] = useState<Institution>(institution);
   const [savedFlash, setSavedFlash] = useState(false);
   const [savedInstitution, setSavedInstitution] = useState(false);
+  // Real file upload for the institution logo/banner (M9): until this existed
+  // the only way to set a logo was pasting an external URL by hand.
+  const [uploadBusy, setUploadBusy] = useState<'' | 'logo' | 'banner'>('');
+  const [uploadMsg, setUploadMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  /** Validation error that blocks a save — a silent no-op is worse than a message. */
+  const [editError, setEditError] = useState<string | null>(null);
+  const handleBrandImageUpload = async (
+    field: 'logo' | 'banner',
+    file: File | null | undefined
+  ) => {
+    if (!file) return;
+    setUploadBusy(field);
+    setUploadMsg(null);
+    try {
+      const res = await uploadImageFile(file);
+      if (!res.ok || !res.url) {
+        setUploadMsg({ ok: false, text: res.error || 'Upload failed.' });
+        return;
+      }
+      setInstDraft((p) => ({ ...p, [field]: res.url as string }));
+      setUploadMsg({
+        ok: true,
+        text: `${field === 'logo' ? 'Logo' : 'Banner'} image attached — press Save to keep it.`,
+      });
+    } catch (err) {
+      // Never print a raw exception (it can name a bucket, a key or a quota):
+      // displayError() shows it only when the dev panel is open.
+      setUploadMsg({
+        ok: false,
+        text: displayError((err as Error)?.message, 'Upload failed. Please try again.'),
+      });
+    } finally {
+      setUploadBusy('');
+    }
+  };
   const [savedVersions, setSavedVersions] = useState({ profile: 0, institution: 0 });
   const editBase = React.useRef({ profile: currentUser, institution });
   // Send only fields edited in this form: a live contact/link update must not
@@ -199,6 +236,7 @@ export const ProfileModal: React.FC = () => {
     if (!isProfileModalOpen) return;
     setDraft(currentUser);
     setInstDraft(institution);
+    setEditError(null);
     setIsEditing(false);
     setSavedFlash(false);
   }, [isProfileModalOpen, currentUser.id]);
@@ -289,9 +327,50 @@ export const ProfileModal: React.FC = () => {
     }));
   };
 
+  /**
+   * The institution record is what students and parents are told to contact, so
+   * it gets the same checks the onboarding wizard applies — the profile modal
+   * used to be a way around them (type any string, press Save, done).
+   */
+  const validateInstitutionDraft = (): string | null => {
+    // Only the fields this save actually touches are checked: saving a banner
+    // during setup must not be blocked because the school has no name yet.
+    const changed = changedFields(instDraft, editBase.current.institution) as Partial<Institution>;
+    if ('contactEmail' in changed) {
+      const email = (instDraft.contactEmail || '').trim();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        return 'Please enter a valid contact email for the institution (e.g. office@institution.in).';
+      }
+    }
+    if ('contactPhone' in changed) {
+      const phone = (instDraft.contactPhone || '').trim();
+      if (phone && !/^[+]?[0-9][0-9\s-]{7,14}$/.test(phone)) {
+        return 'Please enter a valid contact phone number (10-15 digits), or leave it empty.';
+      }
+    }
+    if ('establishedYear' in changed) {
+      const year = instDraft.establishedYear || 0;
+      if (year && (year < 1800 || year > new Date().getFullYear())) {
+        return `Established year must be between 1800 and ${new Date().getFullYear()}.`;
+      }
+    }
+    if ('name' in changed && !(instDraft.name || '').trim()) {
+      return 'The institution needs a name.';
+    }
+    return null;
+  };
+
   const handleSave = () => {
     if (!dirty) return;
     const institutionChanged = isAdmin && JSON.stringify(instDraft) !== JSON.stringify(editBase.current.institution);
+    if (institutionChanged) {
+      const problem = validateInstitutionDraft();
+      if (problem) {
+        setEditError(problem);
+        return;
+      }
+    }
+    setEditError(null);
     setSavedInstitution(institutionChanged);
     setSavedVersions({ profile: getWriteVersion(`currentUser:${currentUser.id}`), institution: getWriteVersion(`institution:${institution.id}`) });
     updateUserProfile(changedFields(draft, editBase.current.profile));
@@ -934,6 +1013,7 @@ export const ProfileModal: React.FC = () => {
                   <label htmlFor="profile-field-1" className={labelCls}>Full Name</label>
                   <input id="profile-field-1"
                     className={inputCls}
+                    maxLength={80}
                     value={draft.name}
                     onChange={(e) => set('name', e.target.value)}
                   />
@@ -1055,20 +1135,65 @@ export const ProfileModal: React.FC = () => {
                     {/* FIX(M14): this block was gated on `isParent` alone, so a
                         teacher — the person who RECEIVES doubt alerts, parent
                         messages and test-published events — had no notification
-                        controls whatsoever. Teachers get their own keys. */}
-                    {(isParent
+                        controls whatsoever. Teachers get their own keys.
+
+                        The PARENT list is main's, not the pre-merge one: main
+                        swapped the dead `lowAttendance` key for `linkUpdates`.
+                        That swap is correct — notifyParentEvent's kind union is
+                        'testScore' | 'linkUpdates' | 'doubtRaised', so nothing
+                        ever consulted a parent's lowAttendance pref, while
+                        linkUpdates genuinely fires on "Child linked!" and "Link
+                        request declined". Resurrecting it here would put a
+                        control back that gates no notification at all.
+                        `lowAttendance` stays in the TEACHER list, where "low
+                        attendance in my batch" is the teacher's own concern. */}
+                    {/* M14 (REVISED after the merge): teachers were originally
+                        omitted from this section entirely, which was worth
+                        fixing — but the first attempt gave them four WORKING
+                        toggles, and nothing in the app reads a teacher's
+                        notificationPrefs. The only consumer is notifyParentEvent,
+                        which gates the PARENT's own profile, so parentMessage,
+                        testPublished, lowAttendance and doubtRaised have zero
+                        non-UI references. Those switches were therefore placebos:
+                        they flipped, saved, and changed no behaviour — precisely
+                        what NH2 removed for parents ("the old placebo switch that
+                        silently did nothing when flipped").
+
+                        So teachers now get the same honest treatment NH2 uses:
+                        the alerts they would plausibly want are listed, disabled,
+                        with a title saying why. Seeing a planned alert beats
+                        either silence or a switch that lies. The working
+                        branch below is therefore parent-only, which is also
+                        what base and main both had. */}
+                    {isTeacher
                       ? ([
-                          ['testScore', 'Test score published'],
-                          ['lowAttendance', 'Low attendance alert'],
-                          ['doubtRaised', 'Child raised a doubt'],
-                        ] as const)
-                      : ([
                           ['doubtRaised', 'A student raised a doubt'],
                           ['parentMessage', 'A parent messaged me'],
                           ['testPublished', 'My test was published to a batch'],
                           ['lowAttendance', 'Low attendance in my batch'],
-                        ] as const)
-                    ).map(([key, text]) => {
+                        ] as const).map(([key, text]) => (
+                          <label
+                            key={key}
+                            className="flex cursor-not-allowed items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2 opacity-60"
+                            title="Teacher alerts are not wired yet — nothing reads this preference, so it cannot fire until the app notifies teachers."
+                          >
+                            <span className="text-slate-400">
+                              {text} <span className="text-[10px]">(coming soon)</span>
+                            </span>
+                            <input
+                              type="checkbox"
+                              className="h-4 w-4 accent-blue-500"
+                              checked={false}
+                              disabled
+                              aria-label={`${text} (unavailable — teacher alerts are not wired yet)`}
+                            />
+                          </label>
+                        ))
+                      : ([
+                          ['testScore', 'Test score published'],
+                          ['linkUpdates', 'Link requests accepted / declined'],
+                          ['doubtRaised', 'Child raised a doubt'],
+                        ] as const).map(([key, text]) => {
                       // Absent means "on", so accounts created before this field
                       // existed keep getting every alert.
                       const on = draft.notificationPrefs?.[key] !== false;
@@ -1095,6 +1220,29 @@ export const ProfileModal: React.FC = () => {
                         </label>
                       );
                     })}
+                    {/* NH2: no attendance data source exists anywhere in the app,
+                        so a working toggle is impossible — shown disabled and
+                        labelled instead of the old placebo switch that silently
+                        did nothing when flipped. Parent-only: this row was written
+                        for the parent block, and the teacher list above already
+                        carries its own disabled attendance row. */}
+                    {isParent && (
+                    <label
+                      className="flex cursor-not-allowed items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2 opacity-60"
+                      title="Attendance tracking is not available yet — this alert cannot fire until the app records attendance."
+                    >
+                      <span className="text-slate-400">
+                        Low attendance alert <span className="text-[10px]">(coming soon)</span>
+                      </span>
+                      <input
+                        type="checkbox"
+                        className="h-4 w-4 accent-blue-500"
+                        checked={false}
+                        disabled
+                        aria-label="Low attendance alert (unavailable — no attendance data yet)"
+                      />
+                    </label>
+                    )}
                   </div>
                 </div>
               )}
@@ -1162,6 +1310,7 @@ export const ProfileModal: React.FC = () => {
                     <label htmlFor="profile-field-12" className={labelCls}>Bio</label>
                     <textarea id="profile-field-12"
                       className={`${inputCls} min-h-[72px] resize-y`}
+                      maxLength={300}
                       value={draft.bio || ''}
                       onChange={(e) => set('bio', e.target.value)}
                       placeholder="A short intro students and parents will see."
@@ -1231,13 +1380,23 @@ export const ProfileModal: React.FC = () => {
                       </div>
                       <div>
                         <label htmlFor="profile-field-17" className={labelCls}>Institution ID</label>
+                        {/* Read-only on purpose: this code IS the scoping key —
+                            `profiles.institution_id` is what lets an admin see a
+                            student's attempts (attempt_select_staff) and what a
+                            student types into "Institution / Coaching
+                            Affiliation". A free-text box let an admin overwrite
+                            it with any string, which silently broke every
+                            student linked to the real code. */}
                         <input id="profile-field-17"
-                          className={`${inputCls} font-mono`}
+                          className={`${inputCls} font-mono opacity-70 cursor-not-allowed`}
                           value={instDraft.schoolConnectId}
-                          onChange={(e) =>
-                            setInstDraft((p) => ({ ...p, schoolConnectId: e.target.value.toUpperCase() }))
-                          }
+                          readOnly
+                          aria-readonly="true"
+                          title="Issued by School-Connect — share this code with your students and parents."
                         />
+                        <p className="text-[10px] text-slate-500 mt-1">
+                          Issued automatically. Share this code with students so they can link their account.
+                        </p>
                       </div>
                       <div>
                         <label htmlFor="profile-field-18" className={labelCls}>Logo URL</label>
@@ -1247,6 +1406,36 @@ export const ProfileModal: React.FC = () => {
                           onChange={(e) => setInstDraft((p) => ({ ...p, logo: e.target.value }))}
                           placeholder="https://…"
                         />
+                        <div className="mt-1.5 flex items-center gap-2">
+                          {instDraft.logo ? (
+                            <img
+                              src={avatarSrc(instDraft.logo)}
+                              alt="Institution logo preview"
+                              className="h-8 w-8 rounded object-cover border border-slate-700 shrink-0"
+                            />
+                          ) : (
+                            <span className="h-8 w-8 rounded border border-slate-700 bg-slate-800 shrink-0" aria-hidden="true" />
+                          )}
+                          {/* Real file picker (M9) — a URL box alone meant an
+                              admin with a logo on disk could never use it. */}
+                          <label
+                            htmlFor="profile-logo-file"
+                            className="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
+                          >
+                            {uploadBusy === 'logo' ? 'Uploading…' : 'Upload image'}
+                          </label>
+                          <input
+                            id="profile-logo-file"
+                            type="file"
+                            accept="image/*"
+                            className="sr-only"
+                            disabled={uploadBusy === 'logo'}
+                            onChange={(e) => {
+                              void handleBrandImageUpload('logo', e.target.files?.[0]);
+                              e.target.value = '';
+                            }}
+                          />
+                        </div>
                       </div>
                       <div>
                         <label htmlFor="profile-field-19" className={labelCls}>Banner URL</label>
@@ -1256,7 +1445,31 @@ export const ProfileModal: React.FC = () => {
                           onChange={(e) => setInstDraft((p) => ({ ...p, banner: e.target.value }))}
                           placeholder="https://…"
                         />
+                        <div className="mt-1.5 flex items-center gap-2">
+                          <label
+                            htmlFor="profile-banner-file"
+                            className="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
+                          >
+                            {uploadBusy === 'banner' ? 'Uploading…' : 'Upload image'}
+                          </label>
+                          <input
+                            id="profile-banner-file"
+                            type="file"
+                            accept="image/*"
+                            className="sr-only"
+                            disabled={uploadBusy === 'banner'}
+                            onChange={(e) => {
+                              void handleBrandImageUpload('banner', e.target.files?.[0]);
+                              e.target.value = '';
+                            }}
+                          />
+                        </div>
                       </div>
+                      {uploadMsg && (
+                        <p className={`col-span-2 text-[11px] ${uploadMsg.ok ? 'text-emerald-300' : 'text-rose-300'}`}>
+                          {uploadMsg.text}
+                        </p>
+                      )}
                       <div>
                         <label htmlFor="profile-field-20" className={labelCls}>City</label>
                         <input id="profile-field-20"
@@ -1271,8 +1484,12 @@ export const ProfileModal: React.FC = () => {
                           className={inputCls}
                           type="number"
                           value={instDraft.establishedYear || ''}
+                          min={1800}
+                          max={new Date().getFullYear()}
                           onChange={(e) =>
-                            setInstDraft((p) => ({ ...p, establishedYear: Number(e.target.value) }))
+                            // `Number('')` is 0, which rendered as "Estd. 0" on
+                            // the dashboard. Keep an empty box empty.
+                            setInstDraft((p) => ({ ...p, establishedYear: Number(e.target.value) || 0 }))
                           }
                         />
                       </div>
@@ -1298,6 +1515,11 @@ export const ProfileModal: React.FC = () => {
                 </div>
               )}
 
+              {editError && (
+                <p role="alert" className="pt-1 text-[11px] text-rose-300">
+                  {editError}
+                </p>
+              )}
               <div className="flex items-center gap-2 pt-1">
                 <button
                   type="button"
@@ -1456,9 +1678,9 @@ export const ProfileModal: React.FC = () => {
                 required
               />
               <div className="relative">
-                <input aria-label="New password (min 6 chars)"
+                <input aria-label="New password (min 8 chars, letter + number)"
                   type={showPw ? 'text' : 'password'}
-                  placeholder="New password (min 6 chars)"
+                  placeholder="New password (min 8 chars, letter + number)"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   className="w-full py-2 px-3 pr-9 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"

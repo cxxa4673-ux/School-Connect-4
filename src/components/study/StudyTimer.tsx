@@ -28,6 +28,14 @@ interface TimerSettings {
 interface DayStat {
   pomodoros: number;
   minutes: number;
+  /**
+   * Hour-of-day (0-23, local) at which the FIRST session of that day was
+   * recorded. `dailyChallenges` needs it for the "Early Bird" challenge: the
+   * old check was `minutes > 0 && new Date().getHours() < 9`, i.e. it asked
+   * what time it is NOW, so a student who focused at 7 AM lost the credit the
+   * moment they opened the dashboard after 9 AM.
+   */
+  firstHour?: number;
 }
 
 const DEFAULT_SETTINGS: TimerSettings = { study: 25, break: 5, long: 15, longInterval: 4 };
@@ -74,9 +82,13 @@ function loadStats(): Record<string, DayStat> {
         const clean: Record<string, DayStat> = {};
         for (const [k, v] of Object.entries(p)) {
           if (!v || typeof v !== 'object') continue;
+          const hour = v.firstHour;
           clean[k] = {
             pomodoros: Math.max(0, Math.floor(num(v.pomodoros, 0))),
             minutes: Math.max(0, Math.floor(num(v.minutes, 0))),
+            ...(typeof hour === 'number' && Number.isFinite(hour) && hour >= 0 && hour <= 23
+              ? { firstHour: Math.floor(hour) }
+              : {}),
           };
         }
         return clean;
@@ -155,7 +167,13 @@ export const StudyTimer: React.FC = () => {
     const key = dayKey();
     setStats((prev) => {
       const cur = prev[key] || { pomodoros: 0, minutes: 0 };
-      return { ...prev, [key]: { pomodoros: cur.pomodoros + 1, minutes: cur.minutes + minutes } };
+      // Keep the FIRST hour of the day — that is what "studied before 9 AM"
+      // means, and a later session must not overwrite it.
+      const firstHour = cur.firstHour ?? new Date().getHours();
+      return {
+        ...prev,
+        [key]: { pomodoros: cur.pomodoros + 1, minutes: cur.minutes + minutes, firstHour },
+      };
     });
   }, []);
 

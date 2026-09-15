@@ -298,13 +298,37 @@ describe('Teacher account — Phase 3: forms, data entry and CRUD', () => {
     await goTo('teacher-create-question');
     const qText = fieldByLabel(/Question Text/i) as HTMLTextAreaElement | null;
     if (qText) fireEvent.change(qText, { target: { value: 'Test-picker question A' } });
+    // Chapter is REQUIRED (validate.ts:194) since M4 removed the hardcoded
+    // 'Ray Optics & Optical Instruments' pre-fill and M8 made the field
+    // mandatory. Without it publishing correctly refuses, so the picker below
+    // would be empty for a reason that has nothing to do with the picker — the
+    // same phantom-finding trap phase 7 documents. This probe used to get away
+    // with omitting it only because the boot effect preserved whatever was
+    // already in memory (`setQuestions(prev => …)`), so a question from an
+    // earlier test leaked into this one; NC2 now reloads each account from its
+    // own bucket, which is correct and exposed the gap.
+    const chap = fieldByLabel(/Chapter Name/i) as HTMLInputElement | null;
+    if (chap) fireEvent.change(chap, { target: { value: 'Laws of Motion' } });
     for (let i = 1; i <= 4; i++) {
       const o = fieldByLabel(new RegExp(`^Option ${i}$`)) as HTMLInputElement | null;
       if (o) fireEvent.change(o, { target: { value: 'opt' + i } });
     }
-    await act(async () => { await new Promise((r) => setTimeout(r, 120)); });
+    await act(async () => { await new Promise((r) => setTimeout(r, 160)); });
     fireEvent.click(screen.getByRole('button', { name: /Publish to Question Bank/i }));
-    await act(async () => { await new Promise((r) => setTimeout(r, 600)); });
+    await act(async () => { await new Promise((r) => setTimeout(r, 700)); });
+    // Fail loudly rather than cascading: if the bank is still empty the five
+    // downstream checks (picker, My Published Tests, storage, Preview, withdraw)
+    // would all report phantoms blamed on the test flow instead of this step.
+    if (!/My Question Bank \([1-9]/.test((document.body.textContent || '').replace(/\s+/g, ' '))) {
+      record({
+        severity: 'critical', area: 'probe', view: 'teacher-create-question',
+        title: 'PROBE SETUP FAILED: the question this test needs was not published',
+        detail: 'Everything downstream in 3.2 depends on one question existing. The banner said: ' +
+          ((document.body.textContent || '').replace(/\s+/g, ' ').match(/⚠[^A-Z]{0,120}/) || ['(none)'])[0],
+      });
+      return;
+    }
+    count('probe:3.2-question-published', 1);
 
     await goTo('teacher-create-test');
     auditLabelAssociation('teacher-create-test');

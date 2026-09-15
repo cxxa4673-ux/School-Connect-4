@@ -1620,3 +1620,262 @@ step hai ya alternate path.
 | Rate limiting | ✅ verified working (20/min, 429 fires) |
 | Enumeration | ✅ forgot-password/login-OTP uniform; signin/signup by design, rate-limited |
 | False alarms | 4 — sab probe/methodology bugs, product theek tha |
+
+---
+
+# 🔀 PHASE 13 — `main` ke saath merge: 2 asli product bugs + 3 probe bugs
+
+PR #66 `main` ke saath **CONFLICTING** tha — PR #65 (doosri session) merge ho chuka tha. Clone
+**shallow** tha (`origin/main` depth 1), isliye `git merge-base` khaali aa raha tha aur merge
+"unrelated histories" bol raha tha. `git fetch --unshallow` ke baad merge-base `2dc220d` mila.
+
+3 files me 5 conflict hunks. Har ek ko **dono side ka kaam preserve** karke resolve kiya — "ours
+le lo" wala rasta yahan galat hota.
+
+## 13.1 — 🔴 ASLI BUG: allowlist aur sidebar aapas me disagree kar rahe the
+
+`VIEW_ROLES` (per-role allowlist, PR #65 se) aur `Sidebar` ke nav lists **do alag files me** hain aur
+unhe jodne wala kuch nahi tha. Allowlist tighten hote waqt `ai-tools` aur `study-groups` teacher,
+parent aur institution_admin se chhoot gaye — jabki `teacherMenuItems`, `parentMenuItems` aur
+`institutionMenuItems` wo entries **ab bhi render karte hain**.
+
+`setCurrentView` guarded hai aur denied view ko **chup-chaap** `ROLE_HOME` par bhej deta hai, isliye
+natija ye tha:
+
+> Teacher sidebar me "AI Tools" aur "Study Groups" dekhta hai → click karta hai → **kuch hi nahi
+> hota** — koi message nahi, wahi Faculty Portal.
+
+TypeScript isse nahi pakadta (dono lists type-safe hain), aur koi existing test bhi nahi — kyunki
+koi test sidebar aur allowlist ko **ek saath** nahi dekhta tha. Ye bilkul wahi class hai jo is audit
+ki poori jaan hai: dead button.
+
+Audit ne ise pakda: post-merge **15 findings** aayi, jinme se 8 isi se thi (`"Sidebar entry 'AI Tools'
+does nothing when clicked"`, `"Study Groups" does nothing`, aur ai-tools ke 4 downstream findings
+jahan probe ko AI Tools ki jagah Faculty Portal ka text mila).
+
+**Fix:** `SHARED_TOOLS = ['ai-tools', 'study-groups']` allowlist me add kiya — teacher aur parent
+dono ke liye, aur `ai-tools` institution_admin ke liye (jo wo akela extra offer karta hai). Main ka
+security intent bilkul barkaraar: koi bhi role doosre role ke **portal** tak nahi pahunch sakta.
+
+**Naya invariant test** `sidebarNavMatchesViewRoles.test.tsx` (6 tests) — asli Sidebar render karke,
+har role ke liye **har button actually click** karke, jo views maange jaate hain unhe asli
+`isViewAllowedForRole` se check karta hai (`importActual` se dono real, koi copy nahi). Teesra test
+ulta direction pin karta hai: cross-role portals abhi bhi fenced hain, yaani fix ne allowlist ko
+zyada chouda nahi kar diya.
+
+**Mutation-tested:** fix revert karte hi 4 tests fail, exact dead buttons naam ke saath:
+```
+parent            → ai-tools, study-groups denied (bounces to parent-mirror)
+teacher           → study-groups, ai-tools denied (bounces to teacher-portal)
+institution_admin → ai-tools denied (bounces to institution-portal)
+```
+Cross-role portal guard pass raha (independent invariant) — yaani test tautology nahi.
+
+## 13.2 — 🔴 ASLI BUG: M14 ne teachers ko 4 PLACEBO toggles de diye the
+
+Ye **mere apne earlier fix ka bug** tha, aur merge ne use expose kiya.
+
+M14 ne Notification Preferences block ko `isParent` se `(isParent || isTeacher)` par widen kiya aur
+teachers ko chaar **working** toggles diye. Par **nothing in the app reads a teacher's
+`notificationPrefs`**:
+
+| key | non-UI references |
+|---|---|
+| `parentMessage` | **0** |
+| `testPublished` | **0** |
+| `lowAttendance` | **0** |
+| `doubtRaised` | 2 — par dono `notifyParentEvent` me, jo **parent** ke apne profile ko gate karta hai |
+
+Yaani wo switches flip hote the, save hote the, aur **koi behaviour nahi badalte the** — precisely
+wahi cheez jo main ke NH2 fix ne parents ke liye hatayi thi (*"the old placebo switch that silently
+did nothing when flipped"*).
+
+Aur merge ka side-effect: NH2 ka parent-oriented disabled attendance row ab teachers ko **bhi**
+dikhne laga, mere working "Low attendance in my batch" toggle ke saath — duplicate aur contradictory.
+
+**Fix:** M14 ki insight sahi thi (teachers ko silently omit nahi karna chahiye), implementation galat.
+Ab teachers ko NH2 wala hi honest treatment milta hai: chaaron alerts **disabled + `(coming soon)` +
+title** ke saath — *"Teacher alerts are not wired yet — nothing reads this preference, so it cannot
+fire until the app notifies teachers."* Working branch parent-only (jo base aur main dono me tha).
+NH2 ka attendance row `isParent` gate me wapas.
+
+**Ek placebo switch se silence behtar nahi hota — par dono se behtar hai ek switch jo saaf keh de ki
+wo abhi kaam nahi karta.**
+
+## 13.3 — 3 probe bugs (product theek tha)
+
+**1. `teacher-create-test` ke 5 findings (CRITICAL ×3 + MAJOR ×2) — ek hi missing field.**
+Probe ne question publish karne se pehle required **Chapter** field nahi bhara. `validate.ts:194`
+sahi refuse karta hai (`⚠️ Chapter is required.`), to question bana hi nahi → picker khaali → test
+publish nahi → "storage me nahi likha gaya", "no Preview", "no Delete" — **saare 5 downstream
+phantoms**.
+
+Instrument karke confirm kiya: `qText.value="Test-picker question A"` ✓, `option1="opt1"` ✓,
+`yearShift="2025"` ✓, par `err="⚠️ Chapter is required."`, `bankNow=0`.
+
+Ye probe pehle **state leakage** ki wajah se pass hota tha: purana boot effect
+`setQuestions(prev => …)` karta tha, to test 3.1 ka question 3.2 me leak ho jaata tha. PR #65 ka NC2
+change har account ko **uske apne bucket** se reload karta hai (`questions_<id>`) — jo sahi hai — aur
+usi ne gap expose kiya. Phase 7 ke paas already yahi pattern + comment tha; 3.2 me wahi lagaya.
+
+Saath me ek **loud setup guard** add kiya: agar bank abhi bhi khaali ho to probe ek explicit
+`PROBE SETUP FAILED` finding dekar `return` karta hai, taaki agली baar 5 phantoms ke bajaye 1 asli
+wajah dikhe.
+
+**2. "A notification toggle does not switch when clicked"** — probe `boxes.slice(0,6)` par click karke
+har ek ke flip hone ki ummeed karta tha, **disabled** boxes ko exclude kiye bina. Ek deliberately
+disabled control (jiska title wajah batata ho) "broken" nahi hota. Ab probe enabled/disabled ko
+alag karta hai: enabled flip hone chahiye, disabled **khud ko explain** karna chahiye
+(`/not available yet|not wired yet|cannot fire|coming soon|unavailable/i`).
+Result: `prefs:disabled=4`, **`prefs:disabled-explained=4`**.
+
+**3. "A teacher-authored question is not visible on the PYQ Explorer"** — `pyq` STUDENT_ONLY me hai
+aur teacher sidebar use offer hi nahi karta, to role guard teacher ko `teacher-portal` par bounce kar
+deta hai. Instrument karke confirm: `url=?view=teacher-portal`, `hasPyqExplorer=false`,
+`activeTab=Faculty Overview`. **PYQ Explorer render hi nahi hua** — probe ne khaali screen padh kar
+ilzaam data par laga diya. Ab probe bounce detect karta hai aur **use assert karta hai**
+(`pyq:teacher-redirected-to-portal`); data wali finding sirf tab jab screen sach me khuli ho.
+
+## 13.4 — Baaki 2 conflicts
+
+- **`AppContext.tsx` import line:** union — main ka `purgeLinkCounterparts` + mera
+  `listLocalProfilesByRole`. Dono exported hain aur dono use hote hain.
+- **`TeacherDashboard.handleCreateTest`:** main ka version purana tha (`durationMinutes: testDuration`
+  raw string, `totalMarks: testMarks` free text, `marksPerQuestion: 4` **hardcoded**). Mere M5/M6/M7
+  parse+validate karte hain, aur main ka `setIsPublishing(true)` double-submit guard mere paas nahi
+  tha. **Dono rakhe — par order critical tha:** `setIsPublishing(true)` ko saare validation
+  early-returns ke **baad** rakha. Pehle rakhte to invalid form par `isPublishing` hamesha ke liye
+  `true` reh jaata aur Publish button permanently disabled ho jaata — merge se naya bug paida hota.
+  main ka `setTimeout` cleanup bhi rakha kyunki `setIsPublishing(false)` wahi karta hai.
+- Merge se `zzprobe2.test.tsx` (scratch probe, disk par likhta tha) wapas aa gaya tha; dobara hataya.
+
+---
+
+# 📊 FINAL GATES — Phase 13 (merge) ke baad
+
+| Gate | Result |
+|---|---|
+| Main test suite | **93 files / 1059 tests — ALL PASS** (+1 file, +6 tests) |
+| Audit phases 1–11 (isolated) | **73 tests — ALL PASS, 0 findings** har severity par |
+| `sidebarNavMatchesViewRoles` | **6/6**, mutation-tested |
+| `deleteAccountPermitOrder` | **5/5**, mutation-tested |
+| `teacherFixVerification` | **13/13** |
+| `npx tsc --noEmit` | **clean** |
+| `npm run build` (vite + server bundle) | **✓ built in 14.84s**, `dist/server.cjs` ✓ |
+| Live server | signup → OTP → deleteToken → DELETE ×2 = **503, 503** (permit survives) |
+| Post-merge findings | **15 → 0** |
+
+**Merge ne 15 findings introduce ki thi: 8 ek asli product bug se (allowlist/sidebar drift), 1 ek
+doosre asli product bug se (placebo toggles), aur 6 teen probe bugs se. Teeno product fixes lag gaye,
+teeno probe gaps band hue, aur 2 naye mutation-tested invariant tests add hue.**
+
+---
+
+# Phase 14 — PR #67 merge reconciliation (dusra merge)
+
+Phase 13 ke commit ke baad workspace ka git history **paanchvi baar** reset hua (HEAD wapas base
+`2dc220d` par, 80 files uncommitted — working tree poori intact). History dobara banate waqt pata
+chala ki **`main` bhi aage badh chuka tha**: PR #65 ke baad **PR #67** land ho gaya (ek aur session
+ka kaam, `32e4cfd`). Clone phir se shallow ho gaya tha, isliye `--unshallow` karke base `2dc220d`
+wapas laya, phir `c4ea9a2` (branch tip) + `32e4cfd` (main) dono ke saath merge kiya.
+
+PR #67 ne 5 files me **1552 insertions** kiye the, isliye sirf "apna side le lo" se kaam nahi chalta
+tha — **5 files, 18 hunks** ko ek-ek karke resolve kiya gaya.
+
+## 18 conflict hunks ka resolution
+
+| File | Hunks | Faisla |
+|---|---|---|
+| `src/App.tsx` | 1 | **main ka** `NotFoundView` gate liya (neeche dekhein) |
+| `InstitutionDashboard.tsx` | 3 | hunk 1–2 main ka (trim-once + naya length/duplicate-name validation), hunk 3 **union**: mera `id="ib-enrol-batch"` + main ka `effectiveBatch`. Mera `aria-label` **drop** kiya — main ka apna `aria-label="Batch to enrol into"` conflict ke bahar already tha, dono rakhte to duplicate JSX attribute banta |
+| `TeacherDashboard.tsx` | 4 | hunk 1–3 **mera** (M5/M6/M7 validation + `setIsPublishing` sahi order + `sayResource`); hunk 4 me M3 ka faisla badla (neeche) |
+| `ProfileModal.tsx` | 3 | **mera** — main ki parent list bilkul wahi thi jo mere else-branch me thi, to mera side strict superset tha (teacher ke honest disabled rows + `isParent` gating) |
+| `AppContext.tsx` | 7 | hunk 2 **union** (main ka `institutionService` import + mera `canAccessView`; `homeViewForRole` drop — AppContext me kahin use nahi hota tha), baaki **mere** (SHARED_TOOLS + allowlist) |
+
+### App.tsx — C2 par main ka faisla behtar tha
+Mera FIX(C2) cross-role `?view=` par `<RoleDeniedView />` dikhata tha. PR #67 ne **wahi guard
+independently** land kiya, teen explicit Sets ke saath (`INSTITUTION_VIEWS` / `TEACHER_VIEWS` /
+`PARENT_VIEWS`) aur `<NotFoundView />` return kiya. Coverage barabar hai (6+6+4 views, mere prefix
+denylist ke samaan), par **404 posture zyada mazboot hai** — wo dusre role ki screen ke *existence*
+ko confirm hi nahi karta, jabki mera "denied" screen use naam bata deta tha. Isliye main ka gate
+liya, aur `RoleDeniedView.tsx` **delete** kar diya (0 references, 0 tests) saath me `canAccessView`
+ka App.tsx import bhi hataya. `canAccessView` AppContext ke popstate guard me abhi bhi use hota hai,
+isliye `viewRoute.ts` me bana hua hai. Do stale comments jo `RoleDeniedView` ka zikr karte the unhe
+update kiya, aur teen layers ka relation (popstate pre-filter → allowlist effect → App.tsx 404)
+likh diya.
+
+## PR #67 ke naye test suite se 2 NAYE asli findings
+
+PR #67 ek **poora naya** test file laya: `institutionViewCoverage.test.tsx` (704 lines) — jo pehle
+kabhi mere code ke against chala hi nahi tha. Pehli baar chalane par **5 tests fail** hue. Maine
+ye prove karne ke liye ki galti meri hai ya main ki, `32e4cfd` par ek alag worktree banaya: wahan
+**11/11 pass** the. Yaani paanchon failures mere merge resolution se the. Phir `git apply` se
+AppContext ke 26 hunks ko **binary bisect** kiya (hunks `[0:5]` clean, `[5:10]` me culprit) aur
+instrumented probe se asli mechanism pakda.
+
+### Finding A — MAJOR: mera FIX(C1) kisi aur account ki identity clobber kar deta tha
+**Symptom:** 4 enrolment tests fail — `Enrolled … into <Batch>` kabhi appear nahi hua, roster `0` raha.
+
+**Root cause (probe se pakda, guess se nahi):** `patchLocalProfileById` par instrumentation lagane par
+log aaya `id=user_1789481466700 patchScId=SC-STU-2767`, aur render me `Institute Admin ID:SC-STU-2767`.
+Test ka flow hai: `signupConfirmed(admin)` → **student ko sign in** → `boot()` → onboarding wizard me
+role `institution_admin` chunna. `boot()` **last signed-in session** restore karta hai, yaani wizard
+actually **student ke account** par chal raha tha aur use admin bana raha tha. Jab tak onboarding
+registry me kuch likhta hi nahi tha (main), ye dikhta hi nahi tha — registry me wo account `student`
+rehata tha aur enrolment chal jaati thi. Mera C1 finished profile **persist** karta hai, isliye
+student ki registry row `institution_admin` ban gayi, aur `addStudentToInstitution` ne sahi jawab
+diya: *"SC-STU-2767 belongs to a institution_admin account, not a student."*
+
+**Fix — C1 rakha, test ka setup theek kiya (assertions ko chheda nahi):** C1 ko weaken karna galat
+hota, kyunki `OnboardingPage` ka apna docstring kehta hai *"Google OAuth returns name/email but NOT
+the app role"* — role wizard me chuna jaata hai, aur use persist na karna **role amnesia** hai
+(re-login par user wapas student ban jaata). Isliye chaaron tests me `boot()` se pehle
+`await signIn('<us test ka admin email>')` add kiya — ab wizard us admin par chalta hai jo test ne
+khud banaya tha (aur jise wo banata hi hai, par kabhi use nahi karta tha), aur enrol hone wala
+student sach me ek **alag** account hai. Har assertion waisa hi hai; setup ab wahi karta hai jo test
+ka naam kehta hai.
+
+### Finding B — M3 ka semantics conflict: main ne nuksaan already theek kar diya tha
+**Symptom:** `Active Learners: —` expect karne wala test fail — mera M3 fix `0 Students` dikhata tha.
+
+Mera M3 finding tha ki `institution.totalStudents` **SHARED default institution record** se aata tha,
+isliye ek bilkul naye independent teacher ko bhi "learners" dikhte the. PR #67 ne **wahi nuksaan
+independently theek kiya** — `isLinkedToInstitution` gating laga kar unlinked teacher ko honest `—`
+dikhata hai, aur apne naye suite me use pin kar diya. To main ki semantics rakhi (uska pinned
+behaviour regress nahi kiya) aur **mera m12 plural fix uske upar** rakha: template `${n} Students`
+ek learner par "1 Students" padhta tha, ab `${n === 1 ? 'Student' : 'Students'}`. Mera
+`myLearnerIds`/`myLearners` block ab dead tha, isliye hataya (dead code nahi chhoda), aur
+`teacherFixVerification` ke M3/m12 assertions naye behaviour par update kiye — M3 ka **intent**
+(koi fabricated count nahi) ab `—` par assert hota hai, aur m12 source-level par pin hai (is file me
+source-level assertions ka style pehle se maujood tha).
+
+### Ek low-severity latent observation (documented, change nahi kiya)
+`readDemoAccounts()` ek **sign-in filter** lagata hai (`typeof rec.hash === 'string' && typeof
+rec.salt === 'string' && rec.profile`). Password check ke liye ye sahi hai, par **5 mutators**
+(`patchLocalProfileById`, `rememberLocalPhoneAccount`, `rememberLocalGoogleAccount`,
+`purgeLocalAccountRecords`, `purgeLinkCounterparts`) filtered set padh kar **wahi filtered set likh
+dete hain** — yaani jinke record me `hash`/`salt` keys hi na hon, wo silently delete ho jaate hain.
+Aaj koi writer aisa record banata nahi (phone/Google accounts `hash: ''` likhte hain, aur `typeof ''
+=== 'string'` filter pass karta hai), isliye ye latent hai, live nahi. Merge ke beech 6 functions
+chedna risk/scope dono badhata, isliye ise sirf document kiya gaya hai — aage ek raw
+(unfiltered) read-modify-write helper se theek hona chahiye.
+
+---
+
+# 📊 FINAL GATES — Phase 14 (PR #67 merge) ke baad
+
+| Gate | Result |
+|---|---|
+| Main test suite | **96 files / 1088 tests — ALL PASS** (+3 files, +29 tests vs Phase 13) |
+| `institutionViewCoverage` (PR #67 ka naya suite) | **11/11** (pehle 5 fail the) |
+| Audit phases 1–11 (isolated) | **18 files / 81 tests — ALL PASS, 0 findings** |
+| `sidebarNavMatchesViewRoles` | **6/6**, mutation-tested |
+| `deleteAccountPermitOrder` | **5/5**, mutation-tested |
+| `teacherFixVerification` | **13/13** |
+| `npx tsc --noEmit` | **clean** (RoleDeniedView delete + import surgery ke baad bhi) |
+| `npm run build` | **✓ built in 14.48s**, `dist/server.cjs` 373.4kb ✓ |
+| Live server (0.0.0.0:3000) | signup → send-code → verify-code → deleteToken → **DELETE ×2 = 503, 503** (permit survives) |
+| Phase 14 findings | **5 → 0** (2 asli product decisions + 1 test-setup flaw + 1 latent observation documented) |
+
+**Net: PR #65 aur PR #67 dono ka kaam is branch me hai, 18 conflict hunks resolve hue, PR #67 ke naye
+suite ne jo 2 asli problems pakdayin wo theek huin, aur koi bhi gate red nahi hai.**

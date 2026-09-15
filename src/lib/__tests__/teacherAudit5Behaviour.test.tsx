@@ -266,8 +266,26 @@ describe('Teacher account — Phase 5: does it behave correctly?', () => {
     await goTo('pyq');
     const pyq = (document.body.textContent || '').replace(/\s+/g, ' ');
     count('pyq:visited-as-teacher', 1);
-    if (!/Audit visibility question 1/.test(pyq)) {
-      record({ severity: 'info', area: 'crud-read', view: 'pyq', title: 'A teacher-authored question is not visible on the PYQ Explorer screen (as this teacher)', detail: 'Check whether students see it — the PYQ view may filter to official papers only, in which case the "published to School-Connect Practice Bank" success message over-promises.', evidence: pyq.slice(0, 250) });
+
+    // `pyq` is a student study screen: VIEW_ROLES puts it in STUDENT_ONLY and the
+    // teacher sidebar never offered it, so the guarded setCurrentView redirects a
+    // teacher back to teacher-portal. That redirect is CORRECT — but it means the
+    // PYQ Explorer never renders here, and the old check read that empty screen as
+    // "the question is not visible", blaming the data for a navigation rule.
+    // Detect the bounce and assert it instead; only judge PYQ visibility when the
+    // screen actually opened.
+    const bounced = /view=teacher-portal/.test(window.location.search) ||
+      /Faculty (&|and) Content Creator Portal/i.test(pyq);
+    if (bounced) {
+      count('pyq:teacher-redirected-to-portal', 1);
+      if (!/Faculty (&|and) Content Creator Portal/i.test(pyq)) {
+        record({ severity: 'major', area: 'navigation', view: 'pyq', title: 'A teacher asking for ?view=pyq landed on neither PYQ nor their own portal', detail: 'The role guard redirected, but not to a usable screen.', evidence: pyq.slice(0, 220) });
+      }
+    } else if (!/Audit visibility question 1/.test(pyq)) {
+      count('pyq:reached-but-question-missing', 1);
+      record({ severity: 'info', area: 'crud-read', view: 'pyq', title: 'A teacher-authored question is not visible on the PYQ Explorer screen (as this teacher)', detail: 'The screen DID open, so this is about the data, not the role guard: check whether students see it — the PYQ view may filter to official papers only, in which case the "published to School-Connect Practice Bank" success message over-promises.', evidence: pyq.slice(0, 250) });
+    } else {
+      count('pyq:question-visible', 1);
     }
     expect(true).toBe(true);
   }, 500000);

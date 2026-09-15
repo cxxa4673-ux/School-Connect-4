@@ -64,6 +64,16 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     startCBTTest,
   } = useApp();
 
+  /**
+   * Does this teacher actually belong to the institution in context?
+   *
+   * `institution` is shared state: for an independent teacher it holds the
+   * "Independent Candidate" placeholder, and the dashboard used to print its
+   * name and student count as if the teacher were on that school's staff.
+   */
+  const isLinkedToInstitution =
+    Boolean(currentUser.institutionId) && institution.id === currentUser.institutionId;
+
   /** Tests this teacher authored — the ones they are allowed to withdraw. */
   const myTests = tests.filter(
     (t) => t.authorId === currentUser.id || (t.authorName && t.authorName === currentUser.name)
@@ -284,22 +294,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
   );
   const myQuestions = myQuestionList.length;
 
-  // FIX(M3): "Active Learners" read `institution.totalStudents` — a field on the
-  // SHARED default institution record, not this teacher's roster. So a brand-new
-  // independent teacher with no students at all was told they had learners.
-  // Count the distinct students this teacher actually has a channel with, and
-  // fall back to the institution's enrolled students in batches the teacher owns.
-  const myLearnerIds = new Set<string>();
-  channels.forEach((c) => {
-    const mine =
-      c.teacherId === currentUser.id ||
-      (c.participantIds || []).includes(currentUser.id) ||
-      (c.participantSchoolConnectIds || []).includes(currentUser.schoolConnectId || '');
-    if (!mine) return;
-    if (c.studentId) myLearnerIds.add(c.studentId);
-  });
-  const myLearners = myLearnerIds.size;
-
   // FIX(m8): the faculty banner hardcoded a "New ★" badge and "0 Verified
   // Student Reviews" — a teacher with 500 reviews still showed New / 0.
   const myRatings = marketplaceItems
@@ -379,6 +373,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     }
 
     const isNumerical = newQuestionType === 'numerical';
+    // Guarded parse: Number('') is 0 but Number('abc') is NaN, and a NaN
+    // tolerance makes every submission wrong no matter what the student typed.
+    const parsedTolerance = Number(numericalTolerance.replace(',', '.'));
+    const safeTolerance = Number.isFinite(parsedTolerance) ? Math.max(0, parsedTolerance) : 0;
     // MCQ/assertion need all 4 options; numerical needs a numeric answer.
     if (!isNumerical && (!opt1 || !opt2 || !opt3 || !opt4)) {
       const missing = [opt1, opt2, opt3, opt4]
@@ -410,7 +408,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       options: isNumerical ? [] : [opt1, opt2, opt3, opt4],
       correctOptionIndex: isNumerical ? 0 : correctIdx,
       numericalAnswer: isNumerical ? Number(numericalAnswer) : undefined,
-      numericalTolerance: isNumerical ? Number(numericalTolerance || '0') : undefined,
+      numericalTolerance: isNumerical ? safeTolerance : undefined,
     });
     if (!check.valid) {
       sayQuestion('error', `⚠️ ${check.message}`);
@@ -432,7 +430,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       options: isNumerical ? [] : [opt1, opt2, opt3, opt4],
       correctOptionIndex: isNumerical ? 0 : correctIdx,
       numericalAnswer: isNumerical ? Number(numericalAnswer) : undefined,
-      numericalTolerance: isNumerical ? Number(numericalTolerance || '0') : undefined,
+      numericalTolerance: isNumerical ? safeTolerance : undefined,
       explanation,
       formulaUsed,
       difficulty,
@@ -504,6 +502,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
   const [resPrice, setResPrice] = useState('');
   const [resType, setResType] = useState<'Notes' | 'Course' | 'Test Series' | 'Formula Sheet' | 'Practice Set'>('Notes');
   const [showAddResource, setShowAddResource] = useState(false);
+  // F11: submitting-guard — bina iske tez double-click par do paper bante the.
+  const [isPublishing, setIsPublishing] = useState(false);
 
   const toggleQuestionSelection = (qid: string) => {
     setSelectedQuestionIds((prev) =>
@@ -519,12 +519,18 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
 
   const handleCreateTest = (e: React.FormEvent) => {
     e.preventDefault();
+    if (isPublishing) return;
     const chosen = questions.filter((q) => selectedQuestionIds.includes(q.id));
     if (!testTitle.trim() || chosen.length === 0) {
       sayTest('error', '⚠️ Enter a title and select at least 1 question.');
       return;
     }
-
+    // MERGE: kept ours. Our block is a strict superset of main's - it ends with the
+    // same setIsPublishing(true) double-submit guard main added, deliberately placed
+    // AFTER the M5/M6/M7 validation returns (setting it first would leave the flag
+    // true forever on an invalid form and permanently disable Publish). The test
+    // object below reads durationNum / mpqNum / negNum / totalMarks, which only this
+    // block defines, so main's one-line side would not even compile here.
     // FIX(M6/M7): the boxes declared min=5 but nothing enforced it, and the
     // `Number(value) || 60` pattern meant the fields could not even be cleared.
     // Parse the raw strings here and validate for real.
@@ -555,8 +561,16 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
         ? ` (Total Marks corrected from ${typedTotal} to ${derivedTotal} = ${chosen.length} questions × ${mpqNum})`
         : '';
 
+
+    // main's double-submit guard, deliberately placed AFTER the validation
+    // returns above. Setting the flag first and then returning early on an
+    // invalid form would leave `isPublishing` true forever — the Publish button
+    // would stay disabled and the only recovery would be a reload.
+    setIsPublishing(true);
+
     const test: Test = {
-      id: `test_fac_${Date.now()}`,
+      // F11: random suffix — same-ms double submit par bhi id kabhi collide na ho.
+      id: `test_fac_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
       title: testTitle.trim(),
       durationMinutes: durationNum,
       totalMarks,
@@ -589,6 +603,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     // keep duration/marks/negatives as sensible defaults for the next paper
     setTestMarks(String(derivedTotal));
     setShowAddResource(false);
+    // main's cleanup. `setCreateTestMsg(null)` is redundant now that sayTest
+    // clears the banner on its own timer, but `setIsPublishing(false)` is
+    // essential: it is the only thing that re-enables the Publish button, so
+    // dropping it would leave the form permanently stuck on "Publishing…".
+    setTimeout(() => {
+      setCreateTestMsg(null);
+      setIsPublishing(false);
+    }, 4000);
   };
 
   const sayResource = (kind: 'success' | 'error', message: string, ms = kind === 'error' ? 6000 : 4000) => {
@@ -800,10 +822,20 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             <h2 className="text-sm font-bold text-white uppercase tracking-wide">
               Assigned Batches & Student Performance Roster
             </h2>
-            <span className="text-xs text-purple-400 font-semibold">{institution.name}</span>
+            <span className="text-xs text-purple-400 font-semibold">
+              {isLinkedToInstitution ? institution.name : 'Independent (no institution)'}
+            </span>
           </div>
 
-          {institution.batches.length === 0 ? (
+          {!isLinkedToInstitution ? (
+            <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
+              <p className="text-sm font-bold text-white">You are not attached to an institution</p>
+              <p className="text-xs text-slate-400">
+                This account is independent, so there is no campus roster to show. Once an institution admin adds your
+                School-Connect ID to their faculty, their batches and students appear here.
+              </p>
+            </div>
+          ) : institution.batches.length === 0 ? (
             <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
               <p className="text-sm font-bold text-white">No batches assigned yet</p>
               <p className="text-xs text-slate-400">Your institution admin creates batches and enrolls students — they will appear here.</p>
@@ -967,14 +999,26 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
               </div>
               <div className="flex justify-between py-1 border-b border-slate-800">
                 <span className="text-slate-400">Active Learners:</span>
-                {/* FIX(m12): "1 Students" — the string had no plural handling. */}
+                {/* MERGE (M3 resolved by main, m12 kept): our M3 fix replaced this with a
+                    count of the teacher's own channel roster. PR #67 independently fixed the
+                    harm M3 reported - `institution.totalStudents` came off the SHARED default
+                    institution record, so a brand-new independent teacher with zero students
+                    was told they had learners - by gating on isLinkedToInstitution and showing
+                    an honest em dash instead, which is what main's
+                    institutionViewCoverage suite now pins. Keeping main's semantics so that
+                    assertion stands, and keeping FIX(m12) on top of it: the template read
+                    "1 Students" for a single learner. */}
                 <span className="font-bold text-emerald-400">
-                  {myLearners} {myLearners === 1 ? 'Student' : 'Students'}
+                  {isLinkedToInstitution
+                    ? `${institution.totalStudents} ${institution.totalStudents === 1 ? 'Student' : 'Students'}`
+                    : '—'}
                 </span>
               </div>
               <div className="flex justify-between py-1 border-b border-slate-800">
                 <span className="text-slate-400">Assigned Institution:</span>
-                <span className="font-bold text-blue-400">{institution.name}</span>
+                <span className="font-bold text-blue-400">
+                  {isLinkedToInstitution ? institution.name : '—'}
+                </span>
               </div>
             </div>
           </AnimatedCard>
@@ -1690,8 +1734,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             </div>
 
             {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
-            <AnimatedButton type="submit" className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs">
-              Publish Test to Test Series
+            <AnimatedButton
+              type="submit"
+              disabled={isPublishing}
+              className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {isPublishing ? 'Publishing…' : 'Publish Test to Test Series'}
             </AnimatedButton>
           </form>
 

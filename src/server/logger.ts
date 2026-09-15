@@ -7,6 +7,9 @@
  * logs can be traced end-to-end.
  */
 
+import type { Request, Response, NextFunction } from 'express';
+import type { AuthedRequest } from './expressTypes';
+
 type LogLevel = 'debug' | 'info' | 'warn' | 'error';
 
 interface LogMeta {
@@ -38,13 +41,19 @@ export const logger = {
 
 /** Express middleware that logs one structured line per request. */
 export function requestLogger() {
-  return (req: any, res: any, next: () => void): void => {
+  return (req: Request, res: Response, next: NextFunction): void => {
     const start = Date.now();
+    // Prefer an existing correlation-id (set by an upstream proxy or the
+    // earlier correlation-id middleware in server.ts); fall back to a fresh
+    // short random id so every line is traceable.
+    const incomingId =
+      String(req.headers?.['x-request-id'] || req.headers?.['x-correlation-id'] || '') || '';
     const correlationId =
-      String(req.headers?.['x-request-id'] || req.headers?.['x-correlation-id'] || '') ||
-      `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+      incomingId || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
-    (req as any).correlationId = correlationId;
+    // Attach to the request so downstream handlers can read it without
+    // re-parsing headers. The AuthedRequest interface declares this field.
+    (req as AuthedRequest).correlationId = correlationId;
     res.setHeader('X-Request-Id', correlationId);
 
     res.on('finish', () => {
