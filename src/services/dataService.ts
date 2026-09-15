@@ -1410,7 +1410,7 @@ export async function fetchMyChannels(): Promise<ChatChannel[]> {
     }
     return (data as Record<string, unknown>[])
       .map((r) => dbToRow<ChatChannel>(r))
-      .map((c) => ({ ...c, lastMessageTime: toDisplayClock(c.lastMessageTime) as any }));
+      .map((c) => ({ ...c, lastMessageTime: toDisplayClock(c.lastMessageTime) }));
   } catch (err) {
     console.warn('[dataService] fetchMyChannels threw:', err);
     return [];
@@ -1443,7 +1443,7 @@ export async function fetchChannelById(channelId: string): Promise<ChatChannel |
       .maybeSingle();
     if (error || !data) return null;
     const c = dbToRow<ChatChannel>(data as Record<string, unknown>);
-    return { ...c, lastMessageTime: toDisplayClock(c.lastMessageTime) as any };
+    return { ...c, lastMessageTime: toDisplayClock(c.lastMessageTime) };
   } catch {
     return null;
   }
@@ -1473,7 +1473,7 @@ export async function fetchRecentChannelMessages(
     }
     return (data as Record<string, unknown>[])
       .map((r) => dbToRow<ChatMessage>(r))
-      .map((m) => ({ ...m, timestamp: toDisplayClock(m.timestamp) as any }));
+      .map((m) => ({ ...m, timestamp: toDisplayClock(m.timestamp) }));
   } catch (err) {
     console.warn('[dataService] fetchRecentChannelMessages threw:', err);
     return [];

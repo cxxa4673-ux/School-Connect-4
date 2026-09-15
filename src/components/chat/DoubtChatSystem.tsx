@@ -589,15 +589,20 @@ export const DoubtChatSystem: React.FC = () => {
       if (!messageText) messageText = `📐 Shared equation: ${(customTitle || '').trim() || 'Shared equation'}`;
     } else if (selectedAttachType === 'question') {
       const q = questions.find((item) => item.id === selectedQuestionId) || questions[0];
-      if (q) {
-        attachments.push({
-          id: `att_q_${Date.now()}`,
-          type: 'question_ref',
-          title: `Question Ref: ${q.chapter} (${q.examType} ${q.year})`,
-          content: q.questionText,
-        });
-        if (!messageText) messageText = `❓ Please explain step-by-step solution for ${q.subject} question.`;
+      // F6: fresh accounts have an empty bank — without this the reference was
+      // silently dropped (or, with no typed text, a BLANK bubble was posted).
+      if (!q) {
+        setIsUploadingAttachment(false);
+        setFileError('Your question bank is empty — add a question first, or type your doubt as text.');
+        return;
       }
+      attachments.push({
+        id: `att_q_${Date.now()}`,
+        type: 'question_ref',
+        title: `Question Ref: ${q.chapter} (${q.examType} ${q.year})`,
+        content: q.questionText,
+      });
+      if (!messageText) messageText = `❓ Please explain step-by-step solution for ${q.subject} question.`;
     }
 
     sendMessage(
@@ -1869,6 +1874,7 @@ export const DoubtChatSystem: React.FC = () => {
                       id="message-text-input"
                       aria-label="Message"
                       type="text"
+                      maxLength={2000}
                       placeholder="Type a doubt, question, or message..."
                       value={inputText}
                       onChange={(e) => {
@@ -2079,6 +2085,7 @@ export const DoubtChatSystem: React.FC = () => {
               <label className="text-[11px] font-bold text-slate-400">Add a caption / note:</label>
               <input
                 type="text"
+                maxLength={2000}
                 placeholder="Type your remarks..."
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}

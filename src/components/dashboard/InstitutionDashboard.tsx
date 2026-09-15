@@ -348,8 +348,8 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     e.preventDefault();
     const name = batchName.trim();
     if (!name) {
-      setBatchMsg('Enter a batch name first.');
-      setTimeout(() => setBatchMsg(null), 3000);
+      setBatchMsg('⚠️ Enter a batch name first.');
+      setTimeout(() => setBatchMsg(null), 3500);
       return;
     }
     if (name.length > BATCH_NAME_MAX) {
@@ -364,6 +364,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       setTimeout(() => setBatchMsg(null), 3500);
       return;
     }
+
     const newBatch = {
       id: `batch_fac_${Date.now()}`,
       institutionId: institution.id,

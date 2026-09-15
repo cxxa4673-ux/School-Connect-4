@@ -331,10 +331,17 @@ describe('ProfileModal', () => {
     it('parent: notification prefs default to ON and toggle into the saved draft', () => {
       openFor('parent');
       fireEvent.click(screen.getByText('Edit'));
-      const boxes = screen.getAllByRole('checkbox');
+      // NH2: the attendance placeholder is honestly disabled (no data source),
+      // so only the real pref toggles count here.
+      const boxes = screen.getAllByRole('checkbox').filter((b) => !(b as HTMLInputElement).disabled);
       // Absent prefs must read as enabled, not disabled.
-      expect(boxes.length).toBeGreaterThanOrEqual(3);
+      expect(boxes.length).toBe(3);
       boxes.forEach((b) => expect((b as HTMLInputElement).checked).toBe(true));
+      // NH2: linkUpdates toggle exists; attendance renders disabled, never a placebo.
+      expect(screen.getByText('Link requests accepted / declined')).toBeTruthy();
+      const comingSoon = screen.getByLabelText(/unavailable — no attendance data yet/);
+      expect((comingSoon as HTMLInputElement).disabled).toBe(true);
+      expect((comingSoon as HTMLInputElement).checked).toBe(false);
 
       fireEvent.click(boxes[0]);
       fireEvent.click(screen.getByText('Save Changes'));

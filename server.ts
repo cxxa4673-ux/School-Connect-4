@@ -59,6 +59,7 @@ import {
   type RedisLike,
 } from './src/server/core';
 import { requestLogger } from './src/server/logger';
+import type { AuthedRequest } from './src/server/expressTypes';
 import {
   isStudyTaskId,
   runFreeaiStudy,
@@ -72,6 +73,8 @@ import {
   hasAnyAiProvider,
 } from './src/server/aiProvider';
 import { jobQueue } from './src/server/queue';
+import { requestTimeout, extendTimeout } from './src/server/requestTimeout';
+import { setupGracefulShutdown } from './src/server/gracefulShutdown';
 import { normalizeExplanation, normalizeProgressReport, normalizeRevisionPlan } from './src/server/aiResponse';
 import { validate, purchaseBodyDto, type PurchaseBody } from './src/server/validation';
 import {
@@ -288,7 +291,7 @@ app.use((req: Request, res: Response, next: NextFunction) => {
   ) {
     return res.status(404).json({
       error: 'Not Found',
-      correlationId: (req as any).correlationId,
+      correlationId: (req as AuthedRequest).correlationId,
     });
   }
   next();
@@ -322,7 +325,7 @@ app.use((req: Request, _res: Response, next: NextFunction) => {
 app.use((req: Request, res: Response, next: NextFunction) => {
   const correlationId = (req.headers['x-correlation-id'] as string) || crypto.randomUUID();
   res.setHeader('X-Correlation-ID', correlationId);
-  (req as any).correlationId = correlationId;
+  (req as AuthedRequest).correlationId = correlationId;
   next();
 });
 
@@ -424,7 +427,7 @@ const rateLimiter = (req: Request, res: Response, next: NextFunction) => {
     return res.status(429).json({
       error: 'Too Many Requests',
       message: 'Rate limit exceeded. Please wait a moment before sending more requests.',
-      correlationId: (req as any).correlationId,
+      correlationId: (req as AuthedRequest).correlationId,
     });
   }
 
@@ -432,6 +435,7 @@ const rateLimiter = (req: Request, res: Response, next: NextFunction) => {
   next();
 };
 
+app.use('/api/', requestTimeout());
 app.use('/api/', rateLimiter);
 
 // 8b. Dedicated, stricter rate limit for AI endpoints. These call the paid
@@ -1609,8 +1613,9 @@ app.get('/api/health', (req: Request, res: Response) => {
     status: 'healthy',
     environment: IS_PROD ? 'production' : 'development',
     timestamp: new Date().toISOString(),
-    correlationId: (req as any).correlationId,
+    correlationId: (req as AuthedRequest).correlationId,
     ai: aiProviderStatus(),
+    queue: jobQueue.getStats(),
   });
 });
 
@@ -2066,7 +2071,7 @@ app.get('/download/file', downloadLimiter, (req: Request, res: Response) => {
         error: 'Archive Failed',
         message: 'Could not build the download archive. Is the `zip` binary installed on the host?',
         detail: (stderr || err.message).slice(0, 400),
-        correlationId: (req as any).correlationId,
+        correlationId: (req as AuthedRequest).correlationId,
       });
     }
 
@@ -4589,6 +4594,58 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     await wipe('forum_threads', 'user_id', 'forumThreads');
     await wipe('student_syllabus_records', 'student_id', 'syllabusRecords');
     await wipe('ai_usage_log', 'user_id', 'aiUsage');
+    // F5: scrub me from every SURVIVING profile's link JSON — before my own
+    // profile row is wiped, because that row holds my school_connect_id. The
+    // parent mirror renders purely from link state and never re-validates
+    // existence, so without this the other side keeps a ghost child forever.
+    try {
+      const { data: me } = await admin.from('profiles').select('school_connect_id').eq('id', uid).single();
+      const myCode = String((me as { school_connect_id?: string } | null)?.school_connect_id || '')
+        .trim()
+        .toUpperCase();
+      if (myCode) {
+        const { data: rows } = await admin
+          .from('profiles')
+          .select('id, sent_child_requests, incoming_child_requests, linked_child_ids')
+          .neq('id', uid);
+        for (const row of (rows || []) as Array<{
+          id: string;
+          sent_child_requests?: Array<{ childId?: string; studentSchoolConnectId?: string }> | null;
+          incoming_child_requests?: Array<{ parentId?: string; parentSchoolConnectId?: string }> | null;
+          linked_child_ids?: string[] | null;
+        }>) {
+          const sent = (Array.isArray(row.sent_child_requests) ? row.sent_child_requests : []).filter(
+            (r) =>
+              String(r.childId || '').trim().toUpperCase() !== myCode &&
+              String(r.studentSchoolConnectId || '').trim().toUpperCase() !== myCode
+          );
+          const incoming = (Array.isArray(row.incoming_child_requests) ? row.incoming_child_requests : []).filter(
+            (r) => r.parentId !== uid && String(r.parentSchoolConnectId || '').trim().toUpperCase() !== myCode
+          );
+          const linked = (Array.isArray(row.linked_child_ids) ? row.linked_child_ids : []).filter(
+            (c) => String(c || '').trim().toUpperCase() !== myCode
+          );
+          const sentLen = Array.isArray(row.sent_child_requests) ? row.sent_child_requests.length : 0;
+          const incomingLen = Array.isArray(row.incoming_child_requests) ? row.incoming_child_requests.length : 0;
+          const linkedLen = Array.isArray(row.linked_child_ids) ? row.linked_child_ids.length : 0;
+          if (sent.length !== sentLen || incoming.length !== incomingLen || linked.length !== linkedLen) {
+            const { error: linkErr } = await admin
+              .from('profiles')
+              .update({ sent_child_requests: sent, incoming_child_requests: incoming, linked_child_ids: linked })
+              .eq('id', row.id);
+            if (linkErr) {
+              console.warn('[delete-account] counterpart scrub failed for', row.id, linkErr.message);
+              failures.push('linkCounterparts');
+            } else {
+              wiped.linkCounterparts = (wiped.linkCounterparts ?? 0) + 1;
+            }
+          }
+        }
+      }
+    } catch (err: any) {
+      console.warn('[delete-account] counterpart scrub threw:', err?.message || err);
+      failures.push('linkCounterparts');
+    }
     // The institution row is keyed by the auth uid (see AppContext write-through).
     await wipe('institution_profile', 'id', 'institution');
     await wipe('profiles', 'id', 'profile');
@@ -5996,7 +6053,7 @@ app.get(
       res.json({
         ok: true,
         counts: { students: students.count ?? 0, tests: tests.count ?? 0, questions: questions.count ?? 0 },
-        requestedBy: { id: (req as any).user?.id, role: (req as any).user?.role },
+        requestedBy: { id: (req as AuthedRequest).user?.id, role: (req as AuthedRequest).user?.role },
       });
     } catch (err) {
       next(err);
@@ -6068,7 +6125,7 @@ app.post(
   upload.single('file'),
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const file = (req as any).file as Express.Multer.File | undefined;
+      const file = (req as AuthedRequest).file as Express.Multer.File | undefined;
       if (!file) throw ApiError.badRequest('Attach a file in the "file" field (multipart/form-data).');
 
       // Per-user folder + timestamp + crypto suffix keeps names collision-free AND
@@ -6076,7 +6133,7 @@ app.post(
       // enumerable, so "private" uploads were one guess away). The filename is
       // sanitized so it cannot escape the object path.
       const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-60) || 'file';
-      const objectPath = `${(req as any).user?.id || 'anon'}/${Date.now()}-${crypto.randomBytes(8).toString('base64url')}-${safeName}`;
+      const objectPath = `${(req as AuthedRequest).user?.id || 'anon'}/${Date.now()}-${crypto.randomBytes(8).toString('base64url')}-${safeName}`;
 
       // Tarika 1 (file storage on Firebase): try Firebase Storage first when it
       // is configured (bigger free file quota). On any failure — or when it is
@@ -6089,8 +6146,8 @@ app.post(
       });
       if (firebase.ok && firebase.url) {
         jobQueue.enqueue('upload-audit', {
-          actorId: (req as any).user?.id || 'anon',
-          actorRole: (req as any).user?.role || 'student',
+          actorId: (req as AuthedRequest).user?.id || 'anon',
+          actorRole: (req as AuthedRequest).user?.role || 'student',
           path: objectPath,
           size: file.size,
         });
@@ -6139,8 +6196,8 @@ app.post(
       // Supabase Storage, never in Postgres.
       // The audit write is non-critical → background queue (checklist item 8).
       jobQueue.enqueue('upload-audit', {
-        actorId: (req as any).user?.id || 'anon',
-        actorRole: (req as any).user?.role || 'student',
+        actorId: (req as AuthedRequest).user?.id || 'anon',
+        actorRole: (req as AuthedRequest).user?.role || 'student',
         path: `${bucket}/${objectPath}`,
         size: file.size,
       });
@@ -6344,7 +6401,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
       return res.status(400).json({
         error: 'Bad Request',
         message: 'Message or image parameter is required.',
-        correlationId: (req as any).correlationId,
+        correlationId: (req as AuthedRequest).correlationId,
       });
     }
 
@@ -6354,7 +6411,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
       return res.status(429).json({
         error: 'Too Many Requests',
         message: 'Daily AI usage limit reached. Please try again tomorrow.',
-        correlationId: (req as any).correlationId,
+        correlationId: (req as AuthedRequest).correlationId,
       });
     }
 
@@ -7159,7 +7216,7 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
       return res.status(400).json({
         error: 'Bad Request',
         message: 'questionText parameter is required.',
-        correlationId: (req as any).correlationId,
+        correlationId: (req as AuthedRequest).correlationId,
       });
     }
 
@@ -7241,7 +7298,7 @@ app.all('/api/*', (req: Request, res: Response) => {
   res.status(404).json({
     error: 'Not Found',
     message: 'The requested API endpoint does not exist.',
-    correlationId: (req as any).correlationId,
+    correlationId: (req as AuthedRequest).correlationId,
   });
 });
 
@@ -7303,10 +7360,56 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`School-Connect server running on http://0.0.0.0:${PORT} [${IS_PROD ? 'PRODUCTION' : 'DEVELOPMENT'}]`);
   });
+  // Graceful shutdown: drain in-flight requests and flush pending jobs before exit.
+  setupGracefulShutdown(server, {
+    forceExitAfterMs: 10_000,
+    flushJobs: async () => { await jobQueue.flush(); },
+  });
+  // F13: hand the owned socket to the crash handlers so a fatal error can
+  // drain in-flight requests before the orchestrator restarts us.
+  installCrashHandlers(server);
 }
+
+/**
+ * F13: process-level crash handlers. Request-context errors are already
+ * covered by the central `ApiError` middleware, but a throw OUTSIDE any
+ * request (bad await, timer callback, driver hiccup) used to kill the
+ * process with no log line at all. Now: always log; when this file owns the
+ * listening socket, also drain + exit(1) so PM2/systemd restarts cleanly.
+ * When merely mounted (Vercel adapter), just log — the platform owns the
+ * socket and recycles the instance itself.
+ */
+let ownedServer: { close: (cb?: () => void) => void } | undefined;
+let crashHandlersInstalled = false;
+function installCrashHandlers(server?: { close: (cb?: () => void) => void }): void {
+  if (server) ownedServer = server;
+  if (crashHandlersInstalled) return;
+  crashHandlersInstalled = true;
+  const fatal = (origin: string, err: unknown) => {
+    console.error(`[fatal] ${origin}:`, err);
+    if (!ownedServer) return;
+    ownedServer.close(() => process.exit(1));
+    // Never hang the restart on a sticky keep-alive connection.
+    setTimeout(() => process.exit(1), 5000).unref();
+  };
+  process.on('unhandledRejection', (reason) => fatal('unhandledRejection', reason));
+  process.on('uncaughtException', (err) => fatal('uncaughtException', err));
+  const graceful = (signal: string) => {
+    console.log(`[shutdown] ${signal} received`);
+    if (!ownedServer) {
+      process.exit(0);
+      return;
+    }
+    ownedServer.close(() => process.exit(0));
+    setTimeout(() => process.exit(0), 5000).unref();
+  };
+  process.on('SIGTERM', () => graceful('SIGTERM'));
+  process.on('SIGINT', () => graceful('SIGINT'));
+}
+installCrashHandlers();
 
 /**
  * The Express app, exported so a platform that owns the listening socket

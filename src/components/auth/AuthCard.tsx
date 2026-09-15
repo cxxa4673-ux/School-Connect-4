@@ -573,6 +573,7 @@ export const AuthCard: React.FC = () => {
                   aria-label="Full Name"
                   type="text"
                   required
+                  maxLength={80}
                   autoComplete="name"
                   placeholder="Full Name"
                   value={name}
@@ -633,12 +634,12 @@ export const AuthCard: React.FC = () => {
             <div className="relative">
               <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
-                aria-label={mode === 'signup' ? 'Password (min 6 chars)' : 'Password'}
+                aria-label={mode === 'signup' ? 'Password (min 8 chars, letter + number)' : 'Password'}
                 type={showPassword ? 'text' : 'password'}
                 required
-                minLength={6}
+                minLength={8}
                 autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                placeholder={mode === 'signup' ? 'Password (min 6 chars)' : 'Password'}
+                placeholder={mode === 'signup' ? 'Password (min 8 chars, letter + number)' : 'Password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className={inputCls}
@@ -667,7 +668,7 @@ export const AuthCard: React.FC = () => {
                 aria-label="Confirm password"
                 type={showPassword ? 'text' : 'password'}
                 required
-                minLength={6}
+                minLength={8}
                 autoComplete="new-password"
                 placeholder="Confirm password"
                 value={confirm}
@@ -818,11 +819,11 @@ export const AuthCard: React.FC = () => {
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
-                  aria-label="New password"
+                  aria-label="New password (min 8 chars, letter + number)"
                   type="password"
                   required
-                  minLength={6}
-                  placeholder="New password"
+                  minLength={8}
+                  placeholder="New password (min 8 chars, letter + number)"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   className={inputCls}

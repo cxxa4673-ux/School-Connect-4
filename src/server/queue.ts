@@ -12,20 +12,37 @@
 
 // Handlers receive job-specific payload shapes; using a broad signature here
 // keeps `register` usable for any typed payload the call sites pass.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type JobHandler = (payload: any) => Promise<void>;
 
 interface Job {
   name: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   payload: any;
   attempts: number;
 }
 
 const MAX_ATTEMPTS = 3;
 
+/**
+ * Per-job statistics for diagnostics.
+ *
+ * Tracks how many jobs have been enqueued, completed, and failed — useful for
+ * monitoring whether the queue is keeping up or falling behind.
+ */
+interface JobStats {
+  enqueued: number;
+  completed: number;
+  failed: number;
+  /** Number of jobs currently waiting to run. */
+  pending: number;
+}
+
 class JobQueue {
   private handlers = new Map<string, JobHandler>();
   private pending: Job[] = [];
   private draining = false;
+  private stats: JobStats = { enqueued: 0, completed: 0, failed: 0, pending: 0 };
 
   /** Register a named handler. Called at startup, before any `enqueue`. */
   register(name: string, handler: JobHandler): void {
@@ -41,6 +58,8 @@ class JobQueue {
       void this.runInline({ name, payload, attempts: 0 });
       return;
     }
+    this.stats.enqueued++;
+    this.stats.pending++;
     this.pending.push({ name, payload, attempts: 0 });
     void this.drain();
   }
@@ -68,9 +87,11 @@ class JobQueue {
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
       try {
         await handler(job.payload);
+        this.stats.completed++;
         return true;
       } catch (err) {
         if (attempt === MAX_ATTEMPTS) {
+          this.stats.failed++;
           console.error(`[jobQueue] "${job.name}" failed after ${MAX_ATTEMPTS} attempts:`, err);
           return false;
         }
@@ -90,11 +111,14 @@ class JobQueue {
         const handler = this.handlers.get(job.name);
         if (!handler) {
           console.warn(`[jobQueue] no handler for "${job.name}" — dropping job`);
+          this.stats.pending--;
           continue;
         }
 
         try {
           await handler(job.payload);
+          this.stats.completed++;
+          this.stats.pending--;
         } catch (err) {
           job.attempts += 1;
           if (job.attempts < MAX_ATTEMPTS) {
@@ -105,6 +129,8 @@ class JobQueue {
               void this.drain();
             }, delayMs);
           } else {
+            this.stats.failed++;
+            this.stats.pending--;
             console.error(`[jobQueue] "${job.name}" failed after ${MAX_ATTEMPTS} attempts:`, err);
           }
         }
@@ -112,6 +138,35 @@ class JobQueue {
     } finally {
       this.draining = false;
     }
+  }
+
+  /**
+   * Get queue statistics for diagnostics (/api/health, /api/debug/queue).
+   *
+   * Returns a snapshot of the current state — enqueued, completed, failed, and
+   * how many are waiting. Useful for monitoring whether the queue is healthy.
+   */
+  getStats(): JobStats {
+    return { ...this.stats, pending: this.pending.length };
+  }
+
+  /**
+   * Wait for all pending jobs to finish (for graceful shutdown).
+   *
+   * Drains the queue synchronously — blocks until all pending jobs have been
+   * attempted (success or final failure). Returns the number of jobs that were
+   * processed.
+   */
+  async flush(): Promise<number> {
+    const count = this.pending.length;
+    if (count === 0) return 0;
+
+    // Wait for the current drain to finish, then flush again if new jobs
+    // were enqueued during the drain.
+    while (this.pending.length > 0 || this.draining) {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+    return count;
   }
 }
 
