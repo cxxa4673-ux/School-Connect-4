@@ -7,7 +7,7 @@
  * switching dashboards/sections feels smooth rather than snapping.
  */
 import React, { Suspense, lazy } from 'react';
-import { AppProvider, useApp } from './context/AppContext';
+import { AppProvider, useApp, type AppView } from './context/AppContext';
 // Study layer (flashcards / mind maps / sessions / goals) lives in its own
 // provider so a dashboard mount never waits on it.
 import { StudyProvider } from './context/StudyContext';
@@ -105,11 +105,48 @@ const ViewFallback: React.FC = () => (
 );
 
 /**
+ * Views that belong to exactly one role.
+ *
+ * The Sidebar only HIDES another role's links — nothing ever stopped a
+ * hand-typed `?view=…` from rendering a whole admin portal to a student or a
+ * teacher, who could then run its mutations (enrol students, add faculty,
+ * delete exams from the global catalog). These sets are the missing gate.
+ */
+const INSTITUTION_VIEWS = new Set<AppView>([
+  'institution-portal',
+  'institution-batches',
+  'institution-students',
+  'institution-faculty',
+  'institution-tests',
+  'institution-settings',
+]);
+const TEACHER_VIEWS = new Set<AppView>([
+  'teacher-portal',
+  'teacher-batches',
+  'teacher-create-question',
+  'teacher-create-test',
+  'teacher-doubts',
+  'teacher-marketplace',
+]);
+const PARENT_VIEWS = new Set<AppView>([
+  'parent-mirror',
+  'parent-reports',
+  'parent-link',
+  'parent-tests',
+]);
+
+/**
  * Maps the current AppView (and the active role) to the lazy component that
  * should fill the main content area. Called unconditionally (hooks rule).
  */
 const useActiveViewElement = (): React.ReactNode => {
-  const { currentView } = useApp();
+  const { currentView, currentUser } = useApp();
+
+  // Role gate FIRST: a URL that belongs to another role is a 404, not a portal.
+  const role = currentUser?.role;
+  if (INSTITUTION_VIEWS.has(currentView) && role !== 'institution_admin') return <NotFoundView />;
+  if (TEACHER_VIEWS.has(currentView) && role !== 'teacher') return <NotFoundView />;
+  if (PARENT_VIEWS.has(currentView) && role !== 'parent') return <NotFoundView />;
 
   // Role-home aliases: parent / teacher / institution land in their own portal.
   switch (currentView) {
@@ -222,7 +259,9 @@ const useActiveViewElement = (): React.ReactNode => {
               ? 'tests'
               : currentView === 'institution-settings'
               ? 'settings'
-              : 'batches'
+              : currentView === 'institution-batches'
+              ? 'batches'
+              : 'overview'
           }
         />
       );

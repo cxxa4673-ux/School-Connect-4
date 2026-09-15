@@ -197,8 +197,17 @@ export function validateQuestion(question: {
     if (question.numericalAnswer === undefined || Number.isNaN(question.numericalAnswer)) {
       return { valid: false, message: 'Numerical answer is required for numerical questions.' };
     }
-    if (question.numericalTolerance !== undefined && question.numericalTolerance < 0) {
-      return { valid: false, message: 'Tolerance must be >= 0.' };
+    // A tolerance that is not a finite number used to pass (`NaN < 0` is false),
+    // and every comparison against a NaN tolerance is false — so a teacher who
+    // typed "±" or left junk in the field published a question whose correct
+    // answer could NEVER be matched.
+    if (question.numericalTolerance !== undefined) {
+      if (!Number.isFinite(question.numericalTolerance)) {
+        return { valid: false, message: 'Tolerance must be a number (use 0 for an exact answer).' };
+      }
+      if (question.numericalTolerance < 0) {
+        return { valid: false, message: 'Tolerance must be >= 0.' };
+      }
     }
     return { valid: true, message: 'OK' };
   }

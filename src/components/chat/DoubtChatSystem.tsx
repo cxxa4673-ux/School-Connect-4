@@ -646,6 +646,8 @@ export const DoubtChatSystem: React.FC = () => {
           accept={accept}
           onChange={handleFileChange}
           className="hidden"
+          aria-label={`Choose ${hints} from your device`}
+          tabIndex={-1}
         />
         <button
           type="button"

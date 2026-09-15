@@ -964,7 +964,10 @@ export async function signin(email: string, password: string): Promise<AuthResul
       /* corrupt session → fall through */
     }
   }
-  return { ok: false, error: 'No matching demo account. Create one first.' };
+  // Generic on purpose. The old wording ("No matching demo account") both
+  // confirmed to a stranger that an email is NOT registered (user enumeration)
+  // and leaked internal demo terminology into production.
+  return { ok: false, error: 'Incorrect email or password. Please check and try again.' };
 }
 
 function profileNameFromGoogle(user: FirebaseGoogleUser): string {

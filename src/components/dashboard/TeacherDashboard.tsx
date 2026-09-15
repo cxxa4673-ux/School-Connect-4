@@ -36,6 +36,16 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     startCBTTest,
   } = useApp();
 
+  /**
+   * Does this teacher actually belong to the institution in context?
+   *
+   * `institution` is shared state: for an independent teacher it holds the
+   * "Independent Candidate" placeholder, and the dashboard used to print its
+   * name and student count as if the teacher were on that school's staff.
+   */
+  const isLinkedToInstitution =
+    Boolean(currentUser.institutionId) && institution.id === currentUser.institutionId;
+
   /** Tests this teacher authored — the ones they are allowed to withdraw. */
   const myTests = tests.filter(
     (t) => t.authorId === currentUser.id || (t.authorName && t.authorName === currentUser.name)
@@ -99,6 +109,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     if (!newQuestionText) return;
 
     const isNumerical = newQuestionType === 'numerical';
+    // Guarded parse: Number('') is 0 but Number('abc') is NaN, and a NaN
+    // tolerance makes every submission wrong no matter what the student typed.
+    const parsedTolerance = Number(numericalTolerance.replace(',', '.'));
+    const safeTolerance = Number.isFinite(parsedTolerance) ? Math.max(0, parsedTolerance) : 0;
     // MCQ/assertion need all 4 options; numerical needs a numeric answer.
     if (!isNumerical && (!opt1 || !opt2 || !opt3 || !opt4)) return;
     if (isNumerical && numericalAnswer.trim() === '') return;
@@ -111,7 +125,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       options: isNumerical ? [] : [opt1, opt2, opt3, opt4],
       correctOptionIndex: isNumerical ? 0 : correctIdx,
       numericalAnswer: isNumerical ? Number(numericalAnswer) : undefined,
-      numericalTolerance: isNumerical ? Number(numericalTolerance || '0') : undefined,
+      numericalTolerance: isNumerical ? safeTolerance : undefined,
     });
     if (!check.valid) {
       setSavedMsg(check.message);
@@ -132,7 +146,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       options: isNumerical ? [] : [opt1, opt2, opt3, opt4],
       correctOptionIndex: isNumerical ? 0 : correctIdx,
       numericalAnswer: isNumerical ? Number(numericalAnswer) : undefined,
-      numericalTolerance: isNumerical ? Number(numericalTolerance || '0') : undefined,
+      numericalTolerance: isNumerical ? safeTolerance : undefined,
       explanation,
       formulaUsed,
       difficulty,
@@ -346,10 +360,20 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             <h2 className="text-sm font-bold text-white uppercase tracking-wide">
               Assigned Batches & Student Performance Roster
             </h2>
-            <span className="text-xs text-purple-400 font-semibold">{institution.name}</span>
+            <span className="text-xs text-purple-400 font-semibold">
+              {isLinkedToInstitution ? institution.name : 'Independent (no institution)'}
+            </span>
           </div>
 
-          {institution.batches.length === 0 ? (
+          {!isLinkedToInstitution ? (
+            <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
+              <p className="text-sm font-bold text-white">You are not attached to an institution</p>
+              <p className="text-xs text-slate-400">
+                This account is independent, so there is no campus roster to show. Once an institution admin adds your
+                School-Connect ID to their faculty, their batches and students appear here.
+              </p>
+            </div>
+          ) : institution.batches.length === 0 ? (
             <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
               <p className="text-sm font-bold text-white">No batches assigned yet</p>
               <p className="text-xs text-slate-400">Your institution admin creates batches and enrolls students — they will appear here.</p>
@@ -484,11 +508,15 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
               </div>
               <div className="flex justify-between py-1 border-b border-slate-800">
                 <span className="text-slate-400">Active Learners:</span>
-                <span className="font-bold text-emerald-400">{institution.totalStudents} Students</span>
+                <span className="font-bold text-emerald-400">
+                  {isLinkedToInstitution ? `${institution.totalStudents} Students` : '—'}
+                </span>
               </div>
               <div className="flex justify-between py-1 border-b border-slate-800">
                 <span className="text-slate-400">Assigned Institution:</span>
-                <span className="font-bold text-blue-400">{institution.name}</span>
+                <span className="font-bold text-blue-400">
+                  {isLinkedToInstitution ? institution.name : '—'}
+                </span>
               </div>
             </div>
           </AnimatedCard>

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   normalizeId,
+  validateQuestion,
   getRoleFromId,
   isValidIdFormat,
   roleTokenToUserRole,
@@ -78,5 +79,44 @@ describe('validate: link linking', () => {
   it('accepts a valid, known student ID', () => {
     const r = validateLinkedId('SC-STU-4821', { expected: 'STU', directory });
     expect(r.valid).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// validateQuestion — numerical questions (pass-5 whole-app audit)
+//
+// A teacher's tolerance field is free text. `Number('abc')` is NaN, and
+// `NaN < 0` is false, so the old check let a NaN tolerance through — and every
+// `Math.abs(answer - expected) <= NaN` is false, i.e. the published question
+// could never be answered correctly by anyone.
+// ---------------------------------------------------------------------------
+describe('validateQuestion — numerical tolerance', () => {
+  const base = { questionText: 'Find n.', subject: 'Physics', chapter: 'Kinematics', questionType: 'numerical', numericalAnswer: 42 };
+
+  it('accepts a normal tolerance', () => {
+    expect(validateQuestion({ ...base, numericalTolerance: 0.5 }).valid).toBe(true);
+  });
+
+  it('accepts no tolerance at all (exact answer)', () => {
+    expect(validateQuestion({ ...base }).valid).toBe(true);
+  });
+
+  it('rejects a NaN tolerance instead of silently breaking the question', () => {
+    const r = validateQuestion({ ...base, numericalTolerance: Number('abc') });
+    expect(r.valid).toBe(false);
+    expect(r.message).toMatch(/number/i);
+  });
+
+  it('rejects Infinity', () => {
+    expect(validateQuestion({ ...base, numericalTolerance: Infinity }).valid).toBe(false);
+  });
+
+  it('still rejects a negative tolerance', () => {
+    expect(validateQuestion({ ...base, numericalTolerance: -1 }).valid).toBe(false);
+  });
+
+  it('still rejects a missing / NaN answer', () => {
+    expect(validateQuestion({ ...base, numericalAnswer: undefined }).valid).toBe(false);
+    expect(validateQuestion({ ...base, numericalAnswer: Number('x') }).valid).toBe(false);
   });
 });

@@ -49,6 +49,7 @@ import { requestParentLink, respondParentLink, cancelParentLink, unlinkParentLin
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService } from '../services/notificationService';
 import { adoptServerSessionFor } from '../services/authService';
+import { enrollStudentOnServer, moveStudentOnServer, unenrollStudentOnServer } from '../services/institutionService';
 import { syncViewToUrl, viewFromUrl } from '../lib/viewRoute';
 import { sendAIChatMessage } from '../services/aiService';
 import { validateLinkedId } from '../lib/validate';
@@ -349,6 +350,12 @@ interface AppContextType {
   addTeacherToInstitution: (teacherId: string) => Promise<{ ok: boolean; message: string }>;
   /** Inverse of `addTeacherToInstitution` — removes a roster row. */
   removeTeacherFromInstitution: (teacherId: string) => { ok: boolean; message: string };
+  /** Inverse of `addStudentToInstitution` — unenrol a student from a batch. */
+  removeStudentFromInstitution: (studentId: string) => { ok: boolean; message: string };
+  /** Move an enrolled student to another batch of this institution. */
+  moveStudentToBatch: (studentId: string, toBatchId: string) => Promise<{ ok: boolean; message: string }>;
+  /** Write an entry to the admin audit trail (institution actions). */
+  logInstitutionEvent: (action: string, entityId: string, before?: unknown, after?: unknown) => void;
 
   // Tests & CBT Engine
   tests: Test[];
@@ -633,7 +640,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     contactPhone: '',
     totalStudents: 0,
     totalTeachers: 0,
-    establishedYear: new Date().getFullYear(),
+    // 0 means "not on file" — the dashboard prints "—" for it. It used to be
+    // `new Date().getFullYear()`, so every brand-new institution silently
+    // claimed it was founded this year.
+    establishedYear: 0,
     batches: [],
     teachers: [],
   };
@@ -675,6 +685,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
   /** Mirror for interval/event closures, which must read the LATEST value. */
   const sessionBackingRef = useRef(sessionBacking);
+  /**
+   * Set while an account wipe is in flight. The institution write-through
+   * effect must stay silent for the rest of that render cycle, or it writes the
+   * deleted admin's school (or an empty scaffold) back to the shared
+   * `sc_institution` key the moment `signout()` swaps in the guest profile.
+   * Cleared on the next successful sign-in (`applyAuthResult`).
+   */
+  const suppressInstitutionSaveRef = useRef(false);
   /** Signed in on this device but no Supabase session behind it (yet). */
   const [isSessionDegraded, setIsSessionDegraded] = useState(false);
 
@@ -710,7 +728,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
 
   const [institution, setInstitution] = useState<Institution>(() =>
-    loadLocal('institution', seedIfDemo(INITIAL_INSTITUTION, EMPTY_INSTITUTION))
+    loadLocal(
+      bootIsDemo || !bootProfile ? 'institution' : `institution_${bootProfile.id}`,
+      seedIfDemo(INITIAL_INSTITUTION, EMPTY_INSTITUTION)
+    )
   );
 
   const [tests, setTests] = useState<Test[]>(() =>
@@ -888,18 +909,34 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const addExam = (exam: string) => {
     const trimmed = exam.trim();
     if (!trimmed) return;
+    // `exam_options` is a GLOBAL reference table: every account reads it in the
+    // sign-up and onboarding dropdowns, and migration 029 only lets an
+    // institution admin write to it. `removeExam` was gated but the ADD path
+    // was not — a student who reached this function (or a stale bundle) could
+    // inject an option into every school's dropdown.
+    if (currentUser.role !== 'institution_admin') return;
     setExams((prev) => (prev.includes(trimmed as ExamType) ? prev : [...prev, trimmed as ExamType]));
+    logAdminAction('add_exam', 'exam_options', trimmed, undefined, { label: trimmed }, currentUser.id, currentUser.role);
   };
   const removeExam = (exam: string) => {
+    // `exam_options` is a GLOBAL reference table (migration 006): every account
+    // on the platform reads it in the sign-up and onboarding dropdowns. Only an
+    // institution admin may delete from it, and the UI confirms first.
+    if (currentUser.role !== 'institution_admin') return;
     setExams((prev) => prev.filter((e) => e !== exam));
     logAdminAction('remove_exam', 'exam_options', exam, { label: exam }, undefined, currentUser.id, currentUser.role);
   };
   const addClass = (cls: string) => {
     const trimmed = cls.trim();
     if (!trimmed) return;
+    // Global reference table — see addExam. Same missing role gate, same fix.
+    if (currentUser.role !== 'institution_admin') return;
     setClasses((prev) => (prev.includes(trimmed) ? prev : [...prev, trimmed]));
+    logAdminAction('add_class', 'class_options', trimmed, undefined, { label: trimmed }, currentUser.id, currentUser.role);
   };
   const removeClass = (cls: string) => {
+    // Global reference table — see removeExam.
+    if (currentUser.role !== 'institution_admin') return;
     setClasses((prev) => prev.filter((c) => c !== cls));
     logAdminAction('remove_class', 'class_options', cls, { label: cls }, undefined, currentUser.id, currentUser.role);
   };
@@ -1040,38 +1077,54 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setSyllabus(loadLocal<SyllabusChapter[]>(`syllabus_${currentUser.id}`, resetSyllabusProgress(INITIAL_SYLLABUS)));
 
       // Scoped institution representation
+      //
+      // A reload must NOT wipe what this admin already built. The record is
+      // persisted per account (see the `institution` save effect below), so a
+      // saved row for this user wins over the synthetic scaffold; only a
+      // genuinely new institution starts from scratch. Without this, every
+      // batch / enrolled student / faculty row an admin created vanished on
+      // refresh because the scaffold below replaced the whole object.
+      const savedInstitution = isDemo
+        ? null
+        : loadLocal<Institution | null>(`institution_${currentUser.id}`, null);
+      const instId = currentUser.institutionId || `inst_${currentUser.id}`;
+
       if (currentUser.accountType === 'institution') {
-        const instId = currentUser.institutionId || `inst_${currentUser.id}`;
-        setInstitution({
-          id: instId,
-          name: currentUser.institutionName || 'Enrolled School / Institution',
-          type: 'School',
-          // Was `SC-INS-${currentUser.id.slice(0,4)}`, which produced SC-INS-USER
-          // from a `user_...` id — a 4-letter token the ID validator rejects, and
-          // identical for every account. Issue a real numeric code instead.
-          schoolConnectId: `SC-INS-${String(
-            Math.abs(hashCode(currentUser.id)) % 9000 + 1000
-          )}`,
-          logo: 'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=150&auto=format&fit=crop&q=80',
-          city: currentUser.city || 'Academic Campus',
-          contactEmail: currentUser.email,
-          contactPhone: currentUser.phone || '',
-          totalStudents: 1,
-          totalTeachers: 1,
-          establishedYear: 2026,
-          batches: (currentUser.enrolledBatches || ['batch_default']).map((bId, idx) => ({
-            id: bId,
-            institutionId: instId,
-            name: `Batch ${idx + 1}`,
-            targetExam: currentUser.targetExam || 'JEE Main',
-            standardClass: currentUser.standardClass || 'Class 12',
-            teacherName: 'Assigned Faculty',
-            teacherId: 'tch_assigned',
-            studentCount: 1,
-            schedule: 'Mon - Fri 09:00 AM',
-          })),
-          teachers: [],
-        });
+        if (savedInstitution && savedInstitution.id === instId) {
+          setInstitution(normalizeInstitution(savedInstitution, EMPTY_INSTITUTION));
+        } else {
+          setInstitution({
+            id: instId,
+            name: currentUser.institutionName || '',
+            type: 'School',
+            // The code an admin shares with students MUST be the one the scoping
+            // filters compare against (`profiles.institution_id`). It used to be
+            // a hash of the uid, which looked like a real Org ID but matched
+            // nothing — a student who linked it never showed up in the roster or
+            // in the campus analytics.
+            schoolConnectId:
+              currentUser.institutionId ||
+              `SC-INS-${String(Math.abs(hashCode(currentUser.id)) % 9000 + 1000)}`,
+            // No borrowed stock photo: an institution with no logo renders the
+            // Building2 placeholder instead of a fake building.
+            logo: '',
+            city: currentUser.city || '',
+            contactEmail: currentUser.email,
+            contactPhone: currentUser.phone || '',
+            // A brand-new institution is EMPTY. It used to claim 1 student,
+            // 1 teacher and a phantom "Batch 1" nobody ever created, which made
+            // the sidebar, the banner and the tabs show three different counts.
+            totalStudents: 0,
+            totalTeachers: 0,
+            establishedYear: 0,
+            batches: [],
+            teachers: [],
+            enrolledStudents: [],
+            enrolledTeachers: [],
+          });
+        }
+      } else if (savedInstitution && savedInstitution.id === 'indep') {
+        setInstitution(normalizeInstitution(savedInstitution, EMPTY_INSTITUTION));
       } else {
         setInstitution({
           id: 'indep',
@@ -1082,25 +1135,46 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           schoolConnectId: `SC-INS-${String(
             Math.abs(hashCode(currentUser.id)) % 9000 + 1000
           )}`,
-          logo: 'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=150&auto=format&fit=crop&q=80',
+          // Placeholder row for accounts that have no institution. It used to
+          // borrow a stock photo and claim 1 student and a 2026 founding year,
+          // which is the same invented-data bug this file was cleaned of for
+          // real institutions.
+          logo: '',
           city: 'Independent',
           contactEmail: currentUser.email,
           contactPhone: currentUser.phone || '',
-          totalStudents: 1,
+          totalStudents: 0,
           totalTeachers: 0,
-          establishedYear: 2026,
+          establishedYear: 0,
           batches: [],
           teachers: [],
         });
       }
     }
-  }, [currentUser.id]);
+    // `accountType` / `role` are part of the identity this effect scopes for:
+    // a user who signed up as an independent candidate and later became an
+    // institution admin (onboarding, or the dev role switcher) kept the
+    // "Independent Candidate" placeholder as their institution. Every student
+    // they enrolled was then stamped with that placeholder id ('indep'), which
+    // is shared by every such account.
+  }, [currentUser.id, currentUser.role, currentUser.accountType]);
 
   // Sync to local storage (user-scoped for real users, shared keys for demo testing)
   useEffect(() => saveLocal('currentUser', currentUser), [currentUser]);
   useEffect(() => saveLocal('currentExam', currentExam), [currentExam]);
   useEffect(() => {
+    // Per-account key for real users: the shared `institution` key belongs to
+    // the demo seed, and writing a real admin's record into it both leaked it
+    // to the demo session and meant nothing was ever persisted for real
+    // accounts (their batches/rosters disappeared on every reload).
+    //
+    // Suppressed right after an account wipe: the delete flow clears both
+    // institution keys and then signs out, which flips `currentUser` to the
+    // demo guest template — and this effect would immediately write the old
+    // (or the empty) record straight back to the shared key.
+    if (suppressInstitutionSaveRef.current) return;
     if (isDemoUser(currentUser)) saveLocal('institution', institution);
+    else if (currentUser?.id) saveLocal(`institution_${currentUser.id}`, institution);
   }, [institution, currentUser]);
   useEffect(() => {
     if (isDemoUser(currentUser)) {
@@ -1843,7 +1917,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           fetchCollection('marketplaceItems'),
           fetchCollection('exams'),
           fetchCollection('classes'),
-          fetchCollection('institution', !isDemo && currentUser.institutionId ? { id: currentUser.institutionId } : undefined),
+          // Rows are written with `id = auth.uid()` (the RLS owner key) — the
+          // business code lives in `schoolConnectId`. Filtering on
+          // `currentUser.institutionId` could never match, so a reload fetched
+          // an empty list and the admin's saved institution never came back.
+          fetchCollection('institution', !isDemo ? { id: currentUser.id } : undefined),
           fetchCollection('studentSyllabusRecords', ssrFilter),
         ]);
         if (cancelled) return;
@@ -2883,6 +2961,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const applyAuthResult = (result: AuthResult): void => {
     if (!result.ok || !result.user) return;
     const profile = result.user;
+    // A fresh sign-in owns its own institution record again — the wipe-time
+    // write block must not survive into the next account.
+    suppressInstitutionSaveRef.current = false;
     if (import.meta.env.DEV) {
       // Dev-only: this line writes the signed-in user's email to the console,
       // which is fine on a laptop and not fine on a shared lab machine.
@@ -3204,6 +3285,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     // --- Phase 2b: purge EVERYTHING this account owns on this device ---
+    // Keep the institution write-through effect quiet from here on: one render
+    // later `signout()` swaps in the guest (demo) profile, and the effect would
+    // otherwise re-create `sc_institution` with the just-deleted record.
+    suppressInstitutionSaveRef.current = true;
     // The keys this account actually owns. Everything the isolation layer
     // persists for a real user is namespaced by user id, so a wipe has to target
     // those — clearing only the shared `sc_*` keys deleted the DEMO dataset and
@@ -3239,6 +3324,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       localStorage.removeItem('sc_currentAttempt');
       localStorage.removeItem('sc_activeChannelId');
+      // The institution record (name, contact details, batches, rosters) is
+      // per-account for real users and shared for demo sessions — leaving it
+      // behind meant a deleted admin's whole school stayed on the device and
+      // could be inherited by whoever signed in next.
+      localStorage.removeItem('sc_institution');
+      localStorage.removeItem(`sc_institution_${uid}`);
+      localStorage.removeItem('sc_exams');
+      localStorage.removeItem('sc_classes');
       // AI chat history is namespaced per user id (`aiChat_<uid>`).
       localStorage.removeItem(`sc_aiChat_${uid}`);
       localStorage.removeItem(onboardingKey(uid));
@@ -3287,6 +3380,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setTests([]);
     setStudentSyllabusRecords([]);
     setCurrentAttempt(null);
+    // Wipe the institution record too — otherwise the deleted account's school
+    // is still the value the next sign-in mounts with.
+    setInstitution(EMPTY_INSTITUTION);
     setCurrentView('dashboard');
     setIsProfileModalOpen(false);
     return { ok: true };
@@ -3766,6 +3862,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { ok: false, message: 'Only an institution admin can enroll students.' };
     }
     const cleanId = studentId.trim().toUpperCase();
+    // Role gate: the router now hides the institution portal from other roles,
+    // but this function is also reachable from the context itself, so it must
+    // refuse on its own — a teacher must never write to a school's roster.
+    if (currentUser.role !== 'institution_admin') {
+      return { ok: false, message: 'Only an institution admin can enrol students.' };
+    }
     const batch = institution.batches.find((b) => b.id === batchId);
     if (!batch) return { ok: false, message: 'Please choose a valid batch first.' };
     const roster = institution.enrolledStudents || [];
@@ -3779,6 +3881,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // demo sessions may also enroll from the showcase directory; Supabase
     // mode checks the real profiles table.
     let studentName: string | null = null;
+    /** The student's own account id — needed to stamp their profile below. */
+    let studentUid: string | null = null;
     if (getStorageModeFromConfig() === 'supabase') {
       const hit = await findProfileBySchoolConnectId(cleanId);
       if (!hit) return { ok: false, message: `No account found with ID ${cleanId}.` };
@@ -3786,6 +3890,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return { ok: false, message: `${cleanId} belongs to a ${hit.role} account, not a student.` };
       }
       studentName = hit.name;
+      studentUid = (hit as { id?: string }).id || null;
     } else {
       const local = findLocalProfileBySchoolConnectId(cleanId);
       if (local) {
@@ -3793,6 +3898,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           return { ok: false, message: `${cleanId} belongs to a ${local.role} account, not a student.` };
         }
         studentName = local.name;
+        studentUid = local.id;
       } else if (isDemoUser(currentUser)) {
         const dirHit =
           CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === cleanId)?.name ||
@@ -3814,11 +3920,50 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setInstitution((prev) => ({
       ...prev,
       enrolledStudents: [...(prev.enrolledStudents || []), record],
-      totalStudents: prev.totalStudents + 1,
+      totalStudents: (prev.enrolledStudents || []).length + 1,
       batches: prev.batches.map((b) =>
         b.id === batchId ? { ...b, studentCount: b.studentCount + 1 } : b
       ),
     }));
+
+    // --- Stamp the STUDENT's profile with this institution -------------------
+    // The roster row above is only half of the link. Every campus number
+    // (accuracy, tests taken, "Appeared", campus average, top score) is derived
+    // from attempts, and an attempt only reaches an admin when the author's
+    // `profiles.institution_id` equals the admin's — both in the database
+    // (`attempt_select_staff`, migration 016) and in the client twin
+    // (`filterScopedAttempts`). Without this write the roster filled up but
+    // every analytics cell stayed "—" / 0 forever.
+    try {
+      if (getStorageModeFromConfig() === 'supabase') {
+        // Cross-profile write: RLS keeps every `profiles` row owner-only, so it
+        // goes through the server's service role (same shape as parent-link).
+        const res = await enrollStudentOnServer(
+          cleanId,
+          institution.id,
+          batch.id,
+          currentUser as unknown as Record<string, unknown>
+        );
+        if (!res.ok) {
+          console.warn('[institution] could not link the student profile:', res.message);
+        }
+      } else if (studentUid) {
+        // Local mode: patch the on-device account registry directly.
+        const local = findLocalProfileById(studentUid);
+        const batches = local?.enrolledBatches || [];
+        patchLocalProfileById(studentUid, {
+          institutionId: institution.id,
+          enrolledBatches: batches.includes(batch.id) ? batches : [...batches, batch.id],
+        });
+      }
+    } catch {
+      // Never fail the enrollment because the mirror write could not run — the
+      // roster row is already written and the admin can retry the sync later.
+    }
+
+    // Mirror of `remove_student` in the audit trail — an enrollment is the most
+    // consequential thing an admin does, and it used to leave no trace.
+    logAdminAction('add_student', 'institution_profile', institution.id, undefined, record, currentUser.id, currentUser.role);
     return { ok: true, message: `Enrolled ${record.studentName} (${cleanId}) into ${batch.name}.` };
   };
 
@@ -3833,6 +3978,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     teacherId: string
   ): Promise<{ ok: boolean; message: string }> => {
     const cleanId = teacherId.trim().toUpperCase();
+    // Role gate — see addStudentToInstitution.
+    if (currentUser.role !== 'institution_admin') {
+      return { ok: false, message: 'Only an institution admin can manage the faculty roster.' };
+    }
     if (!cleanId) return { ok: false, message: 'Enter the teacher’s School-Connect ID.' };
 
     const roster = institution.enrolledTeachers || [];
@@ -3915,6 +4064,152 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }));
     logAdminAction('remove_teacher', 'institution_profile', institution.id, row, undefined, currentUser.id, currentUser.role);
     return { ok: true, message: `${row.teacherName} removed from the faculty roster.` };
+  };
+
+  /**
+   * Unenrol a student: the inverse of `addStudentToInstitution`, which
+   * previously had none — a student enrolled into the wrong batch was stuck
+   * there permanently, with no way to move or remove them.
+   */
+  /**
+   * Move an enrolled student to another batch of this institution (M4).
+   *
+   * Both sides of the link move: the roster row here, and the student's own
+   * `enrolled_batches` — otherwise the student's app would keep showing the old
+   * batch while the admin's roster showed the new one.
+   */
+  const moveStudentToBatch = async (
+    studentId: string,
+    toBatchId: string
+  ): Promise<{ ok: boolean; message: string }> => {
+    const cleanId = studentId.trim().toUpperCase();
+    if (currentUser.role !== 'institution_admin') {
+      return { ok: false, message: 'Only an institution admin can move students between batches.' };
+    }
+    const roster = institution.enrolledStudents || [];
+    const row = roster.find((r) => (r.studentId || '').toUpperCase() === cleanId);
+    if (!row) return { ok: false, message: `${cleanId} is not on this institution’s roster.` };
+    const target = institution.batches.find((b) => b.id === toBatchId);
+    if (!target) return { ok: false, message: 'Please choose a valid batch first.' };
+    if (row.batchId === toBatchId) {
+      return { ok: false, message: `${cleanId} is already in ${target.name}.` };
+    }
+    const fromBatchId = row.batchId;
+    const fromName = row.batchName || row.batchId;
+
+    setInstitution((prev) => ({
+      ...prev,
+      enrolledStudents: (prev.enrolledStudents || []).map((r) =>
+        (r.studentId || '').toUpperCase() === cleanId
+          ? { ...r, batchId: target.id, batchName: target.name }
+          : r
+      ),
+      batches: (prev.batches || []).map((b) => {
+        if (b.id === target.id) return { ...b, studentCount: (b.studentCount || 0) + 1 };
+        if (b.id === fromBatchId) return { ...b, studentCount: Math.max(0, (b.studentCount || 0) - 1) };
+        return b;
+      }),
+    }));
+
+    // Mirror onto the student's own profile (best effort, same as enrollment).
+    try {
+      if (getStorageModeFromConfig() === 'supabase') {
+        const res = await moveStudentOnServer(
+          cleanId,
+          institution.id,
+          fromBatchId,
+          target.id,
+          currentUser as unknown as Record<string, unknown>
+        );
+        if (!res.ok) console.warn('[institution] could not move the student profile:', res.message);
+      } else {
+        const local = findLocalProfileBySchoolConnectId(cleanId);
+        if (local) {
+          const batches = (local.enrolledBatches || []).filter((b) => b !== fromBatchId);
+          patchLocalProfileById(local.id, {
+            institutionId: institution.id,
+            enrolledBatches: batches.includes(target.id) ? batches : [...batches, target.id],
+          });
+        }
+      }
+    } catch {
+      /* the roster row already moved — the mirror is best-effort */
+    }
+
+    logAdminAction('move_student', 'institution_profile', institution.id, { ...row, batchId: fromBatchId }, { batchId: target.id }, currentUser.id, currentUser.role);
+    return { ok: true, message: `${row.studentName} (${cleanId}) moved from ${fromName} to ${target.name}.` };
+  };
+
+  /**
+   * Record an institution action in the audit trail.
+   *
+   * The portal mutates batches through `updateInstitution`, so those writes had
+   * no way to reach `logAdminAction` and the Activity Log stayed empty for the
+   * most common admin actions (create / rename / delete a batch).
+   */
+  const logInstitutionEvent = (
+    action: string,
+    entityId: string,
+    before?: unknown,
+    after?: unknown
+  ): void => {
+    logAdminAction(
+      action,
+      'institution_profile',
+      entityId,
+      before,
+      after,
+      currentUser.id,
+      currentUser.role
+    );
+  };
+
+  const removeStudentFromInstitution = (studentId: string): { ok: boolean; message: string } => {
+    const cleanId = studentId.trim().toUpperCase();
+    if (currentUser.role !== 'institution_admin') {
+      return { ok: false, message: 'Only an institution admin can unenrol students.' };
+    }
+    const row = (institution.enrolledStudents || []).find((r) => (r.studentId || '').toUpperCase() === cleanId);
+    if (!row) return { ok: false, message: `${cleanId} is not on this institution’s roster.` };
+    setInstitution((prev) => ({
+      ...prev,
+      enrolledStudents: (prev.enrolledStudents || []).filter(
+        (r) => (r.studentId || '').toUpperCase() !== cleanId
+      ),
+      totalStudents: Math.max(0, (prev.enrolledStudents || []).length - 1),
+      batches: (prev.batches || []).map((b) =>
+        b.id === row.batchId ? { ...b, studentCount: Math.max(0, (b.studentCount || 0) - 1) } : b
+      ),
+    }));
+    // Best effort: drop the batch from the student's own profile — and, when
+    // they have no batch left here, the institution link itself. Without the
+    // second half the student's dashboard kept saying "Enrolled at <school>"
+    // long after the admin had removed them.
+    try {
+      if (getStorageModeFromConfig() === 'supabase') {
+        void unenrollStudentOnServer(
+          cleanId,
+          institution.id,
+          row.batchId,
+          currentUser as unknown as Record<string, unknown>
+        ).catch((err) => {
+          console.warn('[institution] could not unlink the student profile:', (err as Error)?.message);
+        });
+      } else {
+        const local = findLocalProfileBySchoolConnectId(cleanId);
+        if (local) {
+          const remaining = (local.enrolledBatches || []).filter((b) => b !== row.batchId);
+          patchLocalProfileById(local.id, {
+            enrolledBatches: remaining,
+            ...(remaining.length === 0 ? { institutionId: '', institutionName: '' } : {}),
+          });
+        }
+      }
+    } catch {
+      /* the roster row is already removed — the mirror is best-effort */
+    }
+    logAdminAction('remove_student', 'institution_profile', institution.id, row, undefined, currentUser.id, currentUser.role);
+    return { ok: true, message: `${row.studentName} (${cleanId}) removed from ${row.batchName || row.batchId}.` };
   };
 
   // Test Actions
@@ -5639,6 +5934,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addStudentToInstitution,
         addTeacherToInstitution,
         removeTeacherFromInstitution,
+        removeStudentFromInstitution,
+        moveStudentToBatch,
+        logInstitutionEvent,
         tests,
         activeTest,
         startCBTTest,

@@ -37,11 +37,31 @@ interface SavedState {
   xp: number;
   coins: number;
   completed: Record<string, boolean>;
+  /** Lifetime totals, carried across day rollovers. Optional: states written
+   *  before this existed only tracked the current day. */
+  lifetimeXp?: number;
+  lifetimeCoins?: number;
 }
 
-function todayKey(d = new Date()): string {
-  return d.toISOString().slice(0, 10);
-}
+/**
+ * LOCAL day key (YYYY-MM-DD), not `toISOString()`.
+ *
+ * `toISOString().slice(0, 10)` is the UTC date, so east-of-Greenwich users
+ * (India is UTC+5:30) had their "daily" challenges flip at 5:30 AM — and the
+ * Pomodoro stats this module reads are stored by `StudyTimer` under a LOCAL day
+ * key, so between midnight and 5:30 AM the focus-minutes lookup always missed
+ * and "Deep Focus" could never be completed.
+ */
+const todayKey = (d: Date = new Date()): string => {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+};
+
+/** Stored numbers are user-editable, so never trust their shape. */
+const int = (v: unknown, fallback = 0): number =>
+  typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.floor(v) : fallback;
 
 /** Deterministic rotation: same seed (date) → same 3 challenges for everyone. */
 function seedFromDate(d: Date): number {
@@ -78,13 +98,34 @@ function loadState(): SavedState {
   try {
     const raw = localStorage.getItem(STATE_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw) as SavedState;
-      if (parsed.date === todayKey()) return parsed;
+      const parsed = JSON.parse(raw) as Partial<SavedState> | null;
+      if (parsed && typeof parsed === 'object') {
+        const state: SavedState = {
+          date: typeof parsed.date === 'string' ? parsed.date : todayKey(),
+          xp: int(parsed.xp),
+          coins: int(parsed.coins),
+          completed: parsed.completed && typeof parsed.completed === 'object' ? parsed.completed : {},
+          lifetimeXp: int(parsed.lifetimeXp, int(parsed.xp)),
+          lifetimeCoins: int(parsed.lifetimeCoins, int(parsed.coins)),
+        };
+        if (state.date === todayKey()) return state;
+        // New day: bank yesterday's earnings into the lifetime totals instead of
+        // throwing them away. The widget labels these "total XP / coins", so
+        // losing them every midnight read as "my balance reset itself".
+        return {
+          date: todayKey(),
+          xp: 0,
+          coins: 0,
+          completed: {},
+          lifetimeXp: (state.lifetimeXp || 0) + state.xp,
+          lifetimeCoins: (state.lifetimeCoins || 0) + state.coins,
+        };
+      }
     }
   } catch {
     /* ignore */
   }
-  return { date: todayKey(), xp: 0, coins: 0, completed: {} };
+  return { date: todayKey(), xp: 0, coins: 0, completed: {}, lifetimeXp: 0, lifetimeCoins: 0 };
 }
 
 function saveState(state: SavedState): void {
@@ -100,9 +141,24 @@ function pomodoroToday(): { minutes: number; earlyBird: boolean } {
   try {
     const raw = localStorage.getItem('sc_pomodoro_stats');
     if (!raw) return { minutes: 0, earlyBird: false };
-    const stats = JSON.parse(raw) as Record<string, { pomodoros: number; minutes: number }>;
+    const stats = JSON.parse(raw) as Record<
+      string,
+      { pomodoros?: number; minutes?: number; firstHour?: number }
+    >;
     const today = stats[todayKey()];
-    return { minutes: today?.minutes || 0, earlyBird: (today?.minutes || 0) > 0 && new Date().getHours() < 9 };
+    const minutes =
+      typeof today?.minutes === 'number' && Number.isFinite(today.minutes) ? today.minutes : 0;
+    // Judged by WHEN the session happened (StudyTimer stores the hour of the
+    // day's first completed pomodoro), not by the hour the widget happens to be
+    // rendered — otherwise the reward silently vanished after 9 AM.
+    const firstHour = today?.firstHour;
+    const earlyBird =
+      minutes > 0 &&
+      typeof firstHour === 'number' &&
+      Number.isFinite(firstHour) &&
+      firstHour >= 0 &&
+      firstHour < 9;
+    return { minutes, earlyBird };
   } catch {
     return { minutes: 0, earlyBird: false };
   }
@@ -128,6 +184,8 @@ export function evaluateChallenges(input: ChallengeContextInput): {
   const pomo = pomodoroToday();
   let xp = state.xp;
   let coins = state.coins;
+  const carriedXp = state.lifetimeXp || 0;
+  const carriedCoins = state.lifetimeCoins || 0;
 
   const challenges: ChallengeProgress[] = defs.map((def, i) => {
     const id = `${state.date}-${def.type}-${i}`;
@@ -160,7 +218,12 @@ export function evaluateChallenges(input: ChallengeContextInput): {
       xp += def.xp;
       coins += def.coins;
       state.completed[id] = true;
-      saveState(state);
+      // The running totals were only ever kept in the local `xp`/`coins`
+      // variables and `saveState(state)` wrote the UNCHANGED `state.xp`, so
+      // nothing was ever persisted: the widget showed the earned XP for the
+      // one render that awarded it and 0 from the next render onwards.
+      state.xp = xp;
+      state.coins = coins;
     }
 
     return {
@@ -171,7 +234,17 @@ export function evaluateChallenges(input: ChallengeContextInput): {
     };
   });
 
-  return { challenges, xp, coins, totalXp: xp, totalCoins: coins };
+  // One write for the whole pass (the per-challenge `saveState` above was
+  // stringifying the entire state up to three times per render).
+  saveState(state);
+
+  return {
+    challenges,
+    xp,
+    coins,
+    totalXp: carriedXp + xp,
+    totalCoins: carriedCoins + coins,
+  };
 }
 
 /** Reset today's state (utility). */

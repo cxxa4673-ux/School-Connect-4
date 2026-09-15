@@ -619,6 +619,8 @@ export const ConnectAIAssistant: React.FC = () => {
         accept="image/*"
         onChange={handleFileInputChange}
         className="hidden"
+        aria-label="Attach an image to your question"
+        tabIndex={-1}
       />
       <input
         type="file"
@@ -627,6 +629,8 @@ export const ConnectAIAssistant: React.FC = () => {
         capture="environment"
         onChange={handleFileInputChange}
         className="hidden"
+        aria-label="Take a photo of your question"
+        tabIndex={-1}
       />
 
       {/* Image Lightbox / Zoom Modal */}
