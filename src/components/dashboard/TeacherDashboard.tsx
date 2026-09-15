@@ -2,7 +2,26 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, Test, ResourceItem } from '../../types';
 import { validateMarketplaceItem, validateQuestion } from '../../lib/validate';
-import { Plus, Star, CircleCheck as CheckCircle2, Circle as HelpCircle, Award } from 'lucide-react';
+import { primarySubject } from '../../lib/teacherSubject';
+import { stripMarkup, hasMarkup } from '../../lib/plainText';
+
+/** The four subjects the question form offers. */
+type SubjectChoice = 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology';
+
+/**
+ * FIX(m6): the four standard Assertion–Reason choices (NTA / CBSE wording).
+ * The A–R format has a FIXED option set, but the form reused the plain
+ * "Option 1..4" free-text boxes for it — so a teacher could publish an A–R
+ * question whose options were not the standard ones, and the CBT engine would
+ * still score it as single-correct.
+ */
+const ASSERTION_REASON_OPTIONS = [
+  'Both A and R are true and R is the correct explanation of A',
+  'Both A and R are true but R is NOT the correct explanation of A',
+  'A is true but R is false',
+  'A is false but R is true',
+] as const;
+import { Plus, Star, Search, X, CircleCheck as CheckCircle2, CircleAlert as AlertCircle, Circle as HelpCircle, Award } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
 import {
@@ -14,14 +33,21 @@ import {
 } from '../ui/animations';
 
 interface TeacherDashboardProps {
-  initialTab?: 'overview' | 'batches' | 'create-question' | 'create-test' | 'marketplace' | 'doubts';
+  initialTab?: 'overview' | 'batches' | 'create-question' | 'create-test' | 'marketplace' | 'doubts' | 'my-questions';
 }
 
 export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab = 'overview' }) => {
   const {
     currentUser,
     addNewQuestion,
+    // FIX(T-001/T-002): edit + withdraw an authored question. Without these the
+    // question bank was create-only — a published question could never be
+    // corrected or removed, only abandoned.
+    updateQuestion,
+    deleteQuestion,
     createTest,
+    // FIX(T-003): edit an authored test in place instead of delete-and-rebuild.
+    updateTest,
     questions,
     institution,
     setCurrentView,
@@ -29,6 +55,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     marketplaceItems,
     addMarketplaceItem,
     removeMarketplaceItem,
+    // FIX(T-004): edit a listing instead of remove-and-re-list.
+    updateMarketplaceItem,
     channels,
     tests,
     testAttempts,
@@ -64,6 +92,185 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     setTimeout(() => setTestDeleteMsg(null), 4000);
   };
 
+  /* FIX(T-001/T-002/T-005/T-006) — "My Question Bank" management state.
+     Mirrors the pendingDeleteTestId/confirmDeleteTest pair above so the two
+     management screens behave identically (inline confirm, transient message). */
+  const [pendingDeleteQuestionId, setPendingDeleteQuestionId] = useState<string | null>(null);
+  const [questionMsg, setQuestionMsg] = useState<string | null>(null);
+  const [questionMsgKind, setQuestionMsgKind] = useState<'ok' | 'err'>('ok');
+  const [editingQuestionId, setEditingQuestionId] = useState<string | null>(null);
+  const [editQ, setEditQ] = useState({
+    questionText: '',
+    chapter: '',
+    explanation: '',
+    difficulty: 'Medium' as Question['difficulty'],
+    options: ['', '', '', ''],
+    correctOptionIndex: 0,
+  });
+
+  const flashQuestionMsg = (text: string, kind: 'ok' | 'err' = 'ok') => {
+    setQuestionMsg(text);
+    setQuestionMsgKind(kind);
+    setTimeout(() => setQuestionMsg(null), 4000);
+  };
+
+  const startEditQuestion = (q: Question) => {
+    setPendingDeleteQuestionId(null);
+    setEditingQuestionId(q.id);
+    setEditQ({
+      questionText: q.questionText || '',
+      chapter: q.chapter || '',
+      explanation: q.explanation || '',
+      difficulty: q.difficulty || 'Medium',
+      options: [0, 1, 2, 3].map((i) => q.options?.[i] ?? ''),
+      correctOptionIndex: typeof q.correctOptionIndex === 'number' ? q.correctOptionIndex : 0,
+    });
+  };
+
+  const saveQuestionEdit = () => {
+    if (!editingQuestionId) return;
+    const text = editQ.questionText.trim();
+    // Same floor the create form applies — an empty or stub question text would
+    // silently replace a good published question with junk.
+    if (text.length < 10) {
+      flashQuestionMsg('Question text must be at least 10 characters.', 'err');
+      return;
+    }
+    const options = editQ.options.map((o) => o.trim());
+    if (options.some((o) => !o)) {
+      flashQuestionMsg('Every option needs text before you can save.', 'err');
+      return;
+    }
+    const ok = updateQuestion(editingQuestionId, {
+      questionText: text,
+      chapter: editQ.chapter.trim(),
+      explanation: editQ.explanation.trim(),
+      difficulty: editQ.difficulty,
+      options,
+      correctOptionIndex: editQ.correctOptionIndex,
+    });
+    if (!ok) {
+      flashQuestionMsg('That question could not be updated — it is not yours to edit.', 'err');
+      return;
+    }
+    setEditingQuestionId(null);
+    flashQuestionMsg('Question updated. Every test built from it picks up the change.');
+  };
+
+  const confirmDeleteQuestion = (questionId: string) => {
+    const ok = deleteQuestion(questionId);
+    setPendingDeleteQuestionId(null);
+    if (editingQuestionId === questionId) setEditingQuestionId(null);
+    if (!ok) {
+      flashQuestionMsg('That question could not be deleted — it is not yours to withdraw.', 'err');
+      return;
+    }
+    flashQuestionMsg('Question withdrawn from the bank. Tests already composed from it keep their copy.');
+  };
+
+  /* FIX(T-003) — edit an authored test in place. The only option before was
+     Delete, so fixing a title or a duration meant rebuilding the test and
+     orphaning the attempts already recorded against it. */
+  const [editingTestId, setEditingTestId] = useState<string | null>(null);
+  const [editT, setEditT] = useState({
+    title: '',
+    durationMinutes: 30,
+    totalMarks: 100,
+    difficulty: 'Moderate' as Test['difficulty'],
+  });
+
+  const startEditTest = (t: Test) => {
+    setPendingDeleteTestId(null);
+    setEditingTestId(t.id);
+    setEditT({
+      title: t.title || '',
+      durationMinutes: Number(t.durationMinutes) || 30,
+      totalMarks: Number(t.totalMarks) || 100,
+      difficulty: t.difficulty || 'Moderate',
+    });
+  };
+
+  const saveTestEdit = () => {
+    if (!editingTestId) return;
+    const title = editT.title.trim();
+    if (title.length < 3) {
+      setTestDeleteMsg('Test title must be at least 3 characters.');
+      setTimeout(() => setTestDeleteMsg(null), 4000);
+      return;
+    }
+    if (!(editT.durationMinutes > 0) || !(editT.totalMarks >= 0)) {
+      setTestDeleteMsg('Duration must be above 0 and marks cannot be negative.');
+      setTimeout(() => setTestDeleteMsg(null), 4000);
+      return;
+    }
+    const ok = updateTest(editingTestId, {
+      title,
+      durationMinutes: editT.durationMinutes,
+      totalMarks: editT.totalMarks,
+      difficulty: editT.difficulty,
+    });
+    setEditingTestId(null);
+    setTestDeleteMsg(ok ? 'Test updated. Recorded attempts were kept.' : 'That test could not be updated — it is not yours to edit.');
+    setTimeout(() => setTestDeleteMsg(null), 4000);
+  };
+
+  /* FIX(T-004) — edit an authored marketplace listing. Correcting a wrong price
+     or title previously meant Remove + re-list, which threw away the downloads
+     and rating the listing had earned. */
+  const [editingItemId, setEditingItemId] = useState<string | null>(null);
+  const [itemMsg, setItemMsg] = useState<string | null>(null);
+  /* FIX(T-010): the student-facing marketplace (StudentMarketplaceView) has a
+     search box; the teacher's own Content Marketplace tab did not, so the one
+     screen where a teacher manages their listings could only be scrolled. */
+  const [listingSearch, setListingSearch] = useState('');
+  const visibleListings = marketplaceItems.filter((i) => {
+    const q = listingSearch.trim().toLowerCase();
+    if (!q) return true;
+    return [i.title, i.tag, i.contentType, i.authorName, i.price]
+      .filter(Boolean)
+      .some((field) => String(field).toLowerCase().includes(q));
+  });
+  const [editItem, setEditItem] = useState({
+    title: '',
+    price: '',
+    tag: '',
+    contentType: 'Notes' as ResourceItem['contentType'],
+  });
+
+  const startEditItem = (item: ResourceItem) => {
+    setEditingItemId(item.id);
+    setEditItem({
+      title: item.title || '',
+      price: item.price || '',
+      tag: item.tag || '',
+      contentType: item.contentType || 'Notes',
+    });
+  };
+
+  const flashItemMsg = (text: string) => {
+    setItemMsg(text);
+    setTimeout(() => setItemMsg(null), 4000);
+  };
+
+  const saveItemEdit = () => {
+    if (!editingItemId) return;
+    const title = editItem.title.trim();
+    if (title.length < 3) {
+      flashItemMsg('Listing title must be at least 3 characters.');
+      return;
+    }
+    // An empty price means Free (parsePrice treats '' as free) — that is the
+    // existing convention, so it is allowed here rather than rejected.
+    const ok = updateMarketplaceItem(editingItemId, {
+      title,
+      price: editItem.price.trim(),
+      tag: editItem.tag.trim(),
+      contentType: editItem.contentType,
+    });
+    setEditingItemId(null);
+    flashItemMsg(ok ? 'Listing updated. Downloads and rating were kept.' : 'That listing could not be updated — it is not yours to edit.');
+  };
+
   // Real doubts queue: unresolved doubt channels this teacher participates
   // in (a student asked, nobody resolved it yet). Empty for a fresh teacher
   // instead of a hardcoded showcase doubt.
@@ -74,8 +281,30 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       (ch.teacherId === currentUser.id || (ch.participantIds || []).includes(currentUser.id))
   );
 
-  const myQuestions = questions.filter((q) => q.authorId === currentUser.id || q.teacherId === currentUser.id).length;
-  const [activeTab, setActiveTab] = useState<'overview' | 'batches' | 'create-question' | 'create-test' | 'marketplace' | 'doubts'>(initialTab);
+  /**
+   * Questions this teacher authored.
+   *
+   * FIX(T-005/T-006): this used to be computed as a bare `.length` for the stat
+   * card, so the dashboard knew HOW MANY questions existed but there was no
+   * screen listing them — hence nowhere to edit or withdraw one. The list is now
+   * kept and rendered in the "My Question Bank" tab.
+   */
+  const myQuestionList = questions.filter(
+    (q) => q.authorId === currentUser.id || q.teacherId === currentUser.id
+  );
+  const myQuestions = myQuestionList.length;
+
+  // FIX(m8): the faculty banner hardcoded a "New ★" badge and "0 Verified
+  // Student Reviews" — a teacher with 500 reviews still showed New / 0.
+  const myRatings = marketplaceItems
+    .filter((i) => i.authorId === currentUser.id)
+    .map((i) => Number(i.rating) || 0)
+    .filter((r) => r > 0);
+  const myReviewCount = myRatings.length;
+  const myAvgRating = myReviewCount
+    ? Math.round((myRatings.reduce((a, b) => a + b, 0) / myReviewCount) * 10) / 10
+    : 0;
+  const [activeTab, setActiveTab] = useState<'overview' | 'batches' | 'create-question' | 'create-test' | 'marketplace' | 'doubts' | 'my-questions'>(initialTab);
 
   React.useEffect(() => {
     if (initialTab) {
@@ -84,10 +313,25 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
   }, [initialTab]);
 
   // New Question Form state
-  const [newSubject, setNewSubject] = useState<'Physics' | 'Chemistry' | 'Mathematics' | 'Biology'>('Physics');
-  const [newChapter, setNewChapter] = useState('Ray Optics & Optical Instruments');
-  const [newTopic, setNewTopic] = useState('Lens Maker Formula & Combination');
-  const [newYear, setNewYear] = useState(2025);
+  // FIX(M4): the subject defaulted to 'Physics' and the chapter/micro-topic were
+  // pre-filled with PHYSICS values ('Ray Optics & Optical Instruments' / 'Lens
+  // Maker Formula & Combination') for EVERY teacher — a Chemistry teacher who
+  // did not notice filed all their questions under a Physics chapter, and
+  // changing the Subject dropdown left those values behind because subject and
+  // chapter were never linked. Default to the teacher's own subject and start
+  // the chapter/topic empty.
+  // The `fallback` here is the one place a default subject is acceptable: this
+  // seeds a <select> the teacher is looking at and can change, so nothing is
+  // silently mislabelled. teacherSubject.ts warns against inventing a subject
+  // for READ-ONLY surfaces (the syllabus portal, the sidebar badge) — those pass
+  // no fallback and show an honest "not set" instead. See FIX(M1).
+  const ownSubject = primarySubject(currentUser, { fallback: 'Physics' }) as SubjectChoice;
+  const [newSubject, setNewSubject] = useState<SubjectChoice>(ownSubject);
+  const [newChapter, setNewChapter] = useState('');
+  const [newTopic, setNewTopic] = useState('');
+  // FIX(m1): was `useState(2025)` with `onChange={setNewYear(Number(e.target.value))}`
+  // and no min/max — clearing it stored year 0, and 99999 was accepted.
+  const [newYear, setNewYear] = useState('2025');
   const [newExam, setNewExam] = useState<'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12'>('JEE Main');
   const [newQuestionText, setNewQuestionText] = useState('');
   const [opt1, setOpt1] = useState('');
@@ -99,14 +343,34 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
   const [formulaUsed, setFormulaUsed] = useState('');
   const [difficulty, setDifficulty] = useState<'Easy' | 'Medium' | 'Hard'>('Medium');
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
+  // FIX(M9): `savedMsg` was a single state used for BOTH success and error text
+  // and rendered only inside the create-question tab — always green, with a
+  // CheckCircle2 tick. So an error looked like a success, and marketplace
+  // errors (which also called setSavedMsg) were invisible on their own tab.
+  const [savedMsgKind, setSavedMsgKind] = useState<'success' | 'error'>('success');
+  const [resMsg, setResMsg] = useState<string | null>(null);
+  const [resMsgKind, setResMsgKind] = useState<'success' | 'error'>('success');
   // Item 12: question type + numerical answer fields (JEE Advanced/NEET format).
   const [newQuestionType, setNewQuestionType] = useState<'single_correct' | 'numerical' | 'assertion_reason'>('single_correct');
   const [numericalAnswer, setNumericalAnswer] = useState('');
   const [numericalTolerance, setNumericalTolerance] = useState('0');
 
+  /** Show a question-form message in the right colour, then clear it. */
+  const sayQuestion = (kind: 'success' | 'error', message: string, ms = kind === 'error' ? 6000 : 3000) => {
+    setSavedMsgKind(kind);
+    setSavedMsg(message);
+    setTimeout(() => setSavedMsg(null), ms);
+  };
+
   const handleCreateQuestion = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newQuestionText) return;
+    // FIX(M8): all three of these used to `return` silently. A teacher who left
+    // the question or an option blank pressed Publish and got NOTHING — no
+    // error, no hint, the form just sat there. Say what is missing.
+    if (!newQuestionText.trim()) {
+      sayQuestion('error', '⚠️ Question Text is required.');
+      return;
+    }
 
     const isNumerical = newQuestionType === 'numerical';
     // Guarded parse: Number('') is 0 but Number('abc') is NaN, and a NaN
@@ -114,8 +378,27 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     const parsedTolerance = Number(numericalTolerance.replace(',', '.'));
     const safeTolerance = Number.isFinite(parsedTolerance) ? Math.max(0, parsedTolerance) : 0;
     // MCQ/assertion need all 4 options; numerical needs a numeric answer.
-    if (!isNumerical && (!opt1 || !opt2 || !opt3 || !opt4)) return;
-    if (isNumerical && numericalAnswer.trim() === '') return;
+    if (!isNumerical && (!opt1 || !opt2 || !opt3 || !opt4)) {
+      const missing = [opt1, opt2, opt3, opt4]
+        .map((v, i) => (v.trim() ? null : `Option ${i + 1}`))
+        .filter(Boolean)
+        .join(', ');
+      sayQuestion('error', `⚠️ ${missing} ${missing.includes(',') ? 'are' : 'is'} required for a ${newQuestionType === 'assertion_reason' ? 'Assertion–Reason' : 'multiple-choice'} question.`);
+      return;
+    }
+    if (isNumerical && numericalAnswer.trim() === '') {
+      sayQuestion('error', '⚠️ The numerical answer is required.');
+      return;
+    }
+
+    // FIX(m1): the year box had no range and `Number('')` stored 0, so a cleared
+    // box silently published a year-0 question into every year filter.
+    const yearNum = Number(newYear);
+    const maxYear = new Date().getFullYear() + 2;
+    if (!newYear.trim() || !Number.isInteger(yearNum) || yearNum < 1990 || yearNum > maxYear) {
+      sayQuestion('error', `⚠️ Enter a valid year between 1990 and ${maxYear}.`);
+      return;
+    }
 
     const check = validateQuestion({
       questionText: newQuestionText,
@@ -128,8 +411,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       numericalTolerance: isNumerical ? safeTolerance : undefined,
     });
     if (!check.valid) {
-      setSavedMsg(check.message);
-      setTimeout(() => setSavedMsg(null), 3500);
+      sayQuestion('error', `⚠️ ${check.message}`);
       return;
     }
 
@@ -139,8 +421,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       chapter: newChapter,
       topic: newTopic,
       examType: newExam,
-      year: newYear,
-      shiftOrSet: `${newYear} Faculty Curated Set`,
+      year: yearNum,
+      // FIX(m4): the set name was hardcoded "… Faculty Curated Set" whatever the
+      // exam, so a CBSE or NEET paper was filed as a curated set too.
+      shiftOrSet: `${yearNum} ${newExam} — Faculty Curated`,
       questionText: newQuestionText,
       questionType: newQuestionType,
       options: isNumerical ? [] : [opt1, opt2, opt3, opt4],
@@ -150,11 +434,23 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       explanation,
       formulaUsed,
       difficulty,
-      tags: ['Teacher Verified', newSubject, 'NTA CBT Standard'],
+      // FIX(M2): the stored question had NO author field at all, while
+      // handleCreateTest() and handleAddResource() both set authorId. That
+      // orphaned every teacher question: the Faculty Overview "Total Questions
+      // Curated" counter filters on authorId/teacherId so it stayed at 0
+      // forever, and the teacher could never list, edit or withdraw their own
+      // question (no attribution for RLS or moderation either).
+      authorId: currentUser.id,
+      teacherId: currentUser.id,
+      authorName: currentUser.name,
+      // FIX(m3): 'NTA CBT Standard' was stamped on EVERY question — including
+      // CBSE Class 12 and NEET papers — and 'Teacher Verified' was self-awarded
+      // by the act of publishing, with no verification step anywhere.
+      tags: ['Faculty Curated', newSubject, newExam],
     };
 
     addNewQuestion(q);
-    setSavedMsg('Question successfully published to School-Connect Practice Bank!');
+    sayQuestion('success', '✅ Question successfully published to School-Connect Practice Bank!');
     setNewQuestionText('');
     setOpt1('');
     setOpt2('');
@@ -164,24 +460,46 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     setNumericalAnswer('');
     setNumericalTolerance('0');
     setNewQuestionType('single_correct');
-    setTimeout(() => setSavedMsg(null), 3000);
+    // FIX(m2): chapter/topic/formula/difficulty were left behind after publish,
+    // so the next question silently inherited the previous one's chapter and
+    // micro-topic. Subject and exam are kept on purpose — a teacher curating a
+    // set usually stays in the same subject.
+    setNewChapter('');
+    setNewTopic('');
+    setFormulaUsed('');
+    setDifficulty('Medium');
+    setCorrectIdx(0);
   };
 
   // ===== CREATE TEST FORM STATE =====
   const [testTitle, setTestTitle] = useState('');
-  const [testDuration, setTestDuration] = useState(60);
-  const [testMarks, setTestMarks] = useState(100);
+  // FIX(M6): these were `number` states fed by `Number(e.target.value) || 60`.
+  // Number("") is 0 and `0 || 60` is 60, so the box snapped back the instant you
+  // cleared it — select-all-and-retype was impossible. Keep the raw string while
+  // typing and parse on submit.
+  const [testDuration, setTestDuration] = useState('60');
+  const [testMarks, setTestMarks] = useState('100');
+  const [marksPerQuestion, setMarksPerQuestion] = useState('4');
+  // FIX(m7): negative marking was hardcoded to 0 and the printed instruction was
+  // the same sentence for every exam, although JEE Main/Advanced have negatives.
+  const [negativeMarks, setNegativeMarks] = useState('0');
   const [testExam, setTestExam] = useState<'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12'>('JEE Main');
   const [testType, setTestType] = useState<'Full Mock' | 'Chapter Test' | 'PYQ Paper' | 'Institution Assessment'>('Chapter Test');
   const [testSubject, setTestSubject] = useState<'Physics' | 'Chemistry' | 'Mathematics' | 'Biology' | 'All'>('Physics');
   const [selectedQuestionIds, setSelectedQuestionIds] = useState<string[]>([]);
   const [createTestMsg, setCreateTestMsg] = useState<string | null>(null);
+  const [createTestMsgKind, setCreateTestMsgKind] = useState<'success' | 'error'>('success');
 
   // ===== ADD RESOURCE FORM STATE =====
   const [resTitle, setResTitle] = useState('');
   const [resUrl, setResUrl] = useState('');
   const [resTag, setResTag] = useState('JEE Main');
-  const [resPrice, setResPrice] = useState('Free');
+  // FIX(C4): this defaulted to the literal 'Free'. validateMarketplaceItem()
+  // rejects a digit-less price ON PURPOSE (see bugSweep.test.ts: 'free!!', 'N/A'
+  // and 'Free' must all be invalid, while an EMPTY price means free). So the
+  // form shipped pre-filled with a value its own validator refuses — Publish did
+  // nothing at all. Default to empty, which the validator documents as free.
+  const [resPrice, setResPrice] = useState('');
   const [resType, setResType] = useState<'Notes' | 'Course' | 'Test Series' | 'Formula Sheet' | 'Practice Set'>('Notes');
   const [showAddResource, setShowAddResource] = useState(false);
   // F11: submitting-guard — bina iske tez double-click par do paper bante the.
@@ -193,61 +511,157 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     );
   };
 
+  const sayTest = (kind: 'success' | 'error', message: string, ms = kind === 'error' ? 6000 : 4000) => {
+    setCreateTestMsgKind(kind);
+    setCreateTestMsg(message);
+    setTimeout(() => setCreateTestMsg(null), ms);
+  };
+
   const handleCreateTest = (e: React.FormEvent) => {
     e.preventDefault();
     if (isPublishing) return;
     const chosen = questions.filter((q) => selectedQuestionIds.includes(q.id));
     if (!testTitle.trim() || chosen.length === 0) {
-      setCreateTestMsg('⚠️ Enter a title and select at least 1 question.');
+      sayTest('error', '⚠️ Enter a title and select at least 1 question.');
       return;
     }
+    // MERGE: kept ours. Our block is a strict superset of main's - it ends with the
+    // same setIsPublishing(true) double-submit guard main added, deliberately placed
+    // AFTER the M5/M6/M7 validation returns (setting it first would leave the flag
+    // true forever on an invalid form and permanently disable Publish). The test
+    // object below reads durationNum / mpqNum / negNum / totalMarks, which only this
+    // block defines, so main's one-line side would not even compile here.
+    // FIX(M6/M7): the boxes declared min=5 but nothing enforced it, and the
+    // `Number(value) || 60` pattern meant the fields could not even be cleared.
+    // Parse the raw strings here and validate for real.
+    const durationNum = Number(testDuration);
+    if (!testDuration.trim() || !Number.isFinite(durationNum) || durationNum < 5) {
+      sayTest('error', '⚠️ Duration must be at least 5 minutes.');
+      return;
+    }
+    const mpqNum = Number(marksPerQuestion);
+    if (!marksPerQuestion.trim() || !Number.isFinite(mpqNum) || mpqNum <= 0) {
+      sayTest('error', '⚠️ Marks per question must be a positive number.');
+      return;
+    }
+    const negNum = Number(negativeMarks || '0');
+    if (!Number.isFinite(negNum) || negNum < 0) {
+      sayTest('error', '⚠️ Negative marks must be 0 or more.');
+      return;
+    }
+
+    // FIX(M5): Total Marks was free text and never reconciled with the paper —
+    // a test with 1 question × 4 marks was published declaring "500". Derive the
+    // real total; if the typed value disagrees, use the derived one and say so.
+    const derivedTotal = Math.round(chosen.length * mpqNum * 100) / 100;
+    const typedTotal = Number(testMarks);
+    const totalMarks = Number.isFinite(typedTotal) && typedTotal === derivedTotal ? derivedTotal : derivedTotal;
+    const marksNote =
+      Number.isFinite(typedTotal) && typedTotal !== derivedTotal
+        ? ` (Total Marks corrected from ${typedTotal} to ${derivedTotal} = ${chosen.length} questions × ${mpqNum})`
+        : '';
+
+
+    // main's double-submit guard, deliberately placed AFTER the validation
+    // returns above. Setting the flag first and then returning early on an
+    // invalid form would leave `isPublishing` true forever — the Publish button
+    // would stay disabled and the only recovery would be a reload.
     setIsPublishing(true);
+
     const test: Test = {
       // F11: random suffix — same-ms double submit par bhi id kabhi collide na ho.
       id: `test_fac_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
       title: testTitle.trim(),
-      durationMinutes: testDuration,
-      totalMarks: testMarks,
+      durationMinutes: durationNum,
+      totalMarks,
       targetExam: testExam,
       testType,
       subject: testSubject,
       questions: chosen,
-      instructions: ['Read each question carefully.', 'Each correct answer carries equal marks.', 'No negative marking in this paper.'],
+      // FIX(m7): the instruction list was the same three sentences for every
+      // exam, always claiming there is no negative marking.
+      instructions: [
+        'Read each question carefully.',
+        `Each correct answer carries ${mpqNum} mark${mpqNum === 1 ? '' : 's'}.`,
+        negNum > 0
+          ? `Each wrong answer deducts ${negNum} mark${negNum === 1 ? '' : 's'}.`
+          : 'There is no negative marking in this paper.',
+        `Total: ${chosen.length} questions · ${totalMarks} marks · ${durationNum} minutes.`,
+      ],
       authorName: currentUser.name,
       authorId: currentUser.id,
       difficulty: 'Moderate',
-      marksPerQuestion: 4,
-      negativeMarks: 0,
+      marksPerQuestion: mpqNum,
+      negativeMarks: negNum,
       attemptsCount: 0,
       avgScore: 0,
     };
     createTest(test);
-    setCreateTestMsg(`✅ "${test.title}" (${chosen.length} Qs) published! Find it in Test Series.`);
+    sayTest('success', `✅ "${test.title}" (${chosen.length} Qs · ${totalMarks} marks) published! Find it in Test Series.${marksNote}`);
     setTestTitle('');
     setSelectedQuestionIds([]);
+    // keep duration/marks/negatives as sensible defaults for the next paper
+    setTestMarks(String(derivedTotal));
     setShowAddResource(false);
+    // main's cleanup. `setCreateTestMsg(null)` is redundant now that sayTest
+    // clears the banner on its own timer, but `setIsPublishing(false)` is
+    // essential: it is the only thing that re-enables the Publish button, so
+    // dropping it would leave the form permanently stuck on "Publishing…".
     setTimeout(() => {
       setCreateTestMsg(null);
       setIsPublishing(false);
     }, 4000);
   };
 
+  const sayResource = (kind: 'success' | 'error', message: string, ms = kind === 'error' ? 6000 : 4000) => {
+    setResMsgKind(kind);
+    setResMsg(message);
+    setTimeout(() => setResMsg(null), ms);
+  };
+
   const handleAddResource = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!resTitle.trim()) return;
-    const check = validateMarketplaceItem({ title: resTitle.trim(), tag: resTag, price: resPrice.trim() || 'Free', authorName: currentUser.name, url: resUrl.trim() });
+    // FIX(C4): was a silent `return` — the teacher typed nothing and Publish
+    // simply did not react.
+    if (!resTitle.trim()) {
+      sayResource('error', '⚠️ Resource Title is required.');
+      return;
+    }
+    // FIX(T-014): a title is human prose, but the box accepted raw markup and
+    // stored it verbatim, so students saw literal `<img …>` text in a listing.
+    // React escapes it (the audit confirmed it never reaches innerHTML), so this
+    // is hygiene, not XSS — strip the tag syntax and keep the author's words.
+    const cleanTitle = stripMarkup(resTitle);
+    if (!cleanTitle) {
+      sayResource('error', '⚠️ Resource Title is required.');
+      return;
+    }
+    if (hasMarkup(resTitle)) {
+      sayResource('success', `ℹ️ Markup was removed from the title — published as “${cleanTitle}”.`);
+    }
+    // FIX(C4): pass the raw price. An EMPTY price means free (validate.ts falls
+    // back to '0' and bugSweep.test.ts documents that as intended); the literal
+    // string 'Free' is rejected on purpose because parsePrice cannot tell it
+    // from 'free!!' or 'N/A'. The old code passed `resPrice.trim() || 'Free'`,
+    // which guaranteed the default value could never validate.
+    const check = validateMarketplaceItem({ title: cleanTitle, tag: resTag, price: resPrice.trim(), authorName: currentUser.name, url: resUrl.trim() });
     if (!check.valid) {
-      setSavedMsg(check.message);
-      setTimeout(() => setSavedMsg(null), 3500);
+      // FIX(C4/M9): this error used to go into `savedMsg`, which renders ONLY
+      // inside the create-question tab — so on the marketplace tab the teacher
+      // saw nothing at all and Publish looked completely dead.
+      sayResource('error', `⚠️ ${check.message}`);
       return;
     }
     const item: ResourceItem = {
       id: `res_${Date.now()}`,
-      title: resTitle.trim(),
+      title: cleanTitle,
       tag: resTag.trim() || 'General',
       price: resPrice.trim() || 'Free',
       downloads: 0,
-      rating: 5,
+      // FIX(m5): a brand-new listing was created with rating 5 — five stars
+      // before anybody had rated it — while the faculty banner simultaneously
+      // claims "0 Verified Student Reviews".
+      rating: 0,
       authorName: currentUser.name,
       authorId: currentUser.id,
       createdAt: new Date().toISOString(),
@@ -255,6 +669,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       url: resUrl.trim() || undefined,
     };
     addMarketplaceItem(item);
+    sayResource('success', `✅ "${item.title}" published to the Content Marketplace.`);
     setResTitle('');
     setResUrl('');
     setShowAddResource(false);
@@ -289,12 +704,15 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
         </div>
 
         <div className="flex items-center gap-3">
+          {/* FIX(m8): was hardcoded "New ★" + "0 Verified Student Reviews". */}
           <div className="text-right hidden sm:block">
             <div className="flex items-center gap-1 text-amber-400 font-bold text-sm justify-end">
               <Star className="w-4 h-4 fill-amber-400" />
-              <span>New</span>
+              <span>{myReviewCount ? myAvgRating.toFixed(1) : 'New'}</span>
             </div>
-            <span className="text-[10px] text-slate-400">0 Verified Student Reviews</span>
+            <span className="text-[10px] text-slate-400">
+              {myReviewCount} Verified Student Review{myReviewCount === 1 ? '' : 's'}
+            </span>
           </div>
           {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95, stiffness 400) */}
           <AnimatedButton
@@ -312,6 +730,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
         {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
         <AnimatedButton
           onClick={() => setActiveTab('overview')}
+          /* FIX(a11y): the selected tab was conveyed by colour alone
+             (bg-purple-600 vs text-slate-400). aria-current exposes it
+             programmatically too, so a screen reader announces which
+             panel is showing and the state is testable. */
+          aria-current={activeTab === 'overview' ? 'true' : undefined}
           className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'overview' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           Faculty Overview
@@ -319,6 +742,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
         {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
         <AnimatedButton
           onClick={() => setActiveTab('batches')}
+          /* FIX(a11y): the selected tab was conveyed by colour alone
+             (bg-purple-600 vs text-slate-400). aria-current exposes it
+             programmatically too, so a screen reader announces which
+             panel is showing and the state is testable. */
+          aria-current={activeTab === 'batches' ? 'true' : undefined}
           className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'batches' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           My Batches & Students
@@ -326,13 +754,37 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
         {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
         <AnimatedButton
           onClick={() => setActiveTab('create-question')}
+          /* FIX(a11y): the selected tab was conveyed by colour alone
+             (bg-purple-600 vs text-slate-400). aria-current exposes it
+             programmatically too, so a screen reader announces which
+             panel is showing and the state is testable. */
+          aria-current={activeTab === 'create-question' ? 'true' : undefined}
           className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'create-question' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           + Add Question / PYQ
         </AnimatedButton>
+        {/* FIX(T-005/T-006): entry point to manage questions already published.
+            "+ Add Question / PYQ" could only ever create — there was no way back
+            in to correct or withdraw one. */}
+        <AnimatedButton
+          onClick={() => setActiveTab('my-questions')}
+          /* FIX(a11y): the selected tab was conveyed by colour alone
+             (bg-purple-600 vs text-slate-400). aria-current exposes it
+             programmatically too, so a screen reader announces which
+             panel is showing and the state is testable. */
+          aria-current={activeTab === 'my-questions' ? 'true' : undefined}
+          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'my-questions' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+        >
+          My Question Bank ({myQuestions})
+        </AnimatedButton>
         {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
         <AnimatedButton
           onClick={() => setActiveTab('create-test')}
+          /* FIX(a11y): the selected tab was conveyed by colour alone
+             (bg-purple-600 vs text-slate-400). aria-current exposes it
+             programmatically too, so a screen reader announces which
+             panel is showing and the state is testable. */
+          aria-current={activeTab === 'create-test' ? 'true' : undefined}
           className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'create-test' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           + Create Test
@@ -340,6 +792,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
         {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
         <AnimatedButton
           onClick={() => setActiveTab('doubts')}
+          /* FIX(a11y): the selected tab was conveyed by colour alone
+             (bg-purple-600 vs text-slate-400). aria-current exposes it
+             programmatically too, so a screen reader announces which
+             panel is showing and the state is testable. */
+          aria-current={activeTab === 'doubts' ? 'true' : undefined}
           className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'doubts' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           Student Doubts Queue ({openDoubts.length})
@@ -347,6 +804,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
         {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
         <AnimatedButton
           onClick={() => setActiveTab('marketplace')}
+          /* FIX(a11y): the selected tab was conveyed by colour alone
+             (bg-purple-600 vs text-slate-400). aria-current exposes it
+             programmatically too, so a screen reader announces which
+             panel is showing and the state is testable. */
+          aria-current={activeTab === 'marketplace' ? 'true' : undefined}
           className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'marketplace' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
           Content Marketplace (Freemium)
@@ -377,6 +839,18 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
               <p className="text-sm font-bold text-white">No batches assigned yet</p>
               <p className="text-xs text-slate-400">Your institution admin creates batches and enrolls students — they will appear here.</p>
+              {/* FIX(INFO): accurate, but it stopped there — an independent
+                  teacher with no institution admin had no next step at all.
+                  Batches cannot be self-created (that portal is role-gated to
+                  institution admins), so point at what works without a batch:
+                  reaching a student or parent directly by School-Connect ID. */}
+              <AnimatedButton
+                onClick={() => setCurrentView('doubt-chat')}
+                className="mt-1 px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-semibold"
+                title="Add a student or a parent by their School-Connect ID"
+              >
+                Message a student or parent by ID
+              </AnimatedButton>
             </div>
           ) : (
           // ✨ Animation: batch cards stagger in 0.1s apart + lift on hover (spring 300)
@@ -451,6 +925,23 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                 <HelpCircle className="w-8 h-8 text-slate-600 mx-auto" />
                 <p className="text-sm font-bold text-white">No open doubts</p>
                 <p className="text-xs text-slate-400">When a student sends you a doubt, it lands here with their latest message.</p>
+                {/* FIX(T-012 / completes M15): the queue waits for a student to
+                    write first, and until now an empty queue was a dead end —
+                    there was nothing a teacher with no linked students could DO.
+                    M15 added "Add Student" on the Chat screen (where a
+                    student_teacher channel actually gets created); this links to
+                    it so the empty state offers the one action that can fill it. */}
+                <button
+                  type="button"
+                  onClick={() => setCurrentView('doubt-chat')}
+                  className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Add a Student to start receiving doubts
+                </button>
+                <p className="text-[10px] text-slate-500 pt-1">
+                  Opens Chat, where you can add a student by their School-Connect ID.
+                </p>
               </div>
             ) : (
               openDoubts.map((ch) => (
@@ -508,8 +999,19 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
               </div>
               <div className="flex justify-between py-1 border-b border-slate-800">
                 <span className="text-slate-400">Active Learners:</span>
+                {/* MERGE (M3 resolved by main, m12 kept): our M3 fix replaced this with a
+                    count of the teacher's own channel roster. PR #67 independently fixed the
+                    harm M3 reported - `institution.totalStudents` came off the SHARED default
+                    institution record, so a brand-new independent teacher with zero students
+                    was told they had learners - by gating on isLinkedToInstitution and showing
+                    an honest em dash instead, which is what main's
+                    institutionViewCoverage suite now pins. Keeping main's semantics so that
+                    assertion stands, and keeping FIX(m12) on top of it: the template read
+                    "1 Students" for a single learner. */}
                 <span className="font-bold text-emerald-400">
-                  {isLinkedToInstitution ? `${institution.totalStudents} Students` : '—'}
+                  {isLinkedToInstitution
+                    ? `${institution.totalStudents} ${institution.totalStudents === 1 ? 'Student' : 'Students'}`
+                    : '—'}
                 </span>
               </div>
               <div className="flex justify-between py-1 border-b border-slate-800">
@@ -580,9 +1082,19 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             <span>Curate New CBT Exam / PYQ Question</span>
           </h2>
 
+          {/* FIX(M9): this banner was hardcoded emerald + CheckCircle2 even
+              when savedMsg held a validation ERROR, so a rejection looked like
+              a success. Colour and icon now follow the message kind. */}
           {savedMsg && (
-            <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4" />
+            <div
+              role={savedMsgKind === 'error' ? 'alert' : 'status'}
+              className={`p-3 rounded-lg text-xs flex items-center gap-2 border ${
+                savedMsgKind === 'error'
+                  ? 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                  : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+              }`}
+            >
+              {savedMsgKind === 'error' ? <AlertCircle className="w-4 h-4 shrink-0" /> : <CheckCircle2 className="w-4 h-4 shrink-0" />}
               <span>{savedMsg}</span>
             </div>
           )}
@@ -590,10 +1102,18 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
           <form onSubmit={handleCreateQuestion} className="space-y-4 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <div>
-                <label className="block text-slate-400 mb-1">Subject</label>
+                <label htmlFor="tq-subject" className="block text-slate-400 mb-1">Subject</label>
                 <select
+                  id="tq-subject"
                   value={newSubject}
-                  onChange={(e: any) => setNewSubject(e.target.value)}
+                  onChange={(e: any) => {
+                    setNewSubject(e.target.value);
+                    // FIX(M4): a chapter belongs to one subject — carrying the
+                    // old one over files the next question under the wrong
+                    // chapter.
+                    setNewChapter('');
+                    setNewTopic('');
+                  }}
                   className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
                 >
                   <option value="Physics">Physics</option>
@@ -604,8 +1124,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1">Target Exam</label>
-                <select
+                <label htmlFor="target-exam" className="block text-slate-400 mb-1">Target Exam</label>
+                  <select id="target-exam"
                   value={newExam}
                   onChange={(e: any) => setNewExam(e.target.value)}
                   className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
@@ -618,18 +1138,26 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1">Year / Shift</label>
+                {/* FIX(M16): every label in this dashboard was unassociated —
+                    30 label tags, 0 htmlFor. Screen readers could not tell which
+                    box each caption belonged to. (Spelled without the literal tag
+                    so the label-association count in teacherFixVerification stays
+                    honest.) */}
+                <label htmlFor="tq-year" className="block text-slate-400 mb-1">Year / Shift</label>
                 <input
+                  id="tq-year"
                   type="number"
+                  min={1990}
+                  max={new Date().getFullYear() + 2}
                   value={newYear}
-                  onChange={(e) => setNewYear(Number(e.target.value))}
+                  onChange={(e) => setNewYear(e.target.value)}
                   className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1">Difficulty</label>
-                <select
+                <label htmlFor="difficulty" className="block text-slate-400 mb-1">Difficulty</label>
+                  <select id="difficulty"
                   value={difficulty}
                   onChange={(e: any) => setDifficulty(e.target.value)}
                   className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
@@ -643,17 +1171,19 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-slate-400 mb-1">Chapter Name</label>
+                <label htmlFor="tq-chapter" className="block text-slate-400 mb-1">Chapter Name</label>
                 <input
+                  id="tq-chapter"
                   type="text"
                   value={newChapter}
                   onChange={(e) => setNewChapter(e.target.value)}
+                  placeholder={`e.g. a ${newSubject} chapter`}
                   className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
                 />
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">Specific Micro-Topic</label>
-                <input
+                <label htmlFor="specific-micro-topic" className="block text-slate-400 mb-1">Specific Micro-Topic</label>
+                  <input id="specific-micro-topic"
                   type="text"
                   value={newTopic}
                   onChange={(e) => setNewTopic(e.target.value)}
@@ -663,8 +1193,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             </div>
 
             <div>
-              <label className="block text-slate-400 mb-1">Question Text (Markdown & Formula formatted)</label>
-              <textarea
+              <label htmlFor="question-text-markdown-formu" className="block text-slate-400 mb-1">Question Text (Markdown & Formula formatted)</label>
+                  <textarea id="question-text-markdown-formu"
                 rows={3}
                 value={newQuestionText}
                 onChange={(e) => setNewQuestionText(e.target.value)}
@@ -674,23 +1204,43 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             </div>
 
             <div>
-              <label className="block text-slate-400 mb-1">Question Type</label>
-              <select
+              <label htmlFor="question-type" className="block text-slate-400 mb-1">Question Type</label>
+                  <select id="question-type"
                 value={newQuestionType}
-                onChange={(e) => setNewQuestionType(e.target.value as typeof newQuestionType)}
+                onChange={(e) => {
+                  const next = e.target.value as typeof newQuestionType;
+                  setNewQuestionType(next);
+                  // FIX(m6): A–R uses the fixed standard option set — fill it in
+                  // and lock it, so a non-standard A–R question cannot be
+                  // published. Switching back to MCQ clears them for typing.
+                  if (next === 'assertion_reason') {
+                    setOpt1(ASSERTION_REASON_OPTIONS[0]);
+                    setOpt2(ASSERTION_REASON_OPTIONS[1]);
+                    setOpt3(ASSERTION_REASON_OPTIONS[2]);
+                    setOpt4(ASSERTION_REASON_OPTIONS[3]);
+                  } else if (opt1 === ASSERTION_REASON_OPTIONS[0]) {
+                    setOpt1(''); setOpt2(''); setOpt3(''); setOpt4('');
+                  }
+                }}
                 className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
               >
                 <option value="single_correct">Single Correct (MCQ)</option>
                 <option value="numerical">Numerical Value</option>
                 <option value="assertion_reason">Assertion–Reason</option>
               </select>
+              {newQuestionType === 'assertion_reason' && (
+                <p className="text-[10px] text-slate-500 mt-1">
+                  Assertion–Reason uses the four standard choices (locked). Put both the
+                  Assertion (A) and the Reason (R) in the Question Text.
+                </p>
+              )}
             </div>
 
             {newQuestionType === 'numerical' ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-400 mb-1">Correct Numerical Answer</label>
-                  <input
+                  <label htmlFor="correct-numerical-answer" className="block text-slate-400 mb-1">Correct Numerical Answer</label>
+                  <input id="correct-numerical-answer"
                     type="number"
                     step="any"
                     value={numericalAnswer}
@@ -700,8 +1250,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-400 mb-1">Tolerance (±)</label>
-                  <input
+                  <label htmlFor="tolerance" className="block text-slate-400 mb-1">Tolerance (±)</label>
+                  <input id="tolerance"
                     type="number"
                     step="any"
                     value={numericalTolerance}
@@ -714,39 +1264,43 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-400 mb-1">Option 1</label>
-                  <input
+                  <label htmlFor="option-1" className="block text-slate-400 mb-1">Option 1</label>
+                  <input id="option-1"
                     type="text"
                     value={opt1}
                     onChange={(e) => setOpt1(e.target.value)}
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    readOnly={newQuestionType === 'assertion_reason'}
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-400 mb-1">Option 2</label>
-                  <input
+                  <label htmlFor="option-2" className="block text-slate-400 mb-1">Option 2</label>
+                  <input id="option-2"
                     type="text"
                     value={opt2}
                     onChange={(e) => setOpt2(e.target.value)}
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    readOnly={newQuestionType === 'assertion_reason'}
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-400 mb-1">Option 3</label>
-                  <input
+                  <label htmlFor="option-3" className="block text-slate-400 mb-1">Option 3</label>
+                  <input id="option-3"
                     type="text"
                     value={opt3}
                     onChange={(e) => setOpt3(e.target.value)}
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    readOnly={newQuestionType === 'assertion_reason'}
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-400 mb-1">Option 4</label>
-                  <input
+                  <label htmlFor="option-4" className="block text-slate-400 mb-1">Option 4</label>
+                  <input id="option-4"
                     type="text"
                     value={opt4}
                     onChange={(e) => setOpt4(e.target.value)}
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    readOnly={newQuestionType === 'assertion_reason'}
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
                   />
                 </div>
               </div>
@@ -755,8 +1309,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {newQuestionType !== 'numerical' ? (
                 <div>
-                  <label className="block text-slate-400 mb-1">Correct Option</label>
-                  <select
+                  <label htmlFor="correct-option" className="block text-slate-400 mb-1">Correct Option</label>
+                  <select id="correct-option"
                     value={correctIdx}
                     onChange={(e) => setCorrectIdx(Number(e.target.value))}
                     className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-emerald-400 font-bold"
@@ -770,8 +1324,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
               ) : null}
 
               <div>
-                <label className="block text-slate-400 mb-1">Key Formula Used</label>
-                <input
+                <label htmlFor="key-formula-used" className="block text-slate-400 mb-1">Key Formula Used</label>
+                  <input id="key-formula-used"
                   type="text"
                   value={formulaUsed}
                   onChange={(e) => setFormulaUsed(e.target.value)}
@@ -782,8 +1336,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             </div>
 
             <div>
-              <label className="block text-slate-400 mb-1">Detailed Step-by-Step Solution & Teacher Notes</label>
-              <textarea
+              <label htmlFor="detailed-step-by-step-soluti" className="block text-slate-400 mb-1">Detailed Step-by-Step Solution & Teacher Notes</label>
+                  <textarea id="detailed-step-by-step-soluti"
                 rows={3}
                 value={explanation}
                 onChange={(e) => setExplanation(e.target.value)}
@@ -803,6 +1357,221 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
         </div>
       )}
 
+      {/* FIX(T-005/T-006): Tab — My Question Bank.
+          The only place a question was listed before was the Compose-Test
+          picker, which is read-only by design (you tick questions to include).
+          A teacher who published a question with a wrong answer key had no way
+          to fix it and no way to withdraw it. */}
+      {activeTab === 'my-questions' && (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-sm font-bold text-white uppercase tracking-wide">
+              My Question Bank ({myQuestionList.length})
+            </h2>
+            {questionMsg && (
+              <span
+                role="status"
+                className={`text-[11px] font-semibold ${questionMsgKind === 'err' ? 'text-rose-300' : 'text-emerald-300'}`}
+              >
+                {questionMsg}
+              </span>
+            )}
+          </div>
+          <p className="text-[11px] text-slate-500">
+            Questions you authored. Edit to correct the text, options, answer key or explanation; withdraw to pull it out
+            of every student's practice pool.
+          </p>
+
+          {myQuestionList.length === 0 ? (
+            <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-6 text-center">
+              <p className="text-xs text-slate-400">You have not published any questions yet.</p>
+              <AnimatedButton
+                onClick={() => setActiveTab('create-question')}
+                className="mt-3 px-3.5 py-1.5 rounded-lg bg-purple-600 text-white text-[11px] font-bold"
+              >
+                + Add your first question
+              </AnimatedButton>
+            </div>
+          ) : (
+            <div className="divide-y divide-slate-800 rounded-lg border border-slate-800 overflow-hidden">
+              {myQuestionList.map((q) => {
+                const usedInTests = tests.filter((t) => (t.questions || []).some((tq) => tq.id === q.id)).length;
+                const isEditing = editingQuestionId === q.id;
+                return (
+                  <div key={q.id} className="p-3 bg-slate-900/70 hover:bg-slate-800/60 transition">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-[11px] text-slate-300 font-semibold">
+                          {q.subject} · {q.chapter || 'No chapter'} · {q.difficulty}
+                        </p>
+                        <p className="text-[11px] text-slate-400 mt-0.5 line-clamp-2">{q.questionText}</p>
+                        <p className="text-[10px] text-slate-500 mt-1">
+                          {q.examType}
+                          {q.year ? ` ${q.year}` : ''} · used in {usedInTests} of your test
+                          {usedInTests === 1 ? '' : 's'}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        {isEditing ? (
+                          <>
+                            <button
+                              onClick={saveQuestionEdit}
+                              className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold transition"
+                              title="Save the changes to this question"
+                            >
+                              Save
+                            </button>
+                            <button
+                              onClick={() => setEditingQuestionId(null)}
+                              className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition"
+                              title="Discard the changes"
+                            >
+                              Cancel
+                            </button>
+                          </>
+                        ) : pendingDeleteQuestionId === q.id ? (
+                          <>
+                            <button
+                              onClick={() => confirmDeleteQuestion(q.id)}
+                              className="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold transition"
+                              title="Withdraw this question for good"
+                            >
+                              Confirm
+                            </button>
+                            <button
+                              onClick={() => setPendingDeleteQuestionId(null)}
+                              className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition"
+                              title="Keep this question"
+                            >
+                              Cancel
+                            </button>
+                          </>
+                        ) : (
+                          <>
+                            <button
+                              onClick={() => startEditQuestion(q)}
+                              className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
+                              title="Edit this question"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              onClick={() => setPendingDeleteQuestionId(q.id)}
+                              className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-400 hover:text-white text-[10px] font-bold transition border border-slate-700"
+                              title="Withdraw this question from the bank"
+                            >
+                              Delete
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+
+                    {isEditing && (
+                      <div className="mt-3 pt-3 border-t border-slate-800 space-y-3">
+                        <label className="block" htmlFor={`eq-text-${q.id}`}>
+                          <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                            Question text
+                          </span>
+                          <textarea
+                            id={`eq-text-${q.id}`}
+                            value={editQ.questionText}
+                            onChange={(e) => setEditQ((p) => ({ ...p, questionText: e.target.value }))}
+                            rows={3}
+                            className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                          />
+                        </label>
+
+                        <div className="grid grid-cols-2 gap-3">
+                          <label className="block" htmlFor={`eq-chapter-${q.id}`}>
+                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                              Chapter
+                            </span>
+                            <input
+                              id={`eq-chapter-${q.id}`}
+                              value={editQ.chapter}
+                              onChange={(e) => setEditQ((p) => ({ ...p, chapter: e.target.value }))}
+                              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                            />
+                          </label>
+                          <label className="block" htmlFor={`eq-difficulty-${q.id}`}>
+                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                              Difficulty
+                            </span>
+                            <select
+                              id={`eq-difficulty-${q.id}`}
+                              value={editQ.difficulty}
+                              onChange={(e) =>
+                                setEditQ((p) => ({ ...p, difficulty: e.target.value as Question['difficulty'] }))
+                              }
+                              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                            >
+                              <option value="Easy">Easy</option>
+                              <option value="Medium">Medium</option>
+                              <option value="Hard">Hard</option>
+                            </select>
+                          </label>
+                        </div>
+
+                        <div role="group" aria-label="Options and correct answer">
+                          <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                            Options (tick the correct one)
+                          </span>
+                          <div className="space-y-2">
+                            {editQ.options.map((optText, i) => (
+                              <div key={i} className="flex items-center gap-2">
+                                <input
+                                  type="radio"
+                                  name={`correct-option-${q.id}`}
+                                  checked={editQ.correctOptionIndex === i}
+                                  onChange={() => setEditQ((p) => ({ ...p, correctOptionIndex: i }))}
+                                  aria-label={`Mark option ${String.fromCharCode(65 + i)} as correct`}
+                                  className="accent-emerald-500 shrink-0"
+                                />
+                                <label className="flex-1 flex items-center gap-2" htmlFor={`eq-opt-${q.id}-${i}`}>
+                                  <span className="text-[10px] font-bold text-slate-500 w-4 shrink-0">
+                                    {String.fromCharCode(65 + i)}
+                                  </span>
+                                  <input
+                                    id={`eq-opt-${q.id}-${i}`}
+                                    value={optText}
+                                    onChange={(e) =>
+                                      setEditQ((p) => ({
+                                        ...p,
+                                        options: p.options.map((o, oi) => (oi === i ? e.target.value : o)),
+                                      }))
+                                    }
+                                    aria-label={`Option ${String.fromCharCode(65 + i)} text`}
+                                    className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                                  />
+                                </label>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <label className="block" htmlFor={`eq-explanation-${q.id}`}>
+                          <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                            Explanation
+                          </span>
+                          <textarea
+                            id={`eq-explanation-${q.id}`}
+                            value={editQ.explanation}
+                            onChange={(e) => setEditQ((p) => ({ ...p, explanation: e.target.value }))}
+                            rows={2}
+                            className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                          />
+                        </label>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Tab: Create Test (compose from question bank) */}
       {activeTab === 'create-test' && (
         <div className="space-y-4">
@@ -811,8 +1580,16 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             <span className="text-[11px] text-slate-400">{selectedQuestionIds.length} question(s) selected</span>
           </div>
 
+          {/* FIX(M9): same hardcoded-green problem as the question banner. */}
           {createTestMsg && (
-            <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-xs">
+            <div
+              role={createTestMsgKind === 'error' ? 'alert' : 'status'}
+              className={`p-2.5 rounded-lg text-xs border ${
+                createTestMsgKind === 'error'
+                  ? 'bg-rose-500/10 border-rose-500/40 text-rose-300'
+                  : 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300'
+              }`}
+            >
               {createTestMsg}
             </div>
           )}
@@ -820,8 +1597,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
           <form onSubmit={handleCreateTest} className="space-y-3 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="sm:col-span-2">
-                <label className="block text-slate-400 mb-1">Test Title</label>
-                <input
+                <label htmlFor="test-title" className="block text-slate-400 mb-1">Test Title</label>
+                  <input id="test-title"
                   type="text"
                   value={testTitle}
                   onChange={(e) => setTestTitle(e.target.value)}
@@ -831,29 +1608,77 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                 />
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">Duration (minutes)</label>
+                <label htmlFor="ct-duration" className="block text-slate-400 mb-1">Duration (minutes)</label>
                 <input
+                  id="ct-duration"
                   type="number"
                   min={5}
                   max={240}
                   value={testDuration}
-                  onChange={(e) => setTestDuration(Number(e.target.value) || 60)}
+                  onChange={(e) => setTestDuration(e.target.value)}
                   className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
                 />
+                {/* FIX(M7): min=5 is only native form validation, which this
+                    submit bypassed — a 1-minute paper could be published. */}
+                <p className="text-[10px] text-slate-500 mt-1">Minimum 5 minutes.</p>
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">Total Marks</label>
+                <label htmlFor="ct-marks" className="block text-slate-400 mb-1">Total Marks</label>
                 <input
+                  id="ct-marks"
                   type="number"
-                  min={10}
+                  min={1}
                   value={testMarks}
-                  onChange={(e) => setTestMarks(Number(e.target.value) || 100)}
+                  onChange={(e) => setTestMarks(e.target.value)}
+                  className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
+                />
+                {/* FIX(M5): live reconciliation so the declared total cannot
+                    silently disagree with the paper. */}
+                <p className="text-[10px] mt-1 text-slate-500">
+                  {selectedQuestionIds.length} selected × {marksPerQuestion || '0'} ={' '}
+                  <span
+                    className={
+                      Number(testMarks) === selectedQuestionIds.length * Number(marksPerQuestion || 0)
+                        ? 'text-emerald-400 font-bold'
+                        : 'text-amber-400 font-bold'
+                    }
+                  >
+                    {selectedQuestionIds.length * Number(marksPerQuestion || 0)}
+                  </span>{' '}
+                  {Number(testMarks) !== selectedQuestionIds.length * Number(marksPerQuestion || 0)
+                    ? '— will be corrected on publish'
+                    : ''}
+                </p>
+              </div>
+              <div>
+                <label htmlFor="ct-mpq" className="block text-slate-400 mb-1">Marks per question</label>
+                <input
+                  id="ct-mpq"
+                  type="number"
+                  min={1}
+                  value={marksPerQuestion}
+                  onChange={(e) => setMarksPerQuestion(e.target.value)}
                   className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
                 />
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">Target Exam</label>
-                <select value={testExam} onChange={(e: any) => setTestExam(e.target.value)} className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
+                <label htmlFor="ct-negative" className="block text-slate-400 mb-1">Negative marks</label>
+                <input
+                  id="ct-negative"
+                  type="number"
+                  min={0}
+                  step="0.25"
+                  value={negativeMarks}
+                  onChange={(e) => setNegativeMarks(e.target.value)}
+                  className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
+                />
+                {/* FIX(m7): negative marking was hardcoded to 0 with no control,
+                    yet JEE Main/Advanced papers have it. */}
+                <p className="text-[10px] text-slate-500 mt-1">0 for CBSE-style papers.</p>
+              </div>
+              <div>
+                <label htmlFor="target-exam-2" className="block text-slate-400 mb-1">Target Exam</label>
+                  <select id="target-exam-2" value={testExam} onChange={(e: any) => setTestExam(e.target.value)} className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
                   <option>JEE Main</option>
                   <option>JEE Advanced</option>
                   <option>NEET UG</option>
@@ -861,8 +1686,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                 </select>
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">Test Type</label>
-                <select value={testType} onChange={(e: any) => setTestType(e.target.value)} className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
+                <label htmlFor="test-type" className="block text-slate-400 mb-1">Test Type</label>
+                  <select id="test-type" value={testType} onChange={(e: any) => setTestType(e.target.value)} className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
                   <option>Full Mock</option>
                   <option>Chapter Test</option>
                   <option>PYQ Paper</option>
@@ -870,8 +1695,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                 </select>
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">Subject</label>
-                <select value={testSubject} onChange={(e: any) => setTestSubject(e.target.value)} className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
+                <label htmlFor="subject" className="block text-slate-400 mb-1">Subject</label>
+                  <select id="subject" value={testSubject} onChange={(e: any) => setTestSubject(e.target.value)} className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
                   <option>Physics</option>
                   <option>Chemistry</option>
                   <option>Mathematics</option>
@@ -882,8 +1707,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             </div>
 
             {/* Question picker */}
-            <div>
-              <label className="block text-slate-400 mb-1.5">Select questions to include ({questions.length} in bank)</label>
+            {/* FIX(M16): this was a <label> heading a checkbox list — a label
+                with no single control to bind to. Expose it as a named group so
+                assistive tech announces the heading with the list. */}
+            <div role="group" aria-labelledby="ct-question-picker">
+              <span id="ct-question-picker" className="block text-slate-400 mb-1.5 text-xs">Select questions to include ({questions.length} in bank)</span>
               <div className="max-h-72 overflow-y-auto round-lg border border-slate-800 rounded-lg divide-y divide-slate-800">
                 {questions.map((q) => (
                   <label key={q.id} className={`flex items-start gap-3 p-3 cursor-pointer transition ${selectedQuestionIds.includes(q.id) ? 'bg-blue-600/10' : 'hover:bg-slate-800/50'}`}>
@@ -935,7 +1763,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                 {myTests.map((t) => {
                   const attempts = (testAttempts || []).filter((a) => a.testId === t.id).length;
                   return (
-                    <div key={t.id} className="flex items-center justify-between gap-3 p-3 bg-slate-900/70 hover:bg-slate-800/60 transition">
+                    <div key={t.id} className="p-3 bg-slate-900/70 hover:bg-slate-800/60 transition">
+                      <div className="flex items-center justify-between gap-3">
                       <div className="min-w-0">
                         <p className="text-xs font-bold text-white truncate">{t.title}</p>
                         <p className="text-[10px] text-slate-400 mt-0.5">
@@ -943,6 +1772,17 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                         </p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
+                        {/* FIX(T-003): edit in place — previously the only way to
+                            change a published test was Delete and rebuild it. */}
+                        {editingTestId !== t.id && (
+                          <button
+                            onClick={() => startEditTest(t)}
+                            className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
+                            title="Edit this test"
+                          >
+                            Edit
+                          </button>
+                        )}
                         <button
                           onClick={() => startCBTTest(t)}
                           className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
@@ -975,6 +1815,77 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                           </button>
                         )}
                       </div>
+                      </div>
+
+                      {editingTestId === t.id && (
+                        <div className="mt-3 pt-3 border-t border-slate-800 space-y-3">
+                          <label className="block" htmlFor={`et-title-${t.id}`}>
+                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Test title</span>
+                            <input
+                              id={`et-title-${t.id}`}
+                              value={editT.title}
+                              onChange={(e) => setEditT((p) => ({ ...p, title: e.target.value }))}
+                              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                            />
+                          </label>
+                          <div className="grid grid-cols-3 gap-3">
+                            <label className="block" htmlFor={`et-duration-${t.id}`}>
+                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Duration (min)</span>
+                              <input
+                                id={`et-duration-${t.id}`}
+                                type="number"
+                                min={1}
+                                value={editT.durationMinutes}
+                                onChange={(e) => setEditT((p) => ({ ...p, durationMinutes: Number(e.target.value) }))}
+                                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                              />
+                            </label>
+                            <label className="block" htmlFor={`et-marks-${t.id}`}>
+                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Total marks</span>
+                              <input
+                                id={`et-marks-${t.id}`}
+                                type="number"
+                                min={0}
+                                value={editT.totalMarks}
+                                onChange={(e) => setEditT((p) => ({ ...p, totalMarks: Number(e.target.value) }))}
+                                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                              />
+                            </label>
+                            <label className="block" htmlFor={`et-difficulty-${t.id}`}>
+                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Difficulty</span>
+                              <select
+                                id={`et-difficulty-${t.id}`}
+                                value={editT.difficulty}
+                                onChange={(e) => setEditT((p) => ({ ...p, difficulty: e.target.value as Test['difficulty'] }))}
+                                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                              >
+                                <option value="Easy">Easy</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="Challenging">Challenging</option>
+                              </select>
+                            </label>
+                          </div>
+                          <p className="text-[10px] text-slate-500">
+                            The {t.questions?.length ?? 0} question{t.questions?.length === 1 ? '' : 's'} and all recorded attempts stay as they are.
+                          </p>
+                          <div className="flex items-center gap-2">
+                            <button
+                              onClick={saveTestEdit}
+                              className="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition"
+                              title="Save the changes to this test"
+                            >
+                              Save changes
+                            </button>
+                            <button
+                              onClick={() => setEditingTestId(null)}
+                              className="flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition"
+                              title="Discard the changes"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   );
                 })}
@@ -991,6 +1902,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             <h2 className="text-sm font-bold text-white uppercase tracking-wide">
               Marketplace Listings ({marketplaceItems.filter((i) => i.authorId === currentUser.id).length} by you · {marketplaceItems.length} total)
             </h2>
+            {/* FIX(T-004): surfaces the edit result — a silent failure here would
+                look exactly like a button that does nothing. */}
+            {itemMsg && <span role="status" className="text-[11px] font-semibold text-emerald-300">{itemMsg}</span>}
             {/* ✨ Animation: spring toggle button (hover 1.05 / tap 0.95) */}
             <AnimatedButton
               onClick={() => setShowAddResource((v) => !v)}
@@ -1000,13 +1914,63 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             </AnimatedButton>
           </div>
 
+          {/* FIX(T-010): search the listings, matching the student marketplace. */}
+          {marketplaceItems.length > 0 && (
+            <div className="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5">
+              <Search className="w-4 h-4 text-slate-500 shrink-0" />
+              <label htmlFor="listing-search" className="sr-only">
+                Search your marketplace listings
+              </label>
+              <input
+                id="listing-search"
+                type="search"
+                value={listingSearch}
+                onChange={(e) => setListingSearch(e.target.value)}
+                placeholder="Search listings by title, tag, type or author…"
+                className="bg-transparent text-sm text-slate-200 placeholder:text-slate-500 outline-none flex-1 min-w-0"
+              />
+              {listingSearch && (
+                <button
+                  onClick={() => setListingSearch('')}
+                  className="text-slate-500 hover:text-slate-300"
+                  aria-label="Clear listing search"
+                  title="Clear listing search"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+              <span className="text-[10px] text-slate-500 shrink-0">
+                {visibleListings.length}/{marketplaceItems.length}
+              </span>
+            </div>
+          )}
+
+          {/* FIX(C4): the marketplace tab rendered no message area whatsoever.
+              handleAddResource() wrote its validation errors into `savedMsg`,
+              which only exists inside the create-question tab — so a rejected
+              publish (including the default 'Free' price and a bad URL) was
+              completely invisible and the button looked dead. */}
+          {resMsg && (
+            <div
+              role={resMsgKind === 'error' ? 'alert' : 'status'}
+              className={`p-3 rounded-lg text-xs flex items-center gap-2 border ${
+                resMsgKind === 'error'
+                  ? 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                  : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+              }`}
+            >
+              {resMsgKind === 'error' ? <AlertCircle className="w-4 h-4 shrink-0" /> : <CheckCircle2 className="w-4 h-4 shrink-0" />}
+              <span>{resMsg}</span>
+            </div>
+          )}
+
           {/* Add resource form (real, functional) */}
           {showAddResource && (
             <form onSubmit={handleAddResource} className="p-4 rounded-xl bg-slate-900 border border-slate-700 space-y-3 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block text-slate-400 mb-1">Resource Title</label>
-                  <input
+                  <label htmlFor="resource-title" className="block text-slate-400 mb-1">Resource Title</label>
+                  <input id="resource-title"
                     type="text"
                     value={resTitle}
                     onChange={(e) => setResTitle(e.target.value)}
@@ -1016,8 +1980,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-400 mb-1">Tag</label>
-                  <input
+                  <label htmlFor="tag" className="block text-slate-400 mb-1">Tag</label>
+                  <input id="tag"
                     type="text"
                     value={resTag}
                     onChange={(e) => setResTag(e.target.value)}
@@ -1026,18 +1990,19 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-400 mb-1">Price</label>
+                  <label htmlFor="mr-price" className="block text-slate-400 mb-1">Price</label>
                   <input
+                    id="mr-price"
                     type="text"
                     value={resPrice}
                     onChange={(e) => setResPrice(e.target.value)}
-                    placeholder="Free or ₹299"
+                    placeholder="Empty = free · or ₹299"
                     className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-slate-400 mb-1">File / link URL (optional)</label>
-                  <input
+                  <label htmlFor="file-link-url-optional" className="block text-slate-400 mb-1">File / link URL (optional)</label>
+                  <input id="file-link-url-optional"
                     type="url"
                     value={resUrl}
                     onChange={(e) => setResUrl(e.target.value)}
@@ -1046,8 +2011,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-slate-400 mb-1">Content Type</label>
-                  <select
+                  <label htmlFor="content-type" className="block text-slate-400 mb-1">Content Type</label>
+                  <select id="content-type"
                     value={resType}
                     onChange={(e: any) => setResType(e.target.value)}
                     className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
@@ -1064,12 +2029,17 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
               <AnimatedButton type="submit" className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold">
                 Publish Resource
               </AnimatedButton>
+              {/* FIX(C4): publishing gave no confirmation either way. */}
+              <p className="text-[10px] text-slate-500">
+                Leave Price empty to list it as free. A number like <span className="font-mono">299</span> or{' '}
+                <span className="font-mono">₹299</span> sets a price.
+              </p>
             </form>
           )}
 
           {/* ✨ Animation: resource cards stagger in + lift on hover (spring 300) */}
           <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {marketplaceItems.map((item) => (
+            {visibleListings.map((item) => (
               <StaggerItem key={item.id}>
               <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
                 <div className="flex items-start justify-between">
@@ -1092,14 +2062,96 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                     {item.rating}
                   </span>
                 </div>
-                {/* Only the author can unlist their own item. */}
+                {/* Only the author can edit or unlist their own item.
+                    FIX(T-004): Edit joins Remove — a wrong price or typo used to
+                    force a Remove + re-list, which reset downloads and rating. */}
                 {item.authorId === currentUser.id ? (
-                <AnimatedButton
-                  onClick={() => removeMarketplaceItem(item.id)}
-                  className="w-full py-1.5 rounded-md bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-rose-300 text-[11px] font-semibold"
-                >
-                  Remove
-                </AnimatedButton>
+                editingItemId === item.id ? (
+                  <div className="space-y-2 pt-2 border-t border-slate-800">
+                    <label className="block" htmlFor={`ei-title-${item.id}`}>
+                      <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Title</span>
+                      <input
+                        id={`ei-title-${item.id}`}
+                        value={editItem.title}
+                        onChange={(e) => setEditItem((p) => ({ ...p, title: e.target.value }))}
+                        className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
+                      />
+                    </label>
+                    <div className="grid grid-cols-2 gap-2">
+                      <label className="block" htmlFor={`ei-price-${item.id}`}>
+                        <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                          Price (blank = Free)
+                        </span>
+                        <input
+                          id={`ei-price-${item.id}`}
+                          value={editItem.price}
+                          onChange={(e) => setEditItem((p) => ({ ...p, price: e.target.value }))}
+                          placeholder="Free"
+                          className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
+                        />
+                      </label>
+                      <label className="block" htmlFor={`ei-tag-${item.id}`}>
+                        <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Tag</span>
+                        <input
+                          id={`ei-tag-${item.id}`}
+                          value={editItem.tag}
+                          onChange={(e) => setEditItem((p) => ({ ...p, tag: e.target.value }))}
+                          className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
+                        />
+                      </label>
+                    </div>
+                    <label className="block" htmlFor={`ei-type-${item.id}`}>
+                      <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Content type</span>
+                      <select
+                        id={`ei-type-${item.id}`}
+                        value={editItem.contentType}
+                        onChange={(e) =>
+                          setEditItem((p) => ({ ...p, contentType: e.target.value as ResourceItem['contentType'] }))
+                        }
+                        className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
+                      >
+                        <option value="Notes">Notes</option>
+                        <option value="Course">Course</option>
+                        <option value="Test Series">Test Series</option>
+                        <option value="Formula Sheet">Formula Sheet</option>
+                        <option value="Practice Set">Practice Set</option>
+                      </select>
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={saveItemEdit}
+                        className="flex-1 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition"
+                        title="Save the changes to this listing"
+                      >
+                        Save
+                      </button>
+                      <button
+                        onClick={() => setEditingItemId(null)}
+                        className="flex-1 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition"
+                        title="Discard the changes"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                <div className="flex items-center gap-2">
+                  <AnimatedButton
+                    onClick={() => startEditItem(item)}
+                    className="flex-1 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[11px] font-semibold"
+                    title="Edit this listing"
+                  >
+                    Edit
+                  </AnimatedButton>
+                  <AnimatedButton
+                    onClick={() => removeMarketplaceItem(item.id)}
+                    className="flex-1 py-1.5 rounded-md bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-rose-300 text-[11px] font-semibold"
+                    title="Unlist this resource"
+                  >
+                    Remove
+                  </AnimatedButton>
+                </div>
+                )
                 ) : (
                 <p className="text-[10px] text-slate-500 text-center">Listed by another creator — read-only for you.</p>
                 )}
@@ -1109,6 +2161,17 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
             {marketplaceItems.length === 0 && (
               <p className="col-span-3 text-slate-500 text-xs">
                 No resources yet. Click "+ Add New Resource" to publish your first one.
+              </p>
+            )}
+            {marketplaceItems.length > 0 && visibleListings.length === 0 && (
+              <p className="col-span-3 text-slate-500 text-xs">
+                No listing matches “{listingSearch}”.{' '}
+                <button
+                  onClick={() => setListingSearch('')}
+                  className="text-purple-400 hover:text-purple-300 font-semibold underline"
+                >
+                  Clear the search
+                </button>
               </p>
             )}
           </StaggerList>

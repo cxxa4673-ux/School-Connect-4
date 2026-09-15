@@ -8,7 +8,7 @@
 
 import React from 'react';
 // ✨ Animation library: motion/react (the new Framer Motion package name)
-import { motion, AnimatePresence, type HTMLMotionProps, type Variants } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion, type HTMLMotionProps, type Variants } from 'motion/react';
 import confetti from 'canvas-confetti';
 
 /* ------------------------------------------------------------------ *
@@ -272,21 +272,51 @@ export const NavbarSlideDown: React.FC<{ children: React.ReactNode; className?: 
 export { AnimatePresence };
 
 /**
- * ✨ Animation: PageTransition — fades (and lightly slides) a view in/out.
- * Pair with <AnimatePresence mode="wait"> keyed by the current view so
- * switching dashboards/views cross-fades smoothly instead of snapping.
+ * ✨ Animation: PageTransition — fades (and lightly slides) an incoming view in.
+ * Pair with <AnimatePresence mode="wait"> keyed by the current view so switching
+ * dashboards/views animates smoothly instead of snapping.
+ *
+ * It animates the ENTER only — see the note inside for why an exit animation here
+ * stranded screens on their loading spinner under rapid navigation.
  */
 export const PageTransition: React.FC<{ children: React.ReactNode; className?: string }> = ({
   children,
   className,
-}) => (
-  <motion.div
-    className={className}
-    initial={{ opacity: 0, y: 12 }} // ✨ Animation: entering view fades + rises
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -8 }} // ✨ Animation: leaving view fades + lifts
-    transition={{ duration: 0.35, ease: 'easeOut' }}
-  >
-    {children}
-  </motion.div>
-);
+}) => {
+  // Honour the OS "reduce motion" setting, as AIStudyTools already does.
+  const reduceMotion = useReducedMotion();
+
+  /**
+   * ✨ Animation: the ENTERING view fades + rises.
+   *
+   * FIX(navigation-race): this component used to animate an `exit` too
+   * (`{ opacity: 0, y: -8 }` over 350ms), and that exit was a hard gate on every
+   * navigation — `<AnimatePresence mode="wait">` refuses to mount the incoming
+   * view until the outgoing one has finished leaving. Clicking two sidebar
+   * entries inside that 350ms window left the second view unmounted: the content
+   * area sat on its Suspense spinner with nothing in it, and stayed there
+   * indefinitely whenever the animation clock never resolved.
+   *
+   * The exit is DROPPED rather than shortened. Shortening only narrows the
+   * window; it does not remove the failure mode, because content mounting would
+   * still be contingent on an animation completing. With no exit animation
+   * AnimatePresence swaps immediately, so the incoming view mounts on the same
+   * tick no matter how fast the user clicks. Navigation keeps its motion — the
+   * new view still fades and rises — it just no longer fades the old one out.
+   *
+   * `mode="popLayout"` was considered and rejected: it keeps the leaving view
+   * mounted off-screen, which leaves a second copy of every screen in the DOM
+   * and the accessibility tree mid-transition, so stale buttons stay focusable
+   * and clickable. Dropping the exit keeps exactly one copy on screen, always.
+   */
+  return (
+    <motion.div
+      className={className}
+      initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.3, ease: 'easeOut' }}
+    >
+      {children}
+    </motion.div>
+  );
+};

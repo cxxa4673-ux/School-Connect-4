@@ -1757,7 +1757,25 @@ export async function ensureProfile(
  */
 export async function verifyCurrentUserPassword(password: string): Promise<{ ok: boolean; error?: string }> {
   if (getStorageMode() !== 'supabase') {
-    // Local/demo mode never stores a password, so there is nothing to verify.
+    // FIX(C3): this used to short-circuit with `return { ok: true }` on the
+    // claim that "local mode never stores a password". That claim is false —
+    // saveDemoAccount() writes a salted digest (pbkdf2-100k) into
+    // sc_demo_accounts, and findDemoAccount() can verify it. The result was
+    // that ProfileModal's "prove it is really you" step accepted ANY current
+    // password, so an unlocked session alone could rotate the account password
+    // and take the account over. Note the account-DELETION flow already proved
+    // the password for real via /api/auth/delete-account/verify-password, so
+    // the two flows disagreed.
+    const email = readSessionEmail();
+    if (!email) return { ok: false, error: 'No signed-in account found.' };
+    const record = readDemoAccounts()[email];
+    // Phone- and Google-created local accounts are registered with an empty
+    // digest (rememberLocalPhoneAccount / rememberLocalGoogleAccount): there is
+    // no password secret on them to prove, so there is nothing to check.
+    if (!record || !record.hash) return { ok: true };
+    if (!password) return { ok: false, error: 'Enter your current password.' };
+    const found = await findDemoAccount(email, password);
+    if (!found) return { ok: false, error: 'Current password is incorrect.' };
     return { ok: true };
   }
   const supabase = getSupabase();

@@ -355,7 +355,16 @@ export const OnboardingPage: React.FC = () => {
                 </>
               )}
               {role === 'teacher' && (
-                <div className="flex justify-between"><span className="text-slate-400">Subject</span><span className="text-white">{teacherSubject}</span></div>
+                <>
+                  <div className="flex justify-between"><span className="text-slate-400">Subject</span><span className="text-white">{teacherSubject}</span></div>
+                  {/* FIX(T-001): Qualifications and Experience are both REQUIRED on
+                      step 2 (see the guards in goToStep/handleFinish) and both get
+                      saved to the profile, but the review step echoed neither — so
+                      the one screen whose whole job is "check this before you
+                      finish" hid two of the three teacher fields. */}
+                  <div className="flex justify-between gap-4"><span className="text-slate-400 shrink-0">Qualifications</span><span className="text-white text-right break-words">{teacherQual.trim() || '—'}</span></div>
+                  <div className="flex justify-between gap-4"><span className="text-slate-400 shrink-0">Experience</span><span className="text-white text-right break-words">{teacherExp.trim() || '—'}</span></div>
+                </>
               )}
               {role === 'institution_admin' && (
                 <div className="flex justify-between"><span className="text-slate-400">Institution</span><span className="text-white">{instName || '—'}</span></div>

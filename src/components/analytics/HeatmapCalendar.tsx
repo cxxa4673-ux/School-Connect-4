@@ -119,8 +119,19 @@ export const HeatmapCalendar: React.FC<HeatmapCalendarProps> = ({ minutesByDay, 
                       onMouseEnter={() => setHover({ day: cell.day, minutes: cell.minutes, x: ci })}
                       onFocus={() => setHover({ day: cell.day, minutes: cell.minutes, x: ci })}
                       onClick={() => onSelectDay?.(cell.day)}
-                      aria-label={`${cell.day}: ${cell.minutes} minutes`}
-                      title={`${new Date(`${cell.day}T12:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })} — ${cell.minutes} min`}
+                      /* FIX(INFO): these cells are disabled because the day has
+                         not happened yet, but the label read "2026-09-15: 0
+                         minutes" and said nothing about why it could not be
+                         selected — so it looked like a dead control rather than a
+                         future date. State the reason. */
+                      aria-label={
+                        cell.inFuture
+                          ? `${cell.day}: future date, not selectable yet`
+                          : `${cell.day}: ${cell.minutes} minutes`
+                      }
+                      title={`${new Date(`${cell.day}T12:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })} — ${
+                        cell.inFuture ? 'future date, nothing logged yet' : `${cell.minutes} min`
+                      }`}
                       className={`w-[13px] h-[13px] rounded-[3px] transition ${LEVEL_BG[cell.level]} ${
                         cell.inFuture ? 'opacity-25 cursor-not-allowed' : 'hover:ring-2 hover:ring-blue-400/70'
                       } ${isToday ? 'ring-1 ring-cyan-300' : ''} ${isSelected ? 'ring-2 ring-white' : ''}`}

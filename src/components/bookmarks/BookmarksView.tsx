@@ -182,7 +182,12 @@ export const BookmarksView: React.FC = () => {
             onClick={() => practiseSet(filtered)}
             disabled={filtered.length === 0}
             className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white text-xs font-bold transition"
-            title="Build a CBT test from every question listed here"
+            /* FIX(INFO): explain the disabled state instead of only the action. */
+            title={
+              filtered.length === 0
+                ? 'Disabled — no bookmarked questions to practise yet. Use “Find more PYQs” below to bookmark some first.'
+                : 'Build a CBT test from every question listed here'
+            }
           >
             <Timer className="w-4 h-4" /> Practise these {filtered.length}
           </button>
@@ -220,16 +225,31 @@ export const BookmarksView: React.FC = () => {
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
-          <select className={inputCls} value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
+          {/* FIX(a8): a sort control with no accessible name at all — a screen
+              reader announced "combo box" with nothing to say what it sorts. */}
+          <select className={inputCls} aria-label="Sort bookmarks" value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>
             <option value="subject">Group by subject</option>
             <option value="year">Latest exam year</option>
           </select>
+          {/* FIX(INFO): this read "CSV" with no title and no aria-label, so when
+              it was disabled there was nothing to tell the user why or what would
+              enable it. A disabled control owes an explanation. */}
           <button
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 disabled:opacity-40"
             onClick={exportCsv}
             disabled={filtered.length === 0}
+            aria-label={
+              filtered.length === 0
+                ? 'Export bookmarks as CSV — disabled, no bookmarks to export yet'
+                : `Export ${filtered.length} bookmarked questions as CSV`
+            }
+            title={
+              filtered.length === 0
+                ? 'Disabled — there are no bookmarks to export yet. Bookmark a question from the PYQ bank first.'
+                : 'Download the listed bookmarks as a CSV file'
+            }
           >
             <Download className="w-3.5 h-3.5" /> CSV
           </button>

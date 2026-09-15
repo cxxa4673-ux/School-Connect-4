@@ -1318,8 +1318,17 @@ export const AIStudyTools: React.FC = () => {
         )}
       </AnimatePresence>
 
+      {/* FIX(M12): this footer was ungated, so EVERY user in production saw the
+          internal vendor/model name ("free.ai (qwen7b)") plus a deployment
+          remark about where the API key lives. AITools.tsx already gates its own
+          dev copy behind isDevPanelEnabled() — this one was simply missed. It
+          was also factually wrong whenever a different provider (NVIDIA/Gemini)
+          actually answered. */}
       <p className="text-[11px] text-slate-500 text-center flex items-center justify-center gap-1.5">
-        <Plus className="w-3 h-3" /> Powered by free.ai (qwen7b) — key server par surakshit hai, browser me kabhi nahi jati.
+        <Plus className="w-3 h-3" />
+        {isDevPanelEnabled()
+          ? 'Powered by free.ai (qwen7b) — key server par surakshit hai, browser me kabhi nahi jati.'
+          : 'Powered by School-Connect AI.'}
       </p>
     </PageLoadFade>
   );

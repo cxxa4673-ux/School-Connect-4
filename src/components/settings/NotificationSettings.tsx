@@ -137,14 +137,22 @@ export const NotificationSettings: React.FC = () => {
           </span>
         </div>
         <div className="flex items-center gap-3">
+          {/* FIX(a3): both time inputs had no label and no placeholder, so
+              nothing announced what they were for. */}
+          <label htmlFor="quiet-hours-start" className="sr-only">Quiet hours start</label>
           <input
+            id="quiet-hours-start"
+            aria-label="Quiet hours start"
             type="time"
             value={prefs.quiet_hours_start}
             onChange={(e) => update({ quiet_hours_start: e.target.value || DEFAULT_PREFS.quiet_hours_start })}
             className="flex-1 p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-rose-500"
           />
           <span className="text-slate-500 text-xs">to</span>
+          <label htmlFor="quiet-hours-end" className="sr-only">Quiet hours end</label>
           <input
+            id="quiet-hours-end"
+            aria-label="Quiet hours end"
             type="time"
             value={prefs.quiet_hours_end}
             onChange={(e) => update({ quiet_hours_end: e.target.value || DEFAULT_PREFS.quiet_hours_end })}

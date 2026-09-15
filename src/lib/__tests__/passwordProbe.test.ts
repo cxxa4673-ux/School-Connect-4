@@ -152,9 +152,95 @@ describe('verifyCurrentUserPassword — checks the password without disturbing t
     expect(probe.signInWithPassword).not.toHaveBeenCalled();
   });
 
-  it('reports ok in local mode — there is no stored password to check', async () => {
-    cfg.storageMode = 'local';
-    await expect(verifyCurrentUserPassword('anything')).resolves.toEqual({ ok: true });
-    expect(probe.signInWithPassword).not.toHaveBeenCalled();
+  // ---------------------------------------------------------------------
+  // LOCAL MODE
+  //
+  // This block used to be a single test asserting
+  //   `verifyCurrentUserPassword('anything') === { ok: true }`
+  // i.e. it pinned the BUG: local mode short-circuited with `return { ok: true }`
+  // on the claim that "local mode never stores a password". It does — saveDemoAccount()
+  // writes a salted pbkdf2-100k digest into sc_demo_accounts and findDemoAccount()
+  // verifies it. The consequence was that ProfileModal's "prove it is really you"
+  // step accepted ANY current password, so an unlocked session alone could rotate
+  // the account password and take the account over.
+  //
+  // These tests pin the fixed behaviour instead.
+  // ---------------------------------------------------------------------
+  describe('in local mode it verifies the stored digest instead of waving everything through', () => {
+    const EMAIL = 'probe.local@example.com';
+    const PASSWORD = 'Str0ng!passw0rd';
+
+    beforeEach(async () => {
+      cfg.storageMode = 'local';
+      localStorage.clear();
+      sessionStorage.clear();
+      const auth = await import('../../services/authService');
+      const res = await auth.signup({
+        email: EMAIL,
+        password: PASSWORD,
+        name: 'Local Probe',
+        role: 'teacher',
+        accountType: 'independent',
+        targetExam: 'JEE Main',
+      });
+      expect(res.ok).toBe(true);
+      // Local signup leaves a pending email confirmation — verify the OTP the
+      // way sweepUtils.signupConfirmed() does, then sign in to write the session.
+      expect(res.needsConfirmation).toBe(true);
+      const verified = await auth.verifyEmailOtp(EMAIL, res.devOtp as string);
+      expect(verified.ok).toBe(true);
+      const signin = await auth.signin(EMAIL, PASSWORD);
+      expect(signin.ok).toBe(true);
+    });
+
+    it('rejects a WRONG current password (the account-takeover hole)', async () => {
+      const r = await verifyCurrentUserPassword('CompletelyWrong!9');
+      expect(r.ok).toBe(false);
+      expect(r.error).toBe('Current password is incorrect.');
+    });
+
+    it('accepts the RIGHT current password', async () => {
+      await expect(verifyCurrentUserPassword(PASSWORD)).resolves.toEqual({ ok: true });
+    });
+
+    it('refuses an empty password rather than treating it as proof', async () => {
+      const r = await verifyCurrentUserPassword('');
+      expect(r.ok).toBe(false);
+    });
+
+    it('never touches the Supabase probe client in local mode', async () => {
+      await verifyCurrentUserPassword(PASSWORD);
+      await verifyCurrentUserPassword('nope');
+      expect(probe.signInWithPassword).not.toHaveBeenCalled();
+      expect(appClient.signInWithPassword).not.toHaveBeenCalled();
+    });
+
+    it('says so when there is no signed-in account to prove anything about', async () => {
+      localStorage.removeItem('sc_auth_session');
+      sessionStorage.removeItem('sc_auth_session');
+      const r = await verifyCurrentUserPassword(PASSWORD);
+      expect(r.ok).toBe(false);
+      expect(r.error).toBe('No signed-in account found.');
+    });
+
+    it('has nothing to prove for a passwordless (phone/Google) local account', async () => {
+      // rememberLocalPhoneAccount()/rememberLocalGoogleAccount() register with an
+      // empty digest — there is no password secret on them, so refusing here
+      // would lock those users out of setting one.
+      const auth = await import('../../services/authService');
+      auth.rememberLocalPhoneAccount({
+        id: 'user_phone_probe',
+        name: 'Phone Only',
+        role: 'student',
+        schoolConnectId: 'SC-STU-0001',
+        phone: '+919000000001',
+        avatar: '',
+      } as never);
+      localStorage.setItem(
+        'sc_auth_session',
+        JSON.stringify({ email: 'phone+919000000001@local', uid: 'user_phone_probe' })
+      );
+      await expect(verifyCurrentUserPassword('')).resolves.toEqual({ ok: true });
+    });
   });
 });

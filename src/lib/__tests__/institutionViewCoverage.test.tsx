@@ -74,7 +74,7 @@ vi.mock('motion/react', async (importOriginal) => {
 });
 
 import type { AppView } from '../../context/AppContext';
-import { boot, signupConfirmed, completeOnboarding, goToView, assertCleanScreen, cleanPdfArtifacts, ROLE_MARKER, PASSWORD } from './sweepUtils';
+import { boot, signIn, signupConfirmed, completeOnboarding, goToView, assertCleanScreen, cleanPdfArtifacts, ROLE_MARKER, PASSWORD } from './sweepUtils';
 
 const log = (...a: unknown[]) => console.log('[V]', ...a);
 const errs: string[] = [];
@@ -187,6 +187,19 @@ describe('institution_admin — batch actions stay batch-scoped (M7)', () => {
     const studentId = signedIn.user?.schoolConnectId || '';
     log('student to enrol:', studentId);
     expect(studentId).toMatch(/^SC-STU-/);
+
+    // MERGE FIX: boot() restores the LAST signed-in session, which at this point
+    // is the student created just above - so the onboarding wizard below used to
+    // run on the STUDENT's account and flip it to institution_admin. That was
+    // invisible while completeOnboarding wrote nothing back to the registry, but
+    // the C1 fix now persists the finished profile (a Google-created account
+    // picks its role in this wizard and must keep it after a re-login), so the
+    // student's registry row became an institution_admin row and the enrolment
+    // below was correctly refused with "belongs to a institution_admin account,
+    // not a student". Sign in as the admin this test actually created: the
+    // enrolled student is then a genuinely separate account, which is what the
+    // test describes, and every assertion below is unchanged.
+    await signIn('m7.admin@example.com');
 
     await boot();
     await completeOnboarding('institution_admin');
@@ -385,6 +398,19 @@ describe('institution_admin — batch rename + move student + student-scoped tes
     const studentId = signedIn.user?.schoolConnectId || '';
     expect(studentId).toMatch(/^SC-STU-/);
 
+    // MERGE FIX: boot() restores the LAST signed-in session, which at this point
+    // is the student created just above - so the onboarding wizard below used to
+    // run on the STUDENT's account and flip it to institution_admin. That was
+    // invisible while completeOnboarding wrote nothing back to the registry, but
+    // the C1 fix now persists the finished profile (a Google-created account
+    // picks its role in this wizard and must keep it after a re-login), so the
+    // student's registry row became an institution_admin row and the enrolment
+    // below was correctly refused with "belongs to a institution_admin account,
+    // not a student". Sign in as the admin this test actually created: the
+    // enrolled student is then a genuinely separate account, which is what the
+    // test describes, and every assertion below is unchanged.
+    await signIn('m34.admin@example.com');
+
     await boot();
     await completeOnboarding('institution_admin');
     await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
@@ -539,6 +565,19 @@ describe('institution_admin — third pass: sorting, honest counts, contact vali
     expect(idA).toMatch(/^SC-STU-/);
     expect(idB).toMatch(/^SC-STU-/);
 
+    // MERGE FIX: boot() restores the LAST signed-in session, which at this point
+    // is the student created just above - so the onboarding wizard below used to
+    // run on the STUDENT's account and flip it to institution_admin. That was
+    // invisible while completeOnboarding wrote nothing back to the registry, but
+    // the C1 fix now persists the finished profile (a Google-created account
+    // picks its role in this wizard and must keep it after a re-login), so the
+    // student's registry row became an institution_admin row and the enrolment
+    // below was correctly refused with "belongs to a institution_admin account,
+    // not a student". Sign in as the admin this test actually created: the
+    // enrolled student is then a genuinely separate account, which is what the
+    // test describes, and every assertion below is unchanged.
+    await signIn('pass3.admin@example.com');
+
     await boot();
     await completeOnboarding('institution_admin');
     await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
@@ -668,6 +707,19 @@ describe('institution_admin — the student side of the link stays truthful', ()
     };
     log('before enrol:', JSON.stringify({ id: stored().institutionId, name: stored().institutionName }));
     expect(stored().institutionId || '').toBe('');
+
+    // MERGE FIX: boot() restores the LAST signed-in session, which at this point
+    // is the student created just above - so the onboarding wizard below used to
+    // run on the STUDENT's account and flip it to institution_admin. That was
+    // invisible while completeOnboarding wrote nothing back to the registry, but
+    // the C1 fix now persists the finished profile (a Google-created account
+    // picks its role in this wizard and must keep it after a re-login), so the
+    // student's registry row became an institution_admin row and the enrolment
+    // below was correctly refused with "belongs to a institution_admin account,
+    // not a student". Sign in as the admin this test actually created: the
+    // enrolled student is then a genuinely separate account, which is what the
+    // test describes, and every assertion below is unchanged.
+    await signIn('link.admin@example.com');
 
     await boot();
     await completeOnboarding('institution_admin');

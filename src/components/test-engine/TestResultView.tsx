@@ -519,8 +519,9 @@ export const TestResultView: React.FC = () => {
                       </button>
                     ) : (
                       <button
-                        onClick={() => {
-                          const res = openChatWithTeacher(
+                        onClick={async () => {
+                          setDoubtErr('');
+                          const res = await openChatWithTeacher(
                             q.subject,
                             undefined,
                             `Sir/Ma'am, I have a doubt regarding this ${q.subject} test question from chapter ${q.chapter} (${q.topic}): "${q.questionText}"`

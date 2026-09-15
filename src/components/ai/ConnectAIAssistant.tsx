@@ -1527,6 +1527,7 @@ export const ConnectAIAssistant: React.FC = () => {
                       : 'text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400'
                   }`}
                   title={isListening ? 'Listening... Speak now' : 'Voice Input'}
+                  aria-label={isListening ? 'Stop listening' : 'Start voice input'}
                 >
                   {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
                 </button>
@@ -1538,6 +1539,7 @@ export const ConnectAIAssistant: React.FC = () => {
                   disabled={(!inputMessage.trim() && !attachedImage) || isLoading}
                   className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#35b8cf] hover:bg-[#2aa3b9] disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 text-white flex items-center justify-center shrink-0 shadow-md shadow-cyan-500/30 transition active:scale-95 disabled:shadow-none cursor-pointer"
                   title="Send"
+                  aria-label="Send message"
                 >
                   <ArrowUp className="w-4 h-4 stroke-[2.5]" />
                 </button>

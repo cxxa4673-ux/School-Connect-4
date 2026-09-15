@@ -4,6 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { SubjectName } from '../../types';
 import { examTargetLabel } from '../../lib/examSchedule';
 import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, ChevronUp, User, Users, Heart, GraduationCap, MessageSquare, ShieldAlert, ArrowRight, RefreshCw, Search } from 'lucide-react';
+import { primarySubject } from '../../lib/teacherSubject';
 
 export const SyllabusTracker: React.FC = () => {
   const {
@@ -480,10 +481,14 @@ export const SyllabusTracker: React.FC = () => {
   // 3. TEACHER VIEW (Enrolled Students & Subject Tracking)
   // ==========================================
   if (currentUser.role === 'teacher') {
-    const VALID_SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
-    const deptValid = VALID_SUBJECTS.includes(currentUser.department as SubjectName);
+    // FIX(M1): this derived the roster subject from `currentUser.department`
+    // ALONE — a field onboarding never writes — and otherwise fell back to the
+    // literal string 'Physics'. So a teacher who chose Chemistry during
+    // onboarding got the Physics portal (wrong students, wrong checklist) until
+    // they separately set "Department" in the Profile modal. Resolve through the
+    // shared helper instead: picker > department > subject > subjects[0].
     const teacherSubject: SubjectName =
-      teacherSubjectPick || (deptValid ? (currentUser.department as SubjectName) : 'Physics');
+      primarySubject(currentUser, { override: teacherSubjectPick, fallback: 'Physics' }) as SubjectName;
 
     // Scope: only students in this teacher's batches. Batch ids come from the
     // teacher's own enrollments plus their institution's batch list — a teacher
@@ -563,8 +568,12 @@ export const SyllabusTracker: React.FC = () => {
               </select>
             </label>
             <button
-              onClick={() => {
-                const res = openChatWithTeacher(teacherSubject);
+              onClick={async () => {
+                // FIX(C5): awaited — the helper now creates the faculty channel
+                // when there is none instead of telling a teacher/student to ask
+                // an institution that had no way to create it either.
+                setChatError(null);
+                const res = await openChatWithTeacher(teacherSubject);
                 if (!res.ok) setChatError(res.message);
               }}
               className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition"
@@ -979,8 +988,9 @@ export const SyllabusTracker: React.FC = () => {
 
                   <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
                     <button
-                      onClick={() => {
-                        const res = openChatWithTeacher(
+                      onClick={async () => {
+                        setChatError(null);
+                        const res = await openChatWithTeacher(
                           ch.subject,
                           undefined,
                           `Ma'am/Sir, I have a doubt in chapter ${ch.name}. Could you please guide me on the high-yield topics?`

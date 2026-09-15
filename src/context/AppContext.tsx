@@ -44,13 +44,13 @@ import {
   TeacherDirectoryItem,
   StudentParentDirectoryItem,
 } from '../data/mockData';
-import { signup, signin, signout, signInWithGoogle, restoreLocalSession, clearSession, ensureProfile, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, purgeLinkCounterparts, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, patchLocalProfileById, hasLocalFallbackSession, markSessionSupabaseBacked, upgradeLocalSessionToSupabase, SignupPayload, AuthResult } from '../services/authService';
+import { signup, signin, signout, signInWithGoogle, restoreLocalSession, clearSession, ensureProfile, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, purgeLinkCounterparts, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, listLocalProfilesByRole, patchLocalProfileById, hasLocalFallbackSession, markSessionSupabaseBacked, upgradeLocalSessionToSupabase, SignupPayload, AuthResult } from '../services/authService';
 import { requestParentLink, respondParentLink, cancelParentLink, unlinkParentLink } from '../services/parentLinkService';
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService } from '../services/notificationService';
 import { adoptServerSessionFor } from '../services/authService';
 import { enrollStudentOnServer, moveStudentOnServer, unenrollStudentOnServer } from '../services/institutionService';
-import { syncViewToUrl, viewFromUrl } from '../lib/viewRoute';
+import { canAccessView, syncViewToUrl, viewFromUrl } from '../lib/viewRoute';
 import { sendAIChatMessage } from '../services/aiService';
 import { validateLinkedId } from '../lib/validate';
 import {
@@ -69,7 +69,7 @@ import { UpsertResult } from '../services/dataService';
 import { mergeRemoteMessages } from '../lib/chatMerge';
 import { canWriteChannelRow, rowFingerprint } from '../lib/chatWriteScope';
 import { uniqueLocalId } from '../lib/localId';
-import { fetchCollection, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, toggleChatReaction } from '../services/dataService';
+import { fetchCollection, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, canSwitchRoles, clearDemoArtifacts } from '../lib/config';
@@ -78,6 +78,7 @@ import { consumeOAuthCallbackParams } from '../lib/oauthErrors';
 import { requestAutomaticSignOut, clearAutomaticSignOutLog } from '../lib/autoSignoutGuard';
 import { trackEvent } from '../lib/analytics';
 import { forViewer, userFacingMessage } from '../lib/userFacingError';
+import { primarySubject } from '../lib/teacherSubject';
 
 /**
  * Onboarding completion is persisted per user id (D).
@@ -197,6 +198,25 @@ const STUDENT_ONLY: AppView[] = [
 const TEST_VIEWS: AppView[] = ['test-series', 'history', 'test-result', 'cbt-engine', 'cbt-live'];
 const SOCIAL_VIEWS: AppView[] = ['doubt-chat', 'chat', 'forum'];
 const LEGAL_VIEWS: AppView[] = ['tos', 'privacy'];
+/**
+ * Shared tools that every role's sidebar actually offers.
+ *
+ * These are deliberately separate from STUDENT_ONLY (study/revise/pyq/ncert and
+ * the rest of the learner workflow), which stays student-only. What lives here is
+ * the tooling the Sidebar renders for teachers, parents and admins too:
+ *
+ *   teacherMenuItems      → ai-tools, study-groups
+ *   parentMenuItems       → ai-tools, study-groups
+ *   institutionMenuItems  → ai-tools
+ *
+ * Without this the allowlist and the navigation disagreed, and because
+ * setCurrentView silently redirects a denied view to ROLE_HOME, clicking those
+ * sidebar entries did NOTHING AT ALL — the teacher saw "AI Tools" and "Study
+ * Groups", clicked, and stayed on the Faculty Portal with no message. A dead
+ * button is worse than a hidden one, and `sidebarNavMatchesViewRoles` now pins
+ * the invariant so the two lists cannot drift apart again.
+ */
+const SHARED_TOOLS: AppView[] = ['ai-tools', 'study-groups'];
 
 export const VIEW_ROLES: Record<UserRole, AppView[]> = {
   // Test views stay open so teachers/admins keep today's flows (previewing the
@@ -207,17 +227,17 @@ export const VIEW_ROLES: Record<UserRole, AppView[]> = {
   parent: [
     'parent-mirror', 'parent-reports', 'parent-link', 'parent-tests',
     'test-series', 'history', 'test-result', 'syllabus',
-    ...SOCIAL_VIEWS, ...LEGAL_VIEWS,
+    ...SOCIAL_VIEWS, ...LEGAL_VIEWS, ...SHARED_TOOLS,
   ],
   teacher: [
     'teacher-portal', 'teacher-batches', 'teacher-create-question',
     'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
-    ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, 'syllabus',
+    ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, ...SHARED_TOOLS, 'syllabus',
   ],
   institution_admin: [
     'institution-portal', 'institution-batches', 'institution-students',
     'institution-faculty', 'institution-tests', 'institution-settings',
-    ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS,
+    ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, 'ai-tools',
   ],
 };
 
@@ -373,13 +393,48 @@ interface AppContextType {
   // PYQs & Questions
   questions: Question[];
   addNewQuestion: (question: Question) => void;
+  /**
+   * FIX(T-001): edit a question the current user owns.
+   *
+   * The question bank was create-only: `addNewQuestion` existed but nothing
+   * could correct a typo, change an option, retag a chapter or fix a wrong
+   * answer key after publishing. A teacher who spotted a mistake had to
+   * re-author the whole question and leave the bad one live. Returns false
+   * when the row is missing or not owned by the caller.
+   */
+  updateQuestion: (questionId: string, patch: Partial<Question>) => boolean;
+  /**
+   * FIX(T-002): withdraw a question the current user owns.
+   *
+   * Tests and marketplace listings could already be removed, but a published
+   * question could not — so a leaked or wrong question stayed in every
+   * student's practice pool forever. Soft-deletes in Supabase mode (the row is
+   * kept and hidden via `deleted_at`, mirroring `deleteTest`).
+   */
+  deleteQuestion: (questionId: string) => boolean;
 
   // Content creation (teacher / institution)
   createTest: (test: Test) => void;
   deleteTest: (testId: string) => void;
+  /**
+   * FIX(T-003): edit a test the current user owns.
+   *
+   * `deleteTest` existed but there was no update path, so changing a test's
+   * title, description or question set meant deleting the test and rebuilding
+   * it from scratch — losing the attempts already recorded against it.
+   */
+  updateTest: (testId: string, patch: Partial<Test>) => boolean;
   marketplaceItems: ResourceItem[];
   addMarketplaceItem: (item: ResourceItem) => void;
   removeMarketplaceItem: (itemId: string) => void;
+  /**
+   * FIX(T-004): edit a marketplace listing the current user owns.
+   *
+   * A listing could be created and removed but never corrected — a wrong
+   * price or title required unpublishing and re-listing, which reset the
+   * accumulated downloads/rating on the row.
+   */
+  updateMarketplaceItem: (itemId: string, patch: Partial<ResourceItem>) => boolean;
 
   // Admin-managed exams & classes (used in auth/onboarding dropdowns)
   exams: ExamType[];
@@ -411,7 +466,18 @@ interface AppContextType {
     doubtMeta?: { isDoubt?: boolean; subject?: SubjectName; questionId?: string }
   ) => void;
   resolveDoubt: (channelId: string, messageId?: string) => void;
-  openChatWithTeacher: (subject: SubjectName, teacherName?: string, doubtText?: string, questionRef?: Question) => { ok: boolean; message: string };
+  /**
+   * Student → a faculty member for `subject`.
+   *
+   * Opens the existing `student_teacher` channel when there is one. FIX(C5):
+   * when there is NOT one, it used to dead-end with "ask your institution to add
+   * one" — advice that is useless to an independent student, since nothing in
+   * the app let an institution create that channel either. It now resolves a
+   * REAL teacher of that subject from the directory and creates the channel
+   * through openDirectChat(), and only then reports what is missing.
+   * Async because the directory lookup is.
+   */
+  openChatWithTeacher: (subject: SubjectName, teacherName?: string, doubtText?: string, questionRef?: Question) => Promise<{ ok: boolean; message: string }>;
   /**
    * Student → their linked parent. Opens the existing `student_parent` channel,
    * creates one from an accepted parent link when there is none, and otherwise
@@ -2663,6 +2729,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const onPopState = () => {
       const next = viewFromUrl();
       if (!next) return;
+      // FIX(C2): a hand-edited / Back-navigated ?view= must not open another
+      // role's portal. Refuse it and leave the URL where it is (the render
+      // layer renders NotFoundView (main's PR #67 gate), and the effect below
+      // walks the state back
+      // to this role's own portal).
+      if (!canAccessView(currentUser?.role, next)) return;
       suppressPushRef.current = true; // browser moved us; do not push again
       setCurrentView(next);
     };
@@ -2677,6 +2749,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // change. Skipped while logged out (LoginPage owns the screen) and during
   // onboarding (the wizard owns the screen; completeOnboarding lands on the
   // role home explicitly).
+  //
+  // MERGE NOTE: the narrower FIX(C2) that used to live in App.tsx is gone. main's
+  // PR #67 landed the same guard independently and returns <NotFoundView /> for a
+  // cross-role ?view=, which is the stronger posture - a 404 does not confirm the
+  // other role's screen exists, whereas our RoleDeniedView named it. That gate is
+  // still the cold-load backstop: the initial view is read from the URL before the
+  // session resolves, so it never passes through the guarded setter.
+  //
+  // Three layers now, weakest to strictest: the popstate handler pre-filters with
+  // canAccessView (prefix rule), this effect corrects with isViewAllowedForRole (a
+  // per-role allowlist that also denies shared student screens to a teacher), and
+  // App.tsx renders the 404. Each can only ever deny more than the last, so they
+  // cannot contradict one another.
   useEffect(() => {
     if (!isAuthenticated || needsOnboarding) return;
     if (!isViewAllowedForRole(currentView, currentUser.role)) {
@@ -3134,7 +3219,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // D: remember that this account finished onboarding, so a later token
       // refresh cannot bounce it back to the Welcome screen.
       markOnboardingComplete(prev.id);
-      return {
+      const next = {
         ...prev,
         name: data.name?.trim() || prev.name,
         role: data.role,
@@ -3145,12 +3230,36 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         qualifications: data.qualifications?.trim() || prev.qualifications,
         experience: data.experience?.trim() || prev.experience,
         designation: data.designation?.trim() || prev.designation,
+        relationship: data.relationship || prev.relationship,
         // Never keep the 0000 placeholder from a pending sign-up.
         schoolConnectId:
           !prev.schoolConnectId || prev.schoolConnectId.endsWith('-0000')
             ? `SC-${roleCode}-${randomSuffix}`
             : prev.schoolConnectId,
       };
+      // FIX(C1): onboarding used to stop at setCurrentUser(), so the name /
+      // subject / qualifications / experience the teacher typed lived ONLY in
+      // this tab. Sign out -> sign in rebuilt the profile from the account
+      // registry and every one of those answers was gone for good (onboarding
+      // is never re-run). Mirror what updateUserProfile() does: in local mode
+      // write the finished profile back into the on-device registry too.
+      // Idempotent, so a StrictMode double-invoke is harmless.
+      if (getStorageModeFromConfig() !== 'supabase' && prev?.id) {
+        patchLocalProfileById(prev.id, {
+          name: next.name,
+          role: next.role,
+          accountType: next.accountType,
+          targetExam: next.targetExam,
+          standardClass: next.standardClass,
+          subject: next.subject,
+          qualifications: next.qualifications,
+          experience: next.experience,
+          designation: next.designation,
+          relationship: next.relationship,
+          schoolConnectId: next.schoolConnectId,
+        });
+      }
+      return next;
     });
     // Institution admins own an institution record. Without this the portal
     // opens on the shared demo institution (or the empty placeholder), so the
@@ -4243,6 +4352,67 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setQuestions((prev) => [q, ...prev]);
   };
 
+  /**
+   * Ownership test shared by updateQuestion/deleteQuestion.
+   *
+   * `Question` carries two attribution fields — `authorId` (current) and the
+   * legacy `teacherId` alias that older rows and TeacherDashboard filters still
+   * use — so a question authored before the alias existed must remain editable
+   * by its author. Institution admins can moderate any question, matching the
+   * rule `deleteTest` already applies.
+   */
+  const ownsQuestion = (q: Question): boolean =>
+    q.authorId === currentUser.id ||
+    q.teacherId === currentUser.id ||
+    currentUser.role === 'institution_admin';
+
+  // FIX(T-001): edit an owned question. Mutating `questions` state is enough to
+  // persist — the existing `upsertCollection('questions', questions)` effect
+  // (line ~1151) writes the whole collection through on the next tick, and the
+  // local-storage effect does the same for demo/offline mode.
+  const updateQuestion = (questionId: string, patch: Partial<Question>): boolean => {
+    const target = questions.find((q) => q.id === questionId);
+    if (!target || !ownsQuestion(target)) return false;
+    // Strip identity/ownership fields: a patch must never re-point a question at
+    // another author or duplicate it under a new id.
+    const safe: Partial<Question> = { ...patch };
+    delete safe.id;
+    delete safe.authorId;
+    delete safe.teacherId;
+    delete safe.authorName;
+    setQuestions((prev) => prev.map((q) => (q.id === questionId ? { ...q, ...safe } : q)));
+    logAdminAction(
+      'update_question',
+      'questions',
+      questionId,
+      { questionText: target.questionText, difficulty: target.difficulty, correctOptionIndex: target.correctOptionIndex },
+      { questionText: safe.questionText, difficulty: safe.difficulty, correctOptionIndex: safe.correctOptionIndex },
+      currentUser.id,
+      currentUser.role
+    );
+    return true;
+  };
+
+  // FIX(T-002): withdraw an owned question. Soft-delete in Supabase mode so the
+  // row can be restored; plain filter in local/demo mode (same split deleteTest
+  // already uses).
+  const deleteQuestion = (questionId: string): boolean => {
+    const target = questions.find((q) => q.id === questionId);
+    if (!target || !ownsQuestion(target)) return false;
+    if (supportsSoftDelete('questions')) softDeleteRow('questions', questionId);
+    setQuestions((prev) => prev.filter((q) => q.id !== questionId));
+    logAdminAction(
+      'delete_question',
+      'questions',
+      questionId,
+      { questionText: target.questionText, authorId: target.authorId },
+      undefined,
+      currentUser.id,
+      currentUser.role
+    );
+    return true;
+  };
+
   // Create a new test (teacher/institution). Adds to the shared test list so it
   // appears in the Test Series, is takeable in the CBT engine, and flows into
   // attempt/report data. Persists via the existing `tests` effect.
@@ -4287,6 +4457,38 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     logAdminAction('delete_test', 'tests', testId, before, undefined, currentUser.id, currentUser.role);
   };
 
+  // FIX(T-003): edit an owned test in place. Ownership mirrors deleteTest exactly
+  // so the two helpers can never disagree about who may touch a row. Persistence
+  // rides the existing `upsertCollection('tests', ...)` effect.
+  const updateTest = (testId: string, patch: Partial<Test>): boolean => {
+    const target = tests.find((t) => t.id === testId);
+    if (!target) return false;
+    const isOwner =
+      target.authorName === currentUser.name ||
+      target.authorId === currentUser.id ||
+      currentUser.role === 'institution_admin';
+    if (!isOwner) return false;
+    const safe: Partial<Test> = { ...patch };
+    delete safe.id;
+    delete safe.authorId;
+    delete safe.authorName;
+    // Attempt statistics belong to the students who sat the test, not to the
+    // editor — stripping them means an edit can never reset a test's history.
+    delete safe.attemptsCount;
+    delete safe.avgScore;
+    setTests((prev) => prev.map((t) => (t.id === testId ? { ...t, ...safe } : t)));
+    logAdminAction(
+      'update_test',
+      'tests',
+      testId,
+      { title: target.title, durationMinutes: target.durationMinutes, totalMarks: target.totalMarks, questionCount: target.questions?.length },
+      { title: safe.title, durationMinutes: safe.durationMinutes, totalMarks: safe.totalMarks, questionCount: safe.questions?.length },
+      currentUser.id,
+      currentUser.role
+    );
+    return true;
+  };
+
   // Market place: add a teacher-authored resource (real, persisted).
   const addMarketplaceItem = (item: ResourceItem) => {
     setMarketplaceItems((prev) => [{ ...item, authorId: item.authorId || currentUser.id }, ...prev]);
@@ -4306,6 +4508,38 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setMarketplaceItems((prev) => prev.filter((i) => i.id !== itemId));
     const before = { title: target.title, price: target.price, authorId: target.authorId };
     logAdminAction('remove_marketplace_item', 'marketplace_items', itemId, before, undefined, currentUser.id, currentUser.role);
+  };
+
+  // FIX(T-004): edit an owned listing in place. Ownership mirrors
+  // removeMarketplaceItem, so create/edit/remove can never disagree. Persistence
+  // rides the existing marketplaceItems effect (local + Supabase write-through).
+  const updateMarketplaceItem = (itemId: string, patch: Partial<ResourceItem>): boolean => {
+    const target = marketplaceItems.find((i) => i.id === itemId);
+    if (!target) return false;
+    const isOwner =
+      !target.authorId ||
+      target.authorId === currentUser.id ||
+      currentUser.role === 'institution_admin';
+    if (!isOwner) return false;
+    const safe: Partial<ResourceItem> = { ...patch };
+    delete safe.id;
+    delete safe.authorId;
+    delete safe.authorName;
+    delete safe.createdAt;
+    // downloads/rating are earned from buyers, not typed by the seller.
+    delete safe.downloads;
+    delete safe.rating;
+    setMarketplaceItems((prev) => prev.map((i) => (i.id === itemId ? { ...i, ...safe } : i)));
+    logAdminAction(
+      'update_marketplace_item',
+      'marketplace_items',
+      itemId,
+      { title: target.title, price: target.price, contentType: target.contentType },
+      { title: safe.title, price: safe.price, contentType: safe.contentType },
+      currentUser.id,
+      currentUser.role
+    );
+    return true;
   };
 
   // Syllabus Actions
@@ -4633,6 +4867,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               lastMessage: previewSnippet,
               lastMessageTime: timeStr,
               isResolved: doubtMeta?.isDoubt ? false : ch.isResolved,
+              // FIX(C5): a doubt raised at runtime set `isDoubt` on the MESSAGE
+              // and `isResolved:false` on the channel, but never flipped
+              // `isDoubtChannel` — a flag that was otherwise only ever set in
+              // mockData.ts. The teacher's Doubt Resolution Queue filters on
+              // exactly that flag (TeacherDashboard openDoubts), so a real doubt
+              // could never reach it.
+              isDoubtChannel: doubtMeta?.isDoubt ? true : ch.isDoubtChannel,
+              ...(doubtMeta?.subject ? { subject: doubtMeta.subject } : {}),
             }
           : ch
       )
@@ -4651,6 +4893,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         lastMessage: previewSnippet,
         lastMessageTime: timeStr,
         isResolved: doubtMeta?.isDoubt ? false : targetChannel.isResolved,
+        // FIX(C5): the peer's own bucket needs the flag too, or the doubt is
+        // marked on this side only and the teacher still sees an empty queue.
+        isDoubtChannel: doubtMeta?.isDoubt ? true : targetChannel.isDoubtChannel,
+        ...(doubtMeta?.subject ? { subject: doubtMeta.subject } : {}),
       };
       for (const pid of targetChannel.participantIds || []) {
         if (pid && pid !== currentUser.id) mirrorChatToLocalPeer(pid, delivered, newMsg);
@@ -4942,18 +5188,47 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
 
-  const openChatWithTeacher = (
+  const openChatWithTeacher = async (
     subject: SubjectName,
     _teacherName?: string,
     doubtText?: string,
     questionRef?: Question
-  ): { ok: boolean; message: string } => {
+  ): Promise<{ ok: boolean; message: string }> => {
     // Exact-subject faculty DM first; never silently dump a subject doubt into
-    // an unrelated group — without any faculty channel this fails loudly.
+    // an unrelated group.
     const exact = channels.find((c) => c.type === 'student_teacher' && c.subject === subject);
-    const chan = exact || channels.find((c) => c.type === 'student_teacher');
+    let chan = exact || channels.find((c) => c.type === 'student_teacher');
+
+    // FIX(C5): no channel yet — resolve a REAL teacher of this subject and
+    // create one, instead of telling the student to ask an institution that
+    // (a) may not exist and (b) had no way to create the channel either.
     if (!chan) {
-      return { ok: false, message: `No faculty chat is set up for ${subject} yet — ask your institution to add one.` };
+      const seed = doubtText || `Sir/Ma'am, I need clarification on a ${subject} doubt.`;
+      if (getStorageModeFromConfig() === 'supabase') {
+        const rows = await findTeacherDirectory(50).catch(() => []);
+        const hit = rows.find((t) => t.schoolConnectId);
+        if (hit) return openDirectChat(hit.schoolConnectId, hit.name, seed);
+      } else if (!isDemoUser(currentUser)) {
+        const faculty = listLocalProfilesByRole('teacher').filter(
+          (t) => (t.schoolConnectId || '').toUpperCase() !== (currentUser.schoolConnectId || '').toUpperCase()
+        );
+        const sameSubject = faculty.find((t) => primarySubject(t) === subject);
+        const hit = sameSubject || faculty[0];
+        if (hit?.schoolConnectId) {
+          const res = await openDirectChat(hit.schoolConnectId, hit.name, seed);
+          if (res.ok && !sameSubject) {
+            return {
+              ok: true,
+              message: `No ${subject} faculty registered yet — opened a chat with ${hit.name} instead.`,
+            };
+          }
+          return res;
+        }
+      }
+      return {
+        ok: false,
+        message: `No ${subject} faculty is registered yet. Ask your teacher for their School-Connect ID and add it under Chat → Teachers.`,
+      };
     }
 
     setActiveChannelId(chan.id);
@@ -5164,6 +5439,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } else if (iAmStudent && peerRole === 'teacher') {
       channelType = 'student_teacher';
       peerKind = 'Teacher';
+    } else if (currentUser.role === 'teacher' && peerRole === 'student') {
+      // FIX(C5): this branch only set `peerKind` and left channelType at the
+      // default 'peer_student'. The teacher's 🎓 Students tab filters on
+      // `ch.type === 'student_teacher'` (DoubtChatSystem visibleChannels), so a
+      // student the teacher added by ID vanished from that tab — and the doubt
+      // queue's ownership check keys off teacherId/studentId, which a
+      // 'peer_student' channel never carried.
+      channelType = 'student_teacher';
+      peerKind = 'Student';
     } else if (currentUser.role === 'teacher') {
       peerKind = 'Student';
     } else if (iAmParent) {
@@ -5217,6 +5501,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       title: peerName,
       subtitle: peerKind + ' • ' + cleanId,
       peerSchoolConnectId: cleanId,
+      // FIX(C5): attribution. Without teacherId/studentId the channel is invisible
+      // to the teacher's doubt queue (`ch.teacherId === currentUser.id`) and to
+      // every screen that scopes faculty channels by subject.
+      ...(channelType === 'student_teacher'
+        ? currentUser.role === 'teacher'
+          ? {
+              teacherId: currentUser.id,
+              teacherName: currentUser.name,
+              studentId: peerUid || cleanId,
+              studentName: peerName,
+              ...(primarySubject(currentUser) ? { subject: primarySubject(currentUser) } : {}),
+              isDoubtChannel: true,
+            }
+          : {
+              // A student adding a teacher by ID: the peer is the faculty.
+              teacherId: peerUid || cleanId,
+              teacherName: peerName,
+              studentId: currentUser.id,
+              studentName: currentUser.name,
+              ...(primarySubject(currentUser) ? { subject: primarySubject(currentUser) } : {}),
+              isDoubtChannel: true,
+            }
+        : {}),
       // The peer uid goes in UPFRONT (no reconcile wait): in Supabase mode RLS
       // needs it for the peer to read the channel, and in local mode it is the
       // peer's bucket address for delivery below.
@@ -5351,11 +5658,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { success: false, message: 'You cannot initiate a chat with your own Unique ID.' };
     }
 
-    // Check if channel already exists
+    // Check if channel already exists.
+    // FIX(M15): this was pinned to `c.type === 'peer_student'`, so once a
+    // teacher↔student chat is (correctly) a `student_teacher` channel, adding
+    // the same ID again would mint a duplicate instead of reopening it.
     const existing = channels.find(
       (c) =>
-        c.type === 'peer_student' &&
-        (c.peerSchoolConnectId === cleanId || c.participantSchoolConnectIds?.includes(cleanId))
+        c.peerSchoolConnectId === cleanId ||
+        (c.participantSchoolConnectIds || []).some((x) => (x || '').trim().toUpperCase() === cleanId)
     );
 
     if (existing) {
@@ -5370,6 +5680,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     let peerAvatar = `https://api.dicebear.com/7.x/bottts/svg?seed=${cleanId}`;
     let peerSubtitle = `Classmate • ${cleanId}`;
     let peerUid: string | null = null;
+    // FIX(M15): the peer's ROLE decides the channel type. Without it every
+    // addition was forced into `peer_student`, so a teacher adding a student
+    // produced a channel the teacher's own 🎓 Students tab filters out.
+    let peerRole: UserRole | null = null;
     if (getStorageModeFromConfig() === 'supabase') {
       const hit = await findProfileBySchoolConnectId(cleanId);
       if (!hit) {
@@ -5379,6 +5693,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (hit.avatar) peerAvatar = hit.avatar;
       if (hit.standardClass) peerSubtitle = `Classmate • ${cleanId} (${hit.standardClass})`;
       peerUid = hit.id;
+      peerRole = (hit.role as UserRole) || null;
     } else {
       const local = findLocalProfileBySchoolConnectId(cleanId);
       if (local) {
@@ -5386,6 +5701,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (local.avatar) peerAvatar = local.avatar;
         if (local.standardClass) peerSubtitle = `Classmate • ${cleanId} (${local.standardClass})`;
         peerUid = local.id;
+        peerRole = local.role || null;
       } else if (isDemoUser(currentUser)) {
         const foundClassmate = CLASSMATE_DIRECTORY.find((cm) => cm.schoolConnectId === cleanId);
         if (!foundClassmate) {
@@ -5413,11 +5729,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // millisecond turn one student's new DM into a rejected UPDATE of another
     // student's row.
     const newChannelId = uniqueLocalId('chan_peer');
+    // FIX(M15/C5): a teacher adding a student must produce `student_teacher` —
+    // the type the teacher's Students tab, the doubt queue and the syllabus
+    // roster all key off. A parent adding a teacher produces `parent_teacher`.
+    // Everything else keeps the old peer behaviour.
+    const iAmTeacher = currentUser.role === 'teacher';
+    const isFacultyPairing =
+      (iAmTeacher && (peerRole === 'student' || /^SC-STU-/i.test(cleanId))) ||
+      (currentUser.role === 'student' && (peerRole === 'teacher' || /^SC-TCH-/i.test(cleanId)));
+    const channelType: ChatChannel['type'] = isFacultyPairing ? 'student_teacher' : 'peer_student';
+    const teacherSideIsMe = iAmTeacher;
     const newPeerChannel: ChatChannel = {
       id: newChannelId,
-      type: 'peer_student',
+      type: channelType,
       title: peerName,
-      subtitle: peerSubtitle,
+      subtitle: isFacultyPairing
+        ? `${teacherSideIsMe ? 'Student' : 'Teacher'} • ${cleanId}`
+        : peerSubtitle,
       peerSchoolConnectId: cleanId,
       participantIds: peerUid ? [currentUser.id, peerUid] : [currentUser.id],
       participantSchoolConnectIds: [currentUser.schoolConnectId, cleanId],
@@ -5426,6 +5754,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       lastMessageTime: 'Just now',
       unreadCount: 0,
       isOnline: false,
+      // Attribution so the doubt queue (`ch.teacherId === currentUser.id`) and
+      // the subject-scoped faculty screens can actually find this channel.
+      ...(isFacultyPairing
+        ? teacherSideIsMe
+          ? {
+              teacherId: currentUser.id,
+              teacherName: currentUser.name,
+              studentId: peerUid || cleanId,
+              studentName: peerName,
+              ...(primarySubject(currentUser) ? { subject: primarySubject(currentUser) } : {}),
+              isDoubtChannel: true,
+            }
+          : {
+              teacherId: peerUid || cleanId,
+              teacherName: peerName,
+              studentId: currentUser.id,
+              studentName: currentUser.name,
+              isDoubtChannel: true,
+            }
+        : {}),
     };
 
     const initialMsg: ChatMessage = {
@@ -5948,11 +6296,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         testAttempts,
         questions,
         addNewQuestion,
+        updateQuestion,
+        deleteQuestion,
         createTest,
         deleteTest,
+        updateTest,
         marketplaceItems,
         addMarketplaceItem,
         removeMarketplaceItem,
+        updateMarketplaceItem,
         exams,
         classes,
         addExam,

@@ -99,7 +99,12 @@ const ConnectAIAssistant = lazy(() =>
 
 /** Centered spinner shown while a lazy view loads. */
 const ViewFallback: React.FC = () => (
-  <div className="flex items-center justify-center py-24">
+  // data-testid: tests navigate between lazy views and must be able to tell
+  // "still loading the chunk" from "the view rendered". Without a marker they
+  // fall back to fixed sleeps, which are too short for a lazy chunk and produce
+  // phantom findings ("no Send control", "no topic box") on screens that simply
+  // had not mounted yet.
+  <div className="flex items-center justify-center py-24" data-testid="view-fallback">
     <div className="h-10 w-10 animate-spin rounded-full border-2 border-slate-700 border-t-blue-400" />
   </div>
 );
@@ -142,6 +147,11 @@ const PARENT_VIEWS = new Set<AppView>([
 const useActiveViewElement = (): React.ReactNode => {
   const { currentView, currentUser } = useApp();
 
+  // FIX(C2): role guard. ?view= used to reach this switch unchecked, so any signed-in
+  // user could open another role's portal by editing the address bar (a teacher got the
+  // full institution-admin and parent UIs this way). main's PR #67 landed the same guard
+  // independently and returns a 404 instead of a 'denied' screen, which is the stronger
+  // posture - it does not confirm the other role's screen exists at all. Taking main's.
   // Role gate FIRST: a URL that belongs to another role is a 404, not a portal.
   const role = currentUser?.role;
   if (INSTITUTION_VIEWS.has(currentView) && role !== 'institution_admin') return <NotFoundView />;
@@ -363,7 +373,22 @@ const AppShell: React.FC = () => {
         <Sidebar />
 
         <main ref={mainRef} className="flex-1 min-w-0 min-h-0 overflow-y-auto custom-scrollbar px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10">
-          {/* ✨ Animation: AnimatePresence cross-fades between dashboards/views; Suspense is inside the keyed transition so a loading chunk always shows a spinner, never a blank area */}
+          {/* ✨ Animation: AnimatePresence cross-fades between dashboards/views; Suspense is inside the keyed transition so a loading chunk always shows a spinner, never a blank area.
+              NOTE (M17, investigated — deliberately left as mode="wait"):
+              rapid back-to-back sidebar clicks could leave a view on its
+              Suspense spinner under jsdom, because mode="wait" will not mount
+              the incoming view until the outgoing exit animation finishes and
+              jsdom does not run framer-motion's animation clock like a browser.
+              It was NOT reproducible by URL navigation (every view renders), so
+              it is unconfirmed in a real browser.
+              mode="popLayout" was tried as the fix and REJECTED: it keeps the
+              leaving view mounted at position:fixed;left:-9999px, which leaves a
+              second copy of every screen in the DOM and the accessibility tree
+              during each transition (stale buttons remain clickable/focusable)
+              and made the view-coverage sweep ~10x slower. Not a good trade for
+              an unconfirmed animation-timing artifact. If it does reproduce in a
+              browser, the safer fix is a shorter/interruptible exit on
+              PageTransition rather than changing the presence mode. */}
           <AnimatePresence mode="wait">
             <PageTransition key={currentView}>
               <Suspense fallback={<ViewFallback />}>{activeView}</Suspense>

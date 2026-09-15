@@ -155,6 +155,9 @@ export interface Question {
   tags: string[];
   authorId?: string; // teacher/institution who authored the question
   teacherId?: string; // legacy alias used by TeacherDashboard filters
+  /** Display name of the author, mirroring Test/ResourceItem. Added with the
+   *  fix for M2 — teacher questions were stored with no attribution at all. */
+  authorName?: string;
 }
 
 /** An image attached to an AI chat message (base64 data + MIME type). */

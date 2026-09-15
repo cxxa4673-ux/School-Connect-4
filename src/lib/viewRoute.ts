@@ -1,4 +1,5 @@
 import type { AppView } from '../context/AppContext';
+import type { UserRole } from '../types';
 
 /**
  * Address-bar <-> view synchronisation.
@@ -72,4 +73,54 @@ export function syncViewToUrl(view: AppView, opts: { replace: boolean }): boolea
     window.history.pushState({ view }, '', next);
   }
   return true;
+}
+
+/* -------------------------------------------------------------------------- */
+/* FIX(C2): role guard for ?view=                                              */
+/*                                                                            */
+/* isAppView() only checks that a value names a real view — it says nothing    */
+/* about whether the SIGNED-IN ROLE may open it. App.tsx mapped ?view= straight */
+/* to a component, so any teacher could type /?view=institution-settings and   */
+/* get the full institution-admin UI (and /?view=parent-mirror for the parent  */
+/* portal). Eight cross-role screens were reachable this way.                  */
+/*                                                                            */
+/* Role-scoped screens are identified by their view prefix; everything else is */
+/* shared (study screens, chat, forum, legal…) and stays open to all roles.    */
+/* -------------------------------------------------------------------------- */
+
+/** View prefixes that belong to exactly one role. */
+const ROLE_SCOPED_PREFIXES = [
+  { prefix: 'institution-', role: 'institution_admin' },
+  { prefix: 'teacher-', role: 'teacher' },
+  { prefix: 'parent-', role: 'parent' },
+] as const;
+
+/**
+ * True when `role` is allowed to open `view`.
+ *
+ * Deliberately a prefix denylist rather than a per-role allowlist: the shared
+ * screens (dashboard, study, chat, forum, ai-tools, tos, privacy, …) are
+ * reachable by design from several roles, and enumerating them would break
+ * legitimate navigation on every new view. Only the three role-owned portals
+ * are fenced.
+ */
+export function canAccessView(role: UserRole | undefined, view: AppView): boolean {
+  if (!role) return false;
+  const scoped = ROLE_SCOPED_PREFIXES.find((r) => view.startsWith(r.prefix));
+  if (!scoped) return true; // shared screen
+  return scoped.role === role;
+}
+
+/** The portal a role lands on — where a denied view should bounce to. */
+export function homeViewForRole(role: UserRole | undefined): AppView {
+  switch (role) {
+    case 'parent':
+      return 'parent-mirror';
+    case 'teacher':
+      return 'teacher-portal';
+    case 'institution_admin':
+      return 'institution-portal';
+    default:
+      return 'dashboard';
+  }
 }

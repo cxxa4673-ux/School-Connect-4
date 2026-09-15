@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import { canSwitchRoles } from '../../lib/config';
+import { isDemoUser } from '../../lib/userScope';
 import { nextExamDate } from '../../lib/examSchedule';
 import { copyText } from '../../lib/clipboard';
 import { ExamType, UserRole } from '../../types';
@@ -55,6 +56,11 @@ export const Navbar: React.FC = () => {
 
   const [copiedId, setCopiedId] = useState(false);
   const [isRoleDropdownOpen, setIsRoleDropdownOpen] = useState(false);
+  // FIX(M11, second surface): the bottom-sheet switcher got the honest copy and
+  // the confirmation gate, but THIS navbar dropdown is a separate control and it
+  // still called switchRole() on a single click. Same problem, same fix: a real
+  // account has to confirm, a seeded demo account switches straight away.
+  const [pendingRole, setPendingRole] = useState<UserRole | null>(null);
   const [isExamDropdownOpen, setIsExamDropdownOpen] = useState(false);
 
   // Close dropdowns on outside click / Escape — `onMouseLeave` alone never
@@ -449,7 +455,7 @@ export const Navbar: React.FC = () => {
             <button
               onClick={handleRoleButtonClick}
               className="flex items-center gap-1.5 h-9 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-xs font-medium text-slate-200 transition"
-              title="Switch role view (Student, Parent, Teacher, Institution)"
+              title="Preview another persona (Student, Parent, Teacher, Institution)"
               aria-haspopup="menu"
               aria-expanded={isRoleDropdownOpen}
             >
@@ -468,8 +474,14 @@ export const Navbar: React.FC = () => {
                 onMouseLeave={() => setIsRoleDropdownOpen(false)}
               >
                 <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-700 flex items-center justify-between">
-                  <span>Switch Role</span>
-                  <span className="text-[9px] text-blue-400 font-normal">Dual-Entry</span>
+                  {/* FIX(M11): "Switch Role / Dual-Entry" told a teacher with a real
+                      account that this changes their role. It does not — switchRole()
+                      swaps the live session's lens only, and the account record keeps
+                      its role. Say what it actually does. */}
+                  <span>Preview another persona</span>
+                  <span className="text-[9px] text-blue-400 font-normal">
+                    {isDemoUser(currentUser) ? 'Demo' : 'Session only'}
+                  </span>
                 </div>
                 {(Object.keys(roleLabels) as UserRole[]).map((role) => {
                   const item = roleLabels[role];
@@ -479,6 +491,12 @@ export const Navbar: React.FC = () => {
                     <button
                       key={role}
                       onClick={() => {
+                        // FIX(M11): a confirmed real account gets one chance to
+                        // read what this does before the session changes.
+                        if (!isDemoUser(currentUser)) {
+                          setPendingRole(role);
+                          return;
+                        }
                         switchRole(role);
                         setIsRoleDropdownOpen(false);
                       }}
@@ -492,6 +510,34 @@ export const Navbar: React.FC = () => {
                     </button>
                   );
                 })}
+                {pendingRole && (
+                  <div className="mx-2 my-2 p-2.5 rounded-lg bg-slate-900 border border-amber-500/40 space-y-2">
+                    <p className="text-[10px] leading-snug text-slate-300">
+                      Previewing the{' '}
+                      <span className="font-bold text-white capitalize">{pendingRole.replace('_', ' ')}</span>{' '}
+                      lens. Your account is<span className="font-bold"> not</span> changed — sign back in with
+                      your email to return to it.
+                    </p>
+                    <div className="flex gap-1.5">
+                      <button
+                        onClick={() => {
+                          switchRole(pendingRole);
+                          setPendingRole(null);
+                          setIsRoleDropdownOpen(false);
+                        }}
+                        className="flex-1 px-2 py-1.5 rounded-md bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-bold transition"
+                      >
+                        Preview anyway
+                      </button>
+                      <button
+                        onClick={() => setPendingRole(null)}
+                        className="flex-1 px-2 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-slate-200 text-[10px] font-bold transition"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                )}
                 <div className="border-t border-slate-700 pt-1 mt-1">
                   <button
                     onClick={() => {

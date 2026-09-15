@@ -50,6 +50,7 @@ import { avatarSrc } from '../../lib/avatar';
 import { uploadImageFile } from '../../services/uploadService';
 import { displayError } from '../../lib/userFacingError';
 import { copyText } from '../../lib/clipboard';
+import { forViewer } from '../../lib/userFacingError';
 
 const SUBJECT_OPTIONS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
@@ -434,6 +435,16 @@ export const ProfileModal: React.FC = () => {
           setPwSuccess('');
         }, 2000);
       }
+    } catch (err) {
+      // FIX(M22): this was try/finally with NO catch. If verifyCurrentUserPassword()
+      // or updatePassword() rejected, the rejection escaped the async submit
+      // handler unhandled, pwError stayed empty, and the form just hung with the
+      // spinner cleared and nothing said.
+      // The raw message goes through forViewer(): a deployer on ?dev=1 sees the
+      // real exception, a visitor gets clean copy (rawErrorRender.test.tsx pins
+      // this — raw exception text must never reach the UI).
+      const why = (err as Error)?.message || String(err);
+      setPwError(forViewer(why, 'Could not update the password. Please try again.'));
     } finally {
       setPwLoading(false);
     }
@@ -650,6 +661,20 @@ export const ProfileModal: React.FC = () => {
             </div>
           </div>
 
+          {/* FIX(INFO): the audit noted there is no editable email field here.
+              That is deliberate — the email is the sign-in identifier, so letting
+              it be retyped like a nickname would silently move the account's
+              login. But the field was simply ABSENT as an input with nothing to
+              say why, which reads as an oversight rather than a decision. State
+              the reason, and point at what this section does allow. */}
+          {currentUser.email && !linkKind && (
+            <p className="text-[10px] text-slate-500 leading-relaxed">
+              Your email is your sign-in identifier, so it cannot be edited here. A mobile number
+              or an email you have not added yet can be linked below and verified with a 6-digit
+              code.
+            </p>
+          )}
+
           {linkOk && (
             <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-[11px] flex items-center gap-2">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
@@ -786,7 +811,11 @@ export const ProfileModal: React.FC = () => {
             <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs">
               <ReadOnlyField label="Phone" value={currentUser.phone} />
               <ReadOnlyField label="City" value={currentUser.city} />
-              <ReadOnlyField label="Blood Group" value={currentUser.bloodGroup} />
+              {/* FIX(m11): blood group is a student/parent field — asking a
+                  teacher or an institution admin for it is meaningless. */}
+              {(role === 'student' || role === 'parent') && (
+                <ReadOnlyField label="Blood Group" value={currentUser.bloodGroup} />
+              )}
 
               {role === 'student' && (
                 <>
@@ -847,7 +876,7 @@ export const ProfileModal: React.FC = () => {
               )}
             </div>
 
-            /* ---- Derived, read-only summaries ---- */
+            {/* ---- Derived, read-only summaries ---- */}
             <div className="mt-3 space-y-3">
               {role === 'student' && (
                 <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
@@ -1006,21 +1035,29 @@ export const ProfileModal: React.FC = () => {
                     onChange={(e) => set('city', e.target.value)}
                   />
                 </div>
-                <div>
-                  <label htmlFor="profile-field-4" className={labelCls}>Blood Group</label>
-                  <select id="profile-field-4"
-                    className={inputCls}
-                    value={draft.bloodGroup || ''}
-                    onChange={(e) => set('bloodGroup', e.target.value)}
-                  >
-                    <option value="">Not set</option>
-                    {BLOOD_GROUPS.map((b) => (
-                      <option key={b} value={b}>
-                        {b}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                {/* FIX(m11): this was className={... : 'hidden'} — CSS hid the box
+                    but the label and select stayed in the DOM, so the field was
+                    still in the document for anything reading text (and still
+                    shipped for faculty/admins). The read-only view above already
+                    renders it conditionally; do the same here so a teacher is
+                    never handed a Blood Group field at all. */}
+                {(role === 'student' || role === 'parent') && (
+                  <div>
+                    <label htmlFor="profile-field-4" className={labelCls}>Blood Group</label>
+                    <select id="profile-field-4"
+                      className={inputCls}
+                      value={draft.bloodGroup || ''}
+                      onChange={(e) => set('bloodGroup', e.target.value)}
+                    >
+                      <option value="">Not set</option>
+                      {BLOOD_GROUPS.map((b) => (
+                        <option key={b} value={b}>
+                          {b}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
               </div>
 
               {role === 'student' && (
@@ -1091,15 +1128,72 @@ export const ProfileModal: React.FC = () => {
                 </div>
               )}
 
-              {isParent && (
+              {(isParent || isTeacher) && (
                 <div>
                   <label className={labelCls}>Notification Preferences</label>
                   <div className="space-y-1.5">
-                    {([
-                      ['testScore', 'Test score published'],
-                      ['linkUpdates', 'Link requests accepted / declined'],
-                      ['doubtRaised', 'Child raised a doubt'],
-                    ] as const).map(([key, text]) => {
+                    {/* FIX(M14): this block was gated on `isParent` alone, so a
+                        teacher — the person who RECEIVES doubt alerts, parent
+                        messages and test-published events — had no notification
+                        controls whatsoever. Teachers get their own keys.
+
+                        The PARENT list is main's, not the pre-merge one: main
+                        swapped the dead `lowAttendance` key for `linkUpdates`.
+                        That swap is correct — notifyParentEvent's kind union is
+                        'testScore' | 'linkUpdates' | 'doubtRaised', so nothing
+                        ever consulted a parent's lowAttendance pref, while
+                        linkUpdates genuinely fires on "Child linked!" and "Link
+                        request declined". Resurrecting it here would put a
+                        control back that gates no notification at all.
+                        `lowAttendance` stays in the TEACHER list, where "low
+                        attendance in my batch" is the teacher's own concern. */}
+                    {/* M14 (REVISED after the merge): teachers were originally
+                        omitted from this section entirely, which was worth
+                        fixing — but the first attempt gave them four WORKING
+                        toggles, and nothing in the app reads a teacher's
+                        notificationPrefs. The only consumer is notifyParentEvent,
+                        which gates the PARENT's own profile, so parentMessage,
+                        testPublished, lowAttendance and doubtRaised have zero
+                        non-UI references. Those switches were therefore placebos:
+                        they flipped, saved, and changed no behaviour — precisely
+                        what NH2 removed for parents ("the old placebo switch that
+                        silently did nothing when flipped").
+
+                        So teachers now get the same honest treatment NH2 uses:
+                        the alerts they would plausibly want are listed, disabled,
+                        with a title saying why. Seeing a planned alert beats
+                        either silence or a switch that lies. The working
+                        branch below is therefore parent-only, which is also
+                        what base and main both had. */}
+                    {isTeacher
+                      ? ([
+                          ['doubtRaised', 'A student raised a doubt'],
+                          ['parentMessage', 'A parent messaged me'],
+                          ['testPublished', 'My test was published to a batch'],
+                          ['lowAttendance', 'Low attendance in my batch'],
+                        ] as const).map(([key, text]) => (
+                          <label
+                            key={key}
+                            className="flex cursor-not-allowed items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2 opacity-60"
+                            title="Teacher alerts are not wired yet — nothing reads this preference, so it cannot fire until the app notifies teachers."
+                          >
+                            <span className="text-slate-400">
+                              {text} <span className="text-[10px]">(coming soon)</span>
+                            </span>
+                            <input
+                              type="checkbox"
+                              className="h-4 w-4 accent-blue-500"
+                              checked={false}
+                              disabled
+                              aria-label={`${text} (unavailable — teacher alerts are not wired yet)`}
+                            />
+                          </label>
+                        ))
+                      : ([
+                          ['testScore', 'Test score published'],
+                          ['linkUpdates', 'Link requests accepted / declined'],
+                          ['doubtRaised', 'Child raised a doubt'],
+                        ] as const).map(([key, text]) => {
                       // Absent means "on", so accounts created before this field
                       // existed keep getting every alert.
                       const on = draft.notificationPrefs?.[key] !== false;
@@ -1129,7 +1223,10 @@ export const ProfileModal: React.FC = () => {
                     {/* NH2: no attendance data source exists anywhere in the app,
                         so a working toggle is impossible — shown disabled and
                         labelled instead of the old placebo switch that silently
-                        did nothing when flipped. */}
+                        did nothing when flipped. Parent-only: this row was written
+                        for the parent block, and the teacher list above already
+                        carries its own disabled attendance row. */}
+                    {isParent && (
                     <label
                       className="flex cursor-not-allowed items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2 opacity-60"
                       title="Attendance tracking is not available yet — this alert cannot fire until the app records attendance."
@@ -1145,6 +1242,7 @@ export const ProfileModal: React.FC = () => {
                         aria-label="Low attendance alert (unavailable — no attendance data yet)"
                       />
                     </label>
+                    )}
                   </div>
                 </div>
               )}
@@ -1880,7 +1978,10 @@ export const ProfileModal: React.FC = () => {
               className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
             >
               <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
-              Switch Role
+              {/* FIX(M11): "Switch Role" implied the account's role changes. It
+                  opens the preview sheet, which only swaps the session lens and
+                  now asks for confirmation on a real account. */}
+              Preview another persona
             </button>
           )}
           <button

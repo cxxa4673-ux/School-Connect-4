@@ -376,7 +376,8 @@ describe('ProfileModal', () => {
     });
   });
 
-  // ---- Account actions: Sign Out for everyone; Switch Role only where it
+  // ---- Account actions: Sign Out for everyone; the role PREVIEW control only
+  // where it
   //      actually works — local mode (no Supabase backend). In Supabase mode
   //      the control is hidden, so no dead button exists. ----
   describe('account actions', () => {
@@ -398,30 +399,30 @@ describe('ProfileModal', () => {
       expect(state.logoutAccount).toHaveBeenCalledTimes(1);
     });
 
-    it('shows Switch Role to any signed-in user in local mode', () => {
+    it('shows the role-preview control to any signed-in user in local mode', () => {
       state.storageMode = 'local';
       openFor('student');
-      expect(screen.getByText('Switch Role')).toBeTruthy();
+      expect(screen.getByText('Preview another persona')).toBeTruthy();
     });
 
-    it('hides Switch Role from every user in Supabase mode (role is bound to the account)', () => {
+    it('hides the role-preview control from every user in Supabase mode (role is bound to the account)', () => {
       state.storageMode = 'supabase';
       openFor('student');
-      expect(screen.queryByText('Switch Role')).toBeNull();
+      expect(screen.queryByText('Preview another persona')).toBeNull();
       // Sign Out stays available either way.
       expect(screen.getByText('Sign Out')).toBeTruthy();
     });
 
-    it('shows Switch Role to an admin in local mode', () => {
+    it('shows the role-preview control to an admin in local mode', () => {
       state.storageMode = 'local';
       openFor('institution_admin');
-      expect(screen.getByText('Switch Role')).toBeTruthy();
+      expect(screen.getByText('Preview another persona')).toBeTruthy();
     });
 
-    it('Switch Role closes the profile and opens the role sheet', () => {
+    it('the role-preview control closes the profile and opens the role sheet', () => {
       state.storageMode = 'local';
       openFor('institution_admin');
-      fireEvent.click(screen.getByText('Switch Role'));
+      fireEvent.click(screen.getByText('Preview another persona'));
       expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(false);
       expect(state.setIsRoleSheetOpen).toHaveBeenCalledWith(true);
     });

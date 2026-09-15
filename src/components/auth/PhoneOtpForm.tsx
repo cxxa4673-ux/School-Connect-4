@@ -261,7 +261,14 @@ export const PhoneOtpForm: React.FC<{
 
           {/* No channel could text anywhere on this deployment → a retry alone
               is a dead end. Visitors still just see the error above; the owner
-              gets the exact fix-path in a collapsed panel below. */}
+              gets the exact fix-path in a collapsed panel below.
+              NOTE: this is deliberately NOT behind the dev gate — see the
+              allowlist entry in devTextHidden.test.tsx. When no SMS channel
+              works at all, the person staring at a dead login form on a
+              self-hosted deployment IS the owner, and a guide that hides the
+              exact env-var names is useless. The visitor-facing sentence above
+              stays sanitized and the raw error never renders
+              (smsDeadEnd.test.tsx pins both). */}
           {otp.sendUnavailable && <SmsOwnerSetup />}
 
           <button
