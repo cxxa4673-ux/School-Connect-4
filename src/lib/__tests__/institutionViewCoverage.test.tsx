@@ -21,6 +21,7 @@
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { screen, cleanup, waitFor, fireEvent, act } from '@testing-library/react';
+import { clearStoredServerSession } from '../../lib/appSessionClient';
 
 vi.mock('../../services/analytics', () => ({ trackEvent: vi.fn(), initAnalytics: vi.fn() }));
 vi.stubEnv('VITE_SUPABASE_URL', '');
@@ -91,6 +92,12 @@ const INSTITUTION_VIEWS: Array<{ view: AppView; marker: RegExp }> = [
 beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
+  // `appSessionClient` keeps an in-memory copy of the server session so a
+  // storage-blocked tab still authenticates (`current()` falls back to it), so
+  // wiping storage alone can leave the previous test's account signed in.
+  // Production is unaffected: sign-out routes through the same clear
+  // (src/services/authService.ts).
+  clearStoredServerSession();
   window.history.replaceState({}, '', '/');
   cleanPdfArtifacts();
   errs.length = 0;
@@ -134,8 +141,17 @@ describe('institution_admin — deep links render the screen they name', () => {
 
     for (const { view, marker } of INSTITUTION_VIEWS) {
       await goToView(view);
+      // What must hold is the SECURITY property: the campus screen never
+      // renders. How the app says "no" is a UX choice that has changed twice —
+      // App.tsx used to render its own 404 for another role's view, and the
+      // guarded setCurrentView in AppContext (F2) now rewrites a disallowed
+      // deep link to the role's own home. Accept either; reject anything else.
       await waitFor(
-        () => expect(document.body.textContent).toMatch(/404 · Page not found/),
+        () => {
+          const text = document.body.textContent || '';
+          const denied = /404 · Page not found/.test(text) || ROLE_MARKER.teacher.test(text);
+          expect(denied, `teacher was stranded on "${view}": ${text.slice(0, 120)}`).toBe(true);
+        },
         { timeout: 15000 }
       );
       expect(document.body.textContent, `teacher was allowed into "${view}"`).not.toMatch(marker);
