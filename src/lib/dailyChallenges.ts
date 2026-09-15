@@ -141,9 +141,24 @@ function pomodoroToday(): { minutes: number; earlyBird: boolean } {
   try {
     const raw = localStorage.getItem('sc_pomodoro_stats');
     if (!raw) return { minutes: 0, earlyBird: false };
-    const stats = JSON.parse(raw) as Record<string, { pomodoros: number; minutes: number }>;
+    const stats = JSON.parse(raw) as Record<
+      string,
+      { pomodoros?: number; minutes?: number; firstHour?: number }
+    >;
     const today = stats[todayKey()];
-    return { minutes: today?.minutes || 0, earlyBird: (today?.minutes || 0) > 0 && new Date().getHours() < 9 };
+    const minutes =
+      typeof today?.minutes === 'number' && Number.isFinite(today.minutes) ? today.minutes : 0;
+    // Judged by WHEN the session happened (StudyTimer stores the hour of the
+    // day's first completed pomodoro), not by the hour the widget happens to be
+    // rendered — otherwise the reward silently vanished after 9 AM.
+    const firstHour = today?.firstHour;
+    const earlyBird =
+      minutes > 0 &&
+      typeof firstHour === 'number' &&
+      Number.isFinite(firstHour) &&
+      firstHour >= 0 &&
+      firstHour < 9;
+    return { minutes, earlyBird };
   } catch {
     return { minutes: 0, earlyBird: false };
   }

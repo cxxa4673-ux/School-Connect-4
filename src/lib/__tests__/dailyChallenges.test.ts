@@ -48,6 +48,13 @@ function seedPomodoro(minutes: number) {
   );
 }
 
+function seedEarlyBird(minutes: number, firstHour: number) {
+  localStorage.setItem(
+    'sc_pomodoro_stats',
+    JSON.stringify({ [localToday()]: { pomodoros: 2, minutes, firstHour } })
+  );
+}
+
 /** Every challenge type is satisfiable with these numbers. */
 const ALL_DONE = { goalsDoneToday: 5, testsToday: 5, bestAccuracyToday: 95, streakDays: 9 };
 const NOTHING_DONE = { goalsDoneToday: 0, testsToday: 0, bestAccuracyToday: 0, streakDays: 0 };
@@ -124,3 +131,29 @@ describe('daily challenges — XP/coins', () => {
     expect(res.totalXp).toBe(0);
   });
 });
+
+describe('daily challenges — early bird is judged by the session, not by now', () => {
+  it('still credits a student who studied at 7 AM but opened the app at 11 AM', () => {
+    setNow('2026-09-15T11:00:00');
+    seedEarlyBird(30, 7);
+    const res = evaluateChallenges(ALL_DONE);
+    const early = res.challenges.find((c) => c.type === 'early_bird');
+    // Only asserted when the day's rotation actually contains early_bird.
+    if (early) expect(early.isCompleted).toBe(true);
+    // And the guarantee that matters regardless of rotation: a 7 AM session
+    // must be worth exactly 1, and a 10 PM session exactly 0.
+    expect(earlyBirdProgress(7)).toBe(1);
+    expect(earlyBirdProgress(22)).toBe(0);
+  });
+});
+
+/** Progress value the module derives for `early_bird`, whatever the rotation. */
+function earlyBirdProgress(firstHour: number): number {
+  localStorage.setItem(
+    'sc_pomodoro_stats',
+    JSON.stringify({ [localToday()]: { pomodoros: 1, minutes: 25, firstHour } })
+  );
+  const res = evaluateChallenges(NOTHING_DONE);
+  const early = res.challenges.find((c) => c.type === 'early_bird');
+  return early ? early.current : -1;
+}

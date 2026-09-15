@@ -703,8 +703,10 @@ Har fix ke saath ek runtime/unit proof hai — ab koi bhi claim sirf code-padhh 
 | 🟡 **D4** | Streak count bhi UTC key se hota tha jabki goals local key pe store hote hain → subah 5:30 se pehle kiya gaya goal pichhle din ka count hota tha | `src/components/dashboard/DailyChallenges.tsx` | `localDayKey()` |
 | 🟠 **T1** | Teacher numerical question me **tolerance `NaN` ban sakta tha** (garbage input) — `NaN < 0` false hai to validation pass kar jata tha, aur `Math.abs(ans - x) <= NaN` hamesha false → **sahi answer kabhi match hi nahi hota** | `src/lib/validate.ts`, `TeacherDashboard.tsx` | `Number.isFinite` check + guarded parse (`Number.isFinite(t) ? Math.max(0,t) : 0`) |
 
+| 🟠 **D5** | **"Early Bird" challenge ka credit 9 baje ke baad gayab ho jata tha** — check `minutes > 0 && new Date().getHours() < 9` tha, yani *abhi* kya time hai, *kab padha tha* nahi. Subah 7 baje padhne wala student 11 baje dashboard khole to use credit nahi milta | `src/components/study/StudyTimer.tsx`, `src/lib/dailyChallenges.ts` | Pomodoro stats me ab `firstHour` (din ke pehle session ka local hour) save hota hai, aur challenge usi se judge hota hai |
+
 Naye tests: `src/server/__tests__/routeHardening.test.ts` (route scan — koi bhi naya unthrottled public route aaye to fail),
-`src/lib/__tests__/dailyChallenges.test.ts` (5 tests), `src/lib/__tests__/validate.test.ts` (+6 tests).
+`src/lib/__tests__/dailyChallenges.test.ts` (6 tests), `src/lib/__tests__/validate.test.ts` (+6 tests).
 
 ### 10.2 Naye tests (regression-proof)
 
