@@ -5,6 +5,7 @@ import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationC
 import { AudioPlayerBubble } from './AudioPlayerBubble';
 import { MediaLightboxModal } from './MediaLightboxModal';
 import { refreshUploadUrl, uploadChatFile, validateUploadFile } from '../../services/uploadService';
+import { PLACEHOLDER_IMAGE } from '../../lib/remoteImageFallback';
 import { displayError } from '../../lib/userFacingError';
 import { AddClassmateModal } from './AddClassmateModal';
 import { AddTeacherModal } from './AddTeacherModal';
@@ -1664,7 +1665,7 @@ export const DoubtChatSystem: React.FC = () => {
                                       className="cursor-pointer relative rounded-xl overflow-hidden border border-slate-700 bg-slate-950 group/vid"
                                     >
                                       <img
-                                        src={att.previewUrl || 'https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=500&auto=format&fit=crop&q=80'}
+                                        src={att.previewUrl || PLACEHOLDER_IMAGE}
                                         alt={att.title}
                                         className="h-36 w-full object-cover opacity-70 group-hover/vid:opacity-90 transition-opacity"
                                         referrerPolicy="no-referrer"

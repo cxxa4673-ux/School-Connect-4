@@ -199,6 +199,13 @@ export const AuthCard: React.FC = () => {
       setError('Enter your full name.');
       return;
     }
+    // QA-STU-02: check the policy BEFORE the request. `minLength` only stops a
+    // 5-character typo; "abcdefgh" passes both the label and the field, and used
+    // to travel to the service and come back as a red error after the spinner.
+    if (!strength.valid) {
+      setError(strength.message);
+      return;
+    }
     if (mode === 'signup' && password !== confirm) {
       setError('Passwords do not match.');
       return;
@@ -284,8 +291,12 @@ export const AuthCard: React.FC = () => {
   const handleReset = async (e: React.FormEvent) => {
     e.preventDefault();
     clearMessages();
-    if (newPassword.length < 6) {
-      setError('The new password needs at least 6 characters.');
+    // QA-STU-03: the reset form promised 6 characters while the server's reset
+    // handler enforces validatePassword (8 + letter + digit) — so the promise was
+    // a dead end at the last step. One policy, one message.
+    const resetCheck = validatePassword(newPassword);
+    if (!resetCheck.valid) {
+      setError(resetCheck.message);
       return;
     }
     setBusy('form');
@@ -655,7 +666,11 @@ export const AuthCard: React.FC = () => {
             </div>
             {mode === 'signup' && (
               <p className={`text-[11px] mt-1 ${password && !strength.valid ? 'text-amber-300' : 'text-slate-500'}`}>
-                {password ? (strength.valid ? 'Strong enough.' : strength.message) : 'At least 6 characters.'}
+                {password
+                  ? (strength.valid ? 'Strong enough.' : strength.message)
+                  // QA-STU-02: the label said 8 while this hint promised 6 — the
+                  // empty-state copy now states the one real policy.
+                  : 'At least 8 characters, with a letter and a number.'}
               </p>
             )}
           </div>

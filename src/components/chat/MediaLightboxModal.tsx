@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, ZoomIn, ZoomOut, Play, Pause } from 'lucide-react';
 import { ChatAttachment } from '../../types';
+import { PLACEHOLDER_IMAGE } from '../../lib/remoteImageFallback';
 
 interface MediaLightboxModalProps {
   attachment: ChatAttachment;
@@ -87,7 +88,7 @@ export const MediaLightboxModal: React.FC<MediaLightboxModalProps> = ({ attachme
         {attachment.type === 'video' && (
           <div className="relative w-full max-w-2xl aspect-video rounded-xl overflow-hidden bg-black shadow-2xl flex flex-col items-center justify-center group">
             <img
-              src={attachment.previewUrl || 'https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=800&auto=format&fit=crop&q=80'}
+              src={attachment.previewUrl || PLACEHOLDER_IMAGE}
               alt={attachment.title}
               className="w-full h-full object-cover opacity-80"
               referrerPolicy="no-referrer"

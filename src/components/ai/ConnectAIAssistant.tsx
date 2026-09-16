@@ -35,6 +35,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { learnerAiContext } from '../../lib/studyKit';
+import { resolveAiAction, type ResolvedAiAction } from '../../lib/aiActions';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { getStorageMode } from '../../lib/config';
 import { findLocalProfileBySchoolConnectId, patchLocalProfileById } from '../../services/authService';
@@ -50,6 +51,7 @@ export const ConnectAIAssistant: React.FC = () => {
     currentUser,
     currentExam,
     setCurrentExam,
+    setCurrentView,
     currentView,
     testAttempts,
     launchAIBoosterPractice,
@@ -222,8 +224,17 @@ export const ConnectAIAssistant: React.FC = () => {
       showNotice('Please select an image file (PNG, JPG, WEBP).');
       return;
     }
-    if (file.size > 10 * 1024 * 1024) {
-      showNotice('Image size exceeds 10MB limit. Please upload a smaller photo.');
+    // QA-STU-05 (2026-09-14 student sweep): the cap used to be 10 MB, exactly
+    // what `express.json({ limit: '10mb' })` (server.ts:312) allows as JSON —
+    // but the image is sent BASE64 inside that JSON, which inflates it by ~4/3.
+    // So any photo over ~7.5 MB was accepted here and then died at the transport
+    // as an HTML 413 page pasted into the chat. Cap it where the transport
+    // actually breaks, and say why.
+    const MAX_INLINE_IMAGE_BYTES = Math.floor((10 * 1024 * 1024 * 3) / 4) - 128 * 1024; // ~7.4 MB
+    if (file.size > MAX_INLINE_IMAGE_BYTES) {
+      showNotice(
+        `That image is ${(file.size / 1024 / 1024).toFixed(1)} MB. Attachments are sent base64-encoded, so keep it under ${(MAX_INLINE_IMAGE_BYTES / 1024 / 1024).toFixed(0)} MB — or send it in your doubt chat, where uploads are not limited this way.`
+      );
       return;
     }
 
@@ -268,6 +279,27 @@ export const ConnectAIAssistant: React.FC = () => {
   };
 
   // Robust text-to-speech with fallback if speechSynthesis is unavailable.
+  /**
+   * QA-STU-16 (2026-09-14 student sweep): the API ships `suggestedActions` with
+   * its replies (18 action names across `server.ts`, 2 on the greeting) and NO
+   * component used to read the field — so the quick-actions the server bothered
+   * to compute were invisible payload. They now render as chips, and only when
+   * `resolveAiAction` finds a destination the signed-in role may actually open:
+   * an advertised button the router would bounce is worse than no button.
+   */
+  const handleSuggestedAction = (resolved: ResolvedAiAction) => {
+    if (!resolved) return;
+    if (resolved.kind === 'run') {
+      if (resolved.run === 'formula-sheet') launchAIFormulaSheet();
+      return;
+    }
+    setCurrentView(resolved.view);
+    // The panel is a floating overlay: navigating underneath it without closing
+    // it would leave the student looking at the assistant on top of their new
+    // screen, which reads as "the button did nothing".
+    setIsAIAssistantOpen(false);
+  };
+
   const handleSpeakMessage = (msgId: string, text: string) => {
     if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
       showNotice('Voice playback is not supported on this browser/device.');
@@ -1216,6 +1248,27 @@ export const ConnectAIAssistant: React.FC = () => {
                           <div className="select-text font-normal leading-relaxed text-xs sm:text-sm">
                             <CleanMessageContent text={msg.text} />
                           </div>
+
+                          {!isUser && (msg.suggestedActions?.length ?? 0) > 0 && (
+                            <div className="flex flex-wrap gap-1.5 pt-2" data-ai-suggestions>
+                              {msg.suggestedActions!.slice(0, 3).map((act) => {
+                                const resolved = resolveAiAction(act.action, currentUser?.role);
+                                if (!resolved) return null;
+                                return (
+                                  <button
+                                    key={`${msg.id}-${act.action}`}
+                                    type="button"
+                                    data-ai-action={act.action}
+                                    onClick={() => handleSuggestedAction(resolved)}
+                                    className="inline-flex items-center gap-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[10px] font-bold text-cyan-700 transition hover:bg-cyan-500/25 dark:text-cyan-300"
+                                  >
+                                    <Zap className="w-3 h-3" />
+                                    {act.label}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
 
                           {!isUser && (
                             <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-400">

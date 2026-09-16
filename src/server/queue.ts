@@ -42,6 +42,16 @@ class JobQueue {
   private handlers = new Map<string, JobHandler>();
   private pending: Job[] = [];
   private draining = false;
+  /**
+   * Jobs that are neither in `pending` nor finished — they are parked in a retry
+   * backoff timer. They MUST be counted (see `getStats`/`flush`): a job waiting
+   * on a 250 ms retry used to look like an idle queue, so shutdown returned
+   * "Job queue flushed" while dropping the receipt email / upload audit row that
+   * was about to run, and /api/health under-reported the backlog.
+   */
+  private deferred = 0;
+  /** Jobs currently inside a handler (not queued, not parked) — still unfinished. */
+  private active = 0;
   private stats: JobStats = { enqueued: 0, completed: 0, failed: 0, pending: 0 };
 
   /** Register a named handler. Called at startup, before any `enqueue`. */
@@ -115,6 +125,7 @@ class JobQueue {
           continue;
         }
 
+        this.active += 1;
         try {
           await handler(job.payload);
           this.stats.completed++;
@@ -124,15 +135,24 @@ class JobQueue {
           if (job.attempts < MAX_ATTEMPTS) {
             const delayMs = 250 * 2 ** (job.attempts - 1);
             console.warn(`[jobQueue] "${job.name}" failed (attempt ${job.attempts}); retrying in ${delayMs}ms`);
-            setTimeout(() => {
+            this.deferred += 1;
+            // unref(): a backoff timer must not be the reason a short-lived
+            // process (a serverless function, a test run) stays alive.
+            (setTimeout as unknown as (cb: () => void, ms: number) => { unref?: () => void })(() => {
+              this.deferred -= 1;
               this.pending.push(job);
               void this.drain();
-            }, delayMs);
+            }, delayMs).unref?.();
           } else {
             this.stats.failed++;
             this.stats.pending--;
             console.error(`[jobQueue] "${job.name}" failed after ${MAX_ATTEMPTS} attempts:`, err);
           }
+        } finally {
+          // `finally`, not the success path: `active` has to drop whether the
+          // handler resolved, rejected into a retry, or never settles at all
+          // (flush's deadline is what frees shutdown in that last case).
+          this.active -= 1;
         }
       }
     } finally {
@@ -147,7 +167,8 @@ class JobQueue {
    * how many are waiting. Useful for monitoring whether the queue is healthy.
    */
   getStats(): JobStats {
-    return { ...this.stats, pending: this.pending.length };
+    // `pending` is the backlog as seen from outside: queued + retry-parked.
+    return { ...this.stats, pending: this.pending.length + this.deferred };
   }
 
   /**
@@ -157,16 +178,33 @@ class JobQueue {
    * attempted (success or final failure). Returns the number of jobs that were
    * processed.
    */
-  async flush(): Promise<number> {
-    const count = this.pending.length;
-    if (count === 0) return 0;
+  async flush(maxWaitMs = 5_000): Promise<number> {
+    const settledAt = () => this.stats.completed + this.stats.failed;
+    const start = settledAt();
+    const deadline = Date.now() + Math.max(0, maxWaitMs);
 
-    // Wait for the current drain to finish, then flush again if new jobs
-    // were enqueued during the drain.
-    while (this.pending.length > 0 || this.draining) {
-      await new Promise((resolve) => setTimeout(resolve, 10));
+    // Wait for the queue AND for anything parked in a retry backoff — see
+    // `deferred`. Bounded on purpose: `gracefulShutdown` gives us 10 s before it
+    // force-exits, and a hung handler (a mail provider that never answers) must
+    // not be the reason the process is SIGKILLed with in-flight requests still
+    // open; it must log what it is leaving behind instead.
+    while (
+      (this.pending.length > 0 || this.deferred > 0 || this.active > 0 || this.draining) &&
+      Date.now() < deadline
+    ) {
+      await new Promise((r) => setTimeout(r, 10));
     }
-    return count;
+
+    // In-flight counts too: a handler stuck on a mail provider that never
+    // answers is exactly the job a deployer needs to hear about at shutdown.
+    const stranded = this.pending.length + this.deferred + this.active;
+    if (stranded > 0) {
+      console.warn(
+        `[jobQueue] flush timed out after ${maxWaitMs}ms with ${stranded} job(s) unfinished ` +
+        `(${this.pending.length} queued, ${this.deferred} retrying, ${this.active} in flight) — they will not run`
+      );
+    }
+    return settledAt() - start;
   }
 }
 

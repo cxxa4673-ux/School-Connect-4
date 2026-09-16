@@ -2303,6 +2303,13 @@ export async function confirmContactLink(kind: 'email' | 'phone', raw: string, c
 
 /** Change the signed-in user's password. */
 export async function updatePassword(newPassword: string): Promise<{ ok: boolean; error?: string }> {
+  // QA-STU-03: the policy belongs to the SERVICE, not to whichever form called
+  // it. Both local mode (which just re-hashes the string) and Supabase (whose
+  // project config may allow 6 chars) used to accept anything a UI let through,
+  // so an account could end up with a password the app itself refuses to create.
+  const check = validatePassword(newPassword);
+  if (!check.valid) return { ok: false, error: check.message };
+
   if (getStorageMode() !== 'supabase') {
     // No server credential, but the local registry holds a digest — rotate it so
     // a "changed" password is not silently ignored on the next sign-in.

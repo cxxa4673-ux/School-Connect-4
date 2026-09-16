@@ -14,6 +14,8 @@ import {
 } from '../../services/authService';
 import { getStorageMode } from '../../lib/config';
 import { todaysGoals } from '../../lib/dailyGoals';
+import { validatePassword } from '../../lib/validate';
+import { normalizePhoneE164 } from '../../lib/phoneE164';
 import type {
   ExamType,
   Institution,
@@ -97,6 +99,8 @@ export const ProfileModal: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [instCodeInput, setInstCodeInput] = useState('');
   const [linkError, setLinkError] = useState('');
+  /** QA-STU-12: format feedback for the profile phone field, which had none. */
+  const [phoneError, setPhoneError] = useState('');
   const [linkSuccess, setLinkSuccess] = useState(false);
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   // Verification method the user picked for the deletion proof.
@@ -361,7 +365,33 @@ export const ProfileModal: React.FC = () => {
   };
 
   const handleSave = () => {
+    // (see the phone normalisation just below — it runs before anything is saved)
     if (!dirty) return;
+    // QA-STU-12: the field was labelled "10-digit mobile" and accepted `abc`;
+    // neither this modal, `updateUserProfile`, nor the local patch path validated
+    // it, so a phone like "98765" or "not-a-phone" got stored and then fed to the
+    // OTP senders (which need E.164). Normalise through the app's own helper and
+    // refuse the save with its message instead.
+    if (draft.phone !== editBase.current.profile.phone) {
+      const rawPhone = String(draft.phone || '').trim();
+      if (rawPhone) {
+        const phone = normalizePhoneE164(rawPhone);
+        if (!phone.ok) {
+          setPhoneError(phone.error);
+          return;
+        }
+        if (phone.value !== draft.phone) {
+          setPhoneError('');
+          setDraft((prev) => ({ ...prev, phone: phone.value }));
+          // Save the normalised value on the next tick of the same edit; writing
+          // "98765 43210" into a field the OTP layer has to dial is how accounts
+          // end up unreachable.
+          return;
+        }
+      }
+      setPhoneError('');
+    }
+
     const institutionChanged = isAdmin && JSON.stringify(instDraft) !== JSON.stringify(editBase.current.institution);
     if (institutionChanged) {
       const problem = validateInstitutionDraft();
@@ -404,8 +434,13 @@ export const ProfileModal: React.FC = () => {
     setPwError('');
     setPwSuccess('');
 
-    if (newPassword.length < 6) {
-      setPwError('Password must be at least 6 characters long.');
+    // QA-STU-03: the floor here was six characters — weaker than the policy the
+    // app uses to CREATE an account (validatePassword: 8+, with a letter and a
+    // digit), so "change password" could downgrade a credential the sign-up form
+    // would refuse. One policy, one message, from the same helper.
+    const pwCheck = validatePassword(newPassword);
+    if (!pwCheck.valid) {
+      setPwError(pwCheck.message);
       return;
     }
     if (newPassword !== confirmNewPassword) {
@@ -1024,8 +1059,19 @@ export const ProfileModal: React.FC = () => {
                     className={inputCls}
                     value={draft.phone || ''}
                     onChange={(e) => set('phone', e.target.value)}
-                    placeholder="10-digit mobile"
+                    placeholder="+91 98765 43210"
+                    inputMode="tel"
+                    onBlur={() => {
+                      const raw = String(draft.phone || '').trim();
+                      if (!raw) return;
+                      const phone = normalizePhoneE164(raw);
+                      if (phone.ok) { set('phone', phone.value); setPhoneError(''); }
+                      else setPhoneError(phone.error);
+                    }}
                   />
+                  {phoneError && (
+                    <p className="text-rose-400 text-[11px] mt-1" role="alert">{phoneError}</p>
+                  )}
                 </div>
                 <div>
                   <label htmlFor="profile-field-3" className={labelCls}>City</label>

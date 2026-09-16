@@ -73,7 +73,11 @@ import {
   hasAnyAiProvider,
 } from './src/server/aiProvider';
 import { jobQueue } from './src/server/queue';
-import { requestTimeout, extendTimeout } from './src/server/requestTimeout';
+// Only `requestTimeout()` is imported on purpose: the per-route `extendTimeout()`
+// helper cannot work here (this middleware is mounted on `/api/` long before the
+// routes register), so the slow-route budgets live in `LONG_RUNNING_PATHS`.
+// See QA-STU-18 in `QA_STUDENT_REPORT.md`.
+import { requestTimeout } from './src/server/requestTimeout';
 import { setupGracefulShutdown } from './src/server/gracefulShutdown';
 import { normalizeExplanation, normalizeProgressReport, normalizeRevisionPlan } from './src/server/aiResponse';
 import { validate, purchaseBodyDto, type PurchaseBody } from './src/server/validation';
@@ -312,8 +316,11 @@ const cleanObject = (obj: any): any => {
   return clean;
 };
 
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+// The single number both parsers and the 413 message below use, so the promise
+// the client gets cannot drift from the limit actually enforced (QA-STU-05).
+const JSON_BODY_LIMIT_MB = 10;
+app.use(express.json({ limit: `${JSON_BODY_LIMIT_MB}mb` }));
+app.use(express.urlencoded({ extended: true, limit: `${JSON_BODY_LIMIT_MB}mb` }));
 app.use((req: Request, _res: Response, next: NextFunction) => {
   if (req.body && typeof req.body === 'object') {
     req.body = cleanObject(req.body);
@@ -4109,9 +4116,15 @@ app.post('/api/auth/resend-verification', authMailLimiter, async (req: Request, 
       });
     }
     if (resendError) {
+      // QA-STU-04 (2026-09-14 student sweep): echoing the upstream text made this
+      // a free registration oracle — "User with an account does not exist for
+      // this email address" against any other wording tells a script whether an
+      // email is signed up. The status stays honest (502: nothing was sent); the
+      // WHY belongs in the log, where a deployer reads it.
+      console.warn(`[resend-verification] upstream refused a resend: ${resendError}`);
       return res.status(502).json({
         ok: false,
-        error: `Supabase refused to resend the verification email: ${resendError}`,
+        error: 'We could not resend that verification email right now. Please try again in a minute.',
       });
     }
 
@@ -6339,6 +6352,41 @@ jobQueue.register(
 
 
 // 7. Connect AI Chat endpoint
+/**
+ * QA-STU-06 (2026-09-14 student sweep) — the ONE honest reply for "an image
+ * arrived and nothing could read it".
+ *
+ * There used to be six answers to that situation (three in the `withoutProvider()`
+ * fallback, three more where `aiGuard` served its own cache/budget fallback). All
+ * of them claimed "I have reviewed your uploaded question" and then produced a
+ * numbered anatomy — Concept Identification, Governing Formula, Step-by-Step
+ * Approach — that no provider had generated, because nothing could see the file;
+ * the last three did not even carry a disclaimer. For a teenager revising for
+ * JEE/NEET a confident invented method is worse than no answer, so this replaces
+ * the whole family with what is TRUE (the photo is stored, nobody interpreted it)
+ * and what WORKS (a human, or the PYQ archive — neither needs a key).
+ *
+ * The sentence in `head` below is the honesty marker `apiResponseBody.test.ts`
+ * counts across `server.ts` — keep it verbatim, and do not quote it in another
+ * comment: that test counts occurrences in the file's text, so a docstring that
+ * repeats it changes the tally without any reply changing.
+ */
+function imageNotReadableReply(
+  role: string,
+  ctx: { subject?: string; batchName?: string; childName?: string; targetExam?: string }
+): string {
+  const exam = ctx.targetExam || 'your target exam';
+  const head = '📸 **Image received — but I could not read it**\n\nAI vision is not available on this server right now, so the photo you uploaded was **not analysed**. I will not guess at what the question says — a confident wrong method costs marks.';
+  if (role === 'teacher') {
+    const scope = [ctx.subject, ctx.batchName].filter(Boolean).join(' · ');
+    return head + '\n\n' + (scope ? `For ${scope}: ` : 'For a class doubt: ') + 'open **Student Doubts Queue** and answer it there — a student who reads a fabricated "analysis" of their own diagram learns the wrong method twice.';
+  }
+  if (role === 'parent') {
+    return head.replace('the photo you uploaded', 'that photo') + '\n\nTo see how **' + (ctx.childName || 'your child') + '** is actually doing, the reports their teacher shares are the reliable source.';
+  }
+  return head + '\n\nWhat works right now:\n• **Ask a teacher** — send the same photo in your doubt chat and you get a human solution.\n• **Practise the same topic** — the PYQ archive for ' + exam + ' needs no setup to use.';
+}
+
 app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
   try {
     const rawMessage = req.body?.message;
@@ -6440,7 +6488,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
       if (hasImage) {
         if (role === 'teacher') {
           return {
-            reply: `📸 **[Class Question Image Analyzed for Faculty]**\n\nI have reviewed the uploaded question for **${subject} (${batchName})**:\n\n1. **Core Syllabus Classification**: ${subject} — ${targetExam} syllabus.\n2. **Pedagogical Breakdown**: Tests multi-step derivation and boundary condition recognition.\n3. **Key Student Pitfalls**: Students commonly commit algebraic/sign errors in the second step.\n4. **Recommended Homework Action**: You can include this in tomorrow's DPP or create a 3-question variant drill for your batch.\n\n*(AI vision is not available on this server right now, so this is general teaching guidance for the topic — not a reading of your uploaded image.)*`,
+            reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
             source: 'fallback',
             suggestedActions: [
               { label: 'Create 3 Variants for Batch', action: 'OPEN_CREATE_TEST' },
@@ -6450,7 +6498,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
         }
         if (role === 'parent') {
           return {
-            reply: `📸 **[Image Received — Problem Review for Parent]**\n\nI have reviewed this question that **${childName}** is practicing for **${targetExam}**:\n\n• **Subject & Level**: High-yield problem in ${targetExam} syllabus.\n• **Difficulty**: Moderate-to-Advanced numerical.\n• **Parent Guidance**: If ${childName} finds this challenging, reassuring them that multi-concept questions take 2–3 attempts is normal. They can practice similar problems in the AI Booster section.\n\n*(AI vision is not available on this server right now, so this is general guidance — not a reading of the uploaded image.)*`,
+            reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
             source: 'fallback',
             suggestedActions: [
               { label: "View Child's Report Card", action: 'OPEN_PARENT_REPORTS' },
@@ -6459,7 +6507,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
           };
         }
         return {
-          reply: `📸 **[Image Received & Analyzed]**\n\nI have reviewed your uploaded question for **${targetExam}**:\n\n1. **Concept Identification**: This problem evaluates core principles in ${targetExam} syllabus with dimensional and sign conventions.\n2. **Governing Formula**: Apply standard SI parameters and establish algebraic equations.\n3. **Step-by-Step Approach**: Simplify by resolving vectors/components or isolating the target variable.\n4. **Exam Pro-Tip**: In CBT exams, always cross-verify numerical units and boundary limits to eliminate incorrect options rapidly.\n\n*(AI vision is not available on this server right now, so this is general exam technique — not a worked solution of your uploaded image.)*`,
+          reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
           source: 'fallback',
           suggestedActions: [
             { label: 'Practice Similar PYQs', action: 'OPEN_PYQS' },
@@ -6629,7 +6677,7 @@ Key Objectives:
       if (hasImage) {
         if (role === 'teacher') {
           return res.json({
-            reply: `📸 **[Class Question Image Analyzed for Faculty]**\n\nI have reviewed the uploaded question for **${subject} (${batchName})**:\n\n1. **Core Concept**: Tests multi-step derivation and boundary condition recognition.\n2. **Student Pitfalls**: Students commonly commit algebraic/sign errors in step 2.\n3. **Recommended Homework Action**: You can include this in tomorrow's DPP or create a 3-question variant drill for your batch.\n\n*(Tip: Ask follow-up questions or request 3 numerical variants anytime!)*`,
+            reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
             source: 'fallback',
             suggestedActions: [
               { label: 'Create 3 Variants for Batch', action: 'OPEN_CREATE_TEST' },
@@ -6639,7 +6687,7 @@ Key Objectives:
         }
         if (role === 'parent') {
           return res.json({
-            reply: `📸 **[Image Received — Problem Review for Parent]**\n\nI have reviewed this question that **${childName}** is practicing for **${targetExam}**:\n\n• **Subject & Level**: High-yield problem in ${targetExam} syllabus.\n• **Difficulty**: Moderate-to-Advanced numerical.\n• **Parent Guidance**: If ${childName} finds this challenging, reassuring them that multi-concept questions take 2–3 attempts is normal. They can practice similar problems in the AI Booster section.\n\n*(Tip: Ask about ${childName}'s test schedule or score trends!)*`,
+            reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
             source: 'fallback',
             suggestedActions: [
               { label: "View Child's Report Card", action: 'OPEN_PARENT_REPORTS' },
@@ -6648,7 +6696,7 @@ Key Objectives:
           });
         }
         return res.json({
-          reply: `📸 **[Image Received & Solved]**\n\nI have processed your uploaded question for **${targetExam}**:\n\n1. **Core Concept**: Identifies target physical/chemical principles from your diagram.\n2. **Standard Formula**: Apply conservation laws or algebraic relations with standard SI units.\n3. **Step-by-step**: Isolate the variable and solve numerically.\n4. **Final Verification**: Ensure answer matches standard options.\n\n*(Tip: Ask follow-up questions or upload another problem anytime!)*`,
+          reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
           source: 'fallback',
           suggestedActions: [
             { label: 'Practice Similar PYQs', action: 'OPEN_PYQS' },
@@ -7319,6 +7367,22 @@ app.all('/api/*', (req: Request, res: Response) => {
 // over the size limit → 413, anything else multer-specific → 400.
 app.use((err: unknown, req: Request, res: Response, next: NextFunction) => {
   const code = (err as Error & { code?: string })?.code;
+  // QA-STU-05 (2026-09-14 student sweep): an oversized JSON body — a question
+  // photo inlined as base64 by the AI chat — never reached its route. Body
+  // parser threw `entity.too.large`, which fell through to the generic handler,
+  // so the client got a non-JSON error whose text `aiService` pasted into the
+  // student's chat bubble. Answer in the app's own JSON shape, with the number
+  // the client can act on. (The client caps inline images below this already —
+  // see ConnectAIAssistant — this is the honest second line.)
+  const bodyErr = err as Error & { type?: string; status?: number; statusCode?: number };
+  if (bodyErr?.type === 'entity.too.large' || bodyErr?.status === 413 || bodyErr?.statusCode === 413) {
+    next(
+      ApiError.payloadTooLarge(
+        `That request is larger than the ${JSON_BODY_LIMIT_MB} MB body limit. Attach a smaller image, or send it in your doubt chat where uploads are multipart (up to ${UPLOAD_MAX_MB} MB).`
+      )
+    );
+    return;
+  }
   if (code === 'INVALID_FILE_TYPE' || code === 'LIMIT_UNEXPECTED_FILE') {
     next(ApiError.badRequest((err as Error)?.message || 'That file is not allowed.'));
     return;

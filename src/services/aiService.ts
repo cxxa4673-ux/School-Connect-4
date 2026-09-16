@@ -69,6 +69,27 @@ import { authorizedFetch, explainAuthFailure } from './serverAuth';
 import { deadlineSignal, describeNetworkError, DEFAULT_AI_TIMEOUT_MS } from './requestDeadline';
 
 
+/**
+ * The request never reached (or never left) the route handler, so the status
+ * code IS the diagnosis. Names the number, says what to do, and never pastes a
+ * framework's HTML at a student.
+ */
+function transportErrorMessage(status: number): string {
+  if (status === 413) {
+    return 'That attachment was too large for the server (HTTP 413). Attachments are sent base64-encoded, so images need to stay under ~7 MB — try a smaller screenshot.';
+  }
+  if (status === 429) {
+    return 'Too many requests just now. Please wait a minute and try again.';
+  }
+  if (status === 503 || status === 502 || status === 504) {
+    return 'The AI service is unreachable right now (the server could not complete the request). Please try again in a moment.';
+  }
+  if (status >= 500) {
+    return 'The server hit an unexpected error while answering. Please try again.';
+  }
+  return `The request was rejected (HTTP ${status}). Please try again or ask your teacher.`;
+}
+
 async function postJson<T>(path: string, body: unknown, opts?: { signal?: AbortSignal; timeoutMs?: number }): Promise<T> {
   const ms = opts?.timeoutMs ?? DEFAULT_AI_TIMEOUT_MS;
   const controller = new AbortController();
@@ -101,9 +122,20 @@ async function postJson<T>(path: string, body: unknown, opts?: { signal?: AbortS
   try {
     data = await res.json();
   } catch {
-    // A plain-text 5xx body still has the answer in it — keep it instead of
-    // throwing the status code at the student with no detail.
-    data = { error: (await res.text().catch(() => '')).slice(0, 300) || undefined };
+    // QA-STU-05 (2026-09-14 student sweep): a body that is not JSON is a
+    // framework error page, not the API's answer — an oversized inline image
+    // was rejected by `express.json({limit:'10mb'})` BEFORE the route ran, and
+    // taking "the first 300 chars of the text" meant the student read
+    // `<!DOCTYPE html><html><head><title>Error</title>…` in their chat bubble.
+    // Plain-text 5xx bodies from OUR route are still JSON, so the honest
+    // sentence below is what a student gets when it isn't.
+    const raw = (await res.text().catch(() => '')).trim();
+    // A plain-text body from our own route still carries the real reason
+    // (`upstream exploded` from a 502 proxy, an upstream detail string) — that
+    // stays. What must NOT reach a student is a framework's HTML error page,
+    // which is exactly what an express 413 for an oversized inline image is.
+    const looksLikeHtml = /^\s*<(!doctype|html|[a-z-]+[ >])/i.test(raw) || (res.headers?.get?.('content-type') || '').includes('text/html');
+    data = { error: looksLikeHtml || !raw ? transportErrorMessage(res.status) : raw.slice(0, 300) };
   }
 
   if (!res.ok) {
@@ -117,6 +149,10 @@ async function postJson<T>(path: string, body: unknown, opts?: { signal?: AbortS
       throw new Error(explainAuthFailure(res.status, data, AI_SIGNIN_FAILURE));
     }
     if (res.status === 429) {
+      // Kept in the app's Hinglish error voice on purpose — `src/services/
+      // __tests__/aiService.test.ts` pins this wording, and the mixed register is
+      // a deliberate product choice for this audience (see QA_STUDENT_REPORT.md
+      // QA-STU-15, which I have restated after finding those tests).
       throw new Error('Bahut saare requests ho gaye — thodi der baad try karein.');
     }
     const body = data as { message?: string; error?: string; code?: string } | null;
