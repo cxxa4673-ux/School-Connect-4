@@ -88,6 +88,18 @@ export function isAppSessionToken(token: unknown): token is string {
 // ---------------------------------------------------------------------------
 
 /**
+ * Where the app-session HMAC key came from.
+ *
+ * `server.ts` reads this off the manager at cold start and warns loudly when a
+ * production deployment is not on `'env'`: anything else means instances sign
+ * differently from each other (serverless / multi-instance) or forget the key
+ * on restart, and logged-in users eat intermittent 401s on every authed
+ * endpoint (AI chat, uploads, parent-link…). `'provided'` is only for callers
+ * that inject their own key (tests).
+ */
+export type SigningKeySource = 'env' | 'file' | 'generated' | 'provided';
+
+/**
  * Resolve the HMAC key once.
  *
  * Order: `APP_SESSION_SECRET` → persisted key file → random per boot. The key
@@ -99,7 +111,7 @@ export function resolveSigningKey(options: {
   env?: (name: string) => string;
   keyFile?: string;
   logger?: { warn?: (msg: string) => void; info?: (msg: string) => void };
-} = {}): { key: Buffer; source: 'env' | 'file' | 'generated' } {
+} = {}): { key: Buffer; source: Exclude<SigningKeySource, 'provided'> } {
   const readEnv = options.env ?? envValue;
   const fromEnv = readEnv('APP_SESSION_SECRET');
   if (fromEnv) return { key: Buffer.from(fromEnv, 'utf8'), source: 'env' };
@@ -153,6 +165,11 @@ export interface AppSessionManager {
   verify(token: string, expectedType?: AppSessionType): AppSessionClaims | null;
   /** Claims without requiring a live signature check — for diagnostics only. */
   describe(token: string): { valid: boolean; expired: boolean; reason?: string };
+  /**
+   * Where this manager's signing key came from. `server.ts` warns at cold
+   * start when a production deployment is not on `'env'`.
+   */
+  keySource: SigningKeySource;
   // --- local account registry (used when Supabase is not configured) ---
   createAccount(input: LocalAccountInput): Promise<LocalAccount | null>;
   findAccountByEmail(email: string): Promise<LocalAccount | null>;
@@ -218,7 +235,10 @@ export function createAppSessionManager(options: {
   /** Namespace so tests / multiple apps can share one store. */
   prefix?: string;
 }): AppSessionManager {
-  const key = options.key ?? resolveSigningKey().key;
+  const resolved = options.key
+    ? { key: options.key, source: 'provided' as const }
+    : resolveSigningKey();
+  const key = resolved.key;
   const now = options.now ?? (() => Date.now());
   const ns = options.prefix ?? 'lacct';
 
@@ -307,6 +327,7 @@ export function createAppSessionManager(options: {
   };
 
   return {
+    keySource: resolved.source,
     issue,
     issuePair(user) {
       const token = issue(user, { type: 'access' });

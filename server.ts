@@ -5924,9 +5924,36 @@ async function resolveSupabaseUser(token: string): Promise<AuthedUser | null> {
 // the file; nothing here runs before the first request.
 // ---------------------------------------------------------------------------
 let appSessionManager: AppSessionManager | null = null;
+let appSessionKeyWarned = false;
 function appSessions(): AppSessionManager {
   if (!appSessionManager) {
     appSessionManager = createAppSessionManager({ store: kvStore });
+    // 9e. SERVERLESS SESSIONS: the app-session signing key MUST come from
+    // APP_SESSION_SECRET on any multi-instance host. Without it each instance
+    // signs with its own key (a local file a serverless host cannot share, or
+    // a random per-boot value), so a token minted by one instance is rejected
+    // by the next — logged-in users see intermittent 401s ("sign in zaroori
+    // hai") on AI chat and every other authed endpoint, even with all AI keys
+    // configured. Single-host deployments only sign everybody out on
+    // restart/redeploy, which is still worth warning about. Warn once, here at
+    // cold start, because the manager (and therefore the key) is created
+    // lazily on the first request.
+    if (!appSessionKeyWarned) {
+      appSessionKeyWarned = true;
+      const source = appSessionManager.keySource;
+      if (IS_PROD && source !== 'env') {
+        console.warn(
+          '[Config Notice] APP_SESSION_SECRET is not set — app-session tokens are signed with ' +
+            (source === 'file'
+              ? 'a local key file (.server/app-session.key)'
+              : 'a random per-boot value') +
+            '. A restart/redeploy signs every user out; on a serverless/multi-instance host (Vercel) ' +
+            'each instance signs differently, so logged-in users get intermittent 401s on AI chat, uploads ' +
+            'and other authed endpoints. Set APP_SESSION_SECRET to one long random value (openssl rand -hex 48) ' +
+            'in every environment and redeploy.'
+        );
+      }
+    }
   }
   return appSessionManager;
 }

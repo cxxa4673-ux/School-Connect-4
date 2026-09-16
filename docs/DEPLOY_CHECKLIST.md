@@ -145,6 +145,20 @@ REDIS_URL=redis://...   # Upstash/Railway free tier
 This avoids occasional "correct code rejected" errors when Vercel runs multiple
 serverless instances.
 
+### Required for stable login sessions on serverless
+
+```env
+APP_SESSION_SECRET=<one long random value: openssl rand -hex 48>
+```
+
+Without this, each Vercel instance signs login (app-session) tokens with its
+own random key, so a token minted by one instance is rejected by the next —
+logged-in users get **intermittent 401s** ("Ye kaam karne ke liye sign in
+zaroori hai") on AI chat/uploads even with all three AI keys configured. The
+server now warns at cold start while it is unset. Set it for **Production +
+Preview + Development**, **Redeploy**, then sign in fresh once (old tokens were
+signed by the old key).
+
 ### Dev-only credentials (never set these in production)
 
 ```env
