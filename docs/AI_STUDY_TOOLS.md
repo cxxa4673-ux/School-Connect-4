@@ -1,4 +1,4 @@
-# AI Study Tools (free.ai)
+# AI Study Tools (provider chain)
 
 Sidebar → **AI Tools** page ka main section. Student subject, level aur topic
 chunta hai, tool choose karta hai (Explain, Quiz, Note Taker, Flashcards…), aur
@@ -9,14 +9,14 @@ jawab screen par neatly render hota hai.
 ```env
 FREEAI_API_KEY=sk-free-xxxxxxxxxxxxx
 FREEAI_MODEL=qwen7b            # default
-FREEAI_TIMEOUT_MS=45000        # optional: upstream deadline (tts/image/translate/study)
+FREEAI_TIMEOUT_MS=45000        # optional: upstream deadline (tts/image/translate; study tools use AI_TIMEOUT_MS via the chain)
 FREEAI_BASE_URL=https://api.free.ai   # optional: regional endpoint ya local mock
 FREEAI_TTS_MODEL=kokoro        # optional: TTS model (account ke hisaab se alag ho sakta hai)
 FREEAI_TTS_VOICE=default       # optional
 
-# Optional safety net: free.ai fail ho (quota, network, empty answer) to
-# request NVIDIA -> Gemini chain pe chala jaye. Default OFF (sirf free.ai).
-# AI_STUDY_FALLBACK=true
+# Study tools standard chain par chalte hain (NVIDIA -> Gemini -> free.ai):
+# koi EK key kaafi hai, aur quota/network fail par automatic agla provider.
+# AI_PROVIDER_ORDER=nvidia,gemini,freeai   # default — likhne ki zaroorat nahi
 ```
 
 Server restart karo. Key **sirf server** par hai (`.env`), browser me kabhi nahi
@@ -35,19 +35,22 @@ bina paise kharch kiye check ho jata hai.
 
 ## Kaise kaam karta hai
 
-free.ai ke paas koi "study tools" endpoint nahi hai — sirf
-`/v1/chat/`, `/v1/image/generate/`, `/v1/video/generate/`, `/v1/tts/`,
-`/v1/translate/` hain. Isliye har study tool ek **prompt template** hai jo
-`/v1/chat/` (`model: qwen7b`) ko bheja jata hai:
+Kisi provider ke paas koi "study tools" endpoint nahi hai — isliye har study
+tool ek **prompt template** hai jo standard provider chain ko bheja jata hai
+(NVIDIA → Gemini → free.ai, `AI_PROVIDER_ORDER` se badal sakta hai). Pehle jo
+jawab de, wahi; quota/network fail par automatic agla provider:
 
 ```
-browser  →  POST /api/freeai/study  →  free.ai /v1/chat/  →  JSON / text  →  UI
-             (key yahin hai)              (qwen7b)
+browser  →  POST /api/freeai/study  →  chain (nvidia → gemini → freeai)  →  JSON / text  →  UI
+             (keys yahin hain)            (pehla jawab jeetta hai)
 ```
+
+(Raste ka naam `/api/freeai/study` purana hai — clients na tooten isliye rakha
+hai. Andar ab sirf free.ai nahi, poori chain chalti hai.)
 
 | File | Kaam |
 | --- | --- |
-| `src/server/freeaiStudy.ts` | Tool catalogue, prompt templates, free.ai call, JSON cleanup |
+| `src/server/freeaiStudy.ts` | Tool catalogue, prompt templates, chain call, JSON cleanup |
 | `server.ts` → `POST /api/freeai/study` | Input validation, auth, rate limit, budget, error codes |
 | `src/services/freeaiStudyService.ts` | Client wrapper (same-origin, Hinglish errors) |
 | `src/lib/studyTools.ts` | UI ke liye tool list (server list se test se match hoti hai) |
@@ -102,16 +105,16 @@ me save · Recent history (last 6, per account, localStorage)
 
 | Status | Matlab |
 | --- | --- |
-| 503 | `FREEAI_API_KEY` server par set nahi hai |
+| 503 | server par koi AI key set nahi hai (koi EK key chahiye) |
 | 429 | Rate limit / AI budget khatam — thodi der baad |
 | 401 | Sign-in zaroori hai |
 | 400 | Galat task id ya khali topic |
-| 502 | free.ai se jawab nahi mila (aur fallback off hai) — `detail` me asli wajah |
-| 504 | free.ai ne time limit (FREEAI_TIMEOUT_MS) ke andar jawab nahi diya |
+| 502 | kisi provider se jawab nahi mila — `detail` me asli wajah |
+| 504 | AI ne time limit (AI_TIMEOUT_MS) ke andar jawab nahi diya |
 
-`AI_STUDY_FALLBACK=true` ho to upar ki koi bhi free.ai failure par request
-automatically NVIDIA → Gemini chain pe chali jati hai, aur response me
-`provider` batata hai kisne jawab diya.
+Chain ki wajah se kisi EK provider ka fail hona error nahi hai — request
+automatically agle provider pe jati hai, aur response me `provider` batata hai
+kisne jawab diya (`nvidia` / `gemini` / `freeai`).
 
 JSON tasks (quiz/flashcards) me agar model galat JSON de to **ek baar retry**
 hota hai, phir bhi na bane to raw answer text ke roop me dikhaya jata hai —

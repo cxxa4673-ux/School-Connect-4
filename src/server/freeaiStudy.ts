@@ -1,10 +1,14 @@
 /**
- * AI Study Tools — the study task catalogue and the free.ai call behind it.
+ * AI Study Tools — the study task catalogue and the chain call behind it.
  *
- * free.ai has no "study tools" endpoint: it exposes `/v1/chat/` (plus image,
- * video, tts and translate). Every study tool here is therefore a carefully
- * written prompt template sent to `/v1/chat/` with `model: qwen7b` — that is
- * exactly how such tools are built on any chat model.
+ * Every study tool here is a carefully written prompt template sent through
+ * the STANDARD provider chain (`generateWithFallback()` in aiProvider.ts):
+ * NVIDIA first, then Gemini, then free.ai (the `AI_PROVIDER_ORDER` chain, same
+ * as chat). The first provider that answers wins; a quota, network or model
+ * failure shifts to the next one automatically. That is exactly how such tools
+ * are built on any chat model, and it means the tools keep working as long as
+ * ANY one key is configured — they are no longer tied to free.ai alone.
+ * (The `/api/freeai/study` route path is kept so existing clients keep working.)
  *
  * Two rules shape every template:
  *
@@ -15,12 +19,11 @@
  *   2. No invented facts. The model is told to say what it does not know rather
  *      than fill a study note with plausible-looking numbers.
  *
- * The API key is read from the server environment only; it is never returned to
- * the browser.
+ * API keys are read from the server environment only; they are never returned
+ * to the browser.
  */
 
-import { envValue } from '../lib/envValue';
-import { extractOpenAIText, generateWithFallback, tightenJson } from './aiProvider';
+import { generateWithFallback, tightenJson } from './aiProvider';
 
 export const STUDY_TASK_IDS = [
   'explain',
@@ -104,7 +107,7 @@ export interface StudyFlashcard {
   difficulty?: 'High Yield' | 'Frequently Asked' | 'Tricky Concept';
 }
 
-/** free.ai is the intended provider; the others only answer if the fallback is enabled. */
+/** Whichever provider in the chain answered (NVIDIA → Gemini → free.ai by default). */
 export type StudyProvider = 'freeai' | 'nvidia' | 'gemini';
 
 export interface StudyResult {
@@ -120,26 +123,6 @@ export interface StudyResult {
   questions?: StudyQuizQuestion[];
   /** Present for `kind: 'flashcards'`. */
   flashcards?: StudyFlashcard[];
-}
-
-const DEFAULT_MODEL = 'qwen7b';
-
-/** Read the free.ai config lazily (dotenv runs after this module is imported). */
-function freeaiConfig() {
-  const timeoutRaw = Number(envValue('FREEAI_TIMEOUT_MS'));
-  return {
-    key: envValue('FREEAI_API_KEY'),
-    base: (envValue('FREEAI_BASE_URL') || 'https://api.free.ai').replace(/\/+$/, ''),
-    model: envValue('FREEAI_MODEL') || DEFAULT_MODEL,
-    timeoutMs:
-      Number.isFinite(timeoutRaw) && timeoutRaw > 0
-        ? Math.min(120_000, Math.max(5_000, timeoutRaw))
-        : 45_000,
-  };
-}
-
-export function isFreeaiConfigured(): boolean {
-  return Boolean(freeaiConfig().key);
 }
 
 const LANGUAGE_INSTRUCTION: Record<StudyLanguage, string> = {
@@ -220,36 +203,6 @@ function taskInstruction(req: StudyRequest): string {
 
 export function buildStudyPrompt(req: StudyRequest): { system: string; user: string } {
   return { system: systemPrompt(req), user: taskInstruction(req) };
-}
-
-// ---------------------------------------------------------------------------
-// free.ai call
-// ---------------------------------------------------------------------------
-async function postChat(
-  cfg: ReturnType<typeof freeaiConfig>,
-  messages: Array<{ role: string; content: string }>,
-  timeoutMs: number
-): Promise<any> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(`${cfg.base}/v1/chat/`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${cfg.key}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ model: cfg.model, messages }),
-      signal: controller.signal,
-    });
-    if (!res.ok) {
-      const detail = await res.text().catch(() => '');
-      throw new Error(`free.ai ${res.status}: ${detail.slice(0, 200)}`);
-    }
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
-  }
 }
 
 /** Turn a model reply into quiz questions, dropping anything malformed. */
@@ -360,89 +313,57 @@ function finalise(
 }
 
 /**
- * Optional safety net: `AI_STUDY_FALLBACK=true` lets the study tools fall back
- * to the rest of the provider chain (NVIDIA → Gemini) when free.ai fails.
+ * Run one study task through the standard provider chain.
  *
- * Off by default — these tools were asked for specifically on free.ai, and the
- * chain is a deliberate choice an operator should make, not a surprise.
- */
-export function studyFallbackEnabled(): boolean {
-  return envValue('AI_STUDY_FALLBACK') === 'true';
-}
-
-/**
- * Run one study task through free.ai.
+ * NVIDIA first, then Gemini, then free.ai (the `AI_PROVIDER_ORDER` chain, same
+ * as chat): the first provider that answers wins, and a quota, network or
+ * model failure shifts to the next one automatically. No single provider's key
+ * is required — whichever keys exist decide the chain.
  *
- * JSON tasks get one retry with a stricter instruction: a small model like
- * qwen7b sometimes answers a JSON request with polite prose around the object,
- * and retrying is cheaper than showing the student an error.
+ * JSON tasks get one retry with a stricter instruction: a model sometimes
+ * answers a JSON request with polite prose around the object, and retrying is
+ * cheaper than showing the student an error.
  */
 export async function runFreeaiStudy(req: StudyRequest): Promise<StudyResult> {
-  const cfg = freeaiConfig();
   const def = studyTaskDef(req.task);
   const topic = String(req.topic || '').trim();
   if (!topic) throw new Error('topic is required');
 
   const { system, user } = buildStudyPrompt(req);
-
-  // No free.ai key: go straight to the chain when the fallback is enabled.
-  if (!cfg.key) {
-    if (!studyFallbackEnabled()) throw new Error('FREEAI_API_KEY is not configured on the server.');
-    const res = await generateWithFallback({
+  const wantJson = def.kind !== 'text';
+  const attempt = (prompt: string) =>
+    generateWithFallback({
       system,
-      prompt: user,
-      json: def.kind !== 'text',
+      prompt,
+      json: wantJson,
       temperature: 0.6,
       label: 'study',
     });
-    if (!res) throw new Error('No AI provider could answer this request.');
-    return finalise(req, res.text, res.model, res.provider);
-  }
 
-  // Everything about talking to free.ai sits in one try: a network error, a
-  // non-2xx status, an empty reply and unparseable JSON are all "free.ai could
-  // not answer this", and all of them may hand over to the chain.
-  try {
-    let text = extractOpenAIText(await postChat(cfg, [{ role: 'user', content: `${system}\n\n${user}` }], cfg.timeoutMs));
+  let res = await attempt(user);
 
-    // JSON task that did not parse: retry once, saying it more firmly.
-    if (def.kind !== 'text') {
-      let ok = false;
-      try {
-        JSON.parse(tightenJson(text));
-        ok = true;
-      } catch {
-        ok = false;
-      }
-      if (!ok) {
-        text = extractOpenAIText(
-          await postChat(
-            cfg,
-            [
-              {
-                role: 'user',
-                content: `${system}\n\n${user}\n\nIMPORTANT: reply with the JSON object alone. No greeting, no explanation, no markdown fence.`,
-              },
-            ],
-            cfg.timeoutMs
-          )
-        );
-      }
+  // JSON task whose reply did not parse: retry once through the chain, saying
+  // it more firmly. If the retry also fails, the first answer is kept —
+  // finalise() still turns unparseable JSON into readable text rather than an
+  // empty screen.
+  if (wantJson && res) {
+    let ok = false;
+    try {
+      JSON.parse(tightenJson(res.text));
+      ok = true;
+    } catch {
+      ok = false;
     }
-
-    return finalise(req, text, cfg.model, 'freeai');
-  } catch (err) {
-    if (!studyFallbackEnabled()) throw err;
-    const res = await generateWithFallback({
-      system,
-      prompt: user,
-      json: def.kind !== 'text',
-      temperature: 0.6,
-      label: 'study',
-    });
-    if (!res) throw err;
-    return finalise(req, res.text, res.model, res.provider);
+    if (!ok) {
+      const retry = await attempt(
+        `${user}\n\nIMPORTANT: reply with the JSON object alone. No greeting, no explanation, no markdown fence.`
+      );
+      if (retry) res = retry;
+    }
   }
+
+  if (!res) throw new Error('No AI provider could answer this request.');
+  return finalise(req, res.text, res.model, res.provider);
 }
 
 export default runFreeaiStudy;

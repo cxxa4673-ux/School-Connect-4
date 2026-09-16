@@ -784,8 +784,11 @@ app.post('/api/freeai/translate', requireAiAuth, claimAiBudgetMw, async (req: Re
 // Subject and level are FREE TEXT supplied by the client: the dropdown is built
 // from the signed-in student's own profile/syllabus, and they can add their own,
 // so nothing about a student's subjects is hardcoded here.
+// NOTE: despite the `/api/freeai/*` path (kept so existing clients keep
+// working), the study tools run through the standard provider chain — NVIDIA
+// → Gemini → free.ai by default — so they need ANY one key, not free.ai's.
 app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
-  if (!FREEAI_API_KEY) return res.status(503).json({ error: AI_NOT_CONFIGURED });
+  if (!hasAnyAiProvider()) return res.status(503).json({ error: AI_NOT_CONFIGURED });
   try {
     const task = String(req.body?.task || '');
     if (!isStudyTaskId(task)) {
@@ -810,7 +813,7 @@ app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Reques
     return res.json(result);
   } catch (err) {
     console.warn('[freeai/study] request failed:', (err as Error)?.message || err);
-    return res.status(502).json({ error: 'free.ai study request failed. Please try again in a moment.' });
+    return res.status(502).json({ error: 'AI study request failed. Please try again in a moment.' });
   }
 });
 
@@ -5924,9 +5927,36 @@ async function resolveSupabaseUser(token: string): Promise<AuthedUser | null> {
 // the file; nothing here runs before the first request.
 // ---------------------------------------------------------------------------
 let appSessionManager: AppSessionManager | null = null;
+let appSessionKeyWarned = false;
 function appSessions(): AppSessionManager {
   if (!appSessionManager) {
     appSessionManager = createAppSessionManager({ store: kvStore });
+    // 9e. SERVERLESS SESSIONS: the app-session signing key MUST come from
+    // APP_SESSION_SECRET on any multi-instance host. Without it each instance
+    // signs with its own key (a local file a serverless host cannot share, or
+    // a random per-boot value), so a token minted by one instance is rejected
+    // by the next — logged-in users see intermittent 401s ("sign in zaroori
+    // hai") on AI chat and every other authed endpoint, even with all AI keys
+    // configured. Single-host deployments only sign everybody out on
+    // restart/redeploy, which is still worth warning about. Warn once, here at
+    // cold start, because the manager (and therefore the key) is created
+    // lazily on the first request.
+    if (!appSessionKeyWarned) {
+      appSessionKeyWarned = true;
+      const source = appSessionManager.keySource;
+      if (IS_PROD && source !== 'env') {
+        console.warn(
+          '[Config Notice] APP_SESSION_SECRET is not set — app-session tokens are signed with ' +
+            (source === 'file'
+              ? 'a local key file (.server/app-session.key)'
+              : 'a random per-boot value') +
+            '. A restart/redeploy signs every user out; on a serverless/multi-instance host (Vercel) ' +
+            'each instance signs differently, so logged-in users get intermittent 401s on AI chat, uploads ' +
+            'and other authed endpoints. Set APP_SESSION_SECRET to one long random value (openssl rand -hex 48) ' +
+            'in every environment and redeploy.'
+        );
+      }
+    }
   }
   return appSessionManager;
 }
