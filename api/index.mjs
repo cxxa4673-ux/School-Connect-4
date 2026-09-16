@@ -27,6 +27,15 @@
  */
 import mod from '../server-build/server.cjs';
 
-const app = (mod && mod.default) || mod;
+// CJS (esbuild --format=cjs) -> ESM interop is Node-version-sensitive:
+//   Node 22 (real file): mod = { __esModule:true, default: ExpressApp, ... }  => mod.default is the app
+//   Node 20 synthetic / some bundlers: mod = { default: { default: ExpressApp, ... } } => double-nested
+//   Fallback: mod itself is the app (no wrapper)
+// Unwrap robustly so Vercel never throws "handler is not a function" in production.
+const app =
+  (mod && typeof mod.default === 'function' && mod.default) ||
+  (mod && mod.default && typeof mod.default.default === 'function' && mod.default.default) ||
+  (mod && typeof mod === 'function' && mod) ||
+  mod;
 
 export default app;
