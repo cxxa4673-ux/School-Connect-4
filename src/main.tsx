@@ -13,6 +13,7 @@ import './index.css';
 import { configuredValue } from './lib/envValue';
 import { getStorageMode, loadRuntimeConfig } from './lib/config';
 import { syncDevPanelFromUrl } from './lib/devPanel';
+import { installRemoteImageFallback } from './lib/remoteImageFallback';
 
 // Read `?dev=1` / `?devkey=…` ONCE, before anything renders: every developer-only
 // panel in the app (login diagnostics, redirect-URI checklist, raw error text,
@@ -20,6 +21,11 @@ import { syncDevPanelFromUrl } from './lib/devPanel';
 // never carries those params — so for them all of it stays unrendered and the
 // `/api/auth/diagnostics` call is never even made.
 syncDevPanelFromUrl();
+
+// QA-STU-14: one capture-phase listener turns any image that fails to load
+// (blocked/offline third-party seed URLs) into a neutral local tile, instead of
+// a broken-image gutter scattered across the dashboards.
+installRemoteImageFallback();
 
 // Initialise product analytics (no-op unless VITE_ANALYTICS_KEY is configured).
 initAnalytics();

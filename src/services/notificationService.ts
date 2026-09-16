@@ -49,6 +49,40 @@ export interface NotificationPreferences {
 const PREFS_KEY = 'sc_notification_prefs';
 const FIRED_KEY = 'sc_notifications_fired';
 
+/**
+ * QA-STU-10 (2026-09-14 student sweep): both keys above were device-global
+ * while every other piece of account state is per-user (`sc_forumThreads_<id>`,
+ * `sc_bookmarks_<id>`, …), so on a shared lab machine one student's muting —
+ * "achievements off, quiet hours 21:00-08:00" — silently applied to whoever
+ * signed in next, and the "already notified today" map was shared too (a
+ * notification A dismissed was never shown to B).
+ *
+ * AppContext calls `setNotificationScope(userId)` whenever the signed-in
+ * profile changes. With no scope set (before login, and in tests) the legacy
+ * unscoped keys are used, so nothing about the demo experience changes.
+ */
+let prefsScope = '';
+export function setNotificationScope(userId?: string | null): void {
+  prefsScope = userId ? String(userId).replace(/[^\w-]/g, '').slice(0, 120) : '';
+}
+function scopedKey(base: string): string {
+  return prefsScope ? `${base}_${prefsScope}` : base;
+}
+/**
+ * Read the scoped bucket, falling back to the legacy device-wide one once.
+ * `markFired`/`firedStore` (the "already notified today" map) go through the
+ * same helper, so a second student is not silenced by the first one's reads.
+ */
+function readLegacyAware(base: string): string | null {
+  try {
+    const own = localStorage.getItem(scopedKey(base));
+    if (own) return own;
+    return prefsScope ? localStorage.getItem(base) : null;
+  } catch {
+    return null;
+  }
+}
+
 export const DEFAULT_PREFS: NotificationPreferences = {
   daily_reminder: true,
   streak_warning: true,
@@ -66,7 +100,7 @@ const toastListeners = new Set<ToastListener>();
 
 function firedStore(): Record<string, boolean> {
   try {
-    return JSON.parse(localStorage.getItem(FIRED_KEY) || '{}');
+    return JSON.parse(readLegacyAware(FIRED_KEY) || '{}');
   } catch {
     return {};
   }
@@ -75,7 +109,7 @@ function markFired(key: string) {
   try {
     const store = firedStore();
     store[key] = true;
-    localStorage.setItem(FIRED_KEY, JSON.stringify(store));
+    localStorage.setItem(scopedKey(FIRED_KEY), JSON.stringify(store));
   } catch {
     /* ignore */
   }
@@ -101,7 +135,7 @@ export const notificationService = {
 
   getPreferences(): NotificationPreferences {
     try {
-      const raw = localStorage.getItem(PREFS_KEY);
+      const raw = readLegacyAware(PREFS_KEY);
       if (raw) return { ...DEFAULT_PREFS, ...JSON.parse(raw) };
     } catch {
       /* ignore */
@@ -112,7 +146,7 @@ export const notificationService = {
   updatePreferences(patch: Partial<NotificationPreferences>): NotificationPreferences {
     const next = { ...this.getPreferences(), ...patch };
     try {
-      localStorage.setItem(PREFS_KEY, JSON.stringify(next));
+      localStorage.setItem(scopedKey(PREFS_KEY), JSON.stringify(next));
     } catch {
       /* ignore */
     }

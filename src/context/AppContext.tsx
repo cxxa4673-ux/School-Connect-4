@@ -47,10 +47,17 @@ import {
 import { signup, signin, signout, signInWithGoogle, restoreLocalSession, clearSession, ensureProfile, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, purgeLinkCounterparts, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, listLocalProfilesByRole, patchLocalProfileById, hasLocalFallbackSession, markSessionSupabaseBacked, upgradeLocalSessionToSupabase, SignupPayload, AuthResult } from '../services/authService';
 import { requestParentLink, respondParentLink, cancelParentLink, unlinkParentLink } from '../services/parentLinkService';
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
-import { notificationService } from '../services/notificationService';
+import { notificationService, setNotificationScope } from '../services/notificationService';
 import { adoptServerSessionFor } from '../services/authService';
 import { enrollStudentOnServer, moveStudentOnServer, unenrollStudentOnServer } from '../services/institutionService';
-import { canAccessView, syncViewToUrl, viewFromUrl } from '../lib/viewRoute';
+import {
+  canAccessView,
+  isViewAllowedForRole,
+  ROLE_HOME,
+  VIEW_ROLES,
+  syncViewToUrl,
+  viewFromUrl,
+} from '../lib/viewRoute';
 import { sendAIChatMessage } from '../services/aiService';
 import { validateLinkedId } from '../lib/validate';
 import {
@@ -183,68 +190,12 @@ export type AppView =
 // reached teacher-create-test and published PUBLIC papers; anyone reached
 // institution settings). The guarded setCurrentView below + the correction
 // effect enforce this map; data-layer scoping stays as defense-in-depth.
-export const ROLE_HOME: Record<UserRole, AppView> = {
-  student: 'dashboard',
-  parent: 'parent-mirror',
-  teacher: 'teacher-portal',
-  institution_admin: 'institution-portal',
-};
-
-const STUDENT_ONLY: AppView[] = [
-  'dashboard', 'study', 'revise', 'pyq', 'ncert', 'student-marketplace',
-  'bookmarks', 'daily-goals', 'ai-tools', 'mind-maps', 'analytics',
-  'friends', 'study-groups',
-];
-const TEST_VIEWS: AppView[] = ['test-series', 'history', 'test-result', 'cbt-engine', 'cbt-live'];
-const SOCIAL_VIEWS: AppView[] = ['doubt-chat', 'chat', 'forum'];
-const LEGAL_VIEWS: AppView[] = ['tos', 'privacy'];
-/**
- * Shared tools that every role's sidebar actually offers.
- *
- * These are deliberately separate from STUDENT_ONLY (study/revise/pyq/ncert and
- * the rest of the learner workflow), which stays student-only. What lives here is
- * the tooling the Sidebar renders for teachers, parents and admins too:
- *
- *   teacherMenuItems      → ai-tools, study-groups
- *   parentMenuItems       → ai-tools, study-groups
- *   institutionMenuItems  → ai-tools
- *
- * Without this the allowlist and the navigation disagreed, and because
- * setCurrentView silently redirects a denied view to ROLE_HOME, clicking those
- * sidebar entries did NOTHING AT ALL — the teacher saw "AI Tools" and "Study
- * Groups", clicked, and stayed on the Faculty Portal with no message. A dead
- * button is worse than a hidden one, and `sidebarNavMatchesViewRoles` now pins
- * the invariant so the two lists cannot drift apart again.
- */
-const SHARED_TOOLS: AppView[] = ['ai-tools', 'study-groups'];
-
-export const VIEW_ROLES: Record<UserRole, AppView[]> = {
-  // Test views stay open so teachers/admins keep today's flows (previewing the
-  // series, opening a scorecard); the portals and composers are locked down.
-  student: [...STUDENT_ONLY, ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, 'syllabus'],
-  // Parent test views are the NH4-framed screens (note + Mirror link), never
-  // the live engine; syllabus is the NH1 child tracker.
-  parent: [
-    'parent-mirror', 'parent-reports', 'parent-link', 'parent-tests',
-    'test-series', 'history', 'test-result', 'syllabus',
-    ...SOCIAL_VIEWS, ...LEGAL_VIEWS, ...SHARED_TOOLS,
-  ],
-  teacher: [
-    'teacher-portal', 'teacher-batches', 'teacher-create-question',
-    'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
-    ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, ...SHARED_TOOLS, 'syllabus',
-  ],
-  institution_admin: [
-    'institution-portal', 'institution-batches', 'institution-students',
-    'institution-faculty', 'institution-tests', 'institution-settings',
-    ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, 'ai-tools',
-  ],
-};
-
-/** True when `role` may open `view`. Unknown roles see nothing but legal. */
-export function isViewAllowedForRole(view: AppView, role: UserRole): boolean {
-  return (VIEW_ROLES[role] || LEGAL_VIEWS).includes(view);
-}
+// F2 / QA-STU-01: the role→view map and its predicate live in
+// `src/lib/viewRoute.ts` — ONE place, because the address bar (this app's router),
+// the guarded `setCurrentView` below, the `onPopState` listener and `App.tsx`'s
+// render gate must not answer "who may open this?" differently. Re-exported here
+// for importers that have always read them off the context module.
+export { ROLE_HOME, VIEW_ROLES, isViewAllowedForRole };
 
 /**
  * Ownership proof the user must give before their account is wiped: either
@@ -258,6 +209,13 @@ interface AppContextType {
   // Navigation & View
   currentView: AppView;
   setCurrentView: (view: AppView) => void;
+  /**
+   * QA-STU-01/17: a `?view=` link that named another role's screen, kept for one
+   * render so the shell can explain the refusal (`BlockedViewNotice`) instead of
+   * silently snapping back.
+   */
+  blockedView: AppView | null;
+  dismissBlockedView: () => void;
 
   // User & Auth
   currentUser: UserProfile;
@@ -776,6 +734,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Seed from the address bar so a refresh or a shared link lands on the right
   // screen instead of always resetting to the dashboard.
   const [currentView, setCurrentViewState] = useState<AppView>(() => viewFromUrl() ?? 'dashboard');
+  const [blockedView, setBlockedView] = useState<AppView | null>(null);
+  const dismissBlockedView = () => setBlockedView(null);
   // F2: the ONLY navigation entry point. Cross-role views (?view= deep links
   // included — popstate flows through here too) land on the role home instead
   // of rendering a foreign portal. Internal callers keep working unchanged:
@@ -785,12 +745,35 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const setCurrentView = React.useCallback(
     (view: AppView) => {
       const role = currentUser.role;
-      setCurrentViewState(isViewAllowedForRole(view, role) ? view : ROLE_HOME[role]);
+      if (isViewAllowedForRole(view, role)) {
+        setCurrentViewState(view);
+        // A legitimate navigation is exactly when the refusal notice has done
+        // its job. (Clearing it from the correction effect instead would wipe it
+        // on the very redirect below, in the same batch, so nobody ever reads it.)
+        setBlockedView(null);
+        return;
+      }
+      // Refused: land on the role home, and correct the ADDRESS BAR too. The URL
+      // sync effect keys on `currentView`, and a refusal often leaves it unchanged
+      // (a student on their own dashboard typing a staff link), so without this
+      // the URL keeps advertising a portal that is not rendered — it "survives" a
+      // refresh into the same refusal, and every attempt leaves a history entry
+      // to Back through. `replace` so the bogus entry is overwritten, not stacked.
+      const home = ROLE_HOME[role];
+      setCurrentViewState(home);
+      setBlockedView(view);
+      syncViewToUrl(home, { replace: true });
     },
     [currentUser.role]
   );
+  // QA-STU-11 (2026-09-14 student sweep): the exam a student is working towards
+  // used to live in the device-wide `sc_currentExam`, so whoever signed in next
+  // on a shared lab machine was quietly answering for the previous student's
+  // exam — and every exam-filtered list they opened was filtered by it. Same
+  // per-account rule as `institution` above: real users get their own bucket,
+  // the demo profile keeps the shared key so the sandbox is unchanged.
   const [currentExam, setCurrentExam] = useState<ExamType>(() =>
-    loadLocal('currentExam', 'JEE Main')
+    loadLocal(bootIsDemo || !bootProfile ? 'currentExam' : `currentExam_${bootProfile.id}`, 'JEE Main')
   );
 
   const [institution, setInstitution] = useState<Institution>(() =>
@@ -898,8 +881,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     loadLocal('channels', seedIfDemo(INITIAL_CHANNELS, [] as ChatChannel[]))
   );
 
+  // QA-STU-11: the open chat channel likewise — a signed-out student's
+  // conversation stayed open for the next person on the device.
   const [activeChannelId, setActiveChannelId] = useState<string>(() =>
-    loadLocal('activeChannelId', 'chan_stu_tch_phy')
+    loadLocal(
+      bootIsDemo || !bootProfile ? 'activeChannelId' : `activeChannelId_${bootProfile.id}`,
+      'chan_stu_tch_phy'
+    )
   );
 
   const [chatMessages, setChatMessages] = useState<Record<string, ChatMessage[]>>(() =>
@@ -1092,6 +1080,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setChatMessages(loadLocal('chatMessages', INITIAL_CHAT_MESSAGES));
       setTests(loadLocal('tests', INITIAL_TESTS));
       setInstitution(loadLocal('institution', INITIAL_INSTITUTION));
+      setCurrentExam(loadLocal<ExamType>('currentExam', 'JEE Main'));
+      setActiveChannelId(loadLocal<string>('activeChannelId', 'chan_stu_tch_phy'));
     } else {
       // Real user: strictly isolate mock data!
       setTestAttempts(loadLocal<TestAttempt[]>(`testAttempts_${currentUser.id}`, []));
@@ -1105,6 +1095,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       );
       setChannels(ownChannels);
       setChatMessages(loadLocal<Record<string, ChatMessage[]>>(`chatMessages_${currentUser.id}`, {}));
+      // QA-STU-11: these two are single-value keys rather than collections, so
+      // they were simply missed by the isolation pass — without a re-read here,
+      // switching accounts kept the PREVIOUS student's exam and open channel in
+      // state, and the save effects below wrote them into the new account's
+      // bucket on the first render.
+      setCurrentExam(loadLocal<ExamType>(`currentExam_${currentUser.id}`, 'JEE Main'));
+      setActiveChannelId(loadLocal<string>(`activeChannelId_${currentUser.id}`, 'chan_stu_tch_phy'));
       // Clear the preselected demo channel unless it is one this user actually
       // owns, so a new account opens the chat on a clean empty state.
       setActiveChannelId((prev) => (prev && ownChannels.some((c) => c.id === prev) ? prev : ''));
@@ -1227,7 +1224,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Sync to local storage (user-scoped for real users, shared keys for demo testing)
   useEffect(() => saveLocal('currentUser', currentUser), [currentUser]);
-  useEffect(() => saveLocal('currentExam', currentExam), [currentExam]);
+  // QA-STU-10 (2026-09-14 student sweep): `notificationService` scopes its two
+  // keys (`sc_notification_prefs`, `sc_notifications_fired`) by whatever id is
+  // set here — prefs were device-global, so one student's muting and their
+  // "already notified today" map applied to the next person on the machine.
+  // Demo profiles deliberately keep the unscoped keys (that is what the sandbox
+  // shows), and a logged-out page does too. Set before any notification can be
+  // built, because it tracks `currentUser` rather than a login callback.
+  useEffect(() => {
+    setNotificationScope(
+      currentUser?.id && !isDemoUser(currentUser) ? currentUser.id : null
+    );
+  }, [currentUser.id]);
+  useEffect(() => {
+    if (isDemoUser(currentUser)) saveLocal('currentExam', currentExam);
+    else if (currentUser?.id) saveLocal(`currentExam_${currentUser.id}`, currentExam);
+  }, [currentExam, currentUser.id]);
   useEffect(() => {
     // Per-account key for real users: the shared `institution` key belongs to
     // the demo seed, and writing a real admin's record into it both leaked it
@@ -1289,7 +1301,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       saveLocal(`channels_${currentUser.id}`, channels);
     }
   }, [channels, currentUser.id]);
-  useEffect(() => saveLocal('activeChannelId', activeChannelId), [activeChannelId]);
+  useEffect(() => {
+    if (isDemoUser(currentUser)) saveLocal('activeChannelId', activeChannelId);
+    else if (currentUser?.id) saveLocal(`activeChannelId_${currentUser.id}`, activeChannelId);
+  }, [activeChannelId, currentUser.id]);
   useEffect(() => {
     if (isDemoUser(currentUser)) {
       saveLocal('chatMessages', chatMessages);
@@ -2729,12 +2744,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const onPopState = () => {
       const next = viewFromUrl();
       if (!next) return;
-      // FIX(C2): a hand-edited / Back-navigated ?view= must not open another
-      // role's portal. Refuse it and leave the URL where it is (the render
-      // layer renders NotFoundView (main's PR #67 gate), and the effect below
-      // walks the state back
-      // to this role's own portal).
-      if (!canAccessView(currentUser?.role, next)) return;
+      // FIX(C2) / QA-STU-17: a hand-edited or Back-navigated ?view= must not open
+      // another role's portal — and refusing it must leave the ADDRESS BAR honest
+      // too. This used to `return` and lean on the render gate + correction effect,
+      // which left the URL, the history entry and the user's understanding out of
+      // sync. One rule, one behaviour: a foreign entry goes through the same
+      // guarded setter, so Back/Forward cannot leave the address bar advertising a
+      // portal that the state guard refuses to render (that silent divergence was
+      // QA-STU-17 — `return` here looked safe but left URL, history and the user's
+      // understanding all out of sync).
+      if (!canAccessView(currentUser?.role, next)) {
+        setCurrentView(next);
+        return;
+      }
       suppressPushRef.current = true; // browser moved us; do not push again
       setCurrentView(next);
     };
@@ -2757,15 +2779,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // still the cold-load backstop: the initial view is read from the URL before the
   // session resolves, so it never passes through the guarded setter.
   //
-  // Three layers now, weakest to strictest: the popstate handler pre-filters with
-  // canAccessView (prefix rule), this effect corrects with isViewAllowedForRole (a
-  // per-role allowlist that also denies shared student screens to a teacher), and
-  // App.tsx renders the 404. Each can only ever deny more than the last, so they
-  // cannot contradict one another.
+  // QA-STU-20: three layers, ONE rule. This used to be a genuine disagreement —
+  // the popstate handler filtered with main's prefix denylist (`ROLE_SCOPED_PREFIXES`),
+  // this effect corrected with the per-role allowlist, and `App.tsx` kept a third
+  // hand-copied `Set` per role, so `?view=student-marketplace` as a parent was
+  // allowed by two of the three and denied by the third: a flash of the wrong
+  // portal, then a bounce, and a Back button that replayed the argument.
+  // `VIEW_ROLES` in `src/lib/viewRoute.ts` is now the single source; the setter,
+  // this effect, the popstate listener and the render gate all call it (the
+  // prefix rule survives only as an alias for importers that still use the old
+  // name). `sidebarNavMatchesViewRoles.test.tsx` pins the map against the
+  // Sidebar's own menus, and `studentRoleGuard.test.ts` pins that every
+  // `AppView` has an owner and that the aliases cannot drift apart.
   useEffect(() => {
     if (!isAuthenticated || needsOnboarding) return;
     if (!isViewAllowedForRole(currentView, currentUser.role)) {
-      setCurrentView(ROLE_HOME[currentUser.role]);
+      // Boot / role-change path (a stale or hand-typed `?view=` the setter never
+      // saw). Notice first, then the state+URL correction — and NOT via
+      // `setCurrentView`, whose allowed branch would clear it in the same batch.
+      setBlockedView(currentView);
+      const home = ROLE_HOME[currentUser.role];
+      setCurrentViewState(home);
+      syncViewToUrl(home, { replace: true });
+      return;
     }
   }, [isAuthenticated, needsOnboarding, currentUser.role, currentView, setCurrentView]);
 
@@ -3421,6 +3457,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       'studyGroups',
       'forumThreads',
       'focusTimer',
+      // QA-STU-11: single-value keys, but per-account all the same.
+      'currentExam',
+      'activeChannelId',
     ] as const;
 
     try {
@@ -6243,6 +6282,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       value={{
         currentView,
         setCurrentView,
+        blockedView,
+        dismissBlockedView,
         currentUser,
         setCurrentUser,
         childDisplayName,

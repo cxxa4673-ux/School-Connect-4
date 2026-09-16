@@ -27,8 +27,47 @@ const DEFAULT_TIMEOUT_MS = 30_000;
 /** Minimum sane timeout — anything shorter risks false positives on slow DBs. */
 const MIN_TIMEOUT_MS = 5_000;
 
-/** Maximum timeout — prevents a misconfiguration from holding connections open too long. */
-const MAX_TIMEOUT_MS = 120_000;
+/**
+ * Maximum timeout — prevents a misconfiguration from holding connections open
+ * too long. It has to clear the longest legitimate request below (130 s for a
+ * multi-tool study generation), which is why it is 150 s and not 120 s: a cap
+ * below the client's own 120 s wait would silently re-create the bug that
+ * `LONG_RUNNING_PATHS` exists to fix.
+ */
+const MAX_TIMEOUT_MS = 150_000;
+
+/**
+ * Routes that are legitimately slower than a data query, and the budget each
+ * needs.
+ *
+ * WHY this lives here rather than as `extendTimeout(…)` on each route: `server.ts`
+ * mounts this middleware on `/api/` at line ~441, long BEFORE the AI routes are
+ * registered (~712 and ~6373), so a per-route `extendTimeout` would run after the
+ * timer was already armed and change nothing. That is exactly how the 30 s
+ * default ended up cutting every AI call short at 30 seconds while the client
+ * waits 60 s (`DEFAULT_AI_TIMEOUT_MS`) or 120 s (`STUDY_TIMEOUT_MS`) — a student
+ * generating flashcards / a formula sheet got "Request took too long" for a
+ * request that was simply doing its job (found by the 2026-09-14 sweep).
+ *
+ * Each number sits just ABOVE the client's own deadline, so when an upstream
+ * really is stuck the student sees the client's actionable sentence rather than
+ * a bare 503 with a Retry-After.
+ */
+const LONG_RUNNING_PATHS: ReadonlyArray<{ prefix: string; timeoutMs: number; why: string }> = [
+  { prefix: '/api/freeai/study', timeoutMs: 130_000, why: 'multi-tool study generation; the client waits 120 s' },
+  { prefix: '/api/freeai/image', timeoutMs: 95_000, why: 'image generation is polled through a slow free tier' },
+  { prefix: '/api/freeai/tts', timeoutMs: 75_000, why: 'voice clips for a whole page of text' },
+  { prefix: '/api/ai/', timeoutMs: 75_000, why: 'chat / weakness-analysis / study-content; client waits 60 s' },
+];
+
+/** The budget for this request, or the default when nothing slower applies. */
+export function requestTimeoutMsFor(url: string | undefined, fallback: number): number {
+  const path = (url || '').split('?')[0];
+  for (const entry of LONG_RUNNING_PATHS) {
+    if (path.startsWith(entry.prefix)) return entry.timeoutMs;
+  }
+  return fallback;
+}
 
 interface TimeoutRequest extends Request {
   /** Override the default timeout for this request (set by upstream middleware). */
@@ -51,7 +90,9 @@ export function requestTimeout() {
   const baseTimeout = Math.min(MAX_TIMEOUT_MS, Math.max(MIN_TIMEOUT_MS, envTimeout));
 
   return (req: TimeoutRequest, res: Response, next: NextFunction): void => {
-    const timeoutMs = req.timeoutMs ?? baseTimeout;
+    // An explicit per-request override still wins; otherwise the path decides
+    // (see LONG_RUNNING_PATHS — the 30 s default is for data queries, not AI).
+    const timeoutMs = req.timeoutMs ?? requestTimeoutMsFor(req.originalUrl || req.url, baseTimeout);
     let finished = false;
 
     const timer = setTimeout(() => {
@@ -104,11 +145,13 @@ export function requestTimeout() {
 /**
  * Extend the timeout for a specific request (e.g. AI endpoints, file uploads).
  *
- * Call this in a route-specific middleware BEFORE the timeout middleware runs,
- * or set `req.timeoutMs` directly.
- *
- * Example:
- *   app.post('/api/ai/chat', extendTimeout(60_000), aiChatHandler);
+ * Kept as the public way to widen one route IF the middleware is ever reordered
+ * (`app.use('/api/', requestTimeout())` currently sits above ~6 000 lines of route
+ * registration, so a route-level middleware here would arm the timer first and
+ * this would change nothing — which is precisely how the 30 s default came to cut
+ * every AI call short; see QA-STU-18). For the routes as they are today, add an
+ * entry to `LONG_RUNNING_PATHS` above instead, or set `req.timeoutMs` before the
+ * middleware runs.
  */
 export function extendTimeout(ms: number) {
   const clamped = Math.min(MAX_TIMEOUT_MS, Math.max(MIN_TIMEOUT_MS, ms));

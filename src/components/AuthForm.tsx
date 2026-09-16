@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
+  Eye,
+  EyeOff,
   Loader2,
   Mail,
   RotateCcw,
@@ -23,6 +25,7 @@ import { getStorageMode } from '../lib/config';
 import { isDevPanelEnabled } from '../lib/devPanel';
 import type { UserProfile, UserRole } from '../types';
 import { displayError, NOTICE_OK } from '../lib/userFacingError';
+import { validatePassword } from '../lib/validate';
 
 /**
  * Standalone tabbed auth card — Email/Password (login + sign-up) and Phone OTP.
@@ -90,6 +93,10 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
   // Form state
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  // The other two auth forms (auth/AuthCard, auth/AuthForm) already let a
+  // visitor see what they typed; this one did not, so a mistyped password only
+  // surfaced as an error after the submit.
+  const [showPassword, setShowPassword] = useState(false);
   const [name, setName] = useState('');
   const [signupRole, setSignupRole] = useState<UserRole>('student');
   const [signupExam, setSignupExam] = useState<'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12'>('JEE Main');
@@ -185,6 +192,14 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
         finish(data.profile, 'Logged in successfully!');
       } else {
         if (!name.trim()) throw new AuthError('Enter your full name.', { code: 'auth/missing-name' });
+        // QA-STU-02: this form used to promise "At least 6 characters." while the
+        // service behind it enforces validatePassword (8 + letter + digit) — so a
+        // 6-char password only failed after the button was pressed. Check the same
+        // single policy here, before the request.
+        {
+          const pw = validatePassword(password);
+          if (!pw.valid) throw new AuthError(pw.message, { code: 'auth/weak-password' });
+        }
         // The role the visitor picked (landing page prefill or the pills below)
         // rides along so the account is created as the right role — a parent
         // who chose "Parent" must not end up with a student account.
@@ -529,18 +544,33 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
             <label className={labelCls} htmlFor="auth-password">
               Password
             </label>
+            <div className="relative">
             <input
               id="auth-password"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
+              className={inputCls + ' pr-10'}
               required
-              minLength={6}
+              // Login has no floor on purpose: an older account may legally hold a
+              // shorter password, and blocking the keystroke would lock the owner
+              // out of their own sign-in form.
+              minLength={isLogin ? undefined : 8}
               autoComplete={isLogin ? 'current-password' : 'new-password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className={inputCls}
               placeholder="••••••••"
             />
-            <p className="text-[11px] text-slate-500 mt-1.5">At least 6 characters.</p>
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-slate-500 hover:text-slate-300 hover:bg-slate-700/60 transition"
+            >
+              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            </button>
+            </div>
+            <p className="text-[11px] text-slate-500 mt-1.5">
+              {isLogin ? 'Your password.' : 'At least 8 characters, including a letter and a number.'}
+            </p>
           </div>
           <button
             type="submit"

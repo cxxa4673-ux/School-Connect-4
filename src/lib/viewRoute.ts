@@ -32,6 +32,123 @@ export const ALL_APP_VIEWS = [
   'mind-maps', 'analytics', 'friends', 'study-groups', 'forum',
 ] as const satisfies readonly AppView[];
 
+/* -------------------------------------------------------------------------- */
+/* Role guard for `?view=` (F2 / FIX(C2) / QA-STU-01 — ONE rule)               */
+/*                                                                            */
+/* `isAppView()` only proves a value NAMES a view; it says nothing about whether */
+/* the signed-in role may open it, so an address-bar edit reached another role's */
+/* portal (a student got the faculty question composer, any role got the        */
+/* institution admin panel, and `onPopState` walked Back into them too).        */
+/*                                                                              */
+/* There were, until this branch, THREE answers to that question in the tree: a  */
+/* prefix denylist in this file (PR #66), a per-role allowlist in `AppContext`   */
+/* (PR #67), and three hand-copied `Set`s in `App.tsx`. They disagreed by design  */
+/* — main's own comment conceded popstate gated on the prefix rule while the      */
+/* correction effect used the allowlist — so a parent typing `?view=student-      */
+/* marketplace` was let in by one and bounced by the other: a flicker, a bogus    */
+/* history entry, and a Back button that replays the argument.                   */
+/*                                                                              */
+/* The allowlist wins because it is the only one that can be KEPT correct: the    */
+/* shared screens are listed (that is what fixes the prefix rule's hole),         */
+/* `sidebarNavMatchesViewRoles.test.ts` pins the map against the Sidebar's own    */
+/* menus so navigation and permission cannot drift, and a view nobody owns is     */
+/* unreachable rather than open-by-default (`VIEWS_WITH_AN_OWNER` asserts it).   */
+/* `canAccessView` / `homeViewForRole` stay exported as aliases so every existing */
+/* importer keeps compiling — with one rule there is nothing left to disagree.    */
+/* -------------------------------------------------------------------------- */
+
+export const ROLE_HOME: Record<UserRole, AppView> = {
+  student: 'dashboard',
+  parent: 'parent-mirror',
+  teacher: 'teacher-portal',
+  institution_admin: 'institution-portal',
+};
+
+const STUDENT_ONLY: AppView[] = [
+  'dashboard', 'study', 'revise', 'pyq', 'ncert', 'student-marketplace',
+  'bookmarks', 'daily-goals', 'ai-tools', 'mind-maps', 'analytics',
+  'friends', 'study-groups',
+];
+const TEST_VIEWS: AppView[] = ['test-series', 'history', 'test-result', 'cbt-engine', 'cbt-live'];
+const SOCIAL_VIEWS: AppView[] = ['doubt-chat', 'chat', 'forum'];
+const LEGAL_VIEWS: AppView[] = ['tos', 'privacy'];
+/**
+ * Shared tools that every role's sidebar actually offers.
+ *
+ * These are deliberately separate from STUDENT_ONLY (study/revise/pyq/ncert and
+ * the rest of the learner workflow), which stays student-only. What lives here is
+ * the tooling the Sidebar renders for teachers, parents and admins too:
+ *
+ *   teacherMenuItems      → ai-tools, study-groups
+ *   parentMenuItems       → ai-tools, study-groups
+ *   institutionMenuItems  → ai-tools
+ *
+ * Without this the allowlist and the navigation disagreed, and because
+ * setCurrentView silently redirects a denied view to ROLE_HOME, clicking those
+ * sidebar entries did NOTHING AT ALL — the teacher saw "AI Tools" and "Study
+ * Groups", clicked, and stayed on the Faculty Portal with no message. A dead
+ * button is worse than a hidden one, and `sidebarNavMatchesViewRoles` now pins
+ * the invariant so the two lists cannot drift apart again.
+ */
+const SHARED_TOOLS: AppView[] = ['ai-tools', 'study-groups'];
+
+export const VIEW_ROLES: Record<UserRole, AppView[]> = {
+  // Test views stay open so teachers/admins keep today's flows (previewing the
+  // series, opening a scorecard); the portals and composers are locked down.
+  student: [...STUDENT_ONLY, ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, 'syllabus'],
+  // Parent test views are the NH4-framed screens (note + Mirror link), never
+  // the live engine; syllabus is the NH1 child tracker.
+  parent: [
+    'parent-mirror', 'parent-reports', 'parent-link', 'parent-tests',
+    'test-series', 'history', 'test-result', 'syllabus',
+    ...SOCIAL_VIEWS, ...LEGAL_VIEWS, ...SHARED_TOOLS,
+  ],
+  teacher: [
+    'teacher-portal', 'teacher-batches', 'teacher-create-question',
+    'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
+    ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, ...SHARED_TOOLS, 'syllabus',
+  ],
+  institution_admin: [
+    'institution-portal', 'institution-batches', 'institution-students',
+    'institution-faculty', 'institution-tests', 'institution-settings',
+    ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, 'ai-tools',
+  ],
+};
+
+/** True when `role` may open `view`. Unknown roles see nothing but legal. */
+export function isViewAllowedForRole(view: AppView, role: UserRole): boolean {
+  return (VIEW_ROLES[role] || LEGAL_VIEWS).includes(view);
+}
+
+/**
+ * The router-side spelling of the same rule. Kept as the exported name PR #66
+ * introduced so its importers keep compiling — and now genuinely *is* the same
+ * rule: the prefix denylist it used to be is strictly weaker (it let a parent
+ * type `?view=student-marketplace`, which the allowlist then bounced).
+ */
+export function canAccessView(role: UserRole | undefined, view: AppView | null | undefined): boolean {
+  if (!role || !view) return false;
+  return isViewAllowedForRole(view, role);
+}
+
+/** Same predicate under the name the sweep's tests and `lib/aiActions` use. */
+export function canRoleView(role: UserRole | undefined | null, view: AppView | null | undefined): boolean {
+  return canAccessView(role ?? undefined, view);
+}
+
+/** Where a role lands — and where a refused deep link is sent instead. */
+export function homeViewForRole(role: UserRole | undefined): AppView {
+  return ROLE_HOME[role || 'student'];
+}
+
+/** Alias of `homeViewForRole`, kept for callers that adopted the other name. */
+export const roleHomeView = homeViewForRole;
+
+/** Every view some role owns: an unlisted view is unreachable, not public. */
+export const VIEWS_WITH_AN_OWNER: readonly AppView[] = Array.from(
+  new Set(Object.values(VIEW_ROLES).flat())
+);
+
 /** Query param that mirrors the current view. */
 export const VIEW_PARAM = 'view';
 
@@ -75,52 +192,3 @@ export function syncViewToUrl(view: AppView, opts: { replace: boolean }): boolea
   return true;
 }
 
-/* -------------------------------------------------------------------------- */
-/* FIX(C2): role guard for ?view=                                              */
-/*                                                                            */
-/* isAppView() only checks that a value names a real view — it says nothing    */
-/* about whether the SIGNED-IN ROLE may open it. App.tsx mapped ?view= straight */
-/* to a component, so any teacher could type /?view=institution-settings and   */
-/* get the full institution-admin UI (and /?view=parent-mirror for the parent  */
-/* portal). Eight cross-role screens were reachable this way.                  */
-/*                                                                            */
-/* Role-scoped screens are identified by their view prefix; everything else is */
-/* shared (study screens, chat, forum, legal…) and stays open to all roles.    */
-/* -------------------------------------------------------------------------- */
-
-/** View prefixes that belong to exactly one role. */
-const ROLE_SCOPED_PREFIXES = [
-  { prefix: 'institution-', role: 'institution_admin' },
-  { prefix: 'teacher-', role: 'teacher' },
-  { prefix: 'parent-', role: 'parent' },
-] as const;
-
-/**
- * True when `role` is allowed to open `view`.
- *
- * Deliberately a prefix denylist rather than a per-role allowlist: the shared
- * screens (dashboard, study, chat, forum, ai-tools, tos, privacy, …) are
- * reachable by design from several roles, and enumerating them would break
- * legitimate navigation on every new view. Only the three role-owned portals
- * are fenced.
- */
-export function canAccessView(role: UserRole | undefined, view: AppView): boolean {
-  if (!role) return false;
-  const scoped = ROLE_SCOPED_PREFIXES.find((r) => view.startsWith(r.prefix));
-  if (!scoped) return true; // shared screen
-  return scoped.role === role;
-}
-
-/** The portal a role lands on — where a denied view should bounce to. */
-export function homeViewForRole(role: UserRole | undefined): AppView {
-  switch (role) {
-    case 'parent':
-      return 'parent-mirror';
-    case 'teacher':
-      return 'teacher-portal';
-    case 'institution_admin':
-      return 'institution-portal';
-    default:
-      return 'dashboard';
-  }
-}

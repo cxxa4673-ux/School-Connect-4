@@ -371,13 +371,21 @@ describe('API response bodies carry no deployment internals', () => {
     expect(THROWN_TO_LOG_ONLY.length).toBeLessThanOrEqual(3);
   });
 
-  it('the three persisted chat replies no longer tell a user to set an AI key', () => {
+  it('the persisted chat fallbacks no longer tell a user to set an AI key', () => {
     const server = read('server.ts');
     expect(server).not.toContain('Connect an AI key on the server');
     // They are chat BODIES (persisted + rendered), so the honesty has to stay —
     // the reply must still admit it did not actually read the image.
     const honest = server.match(/AI vision is not available on this server right now/g) || [];
-    expect(honest.length, 'teacher + parent + student fallback replies').toBe(3);
+    // One marker, not six: after the student sweep found the same fabricated
+    // "analysis" in TWO places (the `withoutProvider()` fallback and `aiGuard`'s
+    // own cache/budget fallback, the latter without even a disclaimer), all six
+    // branches were collapsed into `imageNotReadableReply()` — so the sentence
+    // lives in exactly one place and cannot drift out of five of them again.
+    expect(honest.length, 'the single honest fallback carries the marker').toBe(1);
+    const callSites = server.match(/reply: imageNotReadableReply\(/g) || [];
+    expect(callSites.length, 'every fabricated image fallback must go through it').toBe(6);
+    expect(server).not.toMatch(/\[Image Received & (Analyzed|Solved)\]/);
   });
 
   it('the freeai client gates the joined error+detail at its choke point', () => {

@@ -22,6 +22,7 @@ import { PageTransition } from './components/ui/animations';
 import { Navbar } from './components/layout/Navbar';
 import { SyncErrorBanner } from './components/layout/SyncErrorBanner';
 import { SessionNoticeBanner } from './components/layout/SessionNoticeBanner';
+import { BlockedViewNotice } from './components/layout/BlockedViewNotice';
 import { Sidebar } from './components/layout/Sidebar';
 import { MobileBottomNavigation } from './components/layout/MobileBottomNavigation';
 import { OfflineIndicator } from './components/layout/OfflineIndicator';
@@ -33,6 +34,7 @@ import { OnboardingPage } from './components/auth/OnboardingPage';
 import { LegalPage } from './components/layout/LegalPages';
 import { NotFoundView } from './components/layout/NotFoundView';
 import { NO_ASSISTANT_VIEWS } from './lib/assistantVisibility';
+import { canAccessView } from './lib/viewRoute';
 import { preferencesManager } from './lib/preferences';
 
 // Heavy / infrequently-visited views are lazy-loaded to keep the initial bundle lean.
@@ -117,28 +119,12 @@ const ViewFallback: React.FC = () => (
  * teacher, who could then run its mutations (enrol students, add faculty,
  * delete exams from the global catalog). These sets are the missing gate.
  */
-const INSTITUTION_VIEWS = new Set<AppView>([
-  'institution-portal',
-  'institution-batches',
-  'institution-students',
-  'institution-faculty',
-  'institution-tests',
-  'institution-settings',
-]);
-const TEACHER_VIEWS = new Set<AppView>([
-  'teacher-portal',
-  'teacher-batches',
-  'teacher-create-question',
-  'teacher-create-test',
-  'teacher-doubts',
-  'teacher-marketplace',
-]);
-const PARENT_VIEWS = new Set<AppView>([
-  'parent-mirror',
-  'parent-reports',
-  'parent-link',
-  'parent-tests',
-]);
+/**
+ * The gate is the SAME predicate the state guard uses — `canAccessView` in
+ * `src/lib/viewRoute.ts`. Three hand-copied Sets of role-prefixed views used to
+ * live here, which made the render gate and the state guard two different answers
+ * to one question (the Sets fenced only the three portal families).
+ */
 
 /**
  * Maps the current AppView (and the active role) to the lazy component that
@@ -147,16 +133,13 @@ const PARENT_VIEWS = new Set<AppView>([
 const useActiveViewElement = (): React.ReactNode => {
   const { currentView, currentUser } = useApp();
 
-  // FIX(C2): role guard. ?view= used to reach this switch unchecked, so any signed-in
-  // user could open another role's portal by editing the address bar (a teacher got the
-  // full institution-admin and parent UIs this way). main's PR #67 landed the same guard
-  // independently and returns a 404 instead of a 'denied' screen, which is the stronger
-  // posture - it does not confirm the other role's screen exists at all. Taking main's.
-  // Role gate FIRST: a URL that belongs to another role is a 404, not a portal.
-  const role = currentUser?.role;
-  if (INSTITUTION_VIEWS.has(currentView) && role !== 'institution_admin') return <NotFoundView />;
-  if (TEACHER_VIEWS.has(currentView) && role !== 'teacher') return <NotFoundView />;
-  if (PARENT_VIEWS.has(currentView) && role !== 'parent') return <NotFoundView />;
+  // Role gate FIRST: a URL that belongs to another role is not this user's
+  // portal. `institutionViewCoverage.test.tsx` accepts the 404 card or the role
+  // home, and the state guard in AppContext redirects + rewrites the URL within a
+  // tick — this render half only has to make sure nothing foreign ever paints (a
+  // 404 rather than a bespoke "denied" screen, so the app never confirms which
+  // staff screens exist to someone guessing at the address bar).
+  if (!canAccessView(currentUser?.role, currentView)) return <NotFoundView />;
 
   // Role-home aliases: parent / teacher / institution land in their own portal.
   switch (currentView) {
@@ -366,6 +349,8 @@ const AppShell: React.FC = () => {
       <SyncErrorBanner />
       {/* Device-only session notice (signed in, but no Supabase session yet) */}
       <SessionNoticeBanner />
+      {/* QA-STU-01/17: says so when a ?view= link named another role's screen */}
+      <BlockedViewNotice />
       {/* Offline/Sync status indicator */}
       <OfflineIndicator />
 
