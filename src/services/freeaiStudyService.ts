@@ -12,7 +12,8 @@
  * src/lib/__tests__/devTextHidden.test.tsx aur rawErrorRender.test.tsx pakad lenge.
  */
 // Client wrapper for the server's AI Study Tools endpoint (POST /api/freeai/study).
-// The free.ai key never reaches the browser — this only calls a same-origin route.
+// The server answers through its provider chain (NVIDIA → Gemini → free.ai);
+// keys never reach the browser — this only calls a same-origin route.
 
 import { authorizedFetch, explainAuthFailure } from './serverAuth';
 import type { StudyLanguageId, StudyToolId } from '../lib/studyTools';
@@ -38,7 +39,7 @@ export interface StudyResult {
   subject: string;
   level: string;
   model: string;
-  provider: 'freeai';
+  provider: 'freeai' | 'nvidia' | 'gemini';
   text?: string;
   questions?: StudyQuizQuestion[];
   flashcards?: StudyFlashcard[];
@@ -74,7 +75,7 @@ function messageFor(status: number, payload: unknown): string {
   }
   if (status === 503) {
     return forViewer(
-      'AI Study Tools is band hai: FREEAI_API_KEY server par set nahi hai (.env me daal kar server restart karein).',
+      'AI Study Tools band hai: server par koi AI key set nahi hai (NVIDIA/Gemini/FreeAI me se koi ek key lagakar server restart karein).',
       AI_UNAVAILABLE
     );
   }
@@ -85,9 +86,9 @@ function messageFor(status: number, payload: unknown): string {
     return serverMessage || 'Request galat bheji gayi hai. Topic likh kar dobara try karein.';
   }
   if (status === 504) {
-    return serverMessage || 'free.ai ne time limit ke andar jawab nahi diya. Thoda chhota topic likh kar dobara try karein.';
+    return serverMessage || 'AI ne time limit ke andar jawab nahi diya. Thoda chhota topic likh kar dobara try karein.';
   }
-  return serverMessage || 'free.ai se jawab nahi mila. Thodi der baad try karein.';
+  return serverMessage || 'AI se jawab nahi mila. Thodi der baad try karein.';
 }
 
 /**

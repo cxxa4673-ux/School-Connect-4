@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * so the behaviour pinned down here is:
  *
  *   1. the order comes from AI_PROVIDER_ORDER (NVIDIA first by default);
- *   2. a provider that fails hands the same request to the next one;
+ *   2. a provider that fails — or reports an exhausted quota (429) — hands the same request to the next one;
  *   3. a provider without a key is never called at all;
  *   4. an image is never sent to a text-only provider (it would answer as if it
  *      had seen the photo);
@@ -153,6 +153,21 @@ describe('generateWithFallback', () => {
     const calls = stubFetch((url) => (url === NVIDIA_URL ? fakeResponse(401, { error: 'bad key' }) : fakeResponse(200, {})));
 
     const result = await generateWithFallback({ prompt: 'explain Newton law', label: 'test' });
+
+    expect(result?.provider).toBe('gemini');
+    expect(result?.text).toBe('gemini-reply');
+    expect(calls.map((c) => c.url)).toEqual([NVIDIA_URL]);
+    expect(state.geminiCalls).toHaveLength(1);
+  });
+
+  it('shifts to Gemini when the NVIDIA quota is exhausted (429)', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    const calls = stubFetch((url) =>
+      url === NVIDIA_URL ? fakeResponse(429, { error: 'quota exceeded' }) : fakeResponse(200, {})
+    );
+
+    const result = await generateWithFallback({ prompt: 'free tokens over?', label: 'test' });
 
     expect(result?.provider).toBe('gemini');
     expect(result?.text).toBe('gemini-reply');

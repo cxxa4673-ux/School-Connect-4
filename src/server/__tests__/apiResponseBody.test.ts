@@ -158,12 +158,10 @@ const SERVER_FILES = ['server.ts', 'src/server/parentLink.ts', 'src/server/freea
  * response ever changes, which is when this entry must be re-examined.
  */
 const THROWN_TO_LOG_ONLY: Array<{ file: string; needle: string; maskedBy: string; why: string }> = [
-  {
-    file: 'src/server/freeaiStudy.ts',
-    needle: "throw new Error('FREEAI_API_KEY is not configured on the server.')",
-    maskedBy: "res.status(502).json({ error: 'free.ai study request failed.",
-    why: 'runFreeaiStudy() is called only by POST /api/freeai/study, whose catch block console.warns the cause and answers with this neutral 502',
-  },
+  // Empty right now: the study-tools throw used to name FREEAI_API_KEY (masked
+  // by the route's neutral 502), but the study tools now run through the
+  // provider chain and their throw ('No AI provider could answer this
+  // request.') names no credential — so no exemption is needed.
 ];
 
 describe('API response bodies carry no deployment internals', () => {

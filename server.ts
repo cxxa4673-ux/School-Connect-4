@@ -784,8 +784,11 @@ app.post('/api/freeai/translate', requireAiAuth, claimAiBudgetMw, async (req: Re
 // Subject and level are FREE TEXT supplied by the client: the dropdown is built
 // from the signed-in student's own profile/syllabus, and they can add their own,
 // so nothing about a student's subjects is hardcoded here.
+// NOTE: despite the `/api/freeai/*` path (kept so existing clients keep
+// working), the study tools run through the standard provider chain — NVIDIA
+// → Gemini → free.ai by default — so they need ANY one key, not free.ai's.
 app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
-  if (!FREEAI_API_KEY) return res.status(503).json({ error: AI_NOT_CONFIGURED });
+  if (!hasAnyAiProvider()) return res.status(503).json({ error: AI_NOT_CONFIGURED });
   try {
     const task = String(req.body?.task || '');
     if (!isStudyTaskId(task)) {
@@ -810,7 +813,7 @@ app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Reques
     return res.json(result);
   } catch (err) {
     console.warn('[freeai/study] request failed:', (err as Error)?.message || err);
-    return res.status(502).json({ error: 'free.ai study request failed. Please try again in a moment.' });
+    return res.status(502).json({ error: 'AI study request failed. Please try again in a moment.' });
   }
 });
 

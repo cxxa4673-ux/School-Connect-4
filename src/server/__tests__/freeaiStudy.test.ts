@@ -11,13 +11,31 @@ import {
 } from '../freeaiStudy';
 
 /**
- * The study tools are prompt templates over free.ai's /v1/chat/. What matters
- * here: the client and server catalogues must not drift, the prompt must carry
- * the STUDENT's own subject/level (never a hardcoded list), and a small model's
- * messy JSON must still turn into usable cards.
+ * The study tools are prompt templates over the standard provider chain
+ * (NVIDIA → Gemini → free.ai by default). What matters here: the client and
+ * server catalogues must not drift, the prompt must carry the STUDENT's own
+ * subject/level (never a hardcoded list), a failure — or an exhausted quota —
+ * shifts to the next provider automatically, and a small model's messy JSON
+ * must still turn into usable cards.
+ *
+ * NOTE: Gemini answers through the @google/genai SDK, not fetch — these tests
+ * never set GEMINI_API_KEY, so the chain skips it and the SDK is never called.
  */
 
-const ENV_KEYS = ['FREEAI_API_KEY', 'FREEAI_MODEL', 'FREEAI_BASE_URL', 'FREEAI_TIMEOUT_MS', 'AI_STUDY_FALLBACK', 'NVIDIA_API_KEY'];
+const ENV_KEYS = [
+  'NVIDIA_API_KEY',
+  'NVIDIA_MODEL',
+  'NVIDIA_BASE_URL',
+  'GEMINI_API_KEY',
+  'FREEAI_API_KEY',
+  'FREEAI_MODEL',
+  'FREEAI_BASE_URL',
+  'AI_PROVIDER_ORDER',
+  'AI_TIMEOUT_MS',
+];
+
+const NVIDIA_URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
+const FREEAI_URL = 'https://api.free.ai/v1/chat/';
 
 beforeEach(() => {
   for (const k of ENV_KEYS) delete process.env[k];
@@ -40,14 +58,15 @@ function fakeResponse(status: number, body: unknown): Response {
   } as unknown as Response;
 }
 
-function stubFreeai(handler: (body: any) => Response) {
-  const calls: any[] = [];
+/** Record every fetch the chain makes, and reply per-URL. */
+function stubChain(handler: (url: string, body: any) => Response) {
+  const calls: Array<{ url: string; body: any; headers: any }> = [];
   vi.stubGlobal(
     'fetch',
     vi.fn(async (_url: any, init: any = {}) => {
       const body = JSON.parse(String(init.body || '{}'));
       calls.push({ url: String(_url), body, headers: init.headers });
-      return handler(body);
+      return handler(String(_url), body);
     })
   );
   return calls;
@@ -205,73 +224,75 @@ describe('JSON cleanup', () => {
   });
 });
 
-describe('optional provider fallback (AI_STUDY_FALLBACK)', () => {
-  beforeEach(() => {
+describe('provider chain (NVIDIA → Gemini → free.ai)', () => {
+  it('uses NVIDIA first when every key is configured', async () => {
     process.env.NVIDIA_API_KEY = 'nvapi-test-key';
-  });
-  afterEach(() => {
-    delete process.env.NVIDIA_API_KEY;
-  });
-
-  it('stays on free.ai by default — a failure is surfaced, not hidden', async () => {
-    stubFreeai(() => fakeResponse(500, 'upstream down'));
-    await expect(runFreeaiStudy({ task: 'notes', topic: 'x' })).rejects.toThrow(/free.ai 500/);
-  });
-
-  it('falls back to the chain when enabled and free.ai fails', async () => {
-    process.env.AI_STUDY_FALLBACK = 'true';
-    const calls: string[] = [];
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(async (url: any) => {
-        calls.push(String(url));
-        if (String(url).includes('api.free.ai')) return fakeResponse(500, 'down');
-        return fakeResponse(200, { choices: [{ message: { content: 'Answer from the fallback model.' } }], usage: { total_tokens: 5 } });
-      })
+    const calls = stubChain(() =>
+      fakeResponse(200, { choices: [{ message: { content: 'Answer from NVIDIA.' } }], usage: { total_tokens: 9 } })
     );
 
-    const result = await runFreeaiStudy({ task: 'notes', topic: 'x' });
+    const result = await runFreeaiStudy({ task: 'explain', topic: 'Binary search' });
+
     expect(result.provider).toBe('nvidia');
-    expect(result.text).toContain('fallback model');
-    expect(calls.some((u) => u.includes('api.free.ai'))).toBe(true);
-    expect(calls.some((u) => u.includes('integrate.api.nvidia.com'))).toBe(true);
+    expect(result.text).toContain('NVIDIA');
+    expect(calls).toHaveLength(1);
+    expect(calls[0].url).toBe(NVIDIA_URL);
+    expect(calls[0].body.model).toBe('meta/llama-3.3-70b-instruct');
+    // The key is sent as a bearer token, never in the URL.
+    expect(calls[0].headers.Authorization).toBe('Bearer nvapi-test-key');
+    expect(calls[0].url).not.toContain('nvapi-test-key');
   });
 
-  it('goes straight to the chain when free.ai has no key but fallback is on', async () => {
-    process.env.AI_STUDY_FALLBACK = 'true';
-    delete process.env.FREEAI_API_KEY;
-    stubFreeai(() => fakeResponse(200, { choices: [{ message: { content: 'from nvidia' } }] }));
+  it('shifts to the next provider when the NVIDIA quota is exhausted (429)', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    // No GEMINI_API_KEY here, so the chain skips Gemini and lands on free.ai.
+    const calls = stubChain((url) =>
+      url === NVIDIA_URL
+        ? fakeResponse(429, { error: 'quota exceeded' })
+        : fakeResponse(200, { choices: [{ message: { content: 'Answer from free.ai.' } }] })
+    );
 
-    const result = await runFreeaiStudy({ task: 'explain', topic: 'x' });
-    expect(result.provider).toBe('nvidia');
+    const result = await runFreeaiStudy({ task: 'notes', topic: 'Photosynthesis' });
+
+    expect(result.provider).toBe('freeai');
+    expect(result.text).toContain('free.ai');
+    expect(calls.map((c) => c.url)).toEqual([NVIDIA_URL, FREEAI_URL]);
   });
 
-  it('still reports the missing key when fallback is off and there is no key', async () => {
-    delete process.env.FREEAI_API_KEY;
-    stubFreeai(() => fakeResponse(200, {}));
-    await expect(runFreeaiStudy({ task: 'explain', topic: 'x' })).rejects.toThrow(/FREEAI_API_KEY/);
-  });
-});
-
-describe('runFreeaiStudy', () => {
-  it('posts to free.ai /v1/chat/ with the key as a bearer header', async () => {
-    const calls = stubFreeai(() => fakeResponse(200, { choices: [{ message: { content: 'Binary search is…' } }] }));
+  it('uses free.ai alone when it is the only key configured', async () => {
+    const calls = stubChain(() =>
+      fakeResponse(200, { choices: [{ message: { content: 'Binary search is…' } }] })
+    );
 
     const result = await runFreeaiStudy({ task: 'explain', subject: 'CS', level: 'Class 9', topic: 'Binary search' });
 
     expect(result.kind).toBe('text');
     expect(result.provider).toBe('freeai');
     expect(result.model).toBe('qwen7b');
-    expect(result.text).toContain('Binary search');
     expect(calls).toHaveLength(1);
-    expect(calls[0].url).toBe('https://api.free.ai/v1/chat/');
+    expect(calls[0].url).toBe(FREEAI_URL);
     expect(calls[0].body.model).toBe('qwen7b');
     expect(calls[0].headers.Authorization).toBe('Bearer sk-free-test-key');
     expect(calls[0].url).not.toContain('sk-free-test-key');
   });
 
+  it('throws when no provider key is configured, so the route can answer 503', async () => {
+    delete process.env.FREEAI_API_KEY;
+    const calls = stubChain(() => fakeResponse(200, {}));
+    await expect(runFreeaiStudy({ task: 'notes', topic: 'x' })).rejects.toThrow(/No AI provider/);
+    expect(calls).toHaveLength(0);
+  });
+
+  it('surfaces a failure instead of an invented answer when every provider fails', async () => {
+    const calls = stubChain(() => fakeResponse(401, { error: 'unauthorized' }));
+    await expect(runFreeaiStudy({ task: 'notes', topic: 'x' })).rejects.toThrow(/No AI provider/);
+    expect(calls).toHaveLength(1);
+  });
+});
+
+describe('runFreeaiStudy', () => {
   it('parses a quiz reply into questions', async () => {
-    stubFreeai(() =>
+    stubChain(() =>
       fakeResponse(200, {
         choices: [
           {
@@ -290,38 +311,26 @@ describe('runFreeaiStudy', () => {
   });
 
   it('retries once when the model wraps the JSON in prose', async () => {
-    const calls = stubFreeai(() =>
+    const calls = stubChain(() =>
       fakeResponse(200, { choices: [{ message: { content: 'Sure! {"questions":[{"question":"Q?","options":["a","b"],"answerIndex":0}]}' } }] })
     );
 
     const result = await runFreeaiStudy({ task: 'quiz', topic: 'anything' });
-    // First attempt fails to parse (prose before the object) -> one retry.
     expect(result.kind).toBe('quiz');
     expect(calls.length).toBeGreaterThanOrEqual(1);
     expect(result.questions).toHaveLength(1);
   });
 
   it('falls back to text when a JSON task returns nothing usable', async () => {
-    stubFreeai(() => fakeResponse(200, { choices: [{ message: { content: 'I could not make a quiz.' } }] }));
+    stubChain(() => fakeResponse(200, { choices: [{ message: { content: 'I could not make a quiz.' } }] }));
     const result = await runFreeaiStudy({ task: 'quiz', topic: 'anything' });
     expect(result.kind).toBe('text');
     expect(result.text).toContain('could not make a quiz');
   });
 
-  it('throws when the key is not configured, so the route can answer 503', async () => {
-    delete process.env.FREEAI_API_KEY;
-    stubFreeai(() => fakeResponse(200, {}));
-    await expect(runFreeaiStudy({ task: 'notes', topic: 'x' })).rejects.toThrow(/FREEAI_API_KEY/);
-  });
-
   it('rejects an empty topic before spending a call', async () => {
-    const calls = stubFreeai(() => fakeResponse(200, {}));
+    const calls = stubChain(() => fakeResponse(200, {}));
     await expect(runFreeaiStudy({ task: 'notes', topic: '   ' })).rejects.toThrow(/topic is required/);
     expect(calls).toHaveLength(0);
-  });
-
-  it('surfaces a provider failure instead of an invented answer', async () => {
-    stubFreeai(() => fakeResponse(401, { error: 'unauthorized' }));
-    await expect(runFreeaiStudy({ task: 'notes', topic: 'x' })).rejects.toThrow(/free.ai 401/);
   });
 });

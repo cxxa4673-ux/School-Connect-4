@@ -98,7 +98,7 @@ describe('runStudyTool', () => {
 
   it('maps server statuses to messages a student can act on', async () => {
     const cases: Array<[number, { error: string }, RegExp]> = [
-      [503, { error: 'no key' }, /FREEAI_API_KEY/],
+      [503, { error: 'no key' }, /koi AI key set nahi hai/],
       [429, { error: 'slow down' }, /thodi der baad/],
       [401, { error: 'nope' }, /sign-in/],
       [400, { error: 'topic is required' }, /topic is required/],
