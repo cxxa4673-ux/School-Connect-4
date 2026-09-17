@@ -100,13 +100,18 @@ const ConnectAIAssistant = lazy(() =>
 );
 
 /** Centered spinner shown while a lazy view loads. */
-const ViewFallback: React.FC = () => (
+const ViewFallback: React.FC<{ fill?: boolean }> = ({ fill }) => (
   // data-testid: tests navigate between lazy views and must be able to tell
   // "still loading the chunk" from "the view rendered". Without a marker they
   // fall back to fixed sleeps, which are too short for a lazy chunk and produce
   // phantom findings ("no Send control", "no topic box") on screens that simply
   // had not mounted yet.
-  <div className="flex items-center justify-center py-24" data-testid="view-fallback">
+  // `fill` centres the spinner in a full-height (chat) view instead of leaving
+  // it hanging near the top of an otherwise empty column.
+  <div
+    className={fill ? 'flex flex-1 items-center justify-center' : 'flex items-center justify-center py-24'}
+    data-testid="view-fallback"
+  >
     <div className="h-10 w-10 animate-spin rounded-full border-2 border-slate-700 border-t-blue-400" />
   </div>
 );
@@ -407,7 +412,7 @@ const AppShell: React.FC = () => {
               // fills the column.
               className={isFullHeightView ? 'flex min-h-0 flex-1 flex-col' : undefined}
             >
-              <Suspense fallback={<ViewFallback />}>{activeView}</Suspense>
+              <Suspense fallback={<ViewFallback fill={isFullHeightView} />}>{activeView}</Suspense>
             </PageTransition>
           </AnimatePresence>
         </main>
