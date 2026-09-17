@@ -52,6 +52,25 @@ were already correct.
 Syntax validated with the real Postgres grammar (`pgsql-parser` / libpg-query WASM), with a
 deliberately malformed statement as a control to confirm the check discriminates.
 
+> ⚠️ **CORRECTED 2026-09-17 — `stamp_channel_institution()` was broken.**
+>
+> That grammar check validated *syntax*, and the bug was not a syntax error. The channel
+> stamper resolved the school with `profiles t FULL JOIN profiles m ON m.id =
+> NEW.moderator_id` — inside plpgsql `NEW.moderator_id` is a parameter, so the `ON` clause
+> named only one relation and the full outer join had **no joinable condition at all**.
+> The first five channel writes on a project succeeded and stamped a moderator's channel
+> with a random teacher's school (cartesian product — which defeats the scoping this very
+> document describes); from the sixth, when plpgsql switches to a generic plan, every
+> `chat_channels` write failed with
+> `FULL JOIN is only supported with merge-joinable or hash-joinable join conditions` and
+> pinned the `⚠️ Sync issue: chats` banner permanently.
+>
+> Fixed by **`supabase/migrations/030_fix_channel_institution_stamp.sql`** (two primary-key
+> scalar sub-queries, plus a repair pass over rows already stamped wrong); 021 and 024 are
+> corrected in place so a replay cannot reintroduce it. Full analysis, measurements and
+> verification: **`docs/CHAT_SYNC_FULL_JOIN_FIX_2026-09-17.md`**. `stamp_attempt_institution()`
+> and `stamp_syllabus_institution()` use a plain single-table `WHERE` and were never affected.
+
 ### 2. Client
 
 - `src/types.ts` — `institutionId?: string` added to `TestAttempt`, `ChatChannel` and

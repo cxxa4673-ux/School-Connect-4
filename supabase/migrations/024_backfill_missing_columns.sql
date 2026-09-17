@@ -139,6 +139,25 @@ BEGIN
 END;
 $$;
 
+-- ⚠️ BODY CORRECTED IN PLACE (see migration 030). This function originally read
+--
+--     SELECT COALESCE(t.institution_id, m.institution_id) INTO v_inst
+--       FROM profiles t
+--       FULL JOIN profiles m ON m.id = NEW.moderator_id
+--      WHERE (NEW.teacher_id IS NOT NULL AND t.id = NEW.teacher_id)
+--         OR (NEW.teacher_id IS NULL AND m.id = NEW.moderator_id);
+--
+-- Inside plpgsql `NEW.moderator_id` is a PARAMETER, not a column of `profiles t`,
+-- so that ON clause named only one relation and the FULL JOIN had no joinable
+-- condition at all. plpgsql runs the first five executions on a custom plan
+-- (nested loop — legal, but it stamped a moderator's channel with a random
+-- teacher's school, because the join degenerated to a cartesian product) and
+-- switches to a generic plan from the sixth, which raises
+--     ERROR: FULL JOIN is only supported with merge-joinable or hash-joinable
+--            join conditions
+-- on EVERY `chat_channels` write. That is the pinned "Sync issue: chats" banner.
+-- The file is corrected here rather than left to 030 alone so that re-running
+-- this migration can never put the broken body back on a project.
 CREATE OR REPLACE FUNCTION public.stamp_channel_institution()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -147,11 +166,13 @@ AS $$
 DECLARE
   v_inst text;
 BEGIN
-  SELECT COALESCE(t.institution_id, m.institution_id) INTO v_inst
-    FROM profiles t
-    FULL JOIN profiles m ON m.id = NEW.moderator_id
-   WHERE (NEW.teacher_id IS NOT NULL AND t.id = NEW.teacher_id)
-      OR (NEW.teacher_id IS NULL AND m.id = NEW.moderator_id);
+  -- Owning school: the assigned teacher's, else the moderator's. Two
+  -- primary-key scalar sub-queries — no join, so no plan to get wrong.
+  SELECT COALESCE(
+           (SELECT p.institution_id FROM profiles p WHERE p.id = NEW.teacher_id),
+           (SELECT p.institution_id FROM profiles p WHERE p.id = NEW.moderator_id)
+         )
+    INTO v_inst;
   NEW.institution_id := v_inst;
   RETURN NEW;
 END;

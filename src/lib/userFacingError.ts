@@ -39,6 +39,23 @@ const DEV_MARKER = new RegExp(
     '(console\\.cloud\\.google\\.com|supabase\\.com/dashboard|console\\.firebase\\.google\\.com|dashboard\\.brevo\\.com)',
     // deploy / build ki baat
     '\\b(deploy|deployment|redeploy|bundle|this build|is build|env var|environment variable|localhost|127\\.0\\.0\\.1|restart the server|server restart)\\b',
+    // database internals — Postgres/PostgREST error text names tables, columns
+    // and the query PLAN. None of it is actionable for a student, and all of it
+    // tells a visitor how the deployment's schema is built. This group exists
+    // because the "Sync issue: chats" banner printed a planner diagnostic
+    // verbatim into every user's screen:
+    //   FULL JOIN is only supported with merge-joinable or hash-joinable join
+    //   conditions
+    // (root cause + fix: supabase/migrations/030_fix_channel_institution_stamp.sql).
+    // Wordings are matched narrowly — `column x.y does not exist`, not bare
+    // `does not exist`, which legitimate copy uses ("This ID does not exist").
+    '\\b(FULL|LEFT|RIGHT|INNER|CROSS)\\s+(?:OUTER\\s+)?JOIN\\b',
+    '\\b(merge-joinable|hash-joinable|join conditions?)\\b',
+    '\\b(PL/pgSQL|plpgsql|SQLSTATE|schema cache|query plan|execution plan|nested loop)\\b',
+    '\\bsyntax error at or near\\b',
+    '\\b(?:column|relation|table|function|schema|view)\\s+"?[A-Za-z_][A-Za-z0-9_."()]*"?\\s+does not exist\\b',
+    '\\bpermission denied for (?:table|relation|column|schema|database|function)\\b',
+    '\\b(?:violates not-null constraint|duplicate key value|check constraint)\\b',
     // dev jargon
     '\\b(diagnostic|diagnostics|verdict|endpoint|payload|API key|configured nahi|not configured|configuration gap|provider (enabled|disabled|OFF|ON))\\b',
     '\\b(demo mode|demo inbox|demo account|demo batch|dev code|devOtp)\\b',
