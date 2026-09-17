@@ -142,15 +142,15 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
   const getSubjectBadgeColor = (subject: SubjectName | 'General') => {
     switch (subject) {
       case 'Physics':
-        return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+        return 'bg-indigo-950/60 text-indigo-300 border-indigo-500/30';
       case 'Chemistry':
-        return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        return 'bg-emerald-950/60 text-emerald-300 border-emerald-500/30';
       case 'Mathematics':
-        return 'bg-amber-50 text-amber-700 border-amber-200';
+        return 'bg-amber-950/60 text-amber-300 border-amber-500/30';
       case 'Biology':
-        return 'bg-rose-50 text-rose-700 border-rose-200';
+        return 'bg-rose-950/60 text-rose-300 border-rose-500/30';
       default:
-        return 'bg-slate-50 text-slate-700 border-slate-200';
+        return 'bg-slate-950/60 text-slate-200 border-slate-800';
     }
   };
 
@@ -160,12 +160,12 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="School faculty directory"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs animate-in fade-in duration-150"
+      className="animate-fadeIn fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
         id="add-teacher-modal-card"
-        className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col max-h-[88vh] overflow-hidden"
+        className="w-full max-w-2xl bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 flex flex-col max-h-[88vh] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -193,10 +193,10 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
         </div>
 
         {/* Quick Add By ID / Search Controls */}
-        <div className="p-5 border-b border-slate-100 bg-slate-50/70 space-y-3 shrink-0">
+        <div className="p-5 border-b border-slate-800/70 bg-slate-950/60 space-y-3 shrink-0">
           <form onSubmit={handleIdSubmit} className="flex gap-2">
             <div className="relative flex-1">
-              <Sparkles className="w-4 h-4 text-emerald-600 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Sparkles className="w-4 h-4 text-emerald-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 id="teacher-unique-id-input"
                 type="text"
@@ -206,7 +206,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                   if (feedback) setFeedback(null);
                 }}
                 placeholder="Enter Teacher School-Connect ID (e.g. SC-TCH-3120)"
-                className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 font-mono"
+                className="w-full pl-9 pr-3 py-2 text-sm bg-slate-950 text-slate-100 placeholder-slate-500 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 font-mono"
               />
             </div>
             <button
@@ -223,14 +223,14 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
             <div
               className={`p-2.5 rounded-lg text-xs font-medium flex items-center gap-2 ${
                 feedback.type === 'success'
-                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                  : 'bg-rose-50 text-rose-800 border border-rose-200'
+                  ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/30'
+                  : 'bg-rose-950/60 text-rose-300 border border-rose-500/30'
               }`}
             >
               {feedback.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
               ) : (
-                <ShieldCheck className="w-4 h-4 text-rose-600 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-rose-400 shrink-0" />
               )}
               {feedback.message}
             </div>
@@ -246,7 +246,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search teacher by name or specialization..."
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-950 text-slate-100 placeholder-slate-500 border border-slate-800 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-500"
               />
             </div>
             <div className="flex gap-1 overflow-x-auto pb-1 sm:pb-0">
@@ -258,7 +258,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                   className={`px-2.5 py-1 text-xs rounded-lg font-medium whitespace-nowrap transition-colors ${
                     selectedSubject === sub
                       ? 'bg-emerald-600 text-white font-semibold shadow-xs'
-                      : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+                      : 'bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-800'
                   }`}
                 >
                   {sub}
@@ -269,9 +269,9 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
         </div>
 
         {/* Teachers List */}
-        <div className="flex-1 overflow-y-auto p-5 divide-y divide-slate-100 space-y-3">
+        <div className="flex-1 overflow-y-auto p-5 divide-y divide-slate-800/70 space-y-3">
           <div className="flex items-center justify-between pb-1">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
               Assigned School Faculty ({filteredTeachers.length})
             </span>
             {/* Real institution from the profile — never a hardcoded academy. */}
@@ -292,7 +292,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
               <div
                 key={teacher.id}
                 id={`teacher-card-${teacher.id}`}
-                className="pt-3 first:pt-0 flex items-start justify-between gap-3 group hover:bg-slate-50/80 p-2.5 rounded-xl transition-all"
+                className="pt-3 first:pt-0 flex items-start justify-between gap-3 group hover:bg-slate-800/60 p-2.5 rounded-xl transition-all"
               >
                 <div className="flex items-start gap-3 min-w-0">
                   <div className="relative shrink-0">
@@ -300,15 +300,15 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                       src={teacher.avatar}
                       alt={teacher.name}
                       referrerPolicy="no-referrer"
-                      className="w-12 h-12 rounded-xl object-cover border border-slate-200 shadow-xs"
+                      className="w-12 h-12 rounded-xl object-cover border border-slate-800 shadow-xs"
                     />
                     <span
-                      className={`absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full border-2 border-white ${
+                      className={`absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full border-2 border-slate-900 ${
                         liveStatus === 'Online'
                           ? 'bg-emerald-500'
                           : liveStatus === 'In Lecture'
                           ? 'bg-amber-500'
-                          : 'bg-slate-300'
+                          : 'bg-slate-500'
                       }`}
                       title={liveStatus}
                     />
@@ -316,7 +316,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
 
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h4 className="text-sm font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors">
+                      <h4 className="text-sm font-semibold text-slate-100 group-hover:text-emerald-300 transition-colors">
                         {teacher.name}
                       </h4>
                       <span
@@ -329,26 +329,26 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-600 flex items-center gap-1.5 mt-0.5">
+                    <p className="text-xs text-slate-300 flex items-center gap-1.5 mt-0.5">
                       <BookOpen className="w-3 h-3 text-slate-400" />
                       <span>{teacher.qualifications || 'Qualifications not shared'}</span>
                       <span className="text-slate-300">•</span>
                       <span>{teacher.experience && teacher.experience !== 'Not shared' ? `${teacher.experience} Exp` : 'Experience not shared'}</span>
                     </p>
 
-                    <p className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">
+                    <p className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">
                       {teacher.bio}
                     </p>
 
                     <div className="flex items-center gap-3 mt-1.5 text-[11px] text-slate-400 font-mono">
-                      <span className="bg-slate-100 px-1.5 py-0.5 rounded text-slate-600 font-semibold text-[10px]">
+                      <span className="bg-slate-800 px-1.5 py-0.5 rounded text-slate-300 font-semibold text-[10px]">
                         {teacher.schoolConnectId}
                       </span>
-                      <span className="flex items-center gap-1 text-amber-600 font-sans font-medium">
+                      <span className="flex items-center gap-1 text-amber-400 font-sans font-medium">
                         <Star className="w-3 h-3 fill-amber-400 text-amber-500" />
                         {teacher.rating > 0 ? `${teacher.rating} (${teacher.totalReviews})` : 'Unrated'}
                       </span>
-                      <span className="flex items-center gap-1 text-slate-500 font-sans">
+                      <span className="flex items-center gap-1 text-slate-400 font-sans">
                         <Clock className="w-3 h-3 text-slate-400" />
                         {liveStatus}
                       </span>
@@ -364,7 +364,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                   }}
                   className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs ${
                     hasChat
-                      ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200'
+                      ? 'bg-emerald-950/60 text-emerald-300 hover:bg-emerald-900/60 border border-emerald-500/30'
                       : 'bg-emerald-600 hover:bg-emerald-700 text-white'
                   }`}
                 >
@@ -398,18 +398,18 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
 
           {!dirLoading && directory.length === 0 && (
             <div className="py-12 text-center text-slate-400 text-xs space-y-1">
-              <p className="font-semibold text-slate-500">No teacher accounts found{getStorageMode() === 'local' ? ' on this device yet' : ''}.</p>
+              <p className="font-semibold text-slate-400">No teacher accounts found{getStorageMode() === 'local' ? ' on this device yet' : ''}.</p>
               <p>{getStorageMode() === 'local' ? 'A teacher must register on this device first — or connect directly below if you know their School-Connect ID.' : 'You can still connect directly if you know their School-Connect ID.'}</p>
             </div>
           )}
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+        <div className="px-6 py-3 bg-slate-950/60 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
           <span>Parent Communication Portal</span>
           <button
             onClick={onClose}
-            className="px-3.5 py-1.5 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-medium rounded-lg transition-colors"
+            className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium rounded-lg transition-colors"
           >
             Close
           </button>

@@ -127,6 +127,19 @@ const ViewFallback: React.FC = () => (
  */
 
 /**
+ * Messenger views are PINNED to the viewport: the page itself must not scroll.
+ * The chat owns two internal scroll areas (channel list + message feed) with a
+ * fixed header and composer, the way WhatsApp/Telegram do it.
+ *
+ * Why this set exists: `DoubtChatSystem` sizes itself with `h-full`, and a
+ * percentage height inside the auto-height `PageTransition` wrapper resolves to
+ * `auto` — so the whole thread used to grow to its content length, the page
+ * scrollbar took over, and the composer sat at the very bottom of a long page
+ * instead of under the last message.
+ */
+const FULL_HEIGHT_VIEWS = new Set<AppView>(['doubt-chat', 'chat']);
+
+/**
  * Maps the current AppView (and the active role) to the lazy component that
  * should fill the main content area. Called unconditionally (hooks rule).
  */
@@ -336,6 +349,8 @@ const AppShell: React.FC = () => {
   }
 
   const showAssistant = !NO_ASSISTANT_VIEWS.has(currentView);
+  // Chat views fill the viewport and scroll inside themselves (see above).
+  const isFullHeightView = FULL_HEIGHT_VIEWS.has(currentView);
 
   return (
     // Fixed viewport-height shell: the PAGE never scrolls. The sidebar stays
@@ -357,7 +372,17 @@ const AppShell: React.FC = () => {
       <div className="flex flex-1 min-h-0 overflow-hidden">
         <Sidebar />
 
-        <main ref={mainRef} className="flex-1 min-w-0 min-h-0 overflow-y-auto custom-scrollbar px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10">
+        <main
+          ref={mainRef}
+          className={
+            isFullHeightView
+              ? // Flush to the edges on phones (a messenger is not a "card in a
+                // page"), inset on desktop. `pb-16` keeps the composer clear of
+                // the fixed mobile tab bar; md: resets the padding on all sides.
+                'flex flex-1 flex-col min-w-0 min-h-0 overflow-hidden p-0 pb-16 md:p-4 lg:p-6'
+              : 'flex-1 min-w-0 min-h-0 overflow-y-auto custom-scrollbar px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10'
+          }
+        >
           {/* ✨ Animation: AnimatePresence cross-fades between dashboards/views; Suspense is inside the keyed transition so a loading chunk always shows a spinner, never a blank area.
               NOTE (M17, investigated — deliberately left as mode="wait"):
               rapid back-to-back sidebar clicks could leave a view on its
@@ -375,7 +400,13 @@ const AppShell: React.FC = () => {
               browser, the safer fix is a shorter/interruptible exit on
               PageTransition rather than changing the presence mode. */}
           <AnimatePresence mode="wait">
-            <PageTransition key={currentView}>
+            <PageTransition
+              key={currentView}
+              // A full-height view needs a definite height to resolve `h-full`
+              // against, so the transition wrapper becomes the flex child that
+              // fills the column.
+              className={isFullHeightView ? 'flex min-h-0 flex-1 flex-col' : undefined}
+            >
               <Suspense fallback={<ViewFallback />}>{activeView}</Suspense>
             </PageTransition>
           </AnimatePresence>

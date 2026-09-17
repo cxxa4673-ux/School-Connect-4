@@ -766,14 +766,18 @@ export const DoubtChatSystem: React.FC = () => {
   };
 
   return (
-    <div id="doubt-chat-system-container" className="w-full h-full">
-      {/* Sleek WhatsApp/Instagram Style Messenger Container */}
-      <div className="bg-slate-900 border border-slate-800/80 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl flex flex-col md:grid md:grid-cols-12 md:grid-rows-1 h-full w-full">
+    <div id="doubt-chat-system-container" className="flex h-full min-h-0 w-full flex-col">
+      {/* Sleek WhatsApp/Instagram Style Messenger Container.
+          Flush (no radius/border/shadow) on phones — a messenger there is the
+          whole screen, not a card floating in a page — and an inset card from
+          md: up. `min-h-0` is what lets the two inner scroll areas shrink
+          instead of pushing the composer off-screen. */}
+      <div className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-slate-900 shadow-none md:grid md:grid-cols-12 md:grid-rows-1 md:rounded-3xl md:border md:border-slate-800/80 md:shadow-2xl">
         
         {/* ================= LEFT COLUMN: Chat List Sidebar ================= */}
         <div
           id="chat-sidebar-column"
-          className={`md:col-span-5 lg:col-span-4 xl:col-span-3.5 border-r border-slate-800 flex flex-col min-h-0 h-full md:h-full overflow-hidden bg-slate-950/70 ${
+          className={`md:col-span-5 lg:col-span-4 border-r border-slate-800 flex flex-col min-h-0 h-full md:h-full overflow-hidden bg-slate-950/70 ${
             mobileChatView === 'chat' ? 'hidden md:flex' : 'flex'
           }`}
         >
@@ -916,7 +920,7 @@ export const DoubtChatSystem: React.FC = () => {
               {isClassDropdownOpen && (
                 <div
                   id="teacher-class-dropdown-menu"
-                  className="absolute left-3 right-3 top-full mt-1.5 bg-slate-950 border border-indigo-500/40 rounded-2xl shadow-2xl z-30 overflow-hidden divide-y divide-slate-800/80 animate-in fade-in zoom-in-95 duration-150"
+                  className="chat-pop absolute left-3 right-3 top-full mt-1.5 bg-slate-950 border border-indigo-500/40 rounded-2xl shadow-2xl z-30 overflow-hidden divide-y divide-slate-800/80"
                 >
                   <div className="p-2.5 bg-slate-900/90 flex items-center justify-between text-[11px] text-slate-300 font-semibold">
                     <span>Select Teaching Batch</span>
@@ -1186,7 +1190,7 @@ export const DoubtChatSystem: React.FC = () => {
           </div>
 
           {/* Conversation List */}
-          <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-slate-800/40 p-2 space-y-1">
+          <div className="chat-scroll custom-scrollbar flex-1 min-h-0 space-y-0.5 overflow-y-auto p-2">
             {visibleChannels.length === 0 ? (
               <div className="p-8 text-center text-slate-500 text-xs">
                 <HelpCircle className="w-8 h-8 mx-auto mb-2 text-slate-600 opacity-60" />
@@ -1327,7 +1331,7 @@ export const DoubtChatSystem: React.FC = () => {
         {/* ================= RIGHT COLUMN: Active Chat Panel ================= */}
         <div
           id="chat-main-column"
-          className={`md:col-span-7 lg:col-span-8 xl:col-span-8.5 flex flex-col min-h-0 h-full md:min-h-0 overflow-hidden bg-slate-900/60 ${
+          className={`md:col-span-7 lg:col-span-8 flex flex-col min-h-0 h-full md:min-h-0 overflow-hidden bg-slate-900/60 ${
             mobileChatView === 'list' ? 'hidden md:flex' : 'flex'
           }`}
         >
@@ -1501,7 +1505,7 @@ export const DoubtChatSystem: React.FC = () => {
                 const el = e.currentTarget;
                 nearBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight <= 80;
                 if (nearBottomRef.current) setHasNewMessages(false);
-              }} className="chat-feed-scroll flex-1 overflow-y-auto p-4 space-y-3 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] bg-slate-950/40">
+              }} className="chat-feed-scroll chat-wallpaper chat-scroll custom-scrollbar flex-1 min-h-0 overflow-y-auto px-3 py-4 sm:px-5">
                 
                 {/* Channel privacy banner (transport-secured + access-controlled; NOT end-to-end encrypted) */}
                 <div className="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-center max-w-sm mx-auto">
@@ -2041,7 +2045,7 @@ export const DoubtChatSystem: React.FC = () => {
       {/* MODAL 1: Multimedia Attachment Form Modal */}
       {isAttachModalOpen && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl animate-in zoom-in-95 duration-150">
+          <div className="animate-scaleUp max-h-[90vh] overflow-y-auto custom-scrollbar bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between pb-2 border-b border-slate-800">
               <h3 className="text-sm font-black text-white flex items-center gap-2">
                 <Paperclip className="w-4 h-4 text-indigo-400" />
