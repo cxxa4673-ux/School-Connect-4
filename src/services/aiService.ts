@@ -151,7 +151,7 @@ async function postJson<T>(path: string, body: unknown, opts?: { signal?: AbortS
     if (res.status === 429) {
       // Kept in the app's Hinglish error voice on purpose — `src/services/
       // __tests__/aiService.test.ts` pins this wording, and the mixed register is
-      // a deliberate product choice for this audience (see QA_STUDENT_REPORT.md
+      // a deliberate product choice for this audience (see docs/reports/QA_STUDENT_REPORT.md
       // QA-STU-15, which I have restated after finding those tests).
       throw new Error('Bahut saare requests ho gaye — thodi der baad try karein.');
     }

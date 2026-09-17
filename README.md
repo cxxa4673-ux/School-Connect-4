@@ -70,6 +70,7 @@ Settings → Environment Variables → add both → **Redeploy**. See
 - `src/services/` — auth, data, and AI service layers
 - `src/context/AppContext.tsx` — global state
 - `supabase/migrations/` — Postgres schema + RLS
+- `docs/README.md` — index of every doc (start here)
 - `docs/ARCHITECTURE.md` — how everything fits together
 - `docs/AI_PROVIDER_CHAIN.md` — the AI provider fallback chain: NVIDIA
   (build.nvidia.com) → Gemini → free.ai, how to add a key, and how to pick a model
@@ -118,8 +119,9 @@ content leaking to real users, blind parent-link, phantom negative marking),
 re-ran the full suite (**tsc clean · vitest 479/479 · vite+esbuild PASS**),
 smoke-tested the dev server (OTP send→verify round-trip creates a real
 account), and recorded three fresh-audit fixes (honest chat attachments, no
-fake institution phone, per-test marking scheme). Details in `FIXES.md`;
-handover state in `HANDOFF.md`.
+fake institution phone, per-test marking scheme). Details in
+`docs/reports/FIXES.md`; handover state in `docs/reports/HANDOFF.md`.
+Historical session reports live in `docs/reports/` — see `docs/README.md`.
 
 ---
 ## Session log — 2026-09-10 (branch `arena/01a08b04-school-connect-4`)

@@ -233,7 +233,7 @@ POST /api/auth/send-login-otp (TWILIO_* set, send fails)
 | 5 | `sendEmail()` docblock claimed `postmark` / `smtp` support | Low (misleading) | Fixed |
 | 6 | Diagnostics reported `appOrigin: http://localhost:3000` in production (took `ALLOWED_ORIGIN[0]`) and told the owner to whitelist localhost in Firebase | Medium (wrong advice) | Fixed — Origin → request host → non-loopback configured origin |
 | 7 | SMS probe used a US number and called a region-policy block "Phone provider OFF" | Medium (misdiagnosis) | Fixed — probes the app's own region, separate verdict + fix steps for SMS region policy |
-| 8 | `BUG_REPORT.md` items (devOtp leak in prod, `verify-login-otp` minting new accounts, double OTP mail) | — | Re-verified as **already fixed** in current code; the file is stale reference material |
+| 8 | `docs/reports/BUG_REPORT.md` items (devOtp leak in prod, `verify-login-otp` minting new accounts, double OTP mail) | — | Re-verified as **already fixed** in current code; the file is stale reference material |
 
 ---
 

@@ -22,7 +22,7 @@ import { defineConfig } from 'vitest/config';
  *
  * `zzprobe*.test.tsx` are the one-off probes used to confirm or kill a
  * suspicious finding before it went into the report — kept so every claim in
- * TEACHER-ACCOUNT-AUDIT-REPORT.md can be re-verified.
+ * docs/reports/TEACHER-ACCOUNT-AUDIT-REPORT.md can be re-verified.
  */
 export default defineConfig({
   test: {

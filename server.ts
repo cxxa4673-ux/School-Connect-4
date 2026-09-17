@@ -76,7 +76,7 @@ import { jobQueue } from './src/server/queue';
 // Only `requestTimeout()` is imported on purpose: the per-route `extendTimeout()`
 // helper cannot work here (this middleware is mounted on `/api/` long before the
 // routes register), so the slow-route budgets live in `LONG_RUNNING_PATHS`.
-// See QA-STU-18 in `QA_STUDENT_REPORT.md`.
+// See QA-STU-18 in `docs/reports/QA_STUDENT_REPORT.md`.
 import { requestTimeout } from './src/server/requestTimeout';
 import { setupGracefulShutdown } from './src/server/gracefulShutdown';
 import { normalizeExplanation, normalizeProgressReport, normalizeRevisionPlan } from './src/server/aiResponse';
