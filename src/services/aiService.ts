@@ -276,7 +276,7 @@ export async function getWeaknessAnalysis(
 export interface AIResponse {
   text: string;
   error?: string;
-  /** Which provider answered — Groq first, then Gemini, NVIDIA, then free.ai. */
+  /** Which provider answered — text default: Groq, NVIDIA, Gemini, then free.ai. */
   source?: 'groq' | 'nvidia' | 'gemini' | 'freeai' | 'fallback';
 }
 

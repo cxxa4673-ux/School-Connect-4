@@ -128,8 +128,8 @@ Without this, the API will reject requests coming from the live domain.
 ### AI (study tools / doubt chat)
 
 ```env
-# Chat uses this order; remove/reorder names only when intentional.
-AI_PROVIDER_ORDER=groq,gemini,nvidia,freeai
+# Text chat uses this order; image uploads automatically use Groq → Gemini → free.ai → NVIDIA.
+AI_PROVIDER_ORDER=groq,nvidia,gemini,freeai
 GROQ_API_KEY=
 GROQ_MODEL=openai/gpt-oss-20b
 GEMINI_API_KEY=

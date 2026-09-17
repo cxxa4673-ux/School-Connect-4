@@ -16,12 +16,13 @@
  * The chain (default, configurable):
  *
  *     1. groq    — GroqCloud           (GROQ_API_KEY, OpenAI-compatible)
- *     2. gemini  — Google AI Studio    (GEMINI_API_KEY, @google/genai)
- *     3. nvidia  — build.nvidia.com    (NVIDIA_API_KEY, OpenAI-compatible)
+ *     2. nvidia  — build.nvidia.com    (NVIDIA_API_KEY, OpenAI-compatible)
+ *     3. gemini  — Google AI Studio    (GEMINI_API_KEY, @google/genai)
  *     4. freeai  — api.free.ai         (FREEAI_API_KEY)
  *
- * Set `AI_PROVIDER_ORDER=groq,gemini,nvidia,freeai` (or any subset/order) in
- * `.env` to change it — no code change needed. Providers without a key are
+ * Text requests use `AI_PROVIDER_ORDER=groq,nvidia,gemini,freeai` by default.
+ * Image requests intentionally use Groq → Gemini → free.ai → NVIDIA, retaining
+ * only providers enabled in the configured order. Providers without a key are
  * skipped, and a provider that errors is skipped for that request (the next one
  * is tried), never surfaced to the student as a 500.
  *
@@ -109,8 +110,13 @@ const DEFAULT_NVIDIA_MODEL_REFRESH_MS = 6 * 60 * 60 * 1000;
 const DEFAULT_GEMINI_MODEL = 'gemini-3.7-flash';
 const DEFAULT_FREEAI_BASE = 'https://api.free.ai';
 const DEFAULT_FREEAI_MODEL = 'qwen7b';
-const DEFAULT_ORDER: AiProviderName[] = ['groq', 'gemini', 'nvidia', 'freeai'];
-const PROVIDER_NAMES: AiProviderName[] = ['groq', 'gemini', 'nvidia', 'freeai'];
+// Normal text chat: Groq first, then NVIDIA, Gemini, and free.ai.
+const DEFAULT_ORDER: AiProviderName[] = ['groq', 'nvidia', 'gemini', 'freeai'];
+// Vision requests receive a purpose-specific sequence. free.ai stays in the
+// configured sequence but is skipped safely because it does not support image
+// input; NVIDIA is only reached with an explicitly set vision model.
+const IMAGE_PROVIDER_ORDER: AiProviderName[] = ['groq', 'gemini', 'freeai', 'nvidia'];
+const PROVIDER_NAMES: AiProviderName[] = ['groq', 'nvidia', 'gemini', 'freeai'];
 
 /**
  * Boolean env flag with a default. Only an explicit off/on word changes the
@@ -179,8 +185,8 @@ export function aiProviderConfig(): ProviderConfig {
 }
 
 /**
- * The fallback chain, from `AI_PROVIDER_ORDER` (default
- * `groq,gemini,nvidia,freeai`).
+ * The text fallback chain, from `AI_PROVIDER_ORDER` (default
+ * `groq,nvidia,gemini,freeai`).
  *
  * Unknown names are dropped and duplicates removed, so a typo like
  * `groq, gemin, freeai` degrades to `groq,freeai` instead of throwing at boot.
@@ -203,6 +209,21 @@ export function aiProviderOrder(): AiProviderName[] {
     .filter((part): part is AiProviderName => (PROVIDER_NAMES as string[]).includes(part));
   const unique = Array.from(new Set(parsed));
   return unique.length ? unique : [...DEFAULT_ORDER];
+}
+
+/**
+ * Ordering for a photo/question-image. It preserves the configured provider
+ * subset, but puts the requested vision path first: Groq → Gemini → free.ai →
+ * NVIDIA. `canHandle()` below still refuses to pass an image to free.ai, or to
+ * NVIDIA unless NVIDIA_VISION_MODEL is explicit, so no provider answers blind.
+ */
+export function aiImageProviderOrder(configuredOrder: AiProviderName[] = aiProviderOrder()): AiProviderName[] {
+  return IMAGE_PROVIDER_ORDER.filter((name) => configuredOrder.includes(name));
+}
+
+/** The applicable chain for this particular request. */
+export function aiProviderOrderForRequest(req: Pick<AiRequest, 'image'>, configuredOrder: AiProviderName[] = aiProviderOrder()): AiProviderName[] {
+  return req.image?.data ? aiImageProviderOrder(configuredOrder) : configuredOrder;
 }
 
 /** True when this provider has a usable key in the current configuration. */
@@ -307,8 +328,9 @@ export function aiProviderStatus(): Record<string, unknown> {
     configured: Boolean(active),
     model: active?.model || cfg.gemini.model,
     freeaiConfigured: isProviderConfigured('freeai', cfg),
-    // New: the whole chain, in the order it is actually tried.
+    // Text chain, and the purpose-specific ordering used for image requests.
     order: cfg.order,
+    imageOrder: aiImageProviderOrder(cfg.order),
     chain,
     configuredButExcluded,
     activeProvider: active?.name || null,
@@ -901,8 +923,9 @@ export async function generateWithFallback(req: AiRequest): Promise<AiResult | n
   const cfg = aiProviderConfig();
   const label = req.label || 'ai';
   const attempts: string[] = [];
+  const order = aiProviderOrderForRequest(req, cfg.order);
 
-  for (const name of cfg.order) {
+  for (const name of order) {
     if (!canHandle(name, req, cfg)) continue;
     try {
       const result = await dispatch(name, req, cfg);

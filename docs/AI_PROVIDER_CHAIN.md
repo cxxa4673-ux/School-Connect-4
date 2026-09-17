@@ -1,10 +1,13 @@
-# AI provider chain — Groq → Gemini → NVIDIA (build.nvidia.com) → free.ai
+# AI provider chain — text: Groq → NVIDIA → Gemini → free.ai
 
-Short version (Hinglish): **ek key download nahi, four-provider chain.** Pehle
-Groq ki key try hoti hai; agar woh fail ho (key expire, quota, unavailable
-model, network) to *same request* Gemini, NVIDIA, phir free.ai pe jaati hai.
-App me kahin bhi "AI unavailable" nahi aata jab tak configured providers fail
-na ho jayein. Aap sirf teen providers use karna chahte hain to
+Short version (Hinglish): **ek key download nahi, four-provider chain.** Text
+request me pehle Groq ki key try hoti hai; agar woh fail ho (key expire, quota,
+unavailable model, network) to *same request* NVIDIA, Gemini, phir free.ai pe
+jaati hai. Image request ki deliberately alag safe priority hai: **Groq →
+Gemini → free.ai → NVIDIA**. free.ai image read nahi kar sakta, isliye us point
+par safely skip hoga; NVIDIA ko image tabhi milegi jab explicit vision model set
+ho. App me kahin bhi "AI unavailable" nahi aata jab tak configured providers
+fail na ho jayein. Aap sirf teen providers use karna chahte hain to
 `AI_PROVIDER_ORDER` se kisi ek ko hata sakte hain.
 
 ---
@@ -12,8 +15,9 @@ na ho jayein. Aap sirf teen providers use karna chahte hain to
 ## 1. Key daalo (`.env` me — server-side)
 
 ```env
-# Order: pehle Groq, phir Gemini, NVIDIA, phir free.ai (default; badal sakte ho)
-AI_PROVIDER_ORDER=groq,gemini,nvidia,freeai
+# Text order: pehle Groq, phir NVIDIA, Gemini, phir free.ai (default; badal sakte ho)
+AI_PROVIDER_ORDER=groq,nvidia,gemini,freeai
+# Image order automatically: Groq → Gemini → free.ai → NVIDIA (configured subset only).
 
 # Groq key sirf server environment me rakho (browser / VITE_ variable me nahi).
 GROQ_API_KEY=gsk_...
@@ -43,7 +47,7 @@ FREEAI_MODEL=qwen7b
 Phir server restart karo. Boot pe log me dikhega:
 
 ```
-[AI] provider chain: groq -> gemini -> nvidia -> freeai | active: groq (openai/gpt-oss-20b)
+[AI] provider chain: groq -> nvidia -> gemini -> freeai | active: groq (openai/gpt-oss-20b)
 ```
 
 ### Kaunsa NVIDIA model chunu? Pata nahi to yeh chalao
@@ -72,11 +76,11 @@ chunta hai aur 6 hours ke liye cache karta hai. Exact model pin karna ho to
 
 | Value | Behaviour |
 | --- | --- |
-| `groq,gemini,nvidia,freeai` | default — Groq pehle |
+| `groq,nvidia,gemini,freeai` | text default — Groq pehle, NVIDIA backup |
 | `groq,gemini,freeai` | Groq pehle, Gemini backup, NVIDIA skip |
-| `gemini,groq,nvidia,freeai` | Gemini pehle (vision/search), Groq backup |
+| `gemini,groq,nvidia,freeai` | text me Gemini pehle; image me Groq → Gemini → free.ai → NVIDIA (free.ai image skip) |
 | `groq` | sirf Groq |
-| `nvidia, gemini` (spaces) | spaces allowed hain |
+| `nvidia, gemini` (spaces) | spaces allowed hain; image request me Gemini pehle try hoga |
 
 Galti se koi unknown naam (`geminn`) ya placeholder likh diya to wo silently
 drop ho jata hai — server crash nahi hota.
@@ -94,11 +98,12 @@ curl -s http://localhost:3000/api/ai/status | jq
   "configured": true,
   "activeProvider": "groq",
   "model": "openai/gpt-oss-20b",
-  "order": ["groq", "gemini", "nvidia", "freeai"],
+  "order": ["groq", "nvidia", "gemini", "freeai"],
+  "imageOrder": ["groq", "gemini", "freeai", "nvidia"],
   "chain": [
     { "name": "groq",   "configured": true, "model": "openai/gpt-oss-20b",           "vision": false },
-    { "name": "gemini", "configured": true, "model": "gemini-3.7-flash",             "vision": true  },
     { "name": "nvidia", "configured": true, "model": "z-ai/glm-5.3-flash",          "vision": false },
+    { "name": "gemini", "configured": true, "model": "gemini-3.7-flash",             "vision": true  },
     { "name": "freeai", "configured": true, "model": "qwen7b",                       "vision": false }
   ],
   "nvidiaModelAuto": true,
@@ -115,13 +120,14 @@ Har AI response me `source` field bhi hota hai (`groq` / `gemini` / `nvidia` /
 provider ka aakhri error hota hai (keys redact kar ke) — debugging ke liye.
 `nvidiaModelAuto` means `NVIDIA_MODEL=auto`; `nvidiaAutoRecovery` says whether a
 pinned retired model may be replaced; and `nvidiaResolvedModel` is the cached
-safe model ID (or `null` until a catalogue lookup happens). These fields never
-contain a key.
+safe model ID (or `null` until a catalogue lookup happens). `order` is the text
+chain and `imageOrder` is the special image chain. These fields never contain a
+key.
 
 > `configuredButExcluded` mein koi naam aaye to uski key server mein hai, lekin
 > woh `AI_PROVIDER_ORDER` mein nahi hai aur chatbot usse call nahi karega. Misaal:
 > `GROQ_API_KEY` add karne ke baad old order `gemini,freeai` chhodna nahi — use
-> `groq,gemini,nvidia,freeai` (ya desired order) se replace karna hai.
+> `groq,nvidia,gemini,freeai` (ya desired order) se replace karna hai.
 
 ---
 
@@ -148,6 +154,11 @@ Route ko chhune ki zarurat nahi — chain automatically use karega.
 - **Failure = skip, error nahi.** Provider fail hua to agla try hota hai; sab
   fail ho to route apna *honest local fallback* deta hai (kabhi invented marks
   ya solutions nahi).
+- **Fallback order:** Normal text chat/study requests follow **Groq → NVIDIA →
+  Gemini → free.ai**. Agar ek provider error/quota/model failure de, same request
+  automatically next configured provider pe jaati hai. Image request follows
+  **Groq → Gemini → free.ai → NVIDIA**; configured list se missing providers are
+  not added back.
 - **Timeout:** `AI_TIMEOUT_MS` (default 45s) per provider. Ek hung provider
   request ko hang nahi kar sakta.
 - **NVIDIA model tracking:** `NVIDIA_MODEL=auto` pe server authenticated
@@ -162,9 +173,11 @@ Route ko chhune ki zarurat nahi — chain automatically use karega.
   le sakta hai jab `GROQ_VISION_MODEL` set ho (e.g. `qwen/qwen3.8-27b`), aur
   NVIDIA tabhi jab `NVIDIA_VISION_MODEL` set ho. free.ai bilkul nahi. Auto
   discovery **kabhi** vision model pick/use nahi karti; user image hamesha us
-  explicit `NVIDIA_VISION_MODEL` ko hi milti hai. Ek photo-question aisa
-  provider ko nahi bheja jata jo use dekh hi nahi sakta — warna jawab aise aata
-  jaise usne photo dekh li ho.
+  explicit `NVIDIA_VISION_MODEL` ko hi milti hai. `free.ai` image order me
+  Gemini aur NVIDIA ke beech visible hai, par image capability na hone ki wajah
+  se deliberately skip hota hai — photo-text guess karwana unsafe hota. Ek
+  photo-question aisa provider ko nahi bheja jata jo use dekh hi nahi sakta —
+  warna jawab aise aata jaise usne photo dekh li ho.
 - **JSON mode:** Groq aur NVIDIA ko `response_format: json_object` bheja jata
   hai; agar model 400 de to bina uske ek baar phir try hota hai (prompt me JSON
   mangna hai hi). Baaki providers ke liye reply se JSON object nikaal liya jata
@@ -197,7 +210,7 @@ Route ko chhune ki zarurat nahi — chain automatically use karega.
 | --- | --- |
 | `activeProvider: null` | Koi key nahi mili. `.env` me key daalo, server restart karo. |
 | Chat me `source: "fallback"` | Saare configured providers fail ho gaye. `/api/ai/status` ka `lastError` dekho. |
-| `configuredButExcluded: ["groq"]` | Groq key hai, par old `AI_PROVIDER_ORDER` mein `groq` nahi. Order ko `groq,gemini,nvidia,freeai` (ya apni priority) set karke redeploy karo. |
+| `configuredButExcluded: ["groq"]` | Groq key hai, par old `AI_PROVIDER_ORDER` mein `groq` nahi. Order ko `groq,nvidia,gemini,freeai` (ya apni priority) set karke redeploy karo. |
 | `groq 401` | Groq key galat/revoked hai. Groq Console se nayi server-side key banao. |
 | `groq 404` | `GROQ_MODEL` aapke project mein available nahi hai. Groq Models page / `/openai/v1/models` se enabled model choose karke redeploy karo. |
 | `groq 429` | Groq account ka rate limit/quota hit hua. Chain automatically Gemini, NVIDIA, phir free.ai par jaayegi. |

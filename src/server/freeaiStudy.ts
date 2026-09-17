@@ -3,7 +3,7 @@
  *
  * Every study tool here is a carefully written prompt template sent through
  * the STANDARD provider chain (`generateWithFallback()` in aiProvider.ts):
- * Groq first, then Gemini, NVIDIA, then free.ai (the `AI_PROVIDER_ORDER` chain,
+ * Groq first, then NVIDIA, Gemini, then free.ai (the text `AI_PROVIDER_ORDER` chain,
  * same as chat). The first provider that answers wins; a quota, network or model
  * failure shifts to the next one automatically. That is exactly how such tools
  * are built on any chat model, and it means the tools keep working as long as
@@ -107,7 +107,7 @@ export interface StudyFlashcard {
   difficulty?: 'High Yield' | 'Frequently Asked' | 'Tricky Concept';
 }
 
-/** Whichever provider in the chain answered (Groq → Gemini → NVIDIA → free.ai by default). */
+/** Whichever provider answered (text default: Groq → NVIDIA → Gemini → free.ai). */
 export type StudyProvider = 'groq' | 'freeai' | 'nvidia' | 'gemini';
 
 export interface StudyResult {
@@ -315,7 +315,7 @@ function finalise(
 /**
  * Run one study task through the standard provider chain.
  *
- * Groq first, then Gemini, NVIDIA, then free.ai (the `AI_PROVIDER_ORDER`
+ * Groq first, then NVIDIA, Gemini, then free.ai (the text `AI_PROVIDER_ORDER`
  * chain, same as chat): the first provider that answers wins, and a quota, network or
  * model failure shifts to the next one automatically. No single provider's key
  * is required — whichever keys exist decide the chain.

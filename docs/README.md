@@ -44,7 +44,7 @@ When a report and the code disagree, the code wins.
 
 | Doc | What it covers |
 | --- | --- |
-| [AI_PROVIDER_CHAIN.md](AI_PROVIDER_CHAIN.md) | Groq → Gemini → NVIDIA → free.ai: keys, order, and NVIDIA live-model tracking |
+| [AI_PROVIDER_CHAIN.md](AI_PROVIDER_CHAIN.md) | Text: Groq → NVIDIA → Gemini → free.ai; image routing and NVIDIA live-model tracking |
 | [AI_STUDY_TOOLS.md](AI_STUDY_TOOLS.md) | Study-tool prompts and how Subject/Level follow the student |
 
 ## Site-wide scans & sweeps

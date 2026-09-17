@@ -100,12 +100,13 @@ env) — leaving them unset disables the feature automatically.
 
 ### Dev vs Production API keys (IMPORTANT)
 
-The AI routes use a fallback chain — Groq first, then Gemini, NVIDIA
-(build.nvidia.com), and free.ai — configured with `AI_PROVIDER_ORDER` in `.env`.
-For NVIDIA, `NVIDIA_MODEL=auto` selects a safe text-chat model from the live
-server-side catalogue; a pinned model is also automatically recovered once when
-NVIDIA retires it (unless `NVIDIA_AUTO_MODEL=false`). See
-`docs/AI_PROVIDER_CHAIN.md`.
+Text AI routes use a fallback chain — Groq first, then NVIDIA
+(build.nvidia.com), Gemini, and free.ai — configured with `AI_PROVIDER_ORDER` in
+`.env`. Image questions use Groq → Gemini → free.ai → NVIDIA instead; providers
+that cannot read images are safely skipped. For NVIDIA, `NVIDIA_MODEL=auto`
+selects a safe text-chat model from the live server-side catalogue; a pinned
+model is also automatically recovered once when NVIDIA retires it (unless
+`NVIDIA_AUTO_MODEL=false`). See `docs/AI_PROVIDER_CHAIN.md`.
 
 Before a production deploy, generate a **separate** API key per provider from a
 dedicated **production** project/key — do not reuse the dev/testing keys. If a dev key ever leaks, your production users will be
