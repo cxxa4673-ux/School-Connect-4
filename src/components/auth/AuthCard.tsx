@@ -762,6 +762,11 @@ export const AuthCard: React.FC = () => {
             </div>
           </div>
 
+          <p className="text-[11px] text-slate-500 leading-relaxed">
+            Not there within 2–3 minutes? Check the <strong>Spam / Junk</strong> folder, then tap
+            “Send the code again”. A Gmail address you signed up with Google can also use
+            “Continue with Google” — no code needed.
+          </p>
           <button
             type="submit"
             disabled={busy !== '' || confirmCode.length !== 6}

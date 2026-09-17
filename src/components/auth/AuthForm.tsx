@@ -1030,6 +1030,16 @@ export const AuthForm: React.FC<{
               </button>
             </div>
 
+            {otpChannel === 'email' && (
+              // Deliverability, said plainly: the code may be sitting in Spam
+              // (Supabase's shared sender and a fresh domain both land there),
+              // and nobody should be stuck on an inbox that already holds it.
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                Not in your inbox within a minute? Check the <strong>Spam / Junk</strong> folder.
+                Google sign-in and your password work as well — no code needed.
+              </p>
+            )}
+
             <div>
               <label className="block text-slate-400 mb-1 text-xs">6-Digit One-Time Code</label>
               <div className="relative">
