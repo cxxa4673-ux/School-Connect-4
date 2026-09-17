@@ -31,7 +31,7 @@ TAREEQA 2 — Patch file se (advanced)
 
 Is ZIP mein `fix.patch` bhi hai. Agar git aata hai to:
 
-   git apply fix.patch
+   git apply docs/patches/fix.patch
 
 Ye saare changes ek saath laga dega. Phir commit + push karo.
 
@@ -86,5 +86,5 @@ ZAROORI NOTE
 ---
 NOTE (2026-09-08): the zip instructions above are ARCHIVAL (an older Vercel/AI
 patch drop). Current work happens directly on branch
-`arena/01a0815d-school-connect-4` — see HANDOFF.md for today's state. Do not
+`arena/01a0815d-school-connect-4` — see ../reports/HANDOFF.md for today's state. Do not
 re-apply any zip.

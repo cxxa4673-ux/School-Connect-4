@@ -1,0 +1,95 @@
+# Docs index
+
+Everything in this folder, grouped by what you are trying to do. Files in
+`reports/` are **historical session logs** — kept because they explain *why* the
+current code looks the way it does, not because they describe today's state.
+When a report and the code disagree, the code wins.
+
+---
+
+## Start here
+
+| Doc | What it gives you |
+| --- | --- |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | How the app fits together: request lifecycle, data flow, auth channels, AI layer, security model, tests |
+| [INFRASTRUCTURE.md](INFRASTRUCTURE.md) | Deploy targets, every env var group, what breaks when something is missing, post-deploy checks |
+| [VERIFICATION_2026-09-17.md](VERIFICATION_2026-09-17.md) | The last *executed* health record: tsc / vitest / build / dev+prod boot / security probes |
+| [DEPLOY_CHECKLIST.md](DEPLOY_CHECKLIST.md) | Production go-live checklist |
+| [../SECURITY.md](../SECURITY.md) | Threat model and rules that must not be weakened |
+
+## Auth & login
+
+| Doc | What it covers |
+| --- | --- |
+| [GO_LIVE_AUTH.md](GO_LIVE_AUTH.md) | Full real signup/login setup, Hinglish |
+| [LOGIN_AUTH_CHECK_2026-09-17.md](LOGIN_AUTH_CHECK_2026-09-17.md) | Live production check of all three login channels — **open blockers recorded here** |
+| [AUTH_CHANNEL_AUDIT.md](AUTH_CHANNEL_AUDIT.md) | "Is the OTP actually arriving?" channel-by-channel audit |
+| [GOOGLE_LOGIN_FIX.md](GOOGLE_LOGIN_FIX.md) | `Error 400: redirect_uri_mismatch` verified fix |
+| [PHONE_OTP_SMS_VS_CALL.md](PHONE_OTP_SMS_VS_CALL.md) | Why the mobile OTP arrives as a voice call in India, and how to pin SMS |
+| [BREVO_FREE_DOMAIN_SETUP.md](BREVO_FREE_DOMAIN_SETUP.md) | Sending email from a free subdomain (Brevo) |
+| [DELETED_USER_LOGOUT_FIX.md](DELETED_USER_LOGOUT_FIX.md) | Logout behaviour after deleting a Supabase user |
+
+## Data, schema & chat
+
+| Doc | What it covers |
+| --- | --- |
+| [DB_SCHEMA_AUDIT_2026-09-11.md](DB_SCHEMA_AUDIT_2026-09-11.md) | Frontend ↔ database schema audit |
+| [FIX_QUESTIONS_SAFE_DELETED_AT.md](FIX_QUESTIONS_SAFE_DELETED_AT.md) | `questions_safe.deleted_at does not exist` sync error |
+| [FIX_PROFILES_PERMISSION_DENIED.md](FIX_PROFILES_PERMISSION_DENIED.md) | `permission denied for table profiles` (RLS/grants) |
+| [STAFF_SCOPING_FIX.md](STAFF_SCOPING_FIX.md) | Staff scoped to their own institution |
+| [CHAT_SCHEMA_CHECK_HOWTO.md](CHAT_SCHEMA_CHECK_HOWTO.md) | Step-by-step chat schema + Realtime check (`npm run check:chat`) |
+| [CHAT_FIX_2026-09-10.md](CHAT_FIX_2026-09-10.md) / [CHAT_DELIVERY_2026-09-11.md](CHAT_DELIVERY_2026-09-11.md) | Why chat silently failed, and the delivery fixes |
+
+## AI
+
+| Doc | What it covers |
+| --- | --- |
+| [AI_PROVIDER_CHAIN.md](AI_PROVIDER_CHAIN.md) | NVIDIA → Gemini → free.ai: keys, order, model picking |
+| [AI_STUDY_TOOLS.md](AI_STUDY_TOOLS.md) | Study-tool prompts and how Subject/Level follow the student |
+
+## Site-wide scans & sweeps
+
+| Doc | What it covers |
+| --- | --- |
+| [SWEEP_2026-09-09_FULL.md](SWEEP_2026-09-09_FULL.md) | Full-site sweep, second pass |
+| [SCAN_2026-09-09_CONSOLE.md](SCAN_2026-09-09_CONSOLE.md) | Console + line-by-line scan |
+| [SECURITY_SCAN_2026-09-09.md](SECURITY_SCAN_2026-09-09.md) | Full-stack security scan |
+| [VERIFY_2026-09-09.md](VERIFY_2026-09-09.md) | Status report for that round |
+| [reports/OFFLINE_AND_CACHING_GUIDE.md](reports/OFFLINE_AND_CACHING_GUIDE.md) | Offline queue, caching layer, write-status UI |
+
+---
+
+## Historical reports (`reports/`)
+
+Session logs, audits and QA runs. Useful as evidence and rationale; **not** a
+description of the current build.
+
+| Report | Subject |
+| --- | --- |
+| [HANDOFF.md](reports/HANDOFF.md) | Auth-fix handoff + how the `.patch` files were used |
+| [FIXES.md](reports/FIXES.md) | The long-running fix log |
+| [BUG_REPORT.md](reports/BUG_REPORT.md) | The early critical bug report (dev/prod `require` crash, dead password reset, OTP leak) |
+| [CODE_REVIEW.md](reports/CODE_REVIEW.md) | Code review & improvements |
+| [DESIGN_MAP.md](reports/DESIGN_MAP.md) | Complete UI design map |
+| [AUDIT_2026-09-07.md](AUDIT_2026-09-07.md) · [DEEP_AUDIT_2026-09-08.md](DEEP_AUDIT_2026-09-08.md) · [PROBLEMS_2026-09-08.md](PROBLEMS_2026-09-08.md) | Audit rounds and categorised problem lists |
+| [AUDIT_2026-09-12.md](reports/AUDIT_2026-09-12.md) · [FULL_APP_AUDIT_REPORT_ROUND3.md](reports/FULL_APP_AUDIT_REPORT_ROUND3.md) | Later full-stack audits |
+| [QA_STUDENT_REPORT.md](reports/QA_STUDENT_REPORT.md) | Student-role QA |
+| [TEACHER-ACCOUNT-AUDIT-REPORT.md](reports/TEACHER-ACCOUNT-AUDIT-REPORT.md) | Teacher-role bug audit (asserted by `vitest.audit.config.ts`) |
+| [PARENT_ACCOUNT_TEST_REPORT.md](reports/PARENT_ACCOUNT_TEST_REPORT.md) · [PARENT_ACCOUNT_RETEST_REPORT.md](reports/PARENT_ACCOUNT_RETEST_REPORT.md) | Parent-role QA + retest |
+| [INSTITUTION_ROLE_QA_REPORT.md](reports/INSTITUTION_ROLE_QA_REPORT.md) | Institution-role QA |
+| [DEV_TEXT_CLEANUP_REPORT.md](reports/DEV_TEXT_CLEANUP_REPORT.md) | The 127 dev/demo strings that were gated behind a dev flag |
+| [CHECKLIST_DESIGN_AUDIT.md](CHECKLIST_DESIGN_AUDIT.md) · [CHECKLIST_FIXES.md](CHECKLIST_FIXES.md) | Design-system checklist audit + fixes |
+| [FIXES_APPLIED.md](reports/FIXES_APPLIED.md) · [COMPLETE_FIX_SUMMARY.md](reports/COMPLETE_FIX_SUMMARY.md) · [IMPLEMENTATION_COMPLETE.md](reports/IMPLEMENTATION_COMPLETE.md) · [INTEGRATION_COMPLETE.md](reports/INTEGRATION_COMPLETE.md) · [INTEGRATION_GUIDE.md](reports/INTEGRATION_GUIDE.md) | Cumulative summaries from earlier rounds |
+| [README_FIXES_HINDI.md](reports/README_FIXES_HINDI.md) | The same fixes written in Hinglish |
+| [OFFLINE_AND_CACHING_GUIDE.md](reports/OFFLINE_AND_CACHING_GUIDE.md) | Offline/caching implementation guide |
+
+## Patches (`patches/`)
+
+Archival diff drops from the sessions where GitHub was unreachable. **Do not
+re-apply them** on top of the current tree — their content is already merged.
+
+| File | Note |
+| --- | --- |
+| [all-fixes.patch](patches/all-fixes.patch) | The auth + demo-isolation fixes described in `reports/HANDOFF.md` |
+| [fix.patch](patches/fix.patch) | Older Vercel-build / Gemini / KaTeX drop |
+| [README_INSTRUCTIONS.txt](patches/README_INSTRUCTIONS.txt) | How those zips/patches were meant to be applied (archival) |

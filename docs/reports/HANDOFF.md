@@ -26,7 +26,7 @@ git show origin/main:server.ts | grep -c check-verified -> 0
 ```
 
 So a **new session cloned from GitHub will have PR #2's work but none of the
-fixes below.** `all-fixes.patch` is what carries them across.
+fixes below.** `docs/patches/all-fixes.patch` is what carries them across.
 
 ## What is in the patch
 
@@ -82,8 +82,8 @@ cd <repo>
 npm install --no-package-lock
 
 # 2. Check, then apply.
-git apply --check all-fixes.patch
-git apply all-fixes.patch
+git apply --check docs/patches/all-fixes.patch
+git apply docs/patches/all-fixes.patch
 
 # 3. Verify.
 ./node_modules/.bin/tsc --noEmit     # expect: no output
@@ -103,7 +103,7 @@ Already verified against a pristine `origin/main` (41d7b4f) worktree:
 If it conflicts because `main` moved on:
 
 ```bash
-git apply --3way all-fixes.patch
+git apply --3way docs/patches/all-fixes.patch
 ```
 
 ## What is stripped vs. reset vs. kept

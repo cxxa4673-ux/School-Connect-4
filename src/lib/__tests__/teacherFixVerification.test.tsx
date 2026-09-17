@@ -4,7 +4,7 @@
  * TEACHER ACCOUNT — FIX VERIFICATION.
  *
  * The audit (teacherAudit1..7 + zzprobe3..10) *recorded* defects to JSON. This
- * suite *asserts* the fixes, so every bug in TEACHER-ACCOUNT-AUDIT-REPORT.md
+ * suite *asserts* the fixes, so every bug in docs/reports/TEACHER-ACCOUNT-AUDIT-REPORT.md
  * that has been repaired is now pinned by a failing test if it regresses.
  *
  * Each `it` names the finding it verifies (C1…C5, M1…M16, m1…m12, a1…a4).
