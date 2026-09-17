@@ -80,7 +80,7 @@ export interface AiResult {
 
 interface ProviderConfig {
   nvidia: { key: string; base: string; model: string; visionModel: string };
-  gemini: { key: string; model: string };
+  gemini: { key: string; model: string; enableSearch: boolean };
   freeai: { key: string; base: string; model: string };
   timeoutMs: number;
   order: AiProviderName[];
@@ -95,6 +95,17 @@ const DEFAULT_FREEAI_BASE = 'https://api.free.ai';
 const DEFAULT_FREEAI_MODEL = 'qwen7b';
 const DEFAULT_ORDER: AiProviderName[] = ['nvidia', 'gemini', 'freeai'];
 const PROVIDER_NAMES: AiProviderName[] = ['nvidia', 'gemini', 'freeai'];
+
+/**
+ * Boolean env flag with a default. Only an explicit off/on word changes the
+ * default — a typo falls back instead of silently flipping the behaviour.
+ */
+function envFlag(name: string, fallback: boolean): boolean {
+  const raw = String(envValue(name) || '').trim().toLowerCase();
+  if (['false', '0', 'no', 'off'].includes(raw)) return false;
+  if (['true', '1', 'yes', 'on'].includes(raw)) return true;
+  return fallback;
+}
 
 /** Clamp a numeric env var into a sane range (a typo must not become 0ms). */
 function envNumber(name: string, fallback: number, min: number, max: number): number {
@@ -119,6 +130,11 @@ export function aiProviderConfig(): ProviderConfig {
     gemini: {
       key: envValue('GEMINI_API_KEY'),
       model: envValue('GEMINI_MODEL') || DEFAULT_GEMINI_MODEL,
+      // Google Search grounding for free-form chat turns: without it the model
+      // answers current-affairs questions (office holders, election results,
+      // recent events) from its training cutoff and states stale — or invented
+      // — "facts" with full confidence. Kill switch: GEMINI_ENABLE_SEARCH=false.
+      enableSearch: envFlag('GEMINI_ENABLE_SEARCH', true),
     },
     freeai: {
       key: envValue('FREEAI_API_KEY'),
@@ -381,7 +397,17 @@ async function callNvidia(req: AiRequest, cfg: ProviderConfig, withImage: boolea
   }
   if (!res.ok) {
     const detail = await res.text().catch(() => '');
-    throw new Error(`nvidia ${res.status}: ${detail.slice(0, 200)}`);
+    // 410 Gone = the model was retired on build.nvidia.com (e.g.
+    // meta/llama-3.3-70b-instruct reached EOL on 2026-08-26). Put the remedy
+    // into the error text so /api/ai/status's lastError tells the operator
+    // what to do, instead of leaving a bare "Gone" to decode. The wording
+    // deliberately stays lowercase and avoids env-var spellings — operator
+    // diagnostics must not read like rendered copy (devTextHidden sweep).
+    const hint =
+      res.status === 410
+        ? ' — this model has been retired by the provider (end-of-life): run `node scripts/nvidia-models.mjs`, pick a live model and update the model setting'
+        : '';
+    throw new Error(`nvidia ${res.status}: ${detail.slice(0, 200)}${hint}`);
   }
 
   const data = await res.json();
@@ -432,17 +458,40 @@ async function callGemini(req: AiRequest, cfg: ProviderConfig, withImage: boolea
       ? historyTurns
       : [...historyTurns, { role: 'user', parts: userParts }];
 
-  const response = await ai.models.generateContent({
-    model,
-    contents: contents as any,
-    config: {
-      ...(req.system ? { systemInstruction: req.system } : {}),
-      temperature: req.temperature ?? 0.6,
-      // LOW thinking = fast chat latency; the old chat route used this too.
-      thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-      ...(req.json ? { responseMimeType: 'application/json' } : {}),
-    } as any,
+  // Google Search grounding: attach the search tool for free-form chat turns
+  // so current-affairs questions are answered from live data instead of the
+  // model's training cutoff. JSON-mode analysis calls never get it — those
+  // reason over the app's own recorded data and must not mix in web content.
+  const searchGrounded = cfg.gemini.enableSearch && !req.json;
+  const buildConfig = (withSearch: boolean) => ({
+    ...(req.system ? { systemInstruction: req.system } : {}),
+    temperature: req.temperature ?? 0.6,
+    // LOW thinking = fast chat latency; the old chat route used this too.
+    thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+    ...(req.json ? { responseMimeType: 'application/json' } : {}),
+    ...(withSearch ? { tools: [{ googleSearch: {} }] } : {}),
   });
+
+  let response;
+  try {
+    response = await ai.models.generateContent({
+      model,
+      contents: contents as any,
+      config: buildConfig(searchGrounded) as any,
+    });
+  } catch (err) {
+    // Some models/plans reject the search tool (400 INVALID_ARGUMENT, or no
+    // support for combining it with thinking). Retry once ungrounded rather
+    // than losing the whole turn. Real outages (429/503/network) skip the
+    // retry and fail through the chain exactly as before.
+    const msg = String((err as Error)?.message || err || '');
+    if (!searchGrounded || !/400|invalid[ _-]?argument|unsupported|tool|search/i.test(msg)) throw err;
+    response = await ai.models.generateContent({
+      model,
+      contents: contents as any,
+      config: buildConfig(false) as any,
+    });
+  }
 
   const text = String((response as any)?.text || '').trim();
   if (!text) throw new Error('gemini returned an empty completion');

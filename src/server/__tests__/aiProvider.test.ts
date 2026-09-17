@@ -16,6 +16,7 @@ const state = vi.hoisted(() => ({
   geminiCalls: [] as any[],
   geminiReply: 'gemini-reply' as string | Error,
   geminiTokens: 42,
+  geminiFailFirstCall: null as null | Error,
 }));
 
 vi.mock('@google/genai', () => ({
@@ -30,6 +31,7 @@ vi.mock('@google/genai', () => ({
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       generateContent: async (req: any) => {
         state.geminiCalls.push(req);
+        if (state.geminiFailFirstCall && state.geminiCalls.length === 1) throw state.geminiFailFirstCall;
         if (state.geminiReply instanceof Error) throw state.geminiReply;
         return { text: state.geminiReply, usageMetadata: { totalTokenCount: state.geminiTokens } };
       },
@@ -80,6 +82,7 @@ const ENV_KEYS = [
   'NVIDIA_BASE_URL',
   'GEMINI_API_KEY',
   'GEMINI_MODEL',
+  'GEMINI_ENABLE_SEARCH',
   'FREEAI_API_KEY',
   'FREEAI_MODEL',
   'FREEAI_BASE_URL',
@@ -92,6 +95,7 @@ beforeEach(() => {
   state.geminiCalls = [];
   state.geminiReply = 'gemini-reply';
   state.geminiTokens = 42;
+  state.geminiFailFirstCall = null;
   resetAiProviderDiagnostics();
 });
 
@@ -309,5 +313,75 @@ describe('aiProviderStatus', () => {
     expect(status.activeProvider).toBe('nvidia');
     expect(status.nvidiaConfigured).toBe(true);
     expect((status.lastError as Record<string, { message: string }>).gemini.message).toContain('nvapi-***');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Search grounding + retired-model diagnostics.
+//
+// Live failure this pins down: the chatbot stated stale/invented current
+// affairs "facts" (a retired CM, a non-existent MP) with full confidence, and
+// an NVIDIA 410 (model EOL) surfaced as a bare "Gone" nobody could act on.
+// ---------------------------------------------------------------------------
+describe('Gemini search grounding', () => {
+  beforeEach(() => {
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    process.env.AI_PROVIDER_ORDER = 'gemini';
+  });
+
+  it('attaches the Google Search tool to free-form chat turns by default', async () => {
+    const result = await generateWithFallback({ prompt: 'Who is the current CM of Bihar?', label: 'test' });
+    expect(result?.provider).toBe('gemini');
+    expect(state.geminiCalls).toHaveLength(1);
+    expect(state.geminiCalls[0].config.tools).toEqual([{ googleSearch: {} }]);
+  });
+
+  it('keeps JSON-mode analysis calls ungrounded', async () => {
+    state.geminiReply = '{"ok":true}';
+    await generateWithFallback({ prompt: 'analyse this attempt', json: true, label: 'test' });
+    expect(state.geminiCalls[0].config.tools).toBeUndefined();
+    expect(state.geminiCalls[0].config.responseMimeType).toBe('application/json');
+  });
+
+  it('honours GEMINI_ENABLE_SEARCH=false', async () => {
+    process.env.GEMINI_ENABLE_SEARCH = 'false';
+    await generateWithFallback({ prompt: 'hi', label: 'test' });
+    expect(state.geminiCalls[0].config.tools).toBeUndefined();
+  });
+
+  it('retries once without the tool when Gemini rejects search grounding', async () => {
+    state.geminiFailFirstCall = new Error('400 INVALID_ARGUMENT: google_search tool is not supported here');
+    const result = await generateWithFallback({ prompt: 'current affairs question', label: 'test' });
+    expect(result?.text).toBe('gemini-reply');
+    expect(state.geminiCalls).toHaveLength(2);
+    expect(state.geminiCalls[0].config.tools).toEqual([{ googleSearch: {} }]);
+    expect(state.geminiCalls[1].config.tools).toBeUndefined();
+  });
+
+  it('does not retry on a real outage (503 high demand)', async () => {
+    state.geminiReply = new Error('503 UNAVAILABLE: high demand, try again later');
+    await expect(generateWithFallback({ prompt: 'hi', label: 'test' })).resolves.toBeNull();
+    expect(state.geminiCalls).toHaveLength(1);
+  });
+});
+
+describe('NVIDIA retired-model diagnostics', () => {
+  it('turns a 410 Gone into an actionable lastError entry', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.AI_PROVIDER_ORDER = 'nvidia';
+    stubFetch(() =>
+      fakeResponse(410, {
+        title: 'Gone',
+        status: 410,
+        detail: "The model 'meta/llama-3.3-70b-instruct' has reached its end of life and is no longer available.",
+      })
+    );
+
+    await expect(generateWithFallback({ prompt: 'hi', label: 'test' })).resolves.toBeNull();
+
+    const message = (aiProviderStatus().lastError as Record<string, { message: string }>).nvidia.message;
+    expect(message).toMatch(/nvidia 410/);
+    expect(message).toMatch(/retired by the provider \(end-of-life\)/);
+    expect(message).toMatch(/scripts\/nvidia-models\.mjs/);
   });
 });
