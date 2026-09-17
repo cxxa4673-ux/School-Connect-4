@@ -7,22 +7,27 @@
  * Usage:
  *   node scripts/nvidia-models.mjs                 # sab available chat models list karo
  *   node scripts/nvidia-models.mjs --all           # chat ke alawa sab models bhi dikhao
- *   node scripts/nvidia-models.mjs --probe         # .env ka NVIDIA_MODEL test karo
- *   node scripts/nvidia-models.mjs --probe meta/llama-3.3-70b-instruct
+ *   node scripts/nvidia-models.mjs --probe         # pinned model, ya auto mode me live recommended model test karo
+ *   node scripts/nvidia-models.mjs --probe z-ai/glm-5.3-flash
  *
  * Key do jagah se padhi jati hai: environment variable, ya repo root ki `.env`
  * (NVIDIA_API_KEY=...). Key sirf NVIDIA ke server tak jati hai — kahin store
  * ya print nahi hoti (sirf last 4 characters dikhte hain).
  *
- * Model milne ke baad use `.env` me daalo:
+ * Recommended setup: app ko live catalogue track karne do:
  *   NVIDIA_API_KEY=nvapi-...
- *   NVIDIA_MODEL=meta/llama-3.3-70b-instruct
+ *   NVIDIA_MODEL=auto
+ *   NVIDIA_AUTO_MODEL=true
+ *
+ * Pinned model chahiye ho to bhi app 400/404/410 retirement par ek safe live
+ * text-chat model se retry kar sakta hai (NVIDIA_AUTO_MODEL=true).
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 
-const BASE = (process.env.NVIDIA_BASE_URL || 'https://integrate.api.nvidia.com/v1').replace(/\/+$/, '');
+// Read lazily: loadDotEnv() below may supply an endpoint override.
+const baseUrl = () => (process.env.NVIDIA_BASE_URL || 'https://integrate.api.nvidia.com/v1').replace(/\/+$/, '');
 
 /** Minimal `.env` reader — is script ko dotenv install ki zarurat nahi. */
 function loadDotEnv() {
@@ -36,7 +41,7 @@ function loadDotEnv() {
       const eq = line.indexOf('=');
       if (eq === -1) continue;
       const key = line.slice(0, eq).trim();
-      if (key !== 'NVIDIA_API_KEY' && key !== 'NVIDIA_BASE_URL') continue;
+      if (!['NVIDIA_API_KEY', 'NVIDIA_BASE_URL', 'NVIDIA_MODEL'].includes(key)) continue;
       const value = line.slice(eq + 1).trim().replace(/^["']|["']$/g, '');
       if (value && !process.env[key]) process.env[key] = value;
     }
@@ -47,10 +52,30 @@ function loadDotEnv() {
 const mask = (key) => (key.length > 8 ? `${key.slice(0, 3)}…${key.slice(-4)}` : '****');
 
 /** Chat ke liye kaam na aane wale models (embeddings, TTS, rerank, …). */
-const NOT_CHAT = /(embed|rerank|tts|asr|whisper|speech|translate|moderat|guard|safety|classif|image|diffusion|video|voice|music|nomic|clip|siglip|detect|segment|depth|pose|ocr)/i;
+const NOT_CHAT = /(embed|rerank|tts|asr|whisper|speech|translate|moderat|guard|safety|classif|image|diffusion|video|voice|music|nomic|clip|siglip|detect|segment|depth|pose|ocr|vision|vlm|multimodal|(?:^|[-_/])vl(?:[-_/]|$))/i;
+const PREFERRED_CHAT = [
+  'z-ai/glm-5.3-flash',
+  'z-ai/glm-5.3',
+  'nvidia/llama-3.3-nemotron-super-49b-v1.5',
+  'nvidia/llama-3.3-nemotron-super-49b-v1',
+  'nvidia/nemotron-3.5-lightning-30b-a3b',
+  'deepseek-ai/deepseek-v4-flash',
+  'openai/gpt-oss-20b',
+];
+
+function chatModels(models) {
+  // Metadata can announce image/vision capability even when an opaque model ID
+  // does not, so inspect the whole public catalogue entry as the server does.
+  return models.filter((m) => m && !NOT_CHAT.test(JSON.stringify(m)));
+}
+
+function suggestedModel(models) {
+  const chat = chatModels(models);
+  return PREFERRED_CHAT.find((id) => chat.some((m) => m.id === id)) || chat[0]?.id || '';
+}
 
 async function listModels(key) {
-  const res = await fetch(`${BASE}/models`, {
+  const res = await fetch(`${baseUrl()}/models`, {
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
   });
   if (!res.ok) {
@@ -63,7 +88,7 @@ async function listModels(key) {
 
 async function probe(key, model) {
   const started = Date.now();
-  const res = await fetch(`${BASE}/chat/completions`, {
+  const res = await fetch(`${baseUrl()}/chat/completions`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -102,20 +127,35 @@ async function main() {
     console.error('   Key banane ke liye: https://build.nvidia.com/settings/api-keys\n');
     process.exit(1);
   }
-  console.log(`\n🔑 key ${mask(key)}  •  ${BASE}`);
+  console.log(`\n🔑 key ${mask(key)}  •  ${baseUrl()}`);
 
-  // --probe <model>  (ya bina model ke: .env ka NVIDIA_MODEL)
+  // --probe <model>. Without an explicit ID, probe the pinned .env model; in
+  // NVIDIA_MODEL=auto mode, resolve one currently listed safe chat model first.
   if (probeIdx !== -1) {
-    const model = args[probeIdx + 1] && !args[probeIdx + 1].startsWith('--')
+    let model = args[probeIdx + 1] && !args[probeIdx + 1].startsWith('--')
       ? args[probeIdx + 1]
-      : (process.env.NVIDIA_MODEL || 'meta/llama-3.3-70b-instruct');
+      : (process.env.NVIDIA_MODEL || 'auto');
+    if (String(model).toLowerCase() === 'auto') {
+      console.log('\n⏳ auto mode hai — live catalogue se recommended text-chat model dhoondh raha hoon …');
+      try {
+        model = suggestedModel(await listModels(key));
+      } catch (err) {
+        console.error(`\n❌ live model list nahi mil saki: ${err.message}\n`);
+        process.exit(1);
+      }
+      if (!model) {
+        console.error('\n❌ catalogue me safe text-chat model nahi mila. `--all` se list check karo.\n');
+        process.exit(1);
+      }
+    }
     console.log(`\n⏳ probing ${model} …`);
     try {
       const r = await probe(key, model);
       if (r.ok) {
         console.log(`\n✅ ${model} kaam kar raha hai  (${r.status}, ${r.ms}ms)`);
         console.log(`   model ne jawab diya: ${JSON.stringify(r.reply.slice(0, 120))}`);
-        console.log(`\n   Ab .env me yeh likh do:\n     NVIDIA_MODEL=${model}\n`);
+        console.log(`\n   Auto-track recommended:  NVIDIA_MODEL=auto\n                            NVIDIA_AUTO_MODEL=true`);
+        console.log(`   Is exact model ko pin karna ho: NVIDIA_MODEL=${model}\n`);
       } else if (r.status === 429) {
         console.log(`\n⚠️  ${model} -> 429 rate-limited (matlab key/model sahi hai, bas limit lag gayi).\n     NVIDIA_MODEL=${model}  rakh sakte ho.\n`);
       } else {
@@ -145,7 +185,7 @@ async function main() {
     return;
   }
 
-  const chat = models.filter((m) => !NOT_CHAT.test(m.id || ''));
+  const chat = chatModels(models);
   const list = showAll ? models : chat;
   console.log(`\n📦 ${models.length} models total • ${chat.length} chat ke liye\n`);
   for (const m of list) {
@@ -156,21 +196,16 @@ async function main() {
     console.log(`\n   (${models.length - chat.length} non-chat models chupaye gaye hain — sab dekhne ke liye --all)`);
   }
 
-  // Suggest: a small set of well-known, fast chat models that are actually present.
-  const preferred = [
-    'meta/llama-3.3-70b-instruct',
-    'nvidia/llama-3.1-nemotron-70b-instruct',
-    'nvidia/llama-3.3-nemotron-super-49b-v1',
-    'deepseek-ai/deepseek-v3.1',
-    'mistralai/mistral-large-3-instruct',
-    'qwen/qwen2.5-coder-32b-instruct',
-  ];
-  const available = preferred.filter((p) => chat.some((m) => m.id === p));
-  console.log('\n👉 Inme se koi ek chuno (jo available ho):');
+  const available = PREFERRED_CHAT.filter((p) => chat.some((m) => m.id === p));
+  const recommended = suggestedModel(models);
+  console.log('\n👉 Recommended (retired IDs se bachne ke liye):');
+  console.log('     NVIDIA_MODEL=auto');
+  console.log('     NVIDIA_AUTO_MODEL=true');
+  console.log('\n   Pin karne ke liye available options:');
   for (const p of available.length ? available : chat.slice(0, 5).map((m) => m.id)) {
     console.log(`     NVIDIA_MODEL=${p}`);
   }
-  console.log(`\n   Test karne ke liye:  node scripts/nvidia-models.mjs --probe ${available[0] || chat[0]?.id || ''}\n`);
+  console.log(`\n   Test karne ke liye:  node scripts/nvidia-models.mjs --probe ${recommended}\n`);
 }
 
 main().catch((err) => {

@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * The provider chain is the part that decides "which key answers this request",
  * so the behaviour pinned down here is:
  *
- *   1. the order comes from AI_PROVIDER_ORDER (NVIDIA first by default);
+ *   1. the order comes from AI_PROVIDER_ORDER (Groq first by default);
  *   2. a provider that fails — or reports an exhausted quota (429) — hands the same request to the next one;
  *   3. a provider without a key is never called at all;
  *   4. an image is never sent to a text-only provider (it would answer as if it
@@ -41,12 +41,15 @@ vi.mock('@google/genai', () => ({
 }));
 
 import {
+  aiImageProviderOrder,
   aiProviderOrder,
+  aiProviderOrderForRequest,
   aiProviderStatus,
   extractOpenAIText,
   generateWithFallback,
   hasAnyAiProvider,
   resetAiProviderDiagnostics,
+  selectNvidiaChatModel,
   tightenJson,
 } from '../aiProvider';
 
@@ -58,14 +61,17 @@ function fakeResponse(status: number, body: unknown): Response {
     status,
     json: async () => (typeof body === 'string' ? {} : body),
     text: async () => text,
+    clone: () => fakeResponse(status, body),
   } as unknown as Response;
 }
 
+const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const NVIDIA_URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
+const NVIDIA_MODELS_URL = 'https://integrate.api.nvidia.com/v1/models';
 const FREEAI_URL = 'https://api.free.ai/v1/chat/';
 
 /** Record every fetch the chain makes, and reply per-URL. */
-function stubFetch(handler: (url: string, init: RequestInit) => Response) {
+function stubFetch(handler: (url: string, init: RequestInit) => Response | Promise<Response>) {
   const calls: Array<{ url: string; body: any; headers: any }> = [];
   const fn = vi.fn(async (url: any, init: any = {}) => {
     calls.push({ url: String(url), body: JSON.parse(String(init.body || '{}')), headers: init.headers });
@@ -76,10 +82,16 @@ function stubFetch(handler: (url: string, init: RequestInit) => Response) {
 }
 
 const ENV_KEYS = [
+  'GROQ_API_KEY',
+  'GROQ_MODEL',
+  'GROQ_BASE_URL',
+  'GROQ_VISION_MODEL',
   'NVIDIA_API_KEY',
   'NVIDIA_MODEL',
   'NVIDIA_VISION_MODEL',
   'NVIDIA_BASE_URL',
+  'NVIDIA_AUTO_MODEL',
+  'NVIDIA_MODEL_REFRESH_MS',
   'GEMINI_API_KEY',
   'GEMINI_MODEL',
   'GEMINI_ENABLE_SEARCH',
@@ -105,36 +117,100 @@ afterEach(() => {
 });
 
 describe('AI_PROVIDER_ORDER', () => {
-  it('defaults to NVIDIA first, then Gemini, then free.ai', () => {
-    expect(aiProviderOrder()).toEqual(['nvidia', 'gemini', 'freeai']);
+  it('defaults text requests to Groq, NVIDIA, Gemini and free.ai', () => {
+    expect(aiProviderOrder()).toEqual(['groq', 'nvidia', 'gemini', 'freeai']);
   });
 
   it('honours a custom order', () => {
-    process.env.AI_PROVIDER_ORDER = 'gemini,freeai,nvidia';
-    expect(aiProviderOrder()).toEqual(['gemini', 'freeai', 'nvidia']);
+    process.env.AI_PROVIDER_ORDER = 'gemini,groq,freeai,nvidia';
+    expect(aiProviderOrder()).toEqual(['gemini', 'groq', 'freeai', 'nvidia']);
   });
 
   it('drops unknown names and duplicates instead of throwing at boot', () => {
-    process.env.AI_PROVIDER_ORDER = 'nvidia, gemin ,nvidia,freeai';
-    expect(aiProviderOrder()).toEqual(['nvidia', 'freeai']);
+    process.env.AI_PROVIDER_ORDER = 'groq, gemin ,groq,freeai';
+    expect(aiProviderOrder()).toEqual(['groq', 'freeai']);
   });
 
   it('falls back to the default when the value is placeholder text', () => {
     process.env.AI_PROVIDER_ORDER = 'your_order_here';
     // `your_…` is template text, so envValue() reads it as unset.
-    expect(aiProviderOrder()).toEqual(['nvidia', 'gemini', 'freeai']);
+    expect(aiProviderOrder()).toEqual(['groq', 'nvidia', 'gemini', 'freeai']);
   });
 
   it('allows a single-provider chain', () => {
     process.env.AI_PROVIDER_ORDER = 'gemini';
     expect(aiProviderOrder()).toEqual(['gemini']);
   });
+
+  it('uses the requested Groq → Gemini → free.ai → NVIDIA ordering for image requests', () => {
+    const configured: Array<'groq' | 'nvidia' | 'gemini' | 'freeai'> = ['groq', 'nvidia', 'gemini', 'freeai'];
+    expect(aiImageProviderOrder(configured)).toEqual(['groq', 'gemini', 'freeai', 'nvidia']);
+    expect(aiProviderOrderForRequest({ image: { data: 'AAAA', mimeType: 'image/png' } }, configured)).toEqual([
+      'groq',
+      'gemini',
+      'freeai',
+      'nvidia',
+    ]);
+    expect(aiProviderOrderForRequest({ image: null }, configured)).toEqual(configured);
+  });
 });
 
 describe('generateWithFallback', () => {
-  it('uses the NVIDIA key first when it is configured', async () => {
+  it('uses Groq first when its key is configured', async () => {
+    process.env.GROQ_API_KEY = 'gsk_test-key';
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    const calls = stubFetch(() =>
+      fakeResponse(200, { choices: [{ message: { content: 'from groq' } }], usage: { total_tokens: 9 } })
+    );
+
+    const result = await generateWithFallback({ prompt: '2+2?', label: 'test' });
+
+    expect(result?.provider).toBe('groq');
+    expect(result?.text).toBe('from groq');
+    expect(result?.tokens).toBe(9);
+    expect(calls).toHaveLength(1);
+    expect(calls[0].url).toBe(GROQ_URL);
+    expect(calls[0].body.model).toBe('openai/gpt-oss-20b');
+    expect(calls[0].body.max_completion_tokens).toBe(2048);
+    // The key is sent as a bearer token, never in the URL.
+    expect(calls[0].url).not.toContain('gsk_test-key');
+    expect(calls[0].headers.Authorization).toBe('Bearer gsk_test-key');
+    // Gemini must not be touched when Groq answers.
+    expect(state.geminiCalls).toHaveLength(0);
+  });
+
+  it('falls back to Gemini when Groq fails', async () => {
+    process.env.GROQ_API_KEY = 'gsk_test-key';
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    const calls = stubFetch((url) => (url === GROQ_URL ? fakeResponse(429, { error: 'quota exceeded' }) : fakeResponse(200, {})));
+
+    const result = await generateWithFallback({ prompt: 'explain Newton law', label: 'test' });
+
+    expect(result?.provider).toBe('gemini');
+    expect(result?.text).toBe('gemini-reply');
+    expect(calls.map((c) => c.url)).toEqual([GROQ_URL]);
+    expect(state.geminiCalls).toHaveLength(1);
+  });
+
+  it('moves from Groq directly to NVIDIA before Gemini for text requests', async () => {
+    process.env.GROQ_API_KEY = 'gsk_test-key';
     process.env.NVIDIA_API_KEY = 'nvapi-test-key';
     process.env.GEMINI_API_KEY = 'gemini-test-key';
+    const calls = stubFetch((url) =>
+      url === GROQ_URL
+        ? fakeResponse(503, { error: 'groq unavailable' })
+        : fakeResponse(200, { choices: [{ message: { content: 'from nvidia' } }] })
+    );
+
+    const result = await generateWithFallback({ prompt: 'explain momentum', label: 'test' });
+
+    expect(result).toMatchObject({ provider: 'nvidia', text: 'from nvidia' });
+    expect(calls.map((call) => call.url)).toEqual([GROQ_URL, NVIDIA_URL]);
+    expect(state.geminiCalls).toHaveLength(0);
+  });
+
+  it('uses NVIDIA when Groq and Gemini have no configured key', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
     const calls = stubFetch(() => fakeResponse(200, { choices: [{ message: { content: 'from nvidia' } }], usage: { total_tokens: 7 } }));
 
     const result = await generateWithFallback({ prompt: '2+2?', label: 'test' });
@@ -144,7 +220,7 @@ describe('generateWithFallback', () => {
     expect(result?.tokens).toBe(7);
     expect(calls).toHaveLength(1);
     expect(calls[0].url).toBe(NVIDIA_URL);
-    expect(calls[0].body.model).toBe('meta/llama-3.3-70b-instruct');
+    expect(calls[0].body.model).toBe('z-ai/glm-5.3-flash');
     // The key is sent as a bearer token, never in the URL.
     expect(calls[0].url).not.toContain('nvapi-test-key');
     // Gemini must not be touched when NVIDIA answers.
@@ -152,6 +228,7 @@ describe('generateWithFallback', () => {
   });
 
   it('falls back to Gemini when the NVIDIA call fails', async () => {
+    process.env.AI_PROVIDER_ORDER = 'nvidia,gemini';
     process.env.NVIDIA_API_KEY = 'nvapi-test-key';
     process.env.GEMINI_API_KEY = 'gemini-test-key';
     const calls = stubFetch((url) => (url === NVIDIA_URL ? fakeResponse(401, { error: 'bad key' }) : fakeResponse(200, {})));
@@ -165,6 +242,7 @@ describe('generateWithFallback', () => {
   });
 
   it('shifts to Gemini when the NVIDIA quota is exhausted (429)', async () => {
+    process.env.AI_PROVIDER_ORDER = 'nvidia,gemini';
     process.env.NVIDIA_API_KEY = 'nvapi-test-key';
     process.env.GEMINI_API_KEY = 'gemini-test-key';
     const calls = stubFetch((url) =>
@@ -223,6 +301,7 @@ describe('generateWithFallback', () => {
   });
 
   it('never sends an image to a provider that cannot see it', async () => {
+    process.env.GROQ_API_KEY = 'gsk_test-key'; // text-only model -> not vision capable
     process.env.NVIDIA_API_KEY = 'nvapi-test-key'; // text-only model -> not vision capable
     process.env.GEMINI_API_KEY = 'gemini-test-key';
     const calls = stubFetch(() => fakeResponse(200, { choices: [{ message: { content: 'x' } }] }));
@@ -233,12 +312,81 @@ describe('generateWithFallback', () => {
       label: 'test',
     });
 
-    // free.ai has no vision support either, so only Gemini should be called.
+    // Groq, NVIDIA and free.ai have no configured vision model, so only Gemini should be called.
     expect(calls).toHaveLength(0);
     expect(state.geminiCalls).toHaveLength(1);
     const contents = state.geminiCalls[0].contents;
     const last = contents[contents.length - 1];
     expect(last.parts[0].inlineData.mimeType).toBe('image/png');
+  });
+
+  it('uses an explicitly configured Groq vision model for image questions', async () => {
+    process.env.GROQ_API_KEY = 'gsk_test-key';
+    process.env.GROQ_VISION_MODEL = 'qwen/qwen3.8-27b';
+    const calls = stubFetch(() => fakeResponse(200, { choices: [{ message: { content: 'image answer' } }] }));
+
+    const result = await generateWithFallback({
+      prompt: 'solve this',
+      image: { data: 'AAAA', mimeType: 'image/png' },
+      label: 'test',
+    });
+
+    expect(result?.provider).toBe('groq');
+    expect(calls).toHaveLength(1);
+    expect(calls[0].url).toBe(GROQ_URL);
+    expect(calls[0].body.model).toBe('qwen/qwen3.8-27b');
+    expect(calls[0].body.messages.at(-1).content).toEqual([
+      { type: 'image_url', image_url: { url: 'data:image/png;base64,AAAA' } },
+      { type: 'text', text: 'solve this' },
+    ]);
+  });
+
+  it('uses Groq then Gemini before NVIDIA for an image request', async () => {
+    process.env.GROQ_API_KEY = 'gsk_test-key';
+    process.env.GROQ_VISION_MODEL = 'qwen/qwen3.8-27b';
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.NVIDIA_VISION_MODEL = 'meta/llama-3.2-90b-vision-instruct';
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    const calls = stubFetch((url) =>
+      url === GROQ_URL ? fakeResponse(503, { error: 'groq temporarily unavailable' }) : fakeResponse(200, {})
+    );
+
+    const result = await generateWithFallback({
+      prompt: 'solve this photo',
+      image: { data: 'AAAA', mimeType: 'image/png' },
+      label: 'test',
+    });
+
+    expect(result?.provider).toBe('gemini');
+    expect(calls.map((call) => call.url)).toEqual([GROQ_URL]);
+    expect(state.geminiCalls).toHaveLength(1);
+  });
+
+  it('keeps NVIDIA last for an image after Groq and Gemini fail; free.ai is safely skipped', async () => {
+    process.env.GROQ_API_KEY = 'gsk_test-key';
+    process.env.GROQ_VISION_MODEL = 'qwen/qwen3.8-27b';
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.NVIDIA_VISION_MODEL = 'meta/llama-3.2-90b-vision-instruct';
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    process.env.FREEAI_API_KEY = 'freeai-test-key';
+    state.geminiReply = new Error('gemini unavailable');
+    const calls = stubFetch((url) =>
+      url === GROQ_URL
+        ? fakeResponse(503, { error: 'groq temporarily unavailable' })
+        : fakeResponse(200, { choices: [{ message: { content: 'nvidia vision answer' } }] })
+    );
+
+    const result = await generateWithFallback({
+      prompt: 'solve this photo',
+      image: { data: 'AAAA', mimeType: 'image/png' },
+      label: 'test',
+    });
+
+    expect(result).toMatchObject({ provider: 'nvidia', model: 'meta/llama-3.2-90b-vision-instruct' });
+    // free.ai never receives an image that it cannot read, even though it stays
+    // between Gemini and NVIDIA in the image fallback order.
+    expect(calls.map((call) => call.url)).toEqual([GROQ_URL, NVIDIA_URL]);
+    expect(state.geminiCalls).toHaveLength(1);
   });
 
   it('retries NVIDIA once without JSON mode when the model rejects it', async () => {
@@ -281,6 +429,181 @@ describe('generateWithFallback', () => {
   });
 });
 
+describe('NVIDIA live model tracking', () => {
+  it('uses a vetted live text-chat model when NVIDIA_MODEL=auto', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.NVIDIA_MODEL = 'auto';
+    process.env.AI_PROVIDER_ORDER = 'nvidia';
+    const calls = stubFetch((url) => {
+      if (url === NVIDIA_MODELS_URL) {
+        return fakeResponse(200, {
+          data: [
+            { id: 'nvidia/nv-embed-v2' },
+            { id: 'meta/llama-3.2-90b-vision-instruct' },
+            { id: 'acme/general-chat' },
+            { id: 'z-ai/glm-5.3-flash' },
+          ],
+        });
+      }
+      return fakeResponse(200, { choices: [{ message: { content: 'live answer' } }] });
+    });
+
+    const result = await generateWithFallback({ prompt: 'hello', label: 'test' });
+
+    expect(result).toMatchObject({ provider: 'nvidia', model: 'z-ai/glm-5.3-flash', text: 'live answer' });
+    expect(calls.map((call) => call.url)).toEqual([NVIDIA_MODELS_URL, NVIDIA_URL]);
+    expect(calls[1].body.model).toBe('z-ai/glm-5.3-flash');
+    expect(calls[0].headers.Authorization).toBe('Bearer nvapi-test-key');
+    const status = aiProviderStatus();
+    expect(status.nvidiaModelAuto).toBe(true);
+    expect(status.nvidiaResolvedModel).toBe('z-ai/glm-5.3-flash');
+  });
+
+  it('filters media, safety, embedding and vision catalogue entries when selecting chat', () => {
+    expect(
+      selectNvidiaChatModel([
+        { id: 'nvidia/nv-embed-v2' },
+        { id: 'meta/llama-3.2-90b-vision-instruct' },
+        { id: 'nvidia/llama-3.1-nemotron-nano-vl-8b-v1' },
+        { id: 'provider/opaque-id', capabilities: ['chat', 'vision'] },
+        { id: 'nvidia/llama-guard-4-12b' },
+        { id: 'nvidia/tts-fast' },
+        { id: 'school/general-chat' },
+      ])
+    ).toBe('school/general-chat');
+  });
+
+  it('honours a still-working pinned NVIDIA model without catalog discovery', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.NVIDIA_MODEL = 'operator/pinned-chat-model';
+    process.env.AI_PROVIDER_ORDER = 'nvidia';
+    const calls = stubFetch(() => fakeResponse(200, { choices: [{ message: { content: 'pinned answer' } }] }));
+
+    const result = await generateWithFallback({ prompt: 'hello', label: 'test' });
+
+    expect(result?.model).toBe('operator/pinned-chat-model');
+    expect(calls.map((call) => call.url)).toEqual([NVIDIA_URL]);
+    expect(calls[0].body.model).toBe('operator/pinned-chat-model');
+  });
+
+  it.each([404, 410])('recovers from a retired pinned model after NVIDIA returns %i', async (retiredStatus) => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.NVIDIA_MODEL = 'operator/retired-chat-model';
+    process.env.NVIDIA_AUTO_MODEL = 'true';
+    process.env.AI_PROVIDER_ORDER = 'nvidia';
+    const calls = stubFetch((url, init) => {
+      if (url === NVIDIA_MODELS_URL) return fakeResponse(200, { data: [{ id: 'z-ai/glm-5.3-flash' }] });
+      const model = JSON.parse(String(init.body || '{}')).model;
+      return model === 'operator/retired-chat-model'
+        ? fakeResponse(retiredStatus, { detail: 'model not found or retired' })
+        : fakeResponse(200, { choices: [{ message: { content: 'recovered answer' } }] });
+    });
+
+    const result = await generateWithFallback({ prompt: 'hello', label: 'test' });
+
+    expect(result).toMatchObject({ provider: 'nvidia', model: 'z-ai/glm-5.3-flash', text: 'recovered answer' });
+    expect(calls.map((call) => call.url)).toEqual([NVIDIA_URL, NVIDIA_MODELS_URL, NVIDIA_URL]);
+    expect(calls.map((call) => call.body.model)).toEqual(['operator/retired-chat-model', undefined, 'z-ai/glm-5.3-flash']);
+    expect(aiProviderStatus().nvidiaResolvedModel).toBe('z-ai/glm-5.3-flash');
+  });
+
+  it('recovers from NVIDIA’s model-specific 400 response but not an unrelated JSON-mode 400', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.NVIDIA_MODEL = 'operator/retired-chat-model';
+    process.env.AI_PROVIDER_ORDER = 'nvidia';
+    const calls = stubFetch((url, init) => {
+      if (url === NVIDIA_MODELS_URL) return fakeResponse(200, { data: [{ id: 'z-ai/glm-5.3-flash' }] });
+      const model = JSON.parse(String(init.body || '{}')).model;
+      return model === 'operator/retired-chat-model'
+        ? fakeResponse(400, { error: { message: 'The requested model is unavailable' } })
+        : fakeResponse(200, { choices: [{ message: { content: 'recovered answer' } }] });
+    });
+
+    const result = await generateWithFallback({ prompt: 'hello', json: true, label: 'test' });
+
+    expect(result?.model).toBe('z-ai/glm-5.3-flash');
+    // A model-specific 400 must move directly to discovery, not be mistaken for
+    // unsupported JSON mode and re-sent to the known-retired model.
+    expect(calls.map((call) => call.url)).toEqual([NVIDIA_URL, NVIDIA_MODELS_URL, NVIDIA_URL]);
+  });
+
+  it('does not query the catalog when automatic retirement recovery is disabled', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.NVIDIA_MODEL = 'operator/retired-chat-model';
+    process.env.NVIDIA_AUTO_MODEL = 'false';
+    process.env.AI_PROVIDER_ORDER = 'nvidia';
+    const calls = stubFetch(() => fakeResponse(410, { detail: 'model retired' }));
+
+    await expect(generateWithFallback({ prompt: 'hello', label: 'test' })).resolves.toBeNull();
+
+    expect(calls.map((call) => call.url)).toEqual([NVIDIA_URL]);
+    expect((aiProviderStatus().lastError as Record<string, { message: string }>).nvidia.message).toContain(
+      'automatic model tracking is off'
+    );
+  });
+
+  it('uses a discovered auto model from the cache rather than re-listing models for every message', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.NVIDIA_MODEL = 'auto';
+    process.env.AI_PROVIDER_ORDER = 'nvidia';
+    const calls = stubFetch((url) =>
+      url === NVIDIA_MODELS_URL
+        ? fakeResponse(200, { data: [{ id: 'z-ai/glm-5.3-flash' }] })
+        : fakeResponse(200, { choices: [{ message: { content: 'answer' } }] })
+    );
+
+    await generateWithFallback({ prompt: 'first', label: 'test' });
+    await generateWithFallback({ prompt: 'second', label: 'test' });
+
+    expect(calls.map((call) => call.url)).toEqual([NVIDIA_MODELS_URL, NVIDIA_URL, NVIDIA_URL]);
+  });
+
+  it('deduplicates concurrent automatic catalogue lookups', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.NVIDIA_MODEL = 'auto';
+    process.env.AI_PROVIDER_ORDER = 'nvidia';
+    let releaseCatalogue: ((response: Response) => void) | undefined;
+    const catalogue = new Promise<Response>((resolve) => {
+      releaseCatalogue = resolve;
+    });
+    const calls = stubFetch((url) =>
+      url === NVIDIA_MODELS_URL
+        ? catalogue
+        : fakeResponse(200, { choices: [{ message: { content: 'answer' } }] })
+    );
+
+    const first = generateWithFallback({ prompt: 'first', label: 'test' });
+    await vi.waitFor(() => expect(calls).toHaveLength(1));
+    const second = generateWithFallback({ prompt: 'second', label: 'test' });
+    expect(calls).toHaveLength(1);
+    releaseCatalogue?.(fakeResponse(200, { data: [{ id: 'z-ai/glm-5.3-flash' }] }));
+
+    await expect(Promise.all([first, second])).resolves.toEqual([
+      expect.objectContaining({ model: 'z-ai/glm-5.3-flash' }),
+      expect.objectContaining({ model: 'z-ai/glm-5.3-flash' }),
+    ]);
+    expect(calls.map((call) => call.url)).toEqual([NVIDIA_MODELS_URL, NVIDIA_URL, NVIDIA_URL]);
+  });
+
+  it('never applies automatic text-model replacement to an explicitly configured vision model', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+    process.env.NVIDIA_MODEL = 'auto';
+    process.env.NVIDIA_VISION_MODEL = 'meta/llama-3.2-90b-vision-instruct';
+    process.env.AI_PROVIDER_ORDER = 'nvidia';
+    const calls = stubFetch(() => fakeResponse(200, { choices: [{ message: { content: 'vision answer' } }] }));
+
+    const result = await generateWithFallback({
+      prompt: 'read this question',
+      image: { data: 'AAAA', mimeType: 'image/png' },
+      label: 'test',
+    });
+
+    expect(result?.model).toBe('meta/llama-3.2-90b-vision-instruct');
+    expect(calls.map((call) => call.url)).toEqual([NVIDIA_URL]);
+    expect(calls[0].body.messages.at(-1).content[0].type).toBe('image_url');
+  });
+});
+
 describe('output cleanup', () => {
   it('reads thinking-model replies that leave content empty', () => {
     expect(extractOpenAIText({ choices: [{ message: { content: null, reasoning_content: 'the answer is 4' } }] })).toBe('the answer is 4');
@@ -297,6 +620,7 @@ describe('output cleanup', () => {
 
 describe('aiProviderStatus', () => {
   it('reports the chain without ever exposing a key', async () => {
+    process.env.AI_PROVIDER_ORDER = 'nvidia,gemini,freeai';
     process.env.NVIDIA_API_KEY = 'nvapi-super-secret-key';
     process.env.GEMINI_API_KEY = 'gemini-super-secret-key';
     process.env.FREEAI_API_KEY = 'freeai-super-secret-key';
@@ -314,14 +638,30 @@ describe('aiProviderStatus', () => {
     expect(status.nvidiaConfigured).toBe(true);
     expect((status.lastError as Record<string, { message: string }>).gemini.message).toContain('nvapi-***');
   });
+
+  it('reports Groq securely and identifies a configured provider omitted from the order', async () => {
+    process.env.GROQ_API_KEY = 'gsk_this-must-not-leak';
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    process.env.AI_PROVIDER_ORDER = 'gemini';
+    state.geminiReply = new Error('gsk_this-must-not-leak appeared in an upstream error');
+
+    await generateWithFallback({ prompt: 'hi', label: 'test' });
+
+    const status = aiProviderStatus();
+    const serialised = JSON.stringify(status);
+    expect(status.groqConfigured).toBe(true);
+    expect(status.configuredButExcluded).toEqual(['groq']);
+    expect(serialised).not.toContain('gsk_this-must-not-leak');
+    expect((status.lastError as Record<string, { message: string }>).gemini.message).toContain('gsk_***');
+  });
 });
 
 // ---------------------------------------------------------------------------
-// Search grounding + retired-model diagnostics.
+// Search grounding.
 //
 // Live failure this pins down: the chatbot stated stale/invented current
-// affairs "facts" (a retired CM, a non-existent MP) with full confidence, and
-// an NVIDIA 410 (model EOL) surfaced as a bare "Gone" nobody could act on.
+// affairs "facts" (a retired CM, a non-existent MP) with full confidence.
+// NVIDIA retirement recovery is covered alongside model discovery above.
 // ---------------------------------------------------------------------------
 describe('Gemini search grounding', () => {
   beforeEach(() => {
@@ -362,26 +702,5 @@ describe('Gemini search grounding', () => {
     state.geminiReply = new Error('503 UNAVAILABLE: high demand, try again later');
     await expect(generateWithFallback({ prompt: 'hi', label: 'test' })).resolves.toBeNull();
     expect(state.geminiCalls).toHaveLength(1);
-  });
-});
-
-describe('NVIDIA retired-model diagnostics', () => {
-  it('turns a 410 Gone into an actionable lastError entry', async () => {
-    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
-    process.env.AI_PROVIDER_ORDER = 'nvidia';
-    stubFetch(() =>
-      fakeResponse(410, {
-        title: 'Gone',
-        status: 410,
-        detail: "The model 'meta/llama-3.3-70b-instruct' has reached its end of life and is no longer available.",
-      })
-    );
-
-    await expect(generateWithFallback({ prompt: 'hi', label: 'test' })).resolves.toBeNull();
-
-    const message = (aiProviderStatus().lastError as Record<string, { message: string }>).nvidia.message;
-    expect(message).toMatch(/nvidia 410/);
-    expect(message).toMatch(/retired by the provider \(end-of-life\)/);
-    expect(message).toMatch(/scripts\/nvidia-models\.mjs/);
   });
 });

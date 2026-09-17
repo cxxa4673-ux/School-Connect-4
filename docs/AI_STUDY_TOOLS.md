@@ -14,9 +14,9 @@ FREEAI_BASE_URL=https://api.free.ai   # optional: regional endpoint ya local moc
 FREEAI_TTS_MODEL=kokoro        # optional: TTS model (account ke hisaab se alag ho sakta hai)
 FREEAI_TTS_VOICE=default       # optional
 
-# Study tools standard chain par chalte hain (NVIDIA -> Gemini -> free.ai):
+# Study tools text chain par chalte hain (Groq -> NVIDIA -> Gemini -> free.ai):
 # koi EK key kaafi hai, aur quota/network fail par automatic agla provider.
-# AI_PROVIDER_ORDER=nvidia,gemini,freeai   # default — likhne ki zaroorat nahi
+# AI_PROVIDER_ORDER=groq,nvidia,gemini,freeai   # default — likhne ki zaroorat nahi
 ```
 
 Server restart karo. Key **sirf server** par hai (`.env`), browser me kabhi nahi
@@ -37,11 +37,11 @@ bina paise kharch kiye check ho jata hai.
 
 Kisi provider ke paas koi "study tools" endpoint nahi hai — isliye har study
 tool ek **prompt template** hai jo standard provider chain ko bheja jata hai
-(NVIDIA → Gemini → free.ai, `AI_PROVIDER_ORDER` se badal sakta hai). Pehle jo
+(Groq → NVIDIA → Gemini → free.ai, `AI_PROVIDER_ORDER` se badal sakta hai). Pehle jo
 jawab de, wahi; quota/network fail par automatic agla provider:
 
 ```
-browser  →  POST /api/freeai/study  →  chain (nvidia → gemini → freeai)  →  JSON / text  →  UI
+browser  →  POST /api/freeai/study  →  chain (groq → nvidia → gemini → freeai)  →  JSON / text  →  UI
              (keys yahin hain)            (pehla jawab jeetta hai)
 ```
 
@@ -114,7 +114,7 @@ me save · Recent history (last 6, per account, localStorage)
 
 Chain ki wajah se kisi EK provider ka fail hona error nahi hai — request
 automatically agle provider pe jati hai, aur response me `provider` batata hai
-kisne jawab diya (`nvidia` / `gemini` / `freeai`).
+kisne jawab diya (`groq` / `gemini` / `nvidia` / `freeai`).
 
 JSON tasks (quiz/flashcards) me agar model galat JSON de to **ek baar retry**
 hota hai, phir bhi na bane to raw answer text ke roop me dikhaya jata hai —

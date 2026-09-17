@@ -687,7 +687,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           message:
             res.reason === 'no-provider'
               ? forViewer(
-                  'AI provider not configured — set GEMINI_API_KEY or FREEAI_API_KEY in .env, restart the server, then try again.',
+                  'AI provider not configured — set GROQ_API_KEY, GEMINI_API_KEY, NVIDIA_API_KEY or FREEAI_API_KEY in .env, restart the server, then try again.',
                   AI_UNAVAILABLE
                 )
               : res.error || 'Nothing came back. Try a narrower topic.',
@@ -815,7 +815,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           message:
             res.reason === 'no-provider'
               ? forViewer(
-                  'AI provider not configured — set GEMINI_API_KEY or FREEAI_API_KEY in .env to enable map generation.',
+                  'AI provider not configured — set GROQ_API_KEY, GEMINI_API_KEY, NVIDIA_API_KEY or FREEAI_API_KEY in .env to enable map generation.',
                   AI_UNAVAILABLE
                 )
               : res.error || 'Nothing came back. Try a narrower topic.',

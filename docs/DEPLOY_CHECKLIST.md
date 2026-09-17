@@ -128,12 +128,23 @@ Without this, the API will reject requests coming from the live domain.
 ### AI (study tools / doubt chat)
 
 ```env
+# Text chat uses this order; image uploads automatically use Groq → Gemini → free.ai → NVIDIA.
+AI_PROVIDER_ORDER=groq,nvidia,gemini,freeai
+GROQ_API_KEY=
+GROQ_MODEL=openai/gpt-oss-20b
 GEMINI_API_KEY=
 GEMINI_MODEL=gemini-3.7-flash
+NVIDIA_API_KEY=
+# Recommended: current safe text-chat model is discovered from NVIDIA's live catalogue.
+NVIDIA_MODEL=auto
+NVIDIA_AUTO_MODEL=true
+# NVIDIA_VISION_MODEL=  # optional and explicit; auto text models never receive images
 FREEAI_API_KEY=
 ```
 
-Add whichever key you have here. Without a valid key, AI tools honestly report
+Add whichever key you have here. A provider whose key is set but whose name is
+missing from `AI_PROVIDER_ORDER` is not called; `/api/ai/status` reports it in
+`configuredButExcluded`. Without a valid in-chain key, AI tools honestly report
 that no provider is configured.
 
 ### Recommended for serverless OTP consistency

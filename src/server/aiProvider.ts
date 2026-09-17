@@ -1,5 +1,5 @@
 /**
- * One AI interface, three providers, automatic fallback.
+ * One AI interface, four providers, automatic fallback.
  *
  * Why this file exists
  * --------------------
@@ -15,14 +15,16 @@
  *
  * The chain (default, configurable):
  *
- *     1. nvidia  — build.nvidia.com  (NVIDIA_API_KEY, OpenAI-compatible)
- *     2. gemini  — Google AI Studio  (GEMINI_API_KEY, @google/genai)
- *     3. freeai  — api.free.ai       (FREEAI_API_KEY)
+ *     1. groq    — GroqCloud           (GROQ_API_KEY, OpenAI-compatible)
+ *     2. nvidia  — build.nvidia.com    (NVIDIA_API_KEY, OpenAI-compatible)
+ *     3. gemini  — Google AI Studio    (GEMINI_API_KEY, @google/genai)
+ *     4. freeai  — api.free.ai         (FREEAI_API_KEY)
  *
- * Set `AI_PROVIDER_ORDER=gemini,nvidia,freeai` (or any subset/order) in `.env`
- * to change it — no code change needed. Providers without a key are skipped,
- * and a provider that errors is skipped for that request (the next one is
- * tried), never surfaced to the student as a 500.
+ * Text requests use `AI_PROVIDER_ORDER=groq,nvidia,gemini,freeai` by default.
+ * Image requests intentionally use Groq → Gemini → free.ai → NVIDIA, retaining
+ * only providers enabled in the configured order. Providers without a key are
+ * skipped, and a provider that errors is skipped for that request (the next one
+ * is tried), never surfaced to the student as a 500.
  *
  * SECURITY: keys are read from `process.env` on the server only. Nothing from
  * this file may be imported into browser code, and no key is ever returned by
@@ -36,7 +38,7 @@
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { envValue } from '../lib/envValue';
 
-export type AiProviderName = 'nvidia' | 'gemini' | 'freeai';
+export type AiProviderName = 'groq' | 'nvidia' | 'gemini' | 'freeai';
 
 /** A conversation turn in provider-neutral form. */
 export interface AiTurn {
@@ -79,22 +81,42 @@ export interface AiResult {
 }
 
 interface ProviderConfig {
-  nvidia: { key: string; base: string; model: string; visionModel: string };
+  groq: { key: string; base: string; model: string; visionModel: string };
+  nvidia: {
+    key: string;
+    base: string;
+    model: string;
+    visionModel: string;
+    autoModel: boolean;
+    modelRefreshMs: number;
+  };
   gemini: { key: string; model: string; enableSearch: boolean };
   freeai: { key: string; base: string; model: string };
   timeoutMs: number;
   order: AiProviderName[];
 }
 
+const DEFAULT_GROQ_BASE = 'https://api.groq.com/openai/v1';
+// A production Groq model with a developer-plan rate limit. Deployments may
+// override it with any model that is enabled for their Groq project.
+const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-20b';
 const DEFAULT_NVIDIA_BASE = 'https://integrate.api.nvidia.com/v1';
-const DEFAULT_NVIDIA_MODEL = 'meta/llama-3.3-70b-instruct';
+// This is a live chat model at the time of writing. `NVIDIA_AUTO_MODEL` also
+// recovers automatically when an operator-pinned model is retired.
+const DEFAULT_NVIDIA_MODEL = 'z-ai/glm-5.3-flash';
+const DEFAULT_NVIDIA_MODEL_REFRESH_MS = 6 * 60 * 60 * 1000;
 // Kept identical to `server.ts`'s GEMINI_MODEL default: adding a provider must
 // not silently change which Gemini model answers.
 const DEFAULT_GEMINI_MODEL = 'gemini-3.7-flash';
 const DEFAULT_FREEAI_BASE = 'https://api.free.ai';
 const DEFAULT_FREEAI_MODEL = 'qwen7b';
-const DEFAULT_ORDER: AiProviderName[] = ['nvidia', 'gemini', 'freeai'];
-const PROVIDER_NAMES: AiProviderName[] = ['nvidia', 'gemini', 'freeai'];
+// Normal text chat: Groq first, then NVIDIA, Gemini, and free.ai.
+const DEFAULT_ORDER: AiProviderName[] = ['groq', 'nvidia', 'gemini', 'freeai'];
+// Vision requests receive a purpose-specific sequence. free.ai stays in the
+// configured sequence but is skipped safely because it does not support image
+// input; NVIDIA is only reached with an explicitly set vision model.
+const IMAGE_PROVIDER_ORDER: AiProviderName[] = ['groq', 'gemini', 'freeai', 'nvidia'];
+const PROVIDER_NAMES: AiProviderName[] = ['groq', 'nvidia', 'gemini', 'freeai'];
 
 /**
  * Boolean env flag with a default. Only an explicit off/on word changes the
@@ -119,6 +141,15 @@ function envNumber(name: string, fallback: number, min: number, max: number): nu
 /** Read the whole provider configuration. Called per request, so `.env` edits + hot reload work. */
 export function aiProviderConfig(): ProviderConfig {
   return {
+    groq: {
+      key: envValue('GROQ_API_KEY'),
+      base: (envValue('GROQ_BASE_URL') || DEFAULT_GROQ_BASE).replace(/\/+$/, ''),
+      model: envValue('GROQ_MODEL') || DEFAULT_GROQ_MODEL,
+      // Groq's text models are not assumed to see images. Set this explicitly
+      // (for example `qwen/qwen3.8-27b`) only when that model is enabled in the
+      // Groq project; photo questions otherwise keep moving to Gemini.
+      visionModel: envValue('GROQ_VISION_MODEL') || '',
+    },
     nvidia: {
       key: envValue('NVIDIA_API_KEY'),
       base: (envValue('NVIDIA_BASE_URL') || DEFAULT_NVIDIA_BASE).replace(/\/+$/, ''),
@@ -126,6 +157,13 @@ export function aiProviderConfig(): ProviderConfig {
       // Only needed if you want NVIDIA to handle image questions: point this at a
       // vision model from your catalog (e.g. meta/llama-3.2-90b-vision-instruct).
       visionModel: envValue('NVIDIA_VISION_MODEL') || '',
+      // Set NVIDIA_MODEL=auto to resolve a live text-chat model from /v1/models
+      // before requests. This safety net is also used after an operator-pinned
+      // model is reported as retired/unavailable (unless explicitly disabled).
+      autoModel: envFlag('NVIDIA_AUTO_MODEL', true),
+      // Discovery is cached per server instance to avoid a /v1/models call for
+      // every student message. A shorter refresh can be used while testing.
+      modelRefreshMs: envNumber('NVIDIA_MODEL_REFRESH_MS', DEFAULT_NVIDIA_MODEL_REFRESH_MS, 60_000, 86_400_000),
     },
     gemini: {
       key: envValue('GEMINI_API_KEY'),
@@ -147,16 +185,17 @@ export function aiProviderConfig(): ProviderConfig {
 }
 
 /**
- * The fallback chain, from `AI_PROVIDER_ORDER` (default `nvidia,gemini,freeai`).
+ * The text fallback chain, from `AI_PROVIDER_ORDER` (default
+ * `groq,nvidia,gemini,freeai`).
  *
  * Unknown names are dropped and duplicates removed, so a typo like
- * `nvidia, gemin, freeai` degrades to `nvidia,freeai` instead of throwing at
- * boot. Anything left out of the list is never called.
+ * `groq, gemin, freeai` degrades to `groq,freeai` instead of throwing at boot.
+ * Anything left out of the list is never called.
  */
 export function aiProviderOrder(): AiProviderName[] {
   // Read `process.env` directly (not `envValue`) on purpose: envValue treats any
   // value containing whitespace as unfilled template text, and
-  // `AI_PROVIDER_ORDER = nvidia, gemini, freeai` — the natural way to write it —
+  // `AI_PROVIDER_ORDER = groq, gemini, nvidia, freeai` — the natural way to write it —
   // would then be silently ignored. Unknown names are dropped below anyway, so
   // the placeholder filter buys nothing here.
   const raw =
@@ -172,8 +211,24 @@ export function aiProviderOrder(): AiProviderName[] {
   return unique.length ? unique : [...DEFAULT_ORDER];
 }
 
+/**
+ * Ordering for a photo/question-image. It preserves the configured provider
+ * subset, but puts the requested vision path first: Groq → Gemini → free.ai →
+ * NVIDIA. `canHandle()` below still refuses to pass an image to free.ai, or to
+ * NVIDIA unless NVIDIA_VISION_MODEL is explicit, so no provider answers blind.
+ */
+export function aiImageProviderOrder(configuredOrder: AiProviderName[] = aiProviderOrder()): AiProviderName[] {
+  return IMAGE_PROVIDER_ORDER.filter((name) => configuredOrder.includes(name));
+}
+
+/** The applicable chain for this particular request. */
+export function aiProviderOrderForRequest(req: Pick<AiRequest, 'image'>, configuredOrder: AiProviderName[] = aiProviderOrder()): AiProviderName[] {
+  return req.image?.data ? aiImageProviderOrder(configuredOrder) : configuredOrder;
+}
+
 /** True when this provider has a usable key in the current configuration. */
 export function isProviderConfigured(name: AiProviderName, cfg: ProviderConfig = aiProviderConfig()): boolean {
+  if (name === 'groq') return Boolean(cfg.groq.key);
   if (name === 'nvidia') return Boolean(cfg.nvidia.key);
   if (name === 'gemini') return Boolean(cfg.gemini.key);
   return Boolean(cfg.freeai.key);
@@ -181,6 +236,7 @@ export function isProviderConfigured(name: AiProviderName, cfg: ProviderConfig =
 
 /** Which model a provider would use for this request (vision can change it). */
 export function providerModel(name: AiProviderName, cfg: ProviderConfig, withImage = false): string {
+  if (name === 'groq') return withImage && cfg.groq.visionModel ? cfg.groq.visionModel : cfg.groq.model;
   if (name === 'nvidia') return withImage && cfg.nvidia.visionModel ? cfg.nvidia.visionModel : cfg.nvidia.model;
   if (name === 'gemini') return cfg.gemini.model;
   return cfg.freeai.model;
@@ -190,10 +246,11 @@ export function providerModel(name: AiProviderName, cfg: ProviderConfig, withIma
  * Can this provider see the attached image?
  *
  * A text-only model given a data-URI image either errors or — worse — answers
- * as if it had seen it. So: Gemini always, NVIDIA only when a vision model is
- * configured, free.ai never.
+ * as if it had seen it. So: Gemini always; Groq and NVIDIA only when an
+ * explicitly configured vision model is available; free.ai never.
  */
 export function providerSupportsVision(name: AiProviderName, cfg: ProviderConfig): boolean {
+  if (name === 'groq') return Boolean(cfg.groq.visionModel);
   if (name === 'nvidia') return Boolean(cfg.nvidia.visionModel);
   if (name === 'gemini') return true;
   return false;
@@ -233,6 +290,7 @@ function noteSuccess(provider: AiProviderName): void {
  */
 function redact(text: string): string {
   return String(text || '')
+    .replace(/gsk_[A-Za-z0-9_-]+/g, 'gsk_***')
     .replace(/nvapi-[A-Za-z0-9_-]+/g, 'nvapi-***')
     .replace(/AIza[0-9A-Za-z_-]{10,}/g, 'AIza***')
     .replace(/(Bearer\s+)[A-Za-z0-9._-]+/gi, '$1***')
@@ -249,23 +307,39 @@ function noteFailure(provider: AiProviderName, err: unknown): void {
 /** Snapshot for `/api/ai/status`. Never includes a key. */
 export function aiProviderStatus(): Record<string, unknown> {
   const cfg = aiProviderConfig();
+  const cachedNvidiaResolution = resolvedNvidiaModelForStatus(cfg);
   const chain = cfg.order.map((name) => ({
     name,
     configured: isProviderConfigured(name, cfg),
-    model: providerModel(name, cfg),
+    // A cached discovered model is the one NVIDIA will use for text requests;
+    // expose that safe identifier so operators can see recovery succeeded.
+    model: name === 'nvidia' && cachedNvidiaResolution ? cachedNvidiaResolution : providerModel(name, cfg),
     vision: providerSupportsVision(name, cfg),
   }));
   const active = chain.find((p) => p.configured) || null;
+  // A key can be present but still be absent from AI_PROVIDER_ORDER. Expose the
+  // provider name (never its key) so a status response immediately explains why
+  // that provider is not taking part in chatbot fallback.
+  const configuredButExcluded = PROVIDER_NAMES.filter(
+    (name) => isProviderConfigured(name, cfg) && !cfg.order.includes(name)
+  );
   return {
     // Backwards-compatible fields the client already reads.
     configured: Boolean(active),
     model: active?.model || cfg.gemini.model,
     freeaiConfigured: isProviderConfigured('freeai', cfg),
-    // New: the whole chain, in the order it is actually tried.
+    // Text chain, and the purpose-specific ordering used for image requests.
     order: cfg.order,
+    imageOrder: aiImageProviderOrder(cfg.order),
     chain,
+    configuredButExcluded,
     activeProvider: active?.name || null,
+    groqConfigured: isProviderConfigured('groq', cfg),
     nvidiaConfigured: isProviderConfigured('nvidia', cfg),
+    // Configuration and a resolved public model ID only — never the NVIDIA key.
+    nvidiaModelAuto: nvidiaModelIsAuto(cfg),
+    nvidiaAutoRecovery: cfg.nvidia.autoModel,
+    nvidiaResolvedModel: cachedNvidiaResolution,
     geminiConfigured: isProviderConfigured('gemini', cfg),
     timeoutMs: cfg.timeoutMs,
     lastSuccessProvider: diagnostics.lastSuccessProvider,
@@ -311,7 +385,7 @@ export function tightenJson(text: string): string {
 }
 
 // ---------------------------------------------------------------------------
-// 1. NVIDIA — build.nvidia.com (OpenAI-compatible /v1/chat/completions)
+// OpenAI-compatible request shape shared by Groq and NVIDIA.
 // ---------------------------------------------------------------------------
 interface OpenAIMessage {
   role: 'system' | 'user' | 'assistant';
@@ -359,27 +433,215 @@ export function extractOpenAIText(data: any): string {
   ).trim();
 }
 
-async function callNvidia(req: AiRequest, cfg: ProviderConfig, withImage: boolean): Promise<AiResult> {
-  const model = providerModel('nvidia', cfg, withImage);
+// ---------------------------------------------------------------------------
+// NVIDIA model discovery / retirement recovery
+// ---------------------------------------------------------------------------
+// NVIDIA's catalogue changes over time.  A pinned model can disappear without a
+// code deployment, so the server can ask the authenticated `/v1/models` catalog
+// for a currently advertised chat model and retry the same request once.
+//
+// We deliberately do not treat every 4xx as a retirement: a 401/403 is a key or
+// account problem, and a 429 is a quota problem. Replacing the model in either
+// case would hide the actionable cause and spend an unnecessary request.
+const NVIDIA_NON_CHAT_MODEL =
+  /(embed|rerank|tts|asr|whisper|speech|translate|moderati|guard|safety|classif|diffusion|video|voice|music|clip|detect|segment|depth|pose|ocr|gliner|kumo|vision|vlm|multimodal|(?:^|[-_/])vl(?:[-_/]|$))/i;
+const NVIDIA_PREFERRED_CHAT_MODELS = [
+  'z-ai/glm-5.3-flash',
+  'z-ai/glm-5.3',
+  'nvidia/llama-3.3-nemotron-super-49b-v1.5',
+  'nvidia/llama-3.3-nemotron-super-49b-v1',
+  'nvidia/nemotron-3.5-lightning-30b-a3b',
+  'deepseek-ai/deepseek-v4-flash',
+  'openai/gpt-oss-20b',
+  'meta/llama-3.1-70b-instruct',
+  'meta/llama-3.1-8b-instruct',
+] as const;
+
+interface NvidiaResolvedModel {
+  cacheKey: string;
+  model: string;
+  expiresAt: number;
+  discoveredAt: string;
+}
+
+let resolvedNvidiaModel: NvidiaResolvedModel | null = null;
+let nvidiaDiscoveryInFlight: { cacheKey: string; promise: Promise<string> } | null = null;
+
+function nvidiaModelSetting(cfg: ProviderConfig): string {
+  return String(cfg.nvidia.model || '').trim();
+}
+
+function nvidiaModelIsAuto(cfg: ProviderConfig): boolean {
+  return nvidiaModelSetting(cfg).toLowerCase() === 'auto';
+}
+
+function nvidiaModelCacheKey(cfg: ProviderConfig): string {
+  // No key is included: this is only process-local coordination, and config
+  // changes to base URL/model must invalidate an earlier discovery.
+  return `${cfg.nvidia.base}|${nvidiaModelSetting(cfg).toLowerCase()}`;
+}
+
+function cachedNvidiaModel(cfg: ProviderConfig): string | null {
+  if (!resolvedNvidiaModel) return null;
+  if (resolvedNvidiaModel.cacheKey !== nvidiaModelCacheKey(cfg)) return null;
+  if (resolvedNvidiaModel.expiresAt <= Date.now()) return null;
+  return resolvedNvidiaModel.model;
+}
+
+function resolvedNvidiaModelForStatus(cfg: ProviderConfig): string | null {
+  return cachedNvidiaModel(cfg);
+}
+
+function modelIdFromCatalogEntry(entry: unknown): string {
+  if (typeof entry === 'string') return entry.trim();
+  if (entry && typeof entry === 'object' && typeof (entry as { id?: unknown }).id === 'string') {
+    return String((entry as { id: string }).id).trim();
+  }
+  return '';
+}
+
+function isSafeNvidiaTextCatalogEntry(entry: unknown, id: string): boolean {
+  if (NVIDIA_NON_CHAT_MODEL.test(id)) return false;
+  if (!entry || typeof entry !== 'object') return true;
+  // Some OpenAI-compatible catalogues expose capabilities/input modalities in
+  // addition to an ID. Reject a vision/media capability even when the model ID
+  // itself happens not to contain a recognisable "vision" or "vl" marker.
+  try {
+    const metadata = JSON.stringify(entry).slice(0, 12_000);
+    return !NVIDIA_NON_CHAT_MODEL.test(metadata);
+  } catch {
+    // If a malformed entry cannot be inspected, the conservative choice is not
+    // to auto-select it. Operators can still explicitly pin a model.
+    return false;
+  }
+}
+
+/** Pick a capable general chat model, never an embedding/safety/media endpoint. */
+export function selectNvidiaChatModel(entries: unknown[], excluded: readonly string[] = []): string | null {
+  const blocked = new Set(excluded.map((model) => String(model).trim().toLowerCase()));
+  const candidates = Array.from(
+    new Set(
+      entries
+        .map((entry) => ({ entry, id: modelIdFromCatalogEntry(entry) }))
+        .filter(
+          ({ entry, id }) =>
+            id && id.length <= 160 && !blocked.has(id.toLowerCase()) && isSafeNvidiaTextCatalogEntry(entry, id)
+        )
+        .map(({ id }) => id)
+    )
+  );
+  if (!candidates.length) return null;
+
+  const rank = (id: string): number => {
+    const preferredAt = NVIDIA_PREFERRED_CHAT_MODELS.indexOf(id as (typeof NVIDIA_PREFERRED_CHAT_MODELS)[number]);
+    if (preferredAt !== -1) return 10_000 - preferredAt;
+    let score = 0;
+    if (/instruct|chat|flash|nemotron|glm|deepseek|gpt-oss|kimi|mistral/i.test(id)) score += 100;
+    if (/coder/i.test(id)) score -= 10; // tutoring is general chat, not code-only by default
+    return score;
+  };
+
+  return candidates.sort((a, b) => rank(b) - rank(a) || a.localeCompare(b))[0] || null;
+}
+
+async function discoverNvidiaChatModel(cfg: ProviderConfig, excluded: readonly string[] = []): Promise<string> {
+  const cacheKey = nvidiaModelCacheKey(cfg);
+  const cached = !excluded.length ? cachedNvidiaModel(cfg) : null;
+  if (cached) return cached;
+  const discoveryKey = `${cacheKey}|${excluded.map((model) => String(model).toLowerCase()).sort().join(',')}`;
+
+  // Coalesce concurrent requests after a model retirement. Otherwise a busy
+  // classroom can create one catalog lookup per message at precisely the time
+  // the provider is already changing its fleet. The rejected-model exclusion
+  // is part of this key, so callers never share an incompatible result.
+  if (nvidiaDiscoveryInFlight?.cacheKey === discoveryKey) {
+    return nvidiaDiscoveryInFlight.promise;
+  }
+
+  const lookup = (async () => {
+    const res = await fetchWithTimeout(
+      `${cfg.nvidia.base}/models`,
+      {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${cfg.nvidia.key}`,
+          'Content-Type': 'application/json',
+        },
+      },
+      Math.min(cfg.timeoutMs, 10_000)
+    );
+    if (!res.ok) {
+      const detail = await res.text().catch(() => '');
+      throw new Error(`nvidia model discovery ${res.status}: ${detail.slice(0, 160)}`);
+    }
+    const data = await res.json().catch(() => null);
+    const entries = Array.isArray(data?.data) ? data.data : [];
+    const model = selectNvidiaChatModel(entries, excluded);
+    if (!model) throw new Error('nvidia model discovery found no usable text-chat model');
+
+    resolvedNvidiaModel = {
+      cacheKey,
+      model,
+      expiresAt: Date.now() + cfg.nvidia.modelRefreshMs,
+      discoveredAt: new Date().toISOString(),
+    };
+    return model;
+  })();
+
+  nvidiaDiscoveryInFlight = { cacheKey: discoveryKey, promise: lookup };
+  try {
+    return await lookup;
+  } finally {
+    if (nvidiaDiscoveryInFlight?.promise === lookup) nvidiaDiscoveryInFlight = null;
+  }
+}
+
+async function nvidiaTextModelForRequest(cfg: ProviderConfig): Promise<string> {
+  const cached = cachedNvidiaModel(cfg);
+  if (cached) return cached;
+  if (!nvidiaModelIsAuto(cfg)) return nvidiaModelSetting(cfg);
+  return discoverNvidiaChatModel(cfg);
+}
+
+function nvidiaModelUnavailable(status: number, detail: string): boolean {
+  if (status === 404 || status === 410) return true;
+  // Some NVIDIA endpoints use 400 for an unknown/retired model. Do not mistake
+  // unrelated malformed-prompt errors for a model change.
+  return status === 400 && /model.*(?:not found|unknown|unavailable|retired|does not exist|end[- ]of[- ]life)|(?:not found|unknown|unavailable|retired|does not exist).*model/i.test(detail);
+}
+
+/** Test hook: clear process-local model discovery state. */
+export function resetNvidiaModelResolution(): void {
+  resolvedNvidiaModel = null;
+  nvidiaDiscoveryInFlight = null;
+}
+
+// ---------------------------------------------------------------------------
+// 1. Groq — GroqCloud (OpenAI-compatible /v1/chat/completions)
+// ---------------------------------------------------------------------------
+async function callGroq(req: AiRequest, cfg: ProviderConfig, withImage: boolean): Promise<AiResult> {
+  const model = providerModel('groq', cfg, withImage);
   const messages = buildOpenAIMessages(req, withImage);
   if (!messages.length) throw new Error('empty prompt');
 
   const body: Record<string, unknown> = {
     model,
     messages,
+    // Groq's OpenAI-compatibility layer accepts normal chat-completions input.
+    // `max_completion_tokens` is the current field in Groq's model catalogue.
     temperature: req.temperature ?? 0.6,
-    max_tokens: req.maxTokens ?? 2048,
+    max_completion_tokens: req.maxTokens ?? 2048,
     stream: false,
   };
 
   const post = async (jsonMode: boolean): Promise<Response> => {
     const payload = jsonMode ? { ...body, response_format: { type: 'json_object' } } : body;
     return fetchWithTimeout(
-      `${cfg.nvidia.base}/chat/completions`,
+      `${cfg.groq.base}/chat/completions`,
       {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${cfg.nvidia.key}`,
+          Authorization: `Bearer ${cfg.groq.key}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(payload),
@@ -388,26 +650,100 @@ async function callNvidia(req: AiRequest, cfg: ProviderConfig, withImage: boolea
     );
   };
 
-  // `response_format: json_object` is not supported by every NVIDIA model — some
-  // answer 400. Send it when we want JSON, then retry once without it rather
-  // than losing the request (the prompt still asks for JSON).
+  // A few model/account combinations reject JSON mode. The prompt continues to
+  // request JSON, so retrying once without response_format preserves the useful
+  // fallback behaviour instead of skipping Groq immediately.
   let res = await post(Boolean(req.json));
-  if (!res.ok && req.json && res.status === 400) {
-    res = await post(false);
-  }
+  if (!res.ok && req.json && res.status === 400) res = await post(false);
   if (!res.ok) {
     const detail = await res.text().catch(() => '');
-    // 410 Gone = the model was retired on build.nvidia.com (e.g.
-    // meta/llama-3.3-70b-instruct reached EOL on 2026-08-26). Put the remedy
-    // into the error text so /api/ai/status's lastError tells the operator
-    // what to do, instead of leaving a bare "Gone" to decode. The wording
-    // deliberately stays lowercase and avoids env-var spellings — operator
-    // diagnostics must not read like rendered copy (devTextHidden sweep).
-    const hint =
-      res.status === 410
-        ? ' — this model has been retired by the provider (end-of-life): run `node scripts/nvidia-models.mjs`, pick a live model and update the model setting'
-        : '';
-    throw new Error(`nvidia ${res.status}: ${detail.slice(0, 200)}${hint}`);
+    throw new Error(`groq ${res.status}: ${detail.slice(0, 200)}`);
+  }
+
+  const data = await res.json();
+  const text = extractOpenAIText(data);
+  if (!text) throw new Error('groq returned an empty completion');
+  const tokens = Number(data?.usage?.total_tokens) || 0;
+  return {
+    text: req.json ? tightenJson(text) : text,
+    provider: 'groq',
+    model,
+    tokens: tokens || undefined,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 2. NVIDIA — build.nvidia.com (OpenAI-compatible /v1/chat/completions)
+// ---------------------------------------------------------------------------
+async function callNvidia(req: AiRequest, cfg: ProviderConfig, withImage: boolean): Promise<AiResult> {
+  const messages = buildOpenAIMessages(req, withImage);
+  if (!messages.length) throw new Error('empty prompt');
+
+  const send = async (model: string): Promise<Response> => {
+    const body: Record<string, unknown> = {
+      model,
+      messages,
+      temperature: req.temperature ?? 0.6,
+      max_tokens: req.maxTokens ?? 2048,
+      stream: false,
+    };
+    const post = async (jsonMode: boolean): Promise<Response> => {
+      const payload = jsonMode ? { ...body, response_format: { type: 'json_object' } } : body;
+      return fetchWithTimeout(
+        `${cfg.nvidia.base}/chat/completions`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${cfg.nvidia.key}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        },
+        req.timeoutMs ?? cfg.timeoutMs
+      );
+    };
+
+    // `response_format: json_object` is not supported by every NVIDIA model —
+    // retry once without it rather than losing an otherwise-valid request. A
+    // model-specific 400 is different: leave it for retirement recovery below
+    // so we do not make a needless second request to a removed model.
+    let res = await post(Boolean(req.json));
+    if (!res.ok && req.json && res.status === 400) {
+      let detail = '';
+      try {
+        detail = await res.clone().text();
+      } catch {
+        // If an unusual fetch implementation has no clone(), retain the prior
+        // compatibility behaviour and let the normal JSON fallback run.
+      }
+      if (!nvidiaModelUnavailable(res.status, detail)) res = await post(false);
+    }
+    return res;
+  };
+
+  // Image-capable NVIDIA requests use the explicitly configured vision model;
+  // the automatic resolver only chooses general text-chat models.
+  let model = withImage ? providerModel('nvidia', cfg, true) : await nvidiaTextModelForRequest(cfg);
+  let res = await send(model);
+
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '');
+    const mayRecover = !withImage && cfg.nvidia.autoModel && nvidiaModelUnavailable(res.status, detail);
+    if (mayRecover) {
+      // Do not try the rejected model again; use the freshly listed model for
+      // this request and cache it for subsequent requests on this instance.
+      model = await discoverNvidiaChatModel(cfg, [model]);
+      res = await send(model);
+    }
+
+    if (!res.ok) {
+      const finalDetail = await res.text().catch(() => '');
+      const hint =
+        nvidiaModelUnavailable(res.status, finalDetail) && !cfg.nvidia.autoModel
+          ? ' — automatic model tracking is off; enable automatic tracking or choose automatic model mode'
+          : '';
+      throw new Error(`nvidia ${res.status}: ${finalDetail.slice(0, 200)}${hint}`);
+    }
   }
 
   const data = await res.json();
@@ -423,7 +759,7 @@ async function callNvidia(req: AiRequest, cfg: ProviderConfig, withImage: boolea
 }
 
 // ---------------------------------------------------------------------------
-// 2. Gemini — Google AI Studio (@google/genai)
+// 3. Gemini — Google AI Studio (@google/genai)
 // ---------------------------------------------------------------------------
 async function callGemini(req: AiRequest, cfg: ProviderConfig, withImage: boolean): Promise<AiResult> {
   const model = providerModel('gemini', cfg, withImage);
@@ -505,7 +841,7 @@ async function callGemini(req: AiRequest, cfg: ProviderConfig, withImage: boolea
 }
 
 // ---------------------------------------------------------------------------
-// 3. free.ai — api.free.ai (last resort)
+// 4. free.ai — api.free.ai (last resort)
 // ---------------------------------------------------------------------------
 async function callFreeai(req: AiRequest, cfg: ProviderConfig): Promise<AiResult> {
   const model = providerModel('freeai', cfg);
@@ -557,7 +893,7 @@ async function callFreeai(req: AiRequest, cfg: ProviderConfig): Promise<AiResult
 // ---------------------------------------------------------------------------
 // The chain.
 // ---------------------------------------------------------------------------
-/** Free.ai has no vision support, so an image request must not be routed there. */
+/** Non-vision providers must not receive a photo they cannot actually read. */
 function canHandle(name: AiProviderName, req: AiRequest, cfg: ProviderConfig): boolean {
   if (!isProviderConfigured(name, cfg)) return false;
   if (req.image?.data && !providerSupportsVision(name, cfg)) return false;
@@ -566,6 +902,7 @@ function canHandle(name: AiProviderName, req: AiRequest, cfg: ProviderConfig): b
 
 async function dispatch(name: AiProviderName, req: AiRequest, cfg: ProviderConfig): Promise<AiResult> {
   const withImage = Boolean(req.image?.data);
+  if (name === 'groq') return callGroq(req, cfg, withImage);
   if (name === 'nvidia') return callNvidia(req, cfg, withImage);
   if (name === 'gemini') return callGemini(req, cfg, withImage);
   return callFreeai(req, cfg);
@@ -586,8 +923,9 @@ export async function generateWithFallback(req: AiRequest): Promise<AiResult | n
   const cfg = aiProviderConfig();
   const label = req.label || 'ai';
   const attempts: string[] = [];
+  const order = aiProviderOrderForRequest(req, cfg.order);
 
-  for (const name of cfg.order) {
+  for (const name of order) {
     if (!canHandle(name, req, cfg)) continue;
     try {
       const result = await dispatch(name, req, cfg);
@@ -618,6 +956,7 @@ export function resetAiProviderDiagnostics(): void {
   diagnostics.lastSuccessProvider = null;
   diagnostics.lastSuccessAt = null;
   diagnostics.lastError = {};
+  resetNvidiaModelResolution();
 }
 
 export default generateWithFallback;
