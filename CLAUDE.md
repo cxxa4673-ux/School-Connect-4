@@ -67,10 +67,38 @@ npm start        # serve production build
 
 ## Chat / UI conventions
 
-- Chat has a WhatsApp-style look (dark wallpaper, green/`#005c4b` own bubbles,
-  dark `#1f2c34` other bubbles, small round avatars in the sidebar).
+- Messenger look: own bubbles `bg-indigo-600`, incoming `bg-slate-800`, both on
+  the `.chat-wallpaper` dot grid. The wallpaper colours are the `--chat-dot` /
+  `--chat-wash` tokens in `src/index.css` — never hardcode a hex there again, it
+  is the one colour that used to survive the light-theme remap.
+- **The chat is pinned to the viewport.** `FULL_HEIGHT_VIEWS` in `App.tsx`
+  renders those views in a non-scrolling `<main>` and gives `PageTransition`
+  `flex min-h-0 flex-1`, which is what makes the component's `h-full` resolve.
+  A new full-height view has to be added to that set, or it will grow to its
+  content length and the page will scroll behind the composer.
+- The thread renders through `buildFeedItems()`: day dividers plus bursts
+  (consecutive messages from one sender share a single avatar/name and sit
+  tighter together). Keep that model instead of mapping raw messages.
+- **Nothing in the thread may be hover-only.** Edit / delete / react / reply /
+  copy live in the message action sheet (long press or the in-bubble `⋯`); a
+  `group-hover` control does not exist on a touch device.
+- Composer is an auto-growing `<textarea>`: Enter sends, Shift+Enter breaks.
+  A reply quote is passed as `sendMessage`'s 5th argument and persists to
+  `chat_messages.reply_to` — pass it only when set, so a plain message keeps
+  the 4-argument shape the tests pin.
+- Accessible names are pinned by tests, keep them verbatim:
+  `aria-label="Send message"`, `"Record voice note"`,
+  `"Attach image, video, file, formula or question"`, the jump pill's
+  `"New messages — jump to latest"`, and the Add buttons' names
+  (`Add Classmate` for a student — a student must never be offered
+  "Add Student").
 - Keep the header/filter controls: `Messages`, `ID: <schoolConnectId>`,
   `Add Teacher`/`Add Student`/`Add Parent`, `All Chats`, role filter tabs.
+  They may be icon-only below `sm`, but the name must stay in the DOM.
+- `animate-in fade-in zoom-in-*` is **not available** (tailwindcss-animate is
+  not installed and generates no CSS). Use `animate-scaleUp` / `animate-fadeIn`
+  / `animate-slideLeft` from `src/index.css`, or `.chat-pop` for anchored
+  popovers.
 - Mobile overflow is guarded in `src/index.css` (`overflow-x: hidden`).
 
 ## Security (don't weaken)

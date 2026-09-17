@@ -124,6 +124,18 @@ Route ko chhune ki zarurat nahi — chain automatically use karega.
   hai hi). Baaki providers ke liye reply se JSON object nikaal liya jata hai
   (`tightenJson()`), chahe model ne ```` ```json ```` fence ya "Here is the
   JSON:" prose laga di ho.
+- **Live data (search grounding):** free-form chat turns pe Gemini ka
+  `google_search` tool attach hota hai (default ON; `GEMINI_ENABLE_SEARCH=false`
+  se band). Isse current-affairs sawaal ("abhi CM kaun hai?", election result)
+  training-cutoff ke bajaye live data se jawab paate hain. Tool ko model/plan
+  reject kare (400) to server ek baar bina grounding ke khud retry karta hai.
+  JSON-mode analysis calls kabhi ground nahi hoti — wo app ke apne recorded
+  data pe chalti hain.
+- **Bina-grounding wale providers (NVIDIA / free.ai):** inke paas search tool
+  nahi hai, isliye chat persona me saaf rule hai — private context block jawab
+  me repeat nahi karna, aur time-sensitive facts (office-holder, result, price)
+  ya to "as of my training — outdated ho sakta hai" caveat ke saath dena ya
+  saaf mana karna. Naam/tareekh invent karna forbidden hai.
 - **Token cap:** per-user daily token cap ab NVIDIA ke `usage.total_tokens` aur
   Gemini ke `usageMetadata.totalTokenCount` dono se count hota hai.
 - **Security:** keys sirf `process.env` se padhi jaati hain, kabhi return nahi
@@ -140,5 +152,8 @@ Route ko chhune ki zarurat nahi — chain automatically use karega.
 | Chat me `source: "fallback"` | Teeno providers fail ho gaye. `/api/ai/status` ka `lastError` dekho. |
 | `nvidia 401` | Key galat/expired. build.nvidia.com pe nayi key banao. |
 | `nvidia 404` | Model naam galat hai ya retire ho gaya. `node scripts/nvidia-models.mjs` chalao. |
+| `nvidia 410` ("Gone") | Model EOL — e.g. `meta/llama-3.3-70b-instruct` 2026-08-26 ko retire hua. `node scripts/nvidia-models.mjs` se live model chuno, `NVIDIA_MODEL` update karo + redeploy. |
 | `nvidia 429` | Free tier rate limit. Gemini key daalo backup ke liye — automatic switch ho jayega. |
 | `nvidia 400` (JSON mode) | Handle ho gaya: bina JSON mode ke retry hota hai. |
+| `gemini 503` ("high demand") | Free-tier pe temporary load spike — kuch minute me thik hota hai; tab tak chain ka agla provider jawab deta hai. |
+| Bot purana/galat current-affairs jawab de raha hai | `lastSuccessProvider` dekho: `"freeai"` matlab chhota model jawab de raha (qwen7b hallucinate karta hai) — order me gemini aage karo. `"gemini"` pe bhi galat ho to check karo `GEMINI_ENABLE_SEARCH` false to nahi. |

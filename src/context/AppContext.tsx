@@ -421,7 +421,9 @@ interface AppContextType {
     channelId: string,
     text: string,
     attachments?: ChatAttachment[],
-    doubtMeta?: { isDoubt?: boolean; subject?: SubjectName; questionId?: string }
+    doubtMeta?: { isDoubt?: boolean; subject?: SubjectName; questionId?: string },
+    /** Quoted message when this one is a reply (`chat_messages.reply_to`). */
+    replyTo?: { senderName: string; text: string }
   ) => void;
   resolveDoubt: (channelId: string, messageId?: string) => void;
   /**
@@ -4857,7 +4859,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     channelId: string,
     text: string,
     attachments?: ChatAttachment[],
-    doubtMeta?: { isDoubt?: boolean; subject?: SubjectName; questionId?: string }
+    doubtMeta?: { isDoubt?: boolean; subject?: SubjectName; questionId?: string },
+    replyTo?: { senderName: string; text: string }
   ) => {
     // F6: never post a content-free bubble (no text + no attachments). Every
     // caller already guards its own way; this is the backstop.
@@ -4878,6 +4881,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       isDoubt: doubtMeta?.isDoubt,
       subject: doubtMeta?.subject,
       questionId: doubtMeta?.questionId,
+      replyTo,
     };
     trackOutgoingMessage(newMsg.id);
 

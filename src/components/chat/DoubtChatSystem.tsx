@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo, useLayoutEffect } from 'react';
 import { useApp } from '../../context/AppContext';
-import { SubjectName, ChatChannelType, ChatAttachment } from '../../types';
-import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, History, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, AlertTriangle, MessageSquare } from 'lucide-react';
+import { SubjectName, ChatChannelType, ChatAttachment, ChatMessage } from '../../types';
+import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, History, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, AlertTriangle, MessageSquare, MoreHorizontal, Reply, Copy, Pin } from 'lucide-react';
 import { AudioPlayerBubble } from './AudioPlayerBubble';
 import { MediaLightboxModal } from './MediaLightboxModal';
 import { refreshUploadUrl, uploadChatFile, validateUploadFile } from '../../services/uploadService';
@@ -21,6 +21,171 @@ import { isDevPanelEnabled } from '../../lib/devPanel';
 import { avatarSrc } from '../../lib/avatar';
 import { useCalls } from '../../context/CallContext';
 import { CallHistoryPanel } from './CallHistoryPanel';
+
+/* -------------------------------------------------------------------------- *
+ * Feed render model
+ *
+ * A transcript is not a flat list of identical rows. Two things make it read
+ * like a conversation: day dividers ("Today", "Yesterday", "12 Sep") and
+ * bursts — consecutive messages from the same sender share one avatar/name and
+ * sit close together, instead of every bubble repeating who sent it.
+ * -------------------------------------------------------------------------- */
+
+/** Five reactions offered on the hover bar and in the message action sheet. */
+const QUICK_REACTIONS = ['👍', '🔥', '💡', '❤️', '👏'];
+/** The composer's emoji panel (two rows of six). */
+const EMOJI_CHOICES = ['👍', '🔥', '💡', '✅', '❤️', '🤔', '❓', '📐', '🎯', '💯', '🙏', '😂'];
+/** Same sender within this window = one burst. */
+const BURST_GAP_MS = 5 * 60 * 1000;
+
+const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+
+/** "Today" / "Yesterday" / "12 Sep" — null when no real date is known. */
+const chatDayLabel = (iso?: string): string | null => {
+  if (!iso) return null;
+  const at = Date.parse(iso);
+  if (Number.isNaN(at)) return null;
+  const day = new Date(at);
+  const nights = Math.round((startOfDay(new Date()) - startOfDay(day)) / 86400000);
+  if (nights === 0) return 'Today';
+  if (nights === 1) return 'Yesterday';
+  const sameYear = day.getFullYear() === new Date().getFullYear();
+  return day.toLocaleDateString(undefined, {
+    day: 'numeric',
+    month: 'short',
+    ...(sameYear ? {} : { year: 'numeric' }),
+  });
+};
+
+type FeedReaction = { emoji: string; count: number; mine: boolean };
+type FeedItem =
+  | { kind: 'day'; key: string; label: string }
+  | {
+      kind: 'msg';
+      key: string;
+      msg: ChatMessage;
+      isMine: boolean;
+      /** First message of a burst: the one that carries the avatar and name. */
+      groupStart: boolean;
+      reactions: FeedReaction[];
+    };
+
+const buildFeedItems = (messages: ChatMessage[], myId: string): FeedItem[] => {
+  const out: FeedItem[] = [];
+  let lastDay = '';
+  let prev: ChatMessage | null = null;
+
+  for (const msg of messages) {
+    if (!msg) continue;
+    const day = chatDayLabel(msg.sentAtIso);
+    if (day && day !== lastDay) {
+      out.push({ kind: 'day', key: `day-${msg.id}`, label: day });
+      lastDay = day;
+      prev = null; // a new day always starts a new burst
+    }
+    const gap =
+      prev && msg.sentAtIso && prev.sentAtIso
+        ? Date.parse(msg.sentAtIso) - Date.parse(prev.sentAtIso)
+        : Number.NaN;
+    out.push({
+      kind: 'msg',
+      key: msg.id,
+      msg,
+      isMine: msg.senderId === myId,
+      groupStart: !prev || prev.senderId !== msg.senderId || (!Number.isNaN(gap) && gap > BURST_GAP_MS),
+      reactions: Object.entries(msg.reactions || {})
+        .filter(([, who]) => (who || []).length > 0)
+        .map(([emoji, who]) => ({ emoji, count: who.length, mine: who.includes(myId) })),
+    });
+    prev = msg;
+  }
+  return out;
+};
+
+/**
+ * One role-filter chip. Every tab used to carry its own saturated colour
+ * (indigo, blue, purple, rose, emerald) plus an emoji, so the strip above the
+ * list was the loudest thing on the screen. One accent for "active", neutral
+ * for the rest, and lucide icons instead of emoji so it matches the rest of
+ * the app.
+ */
+const FilterTab: React.FC<{
+  active: boolean;
+  onClick: () => void;
+  icon?: React.ElementType;
+  label: string;
+}> = ({ active, onClick, icon: Icon, label }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    aria-pressed={active}
+    className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
+      active
+        ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/25'
+        : 'border border-slate-800 bg-slate-900 text-slate-400 hover:text-slate-200'
+    }`}
+  >
+    {Icon && <Icon className="h-3.5 w-3.5" />}
+    <span>{label}</span>
+  </button>
+);
+
+/** The little "+" that sits beside the tabs it belongs to. */
+const QuickAdd: React.FC<{ onClick: () => void; label: string }> = ({ onClick, label }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    title={label}
+    aria-label={label}
+    className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-slate-700 bg-slate-800 font-bold text-slate-300 transition hover:border-indigo-500 hover:bg-indigo-600 hover:text-white"
+  >
+    +
+  </button>
+);
+
+/**
+ * Compact type marker for a channel row. The wordy badge ("Parent-Faculty Link
+ * • Physics") still renders in the conversation header, where there is room for
+ * it; in the list it cost every row a whole extra line.
+ */
+const channelGlyph = (
+  type: ChatChannelType
+): { Icon: React.ElementType; tone: string; label: string } => {
+  switch (type) {
+    case 'parent_teacher':
+      return { Icon: Users, tone: 'bg-emerald-500/15 text-emerald-300', label: 'Parent-faculty link' };
+    case 'student_teacher':
+      return { Icon: GraduationCap, tone: 'bg-blue-500/15 text-blue-300', label: '1-on-1 faculty' };
+    case 'class_group':
+      return { Icon: Users, tone: 'bg-indigo-500/15 text-indigo-300', label: 'Class group' };
+    case 'peer_student':
+      return { Icon: User, tone: 'bg-purple-500/15 text-purple-300', label: 'Classmate' };
+    case 'student_parent':
+      return { Icon: Heart, tone: 'bg-rose-500/15 text-rose-300', label: 'Family link' };
+    default:
+      return { Icon: MessageSquare, tone: 'bg-slate-700/40 text-slate-300', label: 'Chat' };
+  }
+};
+
+/** One row of the message action sheet. */
+const MenuAction: React.FC<{
+  icon: React.ElementType;
+  label: string;
+  danger?: boolean;
+  onClick: () => void;
+}> = ({ icon: Icon, label, danger, onClick }) => (
+  <button
+    type="button"
+    role="menuitem"
+    onClick={onClick}
+    className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition ${
+      danger ? 'text-rose-300 hover:bg-rose-500/15 hover:text-rose-200' : 'text-slate-200 hover:bg-slate-800 hover:text-white'
+    }`}
+  >
+    <Icon className="h-3.5 w-3.5 shrink-0" />
+    <span>{label}</span>
+  </button>
+);
 
 export const DoubtChatSystem: React.FC = () => {
   const {
@@ -120,6 +285,19 @@ export const DoubtChatSystem: React.FC = () => {
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   // In-place edit of your own last message.
   const [editingMessage, setEditingMessage] = useState<{ id: string; text: string } | null>(null);
+
+  /**
+   * Message action sheet. The old edit/delete/reaction controls were
+   * `group-hover` only, which on a touch device means they never appear at all
+   * — a phone user had no way to react, reply, copy, edit or delete. The sheet
+   * opens from a long press on the bubble or from the ⋯ in its time row.
+   */
+  const [actionMenuId, setActionMenuId] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  /** The message the next send will quote (`chat_messages.reply_to`). */
+  const [replyTo, setReplyTo] = useState<{ senderName: string; text: string } | null>(null);
+  const longPressRef = useRef<number | null>(null);
+  const composerRef = useRef<HTMLTextAreaElement | null>(null);
 
   // Mobile navigation view toggle
   const [mobileChatView, setMobileChatView] = useState<'list' | 'chat'>('list');
@@ -235,6 +413,45 @@ export const DoubtChatSystem: React.FC = () => {
   }, [channels, activeChannelId, visibleChannels]);
 
   const currentMessages = activeChannel ? chatMessages[activeChannel.id] || [] : [];
+
+  /** Day dividers + message bursts (see buildFeedItems). */
+  const feedItems = useMemo(
+    () => buildFeedItems(currentMessages, currentUser.id),
+    [currentMessages, currentUser.id]
+  );
+
+  /**
+   * "…is typing" lives in the header subtitle now. It used to be a strip
+   * between the feed and the composer, so every time somebody started typing
+   * the whole composer jumped down by ~28px.
+   */
+  const typingPeersHere = activeChannel ? typingPeers[activeChannel.id] || [] : [];
+  const typingLabel =
+    typingPeersHere.length === 1
+      ? `${typingPeersHere[0].name} is typing…`
+      : typingPeersHere.length === 2
+      ? `${typingPeersHere[0].name} and ${typingPeersHere[1].name} are typing…`
+      : typingPeersHere.length > 2
+      ? `${typingPeersHere.length} people are typing…`
+      : null;
+
+  /** Opening lines offered when a conversation is still empty. */
+  const starterPrompts = useMemo(() => {
+    switch (activeChannel?.type) {
+      case 'student_teacher':
+        return ['I have a doubt in this topic', 'Could you share notes for this chapter?', 'When is the next doubt session?'];
+      case 'class_group':
+        return ['Has anyone solved the last assignment?', 'Sharing my notes for this chapter', 'When is the next test?'];
+      case 'peer_student':
+        return ['Hey! Want to revise together?', 'Did you solve the last PYQ?', 'Can you share your notes?'];
+      case 'parent_teacher':
+        return ['How is my child doing in this subject?', 'Please share the upcoming test dates', 'Is any homework pending?'];
+      case 'student_parent':
+        return ['Reached home safely', 'How was school today?', 'Please share your timetable'];
+      default:
+        return ['Hello!', 'Can we talk about the last test?'];
+    }
+  }, [activeChannel?.type]);
 
   /**
    * Start a real audio/video call with everyone else in this conversation.
@@ -423,12 +640,18 @@ export const DoubtChatSystem: React.FC = () => {
     if (e) e.preventDefault();
     if (!inputText.trim() || !activeChannel) return;
 
-    sendMessage(activeChannel.id, inputText.trim(), undefined, {
+    const doubtMeta = {
       isDoubt: activeChannel.type === 'student_teacher',
       subject: activeChannel.subject,
-    });
+    };
+    // The quote is only passed when there is one, so a plain message keeps the
+    // provider's 4-argument shape (pinned by chatReadingPosition.test.tsx).
+    if (replyTo) sendMessage(activeChannel.id, inputText.trim(), undefined, doubtMeta, replyTo);
+    else sendMessage(activeChannel.id, inputText.trim(), undefined, doubtMeta);
     setInputText('');
+    setReplyTo(null);
     setShowEmojiPicker(false);
+    autosizeComposer();
   };
 
   const handleSendVoiceNote = (): void => {
@@ -705,6 +928,36 @@ export const DoubtChatSystem: React.FC = () => {
 
   const handleAddEmoji = (emoji: string) => {
     setInputText((prev) => prev + emoji);
+    autosizeComposer();
+    composerRef.current?.focus();
+  };
+
+  /** Copy a message's text; the bubble says "Copied" for a moment. */
+  const copyMessageText = (msg: ChatMessage) => {
+    const text = msg.text || '';
+    if (!text) return;
+    const flash = () => {
+      setCopiedId(msg.id);
+      window.setTimeout(() => setCopiedId((cur) => (cur === msg.id ? null : cur)), 1400);
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(flash).catch(() => { /* clipboard blocked — no fake success */ });
+    }
+  };
+
+  /** Grow the composer with its content, up to ~4 lines. */
+  const autosizeComposer = () => {
+    const el = composerRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 132)}px`;
+  };
+
+  const clearLongPress = () => {
+    if (longPressRef.current !== null) {
+      window.clearTimeout(longPressRef.current);
+      longPressRef.current = null;
+    }
   };
 
   /**
@@ -720,6 +973,11 @@ export const DoubtChatSystem: React.FC = () => {
   // point from which messages are "new".
   useEffect(() => {
     if (activeChannel?.id) markChannelRead(activeChannel.id);
+    // Another conversation is another context: never carry a quote, a draft
+    // edit or an open action sheet across threads.
+    setReplyTo(null);
+    setEditingMessage(null);
+    setActionMenuId(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeChannel?.id]);
 
@@ -766,75 +1024,78 @@ export const DoubtChatSystem: React.FC = () => {
   };
 
   return (
-    <div id="doubt-chat-system-container" className="w-full h-full">
-      {/* Sleek WhatsApp/Instagram Style Messenger Container */}
-      <div className="bg-slate-900 border border-slate-800/80 rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl flex flex-col md:grid md:grid-cols-12 md:grid-rows-1 h-full w-full">
+    <div id="doubt-chat-system-container" className="flex h-full min-h-0 w-full flex-col">
+      {/* Sleek WhatsApp/Instagram Style Messenger Container.
+          Flush (no radius/border/shadow) on phones — a messenger there is the
+          whole screen, not a card floating in a page — and an inset card from
+          md: up. `min-h-0` is what lets the two inner scroll areas shrink
+          instead of pushing the composer off-screen. */}
+      <div className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-slate-900 shadow-none md:grid md:grid-cols-12 md:grid-rows-1 md:rounded-3xl md:border md:border-slate-800/80 md:shadow-2xl">
         
         {/* ================= LEFT COLUMN: Chat List Sidebar ================= */}
         <div
           id="chat-sidebar-column"
-          className={`md:col-span-5 lg:col-span-4 xl:col-span-3.5 border-r border-slate-800 flex flex-col min-h-0 h-full md:h-full overflow-hidden bg-slate-950/70 ${
+          className={`md:col-span-5 lg:col-span-4 border-r border-slate-800 flex flex-col min-h-0 h-full md:h-full overflow-hidden bg-slate-950/70 ${
             mobileChatView === 'chat' ? 'hidden md:flex' : 'flex'
           }`}
         >
           {/* Top Bar: User Profile & Role-specific Add Button */}
-          <div className="p-3.5 border-b border-slate-800/80 bg-slate-950 flex items-center justify-between gap-2.5 shrink-0">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="relative shrink-0 self-start hidden md:block">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-800/80 bg-slate-950 p-3">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="relative shrink-0">
                 <img
                   src={avatarSrc(currentUser.avatar)}
                   alt={currentUser.name}
-                  className="w-9 h-9 shrink-0 rounded-full object-cover border-2 border-indigo-500"
+                  className="h-9 w-9 rounded-full border-2 border-indigo-500 object-cover"
                   referrerPolicy="no-referrer"
                 />
-                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-slate-950" />
+                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-slate-950 bg-emerald-500" />
               </div>
               <div className="min-w-0">
-                <h2 className="text-sm font-bold text-white truncate flex items-center gap-1">
+                <h2 className="flex items-center gap-1 truncate text-sm font-bold text-white">
                   <span>Messages</span>
                 </h2>
-                <span className="text-[10px] font-mono text-slate-400 block truncate">
+                <span className="block truncate font-mono text-[10px] text-slate-400">
                   ID: <strong className="text-indigo-300">{currentUser.schoolConnectId}</strong>
                 </span>
               </div>
             </div>
 
-            {/* Role-Specific Action Button (Add Student, Add Teacher, or Add Parent) */}
+            {/* Role-Specific Action Buttons.
+                One primary per role (indigo) and one quiet secondary — two solid
+                saturated buttons side by side read as two competing CTAs, and on
+                a phone the labels did not fit anyway, so below `sm` they are
+                icon-only with the name kept for assistive tech. */}
             {currentUser.role === 'student' && (
-              <>
+              <div className="flex shrink-0 items-center gap-1.5">
                 {/* FIX(N-2): this opens the ADD CLASSMATE modal but was labelled
                     "Add Student" — the copy a teacher sees. A student adding a
-                    peer is adding a classmate, and the mismatch made the button
-                    look like it belonged to a teacher's roster. */}
+                    peer is adding a classmate. */}
                 <button
                   id="add-student-btn"
                   type="button"
                   onClick={() => setIsAddClassmateOpen(true)}
-                  className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-indigo-600/30 shrink-0"
+                  aria-label="Add Classmate"
                   title="Add a classmate by Unique ID"
+                  className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-2.5 py-2 text-xs font-bold text-white shadow-md shadow-indigo-600/25 transition hover:bg-indigo-500 sm:px-3 sm:py-1.5"
                 >
-                  <UserPlus className="w-3.5 h-3.5" />
-                  <span>Add Classmate</span>
+                  <UserPlus className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Add Classmate</span>
                 </button>
-                {/* FIX(N-1): the student's filter tabs include "Teachers", yet the
-                    only Add action a student had was for classmates. With no
-                    faculty registered the student hit a dead end that the
-                    openChatWithTeacher error message itself pointed at ("ask your
-                    teacher for their ID and add it under Chat → Teachers") — an
-                    instruction that was impossible to follow. Teachers could
-                    already add students and parents (M15); students can now add
-                    a teacher by ID the same way. */}
+                {/* FIX(N-1): the student's filter tabs include "Teachers", so a
+                    student must be able to add one by ID. */}
                 <button
                   id="add-teacher-for-student-btn"
                   type="button"
                   onClick={() => setIsAddTeacherOpen(true)}
-                  className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-emerald-600/30 shrink-0"
+                  aria-label="Add Teacher"
                   title="Add a teacher by their School-Connect ID"
+                  className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/70 px-2.5 py-2 text-xs font-bold text-slate-200 transition hover:border-emerald-500/50 hover:bg-slate-800 hover:text-white sm:px-3 sm:py-1.5"
                 >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span>Add Teacher</span>
+                  <Plus className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Add Teacher</span>
                 </button>
-              </>
+              </div>
             )}
 
             {currentUser.role === 'parent' && (
@@ -842,38 +1103,41 @@ export const DoubtChatSystem: React.FC = () => {
                 id="add-teacher-btn"
                 type="button"
                 onClick={() => setIsAddTeacherOpen(true)}
-                className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-emerald-600/30 shrink-0"
+                aria-label="Add Teacher"
                 title="Contact Child's Subject Teachers"
+                className="flex shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-2.5 py-2 text-xs font-bold text-white shadow-md shadow-indigo-600/25 transition hover:bg-indigo-500 sm:px-3 sm:py-1.5"
               >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Add Teacher</span>
+                <Plus className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Add Teacher</span>
               </button>
             )}
 
             {currentUser.role === 'teacher' && (
-              <>
+              <div className="flex shrink-0 items-center gap-1.5">
                 {/* FIX(M15): the missing action — reach a student directly. */}
                 <button
                   id="add-student-for-teacher-btn"
                   type="button"
                   onClick={() => setIsAddStudentOpen(true)}
-                  className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-emerald-600/30 shrink-0"
+                  aria-label="Add Student"
                   title="Add a student by their School-Connect ID"
+                  className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-2.5 py-2 text-xs font-bold text-white shadow-md shadow-indigo-600/25 transition hover:bg-indigo-500 sm:px-3 sm:py-1.5"
                 >
-                  <UserPlus className="w-3.5 h-3.5" />
-                  <span>Add Student</span>
+                  <UserPlus className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Add Student</span>
                 </button>
                 <button
                   id="add-parent-btn"
                   type="button"
                   onClick={() => setIsAddParentOpen(true)}
-                  className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-indigo-600/30 shrink-0"
+                  aria-label="Add Parent"
                   title="Message Student's Parent"
+                  className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/70 px-2.5 py-2 text-xs font-bold text-slate-200 transition hover:border-indigo-500/50 hover:bg-slate-800 hover:text-white sm:px-3 sm:py-1.5"
                 >
-                  <UserPlus className="w-3.5 h-3.5" />
-                  <span>Add Parent</span>
+                  <UserPlus className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Add Parent</span>
                 </button>
-              </>
+              </div>
             )}
           </div>
 
@@ -916,7 +1180,7 @@ export const DoubtChatSystem: React.FC = () => {
               {isClassDropdownOpen && (
                 <div
                   id="teacher-class-dropdown-menu"
-                  className="absolute left-3 right-3 top-full mt-1.5 bg-slate-950 border border-indigo-500/40 rounded-2xl shadow-2xl z-30 overflow-hidden divide-y divide-slate-800/80 animate-in fade-in zoom-in-95 duration-150"
+                  className="chat-pop absolute left-3 right-3 top-full mt-1.5 bg-slate-950 border border-indigo-500/40 rounded-2xl shadow-2xl z-30 overflow-hidden divide-y divide-slate-800/80"
                 >
                   <div className="p-2.5 bg-slate-900/90 flex items-center justify-between text-[11px] text-slate-300 font-semibold">
                     <span>Select Teaching Batch</span>
@@ -993,204 +1257,96 @@ export const DoubtChatSystem: React.FC = () => {
                 }
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3.5 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                className="h-9 w-full rounded-xl border border-slate-800 bg-slate-900 pl-9 pr-3.5 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
               />
             </div>
 
             {/* 1. STUDENT FILTER TABS (All, Teachers, Groups, Classmates, Family) */}
             {currentUser.role === 'student' && (
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-[11px] scrollbar-none">
-                <button
-                  type="button"
-                  onClick={() => setStudentTab('all')}
-                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition ${
-                    studentTab === 'all'
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'bg-slate-900 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  All
-                </button>
-                <button
-                  type="button"
+              <div className="no-scrollbar scrollbar-none flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px]">
+                <FilterTab active={studentTab === 'all'} onClick={() => setStudentTab('all')} label="All" />
+                <FilterTab
+                  active={studentTab === 'teachers'}
                   onClick={() => setStudentTab('teachers')}
-                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
-                    studentTab === 'teachers'
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'bg-slate-900 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  <span>👨‍🏫 Teachers</span>
-                </button>
+                  icon={GraduationCap}
+                  label="Teachers"
+                />
                 {/* FIX(N-1): the Teachers tab had no "+" of its own, so a student
                     staring at an empty Teachers list had no way to fill it. */}
-                <button
-                  type="button"
-                  onClick={() => setIsAddTeacherOpen(true)}
-                  className="w-6 h-6 rounded-full shrink-0 bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 flex items-center justify-center font-bold hover:bg-emerald-600 hover:text-white transition"
-                  title="Add Teacher by ID"
-                  aria-label="Add Teacher"
-                >
-                  +
-                </button>
-                <button
-                  type="button"
+                <QuickAdd onClick={() => setIsAddTeacherOpen(true)} label="Add Teacher" />
+                <FilterTab
+                  active={studentTab === 'groups'}
                   onClick={() => setStudentTab('groups')}
-                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
-                    studentTab === 'groups'
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'bg-slate-900 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  <span>👥 Groups</span>
-                </button>
-                <button
-                  type="button"
+                  icon={Users}
+                  label="Groups"
+                />
+                <FilterTab
+                  active={studentTab === 'classmates'}
                   onClick={() => setStudentTab('classmates')}
-                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
-                    studentTab === 'classmates'
-                      ? 'bg-purple-600 text-white shadow-sm'
-                      : 'bg-slate-900 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  <span>🎓 Classmates</span>
-                </button>
-                <button
-                  type="button"
+                  icon={User}
+                  label="Classmates"
+                />
+                <FilterTab
+                  active={studentTab === 'family'}
                   onClick={() => setStudentTab('family')}
-                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
-                    studentTab === 'family'
-                      ? 'bg-rose-600 text-white shadow-sm'
-                      : 'bg-slate-900 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  <span>🏠 Family</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsAddClassmateOpen(true)}
-                  className="w-6 h-6 rounded-full shrink-0 bg-indigo-600/20 text-indigo-300 border border-indigo-500/40 flex items-center justify-center font-bold hover:bg-indigo-600 hover:text-white transition"
-                  title="Add Classmate by ID"
-                  aria-label="Add Classmate"
-                >
-                  +
-                </button>
+                  icon={Heart}
+                  label="Family"
+                />
+                <QuickAdd onClick={() => setIsAddClassmateOpen(true)} label="Add Classmate" />
               </div>
             )}
 
             {/* 2. PARENT FILTER TABS (Only All & Teachers — Classmate, Group & Family removed per user request) */}
             {currentUser.role === 'parent' && (
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-[11px] scrollbar-none">
-                <button
-                  type="button"
-                  onClick={() => setParentTab('all')}
-                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition ${
-                    parentTab === 'all'
-                      ? 'bg-emerald-600 text-white shadow-sm'
-                      : 'bg-slate-900 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  All Chats
-                </button>
-                <button
-                  type="button"
+              <div className="no-scrollbar scrollbar-none flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px]">
+                <FilterTab active={parentTab === 'all'} onClick={() => setParentTab('all')} label="All Chats" />
+                <FilterTab
+                  active={parentTab === 'teachers'}
                   onClick={() => setParentTab('teachers')}
-                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
-                    parentTab === 'teachers'
-                      ? 'bg-emerald-600 text-white shadow-sm'
-                      : 'bg-slate-900 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  <span>👨‍🏫 Child&apos;s Teachers</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsAddTeacherOpen(true)}
-                  className="w-6 h-6 rounded-full shrink-0 bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 flex items-center justify-center font-bold hover:bg-emerald-600 hover:text-white transition"
-                  title="Add Teacher"
-                  aria-label="Add Teacher"
-                >
-                  +
-                </button>
+                  icon={GraduationCap}
+                  label="Child's Teachers"
+                />
+                <QuickAdd onClick={() => setIsAddTeacherOpen(true)} label="Add Teacher" />
               </div>
             )}
 
             {/* 3. TEACHER FILTER TABS (All, Parents, Students, Class Groups — Classmate, Teacher & Family removed per user request) */}
             {currentUser.role === 'teacher' && (
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-[11px] scrollbar-none">
-                <button
-                  type="button"
-                  onClick={() => setTeacherTab('all')}
-                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition ${
-                    teacherTab === 'all'
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'bg-slate-900 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  All
-                </button>
-                <button
-                  type="button"
+              <div className="no-scrollbar scrollbar-none flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px]">
+                <FilterTab active={teacherTab === 'all'} onClick={() => setTeacherTab('all')} label="All" />
+                <FilterTab
+                  active={teacherTab === 'parents'}
                   onClick={() => setTeacherTab('parents')}
-                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
-                    teacherTab === 'parents'
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'bg-slate-900 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  <span>👨‍👩‍👧 Parents</span>
-                </button>
-                <button
-                  type="button"
+                  icon={Users}
+                  label="Parents"
+                />
+                <FilterTab
+                  active={teacherTab === 'students'}
                   onClick={() => setTeacherTab('students')}
-                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
-                    teacherTab === 'students'
-                      ? 'bg-emerald-600 text-white shadow-sm'
-                      : 'bg-slate-900 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  <span>🎓 Students</span>
-                </button>
-                <button
-                  type="button"
+                  icon={GraduationCap}
+                  label="Students"
+                />
+                <FilterTab
+                  active={teacherTab === 'groups'}
                   onClick={() => setTeacherTab('groups')}
-                  className={`px-3 py-1 rounded-full font-bold whitespace-nowrap transition flex items-center gap-1 ${
-                    teacherTab === 'groups'
-                      ? 'bg-purple-600 text-white shadow-sm'
-                      : 'bg-slate-900 text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  <span>👥 Class Group</span>
-                </button>
-                {/* FIX(M15): the 🎓 Students tab had no "+" of its own. */}
-                <button
-                  type="button"
-                  onClick={() => setIsAddStudentOpen(true)}
-                  className="w-6 h-6 rounded-full shrink-0 bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 flex items-center justify-center font-bold hover:bg-emerald-600 hover:text-white transition"
-                  title="Add Student"
-                  aria-label="Add Student"
-                >
-                  +
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsAddParentOpen(true)}
-                  className="w-6 h-6 rounded-full shrink-0 bg-indigo-600/20 text-indigo-300 border border-indigo-500/40 flex items-center justify-center font-bold hover:bg-indigo-600 hover:text-white transition"
-                  title="Add Parent"
-                  aria-label="Add Parent"
-                >
-                  +
-                </button>
+                  icon={Users}
+                  label="Class Group"
+                />
+                {/* FIX(M15): the Students tab had no "+" of its own. */}
+                <QuickAdd onClick={() => setIsAddStudentOpen(true)} label="Add Student" />
+                <QuickAdd onClick={() => setIsAddParentOpen(true)} label="Add Parent" />
               </div>
             )}
           </div>
 
           {/* Conversation List */}
-          <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-slate-800/40 p-2 space-y-1">
+          <div className="chat-scroll custom-scrollbar flex-1 min-h-0 space-y-0.5 overflow-y-auto p-2">
             {visibleChannels.length === 0 ? (
               <div className="p-8 text-center text-slate-500 text-xs">
-                <HelpCircle className="w-8 h-8 mx-auto mb-2 text-slate-600 opacity-60" />
-                <p>No chats found in this category.</p>
+                <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-slate-800/70 text-slate-500">
+                  <HelpCircle className="h-6 w-6" />
+                </div>
+                <p className="font-semibold text-slate-400">No chats found in this category.</p>
                 {currentUser.role === 'student' && (
                   <button
                     type="button"
@@ -1236,84 +1392,102 @@ export const DoubtChatSystem: React.FC = () => {
                 const isSelected = channel.id === activeChannel?.id;
                 const msgs = chatMessages[channel.id] || [];
                 const lastMsg = msgs[msgs.length - 1];
+                const glyph = channelGlyph(channel.type);
+                const showChild =
+                  currentUser.role === 'teacher' &&
+                  channel.type === 'parent_teacher' &&
+                  Boolean(channel.studentName);
 
                 return (
                   <div
                     key={channel.id}
                     id={`chat-channel-item-${channel.id}`}
                     onClick={() => handleSelectChannel(channel.id)}
-                    className={`p-3 rounded-2xl cursor-pointer transition flex items-start gap-3 relative ${
+                    role="button"
+                    tabIndex={0}
+                    aria-current={isSelected}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleSelectChannel(channel.id);
+                      }
+                    }}
+                    className={`flex cursor-pointer items-center gap-3 rounded-xl border p-2.5 transition ${
                       isSelected
-                        ? 'bg-indigo-600/20 border border-indigo-500/30'
-                        : 'hover:bg-slate-900/70 border border-transparent'
+                        ? 'border-indigo-500/40 bg-indigo-600/15'
+                        : 'border-transparent hover:bg-slate-900/80'
                     }`}
                   >
-                    {/* Avatar */}
-                    <div className="relative shrink-0 self-start hidden md:block">
+                    {/* Avatar — used to be `hidden md:block`, so on a phone the
+                        list was pure text with nothing to scan. */}
+                    <div className="relative shrink-0">
                       <img
                         src={avatarSrc(channel.avatar)}
                         alt={channel.title}
-                        className="w-12 h-12 shrink-0 rounded-full object-cover border border-slate-700 shadow-sm"
+                        className="h-11 w-11 rounded-full border border-slate-700/70 object-cover shadow-sm"
                         referrerPolicy="no-referrer"
                       />
                       {isPeerOnline(channel) && (
-                        <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-slate-950" title="Online now" />
+                        <span
+                          className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-slate-950 bg-emerald-500"
+                          title="Online now"
+                        />
                       )}
                     </div>
 
-                    {/* Chat metadata */}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-1 mb-0.5">
-                        <h4 className="text-xs font-bold text-white truncate flex items-center gap-1.5">
-                          <span>{channel.title}</span>
+                    <div className="min-w-0 flex-1">
+                      {/* line 1 — who, when, how many unread */}
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`grid h-5 w-5 shrink-0 place-items-center rounded-md ${glyph.tone}`}
+                          title={glyph.label}
+                        >
+                          <glyph.Icon className="h-3 w-3" />
+                        </span>
+                        <h4 className="flex min-w-0 items-center gap-1 text-[13px] font-bold text-white">
+                          <span className="truncate">{channel.title}</span>
                           {channel.isPinned && (
-                            <span className="text-[9px] px-1 py-0.2 rounded bg-amber-500/20 text-amber-300 font-bold">
-                              PIN
-                            </span>
+                            <Pin className="h-3 w-3 shrink-0 fill-amber-400/20 text-amber-400" aria-label="Pinned" />
                           )}
                         </h4>
-                        <span className="flex items-center gap-1.5 shrink-0">
+                        <span className="ml-auto flex shrink-0 items-center gap-1.5">
+                          <span className="text-[11px] text-slate-500">
+                            {lastMsg?.timestamp || channel.lastMessageTime}
+                          </span>
                           {(channel.unreadCount || 0) > 0 && !isSelected && (
-                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-500 text-white min-w-[20px] text-center">
+                            <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">
                               {channel.unreadCount > 99 ? '99+' : channel.unreadCount}
                             </span>
                           )}
-                          <span className="text-[10px] text-slate-400 font-mono">
-                            {lastMsg?.timestamp || channel.lastMessageTime}
-                          </span>
                         </span>
                       </div>
 
-                      {/* Prominent Student info badge next to parent for Teachers */}
-                      {currentUser.role === 'teacher' && channel.type === 'parent_teacher' && channel.studentName && (
-                        <div className="mb-1">
-                          <span className="text-[10px] font-semibold text-blue-300 bg-blue-950/80 px-1.5 py-0.5 rounded border border-blue-800/40 inline-flex items-center gap-1">
-                            <span>Child:</span>
-                            <strong className="text-blue-100">{channel.studentName}</strong>
-                          </span>
-                        </div>
-                      )}
-
-                      <div className="mb-1">{getChannelBadge(channel.type, channel.subject, channel.standardClass)}</div>
-
-                      <p className="text-[11px] text-slate-400 truncate flex items-center gap-1">
+                      {/* line 2 — the last message, one line only */}
+                      <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-400">
                         {lastMsg && lastMsg.senderId === currentUser.id && (
-                          <Check aria-label="Read status unavailable" className="w-3 h-3 text-slate-400 shrink-0 inline" />
+                          <Check aria-label="Read status unavailable" className="h-3 w-3 shrink-0 text-slate-500" />
                         )}
-                        <span>{lastMsg ? lastMsg.text : channel.lastMessage}</span>
+                        <span className="truncate">{lastMsg ? lastMsg.text : channel.lastMessage}</span>
                       </p>
 
-                      {channel.isDoubtChannel && (
+                      {/* line 3 — only when the row genuinely has more to say */}
+                      {(showChild || channel.isDoubtChannel) && (
                         <div className="mt-1 flex items-center gap-1.5">
-                          {channel.isResolved ? (
-                            <span className="text-[9px] font-bold text-emerald-400 bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-500/30 flex items-center gap-0.5">
-                              <CheckCircle2 className="w-2.5 h-2.5" /> Resolved
-                            </span>
-                          ) : (
-                            <span className="text-[9px] font-bold text-amber-400 bg-amber-950/40 px-1.5 py-0.5 rounded border border-amber-500/30 flex items-center gap-0.5">
-                              <HelpCircle className="w-2.5 h-2.5" /> Open Doubt
+                          {showChild && (
+                            <span className="truncate rounded-md border border-blue-800/40 bg-blue-950/70 px-1.5 py-0.5 text-[10px] font-semibold text-blue-300">
+                              Child: <strong className="font-bold text-blue-100">{channel.studentName}</strong>
                             </span>
                           )}
+                          {channel.isDoubtChannel &&
+                            (channel.isResolved ? (
+                              <span className="flex shrink-0 items-center gap-0.5 rounded-md border border-emerald-500/30 bg-emerald-950/40 px-1.5 py-0.5 text-[10px] font-bold text-emerald-400">
+                                <CheckCircle2 className="h-2.5 w-2.5" /> Resolved
+                              </span>
+                            ) : (
+                              <span className="flex shrink-0 items-center gap-0.5 rounded-md border border-amber-500/30 bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-bold text-amber-400">
+                                <HelpCircle className="h-2.5 w-2.5" /> Open doubt
+                              </span>
+                            ))}
                         </div>
                       )}
                     </div>
@@ -1327,42 +1501,47 @@ export const DoubtChatSystem: React.FC = () => {
         {/* ================= RIGHT COLUMN: Active Chat Panel ================= */}
         <div
           id="chat-main-column"
-          className={`md:col-span-7 lg:col-span-8 xl:col-span-8.5 flex flex-col min-h-0 h-full md:min-h-0 overflow-hidden bg-slate-900/60 ${
-            mobileChatView === 'list' ? 'hidden md:flex' : 'flex'
+          className={`md:col-span-7 lg:col-span-8 flex flex-col min-h-0 h-full md:min-h-0 overflow-hidden bg-slate-900/60 ${
+            mobileChatView === 'list' ? 'hidden md:flex' : 'flex animate-slideLeft md:animate-none'
           }`}
         >
           {activeChannel ? (
             <>
               {/* WhatsApp/Instagram Style Header */}
-              <div className="p-3.5 sm:p-4 border-b border-slate-800 bg-slate-950 flex items-center justify-between gap-3 shadow-md z-10 shrink-0">
-                <div className="flex items-center gap-3 min-w-0">
+              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-800 bg-slate-950 px-2.5 py-2.5 shadow-md z-10 sm:gap-3 sm:px-4 sm:py-3">
+                <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                   {/* Back button for mobile */}
                   <button
                     type="button"
                     onClick={() => setMobileChatView('list')}
-                    className="md:hidden p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white"
+                    aria-label="Back to conversations"
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-slate-800/70 text-slate-300 transition hover:bg-slate-700 hover:text-white md:hidden"
                   >
-                    <ArrowLeft className="w-4 h-4" />
+                    <ArrowLeft className="h-4 w-4" />
                   </button>
 
-                  <div className="relative shrink-0 self-start hidden md:block">
+                  <div className="relative shrink-0">
                     <img
                       src={avatarSrc(activeChannel.avatar)}
                       alt={activeChannel.title}
-                      className="w-10 h-10 shrink-0 rounded-full object-cover border border-slate-700"
+                      className="h-10 w-10 shrink-0 rounded-full border border-slate-700/70 object-cover shadow-sm"
                       referrerPolicy="no-referrer"
                     />
                     {isPeerOnline(activeChannel) && (
-                      <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-slate-950" title="Online now" />
+                      <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-slate-950 bg-emerald-500" title="Online now" />
                     )}
                   </div>
 
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-bold text-white truncate">
+                      <h3 className="truncate text-[15px] font-bold text-white">
                         {activeChannel.title}
                       </h3>
-                      {getChannelBadge(activeChannel.type, activeChannel.subject, activeChannel.standardClass)}
+                      {/* The wordy badge only fits from sm: up — on a phone it
+                          squeezed the title down to two or three letters. */}
+                      <span className="hidden shrink-0 sm:block">
+                        {getChannelBadge(activeChannel.type, activeChannel.subject, activeChannel.standardClass)}
+                      </span>
                     </div>
                     <p className="text-[11px] text-slate-400 flex items-center gap-1.5 min-w-0">
                       {/* Delivery transport: instant (Realtime) or a few seconds
@@ -1410,27 +1589,38 @@ export const DoubtChatSystem: React.FC = () => {
                       </span>
                       </>
                       )}
-                      <span className="text-slate-600 shrink-0">•</span>
-                      <span className="truncate">
-                        {activeChannel.subtitle ||
-                          (isPeerOnline(activeChannel)
-                            ? 'Active now'
-                            : chatMessages[activeChannel.id]?.length
-                            ? `Last message ${chatMessages[activeChannel.id][chatMessages[activeChannel.id].length - 1].timestamp || ''}`.trim()
-                            : 'No messages yet')}
-                      </span>
+                      <span className="shrink-0 text-slate-600">•</span>
+                      {typingLabel ? (
+                        <span className="flex min-w-0 items-center gap-1.5 font-bold text-indigo-300">
+                          <span className="flex items-end gap-0.5">
+                            <span className="h-1 w-1 animate-bounce rounded-full bg-indigo-400" />
+                            <span className="h-1 w-1 animate-bounce rounded-full bg-indigo-400 [animation-delay:120ms]" />
+                            <span className="h-1 w-1 animate-bounce rounded-full bg-indigo-400 [animation-delay:240ms]" />
+                          </span>
+                          <span className="truncate">{typingLabel}</span>
+                        </span>
+                      ) : (
+                        <span className="truncate">
+                          {activeChannel.subtitle ||
+                            (isPeerOnline(activeChannel)
+                              ? 'Active now'
+                              : chatMessages[activeChannel.id]?.length
+                              ? `Last message ${chatMessages[activeChannel.id][chatMessages[activeChannel.id].length - 1].timestamp || ''}`.trim()
+                              : 'No messages yet')}
+                        </span>
+                      )}
                     </p>
                   </div>
                 </div>
 
                 {/* Right Action Icons & Personal ↔ Group Toggle */}
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex shrink-0 items-center gap-1.5">
                   {/* 1-Click Switcher: Personal Doubt ↔ Class Group */}
                   {(activeChannel.type === 'student_teacher' || activeChannel.type === 'class_group') && (
                     <button
                       type="button"
                       onClick={handleTogglePersonalOrGroup}
-                      className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs font-bold border border-slate-700 transition flex items-center gap-1.5 shadow-sm"
+                      className="flex h-9 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/70 px-2.5 text-xs font-bold text-slate-200 shadow-sm transition hover:border-indigo-500 hover:bg-indigo-600 hover:text-white"
                       title={
                         activeChannel.type === 'student_teacher'
                           ? `Switch to ${activeChannel.subject || ''} Class Group`
@@ -1438,7 +1628,7 @@ export const DoubtChatSystem: React.FC = () => {
                       }
                     >
                       <ArrowRightLeft className="w-3.5 h-3.5 text-indigo-400" />
-                      <span className="hidden sm:inline">
+                      <span className="hidden lg:inline">
                         {activeChannel.type === 'student_teacher' ? 'Class Group' : '1-on-1 Teacher'}
                       </span>
                     </button>
@@ -1449,7 +1639,7 @@ export const DoubtChatSystem: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setIsCallHistoryOpen(true)}
-                    className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition"
+                    className="grid h-9 w-9 place-items-center rounded-xl bg-slate-800/70 text-slate-300 transition hover:bg-slate-700 hover:text-white"
                     title="Call history"
                     aria-label="Call history"
                   >
@@ -1460,7 +1650,7 @@ export const DoubtChatSystem: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleStartCall('audio')}
-                    className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition"
+                    className="grid h-9 w-9 place-items-center rounded-xl bg-slate-800/70 text-slate-300 transition hover:bg-slate-700 hover:text-white"
                     title="Start an audio call"
                   >
                     <Phone className="w-4 h-4" />
@@ -1470,7 +1660,7 @@ export const DoubtChatSystem: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleStartCall('video')}
-                    className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition"
+                    className="grid h-9 w-9 place-items-center rounded-xl bg-slate-800/70 text-slate-300 transition hover:bg-slate-700 hover:text-white"
                     title="Start a video call"
                   >
                     <Video className="w-4 h-4" />
@@ -1481,10 +1671,10 @@ export const DoubtChatSystem: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => resolveDoubt(activeChannel.id)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border ${
+                      className={`flex h-9 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-bold transition ${
                         activeChannel.isResolved
-                          ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
-                          : 'bg-indigo-600 hover:bg-indigo-500 text-white border-transparent'
+                          ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                          : 'border-transparent bg-indigo-600 text-white hover:bg-indigo-500'
                       }`}
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
@@ -1501,7 +1691,7 @@ export const DoubtChatSystem: React.FC = () => {
                 const el = e.currentTarget;
                 nearBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight <= 80;
                 if (nearBottomRef.current) setHasNewMessages(false);
-              }} className="chat-feed-scroll flex-1 overflow-y-auto p-4 space-y-3 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] bg-slate-950/40">
+              }} className="chat-feed-scroll chat-wallpaper chat-scroll custom-scrollbar flex-1 min-h-0 overflow-y-auto px-3 py-4 sm:px-5">
                 
                 {/* Channel privacy banner (transport-secured + access-controlled; NOT end-to-end encrypted) */}
                 <div className="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-center max-w-sm mx-auto">
@@ -1521,48 +1711,123 @@ export const DoubtChatSystem: React.FC = () => {
                   </span>
                 </div>
 
-                {currentMessages.map((msg) => {
-                  const isMine = msg.senderId === currentUser.id;
-                  const reactions = Object.entries(msg.reactions || {})
-                    .filter(([, who]) => (who || []).length > 0)
-                    .map(([emoji, who]) => ({ emoji, count: who.length, mine: who.includes(currentUser.id) }));
+                {currentMessages.length === 0 && (
+                  <div className="mx-auto mt-3 w-full max-w-sm rounded-2xl border border-slate-800/80 bg-slate-900/80 p-5 text-center shadow-sm backdrop-blur-sm">
+                    <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-indigo-600/15 text-indigo-300">
+                      <MessageSquare className="h-6 w-6" />
+                    </div>
+                    <h4 className="text-sm font-bold text-white">No messages yet</h4>
+                    <p className="mx-auto mt-1 max-w-[17rem] text-xs leading-relaxed text-slate-400">
+                      {activeChannel.type === 'student_teacher'
+                        ? 'Ask your first doubt — it stays between you and this teacher.'
+                        : activeChannel.type === 'class_group'
+                        ? 'This is the batch group. Say hello or drop a doubt for everyone.'
+                        : activeChannel.type === 'peer_student'
+                        ? 'You are connected. Break the ice or plan a revision session.'
+                        : activeChannel.type === 'parent_teacher'
+                        ? 'Message this teacher about your child.'
+                        : 'Say hello — messages here stay between the two of you.'}
+                    </p>
+                    <div className="mt-3.5 flex flex-wrap justify-center gap-1.5">
+                      {starterPrompts.map((prompt) => (
+                        <button
+                          key={prompt}
+                          type="button"
+                          onClick={() => {
+                            setInputText(prompt);
+                            composerRef.current?.focus();
+                          }}
+                          className="rounded-full border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-indigo-500 hover:bg-indigo-600/15 hover:text-white"
+                        >
+                          {prompt}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {feedItems.map((item, index) => {
+                  if (item.kind === 'day') {
+                    return (
+                      <div key={item.key} className="sticky top-0 z-10 flex justify-center py-1.5">
+                        <span className="rounded-full border border-slate-700/70 bg-slate-900/90 px-3 py-1 text-[11px] font-bold text-slate-300 shadow-sm backdrop-blur-sm">
+                          {item.label}
+                        </span>
+                      </div>
+                    );
+                  }
+
+                  const { msg, isMine, groupStart, reactions } = item;
+                  const menuOpen = actionMenuId === msg.id;
 
                   return (
                     <div
-                      key={msg.id}
-                      className={`flex gap-2.5 max-w-[85%] sm:max-w-[75%] group relative ${
+                      key={item.key}
+                      className={`group relative flex max-w-[88%] gap-2 sm:max-w-[78%] lg:max-w-[70%] ${
                         isMine ? 'ml-auto flex-row-reverse' : ''
-                      }`}
+                      } ${index === 0 ? 'mt-1' : groupStart ? 'mt-3' : 'mt-1'}`}
                     >
-                      {/* Avatar */}
-                      <img
-                        src={msg.senderAvatar}
-                        alt={msg.senderName}
-                        className="hidden md:block w-8 h-8 self-start rounded-full object-cover border border-slate-700 shrink-0 mt-1"
-                        referrerPolicy="no-referrer"
-                      />
+                      {/* Avatar column — the other side only, and only on the first
+                          message of a burst (repeating it on every line is what made
+                          the thread look busy). */}
+                      {!isMine && (
+                        <div className="w-8 shrink-0 self-start">
+                          {groupStart && (
+                            <img
+                              src={avatarSrc(msg.senderAvatar) || PLACEHOLDER_IMAGE}
+                              alt={msg.senderName}
+                              className="h-8 w-8 rounded-full border border-slate-700/70 object-cover shadow-sm"
+                              referrerPolicy="no-referrer"
+                            />
+                          )}
+                        </div>
+                      )}
 
                       {/* Bubble with tail */}
-                      <div className="space-y-1 relative">
-                        {!isMine && (
-                          <div className="flex items-center gap-1.5 text-[10px] text-slate-400 px-1">
+                      <div className="relative flex min-w-0 flex-col gap-1">
+                        {!isMine && groupStart && (
+                          <div className="flex items-center gap-1.5 px-1 text-xs">
                             <span className="font-bold text-slate-200">{msg.senderName}</span>
-                            <span className="uppercase text-[8px] px-1 py-0.2 rounded bg-slate-800 text-indigo-300 font-mono">
+                            <span className="rounded-md bg-slate-800/90 px-1.5 py-0.5 text-[10px] font-semibold capitalize text-slate-400">
                               {msg.senderRole}
                             </span>
                           </div>
                         )}
 
                         <div
-                          className={`p-3.5 rounded-2xl text-xs leading-relaxed relative ${
+                          className={`relative px-3 py-2 text-sm leading-relaxed shadow-sm ${
                             isMine
-                              ? 'bg-indigo-600 text-white rounded-tr-none shadow-md shadow-indigo-600/20'
-                              : 'bg-slate-800/95 text-slate-100 border border-slate-700/80 rounded-tl-none shadow-md'
+                              ? `bg-indigo-600 text-white ${groupStart ? 'rounded-2xl rounded-tr-md' : 'rounded-2xl'}`
+                              : `border border-slate-700/70 bg-slate-800 text-slate-100 ${groupStart ? 'rounded-2xl rounded-tl-md' : 'rounded-2xl'}`
                           }`}
+                          onTouchStart={() => {
+                            clearLongPress();
+                            longPressRef.current = window.setTimeout(() => setActionMenuId(msg.id), 450);
+                          }}
+                          onTouchEnd={clearLongPress}
+                          onTouchMove={clearLongPress}
+                          onContextMenu={(e) => {
+                            e.preventDefault();
+                            setActionMenuId(menuOpen ? null : msg.id);
+                          }}
                         >
+                          {/* Quoted message when this one is a reply */}
+                          {msg.replyTo && (
+                            <div
+                              className={`mb-1.5 rounded-lg border-l-2 px-2 py-1 text-[11px] leading-snug ${
+                                isMine
+                                  ? 'border-white/45 bg-white/10 text-white/90'
+                                  : 'border-indigo-400 bg-slate-900/70 text-slate-300'
+                              }`}
+                            >
+                              <span className="block font-bold">{msg.replyTo.senderName}</span>
+                              <span className="block truncate opacity-90">{msg.replyTo.text}</span>
+                            </div>
+                          )}
+
                           {/* Text message */}
                           {msg.isDeleted ? (
-                            <p className="whitespace-pre-line text-[13px] italic text-slate-400/90">
+                            <p className="whitespace-pre-line text-sm italic text-slate-400/90">
                               This message was deleted.
                             </p>
                           ) : editingMessage?.id === msg.id ? (
@@ -1578,7 +1843,7 @@ export const DoubtChatSystem: React.FC = () => {
                                   }
                                   if (e.key === 'Escape') setEditingMessage(null);
                                 }}
-                                className="w-full text-[13px] px-2 py-1.5 rounded-lg bg-slate-950 border border-indigo-500/50 text-white focus:outline-none"
+                                className="w-full text-sm px-2 py-1.5 rounded-lg bg-slate-950 border border-indigo-500/50 text-white focus:outline-none"
                               />
                               <div className="flex items-center justify-end gap-1.5 text-[10px]">
                                 <button type="button" onClick={() => setEditingMessage(null)} className="text-slate-300 hover:text-white font-bold">
@@ -1599,12 +1864,12 @@ export const DoubtChatSystem: React.FC = () => {
                               </div>
                             </div>
                           ) : (
-                            msg.text && <p className="whitespace-pre-line text-[13px]">{msg.text}</p>
+                            msg.text && <p className="whitespace-pre-line break-words">{msg.text}</p>
                           )}
 
                           {/* Render Multimedia Attachments (a recalled message keeps nothing) */}
                           {!msg.isDeleted && msg.attachments && msg.attachments.length > 0 && (
-                            <div className="mt-2.5 space-y-2 border-t border-white/15 pt-2">
+                            <div className="mt-2 space-y-2 border-t border-black/10 pt-2 dark:border-white/15">
                               {msg.attachments.map((att) => {
                                 // 1. Audio Note
                                 if (att.type === 'audio') {
@@ -1761,26 +2026,17 @@ export const DoubtChatSystem: React.FC = () => {
                             </div>
                           )}
 
-                          {/* Message Time & Ticks */}
+                          {/* Message time, ticks and the actions trigger */}
                           <div
-                            className={`flex items-center gap-1 justify-end text-[9px] mt-1 ${
-                              isMine ? 'text-indigo-200' : 'text-slate-400'
+                            className={`mt-1 flex items-center gap-1.5 text-[11px] ${
+                              isMine ? 'justify-end text-indigo-100/90' : 'justify-start text-slate-400'
                             }`}
                           >
+                            {copiedId === msg.id && (
+                              <span className="font-bold text-emerald-400">Copied</span>
+                            )}
                             <span>{msg.timestamp}</span>
                             {msg.isEdited && <span className="italic opacity-80">(edited)</span>}
-                            {isMine && !msg.isDeleted && (
-                              <span className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity ml-1">
-                                {msg.text && (
-                                  <button type="button" title="Edit message" onClick={() => setEditingMessage({ id: msg.id, text: msg.text })} className="p-0.5 rounded hover:bg-white/15">
-                                    <Edit3 className="w-3 h-3" />
-                                  </button>
-                                )}
-                                <button type="button" title="Delete message" onClick={() => activeChannel && deleteChatMessage(activeChannel.id, msg.id)} className="p-0.5 rounded hover:bg-rose-500/25 text-rose-200">
-                                  <Trash2 className="w-3 h-3" />
-                                </button>
-                              </span>
-                            )}
                             {isMine &&
                               (failedSet.has(msg.id) ? (
                                 <span
@@ -1788,8 +2044,8 @@ export const DoubtChatSystem: React.FC = () => {
                                   title="Not delivered — this message never reached the server"
                                   aria-label="Not delivered"
                                 >
-                                  <AlertTriangle className="w-3 h-3 text-rose-300" />
-                                  <span className="text-[9px] font-bold uppercase tracking-wide">Not sent</span>
+                                  <AlertTriangle className="h-3.5 w-3.5 text-rose-300" />
+                                  <span className="text-[10px] font-bold uppercase tracking-wide">Not sent</span>
                                   <button
                                     type="button"
                                     onClick={retryChatSync}
@@ -1800,49 +2056,129 @@ export const DoubtChatSystem: React.FC = () => {
                                 </span>
                               ) : (
                                 <span title="Delivered to the server" aria-label="Delivered">
-                                  <Check className="w-3 h-3 text-emerald-300" />
+                                  <Check className="h-3.5 w-3.5 text-emerald-300" />
                                 </span>
                               ))}
+                            {!msg.isDeleted && (
+                              <button
+                                type="button"
+                                onClick={() => setActionMenuId(menuOpen ? null : msg.id)}
+                                aria-label="Message actions"
+                                title="Message actions"
+                                aria-haspopup="menu"
+                                aria-expanded={menuOpen}
+                                className={`rounded p-0.5 transition hover:bg-black/15 dark:hover:bg-white/20 ${
+                                  menuOpen ? 'opacity-100' : 'opacity-70 md:opacity-0 md:group-hover:opacity-100'
+                                }`}
+                              >
+                                <MoreHorizontal className="h-3.5 w-3.5" />
+                              </button>
+                            )}
                           </div>
                         </div>
 
-                        {/* Floating Quick Reaction Trigger (not on a recalled message) */}
-                        {!msg.isDeleted && (
-                        <div
-                          className={`opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 px-1 ${
-                            isMine ? 'justify-end' : 'justify-start'
-                          }`}
-                        >
-                          {['👍', '🔥', '💡', '❤️', '👏'].map((emoji) => (
+                        {/* Action sheet — long press on touch, ⋯ anywhere. Reactions,
+                            reply, copy and (on your own messages) edit/delete live
+                            here, so they exist on a phone too. */}
+                        {menuOpen && (
+                          <>
                             <button
-                              key={emoji}
                               type="button"
-                              onClick={() => handleAddReaction(msg.id, emoji)}
-                              className="text-xs hover:scale-125 transition-transform p-0.5 bg-slate-800/80 rounded-full"
+                              aria-label="Close message actions"
+                              className="fixed inset-0 z-40 cursor-default"
+                              onClick={() => setActionMenuId(null)}
+                            />
+                            <div
+                              role="menu"
+                              className={`chat-pop absolute bottom-full z-50 mb-1.5 w-60 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-slate-700 bg-slate-900 p-2 shadow-2xl ${
+                                isMine ? 'right-0' : 'left-0'
+                              }`}
                             >
-                              {emoji}
-                            </button>
-                          ))}
-                        </div>
+                              <div className="flex items-center justify-between gap-0.5 pb-1.5">
+                                {QUICK_REACTIONS.map((emoji) => (
+                                  <button
+                                    key={emoji}
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                      handleAddReaction(msg.id, emoji);
+                                      setActionMenuId(null);
+                                    }}
+                                    className="grid h-8 w-8 place-items-center rounded-full text-base transition hover:scale-110 hover:bg-slate-800"
+                                  >
+                                    {emoji}
+                                  </button>
+                                ))}
+                              </div>
+                              <div className="my-1 h-px bg-slate-800" />
+                              <MenuAction
+                                icon={Reply}
+                                label="Reply"
+                                onClick={() => {
+                                  setReplyTo({
+                                    senderName: msg.senderName,
+                                    text: msg.text || msg.attachments?.[0]?.title || 'Attachment',
+                                  });
+                                  setActionMenuId(null);
+                                  composerRef.current?.focus();
+                                }}
+                              />
+                              {msg.text && !msg.isDeleted && (
+                                <MenuAction
+                                  icon={Copy}
+                                  label={copiedId === msg.id ? 'Copied' : 'Copy text'}
+                                  onClick={() => {
+                                    copyMessageText(msg);
+                                    setActionMenuId(null);
+                                  }}
+                                />
+                              )}
+                              {isMine && msg.text && !msg.isDeleted && (
+                                <MenuAction
+                                  icon={Edit3}
+                                  label="Edit"
+                                  onClick={() => {
+                                    setEditingMessage({ id: msg.id, text: msg.text });
+                                    setActionMenuId(null);
+                                  }}
+                                />
+                              )}
+                              {isMine && !msg.isDeleted && (
+                                <MenuAction
+                                  icon={Trash2}
+                                  label="Delete"
+                                  danger
+                                  onClick={() => {
+                                    if (activeChannel) deleteChatMessage(activeChannel.id, msg.id);
+                                    setActionMenuId(null);
+                                  }}
+                                />
+                              )}
+                            </div>
+                          </>
                         )}
 
                         {/* Display Reactions */}
                         {reactions.length > 0 && (
                           <div
-                            className={`flex flex-wrap gap-1 mt-0.5 ${
-                              isMine ? 'justify-end' : 'justify-start'
+                            className={`-mt-0.5 flex flex-wrap gap-1 ${
+                              isMine ? 'justify-end pr-1' : 'justify-start pl-1'
                             }`}
                           >
                             {reactions.map((r) => (
-                              <span
+                              <button
                                 key={r.emoji}
-                                title={`${r.count} reaction${r.count === 1 ? '' : 's'}`}
-                                className={`text-[10px] px-1.5 py-0.2 rounded-full shadow-xs border ${
-                                  r.mine ? 'bg-indigo-600/25 border-indigo-500/50 text-indigo-200' : 'bg-slate-800 border-slate-700 text-slate-200'
+                                type="button"
+                                onClick={() => handleAddReaction(msg.id, r.emoji)}
+                                title={`${r.count} reaction${r.count === 1 ? '' : 's'} — tap to toggle yours`}
+                                className={`rounded-full border px-1.5 py-0.5 text-[11px] shadow-xs transition hover:scale-105 ${
+                                  r.mine
+                                    ? 'border-indigo-500/50 bg-indigo-600/25 text-indigo-100'
+                                    : 'border-slate-700 bg-slate-800 text-slate-200'
                                 }`}
                               >
                                 {r.emoji} {r.count > 1 ? r.count : ''}
-                              </span>
+                              </button>
                             ))}
                           </div>
                         )}
@@ -1853,32 +2189,23 @@ export const DoubtChatSystem: React.FC = () => {
                 <div ref={messagesEndRef} />
               </div>
 
-              {hasNewMessages && (
-                <div role="status" className="text-center py-1 bg-slate-900">
-                  <button type="button" onClick={scrollToLatest} className="px-3 py-2 rounded-lg text-xs font-semibold text-blue-300">New messages — jump to latest</button>
-                </div>
-              )}
-              {/* Live typing presence (BroadcastChannel + Supabase Realtime) */}
-              {activeChannel && (typingPeers[activeChannel.id] || []).length > 0 && (
-                <div className="px-4 py-1.5 flex items-center gap-2 text-[10px] text-slate-400 border-t border-slate-800/80 bg-slate-950/60">
-                  <span className="flex items-end gap-0.5">
-                    <span className="w-1 h-1 rounded-full bg-indigo-400 animate-bounce" />
-                    <span className="w-1 h-1 rounded-full bg-indigo-400 animate-bounce [animation-delay:120ms]" />
-                    <span className="w-1 h-1 rounded-full bg-indigo-400 animate-bounce [animation-delay:240ms]" />
-                  </span>
-                  <span>
-                    {(() => {
-                      const peers = typingPeers[activeChannel.id] || [];
-                      if (peers.length === 1) return `${peers[0].name} is typing…`;
-                      if (peers.length === 2) return `${peers[0].name} and ${peers[1].name} are typing…`;
-                      return `${peers.length} people are typing…`;
-                    })()}
-                  </span>
-                </div>
-              )}
-
               {/* ================= INPUT FOOTER (WhatsApp / Insta Style) ================= */}
-              <div className="p-3 bg-slate-950 border-t border-slate-800 relative z-20 shrink-0">
+              <div className="relative z-20 shrink-0 border-t border-slate-800 bg-slate-950 px-2.5 pt-2.5 safe-area-pb sm:px-3 sm:pt-3">
+                {/* Jump-to-latest floats over the feed. It used to be a strip
+                    between the feed and the composer, which shoved the whole
+                    input bar down every time a message arrived while you were
+                    reading history. */}
+                {hasNewMessages && (
+                  <button
+                    type="button"
+                    onClick={scrollToLatest}
+                    aria-label="New messages — jump to latest"
+                    className="absolute -top-9 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 px-3 py-1.5 text-[11px] font-bold text-slate-100 shadow-xl transition hover:bg-slate-800"
+                  >
+                    <ChevronDown className="h-3.5 w-3.5 text-indigo-400" />
+                    <span>New messages</span>
+                  </button>
+                )}
                 {/* Mic unavailable notice — never pretend a recording happened */}
                 {micError && (
                   <div className="mb-2 p-2 rounded-xl bg-amber-950/50 border border-amber-500/40 text-amber-200 text-[11px] flex items-start gap-2">
@@ -1936,99 +2263,152 @@ export const DoubtChatSystem: React.FC = () => {
                     </div>
                   </div>
                 ) : (
-                  <form onSubmit={handleSend} className="flex items-center gap-2">
-                    {/* Attach Media Menu Trigger */}
-                    <button
-                      type="button"
-                      onClick={() => setIsAttachModalOpen(true)}
-                      className="p-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-indigo-400 transition"
-                      title="Attach Image, Video, File, Formula, Question"
-                      aria-label="Attach image, video, file, formula or question" // FIX(a7): icon-only control
-                    >
-                      <Paperclip className="w-4 h-4" />
-                    </button>
-
-                    {/* Emoji Picker Button */}
-                    <div className="relative">
-                      <button
-                        type="button"
-                        onClick={() => setShowEmojiPicker((prev) => !prev)}
-                        className="p-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-amber-400 transition"
-                        title="Add Emoji"
-                      >
-                        <Smile className="w-4 h-4" />
-                      </button>
-
-                      {/* Emoji Popup */}
-                      {showEmojiPicker && (
-                        <div className="absolute bottom-full left-0 mb-2 p-2 bg-slate-900 border border-slate-700 rounded-2xl shadow-xl flex gap-2 z-30">
-                          {['👍', '🔥', '💡', '✅', '❤️', '🤔', '❓', '📐', '🎯', '💯'].map((emoji) => (
-                            <button
-                              key={emoji}
-                              type="button"
-                              onClick={() => handleAddEmoji(emoji)}
-                              className="text-base hover:scale-125 transition-transform"
-                            >
-                              {emoji}
-                            </button>
-                          ))}
+                  <>
+                    {/* The message this one is replying to */}
+                    {replyTo && (
+                      <div className="mb-2 flex items-start gap-2 rounded-xl border-l-2 border-indigo-500 bg-slate-900 px-3 py-2">
+                        <Reply className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-400" />
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-[11px] font-bold text-indigo-300">
+                            Replying to {replyTo.senderName}
+                          </p>
+                          <p className="truncate text-[11px] text-slate-400">{replyTo.text}</p>
                         </div>
-                      )}
-                    </div>
-
-                    {/* Main Input Text Field */}
-                    <input
-                      id="message-text-input"
-                      aria-label="Message"
-                      type="text"
-                      maxLength={2000}
-                      placeholder="Type a doubt, question, or message..."
-                      value={inputText}
-                      onChange={(e) => {
-                        setInputText(e.target.value);
-                        if (activeChannel && e.target.value) notifyTyping(activeChannel.id);
-                      }}
-                      className="flex-1 py-2.5 px-4 bg-slate-900 border border-slate-800 rounded-full text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
-                    />
-
-                    {/* Voice Record or Send Button */}
-                    {inputText.trim() ? (
-                      <button
-                        id="send-message-btn"
-                        type="submit"
-                        className="p-2.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/30 transition transform active:scale-95"
-                        title="Send Message"
-                        // FIX(a5): icon-only control with no text node. `title` is
-                        // only a last-resort accessible name and is not reliably
-                        // exposed, so a screen reader could announce nothing but
-                        // "button". Same class as a1/a2 in ConnectAIAssistant.
-                        aria-label="Send message"
-                      >
-                        <Send className="w-4 h-4" />
-                      </button>
-                    ) : (
-                      <button
-                        id="record-voice-btn"
-                        type="button"
-                        onClick={startVoiceRecording}
-                        className="p-2.5 rounded-full bg-slate-900 hover:bg-rose-600 hover:text-white text-slate-400 transition transform active:scale-95 shadow-xs"
-                        title="Record Voice Note (uses microphone)"
-                        aria-label="Record voice note" // FIX(a6): icon-only control
-                      >
-                        <Mic className="w-4 h-4" />
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => setReplyTo(null)}
+                          aria-label="Cancel reply"
+                          className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
                     )}
-                  </form>
+
+                    <form onSubmit={handleSend} className="flex items-end gap-1.5 sm:gap-2">
+                      {/* Attach Media Menu Trigger */}
+                      <button
+                        type="button"
+                        onClick={() => setIsAttachModalOpen(true)}
+                        className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-slate-900 text-slate-400 transition hover:bg-slate-800 hover:text-indigo-400"
+                        title="Attach Image, Video, File, Formula, Question"
+                        aria-label="Attach image, video, file, formula or question" // FIX(a7): icon-only control
+                      >
+                        <Paperclip className="h-[18px] w-[18px]" />
+                      </button>
+
+                      {/* Emoji Picker Button */}
+                      <div className="relative shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => setShowEmojiPicker((prev) => !prev)}
+                          className="grid h-10 w-10 place-items-center rounded-full bg-slate-900 text-slate-400 transition hover:bg-slate-800 hover:text-amber-400"
+                          title="Add Emoji"
+                          aria-label="Add emoji"
+                          aria-expanded={showEmojiPicker}
+                        >
+                          <Smile className="h-[18px] w-[18px]" />
+                        </button>
+
+                        {/* Emoji Popup — a grid now; the old single row of ten
+                            overflowed a narrow phone and never closed itself. */}
+                        {showEmojiPicker && (
+                          <>
+                            <button
+                              type="button"
+                              aria-label="Close emoji picker"
+                              className="fixed inset-0 z-30 cursor-default"
+                              onClick={() => setShowEmojiPicker(false)}
+                            />
+                            <div className="chat-pop absolute bottom-full left-0 z-40 mb-2 w-[15.5rem] max-w-[calc(100vw-1.5rem)] rounded-2xl border border-slate-700 bg-slate-900 p-2 shadow-2xl">
+                              <div className="grid grid-cols-6 gap-1">
+                                {EMOJI_CHOICES.map((emoji) => (
+                                  <button
+                                    key={emoji}
+                                    type="button"
+                                    onClick={() => handleAddEmoji(emoji)}
+                                    className="grid h-9 w-9 place-items-center rounded-xl text-lg transition hover:scale-110 hover:bg-slate-800"
+                                  >
+                                    {emoji}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          </>
+                        )}
+                      </div>
+
+                      {/* Main Input — a real multi-line field: Enter sends,
+                          Shift+Enter adds a line, and it grows to ~4 lines. */}
+                      <div className="relative min-w-0 flex-1">
+                        <textarea
+                          id="message-text-input"
+                          aria-label="Message"
+                          ref={composerRef}
+                          rows={1}
+                          maxLength={2000}
+                          placeholder="Type a doubt, question, or message..."
+                          value={inputText}
+                          onChange={(e) => {
+                            setInputText(e.target.value);
+                            autosizeComposer();
+                            if (activeChannel && e.target.value) notifyTyping(activeChannel.id);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' && !e.shiftKey) {
+                              e.preventDefault();
+                              handleSend();
+                            }
+                            if (e.key === 'Escape' && replyTo) setReplyTo(null);
+                          }}
+                          className="custom-scrollbar max-h-32 min-h-[2.5rem] w-full resize-none rounded-2xl border border-slate-800 bg-slate-900 px-4 py-2.5 text-sm leading-relaxed text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                        />
+                        {inputText.length > 1800 && (
+                          <span className="absolute -top-2 right-3 rounded-full bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                            {2000 - inputText.length} left
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Voice Record or Send Button */}
+                      {inputText.trim() ? (
+                        <button
+                          id="send-message-btn"
+                          type="submit"
+                          className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-indigo-600 text-white shadow-md shadow-indigo-600/30 transition hover:bg-indigo-500 active:scale-95"
+                          title="Send Message"
+                          // FIX(a5): icon-only control with no text node. `title` is
+                          // only a last-resort accessible name and is not reliably
+                          // exposed, so a screen reader could announce nothing but
+                          // "button". Same class as a1/a2 in ConnectAIAssistant.
+                          aria-label="Send message"
+                        >
+                          <Send className="h-[18px] w-[18px]" />
+                        </button>
+                      ) : (
+                        <button
+                          id="record-voice-btn"
+                          type="button"
+                          onClick={startVoiceRecording}
+                          className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-slate-900 text-slate-400 shadow-xs transition hover:bg-rose-600 hover:text-white active:scale-95"
+                          title="Record Voice Note (uses microphone)"
+                          aria-label="Record voice note" // FIX(a6): icon-only control
+                        >
+                          <Mic className="h-[18px] w-[18px]" />
+                        </button>
+                      )}
+                    </form>
+                  </>
                 )}
               </div>
             </>
           ) : (
-            <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-slate-500">
-              <div className="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center mb-4">
-                <MessageSquare className="w-8 h-8 text-slate-600" />
+            <div className="chat-wallpaper flex flex-1 flex-col items-center justify-center p-8 text-center text-slate-500">
+              <div className="mb-4 grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-tr from-indigo-600/25 to-purple-600/20 ring-1 ring-inset ring-indigo-500/30">
+                <MessageSquare className="h-8 w-8 text-indigo-300" />
               </div>
-              <h3 className="text-sm font-bold text-slate-300 mb-1">Select a Conversation</h3>
-              <p className="text-xs text-slate-500 max-w-xs">
+              <h3 className="mb-1 text-sm font-bold text-slate-300">Select a Conversation</h3>
+              <p className="max-w-xs text-xs leading-relaxed text-slate-500">
                 Choose a chat from the left sidebar to start messaging.
               </p>
             </div>
@@ -2041,7 +2421,7 @@ export const DoubtChatSystem: React.FC = () => {
       {/* MODAL 1: Multimedia Attachment Form Modal */}
       {isAttachModalOpen && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl animate-in zoom-in-95 duration-150">
+          <div className="animate-scaleUp max-h-[90vh] overflow-y-auto custom-scrollbar bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between pb-2 border-b border-slate-800">
               <h3 className="text-sm font-black text-white flex items-center gap-2">
                 <Paperclip className="w-4 h-4 text-indigo-400" />
@@ -2060,7 +2440,7 @@ export const DoubtChatSystem: React.FC = () => {
             </div>
 
             {/* Attachment Type Chooser */}
-            <div className="grid grid-cols-5 gap-2">
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
               {([
                 { type: 'image', label: 'Photo/Img', icon: ImageIcon, color: 'text-sky-400 bg-sky-950/60' },
                 { type: 'video', label: 'Video Clip', icon: Video, color: 'text-indigo-400 bg-indigo-950/60' },

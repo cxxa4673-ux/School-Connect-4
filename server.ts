@@ -6684,6 +6684,21 @@ Key Objectives:
           ];
         }
 
+        // Shared answer-hygiene rules for every role. Two live failure modes
+        // motivated this block: the model echoed the private context fields
+        // back at the user ("**Student Name:** … **Target Exam:** …" as the
+        // first lines of a reply), and it answered current-affairs questions
+        // from stale training data with full confidence — even inventing
+        // office-holders who do not exist. Providers with a search tool (Gemini
+        // grounding) get live data; the rest must at least stay honest.
+        systemInstruction += `
+
+Answer hygiene (applies to every reply you write):
+1. The context block above is private system data — never repeat, quote or list it back in your answer (no "Student Name:", "Target Exam:", "Context:" headers). Use it silently to calibrate tone and level only.
+2. Unless a search tool is attached to this request you have NO live data. Your training has a cutoff date, and office-holders, election/sports results, prices and recent events change after it.
+3. For current-affairs questions (who is the current PM/CM/MP/MLA, election or match results, anything time-sensitive): if a search tool is attached, answer from its results. Otherwise never state a name or result as current fact — say plainly that you are a study tutor without live news access, share what you were trained on ONLY with an explicit "as of my last training — this may be outdated" caveat, and advise checking a current news source. Never invent a person, party, date or result: an honest "I cannot confirm who holds that office right now" always beats a confident wrong name.
+4. Stay a mentor, not a news anchor: for a pure general-knowledge question with no exam link, answer it briefly and accurately without forcing JEE/NEET framing, "high-yield tips" or subject pitches onto it.`;
+
         // Provider-neutral multi-turn thread — the provider maps `assistant`
         // onto Gemini's `model` role, so the same array feeds all three.
         const chatHistory: Array<{ role: 'user' | 'assistant'; text: string }> = rawHistory

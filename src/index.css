@@ -418,3 +418,40 @@ img, video, canvas, table {
   outline: 2px solid #3b82f6 !important;
   outline-offset: 3px;
 }
+
+/* Chat wallpaper ------------------------------------------------------------ *
+ * The message feed's dot grid used to be a hardcoded `#1e293b`, the one colour
+ * in the app that never followed the theme remap — in light mode it left dark
+ * navy specks floating on a pale background. Both the dots and the wash over
+ * the panel are tokens now, so the feed reads as a wallpaper in either theme.
+ */
+:root {
+  --chat-dot: #1e293b;
+  --chat-wash: rgb(2 6 23 / 0.4);
+}
+html.light {
+  --chat-dot: #c9d5e4;
+  --chat-wash: rgb(255 255 255 / 0.5);
+}
+
+@layer utilities {
+  .chat-wallpaper {
+    background-color: var(--chat-wash);
+    background-image: radial-gradient(var(--chat-dot) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  /* The feed and the channel list are the only scrollers on a chat screen:
+     keep their rubber-banding from dragging the page (and the navbar) with
+     them, which reads as the whole UI "wobbling" on a phone. */
+  .chat-scroll {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Message action sheets and pickers anchor to a bubble; they should never
+     inherit the feed's text selection colour or wrap mid-emoji. */
+  .chat-pop {
+    animation: scaleUp 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
