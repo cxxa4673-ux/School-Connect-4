@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo, useLayoutEffect } from 'react';
 import { useApp } from '../../context/AppContext';
-import { SubjectName, ChatChannelType, ChatAttachment } from '../../types';
-import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, History, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, AlertTriangle, MessageSquare } from 'lucide-react';
+import { SubjectName, ChatChannelType, ChatAttachment, ChatMessage } from '../../types';
+import { Search, Send, Paperclip, Edit3, Trash2, User, Users, Heart, GraduationCap, Circle as HelpCircle, CircleCheck as CheckCircle2, Lock, Plus, Image as ImageIcon, Code as Code2, FileText, Mic, Video, Phone, History, Smile, X, ArrowLeft, ChevronDown, ArrowRightLeft, Download, UserPlus, Play, School, Check, AlertTriangle, MessageSquare, MoreHorizontal, Reply, Copy } from 'lucide-react';
 import { AudioPlayerBubble } from './AudioPlayerBubble';
 import { MediaLightboxModal } from './MediaLightboxModal';
 import { refreshUploadUrl, uploadChatFile, validateUploadFile } from '../../services/uploadService';
@@ -21,6 +21,106 @@ import { isDevPanelEnabled } from '../../lib/devPanel';
 import { avatarSrc } from '../../lib/avatar';
 import { useCalls } from '../../context/CallContext';
 import { CallHistoryPanel } from './CallHistoryPanel';
+
+/* -------------------------------------------------------------------------- *
+ * Feed render model
+ *
+ * A transcript is not a flat list of identical rows. Two things make it read
+ * like a conversation: day dividers ("Today", "Yesterday", "12 Sep") and
+ * bursts — consecutive messages from the same sender share one avatar/name and
+ * sit close together, instead of every bubble repeating who sent it.
+ * -------------------------------------------------------------------------- */
+
+/** Five reactions offered on the hover bar and in the message action sheet. */
+const QUICK_REACTIONS = ['👍', '🔥', '💡', '❤️', '👏'];
+/** The composer's emoji panel (two rows of six). */
+const EMOJI_CHOICES = ['👍', '🔥', '💡', '✅', '❤️', '🤔', '❓', '📐', '🎯', '💯', '🙏', '😂'];
+/** Same sender within this window = one burst. */
+const BURST_GAP_MS = 5 * 60 * 1000;
+
+const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+
+/** "Today" / "Yesterday" / "12 Sep" — null when no real date is known. */
+const chatDayLabel = (iso?: string): string | null => {
+  if (!iso) return null;
+  const at = Date.parse(iso);
+  if (Number.isNaN(at)) return null;
+  const day = new Date(at);
+  const nights = Math.round((startOfDay(new Date()) - startOfDay(day)) / 86400000);
+  if (nights === 0) return 'Today';
+  if (nights === 1) return 'Yesterday';
+  const sameYear = day.getFullYear() === new Date().getFullYear();
+  return day.toLocaleDateString(undefined, {
+    day: 'numeric',
+    month: 'short',
+    ...(sameYear ? {} : { year: 'numeric' }),
+  });
+};
+
+type FeedReaction = { emoji: string; count: number; mine: boolean };
+type FeedItem =
+  | { kind: 'day'; key: string; label: string }
+  | {
+      kind: 'msg';
+      key: string;
+      msg: ChatMessage;
+      isMine: boolean;
+      /** First message of a burst: the one that carries the avatar and name. */
+      groupStart: boolean;
+      reactions: FeedReaction[];
+    };
+
+const buildFeedItems = (messages: ChatMessage[], myId: string): FeedItem[] => {
+  const out: FeedItem[] = [];
+  let lastDay = '';
+  let prev: ChatMessage | null = null;
+
+  for (const msg of messages) {
+    if (!msg) continue;
+    const day = chatDayLabel(msg.sentAtIso);
+    if (day && day !== lastDay) {
+      out.push({ kind: 'day', key: `day-${msg.id}`, label: day });
+      lastDay = day;
+      prev = null; // a new day always starts a new burst
+    }
+    const gap =
+      prev && msg.sentAtIso && prev.sentAtIso
+        ? Date.parse(msg.sentAtIso) - Date.parse(prev.sentAtIso)
+        : Number.NaN;
+    out.push({
+      kind: 'msg',
+      key: msg.id,
+      msg,
+      isMine: msg.senderId === myId,
+      groupStart: !prev || prev.senderId !== msg.senderId || (!Number.isNaN(gap) && gap > BURST_GAP_MS),
+      reactions: Object.entries(msg.reactions || {})
+        .filter(([, who]) => (who || []).length > 0)
+        .map(([emoji, who]) => ({ emoji, count: who.length, mine: who.includes(myId) })),
+    });
+    prev = msg;
+  }
+  return out;
+};
+
+/** One row of the message action sheet. */
+const MenuAction: React.FC<{
+  icon: React.ElementType;
+  label: string;
+  danger?: boolean;
+  onClick: () => void;
+}> = ({ icon: Icon, label, danger, onClick }) => (
+  <button
+    type="button"
+    role="menuitem"
+    onClick={onClick}
+    className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition ${
+      danger ? 'text-rose-300 hover:bg-rose-500/15 hover:text-rose-200' : 'text-slate-200 hover:bg-slate-800 hover:text-white'
+    }`}
+  >
+    <Icon className="h-3.5 w-3.5 shrink-0" />
+    <span>{label}</span>
+  </button>
+);
 
 export const DoubtChatSystem: React.FC = () => {
   const {
@@ -120,6 +220,19 @@ export const DoubtChatSystem: React.FC = () => {
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   // In-place edit of your own last message.
   const [editingMessage, setEditingMessage] = useState<{ id: string; text: string } | null>(null);
+
+  /**
+   * Message action sheet. The old edit/delete/reaction controls were
+   * `group-hover` only, which on a touch device means they never appear at all
+   * — a phone user had no way to react, reply, copy, edit or delete. The sheet
+   * opens from a long press on the bubble or from the ⋯ in its time row.
+   */
+  const [actionMenuId, setActionMenuId] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  /** The message the next send will quote (`chat_messages.reply_to`). */
+  const [replyTo, setReplyTo] = useState<{ senderName: string; text: string } | null>(null);
+  const longPressRef = useRef<number | null>(null);
+  const composerRef = useRef<HTMLTextAreaElement | null>(null);
 
   // Mobile navigation view toggle
   const [mobileChatView, setMobileChatView] = useState<'list' | 'chat'>('list');
@@ -235,6 +348,45 @@ export const DoubtChatSystem: React.FC = () => {
   }, [channels, activeChannelId, visibleChannels]);
 
   const currentMessages = activeChannel ? chatMessages[activeChannel.id] || [] : [];
+
+  /** Day dividers + message bursts (see buildFeedItems). */
+  const feedItems = useMemo(
+    () => buildFeedItems(currentMessages, currentUser.id),
+    [currentMessages, currentUser.id]
+  );
+
+  /**
+   * "…is typing" lives in the header subtitle now. It used to be a strip
+   * between the feed and the composer, so every time somebody started typing
+   * the whole composer jumped down by ~28px.
+   */
+  const typingPeersHere = activeChannel ? typingPeers[activeChannel.id] || [] : [];
+  const typingLabel =
+    typingPeersHere.length === 1
+      ? `${typingPeersHere[0].name} is typing…`
+      : typingPeersHere.length === 2
+      ? `${typingPeersHere[0].name} and ${typingPeersHere[1].name} are typing…`
+      : typingPeersHere.length > 2
+      ? `${typingPeersHere.length} people are typing…`
+      : null;
+
+  /** Opening lines offered when a conversation is still empty. */
+  const starterPrompts = useMemo(() => {
+    switch (activeChannel?.type) {
+      case 'student_teacher':
+        return ['I have a doubt in this topic', 'Could you share notes for this chapter?', 'When is the next doubt session?'];
+      case 'class_group':
+        return ['Has anyone solved the last assignment?', 'Sharing my notes for this chapter', 'When is the next test?'];
+      case 'peer_student':
+        return ['Hey! Want to revise together?', 'Did you solve the last PYQ?', 'Can you share your notes?'];
+      case 'parent_teacher':
+        return ['How is my child doing in this subject?', 'Please share the upcoming test dates', 'Is any homework pending?'];
+      case 'student_parent':
+        return ['Reached home safely', 'How was school today?', 'Please share your timetable'];
+      default:
+        return ['Hello!', 'Can we talk about the last test?'];
+    }
+  }, [activeChannel?.type]);
 
   /**
    * Start a real audio/video call with everyone else in this conversation.
@@ -423,12 +575,18 @@ export const DoubtChatSystem: React.FC = () => {
     if (e) e.preventDefault();
     if (!inputText.trim() || !activeChannel) return;
 
-    sendMessage(activeChannel.id, inputText.trim(), undefined, {
+    const doubtMeta = {
       isDoubt: activeChannel.type === 'student_teacher',
       subject: activeChannel.subject,
-    });
+    };
+    // The quote is only passed when there is one, so a plain message keeps the
+    // provider's 4-argument shape (pinned by chatReadingPosition.test.tsx).
+    if (replyTo) sendMessage(activeChannel.id, inputText.trim(), undefined, doubtMeta, replyTo);
+    else sendMessage(activeChannel.id, inputText.trim(), undefined, doubtMeta);
     setInputText('');
+    setReplyTo(null);
     setShowEmojiPicker(false);
+    autosizeComposer();
   };
 
   const handleSendVoiceNote = (): void => {
@@ -705,6 +863,36 @@ export const DoubtChatSystem: React.FC = () => {
 
   const handleAddEmoji = (emoji: string) => {
     setInputText((prev) => prev + emoji);
+    autosizeComposer();
+    composerRef.current?.focus();
+  };
+
+  /** Copy a message's text; the bubble says "Copied" for a moment. */
+  const copyMessageText = (msg: ChatMessage) => {
+    const text = msg.text || '';
+    if (!text) return;
+    const flash = () => {
+      setCopiedId(msg.id);
+      window.setTimeout(() => setCopiedId((cur) => (cur === msg.id ? null : cur)), 1400);
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(flash).catch(() => { /* clipboard blocked — no fake success */ });
+    }
+  };
+
+  /** Grow the composer with its content, up to ~4 lines. */
+  const autosizeComposer = () => {
+    const el = composerRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 132)}px`;
+  };
+
+  const clearLongPress = () => {
+    if (longPressRef.current !== null) {
+      window.clearTimeout(longPressRef.current);
+      longPressRef.current = null;
+    }
   };
 
   /**
@@ -720,6 +908,11 @@ export const DoubtChatSystem: React.FC = () => {
   // point from which messages are "new".
   useEffect(() => {
     if (activeChannel?.id) markChannelRead(activeChannel.id);
+    // Another conversation is another context: never carry a quote, a draft
+    // edit or an open action sheet across threads.
+    setReplyTo(null);
+    setEditingMessage(null);
+    setActionMenuId(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeChannel?.id]);
 
@@ -1332,7 +1525,7 @@ export const DoubtChatSystem: React.FC = () => {
         <div
           id="chat-main-column"
           className={`md:col-span-7 lg:col-span-8 flex flex-col min-h-0 h-full md:min-h-0 overflow-hidden bg-slate-900/60 ${
-            mobileChatView === 'list' ? 'hidden md:flex' : 'flex'
+            mobileChatView === 'list' ? 'hidden md:flex' : 'flex animate-slideLeft md:animate-none'
           }`}
         >
           {activeChannel ? (
@@ -1414,15 +1607,26 @@ export const DoubtChatSystem: React.FC = () => {
                       </span>
                       </>
                       )}
-                      <span className="text-slate-600 shrink-0">•</span>
-                      <span className="truncate">
-                        {activeChannel.subtitle ||
-                          (isPeerOnline(activeChannel)
-                            ? 'Active now'
-                            : chatMessages[activeChannel.id]?.length
-                            ? `Last message ${chatMessages[activeChannel.id][chatMessages[activeChannel.id].length - 1].timestamp || ''}`.trim()
-                            : 'No messages yet')}
-                      </span>
+                      <span className="shrink-0 text-slate-600">•</span>
+                      {typingLabel ? (
+                        <span className="flex min-w-0 items-center gap-1.5 font-bold text-indigo-300">
+                          <span className="flex items-end gap-0.5">
+                            <span className="h-1 w-1 animate-bounce rounded-full bg-indigo-400" />
+                            <span className="h-1 w-1 animate-bounce rounded-full bg-indigo-400 [animation-delay:120ms]" />
+                            <span className="h-1 w-1 animate-bounce rounded-full bg-indigo-400 [animation-delay:240ms]" />
+                          </span>
+                          <span className="truncate">{typingLabel}</span>
+                        </span>
+                      ) : (
+                        <span className="truncate">
+                          {activeChannel.subtitle ||
+                            (isPeerOnline(activeChannel)
+                              ? 'Active now'
+                              : chatMessages[activeChannel.id]?.length
+                              ? `Last message ${chatMessages[activeChannel.id][chatMessages[activeChannel.id].length - 1].timestamp || ''}`.trim()
+                              : 'No messages yet')}
+                        </span>
+                      )}
                     </p>
                   </div>
                 </div>
@@ -1525,48 +1729,123 @@ export const DoubtChatSystem: React.FC = () => {
                   </span>
                 </div>
 
-                {currentMessages.map((msg) => {
-                  const isMine = msg.senderId === currentUser.id;
-                  const reactions = Object.entries(msg.reactions || {})
-                    .filter(([, who]) => (who || []).length > 0)
-                    .map(([emoji, who]) => ({ emoji, count: who.length, mine: who.includes(currentUser.id) }));
+                {currentMessages.length === 0 && (
+                  <div className="mx-auto mt-3 w-full max-w-sm rounded-2xl border border-slate-800/80 bg-slate-900/80 p-5 text-center shadow-sm backdrop-blur-sm">
+                    <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-indigo-600/15 text-indigo-300">
+                      <MessageSquare className="h-6 w-6" />
+                    </div>
+                    <h4 className="text-sm font-bold text-white">No messages yet</h4>
+                    <p className="mx-auto mt-1 max-w-[17rem] text-xs leading-relaxed text-slate-400">
+                      {activeChannel.type === 'student_teacher'
+                        ? 'Ask your first doubt — it stays between you and this teacher.'
+                        : activeChannel.type === 'class_group'
+                        ? 'This is the batch group. Say hello or drop a doubt for everyone.'
+                        : activeChannel.type === 'peer_student'
+                        ? 'You are connected. Break the ice or plan a revision session.'
+                        : activeChannel.type === 'parent_teacher'
+                        ? 'Message this teacher about your child.'
+                        : 'Say hello — messages here stay between the two of you.'}
+                    </p>
+                    <div className="mt-3.5 flex flex-wrap justify-center gap-1.5">
+                      {starterPrompts.map((prompt) => (
+                        <button
+                          key={prompt}
+                          type="button"
+                          onClick={() => {
+                            setInputText(prompt);
+                            composerRef.current?.focus();
+                          }}
+                          className="rounded-full border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-indigo-500 hover:bg-indigo-600/15 hover:text-white"
+                        >
+                          {prompt}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {feedItems.map((item, index) => {
+                  if (item.kind === 'day') {
+                    return (
+                      <div key={item.key} className="sticky top-0 z-10 flex justify-center py-1.5">
+                        <span className="rounded-full border border-slate-700/70 bg-slate-900/90 px-3 py-1 text-[11px] font-bold text-slate-300 shadow-sm backdrop-blur-sm">
+                          {item.label}
+                        </span>
+                      </div>
+                    );
+                  }
+
+                  const { msg, isMine, groupStart, reactions } = item;
+                  const menuOpen = actionMenuId === msg.id;
 
                   return (
                     <div
-                      key={msg.id}
-                      className={`flex gap-2.5 max-w-[85%] sm:max-w-[75%] group relative ${
+                      key={item.key}
+                      className={`group relative flex max-w-[88%] gap-2 sm:max-w-[78%] lg:max-w-[70%] ${
                         isMine ? 'ml-auto flex-row-reverse' : ''
-                      }`}
+                      } ${index === 0 ? 'mt-1' : groupStart ? 'mt-3' : 'mt-1'}`}
                     >
-                      {/* Avatar */}
-                      <img
-                        src={msg.senderAvatar}
-                        alt={msg.senderName}
-                        className="hidden md:block w-8 h-8 self-start rounded-full object-cover border border-slate-700 shrink-0 mt-1"
-                        referrerPolicy="no-referrer"
-                      />
+                      {/* Avatar column — the other side only, and only on the first
+                          message of a burst (repeating it on every line is what made
+                          the thread look busy). */}
+                      {!isMine && (
+                        <div className="w-8 shrink-0 self-start">
+                          {groupStart && (
+                            <img
+                              src={avatarSrc(msg.senderAvatar) || PLACEHOLDER_IMAGE}
+                              alt={msg.senderName}
+                              className="h-8 w-8 rounded-full border border-slate-700/70 object-cover shadow-sm"
+                              referrerPolicy="no-referrer"
+                            />
+                          )}
+                        </div>
+                      )}
 
                       {/* Bubble with tail */}
-                      <div className="space-y-1 relative">
-                        {!isMine && (
-                          <div className="flex items-center gap-1.5 text-[10px] text-slate-400 px-1">
+                      <div className="relative flex min-w-0 flex-col gap-1">
+                        {!isMine && groupStart && (
+                          <div className="flex items-center gap-1.5 px-1 text-xs">
                             <span className="font-bold text-slate-200">{msg.senderName}</span>
-                            <span className="uppercase text-[8px] px-1 py-0.2 rounded bg-slate-800 text-indigo-300 font-mono">
+                            <span className="rounded-md bg-slate-800/90 px-1.5 py-0.5 text-[10px] font-semibold capitalize text-slate-400">
                               {msg.senderRole}
                             </span>
                           </div>
                         )}
 
                         <div
-                          className={`p-3.5 rounded-2xl text-xs leading-relaxed relative ${
+                          className={`relative px-3 py-2 text-sm leading-relaxed shadow-sm ${
                             isMine
-                              ? 'bg-indigo-600 text-white rounded-tr-none shadow-md shadow-indigo-600/20'
-                              : 'bg-slate-800/95 text-slate-100 border border-slate-700/80 rounded-tl-none shadow-md'
+                              ? `bg-indigo-600 text-white ${groupStart ? 'rounded-2xl rounded-tr-md' : 'rounded-2xl'}`
+                              : `border border-slate-700/70 bg-slate-800 text-slate-100 ${groupStart ? 'rounded-2xl rounded-tl-md' : 'rounded-2xl'}`
                           }`}
+                          onTouchStart={() => {
+                            clearLongPress();
+                            longPressRef.current = window.setTimeout(() => setActionMenuId(msg.id), 450);
+                          }}
+                          onTouchEnd={clearLongPress}
+                          onTouchMove={clearLongPress}
+                          onContextMenu={(e) => {
+                            e.preventDefault();
+                            setActionMenuId(menuOpen ? null : msg.id);
+                          }}
                         >
+                          {/* Quoted message when this one is a reply */}
+                          {msg.replyTo && (
+                            <div
+                              className={`mb-1.5 rounded-lg border-l-2 px-2 py-1 text-[11px] leading-snug ${
+                                isMine
+                                  ? 'border-indigo-200/80 bg-white/10 text-indigo-50'
+                                  : 'border-indigo-400 bg-slate-900/70 text-slate-300'
+                              }`}
+                            >
+                              <span className="block font-bold">{msg.replyTo.senderName}</span>
+                              <span className="block truncate opacity-90">{msg.replyTo.text}</span>
+                            </div>
+                          )}
+
                           {/* Text message */}
                           {msg.isDeleted ? (
-                            <p className="whitespace-pre-line text-[13px] italic text-slate-400/90">
+                            <p className="whitespace-pre-line text-sm italic text-slate-400/90">
                               This message was deleted.
                             </p>
                           ) : editingMessage?.id === msg.id ? (
@@ -1582,7 +1861,7 @@ export const DoubtChatSystem: React.FC = () => {
                                   }
                                   if (e.key === 'Escape') setEditingMessage(null);
                                 }}
-                                className="w-full text-[13px] px-2 py-1.5 rounded-lg bg-slate-950 border border-indigo-500/50 text-white focus:outline-none"
+                                className="w-full text-sm px-2 py-1.5 rounded-lg bg-slate-950 border border-indigo-500/50 text-white focus:outline-none"
                               />
                               <div className="flex items-center justify-end gap-1.5 text-[10px]">
                                 <button type="button" onClick={() => setEditingMessage(null)} className="text-slate-300 hover:text-white font-bold">
@@ -1603,12 +1882,12 @@ export const DoubtChatSystem: React.FC = () => {
                               </div>
                             </div>
                           ) : (
-                            msg.text && <p className="whitespace-pre-line text-[13px]">{msg.text}</p>
+                            msg.text && <p className="whitespace-pre-line break-words">{msg.text}</p>
                           )}
 
                           {/* Render Multimedia Attachments (a recalled message keeps nothing) */}
                           {!msg.isDeleted && msg.attachments && msg.attachments.length > 0 && (
-                            <div className="mt-2.5 space-y-2 border-t border-white/15 pt-2">
+                            <div className="mt-2 space-y-2 border-t border-black/10 pt-2 dark:border-white/15">
                               {msg.attachments.map((att) => {
                                 // 1. Audio Note
                                 if (att.type === 'audio') {
@@ -1765,26 +2044,17 @@ export const DoubtChatSystem: React.FC = () => {
                             </div>
                           )}
 
-                          {/* Message Time & Ticks */}
+                          {/* Message time, ticks and the actions trigger */}
                           <div
-                            className={`flex items-center gap-1 justify-end text-[9px] mt-1 ${
-                              isMine ? 'text-indigo-200' : 'text-slate-400'
+                            className={`mt-1 flex items-center gap-1.5 text-[11px] ${
+                              isMine ? 'justify-end text-indigo-100/90' : 'justify-start text-slate-400'
                             }`}
                           >
+                            {copiedId === msg.id && (
+                              <span className="font-bold text-emerald-400">Copied</span>
+                            )}
                             <span>{msg.timestamp}</span>
                             {msg.isEdited && <span className="italic opacity-80">(edited)</span>}
-                            {isMine && !msg.isDeleted && (
-                              <span className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity ml-1">
-                                {msg.text && (
-                                  <button type="button" title="Edit message" onClick={() => setEditingMessage({ id: msg.id, text: msg.text })} className="p-0.5 rounded hover:bg-white/15">
-                                    <Edit3 className="w-3 h-3" />
-                                  </button>
-                                )}
-                                <button type="button" title="Delete message" onClick={() => activeChannel && deleteChatMessage(activeChannel.id, msg.id)} className="p-0.5 rounded hover:bg-rose-500/25 text-rose-200">
-                                  <Trash2 className="w-3 h-3" />
-                                </button>
-                              </span>
-                            )}
                             {isMine &&
                               (failedSet.has(msg.id) ? (
                                 <span
@@ -1792,8 +2062,8 @@ export const DoubtChatSystem: React.FC = () => {
                                   title="Not delivered — this message never reached the server"
                                   aria-label="Not delivered"
                                 >
-                                  <AlertTriangle className="w-3 h-3 text-rose-300" />
-                                  <span className="text-[9px] font-bold uppercase tracking-wide">Not sent</span>
+                                  <AlertTriangle className="h-3.5 w-3.5 text-rose-300" />
+                                  <span className="text-[10px] font-bold uppercase tracking-wide">Not sent</span>
                                   <button
                                     type="button"
                                     onClick={retryChatSync}
@@ -1804,49 +2074,129 @@ export const DoubtChatSystem: React.FC = () => {
                                 </span>
                               ) : (
                                 <span title="Delivered to the server" aria-label="Delivered">
-                                  <Check className="w-3 h-3 text-emerald-300" />
+                                  <Check className="h-3.5 w-3.5 text-emerald-300" />
                                 </span>
                               ))}
+                            {!msg.isDeleted && (
+                              <button
+                                type="button"
+                                onClick={() => setActionMenuId(menuOpen ? null : msg.id)}
+                                aria-label="Message actions"
+                                title="Message actions"
+                                aria-haspopup="menu"
+                                aria-expanded={menuOpen}
+                                className={`rounded p-0.5 transition hover:bg-black/15 dark:hover:bg-white/20 ${
+                                  menuOpen ? 'opacity-100' : 'opacity-70 md:opacity-0 md:group-hover:opacity-100'
+                                }`}
+                              >
+                                <MoreHorizontal className="h-3.5 w-3.5" />
+                              </button>
+                            )}
                           </div>
                         </div>
 
-                        {/* Floating Quick Reaction Trigger (not on a recalled message) */}
-                        {!msg.isDeleted && (
-                        <div
-                          className={`opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 px-1 ${
-                            isMine ? 'justify-end' : 'justify-start'
-                          }`}
-                        >
-                          {['👍', '🔥', '💡', '❤️', '👏'].map((emoji) => (
+                        {/* Action sheet — long press on touch, ⋯ anywhere. Reactions,
+                            reply, copy and (on your own messages) edit/delete live
+                            here, so they exist on a phone too. */}
+                        {menuOpen && (
+                          <>
                             <button
-                              key={emoji}
                               type="button"
-                              onClick={() => handleAddReaction(msg.id, emoji)}
-                              className="text-xs hover:scale-125 transition-transform p-0.5 bg-slate-800/80 rounded-full"
+                              aria-label="Close message actions"
+                              className="fixed inset-0 z-40 cursor-default"
+                              onClick={() => setActionMenuId(null)}
+                            />
+                            <div
+                              role="menu"
+                              className={`chat-pop absolute bottom-full z-50 mb-1.5 w-60 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-slate-700 bg-slate-900 p-2 shadow-2xl ${
+                                isMine ? 'right-0' : 'left-0'
+                              }`}
                             >
-                              {emoji}
-                            </button>
-                          ))}
-                        </div>
+                              <div className="flex items-center justify-between gap-0.5 pb-1.5">
+                                {QUICK_REACTIONS.map((emoji) => (
+                                  <button
+                                    key={emoji}
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                      handleAddReaction(msg.id, emoji);
+                                      setActionMenuId(null);
+                                    }}
+                                    className="grid h-8 w-8 place-items-center rounded-full text-base transition hover:scale-110 hover:bg-slate-800"
+                                  >
+                                    {emoji}
+                                  </button>
+                                ))}
+                              </div>
+                              <div className="my-1 h-px bg-slate-800" />
+                              <MenuAction
+                                icon={Reply}
+                                label="Reply"
+                                onClick={() => {
+                                  setReplyTo({
+                                    senderName: msg.senderName,
+                                    text: msg.text || msg.attachments?.[0]?.title || 'Attachment',
+                                  });
+                                  setActionMenuId(null);
+                                  composerRef.current?.focus();
+                                }}
+                              />
+                              {msg.text && !msg.isDeleted && (
+                                <MenuAction
+                                  icon={Copy}
+                                  label={copiedId === msg.id ? 'Copied' : 'Copy text'}
+                                  onClick={() => {
+                                    copyMessageText(msg);
+                                    setActionMenuId(null);
+                                  }}
+                                />
+                              )}
+                              {isMine && msg.text && !msg.isDeleted && (
+                                <MenuAction
+                                  icon={Edit3}
+                                  label="Edit"
+                                  onClick={() => {
+                                    setEditingMessage({ id: msg.id, text: msg.text });
+                                    setActionMenuId(null);
+                                  }}
+                                />
+                              )}
+                              {isMine && !msg.isDeleted && (
+                                <MenuAction
+                                  icon={Trash2}
+                                  label="Delete"
+                                  danger
+                                  onClick={() => {
+                                    if (activeChannel) deleteChatMessage(activeChannel.id, msg.id);
+                                    setActionMenuId(null);
+                                  }}
+                                />
+                              )}
+                            </div>
+                          </>
                         )}
 
                         {/* Display Reactions */}
                         {reactions.length > 0 && (
                           <div
-                            className={`flex flex-wrap gap-1 mt-0.5 ${
-                              isMine ? 'justify-end' : 'justify-start'
+                            className={`-mt-0.5 flex flex-wrap gap-1 ${
+                              isMine ? 'justify-end pr-1' : 'justify-start pl-1'
                             }`}
                           >
                             {reactions.map((r) => (
-                              <span
+                              <button
                                 key={r.emoji}
-                                title={`${r.count} reaction${r.count === 1 ? '' : 's'}`}
-                                className={`text-[10px] px-1.5 py-0.2 rounded-full shadow-xs border ${
-                                  r.mine ? 'bg-indigo-600/25 border-indigo-500/50 text-indigo-200' : 'bg-slate-800 border-slate-700 text-slate-200'
+                                type="button"
+                                onClick={() => handleAddReaction(msg.id, r.emoji)}
+                                title={`${r.count} reaction${r.count === 1 ? '' : 's'} — tap to toggle yours`}
+                                className={`rounded-full border px-1.5 py-0.5 text-[11px] shadow-xs transition hover:scale-105 ${
+                                  r.mine
+                                    ? 'border-indigo-500/50 bg-indigo-600/25 text-indigo-100'
+                                    : 'border-slate-700 bg-slate-800 text-slate-200'
                                 }`}
                               >
                                 {r.emoji} {r.count > 1 ? r.count : ''}
-                              </span>
+                              </button>
                             ))}
                           </div>
                         )}
@@ -1857,32 +2207,23 @@ export const DoubtChatSystem: React.FC = () => {
                 <div ref={messagesEndRef} />
               </div>
 
-              {hasNewMessages && (
-                <div role="status" className="text-center py-1 bg-slate-900">
-                  <button type="button" onClick={scrollToLatest} className="px-3 py-2 rounded-lg text-xs font-semibold text-blue-300">New messages — jump to latest</button>
-                </div>
-              )}
-              {/* Live typing presence (BroadcastChannel + Supabase Realtime) */}
-              {activeChannel && (typingPeers[activeChannel.id] || []).length > 0 && (
-                <div className="px-4 py-1.5 flex items-center gap-2 text-[10px] text-slate-400 border-t border-slate-800/80 bg-slate-950/60">
-                  <span className="flex items-end gap-0.5">
-                    <span className="w-1 h-1 rounded-full bg-indigo-400 animate-bounce" />
-                    <span className="w-1 h-1 rounded-full bg-indigo-400 animate-bounce [animation-delay:120ms]" />
-                    <span className="w-1 h-1 rounded-full bg-indigo-400 animate-bounce [animation-delay:240ms]" />
-                  </span>
-                  <span>
-                    {(() => {
-                      const peers = typingPeers[activeChannel.id] || [];
-                      if (peers.length === 1) return `${peers[0].name} is typing…`;
-                      if (peers.length === 2) return `${peers[0].name} and ${peers[1].name} are typing…`;
-                      return `${peers.length} people are typing…`;
-                    })()}
-                  </span>
-                </div>
-              )}
-
               {/* ================= INPUT FOOTER (WhatsApp / Insta Style) ================= */}
-              <div className="p-3 bg-slate-950 border-t border-slate-800 relative z-20 shrink-0">
+              <div className="relative z-20 shrink-0 border-t border-slate-800 bg-slate-950 px-2.5 pt-2.5 safe-area-pb sm:px-3 sm:pt-3">
+                {/* Jump-to-latest floats over the feed. It used to be a strip
+                    between the feed and the composer, which shoved the whole
+                    input bar down every time a message arrived while you were
+                    reading history. */}
+                {hasNewMessages && (
+                  <button
+                    type="button"
+                    onClick={scrollToLatest}
+                    aria-label="New messages — jump to latest"
+                    className="absolute -top-9 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 px-3 py-1.5 text-[11px] font-bold text-slate-100 shadow-xl transition hover:bg-slate-800"
+                  >
+                    <ChevronDown className="h-3.5 w-3.5 text-indigo-400" />
+                    <span>New messages</span>
+                  </button>
+                )}
                 {/* Mic unavailable notice — never pretend a recording happened */}
                 {micError && (
                   <div className="mb-2 p-2 rounded-xl bg-amber-950/50 border border-amber-500/40 text-amber-200 text-[11px] flex items-start gap-2">
@@ -1940,89 +2281,142 @@ export const DoubtChatSystem: React.FC = () => {
                     </div>
                   </div>
                 ) : (
-                  <form onSubmit={handleSend} className="flex items-center gap-2">
-                    {/* Attach Media Menu Trigger */}
-                    <button
-                      type="button"
-                      onClick={() => setIsAttachModalOpen(true)}
-                      className="p-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-indigo-400 transition"
-                      title="Attach Image, Video, File, Formula, Question"
-                      aria-label="Attach image, video, file, formula or question" // FIX(a7): icon-only control
-                    >
-                      <Paperclip className="w-4 h-4" />
-                    </button>
-
-                    {/* Emoji Picker Button */}
-                    <div className="relative">
-                      <button
-                        type="button"
-                        onClick={() => setShowEmojiPicker((prev) => !prev)}
-                        className="p-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-amber-400 transition"
-                        title="Add Emoji"
-                      >
-                        <Smile className="w-4 h-4" />
-                      </button>
-
-                      {/* Emoji Popup */}
-                      {showEmojiPicker && (
-                        <div className="absolute bottom-full left-0 mb-2 p-2 bg-slate-900 border border-slate-700 rounded-2xl shadow-xl flex gap-2 z-30">
-                          {['👍', '🔥', '💡', '✅', '❤️', '🤔', '❓', '📐', '🎯', '💯'].map((emoji) => (
-                            <button
-                              key={emoji}
-                              type="button"
-                              onClick={() => handleAddEmoji(emoji)}
-                              className="text-base hover:scale-125 transition-transform"
-                            >
-                              {emoji}
-                            </button>
-                          ))}
+                  <>
+                    {/* The message this one is replying to */}
+                    {replyTo && (
+                      <div className="mb-2 flex items-start gap-2 rounded-xl border-l-2 border-indigo-500 bg-slate-900 px-3 py-2">
+                        <Reply className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-400" />
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-[11px] font-bold text-indigo-300">
+                            Replying to {replyTo.senderName}
+                          </p>
+                          <p className="truncate text-[11px] text-slate-400">{replyTo.text}</p>
                         </div>
-                      )}
-                    </div>
-
-                    {/* Main Input Text Field */}
-                    <input
-                      id="message-text-input"
-                      aria-label="Message"
-                      type="text"
-                      maxLength={2000}
-                      placeholder="Type a doubt, question, or message..."
-                      value={inputText}
-                      onChange={(e) => {
-                        setInputText(e.target.value);
-                        if (activeChannel && e.target.value) notifyTyping(activeChannel.id);
-                      }}
-                      className="flex-1 py-2.5 px-4 bg-slate-900 border border-slate-800 rounded-full text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
-                    />
-
-                    {/* Voice Record or Send Button */}
-                    {inputText.trim() ? (
-                      <button
-                        id="send-message-btn"
-                        type="submit"
-                        className="p-2.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/30 transition transform active:scale-95"
-                        title="Send Message"
-                        // FIX(a5): icon-only control with no text node. `title` is
-                        // only a last-resort accessible name and is not reliably
-                        // exposed, so a screen reader could announce nothing but
-                        // "button". Same class as a1/a2 in ConnectAIAssistant.
-                        aria-label="Send message"
-                      >
-                        <Send className="w-4 h-4" />
-                      </button>
-                    ) : (
-                      <button
-                        id="record-voice-btn"
-                        type="button"
-                        onClick={startVoiceRecording}
-                        className="p-2.5 rounded-full bg-slate-900 hover:bg-rose-600 hover:text-white text-slate-400 transition transform active:scale-95 shadow-xs"
-                        title="Record Voice Note (uses microphone)"
-                        aria-label="Record voice note" // FIX(a6): icon-only control
-                      >
-                        <Mic className="w-4 h-4" />
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => setReplyTo(null)}
+                          aria-label="Cancel reply"
+                          className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
                     )}
-                  </form>
+
+                    <form onSubmit={handleSend} className="flex items-end gap-1.5 sm:gap-2">
+                      {/* Attach Media Menu Trigger */}
+                      <button
+                        type="button"
+                        onClick={() => setIsAttachModalOpen(true)}
+                        className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-slate-900 text-slate-400 transition hover:bg-slate-800 hover:text-indigo-400"
+                        title="Attach Image, Video, File, Formula, Question"
+                        aria-label="Attach image, video, file, formula or question" // FIX(a7): icon-only control
+                      >
+                        <Paperclip className="h-[18px] w-[18px]" />
+                      </button>
+
+                      {/* Emoji Picker Button */}
+                      <div className="relative shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => setShowEmojiPicker((prev) => !prev)}
+                          className="grid h-10 w-10 place-items-center rounded-full bg-slate-900 text-slate-400 transition hover:bg-slate-800 hover:text-amber-400"
+                          title="Add Emoji"
+                          aria-label="Add emoji"
+                          aria-expanded={showEmojiPicker}
+                        >
+                          <Smile className="h-[18px] w-[18px]" />
+                        </button>
+
+                        {/* Emoji Popup — a grid now; the old single row of ten
+                            overflowed a narrow phone and never closed itself. */}
+                        {showEmojiPicker && (
+                          <>
+                            <button
+                              type="button"
+                              aria-label="Close emoji picker"
+                              className="fixed inset-0 z-30 cursor-default"
+                              onClick={() => setShowEmojiPicker(false)}
+                            />
+                            <div className="chat-pop absolute bottom-full left-0 z-40 mb-2 w-[15.5rem] max-w-[calc(100vw-1.5rem)] rounded-2xl border border-slate-700 bg-slate-900 p-2 shadow-2xl">
+                              <div className="grid grid-cols-6 gap-1">
+                                {EMOJI_CHOICES.map((emoji) => (
+                                  <button
+                                    key={emoji}
+                                    type="button"
+                                    onClick={() => handleAddEmoji(emoji)}
+                                    className="grid h-9 w-9 place-items-center rounded-xl text-lg transition hover:scale-110 hover:bg-slate-800"
+                                  >
+                                    {emoji}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          </>
+                        )}
+                      </div>
+
+                      {/* Main Input — a real multi-line field: Enter sends,
+                          Shift+Enter adds a line, and it grows to ~4 lines. */}
+                      <div className="relative min-w-0 flex-1">
+                        <textarea
+                          id="message-text-input"
+                          aria-label="Message"
+                          ref={composerRef}
+                          rows={1}
+                          maxLength={2000}
+                          placeholder="Type a doubt, question, or message..."
+                          value={inputText}
+                          onChange={(e) => {
+                            setInputText(e.target.value);
+                            autosizeComposer();
+                            if (activeChannel && e.target.value) notifyTyping(activeChannel.id);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' && !e.shiftKey) {
+                              e.preventDefault();
+                              handleSend();
+                            }
+                            if (e.key === 'Escape' && replyTo) setReplyTo(null);
+                          }}
+                          className="custom-scrollbar max-h-32 min-h-[2.5rem] w-full resize-none rounded-2xl border border-slate-800 bg-slate-900 px-4 py-2.5 text-sm leading-relaxed text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                        />
+                        {inputText.length > 1800 && (
+                          <span className="absolute -top-2 right-3 rounded-full bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                            {2000 - inputText.length} left
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Voice Record or Send Button */}
+                      {inputText.trim() ? (
+                        <button
+                          id="send-message-btn"
+                          type="submit"
+                          className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-indigo-600 text-white shadow-md shadow-indigo-600/30 transition hover:bg-indigo-500 active:scale-95"
+                          title="Send Message"
+                          // FIX(a5): icon-only control with no text node. `title` is
+                          // only a last-resort accessible name and is not reliably
+                          // exposed, so a screen reader could announce nothing but
+                          // "button". Same class as a1/a2 in ConnectAIAssistant.
+                          aria-label="Send message"
+                        >
+                          <Send className="h-[18px] w-[18px]" />
+                        </button>
+                      ) : (
+                        <button
+                          id="record-voice-btn"
+                          type="button"
+                          onClick={startVoiceRecording}
+                          className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-slate-900 text-slate-400 shadow-xs transition hover:bg-rose-600 hover:text-white active:scale-95"
+                          title="Record Voice Note (uses microphone)"
+                          aria-label="Record voice note" // FIX(a6): icon-only control
+                        >
+                          <Mic className="h-[18px] w-[18px]" />
+                        </button>
+                      )}
+                    </form>
+                  </>
                 )}
               </div>
             </>
