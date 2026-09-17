@@ -73,7 +73,7 @@ Settings → Environment Variables → add both → **Redeploy**. See
 - `docs/README.md` — index of every doc (start here)
 - `docs/ARCHITECTURE.md` — how everything fits together
 - `docs/AI_PROVIDER_CHAIN.md` — the AI provider fallback chain: Groq → Gemini
-  → NVIDIA (build.nvidia.com) → free.ai, how to add a key, and how to pick a model
+  → NVIDIA (build.nvidia.com) → free.ai; keys, ordering, and NVIDIA live-model tracking
 - `docs/AI_STUDY_TOOLS.md` — the AI Study Tools on the AI Tools page: prompt
   templates over free.ai's `/v1/chat/`, and how Subject/Level follow the student
 - `docs/INFRASTRUCTURE.md` — production setup for hosting, DB/auth, storage,
@@ -102,7 +102,10 @@ env) — leaving them unset disables the feature automatically.
 
 The AI routes use a fallback chain — Groq first, then Gemini, NVIDIA
 (build.nvidia.com), and free.ai — configured with `AI_PROVIDER_ORDER` in `.env`.
-See `docs/AI_PROVIDER_CHAIN.md`.
+For NVIDIA, `NVIDIA_MODEL=auto` selects a safe text-chat model from the live
+server-side catalogue; a pinned model is also automatically recovered once when
+NVIDIA retires it (unless `NVIDIA_AUTO_MODEL=false`). See
+`docs/AI_PROVIDER_CHAIN.md`.
 
 Before a production deploy, generate a **separate** API key per provider from a
 dedicated **production** project/key — do not reuse the dev/testing keys. If a dev key ever leaks, your production users will be

@@ -135,6 +135,10 @@ GROQ_MODEL=openai/gpt-oss-20b
 GEMINI_API_KEY=
 GEMINI_MODEL=gemini-3.7-flash
 NVIDIA_API_KEY=
+# Recommended: current safe text-chat model is discovered from NVIDIA's live catalogue.
+NVIDIA_MODEL=auto
+NVIDIA_AUTO_MODEL=true
+# NVIDIA_VISION_MODEL=  # optional and explicit; auto text models never receive images
 FREEAI_API_KEY=
 ```
 

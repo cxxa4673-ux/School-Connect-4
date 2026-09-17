@@ -23,7 +23,15 @@ GROQ_MODEL=openai/gpt-oss-20b
 # GROQ_VISION_MODEL=qwen/qwen3.8-27b
 
 NVIDIA_API_KEY=nvapi-xxxxxxxxxxxxxxxxxxxxx
-NVIDIA_MODEL=meta/llama-3.3-70b-instruct
+# Recommended: select a currently listed safe text-chat model automatically.
+NVIDIA_MODEL=auto
+# Pinned NVIDIA_MODEL values stay pinned while valid; this retries once with a
+# live catalogue model only after a model-specific 400, 404 or 410 retirement.
+NVIDIA_AUTO_MODEL=true
+# Per-instance model-catalogue cache (milliseconds; default 6 hours).
+NVIDIA_MODEL_REFRESH_MS=21600000
+# Optional and always explicit — only this model may receive image uploads.
+# NVIDIA_VISION_MODEL=meta/llama-3.2-90b-vision-instruct
 
 GEMINI_API_KEY=AIza...
 GEMINI_MODEL=gemini-3.7-flash
@@ -41,13 +49,17 @@ Phir server restart karo. Boot pe log me dikhega:
 ### Kaunsa NVIDIA model chunu? Pata nahi to yeh chalao
 
 ```bash
-node scripts/nvidia-models.mjs                      # aapki key se chalne wale sab chat models
-node scripts/nvidia-models.mjs --probe              # .env wala NVIDIA_MODEL live test karo
-node scripts/nvidia-models.mjs --probe deepseek-ai/deepseek-v3.1
+node scripts/nvidia-models.mjs                      # aapki key se available safe chat models
+node scripts/nvidia-models.mjs --probe              # auto mode me current suggested model; pinned mode me configured model test
+node scripts/nvidia-models.mjs --probe z-ai/glm-5.3-flash
 ```
 
-Script `https://integrate.api.nvidia.com/v1/models` se list laata hai, phir
-suggested model print karta hai — use `NVIDIA_MODEL=` me paste kar do.
+Script authenticated `https://integrate.api.nvidia.com/v1/models` catalogue se
+list laata hai aur unsafe endpoints (embedding, rerank, TTS, guard/safety,
+image/video/vision) ko chat suggestions se hata deta hai. **Recommended setup
+`NVIDIA_MODEL=auto` hai**: server live list se deterministic text-chat model
+chunta hai aur 6 hours ke liye cache karta hai. Exact model pin karna ho to
+`NVIDIA_MODEL=<id>` use karo; valid hone tak wahi use hoga.
 
 > Key kabhi bhi `VITE_`-prefix ke saath mat daalo. `VITE_NVIDIA_API_KEY` browser
 > bundle me chali jayegi aur koi bhi DevTools se copy kar sakta hai.
@@ -86,9 +98,12 @@ curl -s http://localhost:3000/api/ai/status | jq
   "chain": [
     { "name": "groq",   "configured": true, "model": "openai/gpt-oss-20b",           "vision": false },
     { "name": "gemini", "configured": true, "model": "gemini-3.7-flash",             "vision": true  },
-    { "name": "nvidia", "configured": true, "model": "meta/llama-3.3-70b-instruct",  "vision": false },
+    { "name": "nvidia", "configured": true, "model": "z-ai/glm-5.3-flash",          "vision": false },
     { "name": "freeai", "configured": true, "model": "qwen7b",                       "vision": false }
   ],
+  "nvidiaModelAuto": true,
+  "nvidiaAutoRecovery": true,
+  "nvidiaResolvedModel": "z-ai/glm-5.3-flash",
   "configuredButExcluded": [],
   "lastSuccessProvider": "groq",
   "lastError": { "groq": { "message": "groq 429: rate limited", "at": "2026-09-17T11:45:12.221Z" } }
@@ -98,6 +113,10 @@ curl -s http://localhost:3000/api/ai/status | jq
 Har AI response me `source` field bhi hota hai (`groq` / `gemini` / `nvidia` /
 `freeai` / `fallback`), to aapko pata chalega kisne jawab diya. `lastError` me
 provider ka aakhri error hota hai (keys redact kar ke) — debugging ke liye.
+`nvidiaModelAuto` means `NVIDIA_MODEL=auto`; `nvidiaAutoRecovery` says whether a
+pinned retired model may be replaced; and `nvidiaResolvedModel` is the cached
+safe model ID (or `null` until a catalogue lookup happens). These fields never
+contain a key.
 
 > `configuredButExcluded` mein koi naam aaye to uski key server mein hai, lekin
 > woh `AI_PROVIDER_ORDER` mein nahi hai aur chatbot usse call nahi karega. Misaal:
@@ -131,11 +150,21 @@ Route ko chhune ki zarurat nahi — chain automatically use karega.
   ya solutions nahi).
 - **Timeout:** `AI_TIMEOUT_MS` (default 45s) per provider. Ek hung provider
   request ko hang nahi kar sakta.
+- **NVIDIA model tracking:** `NVIDIA_MODEL=auto` pe server authenticated
+  `/v1/models` se only vetted text-chat candidates choose karta hai. Result
+  process memory me `NVIDIA_MODEL_REFRESH_MS` (default 6h) cache hota hai and
+  concurrent lookups deduplicate hote hain. Pinned model normal requests pe
+  bilkul respect hota hai; only model-specific 400/404/410 par, if
+  `NVIDIA_AUTO_MODEL=true`, live replacement se same request one time retry
+  hoti hai. 401/403/429 par lookup/replacement nahi hota. Account/key/quota
+  issue ko hide karna unsafe hoga.
 - **Images (vision):** Gemini hamesha image le sakta hai. Groq tabhi image
   le sakta hai jab `GROQ_VISION_MODEL` set ho (e.g. `qwen/qwen3.8-27b`), aur
-  NVIDIA tabhi jab `NVIDIA_VISION_MODEL` set ho. free.ai bilkul nahi. Ek
-  photo-question aisa provider ko nahi bheja jata jo use dekh hi nahi sakta —
-  warna jawab aise aata jaise usne photo dekh li ho.
+  NVIDIA tabhi jab `NVIDIA_VISION_MODEL` set ho. free.ai bilkul nahi. Auto
+  discovery **kabhi** vision model pick/use nahi karti; user image hamesha us
+  explicit `NVIDIA_VISION_MODEL` ko hi milti hai. Ek photo-question aisa
+  provider ko nahi bheja jata jo use dekh hi nahi sakta — warna jawab aise aata
+  jaise usne photo dekh li ho.
 - **JSON mode:** Groq aur NVIDIA ko `response_format: json_object` bheja jata
   hai; agar model 400 de to bina uske ek baar phir try hota hai (prompt me JSON
   mangna hai hi). Baaki providers ke liye reply se JSON object nikaal liya jata
@@ -172,10 +201,9 @@ Route ko chhune ki zarurat nahi — chain automatically use karega.
 | `groq 401` | Groq key galat/revoked hai. Groq Console se nayi server-side key banao. |
 | `groq 404` | `GROQ_MODEL` aapke project mein available nahi hai. Groq Models page / `/openai/v1/models` se enabled model choose karke redeploy karo. |
 | `groq 429` | Groq account ka rate limit/quota hit hua. Chain automatically Gemini, NVIDIA, phir free.ai par jaayegi. |
-| `nvidia 401` | Key galat/expired. build.nvidia.com pe nayi key banao. |
-| `nvidia 404` | Model naam galat hai ya retire ho gaya. `node scripts/nvidia-models.mjs` chalao. |
-| `nvidia 410` ("Gone") | Model EOL — e.g. `meta/llama-3.3-70b-instruct` 2026-08-26 ko retire hua. `node scripts/nvidia-models.mjs` se live model chuno, `NVIDIA_MODEL` update karo + redeploy. |
-| `nvidia 429` | Free tier rate limit. Gemini key daalo backup ke liye — automatic switch ho jayega. |
-| `nvidia 400` (JSON mode) | Handle ho gaya: bina JSON mode ke retry hota hai. |
+| `nvidia 401` / `403` | Key galat/expired ya account permission issue. Live model lookup intentionally nahi hota; build.nvidia.com pe key/account fix karo. |
+| `nvidia 404` / `410` ("Gone") | Pinned model invalid/retired. `NVIDIA_AUTO_MODEL=true` me server current text-chat model discover karke same request ek baar retry karega. Agar failure still aaye, `nvidiaResolvedModel`/`lastError` dekho and `node scripts/nvidia-models.mjs` chalao. |
+| `nvidia 429` | Free tier rate limit. Model replacement intentionally nahi hota; Gemini key daalo backup ke liye — chain automatically shift karegi. |
+| `nvidia 400` (JSON mode) | Handle ho gaya: bina JSON mode ke retry hota hai. Model-specific `not found` / `unavailable` 400 par auto recovery bhi apply hoti hai. |
 | `gemini 503` ("high demand") | Free-tier pe temporary load spike — kuch minute me thik hota hai; tab tak chain ka agla provider jawab deta hai. |
 | Bot purana/galat current-affairs jawab de raha hai | `lastSuccessProvider` dekho: `"groq"`, `"nvidia"` ya `"freeai"` ka matlab Gemini search-grounding nahi chala. Current-affairs ke liye order me Gemini aage karo. `"gemini"` pe bhi galat ho to check karo `GEMINI_ENABLE_SEARCH` false to nahi. |

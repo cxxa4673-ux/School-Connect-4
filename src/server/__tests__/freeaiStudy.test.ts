@@ -26,6 +26,8 @@ const ENV_KEYS = [
   'NVIDIA_API_KEY',
   'NVIDIA_MODEL',
   'NVIDIA_BASE_URL',
+  'NVIDIA_AUTO_MODEL',
+  'NVIDIA_MODEL_REFRESH_MS',
   'GEMINI_API_KEY',
   'FREEAI_API_KEY',
   'FREEAI_MODEL',
@@ -237,7 +239,7 @@ describe('provider chain (Groq → Gemini → NVIDIA → free.ai)', () => {
     expect(result.text).toContain('NVIDIA');
     expect(calls).toHaveLength(1);
     expect(calls[0].url).toBe(NVIDIA_URL);
-    expect(calls[0].body.model).toBe('meta/llama-3.3-70b-instruct');
+    expect(calls[0].body.model).toBe('z-ai/glm-5.3-flash');
     // The key is sent as a bearer token, never in the URL.
     expect(calls[0].headers.Authorization).toBe('Bearer nvapi-test-key');
     expect(calls[0].url).not.toContain('nvapi-test-key');
