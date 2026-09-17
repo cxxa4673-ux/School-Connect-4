@@ -3408,6 +3408,20 @@ BEGIN
 END;
 $$;
 
+-- FIXED by migration 030. This used to read
+--     FROM profiles t
+--     FULL JOIN profiles m ON m.id = NEW.moderator_id
+--    WHERE (NEW.teacher_id IS NOT NULL AND t.id = NEW.teacher_id)
+--       OR (NEW.teacher_id IS NULL AND m.id = NEW.moderator_id);
+-- Inside plpgsql `NEW.moderator_id` is a PARAMETER, not a column of `profiles t`,
+-- so that ON clause named only one relation: the FULL JOIN had no joinable
+-- condition at all. The first five executions of a plpgsql statement use a
+-- custom plan (nested loop, legal, but it stamped a moderator's channel with a
+-- random teacher's school); from the sixth, the generic plan raises
+--     ERROR: FULL JOIN is only supported with merge-joinable or hash-joinable
+--            join conditions
+-- which pinned the "Sync issue: chats" banner and switched chat persistence off.
+-- Two primary-key scalar sub-queries express the same rule with no join to plan.
 CREATE OR REPLACE FUNCTION public.stamp_channel_institution()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -3416,11 +3430,13 @@ AS $$
 DECLARE
   v_inst text;
 BEGIN
-  SELECT COALESCE(t.institution_id, m.institution_id) INTO v_inst
-    FROM profiles t
-    FULL JOIN profiles m ON m.id = NEW.moderator_id
-   WHERE (NEW.teacher_id IS NOT NULL AND t.id = NEW.teacher_id)
-      OR (NEW.teacher_id IS NULL AND m.id = NEW.moderator_id);
+  -- Owning school of a channel: the assigned teacher's, else the moderator's.
+  -- NULL is a real answer — a peer DM / doubt thread belongs to no school.
+  SELECT COALESCE(
+           (SELECT p.institution_id FROM profiles p WHERE p.id = NEW.teacher_id),
+           (SELECT p.institution_id FROM profiles p WHERE p.id = NEW.moderator_id)
+         )
+    INTO v_inst;
   NEW.institution_id := v_inst;
   RETURN NEW;
 END;
