@@ -213,13 +213,13 @@ app.disable('x-powered-by');
 
 // 2. Critical Environment Variable Check
 // AI providers answer in the order given by AI_PROVIDER_ORDER (default
-// nvidia,gemini,freeai). This notice is about the chain as a whole: with no key
+// groq,gemini,nvidia,freeai). This notice is about the chain as a whole: with no key
 // at all the AI endpoints answer from the data this app has recorded, and say so
 // when a number is not on file — they never invent one.
 if (!hasAnyAiProvider()) {
   console.info(
     `[Security Notice] No AI provider key is set (looked for ${aiProviderOrder()
-      .join(', ')} — NVIDIA_API_KEY / GEMINI_API_KEY / FREEAI_API_KEY). ` +
+      .join(', ')} — GROQ_API_KEY / GEMINI_API_KEY / NVIDIA_API_KEY / FREEAI_API_KEY). ` +
       'AI endpoints answer from the data this app has recorded, and say so when a number is not on file — they never invent one.'
   );
 } else {
@@ -822,7 +822,7 @@ app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Reques
 //
 // Routes no longer build a Gemini client themselves. They call
 // `generateWithFallback()` (src/server/aiProvider.ts), which tries the
-// configured chain — NVIDIA (build.nvidia.com) -> Gemini -> free.ai by default,
+// configured chain — Groq -> Gemini -> NVIDIA -> free.ai by default,
 // overridable with AI_PROVIDER_ORDER — and returns the first provider that
 // answers, or null when none can. Keys stay on the server; a route that gets
 // null uses its own honest local fallback instead of inventing content.
@@ -6460,7 +6460,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
 
     // Provider choice is no longer made here. The whole conversation goes
     // through `generateWithFallback()` below, which walks the chain
-    // NVIDIA -> Gemini -> free.ai (AI_PROVIDER_ORDER in .env) and keeps this
+    // Groq -> Gemini -> NVIDIA -> free.ai (AI_PROVIDER_ORDER in .env) and keeps this
     // route's persona, history and image handling for whichever one answers.
 
     const targetExam = sanitizeString(rawContext.targetExam || 'JEE Main', 50);
@@ -6709,7 +6709,7 @@ Answer hygiene (applies to every reply you write):
             text: String(t.text).slice(0, 2000),
           }));
 
-        // Walk the chain: NVIDIA (build.nvidia.com) -> Gemini -> free.ai, in
+        // Walk the chain: Groq -> Gemini -> NVIDIA -> free.ai, in
         // whatever order AI_PROVIDER_ORDER says. A provider that fails is
         // skipped; the route only sees whichever one actually answered.
         const result = await generateWithFallback({
@@ -7129,7 +7129,7 @@ Return ONLY valid JSON:
 Rules: 5-8 first-level mind-map branches, at most 3 children per branch, every label must be a real
 ${subject} concept from the ${examType} syllabus (formulae, laws, named reactions, theorems) — never filler like "Introduction".`;
 
-    // One call through the chain (NVIDIA -> Gemini -> free.ai by default): every
+    // One call through the chain (Groq -> Gemini -> NVIDIA -> free.ai by default): every
     // provider gets the same JSON prompt, the first answer that parses into
     // usable cards wins, and its name is reported back as `source`.
     if (hasAnyAiProvider()) {
@@ -7163,7 +7163,7 @@ ${subject} concept from the ${examType} syllabus (formulae, laws, named reaction
         'study-content',
         hasAnyAiProvider()
           ? 'A provider answered but returned no usable content.'
-          : 'No AI provider configured — add NVIDIA_API_KEY, GEMINI_API_KEY or FREEAI_API_KEY to .env.'
+          : 'No AI provider configured — add GROQ_API_KEY, GEMINI_API_KEY, NVIDIA_API_KEY or FREEAI_API_KEY to .env.'
       ),
     });
   } catch (err) {

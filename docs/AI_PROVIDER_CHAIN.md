@@ -1,17 +1,26 @@
-# AI provider chain — NVIDIA (build.nvidia.com) → Gemini → free.ai
+# AI provider chain — Groq → Gemini → NVIDIA (build.nvidia.com) → free.ai
 
-Short version (Hinglish): **ek key download nahi, teen keys ka chain.** Pehle
-NVIDIA ki key try hoti hai; agar woh fail ho (key expire, quota, model retire,
-network) to *same request* Gemini pe jaati hai, phir free.ai pe. App me kahin
-bhi "AI unavailable" nahi aata jab tak teeno fail na ho jayein.
+Short version (Hinglish): **ek key download nahi, four-provider chain.** Pehle
+Groq ki key try hoti hai; agar woh fail ho (key expire, quota, unavailable
+model, network) to *same request* Gemini, NVIDIA, phir free.ai pe jaati hai.
+App me kahin bhi "AI unavailable" nahi aata jab tak configured providers fail
+na ho jayein. Aap sirf teen providers use karna chahte hain to
+`AI_PROVIDER_ORDER` se kisi ek ko hata sakte hain.
 
 ---
 
 ## 1. Key daalo (`.env` me — server-side)
 
 ```env
-# Order: pehle NVIDIA, phir Gemini, phir free.ai  (default; badal sakte ho)
-AI_PROVIDER_ORDER=nvidia,gemini,freeai
+# Order: pehle Groq, phir Gemini, NVIDIA, phir free.ai (default; badal sakte ho)
+AI_PROVIDER_ORDER=groq,gemini,nvidia,freeai
+
+# Groq key sirf server environment me rakho (browser / VITE_ variable me nahi).
+GROQ_API_KEY=gsk_...
+# Apne Groq project me enabled koi model yahan set kar sakte ho.
+GROQ_MODEL=openai/gpt-oss-20b
+# Optional: uploaded images Groq se solve karne ke liye enabled vision model.
+# GROQ_VISION_MODEL=qwen/qwen3.8-27b
 
 NVIDIA_API_KEY=nvapi-xxxxxxxxxxxxxxxxxxxxx
 NVIDIA_MODEL=meta/llama-3.3-70b-instruct
@@ -26,7 +35,7 @@ FREEAI_MODEL=qwen7b
 Phir server restart karo. Boot pe log me dikhega:
 
 ```
-[AI] provider chain: nvidia -> gemini -> freeai | active: nvidia (meta/llama-3.3-70b-instruct)
+[AI] provider chain: groq -> gemini -> nvidia -> freeai | active: groq (openai/gpt-oss-20b)
 ```
 
 ### Kaunsa NVIDIA model chunu? Pata nahi to yeh chalao
@@ -51,10 +60,10 @@ suggested model print karta hai — use `NVIDIA_MODEL=` me paste kar do.
 
 | Value | Behaviour |
 | --- | --- |
-| `nvidia,gemini,freeai` | default — NVIDIA pehle |
-| `gemini,nvidia,freeai` | Gemini pehle, NVIDIA backup |
-| `gemini` | sirf Gemini (purana behaviour) |
-| `nvidia` | sirf NVIDIA |
+| `groq,gemini,nvidia,freeai` | default — Groq pehle |
+| `groq,gemini,freeai` | Groq pehle, Gemini backup, NVIDIA skip |
+| `gemini,groq,nvidia,freeai` | Gemini pehle (vision/search), Groq backup |
+| `groq` | sirf Groq |
 | `nvidia, gemini` (spaces) | spaces allowed hain |
 
 Galti se koi unknown naam (`geminn`) ya placeholder likh diya to wo silently
@@ -71,22 +80,29 @@ curl -s http://localhost:3000/api/ai/status | jq
 ```json
 {
   "configured": true,
-  "activeProvider": "nvidia",
-  "model": "meta/llama-3.3-70b-instruct",
-  "order": ["nvidia", "gemini", "freeai"],
+  "activeProvider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "order": ["groq", "gemini", "nvidia", "freeai"],
   "chain": [
-    { "name": "nvidia", "configured": true,  "model": "meta/llama-3.3-70b-instruct", "vision": false },
-    { "name": "gemini", "configured": true,  "model": "gemini-3.7-flash",            "vision": true  },
-    { "name": "freeai", "configured": false, "model": "qwen7b",                      "vision": false }
+    { "name": "groq",   "configured": true, "model": "openai/gpt-oss-20b",           "vision": false },
+    { "name": "gemini", "configured": true, "model": "gemini-3.7-flash",             "vision": true  },
+    { "name": "nvidia", "configured": true, "model": "meta/llama-3.3-70b-instruct",  "vision": false },
+    { "name": "freeai", "configured": true, "model": "qwen7b",                       "vision": false }
   ],
-  "lastSuccessProvider": "nvidia",
-  "lastError": { "nvidia": { "message": "nvidia 429: rate limited", "at": "2026-09-10T11:45:12.221Z" } }
+  "configuredButExcluded": [],
+  "lastSuccessProvider": "groq",
+  "lastError": { "groq": { "message": "groq 429: rate limited", "at": "2026-09-17T11:45:12.221Z" } }
 }
 ```
 
-Har AI response me `source` field bhi hota hai (`nvidia` / `gemini` / `freeai` /
-`fallback`), to aapko pata chalega kisne jawab diya. `lastError` me provider ka
-aakhri error hota hai (keys redact kar ke) — debugging ke liye.
+Har AI response me `source` field bhi hota hai (`groq` / `gemini` / `nvidia` /
+`freeai` / `fallback`), to aapko pata chalega kisne jawab diya. `lastError` me
+provider ka aakhri error hota hai (keys redact kar ke) — debugging ke liye.
+
+> `configuredButExcluded` mein koi naam aaye to uski key server mein hai, lekin
+> woh `AI_PROVIDER_ORDER` mein nahi hai aur chatbot usse call nahi karega. Misaal:
+> `GROQ_API_KEY` add karne ke baad old order `gemini,freeai` chhodna nahi — use
+> `groq,gemini,nvidia,freeai` (ya desired order) se replace karna hai.
 
 ---
 
@@ -115,14 +131,15 @@ Route ko chhune ki zarurat nahi — chain automatically use karega.
   ya solutions nahi).
 - **Timeout:** `AI_TIMEOUT_MS` (default 45s) per provider. Ek hung provider
   request ko hang nahi kar sakta.
-- **Images (vision):** Gemini hamesha image le sakta hai. NVIDIA tabhi jab
-  `NVIDIA_VISION_MODEL` set ho (e.g. `meta/llama-3.2-90b-vision-instruct`).
-  free.ai bilkul nahi. Ek photo-question aisa provider ko nahi bheja jata jo
-  use dekh hi nahi sakta — warna jawab aise aata jaise usne photo dekh li ho.
-- **JSON mode:** NVIDIA ko `response_format: json_object` bheja jata hai; agar
-  model 400 de to bina uske ek baar phir try hota hai (prompt me JSON mangna
-  hai hi). Baaki providers ke liye reply se JSON object nikaal liya jata hai
-  (`tightenJson()`), chahe model ne ```` ```json ```` fence ya "Here is the
+- **Images (vision):** Gemini hamesha image le sakta hai. Groq tabhi image
+  le sakta hai jab `GROQ_VISION_MODEL` set ho (e.g. `qwen/qwen3.8-27b`), aur
+  NVIDIA tabhi jab `NVIDIA_VISION_MODEL` set ho. free.ai bilkul nahi. Ek
+  photo-question aisa provider ko nahi bheja jata jo use dekh hi nahi sakta —
+  warna jawab aise aata jaise usne photo dekh li ho.
+- **JSON mode:** Groq aur NVIDIA ko `response_format: json_object` bheja jata
+  hai; agar model 400 de to bina uske ek baar phir try hota hai (prompt me JSON
+  mangna hai hi). Baaki providers ke liye reply se JSON object nikaal liya jata
+  hai (`tightenJson()`), chahe model ne ```` ```json ```` fence ya "Here is the
   JSON:" prose laga di ho.
 - **Live data (search grounding):** free-form chat turns pe Gemini ka
   `google_search` tool attach hota hai (default ON; `GEMINI_ENABLE_SEARCH=false`
@@ -131,16 +148,17 @@ Route ko chhune ki zarurat nahi — chain automatically use karega.
   reject kare (400) to server ek baar bina grounding ke khud retry karta hai.
   JSON-mode analysis calls kabhi ground nahi hoti — wo app ke apne recorded
   data pe chalti hain.
-- **Bina-grounding wale providers (NVIDIA / free.ai):** inke paas search tool
-  nahi hai, isliye chat persona me saaf rule hai — private context block jawab
-  me repeat nahi karna, aur time-sensitive facts (office-holder, result, price)
-  ya to "as of my training — outdated ho sakta hai" caveat ke saath dena ya
-  saaf mana karna. Naam/tareekh invent karna forbidden hai.
-- **Token cap:** per-user daily token cap ab NVIDIA ke `usage.total_tokens` aur
-  Gemini ke `usageMetadata.totalTokenCount` dono se count hota hai.
+- **Bina-grounding wale providers (Groq / NVIDIA / free.ai):** inke paas app
+  ka Gemini Google Search grounding tool nahi hai, isliye chat persona me saaf
+  rule hai — private context block jawab me repeat nahi karna, aur time-sensitive
+  facts (office-holder, result, price) ya to "as of my training — outdated ho
+  sakta hai" caveat ke saath dena ya saaf mana karna. Naam/tareekh invent karna
+  forbidden hai.
+- **Token cap:** per-user daily token cap Groq/NVIDIA ke `usage.total_tokens`
+  aur Gemini ke `usageMetadata.totalTokenCount` se count hota hai.
 - **Security:** keys sirf `process.env` se padhi jaati hain, kabhi return nahi
-  hoti. `/api/ai/status` error messages me se `nvapi-…` / `AIza…` / `Bearer …`
-  redact kar diya jata hai.
+  hoti. `/api/ai/status` error messages me se `gsk_…` / `nvapi-…` / `AIza…` /
+  `Bearer …` redact kar diya jata hai.
 
 ---
 
@@ -149,11 +167,15 @@ Route ko chhune ki zarurat nahi — chain automatically use karega.
 | Symptom | Kya karein |
 | --- | --- |
 | `activeProvider: null` | Koi key nahi mili. `.env` me key daalo, server restart karo. |
-| Chat me `source: "fallback"` | Teeno providers fail ho gaye. `/api/ai/status` ka `lastError` dekho. |
+| Chat me `source: "fallback"` | Saare configured providers fail ho gaye. `/api/ai/status` ka `lastError` dekho. |
+| `configuredButExcluded: ["groq"]` | Groq key hai, par old `AI_PROVIDER_ORDER` mein `groq` nahi. Order ko `groq,gemini,nvidia,freeai` (ya apni priority) set karke redeploy karo. |
+| `groq 401` | Groq key galat/revoked hai. Groq Console se nayi server-side key banao. |
+| `groq 404` | `GROQ_MODEL` aapke project mein available nahi hai. Groq Models page / `/openai/v1/models` se enabled model choose karke redeploy karo. |
+| `groq 429` | Groq account ka rate limit/quota hit hua. Chain automatically Gemini, NVIDIA, phir free.ai par jaayegi. |
 | `nvidia 401` | Key galat/expired. build.nvidia.com pe nayi key banao. |
 | `nvidia 404` | Model naam galat hai ya retire ho gaya. `node scripts/nvidia-models.mjs` chalao. |
 | `nvidia 410` ("Gone") | Model EOL — e.g. `meta/llama-3.3-70b-instruct` 2026-08-26 ko retire hua. `node scripts/nvidia-models.mjs` se live model chuno, `NVIDIA_MODEL` update karo + redeploy. |
 | `nvidia 429` | Free tier rate limit. Gemini key daalo backup ke liye — automatic switch ho jayega. |
 | `nvidia 400` (JSON mode) | Handle ho gaya: bina JSON mode ke retry hota hai. |
 | `gemini 503` ("high demand") | Free-tier pe temporary load spike — kuch minute me thik hota hai; tab tak chain ka agla provider jawab deta hai. |
-| Bot purana/galat current-affairs jawab de raha hai | `lastSuccessProvider` dekho: `"freeai"` matlab chhota model jawab de raha (qwen7b hallucinate karta hai) — order me gemini aage karo. `"gemini"` pe bhi galat ho to check karo `GEMINI_ENABLE_SEARCH` false to nahi. |
+| Bot purana/galat current-affairs jawab de raha hai | `lastSuccessProvider` dekho: `"groq"`, `"nvidia"` ya `"freeai"` ka matlab Gemini search-grounding nahi chala. Current-affairs ke liye order me Gemini aage karo. `"gemini"` pe bhi galat ho to check karo `GEMINI_ENABLE_SEARCH` false to nahi. |

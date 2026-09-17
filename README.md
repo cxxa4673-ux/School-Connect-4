@@ -72,8 +72,8 @@ Settings → Environment Variables → add both → **Redeploy**. See
 - `supabase/migrations/` — Postgres schema + RLS
 - `docs/README.md` — index of every doc (start here)
 - `docs/ARCHITECTURE.md` — how everything fits together
-- `docs/AI_PROVIDER_CHAIN.md` — the AI provider fallback chain: NVIDIA
-  (build.nvidia.com) → Gemini → free.ai, how to add a key, and how to pick a model
+- `docs/AI_PROVIDER_CHAIN.md` — the AI provider fallback chain: Groq → Gemini
+  → NVIDIA (build.nvidia.com) → free.ai, how to add a key, and how to pick a model
 - `docs/AI_STUDY_TOOLS.md` — the AI Study Tools on the AI Tools page: prompt
   templates over free.ai's `/v1/chat/`, and how Subject/Level follow the student
 - `docs/INFRASTRUCTURE.md` — production setup for hosting, DB/auth, storage,
@@ -100,9 +100,9 @@ env) — leaving them unset disables the feature automatically.
 
 ### Dev vs Production API keys (IMPORTANT)
 
-The AI routes use a fallback chain — NVIDIA (build.nvidia.com) first, then
-Gemini, then free.ai — configured with `AI_PROVIDER_ORDER` in `.env`. See
-`docs/AI_PROVIDER_CHAIN.md`.
+The AI routes use a fallback chain — Groq first, then Gemini, NVIDIA
+(build.nvidia.com), and free.ai — configured with `AI_PROVIDER_ORDER` in `.env`.
+See `docs/AI_PROVIDER_CHAIN.md`.
 
 Before a production deploy, generate a **separate** API key per provider from a
 dedicated **production** project/key — do not reuse the dev/testing keys. If a dev key ever leaks, your production users will be

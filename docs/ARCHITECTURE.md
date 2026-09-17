@@ -15,7 +15,7 @@
 | State | One provider: `src/context/AppContext.tsx` |
 | API | Express 4 inside `server.ts` (dev server + production server + Vercel function) |
 | Data | Supabase (Postgres + Auth + Storage), with a localStorage-only fallback |
-| AI | Server-side provider chain: NVIDIA → Gemini → free.ai |
+| AI | Server-side provider chain: Groq → Gemini → NVIDIA → free.ai |
 | Charts / extras | `recharts`, `motion`, `lucide-react`, `katex`, `jspdf`, `canvas-confetti` |
 | Tests | Vitest + Testing Library (jsdom) |
 
@@ -155,7 +155,7 @@ production: the `/api/dev-login` route is gated by `!IS_PROD` *and* by
 
 ## 7. AI layer
 
-- Chain configured by `AI_PROVIDER_ORDER`, default `nvidia,gemini,freeai`
+- Chain configured by `AI_PROVIDER_ORDER`, default `groq,gemini,nvidia,freeai`
   (`src/server/aiProvider.ts`). Keys are server-side only.
 - Routes: `/api/ai/chat`, `explain-question`, `weakness-analysis`,
   `progress-report`, `smart-revision`, `study-content`, `/api/ai/status`, plus

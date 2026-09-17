@@ -47,7 +47,7 @@ Two env vars exist specifically because serverless runs many isolated instances:
 | Firebase | `VITE_FIREBASE_*`, `FIREBASE_PROJECT_ID`, `FIREBASE_PRIVATE_KEY`, `GOOGLE_OAUTH_CLIENT_ID` | For Google-fallback + phone auth | Google/phone routes report "not configured" |
 | Email | `EMAIL_PROVIDER`, `EMAIL_API_KEY`, `EMAIL_FROM_EMAIL`, `SMTP_*` | For email OTP | Falls back to Supabase mailer (see §3) |
 | SMS | `TWILIO_*` or `TWOFACTOR_*`, `PHONE_OTP_PROVIDER` | For India mobile OTP | Mobile OTP channel unavailable |
-| AI | `AI_PROVIDER_ORDER`, `NVIDIA_API_KEY`, `GEMINI_API_KEY`, `FREEAI_API_KEY` | Optional | AI answers from recorded data + says so, never invents |
+| AI | `AI_PROVIDER_ORDER`, `GROQ_API_KEY`, `NVIDIA_API_KEY`, `GEMINI_API_KEY`, `FREEAI_API_KEY` | Optional | AI answers from recorded data + says so, never invents |
 | Uploads | `UPLOAD_MAX_SIZE_MB`, `SUPABASE_STORAGE_BUCKET` | Optional | Defaults apply |
 | Observability | `SENTRY_DSN`, `VITE_SENTRY_DSN` | Optional | No error tracking |
 | Dev-only | `DEV_TEST_EMAIL`, `DEV_TEST_PASSWORD`, dev-panel flags | **Never in prod** | Leave unset → feature self-disables |

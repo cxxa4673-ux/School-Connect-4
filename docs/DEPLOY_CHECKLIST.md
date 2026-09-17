@@ -128,12 +128,19 @@ Without this, the API will reject requests coming from the live domain.
 ### AI (study tools / doubt chat)
 
 ```env
+# Chat uses this order; remove/reorder names only when intentional.
+AI_PROVIDER_ORDER=groq,gemini,nvidia,freeai
+GROQ_API_KEY=
+GROQ_MODEL=openai/gpt-oss-20b
 GEMINI_API_KEY=
 GEMINI_MODEL=gemini-3.7-flash
+NVIDIA_API_KEY=
 FREEAI_API_KEY=
 ```
 
-Add whichever key you have here. Without a valid key, AI tools honestly report
+Add whichever key you have here. A provider whose key is set but whose name is
+missing from `AI_PROVIDER_ORDER` is not called; `/api/ai/status` reports it in
+`configuredButExcluded`. Without a valid in-chain key, AI tools honestly report
 that no provider is configured.
 
 ### Recommended for serverless OTP consistency

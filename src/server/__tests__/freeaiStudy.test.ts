@@ -12,7 +12,7 @@ import {
 
 /**
  * The study tools are prompt templates over the standard provider chain
- * (NVIDIA → Gemini → free.ai by default). What matters here: the client and
+ * (Groq → Gemini → NVIDIA → free.ai by default). What matters here: the client and
  * server catalogues must not drift, the prompt must carry the STUDENT's own
  * subject/level (never a hardcoded list), a failure — or an exhausted quota —
  * shifts to the next provider automatically, and a small model's messy JSON
@@ -224,7 +224,7 @@ describe('JSON cleanup', () => {
   });
 });
 
-describe('provider chain (NVIDIA → Gemini → free.ai)', () => {
+describe('provider chain (Groq → Gemini → NVIDIA → free.ai)', () => {
   it('uses NVIDIA first when every key is configured', async () => {
     process.env.NVIDIA_API_KEY = 'nvapi-test-key';
     const calls = stubChain(() =>

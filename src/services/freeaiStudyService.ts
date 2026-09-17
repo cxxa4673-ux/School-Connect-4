@@ -12,7 +12,7 @@
  * src/lib/__tests__/devTextHidden.test.tsx aur rawErrorRender.test.tsx pakad lenge.
  */
 // Client wrapper for the server's AI Study Tools endpoint (POST /api/freeai/study).
-// The server answers through its provider chain (NVIDIA → Gemini → free.ai);
+// The server answers through its provider chain (Groq → Gemini → NVIDIA → free.ai);
 // keys never reach the browser — this only calls a same-origin route.
 
 import { authorizedFetch, explainAuthFailure } from './serverAuth';

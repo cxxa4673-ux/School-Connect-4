@@ -1,5 +1,5 @@
 /**
- * One AI interface, three providers, automatic fallback.
+ * One AI interface, four providers, automatic fallback.
  *
  * Why this file exists
  * --------------------
@@ -15,14 +15,15 @@
  *
  * The chain (default, configurable):
  *
- *     1. nvidia  — build.nvidia.com  (NVIDIA_API_KEY, OpenAI-compatible)
- *     2. gemini  — Google AI Studio  (GEMINI_API_KEY, @google/genai)
- *     3. freeai  — api.free.ai       (FREEAI_API_KEY)
+ *     1. groq    — GroqCloud           (GROQ_API_KEY, OpenAI-compatible)
+ *     2. gemini  — Google AI Studio    (GEMINI_API_KEY, @google/genai)
+ *     3. nvidia  — build.nvidia.com    (NVIDIA_API_KEY, OpenAI-compatible)
+ *     4. freeai  — api.free.ai         (FREEAI_API_KEY)
  *
- * Set `AI_PROVIDER_ORDER=gemini,nvidia,freeai` (or any subset/order) in `.env`
- * to change it — no code change needed. Providers without a key are skipped,
- * and a provider that errors is skipped for that request (the next one is
- * tried), never surfaced to the student as a 500.
+ * Set `AI_PROVIDER_ORDER=groq,gemini,nvidia,freeai` (or any subset/order) in
+ * `.env` to change it — no code change needed. Providers without a key are
+ * skipped, and a provider that errors is skipped for that request (the next one
+ * is tried), never surfaced to the student as a 500.
  *
  * SECURITY: keys are read from `process.env` on the server only. Nothing from
  * this file may be imported into browser code, and no key is ever returned by
@@ -36,7 +37,7 @@
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { envValue } from '../lib/envValue';
 
-export type AiProviderName = 'nvidia' | 'gemini' | 'freeai';
+export type AiProviderName = 'groq' | 'nvidia' | 'gemini' | 'freeai';
 
 /** A conversation turn in provider-neutral form. */
 export interface AiTurn {
@@ -79,6 +80,7 @@ export interface AiResult {
 }
 
 interface ProviderConfig {
+  groq: { key: string; base: string; model: string; visionModel: string };
   nvidia: { key: string; base: string; model: string; visionModel: string };
   gemini: { key: string; model: string; enableSearch: boolean };
   freeai: { key: string; base: string; model: string };
@@ -86,6 +88,10 @@ interface ProviderConfig {
   order: AiProviderName[];
 }
 
+const DEFAULT_GROQ_BASE = 'https://api.groq.com/openai/v1';
+// A production Groq model with a developer-plan rate limit. Deployments may
+// override it with any model that is enabled for their Groq project.
+const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-20b';
 const DEFAULT_NVIDIA_BASE = 'https://integrate.api.nvidia.com/v1';
 const DEFAULT_NVIDIA_MODEL = 'meta/llama-3.3-70b-instruct';
 // Kept identical to `server.ts`'s GEMINI_MODEL default: adding a provider must
@@ -93,8 +99,8 @@ const DEFAULT_NVIDIA_MODEL = 'meta/llama-3.3-70b-instruct';
 const DEFAULT_GEMINI_MODEL = 'gemini-3.7-flash';
 const DEFAULT_FREEAI_BASE = 'https://api.free.ai';
 const DEFAULT_FREEAI_MODEL = 'qwen7b';
-const DEFAULT_ORDER: AiProviderName[] = ['nvidia', 'gemini', 'freeai'];
-const PROVIDER_NAMES: AiProviderName[] = ['nvidia', 'gemini', 'freeai'];
+const DEFAULT_ORDER: AiProviderName[] = ['groq', 'gemini', 'nvidia', 'freeai'];
+const PROVIDER_NAMES: AiProviderName[] = ['groq', 'gemini', 'nvidia', 'freeai'];
 
 /**
  * Boolean env flag with a default. Only an explicit off/on word changes the
@@ -119,6 +125,15 @@ function envNumber(name: string, fallback: number, min: number, max: number): nu
 /** Read the whole provider configuration. Called per request, so `.env` edits + hot reload work. */
 export function aiProviderConfig(): ProviderConfig {
   return {
+    groq: {
+      key: envValue('GROQ_API_KEY'),
+      base: (envValue('GROQ_BASE_URL') || DEFAULT_GROQ_BASE).replace(/\/+$/, ''),
+      model: envValue('GROQ_MODEL') || DEFAULT_GROQ_MODEL,
+      // Groq's text models are not assumed to see images. Set this explicitly
+      // (for example `qwen/qwen3.8-27b`) only when that model is enabled in the
+      // Groq project; photo questions otherwise keep moving to Gemini.
+      visionModel: envValue('GROQ_VISION_MODEL') || '',
+    },
     nvidia: {
       key: envValue('NVIDIA_API_KEY'),
       base: (envValue('NVIDIA_BASE_URL') || DEFAULT_NVIDIA_BASE).replace(/\/+$/, ''),
@@ -147,16 +162,17 @@ export function aiProviderConfig(): ProviderConfig {
 }
 
 /**
- * The fallback chain, from `AI_PROVIDER_ORDER` (default `nvidia,gemini,freeai`).
+ * The fallback chain, from `AI_PROVIDER_ORDER` (default
+ * `groq,gemini,nvidia,freeai`).
  *
  * Unknown names are dropped and duplicates removed, so a typo like
- * `nvidia, gemin, freeai` degrades to `nvidia,freeai` instead of throwing at
- * boot. Anything left out of the list is never called.
+ * `groq, gemin, freeai` degrades to `groq,freeai` instead of throwing at boot.
+ * Anything left out of the list is never called.
  */
 export function aiProviderOrder(): AiProviderName[] {
   // Read `process.env` directly (not `envValue`) on purpose: envValue treats any
   // value containing whitespace as unfilled template text, and
-  // `AI_PROVIDER_ORDER = nvidia, gemini, freeai` — the natural way to write it —
+  // `AI_PROVIDER_ORDER = groq, gemini, nvidia, freeai` — the natural way to write it —
   // would then be silently ignored. Unknown names are dropped below anyway, so
   // the placeholder filter buys nothing here.
   const raw =
@@ -174,6 +190,7 @@ export function aiProviderOrder(): AiProviderName[] {
 
 /** True when this provider has a usable key in the current configuration. */
 export function isProviderConfigured(name: AiProviderName, cfg: ProviderConfig = aiProviderConfig()): boolean {
+  if (name === 'groq') return Boolean(cfg.groq.key);
   if (name === 'nvidia') return Boolean(cfg.nvidia.key);
   if (name === 'gemini') return Boolean(cfg.gemini.key);
   return Boolean(cfg.freeai.key);
@@ -181,6 +198,7 @@ export function isProviderConfigured(name: AiProviderName, cfg: ProviderConfig =
 
 /** Which model a provider would use for this request (vision can change it). */
 export function providerModel(name: AiProviderName, cfg: ProviderConfig, withImage = false): string {
+  if (name === 'groq') return withImage && cfg.groq.visionModel ? cfg.groq.visionModel : cfg.groq.model;
   if (name === 'nvidia') return withImage && cfg.nvidia.visionModel ? cfg.nvidia.visionModel : cfg.nvidia.model;
   if (name === 'gemini') return cfg.gemini.model;
   return cfg.freeai.model;
@@ -190,10 +208,11 @@ export function providerModel(name: AiProviderName, cfg: ProviderConfig, withIma
  * Can this provider see the attached image?
  *
  * A text-only model given a data-URI image either errors or — worse — answers
- * as if it had seen it. So: Gemini always, NVIDIA only when a vision model is
- * configured, free.ai never.
+ * as if it had seen it. So: Gemini always; Groq and NVIDIA only when an
+ * explicitly configured vision model is available; free.ai never.
  */
 export function providerSupportsVision(name: AiProviderName, cfg: ProviderConfig): boolean {
+  if (name === 'groq') return Boolean(cfg.groq.visionModel);
   if (name === 'nvidia') return Boolean(cfg.nvidia.visionModel);
   if (name === 'gemini') return true;
   return false;
@@ -233,6 +252,7 @@ function noteSuccess(provider: AiProviderName): void {
  */
 function redact(text: string): string {
   return String(text || '')
+    .replace(/gsk_[A-Za-z0-9_-]+/g, 'gsk_***')
     .replace(/nvapi-[A-Za-z0-9_-]+/g, 'nvapi-***')
     .replace(/AIza[0-9A-Za-z_-]{10,}/g, 'AIza***')
     .replace(/(Bearer\s+)[A-Za-z0-9._-]+/gi, '$1***')
@@ -256,6 +276,12 @@ export function aiProviderStatus(): Record<string, unknown> {
     vision: providerSupportsVision(name, cfg),
   }));
   const active = chain.find((p) => p.configured) || null;
+  // A key can be present but still be absent from AI_PROVIDER_ORDER. Expose the
+  // provider name (never its key) so a status response immediately explains why
+  // that provider is not taking part in chatbot fallback.
+  const configuredButExcluded = PROVIDER_NAMES.filter(
+    (name) => isProviderConfigured(name, cfg) && !cfg.order.includes(name)
+  );
   return {
     // Backwards-compatible fields the client already reads.
     configured: Boolean(active),
@@ -264,7 +290,9 @@ export function aiProviderStatus(): Record<string, unknown> {
     // New: the whole chain, in the order it is actually tried.
     order: cfg.order,
     chain,
+    configuredButExcluded,
     activeProvider: active?.name || null,
+    groqConfigured: isProviderConfigured('groq', cfg),
     nvidiaConfigured: isProviderConfigured('nvidia', cfg),
     geminiConfigured: isProviderConfigured('gemini', cfg),
     timeoutMs: cfg.timeoutMs,
@@ -311,7 +339,7 @@ export function tightenJson(text: string): string {
 }
 
 // ---------------------------------------------------------------------------
-// 1. NVIDIA — build.nvidia.com (OpenAI-compatible /v1/chat/completions)
+// OpenAI-compatible request shape shared by Groq and NVIDIA.
 // ---------------------------------------------------------------------------
 interface OpenAIMessage {
   role: 'system' | 'user' | 'assistant';
@@ -359,6 +387,65 @@ export function extractOpenAIText(data: any): string {
   ).trim();
 }
 
+// ---------------------------------------------------------------------------
+// 1. Groq — GroqCloud (OpenAI-compatible /v1/chat/completions)
+// ---------------------------------------------------------------------------
+async function callGroq(req: AiRequest, cfg: ProviderConfig, withImage: boolean): Promise<AiResult> {
+  const model = providerModel('groq', cfg, withImage);
+  const messages = buildOpenAIMessages(req, withImage);
+  if (!messages.length) throw new Error('empty prompt');
+
+  const body: Record<string, unknown> = {
+    model,
+    messages,
+    // Groq's OpenAI-compatibility layer accepts normal chat-completions input.
+    // `max_completion_tokens` is the current field in Groq's model catalogue.
+    temperature: req.temperature ?? 0.6,
+    max_completion_tokens: req.maxTokens ?? 2048,
+    stream: false,
+  };
+
+  const post = async (jsonMode: boolean): Promise<Response> => {
+    const payload = jsonMode ? { ...body, response_format: { type: 'json_object' } } : body;
+    return fetchWithTimeout(
+      `${cfg.groq.base}/chat/completions`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${cfg.groq.key}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      },
+      req.timeoutMs ?? cfg.timeoutMs
+    );
+  };
+
+  // A few model/account combinations reject JSON mode. The prompt continues to
+  // request JSON, so retrying once without response_format preserves the useful
+  // fallback behaviour instead of skipping Groq immediately.
+  let res = await post(Boolean(req.json));
+  if (!res.ok && req.json && res.status === 400) res = await post(false);
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '');
+    throw new Error(`groq ${res.status}: ${detail.slice(0, 200)}`);
+  }
+
+  const data = await res.json();
+  const text = extractOpenAIText(data);
+  if (!text) throw new Error('groq returned an empty completion');
+  const tokens = Number(data?.usage?.total_tokens) || 0;
+  return {
+    text: req.json ? tightenJson(text) : text,
+    provider: 'groq',
+    model,
+    tokens: tokens || undefined,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 2. NVIDIA — build.nvidia.com (OpenAI-compatible /v1/chat/completions)
+// ---------------------------------------------------------------------------
 async function callNvidia(req: AiRequest, cfg: ProviderConfig, withImage: boolean): Promise<AiResult> {
   const model = providerModel('nvidia', cfg, withImage);
   const messages = buildOpenAIMessages(req, withImage);
@@ -423,7 +510,7 @@ async function callNvidia(req: AiRequest, cfg: ProviderConfig, withImage: boolea
 }
 
 // ---------------------------------------------------------------------------
-// 2. Gemini — Google AI Studio (@google/genai)
+// 3. Gemini — Google AI Studio (@google/genai)
 // ---------------------------------------------------------------------------
 async function callGemini(req: AiRequest, cfg: ProviderConfig, withImage: boolean): Promise<AiResult> {
   const model = providerModel('gemini', cfg, withImage);
@@ -505,7 +592,7 @@ async function callGemini(req: AiRequest, cfg: ProviderConfig, withImage: boolea
 }
 
 // ---------------------------------------------------------------------------
-// 3. free.ai — api.free.ai (last resort)
+// 4. free.ai — api.free.ai (last resort)
 // ---------------------------------------------------------------------------
 async function callFreeai(req: AiRequest, cfg: ProviderConfig): Promise<AiResult> {
   const model = providerModel('freeai', cfg);
@@ -557,7 +644,7 @@ async function callFreeai(req: AiRequest, cfg: ProviderConfig): Promise<AiResult
 // ---------------------------------------------------------------------------
 // The chain.
 // ---------------------------------------------------------------------------
-/** Free.ai has no vision support, so an image request must not be routed there. */
+/** Non-vision providers must not receive a photo they cannot actually read. */
 function canHandle(name: AiProviderName, req: AiRequest, cfg: ProviderConfig): boolean {
   if (!isProviderConfigured(name, cfg)) return false;
   if (req.image?.data && !providerSupportsVision(name, cfg)) return false;
@@ -566,6 +653,7 @@ function canHandle(name: AiProviderName, req: AiRequest, cfg: ProviderConfig): b
 
 async function dispatch(name: AiProviderName, req: AiRequest, cfg: ProviderConfig): Promise<AiResult> {
   const withImage = Boolean(req.image?.data);
+  if (name === 'groq') return callGroq(req, cfg, withImage);
   if (name === 'nvidia') return callNvidia(req, cfg, withImage);
   if (name === 'gemini') return callGemini(req, cfg, withImage);
   return callFreeai(req, cfg);

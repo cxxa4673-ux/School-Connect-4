@@ -276,8 +276,8 @@ export async function getWeaknessAnalysis(
 export interface AIResponse {
   text: string;
   error?: string;
-  /** Which provider answered — NVIDIA first, then Gemini, then free.ai. */
-  source?: 'nvidia' | 'gemini' | 'freeai' | 'fallback';
+  /** Which provider answered — Groq first, then Gemini, NVIDIA, then free.ai. */
+  source?: 'groq' | 'nvidia' | 'gemini' | 'freeai' | 'fallback';
 }
 
 /** One-shot question → answer through the server-side AI. */
@@ -348,7 +348,7 @@ export interface GeneratedMindNode {
 
 export interface StudyContentResult {
   ok: boolean;
-  source?: 'nvidia' | 'gemini' | 'freeai';
+  source?: 'groq' | 'nvidia' | 'gemini' | 'freeai';
   /** Present when ok=false — `no-provider` means "add an API key to .env". */
   reason?: string;
   error?: string;

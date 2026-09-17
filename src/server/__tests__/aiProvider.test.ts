@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * The provider chain is the part that decides "which key answers this request",
  * so the behaviour pinned down here is:
  *
- *   1. the order comes from AI_PROVIDER_ORDER (NVIDIA first by default);
+ *   1. the order comes from AI_PROVIDER_ORDER (Groq first by default);
  *   2. a provider that fails — or reports an exhausted quota (429) — hands the same request to the next one;
  *   3. a provider without a key is never called at all;
  *   4. an image is never sent to a text-only provider (it would answer as if it
@@ -61,6 +61,7 @@ function fakeResponse(status: number, body: unknown): Response {
   } as unknown as Response;
 }
 
+const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const NVIDIA_URL = 'https://integrate.api.nvidia.com/v1/chat/completions';
 const FREEAI_URL = 'https://api.free.ai/v1/chat/';
 
@@ -76,6 +77,10 @@ function stubFetch(handler: (url: string, init: RequestInit) => Response) {
 }
 
 const ENV_KEYS = [
+  'GROQ_API_KEY',
+  'GROQ_MODEL',
+  'GROQ_BASE_URL',
+  'GROQ_VISION_MODEL',
   'NVIDIA_API_KEY',
   'NVIDIA_MODEL',
   'NVIDIA_VISION_MODEL',
@@ -105,24 +110,24 @@ afterEach(() => {
 });
 
 describe('AI_PROVIDER_ORDER', () => {
-  it('defaults to NVIDIA first, then Gemini, then free.ai', () => {
-    expect(aiProviderOrder()).toEqual(['nvidia', 'gemini', 'freeai']);
+  it('defaults to Groq first, then Gemini, NVIDIA and free.ai', () => {
+    expect(aiProviderOrder()).toEqual(['groq', 'gemini', 'nvidia', 'freeai']);
   });
 
   it('honours a custom order', () => {
-    process.env.AI_PROVIDER_ORDER = 'gemini,freeai,nvidia';
-    expect(aiProviderOrder()).toEqual(['gemini', 'freeai', 'nvidia']);
+    process.env.AI_PROVIDER_ORDER = 'gemini,groq,freeai,nvidia';
+    expect(aiProviderOrder()).toEqual(['gemini', 'groq', 'freeai', 'nvidia']);
   });
 
   it('drops unknown names and duplicates instead of throwing at boot', () => {
-    process.env.AI_PROVIDER_ORDER = 'nvidia, gemin ,nvidia,freeai';
-    expect(aiProviderOrder()).toEqual(['nvidia', 'freeai']);
+    process.env.AI_PROVIDER_ORDER = 'groq, gemin ,groq,freeai';
+    expect(aiProviderOrder()).toEqual(['groq', 'freeai']);
   });
 
   it('falls back to the default when the value is placeholder text', () => {
     process.env.AI_PROVIDER_ORDER = 'your_order_here';
     // `your_…` is template text, so envValue() reads it as unset.
-    expect(aiProviderOrder()).toEqual(['nvidia', 'gemini', 'freeai']);
+    expect(aiProviderOrder()).toEqual(['groq', 'gemini', 'nvidia', 'freeai']);
   });
 
   it('allows a single-provider chain', () => {
@@ -132,9 +137,44 @@ describe('AI_PROVIDER_ORDER', () => {
 });
 
 describe('generateWithFallback', () => {
-  it('uses the NVIDIA key first when it is configured', async () => {
-    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
+  it('uses Groq first when its key is configured', async () => {
+    process.env.GROQ_API_KEY = 'gsk_test-key';
     process.env.GEMINI_API_KEY = 'gemini-test-key';
+    const calls = stubFetch(() =>
+      fakeResponse(200, { choices: [{ message: { content: 'from groq' } }], usage: { total_tokens: 9 } })
+    );
+
+    const result = await generateWithFallback({ prompt: '2+2?', label: 'test' });
+
+    expect(result?.provider).toBe('groq');
+    expect(result?.text).toBe('from groq');
+    expect(result?.tokens).toBe(9);
+    expect(calls).toHaveLength(1);
+    expect(calls[0].url).toBe(GROQ_URL);
+    expect(calls[0].body.model).toBe('openai/gpt-oss-20b');
+    expect(calls[0].body.max_completion_tokens).toBe(2048);
+    // The key is sent as a bearer token, never in the URL.
+    expect(calls[0].url).not.toContain('gsk_test-key');
+    expect(calls[0].headers.Authorization).toBe('Bearer gsk_test-key');
+    // Gemini must not be touched when Groq answers.
+    expect(state.geminiCalls).toHaveLength(0);
+  });
+
+  it('falls back to Gemini when Groq fails', async () => {
+    process.env.GROQ_API_KEY = 'gsk_test-key';
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    const calls = stubFetch((url) => (url === GROQ_URL ? fakeResponse(429, { error: 'quota exceeded' }) : fakeResponse(200, {})));
+
+    const result = await generateWithFallback({ prompt: 'explain Newton law', label: 'test' });
+
+    expect(result?.provider).toBe('gemini');
+    expect(result?.text).toBe('gemini-reply');
+    expect(calls.map((c) => c.url)).toEqual([GROQ_URL]);
+    expect(state.geminiCalls).toHaveLength(1);
+  });
+
+  it('uses NVIDIA when Groq and Gemini have no configured key', async () => {
+    process.env.NVIDIA_API_KEY = 'nvapi-test-key';
     const calls = stubFetch(() => fakeResponse(200, { choices: [{ message: { content: 'from nvidia' } }], usage: { total_tokens: 7 } }));
 
     const result = await generateWithFallback({ prompt: '2+2?', label: 'test' });
@@ -152,6 +192,7 @@ describe('generateWithFallback', () => {
   });
 
   it('falls back to Gemini when the NVIDIA call fails', async () => {
+    process.env.AI_PROVIDER_ORDER = 'nvidia,gemini';
     process.env.NVIDIA_API_KEY = 'nvapi-test-key';
     process.env.GEMINI_API_KEY = 'gemini-test-key';
     const calls = stubFetch((url) => (url === NVIDIA_URL ? fakeResponse(401, { error: 'bad key' }) : fakeResponse(200, {})));
@@ -165,6 +206,7 @@ describe('generateWithFallback', () => {
   });
 
   it('shifts to Gemini when the NVIDIA quota is exhausted (429)', async () => {
+    process.env.AI_PROVIDER_ORDER = 'nvidia,gemini';
     process.env.NVIDIA_API_KEY = 'nvapi-test-key';
     process.env.GEMINI_API_KEY = 'gemini-test-key';
     const calls = stubFetch((url) =>
@@ -223,6 +265,7 @@ describe('generateWithFallback', () => {
   });
 
   it('never sends an image to a provider that cannot see it', async () => {
+    process.env.GROQ_API_KEY = 'gsk_test-key'; // text-only model -> not vision capable
     process.env.NVIDIA_API_KEY = 'nvapi-test-key'; // text-only model -> not vision capable
     process.env.GEMINI_API_KEY = 'gemini-test-key';
     const calls = stubFetch(() => fakeResponse(200, { choices: [{ message: { content: 'x' } }] }));
@@ -233,12 +276,33 @@ describe('generateWithFallback', () => {
       label: 'test',
     });
 
-    // free.ai has no vision support either, so only Gemini should be called.
+    // Groq, NVIDIA and free.ai have no configured vision model, so only Gemini should be called.
     expect(calls).toHaveLength(0);
     expect(state.geminiCalls).toHaveLength(1);
     const contents = state.geminiCalls[0].contents;
     const last = contents[contents.length - 1];
     expect(last.parts[0].inlineData.mimeType).toBe('image/png');
+  });
+
+  it('uses an explicitly configured Groq vision model for image questions', async () => {
+    process.env.GROQ_API_KEY = 'gsk_test-key';
+    process.env.GROQ_VISION_MODEL = 'qwen/qwen3.8-27b';
+    const calls = stubFetch(() => fakeResponse(200, { choices: [{ message: { content: 'image answer' } }] }));
+
+    const result = await generateWithFallback({
+      prompt: 'solve this',
+      image: { data: 'AAAA', mimeType: 'image/png' },
+      label: 'test',
+    });
+
+    expect(result?.provider).toBe('groq');
+    expect(calls).toHaveLength(1);
+    expect(calls[0].url).toBe(GROQ_URL);
+    expect(calls[0].body.model).toBe('qwen/qwen3.8-27b');
+    expect(calls[0].body.messages.at(-1).content).toEqual([
+      { type: 'image_url', image_url: { url: 'data:image/png;base64,AAAA' } },
+      { type: 'text', text: 'solve this' },
+    ]);
   });
 
   it('retries NVIDIA once without JSON mode when the model rejects it', async () => {
@@ -297,6 +361,7 @@ describe('output cleanup', () => {
 
 describe('aiProviderStatus', () => {
   it('reports the chain without ever exposing a key', async () => {
+    process.env.AI_PROVIDER_ORDER = 'nvidia,gemini,freeai';
     process.env.NVIDIA_API_KEY = 'nvapi-super-secret-key';
     process.env.GEMINI_API_KEY = 'gemini-super-secret-key';
     process.env.FREEAI_API_KEY = 'freeai-super-secret-key';
@@ -313,6 +378,22 @@ describe('aiProviderStatus', () => {
     expect(status.activeProvider).toBe('nvidia');
     expect(status.nvidiaConfigured).toBe(true);
     expect((status.lastError as Record<string, { message: string }>).gemini.message).toContain('nvapi-***');
+  });
+
+  it('reports Groq securely and identifies a configured provider omitted from the order', async () => {
+    process.env.GROQ_API_KEY = 'gsk_this-must-not-leak';
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    process.env.AI_PROVIDER_ORDER = 'gemini';
+    state.geminiReply = new Error('gsk_this-must-not-leak appeared in an upstream error');
+
+    await generateWithFallback({ prompt: 'hi', label: 'test' });
+
+    const status = aiProviderStatus();
+    const serialised = JSON.stringify(status);
+    expect(status.groqConfigured).toBe(true);
+    expect(status.configuredButExcluded).toEqual(['groq']);
+    expect(serialised).not.toContain('gsk_this-must-not-leak');
+    expect((status.lastError as Record<string, { message: string }>).gemini.message).toContain('gsk_***');
   });
 });
 
