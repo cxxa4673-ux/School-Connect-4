@@ -37,6 +37,7 @@ import { UserProfile, UserRole, ExamType, ChildLinkRequest } from '../types';
 import {
   getStorageMode,
   isFirebaseConfigured,
+  isServerEmailAvailable,
   isSupabaseConfigured,
   getSupabaseUrl,
 } from '../lib/config';
@@ -1940,42 +1941,228 @@ export async function confirmPasswordReset(
   return { ok: true };
 }
 
-/** Request a login OTP via email or phone. */
-export async function requestLoginOtp(
-  identifier: string,
-  channel: 'email' | 'phone'
-): Promise<{ ok: boolean; error?: string; message?: string; devOtp?: string; smsUnavailable?: boolean }> {
-  // ── Native Supabase Email OTP (official, secure passwordless flow) ──────────
-  // Uses Supabase's built-in email service (no Brevo/Resend key needed). A new
-  // user is auto-created on first verify, so this works for BOTH login & signup.
-  if (channel === 'email' && getStorageMode() === 'supabase') {
-    const supabase = getSupabase();
-    if (!supabase) return { ok: false, error: 'Supabase is not reachable.' };
-    const email = identifier.trim().toLowerCase();
-    if (!email.includes('@')) return { ok: false, error: 'Please enter a valid email address.' };
-    try {
-      const { error } = await supabase.auth.signInWithOtp({
-        email,
-        options: { shouldCreateUser: true, emailRedirectTo: window.location.origin + '/' },
-      });
-      if (error) return { ok: false, error: error.message };
-      return { ok: true, message: 'A 6-digit login code has been sent to your email.' };
-    } catch (err) {
-      return { ok: false, error: (err as Error)?.message || 'Failed to send login code.' };
-    }
-  }
+// ---------------------------------------------------------------------------
+// EMAIL LOGIN-OTP DELIVERY ROUTING
+//
+// TWO mailers can send a login code on a Supabase-mode deployment:
+//
+//   'server'   → our own POST /api/auth/send-login-otp. Mails through the
+//                deployment's transactional provider (EMAIL_API_KEY: Brevo /
+//                Resend / SendGrid) and, if that provider is missing or rejects
+//                the send, falls back to Supabase's mailer SERVER-side. The code
+//                is verified by POST /api/auth/verify-login-otp, which already
+//                knows which of the two actually delivered it.
+//   'supabase' → supabase.auth.signInWithOtp from the browser (Supabase's own
+//                mailer), verified by supabase.auth.verifyOtp.
+//
+// WHY THE CHOICE IS REMEMBERED: a code is only valid at the mailer that produced
+// it. The old code hard-coded the 'supabase' route whenever storage mode was
+// Supabase, so a deployment with a perfectly good Brevo/Resend key behind its
+// own API still mailed through Supabase's rate-limited default SMTP — the exact
+// "Gmail par OTP hi nahi aata" report. Now the deployment's own mailer is tried
+// first when `/api/public-config` says it exists, the other route is the
+// fallback on a send failure, and verification follows whoever delivered.
+// ---------------------------------------------------------------------------
 
-  // ── Fallback: server-side OTP (phone channel, or local/demo mode) ───────────
+/** Which mailer sent a pending email login code. */
+export type EmailOtpDelivery = 'server' | 'supabase';
+
+const EMAIL_DELIVERY_KEY = 'sc_email_otp_delivery';
+/** Long enough to cover "request code → switch tab → open mail → type it". */
+const EMAIL_DELIVERY_TTL_MS = 15 * 60 * 1000;
+
+let lastEmailDelivery: { email: string; delivery: EmailOtpDelivery; at: number } | null = null;
+
+/** Remember where the pending email code came from (verification must match). */
+export function rememberEmailOtpDelivery(email: string, delivery: EmailOtpDelivery): void {
+  const entry = { email: email.trim().toLowerCase(), delivery, at: Date.now() };
+  lastEmailDelivery = entry;
+  try {
+    sessionStorage.setItem(EMAIL_DELIVERY_KEY, JSON.stringify(entry));
+  } catch {
+    /* private mode — the in-memory copy is enough for this tab */
+  }
+}
+
+/** Which mailer sent the pending code for this address, or null when unknown. */
+export function emailOtpDeliveryFor(email: string): EmailOtpDelivery | null {
+  const wanted = email.trim().toLowerCase();
+  const parse = (raw: string | null): EmailOtpDelivery | null => {
+    if (!raw) return null;
+    try {
+      const parsed = JSON.parse(raw) as { email?: string; delivery?: string; at?: number };
+      if (!parsed?.at || Date.now() - parsed.at > EMAIL_DELIVERY_TTL_MS) return null;
+      if ((parsed.email || '').trim().toLowerCase() !== wanted) return null;
+      return parsed.delivery === 'server' || parsed.delivery === 'supabase' ? parsed.delivery : null;
+    } catch {
+      return null;
+    }
+  };
+  let stored: string | null = null;
+  try {
+    stored = sessionStorage.getItem(EMAIL_DELIVERY_KEY);
+  } catch {
+    stored = null;
+  }
+  return parse(stored) ?? parse(lastEmailDelivery ? JSON.stringify(lastEmailDelivery) : null);
+}
+
+/** Drop the record once the code has been spent (or the flow was abandoned). */
+export function clearEmailOtpDelivery(): void {
+  lastEmailDelivery = null;
+  try {
+    sessionStorage.removeItem(EMAIL_DELIVERY_KEY);
+  } catch {
+    /* nothing to clear */
+  }
+}
+
+/**
+ * True when an error means "that code is wrong/expired" rather than "this
+ * route could not be reached". A wrong digit must NOT trigger the fallback
+ * mailer — that would spend the other provider's rate limit on every typo.
+ */
+function isDefiniteCodeRejection(message?: string): boolean {
+  const msg = String(message || '');
+  if (!msg) return false;
+  if (/rate|too many|security purposes|network|fetch|unreachable|timed out|timeout|server error|\b5\d\d\b/i.test(msg)) {
+    return false;
+  }
+  return /invalid|expired|incorrect|not valid|mismatch|already been used|wrong code/i.test(msg);
+}
+
+/** The most useful of the route errors (skips the generic "try again" copy). */
+function pickEmailOtpError(errors: string[]): string {
+  const useful = errors.filter(
+    (e) => e && !/could not send a code|could not text|try again in a little while/i.test(e)
+  );
+  return (useful[0] || errors.find(Boolean) || '').trim() || 'Could not send the login code.';
+}
+
+/** One attempt at mailing a login code, whichever provider made it. */
+interface EmailSendAttempt {
+  ok: boolean;
+  error?: string;
+  message?: string;
+  devOtp?: string;
+  smsUnavailable?: boolean;
+}
+
+/** Server-mailed login code (own provider, with Supabase fallback behind it). */
+async function sendEmailOtpViaServer(email: string): Promise<EmailSendAttempt> {
   const data = await postJson<{
     ok: boolean;
     error?: string;
     message?: string;
     devOtp?: string;
     smsUnavailable?: boolean;
-  }>(
-    '/api/auth/send-login-otp',
-    { identifier, channel }
-  );
+  }>('/api/auth/send-login-otp', { identifier: email, channel: 'email' });
+  if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
+  if (data.ok === false) {
+    return {
+      ok: false,
+      error: data.error || 'Failed to send login code.',
+      smsUnavailable: data.smsUnavailable === true,
+    };
+  }
+  return { ok: true, message: data.message, devOtp: data.devOtp };
+}
+
+/** Supabase's own mailer (native OTP flow). */
+async function sendEmailOtpViaSupabase(
+  supabase: NonNullable<ReturnType<typeof getSupabase>>,
+  email: string
+): Promise<EmailSendAttempt> {
+  try {
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: { shouldCreateUser: true, emailRedirectTo: window.location.origin + '/' },
+    });
+    if (error) return { ok: false, error: error.message };
+    return { ok: true, message: 'A 6-digit login code has been sent to your email.' };
+  } catch (err) {
+    return { ok: false, error: (err as Error)?.message || 'Failed to send login code.' };
+  }
+}
+
+/**
+ * Email login code, routed to a mailer that can actually deliver it.
+ *
+ * Order: the deployment's OWN mailer when `/api/public-config` reported one
+ * (`channels.email`; it also covers the Supabase fallback server-side), else
+ * Supabase's native OTP. Whichever succeeds is remembered, and a failure of one
+ * route is retried on the other — so a Supabase rate limit no longer equals "no
+ * code at all" on a deployment that has its own provider.
+ */
+async function requestEmailLoginOtp(email: string): Promise<{
+  ok: boolean;
+  error?: string;
+  message?: string;
+  devOtp?: string;
+  delivery?: EmailOtpDelivery;
+}> {
+  const supabase = getStorageMode() === 'supabase' ? getSupabase() : null;
+
+  // The server's own mailer is the better first hop when it exists; with no
+  // signal (older deployment) keep the native Supabase route primary so nothing
+  // regresses, and still fall back to the server when it refuses.
+  const order: EmailOtpDelivery[] = isServerEmailAvailable()
+    ? ['server', 'supabase']
+    : ['supabase', 'server'];
+
+  const errors: string[] = [];
+  for (const route of order) {
+    if (route === 'supabase' && !supabase) continue;
+    const res: EmailSendAttempt =
+      route === 'server'
+        ? await sendEmailOtpViaServer(email)
+        : await sendEmailOtpViaSupabase(supabase as NonNullable<ReturnType<typeof getSupabase>>, email);
+    if (res.ok) {
+      rememberEmailOtpDelivery(email, route);
+      return {
+        ok: true,
+        message: res.message || 'A 6-digit login code has been sent to your email.',
+        devOtp: res.devOtp,
+        delivery: route,
+      };
+    }
+    errors.push(String(res.error || ''));
+  }
+
+  if (!errors.length) return { ok: false, error: 'Supabase is not reachable.' };
+  return { ok: false, error: pickEmailOtpError(errors) };
+}
+
+/** Request a login OTP via email or phone. */
+export async function requestLoginOtp(
+  identifier: string,
+  channel: 'email' | 'phone'
+): Promise<{
+  ok: boolean;
+  error?: string;
+  message?: string;
+  devOtp?: string;
+  smsUnavailable?: boolean;
+  delivery?: EmailOtpDelivery;
+}> {
+  // ── Email: two mailers can serve it — see requestEmailLoginOtp above ────────
+  // Supabase's built-in service needs no Brevo/Resend key and auto-creates the
+  // account on first verify; the deployment's own provider (when configured)
+  // delivers to a Gmail inbox far more reliably than Supabase's default SMTP.
+  if (channel === 'email') {
+    const email = identifier.trim().toLowerCase();
+    if (!email.includes('@')) return { ok: false, error: 'Please enter a valid email address.' };
+    return requestEmailLoginOtp(email);
+  }
+
+  // ── Phone: server-side OTP (the providers send/verify themselves earlier) ────
+  const data = await postJson<{
+    ok: boolean;
+    error?: string;
+    message?: string;
+    devOtp?: string;
+    smsUnavailable?: boolean;
+  }>('/api/auth/send-login-otp', { identifier, channel });
   if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
   if (data.ok === false) {
     return {
@@ -1989,39 +2176,49 @@ export async function requestLoginOtp(
   return { ok: true, message: data.message, devOtp: data.devOtp };
 }
 
-/** Verify a login OTP and sign in as the matched account. */
-export async function verifyLoginOtp(
+/**
+ * Verify an email code at SUPABASE (`type: 'email'` verifies the code
+ * `signInWithOtp` mailed and returns a real session). This is the verification
+ * half of the 'supabase' delivery — see requestEmailLoginOtp.
+ */
+async function verifyEmailOtpViaSupabase(
+  supabase: NonNullable<ReturnType<typeof getSupabase>>,
+  email: string,
+  code: string
+): Promise<AuthResult> {
+  try {
+    const { data, error } = await supabase.auth.verifyOtp({
+      email,
+      token: code.trim(),
+      type: 'email',
+    });
+    if (error) return { ok: false, error: error.message || 'Invalid or expired login code.' };
+    if (!data.user) return { ok: false, error: 'Verification failed. Please try again.' };
+
+    // Ensure a profiles row exists for the signed-in (possibly brand-new) user.
+    const profile = await ensureProfile(
+      data.user.id,
+      data.user.email || email,
+      data.user.user_metadata
+    );
+    return { ok: true, user: profile || undefined };
+  } catch (err) {
+    return { ok: false, error: (err as Error)?.message || 'Verification failed.' };
+  }
+}
+
+/**
+ * Verify a login OTP through OUR server. This is the 'server' delivery (a code
+ * the server's own mailer sent — and also the local/demo mode path), and it is
+ * the only route for the phone channel: `POST /api/auth/verify-login-otp`
+ * resolves the profile, mints the app session and hands back the one-time
+ * Supabase token the client exchanges for a real session.
+ */
+async function verifyLoginOtpViaServer(
   identifier: string,
   code: string,
   channel: 'email' | 'phone'
 ): Promise<AuthResult> {
-  // ── Native Supabase Email OTP verification ──────────────────────────────────
-  // type: 'email' verifies the signInWithOtp code and returns a real session.
-  if (channel === 'email' && getStorageMode() === 'supabase') {
-    const supabase = getSupabase();
-    if (!supabase) return { ok: false, error: 'Supabase is not reachable.' };
-    const email = identifier.trim().toLowerCase();
-    try {
-      const { data, error } = await supabase.auth.verifyOtp({
-        email,
-        token: code.trim(),
-        type: 'email',
-      });
-      if (error) return { ok: false, error: error.message || 'Invalid or expired login code.' };
-      if (!data.user) return { ok: false, error: 'Verification failed. Please try again.' };
-
-      // Ensure a profiles row exists for the signed-in (possibly brand-new) user.
-      const profile = await ensureProfile(
-        data.user.id,
-        data.user.email || email,
-        data.user.user_metadata
-      );
-      return { ok: true, user: profile || undefined };
-    } catch (err) {
-      return { ok: false, error: (err as Error)?.message || 'Verification failed.' };
-    }
-  }
-
   // ── Fallback: server-side OTP (phone channel, or local/demo mode) ───────────
   const data = await postJson<{
     ok: boolean;
@@ -2082,6 +2279,59 @@ export async function verifyLoginOtp(
   }
 
   return { ok: true, user: data.user, newAccount: data.newAccount };
+}
+
+/**
+ * Verify a login OTP and sign in as the matched account.
+ *
+ * Verification follows the mailer that SENT the code (`emailOtpDeliveryFor`):
+ * a code from our server's provider only exists in the server's store, and a
+ * code from Supabase only exists inside Supabase — checking the wrong one fails
+ * with "invalid code" for a code that arrived perfectly.
+ *
+ * When the route is unknown (a code requested before this build, a cleared
+ * session) the native Supabase route is tried first, then the server. A route
+ * that answers "wrong/expired code" ends the attempt — only a transport or
+ * config failure moves on to the other mailer, so a typo never spends the
+ * second provider's rate limit.
+ */
+export async function verifyLoginOtp(
+  identifier: string,
+  code: string,
+  channel: 'email' | 'phone'
+): Promise<AuthResult> {
+  if (channel !== 'email') return verifyLoginOtpViaServer(identifier, code, channel);
+
+  const email = identifier.trim().toLowerCase();
+  const supabase = getStorageMode() === 'supabase' ? getSupabase() : null;
+  const recorded = emailOtpDeliveryFor(email);
+  const order: EmailOtpDelivery[] = recorded
+    ? [recorded, recorded === 'server' ? 'supabase' : 'server']
+    : supabase
+      ? ['supabase', 'server']
+      : ['server'];
+
+  let firstFailure: AuthResult | null = null;
+  for (const route of order) {
+    if (route === 'supabase' && !supabase) continue;
+    const res =
+      route === 'supabase'
+        ? await verifyEmailOtpViaSupabase(
+            supabase as NonNullable<ReturnType<typeof getSupabase>>,
+            email,
+            code
+          )
+        : await verifyLoginOtpViaServer(identifier, code, channel);
+
+    if (res.ok) {
+      clearEmailOtpDelivery();
+      return res;
+    }
+    if (!firstFailure) firstFailure = res;
+    if (isDefiniteCodeRejection(res.error)) break;
+  }
+
+  return firstFailure ?? { ok: false, error: 'Could not verify the login code. Please request a new one.' };
 }
 
 /** Verify a sign-up confirmation code (email OTP). */

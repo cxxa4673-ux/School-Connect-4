@@ -77,6 +77,18 @@ interface RuntimePublicConfig {
   /** True when the server can text an SMS (Twilio or 2Factor wired up). */
   smsAvailable?: boolean;
   /**
+   * Which delivery channels the SERVER can use itself (booleans + a provider
+   * name only). `email` decides whether a login code goes through this
+   * deployment's own transactional mailer (Brevo/Resend/SendGrid, which also
+   * falls back to Supabase server-side) or straight to Supabase's mailer.
+   * See `isServerEmailAvailable()`.
+   */
+  channels?: {
+    email?: boolean;
+    sms?: boolean;
+    smsSender?: string | null;
+  };
+  /**
    * Which phone-OTP channel the deployment pins (server's own SMS sender vs
    * Firebase). Comes from `PHONE_OTP_PROVIDER` server-side, so the browser does
    * not need a VITE_ var at build time. See src/lib/phoneOtpChannel.ts.
@@ -107,6 +119,17 @@ export function applyRuntimeConfig(cfg: Partial<RuntimePublicConfig> | null | un
   if (cfg.supabaseUrl && typeof cfg.supabaseUrl === 'string') next.supabaseUrl = cfg.supabaseUrl.trim();
   if (cfg.supabaseAnonKey && typeof cfg.supabaseAnonKey === 'string') next.supabaseAnonKey = cfg.supabaseAnonKey.trim();
   if (typeof cfg.smsAvailable === 'boolean') next.smsAvailable = cfg.smsAvailable;
+  if (cfg.channels && typeof cfg.channels === 'object') {
+    // Same rule as every other field here: a value the bundle already carries
+    // wins, the runtime layer only fills gaps — and an unparsable entry is
+    // dropped rather than guessed at.
+    const ch = cfg.channels as { email?: unknown; sms?: unknown; smsSender?: unknown };
+    const merged: RuntimePublicConfig['channels'] = { ...(next.channels || {}) };
+    if (typeof ch.email === 'boolean') merged.email = ch.email;
+    if (typeof ch.sms === 'boolean') merged.sms = ch.sms;
+    if (typeof ch.smsSender === 'string' && ch.smsSender.trim()) merged.smsSender = ch.smsSender.trim();
+    next.channels = merged;
+  }
   if (typeof cfg.phoneOtpProvider === 'string') {
     // Normalised before it is stored, so a typo in Vercel cannot put the client
     // and the server on different channels; an unusable value changes nothing.
@@ -207,6 +230,26 @@ export const isSupabaseConfigured = (): boolean =>
  * itself never leaves the server.
  */
 export const isServerSmsAvailable = (): boolean => runtimeConfig.smsAvailable === true;
+
+/**
+ * True when the SERVER can email a login/reset code itself — i.e. the
+ * deployment has a transactional provider (Brevo / Resend / SendGrid) behind
+ * `/api/auth/send-login-otp`.
+ *
+ * WHY THE LOGIN FLOW ASKS: on a Supabase-mode deployment the email OTP used to
+ * go straight to `supabase.auth.signInWithOtp`, i.e. Supabase's own mailer —
+ * even when this server had a working provider (and its own Supabase fallback)
+ * sitting unused behind the API. Supabase's built-in mailer is the one with the
+ * hard per-project rate limit and the spam-folder reputation, which is exactly
+ * the "Gmail par OTP hi nahi aata" report. `requestLoginOtp` now tries the
+ * server's mailer FIRST when this is true, and falls back to Supabase's.
+ *
+ * Known after the boot-time `GET /api/public-config` fetch. `false` also covers
+ * an older server that predates this field — the caller treats it as "no
+ * preference" and still has both routes available, so the flow cannot dead-end
+ * on a missing flag.
+ */
+export const isServerEmailAvailable = (): boolean => runtimeConfig.channels?.email === true;
 
 /** Supabase project URL, normalized without trailing slashes or /rest/v1 suffixes. */
 export const getSupabaseUrl = (): string => {

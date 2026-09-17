@@ -40,7 +40,7 @@ import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
 import type { GoogleRouteName, GoogleVerdict } from './src/lib/googleCheckTypes';
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
 import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
-import { smsSendingAvailable, sendSmsText } from './src/server/smsSender';
+import { smsSendingAvailable, sendSmsText, selectSmsProvider } from './src/server/smsSender';
 import { planLinkRequest, planLinkResponse, planLinkCancel, planUnlink } from './src/server/parentLink';
 import { validatePassword } from './src/lib/validate';
 import { envValue } from './src/lib/envValue';
@@ -1798,6 +1798,29 @@ app.get('/api/public-config', (_req: Request, res: Response) => {
     // server can text an SMS (Twilio or 2Factor wired up), so the Mobile OTP
     // panel can use the 'server' provider instead of a dead end.
     smsAvailable: smsProviderConfigured(),
+    /**
+     * Which delivery channels THIS deployment can actually use, so the browser
+     * can route the login code to one that can deliver it — and stop offering a
+     * channel that cannot (the "Gmail/number par OTP hi nahi aata" report).
+     *
+     * WHAT THIS FIXES: in Supabase mode the email OTP used to go straight to
+     * `supabase.auth.signInWithOtp` — Supabase's own mailer — even when this
+     * server had a working transactional provider AND a Supabase fallback
+     * behind `/api/auth/send-login-otp`. Two independent mailers, and the worse
+     * one was hard-coded. The client now reads `channels.email` and tries the
+     * server's sender first when it exists (see requestLoginOtp).
+     *
+     * Booleans + provider names only: no credential ever leaves this payload,
+     * and `smsAvailable` / the phone-channel pin are already served here.
+     */
+    channels: {
+      /** The server can email a code itself (transactional provider wired up). */
+      email: hasEmailProvider(),
+      /** The server can text a code itself (Twilio or 2Factor keys present). */
+      sms: smsProviderConfigured(),
+      /** Which sender that is: 'twilio' | 'twofactor' | null. */
+      smsSender: selectSmsProvider(smsEnv()),
+    },
     // Which phone channel the browser should use, as a NAME only ('server' |
     // 'firebase' | 'supabase'). This is the knob that answers "OTP call par aa
     // raha hai, SMS par nahi": Firebase lets GOOGLE pick the channel — and where
