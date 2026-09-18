@@ -386,6 +386,30 @@ describe('API response bodies carry no deployment internals', () => {
     expect(server).not.toMatch(/\[Image Received & (Analyzed|Solved)\]/);
   });
 
+  it('the no-provider fallbacks never quote invented batch/institution statistics', () => {
+    const server = read('server.ts');
+    // The parent branch was fixed in the 2026-09 sweep ("I cannot report
+    // <child>'s numbers … anything I quoted would be invented") while the
+    // teacher and institution-admin branches kept serving confident fake
+    // figures to real faculty ("38 Active Aspirants", "72.4% … Term
+    // Assessment", "91.4% submission rate") — data nobody measured, shown
+    // exactly when no AI was available to give real data. The literals must
+    // stay gone.
+    expect(server).not.toContain('38 Active Aspirants');
+    expect(server).not.toContain('72.4%');
+    expect(server).not.toContain('88% of students mastered');
+    expect(server).not.toContain('42% of students made sign mistakes');
+    expect(server).not.toContain('6 students currently scoring below 60%');
+    expect(server).not.toContain('Class 12 Alpha');
+    expect(server).not.toContain('91.4% submission');
+    expect(server).not.toContain('96% of student doubts cleared');
+    // …and the honest replacements must still say the numbers are not
+    // available in this mode, for BOTH role families.
+    expect(server).toContain('No class-wide numbers are supplied to this mode');
+    expect(server).toContain('per-student scores are not passed into this mode');
+    expect(server).toContain('I will not quote them from here, because anything I named would be invented');
+  });
+
   it('the freeai client gates the joined error+detail at its choke point', () => {
     const svc = read('src/services/freeaiService.ts');
     // `assertOk` joins server `error` + upstream `detail` and every caller throws

@@ -243,10 +243,22 @@ export function normaliseQuiz(parsed: any, wanted: number): StudyQuizQuestion[] 
     const answerIndex = validRaw ? (remap.get(rawAnswer) ?? duplicateOf ?? 0) : 0;
 
     asked.add(question.toLowerCase());
+    // The 6-option cap can cut off the correct option when a model returns
+    // 7+ distinct options. The index must stay inside the list the UI renders
+    // (a letter past the options reads as a broken quiz): re-point at the
+    // surviving copy of the same text, else fall back to the first option —
+    // the same "never silently unanswerable" rule the dedupe above follows.
+    const cappedOptions = options.slice(0, 6);
+    let finalAnswerIndex = answerIndex;
+    if (finalAnswerIndex >= cappedOptions.length) {
+      const correctText = String(options[finalAnswerIndex] ?? '').toLowerCase();
+      const surviving = cappedOptions.findIndex((o) => o.toLowerCase() === correctText);
+      finalAnswerIndex = surviving !== -1 ? surviving : 0;
+    }
     out.push({
       question,
-      options: options.slice(0, 6),
-      answerIndex,
+      options: cappedOptions,
+      answerIndex: finalAnswerIndex,
       explanation: String(item?.explanation ?? '').trim() || undefined,
     });
     if (out.length >= wanted) break;

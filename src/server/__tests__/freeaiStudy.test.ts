@@ -195,6 +195,33 @@ describe('JSON cleanup', () => {
     expect(questions[1].options[questions[1].answerIndex]).toBe('Newton');
   });
 
+  it('keeps the answer inside the list when the 6-option cap cuts it off', () => {
+    const questions = normaliseQuiz(
+      {
+        questions: [
+          // Seven distinct options with the correct one at index 6: the UI only
+          // renders six, so answerIndex 6 would name a letter that does not
+          // exist. It must be re-pointed inside the kept list, never dropped.
+          {
+            question: 'Seven choices?',
+            options: ['o1', 'o2', 'o3', 'o4', 'o5', 'o6', 'the-answer'],
+            answerIndex: 6,
+          },
+        ],
+      },
+      5
+    );
+    expect(questions).toHaveLength(1);
+    expect(questions[0].options).toHaveLength(6);
+    expect(questions[0].answerIndex).toBeLessThan(questions[0].options.length);
+    // And a normal 4-option quiz is untouched by the cap logic.
+    const normal = normaliseQuiz(
+      { questions: [{ question: '2+2?', options: ['3', '4', '5', '6'], answerIndex: 1 }] },
+      5
+    );
+    expect(normal[0].answerIndex).toBe(1);
+  });
+
   it('caps the number of questions at what was asked for', () => {
     const many = Array.from({ length: 10 }, (_, i) => ({
       question: `Q${i}`,

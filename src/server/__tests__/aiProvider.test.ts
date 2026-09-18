@@ -192,6 +192,28 @@ describe('generateWithFallback', () => {
     expect(state.geminiCalls).toHaveLength(1);
   });
 
+  it('gives the Gemini SDK call the same hard deadline as the other providers', async () => {
+    // Only the Gemini key is set, so only the SDK path runs — the other three
+    // providers all go through fetchWithTimeout, and Gemini (the SDK) must
+    // carry the same budget or one hung Google endpoint holds the request
+    // open while the chain pretends to have a timeout.
+    process.env.GEMINI_API_KEY = 'gemini-test-key';
+    const calls = stubFetch(() => fakeResponse(200, {}));
+
+    const result = await generateWithFallback({ prompt: 'hello', label: 'test' });
+
+    expect(result?.provider).toBe('gemini');
+    expect(state.geminiCalls).toHaveLength(1);
+    // Default AI_TIMEOUT_MS is 45 s; the SDK honours httpOptions.timeout.
+    expect(state.geminiCalls[0].config.httpOptions?.timeout).toBe(45_000);
+
+    // A per-call override wins.
+    await generateWithFallback({ prompt: 'hello', timeoutMs: 12_000, label: 'test' });
+    expect(state.geminiCalls).toHaveLength(2);
+    expect(state.geminiCalls[1].config.httpOptions?.timeout).toBe(12_000);
+    expect(calls).toHaveLength(0); // Gemini answers via the SDK, never fetch
+  });
+
   it('moves from Groq directly to NVIDIA before Gemini for text requests', async () => {
     process.env.GROQ_API_KEY = 'gsk_test-key';
     process.env.NVIDIA_API_KEY = 'nvapi-test-key';

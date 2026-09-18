@@ -1324,14 +1324,12 @@ const fallbackRoleReply = (rawMessage: string, context: Record<string, any> = {}
   if (role === 'teacher') {
     if (has('batch', 'class', 'students', 'performance', 'average', 'weakness', 'analysis', 'heatmap')) {
       return {
-        reply: `📊 **Batch Analytics Summary — ${batchName}**:\n\n` +
-          `• **Enrolled Students**: 38 Active Aspirants (${teacherSubject})\n` +
-          `• **Batch Average Accuracy**: 72.4% on recent Term Assessment\n` +
-          `• **Class Strong Zones**: 88% of students mastered Kinematics & Electrostatics basic potentials.\n` +
-          `• **Common Class Misconceptions**:\n` +
-          `  1. *Kirchhoff's Voltage Law (KVL)*: 42% of students made sign mistakes when traversing internal resistor drops.\n` +
-          `  2. *Rotational Dynamics*: Confusion between axis of rotation vs center-of-mass torque equations.\n\n` +
-          `**Pedagogical Suggestion**: Consider starting tomorrow's lecture with a 10-minute concept diagnostic on KVL loop equations.`,
+        reply: `📊 **Batch analytics for ${batchName} (${teacherSubject})**:\n\n` +
+          `No class-wide numbers are supplied to this mode — enrollment counts, the batch average and per-chapter misconception splits live in **Teacher dashboard → Batch Performance** (heatmap + per-question error split), and anything I quoted from here would be invented. Open that screen for the measured picture.\n\n` +
+          `What you can do without the numbers:\n` +
+          `• Start tomorrow's lecture with a 10-minute concept diagnostic on the chapter your doubt log says students miss most — the **Student Doubt Queue** already collects those.\n` +
+          `• For KVL, sign mistakes on internal resistor drops are the classic trap: have students write the sign-convention line on the rough sheet for every single loop.\n` +
+          `• For rotational dynamics, the axis-of-rotation vs centre-of-mass torque confusion clears fastest with one worked system about two different axes back to back.`,
         suggestedActions: [
           { label: 'Generate 5-Q KVL Class Quiz', action: 'OPEN_CREATE_TEST' },
           { label: 'View Student Doubt Queue', action: 'OPEN_DOUBTS' },
@@ -1364,8 +1362,8 @@ const fallbackRoleReply = (rawMessage: string, context: Record<string, any> = {}
     if (has('remedial', 'struggling', 'below', 'help student', 'doubt', 'slow learners')) {
       return {
         reply: `👨‍🏫 **Remedial Action Plan for Struggling Students**:\n\n` +
-          `• **Identified Cohort**: 6 students currently scoring below 60% in ${teacherSubject}.\n` +
-          `• **Root Cause Analysis**: Formula memorization is present, but multi-concept chaining (e.g. applying Conservation of Energy before Conservation of Momentum) causes cognitive overload.\n` +
+          `• **Identifying the cohort**: per-student scores are not passed into this mode, so I will not guess a headcount — the real "below 60%" list for ${teacherSubject} is in **Teacher dashboard → Batch Performance**; open it to name the cohort.\n` +
+          `• **Typical root cause when it does show up**: formula memorisation is present, but multi-concept chaining (e.g. applying Conservation of Energy before Conservation of Momentum) causes cognitive overload.\n` +
           `• **Recommended Strategy**:\n` +
           `  1. Assign step-by-step guided worksheets where free-body diagrams (FBDs) are pre-structured.\n` +
           `  2. Conduct a 20-minute peer-assisted doubt breakout in the Doubt Chat room.\n` +
@@ -1425,10 +1423,8 @@ const fallbackRoleReply = (rawMessage: string, context: Record<string, any> = {}
   if (role === 'institution_admin') {
     return {
       reply: `🏛️ **Institution Operations & Analytics Overview**:\n\n` +
-        `• **Active Cohorts**: 3 Batches (Class 12 Alpha, Class 11 Beta, Droppers Gamma).\n` +
-        `• **Overall CBT Test Participation**: 91.4% submission rate across batches.\n` +
-        `• **Faculty Resolution SLA**: 96% of student doubts cleared within 4 hours.\n` +
-        `• **Upcoming Schedule**: Full-Syllabus CBT Mega Mock scheduled for this Sunday.\n\n` +
+        `• **Cohorts & participation**: batch counts, CBT submission rates and the faculty doubt-resolution SLA are not supplied to this mode — they live in the **Admin analytics** screens (Students / Faculty / Tests). I will not quote them from here, because anything I named would be invented.\n` +
+        `• **Scheduling**: check the **Test Series** calendar for what is actually on; if a Full-Syllabus CBT Mega Mock is planned, announce it there so students and faculty all see the same date.\n\n` +
         `You can ask me to generate cohort comparison reports, track faculty teaching loads, or adjust CBT scheduling parameters.`,
       suggestedActions: [
         { label: 'View Batch Performance Matrix', action: 'OPEN_ADMIN_STUDENTS' },

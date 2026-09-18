@@ -42,8 +42,11 @@ describe('visual smoke: bursts, dividers, quotes, typing', () => {
   it('renders the new thread structure', () => {
     render(<DoubtChatSystem />);
     const html = document.body.innerHTML;
-    // day dividers from sentAtIso (15th vs 16th => one of them is "Today"/"Yesterday" relative to now)
-    expect(html).toMatch(/Yesterday|Today|\d{1,2} Sep/);
+    // day dividers from sentAtIso (the 15th/16th are past dates here). The
+    // label order is LOCALE-dependent — en-US renders "Sep 15", en-IN/en-GB
+    // render "15 Sep" — so accept both, or the suite flips with the runner's
+    // default locale instead of testing the divider.
+    expect(html).toMatch(/Yesterday|Today|\d{1,2}\s+Sep|Sep\s+\d{1,2}/);
     // burst grouping: Ananya's name renders once for the two-message burst, and
     // again for the message after the day break => 2, not 4
     // sidebar title + header title + ONE name row per burst (2 bursts) = 4.
