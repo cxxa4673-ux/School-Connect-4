@@ -6227,13 +6227,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     addAIMessage(userMsg);
     setIsAILoading(true);
     try {
-      const reply = await sendAIChatMessage(
+      const answer = await sendAIChatMessage(
         [...aiMessagesRef.current.filter((m) => m.sender === 'user' || m.sender === 'ai'), { ...userMsg, id: `msg_${Date.now()}`, timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) } as AIChatMessage],
         currentUser.role,
         currentExam,
         currentUser.id
       );
-      addAIMessage({ sender: 'ai', text: reply });
+      addAIMessage({
+        sender: 'ai',
+        text: answer.text,
+        source: answer.source,
+        note: answer.note,
+        check: answer.check,
+      });
     } catch (err) {
       // Honest failure, not a made-up "quick take" dressed up as an answer.
       const why = String((err as Error)?.message || 'the AI service did not respond').slice(0, 160);

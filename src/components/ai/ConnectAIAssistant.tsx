@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { sendAIChatMessage, ChatImagePayload } from '../../services/aiService';
-import { ExamType } from '../../types';
+import { AIChatMessage, ExamType } from '../../types';
 import { CleanMessageContent } from '../../utils/cleanFormatter';
+import { plainMath } from '../../utils/mathRenderer';
 import {
   Sparkles,
   X,
@@ -34,7 +35,7 @@ import {
   Minimize2,
   Zap,
 } from 'lucide-react';
-import { learnerAiContext } from '../../lib/studyKit';
+import { learnerAiContext, recentMistakes } from '../../lib/studyKit';
 import { resolveAiAction, type ResolvedAiAction } from '../../lib/aiActions';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { getStorageMode } from '../../lib/config';
@@ -447,9 +448,13 @@ export const ConnectAIAssistant: React.FC = () => {
         lastScorePct: learner.lastScorePct ?? undefined,
         weakTopics:
           weakSubjects.length > 0 ? weakSubjects : ['no weak-topic data yet — take a mock test to diagnose'],
+        // Their own wrong answers, so the reply can point at a real mistake instead of a
+        // generic "revise this topic". The server matches them against the question asked
+        // and refuses the whole paragraph when nothing genuinely overlaps.
+        recentWrong: recentMistakes(realAttempts),
       };
 
-      const responseText = await sendAIChatMessage(
+      const answer = await sendAIChatMessage(
         [...aiMessages.filter((m) => m.sender === 'user' || m.sender === 'ai'), userMsg],
         currentUser.role,
         currentExam,
@@ -458,11 +463,20 @@ export const ConnectAIAssistant: React.FC = () => {
         roleContext
       );
 
-      const botMsg = {
-        id: `msg_bot_${Date.now()}`,
-        sender: 'ai' as const,
-        text: responseText,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      const botMsg: Omit<AIChatMessage, 'id' | 'timestamp'> = {
+        sender: 'ai',
+        text: answer.text,
+        // The server says which provider answered and why, when it had to fall
+        // back. Kept as data (not just buried in the text) so the bubble can
+        // flag a canned reply before the student reads it as a solution.
+        source: answer.source,
+        note: answer.note,
+        check: answer.check,
+        // Kept as data so the bubble can stamp the weakness line as MEASURED (it came
+        // from attempt rows), which is the whole difference between that and a model's
+        // opinion about the student.
+        weakness: answer.weakness,
+        weaknessKind: answer.weaknessKind,
       };
       addAIMessage(botMsg);
     } catch (err) {
@@ -1245,7 +1259,68 @@ export const ConnectAIAssistant: React.FC = () => {
                             </div>
                           )}
 
-                          <div className="select-text font-normal leading-relaxed text-xs sm:text-sm">
+                          {/* A canned reply must LOOK canned, and a caveat must not
+                              look like an alarm. Three states, one band: `fallback`
+                              (nothing was answered), `mismatch` (an answer that does
+                              not satisfy the equation the student typed) and `caveat`
+                              (a real answer with something worth knowing). The kind is
+                              derived here rather than inlined so the colour and the
+                              words cannot drift apart. */}
+                          {!isUser && (msg.source === 'fallback' || msg.note || msg.check === 'mismatch') && (
+                            <div
+                              data-ai-note={
+                                msg.source === 'fallback' ? 'fallback' : msg.check === 'mismatch' ? 'mismatch' : 'caveat'
+                              }
+                              className={
+                                'mb-1.5 rounded-md border px-2 py-1 text-[10px] font-semibold ' +
+                                (msg.source === 'fallback' || msg.check === 'mismatch'
+                                  ? 'border-rose-400/50 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+                                  : 'border-amber-400/40 bg-amber-400/10 text-amber-700 dark:text-amber-300')
+                              }
+                            >
+                              {msg.source === 'fallback'
+                                ? '⚠️ Canned offline reply — the AI model did not answer'
+                                : msg.check === 'mismatch'
+                                ? '⚠️ This answer does not satisfy the equation you typed'
+                                : 'ℹ️ Note'}
+                              {msg.note ? `: ${msg.note}` : ''}
+                            </div>
+                          )}
+                          {/* A verified answer says so: the green mark is the only
+                              thing in this UI that distinguishes "the app re-solved
+                              your equation and got the same number" from "a model
+                              wrote this". Nothing is claimed when there was no
+                              arithmetic to check (`skip`), so the badge never lies. */}
+                          {!isUser && msg.check === 'agree' && (
+                            <div
+                              data-ai-note="verified"
+                              className="mb-1.5 flex items-center gap-1 rounded-md border border-emerald-400/40 bg-emerald-400/10 px-2 py-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300"
+                            >
+                              ✓ Answer verified: the app re-solved the equation you typed and got the same value
+                            </div>
+                          )}
+
+                          {/* Their own mistakes, named. Deliberately a SEPARATE band from
+                              the note: a "you got X wrong" line is not a caveat about the
+                              answer's quality, it is a measurement from this app's records,
+                              and stamping it as data-derived is what stops it reading like
+                              the model's opinion of the student. */}
+                          {!isUser && (msg.weakness?.length ?? 0) > 0 && (
+                            <div
+                              data-ai-weakness
+                              className="mb-1.5 rounded-md border border-violet-400/40 bg-violet-500/10 px-2 py-1 text-[10px] font-semibold text-violet-700 dark:text-violet-300"
+                            >
+                              <span className="mr-1">
+                                {msg.weaknessKind === 'pattern' ? '📌 Pattern in your past tests:' : '📌 From your own mistakes:'}
+                              </span>
+                              {msg.weakness!
+                                .slice(0, 2)
+                                .map((w) => `${w.label} (${w.howMany} wrong)`)
+                                .join(' · ')}
+                            </div>
+                          )}
+
+                          <div className="select-text font-normal leading-relaxed text-xs sm:text-sm" data-ai-source={msg.source || undefined}>
                             <CleanMessageContent text={msg.text} />
                           </div>
 
@@ -1443,7 +1518,7 @@ export const ConnectAIAssistant: React.FC = () => {
                               <div className="flex items-center gap-2 overflow-hidden">
                                 <MessageSquare className="w-3.5 h-3.5 text-cyan-600 shrink-0" />
                                 <span className="text-xs text-slate-700 dark:text-slate-300 truncate font-medium max-w-[260px]">
-                                  {msg.text}
+                                  {plainMath(msg.text)}
                                 </span>
                               </div>
                               <span className="text-[10px] text-slate-400 shrink-0 font-mono">

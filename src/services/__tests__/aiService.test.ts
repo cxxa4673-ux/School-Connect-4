@@ -35,7 +35,83 @@ afterEach(() => {
 describe('sendAIChatMessage', () => {
   it('returns the reply text', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(200, { reply: 'Torque is r × F.' })));
-    await expect(call()).resolves.toBe('Torque is r × F.');
+    await expect(call()).resolves.toEqual({
+        text: 'Torque is r × F.',
+        source: undefined,
+        note: undefined,
+        // Absent from the payload means 'skip': the service must not let a missing
+        // check read as approval.
+        check: 'skip',
+        weakness: undefined,
+        weaknessKind: undefined,
+      });
+  });
+
+  /**
+   * A canned offline reply has to be identifiable as DATA, not only as prose:
+   * the bubble renders a "canned reply" band from `source`/`note`, so a student
+   * cannot mistake generic "3-step approach" text for a solved question.
+   */
+  it('carries the server source and note so a fallback is visibly a fallback', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        jsonResponse(200, { reply: "Here's a reliable 3-step approach:", source: 'fallback', note: 'no AI provider key is configured' })
+      )
+    );
+    await expect(call()).resolves.toEqual({
+      text: "Here's a reliable 3-step approach:",
+      source: 'fallback',
+      note: 'no AI provider key is configured',
+      check: 'skip',
+    });
+  });
+
+  it('passes a server verification verdict through to the transcript', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        jsonResponse(200, { reply: 'x = 5', source: 'groq', check: 'agree' })
+      )
+    );
+    await expect(call()).resolves.toEqual({
+      text: 'x = 5',
+      source: 'groq',
+      note: undefined,
+      check: 'agree',
+      weakness: undefined,
+      weaknessKind: undefined,
+    });
+    // Anything other than the two real verdicts is normalised to 'skip', so a
+    // provider that returns garbage in `check` can never render a green tick.
+    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(200, { reply: 'x = 5', check: 'verified-by-model' })));
+    await expect(call()).resolves.toMatchObject({ check: 'skip' });
+  });
+
+  it('carries the weakness labels as data, and drops anything malformed', async () => {
+    // The UI stamps that paragraph "from your own records", which is only true when it IS
+    // a row of records — so a `tail` that is not an array (or is empty) must not survive.
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        jsonResponse(200, {
+          reply: 'Torque = r × F.',
+          tail: [{ label: 'Physics — Rotational Motion', howMany: 3 }],
+          weaknessKind: 'linked',
+        })
+      )
+    );
+    await expect(call()).resolves.toMatchObject({
+      weakness: [{ label: 'Physics — Rotational Motion', howMany: 3 }],
+      weaknessKind: 'linked',
+    });
+
+    for (const tail of [undefined, 'you are weak in Physics', [], {}]) {
+      vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(200, { reply: 'ok', tail })));
+      const out = await call();
+      expect(out.weakness).toBeUndefined();
+      expect(out.weaknessKind).toBeUndefined();
+    }
   });
 
   it('sends a deadline so the spinner cannot hang forever', async () => {
@@ -89,3 +165,4 @@ describe('requestDeadline helpers', () => {
     expect(describeNetworkError(new TypeError('fetch failed')).message).toMatch(/connect nahi ho paya/);
   });
 });
+

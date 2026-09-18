@@ -99,7 +99,11 @@ export interface ExplanationFallback {
   stepByStepSolution: string[];
   shortcutTrick: string;
   commonPitfall: string;
+  /** Caveat shown to the student: why this is boilerplate, or what cut it short. */
   note?: string;
+  /** Machine-readable cause, for logs/Settings — never rendered as a solution. */
+  reason?: string;
+  source?: string;
 }
 
 /**
@@ -129,6 +133,10 @@ export function normalizeExplanation(
     stepByStepSolution: steps,
     shortcutTrick: shortcut,
     commonPitfall: pitfall,
+    // A note travels WITH a real answer too (truncated output, corrupted input).
+    // Dropping it here is how "the model ran out of tokens mid-derivation"
+    // silently becomes a solution the student trusts.
+    note: asTrimmedString(parsed.note, 400) || fallback.note,
   };
 }
 

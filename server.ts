@@ -44,7 +44,26 @@ import { smsSendingAvailable, sendSmsText, selectSmsProvider } from './src/serve
 import { planLinkRequest, planLinkResponse, planLinkCancel, planUnlink } from './src/server/parentLink';
 import { validatePassword } from './src/lib/validate';
 import { envValue } from './src/lib/envValue';
+import {
+  sanitizeMathText,
+  deMangleModelNote,
+  detectGarbledMath,
+  detectSubParts,
+  GARBLE_MODEL_NOTE,
+  subPartsModelNote,
+} from './src/lib/mathSanitize';
 import { normalizePhoneOtpChannel } from './src/lib/phoneOtpChannel';
+import { styleForQuestion, TRUNCATION_HINT } from './src/lib/questionStyle';
+import { inputCleaningModelNote, notationStudentNote } from './src/lib/mathNotation';
+import {
+  answerCheckStudentNote,
+  checkAnswerAgainstQuestion,
+  extractEquationCandidate,
+  solveLinearEquation as solveLinearEquationExactly,
+} from './src/lib/answerCheck';
+import { normalizeNotation } from './src/lib/mathNotation';
+import { buildWeaknessTail } from './src/lib/answerTail';
+import { isFactLookup } from './src/lib/answerPolicy';
 import helmet from 'helmet';
 import {
   ApiError,
@@ -67,10 +86,14 @@ import {
   type StudyLanguage,
 } from './src/server/freeaiStudy';
 import {
+  aiLastProviderErrors,
+  aiProviderKeyStates,
+  generateAndReport,
   aiProviderOrder,
   aiProviderStatus,
   generateWithFallback,
   hasAnyAiProvider,
+  type AiProviderName,
 } from './src/server/aiProvider';
 import { jobQueue } from './src/server/queue';
 // Only `requestTimeout()` is imported on purpose: the per-route `extendTimeout()`
@@ -240,16 +263,38 @@ app.disable('x-powered-by');
 // at all the AI endpoints answer from the data this app has recorded, and say so
 // when a number is not on file — they never invent one.
 if (!hasAnyAiProvider()) {
+  // The two "no key" cases look identical to the app but are opposite to fix, so
+  // say which one this is: never set, or set-but-malformed (a paste with a space,
+  // newline or quote — `configuredValue()` drops those silently, by design).
+  const keyStates = aiProviderKeyStates();
+  const rejected = Object.entries(keyStates).filter(([, v]) => v.state === 'rejected');
   console.info(
-    `[Security Notice] No AI provider key is set (looked for ${aiProviderOrder()
-      .join(', ')} — GROQ_API_KEY / GEMINI_API_KEY / NVIDIA_API_KEY / FREEAI_API_KEY). ` +
-      'AI endpoints answer from the data this app has recorded, and say so when a number is not on file — they never invent one.'
+    rejected.length
+      ? `[Security Notice] AI provider keys were SET but rejected as unreadable: ${rejected
+          .map(([k, v]) => `${k}=${v.why}`)
+          .join(', ')}. Re-paste the value with no spaces/quotes and redeploy — until then the AI endpoints answer from canned fallback text.`
+      : `[Security Notice] No AI provider key is set (looked for ${aiProviderOrder()
+          .join(', ')} — GROQ_API_KEY / GEMINI_API_KEY / NVIDIA_API_KEY / FREEAI_API_KEY). ` +
+        'AI endpoints answer from the data this app has recorded, and say so when a number is not on file — they never invent one.'
   );
 } else {
   const status = aiProviderStatus();
   console.info(
     `[AI] provider chain: ${aiProviderOrder().join(' -> ')} | active: ${status.activeProvider} (${status.model})`
   );
+  // Serverless math: a whole chain walk must fit inside the platform's function
+  // timeout. With the 45s default and a 30s `maxDuration`, the FIRST provider is
+  // still waiting when the platform kills the function — so the student gets a
+  // fallback/504 and every log line looks healthy. Warn instead of guessing.
+  const platformBudgetMs = Number(process.env.VERCEL_FUNCTION_MAX_DURATION_MS || 0);
+  const perCall = Number(process.env.AI_TIMEOUT_MS || 45000);
+  if (process.env.VERCEL === '1' && platformBudgetMs > 0 && perCall >= platformBudgetMs) {
+    console.warn(
+      `[AI Config Notice] AI_TIMEOUT_MS (${perCall}ms) is >= this deployment's function budget ` +
+        `(${platformBudgetMs}ms). Providers will be killed mid-call and every AI reply falls back. ` +
+        `Set AI_TIMEOUT_MS to about a third of the function timeout (e.g. ${Math.floor(platformBudgetMs / 3)}).`
+    );
+  }
 }
 
 // 9b. SECURITY: warn loudly if the browser-exposed VITE_GEMINI_API_KEY is set in
@@ -985,22 +1030,40 @@ const aiGuard = async (
   keyPayload: unknown,
   ip: string,
   fallback: () => Promise<unknown>
-): Promise<{ value: unknown; fromCache: boolean; servedFallback: boolean }> => {
+): Promise<{
+  value: unknown;
+  fromCache: boolean;
+  servedFallback: boolean;
+  /** 'budget' = rate/quota gate, 'failed' = the call threw. Distinguishing them
+   *  is what lets the route tell a student "slow down" vs "the AI is down". */
+  fallbackReason?: 'budget' | 'failed' | 'error';
+}> => {
   const key = aiCacheKey(namespace, keyPayload);
   const cached = aiCacheGet(key);
   if (cached !== null) return { value: cached, fromCache: true, servedFallback: false };
 
-  if ((await aiIpOverBudget(ip)) || (await aiServerOverBudget())) {
-    return { value: null, fromCache: false, servedFallback: true };
+  if (await aiIpOverBudget(ip)) {
+    return { value: null, fromCache: false, servedFallback: true, fallbackReason: 'budget' };
+  }
+  if (await aiServerOverBudget()) {
+    return { value: null, fromCache: false, servedFallback: true, fallbackReason: 'budget' };
   }
 
   try {
     const value = await fallback();
-    aiCacheSet(key, value);
-    return { value, fromCache: false, servedFallback: false };
+    // `null` is how `generateWithFallback()` says "no provider could answer".
+    // That must not be cached for 5 minutes, or one bad streak keeps serving
+    // canned text at every student who asks the same question meanwhile.
+    if (value !== null) aiCacheSet(key, value);
+    return {
+      value,
+      fromCache: false,
+      servedFallback: value === null,
+      fallbackReason: value === null ? 'failed' : undefined,
+    };
   } catch (err) {
-    console.warn('[aiGuard] Gemini call failed:', err);
-    return { value: null, fromCache: false, servedFallback: true };
+    console.warn('[aiGuard] AI provider call failed:', err);
+    return { value: null, fromCache: false, servedFallback: true, fallbackReason: 'error' };
   }
 };
 
@@ -1068,6 +1131,57 @@ const sanitizeString = (input: any, maxLength = 2000): string => {
   return input.trim().slice(0, maxLength);
 };
 
+/**
+ * Chat input pipeline: math normalisation, then a generous limit.
+ *
+ * The old path was `sanitizeString(rawMessage, 4000)` — a trim and a hard slice.
+ * That had two live consequences for a doubt-solving bot:
+ *   - a multi-part question ("solve (a) to (e)") was cut mid-part, and the model
+ *     answered only the surviving prefix while the student believed the whole
+ *     thing was read; the truncation itself was silent;
+ *   - a PDF paste carried Private-Use-Area glyphs where the formula was, and the
+ *     model invented a relation to fill the gap and solved *that*.
+ * So: clean the text, warn when it is still unreadable, and cut only at a much
+ * higher ceiling — and say so when we do cut.
+ */
+const AI_CHAT_INPUT_LIMIT = 12000;
+
+/** Same junk class as `src/lib/mathSanitize.ts`, for echoing a raw paste back. */
+const JUNK_LIKE_RE = /[\uE000-\uF8FF\uFFF9-\uFFFB\u2060-\u2064\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200D\uFEFF]/g;
+
+const sanitizeChatMessage = (
+  input: any,
+  maxLength: number = AI_CHAT_INPUT_LIMIT
+): { text: string; modelSuffix: string; truncated: boolean; rewrites: string[]; unrecognised: string[] } => {
+  const cleaned = sanitizeMathText(input);
+  const garble = detectGarbledMath(cleaned.text, cleaned.removedJunk, cleaned.rewrites);
+  const truncated = cleaned.text.length > maxLength;
+  const text = cleaned.text.slice(0, maxLength);
+
+  // Order matters: first say "this was re-read mechanically, verify the reading",
+  // then "if a relation is unreadable, ask — do not invent it".
+  // One note, three confidence levels — see `inputCleaningModelNote`. Splitting it
+  // into two notes made the model read "verify this" twice for the same message.
+  let modelSuffix = inputCleaningModelNote(cleaned.rewrites, cleaned.unrecognised);
+  modelSuffix += garble.garbled ? GARBLE_MODEL_NOTE : '';
+  modelSuffix += subPartsModelNote(detectSubParts(text));
+  if (truncated) {
+    modelSuffix +=
+      '\n\n[SYSTEM NOTE — the message was longer than this server accepts and was truncated here. ' +
+      'If the student referred to more parts than you received, say which parts are missing instead of answering the visible ones as if that were all.]';
+  }
+  return {
+    text,
+    modelSuffix,
+    truncated,
+    rewrites: cleaned.rewrites,
+    // Symbols no rule could read. Non-empty means an answer may be partial BY DESIGN,
+    // and the student must be told which symbol that was rather than left to assume
+    // the tutor solved the whole thing.
+    unrecognised: cleaned.unrecognised,
+  };
+};
+
 // M5: escape untrusted text interpolated into HTML emails. sanitizeString only
 // trims — it never neutralised markup, so receipt fields were raw HTML.
 const escapeHtml = (input: unknown): string =>
@@ -1129,93 +1243,62 @@ const parseAiJson = (text: string | undefined | null): Record<string, any> => {
 
 // ---------------------------------------------------------------------------
 // REAL linear-equation solver (single variable).
-// Solves "ax + b = c" style problems step-by-step WITHOUT needing Gemini, so
-// the bot genuinely solves math even when the API is unreachable. Returns a
-// human-readable string, or null if the equation isn't a solvable linear form.
+// Solves "ax + b = c" style problems step-by-step WITHOUT any provider, so the
+// bot genuinely solves maths when the API is unreachable.
+//
+// It deliberately delegates the arithmetic to `answerCheck.solveLinearEquation`
+// — the same solver the online verification uses. There used to be a second,
+// hand-written copy of this solver here, and it had no guards at all: `x² + 5 = 20`
+// parsed `x²` as an unparseable term (i.e. coefficient 0, constant 0), so the
+// offline reply announced "This equation has no solution (contradiction)" for an
+// equation that has x = ±√15. One trusted solver also cannot drift out of sync
+// with the checker that grades it.
 // ---------------------------------------------------------------------------
-const solveLinearEquation = (raw: string): string | null => {
-  let s = String(raw || '').toLowerCase();
-  // Strip common filler words.
-  s = s.replace(/solve|find|what is|value of|equation|for x|the/g, ' ');
-  s = s.replace(/[?]/g, ' ');
-  s = s.replace(/\s+/g, ' ');
-  s = s.trim();
 
-  // Normalize: replace '=' surrounded by spaces; ensure one '='.
-  const eqMatch = s.match(/[^=]+=[^=]+/);
-  if (!eqMatch) return null;
-  const eq = eqMatch[0];
-  const [leftRaw, rightRaw] = eq.split('=');
-  if (!leftRaw || !rightRaw) return null;
-
-  // A term is like "3x", "-2x", "+5", "-7", "x", "4", "0.5x", "x/2".
-  const parseSide = (side: string): { coeff: number; constant: number } => {
-    let coeff = 0;
-    let constant = 0;
-    // Split into signed terms, keeping the sign.
-    const tokens = side.replace(/\s+/g, '').match(/[+-]?[^+-]+/g) || [];
-    for (const rawToken of tokens) {
-      let token = rawToken;
-      // Handle division: x/2 becomes 0.5x ; 6/3 is a plain number later.
-      const divMatch = token.match(/^([+-]?\d*\.?\d*)x\/(\d+\.?\d*)$/);
-      if (divMatch) {
-        const num = parseFloat(divMatch[1] || '1');
-        const den = parseFloat(divMatch[2]);
-        if (den === 0) return { coeff: 0, constant: 0 };
-        coeff += (divMatch[1] === '' || divMatch[1] === '+' || divMatch[1] === '-') ? (divMatch[1] === '-' ? -1 : 1) / den : num / den;
-        continue;
-      }
-      const xMatch = token.match(/^([+-]?\d*\.?\d*)x$/);
-      if (xMatch) {
-        const coefStr = xMatch[1];
-        coeff += (coefStr === '' || coefStr === '+') ? 1 : coefStr === '-' ? -1 : parseFloat(coefStr);
-        continue;
-      }
-      // Plain number (may contain a slash fraction like 6/3).
-      const numMatch = token.match(/^([+-]?\d+\.?\d*)(?:\/(\d+\.?\d*))?$/);
-      if (numMatch) {
-        let val = parseFloat(numMatch[1]);
-        if (numMatch[2]) {
-          const den = parseFloat(numMatch[2]);
-          if (den !== 0) val = val / den;
-        }
-        constant += val;
-      }
-    }
-    return { coeff, constant };
-  };
-
-  const L = parseSide(leftRaw);
-  const R = parseSide(rightRaw);
-
-  // (L.coeff - R.coeff) x = (R.constant - L.constant)
-  const a = L.coeff - R.coeff;
-  const c = R.constant - L.constant;
-
-  if (Math.abs(a) < 1e-9) {
-    if (Math.abs(c) < 1e-9) return 'This equation is an identity (true for any x).';
-    return 'This equation has no solution (contradiction).';
+/** Transliterate the notation `normalizeNotation` understands (superscripts, ×
+ *  and ÷, fullwidth brackets) into the ASCII the linear parser can read. Without
+ *  this, the offline solver was blind to exactly the glyphs a PDF paste carries —
+ *  which is the "it can't even recognise the words" complaint, one layer down. */
+const readableEquationForm = (raw: string): string => {
+  try {
+    return normalizeNotation(String(raw || '')).text.replace(/[“”]/g, '"');
+  } catch {
+    return String(raw || '');
   }
-  const x = c / a;
-  // Clean floating-point noise.
-  const round = (n: number, dp = 6): number => Math.round(n * 10 ** dp) / 10 ** dp;
-  const cleanX = round(x);
+};
 
-  const fmt = (n: number): string => {
-    const r = round(n, 2);
-    return Number.isInteger(r) ? String(r) : String(r);
-  };
+const solveLinearEquation = (raw: string): string | null => {
+  const equation = readableEquationForm(raw);
+  let solved = solveLinearEquationExactly(equation);
+  if (!solved.ok) {
+    // Students write "solve 3x + 5 = 20", not "3x+5=20", and `f'(x)` means nothing to a
+    // linear parser — so a failed first pass gets one retry with the prose cut away,
+    // reusing the same candidate-extraction the online checker uses rather than inventing
+    // a second rule that could disagree with it.
+    const stripped = extractEquationCandidate(equation);
+    if (stripped && stripped !== equation) solved = solveLinearEquationExactly(stripped);
+  }
+  if (!solved.ok) return null;
+
+  const { variable, value } = solved;
+  const sides = (solved.readAs || '').split('=');
+  const left = (sides[0] || '').trim();
+  const right = (sides[1] || '').trim();
+  const round = (n: number, dp = 6): number => Math.round(n * 10 ** dp) / 10 ** dp;
+  const fmt = (n: number): string => String(round(n));
+  const a = round(solved.coefficient ?? 1);
+  const c = round(solved.constant ?? 0);
 
   return [
     `Let's solve it step by step:`,
-    `Equation: ${leftRaw.trim()} = ${rightRaw.trim()}`,
+    `Equation: ${left} = ${right}`,
     `• Move variable terms to one side and constants to the other.`,
-    `• ${a === 1 ? '' : a === -1 ? '-' : fmt(a)}x = ${fmt(c)}`,
-    `• Divide both sides by ${fmt(a)}:  x = ${fmt(c)} / ${fmt(a)}`,
+    `• ${a === 1 ? '' : a === -1 ? '-' : fmt(a)}${variable} = ${fmt(c)}`,
+    `• Divide both sides by ${fmt(a)}:  ${variable} = ${fmt(c)} / ${fmt(a)}`,
     ``,
-    `✅ x = ${fmt(cleanX)}`,
+    `✅ ${variable} = ${fmt(round(value))}`,
     ``,
-    `Verify: substitute x = ${fmt(cleanX)} back into the original equation to confirm.`,
+    `Verify: substitute ${variable} = ${fmt(round(value))} back into the original equation to confirm.`,
   ].join('\n');
 };
 
@@ -1226,7 +1309,10 @@ const solveLinearEquation = (raw: string): string | null => {
 // placeholder. Tailored for Students (concepts/derivations/doubts),
 // Parents (child performance/counseling/stress), and Teachers (batch analytics/DPPs).
 // ---------------------------------------------------------------------------
-const fallbackRoleReply = (rawMessage: string, context: Record<string, any> = {}): { reply: string; suggestedActions: any[] } => {
+const fallbackRoleReply = (
+  rawMessage: string,
+  context: Record<string, any> = {}
+): { reply: string; suggestedActions: any[]; verified?: boolean; check?: 'agree' | 'mismatch' | 'skip'; note?: string } => {
   const q = String(rawMessage || '').toLowerCase();
   const role = String(context.role || 'student').toLowerCase();
   const exam = String(context.targetExam || 'JEE Main');
@@ -1563,11 +1649,20 @@ const fallbackRoleReply = (rawMessage: string, context: Record<string, any> = {}
       ],
     };
   }
-  if (has('algebra', 'equation', 'quadratic', 'solve for', 'x =', 'solve', 'find x', 'what is x')) {
+  // An actual equation in the message is a stronger signal than any keyword: the old list
+  // needed the literal words "solve"/"find x", so `find 5x = 2x + 21` — a perfectly
+  // solvable question — fell through to the generic "tell me the subject" template.
+  const hasEquation = /=/.test(rawMessage) && /[a-z]/i.test(rawMessage);
+  if (has('algebra', 'equation', 'quadratic', 'solve for', 'x =', 'solve', 'find x', 'what is x') || hasEquation) {
     const solved = solveLinearEquation(rawMessage);
     if (solved) {
       return {
         reply: solved,
+        // `verified`: the text above was COMPUTED here and re-checked by the same solver
+        // that grades the online answers, so the offline wrapper must not call it a guess.
+        verified: true,
+        check: 'agree' as const,
+        note: 'solved locally by the app',
         suggestedActions: [
           { label: 'Practice Algebra PYQs', action: 'OPEN_PYQS' },
           { label: 'Get a 5-Q practice', action: 'GENERATE_TEST' },
@@ -1649,6 +1744,54 @@ app.get('/api/health', (req: Request, res: Response) => {
     ai: aiProviderStatus(),
     queue: jobQueue.getStats(),
   });
+});
+
+/**
+ * Live chain probe — POST /api/ai/probe  (body: { provider?: "groq"|"nvidia"|"gemini"|"freeai" })
+ *
+ * For the operator's one question that `/api/ai/status` cannot answer: the keys
+ * are configured, the chain is healthy-looking, and the chatbot still returns
+ * canned fallback text. That is always one of: the key reached the process but
+ * the provider rejects it (401), the model id is not enabled (404), the plan
+ * rate-limits it (429), or the platform killed the function before the provider
+ * replied (Vercel `maxDuration` vs `AI_TIMEOUT_MS`). Only a real call says which.
+ *
+ * One tiny prompt, one chain walk, per-provider upstream messages back. Auth and
+ * the shared AI budget apply, so it is not a free abuse surface.
+ */
+app.post('/api/ai/probe', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
+  try {
+    const requested = sanitizeString(req.body?.provider || (req.query?.provider as string) || '', 20).toLowerCase();
+    const known: AiProviderName[] = ['groq', 'nvidia', 'gemini', 'freeai'];
+    const only = (known.includes(requested as AiProviderName) ? [requested as AiProviderName] : undefined);
+    const started = Date.now();
+    const report = await generateAndReport({
+      prompt: 'Reply with exactly this word: OK',
+      temperature: 0,
+      maxTokens: 16,
+      only,
+      label: 'probe',
+      // A probe measures the provider, not the platform timeout — keep it short
+      // so it survives a 30s serverless budget too.
+      timeoutMs: Math.min(20000, Number(process.env.AI_TIMEOUT_MS) || 20000),
+    });
+    const budget = `⏱ ${Date.now() - started}ms; every provider call must finish inside your platform's function timeout (vercel.json maxDuration).`;
+    res.json({
+      ok: !report.failed && Boolean(report.text),
+      provider: report.provider || null,
+      model: report.model || null,
+      latencyMs: report.latencyMs,
+      truncated: Boolean(report.truncated),
+      note: budget,
+      attempts: report.attempts,
+      keyStates: aiProviderKeyStates(),
+      // If this says 'rejected' for a provider you filled in, the value in the
+      // deploy panel has a space/newline/quote in it and was never used.
+      configured: hasAnyAiProvider(),
+    });
+  } catch (err: any) {
+    res.status(500).json({ ok: false, error: String(err?.message || 'probe failed').slice(0, 200) });
+  }
 });
 
 // 6a. AI status — lets the client / Settings verify that a real API key is
@@ -6462,6 +6605,58 @@ function imageNotReadableReply(
   return head + '\n\nWhat works right now:\n• **Ask a teacher** — send the same photo in your doubt chat and you get a human solution.\n• **Practise the same topic** — the PYQ archive for ' + exam + ' needs no setup to use.';
 }
 
+/**
+ * One line naming WHY the model did not answer, for the student to read and for
+ * whoever runs the server to act on.
+ *
+ * `withoutProvider()` used to be a single generic fallback for five different
+ * causes (no key, key pasted with a space, key invalid, quota spent, every
+ * provider timing out). All five looked identical in the chat and nothing outside
+ * the process could tell them apart. The reason now travels in `note` AND is
+ * appended to `reply`, because `sendAIChatMessage()` only surfaces `reply`.
+ */
+const aiUnavailableReason = (): { note: string; replySuffix: string } => {
+  if (!hasAnyAiProvider()) {
+    const states = aiProviderKeyStates();
+    const rejected = Object.entries(states).filter(([, v]) => v.state === 'rejected');
+    if (rejected.length) {
+      const detail = rejected.map(([k, v]) => `${k} (${v.why})`).join(', ');
+      return {
+        note: 'provider key present but rejected as unreadable',
+        replySuffix:
+          `\n\n⚠️ **AI is offline — not "unanswered".** A provider key IS set on this server, but it was discarded as malformed: ${detail}. ` +
+          'Whoever runs this app should re-paste the value in the deploy settings with no spaces, quotes or trailing newline, then redeploy.',
+      };
+    }
+    return {
+      note: 'no AI provider key is configured on this server',
+      replySuffix:
+        '\n\n⚠️ **AI is offline — this is a canned reply, not a solution.** No provider key reached this ' +
+        'server, so nothing was actually solved. Ask your teacher, or have whoever runs this app add an AI key and redeploy.',
+    };
+  }
+  const parts = Object.entries(aiLastProviderErrors()).map(([k, v]) => `${k}: ${v.message}`);
+  return {
+    note: parts.length ? parts.join(' | ').slice(0, 300) : 'every configured provider declined this request',
+    replySuffix:
+      '\n\n⚠️ **AI is offline right now — this is a canned reply, not a solution.**' +
+      (parts.length ? ` Provider errors: ${parts.join(' | ').slice(0, 220)}` : '') +
+      ' Try again in a moment, or ask your teacher.',
+  };
+};
+/**
+ * The offline suffix must describe what actually happened. `aiUnavailableReason()` is
+ * written for the CANNED answers — "nothing was actually solved" — but the local solver
+ * below `fallbackRoleReply` really does compute a linear equation, and telling a student
+ * that a correct, worked solution "was not actually solved" talks them out of a right
+ * answer. That is the other face of the same bug: never let the wrapper contradict the
+ * payload.
+ */
+const offlineReplySuffix = (fb: { verified?: boolean }): string =>
+  fb.verified
+    ? '\n\n\u2705 Solved by the app itself (no AI provider needed) \u2014 this arithmetic was checked twice, not guessed.'
+    : aiUnavailableReason().replySuffix;
+
 app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
   try {
     const rawMessage = req.body?.message;
@@ -6475,9 +6670,32 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
     const userId = sanitizeString(req.body?.userId, 120);
 
     // Sanitize user inputs
-    let message = sanitizeString(rawMessage, 4000);
+    // Math-aware cleaning (PUA/control glyphs from PDF pastes, dash/dot
+    // normalisation, a 12k ceiling instead of 4k — see `sanitizeChatMessage`).
+    // Three fields on purpose: `modelPrompt` is what the provider sees,
+    // `message` keys the cache and the offline fallback, and `echoText` is what
+    // the fallback quotes back — system notes never reach the transcript.
+    const cleanedInput = sanitizeChatMessage(rawMessage);
+    const rawTextHadContent = typeof rawMessage === 'string' && rawMessage.trim().length > 0;
+    let message = cleanedInput.text;
+    let modelPrompt = cleanedInput.text + cleanedInput.modelSuffix;
+    let echoText = cleanedInput.text;
+    if (!message && rawTextHadContent) {
+      // The student typed something; cleaning it removed it all (or it was cut to
+      // nothing). Show them their own text and name the problem, instead of
+      // answering a bare "Bad Request" for a message that was not empty.
+      echoText = String(rawMessage).replace(JUNK_LIKE_RE, '').trim().slice(0, 160);
+      message = 'Unreadable question text';
+      modelPrompt =
+        'Student message: ' + (echoText || '(no readable characters left)') +
+        '\n\n[SYSTEM NOTE — this text arrived as unreadable symbols, the usual signature of a PDF copy-paste. ' +
+        'Reply in at most 3 short sentences: ask the student to type the equation in plain words (for example ' +
+        '"f of x plus 1 over f of x equals ...") or attach a photo of the question. Do not guess a problem to solve.]';
+    }
     if (!message && rawImage?.data) {
       message = 'Please solve this question from the uploaded image step-by-step with clear reasoning and the final answer.';
+      modelPrompt = message;
+      echoText = message;
     }
 
     // Provider choice is no longer made here. The whole conversation goes
@@ -6500,6 +6718,25 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
     const attemptsCount = Number(rawContext.attemptsCount) || 0;
     const lastScorePct = Number.isFinite(Number(rawContext.lastScorePct)) && rawContext.lastScorePct != null ? Number(rawContext.lastScorePct) : null;
     const weakTopics = sanitizeArray(rawContext.weakTopics, 10, 100);
+    // The student's OWN wrong answers, as the test engine recorded them. This is the
+    // only honest source for "you lost marks here" — a model asked to name weaknesses
+    // without it will invent them, which is worse for a teenager than silence. Field-wise
+    // sanitising because these arrive as objects, not the flat strings `sanitizeArray`
+    // handles, and they go into a prompt.
+    const recentWrong = (Array.isArray(rawContext.recentWrong) ? rawContext.recentWrong : [])
+      .slice(0, 25)
+      .map((row: any) =>
+        row && typeof row === 'object'
+          ? {
+              subject: sanitizeString(row.subject || '', 40),
+              chapter: sanitizeString(row.chapter || '', 80),
+              topic: sanitizeString(row.topic || '', 80),
+              snippet: sanitizeString(row.snippet || '', 160),
+              source: sanitizeString(row.source || '', 40),
+            }
+          : null
+      )
+      .filter(Boolean) as Array<{ subject: string; chapter: string; topic: string; snippet: string; source: string }>;
 
     const childLabel = childName || 'your child';
     const batchLabel = batchName || 'the batch on file';
@@ -6542,12 +6779,65 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
     // Per-user daily token cap (issue #9): if the user already used today's
     // budget, reject with a clear message instead of spending more Gemini tokens.
     if (userId && (await aiUserOverTokenCap(userId))) {
+      // Say how much was spent, not only that the door is shut: "limit reached"
+      // reads as a bug to a student, "52,140 of 50,000 tokens used today" reads
+      // as a rule with a reset time, and it is the number a parent asks for.
+      const usedTokens = await aiTokenUsedToday(userId).catch(() => 0);
+      // Numbers, never the constant's name: the response-body guard treats an
+      // UPPER_SNAKE token inside a sentence as a credential leaking to clients.
+      const cap = AI_DAILY_TOKEN_CAP;
       return res.status(429).json({
         error: 'Too Many Requests',
-        message: 'Daily AI usage limit reached. Please try again tomorrow.',
+        message:
+          `You have used ${usedTokens.toLocaleString('en-IN')} of the ${cap.toLocaleString('en-IN')} AI tokens allowed today, ` +
+          'so the tutor is paused until midnight. Shorter questions use far fewer tokens — ask the important ones first.',
+        tokensUsedToday: usedTokens,
+        tokenCap: AI_DAILY_TOKEN_CAP,
+        resetsAt: `${todayStr()}T23:59:59`,
         correlationId: (req as AuthedRequest).correlationId,
       });
     }
+
+    // Shape of the question decides the output budget, the sampling temperature
+    // and which instructions apply — one fixed "under 300 words" rule made a
+    // one-line general-knowledge question come back as a 300-word sermon (and cost
+    // 8x the tokens), while a four-part derivation got cut in half.
+    const styleProfile = styleForQuestion(cleanedInput.text, Boolean(rawImage?.data));
+    // One log line per AI turn. Without it, "the bot answers oddly" can only be
+    // debugged by guessing which branch the router picked; with it, a log search
+    // shows the question's shape next to the budget and any rewrite applied.
+    // ---- weakness tail + thread memory (`src/lib/answerTail.ts`) ----------------------
+    // Computed ONCE, outside the guard, because both outcomes need it: the online reply
+    // is told which of the student's own wrong answers overlap the question (and told to
+    // stay silent when none do), and the offline reply states the same match plainly.
+    // Thread memory comes free here too — it is derived from the turns, no model call.
+    const weakness = buildWeaknessTail(
+      cleanedInput.text,
+      recentWrong as any,
+      rawHistory
+        .filter((t: any) => t && typeof t.text === 'string' && t.text)
+        .map((t: any) => ({
+          role:
+            t.sender === 'assistant' || t.sender === 'model' || t.sender === 'ai'
+              ? ('assistant' as const)
+              : ('user' as const),
+          text: String(t.text),
+        }))
+    );
+    console.log(
+      `[ai:chat] style=${styleProfile.style} maxTokens=${styleProfile.maxTokens} temp=${styleProfile.temperature}` +
+        (cleanedInput.rewrites.length ? ` re-read=${cleanedInput.rewrites.length}` : '') +
+        (weakness.matches.length ? ` weakness=${weakness.matches.length}` : '') +
+        (weakness.digestNote ? ` memory=${rawHistory.length}turns` : '') +
+        (cleanedInput.truncated ? ' TRUNCATED-INPUT' : '')
+    );
+
+    // Truncation must be visible to the STUDENT too, not only to the model: an
+    // answer to "the first 12k characters" otherwise reads as an answer to the
+    // whole question, which is the same silent-partial-answer failure as before.
+    const truncatedNote = cleanedInput.truncated
+      ? `\n\n✂️ I could only receive the first ${AI_CHAT_INPUT_LIMIT.toLocaleString('en-IN')} characters of your message, so any part after that was not read — send the remaining parts in your next message.`
+      : '';
 
     const hasImage = Boolean(rawImage?.data && rawImage?.mimeType);
     const imagePreviewSignature = hasImage
@@ -6559,12 +6849,21 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
      * or every provider in the chain failed for this request. Same honest,
      * role-aware text as before: it never invents a score or a solution.
      */
-    const withoutProvider = (): { reply: string; source: string; suggestedActions: any[] } => {
+    const withoutProvider = (): {
+      reply: string;
+      source: string;
+      note: string;
+      suggestedActions: any[];
+      check?: 'agree' | 'mismatch' | 'skip';
+      tail?: Array<{ label: string; howMany: number; example?: string; from?: string }>;
+      weaknessKind?: 'linked' | 'pattern';
+    } => {
       if (hasImage) {
         if (role === 'teacher') {
           return {
             reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
             source: 'fallback',
+            note: 'no provider on this server can read images',
             suggestedActions: [
               { label: 'Create 3 Variants for Batch', action: 'OPEN_CREATE_TEST' },
               { label: 'View Batch Doubts', action: 'OPEN_DOUBTS' },
@@ -6575,6 +6874,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
           return {
             reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
             source: 'fallback',
+            note: 'no provider on this server can read images',
             suggestedActions: [
               { label: "View Child's Report Card", action: 'OPEN_PARENT_REPORTS' },
               { label: 'Message Teacher', action: 'OPEN_TEACHER_CHAT' },
@@ -6584,14 +6884,37 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
         return {
           reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
           source: 'fallback',
+          note: 'no provider on this server can read images',
           suggestedActions: [
             { label: 'Practice Similar PYQs', action: 'OPEN_PYQS' },
             { label: 'Generate AI Booster Test', action: 'GENERATE_TEST' },
           ],
         };
       }
-      const fb = fallbackRoleReply(message, fullRoleContext);
-      return { reply: fb.reply, source: 'fallback', suggestedActions: fb.suggestedActions || [] };
+      const fb = fallbackRoleReply(echoText || message, fullRoleContext);
+      const why = aiUnavailableReason();
+      const offlineWeak = weakness;
+      return {
+        reply:
+          fb.reply +
+          truncatedNote +
+          offlineReplySuffix(fb) +
+          (offlineWeak.offlineTail || offlineWeak.offlinePattern
+            ? `\n\n${fb.verified ? '' : '(Topic-level only — the worked correction needs the AI model, which is offline.) '}${
+                offlineWeak.offlineTail || offlineWeak.offlinePattern
+              }`
+            : ''),
+        source: 'fallback',
+        // Carried through so the green "verified" band can appear for a locally solved
+        // equation too — `check` is not only about the model, it is about the number.
+        check: fb.check ?? 'skip',
+        tail: offlineWeak.matches.length ? offlineWeak.matches : undefined,
+        // Same two-way distinction as the online path, or the band would label a
+        // repetition in the results as a link to the question on screen.
+        weaknessKind: offlineWeak.matches.length ? 'linked' : offlineWeak.offlinePattern ? 'pattern' : undefined,
+        note: why.note,
+        suggestedActions: fb.suggestedActions || [],
+      };
     };
 
     const guard = await aiGuard(
@@ -6616,7 +6939,17 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
         lastScorePct,
         weakTopics,
         history: rawHistory.slice(-2),
+        // Not the full history (the cached reply only saw the last turns anyway) but
+        // enough to tell the two cases apart: with a mistake block or without one, and
+        // how far into the thread we are, are both things that change what the reply says.
+        threadMemory: `${recentWrong.length}:${rawHistory.length}`,
         imageSig: imagePreviewSignature,
+        // A PDF paste gets a "do not guess" note appended; the same readable text
+        // without that note must not be served from the other one's cache entry.
+        modelNotes: cleanedInput.modelSuffix,
+        // The profile changes length, temperature and structure, so a reply cached
+        // for one shape of this message must not be served for another.
+        questionStyle: styleProfile.style,
       },
       aiBudgetKey(req),
       async () => {
@@ -6639,7 +6972,7 @@ Parent Communication Guidelines:
 2. Focus on their child's academic journey, mock score trends, consistency, and holistic well-being.
 3. Provide actionable parenting advice: how to reduce exam anxiety, encourage balanced routines (sleep, nutrition), avoid unhealthy peer pressure, and praise steady effort over marks.
 4. If asked about subject doubts or questions from images, explain the concept simply in non-intimidating terms and suggest how to guide their child at home or when to connect with the subject teacher.
-5. Keep responses structured, encouraging, and actionable (under 250 words unless deep analysis is requested).`;
+5. Keep responses structured, encouraging, and actionable, and size the reply to what the parent actually asked — a one-line question gets a one-line answer.`;
 
           roleSuggestedActions = [
             { label: "View Child's Report Card", action: 'OPEN_PARENT_REPORTS' },
@@ -6698,7 +7031,8 @@ Key Objectives:
    - Highlight the correct option (A/B/C/D) or numerical answer in **bold**.
    - Include any high-yield shortcut trick or exam pitfall to avoid.
 3. Format EVERY formula and equation in LaTeX: use single dollar signs for inline math (e.g. $F = ma$) and double dollar signs for a display equation on its own line (e.g. $$E = mc^2$$). Never use $ for currency. Always use LaTeX for fractions (\\frac), roots (\\sqrt), exponents (x^2), integrals (\\int), and chemistry notation.
-4. Keep explanations crisp, fast, and structured (under 300 words unless full derivation requested).`;
+4. Keep explanations crisp and structured, but size the reply to the question: 2 sentences for a one-line factual question,
+   full step-by-step for a multi-part problem. Never pad a short answer to look thorough.`;
 
           roleSuggestedActions = [
             { label: 'Practice PYQs on this topic', action: 'OPEN_PYQS' },
@@ -6718,14 +7052,22 @@ Key Objectives:
 Answer hygiene (applies to every reply you write):
 1. The context block above is private system data — never repeat, quote or list it back in your answer (no "Student Name:", "Target Exam:", "Context:" headers). Use it silently to calibrate tone and level only.
 2. Unless a search tool is attached to this request you have NO live data. Your training has a cutoff date, and office-holders, election/sports results, prices and recent events change after it.
-3. For current-affairs questions (who is the current PM/CM/MP/MLA, election or match results, anything time-sensitive): if a search tool is attached, answer from its results. Otherwise never state a name or result as current fact — say plainly that you are a study tutor without live news access, share what you were trained on ONLY with an explicit "as of my last training — this may be outdated" caveat, and advise checking a current news source. Never invent a person, party, date or result: an honest "I cannot confirm who holds that office right now" always beats a confident wrong name.
-4. Stay a mentor, not a news anchor: for a pure general-knowledge question with no exam link, answer it briefly and accurately without forcing JEE/NEET framing, "high-yield tips" or subject pitches onto it.`;
+3. Never state a name, holder, result, price or date as a CURRENT fact: your training has a cutoff and there is no search tool on this request. If the question asks what is true right now (who holds an office, who won, what the latest list is), answer with what you were trained on tagged "as of my last training — verify with a news source", or say you cannot confirm it. An honest "I cannot confirm who holds that office right now" always beats a confident wrong name, because a wrong name inside a neat answer is what a student memorises.
+4. Stay a mentor, not a news anchor: for a pure general-knowledge question with no exam link, answer it briefly and accurately in plain words, without forcing JEE/NEET framing, "high-yield tips", "how this helps your preparation" or subject pitches onto it. A one-line question deserves a one-line answer; padding is an error, not politeness.`;
+
+        const tailBlock =
+          weakness.tailInstruction ||
+          weakness.recurringInstruction ||
+          "No recorded wrong answer overlaps this question, so say NOTHING about the student's weaknesses in this reply. Do not invent a \"you often lose marks here\" line.";
 
         // Provider-neutral multi-turn thread — the provider maps `assistant`
         // onto Gemini's `model` role, so the same array feeds all three.
+        // 16 turns rather than 8: with the digest as a safety net the visible window is
+        // what makes a follow-up ("same again but with 7") answerable at all, and a turn
+        // is ~60 tokens on average — cheaper than re-explaining the whole thread.
         const chatHistory: Array<{ role: 'user' | 'assistant'; text: string }> = rawHistory
           .filter((t: any) => t && typeof t.text === 'string' && t.text)
-          .slice(-8)
+          .slice(-16)
           .map((t: any) => ({
             role: (t.sender === 'assistant' || t.sender === 'model' || t.sender === 'ai' ? 'assistant' : 'user') as 'user' | 'assistant',
             text: String(t.text).slice(0, 2000),
@@ -6734,26 +7076,100 @@ Answer hygiene (applies to every reply you write):
         // Walk the text chain: Groq -> NVIDIA -> Gemini -> free.ai, in
         // whatever order AI_PROVIDER_ORDER says. A provider that fails is
         // skipped; the route only sees whichever one actually answered.
+        //
+        // `maxTokens` is set explicitly because the OpenAI-compatible default is
+        // 2048 — a four-part question with LaTeX steps overruns that mid-answer,
+        // and a cut-off derivation reads like a finished one.
+        // `temperature` sits at 0.2: this route answers maths/doubt questions
+        // where 0.6 buys fluent nonsense instead of a cleaner step order.
         const result = await generateWithFallback({
-          system: systemInstruction,
-          prompt: message,
+          system: `${systemInstruction}
+
+Turn rule (${styleProfile.style}): ${styleProfile.guidance}
+
+Weakness block for this reply (data-derived, follow it exactly):
+${tailBlock}${
+  // Only add a turn-specific honesty line where the shared hygiene block cannot
+  // cover it — repeating the same rule twice in one prompt costs tokens and, worse,
+  // invites the model to treat the duplicates as two different requirements.
+  isFactLookup(cleanedInput.text)
+    ? `
+
+This particular question asks about something in the world that can change: give the direct answer first, then at most a few genuinely important points about it, and tag anything you cannot confirm as "as of my last training".`
+    : ''
+}`,
+          prompt: modelPrompt + weakness.digestNote,
           history: chatHistory,
           image: hasImage
             ? { data: String(rawImage.data), mimeType: String(rawImage.mimeType || 'image/jpeg') }
             : null,
-          temperature: 0.6,
+          temperature: styleProfile.temperature,
+          maxTokens: styleProfile.maxTokens,
           label: 'chat',
         });
 
         // Nothing could answer — no key at all, or every provider failed.
-        if (!result) return withoutProvider();
+        if (!result) {
+          // The fallback text is the same for everyone, so a student whose symbols
+          // we could not read would otherwise never learn that fact — the one thing
+          // they need to know when the answer they get is generic.
+          const base = withoutProvider();
+          return cleanedInput.unrecognised.length
+            ? {
+                ...base,
+                reply: `${base.reply}\n\n${notationStudentNote(cleanedInput.unrecognised).trim()}`,
+                // The student-facing note leads with the symbol problem: that is the reason
+                // their answer is generic, and "no key" is the operator's problem, not theirs.
+                note: `${cleanedInput.unrecognised.length} symbol(s) in your message could not be read; ${base.note}`,
+              }
+            : base;
+        }
+        if (result.truncated) {
+          console.warn(`[ai:chat] reply truncated at ${styleProfile.maxTokens} tokens (style ${styleProfile.style})`);
+        }
+
+        // ---- independent verification -------------------------------------
+        // Prompting lowers the error rate; only a second computation can catch an
+        // error. For the share of doubts that reduce to one linear equation, solve it
+        // here and compare with the number the model committed to. `agree` earns a
+        // green check; `mismatch` warns the student that the arithmetic does not
+        // agree (the model may have been shown a different part of a multi-part
+        // paste, so it is a flag, never a silent overwrite); `skip` costs nothing and
+        // says nothing — most questions are not linear, and pretending otherwise
+        // would train the student to distrust the check that is real.
+        const needsCheck = styleProfile.style === 'math-solve' || styleProfile.style === 'numerical';
+        const check = needsCheck
+          ? checkAnswerAgainstQuestion(cleanedInput.text, result.text, detectSubParts(cleanedInput.text))
+          : { verdict: 'skip' as const, detail: 'no arithmetic to verify for this kind of question' };
+        const caveat: string[] = [];
+        if (check.verdict === 'mismatch') caveat.push(answerCheckStudentNote(check));
+        if (cleanedInput.unrecognised.length) caveat.push(notationStudentNote(cleanedInput.unrecognised));
+        if (result.truncated) caveat.push(TRUNCATION_HINT);
+        if (check.verdict !== 'skip') {
+          console.log(`[ai:chat] check=${check.verdict}${check.detail ? ` (${check.detail})` : ''}`);
+        }
 
         // Record token usage for the per-user daily cap (issue #9). Providers
         // report usage when they have it; if absent we just skip.
         if (userId && result.tokens && result.tokens > 0) recordAiTokenUsage(userId, result.tokens);
         return {
-          reply: result.text,
+          // The caveat is inside the text AND beside it: `note` lets the UI draw a
+          // band, the text keeps the warning true even in a client (or a copy/paste)
+          // that renders only the reply.
+          reply: caveat.length ? `${result.text}\n\n${caveat.map((c) => c.trim()).join('\n\n')}` : result.text,
           source: result.provider,
+          check: check.verdict,
+          // The labels the tail was built from, so the UI can mark that block as
+          // data-derived (and a test can prove nothing was invented).
+          tail: weakness.matches.length ? weakness.matches : undefined,
+          // 'linked' = this question touches a recorded mistake; 'pattern' = the only
+          // honest thing left to say is "this chapter repeats in your results".
+          weaknessKind: weakness.matches.length
+            ? 'linked'
+            : weakness.recurringInstruction
+            ? 'pattern'
+            : undefined,
+          note: caveat.length ? caveat.join(' ').slice(0, 480) : undefined,
           suggestedActions: roleSuggestedActions && roleSuggestedActions.length > 0 ? roleSuggestedActions : [
             { label: 'Practice PYQs on this topic', action: 'OPEN_PYQS' },
             { label: 'Generate AI Booster Test', action: 'GENERATE_TEST' },
@@ -6769,6 +7185,7 @@ Answer hygiene (applies to every reply you write):
           return res.json({
             reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
             source: 'fallback',
+            note: guard.fallbackReason === 'budget' ? 'per-IP AI budget exhausted' : 'no provider answered',
             suggestedActions: [
               { label: 'Create 3 Variants for Batch', action: 'OPEN_CREATE_TEST' },
               { label: 'View Batch Doubts', action: 'OPEN_DOUBTS' },
@@ -6779,6 +7196,7 @@ Answer hygiene (applies to every reply you write):
           return res.json({
             reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
             source: 'fallback',
+            note: guard.fallbackReason === 'budget' ? 'per-IP AI budget exhausted' : 'no provider answered',
             suggestedActions: [
               { label: "View Child's Report Card", action: 'OPEN_PARENT_REPORTS' },
               { label: 'Message Teacher', action: 'OPEN_TEACHER_CHAT' },
@@ -6794,8 +7212,23 @@ Answer hygiene (applies to every reply you write):
           ],
         });
       }
-      const fb = fallbackRoleReply(message, fullRoleContext);
-      return res.json({ ...fb, source: 'fallback' });
+      const fb = fallbackRoleReply(echoText || message, fullRoleContext);
+      const why = aiUnavailableReason();
+      const budgetHit = guard.fallbackReason === 'budget';
+      return res.json({
+        ...fb,
+        check: fb.check ?? 'skip',
+        tail: weakness.matches.length ? weakness.matches : undefined,
+        weaknessKind: weakness.matches.length ? 'linked' : weakness.recurringInstruction ? 'pattern' : undefined,
+        reply:
+          fb.reply +
+          truncatedNote +
+          (budgetHit
+            ? '\n\n⚠️ AI is rate-limited for this IP right now (20 requests/minute) — the text above is a canned reply. Wait a minute and ask again.'
+            : offlineReplySuffix(fb)),
+        source: 'fallback',
+        note: budgetHit ? 'per-IP AI budget exhausted' : why.note,
+      });
     }
     return res.json(guard.value as any);
   } catch (err: any) {
@@ -6810,7 +7243,15 @@ Answer hygiene (applies to every reply you write):
       subject: req.body?.context?.subject,
       accuracy: req.body?.context?.accuracy,
     });
-    res.json({ ...fb, source: 'fallback' });
+    const why = aiUnavailableReason();
+    res.json({
+      ...fb,
+      reply: `${fb.reply}\n\n⚠️ This reply came from the offline fallback because the chat route threw: ${String(
+        err?.message || 'unknown error'
+      ).slice(0, 120)}`,
+      source: 'fallback',
+      note: 'chat route threw before a provider answered',
+    });
   }
 });
 
@@ -7356,9 +7797,15 @@ Return valid JSON with keys:
 app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   const subject = sanitizeString(req.body?.subject || 'Physics', 50);
   try {
-    const questionText = sanitizeString(req.body?.questionText, 3000);
+    // PDF-copied question text arrives with the same invisible junk as the chat
+    // route, so it gets the same treatment: clean first, then warn if unreadable.
+    const questionClean = sanitizeChatMessage(req.body?.questionText, 6000);
+    const questionText = questionClean.text;
+    // Any part NOT received is as important as garbage: a 5-part question answered
+    // in 2 parts looked like a complete solution, which is the worse failure.
+    const questionGarbled = questionClean.modelSuffix.includes('corrupted');
     const chapter = sanitizeString(req.body?.chapter || 'General', 100);
-    const options = sanitizeArray(req.body?.options, 6, 500);
+    const options = sanitizeArray(req.body?.options, 6, 500).map((o) => sanitizeMathText(o).text);
     const correctOption = Math.max(0, Math.min(Number(req.body?.correctOption) || 0, options.length - 1));
 
     if (!questionText) {
@@ -7372,7 +7819,13 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
     if (!hasAnyAiProvider()) {
       return res.json({
         conceptTitle: `${subject} - ${chapter}`,
-        note: 'AI is not available right now, so this is general exam technique — not a worked solution of your question.',
+        note:
+          'AI is not available right now, so this is general exam technique — not a worked solution of your question.' +
+          (questionClean.unrecognised.length
+            ? ` Also, ${questionClean.unrecognised.length} symbol(s) in the question could not be read.`
+            : ''),
+        reason: aiUnavailableReason().note,
+        source: 'fallback',
         intuition: 'This question tests direct physical reasoning coupled with dimensional sanity checking and boundary condition application.',
         stepByStepSolution: [
           'Step 1: Identify the given values and standard SI units.',
@@ -7389,7 +7842,9 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
 Chapter: ${chapter}
 Question: ${questionText}
 Options: ${JSON.stringify(options)}
-Correct Answer: Option ${correctOption + 1} (${options[correctOption] || ''})
+Correct Answer: Option ${correctOption + 1} (${options[correctOption] || ''})${questionClean.modelSuffix || ''}
+
+${questionGarbled ? 'The question text arrived corrupted from a PDF. Restate it in your own words in `intuition` as the first sentence, and if a symbol is still unreadable say so there instead of inventing a standard version of this question.' : ''}
 
 Use LaTeX between single dollar signs ($...$) for every formula, equation, unit and chemical symbol in the string fields.
 
@@ -7405,15 +7860,21 @@ Provide JSON:
     const result = await generateWithFallback({
       prompt,
       json: true,
-      temperature: 0.4,
+      // Solving a specific question is not a creative task; the previous 0.4 made
+      // the same question produce different (sometimes wrong) steps on refresh.
+      temperature: 0.2,
+      // This route has 5 JSON fields and no explicit budget, so it inherited the
+      // OpenAI-compatible default and cut `commonPitfall` off mid-sentence.
+      maxTokens: 3072,
       label: 'explain-question',
     });
     if (!result) throw new Error('no AI provider could answer');
+    const explanationNote = result.truncated ? TRUNCATION_HINT : undefined;
 
     // Shape-guard (BUG-AI-1): garbage model output falls back to the same
     // general-technique block the no-provider path uses — never an empty {}.
     res.json(
-      normalizeExplanation(parseAiJson(result.text), {
+      normalizeExplanation({ ...(parseAiJson(result.text) as object), ...(explanationNote ? { note: explanationNote } : {}) }, {
         conceptTitle: `${subject} - Core Concept`,
         intuition: 'Apply fundamental definition and substitute standard values.',
         stepByStepSolution: [
@@ -7430,6 +7891,9 @@ Provide JSON:
     console.warn('[explain-question] AI call failed:', err);
     res.json({
       conceptTitle: `${subject} - Core Concept`,
+      source: 'fallback',
+      note: 'AI is not available right now, so this is general exam technique — not a worked solution of your question.',
+      reason: aiUnavailableReason().note || String((err as Error)?.message || '').slice(0, 120),
       intuition: 'Apply fundamental definition and substitute standard values.',
       stepByStepSolution: [
         'Step 1: Recall governing formula for this topic.',

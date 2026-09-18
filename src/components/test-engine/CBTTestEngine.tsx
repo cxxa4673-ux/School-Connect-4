@@ -585,7 +585,17 @@ export const CBTTestEngine: React.FC = () => {
             chapter: q.chapter,
             topic: q.topic,
             timeSpent: resp.timeSpentSeconds,
+            // The question itself, short. Without this the weakness data could say
+            // "Rotational Motion (3 wrong)" and nothing more — no way to point at WHICH
+            // one, and no way for the chat to tell "this question" from "that one".
+            snippet: String(q.questionText || '').replace(/\s+/g, ' ').slice(0, 160),
+            difficulty: q.difficulty,
           });
+          // Ride along on the response row too: `question_responses` is jsonb, so the
+          // topic survives a reload even though `incorrectDetails` itself is not a column.
+          resp.chapter = q.chapter;
+          resp.topic = q.topic;
+          resp.snippet = String(q.questionText || '').replace(/\s+/g, ' ').slice(0, 160);
         }
       } else {
         unattempted += 1;
@@ -634,6 +644,9 @@ export const CBTTestEngine: React.FC = () => {
       timeSpentSeconds: Math.max(0, activeTest.durationMinutes * 60 - secondsRemaining),
       subjectScores,
       questionResponses: responses,
+      // Persisted alongside the attempt: this is the list the AI chat reads to say
+      // "you got this one wrong, here is how to fix it". See `src/lib/answerTail.ts`.
+      incorrectDetails,
     };
 
     // Auto-run AI weakness diagnostic. Submitting must never depend on it, but
