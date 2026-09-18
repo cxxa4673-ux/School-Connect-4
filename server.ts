@@ -65,6 +65,7 @@ import { normalizeNotation } from './src/lib/mathNotation';
 import { buildWeaknessTail } from './src/lib/answerTail';
 import { isFactLookup } from './src/lib/answerPolicy';
 import { PRESENTATION_CONTRACT } from './src/lib/answerPresentation';
+import { CHAT_BUDGET_MS, EXPLAIN_BUDGET_MS, STUDY_BUDGET_MS, STUDY_TOPIC_MAX_CHARS } from './src/lib/aiTimeBudget';
 import helmet from 'helmet';
 import {
   ApiError,
@@ -861,12 +862,29 @@ app.post('/api/freeai/translate', requireAiAuth, claimAiBudgetMw, async (req: Re
 // → Gemini → free.ai by default — so they need ANY one key, not free.ai's.
 app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   if (!hasAnyAiProvider()) return res.status(503).json({ error: AI_NOT_CONFIGURED });
+
+  // The browser's deadline, clamped. One deadline shared by both sides is what
+  // stops the server spending its budget on a request nobody is waiting for any
+  // more (and stops the browser giving up on an answer that was about to
+  // arrive). A client may ask for MORE time than the server's own fallback, but
+  // never for an unbounded request. Declared outside the try because the catch
+  // below needs it to tell a timeout apart from a broken request.
+  const requestedDeadline = Number(req.body?.deadlineMs);
+  const deadlineMs =
+    Number.isFinite(requestedDeadline) && requestedDeadline > 1_000
+      ? Math.min(Math.round(requestedDeadline), Date.now() + STUDY_BUDGET_MS + STUDY_BUDGET_MS)
+      : undefined;
+
   try {
     const task = String(req.body?.task || '');
     if (!isStudyTaskId(task)) {
       return res.status(400).json({ error: 'Unknown study task.', tasks: STUDY_TASK_IDS });
     }
-    const topic = sanitizeString(req.body?.topic, 1200);
+    // STUDY_TOPIC_MAX_CHARS (4000), not the old 1200: a multi-part numerical or a
+    // pasted derivation is a normal "big question" for this page, and the old cap
+    // silently truncated it before the model ever saw the last part. The same
+    // constant bounds the textarea and the client request.
+    const topic = sanitizeString(req.body?.topic, STUDY_TOPIC_MAX_CHARS);
     if (!topic) return res.status(400).json({ error: 'topic is required' });
     const subject = sanitizeString(req.body?.subject, 60);
     const level = sanitizeString(req.body?.level, 60);
@@ -881,10 +899,22 @@ app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Reques
       topic,
       language: studyLanguage,
       count: clampInt(req.body?.count, 3, 15, 5),
+      deadlineMs,
     });
     return res.json(result);
   } catch (err) {
     console.warn('[freeai/study] request failed:', (err as Error)?.message || err);
+    // Distinguish "the providers were too slow for this question" from "the
+    // request itself broke". They need different advice: a timeout on a big
+    // question is worth retrying (or splitting into parts), a broken request is
+    // not — and the student is the one who has to decide what to do next.
+    const ranOutOfTime = deadlineMs !== undefined && Date.now() >= deadlineMs - 2_000;
+    if (ranOutOfTime) {
+      return res.status(504).json({
+        error:
+          'AI ne time limit ke andar poora jawab nahi bana paya — bade question par aisa hota hai. Dobara try karein, ya question ko chhote parts me poochein.',
+      });
+    }
     return res.status(502).json({ error: 'AI study request failed. Please try again in a moment.' });
   }
 });
@@ -7090,6 +7120,12 @@ Answer hygiene (applies to every reply you write):
         // `temperature` sits at 0.2: this route answers maths/doubt questions
         // where 0.6 buys fluent nonsense instead of a cleaner step order.
         const result = await generateWithFallback({
+          // One deadline for the whole chain walk. Without it the first slow
+          // provider can consume the entire serverless function window (60s) and
+          // a big question ends in a platform kill — a dead spinner with nothing
+          // in the logs. With it, every attempt fits, and if the budget runs out
+          // the honest "could not answer" path is what the student sees.
+          deadlineMs: Date.now() + CHAT_BUDGET_MS,
           system: `${systemInstruction}
 
 Turn rule (${styleProfile.style}): ${styleProfile.guidance}
@@ -7873,6 +7909,10 @@ Provide JSON:
       // This route has 5 JSON fields and no explicit budget, so it inherited the
       // OpenAI-compatible default and cut `commonPitfall` off mid-sentence.
       maxTokens: 3072,
+      // Same deadline discipline as chat: 5 JSON fields over a full solution is
+      // the slowest shape this route produces, and a walk that cannot finish
+      // inside the function budget is a failed request however healthy it looks.
+      deadlineMs: Date.now() + EXPLAIN_BUDGET_MS,
       label: 'explain-question',
     });
     if (!result) throw new Error('no AI provider could answer');

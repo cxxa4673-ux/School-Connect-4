@@ -70,6 +70,17 @@ export interface AiRequest {
   maxTokens?: number;
   /** Per-call timeout; defaults to AI_TIMEOUT_MS (45s). */
   timeoutMs?: number;
+  /**
+   * Wall-clock budget for the WHOLE chain walk, as an absolute epoch ms.
+   *
+   * Why a deadline and not just a per-call timeout: on a serverless platform the
+   * function is killed at its own limit, so a chain of three 45s attempts is not
+   * "three chances" — it is one killed request and a canned fallback with healthy
+   * logs. With a deadline, each provider gets up to `timeoutMs` but never more
+   * than what is left of the budget, so the LAST attempt cannot be the one that
+   * gets cut off by the platform.
+   */
+  deadlineMs?: number;
   /** Short label used in logs, e.g. 'chat' / 'weakness-analysis'. */
   label?: string;
 }
@@ -860,11 +871,15 @@ async function callGemini(req: AiRequest, cfg: ProviderConfig, withImage: boolea
   const text = String((response as any)?.text || '').trim();
   if (!text) throw new Error('gemini returned an empty completion');
   const tokens = Number((response as any)?.usageMetadata?.totalTokenCount) || 0;
+  // Gemini says the same thing with a different word: MAX_TOKENS means the
+  // answer stopped at the output cap.
+  const finishReason = String((response as any)?.candidates?.[0]?.finishReason || '').toUpperCase();
   return {
     text: req.json ? tightenJson(text) : text,
     provider: 'gemini',
     model,
     tokens: tokens || undefined,
+    truncated: finishReason === 'MAX_TOKENS' || undefined,
   };
 }
 
@@ -915,6 +930,11 @@ async function callFreeai(req: AiRequest, cfg: ProviderConfig): Promise<AiResult
     text: req.json ? tightenJson(text) : text,
     provider: 'freeai',
     model,
+    // Same signal as the OpenAI-compatible providers: without it a cut-off
+    // answer from the last provider in the chain is indistinguishable from a
+    // complete one, and every caller that reports "this answer was truncated"
+    // (study tools, chat) would stay silent about it.
+    truncated: providerHitTokenCap(data) || undefined,
   };
 }
 
@@ -928,12 +948,42 @@ function canHandle(name: AiProviderName, req: AiRequest, cfg: ProviderConfig): b
   return true;
 }
 
+/** Smallest per-call timeout worth starting: below this the call is wasted. */
+const MIN_ATTEMPT_MS = 4_000;
+
+/**
+ * The timeout this particular attempt should use: the per-call timeout, or what
+ * is left of the caller's deadline — whichever is smaller.
+ *
+ * `undefined` means "the deadline is already spent": the chain must stop rather
+ * than start a call the platform will kill mid-flight. Callers treat that as
+ * this provider failing and move on, which is what produces the honest
+ * `every provider failed — <name>: no time left` line in the logs.
+ */
+export function remainingAttemptMs(req: AiRequest, cfg: ProviderConfig): number | undefined {
+  const perCall = req.timeoutMs ?? cfg.timeoutMs;
+  if (req.deadlineMs === undefined) return perCall;
+  const left = req.deadlineMs - Date.now();
+  if (left < MIN_ATTEMPT_MS) return undefined;
+  return Math.min(perCall, left);
+}
+
+/** True when a request carries a deadline that has already run out. */
+export function deadlineExhausted(req: AiRequest): boolean {
+  return req.deadlineMs !== undefined && req.deadlineMs - Date.now() < MIN_ATTEMPT_MS;
+}
+
 async function dispatch(name: AiProviderName, req: AiRequest, cfg: ProviderConfig): Promise<AiResult> {
   const withImage = Boolean(req.image?.data);
-  if (name === 'groq') return callGroq(req, cfg, withImage);
-  if (name === 'nvidia') return callNvidia(req, cfg, withImage);
-  if (name === 'gemini') return callGemini(req, cfg, withImage);
-  return callFreeai(req, cfg);
+  // One place decides every provider's budget: providers read `req.timeoutMs`,
+  // and setting it here keeps their own `?? cfg.timeoutMs` fallbacks intact.
+  const allowance = remainingAttemptMs(req, cfg);
+  if (allowance === undefined) throw new Error('no time left in the request budget');
+  const budgeted: AiRequest = { ...req, timeoutMs: allowance };
+  if (name === 'groq') return callGroq(budgeted, cfg, withImage);
+  if (name === 'nvidia') return callNvidia(budgeted, cfg, withImage);
+  if (name === 'gemini') return callGemini(budgeted, cfg, withImage);
+  return callFreeai(budgeted, cfg);
 }
 
 /**
@@ -957,6 +1007,12 @@ export async function generateWithFallback(req: AiRequest): Promise<AiResult | n
 
   for (const name of scoped) {
     if (!canHandle(name, req, cfg)) continue;
+    // The caller's budget is gone: another attempt would be killed by the
+    // platform instead of answered by a provider, so the chain stops here.
+    if (deadlineExhausted(req)) {
+      console.warn(`[ai:${label}] request deadline reached — skipping ${name} and the rest of the chain`);
+      break;
+    }
     try {
       const result = await dispatch(name, req, cfg);
       noteSuccess(name);

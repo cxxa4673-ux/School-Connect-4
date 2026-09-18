@@ -45,7 +45,7 @@ When a report and the code disagree, the code wins.
 | Doc | What it covers |
 | --- | --- |
 | [AI_PROVIDER_CHAIN.md](AI_PROVIDER_CHAIN.md) | Text: Groq → NVIDIA → Gemini → free.ai; image routing and NVIDIA live-model tracking |
-| [AI_STUDY_TOOLS.md](AI_STUDY_TOOLS.md) | Study-tool prompts and how Subject/Level follow the student |
+| [AI_STUDY_TOOLS.md](AI_STUDY_TOOLS.md) | Study-tool prompts, how Subject/Level follow the student, and the big-question budgets (tokens / topic length / time) |
 | [AI_ANSWER_FORMATTING.md](AI_ANSWER_FORMATTING.md) | How an AI answer is rendered (headings, tables, highlighted answer, no raw `\[`/`\boxed`) + `npm run preview:ai-formatting` before/after page |
 
 ## Site-wide scans & sweeps
