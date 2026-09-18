@@ -50,6 +50,7 @@ import { copyText } from '../../lib/clipboard';
 import { AnimatedButton, PageLoadFade, StaggerItem, StaggerList, buttonSpring, cardSpring } from '../ui/animations';
 import type { SubjectName } from '../../types';
 import { isDevPanelEnabled } from '../../lib/devPanel';
+import { STUDY_TOPIC_MAX_CHARS } from '../../lib/aiTimeBudget';
 import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../../lib/userFacingError';
 
 /**
@@ -306,7 +307,7 @@ function FlashcardsView({
 // ---------------------------------------------------------------------------
 // Loading skeleton — shimmering bars, not a dead grey box.
 // ---------------------------------------------------------------------------
-function ResultSkeleton() {
+function ResultSkeleton({ elapsedSeconds = 0 }: { elapsedSeconds?: number }) {
   const reduceMotion = useReducedMotion();
   return (
     <motion.div
@@ -318,6 +319,19 @@ function ResultSkeleton() {
       aria-live="polite"
       aria-label="AI answer aa raha hai"
     >
+      {/*
+        A big question takes 20-45s, and a plain shimmer for 45 seconds reads as
+        "the tool is stuck" — which is how a student ends up tapping Generate
+        again and cancelling the very answer that was about to arrive. A counted
+        timer plus an honest expectation keeps them waiting.
+      */}
+      <p className="text-[11px] text-slate-400">
+        {elapsedSeconds < 6
+          ? 'Sawal padh raha hai…'
+          : elapsedSeconds < 20
+          ? `Jawab ban raha hai… ${elapsedSeconds}s`
+          : `Bade sawal me time lagta hai — ${elapsedSeconds}s ho gaye, kuch aur second ruko (tab band kar dein to answer aa hi nahi payega).`}
+      </p>
       {[100, 92, 78, 60].map((width, i) => (
         <div key={i} className="relative h-3 overflow-hidden rounded bg-slate-700/50" style={{ width: `${width}%` }}>
           {!reduceMotion && (
@@ -385,6 +399,8 @@ export const AIStudyTools: React.FC = () => {
   const [subject, setSubject] = useState('');
   const [level, setLevel] = useState('');
   const [topic, setTopic] = useState('');
+  /** Seconds since Generate was pressed, shown while the answer is building. */
+  const [elapsed, setElapsed] = useState(0);
   const [language, setLanguage] = useState<StudyLanguageId>('hinglish');
   const [count, setCount] = useState(5);
 
@@ -515,6 +531,16 @@ export const AIStudyTools: React.FC = () => {
     }
     return '';
   }, [result]);
+
+  useEffect(() => {
+    if (!busy) {
+      setElapsed(0);
+      return;
+    }
+    const started = Date.now();
+    const timer = setInterval(() => setElapsed(Math.round((Date.now() - started) / 1000)), 1000);
+    return () => clearInterval(timer);
+  }, [busy]);
 
   const generate = async () => {
     if (!topic.trim() || busy) return;
@@ -976,6 +1002,9 @@ export const AIStudyTools: React.FC = () => {
             id="ai-study-topic"
             className={inputCls}
             rows={3}
+            // Same ceiling as the server's sanitiser (src/lib/aiTimeBudget.ts): a
+            // multi-part question must not be clipped in the box first.
+            maxLength={STUDY_TOPIC_MAX_CHARS}
             placeholder={tool.placeholder}
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
@@ -1077,7 +1106,7 @@ export const AIStudyTools: React.FC = () => {
       {/* Loading / Result */}
       <AnimatePresence mode="wait">
         {busy ? (
-          <ResultSkeleton key="skeleton" />
+          <ResultSkeleton key="skeleton" elapsedSeconds={elapsed} />
         ) : result ? (
           <motion.div
             key="result"
@@ -1100,7 +1129,7 @@ export const AIStudyTools: React.FC = () => {
                     {result.level}
                   </span>
                 )}
-                <span className="text-[10px] text-slate-500">free.ai · {result.model}</span>
+                <span className="text-[10px] text-slate-500">{result.provider} · {result.model}</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 <AnimatedButton type="button" className={btnGhost} onClick={copyResult}>
@@ -1141,6 +1170,16 @@ export const AIStudyTools: React.FC = () => {
                 </motion.div>
               )}
             </AnimatePresence>
+
+            {/* A cut-off answer must SAY it is cut off: a set of "complete notes"
+                that stops mid-topic looks finished, and the student revises from
+                half a chapter without knowing. */}
+            {result.truncated && (
+              <p className="mb-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-200">
+                Ye answer output limit par ruk gaya — aakhir me kuch chhoot sakta hai. Bade topic ko chhote parts me
+                poocho (ya dobara Generate karo) taaki poora answer aaye.
+              </p>
+            )}
 
             {result.kind === 'quiz' && result.questions ? (
               <QuizView key={`${result.task}-${topic}`} questions={result.questions} />

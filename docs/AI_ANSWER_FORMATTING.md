@@ -117,3 +117,11 @@ npm test         # full suite
   conclusion.
 * **No claim of correctness.** The green "verified" band is still driven only by
   the server-side re-solve (`answerCheck`); the cyan answer card is presentation.
+
+## Related: what made a *big* question fail outright (2026-09-18, second half)
+
+Rendering was only half of the student's complaint. A long, multi-part question
+also failed for three unrelated reasons — an output cap that cut the answer off,
+a 1200-character topic clip, and no overall time budget on a serverless function.
+Those are documented in [AI_STUDY_TOOLS.md](AI_STUDY_TOOLS.md#bade-question-2026-09-18--teen-asli-bugs);
+the numbers live in `src/lib/aiTimeBudget.ts`.

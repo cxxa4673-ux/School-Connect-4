@@ -110,7 +110,7 @@ me save · Recent history (last 6, per account, localStorage)
 | 401 | Sign-in zaroori hai |
 | 400 | Galat task id ya khali topic |
 | 502 | kisi provider se jawab nahi mila — `detail` me asli wajah |
-| 504 | AI ne time limit (AI_TIMEOUT_MS) ke andar jawab nahi diya |
+| 504 | budget khatam: bade question par provider time limit ke andar poora jawab nahi bana paya |
 
 Chain ki wajah se kisi EK provider ka fail hona error nahi hai — request
 automatically agle provider pe jati hai, aur response me `provider` batata hai
@@ -129,7 +129,7 @@ message nahi hain.
 
 - Server: har proxy upstream ka status + body (200 chars) `detail` me bhejta hai
   aur `console.warn` karta hai — `[freeai/tts] upstream failed: …`.
-- Browser: har AI call par deadline hai (study 120s, TTS 100s, baaki 60s).
+- Browser: har AI call par deadline hai (study 55s, TTS 100s, baaki 60s).
   TTS ka deadline alag hai kyunki lambi text ka voice clip banana chat se
   kai der zyada leta hai — server par uska apna `FREEAI_TTS_TIMEOUT_MS`
   (default 90s, text-length ke hisaab se scaled) budget hai. Network dead ho
@@ -137,3 +137,41 @@ message nahi hain.
   ne 60 second me jawab nahi diya".
 - Quiz me duplicate options hata diye jate hain aur answerIndex sahi copy par
   re-point hota hai; ek hi question do baar nahi poocha jata.
+
+## Bade question (2026-09-18) — teen asli bugs
+
+*"Mera AI tool bade question ke liye kaam nahi kar rha"* ke peeche teen alag
+cheezein thi, aur teeno ek hi jagah fix hui hain — `src/lib/aiTimeBudget.ts`:
+
+| Kya hota tha | Kyun | Ab |
+| --- | --- | --- |
+| Lamba answer beech me kat jata tha | har tool provider ka default **2048 output tokens** le raha tha; "complete notes" jo aadhe topic par ruk jaye, wo poora lagta hai | per-tool budget (`solve`/`notes`/`explain` 4096, `exam-questions`/`quiz` 5120), aur `truncated` flag UI tak — response me flag, screen par amber warning |
+| Multi-part question ke aakhri parts model tak pahunchte hi nahi the | topic **1200 chars** par teen jagah clip ho raha tha (textarea, client request, prompt builder) | `STUDY_TOPIC_MAX_CHARS = 4000`, ek hi constant teeno jagah (`maxLength`, request, server sanitiser) |
+| Bada question "chalta hi nahi" tha | koi overall time budget nahi tha: har provider ko poore `AI_TIMEOUT_MS` (45s) milte the, isliye serverless function (60s) beech me kill ho jata tha — student ko canned "try again", logs me kuch nahi | ek **absolute deadline** (browser 45s bhejta hai → chain usi ke andar providers try karta hai, `min(perCall, bacha hua time)`), aur budget khatam hone par **504 + asli sentence**, platform kill nahi |
+
+Extra jo isi ke saath aaya:
+
+- **`provider` field** ab UI me dikhta hai (`groq · llama-…`), pehle hamesha
+  "free.ai" likha tha — chahe jawab kisi bhi provider ka ho.
+- **Sampling per tool**: `solve` 0.15 (pehle 0.6 — same numerical har refresh par
+  alag steps deta tha), `mnemonics`/`eli5` 0.7/0.6 (creative rehne do).
+- **Load hone par honest progress**: "Jawab ban raha hai… 12s" aur 20s ke baad
+  "bade sawal me time lagta hai" — pehle 45 second tak sirf shimmer dikhta tha,
+  student dobara Generate dabata tha, aur wahi in-flight request abort ho jati
+  thi (wajah #4: "kaam nahi kar raha").
+- **JSON retry budget-aware**: quiz/flashcards ka retry tabhi hota hai jab 15s+
+  bacha ho — warna pehla (usable) jawab text ke roop me dikhta hai.
+
+Same deadline discipline **chat** (`CHAT_BUDGET_MS = 50s`) aur
+`/api/ai/explain-question` (`EXPLAIN_BUDGET_MS = 45s`) par bhi lagayi gayi hai —
+wahi failure wahan bhi tha, aur wahi user complaint ne wahan se shuru hui thi.
+
+Verify: `npm test` (naye tests — `src/server/__tests__/studyBudgets.test.ts`,
+`src/server/__tests__/aiProviderDeadline.test.ts`) aur live check:
+
+```bash
+node scripts/mock-freeai.mjs &
+FREEAI_API_KEY=sk-test FREEAI_BASE_URL=http://127.0.0.1:8787 npm run dev
+# ek 1600-char multi-part question bhejo — poora prompt upstream tak pahunchta hai,
+# aur slow upstream par request budget ke andar 504 (hang nahi) deti hai
+```

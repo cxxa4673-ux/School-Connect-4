@@ -1,11 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { STUDY_BROWSER_WAIT_MS, STUDY_BUDGET_MS } from '../../lib/aiTimeBudget';
 import { runStudyTool } from '../freeaiStudyService';
 
 /**
- * The study call is the slowest one in the app (the server allows ~90s before
- * it gives up). Without a client deadline the "Generating…" spinner simply
- * never stops, and a late answer can overwrite the thing the student actually
- * asked for next — so cancellation has to be quiet.
+ * The study call is the slowest one in the app: the server spends up to
+ * STUDY_BUDGET_MS on providers, and the browser waits STUDY_BROWSER_WAIT_MS for
+ * it. Without a client deadline the "Generating…" spinner simply never stops,
+ * and a late answer can overwrite the thing the student actually asked for next
+ * — so cancellation has to be quiet.
  */
 
 // The service attaches the Supabase session via serverAuth's dynamic import.
@@ -74,11 +76,24 @@ describe('runStudyTool', () => {
       language: 'hinglish',
     });
     expect(lastInit?.signal).toBeTruthy();
+    // The deadline travels WITH the request: the server plans its provider
+    // attempts to finish inside the time this browser is still waiting. A big
+    // question used to die because the server kept working after the student had
+    // given up (or was killed by the platform first).
+    const sent = JSON.parse(String(lastInit?.body));
+    expect(sent.deadlineMs).toBeGreaterThan(Date.now());
+    expect(sent.deadlineMs).toBeLessThan(Date.now() + STUDY_BROWSER_WAIT_MS);
+  });
+
+  it('waits longer than the server budget before giving up', () => {
+    // Browser patience > server budget: our own honest "could not finish" answer
+    // should win the race, never a bare timeout.
+    expect(STUDY_BROWSER_WAIT_MS).toBeGreaterThan(STUDY_BUDGET_MS);
   });
 
   it('gives up with an actionable message when the server stalls', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw abortError('AbortError', 'timed out'); }));
-    await expect(runStudyTool(input)).rejects.toThrow(/120 second me jawab nahi diya/);
+    await expect(runStudyTool(input)).rejects.toThrow(/second ke andar nahi bana/);
   });
 
   it('treats a caller cancellation as a cancellation, not a failure', async () => {
@@ -88,7 +103,7 @@ describe('runStudyTool', () => {
 
     const err = await runStudyTool(input, { signal: controller.signal }).catch((e) => e);
     expect((err as Error).name).toBe('AbortError');
-    expect((err as Error).message).not.toMatch(/120 second/);
+    expect((err as Error).message).not.toMatch(/second ke andar nahi bana/);
   });
 
   it('names the network error instead of the bare "fetch failed"', async () => {

@@ -18,6 +18,7 @@
 import { authorizedFetch, explainAuthFailure } from './serverAuth';
 import type { StudyLanguageId, StudyToolId } from '../lib/studyTools';
 import { AI_UNAVAILABLE, forViewer } from '../lib/userFacingError';
+import { STUDY_BROWSER_WAIT_MS, STUDY_BUDGET_MS, STUDY_TOPIC_MAX_CHARS } from '../lib/aiTimeBudget';
 
 export interface StudyQuizQuestion {
   question: string;
@@ -39,6 +40,8 @@ export interface StudyResult {
   subject: string;
   level: string;
   model: string;
+  /** The provider hit its output cap, so this material stops mid-flow. */
+  truncated?: boolean;
   /** Which provider of the chain answered — must stay in sync with
    *  `StudyProvider` in src/server/freeaiStudy.ts (groq was added to the
    *  chain but not to this client type, so a Groq-served result failed
@@ -90,7 +93,10 @@ function messageFor(status: number, payload: unknown): string {
     return serverMessage || 'Request galat bheji gayi hai. Topic likh kar dobara try karein.';
   }
   if (status === 504) {
-    return serverMessage || 'AI ne time limit ke andar jawab nahi diya. Thoda chhota topic likh kar dobara try karein.';
+    return (
+      serverMessage ||
+      'AI ne time limit ke andar jawab nahi diya — bade question par provider slow tha. Dobara try karein (aksar doosri baar chal jaata hai), ya question ko parts me poochein.'
+    );
   }
   return serverMessage || 'AI se jawab nahi mila. Thodi der baad try karein.';
 }
@@ -100,7 +106,6 @@ function messageFor(status: number, payload: unknown): string {
  * answer can legitimately take ~90s. Past that the student is staring at a
  * spinner that will never stop, so the browser gives up and says so.
  */
-const STUDY_TIMEOUT_MS = 120_000;
 
 /** Run one study tool. Throws an Error whose `message` is safe to show in the UI. */
 export async function runStudyTool(
@@ -109,7 +114,7 @@ export async function runStudyTool(
 ): Promise<StudyResult> {
   const callerSignal = opts?.signal;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), STUDY_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), STUDY_BROWSER_WAIT_MS);
   const relayAbort = () => controller.abort();
   callerSignal?.addEventListener('abort', relayAbort);
 
@@ -122,9 +127,15 @@ export async function runStudyTool(
         task: input.task,
         subject: input.subject || '',
         level: input.level || '',
-        topic: input.topic.slice(0, 1200),
+        // 4000: the server accepts a multi-part question this long, and clipping
+        // it in the browser meant the model never saw the last parts of a
+        // pasted paper.
+        topic: input.topic.slice(0, STUDY_TOPIC_MAX_CHARS),
         language: input.language || 'hinglish',
         count: input.count ?? 5,
+        // Absolute deadline, so the server plans its provider attempts to fit
+        // inside the time this browser is still waiting.
+        deadlineMs: Date.now() + STUDY_BUDGET_MS,
       }),
     });
   } catch (err) {
@@ -136,8 +147,13 @@ export async function runStudyTool(
       throw cancelled;
     }
     if (aborted) {
+      // Say which way it failed. "Thoda chhota topic likh kar try karein" is the
+      // right advice for a timeout on a huge question, but it is wrong advice
+      // when the request never even reached the server — and telling a student
+      // to shorten a perfectly good question is how they conclude the tool is
+      // broken.
       throw new Error(
-        `Server ne ${Math.round(STUDY_TIMEOUT_MS / 1000)} second me jawab nahi diya. Thoda chhota topic likh kar dobara try karein.`
+        `Answer ${Math.round(STUDY_BROWSER_WAIT_MS / 1000)} second ke andar nahi bana. Bade question par AI ko zyada time lagta hai — ek baar aur try karein, ya question ko chhote parts me poochein.`
       );
     }
     // Keep the underlying text: "fetch failed" on its own explains nothing.
