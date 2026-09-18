@@ -360,6 +360,10 @@ export interface AIChatMessage {
   text: string;
   timestamp: string;
   image?: ChatImagePayload;
+  /** Which provider answered, or 'fallback' for the canned offline reply. */
+  source?: string;
+  /** Why the answer is a fallback / caveat on a real one. Shown to the student. */
+  note?: string;
   suggestedActions?: {
     label: string;
     action: string;

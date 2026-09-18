@@ -79,11 +79,38 @@ export function renderMarkdownInline(text: string, keyPrefix: string): React.Rea
 }
 
 /**
+ * Providers trained on different corpora return different math delimiters.
+ * KaTeX's own `renderToString` accepts both, but the TOKENIZER only looks for
+ * `$` — so `\\( \\)` / `\\[ \\]` from a model arrives as literal backslash
+ * noise in the chat bubble (exactly what a student reads as "the bot shows me
+ * code"). Normalising to `$` before tokenising means whichever delimiter the
+ * model chose, the student sees rendered maths.
+ */
+export function normalizeMathDelimiters(text: string): string {
+  // Callbacks, not replacement strings: `$` is an escape character inside a
+  // replacement string (and `$$` collapses to `\$` before KaTeX ever sees it),
+  // while a function's return value is used verbatim. Inner whitespace is trimmed
+  // because the tokenizer rejects `$ x $` — that shape is how currency is told
+  // apart from maths — so a spaced pair would survive in the bubble as literal
+  // text. One pass per form: a pre-pass that halved the backslashes would make
+  // the delimiter regex mis-attach the opening `\` to the content.
+  const wrap = (open: string, close: string) => (_all: string, inner: string) =>
+    open + inner.trim() + close;
+  return String(text || '')
+    // Display: `\[ … \]` (tolerating an escaped backslash `\\[ … \\]`).
+    .replace(/\\{1,2}\s*\[([\s\S]*?)\s*\\{1,2}\](\s?)/g, (_all, inner, after) => wrap('$$', '$$')(_all, inner) + (after || ''))
+    // Inline: `\( … \)` on one line only.
+    .replace(/\\{1,2}\s*\(([^\n]*?)\s*\\{1,2}\)(\s?)/g, (_all, inner, after) => wrap('$', '$')(_all, inner) + (after || ''))
+    // A model that left a space just inside a dollar pair: `$ x $` → `$x$`.
+    .replace(/\$ +([^$\n]+?) +\$/g, wrap('$', '$'));
+}
+
+/**
  * Render a block of text with LaTeX math + markdown-lite. Safe for use in any
  * component that shows AI output, question explanations, etc.
  */
 export function renderRichText(text: string): React.ReactNode[] {
-  const tokens = tokenizeMath(text);
+  const tokens = tokenizeMath(normalizeMathDelimiters(text));
   return tokens.map((token, idx) => {
     if (token.type === 'display') return renderTex(token.value, true, `math-d-${idx}`);
     if (token.type === 'inline') return renderTex(token.value, false, `math-i-${idx}`);

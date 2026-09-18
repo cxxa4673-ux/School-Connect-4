@@ -36,7 +36,7 @@
  */
 
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
-import { envValue } from '../lib/envValue';
+import { envValue, envValueState } from '../lib/envValue';
 
 export type AiProviderName = 'groq' | 'nvidia' | 'gemini' | 'freeai';
 
@@ -54,6 +54,8 @@ export interface AiImagePayload {
 }
 
 export interface AiRequest {
+  /** Only these providers participate (used by /api/ai/probe). */
+  only?: AiProviderName[];
   /** System/persona instruction (sent as a system message where supported). */
   system?: string;
   /** The current user prompt. */
@@ -78,6 +80,17 @@ export interface AiResult {
   model: string;
   /** Total tokens when the provider reports usage (for the per-user cap). */
   tokens?: number;
+  /**
+   * The provider stopped at the output token cap, so the answer is cut mid-flow.
+   * A truncated derivation has no other way to announce itself: it ends like a
+   * finished one. Callers append a notice when this is true.
+   */
+  truncated?: boolean;
+}
+
+/** True when an OpenAI-compatible response was cut off at `max_tokens`. */
+export function providerHitTokenCap(data: any): boolean {
+  return String(data?.choices?.[0]?.finish_reason || '').toLowerCase() === 'length';
 }
 
 interface ProviderConfig {
@@ -345,6 +358,9 @@ export function aiProviderStatus(): Record<string, unknown> {
     lastSuccessProvider: diagnostics.lastSuccessProvider,
     lastSuccessAt: diagnostics.lastSuccessAt,
     lastError: { ...diagnostics.lastError },
+    // Why a provider that the operator SWEARS they configured still reads as
+    // unset: the raw env var state, and the last upstream error per provider.
+    keyStates: aiProviderKeyStates(),
   };
 }
 
@@ -669,6 +685,7 @@ async function callGroq(req: AiRequest, cfg: ProviderConfig, withImage: boolean)
     provider: 'groq',
     model,
     tokens: tokens || undefined,
+    truncated: providerHitTokenCap(data) || undefined,
   };
 }
 
@@ -755,6 +772,7 @@ async function callNvidia(req: AiRequest, cfg: ProviderConfig, withImage: boolea
     provider: 'nvidia',
     model,
     tokens: tokens || undefined,
+    truncated: providerHitTokenCap(data) || undefined,
   };
 }
 
@@ -924,8 +942,10 @@ export async function generateWithFallback(req: AiRequest): Promise<AiResult | n
   const label = req.label || 'ai';
   const attempts: string[] = [];
   const order = aiProviderOrderForRequest(req, cfg.order);
+  // A probe names the provider it wants tested; everything else walks the chain.
+  const scoped = req.only && req.only.length ? order.filter((n) => req.only!.includes(n)) : order;
 
-  for (const name of order) {
+  for (const name of scoped) {
     if (!canHandle(name, req, cfg)) continue;
     try {
       const result = await dispatch(name, req, cfg);
@@ -946,9 +966,95 @@ export async function generateWithFallback(req: AiRequest): Promise<AiResult | n
   return null;
 }
 
+/** What every provider said, when none of them answered. */
+export interface AiAttemptReport {
+  text?: string;
+  provider?: AiProviderName;
+  model?: string;
+  tokens?: number;
+  truncated?: boolean;
+  failed: boolean;
+  /** `<provider>: <upstream message>` per provider that was tried and refused. */
+  attempts: string[];
+  latencyMs: number;
+}
+
+/**
+ * `generateWithFallback()` with the failure detail attached: same chain, same
+ * semantics, but a caller that has to EXPLAIN why there is no answer gets the
+ * per-provider messages instead of a bare `null`. `/api/ai/probe` uses this; the
+ * chat path keeps calling `generateWithFallback()` unchanged.
+ *
+ * Side effect to know about: each failed attempt is recorded in the shared
+ * diagnostics (`lastError`), so a probe also refreshes what `/api/ai/status`
+ * reports — which is exactly what an operator wants from a live test.
+ */
+export async function generateAndReport(req: AiRequest): Promise<AiAttemptReport> {
+  const started = Date.now();
+  const cfg = aiProviderConfig();
+  const label = req.label || 'ai-probe';
+  const attempts: string[] = [];
+  const order = aiProviderOrderForRequest(req, cfg.order);
+  const scoped = req.only && req.only.length ? order.filter((n) => req.only!.includes(n)) : order;
+
+  for (const name of scoped) {
+    if (!canHandle(name, req, cfg)) continue;
+    try {
+      const result = await dispatch(name, req, cfg);
+      noteSuccess(name);
+      return {
+        text: result.text,
+        provider: result.provider,
+        model: result.model,
+        tokens: result.tokens,
+        truncated: result.truncated,
+        failed: false,
+        attempts: [],
+        latencyMs: Date.now() - started,
+      };
+    } catch (err) {
+      noteFailure(name, err);
+      const message = String((err as Error)?.message || err).slice(0, 200);
+      attempts.push(`${name}: ${message}`);
+      console.warn(`[ai:${label}] ${name} failed —`, message);
+    }
+  }
+  return { failed: true, attempts, latencyMs: Date.now() - started };
+}
+
 /** True when at least one provider in the chain has a key. */
 export function hasAnyAiProvider(cfg: ProviderConfig = aiProviderConfig()): boolean {
   return cfg.order.some((name) => isProviderConfigured(name, cfg));
+}
+
+/** Env var behind each provider key — for the "you DID paste it" diagnostic. */
+const KEY_ENV: Record<AiProviderName, string> = {
+  groq: 'GROQ_API_KEY',
+  nvidia: 'NVIDIA_API_KEY',
+  gemini: 'GEMINI_API_KEY',
+  freeai: 'FREEAI_API_KEY',
+};
+
+/**
+ * Per-provider key state, including the one case `configured: false` cannot
+ * express: the variable exists but `configuredValue()` refused it (a stray
+ * space, a newline, an accidental quote). On a deploy panel that is the most
+ * common way a "set" key still produces the offline fallback.
+ */
+export function aiProviderKeyStates(): Record<string, { state: string; why?: string }> {
+  const out: Record<string, { state: string; why?: string }> = {};
+  for (const name of PROVIDER_NAMES) out[name] = envValueState(KEY_ENV[name]);
+  return out;
+}
+
+/** Last recorded error per provider (already key-redacted). For operator UIs. */
+export function aiLastProviderErrors(): Record<string, { message: string; at: string }> {
+  const out: Record<string, { message: string; at: string }> = {};
+  for (const name of PROVIDER_NAMES) {
+    const err = diagnostics.lastError[name];
+    if (err) out[name] = { message: err.message, at: err.at };
+  }
+  return out;
 }
 
 /** Test hook: forget the recorded successes/failures. */

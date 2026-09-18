@@ -49,6 +49,10 @@ export interface QuestionExplanationResponse {
   stepByStepSolution: string[];
   shortcutTrick: string;
   commonPitfall: string;
+  /** 'fallback' when no provider answered and this is general technique. */
+  source?: string;
+  /** Machine-readable cause of the fallback, for the operator, not the student. */
+  reason?: string;
   /**
    * Present when the server could not really solve this question (no AI provider
    * configured) and returned general technique instead — the UI shows it so the
@@ -170,7 +174,9 @@ async function postJson<T>(path: string, body: unknown, opts?: { signal?: AbortS
 }
 
 /**
- * Send a multi-turn conversation to the server-side AI and return the reply text.
+ * Send a multi-turn conversation to the server-side AI and return the reply, plus
+ * which provider produced it (`source: 'fallback'` = canned offline text) and any
+ * caveat the server attached (`note`).
  *
  * @param messages   full conversation history (last entry = current user prompt)
  * @param role       signed-in user's role (drives the persona/prompt on the server)
@@ -186,7 +192,7 @@ export async function sendAIChatMessage(
   userId: string,
   image?: { data: string; mimeType: string; previewUrl?: string; fileName?: string } | null,
   roleContext?: Record<string, unknown>
-): Promise<string> {
+): Promise<{ text: string; source?: string; note?: string }> {
   const history = Array.isArray(messages) ? messages : [];
   const last = history[history.length - 1];
 
@@ -208,11 +214,16 @@ export async function sendAIChatMessage(
     body.image = { data: image.data, mimeType: image.mimeType, fileName: image.fileName };
   }
 
-  const data = await postJson<{ reply?: string; error?: string }>('/api/ai/chat', body);
+  const data = await postJson<{ reply?: string; error?: string; source?: string; note?: string }>(
+    '/api/ai/chat',
+    body
+  );
   if (!data || typeof data.reply !== 'string' || !data.reply) {
     throw new Error(data?.error || 'AI returned no reply.');
   }
-  return data.reply;
+  // `source`/`note` come back with the text on purpose: a canned offline reply
+  // must be visibly canned in the transcript, not just readable in the raw text.
+  return { text: data.reply, source: data.source, note: data.note };
 }
 
 /** Generate a parent/guardian (or institution) progress report. */
@@ -278,6 +289,8 @@ export interface AIResponse {
   error?: string;
   /** Which provider answered — text default: Groq, NVIDIA, Gemini, then free.ai. */
   source?: 'groq' | 'nvidia' | 'gemini' | 'freeai' | 'fallback';
+  /** Caveat/why-fallback, set by the server. Safe to show in the bubble. */
+  note?: string;
 }
 
 /** One-shot question → answer through the server-side AI. */
@@ -298,7 +311,7 @@ export async function askAI(
       opts?.exam || 'JEE Main',
       opts?.userId || ''
     );
-    return { text: reply };
+    return { text: reply.text, source: reply.source as AIResponse['source'], note: reply.note };
   } catch (error) {
     // A bare "temporarily unavailable" hid why it failed — the reason is the
     // only useful part (no key, quota, timeout, offline). It goes to the console

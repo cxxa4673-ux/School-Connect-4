@@ -35,7 +35,26 @@ afterEach(() => {
 describe('sendAIChatMessage', () => {
   it('returns the reply text', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(200, { reply: 'Torque is r × F.' })));
-    await expect(call()).resolves.toBe('Torque is r × F.');
+    await expect(call()).resolves.toEqual({ text: 'Torque is r × F.', source: undefined, note: undefined });
+  });
+
+  /**
+   * A canned offline reply has to be identifiable as DATA, not only as prose:
+   * the bubble renders a "canned reply" band from `source`/`note`, so a student
+   * cannot mistake generic "3-step approach" text for a solved question.
+   */
+  it('carries the server source and note so a fallback is visibly a fallback', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        jsonResponse(200, { reply: "Here's a reliable 3-step approach:", source: 'fallback', note: 'no AI provider key is configured' })
+      )
+    );
+    await expect(call()).resolves.toEqual({
+      text: "Here's a reliable 3-step approach:",
+      source: 'fallback',
+      note: 'no AI provider key is configured',
+    });
   });
 
   it('sends a deadline so the spinner cannot hang forever', async () => {

@@ -44,3 +44,34 @@ export const envValue = (name: string): string =>
   typeof process === 'undefined' || !process.env
     ? ''
     : configuredValue(process.env[name] as string | undefined);
+
+/**
+ * Diagnostics for an env var that `configuredValue()` refused.
+ *
+ * The rule above is strict on purpose, and strictness has a failure mode of its
+ * own: an operator pastes a real key into a deploy panel, the paste carries a
+ * trailing newline or a quote, `configuredValue()` reads it as "never filled in"
+ * and the app answers with a generic offline fallback. Nothing anywhere says
+ * "you did set this". `VERCEL_AI_KEY_TRAPS`-style silence is how a configured
+ * system looks exactly like an unconfigured one.
+ *
+ * Reports only the *state* and the offending character class — never a slice of
+ * the value, so this is safe to expose on an unauthenticated status route.
+ */
+export type EnvValueState = 'unset' | 'empty' | 'rejected' | 'ok';
+
+export const envValueState = (name: string): { state: EnvValueState; why?: string } => {
+  const raw =
+    typeof process === 'undefined' || !process.env ? undefined : (process.env[name] as string | undefined);
+  if (raw === undefined) return { state: 'unset' };
+  const trimmed = String(raw).trim();
+  if (!trimmed) return { state: 'empty' };
+  if (/["'`<>{}]/.test(trimmed)) return { state: 'rejected', why: 'wrapped in quotes or braces' };
+  if (/\s/.test(trimmed)) return { state: 'rejected', why: 'contains a space or newline inside the value' };
+  // A stray leading/trailing newline is trimmed away and the key works — but say
+  // it was seen, so "I definitely pasted it" and "the app says unset" can both be
+  // true without anyone guessing which of the two happened.
+  // Whitespace-only difference: `configuredValue()` trims, so the key is used.
+  if (raw !== trimmed) return { state: 'ok', why: 'had leading/trailing whitespace (trimmed before use)' };
+  return envValue(name) ? { state: 'ok' } : { state: 'rejected', why: 'looks like placeholder text' };
+};

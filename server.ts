@@ -44,6 +44,13 @@ import { smsSendingAvailable, sendSmsText, selectSmsProvider } from './src/serve
 import { planLinkRequest, planLinkResponse, planLinkCancel, planUnlink } from './src/server/parentLink';
 import { validatePassword } from './src/lib/validate';
 import { envValue } from './src/lib/envValue';
+import {
+  sanitizeMathText,
+  detectGarbledMath,
+  detectSubParts,
+  GARBLE_MODEL_NOTE,
+  subPartsModelNote,
+} from './src/lib/mathSanitize';
 import { normalizePhoneOtpChannel } from './src/lib/phoneOtpChannel';
 import helmet from 'helmet';
 import {
@@ -67,10 +74,14 @@ import {
   type StudyLanguage,
 } from './src/server/freeaiStudy';
 import {
+  aiLastProviderErrors,
+  aiProviderKeyStates,
+  generateAndReport,
   aiProviderOrder,
   aiProviderStatus,
   generateWithFallback,
   hasAnyAiProvider,
+  type AiProviderName,
 } from './src/server/aiProvider';
 import { jobQueue } from './src/server/queue';
 // Only `requestTimeout()` is imported on purpose: the per-route `extendTimeout()`
@@ -217,16 +228,38 @@ app.disable('x-powered-by');
 // at all the AI endpoints answer from the data this app has recorded, and say so
 // when a number is not on file — they never invent one.
 if (!hasAnyAiProvider()) {
+  // The two "no key" cases look identical to the app but are opposite to fix, so
+  // say which one this is: never set, or set-but-malformed (a paste with a space,
+  // newline or quote — `configuredValue()` drops those silently, by design).
+  const keyStates = aiProviderKeyStates();
+  const rejected = Object.entries(keyStates).filter(([, v]) => v.state === 'rejected');
   console.info(
-    `[Security Notice] No AI provider key is set (looked for ${aiProviderOrder()
-      .join(', ')} — GROQ_API_KEY / GEMINI_API_KEY / NVIDIA_API_KEY / FREEAI_API_KEY). ` +
-      'AI endpoints answer from the data this app has recorded, and say so when a number is not on file — they never invent one.'
+    rejected.length
+      ? `[Security Notice] AI provider keys were SET but rejected as unreadable: ${rejected
+          .map(([k, v]) => `${k}=${v.why}`)
+          .join(', ')}. Re-paste the value with no spaces/quotes and redeploy — until then the AI endpoints answer from canned fallback text.`
+      : `[Security Notice] No AI provider key is set (looked for ${aiProviderOrder()
+          .join(', ')} — GROQ_API_KEY / GEMINI_API_KEY / NVIDIA_API_KEY / FREEAI_API_KEY). ` +
+        'AI endpoints answer from the data this app has recorded, and say so when a number is not on file — they never invent one.'
   );
 } else {
   const status = aiProviderStatus();
   console.info(
     `[AI] provider chain: ${aiProviderOrder().join(' -> ')} | active: ${status.activeProvider} (${status.model})`
   );
+  // Serverless math: a whole chain walk must fit inside the platform's function
+  // timeout. With the 45s default and a 30s `maxDuration`, the FIRST provider is
+  // still waiting when the platform kills the function — so the student gets a
+  // fallback/504 and every log line looks healthy. Warn instead of guessing.
+  const platformBudgetMs = Number(process.env.VERCEL_FUNCTION_MAX_DURATION_MS || 0);
+  const perCall = Number(process.env.AI_TIMEOUT_MS || 45000);
+  if (process.env.VERCEL === '1' && platformBudgetMs > 0 && perCall >= platformBudgetMs) {
+    console.warn(
+      `[AI Config Notice] AI_TIMEOUT_MS (${perCall}ms) is >= this deployment's function budget ` +
+        `(${platformBudgetMs}ms). Providers will be killed mid-call and every AI reply falls back. ` +
+        `Set AI_TIMEOUT_MS to about a third of the function timeout (e.g. ${Math.floor(platformBudgetMs / 3)}).`
+    );
+  }
 }
 
 // 9b. SECURITY: warn loudly if the browser-exposed VITE_GEMINI_API_KEY is set in
@@ -959,22 +992,40 @@ const aiGuard = async (
   keyPayload: unknown,
   ip: string,
   fallback: () => Promise<unknown>
-): Promise<{ value: unknown; fromCache: boolean; servedFallback: boolean }> => {
+): Promise<{
+  value: unknown;
+  fromCache: boolean;
+  servedFallback: boolean;
+  /** 'budget' = rate/quota gate, 'failed' = the call threw. Distinguishing them
+   *  is what lets the route tell a student "slow down" vs "the AI is down". */
+  fallbackReason?: 'budget' | 'failed' | 'error';
+}> => {
   const key = aiCacheKey(namespace, keyPayload);
   const cached = aiCacheGet(key);
   if (cached !== null) return { value: cached, fromCache: true, servedFallback: false };
 
-  if ((await aiIpOverBudget(ip)) || (await aiServerOverBudget())) {
-    return { value: null, fromCache: false, servedFallback: true };
+  if (await aiIpOverBudget(ip)) {
+    return { value: null, fromCache: false, servedFallback: true, fallbackReason: 'budget' };
+  }
+  if (await aiServerOverBudget()) {
+    return { value: null, fromCache: false, servedFallback: true, fallbackReason: 'budget' };
   }
 
   try {
     const value = await fallback();
-    aiCacheSet(key, value);
-    return { value, fromCache: false, servedFallback: false };
+    // `null` is how `generateWithFallback()` says "no provider could answer".
+    // That must not be cached for 5 minutes, or one bad streak keeps serving
+    // canned text at every student who asks the same question meanwhile.
+    if (value !== null) aiCacheSet(key, value);
+    return {
+      value,
+      fromCache: false,
+      servedFallback: value === null,
+      fallbackReason: value === null ? 'failed' : undefined,
+    };
   } catch (err) {
-    console.warn('[aiGuard] Gemini call failed:', err);
-    return { value: null, fromCache: false, servedFallback: true };
+    console.warn('[aiGuard] AI provider call failed:', err);
+    return { value: null, fromCache: false, servedFallback: true, fallbackReason: 'error' };
   }
 };
 
@@ -1040,6 +1091,43 @@ async function recordAiTokenUsage(userId: string, tokens: number): Promise<void>
 const sanitizeString = (input: any, maxLength = 2000): string => {
   if (typeof input !== 'string') return '';
   return input.trim().slice(0, maxLength);
+};
+
+/**
+ * Chat input pipeline: math normalisation, then a generous limit.
+ *
+ * The old path was `sanitizeString(rawMessage, 4000)` — a trim and a hard slice.
+ * That had two live consequences for a doubt-solving bot:
+ *   - a multi-part question ("solve (a) to (e)") was cut mid-part, and the model
+ *     answered only the surviving prefix while the student believed the whole
+ *     thing was read; the truncation itself was silent;
+ *   - a PDF paste carried Private-Use-Area glyphs where the formula was, and the
+ *     model invented a relation to fill the gap and solved *that*.
+ * So: clean the text, warn when it is still unreadable, and cut only at a much
+ * higher ceiling — and say so when we do cut.
+ */
+const AI_CHAT_INPUT_LIMIT = 12000;
+
+/** Same junk class as `src/lib/mathSanitize.ts`, for echoing a raw paste back. */
+const JUNK_LIKE_RE = /[\uE000-\uF8FF\uFFF9-\uFFFB\u2060-\u2064\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200D\uFEFF]/g;
+
+const sanitizeChatMessage = (
+  input: any,
+  maxLength: number = AI_CHAT_INPUT_LIMIT
+): { text: string; modelSuffix: string; truncated: boolean } => {
+  const cleaned = sanitizeMathText(input);
+  const garble = detectGarbledMath(cleaned.text, cleaned.removedJunk);
+  const truncated = cleaned.text.length > maxLength;
+  const text = cleaned.text.slice(0, maxLength);
+
+  let modelSuffix = garble.garbled ? GARBLE_MODEL_NOTE : '';
+  modelSuffix += subPartsModelNote(detectSubParts(text));
+  if (truncated) {
+    modelSuffix +=
+      '\n\n[SYSTEM NOTE — the message was longer than this server accepts and was truncated here. ' +
+      'If the student referred to more parts than you received, say which parts are missing instead of answering the visible ones as if that were all.]';
+  }
+  return { text, modelSuffix, truncated };
 };
 
 // M5: escape untrusted text interpolated into HTML emails. sanitizeString only
@@ -1627,6 +1715,54 @@ app.get('/api/health', (req: Request, res: Response) => {
     ai: aiProviderStatus(),
     queue: jobQueue.getStats(),
   });
+});
+
+/**
+ * Live chain probe — POST /api/ai/probe  (body: { provider?: "groq"|"nvidia"|"gemini"|"freeai" })
+ *
+ * For the operator's one question that `/api/ai/status` cannot answer: the keys
+ * are configured, the chain is healthy-looking, and the chatbot still returns
+ * canned fallback text. That is always one of: the key reached the process but
+ * the provider rejects it (401), the model id is not enabled (404), the plan
+ * rate-limits it (429), or the platform killed the function before the provider
+ * replied (Vercel `maxDuration` vs `AI_TIMEOUT_MS`). Only a real call says which.
+ *
+ * One tiny prompt, one chain walk, per-provider upstream messages back. Auth and
+ * the shared AI budget apply, so it is not a free abuse surface.
+ */
+app.post('/api/ai/probe', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
+  try {
+    const requested = sanitizeString(req.body?.provider || (req.query?.provider as string) || '', 20).toLowerCase();
+    const known: AiProviderName[] = ['groq', 'nvidia', 'gemini', 'freeai'];
+    const only = (known.includes(requested as AiProviderName) ? [requested as AiProviderName] : undefined);
+    const started = Date.now();
+    const report = await generateAndReport({
+      prompt: 'Reply with exactly this word: OK',
+      temperature: 0,
+      maxTokens: 16,
+      only,
+      label: 'probe',
+      // A probe measures the provider, not the platform timeout — keep it short
+      // so it survives a 30s serverless budget too.
+      timeoutMs: Math.min(20000, Number(process.env.AI_TIMEOUT_MS) || 20000),
+    });
+    const budget = `⏱ ${Date.now() - started}ms; every provider call must finish inside your platform's function timeout (vercel.json maxDuration).`;
+    res.json({
+      ok: !report.failed && Boolean(report.text),
+      provider: report.provider || null,
+      model: report.model || null,
+      latencyMs: report.latencyMs,
+      truncated: Boolean(report.truncated),
+      note: budget,
+      attempts: report.attempts,
+      keyStates: aiProviderKeyStates(),
+      // If this says 'rejected' for a provider you filled in, the value in the
+      // deploy panel has a space/newline/quote in it and was never used.
+      configured: hasAnyAiProvider(),
+    });
+  } catch (err: any) {
+    res.status(500).json({ ok: false, error: String(err?.message || 'probe failed').slice(0, 200) });
+  }
 });
 
 // 6a. AI status — lets the client / Settings verify that a real API key is
@@ -6440,6 +6576,46 @@ function imageNotReadableReply(
   return head + '\n\nWhat works right now:\n• **Ask a teacher** — send the same photo in your doubt chat and you get a human solution.\n• **Practise the same topic** — the PYQ archive for ' + exam + ' needs no setup to use.';
 }
 
+/**
+ * One line naming WHY the model did not answer, for the student to read and for
+ * whoever runs the server to act on.
+ *
+ * `withoutProvider()` used to be a single generic fallback for five different
+ * causes (no key, key pasted with a space, key invalid, quota spent, every
+ * provider timing out). All five looked identical in the chat and nothing outside
+ * the process could tell them apart. The reason now travels in `note` AND is
+ * appended to `reply`, because `sendAIChatMessage()` only surfaces `reply`.
+ */
+const aiUnavailableReason = (): { note: string; replySuffix: string } => {
+  if (!hasAnyAiProvider()) {
+    const states = aiProviderKeyStates();
+    const rejected = Object.entries(states).filter(([, v]) => v.state === 'rejected');
+    if (rejected.length) {
+      const detail = rejected.map(([k, v]) => `${k} (${v.why})`).join(', ');
+      return {
+        note: 'provider key present but rejected as unreadable',
+        replySuffix:
+          `\n\n⚠️ **AI is offline — not "unanswered".** A provider key IS set on this server, but it was discarded as malformed: ${detail}. ` +
+          'Whoever runs this app should re-paste the value in the deploy settings with no spaces, quotes or trailing newline, then redeploy.',
+      };
+    }
+    return {
+      note: 'no AI provider key is configured on this server',
+      replySuffix:
+        '\n\n⚠️ **AI is offline — this is a canned reply, not a solution.** No provider key reached this ' +
+        'server, so nothing was actually solved. Ask your teacher, or have whoever runs this app add an AI key and redeploy.',
+    };
+  }
+  const parts = Object.entries(aiLastProviderErrors()).map(([k, v]) => `${k}: ${v.message}`);
+  return {
+    note: parts.length ? parts.join(' | ').slice(0, 300) : 'every configured provider declined this request',
+    replySuffix:
+      '\n\n⚠️ **AI is offline right now — this is a canned reply, not a solution.**' +
+      (parts.length ? ` Provider errors: ${parts.join(' | ').slice(0, 220)}` : '') +
+      ' Try again in a moment, or ask your teacher.',
+  };
+};
+
 app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
   try {
     const rawMessage = req.body?.message;
@@ -6453,9 +6629,32 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
     const userId = sanitizeString(req.body?.userId, 120);
 
     // Sanitize user inputs
-    let message = sanitizeString(rawMessage, 4000);
+    // Math-aware cleaning (PUA/control glyphs from PDF pastes, dash/dot
+    // normalisation, a 12k ceiling instead of 4k — see `sanitizeChatMessage`).
+    // Three fields on purpose: `modelPrompt` is what the provider sees,
+    // `message` keys the cache and the offline fallback, and `echoText` is what
+    // the fallback quotes back — system notes never reach the transcript.
+    const cleanedInput = sanitizeChatMessage(rawMessage);
+    const rawTextHadContent = typeof rawMessage === 'string' && rawMessage.trim().length > 0;
+    let message = cleanedInput.text;
+    let modelPrompt = cleanedInput.text + cleanedInput.modelSuffix;
+    let echoText = cleanedInput.text;
+    if (!message && rawTextHadContent) {
+      // The student typed something; cleaning it removed it all (or it was cut to
+      // nothing). Show them their own text and name the problem, instead of
+      // answering a bare "Bad Request" for a message that was not empty.
+      echoText = String(rawMessage).replace(JUNK_LIKE_RE, '').trim().slice(0, 160);
+      message = 'Unreadable question text';
+      modelPrompt =
+        'Student message: ' + (echoText || '(no readable characters left)') +
+        '\n\n[SYSTEM NOTE — this text arrived as unreadable symbols, the usual signature of a PDF copy-paste. ' +
+        'Reply in at most 3 short sentences: ask the student to type the equation in plain words (for example ' +
+        '"f of x plus 1 over f of x equals ...") or attach a photo of the question. Do not guess a problem to solve.]';
+    }
     if (!message && rawImage?.data) {
       message = 'Please solve this question from the uploaded image step-by-step with clear reasoning and the final answer.';
+      modelPrompt = message;
+      echoText = message;
     }
 
     // Provider choice is no longer made here. The whole conversation goes
@@ -6527,6 +6726,13 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
       });
     }
 
+    // Truncation must be visible to the STUDENT too, not only to the model: an
+    // answer to "the first 12k characters" otherwise reads as an answer to the
+    // whole question, which is the same silent-partial-answer failure as before.
+    const truncatedNote = cleanedInput.truncated
+      ? `\n\n✂️ I could only receive the first ${AI_CHAT_INPUT_LIMIT.toLocaleString('en-IN')} characters of your message, so any part after that was not read — send the remaining parts in your next message.`
+      : '';
+
     const hasImage = Boolean(rawImage?.data && rawImage?.mimeType);
     const imagePreviewSignature = hasImage
       ? `${String(rawImage.mimeType)}_${String(rawImage.data).slice(0, 40)}`
@@ -6537,12 +6743,13 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
      * or every provider in the chain failed for this request. Same honest,
      * role-aware text as before: it never invents a score or a solution.
      */
-    const withoutProvider = (): { reply: string; source: string; suggestedActions: any[] } => {
+    const withoutProvider = (): { reply: string; source: string; note: string; suggestedActions: any[] } => {
       if (hasImage) {
         if (role === 'teacher') {
           return {
             reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
             source: 'fallback',
+            note: 'no provider on this server can read images',
             suggestedActions: [
               { label: 'Create 3 Variants for Batch', action: 'OPEN_CREATE_TEST' },
               { label: 'View Batch Doubts', action: 'OPEN_DOUBTS' },
@@ -6553,6 +6760,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
           return {
             reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
             source: 'fallback',
+            note: 'no provider on this server can read images',
             suggestedActions: [
               { label: "View Child's Report Card", action: 'OPEN_PARENT_REPORTS' },
               { label: 'Message Teacher', action: 'OPEN_TEACHER_CHAT' },
@@ -6562,14 +6770,21 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
         return {
           reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
           source: 'fallback',
+          note: 'no provider on this server can read images',
           suggestedActions: [
             { label: 'Practice Similar PYQs', action: 'OPEN_PYQS' },
             { label: 'Generate AI Booster Test', action: 'GENERATE_TEST' },
           ],
         };
       }
-      const fb = fallbackRoleReply(message, fullRoleContext);
-      return { reply: fb.reply, source: 'fallback', suggestedActions: fb.suggestedActions || [] };
+      const fb = fallbackRoleReply(echoText || message, fullRoleContext);
+      const why = aiUnavailableReason();
+      return {
+        reply: fb.reply + truncatedNote + why.replySuffix,
+        source: 'fallback',
+        note: why.note,
+        suggestedActions: fb.suggestedActions || [],
+      };
     };
 
     const guard = await aiGuard(
@@ -6595,6 +6810,9 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
         weakTopics,
         history: rawHistory.slice(-2),
         imageSig: imagePreviewSignature,
+        // A PDF paste gets a "do not guess" note appended; the same readable text
+        // without that note must not be served from the other one's cache entry.
+        modelNotes: cleanedInput.modelSuffix,
       },
       aiBudgetKey(req),
       async () => {
@@ -6712,14 +6930,21 @@ Answer hygiene (applies to every reply you write):
         // Walk the text chain: Groq -> NVIDIA -> Gemini -> free.ai, in
         // whatever order AI_PROVIDER_ORDER says. A provider that fails is
         // skipped; the route only sees whichever one actually answered.
+        //
+        // `maxTokens` is set explicitly because the OpenAI-compatible default is
+        // 2048 — a four-part question with LaTeX steps overruns that mid-answer,
+        // and a cut-off derivation reads like a finished one.
+        // `temperature` sits at 0.2: this route answers maths/doubt questions
+        // where 0.6 buys fluent nonsense instead of a cleaner step order.
         const result = await generateWithFallback({
           system: systemInstruction,
-          prompt: message,
+          prompt: modelPrompt,
           history: chatHistory,
           image: hasImage
             ? { data: String(rawImage.data), mimeType: String(rawImage.mimeType || 'image/jpeg') }
             : null,
-          temperature: 0.6,
+          temperature: 0.2,
+          maxTokens: 4096,
           label: 'chat',
         });
 
@@ -6747,6 +6972,7 @@ Answer hygiene (applies to every reply you write):
           return res.json({
             reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
             source: 'fallback',
+            note: guard.fallbackReason === 'budget' ? 'per-IP AI budget exhausted' : 'no provider answered',
             suggestedActions: [
               { label: 'Create 3 Variants for Batch', action: 'OPEN_CREATE_TEST' },
               { label: 'View Batch Doubts', action: 'OPEN_DOUBTS' },
@@ -6757,6 +6983,7 @@ Answer hygiene (applies to every reply you write):
           return res.json({
             reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
             source: 'fallback',
+            note: guard.fallbackReason === 'budget' ? 'per-IP AI budget exhausted' : 'no provider answered',
             suggestedActions: [
               { label: "View Child's Report Card", action: 'OPEN_PARENT_REPORTS' },
               { label: 'Message Teacher', action: 'OPEN_TEACHER_CHAT' },
@@ -6772,8 +6999,20 @@ Answer hygiene (applies to every reply you write):
           ],
         });
       }
-      const fb = fallbackRoleReply(message, fullRoleContext);
-      return res.json({ ...fb, source: 'fallback' });
+      const fb = fallbackRoleReply(echoText || message, fullRoleContext);
+      const why = aiUnavailableReason();
+      const budgetHit = guard.fallbackReason === 'budget';
+      return res.json({
+        ...fb,
+        reply:
+          fb.reply +
+          truncatedNote +
+          (budgetHit
+            ? '\n\n⚠️ AI is rate-limited for this IP right now (20 requests/minute) — the text above is a canned reply. Wait a minute and ask again.'
+            : why.replySuffix),
+        source: 'fallback',
+        note: budgetHit ? 'per-IP AI budget exhausted' : why.note,
+      });
     }
     return res.json(guard.value as any);
   } catch (err: any) {
@@ -6788,7 +7027,15 @@ Answer hygiene (applies to every reply you write):
       subject: req.body?.context?.subject,
       accuracy: req.body?.context?.accuracy,
     });
-    res.json({ ...fb, source: 'fallback' });
+    const why = aiUnavailableReason();
+    res.json({
+      ...fb,
+      reply: `${fb.reply}\n\n⚠️ This reply came from the offline fallback because the chat route threw: ${String(
+        err?.message || 'unknown error'
+      ).slice(0, 120)}`,
+      source: 'fallback',
+      note: 'chat route threw before a provider answered',
+    });
   }
 });
 
@@ -7334,9 +7581,13 @@ Return valid JSON with keys:
 app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   const subject = sanitizeString(req.body?.subject || 'Physics', 50);
   try {
-    const questionText = sanitizeString(req.body?.questionText, 3000);
+    // PDF-copied question text arrives with the same invisible junk as the chat
+    // route, so it gets the same treatment: clean first, then warn if unreadable.
+    const questionClean = sanitizeChatMessage(req.body?.questionText, 6000);
+    const questionText = questionClean.text;
+    const questionGarbled = questionClean.modelSuffix.includes('corrupted');
     const chapter = sanitizeString(req.body?.chapter || 'General', 100);
-    const options = sanitizeArray(req.body?.options, 6, 500);
+    const options = sanitizeArray(req.body?.options, 6, 500).map((o) => sanitizeMathText(o).text);
     const correctOption = Math.max(0, Math.min(Number(req.body?.correctOption) || 0, options.length - 1));
 
     if (!questionText) {
@@ -7351,6 +7602,8 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
       return res.json({
         conceptTitle: `${subject} - ${chapter}`,
         note: 'AI is not available right now, so this is general exam technique — not a worked solution of your question.',
+        reason: aiUnavailableReason().note,
+        source: 'fallback',
         intuition: 'This question tests direct physical reasoning coupled with dimensional sanity checking and boundary condition application.',
         stepByStepSolution: [
           'Step 1: Identify the given values and standard SI units.',
@@ -7367,7 +7620,7 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
 Chapter: ${chapter}
 Question: ${questionText}
 Options: ${JSON.stringify(options)}
-Correct Answer: Option ${correctOption + 1} (${options[correctOption] || ''})
+Correct Answer: Option ${correctOption + 1} (${options[correctOption] || ''})${questionGarbled ? GARBLE_MODEL_NOTE : ''}
 
 Use LaTeX between single dollar signs ($...$) for every formula, equation, unit and chemical symbol in the string fields.
 
@@ -7387,11 +7640,14 @@ Provide JSON:
       label: 'explain-question',
     });
     if (!result) throw new Error('no AI provider could answer');
+    const explanationNote = result.truncated
+      ? 'The model hit its output limit, so this explanation is cut off part-way — ask again for the remaining steps.'
+      : undefined;
 
     // Shape-guard (BUG-AI-1): garbage model output falls back to the same
     // general-technique block the no-provider path uses — never an empty {}.
     res.json(
-      normalizeExplanation(parseAiJson(result.text), {
+      normalizeExplanation({ ...(parseAiJson(result.text) as object), ...(explanationNote ? { note: explanationNote } : {}) }, {
         conceptTitle: `${subject} - Core Concept`,
         intuition: 'Apply fundamental definition and substitute standard values.',
         stepByStepSolution: [
@@ -7408,6 +7664,9 @@ Provide JSON:
     console.warn('[explain-question] AI call failed:', err);
     res.json({
       conceptTitle: `${subject} - Core Concept`,
+      source: 'fallback',
+      note: 'AI is not available right now, so this is general exam technique — not a worked solution of your question.',
+      reason: aiUnavailableReason().note || String((err as Error)?.message || '').slice(0, 120),
       intuition: 'Apply fundamental definition and substitute standard values.',
       stepByStepSolution: [
         'Step 1: Recall governing formula for this topic.',

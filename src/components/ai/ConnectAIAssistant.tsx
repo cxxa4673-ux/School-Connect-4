@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { sendAIChatMessage, ChatImagePayload } from '../../services/aiService';
-import { ExamType } from '../../types';
+import { AIChatMessage, ExamType } from '../../types';
 import { CleanMessageContent } from '../../utils/cleanFormatter';
 import {
   Sparkles,
@@ -449,7 +449,7 @@ export const ConnectAIAssistant: React.FC = () => {
           weakSubjects.length > 0 ? weakSubjects : ['no weak-topic data yet — take a mock test to diagnose'],
       };
 
-      const responseText = await sendAIChatMessage(
+      const answer = await sendAIChatMessage(
         [...aiMessages.filter((m) => m.sender === 'user' || m.sender === 'ai'), userMsg],
         currentUser.role,
         currentExam,
@@ -458,11 +458,14 @@ export const ConnectAIAssistant: React.FC = () => {
         roleContext
       );
 
-      const botMsg = {
-        id: `msg_bot_${Date.now()}`,
-        sender: 'ai' as const,
-        text: responseText,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      const botMsg: Omit<AIChatMessage, 'id' | 'timestamp'> = {
+        sender: 'ai',
+        text: answer.text,
+        // The server says which provider answered and why, when it had to fall
+        // back. Kept as data (not just buried in the text) so the bubble can
+        // flag a canned reply before the student reads it as a solution.
+        source: answer.source,
+        note: answer.note,
       };
       addAIMessage(botMsg);
     } catch (err) {
@@ -1245,7 +1248,22 @@ export const ConnectAIAssistant: React.FC = () => {
                             </div>
                           )}
 
-                          <div className="select-text font-normal leading-relaxed text-xs sm:text-sm">
+                          {/* A canned reply must LOOK canned. The server already
+                              appends the reason to the text, but that paragraph is
+                              easy to skim past on a phone; this band says it before
+                              the student reads a generic "3-step approach" as an
+                              answer to their question. */}
+                          {!isUser && (msg.source === 'fallback' || msg.note) && (
+                            <div
+                              data-ai-note={msg.source === 'fallback' ? 'fallback' : 'caveat'}
+                              className="mb-1.5 rounded-md border border-amber-400/40 bg-amber-400/10 px-2 py-1 text-[10px] font-semibold text-amber-700 dark:text-amber-300"
+                            >
+                              {msg.source === 'fallback' ? '⚠️ Canned offline reply — the AI model did not answer' : 'ℹ️ Note'}
+                              {msg.note ? `: ${msg.note}` : ''}
+                            </div>
+                          )}
+
+                          <div className="select-text font-normal leading-relaxed text-xs sm:text-sm" data-ai-source={msg.source || undefined}>
                             <CleanMessageContent text={msg.text} />
                           </div>
 
