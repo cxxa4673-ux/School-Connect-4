@@ -93,7 +93,9 @@ describe('freeaiTts error messages', () => {
         throw err;
       })
     );
-    await expect(freeaiTts('hello')).rejects.toThrow(/60 second me jawab nahi diya/);
+    // TTS ka apna deadline hai (100 s — lambi text ka clip banana chat se
+    // zyada der leta hai), isliye message 100 second bolta hai, 60 nahi.
+    await expect(freeaiTts('hello')).rejects.toThrow(/100 second me jawab nahi diya/);
   });
 
   it('names a dead network instead of the bare "fetch failed"', async () => {

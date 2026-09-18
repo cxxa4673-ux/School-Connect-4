@@ -129,7 +129,10 @@ message nahi hain.
 
 - Server: har proxy upstream ka status + body (200 chars) `detail` me bhejta hai
   aur `console.warn` karta hai — `[freeai/tts] upstream failed: …`.
-- Browser: har AI call par deadline hai (study 120s, baaki 60s). Network dead ho
+- Browser: har AI call par deadline hai (study 120s, TTS 100s, baaki 60s).
+  TTS ka deadline alag hai kyunki lambi text ka voice clip banana chat se
+  kai der zyada leta hai — server par uska apna `FREEAI_TTS_TIMEOUT_MS`
+  (default 90s, text-length ke hisaab se scaled) budget hai. Network dead ho
   to "Server se connect nahi ho paya (fetch failed)", server slow ho to "Server
   ne 60 second me jawab nahi diya".
 - Quiz me duplicate options hata diye jate hain aur answerIndex sahi copy par

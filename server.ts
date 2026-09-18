@@ -150,6 +150,29 @@ const FREEAI_TIMEOUT_MS = (() => {
   const n = Number(envValue('FREEAI_TIMEOUT_MS') || 45000);
   return Number.isFinite(n) && n > 0 ? n : 45000;
 })();
+/**
+ * TTS gets its OWN, longer deadline — separate from FREEAI_TIMEOUT_MS. Voice
+ * synthesis for a page of text takes much longer than a chat/translate call,
+ * and a small global deadline (e.g. 20 s) used to kill the clip mid-render:
+ * the text answer arrived fine, then "Sunen" died with "took longer than
+ * 20000ms". `freeaiFetch()` now takes the budget per call; TTS scales it to
+ * the text length (below) so short clips still fail fast and long ones get
+ * room. The route caps text at 2000 chars, so the budget stays bounded.
+ */
+const FREEAI_TTS_TIMEOUT_MS = (() => {
+  const n = Number(envValue('FREEAI_TTS_TIMEOUT_MS') || 90000);
+  return Number.isFinite(n) && n > 0 ? n : 90000;
+})();
+
+/**
+ * Upstream budget for one TTS call: 30 s base (cold start + queueing) plus
+ * 30 ms per character — free-tier TTS renders slower than real time — capped
+ * by FREEAI_TTS_TIMEOUT_MS. 2000 chars (the route's cap) → ≤ 90 s.
+ */
+function freeaiTtsTimeoutMs(text: string): number {
+  const scaled = 30_000 + text.length * 30;
+  return Math.min(FREEAI_TTS_TIMEOUT_MS, scaled);
+}
 
 /** Thrown when the upstream stalls, so routes can answer 504 instead of 502. */
 class FreeaiTimeoutError extends Error {
@@ -159,9 +182,9 @@ class FreeaiTimeoutError extends Error {
   }
 }
 
-async function freeaiFetch(path: string, body: unknown) {
+async function freeaiFetch(path: string, body: unknown, timeoutMs: number = FREEAI_TIMEOUT_MS) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), FREEAI_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   let res: globalThis.Response;
   try {
     res = await fetch(`${freeaiBase()}${path}`, {
@@ -171,7 +194,7 @@ async function freeaiFetch(path: string, body: unknown) {
       signal: controller.signal,
     });
   } catch (err) {
-    if ((err as Error)?.name === 'AbortError') throw new FreeaiTimeoutError(FREEAI_TIMEOUT_MS);
+    if ((err as Error)?.name === 'AbortError') throw new FreeaiTimeoutError(timeoutMs);
     throw err;
   } finally {
     clearTimeout(timer);
@@ -722,7 +745,10 @@ app.post('/api/freeai/tts', requireAiAuth, claimAiBudgetMw, async (req: Request,
     // operator can point these at whatever their key can actually call.
     const voice = sanitizeString(req.body?.voice, 40) || envValue('FREEAI_TTS_VOICE') || 'default';
     const model = sanitizeString(req.body?.model, 40) || envValue('FREEAI_TTS_MODEL') || 'kokoro';
-    const up = await freeaiFetch('/v1/tts/', { text, voice, model });
+    // TTS ka budget text length ke hisaab se scale hota hai (page-bhar ke text
+    // ka clip banana chat se kai der zyada leta hai) — isliye yahan FREEAI_TIMEOUT_MS
+    // nahi, apna FREEAI_TTS_TIMEOUT_MS-based budget jaata hai.
+    const up = await freeaiFetch('/v1/tts/', { text, voice, model }, freeaiTtsTimeoutMs(text));
     const buf = Buffer.from(await up.arrayBuffer());
     res.setHeader('Content-Type', up.headers.get('content-type') || 'audio/mpeg');
     return res.send(buf);
