@@ -397,14 +397,17 @@ of an answer. `explain-question` also got an explicit 3072-token budget with `te
 ## Deliberately NOT done (updated after pass 2)
 - `fallbackRoleReply()`'s ~25 canned topic branches still exist — now always labelled
   offline with a reason. Making the student branch refuse instead of advise is a product call.
+  (Pass 3 removed the one branch that could be WRONG rather than generic: the algebra branch
+  now defers to the graded solver, so it either prints a checked value or says nothing.)
+- A second model call to grade the answer is still NOT done — for one linear equation the
+  server solves it exactly and free; anything else (quadratics, proofs, numericals with
+  tables) would need a real re-solve request per doubt. Say the word and I will add it
+  behind a flag.
 - Peer/teacher chat still renders `whitespace-pre-line` (human text, their own `**`). The
   AI paths all go through `CleanMessageContent` → `renderRichText` → KaTeX.
 - The classifier is regex-shaped, not an LLM call. It will mis-route a question written
   in an unusual way; the cost of a mis-route is one paragraph's length, never a lost answer.
-- No model call is made to "grade" its own answer: `math-solve` instructs the model to
-  substitute back before printing `Answer:` but nothing verifies it did. A second
-  verification pass costs a full extra request per doubt — say the word and I will add it
-  behind a flag.
+
 
 ## Verified live — pass 3 (notation + arithmetic check)
 | input | observed |
