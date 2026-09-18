@@ -19,6 +19,8 @@
  * Pure, dependency-free, runs on the server and in tests.
  */
 
+import { normalizeNotation } from './mathNotation';
+
 /** PUA, CJK-compatibility PUA, bidi isolates and C0 control chars (tab/LF kept). */
 const JUNK_CHARS =
   /[\uE000-\uF8FF\uFFF9-\uFFFB\u2060-\u2064\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
@@ -55,13 +57,21 @@ export interface MathSanitizeResult {
    * back byte-identical apart from trimming.
    */
   rewrites: string[];
+  /**
+   * Characters no rule could read (see `normalizeNotation`). Non-empty means the
+   * answer may be partial *by design*: the caller must tell the model not to guess
+   * them and tell the student which symbol was unreadable.
+   */
+  unrecognised: string[];
 }
 
 export function sanitizeMathText(raw: unknown): MathSanitizeResult {
   // Only ever stringify what the route already proved was a string. `String(42)`
   // turning a stray number into "readable text" would let a question that is
   // actually missing reach the model as a one-character prompt.
-  if (typeof raw !== 'string') return { text: '', removedJunk: 0, rewrites: [] };
+  if (typeof raw !== 'string') {
+    return { text: '', removedJunk: 0, rewrites: [], unrecognised: [] };
+  }
   const source = raw;
   const junkMatches = source.match(JUNK_CHARS);
   const removedJunk = junkMatches ? junkMatches.length : 0;
@@ -83,10 +93,22 @@ export function sanitizeMathText(raw: unknown): MathSanitizeResult {
   // maths; collapse it. A single `-` is untouched, so `x - y` is safe.
   out = out.replace(/-{2,}/g, '-');
 
+  // Transliterate odd-but-recognisable glyphs (× √ Δ ⁸ （） ′ ° …) into the ASCII
+  // spelling the model actually reads, BEFORE the de-mangler runs: the de-mangler's
+  // rules are written against ASCII brackets, and a fullwidth `（` would simply not
+  // match them. Everything unrecognisable is left alone and returned instead.
+  const notation = normalizeNotation(out.trim());
+  out = notation.text;
+
   // De-mangle only once the junk is gone: the bracket-order rule keys off the
   // absence of a matching forward form, and stray PUA bytes would defeat that.
-  const demangled = deMangleMath(out.trim());
-  return { text: demangled.text, removedJunk, rewrites: demangled.rewrites };
+  const demangled = deMangleMath(out);
+  return {
+    text: demangled.text,
+    removedJunk,
+    rewrites: [...notation.rewrites, ...demangled.rewrites],
+    unrecognised: notation.unrecognised,
+  };
 }
 
 /**
@@ -185,7 +207,10 @@ export function deMangleMath(text: string): DeMangleResult {
   // run has one group per symbol, so a single global pass still leaves `)y(g` behind.
   step = out;
   for (let pass = 0; pass < 5; pass += 1) {
-    const next = step.replace(/\)[ \t]*([A-Za-z0-9_]{1,6})[ \t]*\([ \t]*([A-Za-z])\b/g, (_all, arg: string, name: string) => `${name}(${arg})`);
+    // `(` must be IMMEDIATELY followed by the name: the first version allowed a
+    // space there and happily "reversed" a normal multi-part stem —
+    // `(a) prove (b) find` became `(ab(prove)c(find))`.
+    const next = step.replace(/\)[ \t]*([A-Za-z0-9_]{1,6})\(([A-Za-z])\b/g, (_all, arg: string, name: string) => `${name}(${arg})`);
     if (next === step) break;
     step = next;
   }
@@ -194,9 +219,16 @@ export function deMangleMath(text: string): DeMangleResult {
     rewrites.push('un-reversed a whole function group (right-to-left PDF run)');
   }
 
-  // `f (x)` → `f(x)` only when the argument is one short token: the shape of a
-  // call. `I (think ...)` and `term (see below)` keep their space.
-  step = out.replace(/([A-Za-z]{1,3})[ \t]+\(([A-Za-z0-9_+\-*/^., ]{1,14})\)/g, (_all, name: string, arg: string) => `${name}(${arg})`);
+  // `f (x)` → `f(x)`: name, ONE short token, closing paren. Two constraints earn
+  // their keep here:
+  //   - a single-letter name, because the earlier 1–3 version "joined" prose —
+  //     `(a) prove (b) find` became `(a) prove(b) find`, and a bot that rewrites the
+  //     numbering of a question is worse than one that misreads it;
+  //   - an argument with no `(`/`)` inside, so `prove (x) + (y)` cannot be braided.
+  // The lookbehind is the whole rule: without it the `e` of "prove (b)" is a
+  // "single-letter function name" and `(a) prove (b) find` became `(a) prove(b) find` —
+  // rewriting the numbering of a question, which is the worst possible edit.
+  step = out.replace(/(?<![A-Za-z0-9_])([A-Za-z])[ \t]+\(([A-Za-z0-9_+\-*/^.,]{1,14})\)/g, (_all, name: string, arg: string) => `${name}(${arg})`);
   if (step !== out && balance(step) <= balance(out)) {
     out = step;
     rewrites.push('joined a function name to its argument (f (x) → f(x))');

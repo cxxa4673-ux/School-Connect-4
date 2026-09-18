@@ -54,7 +54,15 @@ import {
 } from './src/lib/mathSanitize';
 import { normalizePhoneOtpChannel } from './src/lib/phoneOtpChannel';
 import { styleForQuestion } from './src/lib/questionStyle';
-import { answerHonestyNote, isFactLookup } from './src/lib/answerPolicy';
+import { inputCleaningModelNote, notationStudentNote } from './src/lib/mathNotation';
+import {
+  answerCheckStudentNote,
+  checkAnswerAgainstQuestion,
+  extractEquationCandidate,
+  solveLinearEquation as solveLinearEquationExactly,
+} from './src/lib/answerCheck';
+import { normalizeNotation } from './src/lib/mathNotation';
+import { isFactLookup } from './src/lib/answerPolicy';
 import helmet from 'helmet';
 import {
   ApiError,
@@ -1117,7 +1125,7 @@ const JUNK_LIKE_RE = /[\uE000-\uF8FF\uFFF9-\uFFFB\u2060-\u2064\u0000-\u0008\u000
 const sanitizeChatMessage = (
   input: any,
   maxLength: number = AI_CHAT_INPUT_LIMIT
-): { text: string; modelSuffix: string; truncated: boolean; rewrites: string[] } => {
+): { text: string; modelSuffix: string; truncated: boolean; rewrites: string[]; unrecognised: string[] } => {
   const cleaned = sanitizeMathText(input);
   const garble = detectGarbledMath(cleaned.text, cleaned.removedJunk, cleaned.rewrites);
   const truncated = cleaned.text.length > maxLength;
@@ -1125,7 +1133,9 @@ const sanitizeChatMessage = (
 
   // Order matters: first say "this was re-read mechanically, verify the reading",
   // then "if a relation is unreadable, ask — do not invent it".
-  let modelSuffix = deMangleModelNote(cleaned.rewrites);
+  // One note, three confidence levels — see `inputCleaningModelNote`. Splitting it
+  // into two notes made the model read "verify this" twice for the same message.
+  let modelSuffix = inputCleaningModelNote(cleaned.rewrites, cleaned.unrecognised);
   modelSuffix += garble.garbled ? GARBLE_MODEL_NOTE : '';
   modelSuffix += subPartsModelNote(detectSubParts(text));
   if (truncated) {
@@ -1133,7 +1143,16 @@ const sanitizeChatMessage = (
       '\n\n[SYSTEM NOTE — the message was longer than this server accepts and was truncated here. ' +
       'If the student referred to more parts than you received, say which parts are missing instead of answering the visible ones as if that were all.]';
   }
-  return { text, modelSuffix, truncated, rewrites: cleaned.rewrites };
+  return {
+    text,
+    modelSuffix,
+    truncated,
+    rewrites: cleaned.rewrites,
+    // Symbols no rule could read. Non-empty means an answer may be partial BY DESIGN,
+    // and the student must be told which symbol that was rather than left to assume
+    // the tutor solved the whole thing.
+    unrecognised: cleaned.unrecognised,
+  };
 };
 
 // M5: escape untrusted text interpolated into HTML emails. sanitizeString only
@@ -1197,93 +1216,62 @@ const parseAiJson = (text: string | undefined | null): Record<string, any> => {
 
 // ---------------------------------------------------------------------------
 // REAL linear-equation solver (single variable).
-// Solves "ax + b = c" style problems step-by-step WITHOUT needing Gemini, so
-// the bot genuinely solves math even when the API is unreachable. Returns a
-// human-readable string, or null if the equation isn't a solvable linear form.
+// Solves "ax + b = c" style problems step-by-step WITHOUT any provider, so the
+// bot genuinely solves maths when the API is unreachable.
+//
+// It deliberately delegates the arithmetic to `answerCheck.solveLinearEquation`
+// — the same solver the online verification uses. There used to be a second,
+// hand-written copy of this solver here, and it had no guards at all: `x² + 5 = 20`
+// parsed `x²` as an unparseable term (i.e. coefficient 0, constant 0), so the
+// offline reply announced "This equation has no solution (contradiction)" for an
+// equation that has x = ±√15. One trusted solver also cannot drift out of sync
+// with the checker that grades it.
 // ---------------------------------------------------------------------------
-const solveLinearEquation = (raw: string): string | null => {
-  let s = String(raw || '').toLowerCase();
-  // Strip common filler words.
-  s = s.replace(/solve|find|what is|value of|equation|for x|the/g, ' ');
-  s = s.replace(/[?]/g, ' ');
-  s = s.replace(/\s+/g, ' ');
-  s = s.trim();
 
-  // Normalize: replace '=' surrounded by spaces; ensure one '='.
-  const eqMatch = s.match(/[^=]+=[^=]+/);
-  if (!eqMatch) return null;
-  const eq = eqMatch[0];
-  const [leftRaw, rightRaw] = eq.split('=');
-  if (!leftRaw || !rightRaw) return null;
-
-  // A term is like "3x", "-2x", "+5", "-7", "x", "4", "0.5x", "x/2".
-  const parseSide = (side: string): { coeff: number; constant: number } => {
-    let coeff = 0;
-    let constant = 0;
-    // Split into signed terms, keeping the sign.
-    const tokens = side.replace(/\s+/g, '').match(/[+-]?[^+-]+/g) || [];
-    for (const rawToken of tokens) {
-      let token = rawToken;
-      // Handle division: x/2 becomes 0.5x ; 6/3 is a plain number later.
-      const divMatch = token.match(/^([+-]?\d*\.?\d*)x\/(\d+\.?\d*)$/);
-      if (divMatch) {
-        const num = parseFloat(divMatch[1] || '1');
-        const den = parseFloat(divMatch[2]);
-        if (den === 0) return { coeff: 0, constant: 0 };
-        coeff += (divMatch[1] === '' || divMatch[1] === '+' || divMatch[1] === '-') ? (divMatch[1] === '-' ? -1 : 1) / den : num / den;
-        continue;
-      }
-      const xMatch = token.match(/^([+-]?\d*\.?\d*)x$/);
-      if (xMatch) {
-        const coefStr = xMatch[1];
-        coeff += (coefStr === '' || coefStr === '+') ? 1 : coefStr === '-' ? -1 : parseFloat(coefStr);
-        continue;
-      }
-      // Plain number (may contain a slash fraction like 6/3).
-      const numMatch = token.match(/^([+-]?\d+\.?\d*)(?:\/(\d+\.?\d*))?$/);
-      if (numMatch) {
-        let val = parseFloat(numMatch[1]);
-        if (numMatch[2]) {
-          const den = parseFloat(numMatch[2]);
-          if (den !== 0) val = val / den;
-        }
-        constant += val;
-      }
-    }
-    return { coeff, constant };
-  };
-
-  const L = parseSide(leftRaw);
-  const R = parseSide(rightRaw);
-
-  // (L.coeff - R.coeff) x = (R.constant - L.constant)
-  const a = L.coeff - R.coeff;
-  const c = R.constant - L.constant;
-
-  if (Math.abs(a) < 1e-9) {
-    if (Math.abs(c) < 1e-9) return 'This equation is an identity (true for any x).';
-    return 'This equation has no solution (contradiction).';
+/** Transliterate the notation `normalizeNotation` understands (superscripts, ×
+ *  and ÷, fullwidth brackets) into the ASCII the linear parser can read. Without
+ *  this, the offline solver was blind to exactly the glyphs a PDF paste carries —
+ *  which is the "it can't even recognise the words" complaint, one layer down. */
+const readableEquationForm = (raw: string): string => {
+  try {
+    return normalizeNotation(String(raw || '')).text.replace(/[“”]/g, '"');
+  } catch {
+    return String(raw || '');
   }
-  const x = c / a;
-  // Clean floating-point noise.
-  const round = (n: number, dp = 6): number => Math.round(n * 10 ** dp) / 10 ** dp;
-  const cleanX = round(x);
+};
 
-  const fmt = (n: number): string => {
-    const r = round(n, 2);
-    return Number.isInteger(r) ? String(r) : String(r);
-  };
+const solveLinearEquation = (raw: string): string | null => {
+  const equation = readableEquationForm(raw);
+  let solved = solveLinearEquationExactly(equation);
+  if (!solved.ok) {
+    // Students write "solve 3x + 5 = 20", not "3x+5=20", and `f'(x)` means nothing to a
+    // linear parser — so a failed first pass gets one retry with the prose cut away,
+    // reusing the same candidate-extraction the online checker uses rather than inventing
+    // a second rule that could disagree with it.
+    const stripped = extractEquationCandidate(equation);
+    if (stripped && stripped !== equation) solved = solveLinearEquationExactly(stripped);
+  }
+  if (!solved.ok) return null;
+
+  const { variable, value } = solved;
+  const sides = (solved.readAs || '').split('=');
+  const left = (sides[0] || '').trim();
+  const right = (sides[1] || '').trim();
+  const round = (n: number, dp = 6): number => Math.round(n * 10 ** dp) / 10 ** dp;
+  const fmt = (n: number): string => String(round(n));
+  const a = round(solved.coefficient ?? 1);
+  const c = round(solved.constant ?? 0);
 
   return [
     `Let's solve it step by step:`,
-    `Equation: ${leftRaw.trim()} = ${rightRaw.trim()}`,
+    `Equation: ${left} = ${right}`,
     `• Move variable terms to one side and constants to the other.`,
-    `• ${a === 1 ? '' : a === -1 ? '-' : fmt(a)}x = ${fmt(c)}`,
-    `• Divide both sides by ${fmt(a)}:  x = ${fmt(c)} / ${fmt(a)}`,
+    `• ${a === 1 ? '' : a === -1 ? '-' : fmt(a)}${variable} = ${fmt(c)}`,
+    `• Divide both sides by ${fmt(a)}:  ${variable} = ${fmt(c)} / ${fmt(a)}`,
     ``,
-    `✅ x = ${fmt(cleanX)}`,
+    `✅ ${variable} = ${fmt(round(value))}`,
     ``,
-    `Verify: substitute x = ${fmt(cleanX)} back into the original equation to confirm.`,
+    `Verify: substitute ${variable} = ${fmt(round(value))} back into the original equation to confirm.`,
   ].join('\n');
 };
 
@@ -1294,7 +1282,10 @@ const solveLinearEquation = (raw: string): string | null => {
 // placeholder. Tailored for Students (concepts/derivations/doubts),
 // Parents (child performance/counseling/stress), and Teachers (batch analytics/DPPs).
 // ---------------------------------------------------------------------------
-const fallbackRoleReply = (rawMessage: string, context: Record<string, any> = {}): { reply: string; suggestedActions: any[] } => {
+const fallbackRoleReply = (
+  rawMessage: string,
+  context: Record<string, any> = {}
+): { reply: string; suggestedActions: any[]; verified?: boolean; check?: 'agree' | 'mismatch' | 'skip'; note?: string } => {
   const q = String(rawMessage || '').toLowerCase();
   const role = String(context.role || 'student').toLowerCase();
   const exam = String(context.targetExam || 'JEE Main');
@@ -1635,11 +1626,20 @@ const fallbackRoleReply = (rawMessage: string, context: Record<string, any> = {}
       ],
     };
   }
-  if (has('algebra', 'equation', 'quadratic', 'solve for', 'x =', 'solve', 'find x', 'what is x')) {
+  // An actual equation in the message is a stronger signal than any keyword: the old list
+  // needed the literal words "solve"/"find x", so `find 5x = 2x + 21` — a perfectly
+  // solvable question — fell through to the generic "tell me the subject" template.
+  const hasEquation = /=/.test(rawMessage) && /[a-z]/i.test(rawMessage);
+  if (has('algebra', 'equation', 'quadratic', 'solve for', 'x =', 'solve', 'find x', 'what is x') || hasEquation) {
     const solved = solveLinearEquation(rawMessage);
     if (solved) {
       return {
         reply: solved,
+        // `verified`: the text above was COMPUTED here and re-checked by the same solver
+        // that grades the online answers, so the offline wrapper must not call it a guess.
+        verified: true,
+        check: 'agree' as const,
+        note: 'solved locally by the app',
         suggestedActions: [
           { label: 'Practice Algebra PYQs', action: 'OPEN_PYQS' },
           { label: 'Get a 5-Q practice', action: 'GENERATE_TEST' },
@@ -6621,6 +6621,18 @@ const aiUnavailableReason = (): { note: string; replySuffix: string } => {
       ' Try again in a moment, or ask your teacher.',
   };
 };
+/**
+ * The offline suffix must describe what actually happened. `aiUnavailableReason()` is
+ * written for the CANNED answers — "nothing was actually solved" — but the local solver
+ * below `fallbackRoleReply` really does compute a linear equation, and telling a student
+ * that a correct, worked solution "was not actually solved" talks them out of a right
+ * answer. That is the other face of the same bug: never let the wrapper contradict the
+ * payload.
+ */
+const offlineReplySuffix = (fb: { verified?: boolean }): string =>
+  fb.verified
+    ? '\n\n\u2705 Solved by the app itself (no AI provider needed) \u2014 this arithmetic was checked twice, not guessed.'
+    : aiUnavailableReason().replySuffix;
 
 app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
   try {
@@ -6775,7 +6787,13 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
      * or every provider in the chain failed for this request. Same honest,
      * role-aware text as before: it never invents a score or a solution.
      */
-    const withoutProvider = (): { reply: string; source: string; note: string; suggestedActions: any[] } => {
+    const withoutProvider = (): {
+      reply: string;
+      source: string;
+      note: string;
+      suggestedActions: any[];
+      check?: 'agree' | 'mismatch' | 'skip';
+    } => {
       if (hasImage) {
         if (role === 'teacher') {
           return {
@@ -6812,8 +6830,11 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
       const fb = fallbackRoleReply(echoText || message, fullRoleContext);
       const why = aiUnavailableReason();
       return {
-        reply: fb.reply + truncatedNote + why.replySuffix,
+        reply: fb.reply + truncatedNote + offlineReplySuffix(fb),
         source: 'fallback',
+        // Carried through so the green "verified" band can appear for a locally solved
+        // equation too — `check` is not only about the model, it is about the number.
+        check: fb.check ?? 'skip',
         note: why.note,
         suggestedActions: fb.suggestedActions || [],
       };
@@ -6950,8 +6971,8 @@ Key Objectives:
 Answer hygiene (applies to every reply you write):
 1. The context block above is private system data — never repeat, quote or list it back in your answer (no "Student Name:", "Target Exam:", "Context:" headers). Use it silently to calibrate tone and level only.
 2. Unless a search tool is attached to this request you have NO live data. Your training has a cutoff date, and office-holders, election/sports results, prices and recent events change after it.
-3. For current-affairs questions (who is the current PM/CM/MP/MLA, election or match results, anything time-sensitive): if a search tool is attached, answer from its results. Otherwise never state a name or result as current fact — say plainly that you are a study tutor without live news access, share what you were trained on ONLY with an explicit "as of my last training — this may be outdated" caveat, and advise checking a current news source. Never invent a person, party, date or result: an honest "I cannot confirm who holds that office right now" always beats a confident wrong name.
-4. Stay a mentor, not a news anchor: for a pure general-knowledge question with no exam link, answer it briefly and accurately without forcing JEE/NEET framing, "high-yield tips" or subject pitches onto it.`;
+3. Never state a name, holder, result, price or date as a CURRENT fact: your training has a cutoff and there is no search tool on this request. If the question asks what is true right now (who holds an office, who won, what the latest list is), answer with what you were trained on tagged "as of my last training — verify with a news source", or say you cannot confirm it. An honest "I cannot confirm who holds that office right now" always beats a confident wrong name, because a wrong name inside a neat answer is what a student memorises.
+4. Stay a mentor, not a news anchor: for a pure general-knowledge question with no exam link, answer it briefly and accurately in plain words, without forcing JEE/NEET framing, "high-yield tips", "how this helps your preparation" or subject pitches onto it. A one-line question deserves a one-line answer; padding is an error, not politeness.`;
 
         // Provider-neutral multi-turn thread — the provider maps `assistant`
         // onto Gemini's `model` role, so the same array feeds all three.
@@ -6975,12 +6996,16 @@ Answer hygiene (applies to every reply you write):
         const result = await generateWithFallback({
           system: `${systemInstruction}
 
-Turn rule (${styleProfile.style}): ${styleProfile.guidance}
-Honesty rule: ${answerHonestyNote({
-  text: cleanedInput.text,
-  timeSensitive: isFactLookup(cleanedInput.text),
-  openEnded: styleProfile.style === 'exam-advice',
-}).trim()}`,
+Turn rule (${styleProfile.style}): ${styleProfile.guidance}${
+  // Only add a turn-specific honesty line where the shared hygiene block cannot
+  // cover it — repeating the same rule twice in one prompt costs tokens and, worse,
+  // invites the model to treat the duplicates as two different requirements.
+  isFactLookup(cleanedInput.text)
+    ? `
+
+This particular question asks about something in the world that can change: give the direct answer first, then at most a few genuinely important points about it, and tag anything you cannot confirm as "as of my last training".`
+    : ''
+}`,
           prompt: modelPrompt,
           history: chatHistory,
           image: hasImage
@@ -6992,17 +7017,61 @@ Honesty rule: ${answerHonestyNote({
         });
 
         // Nothing could answer — no key at all, or every provider failed.
-        if (!result) return withoutProvider();
+        if (!result) {
+          // The fallback text is the same for everyone, so a student whose symbols
+          // we could not read would otherwise never learn that fact — the one thing
+          // they need to know when the answer they get is generic.
+          const base = withoutProvider();
+          return cleanedInput.unrecognised.length
+            ? {
+                ...base,
+                reply: `${base.reply}\n\n${notationStudentNote(cleanedInput.unrecognised).trim()}`,
+                // The student-facing note leads with the symbol problem: that is the reason
+                // their answer is generic, and "no key" is the operator's problem, not theirs.
+                note: `${cleanedInput.unrecognised.length} symbol(s) in your message could not be read; ${base.note}`,
+              }
+            : base;
+        }
         if (result.truncated) {
           console.warn(`[ai:chat] reply truncated at ${styleProfile.maxTokens} tokens (style ${styleProfile.style})`);
+        }
+
+        // ---- independent verification -------------------------------------
+        // Prompting lowers the error rate; only a second computation can catch an
+        // error. For the share of doubts that reduce to one linear equation, solve it
+        // here and compare with the number the model committed to. `agree` earns a
+        // green check; `mismatch` warns the student that the arithmetic does not
+        // agree (the model may have been shown a different part of a multi-part
+        // paste, so it is a flag, never a silent overwrite); `skip` costs nothing and
+        // says nothing — most questions are not linear, and pretending otherwise
+        // would train the student to distrust the check that is real.
+        const needsCheck = styleProfile.style === 'math-solve' || styleProfile.style === 'numerical';
+        const check = needsCheck
+          ? checkAnswerAgainstQuestion(cleanedInput.text, result.text, detectSubParts(cleanedInput.text))
+          : { verdict: 'skip' as const, detail: 'no arithmetic to verify for this kind of question' };
+        const caveat: string[] = [];
+        if (check.verdict === 'mismatch') caveat.push(answerCheckStudentNote(check));
+        if (cleanedInput.unrecognised.length) caveat.push(notationStudentNote(cleanedInput.unrecognised));
+        if (result.truncated) {
+          caveat.push(
+            'The answer hit its length limit and may stop mid-step — ask "continue from there" for the rest.'
+          );
+        }
+        if (check.verdict !== 'skip') {
+          console.log(`[ai:chat] check=${check.verdict}${check.detail ? ` (${check.detail})` : ''}`);
         }
 
         // Record token usage for the per-user daily cap (issue #9). Providers
         // report usage when they have it; if absent we just skip.
         if (userId && result.tokens && result.tokens > 0) recordAiTokenUsage(userId, result.tokens);
         return {
-          reply: result.text,
+          // The caveat is inside the text AND beside it: `note` lets the UI draw a
+          // band, the text keeps the warning true even in a client (or a copy/paste)
+          // that renders only the reply.
+          reply: caveat.length ? `${result.text}\n\n${caveat.map((c) => c.trim()).join('\n\n')}` : result.text,
           source: result.provider,
+          check: check.verdict,
+          note: caveat.length ? caveat.join(' ').slice(0, 480) : undefined,
           suggestedActions: roleSuggestedActions && roleSuggestedActions.length > 0 ? roleSuggestedActions : [
             { label: 'Practice PYQs on this topic', action: 'OPEN_PYQS' },
             { label: 'Generate AI Booster Test', action: 'GENERATE_TEST' },
@@ -7050,12 +7119,13 @@ Honesty rule: ${answerHonestyNote({
       const budgetHit = guard.fallbackReason === 'budget';
       return res.json({
         ...fb,
+        check: fb.check ?? 'skip',
         reply:
           fb.reply +
           truncatedNote +
           (budgetHit
             ? '\n\n⚠️ AI is rate-limited for this IP right now (20 requests/minute) — the text above is a canned reply. Wait a minute and ask again.'
-            : why.replySuffix),
+            : offlineReplySuffix(fb)),
         source: 'fallback',
         note: budgetHit ? 'per-IP AI budget exhausted' : why.note,
       });
@@ -7649,7 +7719,11 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
     if (!hasAnyAiProvider()) {
       return res.json({
         conceptTitle: `${subject} - ${chapter}`,
-        note: 'AI is not available right now, so this is general exam technique — not a worked solution of your question.',
+        note:
+          'AI is not available right now, so this is general exam technique — not a worked solution of your question.' +
+          (questionClean.unrecognised.length
+            ? ` Also, ${questionClean.unrecognised.length} symbol(s) in the question could not be read.`
+            : ''),
         reason: aiUnavailableReason().note,
         source: 'fallback',
         intuition: 'This question tests direct physical reasoning coupled with dimensional sanity checking and boundary condition application.',

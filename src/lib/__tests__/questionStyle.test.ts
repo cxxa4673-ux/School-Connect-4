@@ -24,14 +24,17 @@ describe('classifyQuestion', () => {
     expect(['current-affairs', 'definition-fact']).toContain(profile.style);
     expect(profile.maxTokens).toBeLessThanOrEqual(768);
     expect(profile.brief).toBe(true);
-    expect(profile.guidance).toMatch(/no exam framing|Do not pad/);
+    expect(profile.guidance).toMatch(/No exam framing/i);
     expect(profile.guidance).toMatch(/training data|verify/);
   });
 
   it('does not turn a concept question into an essay either', () => {
     const profile = styleForQuestion('Explain the concept of rotational inertia for JEE');
     expect(profile.maxTokens).toBeLessThanOrEqual(1200);
-    expect(profile.guidance).toMatch(/two.{0,30}micro-examples|under 250 words/s);
+    expect(profile.guidance).toMatch(/Two examples/i);
+    expect(profile.guidance).toMatch(/How to remember it/i);
+    expect(profile.guidance).toMatch(/Do not make these mistakes/i);
+    expect(profile.guidance).toMatch(/Under 250 words/i);
   });
 
   it('treats a photo as its own style with room to transcribe', () => {

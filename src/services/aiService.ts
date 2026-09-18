@@ -192,7 +192,7 @@ export async function sendAIChatMessage(
   userId: string,
   image?: { data: string; mimeType: string; previewUrl?: string; fileName?: string } | null,
   roleContext?: Record<string, unknown>
-): Promise<{ text: string; source?: string; note?: string }> {
+): Promise<{ text: string; source?: string; note?: string; check?: 'agree' | 'mismatch' | 'skip' }> {
   const history = Array.isArray(messages) ? messages : [];
   const last = history[history.length - 1];
 
@@ -214,7 +214,13 @@ export async function sendAIChatMessage(
     body.image = { data: image.data, mimeType: image.mimeType, fileName: image.fileName };
   }
 
-  const data = await postJson<{ reply?: string; error?: string; source?: string; note?: string }>(
+  const data = await postJson<{
+    reply?: string;
+    error?: string;
+    source?: string;
+    note?: string;
+    check?: 'agree' | 'mismatch' | 'skip';
+  }>(
     '/api/ai/chat',
     body
   );
@@ -223,7 +229,12 @@ export async function sendAIChatMessage(
   }
   // `source`/`note` come back with the text on purpose: a canned offline reply
   // must be visibly canned in the transcript, not just readable in the raw text.
-  return { text: data.reply, source: data.source, note: data.note };
+  return {
+    text: data.reply,
+    source: data.source,
+    note: data.note,
+    check: data.check === 'agree' || data.check === 'mismatch' ? data.check : 'skip',
+  };
 }
 
 /** Generate a parent/guardian (or institution) progress report. */

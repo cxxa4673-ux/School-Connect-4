@@ -364,6 +364,13 @@ export interface AIChatMessage {
   source?: string;
   /** Why the answer is a fallback / caveat on a real one. Shown to the student. */
   note?: string;
+  /**
+   * Result of the server re-solving the arithmetic in the question: 'agree' earns a
+   * green check, 'mismatch' warns that the printed value does not satisfy the
+   * equation the student typed. Absent/'skip' means there was nothing to check — it
+   * must never read as approval.
+   */
+  check?: 'agree' | 'mismatch' | 'skip';
   suggestedActions?: {
     label: string;
     action: string;

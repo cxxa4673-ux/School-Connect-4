@@ -6238,6 +6238,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         text: answer.text,
         source: answer.source,
         note: answer.note,
+        check: answer.check,
       });
     } catch (err) {
       // Honest failure, not a made-up "quick take" dressed up as an answer.

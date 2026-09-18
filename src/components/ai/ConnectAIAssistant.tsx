@@ -467,6 +467,7 @@ export const ConnectAIAssistant: React.FC = () => {
         // flag a canned reply before the student reads it as a solution.
         source: answer.source,
         note: answer.note,
+        check: answer.check,
       };
       addAIMessage(botMsg);
     } catch (err) {
@@ -1249,18 +1250,44 @@ export const ConnectAIAssistant: React.FC = () => {
                             </div>
                           )}
 
-                          {/* A canned reply must LOOK canned. The server already
-                              appends the reason to the text, but that paragraph is
-                              easy to skim past on a phone; this band says it before
-                              the student reads a generic "3-step approach" as an
-                              answer to their question. */}
-                          {!isUser && (msg.source === 'fallback' || msg.note) && (
+                          {/* A canned reply must LOOK canned, and a caveat must not
+                              look like an alarm. Three states, one band: `fallback`
+                              (nothing was answered), `mismatch` (an answer that does
+                              not satisfy the equation the student typed) and `caveat`
+                              (a real answer with something worth knowing). The kind is
+                              derived here rather than inlined so the colour and the
+                              words cannot drift apart. */}
+                          {!isUser && (msg.source === 'fallback' || msg.note || msg.check === 'mismatch') && (
                             <div
-                              data-ai-note={msg.source === 'fallback' ? 'fallback' : 'caveat'}
-                              className="mb-1.5 rounded-md border border-amber-400/40 bg-amber-400/10 px-2 py-1 text-[10px] font-semibold text-amber-700 dark:text-amber-300"
+                              data-ai-note={
+                                msg.source === 'fallback' ? 'fallback' : msg.check === 'mismatch' ? 'mismatch' : 'caveat'
+                              }
+                              className={
+                                'mb-1.5 rounded-md border px-2 py-1 text-[10px] font-semibold ' +
+                                (msg.source === 'fallback' || msg.check === 'mismatch'
+                                  ? 'border-rose-400/50 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+                                  : 'border-amber-400/40 bg-amber-400/10 text-amber-700 dark:text-amber-300')
+                              }
                             >
-                              {msg.source === 'fallback' ? '⚠️ Canned offline reply — the AI model did not answer' : 'ℹ️ Note'}
+                              {msg.source === 'fallback'
+                                ? '⚠️ Canned offline reply — the AI model did not answer'
+                                : msg.check === 'mismatch'
+                                ? '⚠️ This answer does not satisfy the equation you typed'
+                                : 'ℹ️ Note'}
                               {msg.note ? `: ${msg.note}` : ''}
+                            </div>
+                          )}
+                          {/* A verified answer says so: the green mark is the only
+                              thing in this UI that distinguishes "the app re-solved
+                              your equation and got the same number" from "a model
+                              wrote this". Nothing is claimed when there was no
+                              arithmetic to check (`skip`), so the badge never lies. */}
+                          {!isUser && msg.check === 'agree' && (
+                            <div
+                              data-ai-note="verified"
+                              className="mb-1.5 flex items-center gap-1 rounded-md border border-emerald-400/40 bg-emerald-400/10 px-2 py-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300"
+                            >
+                              ✓ Answer verified: the app re-solved the equation you typed and got the same value
                             </div>
                           )}
 

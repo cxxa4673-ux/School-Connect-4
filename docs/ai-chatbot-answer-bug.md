@@ -282,6 +282,116 @@ plus `tokensUsedToday` / `tokenCap` / `resetsAt`. Numbers, never the constant's 
 `src/server/__tests__/apiResponseBody.test.ts` exists to stop credential-shaped tokens
 reaching a client, and it caught exactly that here.
 
+## 8. Third pass — symbols, question-shaped answers, and a check that can say "wrong"
+
+Three asks drove this pass, all from the same complaint: *(a)* "it could not even recognise
+half the words in my maths", *(b)* "a simple question (current affairs) should just be
+answered simply, plus the important points; a topic should be explained with two examples,
+how to remember it, and what not to do", and *(c)* "never give a wrong answer".
+
+### (a) The symbol vocabulary — `src/lib/mathNotation.ts` (+ `mathGlyphMaps.ts`)
+
+The model is not blind, it is *unfamiliar*: `𝑥`, `²⁽ˣ⁾`, `√`, `Δ`, `∠`, `∈`, `⊂`, `× ÷`,
+`′`, `0.2̅7̅`, fullwidth `（ｘ）`, `3 10^8` (figure space inside a number) and math-bold
+letters are all codepoints a textbook PDF hands over and a model then GUESSES. So the
+server translates them into the ASCII/word spelling the model was trained on, and reports
+what it translated:
+
+| input | what the model now receives |
+|---|---|
+| `x² + y² = 9` | `x^2 + y^2 = 9` |
+| `f²⁽ˣ⁾` / `e⁻ⁿ` / `x¹²` | `f^(x)` / `e^-n` / `x^12` (a run gets ONE `^`, so `x¹²` is not `x^^12`) |
+| `f′(x) = √(x²+1)` | `f'(x) = sqrt(x^2+1)` |
+| `3 × 10⁸ ÷ 4` | `3 * 10^8 / 4` |
+| `Δs`, `θ = 30`, `∆ = 5` | `Delta s`, `theta = 30`, `Delta = 5` (both Δ codepoints, incl. the PDF's `∆`) |
+| `x ∈ ℝ`, `n → ∞`, `AB̅ = CD̅` | `x in R`, `n -> infinity`, `AB = CD` (bar dropped, **not** reinterpreted) |
+| `0.2̅7̅ as a fraction` | `0.27 (repeating) as a fraction` |
+| `find ｘ² in （0,1）` | `find x^2 in (0,1)` |
+| math-bold/italic letters (U+1D400–1D7CB) | plain letter, **reported** as a stylistic fold |
+| Devanagari, `₹`, `°`, math-bold digits | left exactly as they are — they are text, not broken maths |
+
+Guarantees, each locked by a test: typed ASCII comes back **byte-identical** with
+`rewrites: []`; the pass is **idempotent**; nothing is ever "cleaned up" beyond a
+substitution (an early revision deleted the space around `=` and turned `at x = 2` into
+`at x=2`, which broke the identity guarantee — so the only spacing change allowed is the
+PDF's `x ^ 2` → `x^2`); and a symbol with no safe reading is **reported, never guessed**.
+
+Reporting matters as much as translating, and it is graded (`inputCleaningModelNote`):
+a transliterated `√` is a *faithful reading of what the file contained*, while an
+un-reversed `)x(f` group or a re-attached exponent is a **guess at the structure** — so
+only the second class is flagged to the model as "restate the equation you are solving;
+if it is not well-posed, name the symbol and ask for a photo instead of answering a
+question you invented". One note, two confidence levels: two separate notes previously
+told the model the same thing twice with different words.
+
+### (b) Question-shaped answers (refit profiles)
+
+* `current-affairs`: **first line = the direct answer**, then 3-6 bullets of only the
+  important things worth knowing (what, when, who, why it matters, what is usually asked
+  with it). No headings, no exam framing, no "how this helps your preparation", no
+  follow-up offer, 512 tokens.
+* `explain-topic`: five named parts and nothing else — **In plain words / The rule /
+  Two examples / How to remember it / Do not make these mistakes** — under 250 words.
+* `definition-fact` (short "what is X"): 1-4 sentences + one useful extra fact.
+* Hinglish is routed like English now (`kya hai`, `kya hota hai`, `samajh`, `batao`,
+  `hal karo`, `kitna`, `hisaab`), because these students type exactly that.
+
+### (c) "Never a wrong answer" — an arithmetic check that can actually disagree
+
+Prompting lowers error rates; only a second computation can catch an error. For the large
+share of doubts that reduce to one linear equation, `src/lib/answerCheck.ts` solves it
+**on the server** and compares with the number the model committed to:
+
+* `agree` → a green band: *"✓ Answer verified: the app re-solved the equation you typed
+  and got the same value."*
+* `mismatch` → a red band: *"⚠️ This answer does not satisfy the equation you typed"* +
+  the equation, the server value and the printed value. Never a silent overwrite — the
+  model may legitimately have been shown only part of a multi-part paste.
+* `skip` → nothing at all. Most questions are not linear, and a tick that is always green
+  is worse than no tick because the student stops reading.
+
+Dropped sub-parts are now impossible to miss: if the message contains `(a) … (e)` and the
+answer derives `(a)` and `(b)`, the check reports `mismatch` with "…(c) (d) (e) are not
+answered". `note` + `check` are threaded through `res.json` → `aiService` →
+`AppContext` → `AIChatMessage` → the bubble, and the caveat text is ALSO inside the reply,
+so a client that ignores the extra fields still cannot show a wrong answer unmarked.
+
+`extractClaimedAnswer` stops at the first explicit `Answer:` line (a model that wrote
+`Answer: 5 - 3` committed to 5), returns `null` when several values compete ("either 18 or
+20" is not verifiable), and strips the markup it would otherwise trip on. The parser
+refuses instead of throwing: `f(x)`, `x^2`, `sin x`, two unknowns and `0/0` all end as
+`skip`.
+
+### The offline solver was the worst offender
+
+The canned path had its **own second copy** of a linear solver, with no guards at all:
+`x² + 5 = 20` parsed `x²` as an unparseable term, so the app announced *"This equation has
+no solution (contradiction)"* for an equation whose answer is x = ±√15. A hand-written
+solver next to the checker that grades it is two implementations of the same maths, and
+only one of them had been hardened. So:
+
+* `fallbackRoleReply`'s solver now **delegates to `answerCheck.solveLinearEquation`** — the
+  exact solver the online verification uses. If it refuses, nothing is printed; the
+  honest "no provider" text is, instead.
+* The input goes through `normalizeNotation` first, so `3x² ÷ 2 = 6` is readable offline as
+  well as online.
+* A wrong **slice** was worse than no slice: the candidate extractor was lazy on both
+  sides, so `5x = 2x + 21` became `5x = 2x` — a *solvable* equation with the wrong answer
+  (x = 0). Both sides now end at an operator-less space, and `find` / `calculate` /
+  `compute` are stripped as labels, because `find 5x = 2x + 21` used to fall through to
+  the generic "tell me the subject" template.
+* When the app **does** compute an answer offline, the wrapper no longer contradicts it.
+  `aiUnavailableReason()` used to bolt "nothing was actually solved" onto every fallback,
+  including a correctly worked `x = 5`; `offlineReplySuffix()` keeps that warning for the
+  canned text and says "solved by the app itself, checked twice" when it is true — and
+  carries `check: 'agree'` so the green band matches the sentence.
+
+### Truncation and the budget
+
+A `finish_reason: length` reply now says so to the student ("may stop mid-step — ask
+'continue from that line'"), and `explain-question` got an explicit 3072-token budget with
+`temperature` 0.4 → 0.2 so the same question stops producing different steps on refresh.
+
 ## Deliberately NOT done (updated after pass 2)
 - `fallbackRoleReply()`'s ~25 canned topic branches still exist — now always labelled
   offline with a reason. Making the student branch refuse instead of advise is a product call.
@@ -293,6 +403,19 @@ reaching a client, and it caught exactly that here.
   substitute back before printing `Answer:` but nothing verifies it did. A second
   verification pass costs a full extra request per doubt — say the word and I will add it
   behind a flag.
+
+## Verified live — pass 3 (notation + arithmetic check)
+| input | observed |
+|---|---|
+| `solve 3x + 5 = 20` (no key at all) | real worked solution from the local solver + "Solved by the app itself … checked twice", `check: agree` — the offline wrapper no longer calls a correct answer "not actually solved" |
+| `solve x² + 5 = 20` (no key) | declines instead of announcing "no solution (contradiction)" (x = ±√15 does exist) |
+| `find 5x = 2x + 21` (no key) | `✅ x = 7` — the extractor's lazy slice used to truncate this to `5x = 2x` and solve x = 0 |
+| `⌘ find ⚡⊗⊘⊛ the value of x² when x=3` | routes as `numerical`, offline reply names exactly the unreadable glyphs and says nothing about them; `note` leads with "5 symbol(s) could not be read" |
+| `x² ÷ √` + PUA glyphs typed as a PDF paste | model received the raw glyphs; now receives `x^2 / sqrt`, and the log records how many rewrites were applied |
+| `f (x + f (x))` from a PDF | the one-token call is joined (`f (x)`→`f(x)`), the multi-token group is left alone — no half-rewrite |
+| `(a) prove (b) find (c)` | byte-identical (an over-eager reversal rule used to produce `(ab(prove)c(find))`; the `(` now needs an adjacent name) |
+| answer that does not satisfy `3x + 5 = 20` | red band naming both values, plus the same text inside the reply; a matching answer gets the green verified band |
+| `(a)…(e)` question answered in two parts | `mismatch`: "…(c) (d) (e) are not answered" instead of a silent short answer |
 
 ## Verified live — pass 2 (dev server, `POST /api/ai/chat`)
 | input | observed |

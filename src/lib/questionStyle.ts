@@ -40,7 +40,8 @@ export interface StyleProfile {
 }
 
 const MATH = /\b(prove|solve|find the value|compute|evaluate|integral|differentiat|derivative|maxima|minima|sum of|roots?|equation|inequality|matrix|determinant|probability|permutation|combination|binomial|lim(it)?|area of|volume of|f\()/i;
-const NUMERICAL = /\b(calculate|how much|magnitude|value of|force|velocity|acceleration|current|voltage|resistance|frequency|wavelength|half-?life|molarity|ph of|entropy|enthalpy|kinetic energy|moment of inertia)\b/i;
+const MATH_HINT_HINGLISH = /\b(hal karo|solve karo|value nikalo|uttar do|prove karo|sidh karo)\b/i;
+const NUMERICAL = /\b(calculate|calculate karo|kitna|haisa|how much|magnitude|value of|force|velocity|acceleration|current|voltage|resistance|frequency|wavelength|half-?life|molarity|ph of|entropy|enthalpy|kinetic energy|moment of inertia)\b/i;
 const EXPLAIN = /\b(explain|what is|what are|define|meaning of|difference between|distinguish|why does|why is|how does|concept|intuition|understand|summarise|summarize|notes on|revise|tell me about)\b/i;
 // Titles are matched case-sensitively on purpose: `\bmp\b/i` would fire inside
 // "value of mp" / "cmp", and a mis-route here silently applies the wrong budget.
@@ -64,7 +65,7 @@ export function classifyQuestion(text: string, hasImage = false): QuestionStyle 
   // the typed words look, so it short-circuits rather than merging with the text.
   if (hasImage) return 'image-task';
   if (/\[[a-z]\][\s\S]*\([b-e]\)/i.test(q) || /\(\s*[c-e]\s*\)/.test(q)) {
-    if (MATH.test(q)) return 'math-solve';
+    if (MATH.test(q) || MATH_HINT_HINGLISH.test(q)) return 'math-solve';
   }
   if (MATH.test(q)) return 'math-solve';
   // A world fact first: "calculate the current" is numerical, "who is the current
@@ -116,10 +117,13 @@ const PROFILES: Record<QuestionStyle, StyleProfile> = {
     temperature: 0.4,
     brief: false,
     guidance:
-      'This is a request to explain a concept. Structure it exactly like this and nothing more: (1) the idea in 2-3 plain sentences; ' +
-      '(2) the formula or rule, in LaTeX; (3) **two** worked micro-examples, one trivial and one exam-shaped; (4) how to remember it ' +
-      '(a mnemonic, a picture-in-words, or the one relation from which everything else follows); (5) the 1-3 mistakes students make ' +
-      'on it, each stated as "do not …". Keep it under 250 words unless the student asked for a deep dive.',
+      'This is a request to explain a topic. Answer it in exactly these five parts, in this order, each with a bold mini-heading, and ' +
+      'nothing else: (1) **In plain words** — the idea in 2-3 sentences a student could repeat out loud; (2) **The rule** — the ' +
+      'formula or definition in LaTeX on one line, with what each symbol means; (3) **Two examples** — one trivial (one step) and one ' +
+      'exam-shaped (3-4 steps with real numbers), each ending in its answer; (4) **How to remember it** — one mnemonic, a picture in ' +
+      'words, or the single relation everything else follows from; (5) **Do not make these mistakes** — 1-3 concrete errors, each ' +
+      'written as "do not …". Under 250 words unless a deep dive was asked for. No "great question", no extra topics, no offer to ' +
+      'make a test.',
   },
   'definition-fact': {
     style: 'definition-fact',
@@ -136,8 +140,9 @@ const PROFILES: Record<QuestionStyle, StyleProfile> = {
     temperature: 0.1,
     brief: true,
     guidance:
-      'This is a current-affairs question. Give the direct answer first in one line. Then at most 3-6 bullet points of the genuinely ' +
-      'important facts about it (who/what, when, why it matters) — no exam framing, no "how this helps your preparation". ' +
+      'This is a current-affairs question. First line: the direct answer, in plain words, no preamble. Then 3-6 bullets of only the ' +
+      'important things worth knowing about it — what exactly happened, when, who is involved, why it matters, and what a question on ' +
+      'it would usually ask alongside. No exam framing, no "how this helps your preparation", no headings, no follow-up offer. ' +
       'If you have no live data, say in that first line that you cannot confirm what is current, and give only what you know with an ' +
       'explicit "as of my training data — verify with a news source" tag. Naming a person or result you are not sure of is the one ' +
       'unacceptable outcome here.',
