@@ -83,4 +83,43 @@ describe('AI answer pipeline wiring', () => {
     );
     expect(read('src/lib/questionStyle.ts')).toContain('export const TRUNCATION_HINT');
   });
+  it('grounds the weakness tail in the student’s own records, not in the model', () => {
+    // The feature is a promise about DATA, so the test is about wiring: the route must
+    // match against `recentWrong`, must fall back to an explicit SILENCE instruction when
+    // nothing matches, and must send the matched labels back as `tail` so the UI can stamp
+    // the paragraph as measured. A route that quietly starts asking the model for its
+    // opinion about the student would pass every other test in this file.
+    // Asserted on the whole file, not the route slice: the match runs BEFORE the guarded
+    // block so the offline path and the log line can use the same result, and a slice
+    // that quietly excludes it would make this test pass for the wrong reason.
+    expect(server).toContain('buildWeaknessTail(');
+    expect(server).toContain('const recentWrong = (Array.isArray(rawContext.recentWrong)');
+    expect(server).toContain('No recorded wrong answer overlaps this question, so say NOTHING');
+    expect(server).toContain('tail: weakness.matches.length ? weakness.matches : undefined');
+    expect(read('src/lib/answerTail.ts')).toContain('never end the reply by asking whether the student wants this');
+    // "linked" vs "pattern" must survive the trip to the client, or the label blurs a
+    // real topic link with a mere repetition in the results.
+    expect(route).toContain("weaknessKind: weakness.matches.length");
+    const svc = read('src/services/aiService.ts');
+    expect(svc).toContain('Array.isArray(data.tail) && data.tail.length ? (data.weaknessKind');
+  });
+
+  it('gives the chat a memory of the whole thread, at no extra model call', () => {
+    // 8 turns was too short a window for follow-ups; the digest is what makes widening it
+    // affordable, and it must key the cache so one thread's reply is never served to another.
+    expect(route).toContain('.slice(-16)');
+    expect(route).toContain('modelPrompt + weakness.digestNote');
+    expect(server).toContain('threadMemory: `${recentWrong.length}:${rawHistory.length}`');
+    expect(server).toContain('history: rawHistory.slice(-2)');
+  });
+
+  it('shows the weakness line as a separate, labelled band in the UI', () => {
+    const ui = read('src/components/ai/ConnectAIAssistant.tsx');
+    expect(ui).toContain('data-ai-weakness');
+    // Two labels, because two different claims. Blurring them is the failure mode here.
+    expect(ui).toContain('From your own mistakes:');
+    expect(ui).toContain('Pattern in your past tests:');
+    expect(ui).toContain('weakness: answer.weakness');
+    expect(ui).toContain('weaknessKind: answer.weaknessKind');
+  });
 });

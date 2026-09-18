@@ -461,6 +461,58 @@ export function learnerAiContext(attempts: TestAttempt[] = []): LearnerAiContext
   };
 }
 
+/**
+ * The student's recorded wrong answers, newest first — the raw material for the AI's
+ * "from your own mistakes" line. Two sources are merged because only one of them
+ * survives a reload: `incorrectDetails` rides with a fresh attempt, while a
+ * Supabase-restored one only has `questionResponses` (whose wrong rows carry
+ * chapter/topic/snippet since the engine wrote them there too).
+ *
+ * Capped hard: this goes into a prompt, and the tail is only ever 2 lines long, so
+ * 120 rows of history would be pure waste. Newest-first means the cap keeps what the
+ * student did RECENTLY, which is what a "you keep missing this" claim should be about.
+ */
+export function recentMistakes(
+  attempts: TestAttempt[] = [],
+  limit = 25
+): Array<{ subject?: string; chapter?: string; topic?: string; snippet?: string; source?: string; at?: string }> {
+  const rows = (Array.isArray(attempts) ? attempts : []).filter((a) => a && typeof a === 'object');
+  const out: Array<{ subject?: string; chapter?: string; topic?: string; snippet?: string; source?: string; at?: string }> = [];
+  const seen = new Set<string>();
+  const stamp = (a: TestAttempt) =>
+    new Date((a as any).completedAt || (a as any).createdAt || 0).getTime() || 0;
+  for (const a of [...rows].sort((x, y) => stamp(y) - stamp(x))) {
+    const from = a.testTitle ? `mock: ${a.testTitle}` : undefined;
+    const at = (a as any).completedAt || (a as any).createdAt || undefined;
+    for (const row of ((a as any).incorrectDetails || []) as Array<Record<string, unknown>>) {
+      if (!row || typeof row !== 'object') continue;
+      const key = `${row.chapter || ''}|${row.topic || ''}|${row.snippet || ''}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({
+        subject: typeof row.subject === 'string' ? row.subject : undefined,
+        chapter: typeof row.chapter === 'string' ? row.chapter : undefined,
+        topic: typeof row.topic === 'string' ? row.topic : undefined,
+        snippet: typeof row.snippet === 'string' ? row.snippet : undefined,
+        source: from,
+        at: typeof at === 'string' ? at : undefined,
+      });
+      if (out.length >= limit) return out;
+    }
+    for (const resp of Object.values(a.questionResponses || {})) {
+      if (!resp || resp.isCorrect !== false) continue;
+      const r = resp as { chapter?: string; topic?: string; snippet?: string };
+      if (!r.chapter && !r.topic) continue;
+      const key = `${r.chapter || ''}|${r.topic || ''}|${r.snippet || ''}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ subject: undefined, chapter: r.chapter, topic: r.topic, snippet: r.snippet, source: from, at });
+      if (out.length >= limit) return out;
+    }
+  }
+  return out;
+}
+
 export function formatHour(hour: number): string {
   const h = ((hour % 24) + 24) % 24;
   const suffix = h < 12 ? 'AM' : 'PM';

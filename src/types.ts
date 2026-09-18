@@ -202,6 +202,15 @@ export interface QuestionResponse {
   timeSpentSeconds: number;
   isCorrect?: boolean;
   /**
+   * Set only on questions the student got WRONG, so a future AI chat can name the topic of
+   * the mistake after a reload (`incorrectDetails` is a summary of the same event). These
+   * ride in the existing `question_responses` jsonb — no new column, nothing about the
+   * answer key is added that was not already returned at submit.
+   */
+  chapter?: string;
+  topic?: string;
+  snippet?: string;
+  /**
    * Server-provided solution snapshot (Supabase mode only). Answers never
    * reach the client before submit, so the /submit response carries the key
    * back for the review screen and it is persisted here inside the existing
@@ -259,6 +268,18 @@ export interface TestAttempt {
     };
   };
   questionResponses: { [questionId: string]: QuestionResponse };
+  /**
+   * Wrong answers with their chapter/topic, recorded at submit. Used by the AI diagnostic
+   * and by the chat's "from your own mistakes" tail.
+   */
+  incorrectDetails?: Array<{
+    subject?: string;
+    chapter?: string;
+    topic?: string;
+    timeSpent?: number;
+    snippet?: string;
+    difficulty?: string;
+  }>;
   aiAnalysis?: {
     weakTopics: string[];
     strengths: string[];
@@ -371,6 +392,21 @@ export interface AIChatMessage {
    * must never read as approval.
    */
   check?: 'agree' | 'mismatch' | 'skip';
+  /**
+   * The student's OWN recorded wrong answers that overlap this question, matched on the
+   * server from attempt data. It rides along as data (not only as prose) so the bubble
+   * can label that paragraph as measured rather than model-written — a "you are weak in
+   * X" claim from a language model would be a guess, and this UI must not dress a guess
+   * up as a measurement.
+   */
+  weakness?: Array<{ label: string; howMany: number; example?: string; from?: string }>;
+  /**
+   * True when the weakness paragraph is a PATTERN across past tests rather than a link to
+   * THIS question. The distinction is the whole honesty of the feature — "you lost marks
+   * in this chapter" and "this question is about a chapter you lost marks in" are not the
+   * same claim, and the label must not blur them.
+   */
+  weaknessKind?: 'linked' | 'pattern';
   suggestedActions?: {
     label: string;
     action: string;

@@ -35,7 +35,7 @@ import {
   Minimize2,
   Zap,
 } from 'lucide-react';
-import { learnerAiContext } from '../../lib/studyKit';
+import { learnerAiContext, recentMistakes } from '../../lib/studyKit';
 import { resolveAiAction, type ResolvedAiAction } from '../../lib/aiActions';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { getStorageMode } from '../../lib/config';
@@ -448,6 +448,10 @@ export const ConnectAIAssistant: React.FC = () => {
         lastScorePct: learner.lastScorePct ?? undefined,
         weakTopics:
           weakSubjects.length > 0 ? weakSubjects : ['no weak-topic data yet — take a mock test to diagnose'],
+        // Their own wrong answers, so the reply can point at a real mistake instead of a
+        // generic "revise this topic". The server matches them against the question asked
+        // and refuses the whole paragraph when nothing genuinely overlaps.
+        recentWrong: recentMistakes(realAttempts),
       };
 
       const answer = await sendAIChatMessage(
@@ -468,6 +472,11 @@ export const ConnectAIAssistant: React.FC = () => {
         source: answer.source,
         note: answer.note,
         check: answer.check,
+        // Kept as data so the bubble can stamp the weakness line as MEASURED (it came
+        // from attempt rows), which is the whole difference between that and a model's
+        // opinion about the student.
+        weakness: answer.weakness,
+        weaknessKind: answer.weaknessKind,
       };
       addAIMessage(botMsg);
     } catch (err) {
@@ -1288,6 +1297,26 @@ export const ConnectAIAssistant: React.FC = () => {
                               className="mb-1.5 flex items-center gap-1 rounded-md border border-emerald-400/40 bg-emerald-400/10 px-2 py-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300"
                             >
                               ✓ Answer verified: the app re-solved the equation you typed and got the same value
+                            </div>
+                          )}
+
+                          {/* Their own mistakes, named. Deliberately a SEPARATE band from
+                              the note: a "you got X wrong" line is not a caveat about the
+                              answer's quality, it is a measurement from this app's records,
+                              and stamping it as data-derived is what stops it reading like
+                              the model's opinion of the student. */}
+                          {!isUser && (msg.weakness?.length ?? 0) > 0 && (
+                            <div
+                              data-ai-weakness
+                              className="mb-1.5 rounded-md border border-violet-400/40 bg-violet-500/10 px-2 py-1 text-[10px] font-semibold text-violet-700 dark:text-violet-300"
+                            >
+                              <span className="mr-1">
+                                {msg.weaknessKind === 'pattern' ? '📌 Pattern in your past tests:' : '📌 From your own mistakes:'}
+                              </span>
+                              {msg.weakness!
+                                .slice(0, 2)
+                                .map((w) => `${w.label} (${w.howMany} wrong)`)
+                                .join(' · ')}
                             </div>
                           )}
 

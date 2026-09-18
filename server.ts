@@ -62,6 +62,7 @@ import {
   solveLinearEquation as solveLinearEquationExactly,
 } from './src/lib/answerCheck';
 import { normalizeNotation } from './src/lib/mathNotation';
+import { buildWeaknessTail } from './src/lib/answerTail';
 import { isFactLookup } from './src/lib/answerPolicy';
 import helmet from 'helmet';
 import {
@@ -6695,6 +6696,25 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
     const attemptsCount = Number(rawContext.attemptsCount) || 0;
     const lastScorePct = Number.isFinite(Number(rawContext.lastScorePct)) && rawContext.lastScorePct != null ? Number(rawContext.lastScorePct) : null;
     const weakTopics = sanitizeArray(rawContext.weakTopics, 10, 100);
+    // The student's OWN wrong answers, as the test engine recorded them. This is the
+    // only honest source for "you lost marks here" — a model asked to name weaknesses
+    // without it will invent them, which is worse for a teenager than silence. Field-wise
+    // sanitising because these arrive as objects, not the flat strings `sanitizeArray`
+    // handles, and they go into a prompt.
+    const recentWrong = (Array.isArray(rawContext.recentWrong) ? rawContext.recentWrong : [])
+      .slice(0, 25)
+      .map((row: any) =>
+        row && typeof row === 'object'
+          ? {
+              subject: sanitizeString(row.subject || '', 40),
+              chapter: sanitizeString(row.chapter || '', 80),
+              topic: sanitizeString(row.topic || '', 80),
+              snippet: sanitizeString(row.snippet || '', 160),
+              source: sanitizeString(row.source || '', 40),
+            }
+          : null
+      )
+      .filter(Boolean) as Array<{ subject: string; chapter: string; topic: string; snippet: string; source: string }>;
 
     const childLabel = childName || 'your child';
     const batchLabel = batchName || 'the batch on file';
@@ -6764,9 +6784,29 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
     // One log line per AI turn. Without it, "the bot answers oddly" can only be
     // debugged by guessing which branch the router picked; with it, a log search
     // shows the question's shape next to the budget and any rewrite applied.
+    // ---- weakness tail + thread memory (`src/lib/answerTail.ts`) ----------------------
+    // Computed ONCE, outside the guard, because both outcomes need it: the online reply
+    // is told which of the student's own wrong answers overlap the question (and told to
+    // stay silent when none do), and the offline reply states the same match plainly.
+    // Thread memory comes free here too — it is derived from the turns, no model call.
+    const weakness = buildWeaknessTail(
+      cleanedInput.text,
+      recentWrong as any,
+      rawHistory
+        .filter((t: any) => t && typeof t.text === 'string' && t.text)
+        .map((t: any) => ({
+          role:
+            t.sender === 'assistant' || t.sender === 'model' || t.sender === 'ai'
+              ? ('assistant' as const)
+              : ('user' as const),
+          text: String(t.text),
+        }))
+    );
     console.log(
       `[ai:chat] style=${styleProfile.style} maxTokens=${styleProfile.maxTokens} temp=${styleProfile.temperature}` +
         (cleanedInput.rewrites.length ? ` re-read=${cleanedInput.rewrites.length}` : '') +
+        (weakness.matches.length ? ` weakness=${weakness.matches.length}` : '') +
+        (weakness.digestNote ? ` memory=${rawHistory.length}turns` : '') +
         (cleanedInput.truncated ? ' TRUNCATED-INPUT' : '')
     );
 
@@ -6793,6 +6833,8 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
       note: string;
       suggestedActions: any[];
       check?: 'agree' | 'mismatch' | 'skip';
+      tail?: Array<{ label: string; howMany: number; example?: string; from?: string }>;
+      weaknessKind?: 'linked' | 'pattern';
     } => {
       if (hasImage) {
         if (role === 'teacher') {
@@ -6829,12 +6871,25 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
       }
       const fb = fallbackRoleReply(echoText || message, fullRoleContext);
       const why = aiUnavailableReason();
+      const offlineWeak = weakness;
       return {
-        reply: fb.reply + truncatedNote + offlineReplySuffix(fb),
+        reply:
+          fb.reply +
+          truncatedNote +
+          offlineReplySuffix(fb) +
+          (offlineWeak.offlineTail || offlineWeak.offlinePattern
+            ? `\n\n${fb.verified ? '' : '(Topic-level only — the worked correction needs the AI model, which is offline.) '}${
+                offlineWeak.offlineTail || offlineWeak.offlinePattern
+              }`
+            : ''),
         source: 'fallback',
         // Carried through so the green "verified" band can appear for a locally solved
         // equation too — `check` is not only about the model, it is about the number.
         check: fb.check ?? 'skip',
+        tail: offlineWeak.matches.length ? offlineWeak.matches : undefined,
+        // Same two-way distinction as the online path, or the band would label a
+        // repetition in the results as a link to the question on screen.
+        weaknessKind: offlineWeak.matches.length ? 'linked' : offlineWeak.offlinePattern ? 'pattern' : undefined,
         note: why.note,
         suggestedActions: fb.suggestedActions || [],
       };
@@ -6862,6 +6917,10 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
         lastScorePct,
         weakTopics,
         history: rawHistory.slice(-2),
+        // Not the full history (the cached reply only saw the last turns anyway) but
+        // enough to tell the two cases apart: with a mistake block or without one, and
+        // how far into the thread we are, are both things that change what the reply says.
+        threadMemory: `${recentWrong.length}:${rawHistory.length}`,
         imageSig: imagePreviewSignature,
         // A PDF paste gets a "do not guess" note appended; the same readable text
         // without that note must not be served from the other one's cache entry.
@@ -6974,11 +7033,19 @@ Answer hygiene (applies to every reply you write):
 3. Never state a name, holder, result, price or date as a CURRENT fact: your training has a cutoff and there is no search tool on this request. If the question asks what is true right now (who holds an office, who won, what the latest list is), answer with what you were trained on tagged "as of my last training — verify with a news source", or say you cannot confirm it. An honest "I cannot confirm who holds that office right now" always beats a confident wrong name, because a wrong name inside a neat answer is what a student memorises.
 4. Stay a mentor, not a news anchor: for a pure general-knowledge question with no exam link, answer it briefly and accurately in plain words, without forcing JEE/NEET framing, "high-yield tips", "how this helps your preparation" or subject pitches onto it. A one-line question deserves a one-line answer; padding is an error, not politeness.`;
 
+        const tailBlock =
+          weakness.tailInstruction ||
+          weakness.recurringInstruction ||
+          "No recorded wrong answer overlaps this question, so say NOTHING about the student's weaknesses in this reply. Do not invent a \"you often lose marks here\" line.";
+
         // Provider-neutral multi-turn thread — the provider maps `assistant`
         // onto Gemini's `model` role, so the same array feeds all three.
+        // 16 turns rather than 8: with the digest as a safety net the visible window is
+        // what makes a follow-up ("same again but with 7") answerable at all, and a turn
+        // is ~60 tokens on average — cheaper than re-explaining the whole thread.
         const chatHistory: Array<{ role: 'user' | 'assistant'; text: string }> = rawHistory
           .filter((t: any) => t && typeof t.text === 'string' && t.text)
-          .slice(-8)
+          .slice(-16)
           .map((t: any) => ({
             role: (t.sender === 'assistant' || t.sender === 'model' || t.sender === 'ai' ? 'assistant' : 'user') as 'user' | 'assistant',
             text: String(t.text).slice(0, 2000),
@@ -6996,7 +7063,10 @@ Answer hygiene (applies to every reply you write):
         const result = await generateWithFallback({
           system: `${systemInstruction}
 
-Turn rule (${styleProfile.style}): ${styleProfile.guidance}${
+Turn rule (${styleProfile.style}): ${styleProfile.guidance}
+
+Weakness block for this reply (data-derived, follow it exactly):
+${tailBlock}${
   // Only add a turn-specific honesty line where the shared hygiene block cannot
   // cover it — repeating the same rule twice in one prompt costs tokens and, worse,
   // invites the model to treat the duplicates as two different requirements.
@@ -7006,7 +7076,7 @@ Turn rule (${styleProfile.style}): ${styleProfile.guidance}${
 This particular question asks about something in the world that can change: give the direct answer first, then at most a few genuinely important points about it, and tag anything you cannot confirm as "as of my last training".`
     : ''
 }`,
-          prompt: modelPrompt,
+          prompt: modelPrompt + weakness.digestNote,
           history: chatHistory,
           image: hasImage
             ? { data: String(rawImage.data), mimeType: String(rawImage.mimeType || 'image/jpeg') }
@@ -7067,6 +7137,16 @@ This particular question asks about something in the world that can change: give
           reply: caveat.length ? `${result.text}\n\n${caveat.map((c) => c.trim()).join('\n\n')}` : result.text,
           source: result.provider,
           check: check.verdict,
+          // The labels the tail was built from, so the UI can mark that block as
+          // data-derived (and a test can prove nothing was invented).
+          tail: weakness.matches.length ? weakness.matches : undefined,
+          // 'linked' = this question touches a recorded mistake; 'pattern' = the only
+          // honest thing left to say is "this chapter repeats in your results".
+          weaknessKind: weakness.matches.length
+            ? 'linked'
+            : weakness.recurringInstruction
+            ? 'pattern'
+            : undefined,
           note: caveat.length ? caveat.join(' ').slice(0, 480) : undefined,
           suggestedActions: roleSuggestedActions && roleSuggestedActions.length > 0 ? roleSuggestedActions : [
             { label: 'Practice PYQs on this topic', action: 'OPEN_PYQS' },
@@ -7116,6 +7196,8 @@ This particular question asks about something in the world that can change: give
       return res.json({
         ...fb,
         check: fb.check ?? 'skip',
+        tail: weakness.matches.length ? weakness.matches : undefined,
+        weaknessKind: weakness.matches.length ? 'linked' : weakness.recurringInstruction ? 'pattern' : undefined,
         reply:
           fb.reply +
           truncatedNote +

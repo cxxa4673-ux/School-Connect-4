@@ -192,7 +192,14 @@ export async function sendAIChatMessage(
   userId: string,
   image?: { data: string; mimeType: string; previewUrl?: string; fileName?: string } | null,
   roleContext?: Record<string, unknown>
-): Promise<{ text: string; source?: string; note?: string; check?: 'agree' | 'mismatch' | 'skip' }> {
+): Promise<{
+  text: string;
+  source?: string;
+  note?: string;
+  check?: 'agree' | 'mismatch' | 'skip';
+  weakness?: Array<{ label: string; howMany: number; example?: string; from?: string }>;
+  weaknessKind?: 'linked' | 'pattern';
+}> {
   const history = Array.isArray(messages) ? messages : [];
   const last = history[history.length - 1];
 
@@ -220,6 +227,8 @@ export async function sendAIChatMessage(
     source?: string;
     note?: string;
     check?: 'agree' | 'mismatch' | 'skip';
+    tail?: Array<{ label: string; howMany: number; example?: string; from?: string }>;
+    weaknessKind?: 'linked' | 'pattern';
   }>(
     '/api/ai/chat',
     body
@@ -234,6 +243,13 @@ export async function sendAIChatMessage(
     source: data.source,
     note: data.note,
     check: data.check === 'agree' || data.check === 'mismatch' ? data.check : 'skip',
+    // A malformed `tail` from any provider of this endpoint is dropped rather than
+    // rendered: the UI only labels what it can describe as {label, howMany}.
+    weakness: Array.isArray(data.tail) && data.tail.length ? data.tail : undefined,
+    // Derived from what SURVIVED validation, not from what the payload claimed: a
+    // `weaknessKind` with no list behind it would render a label for nothing.
+    weaknessKind:
+      Array.isArray(data.tail) && data.tail.length ? (data.weaknessKind === 'pattern' ? 'pattern' : 'linked') : undefined,
   };
 }
 

@@ -409,6 +409,58 @@ of an answer. `explain-question` also got an explicit 3072-token budget with `te
   in an unusual way; the cost of a mis-route is one paragraph's length, never a lost answer.
 
 
+## 9. Fourth pass — answer with the student's own mistakes attached, and remember the thread
+
+Two more asks: *(a)* "jab answer de to **dab ke** de" — the reply should also show what the
+student got wrong on that topic in a test, why, and how to fix it, and then ask a related
+follow-up like ChatGPT does — **not** ask "would you like to know this?". *(b)* "chat history
+yaad rakhe" — so a follow-up like "woh wala example do" is understood.
+
+### (a) `src/lib/answerTail.ts` — the tail is computed, not improvised
+
+A model told "mention their weak areas" invents them, so the app does the matching instead:
+
+1. The client sends `context.recentWrong` — the student's own recorded wrong answers
+   (`recentMistakes()` in `studyKit.ts`, newest first, max 25). The CBT engine now writes
+   `chapter` / `topic` / `snippet` into the wrong `questionResponses` rows as well, because
+   `incorrectDetails` is not a Supabase column: after a reload that is the only copy left.
+2. `matchWeakness(question, rows)` keeps a row only if a chapter/topic keyword overlaps the
+   question, or the chapter/topic **name appears in the question** (singular or plural).
+   Ranking is a counted overlap, not a similarity score, so every claim in the tail can be
+   pointed at a row.
+3. `weaknessTailInstruction` tells the model to add at most 2 lines headed exactly
+   `**From your own mistakes:**`, naming the specific slip and one correction step — and,
+   explicitly, to never end by asking whether the student wants this. If nothing matched:
+   `recurringTailInstruction` may say one line about a repeated chapter (`**Pattern from
+   your tests:**`), labelled as a pattern and not as a link to this question.
+4. Nothing matched at all → the model is told to say NOTHING about weaknesses. The route
+   returns `tail` + `weaknessKind: 'linked' | 'pattern'`, and the bubble renders a violet
+   band so the paragraph is visibly data-derived, not the model's opinion.
+
+Deliberately **not** subject-word matching: an earlier revision counted `Physics` as a hit,
+so "who won the 2024 Nobel prize in physics" produced "you keep losing marks in Physics —
+Rotational Motion". True data, absurd conclusion — a shared subject is not a signal about
+the question on screen.
+
+### (b) Thread memory, at zero extra cost
+
+The provider was given the last **8** turns and the cache the last **2** — enough to be
+cheap, not enough to remember. A summariser call per turn would fix that and cost a second
+request, so instead `digestThread()` derives the shape of the whole conversation from the
+turns themselves (what was asked, what was already solved, how many replies carried a
+caveat, what the assistant left open) and injects it as `[THREAD MEMORY …]`. History is
+widened to 16 turns; the digest keys the cache (`threadMemory`) so one thread's reply is
+never served into another. The instruction closes with "never re-explain what was already
+answered here — extend it", because memory that makes the model repeat itself is worse than
+amnesia.
+
+## Verified live — pass 4 (weakness tail + thread memory)
+| input | observed |
+|---|---|
+| `solve x/2 - 3 = 1` + 2 wrong rows on `Algebra · equation` | no fake topic link; instead *"**Pattern from your tests:** Maths — Algebra · equation — 2 wrong. Not linked to this particular question…"* |
+| `what is torque` with a `Rotational motion · Torque and moment` wrong row | `weaknessKind: 'linked'`, `tail` names the label, the count and the example question; offline reply adds the same line honestly |
+| any 2-message thread | log shows `memory=2turns`, so the widening is visible in prod logs without adding a key |
+
 ## Verified live — pass 3 (notation + arithmetic check)
 | input | observed |
 |---|---|
