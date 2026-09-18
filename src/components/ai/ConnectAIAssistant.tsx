@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
+import { useStudy } from '../../context/StudyContext';
 import { sendAIChatMessage, ChatImagePayload } from '../../services/aiService';
 import { AIChatMessage, ExamType } from '../../types';
 import { CleanMessageContent } from '../../utils/cleanFormatter';
@@ -34,12 +35,14 @@ import {
   Maximize2,
   Minimize2,
   Zap,
+  Layers,
 } from 'lucide-react';
 import { learnerAiContext, recentMistakes } from '../../lib/studyKit';
 import { resolveAiAction, type ResolvedAiAction } from '../../lib/aiActions';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { getStorageMode } from '../../lib/config';
 import { findLocalProfileBySchoolConnectId, patchLocalProfileById } from '../../services/authService';
+import { looksLikeFlashcardDeck, parseFlashcardDeck } from '../../lib/parseFlashcardDeck';
 
 export const ConnectAIAssistant: React.FC = () => {
   const {
@@ -61,6 +64,10 @@ export const ConnectAIAssistant: React.FC = () => {
     childDisplayName,
     childMirror,
   } = useApp();
+  const { addFlashcard } = useStudy();
+  /** Deck names already imported from mentor replies this session (avoid re-saving). */
+  const importedDeckKeysRef = useRef<Set<string>>(new Set());
+  const [lastImportedDeck, setLastImportedDeck] = useState<{ title: string; added: number } | null>(null);
 
   // Local-mode parents have no attempts of their own: every attempts-driven
   // surface here (dropdown list, AI role context, latest-test card) reads the
@@ -463,6 +470,48 @@ export const ConnectAIAssistant: React.FC = () => {
         roleContext
       );
 
+      // When the mentor returns a topic/revision deck as a table (or numbered
+      // Q/A pairs), persist those cards into Revision Hub immediately. Without
+      // this the deck only lived in the chat bubble and the study workspace
+      // kept showing "No cards in this deck yet".
+      const actions = [...(answer.suggestedActions || [])];
+      try {
+        if (looksLikeFlashcardDeck(answer.text || '')) {
+          const deck = parseFlashcardDeck(answer.text || '', 'AI Topic Deck');
+          const key = `${deck.title}::${deck.cards.length}::${deck.cards[0]?.front || ''}`;
+          if (deck.cards.length >= 3 && !importedDeckKeysRef.current.has(key)) {
+            importedDeckKeysRef.current.add(key);
+            let added = 0;
+            for (const card of deck.cards) {
+              const created = addFlashcard({
+                front: card.front,
+                back: card.back,
+                formula: card.formula,
+                deck: deck.title,
+                subject: (currentUser?.subject as any) || 'General',
+                difficulty: card.difficulty || 'High Yield',
+              });
+              if (created) added += 1;
+            }
+            if (added > 0) {
+              setLastImportedDeck({ title: deck.title, added });
+              try {
+                if (typeof sessionStorage !== 'undefined') {
+                  sessionStorage.setItem('sc_last_ai_deck', deck.title);
+                }
+              } catch {
+                /* ignore */
+              }
+              if (!actions.some((a) => a.action === 'VIEW_REVISION')) {
+                actions.push({ label: `Study “${deck.title}” in Revision Hub`, action: 'VIEW_REVISION' });
+              }
+            }
+          }
+        }
+      } catch {
+        /* importing is best-effort — never break the chat bubble */
+      }
+
       const botMsg: Omit<AIChatMessage, 'id' | 'timestamp'> = {
         sender: 'ai',
         text: answer.text,
@@ -477,6 +526,7 @@ export const ConnectAIAssistant: React.FC = () => {
         // opinion about the student.
         weakness: answer.weakness,
         weaknessKind: answer.weaknessKind,
+        suggestedActions: actions.length ? actions : undefined,
       };
       addAIMessage(botMsg);
     } catch (err) {
@@ -1336,6 +1386,33 @@ export const ConnectAIAssistant: React.FC = () => {
                               <CleanMessageContent text={msg.text} />
                             )}
                           </div>
+
+                          {!isUser && lastImportedDeck && msg === visibleMessages[visibleMessages.length - 1] && (
+                            <div
+                              data-ai-deck-saved
+                              className="mt-1 flex flex-wrap items-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300"
+                            >
+                              <Layers className="w-3.5 h-3.5 shrink-0" />
+                              <span>
+                                {lastImportedDeck.added} cards saved to “{lastImportedDeck.title}” in Revision Hub
+                              </span>
+                              <button
+                                type="button"
+                                className="ml-auto inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-600/20 px-2 py-0.5 text-[10px] font-bold hover:bg-emerald-600/30"
+                                onClick={() => {
+                                  try {
+                                    sessionStorage.setItem('sc_last_ai_deck', lastImportedDeck.title);
+                                  } catch {
+                                    /* ignore */
+                                  }
+                                  setCurrentView('revise');
+                                  setIsAIAssistantOpen(false);
+                                }}
+                              >
+                                Open deck
+                              </button>
+                            </div>
+                          )}
 
                           {!isUser && (msg.suggestedActions?.length ?? 0) > 0 && (
                             <div className="flex flex-wrap gap-1.5 pt-2" data-ai-suggestions>

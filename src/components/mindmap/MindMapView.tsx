@@ -76,7 +76,7 @@ export const MindMapView: React.FC = () => {
   const [aiTopic, setAiTopic] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [toast, setToast] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
-  const dragRef = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
+  const dragRef = useRef<{ x: number; y: number; ox: number; oy: number; moved?: boolean } | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
 
   const active = useMemo(() => mindMaps.find((m) => m.id === activeId) || mindMaps[0] || null, [mindMaps, activeId]);
@@ -389,23 +389,41 @@ export const MindMapView: React.FC = () => {
                   setScale((s) => Math.max(0.3, Math.min(2.4, s - e.deltaY * 0.0015)));
                 }}
                 onPointerDown={(e) => {
-                  (e.target as Element).setPointerCapture?.(e.pointerId);
-                  dragRef.current = { x: e.clientX, y: e.clientY, ox: offset.x, oy: offset.y };
+                  // Only pan from empty canvas — never steal pointer capture from a node.
+                  // Capturing on the wrap used to swallow clicks on branch labels, so
+                  // automation (and students) could not select Branch 1 to rename it.
+                  const target = e.target as Element | null;
+                  if (target?.closest?.('[data-mm-node]')) return;
+                  (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
+                  dragRef.current = { x: e.clientX, y: e.clientY, ox: offset.x, oy: offset.y, moved: false };
                 }}
                 onPointerMove={(e) => {
                   const d = dragRef.current;
                   if (!d) return;
-                  setOffset({ x: d.ox + (e.clientX - d.x), y: d.oy + (e.clientY - d.y) });
+                  const dx = e.clientX - d.x;
+                  const dy = e.clientY - d.y;
+                  if (!d.moved && Math.hypot(dx, dy) < 4) return;
+                  d.moved = true;
+                  setOffset({ x: d.ox + dx, y: d.oy + dy });
                 }}
                 onPointerUp={() => {
                   dragRef.current = null;
                 }}
+                onPointerCancel={() => {
+                  dragRef.current = null;
+                }}
               >
                 <div className="pointer-events-none absolute left-3 top-2 z-10 text-[10px] uppercase tracking-wider text-slate-500">
-                  drag to pan • click a node to edit
+                  drag background to pan • click a node to select • double-click to rename
                 </div>
 
-                <svg viewBox={viewBox} className="w-full h-full" style={{ cursor: dragRef.current ? 'grabbing' : 'grab' }}>
+                <svg
+                  viewBox={viewBox}
+                  className="w-full h-full"
+                  style={{ cursor: dragRef.current?.moved ? 'grabbing' : 'grab' }}
+                  role="img"
+                  aria-label={active.title}
+                >
                   <defs>
                     <radialGradient id="mm-glow" cx="50%" cy="50%" r="50%">
                       <stop offset="0%" stopColor="rgba(99,102,241,0.22)" />
@@ -413,7 +431,7 @@ export const MindMapView: React.FC = () => {
                     </radialGradient>
                   </defs>
                   <g transform={`translate(${offset.x / Math.max(0.2, scale)} ${offset.y / Math.max(0.2, scale)}) scale(${scale})`}>
-                    <circle cx={0} cy={0} r={layout.maxRadius + 120} fill="url(#mm-glow)" />
+                    <circle cx={0} cy={0} r={layout.maxRadius + 120} fill="url(#mm-glow)" pointerEvents="none" />
 
                     {layout.nodes.map((n) => {
                       if (!n.parentId) return null;
@@ -428,6 +446,7 @@ export const MindMapView: React.FC = () => {
                           stroke={c.stroke}
                           strokeOpacity={selectedNode === n.id ? 0.95 : 0.4}
                           strokeWidth={n.depth === 1 ? 2.4 : 1.5}
+                          pointerEvents="none"
                         />
                       );
                     })}
@@ -435,23 +454,60 @@ export const MindMapView: React.FC = () => {
                     {layout.nodes.map((n) => {
                       const isRoot = n.depth === 0;
                       const c = colorFor(n.color || (isRoot ? 'purple' : undefined));
-                      const { w, h } = nodeSize(n.label, n.depth);
+                      // Generous hit area so branch labels are easy to target
+                      // (automation and touch both benefit from ≥44px targets).
+                      const base = nodeSize(n.label, n.depth);
+                      const w = Math.max(base.w, isRoot ? 120 : 88);
+                      const h = Math.max(base.h, isRoot ? 48 : 36);
                       const isSelected = selectedNode === n.id;
                       const isEditing = editing?.nodeId === n.id;
+                      const selectNode = (e: React.SyntheticEvent) => {
+                        e.stopPropagation();
+                        setSelectedNode(n.id);
+                      };
                       return (
                         <g
                           key={n.id}
                           transform={`translate(${n.x} ${n.y})`}
                           className="cursor-pointer"
-                          onClick={(e) => {
+                          data-mm-node={n.id}
+                          data-mm-label={n.label}
+                          data-testid={`mm-node-${n.id}`}
+                          role="button"
+                          tabIndex={0}
+                          aria-label={n.label}
+                          aria-pressed={isSelected}
+                          style={{ pointerEvents: 'all' }}
+                          onPointerDown={(e) => {
+                            // Select immediately on pointer down so a quick tap
+                            // cannot be lost to pan/click races.
                             e.stopPropagation();
                             setSelectedNode(n.id);
                           }}
+                          onClick={selectNode}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setSelectedNode(n.id);
+                              if (e.key === 'Enter') setEditing({ nodeId: n.id, value: n.label });
+                            }
+                          }}
                           onDoubleClick={(e) => {
                             e.stopPropagation();
+                            setSelectedNode(n.id);
                             setEditing({ nodeId: n.id, value: n.label });
                           }}
                         >
+                          {/* Invisible larger hit target behind the visible chip. */}
+                          <rect
+                            x={-w / 2 - 6}
+                            y={-h / 2 - 6}
+                            width={w + 12}
+                            height={h + 12}
+                            rx={isRoot ? 18 : 14}
+                            fill="transparent"
+                            stroke="transparent"
+                          />
                           <rect
                             x={-w / 2}
                             y={-h / 2}
@@ -466,10 +522,12 @@ export const MindMapView: React.FC = () => {
                             <foreignObject x={-w / 2} y={-h / 2 - 4} width={Math.max(170, w)} height={h + 8}>
                               <input
                                 autoFocus
+                                data-testid={`mm-rename-${n.id}`}
                                 className="w-full h-full px-2 rounded bg-slate-900 border border-blue-500 text-white text-xs outline-none"
                                 value={editing.value}
                                 onChange={(e) => setEditing({ nodeId: n.id, value: e.target.value })}
                                 onClick={(e) => e.stopPropagation()}
+                                onPointerDown={(e) => e.stopPropagation()}
                                 onKeyDown={(e) => {
                                   if (e.key === 'Enter') {
                                     updateMindMapNode(active.id, n.id, { label: editing.value.trim() || n.label });
@@ -488,21 +546,26 @@ export const MindMapView: React.FC = () => {
                               textAnchor="middle"
                               dominantBaseline="middle"
                               fill={isRoot ? '#f8fafc' : c.text}
-                              style={{ fontSize: isRoot ? 15 : n.depth === 1 ? 12.5 : 11, fontWeight: n.depth <= 1 ? 700 : 500 }}
+                              style={{
+                                fontSize: isRoot ? 15 : n.depth === 1 ? 12.5 : 11,
+                                fontWeight: n.depth <= 1 ? 700 : 500,
+                                pointerEvents: 'none',
+                                userSelect: 'none',
+                              }}
                             >
                               {n.label.length > 34 ? `${n.label.slice(0, 33)}…` : n.label}
                             </text>
                           )}
 
                           {!isRoot && (
-                            <g transform={`translate(${w / 2 - 4} ${-h / 2 - 2})`} opacity={isSelected ? 1 : 0}>
+                            <g transform={`translate(${w / 2 - 4} ${-h / 2 - 2})`} opacity={isSelected ? 1 : 0} style={{ pointerEvents: isSelected ? 'all' : 'none' }}>
                               <title>Recolour branch</title>
                               {PALETTE.slice(0, 3).map((p, i) => (
                                 <circle
                                   key={p.key}
                                   cx={-i * 13}
                                   cy={0}
-                                  r={4}
+                                  r={5}
                                   fill={p.stroke}
                                   onClick={(e) => {
                                     e.stopPropagation();
@@ -534,17 +597,39 @@ export const MindMapView: React.FC = () => {
                 </svg>
               </div>
 
-              {/* Node editor */}
-              <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+              {/* Node editor — also lists branches so selection does not depend only on SVG hits. */}
+              <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3" data-testid="mm-node-editor">
+                <div className="flex flex-wrap items-center gap-1.5 pb-1">
+                  {layout.nodes.map((n) => (
+                    <button
+                      key={`chip_${n.id}`}
+                      type="button"
+                      data-mm-chip={n.id}
+                      data-mm-label={n.label}
+                      data-testid={`mm-chip-${n.id}`}
+                      onClick={() => setSelectedNode(n.id)}
+                      className={`px-2 py-1 rounded-lg text-[11px] font-bold truncate max-w-[160px] transition border ${
+                        selectedNode === n.id
+                          ? 'bg-purple-600/40 border-purple-400 text-white'
+                          : 'bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500'
+                      }`}
+                      title={n.label}
+                    >
+                      {n.depth === 0 ? '● ' : n.depth === 1 ? '↳ ' : '·· '}
+                      {n.label}
+                    </button>
+                  ))}
+                </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[11px] uppercase tracking-wide font-bold text-slate-400">Selected node</span>
-                  <span className="text-xs font-bold text-white truncate max-w-[240px]">
+                  <span className="text-xs font-bold text-white truncate max-w-[240px]" data-testid="mm-selected-label">
                     {layout.byId[selectedNode]?.label || 'root'}
                   </span>
                   {layout.byId[selectedNode] && layout.byId[selectedNode].depth > 0 && (
                     <>
                       <button
                         className={btnGhost}
+                        data-testid="mm-rename-btn"
                         onClick={() => setEditing({ nodeId: selectedNode, value: layout.byId[selectedNode].label })}
                       >
                         <PencilLine className="w-3.5 h-3.5" /> Rename
