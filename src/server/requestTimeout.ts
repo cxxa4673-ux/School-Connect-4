@@ -56,7 +56,7 @@ const MAX_TIMEOUT_MS = 150_000;
 const LONG_RUNNING_PATHS: ReadonlyArray<{ prefix: string; timeoutMs: number; why: string }> = [
   { prefix: '/api/freeai/study', timeoutMs: 130_000, why: 'multi-tool study generation; the client waits 120 s' },
   { prefix: '/api/freeai/image', timeoutMs: 95_000, why: 'image generation is polled through a slow free tier' },
-  { prefix: '/api/freeai/tts', timeoutMs: 75_000, why: 'voice clips for a whole page of text' },
+  { prefix: '/api/freeai/tts', timeoutMs: 105_000, why: 'long clips scale to ~90 s upstream; the client waits 100 s' },
   { prefix: '/api/ai/', timeoutMs: 75_000, why: 'chat / weakness-analysis / study-content; client waits 60 s' },
 ];
 

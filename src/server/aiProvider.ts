@@ -806,6 +806,16 @@ async function callGemini(req: AiRequest, cfg: ProviderConfig, withImage: boolea
     thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
     ...(req.json ? { responseMimeType: 'application/json' } : {}),
     ...(withSearch ? { tools: [{ googleSearch: {} }] } : {}),
+    // Hard deadline, same budget as the other providers (Groq/NVIDIA/free.ai
+    // all go through fetchWithTimeout): a hung Google endpoint — a blackholed
+    // network that never returns a fast error — must not hold the request
+    // open until the route middleware gives up. The call rejects instead, and
+    // generateWithFallback() moves on to the next provider. The header is
+    // repeated because per-request httpOptions replace the client-level ones.
+    httpOptions: {
+      timeout: req.timeoutMs ?? cfg.timeoutMs,
+      headers: { 'User-Agent': 'aistudio-build' },
+    },
   });
 
   let response;

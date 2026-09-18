@@ -39,7 +39,11 @@ export interface StudyResult {
   subject: string;
   level: string;
   model: string;
-  provider: 'freeai' | 'nvidia' | 'gemini';
+  /** Which provider of the chain answered — must stay in sync with
+   *  `StudyProvider` in src/server/freeaiStudy.ts (groq was added to the
+   *  chain but not to this client type, so a Groq-served result failed
+   *  strict checks against the declared union). */
+  provider: 'groq' | 'freeai' | 'nvidia' | 'gemini';
   text?: string;
   questions?: StudyQuizQuestion[];
   flashcards?: StudyFlashcard[];

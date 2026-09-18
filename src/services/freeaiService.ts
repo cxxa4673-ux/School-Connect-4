@@ -2,9 +2,7 @@
 // The API key never reaches the browser; these only call same-origin endpoints.
 
 import { authorizedFetch, explainAuthFailure } from './serverAuth';
-// DEFAULT_AI_TIMEOUT_MS is not imported here on purpose: deadlineSignal()
-// already defaults to it, and an unused import only invites drift.
-import { deadlineSignal, describeNetworkError } from './requestDeadline';
+import { deadlineSignal, describeNetworkError, DEFAULT_AI_TIMEOUT_MS } from './requestDeadline';
 import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../lib/userFacingError';
 
 /**
@@ -87,17 +85,33 @@ async function assertOk(res: Response, label: string): Promise<void> {
   throw new Error(serverMessage || `${label} failed (${res.status})`);
 }
 
+/**
+ * TTS ka apna (zyada) client-side deadline. Server par TTS ka upstream budget
+ * text-length ke hisaab se scale hota hai aur default me 90 s tak ja sakta hai
+ * (FREEAI_TTS_TIMEOUT_MS) — chat wala 60 s yahan clip banne se pehle abort kar
+ * deta tha. 100 s: server ka 90 s ka jawab (audio ya 504) pehle pahunche, aur
+ * 105 s ka server request-timeout isse upar rehta hai — client deadline
+ * hamesha server middleware se chhoti honi chahiye, taaki stall par student
+ * ko client ka actionable message dikhe, bare 503 nahi.
+ */
+const TTS_TIMEOUT_MS = 100_000;
+
 /** One same-origin call to a free.ai proxy, with a client-side deadline. */
-async function callProxy(path: string, body: unknown, label: string): Promise<Response> {
+async function callProxy(
+  path: string,
+  body: unknown,
+  label: string,
+  timeoutMs: number = DEFAULT_AI_TIMEOUT_MS
+): Promise<Response> {
   let res: Response;
   try {
     res = await authorizedFetch(path, {
       method: 'POST',
       body: JSON.stringify(body),
-      signal: deadlineSignal(),
+      signal: deadlineSignal(timeoutMs),
     });
   } catch (err) {
-    throw describeNetworkError(err);
+    throw describeNetworkError(err, timeoutMs);
   }
   await assertOk(res, label);
   return res;
@@ -105,7 +119,12 @@ async function callProxy(path: string, body: unknown, label: string): Promise<Re
 
 /** Text-to-speech: returns an audio Blob you can play with an <audio> element. */
 export async function freeaiTts(text: string, opts?: { voice?: string; model?: string }): Promise<Blob> {
-  const res = await callProxy('/api/freeai/tts', { text, voice: opts?.voice, model: opts?.model }, 'TTS');
+  const res = await callProxy(
+    '/api/freeai/tts',
+    { text, voice: opts?.voice, model: opts?.model },
+    'TTS',
+    TTS_TIMEOUT_MS
+  );
   return res.blob();
 }
 

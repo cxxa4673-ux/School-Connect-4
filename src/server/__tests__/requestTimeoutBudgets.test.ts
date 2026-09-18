@@ -25,7 +25,8 @@ describe('per-path budgets', () => {
     const DEFAULT = 30_000;
     expect(requestTimeoutMsFor('/api/freeai/study', DEFAULT)).toBe(130_000);
     expect(requestTimeoutMsFor('/api/freeai/image', DEFAULT)).toBe(95_000);
-    expect(requestTimeoutMsFor('/api/freeai/tts', DEFAULT)).toBe(75_000);
+    // TTS scales to ~90 s upstream for a 2000-char clip; the client waits 100 s.
+    expect(requestTimeoutMsFor('/api/freeai/tts', DEFAULT)).toBe(105_000);
     expect(requestTimeoutMsFor('/api/ai/chat', DEFAULT)).toBe(75_000);
     expect(requestTimeoutMsFor('/api/ai/weakness-analysis', DEFAULT)).toBe(75_000);
     // Not AI: the 30 s default must still apply, or the middleware is pointless.
@@ -41,8 +42,10 @@ describe('per-path budgets', () => {
   it('every AI client deadline is SHORTER than the server budget above it', () => {
     const clientAi = Number(read('src/services/requestDeadline.ts').match(/DEFAULT_AI_TIMEOUT_MS = (\d+)_000/)?.[1] ?? 60);
     const clientStudy = Number(read('src/services/freeaiStudyService.ts').match(/STUDY_TIMEOUT_MS = (\d+)_000/)?.[1] ?? 120);
+    const clientTts = Number(read('src/services/freeaiService.ts').match(/TTS_TIMEOUT_MS = (\d+)_000/)?.[1] ?? 100);
     expect(requestTimeoutMsFor('/api/ai/chat', 0)).toBeGreaterThan(clientAi * 1000);
     expect(requestTimeoutMsFor('/api/freeai/study', 0)).toBeGreaterThan(clientStudy * 1000);
+    expect(requestTimeoutMsFor('/api/freeai/tts', 0)).toBeGreaterThan(clientTts * 1000);
   });
 
   it('is mounted once, before the routes, and no longer relies on extendTimeout', () => {
