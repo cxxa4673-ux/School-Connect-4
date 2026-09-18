@@ -96,19 +96,62 @@ export function normalizeMathDelimiters(text: string): string {
   // the delimiter regex mis-attach the opening `\` to the content.
   const wrap = (open: string, close: string) => (_all: string, inner: string) =>
     open + inner.trim() + close;
-  return String(text || '')
-    // Display: `\[ … \]` (tolerating an escaped backslash `\\[ … \\]`).
-    .replace(/\\{1,2}\s*\[([\s\S]*?)\s*\\{1,2}\](\s?)/g, (_all, inner, after) => wrap('$$', '$$')(_all, inner) + (after || ''))
-    // Inline: `\( … \)` on one line only.
-    .replace(/\\{1,2}\s*\(([^\n]*?)\s*\\{1,2}\)(\s?)/g, (_all, inner, after) => wrap('$', '$')(_all, inner) + (after || ''))
-    // A model that left a space just inside a dollar pair: `$ x $` → `$x$`.
-    .replace(/\$ +([^$\n]+?) +\$/g, wrap('$', '$'));
+  return (
+    String(text || '')
+      // Display: `\[ … \]` (tolerating a double-escaped `\\[ … \\]`).
+      .replace(/\\{1,2}\s*\[([\s\S]*?)\s*\\{1,2}\]/g, wrap('$$', '$$'))
+      // Inline: `\( … \)` on one line only. Nothing around the delimiters is
+      // consumed — not the space after `\)`, not the backslash of the next `\\(`:
+      // a model that writes `$\frac{a}{b}$ and $\sqrt{x}$` has its next closer
+      // sitting right after that space, and an optional-`\s?` there glued the
+      // prose to the maths ("a/bandsqrt") in every flattened preview.
+      .replace(/\\{1,2}\s*\(([^\n]*?)\s*\\{1,2}\)/g, wrap('$', '$'))
+      // A model that left a space just inside a dollar pair: `$ x $` → `$x$`.
+      //
+      // Restricted to content that actually looks like maths, and this guard is
+      // load-bearing: the scan cannot tell `$5 and $10` (currency, leave alone)
+      // from `$ \frac{a}{b} $ and $ x $ ` (two spaced pairs) by shape alone. Without
+      // it, the greedy match spanned the prose between two pairs and rewrote
+      // "$a$ and $b$" into "$a$and$b$" — gluing the sentence together in the bubble
+      // and in every flattened preview.
+      .replace(/\$ +([^$\n]+?) +\$/g, (all, inner) =>
+        /[=+_\\^\d(\[]|[a-zA-Z]\d|\d[a-zA-Z]/.test(inner.trim()) ? wrap('$', '$')(all, inner) : all
+      )
+  );
 }
 
 /**
  * Render a block of text with LaTeX math + markdown-lite. Safe for use in any
  * component that shows AI output, question explanations, etc.
+ *//**
+ * Single-line, math-free rendering of an AI reply.
+ *
+ * A truncated preview cannot run KaTeX — the delimiters survive truncation more
+ * often than the maths does, so `$f(x + f(x)) = 4f` used to show up in the widget
+ * exactly as typed. This flattens to readable text instead: delimiters, markup and
+ * TeX commands are dropped, and a command that carries meaning (`\frac{a}{b}` →
+ * `a/b`, `\sqrt{x}` → `sqrt(x)`) is rewritten rather than deleted.
  */
+export function plainMath(text: string): string {
+  return normalizeMathDelimiters(String(text || ''))
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/\$\$?/g, '')
+    // Stray `\.` and `\,` spacing commands → a single space. Brackets are NOT
+    // touched here: a half-normalised `\(f(x)\)` still has meaningful parens, and
+    // deleting the closer first would turn `f(x)` into `(x)` before the \frac and
+    // \sqrt rules below ever get a chance to match it.
+    .replace(/\\(?:left|right|,|;|!|quad|qquad|cdot|times)/g, ' ')
+    .replace(/\\(?:text|mathrm|mathbf|operatorname)\{([^{}]*)\}/g, '$1')
+    .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2')
+    .replace(/\\sqrt\{([^{}]*)\}/g, 'sqrt($1)')
+    .replace(/\\[a-zA-Z]+/g, ' ')
+    .replace(/\\/g, ' ')
+    .replace(/[*_`#>]+/g, '')
+    .replace(/[{}]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function renderRichText(text: string): React.ReactNode[] {
   const tokens = tokenizeMath(normalizeMathDelimiters(text));
   return tokens.map((token, idx) => {

@@ -3,6 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { sendAIChatMessage, ChatImagePayload } from '../../services/aiService';
 import { AIChatMessage, ExamType } from '../../types';
 import { CleanMessageContent } from '../../utils/cleanFormatter';
+import { plainMath } from '../../utils/mathRenderer';
 import {
   Sparkles,
   X,
@@ -1461,7 +1462,7 @@ export const ConnectAIAssistant: React.FC = () => {
                               <div className="flex items-center gap-2 overflow-hidden">
                                 <MessageSquare className="w-3.5 h-3.5 text-cyan-600 shrink-0" />
                                 <span className="text-xs text-slate-700 dark:text-slate-300 truncate font-medium max-w-[260px]">
-                                  {msg.text}
+                                  {plainMath(msg.text)}
                                 </span>
                               </div>
                               <span className="text-[10px] text-slate-400 shrink-0 font-mono">

@@ -46,12 +46,15 @@ import { validatePassword } from './src/lib/validate';
 import { envValue } from './src/lib/envValue';
 import {
   sanitizeMathText,
+  deMangleModelNote,
   detectGarbledMath,
   detectSubParts,
   GARBLE_MODEL_NOTE,
   subPartsModelNote,
 } from './src/lib/mathSanitize';
 import { normalizePhoneOtpChannel } from './src/lib/phoneOtpChannel';
+import { styleForQuestion } from './src/lib/questionStyle';
+import { answerHonestyNote, isFactLookup } from './src/lib/answerPolicy';
 import helmet from 'helmet';
 import {
   ApiError,
@@ -1114,20 +1117,23 @@ const JUNK_LIKE_RE = /[\uE000-\uF8FF\uFFF9-\uFFFB\u2060-\u2064\u0000-\u0008\u000
 const sanitizeChatMessage = (
   input: any,
   maxLength: number = AI_CHAT_INPUT_LIMIT
-): { text: string; modelSuffix: string; truncated: boolean } => {
+): { text: string; modelSuffix: string; truncated: boolean; rewrites: string[] } => {
   const cleaned = sanitizeMathText(input);
-  const garble = detectGarbledMath(cleaned.text, cleaned.removedJunk);
+  const garble = detectGarbledMath(cleaned.text, cleaned.removedJunk, cleaned.rewrites);
   const truncated = cleaned.text.length > maxLength;
   const text = cleaned.text.slice(0, maxLength);
 
-  let modelSuffix = garble.garbled ? GARBLE_MODEL_NOTE : '';
+  // Order matters: first say "this was re-read mechanically, verify the reading",
+  // then "if a relation is unreadable, ask — do not invent it".
+  let modelSuffix = deMangleModelNote(cleaned.rewrites);
+  modelSuffix += garble.garbled ? GARBLE_MODEL_NOTE : '';
   modelSuffix += subPartsModelNote(detectSubParts(text));
   if (truncated) {
     modelSuffix +=
       '\n\n[SYSTEM NOTE — the message was longer than this server accepts and was truncated here. ' +
       'If the student referred to more parts than you received, say which parts are missing instead of answering the visible ones as if that were all.]';
   }
-  return { text, modelSuffix, truncated };
+  return { text, modelSuffix, truncated, rewrites: cleaned.rewrites };
 };
 
 // M5: escape untrusted text interpolated into HTML emails. sanitizeString only
@@ -6719,12 +6725,38 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
     // Per-user daily token cap (issue #9): if the user already used today's
     // budget, reject with a clear message instead of spending more Gemini tokens.
     if (userId && (await aiUserOverTokenCap(userId))) {
+      // Say how much was spent, not only that the door is shut: "limit reached"
+      // reads as a bug to a student, "52,140 of 50,000 tokens used today" reads
+      // as a rule with a reset time, and it is the number a parent asks for.
+      const usedTokens = await aiTokenUsedToday(userId).catch(() => 0);
+      // Numbers, never the constant's name: the response-body guard treats an
+      // UPPER_SNAKE token inside a sentence as a credential leaking to clients.
+      const cap = AI_DAILY_TOKEN_CAP;
       return res.status(429).json({
         error: 'Too Many Requests',
-        message: 'Daily AI usage limit reached. Please try again tomorrow.',
+        message:
+          `You have used ${usedTokens.toLocaleString('en-IN')} of the ${cap.toLocaleString('en-IN')} AI tokens allowed today, ` +
+          'so the tutor is paused until midnight. Shorter questions use far fewer tokens — ask the important ones first.',
+        tokensUsedToday: usedTokens,
+        tokenCap: AI_DAILY_TOKEN_CAP,
+        resetsAt: `${todayStr()}T23:59:59`,
         correlationId: (req as AuthedRequest).correlationId,
       });
     }
+
+    // Shape of the question decides the output budget, the sampling temperature
+    // and which instructions apply — one fixed "under 300 words" rule made a
+    // one-line general-knowledge question come back as a 300-word sermon (and cost
+    // 8x the tokens), while a four-part derivation got cut in half.
+    const styleProfile = styleForQuestion(cleanedInput.text, Boolean(rawImage?.data));
+    // One log line per AI turn. Without it, "the bot answers oddly" can only be
+    // debugged by guessing which branch the router picked; with it, a log search
+    // shows the question's shape next to the budget and any rewrite applied.
+    console.log(
+      `[ai:chat] style=${styleProfile.style} maxTokens=${styleProfile.maxTokens} temp=${styleProfile.temperature}` +
+        (cleanedInput.rewrites.length ? ` re-read=${cleanedInput.rewrites.length}` : '') +
+        (cleanedInput.truncated ? ' TRUNCATED-INPUT' : '')
+    );
 
     // Truncation must be visible to the STUDENT too, not only to the model: an
     // answer to "the first 12k characters" otherwise reads as an answer to the
@@ -6813,6 +6845,9 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
         // A PDF paste gets a "do not guess" note appended; the same readable text
         // without that note must not be served from the other one's cache entry.
         modelNotes: cleanedInput.modelSuffix,
+        // The profile changes length, temperature and structure, so a reply cached
+        // for one shape of this message must not be served for another.
+        questionStyle: styleProfile.style,
       },
       aiBudgetKey(req),
       async () => {
@@ -6835,7 +6870,7 @@ Parent Communication Guidelines:
 2. Focus on their child's academic journey, mock score trends, consistency, and holistic well-being.
 3. Provide actionable parenting advice: how to reduce exam anxiety, encourage balanced routines (sleep, nutrition), avoid unhealthy peer pressure, and praise steady effort over marks.
 4. If asked about subject doubts or questions from images, explain the concept simply in non-intimidating terms and suggest how to guide their child at home or when to connect with the subject teacher.
-5. Keep responses structured, encouraging, and actionable (under 250 words unless deep analysis is requested).`;
+5. Keep responses structured, encouraging, and actionable, and size the reply to what the parent actually asked — a one-line question gets a one-line answer.`;
 
           roleSuggestedActions = [
             { label: "View Child's Report Card", action: 'OPEN_PARENT_REPORTS' },
@@ -6894,7 +6929,8 @@ Key Objectives:
    - Highlight the correct option (A/B/C/D) or numerical answer in **bold**.
    - Include any high-yield shortcut trick or exam pitfall to avoid.
 3. Format EVERY formula and equation in LaTeX: use single dollar signs for inline math (e.g. $F = ma$) and double dollar signs for a display equation on its own line (e.g. $$E = mc^2$$). Never use $ for currency. Always use LaTeX for fractions (\\frac), roots (\\sqrt), exponents (x^2), integrals (\\int), and chemistry notation.
-4. Keep explanations crisp, fast, and structured (under 300 words unless full derivation requested).`;
+4. Keep explanations crisp and structured, but size the reply to the question: 2 sentences for a one-line factual question,
+   full step-by-step for a multi-part problem. Never pad a short answer to look thorough.`;
 
           roleSuggestedActions = [
             { label: 'Practice PYQs on this topic', action: 'OPEN_PYQS' },
@@ -6937,19 +6973,29 @@ Answer hygiene (applies to every reply you write):
         // `temperature` sits at 0.2: this route answers maths/doubt questions
         // where 0.6 buys fluent nonsense instead of a cleaner step order.
         const result = await generateWithFallback({
-          system: systemInstruction,
+          system: `${systemInstruction}
+
+Turn rule (${styleProfile.style}): ${styleProfile.guidance}
+Honesty rule: ${answerHonestyNote({
+  text: cleanedInput.text,
+  timeSensitive: isFactLookup(cleanedInput.text),
+  openEnded: styleProfile.style === 'exam-advice',
+}).trim()}`,
           prompt: modelPrompt,
           history: chatHistory,
           image: hasImage
             ? { data: String(rawImage.data), mimeType: String(rawImage.mimeType || 'image/jpeg') }
             : null,
-          temperature: 0.2,
-          maxTokens: 4096,
+          temperature: styleProfile.temperature,
+          maxTokens: styleProfile.maxTokens,
           label: 'chat',
         });
 
         // Nothing could answer — no key at all, or every provider failed.
         if (!result) return withoutProvider();
+        if (result.truncated) {
+          console.warn(`[ai:chat] reply truncated at ${styleProfile.maxTokens} tokens (style ${styleProfile.style})`);
+        }
 
         // Record token usage for the per-user daily cap (issue #9). Providers
         // report usage when they have it; if absent we just skip.
@@ -7585,6 +7631,8 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
     // route, so it gets the same treatment: clean first, then warn if unreadable.
     const questionClean = sanitizeChatMessage(req.body?.questionText, 6000);
     const questionText = questionClean.text;
+    // Any part NOT received is as important as garbage: a 5-part question answered
+    // in 2 parts looked like a complete solution, which is the worse failure.
     const questionGarbled = questionClean.modelSuffix.includes('corrupted');
     const chapter = sanitizeString(req.body?.chapter || 'General', 100);
     const options = sanitizeArray(req.body?.options, 6, 500).map((o) => sanitizeMathText(o).text);
@@ -7620,7 +7668,9 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
 Chapter: ${chapter}
 Question: ${questionText}
 Options: ${JSON.stringify(options)}
-Correct Answer: Option ${correctOption + 1} (${options[correctOption] || ''})${questionGarbled ? GARBLE_MODEL_NOTE : ''}
+Correct Answer: Option ${correctOption + 1} (${options[correctOption] || ''})${questionClean.modelSuffix || ''}
+
+${questionGarbled ? 'The question text arrived corrupted from a PDF. Restate it in your own words in `intuition` as the first sentence, and if a symbol is still unreadable say so there instead of inventing a standard version of this question.' : ''}
 
 Use LaTeX between single dollar signs ($...$) for every formula, equation, unit and chemical symbol in the string fields.
 
@@ -7636,7 +7686,12 @@ Provide JSON:
     const result = await generateWithFallback({
       prompt,
       json: true,
-      temperature: 0.4,
+      // Solving a specific question is not a creative task; the previous 0.4 made
+      // the same question produce different (sometimes wrong) steps on refresh.
+      temperature: 0.2,
+      // This route has 5 JSON fields and no explicit budget, so it inherited the
+      // OpenAI-compatible default and cut `commonPitfall` off mid-sentence.
+      maxTokens: 3072,
       label: 'explain-question',
     });
     if (!result) throw new Error('no AI provider could answer');

@@ -49,13 +49,19 @@ export interface MathSanitizeResult {
   text: string;
   /** How many characters were junk (PUA/control/zero-width). */
   removedJunk: number;
+  /**
+   * Mechanical re-reads applied to make a PDF formula legible (see `deMangleMath`).
+   * Empty for typed text — that is the important property: normal input must come
+   * back byte-identical apart from trimming.
+   */
+  rewrites: string[];
 }
 
 export function sanitizeMathText(raw: unknown): MathSanitizeResult {
   // Only ever stringify what the route already proved was a string. `String(42)`
   // turning a stray number into "readable text" would let a question that is
   // actually missing reach the model as a one-character prompt.
-  if (typeof raw !== 'string') return { text: '', removedJunk: 0 };
+  if (typeof raw !== 'string') return { text: '', removedJunk: 0, rewrites: [] };
   const source = raw;
   const junkMatches = source.match(JUNK_CHARS);
   const removedJunk = junkMatches ? junkMatches.length : 0;
@@ -77,7 +83,146 @@ export function sanitizeMathText(raw: unknown): MathSanitizeResult {
   // maths; collapse it. A single `-` is untouched, so `x - y` is safe.
   out = out.replace(/-{2,}/g, '-');
 
-  return { text: out.trim(), removedJunk };
+  // De-mangle only once the junk is gone: the bracket-order rule keys off the
+  // absence of a matching forward form, and stray PUA bytes would defeat that.
+  const demangled = deMangleMath(out.trim());
+  return { text: demangled.text, removedJunk, rewrites: demangled.rewrites };
+}
+
+/**
+ * ---------------------------------------------------------------------------
+ * De-mangling
+ * ---------------------------------------------------------------------------
+ *
+ * Stripping the junk is only half the job: after `sanitizeMathText()` a real PDF
+ * paste still reads `f 2 (xy)] = x 2 (y)f` — the extraction reversed the tokens of
+ * each `f(x)` group and split exponents off from their brackets. Sent like that,
+ * the model has to guess, and a guess is what produced the wrong answers being
+ * complained about.
+ *
+ * So we invert the two mechanical, provable artifacts, and ONLY those:
+ *   - a parenthesised group written backwards — `)x(`, `)x + 1(` — where the
+ *     forward form is a legal single group and the reversed one is not;
+ *   - Unicode superscript digits (PDF math fonts encode `²` as the superscript
+ *     codepoint and the fallback glyph then comes out as `2`).
+ *
+ * Both are reported in `rewrites` so the caller can hand the model a note
+ * ("this was re-read mechanically, verify against the image"), instead of
+ * silently presenting a reconstructed question as if the student wrote it.
+ * Anything it is not confident about it leaves ALONE — that is the point: a
+ * conservative rewriter either fixes the notation or says nothing.
+ */
+const SUPERSCRIPT_DIGITS: Record<string, string> = {
+  '\u2070': '0', '\u00B9': '1', '\u00B2': '2', '\u00B3': '3', '\u2074': '4',
+  '\u2075': '5', '\u2076': '6', '\u2077': '7', '\u2078': '8', '\u2079': '9',
+  '\u207A': '+', '\u207B': '-', '\u207F': 'n',
+};
+
+/** Standard ligatures that survive some PDF paths as single codepoints. */
+const LIGATURES: Record<string, string> = {
+  '\uFB01': 'fi', '\uFB02': 'fl', '\uFB00': 'ff', '\uFB03': 'ffi', '\uFB04': 'ffl', '\uFB05': 'st', '\uFB06': 'st',
+};
+
+/** Inside a group only maths-ish tokens may sit for us to trust a reversal. */
+const SAFE_GROUP = /^[A-Za-z0-9_+\-*/^.,=\s]{1,24}$/;
+
+export interface DeMangleResult {
+  text: string;
+  /** Human-readable record of every mechanical rewrite that was applied. */
+  rewrites: string[];
+}
+
+export function deMangleMath(text: string): DeMangleResult {
+  const rewrites: string[] = [];
+  let out = String(text || '');
+
+  // 1. ligatures
+  if (/[\uFB00-\uFB06]/.test(out)) {
+    out = out.replace(/[\uFB00-\uFB06]/g, (c) => LIGATURES[c] ?? c);
+    rewrites.push('expanded PDF ligature glyphs');
+  }
+
+  // 2. superscript runs → `^n` (a `²` glyph is what a PDF math font leaves behind)
+  if (/[\u2070\u00B9\u00B2\u00B3\u2074-\u2079\u207A\u207B\u207F]/.test(out)) {
+    out = out.replace(
+      /[\u2070\u00B9\u00B2\u00B3\u2074-\u2079\u207A\u207B\u207F]+/g,
+      (run) => '^' + run.split('').map((c) => SUPERSCRIPT_DIGITS[c] ?? '').join('')
+    );
+    rewrites.push('converted superscript glyphs to ^n');
+  }
+
+  // 3–5. The shapes a PDF math run actually produces. Each rule requires an
+  // adjacent function-name letter or a closing bracket, so a question that merely
+  // contains parentheses — "(a) … (b) …", "at x = 2 (approximately)" — is not
+  // rewritten. After every rule the bracket balance is re-checked against the
+  // original: if a repair made the text LESS balanced, the repair is thrown away.
+  // A confidently wrong "helpful" rewrite is worse than weird-but-original text,
+  // because then the student cannot even see that the machine mis-read them.
+  const balance = (t: string) => {
+    const open = (t.match(/\(/g) || []).length + (t.match(/\[/g) || []).length;
+    const close = (t.match(/\)/g) || []).length + (t.match(/\]/g) || []).length;
+    return Math.abs(open - close);
+  };
+  const before = out;
+
+  // `f ]2` / `f ] 2` → `f]^2`: an exponent stranded outside a closing bracket.
+  let step = out.replace(/([)\]])[ \t]+(\d)(?=$|[\s.,;:=)])/g, '$1^$2');
+  if (step !== out && balance(step) <= balance(out)) {
+    out = step;
+    rewrites.push('reattached an exponent stranded after a closing bracket');
+  }
+
+  // `²(xy)f]` → `[f(xy)]²`: a name written after its own group.
+  step = out.replace(/\(([^()\n]{1,16})\)[ \t]*([A-Za-z])[ \t]*\]/g, (_all, inner: string, name: string) => `[${name}(${inner.trim()})]`);
+  if (step !== out && balance(step) <= balance(out)) {
+    out = step;
+    rewrites.push('un-reversed a function group written name-after-argument');
+  }
+
+  // `)x(f` → `f(x)`: the whole group is reversed. The `)` and `(` must be adjacent
+  // (inner spacing optional) — `(y)f` on its own is NOT a reversal, and matching it
+  // would silently rewrite `x2 (y)f` into `x2 (yf)`. Repeated because a right-to-left
+  // run has one group per symbol, so a single global pass still leaves `)y(g` behind.
+  step = out;
+  for (let pass = 0; pass < 5; pass += 1) {
+    const next = step.replace(/\)[ \t]*([A-Za-z0-9_]{1,6})[ \t]*\([ \t]*([A-Za-z])\b/g, (_all, arg: string, name: string) => `${name}(${arg})`);
+    if (next === step) break;
+    step = next;
+  }
+  if (step !== out && balance(step) <= balance(out)) {
+    out = step;
+    rewrites.push('un-reversed a whole function group (right-to-left PDF run)');
+  }
+
+  // `f (x)` → `f(x)` only when the argument is one short token: the shape of a
+  // call. `I (think ...)` and `term (see below)` keep their space.
+  step = out.replace(/([A-Za-z]{1,3})[ \t]+\(([A-Za-z0-9_+\-*/^., ]{1,14})\)/g, (_all, name: string, arg: string) => `${name}(${arg})`);
+  if (step !== out && balance(step) <= balance(out)) {
+    out = step;
+    rewrites.push('joined a function name to its argument (f (x) → f(x))');
+  }
+
+  if (out === before) {
+    // nothing survived the balance check
+    rewrites.length = 0;
+  }
+
+  return { text: out, rewrites };
+}
+
+/**
+ * Note handed to the model when we mechanically re-read the notation. It is
+ * deliberately not "trust this": it is "this is how the corrupted text was read,
+ * check it against the question and say so if it does not match".
+ */
+export function deMangleModelNote(rewrites: string[]): string {
+  if (!rewrites.length) return '';
+  return (
+    `\n\n[SYSTEM NOTE — the student's text was mechanically re-read before you saw it: ${rewrites.join('; ')}. ` +
+    'Treat the reading as a hypothesis, not as the exam question: restate the equation you are solving in one line, ' +
+    'solve exactly that, and if the relation still does not look like a well-posed problem, say which symbol is ' +
+    'uncertain and ask the student to confirm or attach a photo instead of answering a guessed question.]'
+  );
 }
 
 /** Characters that survive a PDF formula dump but never appear in typed maths. */
@@ -98,7 +243,11 @@ export interface GarbleReport {
  * parentheses" alone never flags — `(a) (b) (c)` in a multi-part question is
  * unbalanced by construction, and students paste those constantly.
  */
-export function detectGarbledMath(text: string, junkCount = 0): GarbleReport {
+/**
+ * `rewrites` is passed so the report can say "we repaired X" rather than only
+ * "this is broken" — the caller sends both to the model.
+ */
+export function detectGarbledMath(text: string, junkCount = 0, rewrites: string[] = []): GarbleReport {
   const reasons: string[] = [];
   const body = text || '';
 
@@ -133,6 +282,9 @@ export function detectGarbledMath(text: string, junkCount = 0): GarbleReport {
     reasons.push('formula operators were lost in the copy-paste');
   }
 
+  // A text that needed mechanical repair is still a text the student should
+  // eyeball, even when the junk characters were all removable.
+  if (rewrites.length) reasons.push(`notation was re-read (${rewrites.join(', ')})`);
   return { garbled: reasons.length > 0, reasons };
 }
 

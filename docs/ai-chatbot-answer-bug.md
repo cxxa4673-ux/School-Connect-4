@@ -199,12 +199,110 @@ boot warns when `AI_TIMEOUT_MS >= the declared budget` (set `VERCEL_FUNCTION_MAX
 `normalizeMathDelimiters()` in `src/utils/mathRenderer.tsx` accepts `\( … \)` / `\[ … \]` (and double-escaped
 `\\(`) and normalises to `$…$` / `$$…$$`, trimming inner spacing so the `$ x $` currency guard does not reject it.
 
-## Deliberately NOT done
-- `fallbackRoleReply()`'s ~25 canned topic branches still exist (they are the documented offline behaviour now,
-  with the reason attached). Making the student branch refuse instead of advise is a product call — say the word.
-- `DoubtChatSystem.tsx` renders peer/teacher text as plain `whitespace-pre-line`. Those messages are typed by
-  humans, not models, so raw `**` is their own formatting; wiring KaTeX there is a cosmetic change I left out.
-- Per-IP budget is still in-memory unless `REDIS_URL` is set on Vercel (existing `[Config Notice]` warns).
+## 7. Second pass — the answer itself (same symptoms, other half of the cause)
+
+The first pass made failures honest. The second pass attacks the other half: the bot
+answered a one-line general-knowledge question like an essay and a five-part maths
+question like a two-part one, because ONE length rule ("under 300 words") was applied
+to both, and it printed notation it had mis-read without saying so.
+
+**`src/lib/questionStyle.ts` (new, 10 tests)** — reads the shape of the question and
+returns `{style, maxTokens, temperature, guidance, brief}` for this turn only:
+
+| style | maxTokens | temp | what it demands |
+|---|---|---|---|
+| `math-solve` | 4096 | 0.15 | every part sent, own `(x)` heading each, restate → derive → `**Answer:**`, and **substitute the result back before printing it** |
+| `numerical` | 2048 | 0.15 | given data with units, formula, carry units, one sanity line |
+| `explain-topic` | 1200 | 0.40 | fixed 5-part structure, **two** micro-examples, "do not …" pitfalls, ≤250 words |
+| `definition-fact` | 512 | 0.20 | 1-4 sentences + one useful extra fact, then stop |
+| `current-affairs` | 512 | 0.10 | direct answer, 3-6 bullets, no exam framing, "as of my training data — verify" |
+| `exam-advice` | 900 | 0.50 | only recorded numbers, plan in ≤5 lines |
+| `image-task` | 4096 | 0.20 | transcribe the photo first, name every illegible symbol instead of filling it in |
+| `general` | 768 | 0.40 | sized to the question |
+
+Routing is word-shape based, so it is deterministic and testable (no extra model call).
+Two traps the tests lock: `\bcurrent\b` alone made *"calculate the value of current"*
+current affairs — it now needs a person/place/affairs next to it, and `PM|CM|MP|MLA`
+are matched case-SENSITIVELY so "cmp" or "value of mp" cannot hijack a route. A photo
+short-circuits (`classifyQuestion(text, true) === 'image-task'`), and the profile is
+REPLACED rather than merged, otherwise the "transcribe first" instruction was silently
+overridden by the maths one.
+
+Padding is now explicitly forbidden in every short profile: no restating the question,
+no generic study-method lecture, no invented "next steps", no unrequested practice-test
+offer — with the line that makes it safe to be brief: *"a short answer to a short
+question is the correct answer, not a lazy one."*
+
+**`src/lib/answerPolicy.ts` (new)** — the anti-hallucination rule, appended to the
+system instruction on every turn: do not write what you would not write on a board-exam
+answer sheet; never replace a missing fact with a plausible one (a wrong value inside
+an `Answer:` block is trusted as if it had been marked correct); label reasoning as
+"estimated"; and for time-sensitive lookups ("who is the …", `isFactLookup()`) either
+tag it *as of my training data — please verify* or say a news source is the right place.
+
+**`sanitizeChatMessage()` now returns `rewrites`**, and `mathSanitize.ts` gained
+`deMangleMath()`: it repairs the four shapes a PDF extraction actually produces
+(ligature glyphs, unicode superscripts → `^n`, `)x(f` → `f(x)` and `(xy)f]` → `[f(xy)]`
+reversed groups, `] 2` → `]^2`, `f (x)` → `f(x)` when the argument is one short token),
+and records each repair. Two safety properties, both tested:
+
+- **Never worse than the original.** Every rule is gated on a bracket-balance check
+  against the text as it came in — an early version happily turned `(a) f(1)=4 (b) …`
+  into `(a(f)1)=4 (b(find f)21)` because "the whole group is reversed" matched a normal
+  multi-part stem. If a repair would unbalance the text, it is dropped and the original
+  stands. A confidently wrong "helpful" rewrite is worse than weird-but-readable text,
+  because then the student cannot even see the machine mis-read them.
+- **Every rewrite is reported to the model** via `deMangleModelNote()`: *treat the
+  reading as a hypothesis, not the exam question — restate the equation you are solving,
+  and if it still is not well-posed, say which symbol is uncertain and ask for a photo
+  instead of answering a guessed question.* `detectGarbledMath()` also counts a re-read
+  as a reason to keep the answer short.
+
+`vercel.json`, budgets and `temperature` are per-turn now (`styleProfile.*` replaces the
+hard-coded `0.2 / 4096`), the cache key includes `questionStyle` so a short answer
+cached for a greeting cannot be served to a derivation, and `explain-question` got
+`temperature: 0.2` + `maxTokens: 3072` + the same notes (its 5 JSON fields were being
+cut off mid-`commonPitfall` by the 2048 default).
+
+**Rendering.** `plainMath()` (`src/utils/mathRenderer.tsx`) flattens an AI reply for the
+one-line widget preview, which could never run KaTeX: `$\frac{a}{b}$` → `a/b`,
+`\sqrt{x}` → `sqrt(x)`, fences/markup dropped. Fixing it exposed a real bug in
+`normalizeMathDelimiters()`: its optional trailing `\s?` glued `$a$ and $b$` into
+`$a$and$b$` (visible as "a/bandsqrt"), and the `$ x $` trim rule reached ACROSS two
+math spans. Both fixed: nothing around a delimiter is consumed, and the trim only
+applies when the inside looks like maths — otherwise `Cost is $5 and $10 here` (which
+KaTeX must not eat) would have been rewritten into a formula.
+
+**Observability + cost honesty.** Every turn logs
+`[ai:chat] style=… maxTokens=… temp=… re-read=N TRUNCATED-INPUT?`, and the per-user
+daily token cap answers with the number instead of a wall:
+`You have used 52,140 of the 50,000 AI tokens allowed today, so the tutor is paused
+until midnight. Shorter questions use far fewer tokens — ask the important ones first.`
+plus `tokensUsedToday` / `tokenCap` / `resetsAt`. Numbers, never the constant's name —
+`src/server/__tests__/apiResponseBody.test.ts` exists to stop credential-shaped tokens
+reaching a client, and it caught exactly that here.
+
+## Deliberately NOT done (updated after pass 2)
+- `fallbackRoleReply()`'s ~25 canned topic branches still exist — now always labelled
+  offline with a reason. Making the student branch refuse instead of advise is a product call.
+- Peer/teacher chat still renders `whitespace-pre-line` (human text, their own `**`). The
+  AI paths all go through `CleanMessageContent` → `renderRichText` → KaTeX.
+- The classifier is regex-shaped, not an LLM call. It will mis-route a question written
+  in an unusual way; the cost of a mis-route is one paragraph's length, never a lost answer.
+- No model call is made to "grade" its own answer: `math-solve` instructs the model to
+  substitute back before printing `Answer:` but nothing verifies it did. A second
+  verification pass costs a full extra request per doubt — say the word and I will add it
+  behind a flag.
+
+## Verified live — pass 2 (dev server, `POST /api/ai/chat`)
+| input | observed |
+|---|---|
+| `Bhojpur ke MP kaun hain` | `[ai:chat] style=current-affairs maxTokens=512 temp=0.1` — short-answer profile, honesty note appended |
+| `\uF070\uF0A0 f (x + f (x)) = 4 f (x) and f (1) = 4 … (a)…(e)` | `[ai:chat] style=math-solve maxTokens=4096 temp=0.15 re-read=2` — PUA stripped, two notation repairs reported to the model |
+| `f (3)` typed plainly | → `f(3)`, one rewrite recorded, model told to verify the relation |
+| `(a) f(1)=4 (b) find f(21)` multi-part stem | **untouched** (`rewrites=[]`), blank lines kept so each part stays on its own line |
+| `Cost is $5 and $10 here` | unchanged by the renderer and by `plainMath` |
+| `xÂ² + yÂ² = 9`, `[ f(xy) ]Â²` | superscripts → `x^2`, `]^2` |
 
 ## Verified live (dev server, no provider key — i.e. the worst case)
 | input | before | now |
@@ -216,3 +314,5 @@ boot warns when `AI_TIMEOUT_MS >= the declared budget` (set `VERCEL_FUNCTION_MAX
 | key with a newline inside it in Vercel | looked "unset" everywhere | boot log + `/api/ai/status` + chat reply all say *key present but rejected as unreadable (contains a space or newline inside the value)*; `key:'nvapi-ok '` (trailing space) now reports `ok (trimmed before use)` instead of nothing |
 | provider configured, upstream fails | "canned reply" with no cause | `Provider errors: nvidia: fetch failed` in both the bubble and `note` |
 | one provider only, probe | impossible to see | `POST /api/ai/probe {"provider":"nvidia"}` → `{ok:false, attempts:["nvidia: fetch failed"], latencyMs:12}` |
+| one-line GK question | 300-word exam sermon, ~4 000 tokens | `current-affairs` profile: 512-token ceiling, no padding, "verify with a source" (log-verified above) |
+| corrupted PDF paste | mis-read notation printed as fact | notation re-read **and** declared to the model as a hypothesis; unverifiable → ask for a photo |
