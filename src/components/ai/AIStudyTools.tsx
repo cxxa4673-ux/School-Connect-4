@@ -45,6 +45,7 @@ import { freeaiTts } from '../../services/freeaiService';
 import { getStorageMode } from '../../lib/config';
 import { runStudyTool, type StudyFlashcard, type StudyQuizQuestion, type StudyResult } from '../../services/freeaiStudyService';
 import { renderRichText } from '../../utils/mathRenderer';
+import { AiAnswerBody } from '../../utils/richBlocks';
 import { copyText } from '../../lib/clipboard';
 import { AnimatedButton, PageLoadFade, StaggerItem, StaggerList, buttonSpring, cardSpring } from '../ui/animations';
 import type { SubjectName } from '../../types';
@@ -96,106 +97,16 @@ const toFlashcardSubject = (value: string): SubjectName | 'General' =>
 const ADD_NEW = '__add_new__';
 
 // ---------------------------------------------------------------------------
-// Rich-text rendering: markdown-lite blocks + LaTeX (KaTeX), no raw HTML.
+// Rich-text rendering: markdown blocks + LaTeX (KaTeX), no raw HTML.
+//
+// This used to be a second, slightly different block parser living inside this
+// file — two renderers over one model output, so a `| a | b |` table or a
+// multi-line `$$` block looked different depending on which screen showed it.
+// It is now the shared renderer (`utils/richBlocks.tsx`), in the dark tone this
+// panel always uses.
 // ---------------------------------------------------------------------------
 function StudyMarkdown({ text }: { text: string }) {
-  const nodes = useMemo(() => {
-    const lines = String(text || '').split('\n');
-    const out: React.ReactNode[] = [];
-    let i = 0;
-    let key = 0;
-
-    const isHeading = (l: string) => /^#{1,4}\s/.test(l);
-    const isBullet = (l: string) => /^([-*]|\d+\.)\s+/.test(l);
-
-    while (i < lines.length) {
-      const line = lines[i];
-      const trimmed = line.trim();
-
-      if (trimmed.startsWith('```')) {
-        const code: string[] = [];
-        i += 1;
-        while (i < lines.length && !lines[i].trim().startsWith('```')) {
-          code.push(lines[i]);
-          i += 1;
-        }
-        i += 1;
-        out.push(
-          <pre
-            key={`code-${key++}`}
-            className="my-2 overflow-x-auto rounded-lg bg-slate-950/70 border border-slate-700 p-3 font-mono text-[12px] text-emerald-300"
-          >
-            {code.join('\n')}
-          </pre>
-        );
-        continue;
-      }
-
-      if (isHeading(trimmed)) {
-        const level = (trimmed.match(/^#+/) || ['#'])[0].length;
-        const content = trimmed.replace(/^#+\s*/, '');
-        const size =
-          level <= 1 ? 'text-lg font-extrabold' : level === 2 ? 'text-base font-bold' : 'text-sm font-bold';
-        out.push(
-          <div key={`h-${key++}`} className={`${size} text-slate-100 mt-4 first:mt-0`}>
-            {renderRichText(content)}
-          </div>
-        );
-        i += 1;
-        continue;
-      }
-
-      if (isBullet(trimmed)) {
-        const ordered = /^\d+\./.test(trimmed);
-        const items: string[] = [];
-        while (i < lines.length && isBullet(lines[i].trim())) {
-          items.push(lines[i].trim().replace(/^([-*]|\d+\.)\s+/, ''));
-          i += 1;
-        }
-        out.push(
-          ordered ? (
-            <ol key={`ol-${key++}`} className="list-decimal list-outside ml-5 space-y-1 text-sm text-slate-300">
-              {items.map((item, n) => (
-                <li key={n}>{renderRichText(item)}</li>
-              ))}
-            </ol>
-          ) : (
-            <ul key={`ul-${key++}`} className="list-disc list-outside ml-5 space-y-1 text-sm text-slate-300">
-              {items.map((item, n) => (
-                <li key={n}>{renderRichText(item)}</li>
-              ))}
-            </ul>
-          )
-        );
-        continue;
-      }
-
-      if (!trimmed) {
-        i += 1;
-        continue;
-      }
-
-      const para: string[] = [];
-      while (
-        i < lines.length &&
-        lines[i].trim() &&
-        !isHeading(lines[i].trim()) &&
-        !isBullet(lines[i].trim()) &&
-        !lines[i].trim().startsWith('```')
-      ) {
-        para.push(lines[i].trim());
-        i += 1;
-      }
-      out.push(
-        <p key={`p-${key++}`} className="text-sm leading-relaxed text-slate-300">
-          {renderRichText(para.join(' '))}
-        </p>
-      );
-    }
-    return out;
-  }, [text]);
-
-  return <div className="space-y-2">{nodes}</div>;
+  return <AiAnswerBody text={text} tone="dark" />;
 }
 
 // ---------------------------------------------------------------------------
