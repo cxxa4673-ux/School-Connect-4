@@ -142,6 +142,26 @@ export function isDue(card: Pick<Flashcard, 'dueAt' | 'mastered'>, now: Date = n
   return Number.isNaN(t) ? true : t <= now.getTime();
 }
 
+/**
+ * Clear a card's review history without immediately putting it back in the due
+ * queue. A reset is an administrative action, not a review: the clean card gets
+ * its first fresh session tomorrow. This distinction is important in the UI —
+ * after pressing "Reset schedule" the selected deck must truthfully show
+ * `0 due`, rather than claiming every reset card is overdue in the same tick.
+ */
+export function resetCardSchedule<T extends Flashcard>(card: T, now: Date = new Date()): T {
+  return {
+    ...card,
+    dueAt: new Date(now.getTime() + 86_400_000).toISOString(),
+    intervalDays: 0,
+    repetitions: 0,
+    ease: DEFAULT_EASE,
+    lapses: 0,
+    mastered: false,
+    lastReviewedAt: undefined,
+  };
+}
+
 /** Split a deck into what is studyable now vs. what is scheduled for later. */
 export function partitionDeck<T extends Pick<Flashcard, 'dueAt' | 'mastered'>>(cards: T[], now: Date = new Date()) {
   const due: T[] = [];

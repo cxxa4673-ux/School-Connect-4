@@ -16,7 +16,7 @@ import {
   TeacherDirectoryItem,
   StudentParentDirectoryItem,
 } from '../../data/mockData';
-import { isDemoUser } from '../../lib/userScope';
+import { filterScopedChannels, isDemoUser } from '../../lib/userScope';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { avatarSrc } from '../../lib/avatar';
 import { useCalls } from '../../context/CallContext';
@@ -255,6 +255,32 @@ export const DoubtChatSystem: React.FC = () => {
   // filters on `student_teacher` channels, and nothing let a teacher create one.
   const [isAddStudentOpen, setIsAddStudentOpen] = useState(false);
   const [activeLightboxMedia, setActiveLightboxMedia] = useState<ChatAttachment | null>(null);
+
+  // Opening a creator also reveals the category its new channel belongs to.
+  // Otherwise creating a teacher/classmate while a different filter was active
+  // succeeded in the store but looked like a no-op because the new row remained
+  // filtered out of the list.
+  const openTeacherPicker = () => {
+    setSearchQuery('');
+    if (currentUser.role === 'student') setStudentTab('teachers');
+    if (currentUser.role === 'parent') setParentTab('teachers');
+    setIsAddTeacherOpen(true);
+  };
+  const openClassmatePicker = () => {
+    setSearchQuery('');
+    setStudentTab('classmates');
+    setIsAddClassmateOpen(true);
+  };
+  const openStudentPicker = () => {
+    setSearchQuery('');
+    setTeacherTab('students');
+    setIsAddStudentOpen(true);
+  };
+  const openParentPicker = () => {
+    setSearchQuery('');
+    setTeacherTab('parents');
+    setIsAddParentOpen(true);
+  };
   
   // Shown when calling is unavailable (demo/local mode or no peer to ring).
   const [callNotice, setCallNotice] = useState<string | null>(null);
@@ -328,21 +354,15 @@ export const DoubtChatSystem: React.FC = () => {
     return teacherClasses.find((c) => c.id === selectedTeacherClassId) || teacherClasses[0] || null;
   }, [teacherClasses, selectedTeacherClassId]);
 
-  // Filter channels based on role-specific logic, class selection & active tabs
+  // Filter channels based on strict membership first, then role/category UI.
+  // Never infer access from a channel TYPE: doing so showed every teacher DM,
+  // class group, classmate DM and family thread that happened to reach state.
+  // `filterScopedChannels` mirrors chat RLS (participant or moderator), which
+  // also protects cached/local and realtime rows when server filtering regresses.
   const visibleChannels = useMemo(() => {
-    return channels.filter((ch) => {
-      // 1. Role-specific filtering
+    return filterScopedChannels(channels, currentUser).filter((ch) => {
+      // 1. Role-specific category filtering (membership is already proven).
       if (currentUser.role === 'student') {
-        // Students see: their teachers, class groups, peer classmates, family
-        const isParticipant =
-          ch.participantIds?.includes(currentUser.id) ||
-          ch.type === 'student_teacher' ||
-          ch.type === 'class_group' ||
-          ch.type === 'student_parent' ||
-          ch.type === 'peer_student';
-
-        if (!isParticipant) return false;
-
         // Student Category Tabs
         if (studentTab === 'teachers' && ch.type !== 'student_teacher') return false;
         if (studentTab === 'groups' && ch.type !== 'class_group') return false;
@@ -369,6 +389,10 @@ export const DoubtChatSystem: React.FC = () => {
       } else if (currentUser.role === 'teacher') {
         // Teachers see: parents, students, and class groups for their assigned/selected class
         const matchesClass =
+          // Real teachers do not use the seeded TEACHER_CLASSES picker. Their
+          // server-returned memberships are already the assignment boundary, so
+          // a hardcoded `class_12_a` must not hide an existing B/C/11 group.
+          teacherClasses.length === 0 ||
           !ch.classId ||
           ch.classId === selectedTeacherClassId ||
           (selectedTeacherClassId === 'class_12_a' && !ch.classId && ch.type !== 'peer_student');
@@ -405,12 +429,21 @@ export const DoubtChatSystem: React.FC = () => {
 
       return true;
     });
-  }, [channels, currentUser.role, currentUser.id, studentTab, parentTab, teacherTab, selectedTeacherClassId, searchQuery]);
+  }, [channels, currentUser, studentTab, parentTab, teacherTab, teacherClasses, selectedTeacherClassId, searchQuery]);
 
-  // Determine active channel
+  // Determine the active channel FROM THE VISIBLE SET. Previously a stale id
+  // from another tab/search won, so selecting Groups could leave a teacher DM
+  // open beside a group-only list (and an externally opened channel could look
+  // missing). Keep the persisted selection aligned with what is on screen.
   const activeChannel = useMemo(() => {
-    return channels.find((c) => c.id === activeChannelId) || visibleChannels[0] || null;
-  }, [channels, activeChannelId, visibleChannels]);
+    return visibleChannels.find((c) => c.id === activeChannelId) || visibleChannels[0] || null;
+  }, [activeChannelId, visibleChannels]);
+
+  useEffect(() => {
+    if (activeChannel && activeChannel.id !== activeChannelId) {
+      setActiveChannelId(activeChannel.id);
+    }
+  }, [activeChannel, activeChannelId, setActiveChannelId]);
 
   const currentMessages = activeChannel ? chatMessages[activeChannel.id] || [] : [];
 
@@ -1074,7 +1107,7 @@ export const DoubtChatSystem: React.FC = () => {
                 <button
                   id="add-student-btn"
                   type="button"
-                  onClick={() => setIsAddClassmateOpen(true)}
+                  onClick={() => openClassmatePicker()}
                   aria-label="Add Classmate"
                   title="Add a classmate by Unique ID"
                   className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-2.5 py-2 text-xs font-bold text-white shadow-md shadow-indigo-600/25 transition hover:bg-indigo-500 sm:px-3 sm:py-1.5"
@@ -1087,7 +1120,7 @@ export const DoubtChatSystem: React.FC = () => {
                 <button
                   id="add-teacher-for-student-btn"
                   type="button"
-                  onClick={() => setIsAddTeacherOpen(true)}
+                  onClick={() => openTeacherPicker()}
                   aria-label="Add Teacher"
                   title="Add a teacher by their School-Connect ID"
                   className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/70 px-2.5 py-2 text-xs font-bold text-slate-200 transition hover:border-emerald-500/50 hover:bg-slate-800 hover:text-white sm:px-3 sm:py-1.5"
@@ -1102,7 +1135,7 @@ export const DoubtChatSystem: React.FC = () => {
               <button
                 id="add-teacher-btn"
                 type="button"
-                onClick={() => setIsAddTeacherOpen(true)}
+                onClick={() => openTeacherPicker()}
                 aria-label="Add Teacher"
                 title="Contact Child's Subject Teachers"
                 className="flex shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-2.5 py-2 text-xs font-bold text-white shadow-md shadow-indigo-600/25 transition hover:bg-indigo-500 sm:px-3 sm:py-1.5"
@@ -1118,7 +1151,7 @@ export const DoubtChatSystem: React.FC = () => {
                 <button
                   id="add-student-for-teacher-btn"
                   type="button"
-                  onClick={() => setIsAddStudentOpen(true)}
+                  onClick={() => openStudentPicker()}
                   aria-label="Add Student"
                   title="Add a student by their School-Connect ID"
                   className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-2.5 py-2 text-xs font-bold text-white shadow-md shadow-indigo-600/25 transition hover:bg-indigo-500 sm:px-3 sm:py-1.5"
@@ -1129,7 +1162,7 @@ export const DoubtChatSystem: React.FC = () => {
                 <button
                   id="add-parent-btn"
                   type="button"
-                  onClick={() => setIsAddParentOpen(true)}
+                  onClick={() => openParentPicker()}
                   aria-label="Add Parent"
                   title="Message Student's Parent"
                   className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/70 px-2.5 py-2 text-xs font-bold text-slate-200 transition hover:border-indigo-500/50 hover:bg-slate-800 hover:text-white sm:px-3 sm:py-1.5"
@@ -1273,7 +1306,7 @@ export const DoubtChatSystem: React.FC = () => {
                 />
                 {/* FIX(N-1): the Teachers tab had no "+" of its own, so a student
                     staring at an empty Teachers list had no way to fill it. */}
-                <QuickAdd onClick={() => setIsAddTeacherOpen(true)} label="Add Teacher" />
+                <QuickAdd onClick={() => openTeacherPicker()} label="Add Teacher" />
                 <FilterTab
                   active={studentTab === 'groups'}
                   onClick={() => setStudentTab('groups')}
@@ -1292,7 +1325,7 @@ export const DoubtChatSystem: React.FC = () => {
                   icon={Heart}
                   label="Family"
                 />
-                <QuickAdd onClick={() => setIsAddClassmateOpen(true)} label="Add Classmate" />
+                <QuickAdd onClick={() => openClassmatePicker()} label="Add Classmate" />
               </div>
             )}
 
@@ -1306,7 +1339,7 @@ export const DoubtChatSystem: React.FC = () => {
                   icon={GraduationCap}
                   label="Child's Teachers"
                 />
-                <QuickAdd onClick={() => setIsAddTeacherOpen(true)} label="Add Teacher" />
+                <QuickAdd onClick={() => openTeacherPicker()} label="Add Teacher" />
               </div>
             )}
 
@@ -1333,8 +1366,8 @@ export const DoubtChatSystem: React.FC = () => {
                   label="Class Group"
                 />
                 {/* FIX(M15): the Students tab had no "+" of its own. */}
-                <QuickAdd onClick={() => setIsAddStudentOpen(true)} label="Add Student" />
-                <QuickAdd onClick={() => setIsAddParentOpen(true)} label="Add Parent" />
+                <QuickAdd onClick={() => openStudentPicker()} label="Add Student" />
+                <QuickAdd onClick={() => openParentPicker()} label="Add Parent" />
               </div>
             )}
           </div>
@@ -1348,18 +1381,37 @@ export const DoubtChatSystem: React.FC = () => {
                 </div>
                 <p className="font-semibold text-slate-400">No chats found in this category.</p>
                 {currentUser.role === 'student' && (
-                  <button
-                    type="button"
-                    onClick={() => setIsAddClassmateOpen(true)}
-                    className="mt-3 px-3 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-xl"
-                  >
-                    Add a Classmate by Unique ID
-                  </button>
+                  <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                    {(studentTab === 'all' || studentTab === 'classmates') && (
+                      <button
+                        type="button"
+                        onClick={openClassmatePicker}
+                        className="px-3 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-xl"
+                      >
+                        Add a Classmate by Unique ID
+                      </button>
+                    )}
+                    {(studentTab === 'all' || studentTab === 'teachers') && (
+                      <button
+                        type="button"
+                        onClick={openTeacherPicker}
+                        className="px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-xl"
+                      >
+                        Add a Teacher by Unique ID
+                      </button>
+                    )}
+                    {studentTab === 'groups' && (
+                      <p className="text-[11px] text-slate-400">Join a study group first, then open its group chat here.</p>
+                    )}
+                    {studentTab === 'family' && (
+                      <p className="text-[11px] text-slate-400">Link a parent account before starting a family chat.</p>
+                    )}
+                  </div>
                 )}
                 {currentUser.role === 'parent' && (
                   <button
                     type="button"
-                    onClick={() => setIsAddTeacherOpen(true)}
+                    onClick={() => openTeacherPicker()}
                     className="mt-3 px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-xl"
                   >
                     Contact Child&apos;s Teachers
@@ -1372,14 +1424,14 @@ export const DoubtChatSystem: React.FC = () => {
                         doubt queue could never fill from this side. */}
                     <button
                       type="button"
-                      onClick={() => setIsAddStudentOpen(true)}
+                      onClick={() => openStudentPicker()}
                       className="px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-xl"
                     >
                       Add a Student by Unique ID
                     </button>
                     <button
                       type="button"
-                      onClick={() => setIsAddParentOpen(true)}
+                      onClick={() => openParentPicker()}
                       className="px-3 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-xl"
                     >
                       Message a Parent

@@ -24,11 +24,13 @@ import {
   isDue,
   makeFriendRowId,
   makeJoinCode,
+  resetCardSchedule,
   scheduleCard,
   sessionFromAttempt,
   sortFriends,
 } from '../lib/studyKit';
 import { AI_UNAVAILABLE, forViewer } from '../lib/userFacingError';
+import { buildLocalMindMapOutline } from '../lib/mindMapStarter';
 
 /**
  * StudyContext — the state behind the study-layer features:
@@ -84,7 +86,8 @@ interface StudyContextType {
   undoLastReview: () => boolean;
   canUndo: boolean;
   toggleMastered: (id: string) => void;
-  resetScheduling: () => void;
+  /** Reset only `deck` when supplied; "All"/undefined resets every deck. */
+  resetScheduling: (deck?: string) => void;
   importQuestionAsCard: (question: Question, deck?: string) => boolean;
   generateCardsWithAI: (topic: string, subject: Flashcard['subject'], deck?: string) => Promise<{ ok: boolean; added: number; message: string }>;
 
@@ -199,6 +202,42 @@ const nowIso = () => new Date().toISOString();
 const rid = (prefix: string) => `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 
 /**
+ * Early starter maps used globally repeated ids (`mm_starter_0`, etc.). Since
+ * `mind_maps.id` is the database primary key, the second real account to edit a
+ * starter could not sync it. Give each owner's starter rows a deterministic id
+ * and transparently migrate/dedupe old local or remote rows.
+ */
+function scopeStarterMapIds(rows: MindMap[], userId: string): MindMap[] {
+  const byId = new Map<string, MindMap>();
+  for (const row of rows) {
+    const legacy = row.userId === userId ? /^mm_starter_(\d+)$/.exec(row.id) : null;
+    const next = legacy ? { ...row, id: `mm_starter_${userId}_${legacy[1]}` } : row;
+    const prior = byId.get(next.id);
+    if (!prior || String(next.updatedAt || '') >= String(prior.updatedAt || '')) byId.set(next.id, next);
+  }
+  return Array.from(byId.values());
+}
+
+/**
+ * Starter flashcards originally repeated `fc_starter_0..5` for every account.
+ * Since `flashcards.id` is a global primary key, account B's first sync collided
+ * with account A's starter rows. Scope those deterministic ids to the auth uid
+ * and transparently migrate/dedupe existing local/server copies while keeping
+ * whichever copy has the latest review progress.
+ */
+function scopeStarterCardIds(rows: Flashcard[], userId: string): Flashcard[] {
+  const byId = new Map<string, Flashcard>();
+  for (const row of rows) {
+    const legacy = row.userId === userId ? /^fc_starter_(\d+)$/.exec(row.id) : null;
+    const next = legacy ? { ...row, id: `fc_starter_${userId}_${legacy[1]}` } : row;
+    const prior = byId.get(next.id);
+    const progressAt = (card: Flashcard) => String(card.lastReviewedAt || card.createdAt || '');
+    if (!prior || progressAt(next) >= progressAt(prior)) byId.set(next.id, next);
+  }
+  return Array.from(byId.values());
+}
+
+/**
  * LOCAL-mode cross-account group buckets (H11).
  *
  * Study groups persist per account (`sc_studyGroups_<uid>`; demo sessions
@@ -303,7 +342,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const stamp = nowIso();
     return STARTER_CARDS.map((c, i) => ({
       ...c,
-      id: `fc_starter_${i}`,
+      id: `fc_starter_${uid}_${i}`,
       userId: uid,
       dueAt: null,
       intervalDays: 0,
@@ -316,7 +355,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [uid]);
 
   const [flashcards, setFlashcards] = useState<Flashcard[]>(() =>
-    loadLocal<Flashcard[]>(storageKey('flashcards'), seedCards())
+    scopeStarterCardIds(loadLocal<Flashcard[]>(storageKey('flashcards'), seedCards()), uid)
   );
   // Undo snapshots live in a ref, and `canUndo` is the only piece React renders
   // from them. A review has to be undoable from the very next keystroke, i.e.
@@ -338,7 +377,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         });
       });
       return {
-        id: `mm_starter_${mi}`,
+        id: `mm_starter_${uid}_${mi}`,
         userId: uid,
         title: m.title,
         subject: m.subject,
@@ -351,7 +390,9 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     });
   }, [uid]);
 
-  const [mindMaps, setMindMaps] = useState<MindMap[]>(() => loadLocal<MindMap[]>(storageKey('mindMaps'), seedMaps()));
+  const [mindMaps, setMindMaps] = useState<MindMap[]>(() =>
+    scopeStarterMapIds(loadLocal<MindMap[]>(storageKey('mindMaps'), seedMaps()), uid)
+  );
 
   // ------------------------------------------------------------ Time tracking
   const [studySessions, setStudySessions] = useState<StudySession[]>(() => loadLocal<StudySession[]>(storageKey('studySessions'), []));
@@ -425,15 +466,19 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // ------------------------------------------------ write-through to Supabase
   useEffect(() => {
+    if (currentUser.profileHydrationPending) return;
     upsertCollection('flashcards', stripDemoRecords(flashcards, currentUser) as unknown as Record<string, unknown>[]);
   }, [flashcards, currentUser]);
   useEffect(() => {
+    if (currentUser.profileHydrationPending) return;
     upsertCollection('mindMaps', stripDemoRecords(mindMaps, currentUser) as unknown as Record<string, unknown>[]);
   }, [mindMaps, currentUser]);
   useEffect(() => {
+    if (currentUser.profileHydrationPending) return;
     upsertCollection('studySessions', stripDemoRecords(studySessions, currentUser) as unknown as Record<string, unknown>[]);
   }, [studySessions, currentUser]);
   useEffect(() => {
+    if (currentUser.profileHydrationPending) return;
     upsertCollection('friends', friendRows as unknown as Record<string, unknown>[]);
   }, [friendRows, currentUser]);
   // Both of these collections hold rows owned by OTHER accounts (a class group I
@@ -442,12 +487,14 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // which could overwrite a newer edit by their real owner. Only rows this
   // account may legitimately speak for are sent.
   useEffect(() => {
+    if (currentUser.profileHydrationPending) return;
     const writable = stripDemoRecords(studyGroups, currentUser).filter(
       (g) => g.userId === uid || (g.memberIds || []).includes(uid)
     );
     upsertCollection('studyGroups', writable as unknown as Record<string, unknown>[]);
   }, [studyGroups, currentUser, uid]);
   useEffect(() => {
+    if (currentUser.profileHydrationPending) return;
     const writable = stripDemoRecords(forumThreads, currentUser).filter(
       (t) => t.userId === uid || (t.replies || []).some((r) => r.authorId === uid) || (t.upvotes || []).includes(uid)
     );
@@ -475,8 +522,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         ]);
         if (cancelled) return;
         const scoped = (rows: any[]) => stripDemoRecords(Array.isArray(rows) ? rows : [], currentUser);
-        if (cardsDb.length) setFlashcards(scoped(cardsDb));
-        if (mapsDb.length) setMindMaps(scoped(mapsDb));
+        if (cardsDb.length) setFlashcards(scopeStarterCardIds(scoped(cardsDb), uid));
+        if (mapsDb.length) setMindMaps(scopeStarterMapIds(scoped(mapsDb), uid));
         if (sessDb.length) setStudySessions(scoped(sessDb));
         // A friendship is one row per side: mine (user_id = me) plus any request
         // somebody else filed against me (friend_id = me).
@@ -512,8 +559,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (getStorageMode() === 'supabase') hydratedFor.current = '';
     const demo = isDemoUser(currentUser);
     const k = (name: string) => (demo ? name : `${name}_${uid}`);
-    setFlashcards(loadLocal<Flashcard[]>(k('flashcards'), seedCards()));
-    setMindMaps(loadLocal<MindMap[]>(k('mindMaps'), seedMaps()));
+    setFlashcards(scopeStarterCardIds(loadLocal<Flashcard[]>(k('flashcards'), seedCards()), uid));
+    setMindMaps(scopeStarterMapIds(loadLocal<MindMap[]>(k('mindMaps'), seedMaps()), uid));
     setStudySessions(loadLocal<StudySession[]>(k('studySessions'), []));
     setFriendRows(loadLocal<FriendEntry[]>(k('friends'), []));
     setStudyGroups(loadLocal<StudyGroup[]>(k('studyGroups'), []));
@@ -654,9 +701,14 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [commitCards]
   );
 
-  const resetScheduling = useCallback(() => {
+  const resetScheduling = useCallback((deck?: string) => {
+    const selectedDeck = (deck || '').trim();
+    const resetAll = !selectedDeck || selectedDeck === 'All';
+    const now = new Date();
     commitCards(
-      flashcardsRef.current.map((c) => ({ ...c, dueAt: null, intervalDays: 0, repetitions: 0, ease: 2.5, lapses: 0, mastered: false }))
+      flashcardsRef.current.map((c) =>
+        resetAll || c.deck === selectedDeck ? resetCardSchedule(c, now) : c
+      )
     );
     undoRef.current = [];
     setCanUndo(false);
@@ -833,35 +885,49 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const generateMindMapWithAI = useCallback<StudyContextType['generateMindMapWithAI']>(
     async (topic, subject) => {
-      const res = await generateStudyContent({ topic, subject, examType: currentExam, kind: 'mindmap', count: 6 });
-      if (!res.ok || !res.mindmap) {
-        return {
-          ok: false,
-          message:
-            res.reason === 'no-provider'
-              ? forViewer(
-                  'AI provider not configured — set GROQ_API_KEY, GEMINI_API_KEY, NVIDIA_API_KEY or FREEAI_API_KEY in .env to enable map generation.',
-                  AI_UNAVAILABLE
-                )
-              : res.error || 'Nothing came back. Try a narrower topic.',
-        };
-      }
+      const cleanTopic = topic.trim().replace(/\s+/g, ' ').slice(0, 90) || 'Untitled topic';
+      const res = await generateStudyContent({ topic: cleanTopic, subject, examType: currentExam, kind: 'mindmap', count: 6 });
+
+      // Provider/network/auth failures must not make concept mapping a dead end.
+      // The fallback is deliberately a scaffold (prompts to fill), not fabricated
+      // facts, and its name/note/message all identify it as local content.
+      const hasProviderTree = Boolean(res.ok && res.mindmap && res.mindmap.nodes.length);
+      const generated = hasProviderTree && res.mindmap
+        ? res.mindmap
+        : buildLocalMindMapOutline(cleanTopic, subject);
+      const isLocalFallback = !hasProviderTree;
+
       const stamp = nowIso();
       const palette = ['blue', 'emerald', 'amber', 'rose', 'purple', 'cyan'] as const;
-      const nodes: MindMapNode[] = [{ id: 'root', label: res.mindmap.title || topic, parentId: null }];
-      flattenGenerated(res.mindmap.nodes, 'root', 0, nodes, [...palette]);
+      const nodes: MindMapNode[] = [
+        {
+          id: 'root',
+          label: generated.title || cleanTopic,
+          parentId: null,
+          note: isLocalFallback
+            ? 'Local starter outline created because the AI provider was unavailable. Replace these prompts with your own branch details.'
+            : undefined,
+        },
+      ];
+      flattenGenerated(generated.nodes, 'root', 0, nodes, [...palette]);
       const map: MindMap = {
         id: rid('mm'),
         userId: uid,
-        title: topic.slice(0, 90) || res.mindmap.title,
+        title: isLocalFallback ? `${cleanTopic} — Local Starter` : cleanTopic,
         subject,
-        chapter: topic,
+        chapter: cleanTopic,
         nodes,
         createdAt: stamp,
         updatedAt: stamp,
       };
       setMindMaps((prev) => [map, ...prev].slice(0, MAX_MAPS));
-      return { ok: true, mapId: map.id, message: `Mind map for “${topic}” created.` };
+      return {
+        ok: true,
+        mapId: map.id,
+        message: isLocalFallback
+          ? `AI is unavailable, so an editable local starter map for “${cleanTopic}” was created and opened.`
+          : `Mind map for “${cleanTopic}” created and opened.`,
+      };
     },
     [currentExam, flattenGenerated, uid]
   );

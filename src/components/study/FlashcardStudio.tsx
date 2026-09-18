@@ -88,6 +88,10 @@ export const FlashcardStudio: React.FC = () => {
   const [isGenerating, setIsGenerating] = useState(false);
   const [toast, setToast] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const [nextReview, setNextReview] = useState<string | null>(null);
+  // A card opened from Manage decks may be scheduled for later. Keep its id as
+  // an explicit study-ahead target so "Quick review" opens the real reviewer
+  // instead of silently grading it or landing on an empty due queue.
+  const [studyAheadCardId, setStudyAheadCardId] = useState<string | null>(null);
   const frontRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
@@ -130,9 +134,12 @@ export const FlashcardStudio: React.FC = () => {
   }, [flashcards, deck, query]);
 
   const queue = useMemo(() => {
-    const due = scoped.filter((c) => isDue(c));
-    return due.length ? studyQueue(due) : [];
-  }, [scoped]);
+    const due = studyQueue(scoped.filter((c) => isDue(c)));
+    if (!studyAheadCardId) return due;
+    const target = scoped.find((c) => c.id === studyAheadCardId && !c.mastered);
+    if (!target) return due;
+    return [target, ...due.filter((c) => c.id !== target.id)];
+  }, [scoped, studyAheadCardId]);
 
   const current = queue[Math.min(index, Math.max(0, queue.length - 1))];
 
@@ -156,6 +163,10 @@ export const FlashcardStudio: React.FC = () => {
         : `Back in ${res.intervalDays === 1 ? '1 day' : `${res.intervalDays} days`} (ease ${(current.ease || 2.5).toFixed(2)}).`
     );
     if (key !== 'again') setSessionStats((s) => ({ done: s.done + 1, correct: s.correct + (key === 'hard' ? 0 : 1) }));
+    // Once the explicitly opened card has been graded, return to the ordinary
+    // due queue. "Again" is still scheduled for ten minutes rather than being
+    // left artificially pinned as due now.
+    if (studyAheadCardId === current.id) setStudyAheadCardId(null);
     setFlipped(false);
     // The graded card leaves the due queue (unless "again"), so keep the same
     // index — the next card slides into this slot. Only wrap when we were on
@@ -242,6 +253,17 @@ export const FlashcardStudio: React.FC = () => {
     setIsAdding(false);
   };
 
+  const openInteractiveReviewer = (card: Flashcard) => {
+    setQuery('');
+    setDeck(card.deck);
+    setStudyAheadCardId(card.id);
+    setMode('study');
+    setIndex(0);
+    setFlipped(false);
+    setNextReview(null);
+    setSessionStats({ done: 0, correct: 0 });
+  };
+
   const startEditing = (card: Flashcard) => {
     setEditingId(card.id);
     setIsAdding(true);
@@ -296,7 +318,7 @@ export const FlashcardStudio: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
             <button
-              onClick={() => setMode('study')}
+              onClick={() => { setStudyAheadCardId(null); setMode('study'); }}
               className={`px-3 py-1.5 rounded-md text-[11px] font-bold transition ${mode === 'study' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
             >
               <Brain className="w-3 h-3 inline mr-1" />
@@ -339,11 +361,19 @@ export const FlashcardStudio: React.FC = () => {
           <button
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 transition"
             onClick={() => {
-              if (window.confirm('Reset all scheduling? Intervals, ease and mastered flags go back to zero.')) {
-                resetScheduling();
-                setToast({ kind: 'ok', text: 'Scheduling reset — everything is due again.' });
+              const scopeLabel = deck === 'All' ? 'all decks' : `the “${deck}” deck`;
+              if (window.confirm(`Reset the schedule for ${scopeLabel}? Review history, ease and mastered flags will be cleared; the fresh queue starts tomorrow.`)) {
+                resetScheduling(deck);
+                setStudyAheadCardId(null);
+                setSessionStats({ done: 0, correct: 0 });
+                setIndex(0);
+                setToast({
+                  kind: 'ok',
+                  text: `Schedule reset for ${scopeLabel} — 0 due now; fresh review starts tomorrow.`,
+                });
               }
             }}
+            aria-label={deck === 'All' ? 'Reset schedule for all decks' : `Reset schedule for ${deck}`}
           >
             <RotateCcw className="w-3.5 h-3.5" /> Reset schedule
           </button>
@@ -352,7 +382,7 @@ export const FlashcardStudio: React.FC = () => {
         {/* Deck chips */}
         <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1">
           <button
-            onClick={() => setDeck('All')}
+            onClick={() => { setStudyAheadCardId(null); setDeck('All'); }}
             className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition ${
               deck === 'All' ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-slate-200'
             }`}
@@ -362,7 +392,7 @@ export const FlashcardStudio: React.FC = () => {
           {decks.map((d) => (
             <button
               key={d.name}
-              onClick={() => setDeck(d.name)}
+              onClick={() => { setStudyAheadCardId(null); setDeck(d.name); }}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition inline-flex items-center gap-1.5 ${
                 deck === d.name ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-slate-200'
               }`}
@@ -685,11 +715,9 @@ export const FlashcardStudio: React.FC = () => {
                       {c.mastered ? 'Unmark mastered' : 'Mark mastered'}
                     </button>
                     <button
-                      className="text-[10px] font-bold px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300"
-                      onClick={() => {
-                        reviewFlashcard(c.id, 'good');
-                        setToast({ kind: 'ok', text: 'Graded Good — rescheduled.' });
-                      }}
+                      className="text-[10px] font-bold px-2 py-1 rounded bg-cyan-950/70 hover:bg-cyan-900/70 border border-cyan-500/30 text-cyan-100"
+                      onClick={() => openInteractiveReviewer(c)}
+                      aria-label={`Open interactive reviewer for ${c.front}`}
                     >
                       Quick review
                     </button>

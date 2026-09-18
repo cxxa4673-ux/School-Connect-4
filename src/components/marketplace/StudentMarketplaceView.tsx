@@ -2,42 +2,87 @@ import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { trackEvent } from '../../lib/analytics';
 import { isSafeExternalUrl, safeExternalUrl } from '../../lib/validate';
-import { ResourceItem } from '../../types';
-import { ShoppingBag, Search, Download, CreditCard, Star, FileText, BadgeCheck, X, CheckCircle2 } from 'lucide-react';
+import { ResourceItem, SubjectName } from '../../types';
+import {
+  ShoppingBag,
+  Search,
+  Download,
+  CreditCard,
+  Star,
+  FileText,
+  BadgeCheck,
+  X,
+  CheckCircle2,
+  BookOpen,
+  Network,
+  ChevronRight,
+  Library,
+} from 'lucide-react';
 import { isDevPanelEnabled } from '../../lib/devPanel';
+import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 
-type ContentFilter = 'All' | ResourceItem['contentType'];
+type CollectionFilter = 'All Resources' | 'Guides' | 'Notes' | 'Concept Maps' | 'Formula Sheets' | 'Practice';
+type SubjectFilter = 'All Subjects' | SubjectName;
 
-const CONTENT_TYPES: ContentFilter[] = ['All', 'Notes', 'Course', 'Test Series', 'Formula Sheet', 'Practice Set'];
+const COLLECTIONS: CollectionFilter[] = ['All Resources', 'Guides', 'Notes', 'Concept Maps', 'Formula Sheets', 'Practice'];
+const SUBJECTS: SubjectFilter[] = ['All Subjects', 'Physics', 'Chemistry', 'Mathematics', 'Biology'];
+
+const belongsToCollection = (item: ResourceItem, collection: CollectionFilter): boolean => {
+  if (collection === 'All Resources') return true;
+  if (collection === 'Guides') return item.contentType === 'Guide' || item.contentType === 'Course';
+  if (collection === 'Notes') return item.contentType === 'Notes';
+  if (collection === 'Concept Maps') return item.contentType === 'Concept Map';
+  if (collection === 'Formula Sheets') return item.contentType === 'Formula Sheet';
+  return item.contentType === 'Practice Set' || item.contentType === 'Test Series';
+};
 
 export const StudentMarketplaceView: React.FC = () => {
   const { marketplaceItems, currentUser, updateUserProfile } = useApp();
 
   const [search, setSearch] = useState('');
-  const [contentFilter, setContentFilter] = useState<ContentFilter>('All');
+  const [collection, setCollection] = useState<CollectionFilter>('All Resources');
+  const [subject, setSubject] = useState<SubjectFilter>('All Subjects');
   const [tab, setTab] = useState<'browse' | 'library'>('browse');
+  const [selectedItem, setSelectedItem] = useState<ResourceItem | null>(null);
   const [confirmItem, setConfirmItem] = useState<ResourceItem | null>(null);
   const [purchaseDone, setPurchaseDone] = useState<ResourceItem | null>(null);
 
   const purchased = currentUser.purchasedItems || [];
+  // Editorial resources are shared curriculum content. Merge rather than seed
+  // them into user state, so real accounts get the repository without uploading
+  // fake marketplace rows under their own uid.
+  const allItems = useMemo(() => {
+    const authoredIds = new Set(marketplaceItems.map((item) => item.id));
+    return [...STUDY_REPOSITORY_ITEMS.filter((item) => !authoredIds.has(item.id)), ...marketplaceItems];
+  }, [marketplaceItems]);
   const libraryItems = useMemo(
-    () => marketplaceItems.filter((item) => purchased.includes(item.id)),
-    [marketplaceItems, purchased]
+    () => allItems.filter((item) => purchased.includes(item.id)),
+    [allItems, purchased]
   );
 
-  // Filter + search across title, tag and author.
+  // Topic search covers the actual content vocabulary, not only card titles.
   const filteredItems = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return marketplaceItems.filter((item) => {
-      if (contentFilter !== 'All' && item.contentType !== contentFilter) return false;
+    return allItems.filter((item) => {
+      if (!belongsToCollection(item, collection)) return false;
+      if (subject !== 'All Subjects' && item.subject !== subject) return false;
       if (!q) return true;
-      return (
-        item.title.toLowerCase().includes(q) ||
-        item.tag.toLowerCase().includes(q) ||
-        item.authorName.toLowerCase().includes(q)
-      );
+      const haystack = [
+        item.title,
+        item.tag,
+        item.authorName,
+        item.contentType,
+        item.subject,
+        item.description,
+        ...(item.topics || []),
+        ...(item.sections || []).flatMap((section) => [section.heading, section.body, ...(section.points || [])]),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
     });
-  }, [marketplaceItems, search, contentFilter]);
+  }, [allItems, search, collection, subject]);
 
   const isFree = (item: ResourceItem) => String(item.price ?? '').trim().toLowerCase() === 'free';
   const alreadyOwned = (item: ResourceItem) => purchased.includes(item.id);
@@ -81,11 +126,14 @@ export const StudentMarketplaceView: React.FC = () => {
   };
 
   const accessNow = (item: ResourceItem) => {
-    // Free/owned access instantly — just record it as owned.
+    // Free/owned access instantly — record it in the library AND open the
+    // material. The old CTA only showed a toast, so "Access now" never actually
+    // exposed a guide, map or note.
     if (!purchased.includes(item.id)) {
       updateUserProfile({ purchasedItems: [...purchased, item.id] });
+      setPurchaseDone(item);
     }
-    setPurchaseDone(item);
+    setSelectedItem(item);
     trackEvent('marketplace_access', { itemId: item.id, price: item.price });
   };
 
@@ -97,17 +145,17 @@ export const StudentMarketplaceView: React.FC = () => {
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                Content Marketplace
+                Study Repository
               </span>
               <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
                 New
               </span>
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
-              Browse Study Materials ({marketplaceItems.length})
+              Browse Study Guides, Notes &amp; Concept Maps ({allItems.length})
             </h1>
             <p className="text-xs text-slate-300">
-              Curated notes, courses, test series &amp; formula sheets from top faculty.
+              Search topic-level content, filter by subject, and open every included resource directly.
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -155,24 +203,24 @@ export const StudentMarketplaceView: React.FC = () => {
                 <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-emerald-300 border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 rounded self-start">
                   {item.contentType}
                 </span>
-                <h3 className="mt-2 text-sm font-bold text-white leading-snug line-clamp-3">{item.title}</h3>
+                <button
+                  type="button"
+                  onClick={() => setSelectedItem(item)}
+                  className="mt-2 text-left text-sm font-bold text-white leading-snug line-clamp-3 hover:text-emerald-300"
+                  aria-label={`Open ${item.title}`}
+                >
+                  {item.title}
+                </button>
                 <p className="mt-1 text-[11px] text-slate-400">by {item.authorName} • {item.tag}</p>
-                <div className="mt-4 pt-3 border-t border-slate-800">
-                  {item.url && isSafeExternalUrl(item.url) ? (
-                    <a
-                      href={safeExternalUrl(item.url)!}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center justify-center gap-2 text-xs font-bold text-white w-full py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 transition"
-                    >
-                      <Download className="w-4 h-4" />
-                      Open / Download
-                    </a>
-                  ) : (
-                    <p className="text-[11px] text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-lg px-3 py-2">
-                      The author has not attached a file or link yet — check back soon.
-                    </p>
-                  )}
+                <div className="mt-auto pt-4">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedItem(item)}
+                    className="flex items-center justify-center gap-2 text-xs font-bold text-white w-full py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 transition"
+                  >
+                    <BookOpen className="w-4 h-4" />
+                    Open resource
+                  </button>
                 </div>
               </div>
             ))}
@@ -187,7 +235,8 @@ export const StudentMarketplaceView: React.FC = () => {
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by title, subject (JEE/NEET) or author…"
+            placeholder="Search topics, chapters, subjects or authors…"
+            aria-label="Search Study Repository topics"
             className="bg-transparent text-sm text-slate-200 placeholder:text-slate-500 outline-none flex-1 min-w-0"
           />
           {search && (
@@ -197,18 +246,39 @@ export const StudentMarketplaceView: React.FC = () => {
           )}
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap border-b border-slate-800 pb-2 text-xs font-semibold">
-          {CONTENT_TYPES.map((ct) => (
-            <button
-              key={ct}
-              onClick={() => setContentFilter(ct)}
-              className={`px-3.5 py-1.5 rounded-lg transition ${
-                contentFilter === ct ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              {ct}
-            </button>
-          ))}
+        <div className="space-y-2 border-b border-slate-800 pb-3">
+          <div className="flex items-center gap-2 flex-wrap text-xs font-semibold" aria-label="Repository collections">
+            <span className="text-[10px] uppercase tracking-wider text-slate-500 mr-1">Collections</span>
+            {COLLECTIONS.map((name) => (
+              <button
+                key={name}
+                onClick={() => setCollection(name)}
+                aria-pressed={collection === name}
+                className={`px-3.5 py-1.5 rounded-lg transition ${
+                  collection === name ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-2 flex-wrap text-xs font-semibold" aria-label="Filter repository by subject">
+            <span className="text-[10px] uppercase tracking-wider text-slate-500 mr-1">Subject</span>
+            {SUBJECTS.map((name) => (
+              <button
+                key={name}
+                onClick={() => setSubject(name)}
+                aria-pressed={subject === name}
+                className={`px-3 py-1.5 rounded-lg border transition ${
+                  subject === name
+                    ? 'bg-blue-600/25 border-blue-500 text-blue-100 font-bold'
+                    : 'border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                }`}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -218,7 +288,7 @@ export const StudentMarketplaceView: React.FC = () => {
           <ShoppingBag className="w-8 h-8 text-slate-600 mx-auto" />
           <p className="text-slate-400 text-xs">No study materials match your search.</p>
           <button
-            onClick={() => { setSearch(''); setContentFilter('All'); }}
+            onClick={() => { setSearch(''); setCollection('All Resources'); setSubject('All Subjects'); }}
             className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold"
           >
             Clear filters
@@ -248,9 +318,21 @@ export const StudentMarketplaceView: React.FC = () => {
                   <span className="text-sm font-black text-white shrink-0">{item.price}</span>
                 </div>
 
-                <h3 className="mt-3 text-sm font-bold text-white leading-snug line-clamp-3">{item.title}</h3>
+                <button
+                  type="button"
+                  onClick={() => setSelectedItem(item)}
+                  aria-label={`Open ${item.title}`}
+                  className="mt-3 text-left text-sm font-bold text-white leading-snug line-clamp-3 hover:text-emerald-300 focus:outline-none focus:text-emerald-300"
+                >
+                  {item.title}
+                </button>
 
                 <div className="mt-2 flex items-center gap-2 flex-wrap">
+                  {item.subject && (
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-blue-950/50 text-blue-300 border border-blue-500/30">
+                      {item.subject}
+                    </span>
+                  )}
                   <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                     {item.tag}
                   </span>
@@ -271,17 +353,21 @@ export const StudentMarketplaceView: React.FC = () => {
 
                 <div className="mt-4 pt-3 border-t border-slate-800 flex items-center gap-2">
                   {owned ? (
-                    <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-300 w-full justify-center py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
-                      <CheckCircle2 className="w-4 h-4" />
-                      In Your Library
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedItem(item)}
+                      className="flex items-center gap-1.5 text-xs font-semibold text-emerald-300 w-full justify-center py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20"
+                    >
+                      <BookOpen className="w-4 h-4" />
+                      Open from Library
+                    </button>
                   ) : free ? (
                     <button
                       onClick={() => accessNow(item)}
                       className="flex items-center justify-center gap-2 text-xs font-bold text-white w-full py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 transition active:scale-[0.98]"
                     >
-                      <Download className="w-4 h-4" />
-                      Download / Access Now
+                      <BookOpen className="w-4 h-4" />
+                      Open &amp; Save to Library
                     </button>
                   ) : (
                     <button
@@ -300,6 +386,151 @@ export const StudentMarketplaceView: React.FC = () => {
       )}
 
       </>
+      )}
+
+      {/* Resource detail reader — cards and "Access" now open real content. */}
+      {selectedItem && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-sm animate-fadeIn"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="repository-detail-title"
+          onClick={() => setSelectedItem(null)}
+        >
+          <article
+            className="w-full max-w-3xl max-h-[90vh] overflow-hidden rounded-2xl bg-slate-900 border border-emerald-500/30 shadow-2xl flex flex-col"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <header className="p-5 border-b border-slate-800 bg-gradient-to-r from-emerald-950/70 to-slate-900 flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                {selectedItem.contentType === 'Concept Map' ? (
+                  <Network className="w-5 h-5 text-emerald-300" />
+                ) : (
+                  <BookOpen className="w-5 h-5 text-emerald-300" />
+                )}
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
+                  <span className="text-emerald-300">{selectedItem.contentType}</span>
+                  {selectedItem.subject && <span className="text-blue-300">{selectedItem.subject}</span>}
+                  {selectedItem.isBundled && (
+                    <span className="rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-slate-300">Included resource</span>
+                  )}
+                </div>
+                <h2 id="repository-detail-title" className="mt-1 text-lg sm:text-xl font-black text-white leading-snug">
+                  {selectedItem.title}
+                </h2>
+                <p className="mt-1 text-xs text-slate-400">by {selectedItem.authorName} • {selectedItem.tag}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedItem(null)}
+                className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800"
+                aria-label="Close resource"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </header>
+
+            <div className="overflow-y-auto p-5 sm:p-6 space-y-5">
+              {selectedItem.description && (
+                <p className="text-sm text-slate-200 leading-relaxed">{selectedItem.description}</p>
+              )}
+
+              {(selectedItem.topics || []).length > 0 && (
+                <div className="flex flex-wrap gap-1.5" aria-label="Topics covered">
+                  {selectedItem.topics!.map((topic) => (
+                    <span key={topic} className="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] text-slate-300">
+                      {topic}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {(selectedItem.sections || []).length > 0 ? (
+                <div className={selectedItem.contentType === 'Concept Map' ? 'grid sm:grid-cols-2 gap-3' : 'space-y-3'}>
+                  {selectedItem.sections!.map((section, index) => (
+                    <section
+                      key={`${section.heading}_${index}`}
+                      className="rounded-xl bg-slate-950/55 border border-slate-800 p-4"
+                    >
+                      <h3 className="flex items-center gap-2 text-sm font-bold text-white">
+                        {selectedItem.contentType === 'Concept Map' ? (
+                          <Network className="w-4 h-4 text-purple-300" />
+                        ) : (
+                          <ChevronRight className="w-4 h-4 text-emerald-300" />
+                        )}
+                        {section.heading}
+                      </h3>
+                      {section.body && <p className="mt-2 text-xs leading-relaxed text-slate-300">{section.body}</p>}
+                      {(section.points || []).length > 0 && (
+                        <ul className="mt-2 space-y-1.5 text-xs text-slate-300">
+                          {section.points!.map((point) => (
+                            <li key={point} className="flex items-start gap-2">
+                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </section>
+                  ))}
+                </div>
+              ) : (
+                <div className="rounded-xl bg-amber-950/25 border border-amber-500/25 p-4 text-xs text-amber-200">
+                  This author has listed the resource, but has not attached an in-app preview yet.
+                </div>
+              )}
+            </div>
+
+            <footer className="p-4 border-t border-slate-800 bg-slate-950/70 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs text-slate-400">
+                <Library className="w-4 h-4" />
+                {alreadyOwned(selectedItem) ? 'Saved in My Library' : `${selectedItem.downloads} learners accessed this`}
+              </div>
+              <div className="flex items-center gap-2 ml-auto">
+                {selectedItem.url && isSafeExternalUrl(selectedItem.url) && (isFree(selectedItem) || alreadyOwned(selectedItem)) && (
+                  <a
+                    href={safeExternalUrl(selectedItem.url)!}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-xs font-bold text-white hover:bg-slate-700"
+                  >
+                    <Download className="w-4 h-4" /> Open attachment
+                  </a>
+                )}
+                {isFree(selectedItem) && !alreadyOwned(selectedItem) && (
+                  <button
+                    type="button"
+                    onClick={() => accessNow(selectedItem)}
+                    className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500"
+                  >
+                    <BadgeCheck className="w-4 h-4" /> Save to My Library
+                  </button>
+                )}
+                {!isFree(selectedItem) && !alreadyOwned(selectedItem) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setConfirmItem(selectedItem);
+                      setSelectedItem(null);
+                    }}
+                    className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-blue-500"
+                  >
+                    <CreditCard className="w-4 h-4" /> Add to library · {selectedItem.price}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setSelectedItem(null)}
+                  className="rounded-lg px-3 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800"
+                >
+                  Done
+                </button>
+              </div>
+            </footer>
+          </article>
+        </div>
       )}
 
       {/* Buy Now confirm modal */}

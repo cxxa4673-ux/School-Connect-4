@@ -63,6 +63,8 @@ export interface UserProfile {
   relationship?: ParentRelationship;
   notificationPrefs?: Record<string, boolean>;
   purchasedItems?: string[]; // marketplace item ids a student bought
+  /** Temporary auth-identity shell while the private profile row is being retried. */
+  profileHydrationPending?: boolean;
   sentChildRequests?: ChildLinkRequest[]; // parent → child
   incomingChildRequests?: ChildLinkRequest[]; // student side: parents who asked to link
 }
@@ -192,6 +194,9 @@ export interface Test {
   attemptsCount: number;
   avgScore: number;
   createdAt?: string;
+  /** Ephemeral on-device drills (bookmarks / scorecard mistakes) skip server lookup. */
+  localOnly?: boolean;
+  sourceAttemptId?: string;
 }
 
 export interface QuestionResponse {
@@ -293,6 +298,8 @@ export interface TestAttempt {
    * analysis section simply missing with no explanation.
    */
   aiAnalysisError?: string;
+  /** Explicit preview data; never counted as this user's progress or analytics. */
+  isSample?: boolean;
 }
 
 export interface SyllabusTopic {
@@ -371,7 +378,14 @@ export interface ResourceItem {
   authorName: string;
   authorId?: string; // owning teacher (used for scoping / ownership checks)
   createdAt: string;
-  contentType: 'Notes' | 'Course' | 'Test Series' | 'Formula Sheet' | 'Practice Set';
+  contentType: 'Notes' | 'Course' | 'Test Series' | 'Formula Sheet' | 'Practice Set' | 'Concept Map' | 'Guide';
+  /** Optional repository metadata. Teacher marketplace listings can omit it. */
+  subject?: SubjectName;
+  description?: string;
+  topics?: string[];
+  sections?: Array<{ heading: string; body?: string; points?: string[] }>;
+  /** Bundled editorial resources are shared reference content, not user-owned rows. */
+  isBundled?: boolean;
   url?: string;
 }
 

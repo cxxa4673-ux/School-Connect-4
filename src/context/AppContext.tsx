@@ -44,7 +44,7 @@ import {
   TeacherDirectoryItem,
   StudentParentDirectoryItem,
 } from '../data/mockData';
-import { signup, signin, signout, signInWithGoogle, restoreLocalSession, clearSession, ensureProfile, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, purgeLinkCounterparts, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, listLocalProfilesByRole, patchLocalProfileById, hasLocalFallbackSession, markSessionSupabaseBacked, upgradeLocalSessionToSupabase, SignupPayload, AuthResult } from '../services/authService';
+import { signup, signin, signout, signInWithGoogle, restoreLocalSession, clearSession, ensureProfile, buildProfileHydrationFallback, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, purgeLinkCounterparts, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, listLocalProfilesByRole, patchLocalProfileById, hasLocalFallbackSession, markSessionSupabaseBacked, upgradeLocalSessionToSupabase, SignupPayload, AuthResult } from '../services/authService';
 import { requestParentLink, respondParentLink, cancelParentLink, unlinkParentLink } from '../services/parentLinkService';
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService, setNotificationScope } from '../services/notificationService';
@@ -68,6 +68,7 @@ import {
   filterScopedTests,
   filterScopedAttempts,
   filterScopedChannels,
+  canReadChannel,
   filterScopedSyllabusRecords,
   filterScopedMarketplace,
   getScopedQueryFilter,
@@ -76,6 +77,7 @@ import { UpsertResult } from '../services/dataService';
 import { mergeRemoteMessages } from '../lib/chatMerge';
 import { canWriteChannelRow, rowFingerprint } from '../lib/chatWriteScope';
 import { uniqueLocalId } from '../lib/localId';
+import { nextBookmarkSavedAt } from '../lib/bookmarkRecency';
 import { fetchCollection, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
@@ -456,7 +458,7 @@ interface AppContextType {
   ) => Promise<{ ok: boolean; message: string }>;
   openClassGroupChat: (subject?: SubjectName) => void;
   addPeerChatByUniqueId: (uniqueId: string) => Promise<{ success: boolean; channelId?: string; message: string }>;
-  openChatWithTeacherForParent: (teacher: TeacherDirectoryItem) => void;
+  openChatWithTeacherForParent: (teacher: TeacherDirectoryItem) => string;
   openChatWithParentForTeacher: (item: StudentParentDirectoryItem) => void;
   addTeacherChatByUniqueId: (uniqueId: string) => Promise<{ success: boolean; channelId?: string; message: string }>;
   addParentChatByUniqueId: (uniqueId: string) => Promise<{ success: boolean; channelId?: string; message: string }>;
@@ -1347,7 +1349,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // that RLS rejects (new row violates row-level security policy), flooding
     // the console with errors. The localStorage cache stays intact and syncs
     // once the user signs in.
-    if (!isAuthenticated) return;
+    if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection('tests', stripDemoRecords(tests, currentUser) as unknown as Record<string, unknown>[]);
   }, [isAuthenticated, tests, currentUser]);
   useEffect(() => {
@@ -1356,7 +1358,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // that RLS rejects (new row violates row-level security policy), flooding
     // the console with errors. The localStorage cache stays intact and syncs
     // once the user signs in.
-    if (!isAuthenticated) return;
+    if (!isAuthenticated || currentUser.profileHydrationPending) return;
     // Migration 005 restricts question writes to teachers/institution_admins only.
     // Students and parents can READ questions but cannot INSERT/UPDATE them.
     // Attempting to upsert as a non-staff user always fails with "permission
@@ -1364,10 +1366,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // nothing the user does can fix. Skip the write for non-staff roles.
     if (currentUser.role !== 'teacher' && currentUser.role !== 'institution_admin') return;
     upsertCollection('questions', questions as unknown as Record<string, unknown>[]);
-  }, [isAuthenticated, questions, currentUser.role]);
+  }, [isAuthenticated, questions, currentUser.role, currentUser.profileHydrationPending]);
   useEffect(() => {
     // Only write to the backend when a real authenticated session exists.
-    if (!isAuthenticated) return;
+    if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'testAttempts',
       stripDemoRecords(testAttempts, currentUser) as unknown as Record<string, unknown>[]
@@ -1375,7 +1377,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [isAuthenticated, testAttempts, currentUser]);
   useEffect(() => {
     // Only write to the backend when a real authenticated session exists.
-    if (!isAuthenticated) return;
+    if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'bookmarks',
       stripDemoRecords(bookmarks, currentUser) as unknown as Record<string, unknown>[]
@@ -1383,7 +1385,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [isAuthenticated, bookmarks, currentUser]);
   useEffect(() => {
     // Only write to the backend when a real authenticated session exists.
-    if (!isAuthenticated) return;
+    if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'dailyGoals',
       stripDemoRecords(dailyGoals, currentUser) as unknown as Record<string, unknown>[]
@@ -1393,7 +1395,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // Only write to the backend when a real authenticated session exists.
     // Without this, the initial demo profile would be upserted on every boot,
     // causing RLS rejects since the demo profile has no owning user.
-    if (!isAuthenticated) return;
+    if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection('currentUser', [currentUser as unknown as Record<string, unknown>]);
   }, [isAuthenticated, currentUser]);
   // institution is written exactly once, by the single guarded effect below —
@@ -1449,7 +1451,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     hashes: new Map(),
   });
   useEffect(() => {
-    if (getStorageModeFromConfig() !== 'supabase') return;
+    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated || currentUser.profileHydrationPending) return;
     const seq = ++chatWriteSeqRef.current;
     let cancelled = false;
 
@@ -1641,7 +1643,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // marketplaceItems: ensure each row carries the author id for RLS ownership.
   useEffect(() => {
     // Only write to the backend when a real authenticated session exists.
-    if (!isAuthenticated) return;
+    if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'marketplaceItems',
       stripDemoRecords(marketplaceItems, currentUser).map(
@@ -1660,7 +1662,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // This is also what persists the enrollment roster/counters across devices.
   useEffect(() => {
     // Signed-out visitors have no usable uid — writing would be an RLS reject.
-    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated) return;
+    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated || currentUser.profileHydrationPending) return;
     // The seeded institution is Apex Academy (inst_apex_1). Writing it under a
     // real user's uid would hand them that organisation's row.
     if (isDemoRecord(institution)) {
@@ -1673,7 +1675,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [institution, currentUser, isAuthenticated]);
   useEffect(() => {
     // Only write to the backend when a real authenticated session exists.
-    if (!isAuthenticated) return;
+    if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'studentSyllabusRecords',
       stripDemoRecords(studentSyllabusRecords, currentUser) as unknown as Record<string, unknown>[]
@@ -1701,7 +1703,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const ensureChannelOnThisDevice = async (channelId: string) => {
     if (!channelId || channelsRef.current.some((c) => c.id === channelId)) return;
     const channel = await fetchChannelById(channelId);
-    if (!channel) return;
+    if (!channel || !canReadChannel(channel, currentUserIdRef.current)) return;
     // Add it, then fill in any messages we may have missed.
     setChannels((prev) => (prev.some((c) => c.id === channel.id) ? prev : [channel, ...prev]));
     const msgs = await fetchRecentChannelMessages(channel.id);
@@ -1717,7 +1719,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   /** A brand-new channel arriving via realtime (someone added you by ID). */
   const absorbIncomingChannel = async (channel: ChatChannel) => {
-    if (!channel?.id) return;
+    if (!channel?.id || !canReadChannel(channel, currentUserIdRef.current)) return;
     if (!channelsRef.current.some((c) => c.id === channel.id)) {
       setChannels((prev) => (prev.some((c) => c.id === channel.id) ? prev : [channel, ...prev]));
     }
@@ -1754,8 +1756,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         timestamp: chatDisplayClock(raw.timestamp),
       } as ChatMessage;
 
-      // A brand-new message may belong to a channel we have not loaded yet.
-      if (isNew) void ensureChannelOnThisDevice(incoming.channelId);
+      // Never absorb a transcript row merely because realtime delivered it.
+      // Unknown channels are fetched through the channel table first, where both
+      // RLS and the explicit participant/moderator check must succeed; that fetch
+      // then backfills this message. This prevents a broad/misconfigured feed
+      // from placing another user's message in local state or localStorage.
+      const knownChannel = channelsRef.current.find((c) => c.id === incoming.channelId);
+      if (!knownChannel || !canReadChannel(knownChannel, currentUserIdRef.current)) {
+        if (isNew) void ensureChannelOnThisDevice(incoming.channelId);
+        return;
+      }
 
       setChatMessages((prev) => {
         const list = prev[incoming.channelId] || [];
@@ -1915,13 +1925,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     hydratedChatForRef.current = uid;
     let cancelled = false;
     (async () => {
-      const channelsDb = await fetchMyChannels();
+      const channelsDb = filterScopedChannels(await fetchMyChannels(), currentUser);
       if (cancelled || !channelsDb.length) return;
       const known = channelsDb.map((c) => c.id);
       setChannels((prev) => {
         const merged = [...channelsDb];
-        // Keep local-only channels (created this session, not yet on the server).
-        for (const c of prev) if (!known.includes(c.id)) merged.push(c);
+        // Keep local-only channels (created this session, not yet on the server)
+        // only while this uid is still an explicit member/moderator.
+        for (const c of prev) {
+          if (!known.includes(c.id) && canReadChannel(c, uid)) merged.push(c);
+        }
         return merged;
       });
       const msgGroups = await Promise.all(
@@ -2447,11 +2460,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return true;
       }
 
-      // Nothing usable (offline / RLS denied). Keep them signed in — bouncing
-      // a returning user back to onboarding on a transient failure is the bug
-      // this replaces.
-      console.warn('[auth] profile unavailable; keeping the existing session state');
+      // Nothing usable from `profiles` (offline / RPC or RLS deployment gap).
+      // Keep the VALID authenticated identity, but never leave the seeded guest
+      // profile in its place: that scoped every NCERT progress write and route
+      // decision to the wrong uid after an otherwise successful sign-in.
+      console.warn('[auth] profile unavailable; using an auth-identity shell while hydration retries');
+      const fallback = buildProfileHydrationFallback(
+        authId,
+        activeSession.user.email,
+        (activeSession.user.user_metadata as Record<string, unknown>) || null
+      );
+      setCurrentUser(fallback);
       setIsAuthenticated(true);
+      setNeedsOnboarding(false);
       if (mounted) setIsAuthLoading(false);
       return true;
     };
@@ -2910,11 +2931,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               setIsAuthenticated(true);
               setNeedsOnboarding(!isOnboardingComplete(profile.id));
             } else {
-              // JWT is valid but profile row missing (offline / RLS / not yet created).
-              // Keep the user signed in — booting to login while a valid JWT exists
-              // is the core of the "refresh = logout" bug.
+              // JWT is valid but the profile row is temporarily unreadable. Keep
+              // the real auth uid — never authenticate the seeded guest profile.
+              setCurrentUser(
+                buildProfileHydrationFallback(
+                  authUser.id,
+                  authUser.email,
+                  (authUser.user_metadata as Record<string, unknown>) || null
+                )
+              );
               setIsAuthenticated(true);
-              console.warn('[auth] boot: profile unavailable for valid session, keeping authenticated');
+              setNeedsOnboarding(false);
+              console.warn('[auth] boot: profile unavailable; using an auth-identity shell while hydration retries');
             }
             bootResolved = true;
             if (!cancelled) setIsAuthLoading(false);
@@ -3018,6 +3046,59 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
     setIsAuthLoading(false);
   }, []);
+
+  // A valid Supabase identity can outlive a transient profiles RPC/network
+  // failure. While the marked auth shell keeps curriculum and on-device
+  // progress usable, retry hydration with bounded backoff so durable sync does
+  // not remain paused until the next token refresh (which may be nearly an hour).
+  useEffect(() => {
+    if (
+      getStorageModeFromConfig() !== 'supabase' ||
+      !isAuthenticated ||
+      !currentUser.profileHydrationPending
+    ) return;
+
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    let delayMs = 2500;
+
+    const schedule = () => {
+      if (cancelled) return;
+      timer = setTimeout(() => void retry(), delayMs);
+      delayMs = Math.min(delayMs * 2, 30_000);
+    };
+
+    const retry = async () => {
+      try {
+        const supabase = getSupabase();
+        const session = supabase ? (await supabase.auth.getSession()).data.session : null;
+        if (cancelled) return;
+        if (!session?.user || session.user.id !== currentUser.id) return;
+        const profile = await ensureProfile(
+          session.user.id,
+          session.user.email || undefined,
+          (session.user.user_metadata as Record<string, unknown>) || null
+        );
+        if (cancelled) return;
+        if (!profile) {
+          schedule();
+          return;
+        }
+        clearPendingSignup(profile.email);
+        setCurrentUser(profile);
+        setNeedsOnboarding(!isOnboardingComplete(profile.id));
+        if (import.meta.env.DEV) console.info('[auth] delayed profile hydration recovered; durable sync resumed');
+      } catch {
+        schedule();
+      }
+    };
+
+    schedule();
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+    };
+  }, [isAuthenticated, currentUser.id, currentUser.profileHydrationPending]);
 
   // Switch role helper
   const switchRole = (role: UserRole) => {
@@ -4865,6 +4946,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // F6: never post a content-free bubble (no text + no attachments). Every
     // caller already guards its own way; this is the backstop.
     if (!text.trim() && !(attachments && attachments.length)) return;
+    // API-level membership guard: a hidden/stale channel id must not be enough
+    // to append or upload a message. The matching SQL policy is the server-side
+    // boundary, while this protects local mode and optimistic state.
+    const targetChannel = channels.find((c) => c.id === channelId);
+    if (!targetChannel || !canReadChannel(targetChannel, currentUser.id)) return;
     pullLocalPeerDeliveries(channelId);
     const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const newMsg: ChatMessage = {
@@ -4926,7 +5012,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // Realistic Real-Time Auto-Response Simulator for Instant Feedback.
     // DEMO/LOCAL-ONLY: never script a fake reply in Supabase (real) mode —
     // there the other real user answers instead.
-    const targetChannel = channels.find((c) => c.id === channelId);
     // LOCAL-mode duplex: hand every message to each peer's own buckets, or the
     // conversation is one-sided (buckets are per-account — nothing else carries
     // the traffic in local mode). Group channels fan out to all member uids.
@@ -5747,13 +5832,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         peerRole = local.role || null;
       } else if (isDemoUser(currentUser)) {
         const foundClassmate = CLASSMATE_DIRECTORY.find((cm) => cm.schoolConnectId === cleanId);
-        if (!foundClassmate) {
+        const foundTeacher = TEACHERS_DIRECTORY.find((teacher) => teacher.schoolConnectId === cleanId);
+        if (!foundClassmate && !foundTeacher) {
           return { success: false, message: `No account found with ID ${cleanId}.` };
         }
-        peerName = foundClassmate.name;
-        peerAvatar = foundClassmate.avatar;
-        peerSubtitle = `Classmate • ${cleanId} (${foundClassmate.standardClass})`;
-        peerUid = foundClassmate.id;
+        if (foundTeacher) {
+          peerName = foundTeacher.name;
+          peerAvatar = foundTeacher.avatar;
+          peerSubtitle = `${foundTeacher.subject} Faculty • ${cleanId}`;
+          peerUid = foundTeacher.id;
+          peerRole = 'teacher';
+        } else if (foundClassmate) {
+          peerName = foundClassmate.name;
+          peerAvatar = foundClassmate.avatar;
+          peerSubtitle = `Classmate • ${cleanId} (${foundClassmate.standardClass})`;
+          peerUid = foundClassmate.id;
+          peerRole = 'student';
+        }
       } else {
         // Local mode has no shared directory: the only accounts that exist are
         // the ones created in THIS browser. Say that plainly — "they must
@@ -5849,75 +5944,91 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   };
 
+  /**
+   * Open a faculty conversation for either a student or a parent.
+   *
+   * The historical name is kept for context compatibility, but the old body
+   * unconditionally minted `parent_teacher`. As a result, a student selecting a
+   * teacher from the chat page created a parent channel that immediately
+   * disappeared from the student's Teachers tab. The role now decides both the
+   * channel type and its attribution fields.
+   */
   const openChatWithTeacherForParent = (teacher: TeacherDirectoryItem) => {
-    // Look for existing parent-teacher channel
+    const studentSide = currentUser.role === 'student';
+    const expectedType: ChatChannel['type'] = studentSide ? 'student_teacher' : 'parent_teacher';
     const existing = channels.find(
       (c) =>
-        c.type === 'parent_teacher' &&
+        c.type === expectedType &&
         (c.teacherId === teacher.id ||
           c.teacherName === teacher.name ||
-          c.participantSchoolConnectIds?.includes(teacher.schoolConnectId))
+          c.participantSchoolConnectIds?.some(
+            (id) => (id || '').trim().toUpperCase() === teacher.schoolConnectId.trim().toUpperCase()
+          ))
     );
 
     if (existing) {
       setActiveChannelId(existing.id);
       setCurrentView('doubt-chat');
-      return;
+      return existing.id;
     }
 
-    // Create new parent-to-teacher channel. Unknowns stay unknown: a 'General'
-    // subject renders as plain faculty, and class/batch come from the parent's
-    // own profile or are omitted — never hardcoded showcase values.
     const knownSubject = teacher.subject !== 'General';
-    const newChanId = uniqueLocalId('chan_par_tch');
+    const newChanId = uniqueLocalId(studentSide ? 'chan_stu_tch' : 'chan_par_tch');
     const newChannel: ChatChannel = {
       id: newChanId,
-      type: 'parent_teacher',
+      type: expectedType,
       title: knownSubject ? `${teacher.name} (${teacher.subject})` : teacher.name,
-      subtitle: knownSubject
-        ? `${teacher.subject} Teacher of ${childDisplayName}`
-        : `Faculty member of ${childDisplayName}`,
+      subtitle: studentSide
+        ? knownSubject
+          ? `${teacher.subject} Faculty • Direct doubt chat`
+          : 'Faculty • Direct doubt chat'
+        : knownSubject
+          ? `${teacher.subject} Teacher of ${childDisplayName}`
+          : `Faculty member of ${childDisplayName}`,
       ...(knownSubject ? { subject: teacher.subject as SubjectName } : {}),
       teacherName: teacher.name,
       teacherId: teacher.id,
-      studentName: childDisplayName,
-      studentId: currentUser.linkedChildIds?.[0] || 'unknown_student',
-      parentName: currentUser.name,
-      parentId: currentUser.id,
+      studentName: studentSide ? currentUser.name : childDisplayName,
+      studentId: studentSide ? currentUser.id : currentUser.linkedChildIds?.[0] || 'unknown_student',
+      ...(studentSide
+        ? { isDoubtChannel: true }
+        : { parentName: currentUser.name, parentId: currentUser.id }),
       ...(currentUser.standardClass ? { standardClass: currentUser.standardClass } : {}),
-      participantIds: [currentUser.id, teacher.id],
-      participantSchoolConnectIds: [currentUser.schoolConnectId, teacher.schoolConnectId],
+      participantIds: Array.from(new Set([currentUser.id, teacher.id].filter(Boolean))),
+      participantSchoolConnectIds: Array.from(
+        new Set([currentUser.schoolConnectId, teacher.schoolConnectId].filter(Boolean))
+      ),
       avatar: teacher.avatar,
-      lastMessage: 'Direct parent-faculty channel connected.',
+      lastMessage: studentSide ? 'Direct faculty doubt chat connected.' : 'Direct parent-faculty channel connected.',
       lastMessageTime: 'Just now',
       unreadCount: 0,
       isOnline: false,
     };
 
     const initialMsg: ChatMessage = {
-      id: uniqueLocalId('msg_pt_init'),
+      id: uniqueLocalId(studentSide ? 'msg_st_init' : 'msg_pt_init'),
       channelId: newChanId,
       senderId: currentUser.id,
       senderName: currentUser.name,
-      senderRole: 'parent',
+      senderRole: currentUser.role,
       senderAvatar: currentUser.avatar,
-      text: `Namaste ${teacher.name}, I am ${currentUser.name} (Parent of ${childDisplayName}). Connecting with you regarding ${childDisplayName}’s academic progress and performance in ${teacher.subject}.`,
+      text: studentSide
+        ? `Hello ${teacher.name}, I would like to discuss a ${knownSubject ? teacher.subject : 'subject'} doubt.`
+        : `Namaste ${teacher.name}, I am ${currentUser.name} (Parent of ${childDisplayName}). Connecting with you regarding ${childDisplayName}’s academic progress${knownSubject ? ` in ${teacher.subject}` : ''}.`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       sentAtIso: new Date().toISOString(),
     };
     trackOutgoingMessage(initialMsg.id);
 
     setChannels((prev) => [newChannel, ...prev]);
-    setChatMessages((prev) => ({
-      ...prev,
-      [newChanId]: [initialMsg],
-    }));
-
+    setChatMessages((prev) => ({ ...prev, [newChanId]: [initialMsg] }));
     setActiveChannelId(newChanId);
     setCurrentView('doubt-chat');
-    // Local duplex: without this the teacher's buckets never see the channel.
+    // Local duplex: without this the faculty account's bucket never sees the
+    // conversation. Real Supabase rows already carry the exact teacher uid.
     if (teacher.id && !/^SC-/i.test(teacher.id)) mirrorChatToLocalPeer(teacher.id, newChannel, initialMsg);
     reconcilePeerOnChannel(newChannel, teacher.schoolConnectId);
+    return newChanId;
   };
 
   const openChatWithParentForTeacher = (item: StudentParentDirectoryItem) => {
@@ -6006,14 +6117,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (isDemoUser(currentUser)) {
       const foundTeacher = TEACHERS_DIRECTORY.find((t) => t.schoolConnectId === cleanId);
       if (foundTeacher) {
-        openChatWithTeacherForParent(foundTeacher);
+        const channelId = openChatWithTeacherForParent(foundTeacher);
         return {
           success: true,
+          channelId,
           message: `Connected with ${foundTeacher.name} (${foundTeacher.subject} Faculty)!`,
         };
       }
     }
 
+    let teacherUid: string | null = null;
     let teacherName: string | null = null;
     let teacherAvatar: string | null = null;
     let teacherSubject: SubjectName | 'General' = 'General';
@@ -6025,7 +6138,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (hit.role !== 'teacher') {
         return { success: false, message: `That ID belongs to a ${hit.role} account, not a teacher.` };
       }
+      teacherUid = hit.id;
       teacherName = hit.name;
+      teacherAvatar = hit.avatar || null;
     } else {
       const local = findLocalProfileBySchoolConnectId(cleanId);
       if (!local) {
@@ -6034,16 +6149,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (local.role !== 'teacher') {
         return { success: false, message: `That ID belongs to a ${local.role} account, not a teacher.` };
       }
+      teacherUid = local.id;
       teacherName = local.name;
       teacherAvatar = local.avatar || null;
-      const dept = local.department as SubjectName | undefined;
-      if (dept === 'Physics' || dept === 'Chemistry' || dept === 'Mathematics' || dept === 'Biology') {
-        teacherSubject = dept;
-      }
+      teacherSubject = primarySubject(local) || 'General';
     }
 
     const resolvedTeacher: TeacherDirectoryItem = {
-      id: `user_tch_${cleanId}`,
+      // Exact auth uid: chat channel RLS and local peer delivery both use this.
+      // The old synthetic `user_tch_SC-…` id made a successful-looking chat
+      // unreadable to the actual faculty account.
+      id: teacherUid || `teacher_${cleanId}`,
       name: teacherName || `Faculty (${cleanId})`,
       subject: teacherSubject,
       schoolConnectId: cleanId,
@@ -6056,9 +6172,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       assignedChildName: childDisplayName,
       status: 'Offline',
     };
-    openChatWithTeacherForParent(resolvedTeacher);
+    const channelId = openChatWithTeacherForParent(resolvedTeacher);
     return {
       success: true,
+      channelId,
       message: `Connected with ${resolvedTeacher.name}!`,
     };
   };
@@ -6157,13 +6274,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return prev.filter((b) => b.questionId !== question.id);
       } else {
         const newBm: BookmarkItem = {
-          id: `bm_${Date.now()}`,
+          id: uniqueLocalId('bm'),
           userId: currentUser.id,
           questionId: question.id,
           question,
           note,
           tag,
-          savedAt: new Date().toISOString().split('T')[0],
+          // Keep the complete instant. Date-only values made every bookmark
+          // saved on the same day indistinguishable and "Newest first" unstable.
+          savedAt: nextBookmarkSavedAt(prev),
         };
         return [newBm, ...prev];
       }

@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { TestAttempt } from '../../types';
-import { CircleCheck as CheckCircle2, Circle as XCircle, TriangleAlert as AlertTriangle, Sparkles, RotateCcw, BookOpen, ArrowRight, MessageSquare, Circle as HelpCircle, MessageCircle } from 'lucide-react';
+import { CircleCheck as CheckCircle2, Circle as XCircle, TriangleAlert as AlertTriangle, Sparkles, RotateCcw, BookOpen, ArrowRight, MessageSquare, Circle as HelpCircle, MessageCircle, Play } from 'lucide-react';
+import { SAMPLE_SCORECARD_TEST } from '../../data/sampleScorecard';
+import { buildTargetedPracticeTest, deriveScorecardInsights } from '../../lib/scorecardInsights';
 import { shareToWhatsApp } from '../../utils/whatsappShare';
 import { exportTestResults } from '../../utils/pdfExport';
 
@@ -70,9 +72,29 @@ export const TestResultView: React.FC = () => {
   }
 
   // Never fall back to an unrelated paper: showing another test's questions
-  // as "solutions" for this attempt is worse than showing none.
-  const testConfig = tests.find((t) => t.id === latestAttempt.testId);
+  // as "solutions" for this attempt is worse than showing none. The one
+  // exception is the explicitly labelled walkthrough, whose paper is bundled
+  // alongside it and is never inserted into the user's history.
+  const testConfig =
+    tests.find((t) => t.id === latestAttempt.testId) ||
+    (latestAttempt.isSample && latestAttempt.testId === SAMPLE_SCORECARD_TEST.id ? SAMPLE_SCORECARD_TEST : undefined);
   const questions = testConfig?.questions || [];
+  const insights = deriveScorecardInsights(latestAttempt);
+  const targetedPractice = testConfig
+    ? buildTargetedPracticeTest(
+        latestAttempt,
+        testConfig,
+        (Number.isFinite(Date.parse(latestAttempt.completedAt)) ? Date.parse(latestAttempt.completedAt) : Date.now()) + 1
+      )
+    : null;
+
+  const launchTargetedPractice = () => {
+    if (!targetedPractice) {
+      setDoubtErr('No answer-key-backed questions are available for a targeted drill from this scorecard.');
+      return;
+    }
+    startCBTTest(targetedPractice);
+  };
 
   const toggleSolution = (qId: string) => {
     setExpandedSolutions((prev) => ({ ...prev, [qId]: !prev[qId] }));
@@ -108,6 +130,12 @@ export const TestResultView: React.FC = () => {
         <div className="mb-3 p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-200 text-xs flex items-start justify-between gap-3">
           <span>{doubtErr}</span>
           <button onClick={() => setDoubtErr(null)} className="text-rose-300 hover:text-white font-bold shrink-0">Dismiss</button>
+        </div>
+      )}
+      {latestAttempt.isSample && (
+        <div role="status" className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/35 text-xs text-purple-100">
+          <strong>Sample scorecard walkthrough — not your result.</strong>{' '}
+          It is not included in your test history, percentile, streak or analytics. Use it to explore insights, solutions and targeted practice.
         </div>
       )}
       {/* Top Banner: Scorecard Summary */}
@@ -224,6 +252,47 @@ export const TestResultView: React.FC = () => {
         </div>
       </div>
 
+      {/* Provider-independent completed-test analytics and next action. */}
+      <section className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4" aria-labelledby="completed-test-analytics-title">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div>
+            <h2 id="completed-test-analytics-title" className="text-sm font-bold text-white uppercase tracking-wide">
+              Completed-Test Analytics Summary
+            </h2>
+            <p className="mt-1 text-xs text-slate-300">{insights.summary}</p>
+          </div>
+          {!isParentViewer && targetedPractice && (
+            <button
+              type="button"
+              onClick={launchTargetedPractice}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black shadow-md"
+            >
+              <Play className="w-4 h-4 fill-current" />
+              Start Targeted Practice ({targetedPractice.questions.length} Q{targetedPractice.questions.length === 1 ? '' : 's'})
+            </button>
+          )}
+        </div>
+        <div className="grid sm:grid-cols-3 gap-3 text-xs">
+          <div className="rounded-lg bg-emerald-950/25 border border-emerald-500/25 p-3">
+            <span className="block text-[10px] uppercase tracking-wider font-bold text-emerald-400">Strongest section</span>
+            <p className="mt-1.5 text-slate-200 leading-relaxed">{insights.strongest}</p>
+          </div>
+          <div className="rounded-lg bg-rose-950/25 border border-rose-500/25 p-3">
+            <span className="block text-[10px] uppercase tracking-wider font-bold text-rose-400">First review priority</span>
+            <p className="mt-1.5 text-slate-200 leading-relaxed">{insights.priority}</p>
+          </div>
+          <div className="rounded-lg bg-blue-950/25 border border-blue-500/25 p-3">
+            <span className="block text-[10px] uppercase tracking-wider font-bold text-blue-400">Pacing</span>
+            <p className="mt-1.5 text-slate-200 leading-relaxed">{insights.pacing}</p>
+          </div>
+        </div>
+        {!testConfig && (
+          <p className="text-[11px] text-amber-300">
+            The original paper is not available on this device, so targeted question practice cannot be built from this attempt.
+          </p>
+        )}
+      </section>
+
       {/* AI Pro-Active Weakness Diagnostic Banner */}
       {latestAttempt.aiAnalysisError && !latestAttempt.aiAnalysis && (
         <div
@@ -294,13 +363,15 @@ export const TestResultView: React.FC = () => {
 
           {/* Quick AI Action Buttons */}
           <div className="flex flex-wrap items-center gap-2 pt-2">
-            <button
-              onClick={() => triggerAIQuickPrompt(`Generate a 5-question high yield quiz targeting: ${latestAttempt.aiAnalysis?.weakTopics?.join(', ') || 'my mistakes in this test'}`)}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Launch 1-Click AI Booster Practice on Mistakes</span>
-            </button>
+            {!isParentViewer && targetedPractice && (
+              <button
+                onClick={launchTargetedPractice}
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>Start Targeted Practice on Mistakes</span>
+              </button>
+            )}
             <button
               onClick={() => triggerAIQuickPrompt(`Give me a 1-page formula and trick revision sheet for ${latestAttempt.aiAnalysis?.weakTopics?.[0] || 'the topics I missed in this test'}`)}
               className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition"
