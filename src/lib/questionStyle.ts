@@ -191,8 +191,14 @@ export function styleForQuestion(text: string, hasImage = false): StyleProfile {
   return profile;
 }
 
-/** Extra note for a short question whose answer was clipped by its own budget. */
+/**
+ * One line for one fact: the reply stopped because of OUR budget, not because the model
+ * had nothing more to say. Both routes used to word this differently (and the constant
+ * here said nothing at all — it was exported and never imported), which is how a student
+ * ends up with two different instructions for getting the rest of an answer.
+ */
 export const TRUNCATION_HINT =
-  '\n\n↩︎ The answer hit its length limit for a question this size — ask for "full derivation" if you needed more.';
+  '↩︎ The answer hit its length limit for a question this size — it may stop mid-step. ' +
+  'Ask "continue from there" (or "full derivation") for the rest.';
 
 export default styleForQuestion;

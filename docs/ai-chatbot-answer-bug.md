@@ -388,9 +388,11 @@ only one of them had been hardened. So:
 
 ### Truncation and the budget
 
-A `finish_reason: length` reply now says so to the student ("may stop mid-step — ask
-'continue from that line'"), and `explain-question` got an explicit 3072-token budget with
-`temperature` 0.4 → 0.2 so the same question stops producing different steps on refresh.
+A `finish_reason: length` reply now says so to the student, through ONE shared line
+(`TRUNCATION_HINT` in `questionStyle.ts`) — both routes used to word the same event
+differently, which is how a student gets two different instructions for getting the rest
+of an answer. `explain-question` also got an explicit 3072-token budget with `temperature`
+0.4 → 0.2, so the same question stops producing different steps on every refresh.
 
 ## Deliberately NOT done (updated after pass 2)
 - `fallbackRoleReply()`'s ~25 canned topic branches still exist — now always labelled

@@ -73,4 +73,14 @@ describe('AI answer pipeline wiring', () => {
     expect(agreeIdx).toBeGreaterThan(-1);
     expect(skipIdx).toBe(-1);
   });
+  it('tells the student ONE thing when the answer is cut off', () => {
+    // The hint lives in `questionStyle.ts` and both routes import it; two hand-written
+    // variants meant a chat reply said "continue from there" while the same truncation
+    // in an explanation said "ask again", and only one of them was ever true.
+    expect(route).toContain('TRUNCATION_HINT');
+    expect(server.slice(server.indexOf("app.post('/api/ai/explain-question'"))).toMatch(
+      /explanationNote = result\.truncated \? TRUNCATION_HINT/
+    );
+    expect(read('src/lib/questionStyle.ts')).toContain('export const TRUNCATION_HINT');
+  });
 });

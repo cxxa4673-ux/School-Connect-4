@@ -53,7 +53,7 @@ import {
   subPartsModelNote,
 } from './src/lib/mathSanitize';
 import { normalizePhoneOtpChannel } from './src/lib/phoneOtpChannel';
-import { styleForQuestion } from './src/lib/questionStyle';
+import { styleForQuestion, TRUNCATION_HINT } from './src/lib/questionStyle';
 import { inputCleaningModelNote, notationStudentNote } from './src/lib/mathNotation';
 import {
   answerCheckStudentNote,
@@ -7052,11 +7052,7 @@ This particular question asks about something in the world that can change: give
         const caveat: string[] = [];
         if (check.verdict === 'mismatch') caveat.push(answerCheckStudentNote(check));
         if (cleanedInput.unrecognised.length) caveat.push(notationStudentNote(cleanedInput.unrecognised));
-        if (result.truncated) {
-          caveat.push(
-            'The answer hit its length limit and may stop mid-step — ask "continue from there" for the rest.'
-          );
-        }
+        if (result.truncated) caveat.push(TRUNCATION_HINT);
         if (check.verdict !== 'skip') {
           console.log(`[ai:chat] check=${check.verdict}${check.detail ? ` (${check.detail})` : ''}`);
         }
@@ -7769,9 +7765,7 @@ Provide JSON:
       label: 'explain-question',
     });
     if (!result) throw new Error('no AI provider could answer');
-    const explanationNote = result.truncated
-      ? 'The model hit its output limit, so this explanation is cut off part-way — ask again for the remaining steps.'
-      : undefined;
+    const explanationNote = result.truncated ? TRUNCATION_HINT : undefined;
 
     // Shape-guard (BUG-AI-1): garbage model output falls back to the same
     // general-technique block the no-provider path uses — never an empty {}.
