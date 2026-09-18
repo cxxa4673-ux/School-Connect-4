@@ -96,6 +96,26 @@ export const FlashcardStudio: React.FC = () => {
     return () => window.clearTimeout(t);
   }, [toast]);
 
+  // When the AI Mentor (or AI Study Tools) just saved a topic deck, land on it
+  // so the student sees study controls instead of "No cards in this deck yet".
+  useEffect(() => {
+    try {
+      const last = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('sc_last_ai_deck') : null;
+      if (!last) return;
+      const match = decks.find((d) => d.name === last) || flashcards.some((c) => c.deck === last);
+      if (match) {
+        setDeck(last);
+        setMode('study');
+        setIndex(0);
+        sessionStorage.removeItem('sc_last_ai_deck');
+      }
+    } catch {
+      /* ignore */
+    }
+    // Only re-check when decks change (new AI import).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [decks.length, flashcards.length]);
+
   const scoped = useMemo(() => {
     const q = query.trim().toLowerCase();
     return flashcards.filter((c) => {
@@ -137,7 +157,34 @@ export const FlashcardStudio: React.FC = () => {
     );
     if (key !== 'again') setSessionStats((s) => ({ done: s.done + 1, correct: s.correct + (key === 'hard' ? 0 : 1) }));
     setFlipped(false);
-    setIndex((i) => (queue.length <= 1 ? 0 : i + 1 >= queue.length ? 0 : i + 1));
+    // The graded card leaves the due queue (unless "again"), so keep the same
+    // index — the next card slides into this slot. Only wrap when we were on
+    // the last item of a multi-card queue.
+    setIndex((i) => {
+      if (key === 'again') return queue.length <= 1 ? 0 : i + 1 >= queue.length ? 0 : i + 1;
+      if (queue.length <= 1) return 0;
+      return i >= queue.length - 1 ? 0 : i;
+    });
+  };
+
+  /**
+   * Mark the current card mastered and advance the session in one step.
+   * Without the progress/index update, "Mark mastered → Next" left the UI on
+   * "Card 1 of 1 / 1 due / 0 reviewed" even though the flag flipped in storage.
+   */
+  const markCurrentMastered = () => {
+    if (!current) return;
+    const wasMastered = current.mastered;
+    toggleMastered(current.id);
+    if (!wasMastered) {
+      setSessionStats((s) => ({ done: s.done + 1, correct: s.correct + 1 }));
+      setNextReview('Marked mastered — removed from the due queue.');
+      setFlipped(false);
+      setIndex((i) => {
+        if (queue.length <= 1) return 0;
+        return i >= queue.length - 1 ? 0 : i;
+      });
+    }
   };
 
   // Keyboard flow: Space flips, 1-4 grade, arrows browse, U undoes.
@@ -400,6 +447,22 @@ export const FlashcardStudio: React.FC = () => {
               <p className="text-sm font-bold text-white">
                 {scoped.length === 0 ? 'No cards in this deck yet' : 'Queue cleared — nothing is due'}
               </p>
+              {/* Keep session progress visible after the last card is mastered/graded so
+                  "1 reviewed · 100% correct" and "0 due" are assertable on the page. */}
+              {sessionStats.done > 0 && (
+                <p className="text-[12px] text-slate-300 font-mono" data-testid="session-progress">
+                  <span>{sessionStats.done} reviewed</span>
+                  {' · '}
+                  <span className="text-emerald-300 font-bold">
+                    {Math.round((sessionStats.correct / sessionStats.done) * 100)}% correct
+                  </span>
+                  {' · '}
+                  <span className="text-amber-200">{totals.due} due</span>
+                </p>
+              )}
+              {scoped.length > 0 && totals.due === 0 && sessionStats.done === 0 && (
+                <p className="text-[11px] text-slate-400 font-mono">{totals.due} due</p>
+              )}
               <p className="text-[11px] text-slate-400 max-w-md mx-auto leading-relaxed">
                 {scoped.length === 0
                   ? 'Add a card above, import your bookmarks, or generate a topic deck with the AI.'
@@ -477,7 +540,7 @@ export const FlashcardStudio: React.FC = () => {
                     <ChevronLeft className="w-3.5 h-3.5" /> Prev
                   </button>
                   <div className="flex items-center gap-2">
-                    <button className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 disabled:opacity-40" onClick={() => toggleMastered(current.id)}>
+                    <button className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 disabled:opacity-40" onClick={markCurrentMastered} data-testid="mark-mastered">
                       <Check className="w-3.5 h-3.5 text-emerald-400" /> {current.mastered ? 'Unmark mastered' : 'Mark mastered'}
                     </button>
                     <button className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 disabled:opacity-40" onClick={() => undoLastReview()} disabled={!canUndo}>
@@ -492,7 +555,19 @@ export const FlashcardStudio: React.FC = () => {
                   </div>
                   <button
                     className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200"
-                    onClick={() => setIndex((i) => Math.min(queue.length - 1, i + 1))}
+                    data-testid="study-next"
+                    onClick={() => {
+                      // If the current card was just marked mastered it is already
+                      // out of the due queue; keep index stable so the next due
+                      // card slides in. Otherwise walk forward normally.
+                      if (current?.mastered) {
+                        setIndex((i) => (queue.length <= 1 ? 0 : Math.min(queue.length - 1, i)));
+                        setFlipped(false);
+                        return;
+                      }
+                      setIndex((i) => Math.min(queue.length - 1, i + 1));
+                      setFlipped(false);
+                    }}
                   >
                     Next <ChevronRight className="w-3.5 h-3.5" />
                   </button>
@@ -530,10 +605,18 @@ export const FlashcardStudio: React.FC = () => {
               disabled={isGenerating || !aiTopic.trim()}
               onClick={async () => {
                 setIsGenerating(true);
+                const topicName = aiTopic.trim();
                 try {
-                  const res = await generateCardsWithAI(aiTopic.trim(), draft.subject, aiTopic.trim());
+                  // Deck name is the topic so the new cards land in a named deck
+                  // the student can select immediately in Revision Hub.
+                  const res = await generateCardsWithAI(topicName, draft.subject, topicName);
                   setToast({ kind: res.ok ? 'ok' : 'err', text: res.message });
-                  if (res.ok) setAiTopic('');
+                  if (res.ok && res.added > 0) {
+                    setDeck(topicName);
+                    setMode('study');
+                    setIndex(0);
+                    setAiTopic('');
+                  }
                 } finally {
                   setIsGenerating(false);
                 }

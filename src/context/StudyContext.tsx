@@ -626,8 +626,31 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return true;
   }, [commitCards]);
 
+  /**
+   * Toggle the mastered flag. Marking mastered also pulls the card out of the
+   * due queue immediately (dueAt pushed a year out) so the studio's due count,
+   * progress bar and "Card X of Y" update on the same click — not only after a
+   * separate grade. Unmarking restores a due-now state so the card can re-enter
+   * the queue without waiting for a schedule rebuild.
+   */
   const toggleMastered = useCallback(
-    (id: string) => commitCards(flashcardsRef.current.map((c) => (c.id === id ? { ...c, mastered: !c.mastered } : c))),
+    (id: string) =>
+      commitCards(
+        flashcardsRef.current.map((c) => {
+          if (c.id !== id) return c;
+          const mastered = !c.mastered;
+          if (mastered) {
+            return {
+              ...c,
+              mastered: true,
+              dueAt: new Date(Date.now() + 365 * 86_400_000).toISOString(),
+              intervalDays: Math.max(c.intervalDays || 0, 30),
+              lastReviewedAt: nowIso(),
+            };
+          }
+          return { ...c, mastered: false, dueAt: null, intervalDays: 0 };
+        })
+      ),
     [commitCards]
   );
 
@@ -679,7 +702,9 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const generateCardsWithAI = useCallback<StudyContextType['generateCardsWithAI']>(
     async (topic, subject, deck) => {
-      const res = await generateStudyContent({ topic, subject, examType: currentExam, count: 8, kind: 'flashcards' });
+      // Default to 10 cards — matches the "10-card revision deck" students ask for
+      // in the mentor and Revision Hub AI generator.
+      const res = await generateStudyContent({ topic, subject, examType: currentExam, count: 10, kind: 'flashcards' });
       if (!res.ok) {
         return {
           ok: false,

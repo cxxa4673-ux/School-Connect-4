@@ -256,6 +256,15 @@ describe('FlashcardStudio', () => {
     expect(study.reviewFlashcard).toHaveBeenCalledWith(card.id, 'good');
   });
 
+  it('marks the current card mastered via the study toolbar', () => {
+    study.flashcards = [card];
+    study.decks = [{ name: 'Ray Optics', total: 1, due: 1 }];
+    study.dueCount = 1;
+    render(<FlashcardStudio />);
+    fireEvent.click(screen.getByTestId('mark-mastered'));
+    expect(study.toggleMastered).toHaveBeenCalledWith(card.id);
+  });
+
   it('lets a deck card be edited and deleted from Manage decks', () => {
     study.flashcards = [card];
     study.decks = [{ name: 'Ray Optics', total: 1, due: 1 }];
@@ -361,6 +370,28 @@ describe('MindMapView', () => {
     ];
     render(<MindMapView />);
     expect(screen.getByText('Ray Optics Map')).toBeTruthy();
+  });
+
+  it('selects a branch via the chip list (no SVG hit required)', () => {
+    study.mindMaps = [
+      {
+        id: 'mm1',
+        userId: 'u1',
+        title: 'Ray Optics Map',
+        subject: 'Physics',
+        nodes: [
+          { id: 'root', label: 'Central Node', parentId: null },
+          { id: 'b1', label: 'Branch 1', parentId: 'root' },
+          { id: 'b2', label: 'RenameTarget', parentId: 'root' },
+        ],
+        createdAt: iso(now),
+        updatedAt: iso(now),
+      },
+    ];
+    render(<MindMapView />);
+    fireEvent.click(screen.getByTestId('mm-chip-b1'));
+    expect(screen.getByTestId('mm-selected-label').textContent).toMatch(/Branch 1/i);
+    expect(screen.getByTestId('mm-rename-btn')).toBeTruthy();
   });
 });
 

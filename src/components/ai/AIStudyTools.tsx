@@ -233,13 +233,23 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
 function FlashcardsView({
   cards,
   onSave,
+  autoSavedCount,
+  autoSavedDeck,
+  onOpenDeck,
 }: {
   cards: StudyFlashcard[];
   onSave: (cards: StudyFlashcard[]) => number;
+  autoSavedCount?: number | null;
+  autoSavedDeck?: string | null;
+  onOpenDeck?: () => void;
 }) {
   const reduceMotion = useReducedMotion();
   const [flipped, setFlipped] = useState<Record<number, boolean>>({});
-  const [saved, setSaved] = useState<number | null>(null);
+  const [saved, setSaved] = useState<number | null>(autoSavedCount ?? null);
+
+  useEffect(() => {
+    if (typeof autoSavedCount === 'number') setSaved(autoSavedCount);
+  }, [autoSavedCount]);
 
   return (
     <div className="space-y-4">
@@ -284,18 +294,30 @@ function FlashcardsView({
       </StaggerList>
 
       <div className="flex flex-wrap items-center gap-2">
-        <AnimatedButton type="button" className={btnGhost} onClick={() => setSaved(onSave(cards))}>
-          <Layers className="w-3.5 h-3.5" /> Save all to my deck
-        </AnimatedButton>
+        {saved === null && (
+          <AnimatedButton type="button" className={btnGhost} onClick={() => setSaved(onSave(cards))}>
+            <Layers className="w-3.5 h-3.5" /> Save all to my deck
+          </AnimatedButton>
+        )}
         <AnimatePresence>
           {saved !== null && (
             <motion.span
               initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0 }}
-              className="text-xs text-emerald-300"
+              className="inline-flex flex-wrap items-center gap-2 text-xs text-emerald-300"
+              data-testid="flashcards-saved-banner"
             >
-              {saved} cards saved — Revise & Flashcards me dikhenge.
+              {saved} cards saved{autoSavedDeck ? ` to “${autoSavedDeck}”` : ''} — available in Revision Hub.
+              {onOpenDeck && (
+                <button
+                  type="button"
+                  onClick={onOpenDeck}
+                  className="rounded-full border border-emerald-500/40 bg-emerald-600/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-100 hover:bg-emerald-600/30"
+                >
+                  Open in Revision Hub
+                </button>
+              )}
             </motion.span>
           )}
         </AnimatePresence>
@@ -389,7 +411,7 @@ function saveHistory(userId: string | undefined, entries: HistoryEntry[]): Histo
 // Main component
 // ---------------------------------------------------------------------------
 export const AIStudyTools: React.FC = () => {
-  const { currentUser, syllabus, testAttempts, questions, childMirror, childDisplayName } = useApp();
+  const { currentUser, syllabus, testAttempts, questions, childMirror, childDisplayName, setCurrentView } = useApp();
   const { addFlashcard } = useStudy();
   const reduceMotion = useReducedMotion();
 
@@ -425,6 +447,9 @@ export const AIStudyTools: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [history, setHistory] = useState<HistoryEntry[]>(() => loadHistory(userId));
+  /** How many cards were auto-saved into the Revision Hub for the latest result. */
+  const [autoSavedCount, setAutoSavedCount] = useState<number | null>(null);
+  const [autoSavedDeck, setAutoSavedDeck] = useState<string | null>(null);
 
   const tool = studyToolMeta(toolId);
 
@@ -553,6 +578,8 @@ export const AIStudyTools: React.FC = () => {
     setError(null);
     setResult(null);
     setCopied(false);
+    setAutoSavedCount(null);
+    setAutoSavedDeck(null);
     try {
       const data = await runStudyTool({
         task: toolId,
@@ -563,6 +590,12 @@ export const AIStudyTools: React.FC = () => {
         count: tool.countable ? count : undefined,
       }, { signal: controller.signal });
       setResult(data);
+      // Persist flashcard decks into Revision Hub immediately — previously the
+      // AI panel only rendered cards and required a separate "Save all" click,
+      // so generated decks never appeared in the study workspace.
+      if (data.kind === 'flashcards' && Array.isArray(data.flashcards) && data.flashcards.length > 0) {
+        saveCards(data.flashcards, topic.trim().slice(0, 60) || 'AI Study Tools');
+      }
       const entry: HistoryEntry = {
         id: `${Date.now()}`,
         task: toolId,
@@ -680,19 +713,32 @@ export const AIStudyTools: React.FC = () => {
     }
   }, [audioUrl]);
 
-  const saveCards = (cards: StudyFlashcard[]): number => {
+  const saveCards = (cards: StudyFlashcard[], deckName?: string): number => {
+    const deck = (deckName || topic.trim() || 'AI Study Tools').slice(0, 60);
     let added = 0;
     cards.forEach((card) => {
       const created = addFlashcard({
         front: card.front,
         back: card.back,
         formula: card.formula,
-        deck: topic.trim().slice(0, 60) || 'AI Study Tools',
+        deck,
         subject: toFlashcardSubject(subject),
         difficulty: card.difficulty,
       });
       if (created) added += 1;
     });
+    if (added > 0) {
+      setAutoSavedCount(added);
+      setAutoSavedDeck(deck);
+      // Remember which deck the student should open in Revision Hub.
+      try {
+        if (typeof sessionStorage !== 'undefined') {
+          sessionStorage.setItem('sc_last_ai_deck', deck);
+        }
+      } catch {
+        /* ignore */
+      }
+    }
     return added;
   };
 
@@ -1184,7 +1230,21 @@ export const AIStudyTools: React.FC = () => {
             {result.kind === 'quiz' && result.questions ? (
               <QuizView key={`${result.task}-${topic}`} questions={result.questions} />
             ) : result.kind === 'flashcards' && result.flashcards ? (
-              <FlashcardsView key={`${result.task}-${topic}`} cards={result.flashcards} onSave={saveCards} />
+              <FlashcardsView
+                key={`${result.task}-${topic}`}
+                cards={result.flashcards}
+                onSave={saveCards}
+                autoSavedCount={autoSavedCount}
+                autoSavedDeck={autoSavedDeck}
+                onOpenDeck={() => {
+                  try {
+                    if (autoSavedDeck) sessionStorage.setItem('sc_last_ai_deck', autoSavedDeck);
+                  } catch {
+                    /* ignore */
+                  }
+                  setCurrentView?.('revise');
+                }}
+              />
             ) : (
               <StudyMarkdown text={result.text || ''} />
             )}

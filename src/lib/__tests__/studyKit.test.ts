@@ -84,6 +84,17 @@ describe('due queue', () => {
     // studyQueue orders (newest-first, then soonest due); the caller filters to due.
     expect(studyQueue([later, overdue, fresh], now).map((c) => c.id)).toEqual(['none', 'old', 'later']);
   });
+
+  it('never treats a mastered card as due, even with a past dueAt', () => {
+    const now = new Date('2026-03-01T10:00:00.000Z');
+    const mastered = card({
+      id: 'done',
+      mastered: true,
+      dueAt: new Date(now.getTime() - DAY).toISOString(),
+    });
+    expect(isDue(mastered, now)).toBe(false);
+    expect(studyQueue([mastered], now)).toEqual([]);
+  });
 });
 
 const session = (day: string, minutes: number, hour: number, over: Partial<StudySession> = {}): StudySession => ({

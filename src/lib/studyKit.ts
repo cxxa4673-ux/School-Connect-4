@@ -130,15 +130,20 @@ export function scheduleCard(
   };
 }
 
-/** True when a card is absent a due date or the due date has passed. */
-export function isDue(card: Pick<Flashcard, 'dueAt'>, now: Date = new Date()): boolean {
+/**
+ * True when a card belongs in today's study queue.
+ * Mastered cards are never due — marking mastered is an explicit "done with this"
+ * signal and must drop the card from the queue and the due counters immediately.
+ */
+export function isDue(card: Pick<Flashcard, 'dueAt' | 'mastered'>, now: Date = new Date()): boolean {
+  if (card.mastered) return false;
   if (!card.dueAt) return true;
   const t = new Date(card.dueAt).getTime();
   return Number.isNaN(t) ? true : t <= now.getTime();
 }
 
 /** Split a deck into what is studyable now vs. what is scheduled for later. */
-export function partitionDeck<T extends Pick<Flashcard, 'dueAt'>>(cards: T[], now: Date = new Date()) {
+export function partitionDeck<T extends Pick<Flashcard, 'dueAt' | 'mastered'>>(cards: T[], now: Date = new Date()) {
   const due: T[] = [];
   const later: T[] = [];
   for (const c of cards) (isDue(c, now) ? due : later).push(c);
@@ -147,11 +152,12 @@ export function partitionDeck<T extends Pick<Flashcard, 'dueAt'>>(cards: T[], no
 
 /**
  * A deterministic starter order: brand-new cards first (they teach nothing to
- * wait for), then by soonest due date.
+ * wait for), then by soonest due date. Mastered cards are excluded.
  */
-export function studyQueue<T extends Pick<Flashcard, 'dueAt' | 'createdAt'>>(cards: T[], now: Date = new Date()): T[] {
-  const fresh = cards.filter((c) => !c.dueAt);
-  const review = cards
+export function studyQueue<T extends Pick<Flashcard, 'dueAt' | 'createdAt' | 'mastered'>>(cards: T[], now: Date = new Date()): T[] {
+  const studyable = cards.filter((c) => !c.mastered);
+  const fresh = studyable.filter((c) => !c.dueAt);
+  const review = studyable
     .filter((c) => !!c.dueAt)
     .sort((a, b) => new Date(a.dueAt!).getTime() - new Date(b.dueAt!).getTime());
   void now;

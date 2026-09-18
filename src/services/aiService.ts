@@ -199,6 +199,7 @@ export async function sendAIChatMessage(
   check?: 'agree' | 'mismatch' | 'skip';
   weakness?: Array<{ label: string; howMany: number; example?: string; from?: string }>;
   weaknessKind?: 'linked' | 'pattern';
+  suggestedActions?: Array<{ label: string; action: string }>;
 }> {
   const history = Array.isArray(messages) ? messages : [];
   const last = history[history.length - 1];
@@ -229,6 +230,7 @@ export async function sendAIChatMessage(
     check?: 'agree' | 'mismatch' | 'skip';
     tail?: Array<{ label: string; howMany: number; example?: string; from?: string }>;
     weaknessKind?: 'linked' | 'pattern';
+    suggestedActions?: Array<{ label?: string; action?: string }>;
   }>(
     '/api/ai/chat',
     body
@@ -238,6 +240,11 @@ export async function sendAIChatMessage(
   }
   // `source`/`note` come back with the text on purpose: a canned offline reply
   // must be visibly canned in the transcript, not just readable in the raw text.
+  const suggestedActions = Array.isArray(data.suggestedActions)
+    ? data.suggestedActions
+        .filter((a): a is { label: string; action: string } => !!a && typeof a.label === 'string' && typeof a.action === 'string')
+        .slice(0, 6)
+    : undefined;
   return {
     text: data.reply,
     source: data.source,
@@ -250,6 +257,7 @@ export async function sendAIChatMessage(
     // `weaknessKind` with no list behind it would render a label for nothing.
     weaknessKind:
       Array.isArray(data.tail) && data.tail.length ? (data.weaknessKind === 'pattern' ? 'pattern' : 'linked') : undefined,
+    suggestedActions,
   };
 }
 
