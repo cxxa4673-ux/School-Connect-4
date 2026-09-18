@@ -5,6 +5,7 @@ import { explainQuestionAI, QuestionExplanationResponse } from '../../services/a
 import { authorizedFetch, explainAuthFailure } from '../../services/serverAuth';
 import { serverDataPlaneAvailable } from '../../lib/config';
 import { RichText } from '../../utils/mathRenderer';
+import { AiAnswerBody } from '../../utils/richBlocks';
 import { Search, CircleCheck as CheckCircle2, Circle as XCircle, Bookmark, Sparkles, BookOpen } from 'lucide-react';
 
 export const PYQExplorer: React.FC = () => {
@@ -475,9 +476,12 @@ export const PYQExplorer: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="whitespace-pre-line leading-relaxed font-sans text-slate-200">
+                  <div className="leading-relaxed font-sans text-slate-200">
                     {explanation ? (
-                      <RichText text={explanation} />
+                      // The shared AI-answer renderer, not a one-line <RichText>: a
+                      // written solution arrives with headings, steps and `$$` blocks,
+                      // and this panel was the surface still showing them raw.
+                      <AiAnswerBody text={explanation} tone="dark" />
                     ) : (
                       <span className="text-slate-400">No written solution is available for this question yet.</span>
                     )}

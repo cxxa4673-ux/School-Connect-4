@@ -37,6 +37,12 @@ pnpm-debug.log*
 .vscode/
 server-build/
 
+# Generated docs artifact: the AI answer-formatting before/after page.
+# Regenerate any time with `npm run preview:ai-formatting` (see
+# docs/AI_ANSWER_FORMATTING.md). Kept out of git because it inlines the full
+# Tailwind + KaTeX CSS (~120 KB) and changes on every renderer tweak.
+docs/ai-answer-formatting-preview.html
+
 # PDFs exported by in-app report buttons (sweep tests trigger real exports)
 /*_progress_report_*.pdf
 /*_test_result_*.pdf

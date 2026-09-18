@@ -94,9 +94,10 @@ const PROFILES: Record<QuestionStyle, StyleProfile> = {
     temperature: 0.15,
     brief: false,
     guidance:
-      'This is a problem to be SOLVED. Answer every part that was actually sent, in order, each under its own "(x)" heading. ' +
-      'For each part: restate the given relation in one line, derive, then end with the final answer on its own line as ' +
-      '`**Answer: <value>**`. Before writing that final line, substitute your result back into the original relation (or check ' +
+      'This is a problem to be SOLVED. Answer every part that was actually sent, in order, each under its own `### (x)` heading. ' +
+      'For each part: restate the given relation in one line, derive it as numbered steps, then end with the final answer on its own line as ' +
+      '`**Answer: <value>**` (add `\\boxed{...}` around the value when it is a single expression — it renders as a highlighted answer box). ' +
+      'Before writing that final line, substitute your result back into the original relation (or check ' +
       'the sign, units, range and a boundary case) and if the check fails, say so and give the closest defensible answer with ' +
       'the reason — never print a number that failed your own check. If a value, option or part of the statement is missing or ' +
       'unreadable, write "cannot solve: <what is missing>" for that part instead of choosing a plausible question to solve.',

@@ -3,7 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { sendAIChatMessage, ChatImagePayload } from '../../services/aiService';
 import { AIChatMessage, ExamType } from '../../types';
 import { CleanMessageContent } from '../../utils/cleanFormatter';
-import { plainMath } from '../../utils/mathRenderer';
+import { plainMath, renderRichText } from '../../utils/mathRenderer';
 import {
   Sparkles,
   X,
@@ -1225,7 +1225,12 @@ export const ConnectAIAssistant: React.FC = () => {
                         </div>
 
                         <div
-                          className={`p-3.5 rounded-2xl max-w-[85%] space-y-2 shadow-sm ${
+                          // The tutor's bubble is wider than the student's: a worked
+                          // solution with a table or a display equation needs the room,
+                          // and the answer is what the student came for.
+                          className={`p-3.5 rounded-2xl space-y-2 shadow-sm ${
+                            isUser ? 'max-w-[85%]' : 'max-w-[93%] w-full'
+                          } ${
                             isUser
                               ? 'bg-[#20a3ba] text-white rounded-tr-none shadow-cyan-600/20'
                               : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-tl-none'
@@ -1321,7 +1326,15 @@ export const ConnectAIAssistant: React.FC = () => {
                           )}
 
                           <div className="select-text font-normal leading-relaxed text-xs sm:text-sm" data-ai-source={msg.source || undefined}>
-                            <CleanMessageContent text={msg.text} />
+                            {isUser ? (
+                              // The student's own words stay their own words: inline
+                              // maths they typed still renders, but their text is not
+                              // re-shaped into headings and answer cards — the block
+                              // renderer is for what the MODEL wrote.
+                              <p className="whitespace-pre-wrap break-words">{renderRichText(msg.text)}</p>
+                            ) : (
+                              <CleanMessageContent text={msg.text} />
+                            )}
                           </div>
 
                           {!isUser && (msg.suggestedActions?.length ?? 0) > 0 && (

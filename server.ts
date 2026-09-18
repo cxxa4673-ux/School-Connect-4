@@ -64,6 +64,7 @@ import {
 import { normalizeNotation } from './src/lib/mathNotation';
 import { buildWeaknessTail } from './src/lib/answerTail';
 import { isFactLookup } from './src/lib/answerPolicy';
+import { PRESENTATION_CONTRACT } from './src/lib/answerPresentation';
 import helmet from 'helmet';
 import {
   ApiError,
@@ -7055,6 +7056,12 @@ Answer hygiene (applies to every reply you write):
 3. Never state a name, holder, result, price or date as a CURRENT fact: your training has a cutoff and there is no search tool on this request. If the question asks what is true right now (who holds an office, who won, what the latest list is), answer with what you were trained on tagged "as of my last training — verify with a news source", or say you cannot confirm it. An honest "I cannot confirm who holds that office right now" always beats a confident wrong name, because a wrong name inside a neat answer is what a student memorises.
 4. Stay a mentor, not a news anchor: for a pure general-knowledge question with no exam link, answer it briefly and accurately in plain words, without forcing JEE/NEET framing, "high-yield tips", "how this helps your preparation" or subject pitches onto it. A one-line question deserves a one-line answer; padding is an error, not politeness.`;
 
+        // The shared formatting contract: every role gets it, because the same "wall
+        // of text" complaint applies to a teacher's DPP and a parent's report as much
+        // as to a student's doubt. It lives in src/lib/answerPresentation.ts so the
+        // markers it promises stay in step with what utils/richBlocks.tsx renders.
+        systemInstruction += `\n\n${PRESENTATION_CONTRACT}`;
+
         const tailBlock =
           weakness.tailInstruction ||
           weakness.recurringInstruction ||
@@ -7369,7 +7376,7 @@ Score: ${score}/${maxScore} (${accuracy}% accuracy)
 Subject breakdown: ${JSON.stringify(subjectScores)}
 Incorrect Questions Data: ${JSON.stringify(incorrectDetails)}
 
-Use LaTeX between single dollar signs ($...$) for any formulas in the string fields.
+Use LaTeX between single dollar signs ($...$) for any formulas in the string fields. Write each formula once — do not repeat it in plain text next to the LaTeX (the chat shows the LaTeX, so a copy reads as y=f(x)y=f(x)).
 
 Provide a structured JSON response with:
 1. "weakTopics": list of 3-4 specific micro-topics where student lost marks.
@@ -7846,7 +7853,7 @@ Correct Answer: Option ${correctOption + 1} (${options[correctOption] || ''})${q
 
 ${questionGarbled ? 'The question text arrived corrupted from a PDF. Restate it in your own words in `intuition` as the first sentence, and if a symbol is still unreadable say so there instead of inventing a standard version of this question.' : ''}
 
-Use LaTeX between single dollar signs ($...$) for every formula, equation, unit and chemical symbol in the string fields.
+Use LaTeX between single dollar signs ($...$) for every formula, equation, unit and chemical symbol in the string fields. Write each formula once — do not repeat it in plain text next to the LaTeX (the chat shows the LaTeX, so a copy reads as y=f(x)y=f(x)).
 
 Provide JSON:
 {
