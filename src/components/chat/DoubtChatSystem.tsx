@@ -214,6 +214,7 @@ export const DoubtChatSystem: React.FC = () => {
     typingPeers,
     onlineUserIds,
     setPresenceChannel,
+    setCurrentView,
   } = useApp();
 
   // Real audio/video calling (WebRTC + supabase/migrations/025_voice_calls.sql).
@@ -1388,7 +1389,7 @@ export const DoubtChatSystem: React.FC = () => {
                         onClick={openClassmatePicker}
                         className="px-3 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-xl"
                       >
-                        Add a Classmate by Unique ID
+                        Find a Classmate
                       </button>
                     )}
                     {(studentTab === 'all' || studentTab === 'teachers') && (
@@ -1397,11 +1398,14 @@ export const DoubtChatSystem: React.FC = () => {
                         onClick={openTeacherPicker}
                         className="px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-xl"
                       >
-                        Add a Teacher by Unique ID
+                        Find a Teacher
                       </button>
                     )}
                     {studentTab === 'groups' && (
-                      <p className="text-[11px] text-slate-400">Join a study group first, then open its group chat here.</p>
+                      <button type="button" onClick={() => setCurrentView('study-groups')}
+                        className="px-3 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-xl">
+                        Browse or create study groups
+                      </button>
                     )}
                     {studentTab === 'family' && (
                       <p className="text-[11px] text-slate-400">Link a parent account before starting a family chat.</p>
@@ -2692,7 +2696,7 @@ export const DoubtChatSystem: React.FC = () => {
             // addTeacherChatByUniqueId resolves the exact selected teacher and is
             // role-agnostic, so it serves the student path correctly.
             if (currentUser.role === 'student') {
-              void addTeacherChatByUniqueId(teacher.schoolConnectId);
+              return addTeacherChatByUniqueId(teacher.schoolConnectId);
             } else {
               openChatWithTeacherForParent(teacher);
             }

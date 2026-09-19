@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   ResponsiveContainer,
   AreaChart,
@@ -32,7 +32,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { fetchCollection } from '../../services/dataService';
+import { fetchCollection, getCollectionError } from '../../services/dataService';
 import { getScopedQueryFilter, filterScopedAttempts } from '../../lib/userScope';
 import { TestAttempt } from '../../types';
 import { isDevPanelEnabled } from '../../lib/devPanel';
@@ -46,26 +46,45 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [remoteAttempts, setRemoteAttempts] = useState<TestAttempt[] | null>(null);
 
-  // Manual refresh that pulls fresh attempts straight from Supabase
+  const refreshController = useRef<AbortController | null>(null);
+  const [refreshError, setRefreshError] = useState<string | null>(null);
+  useEffect(() => {
+    setRemoteAttempts(null);
+    setRefreshError(null);
+    setIsRefreshing(false);
+    return () => { refreshController.current?.abort(); refreshController.current = null; };
+  }, [currentUser.id]);
+
+  // Manual refresh is bounded and cannot update a different account.
   const handleRefreshData = async () => {
+    refreshController.current?.abort();
+    const controller = new AbortController();
+    refreshController.current = controller;
+    const timer = window.setTimeout(() => controller.abort(), 8000);
     setIsRefreshing(true);
+    setRefreshError(null);
     try {
       const attemptFilter = getScopedQueryFilter('testAttempts', currentUser);
-      const rawDb = await fetchCollection<TestAttempt>('testAttempts', attemptFilter);
+      const rawDb = await fetchCollection<TestAttempt>('testAttempts', attemptFilter, controller.signal);
+      if (refreshController.current !== controller) return;
+      if (getCollectionError('test_attempts')) throw new Error('Could not refresh results. Showing saved attempts; please retry.');
       if (rawDb && rawDb.length > 0) {
         const scoped = filterScopedAttempts(rawDb, currentUser);
         setRemoteAttempts(scoped);
       }
     } catch (err) {
-      console.warn('[PerformanceTrendsAnalytics] Supabase fetch error:', err);
+      if (refreshController.current === controller) setRefreshError('Could not refresh results. Showing saved attempts; please retry.');
     } finally {
-      setIsRefreshing(false);
+      window.clearTimeout(timer);
+      if (refreshController.current === controller) setIsRefreshing(false);
     }
   };
 
-  // Active attempts pool: prefer freshly refreshed Supabase records if retrieved, otherwise use context
+  // Merge refreshed records with shared state, retaining attempts submitted after the refresh.
   const activeAttempts = useMemo(() => {
-    const source = remoteAttempts !== null ? remoteAttempts : testAttempts;
+    const merged = new Map((remoteAttempts || []).map((row) => [row.id, row]));
+    for (const row of testAttempts) merged.set(row.id, row);
+    const source = [...merged.values()];
     // Sort chronologically ascending (oldest to newest) for trends visualization
     return [...source].sort(
       (a, b) => new Date(a.completedAt).getTime() - new Date(b.completedAt).getTime()
@@ -308,6 +327,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
             <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-blue-400' : ''}`} />
             <span className="hidden xs:inline">{isRefreshing ? 'Syncing...' : 'Sync Data'}</span>
           </button>
+          {refreshError && <p role="alert" className="text-xs text-rose-300">{refreshError}</p>}
 
           {/* Time range selector */}
           <div className="flex items-center bg-slate-950/80 p-0.5 rounded-lg border border-slate-800 text-xs font-medium">

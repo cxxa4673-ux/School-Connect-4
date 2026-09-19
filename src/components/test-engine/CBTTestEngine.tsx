@@ -2,7 +2,6 @@ import { AccessibleDialog } from '../ui/AccessibleDialog';
 import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, QuestionResponse, TestAttempt, SubjectName } from '../../types';
-import { getWeaknessAnalysis } from '../../services/aiService';
 import { authorizedFetch, explainAuthFailure } from '../../services/serverAuth';
 import { serverDataPlaneAvailable } from '../../lib/config';
 import confetti from 'canvas-confetti';
@@ -477,21 +476,22 @@ export const CBTTestEngine: React.FC = () => {
         // correctness + the solution snapshot for the review screen. Without
         // this the review recomputes from stripped questions and shows
         // everything red in Supabase mode.
-        const perQ: Record<string, boolean> = r.perQuestionCorrectness || {};
+        const perQ: Record<string, boolean | { isCorrect: boolean }> = r.perQuestionCorrectness || {};
         const solutions: Record<string, { correctOptionIndex?: number | null; numericalAnswer?: number | null; explanation?: string | null }> = r.solutions || {};
         const mergedResponses: typeof responses = {};
         for (const [qid, resp] of Object.entries(responses)) {
           const sol = solutions[qid];
           mergedResponses[qid] = {
             ...resp,
-            isCorrect: perQ[qid],
+            isCorrect: typeof perQ[qid] === 'boolean' ? perQ[qid] as boolean : (perQ[qid] as { isCorrect: boolean } | undefined)?.isCorrect,
+            questionSnapshot: activeTest.questions.find((q) => q.id === qid),
             correctOptionIndex: sol?.correctOptionIndex ?? undefined,
             correctNumericalAnswer: sol?.numericalAnswer ?? undefined,
             explanation: sol?.explanation ?? undefined,
           };
         }
         const fullAttempt: TestAttempt = {
-          id: `attempt_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
+          id: r.attemptId || `attempt_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
           testId: activeTest.id,
           testTitle: activeTest.title,
           userId: currentUser.id,
@@ -515,7 +515,7 @@ export const CBTTestEngine: React.FC = () => {
           percentile: r.percentile,
           timeSpentSeconds: Math.max(0, activeTest.durationMinutes * 60 - secondsRemaining),
           subjectScores: r.subjectScores,
-          questionResponses: mergedResponses,
+          questionResponses: r.questionResponses || mergedResponses,
         } as TestAttempt;
         if (r.accuracy >= 70) { try { confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } }); } catch {} }
         submitTestAttempt(fullAttempt);
@@ -653,24 +653,15 @@ export const CBTTestEngine: React.FC = () => {
       incorrectDetails,
     };
 
-    // Auto-run AI weakness diagnostic. Submitting must never depend on it, but
-    // the reason is kept so the result screen can say why it is missing.
-    let aiDiagnostic;
-    let aiDiagnosticError: string | undefined = undefined;
-    try {
-      aiDiagnostic = await getWeaknessAnalysis({ ...partialAttempt, ...({ incorrectDetails } as any) }, currentUser);
-    } catch (e) {
-      aiDiagnosticError = String((e as Error)?.message || e || 'unknown error');
-      console.warn('AI diagnostic during submit:', aiDiagnosticError);
-    }
-
+    // A scorecard is durable before any optional AI work. A slow/unavailable
+    // provider must never prevent finishing a test or creating its history row.
     const fullAttempt: TestAttempt = {
       ...(partialAttempt as TestAttempt),
       id: `attempt_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
-      aiAnalysis: aiDiagnostic,
-      aiAnalysisError: aiDiagnosticError,
+      questionResponses: Object.fromEntries(activeTest.questions.map((question) => [question.id, {
+        ...responses[question.id], questionSnapshot: question,
+      }])),
     };
-
     submitTestAttempt(fullAttempt);
 
     // Test complete — clear the in-progress localStorage key.
@@ -1028,7 +1019,7 @@ export const CBTTestEngine: React.FC = () => {
                 onClick={handleSubmitTest}
                 className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md transition disabled:opacity-50"
               >
-                {isSubmitting ? 'Evaluating with AI...' : 'Yes, Submit Test Now'}
+                {isSubmitting ? 'Saving results...' : 'Yes, Submit Test Now'}
               </button>
             </div>
           </AccessibleDialog>

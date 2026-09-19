@@ -4,6 +4,7 @@ import fs from 'fs';
 import os from 'os';
 import { execFile } from 'child_process';
 import crypto from 'crypto';
+import { submittedResponses } from './src/server/submittedResponses';
 import { createRequire } from 'module';
 import rateLimit, { ipKeyGenerator, type Store, type ClientRateLimitInfo } from 'express-rate-limit';
 import cors from 'cors';
@@ -5687,14 +5688,14 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
     const startedAtMs = Date.parse(String(req.body?.startedAt || ''));
     let timeLimitSeconds: number | null = null;
     let overtime = false;
-    let testMeta: { duration_minutes?: unknown; marks_per_question?: unknown; negative_marks?: unknown; } | null = null;
+    let testMeta: { title?: string; target_exam?: string; duration_minutes?: unknown; marks_per_question?: unknown; negative_marks?: unknown; } | null = null;
     try {
       const { data: testRow } = await supabase
         .from('tests')
-        .select('id,duration_minutes,marks_per_question,negative_marks')
+        .select('id,title,target_exam,duration_minutes,marks_per_question,negative_marks')
         .eq('id', testId)
         .maybeSingle();
-      testMeta = (testRow as { duration_minutes?: unknown; marks_per_question?: unknown; negative_marks?: unknown } | null) || null;
+      testMeta = (testRow as { title?: string; target_exam?: string; duration_minutes?: unknown; marks_per_question?: unknown; negative_marks?: unknown } | null) || null;
       const durationMin = Number(testMeta?.duration_minutes);
       if (Number.isFinite(durationMin) && durationMin > 0) {
         timeLimitSeconds = Math.round(durationMin * 60);
@@ -5710,7 +5711,7 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
     // Fetch the full answer key SERVER-SIDE only. The anon key cannot read these
     // columns (migration 004 revokes them), which is exactly why this endpoint
     // requires the service-role key.
-    const { data: qRows, error: qErr } = await supabase.from('questions').select('id,subject,question_type,correct_option_index,numerical_answer,numerical_tolerance,explanation,marks,negative_marks').eq('test_id', testId);
+    const { data: qRows, error: qErr } = await supabase.from('questions').select('id,subject,chapter,topic,question_text,question_type,exam_type,year,options,correct_option_index,numerical_answer,numerical_tolerance,explanation,difficulty,formula_used,key_concept').eq('test_id', testId);
     if (qErr) {
       console.error('[Test Submit] answer key fetch failed:', qErr.message);
       return res.status(503).json({
@@ -5803,14 +5804,12 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
     // instead of a fake formula number.
     let percentile: number | null = null;
     try {
-      const { data: peerRows } = await supabase
-        .from('test_attempts')
-        .select('score')
-        .eq('test_id', testId);
-      const peerScores = (peerRows || []).map((r: any) => Number(r?.score)).filter((n: number) => !Number.isNaN(n));
-      if (peerScores.length >= 2) {
-        const below = peerScores.filter((s: number) => s < score).length;
-        percentile = Math.round((below / peerScores.length) * 1000) / 10;
+      const [totalPeers, lowerPeers] = await Promise.all([
+        supabase.from('test_attempts').select('id', { count: 'exact', head: true }).eq('test_id', testId),
+        supabase.from('test_attempts').select('id', { count: 'exact', head: true }).eq('test_id', testId).lt('score', score),
+      ]);
+      if (!totalPeers.error && !lowerPeers.error && (totalPeers.count || 0) >= 2) {
+        percentile = Math.round(((lowerPeers.count || 0) / totalPeers.count!) * 1000) / 10;
       }
     } catch {
       // If we can't read peers, leave percentile null (honest fallback).
@@ -5828,9 +5827,38 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
         explanation: typeof ans.explanation === 'string' ? ans.explanation : null,
       };
     }
+    // Evaluation and persistence are one server operation. Previously success
+    // depended on a later browser effect, which could be lost on navigation.
+    const userId = String((req as Request & { user?: { id?: string } }).user?.id || '');
+    const completedAt = new Date().toISOString();
+    const startedAt = Number.isFinite(startedAtMs) ? new Date(startedAtMs).toISOString() : completedAt;
+    // Stable across retries of the same sitting, scoped to the authenticated user.
+    const attemptId = `attempt_${crypto.createHash('sha256').update(`${userId}:${testId}:${startedAt}`).digest('hex').slice(0, 32)}`;
+    const { data: profile, error: profileError } = await supabase.from('profiles')
+      .select('name,school_connect_id,institution_id').eq('id', userId).maybeSingle();
+    if (profileError || !profile) {
+      return res.status(503).json({ evaluated: false, code: 'ATTEMPT_SAVE_FAILED', message: 'Your profile could not be loaded. Your answers are kept on this device; please retry.' });
+    }
+    const questionResponses = submittedResponses(qRows, responses, perQuestion);
+    const { error: saveError } = await supabase.from('test_attempts').upsert({
+      id: attemptId, test_id: testId, test_title: testMeta?.title || 'Completed test',
+      user_id: userId, user_name: profile.name, user_school_connect_id: profile.school_connect_id,
+      institution_id: profile.institution_id, target_exam: testMeta?.target_exam || 'JEE Main',
+      started_at: startedAt, completed_at: completedAt,
+      total_questions: totalQuestions, attempted_questions: attempted,
+      correct_answers: correct, incorrect_answers: incorrect, unattempted,
+      score, max_score: maxScore, accuracy, percentile, subject_scores: subjectScores,
+      time_spent_seconds: Math.max(0, Math.round((Date.parse(completedAt) - Date.parse(startedAt)) / 1000)),
+      question_responses: questionResponses,
+    }, { onConflict: 'id' });
+    if (saveError) {
+      console.error('[Test Submit] attempt save failed:', saveError.message);
+      return res.status(503).json({ evaluated: false, code: 'ATTEMPT_SAVE_FAILED', message: 'Results could not be saved. Your answers are kept on this device; please retry.' });
+    }
     res.json({
       evaluated: true,
       result: {
+        attemptId, questionResponses,
         totalQuestions, attemptedQuestions: attempted, correctAnswers: correct,
         incorrectAnswers: incorrect, unattempted, score, maxScore, accuracy, percentile,
         subjectScores, perQuestionCorrectness: perQuestion, solutions,

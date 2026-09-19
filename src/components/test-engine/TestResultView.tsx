@@ -78,7 +78,10 @@ export const TestResultView: React.FC = () => {
   const testConfig =
     tests.find((t) => t.id === latestAttempt.testId) ||
     (latestAttempt.isSample && latestAttempt.testId === SAMPLE_SCORECARD_TEST.id ? SAMPLE_SCORECARD_TEST : undefined);
-  const questions = testConfig?.questions || [];
+  // History must survive deleted/unloaded papers and ephemeral practice sets.
+  const snapshots = Object.values(latestAttempt.questionResponses || {})
+    .map((response) => response.questionSnapshot).filter((q): q is NonNullable<typeof q> => Boolean(q));
+  const questions = snapshots.length ? snapshots : testConfig?.questions || [];
   const insights = deriveScorecardInsights(latestAttempt);
   const targetedPractice = testConfig
     ? buildTargetedPracticeTest(
@@ -286,7 +289,7 @@ export const TestResultView: React.FC = () => {
             <p className="mt-1.5 text-slate-200 leading-relaxed">{insights.pacing}</p>
           </div>
         </div>
-        {!testConfig && (
+        {!testConfig && questions.length === 0 && (
           <p className="text-[11px] text-amber-300">
             The original paper is not available on this device, so targeted question practice cannot be built from this attempt.
           </p>
@@ -449,7 +452,7 @@ export const TestResultView: React.FC = () => {
         </div>
 
         {/* Questions Render */}
-        {!testConfig && (
+        {!testConfig && questions.length === 0 && (
           <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/30 text-xs text-amber-200 flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>The question paper for “{latestAttempt.testTitle}” is not available on this device, so per-question review is hidden. Your score summary above is still correct.</span>

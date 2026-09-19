@@ -39,6 +39,7 @@ const btnGhost =
 export const StudyGroupsView: React.FC = () => {
   const {
     studyGroups,
+    discoverableGroups,
     createGroup,
     joinGroupByCode,
     leaveGroup,
@@ -59,15 +60,15 @@ export const StudyGroupsView: React.FC = () => {
 
   const groupsWithChannel = useMemo(
     () =>
-      studyGroups.map((g) => {
+      (tab === 'browse' ? discoverableGroups : studyGroups).map((g) => {
         const channel = g.channelId ? channels.find((c) => c.id === g.channelId) : undefined;
         return { ...g, channel };
       }),
-    [studyGroups, channels]
+    [studyGroups, discoverableGroups, channels, tab]
   );
 
   const owned = groupsWithChannel.filter((g) => g.userId === currentUser.id);
-  const joined = groupsWithChannel.filter((g) => g.userId !== currentUser.id);
+  const joined = groupsWithChannel.filter((g) => g.userId !== currentUser.id && g.memberIds.includes(currentUser.id));
 
   return (
     <div className="space-y-5 max-w-[1300px] mx-auto pb-12">
@@ -307,7 +308,7 @@ export const StudyGroupsView: React.FC = () => {
                       </button>
                     )}
                     {!isMember && (
-                      <button className="inline-flex items-center gap-1.5 ml-auto bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg px-3 py-2 text-[11px] font-bold transition" onClick={() => { const r = joinGroupByCode(g.joinCode); say(r.ok ? 'ok' : 'err', r.message); }}>
+                      <button className="inline-flex items-center gap-1.5 ml-auto bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg px-3 py-2 text-[11px] font-bold transition" onClick={async () => { const r = await joinGroupByCode(g.joinCode); say(r.ok ? 'ok' : 'err', r.message); }}>
                         <Plus className="w-3.5 h-3.5" /> Join group
                       </button>
                     )}
@@ -331,9 +332,9 @@ export const StudyGroupsView: React.FC = () => {
                 placeholder="ABC123"
                 value={joinCode}
                 onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-                onKeyDown={(e) => {
+                onKeyDown={async (e) => {
                   if (e.key === 'Enter' && joinCode.trim()) {
-                    const r = joinGroupByCode(joinCode);
+                    const r = await joinGroupByCode(joinCode);
                     say(r.ok ? 'ok' : 'err', r.message);
                     if (r.ok) setJoinCode('');
                   }
@@ -341,8 +342,8 @@ export const StudyGroupsView: React.FC = () => {
               />
               <button
                 className={btnPrimary}
-                onClick={() => {
-                  const r = joinGroupByCode(joinCode);
+                onClick={async () => {
+                  const r = await joinGroupByCode(joinCode);
                   say(r.ok ? 'ok' : 'err', r.message);
                   if (r.ok) setJoinCode('');
                 }}

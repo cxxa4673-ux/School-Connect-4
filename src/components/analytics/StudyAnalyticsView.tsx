@@ -3,7 +3,7 @@ import type { SubjectName } from '../../types';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { HeatmapCalendar } from './HeatmapCalendar';
-import { PerformanceTrendsAnalytics } from '../dashboard/PerformanceTrendsAnalytics';
+const PerformanceTrendsAnalytics = React.lazy(() => import('../dashboard/PerformanceTrendsAnalytics').then((m) => ({ default: m.PerformanceTrendsAnalytics })));
 import {
   analyzeStudyPatterns,
   computeStreak,
@@ -706,7 +706,9 @@ export const StudyAnalyticsView: React.FC = () => {
             Score, accuracy, percentile and subject-wise trends from your finished attempts. The metrics above stay
             in sync because both read the same attempt records.
           </div>
-          <PerformanceTrendsAnalytics />
+          <React.Suspense fallback={<p role="status">Loading performance charts…</p>}>
+            <PerformanceTrendsAnalytics />
+          </React.Suspense>
         </div>
       )}
     </div>
