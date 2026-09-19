@@ -100,6 +100,8 @@ interface StudyContextType {
   updateMindMapNode: (mapId: string, nodeId: string, patch: Partial<MindMapNode>) => void;
   deleteMindMapNode: (mapId: string, nodeId: string) => void;
   generateMindMapWithAI: (topic: string, subject: MindMap['subject']) => Promise<{ ok: boolean; mapId?: string; message: string }>;
+  refetchMindMaps?: () => Promise<void>;
+  invalidateMindMapCache?: () => void;
 
   // ---- Time tracking ----
   studySessions: StudySession[];
@@ -216,6 +218,44 @@ function scopeStarterMapIds(rows: MindMap[], userId: string): MindMap[] {
     if (!prior || String(next.updatedAt || '') >= String(prior.updatedAt || '')) byId.set(next.id, next);
   }
   return Array.from(byId.values());
+}
+
+/**
+ * Merges local and remote mind maps without letting older snapshots overwrite newer edits.
+ * Prevents stale snapshot rehydration bugs where in-flight or older remote fetch overwrites
+ * local node renaming or edits.
+ */
+export function mergeMindMaps(localMaps: MindMap[], remoteMaps: MindMap[]): MindMap[] {
+  const mapById = new Map<string, MindMap>();
+  for (const local of localMaps) {
+    if (local?.id) mapById.set(local.id, local);
+  }
+  for (const remote of remoteMaps) {
+    if (!remote?.id) continue;
+    const local = mapById.get(remote.id);
+    if (!local) {
+      mapById.set(remote.id, remote);
+    } else {
+      const localStamp = String(local.updatedAt || (local as any).updated_at || local.createdAt || '');
+      const remoteStamp = String(remote.updatedAt || (remote as any).updated_at || remote.createdAt || '');
+      if (remoteStamp > localStamp) {
+        // Remote map is newer, but preserve any local node that has newer label/notes than remote
+        const localNodes = new Map(local.nodes.map((n) => [n.id, n]));
+        const mergedNodes = remote.nodes.map((rn) => {
+          const ln = localNodes.get(rn.id);
+          if (ln && (!rn.label || rn.label === 'Untitled') && ln.label && ln.label !== 'Untitled') {
+            return { ...rn, label: ln.label, name: ln.name ?? ln.label };
+          }
+          return rn;
+        });
+        mapById.set(remote.id, { ...remote, nodes: mergedNodes });
+      } else {
+        // Local map is newer or equal: keep local to prevent stale overwrite!
+        mapById.set(local.id, local);
+      }
+    }
+  }
+  return Array.from(mapById.values());
 }
 
 /**
@@ -524,14 +564,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         if (cancelled) return;
         const scoped = (rows: any[]) => stripDemoRecords(Array.isArray(rows) ? rows : [], currentUser);
         if (cardsDb.length) setFlashcards(scopeStarterCardIds(scoped(cardsDb), uid));
-        if (mapsDb.length) setMindMaps((prev) => {
-          const merged = new Map(scopeStarterMapIds(scoped(mapsDb), uid).map((m) => [m.id, m]));
-          for (const map of prev) {
-            const remote = merged.get(map.id);
-            if (!remote || map.updatedAt >= remote.updatedAt) merged.set(map.id, map);
-          }
-          return [...merged.values()];
-        });
+        if (mapsDb.length) {
+          const scopedRemote = scopeStarterMapIds(scoped(mapsDb), uid);
+          setMindMaps((current) => mergeMindMaps(current, scopedRemote));
+        }
         if (sessDb.length) setStudySessions(scoped(sessDb));
         // A friendship is one row per side: mine (user_id = me) plus any request
         // somebody else filed against me (friend_id = me).
@@ -797,9 +833,12 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   /* ======================= MIND MAP ACTIONS ======================= */
 
+  const touchMap = (map: MindMap): MindMap => ({ ...map, updatedAt: nowIso() });
+
   const createMindMap = useCallback<StudyContextType['createMindMap']>(
     (input) => {
       const title = (input.title || 'Untitled map').trim().slice(0, 90);
+      const rootLabel = input.rootLabel?.trim().slice(0, 40) || title;
       const stamp = nowIso();
       const map: MindMap = {
         id: rid('mm'),
@@ -807,34 +846,53 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         title,
         subject: input.subject || 'General',
         chapter: input.chapter?.trim().slice(0, 90),
-        nodes: [{ id: 'root', label: input.rootLabel?.trim().slice(0, 40) || title, parentId: null }],
+        nodes: [{ id: 'root', label: rootLabel, name: rootLabel, parentId: null }],
         createdAt: stamp,
         updatedAt: stamp,
       };
-      setMindMaps((prev) => [map, ...prev].slice(0, MAX_MAPS));
+      setMindMaps((prev) => {
+        const next = [map, ...prev].slice(0, MAX_MAPS);
+        const scopedNext = stripDemoRecords(next, currentUser);
+        saveLocal(storageKey('mindMaps'), scopedNext);
+        if (!currentUser.profileHydrationPending) {
+          upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
+        }
+        return next;
+      });
       return map;
     },
-    [uid]
+    [currentUser, saveLocal, storageKey, uid]
   );
 
-  const touchMap = (map: MindMap): MindMap => ({ ...map, updatedAt: nowIso() });
-
   const deleteMindMap = useCallback((id: string) => {
-    setMindMaps((prev) => prev.filter((m) => m.id !== id));
+    setMindMaps((prev) => {
+      const next = prev.filter((m) => m.id !== id);
+      const scopedNext = stripDemoRecords(next, currentUser);
+      saveLocal(storageKey('mindMaps'), scopedNext);
+      return next;
+    });
     void deleteRow('mindMaps', id);
-  }, []);
+  }, [currentUser, saveLocal, storageKey]);
 
   const renameMindMap = useCallback((id: string, title: string) => {
     const t = title.trim().slice(0, 90);
     if (!t) return;
-    setMindMaps((prev) => prev.map((m) => (m.id === id ? touchMap({ ...m, title: t }) : m)));
-  }, []);
+    setMindMaps((prev) => {
+      const next = prev.map((m) => (m.id === id ? touchMap({ ...m, title: t }) : m));
+      const scopedNext = stripDemoRecords(next, currentUser);
+      saveLocal(storageKey('mindMaps'), scopedNext);
+      if (!currentUser.profileHydrationPending) {
+        upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
+      }
+      return next;
+    });
+  }, [currentUser, saveLocal, storageKey]);
 
   const addMindMapNode = useCallback((mapId: string, parentId: string, label: string) => {
     const text = label.trim().slice(0, 120);
     if (!text) return;
-    setMindMaps((prev) =>
-      prev.map((m) => {
+    setMindMaps((prev) => {
+      const next = prev.map((m) => {
         if (m.id !== mapId) return m;
         if (m.nodes.length >= 400) return m;
         // A new first-level branch takes the next palette colour; deeper nodes
@@ -843,23 +901,47 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         const parent = m.nodes.find((n) => n.id === parentId);
         const color =
           parentId === 'root' ? MAP_COLORS[branches.length % MAP_COLORS.length] : parent?.color;
-        return touchMap({ ...m, nodes: [...m.nodes, { id: rid('n'), label: text, parentId, color }] });
-      })
-    );
-  }, []);
+        return touchMap({ ...m, nodes: [...m.nodes, { id: rid('n'), label: text, name: text, parentId, color }] });
+      });
+      const scopedNext = stripDemoRecords(next, currentUser);
+      saveLocal(storageKey('mindMaps'), scopedNext);
+      if (!currentUser.profileHydrationPending) {
+        upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
+      }
+      return next;
+    });
+  }, [currentUser, saveLocal, storageKey]);
 
   const updateMindMapNode = useCallback((mapId: string, nodeId: string, patch: Partial<MindMapNode>) => {
-    setMindMaps((prev) =>
-      prev.map((m) =>
-        m.id === mapId ? touchMap({ ...m, nodes: m.nodes.map((n) => (n.id === nodeId ? { ...n, ...patch, id: n.id, parentId: n.parentId } : n)) }) : m
-      )
-    );
-  }, []);
+    const rawLabel = patch.label ?? patch.name;
+    const cleanLabel = rawLabel !== undefined ? rawLabel.trim().slice(0, 120) : undefined;
+    const normalizedPatch: Partial<MindMapNode> = {
+      ...patch,
+      ...(cleanLabel !== undefined ? { label: cleanLabel || 'Untitled', name: cleanLabel || 'Untitled' } : {}),
+    };
+
+    setMindMaps((prev) => {
+      const next = prev.map((m) =>
+        m.id === mapId
+          ? touchMap({
+              ...m,
+              nodes: m.nodes.map((n) => (n.id === nodeId ? { ...n, ...normalizedPatch, id: n.id, parentId: n.parentId } : n)),
+            })
+          : m
+      );
+      const scopedNext = stripDemoRecords(next, currentUser);
+      saveLocal(storageKey('mindMaps'), scopedNext);
+      if (!currentUser.profileHydrationPending) {
+        upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
+      }
+      return next;
+    });
+  }, [currentUser, saveLocal, storageKey]);
 
   const deleteMindMapNode = useCallback((mapId: string, nodeId: string) => {
     if (nodeId === 'root') return; // a map without a centre is not a map
-    setMindMaps((prev) =>
-      prev.map((m) => {
+    setMindMaps((prev) => {
+      const next = prev.map((m) => {
         if (m.id !== mapId) return m;
         const doomed = new Set<string>([nodeId]);
         // Cascade: grow the doomed set until it is closed under parenthood.
@@ -874,9 +956,40 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           }
         }
         return touchMap({ ...m, nodes: m.nodes.filter((n) => !doomed.has(n.id)) });
-      })
-    );
-  }, []);
+      });
+      const scopedNext = stripDemoRecords(next, currentUser);
+      saveLocal(storageKey('mindMaps'), scopedNext);
+      if (!currentUser.profileHydrationPending) {
+        upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
+      }
+      return next;
+    });
+  }, [currentUser, saveLocal, storageKey]);
+
+  const invalidateMindMapCache = useCallback(() => {
+    const scoped = stripDemoRecords(mindMaps, currentUser);
+    saveLocal(storageKey('mindMaps'), scoped);
+  }, [mindMaps, currentUser, saveLocal, storageKey]);
+
+  const refetchMindMaps = useCallback(async () => {
+    const demo = isDemoUser(currentUser);
+    const k = (name: string) => (demo ? name : `${name}_${uid}`);
+    const localCached = loadLocal<MindMap[]>(k('mindMaps'), []);
+    if (localCached.length) {
+      setMindMaps((current) => mergeMindMaps(current, scopeStarterMapIds(localCached, uid)));
+    }
+    if (getStorageMode() === 'supabase') {
+      try {
+        const mapsDb = await fetchCollection<MindMap>('mindMaps', { user_id: uid });
+        if (mapsDb.length) {
+          const scoped = stripDemoRecords(Array.isArray(mapsDb) ? mapsDb : [], currentUser);
+          setMindMaps((current) => mergeMindMaps(current, scopeStarterMapIds(scoped, uid)));
+        }
+      } catch {
+        /* best-effort */
+      }
+    }
+  }, [currentUser, uid, loadLocal]);
 
   const flattenGenerated = useCallback(
     (nodes: GeneratedMindNode[], parentId: string, depth: number, out: MindMapNode[], palette: MindMap['nodes'][number]['color'][]) => {
@@ -1584,6 +1697,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       updateMindMapNode,
       deleteMindMapNode,
       generateMindMapWithAI,
+      refetchMindMaps,
+      invalidateMindMapCache,
       studySessions,
       allSessions,
       logSession,
@@ -1623,7 +1738,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       flashcards, decks, dueCount, addFlashcard, updateFlashcard, deleteFlashcard, reviewFlashcard, undoLastReview,
       canUndo,
       toggleMastered, resetScheduling, importQuestionAsCard, generateCardsWithAI, mindMaps, createMindMap,
-      deleteMindMap, renameMindMap, addMindMapNode, updateMindMapNode, deleteMindMapNode, generateMindMapWithAI, studySessions,
+      deleteMindMap, renameMindMap, addMindMapNode, updateMindMapNode, deleteMindMapNode, generateMindMapWithAI,
+      refetchMindMaps, invalidateMindMapCache, studySessions,
       allSessions, logSession, deleteSession, focus, startFocus, pauseFocus, resumeFocus, stopFocus, friendRows, friends,
       incomingRequests, outgoingRequests, sendFriendRequest, acceptFriendRequest, declineFriendRequest, removeFriend,
       messageFriend, studyGroups, discoverableGroups, createGroup, joinGroupByCode, leaveGroup, deleteGroup, postGroupAnnouncement, openGroupChat,

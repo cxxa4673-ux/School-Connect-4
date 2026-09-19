@@ -15,6 +15,7 @@ import type { MindMapNode } from '../types';
 export interface PlacedNode {
   id: string;
   label: string;
+  name?: string;
   x: number;
   y: number;
   depth: number;
@@ -75,9 +76,11 @@ export function layoutRadialTree(nodes: MindMapNode[]): MindMapLayout {
     const angle = depth === 0 ? 0 : startAngle + sweep / 2;
     const radius = ringRadius(depth);
     const kids = childrenOf.get(node.id) || [];
+    const resolvedLabel = (node.label || node.name || 'Untitled').trim();
     const entry: PlacedNode = {
       id: node.id,
-      label: node.label || 'Untitled',
+      label: resolvedLabel,
+      name: node.name || resolvedLabel,
       x: Math.cos(angle) * radius,
       y: Math.sin(angle) * radius,
       depth,
@@ -158,7 +161,7 @@ export function edgePath(from: { x: number; y: number }, to: { x: number; y: num
 
 /** Node width grows with the label, clamped so a long note cannot break the ring. */
 export function nodeSize(label: string, depth: number): { w: number; h: number } {
-  const chars = Math.max(4, label.length);
+  const chars = Math.max(4, (label || '').length);
   if (depth === 0) return { w: Math.min(240, 74 + chars * 4.4), h: 54 };
   if (depth === 1) return { w: Math.min(190, 58 + chars * 3.9), h: 38 };
   return { w: Math.min(210, 50 + chars * 3.4), h: 30 };
