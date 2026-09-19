@@ -3,6 +3,9 @@ import { UserPlus, Search, Sparkles, X, ShieldCheck, ArrowRight } from 'lucide-r
 import { useApp } from '../../context/AppContext';
 import { CLASSMATE_DIRECTORY } from '../../data/mockData';
 import { isDemoUser } from '../../lib/userScope';
+import { getStorageMode } from '../../lib/config';
+import { listLocalProfilesByRole } from '../../services/authService';
+import { findProfileDirectory, type DirectoryProfile } from '../../services/dataService';
 
 interface AddClassmateModalProps {
   onClose: () => void;
@@ -36,10 +39,34 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
     }
   };
 
-  // CLASSMATE_DIRECTORY is seeded demo content (Priyanshu Verma & co.). A real
-  // user has no such directory yet, and showing it let them "add" people who do
-  // not exist on their account. Only demo sessions browse it.
-  const directory = isDemoUser(currentUser) ? CLASSMATE_DIRECTORY : [];
+  const [profiles, setProfiles] = useState<DirectoryProfile[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [directoryError, setDirectoryError] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    if (isDemoUser(currentUser)) return;
+    let cancelled = false;
+    setLoading(true);
+    setDirectoryError(null);
+    const timer = window.setTimeout(async () => {
+      try {
+        const rows = getStorageMode() === 'supabase'
+          ? await findProfileDirectory('student', directorySearch)
+          : listLocalProfilesByRole('student');
+        if (!cancelled) setProfiles(rows);
+      } catch {
+        if (!cancelled) { setProfiles([]); setDirectoryError('Could not load classmates. Please retry.'); }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }, 250);
+    return () => { cancelled = true; window.clearTimeout(timer); };
+  }, [currentUser.id, directorySearch, retry]);
+
+  const directory = isDemoUser(currentUser) ? CLASSMATE_DIRECTORY : profiles.map((p) => ({
+    ...p, standardClass: p.standardClass || '', batchName: p.institutionName || '',
+    bio: p.institutionName || '', status: 'Offline',
+  }));
 
   const filteredDirectory = directory.filter((cm) => {
     if (cm.schoolConnectId === currentUser.schoolConnectId) return false;
@@ -142,9 +169,9 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
           <div className="flex items-center justify-between">
             <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>{isTeacherVariant ? 'Student Directory' : 'Apex Academy Classmates Directory'}</span>
+              <span>{isTeacherVariant ? 'Student Directory' : 'Classmates Directory'}</span>
             </h4>
-            <span className="text-[10px] text-slate-500">Class 12</span>
+            <span className="text-[10px] text-slate-500">{currentUser.standardClass}</span>
           </div>
 
           <div className="relative">
@@ -159,7 +186,9 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
           </div>
 
           <div className="max-h-56 overflow-y-auto space-y-2 pr-1 divide-y divide-slate-800/40">
-            {filteredDirectory.length === 0 && (
+            {loading && <p role="status">Loading classmates…</p>}
+            {directoryError && <p role="alert">{directoryError} <button onClick={() => setRetry((n) => n + 1)}>Retry</button></p>}
+            {!loading && !directoryError && filteredDirectory.length === 0 && (
               <p className="text-[11px] text-slate-500 py-4 text-center">
                 {directorySearch
                   ? isTeacherVariant

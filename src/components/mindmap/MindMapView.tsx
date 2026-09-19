@@ -556,6 +556,9 @@ export const MindMapView: React.FC = () => {
                                 onClick={(e) => e.stopPropagation()}
                                 onPointerDown={(e) => e.stopPropagation()}
                                 onKeyDown={(e) => {
+                                  // Do not let the SVG node reopen the editor with its old label.
+                                  e.stopPropagation();
+                                  if (e.key === 'Enter') { e.preventDefault(); }
                                   if (e.key === 'Enter') {
                                     updateMindMapNode(active.id, n.id, { label: editing.value.trim() || n.label });
                                     setEditing(null);

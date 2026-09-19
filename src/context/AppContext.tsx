@@ -58,7 +58,7 @@ import {
   syncViewToUrl,
   viewFromUrl,
 } from '../lib/viewRoute';
-import { sendAIChatMessage } from '../services/aiService';
+import { sendAIChatMessage, getWeaknessAnalysis } from '../services/aiService';
 import { validateLinkedId } from '../lib/validate';
 import {
   isDemoUser,
@@ -1125,7 +1125,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       //
       // `syllabus` is deliberately NOT cleared: those are curriculum chapters
       // (ch_/top_), shared reference content every student needs.
-      setCurrentAttempt((prev) => (prev && isDemoRecord(prev) ? null : prev));
+      setCurrentAttempt((prev) => (prev && (isDemoRecord(prev) || prev.userId !== currentUser.id) ? null : prev));
       // NC2: reload every user-scoped collection from ITS OWN bucket (same key
       // the persist effects write to), then strip demo rows. The old code
       // stripped `prev` — whoever happened to be in memory (often the demo
@@ -1372,7 +1372,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'testAttempts',
-      stripDemoRecords(testAttempts, currentUser) as unknown as Record<string, unknown>[]
+      stripDemoRecords(testAttempts, currentUser).filter((row) => row.userId === currentUser.id) as unknown as Record<string, unknown>[]
     );
   }, [isAuthenticated, testAttempts, currentUser]);
   useEffect(() => {
@@ -1992,6 +1992,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser.id, presenceChannelId]);
 
+  // History/analytics are independent of the question bank, marketplace and
+  // institutional queries. Their slowest request must not gate scorecards.
+  useEffect(() => {
+    if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated) return;
+    let cancelled = false;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 8000);
+    void fetchCollection<TestAttempt>('testAttempts', getScopedQueryFilter('testAttempts', currentUser), controller.signal)
+      .then((rows) => {
+        if (cancelled) return;
+        const scoped = filterScopedAttempts(rows, currentUser);
+        setTestAttempts((prev) => {
+          const merged = new Map(scoped.map((row) => [row.id, row]));
+          // Keep attempts submitted while this read was in flight, and offline
+          // rows waiting to sync. Never import another account's cache.
+          for (const row of filterScopedAttempts(prev, currentUser)) merged.set(row.id, row);
+          return [...merged.values()].sort((a, b) => b.completedAt.localeCompare(a.completedAt));
+        });
+        setDataSyncErrors({ ...getCollectionErrors() });
+      }).finally(() => window.clearTimeout(timer));
+    return () => { cancelled = true; controller.abort(); window.clearTimeout(timer); };
+  }, [currentUser.id, currentUser.role, currentUser.institutionId, isAuthenticated, syncRetryCount]);
+
   // One-time and user-scoped hydration from the real backend (when Supabase is configured).
   // Automatically scopes requests based on currentUser role and institutionId,
   // ensuring real users never query or receive mock records or other organizations' private data.
@@ -2003,13 +2026,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const isDemo = isDemoUser(currentUser);
       try {
         const testFilter = getScopedQueryFilter('tests', currentUser);
-        const attemptFilter = getScopedQueryFilter('testAttempts', currentUser);
         const ssrFilter = getScopedQueryFilter('studentSyllabusRecords', currentUser);
 
-        const [testsDb, questionsDb, attemptsDb, marketplaceDb, examsDb, classesDb, institutionDb, ssrDb] = await Promise.all([
+        const [testsDb, questionsDb, marketplaceDb, examsDb, classesDb, institutionDb, ssrDb] = await Promise.all([
           fetchCollection('tests', testFilter),
           fetchQuestionsSafe(),
-          fetchCollection('testAttempts', attemptFilter),
           fetchCollection('marketplaceItems'),
           fetchCollection('exams'),
           fetchCollection('classes'),
@@ -2026,7 +2047,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // Demo mode: load records if DB populated, otherwise preserve demo seed data
           if (testsDb.length) setTests(testsDb as Test[]);
           if (questionsDb.length) setQuestions(questionsDb as unknown as Question[]);
-          if (attemptsDb.length) setTestAttempts(attemptsDb as TestAttempt[]);
           if (marketplaceDb.length) setMarketplaceItems(marketplaceDb as unknown as ResourceItem[]);
           if (examsDb.length) setExams(examsDb.map((r: unknown) => (r as { label: string }).label) as ExamType[]);
           if (classesDb.length) setClasses(classesDb.map((r: unknown) => (r as { label: string }).label));
@@ -2039,9 +2059,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           setTests(scopedTests);
 
           if (questionsDb.length) setQuestions(questionsDb as unknown as Question[]);
-
-          const scopedAttempts = filterScopedAttempts(attemptsDb as TestAttempt[], currentUser);
-          setTestAttempts(scopedAttempts);
 
           const scopedMarketplace = filterScopedMarketplace(marketplaceDb as unknown as ResourceItem[], currentUser);
           setMarketplaceItems(scopedMarketplace);
@@ -4458,11 +4475,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const submitTestAttempt = (attempt: TestAttempt) => {
-    setTestAttempts((prev) => [attempt, ...prev]);
+    if (attempt.userId !== currentUser.id || attempt.isSample) return;
+    const key = isDemoUser(currentUser) ? 'testAttempts' : `testAttempts_${currentUser.id}`;
+    const cached = loadLocal<TestAttempt[]>(key, []);
+    saveLocal(key, [attempt, ...cached.filter((row) => row.id !== attempt.id)]);
+    setTestAttempts((prev) => [attempt, ...prev.filter((row) => row.id !== attempt.id)]);
     setCurrentAttempt(attempt);
     setActiveTest(null);
     setCurrentView('test-result');
     trackEvent('test_submit', { testId: attempt.testId, score: attempt.score });
+    // Optional enrichment happens AFTER durable completion and navigation.
+    // Update only this attempt, so a late AI response cannot select an old
+    // scorecard or leak across an account switch.
+    if (!attempt.aiAnalysis) {
+      void getWeaknessAnalysis(attempt, currentUser).then((aiAnalysis) => {
+        setTestAttempts((prev) => prev.map((row) => row.id === attempt.id && row.userId === attempt.userId ? { ...row, aiAnalysis } : row));
+        setCurrentAttempt((prev) => prev?.id === attempt.id && prev.userId === attempt.userId ? { ...prev, aiAnalysis } : prev);
+      }).catch(() => { /* The saved scorecard and its solutions remain available. */ });
+    }
   };
 
   const viewAttemptResult = (attempt: TestAttempt) => {
