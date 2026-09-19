@@ -520,6 +520,20 @@ describe('the server can be hosted by a platform, not just `npm start`', () => {
     expect(text).toContain('await import(viteModule)');
   });
 
+  it('treats a compiled entry as production when the host omits NODE_ENV', () => {
+    const text = server();
+    // Some managed hosts run `npm start` without setting NODE_ENV. The compiled
+    // server must still skip the Vite/dev branch, because production installs
+    // intentionally omit the Vite devDependency.
+    expect(text).toContain('const runningBuiltServer =');
+    expect(text).toContain("const normalizedRuntimeEntry = runtimeEntry.replace(/\\\\/g, '/');");
+    expect(text).toContain('const runningBuiltServer = /^');
+    expect(text).toContain('(?:dist|server-build)');
+    expect(text).toContain('const configuredNodeEnv = process.env.NODE_ENV?.trim().toLowerCase();');
+    expect(text).toContain('runningBuiltServer || process.env.VERCEL === \'1\'');
+    expect(text).toContain('if (!IS_PROD) {');
+  });
+
   it('exports the app and only binds a port when started directly', () => {
     const text = server();
     expect(text).toContain('export default app;');

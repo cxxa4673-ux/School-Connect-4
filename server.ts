@@ -132,7 +132,20 @@ const app = express();
 // Enable trusting the front reverse proxy (nginx / Cloud Run) for accurate client IP identification
 app.set('trust proxy', 1);
 const PORT = Number(process.env.PORT) || 3000;
-const IS_PROD = process.env.NODE_ENV === 'production';
+
+// A few managed hosts (for example, a plain Render/Railway service) do not
+// populate NODE_ENV even though they run the compiled entry with `npm start`.
+// Treat the built server as production in that case. Without this fallback the
+// runtime tries to import Vite, which is a devDependency and is intentionally
+// absent from the Docker/runtime install, so a perfectly valid production image
+// crashes with MODULE_NOT_FOUND (or accidentally starts a dev server).
+const runtimeEntry = process.argv[1] || '';
+const normalizedRuntimeEntry = runtimeEntry.replace(/\\/g, '/');
+const runningBuiltServer = /^(?:.*\/)?(?:dist|server-build)\/server\.cjs$/.test(normalizedRuntimeEntry);
+const configuredNodeEnv = process.env.NODE_ENV?.trim().toLowerCase();
+const IS_PROD = configuredNodeEnv
+  ? configuredNodeEnv === 'production'
+  : runningBuiltServer || process.env.VERCEL === '1';
 
 // Serving the source archive is a deliberate, explicit opt-in.
 //
@@ -8044,7 +8057,7 @@ app.use(
 
 // 14. Vite middleware & Static Serving Setup
 async function startServer() {
-  if (process.env.NODE_ENV !== 'production') {
+  if (!IS_PROD) {
     // Dynamic, and via a VARIABLE specifier so no bundler can statically trace
     // it. Vercel's nft would otherwise pull the entire Vite dev server into the
     // deployed function (vite is a devDependency and is never needed at runtime,
