@@ -1,200 +1,341 @@
 # School-Connect
 
-SaaS education ecosystem with a CBT test engine, PYQ bank, Gemini AI weakness
-tracker, and dual Independent + Institution portals.
+**CBT & AI academic ecosystem for JEE, NEET, Boards and more.**
+
+School-Connect is a SaaS exam-prep platform with an NTA-pattern CBT test engine, a filterable previous-year question (PYQ) bank, Gemini/Groq-powered AI study tools, spaced revision, and **four separate portals** — Student, Parent, Teacher, and Institution.
+
+Live site: [https://school-connect-4-bvtv.vercel.app](https://school-connect-4-bvtv.vercel.app)  
+Public landing page: [`/landing.html`](https://school-connect-4-bvtv.vercel.app/landing.html)
+
+Free to start. Sign in with **Google, email, or mobile OTP**. Independent candidates and schools/coaching institutes both work on the same product.
+
+---
+
+## What the site is
+
+School-Connect is one workspace that covers the full prep loop:
+
+1. **Practise** on an NTA-style CBT engine (timer, question palette, mark-for-review, +4/−1).
+2. **Analyse** every attempt with an AI weakness report (topic-by-topic, honest empty states — no invented numbers).
+3. **Revise** with spaced flashcards, mind maps, formula sheets and a syllabus tracker.
+4. **Connect** students, parents, teachers and institutions through chat, doubts, groups and a campus console.
+
+There is **no demo login**. Every visitor signs in with a real account. Data is scoped per user and per institution — a new student never sees another student’s scores, chats, or Apex Academy showcase content.
+
+---
+
+## Who it is for
+
+| Role | Portal | What they get |
+| --- | --- | --- |
+| **Student** | Independent or enrolled in an institution | Dashboard, CBT mocks, PYQs, NCERT, syllabus, AI tools, flashcards, mind maps, analytics, chat, friends, groups, forum, marketplace |
+| **Parent** | Parental Guard | Live child overview, syllabus progress, CBT scorecards, AI Progress Guard reports, consent-based child linking, family chat |
+| **Teacher** | Faculty Desk | Batches, question/PYQ authoring, test composer, doubt queue, syllabus mastery matrix, content marketplace |
+| **Institution admin** | Campus console | Batches, student roster, faculty roster, campus CBT exams & ranks, exam/class catalog, audit log |
+
+Account types:
+
+- **Independent** — a student/parent/teacher studying or teaching on their own.
+- **Institution** — a school, coaching institute or tuition center. Admins enroll students and faculty by School-Connect ID (`SC-STU-…`, `SC-TCH-…`, `SC-INS-…`).
+
+---
+
+## Exams & subjects
+
+Built around the papers students actually sit:
+
+- **JEE Main** · **JEE Advanced** · **NEET UG**
+- **CBSE Class 10 / 11 / 12**
+- **SSC CGL** · **UPSC CSE** · **NDA / CDS**
+
+Subjects: **Physics, Chemistry, Mathematics, Biology**. Classes 6–12 plus Dropper / Graduate. Institution admins can add extra exams and class labels from **Exams & Classes**.
+
+---
+
+## Features (the whole site)
+
+### Student
+
+| Screen | What it does |
+| --- | --- |
+| **Dashboard** | Streaks, daily challenges, recent accuracy, revision due, performance trends. Numbers always come from real attempts — unknown values show `—`, never a fake constant. |
+| **Study** | Chapter/topic study hub with a timer. |
+| **Revise & Flashcards** | Spaced-repetition queue. Cards generated from weak topics and AI tools; due counts are live. |
+| **Mind Maps** | Branch maps of a chapter/topic. Rename a branch and the label + name stay in sync. |
+| **Previous Year Questions (PYQs)** | Filter by exam, year, subject, chapter. Practise topic-wise. AI breakdown of a question. Bookmark the ones you miss. |
+| **Test Series & CBT Engine** | Full mocks, chapter tests, PYQ papers, AI booster drills, institution assessments. Timed NTA UI: palette (answered / not answered / marked / not visited), Save & next, Mark for review, Clear response, sectional nav. |
+| **CBT live + result** | Server-side scoring (answer key never reaches the browser before submit). Negative marking travels with the paper and is clamped 0–10. Post-test AI weakness diagnostic; if AI fails, the scorecard still stands and says so. |
+| **NCERT Hub** | NCERT material in-app, tied to the syllabus. |
+| **Syllabus Tracker** | Mark topics complete. Status rolls up to chapter → subject %. Parents see the same progress. |
+| **My Tests History** | Every attempt, scorecard, solutions snapshot. |
+| **Bookmark Questions** | Notes + tags. Build a practice set from bookmarks. |
+| **Study Repository** | Student-side marketplace of teacher-authored notes, tests and resources. |
+| **Daily Goals** | Today-only checklist (older unfinished goals are not today’s debt). |
+| **Study Analytics** | Accuracy trends, attempt history, study heatmap calendar. |
+| **AI Tools** | Ten study tools (see below) + floating **Connect AI** mentor. |
+| **Chat** | WhatsApp-style messenger: DMs with classmates/teachers/parents, class groups, doubts, attachments, voice notes, reactions, reply, edit, recall, typing, online presence, WebRTC voice/video calls. |
+| **Friends** | Add by School-Connect ID. Incoming-request badge. |
+| **Study Groups** | Create / join groups; opens a group channel. |
+| **Discussion Forum** | Threads for the community. |
+
+### Parent (Parental Guard)
+
+- **Child Live Overview** — activity, accuracy and syllabus of the linked child (synced in Supabase; mirrored from the child’s device in local mode).
+- **Child Syllabus Progress** — the student’s own tracker, not a second copy.
+- **AI Progress Guard Reports** — plain-language reports of weak topics.
+- **CBT Test Scorecards** — the child’s papers, not the parent’s. Parents cannot sit a CBT.
+- **Linked Child Accounts** — parent sends a request with `SC-STU-…`; the **student must accept**. No blind link. Cancel, reject, unlink all exist. Refresh without signing out.
+- Notifications (opt-in): test scores, link updates, child doubts. Quiet hours + toast/browser delivery.
+- Family chat with the linked child; parent ↔ teacher chat.
+
+### Teacher (Faculty Desk)
+
+- **Faculty Overview** + **My Batches & Students**.
+- **Student Syllabus Mastery Matrix** (by the teacher’s real subject).
+- **+ Add Question / PYQ** — create, edit, withdraw. Ownership by author id.
+- **+ Compose Test** — duration, marking scheme, question set. Edit in place without wiping attempt history.
+- **Doubt Resolution Queue** — open `isDoubt` threads, not a fake count.
+- **Content Marketplace** — publish / edit / unpublish notes and tests.
+- Chat with students and parents (role-aware channel types).
+
+### Institution admin (Campus console)
+
+- **Campus Overview** — real roster counts, never seeded “1 student / Batch 1”.
+- **Active Batches** — create, rename, delete, assign tests. Audit-logged.
+- **Enrolled Students** — enroll / move / unenrol by School-Connect ID (verified against a real profile). Stamps `institution_id` so campus analytics actually light up.
+- **Faculty Showcase** — add/remove teachers by `SC-TCH-…` with name, subject, qualifications.
+- **Campus CBT Exams & Ranks** — institute-scoped papers and leaderboards.
+- **Exams & Classes** — global catalog used by signup/onboarding dropdowns. Admin-only writes.
+
+---
+
+## AI on the site
+
+All AI keys stay **server-side**. The browser never sees `GEMINI_API_KEY` / `GROQ_API_KEY` / `NVIDIA_API_KEY` / `FREEAI_API_KEY`.
+
+**Text chain** (configurable via `AI_PROVIDER_ORDER`, default):
+
+`Groq → NVIDIA (build.nvidia.com) → Gemini → free.ai`
+
+**Image questions:** Groq → Gemini → free.ai → NVIDIA (providers that cannot read images are skipped).
+
+If a provider is down or out of quota, the next one answers. If all fail, the route returns an **honest local fallback** plus a `note` — never a 200 with empty fields, never a silent spinner.
+
+### AI Study Tools (`/?view=ai-tools`)
+
+| Tool | Output |
+| --- | --- |
+| Explain | Rich text (LaTeX + markdown) |
+| Note Taker | Structured exam notes |
+| Summary | Last-minute wrap-up |
+| Flashcards | Flip cards → save into the student’s deck |
+| Quiz | Interactive MCQs, score + explanation |
+| Step-by-Step Solve | Given → steps → answer → shortcut |
+| Exam Questions | Practice set + answer key |
+| Formula Sheet | Formula + symbols + units |
+| Mnemonics | Hinglish tricks / stories |
+| Explain Like I’m 5 | Simple analogy + real version |
+
+Subject and Level are **derived from the signed-in profile** (never hardcoded Physics/Class 12). Languages: Hinglish, English, हिंदी. Actions: copy, `.txt` download, **Sunen** (TTS), regenerate, recent history.
+
+### Connect AI assistant
+
+Floating mentor on most screens (hidden on chat views so it doesn’t cover the composer). Greeting uses the student’s real name and target exam. Quick actions: 10-min speed drill, 7-day spaced plan, booster practice from a scorecard, formula sheet. Conversation is persisted per account.
+
+Post-test **weakness analysis**, parent **progress-guard** reports, PYQ **AI breakdown**, and **smart revision** all go through the same server chain.
+
+Details: [`docs/AI_PROVIDER_CHAIN.md`](docs/AI_PROVIDER_CHAIN.md), [`docs/AI_STUDY_TOOLS.md`](docs/AI_STUDY_TOOLS.md), [`docs/AI_ANSWER_FORMATTING.md`](docs/AI_ANSWER_FORMATTING.md).
+
+---
+
+## Auth & onboarding
+
+Sign-in channels (all real — no `?demo=1`):
+
+| Channel | Primary | Fallback |
+| --- | --- | --- |
+| Email + password | Supabase Auth | local accounts (`local` mode) |
+| Email OTP (6-digit code) | server → Brevo/SMTP | Supabase mailer |
+| Google | Supabase OAuth | Firebase (auto-switches on probe / failed click / `?error=…`; cancel is never retried) |
+| Phone OTP | server → Twilio / 2Factor (SMS or voice) | Firebase Phone Auth |
+
+After first sign-in the **onboarding** page asks role, class, target exam (and institution details for admins). Completing it is stored per user id so a token refresh never dumps a returning user back on Welcome.
+
+Every account gets a **School-Connect ID** (`SC-STU-4821`, `SC-PAR-…`, `SC-TCH-…`, `SC-INS-…`) used to link parents, enroll students, and start chats. IDs are validated (format + role) before any link/enrol.
+
+Password change requires the current password. Account deletion requires password or OTP proof, then wipes local + server data and lands on login.
+
+---
+
+## Chat, calls & community
+
+Messenger look (own bubbles indigo, incoming slate, pinned to the viewport like WhatsApp):
+
+- Day dividers + message bursts, long-press action sheet (edit / delete / react / reply / copy — nothing is hover-only).
+- Attachments: image, video, file, formula, question reference. Voice notes.
+- Soft-delete keeps the bubble, drops the text. Failed sends show ⚠️ + Retry and auto-retry on reconnect.
+- Realtime over Supabase; a poll covers school proxies that block websockets. Local mode mirrors across tabs (`BroadcastChannel`) and into the peer’s on-device buckets.
+- **Voice / video calls** (WebRTC) via `CallProvider` — an incoming call rings on every screen.
+- Role-aware channel types: `student_teacher`, `student_parent`, `parent_teacher`, `peer_student`, `class_group`. A teacher adding a student lands in the Students tab, not a ghost peer chat.
+- Family chats require an **accepted** parent↔child link — no ghost conversations.
+
+---
+
+## Design & UX
+
+- **Dark-first** slate-950 canvas, blue-600 primary, indigo→purple→pink brand gradient. Optional light theme via an in-app toggle (never forced by OS on first visit).
+- React 19 + Tailwind 4 + `motion` page transitions. Heavy views are `React.lazy`.
+- Desktop: pinned sidebar + scrolling content column. Mobile: 60% drawer + bottom tab bar.
+- PWA (`public/sw.js`) — installable on phone/tablet/laptop; offline queue + cache; writes replay on reconnect.
+- Global `ErrorBoundary`, boot loader, sync-error banner, offline indicator, session-degraded banner. No blank white screens.
+- Legal: Terms of Service and Privacy Policy at `/?view=tos` and `/?view=privacy`.
+- Marketing landing: `public/landing.html` (standalone, no build step) — Features, Portals, How it works, Safety, FAQ, Create-account modal that hands off to the real signup.
+
+---
+
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| UI | React 19, TypeScript, Vite 6, Tailwind 4 |
+| Routing | **No react-router.** `currentView` in `AppContext`, synced to `?view=` |
+| State | `AppContext` (session + collections) + `StudyContext` + `CallContext` |
+| API | Express 4 in `server.ts` (dev middleware + prod server + Vercel function) |
+| Data | Supabase (Postgres + Auth + Storage + Realtime), localStorage fallback |
+| AI | Groq → NVIDIA → Gemini → free.ai (server-side) |
+| Charts / extras | recharts, motion, lucide-react, KaTeX, jsPDF, canvas-confetti |
+| Tests | Vitest + Testing Library (jsdom) |
+| Hosting | Vercel (`api/index.mjs`) · Docker (`node:22-alpine`) · any Node 20+ host |
+
+---
 
 ## Quick start
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev        # http://localhost:3000  (binds 0.0.0.0)
 npm run lint       # tsc --noEmit
 npm test           # vitest unit tests
-npm run build      # production build
+npm run build      # production build → dist/
+npm start          # NODE_ENV=production, reads PORT
 ```
 
-### ⚠️ Going LIVE — read this (keep source private)
+Copy `.env.example` → `.env` / `.env.local`. Annotated, grouped. The app **runs with zero backend configured** (localStorage-only). Set Supabase vars to get real accounts and cross-device sync.
 
-- **Always deploy the PRODUCTION build**: `npm run build` then `npm start`
-  (`NODE_ENV=production`; the server also reads `PORT` from env). Never point a
-  public host at `npm run dev`.
-- The **`/download`** and **`/download/file`** routes are **DEV-ONLY and off by
-  default**: they return `404` unless BOTH `NODE_ENV !== "production"` AND
-  `ENABLE_SOURCE_DOWNLOAD=true` hold, so no one can pull your source through
-  them. (The old `/download/zip`, `/download/school-connect-final.zip` and the
-  in-app "Download Project ZIP" button no longer exist as routes at all — those
-  URLs just fall through to the SPA shell like any other unknown path. Verified
-  2026-09-12: in production the shell is served, no archive exists, and
-  `.env`, `.git/*`, `server.ts`, `dist/*` and traversal probes are denied.)
-- **Remember:** any website's client bundle (HTML/JS/CSS) is technically readable
-  by anyone via DevTools — that's normal for a browser app. Your real secret
-  source (server.ts, Supabase `service_role`, `.env`, migrations) never ships to
-  the browser.
+### Two storage modes
 
-## Two operating modes
+Decided in `src/lib/config.ts` — never hardcode env reads in a component.
 
-**Demo mode has been removed.** There is no `?demo=1` auto-login, no seeded demo
-student, and no "preview the demo dashboards" button: every visitor — locally and
-in production — signs in with a real account (Google, email or mobile OTP).
+| Mode | When | Auth | Data |
+| --- | --- | --- | --- |
+| `supabase` | `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` set at **build** time | Real accounts, Google OAuth | Supabase tables (localStorage = cache) |
+| `local` | either variable empty | Accounts stay in that browser | localStorage only |
 
-What remains is a **storage mode**, decided purely by whether a backend is
-configured (`src/lib/config.ts`):
+`VITE_*` vars are baked into the bundle. Setting them after a deploy does nothing until you **rebuild**. The server also exposes `GET /api/public-config` so a bundle built without the vars can still pick up the backend at runtime.
 
-| Mode | When | What it means |
-| --- | --- | --- |
-| `supabase` | `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` are set at **build** time | Real accounts, cross-device sync, Supabase Google OAuth |
-| `local` | either variable is empty | No backend: accounts and data stay in that one browser, Google falls back to Firebase (if `VITE_FIREBASE_*` is set). The console logs a warning on boot. |
+Google sign-in does **not** depend on one of them: `signInWithGoogle()` routes to Supabase OAuth when Google is enabled there, otherwise Firebase.
 
-**Google sign-in never depends on one of them.** `signInWithGoogle()` routes to
-Supabase OAuth when the project has Google enabled and to Firebase otherwise,
-switching automatically at three points: a pre-flight provider probe, a failed
-click, and a redirect that comes back with `?error=…`. A deliberate cancel is
-never retried. See `src/services/authService.ts` and `src/lib/oauthErrors.ts`.
+### Going live
 
-Because these are `VITE_` variables they are baked in when the bundle is built,
-so setting them **after** a deploy does nothing until you rebuild. On Vercel:
-Settings → Environment Variables → add both → **Redeploy**. See
-`docs/DEPLOY_CHECKLIST.md`.
+- Always deploy the **production** build (`npm run build` then `npm start`, or Vercel). Never point a public host at `npm run dev`.
+- `/download` and `/download/file` are **dev-only** and return 404 unless `NODE_ENV !== production` **and** `ENABLE_SOURCE_DOWNLOAD=true`.
+- Use **separate** Supabase projects, AI keys and Sentry DSNs for dev and prod.
+- On Vercel set `APP_SESSION_SECRET` (`openssl rand -hex 48`) or serverless instances reject each other’s login tokens (intermittent 401s). Set `REDIS_URL` so OTP/rate-limit state is shared.
+- `SUPABASE_SERVICE_ROLE_KEY` is **server-only**. Missing it → honest `503` on test submit / password reset / OTP lookup, never a fake success.
+
+Full operator guide: [`docs/INFRASTRUCTURE.md`](docs/INFRASTRUCTURE.md) · [`docs/DEPLOY_CHECKLIST.md`](docs/DEPLOY_CHECKLIST.md).
+
+---
 
 ## Project map
 
-- `server.ts` — Express + AI routes + security middleware
-- `public/landing.html` — public marketing landing page: one self-contained
-  file (Tailwind Play CDN + vanilla JS, no build step). It lives in `public/`,
-  so it ships with the app and is served at **`/landing.html`** in dev and in
-  production. It reuses the app's own design tokens (dark slate surfaces,
-  blue-600 primary, the indigo→purple→pink brand gradient) and links to the
-  app's real pages — `Sign in` → `/`, and the legal pages →
-  `/?view=tos` / `/?view=privacy`.
-- `src/lib/config.ts` — env reading + mode detection
-- `src/services/` — auth, data, and AI service layers
-- `src/context/AppContext.tsx` — global state
-- `supabase/migrations/` — Postgres schema + RLS
-- `docs/README.md` — index of every doc (start here)
-- `docs/ARCHITECTURE.md` — how everything fits together
-- `docs/AI_PROVIDER_CHAIN.md` — the AI provider fallback chain: Groq → Gemini
-  → NVIDIA (build.nvidia.com) → free.ai; keys, ordering, and NVIDIA live-model tracking
-- `docs/AI_STUDY_TOOLS.md` — the AI Study Tools on the AI Tools page: prompt
-  templates over free.ai's `/v1/chat/`, and how Subject/Level follow the student
-- `docs/INFRASTRUCTURE.md` — production setup for hosting, DB/auth, storage,
-  email, payments, analytics, error tracking, domain, AI provider
-- `CLAUDE.md` — project instructions for AI coding agents
-- `supabase/migrations/004_restrict_question_answers.sql` — anti-cheating: restrict
-  answer columns from the client; server-side evaluation
+```
+server.ts                  Express app: middleware + ~50 routes. Bundled to dist/server.cjs.
+src/server/                AI provider chain, sessions, OTP, parent-link, queue, shutdown.
+src/services/              ONLY place that talks to a backend (auth, data, AI, upload, chat…).
+src/lib/                   Pure helpers: config, validation, viewRoute, errors, mind-map…
+src/context/               AppContext, StudyContext, CallContext.
+src/components/            Views by area: dashboard, study, pyq, test-engine, chat, ai…
+src/types.ts               Shared domain types (roles, exams, tests, chat…).
+supabase/migrations/       Numbered SQL — schema + RLS history.
+public/                    landing.html, sw.js (PWA), setup SQL helpers.
+api/index.mjs              Vercel serverless entry.
+docs/                      Architecture, AI, auth, deploy, audits. Start at docs/README.md.
+```
 
-## Dev-only test login
-Set `DEV_TEST_EMAIL` / `DEV_TEST_PASSWORD` in `.env.local` (git-ignored) for a
-quick local login. These are **SERVER-SIDE only** (no `VITE_` prefix), so they are
-never baked into the client bundle. The client only calls `/api/dev-login` in a
-**development build** (`import.meta.env.DEV`), and the server endpoint itself is
-gated by `!IS_PROD`. **These must NOT be set in production** (including the server
-env) — leaving them unset disables the feature automatically.
+Data flow:
 
-## Security notes
+```
+component → AppContext → dataService → Supabase | localStorage
+```
 
-- All AI keys stay **server-side**.
-- Rate limiting, security headers, prototype-pollution guard, and sensitive-file
-  blocking are enabled on the server.
-- Never put the Supabase `service_role` key in client code or `.env` exposed to
-  the browser — use only the anon key there.
-
-### Dev vs Production API keys (IMPORTANT)
-
-Text AI routes use a fallback chain — Groq first, then NVIDIA
-(build.nvidia.com), Gemini, and free.ai — configured with `AI_PROVIDER_ORDER` in
-`.env`. Image questions use Groq → Gemini → free.ai → NVIDIA instead; providers
-that cannot read images are safely skipped. For NVIDIA, `NVIDIA_MODEL=auto`
-selects a safe text-chat model from the live server-side catalogue; a pinned
-model is also automatically recovered once when NVIDIA retires it (unless
-`NVIDIA_AUTO_MODEL=false`). See `docs/AI_PROVIDER_CHAIN.md`.
-
-Before a production deploy, generate a **separate** API key per provider from a
-dedicated **production** project/key — do not reuse the dev/testing keys. If a dev key ever leaks, your production users will be
-unaffected. Similarly, use separate Supabase projects (and Sentry DSNs) for dev
-and prod, and keep `ALLOWED_ORIGIN` / `CORS_ORIGIN` pointed at your real domain
-in production.
+Components never import the Supabase client. Scoring is `POST /api/tests/:testId/submit` against a server-held answer key (`questions_safe` view hides answers from the client).
 
 ---
-## Session log — 2026-09-08 (branch `arena/01a0815d-school-connect-4`)
 
-Today's work (vs earlier sessions, which built auth, demo-isolation and the
-test engine): fixed audit items **#1–#34** (fake names/numbers/years, demo
-content leaking to real users, blind parent-link, phantom negative marking),
-re-ran the full suite (**tsc clean · vitest 479/479 · vite+esbuild PASS**),
-smoke-tested the dev server (OTP send→verify round-trip creates a real
-account), and recorded three fresh-audit fixes (honest chat attachments, no
-fake institution phone, per-test marking scheme). Details in
-`docs/reports/FIXES.md`; handover state in `docs/reports/HANDOFF.md`.
-Historical session reports live in `docs/reports/` — see `docs/README.md`.
+## Security (do not weaken)
 
----
-## Session log — 2026-09-10 (branch `arena/01a08b04-school-connect-4`)
+- RLS on every table. Staff scoped to their institution. Chat inserts require membership.
+- Sensitive-path filter denies `.env`, `.git`, keys, `server.*`, `Dockerfile`, source maps, and (prod) `.ts/.tsx`.
+- Helmet headers, prototype-pollution guard, per-IP rate limits (global + AI + auth), `Cache-Control: no-store` on `/api/*`.
+- Passwords never stored in localStorage. `service_role` never in a `VITE_` var.
+- Dev/debug strings are **gated**, not deleted (`src/lib/userFacingError.ts`).
+- Parent linking is request → student-accept only. Unknown child codes 404 server-side.
 
-Added an **AI provider fallback chain**: the six AI routes no longer call Gemini
-directly. They call `generateWithFallback()` (`src/server/aiProvider.ts`), which
-tries **NVIDIA (build.nvidia.com) → Gemini → free.ai** in the order set by
-`AI_PROVIDER_ORDER`, and returns the first provider that answers. A failing
-provider is skipped (never a 500); if all fail, each route keeps its existing
-honest local fallback. New: `NVIDIA_API_KEY` / `NVIDIA_MODEL` /
-`NVIDIA_VISION_MODEL` / `AI_TIMEOUT_MS` env vars, a model-picker helper
-(`scripts/nvidia-models.mjs`), a richer `/api/ai/status` (chain, active
-provider, redacted last errors), and 17 tests for the chain. Docs:
-`docs/AI_PROVIDER_CHAIN.md`. Verified: **tsc clean · vitest 610/610 ·
-vite+esbuild build PASS · dev + built server smoke-tested against a mock
-OpenAI-compatible endpoint.**
+See [`SECURITY.md`](SECURITY.md).
+
+### Dev-only test login
+
+Set `DEV_TEST_EMAIL` / `DEV_TEST_PASSWORD` in `.env.local` (git-ignored). Server-side only (no `VITE_` prefix). The client calls `/api/dev-login` only in a development build, and the route is gated by `!IS_PROD`. **Leave unset in production.**
 
 ---
-## Session log — 2026-09-10 (AI Study Tools, branch `arena/01a08b04-school-connect-4`)
 
-Added **AI Study Tools** as the main section of the AI Tools page: a tool
-picker (Explain, Note Taker, Summary, Flashcards, Quiz, Step-by-Step Solve,
-Exam Questions, Formula Sheet, Mnemonics, ELI5), Subject / Level / Language
-selects and a topic box, with the answer rendered as rich text (LaTeX +
-markdown-lite), interactive MCQ cards, or flip-cards that save into the
-student's deck.
+## Useful URLs
 
-Subject and Level are **derived, never hardcoded**: they come from the signed-in
-user's profile (`subjects`, `standardClass`, `targetExam`) and their syllabus
-chapters, and the student can add their own (persisted per account). The call
-goes to a new `POST /api/freeai/study` route, which turns each tool into a
-prompt template over free.ai's `/v1/chat/` (qwen7b) — free.ai has no native
-study-tools endpoint. JSON tools get one retry and degrade to text rather than
-showing an empty screen. 30 new tests, docs in `docs/AI_STUDY_TOOLS.md`.
-Verified: **tsc clean · vitest 640/640 · vite + esbuild build PASS · route
-smoke-tested (text, JSON, 400 validation, graceful fallback).**
+| Path | What |
+| --- | --- |
+| `/` | App (login if signed out) |
+| `/landing.html` | Public marketing page |
+| `/?view=dashboard` | Student home (role-gated — a student cannot open `teacher-portal`) |
+| `/?view=tos` / `/?view=privacy` | Legal pages |
+| `GET /api/health` | Liveness + AI chain state |
+| `GET /api/public-config` | Runtime subset the browser will use (no secrets) |
+| `GET /api/auth/diagnostics` | Channel-by-channel auth setup (sends no mail/SMS) |
+| `GET /api/auth/google-check` | Google OAuth route verdict |
+| `GET /api/ai/status` | Provider chain, active provider, redacted last errors |
 
 ---
-## Session log — 2026-09-10 (later): making AI failures honest
 
-The "Sunen" (TTS) button failed with our own generic string, which hid the real
-cause. Fixing it turned into a sweep of the same defect everywhere an AI call
-could fail without saying why:
+## Scripts
 
-- **TTS** — `server.ts` pinned `FREEAI_BASE` to `https://api.free.ai` and ignored
-  `FREEAI_BASE_URL`, so the proxies hit a host they were never pointed at. The
-  base is now lazy/overridable; model and voice come from `FREEAI_TTS_MODEL` /
-  `FREEAI_TTS_VOICE`; failures answer 502 with the upstream reason in `detail`
-  (e.g. `free.ai 402: insufficient tokens for tts model`).
-- **Deadlines** — `freeaiFetch` had no timeout at all (`FREEAI_TIMEOUT_MS`,
-  default 45s, answers 504). On the client, one shared helper
-  (`src/services/requestDeadline.ts`) bounds every AI call: 120s for a study
-  tool (the server retries once), 60s elsewhere, and turns a dead network into
-  "Server se connect nahi ho paya (fetch failed)" instead of the browser's own
-  "fetch failed".
-- **Stale answers** — hitting Generate again left the first request in flight;
-  whichever resolved last won. `AIStudyTools` now aborts the previous request
-  (and on unmount), and a cancellation is silent, not an error.
-- **Silent failures** — PYQ "AI Breakdown", the parent AI Guard report and the
-  post-test weakness diagnostic all logged to the console and showed the student
-  nothing. Each now states why; the diagnostic result is recorded on the attempt
-  as `aiAnalysisError` and the result screen says the score is unaffected.
-- **Quiz quality** — duplicate options are dropped with `answerIndex` re-pointed
-  at the surviving copy, and a repeated question is skipped.
+```bash
+npm run dev                 # tsx server.ts (Vite middleware + API)
+npm run build               # vite + esbuild → dist/
+npm run build:vercel        # client → dist/, server → server-build/
+npm start                   # node dist/server.cjs
+npm run lint                # tsc --noEmit
+npm test                    # vitest run
+npm run check:schema        # frontend ↔ DB drift
+npm run check:chat          # chat schema + Realtime
+npm run preview:ai-formatting
+```
 
-New tests: `freeaiService` (9), `freeaiStudyService` (5), `aiService` (8), plus
-dedupe cases in `freeaiStudy` (23). **679 tests pass, tsc clean, build clean.**
-Verified live against a mock upstream: TTS 200 `audio/mpeg`, stalled upstream →
-504 in 1.02s with the reason, quiz/notes/flashcards end to end.
+Before a handoff: `npx tsc --noEmit` · `npx vitest run` · `npm run build`.
 
-Open item, unchanged: the ten tool names are a sensible catalogue rather than a
-verified copy of free.ai's, because the screenshots never reached the sandbox.
+---
+
+## Docs
+
+| Doc | For |
+| --- | --- |
+| [docs/README.md](docs/README.md) | Index of every doc |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the pieces fit |
+| [docs/INFRASTRUCTURE.md](docs/INFRASTRUCTURE.md) | Env vars, deploy targets, what breaks when something is missing |
+| [docs/DEPLOY_CHECKLIST.md](docs/DEPLOY_CHECKLIST.md) | Production go-live |
+| [docs/AI_PROVIDER_CHAIN.md](docs/AI_PROVIDER_CHAIN.md) | Groq → NVIDIA → Gemini → free.ai |
+| [docs/AI_STUDY_TOOLS.md](docs/AI_STUDY_TOOLS.md) | Study-tool prompts, budgets, Subject/Level |
+| [docs/GO_LIVE_AUTH.md](docs/GO_LIVE_AUTH.md) | Real signup/login setup (Hinglish) |
+| [SECURITY.md](SECURITY.md) | Threat model |
+| [CLAUDE.md](CLAUDE.md) | Rules for AI coding agents |
+
+Historical session logs and audits live in [`docs/reports/`](docs/reports/) — useful as rationale, not as a description of today’s build. When a report and the code disagree, **the code wins**.
