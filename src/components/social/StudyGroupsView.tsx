@@ -111,7 +111,7 @@ export const StudyGroupsView: React.FC = () => {
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 grid gap-3 md:grid-cols-2">
           <label className="block">
             <span className="text-[11px] uppercase tracking-wide text-slate-400 font-bold">Group name</span>
-            <input className={`${inputCls} w-full`} placeholder="Thermodynamics Warriors" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
+            <input className={`${inputCls} w-full`} placeholder="Thermodynamics Warriors" maxLength={80} value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
           </label>
           <label className="block">
             <span className="text-[11px] uppercase tracking-wide text-slate-400 font-bold">Subject</span>
@@ -127,7 +127,7 @@ export const StudyGroupsView: React.FC = () => {
               className={`${inputCls} w-full`}
               rows={2}
               placeholder="45 min daily, one PYQ set each, Sunday full mock + review"
-              value={draft.description}
+              maxLength={1000} value={draft.description}
               onChange={(e) => setDraft({ ...draft, description: e.target.value })}
             />
           </label>
@@ -243,7 +243,7 @@ export const StudyGroupsView: React.FC = () => {
                       <input
                         className={`${inputCls} flex-1 !py-2 !text-xs`}
                         placeholder={isOwner ? 'Pin an announcement for the group…' : 'Post an update…'}
-                        value={announce[g.id] || ''}
+                        maxLength={1000} value={announce[g.id] || ''}
                         onChange={(e) => setAnnounce({ ...announce, [g.id]: e.target.value })}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' && (announce[g.id] || '').trim()) {

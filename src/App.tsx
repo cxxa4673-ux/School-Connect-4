@@ -25,6 +25,8 @@ import { SessionNoticeBanner } from './components/layout/SessionNoticeBanner';
 import { BlockedViewNotice } from './components/layout/BlockedViewNotice';
 import { Sidebar } from './components/layout/Sidebar';
 import { MobileBottomNavigation } from './components/layout/MobileBottomNavigation';
+import { notificationService } from './services/notificationService';
+import { currentStreakDays, todaysGoals } from './lib/dailyGoals';
 import { OfflineIndicator } from './components/layout/OfflineIndicator';
 import { AuthModal } from './components/modals/AuthModal';
 import { ProfileModal } from './components/modals/ProfileModal';
@@ -293,7 +295,8 @@ const useActiveViewElement = (): React.ReactNode => {
  * with nothing in it (the failure mode of wrapping Suspense in AnimatePresence).
  */
 const AppShell: React.FC = () => {
-  const { currentView, isAuthLoading, isAuthenticated, needsOnboarding, currentUser } = useApp();
+  const { currentView, isAuthLoading, isAuthenticated, needsOnboarding, currentUser, dailyGoals } =
+    useApp();
   // Resolved unconditionally so hook order never changes between renders.
   const activeView = useActiveViewElement();
   // The content column owns its own scroll (see below) — every navigation
@@ -327,6 +330,29 @@ const AppShell: React.FC = () => {
       preferencesManager.applyAll();
     }
   }, [currentUser?.id, isAuthenticated]);
+
+  /* FIX(2026-09-19/N-11): scheduled reminders (09:00 challenge, 20:00 goal
+   * ping, 22:00 streak warning) used to tick inside StudentDashboard, so they
+   * silently stopped the moment the student left the dashboard tab. The tick
+   * now lives in the shell — the one component that never unmounts while
+   * signed in — and each alert still fires at most once per day (the service
+   * keeps its own per-scope fired-store, initialized by the effect above).
+   * Gated to students: every template addresses a learner ("aaj ka goal…"),
+   * and parents/teachers must not start receiving a student's nudges. */
+  React.useEffect(() => {
+    if (!isAuthenticated || !currentUser || currentUser.role !== 'student') return;
+    const name = (currentUser.name || 'Student').split(' ')[0];
+    const run = () =>
+      notificationService.runScheduledChecks(
+        name,
+        currentStreakDays(dailyGoals),
+        todaysGoals(dailyGoals).some((g) => g.isDone)
+      );
+    run();
+    const id = setInterval(run, 60_000);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, currentUser?.id, currentUser?.name, dailyGoals]);
 
   // Full-screen gates take over the whole window (no sidebar/navbar chrome).
   if (isAuthLoading) {

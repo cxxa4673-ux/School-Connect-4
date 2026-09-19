@@ -1373,7 +1373,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const joinGroupByCode = useCallback<StudyContextType['joinGroupByCode']>(
     async (code) => {
       const wanted = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
-      if (wanted.length < 4) return { ok: false, message: 'Join codes are 6 characters.' };
+      if (wanted.length !== 6) return { ok: false, message: 'Join codes are exactly 6 characters.' };
       if (getStorageMode() === 'supabase') {
         try {
           const joined = await joinStudyGroup(wanted);

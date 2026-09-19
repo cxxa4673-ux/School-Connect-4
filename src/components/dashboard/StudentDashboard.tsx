@@ -1,7 +1,7 @@
 import { RevisionSchedule } from './RevisionSchedule';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
-import { localDayKey, todaysGoals } from '../../lib/dailyGoals';
+import { todaysGoals, currentStreakDays as computeStreak } from '../../lib/dailyGoals';
 import { useSEOMeta } from '../../lib/seo';
 import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, ChartBar as BarChart3, Calendar, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle, Copy, Check } from 'lucide-react';
 import { PerformanceTrendsAnalytics } from './PerformanceTrendsAnalytics';
@@ -11,7 +11,6 @@ import { StudyTimer } from '../study/StudyTimer';
 import { DailyChallenges } from './DailyChallenges';
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { shareToWhatsApp } from '../../utils/whatsappShare';
-import { notificationService } from '../../services/notificationService';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists, streak pop, confetti)
 import {
   PageLoadFade,
@@ -183,42 +182,25 @@ export const StudentDashboard: React.FC = () => {
         )
       : null;
 
-  /** Consecutive days (ending today or yesterday) with a completed daily goal. */
-  const currentStreakDays = (() => {
-    const doneDays = new Set(
-      dailyGoals.filter((g) => g.isDone && g.date).map((g) => String(g.date).slice(0, 10))
-    );
-    if (doneDays.size === 0) return 0;
-    let streak = 0;
-    const cursor = new Date();
-    // Local day keys (goals are stamped local); a UTC key skewed the streak in
-    // the evening when the UTC date had already rolled past local midnight.
-    if (!doneDays.has(localDayKey(cursor))) cursor.setDate(cursor.getDate() - 1); // allow "not started today"
-    while (doneDays.has(localDayKey(cursor))) {
-      streak += 1;
-      cursor.setDate(cursor.getDate() - 1);
-    }
-    return streak;
-  })();
+  /** Consecutive days (ending today or yesterday) with a completed daily goal.
+   * FIX(2026-09-19/N-11): computation moved to lib/dailyGoals so the app-shell
+   * reminder scheduler and this card read from one implementation. */
+  const currentStreakDays = computeStreak(dailyGoals);
   // Named "today" but previously counted every goal ever completed.
   const activeGoalsToday = todaysGoals(dailyGoals).filter((g) => g.isDone).length;
 
   // Scheduled local reminders (20:00 goal reminder, 22:00 streak warning,
-  // 09:00 daily challenge). Runs on mount and every minute; each fires once/day.
-  useEffect(() => {
-    const run = () =>
-      notificationService.runScheduledChecks(
-        currentUser.name?.split(' ')[0] || 'Student',
-        currentStreakDays,
-        activeGoalsToday > 0
-      );
-    run();
-    const id = setInterval(run, 60_000);
-    return () => clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentStreakDays, activeGoalsToday, currentUser.name]);
+  // 09:00 daily challenge): the minute-tick now lives in AppShell (see
+  // FIX 2026-09-19/N-11 there) because mounting it HERE meant the reminders
+  // stopped firing the moment the student navigated to any other view — the
+  // dashboard is unmounted on every tab change.
 
-  const mockTest = tests.find((t) => t.testType === 'Full Mock') || tests[0];
+  // FIX(2026-09-19 / N-7, audit): the `|| tests[0]` fallback used to launch ANY
+  // paper (a chapter test, a booster) under the label "Launch Live CBT Mock
+  // Test" for students with no Full Mock on file — the mislabel the AI-Booster
+  // card below had already stopped doing. Same rule now: no Full Mock, no fake
+  // launch; the CTA routes to Test Series instead and says so.
+  const mockTest = tests.find((t) => t.testType === 'Full Mock');
   // No fallback: starting a Full Mock while calling it an "AI Booster" is a mislabel.
   const aiBoosterTest = tests.find((t) => t.testType === 'AI Booster');
 
@@ -329,7 +311,7 @@ export const StudentDashboard: React.FC = () => {
             className="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-md shadow-blue-600/30 transition"
           >
             <Play className="w-4 h-4 fill-white" />
-            <span>Launch Live CBT Mock Test</span>
+            <span>{mockTest ? 'Launch Live CBT Mock Test' : 'Browse Test Series'}</span>
           </AnimatedButton>
           {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
           <AnimatedButton

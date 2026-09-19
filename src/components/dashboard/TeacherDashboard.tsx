@@ -835,7 +835,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                 School-Connect ID to their faculty, their batches and students appear here.
               </p>
             </div>
-          ) : institution.batches.length === 0 ? (
+          ) : /* FIX(2026-09-19/N-4): the heading promised "Assigned" batches but
+              the tab listed every batch on campus. Now it is a real filter: my
+              own plus still-unassigned ones (which the admin shares with all
+              faculty until someone is picked). */
+              institution.batches.filter((b) => b.teacherId === currentUser.id || !b.teacherId).length === 0 ? (
             <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
               <p className="text-sm font-bold text-white">No batches assigned yet</p>
               <p className="text-xs text-slate-400">Your institution admin creates batches and enrolls students — they will appear here.</p>
@@ -855,7 +859,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
           ) : (
           // ✨ Animation: batch cards stagger in 0.1s apart + lift on hover (spring 300)
           <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {institution.batches.map((batch) => (
+            {institution.batches.filter((b) => b.teacherId === currentUser.id || !b.teacherId).map((batch) => (
               <StaggerItem key={batch.id}>
               <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
                 <div className="flex items-start justify-between">
@@ -1175,7 +1179,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                 <input
                   id="tq-chapter"
                   type="text"
-                  value={newChapter}
+                  maxLength={120} value={newChapter}
                   onChange={(e) => setNewChapter(e.target.value)}
                   placeholder={`e.g. a ${newSubject} chapter`}
                   className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
@@ -1185,7 +1189,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                 <label htmlFor="specific-micro-topic" className="block text-slate-400 mb-1">Specific Micro-Topic</label>
                   <input id="specific-micro-topic"
                   type="text"
-                  value={newTopic}
+                  maxLength={120} value={newTopic}
                   onChange={(e) => setNewTopic(e.target.value)}
                   className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
                 />
@@ -1196,7 +1200,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
               <label htmlFor="question-text-markdown-formu" className="block text-slate-400 mb-1">Question Text (Markdown & Formula formatted)</label>
                   <textarea id="question-text-markdown-formu"
                 rows={3}
-                value={newQuestionText}
+                maxLength={4000} value={newQuestionText}
                 onChange={(e) => setNewQuestionText(e.target.value)}
                 placeholder="Enter complete question statement..."
                 className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 focus:outline-none focus:border-purple-500"
@@ -1267,7 +1271,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                   <label htmlFor="option-1" className="block text-slate-400 mb-1">Option 1</label>
                   <input id="option-1"
                     type="text"
-                    value={opt1}
+                    maxLength={500} value={opt1}
                     onChange={(e) => setOpt1(e.target.value)}
                     readOnly={newQuestionType === 'assertion_reason'}
                     className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
@@ -1277,7 +1281,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                   <label htmlFor="option-2" className="block text-slate-400 mb-1">Option 2</label>
                   <input id="option-2"
                     type="text"
-                    value={opt2}
+                    maxLength={500} value={opt2}
                     onChange={(e) => setOpt2(e.target.value)}
                     readOnly={newQuestionType === 'assertion_reason'}
                     className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
@@ -1287,7 +1291,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                   <label htmlFor="option-3" className="block text-slate-400 mb-1">Option 3</label>
                   <input id="option-3"
                     type="text"
-                    value={opt3}
+                    maxLength={500} value={opt3}
                     onChange={(e) => setOpt3(e.target.value)}
                     readOnly={newQuestionType === 'assertion_reason'}
                     className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
@@ -1297,7 +1301,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                   <label htmlFor="option-4" className="block text-slate-400 mb-1">Option 4</label>
                   <input id="option-4"
                     type="text"
-                    value={opt4}
+                    maxLength={500} value={opt4}
                     onChange={(e) => setOpt4(e.target.value)}
                     readOnly={newQuestionType === 'assertion_reason'}
                     className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
@@ -1327,7 +1331,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                 <label htmlFor="key-formula-used" className="block text-slate-400 mb-1">Key Formula Used</label>
                   <input id="key-formula-used"
                   type="text"
-                  value={formulaUsed}
+                  maxLength={500} value={formulaUsed}
                   onChange={(e) => setFormulaUsed(e.target.value)}
                   placeholder="e.g. 1/f = (μ-1)(1/R1 - 1/R2)"
                   className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
@@ -1339,7 +1343,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
               <label htmlFor="detailed-step-by-step-soluti" className="block text-slate-400 mb-1">Detailed Step-by-Step Solution & Teacher Notes</label>
                   <textarea id="detailed-step-by-step-soluti"
                 rows={3}
-                value={explanation}
+                maxLength={4000} value={explanation}
                 onChange={(e) => setExplanation(e.target.value)}
                 placeholder="Explain the intuition and derivation..."
                 className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
@@ -1475,7 +1479,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                           </span>
                           <textarea
                             id={`eq-text-${q.id}`}
-                            value={editQ.questionText}
+                            maxLength={4000} value={editQ.questionText}
                             onChange={(e) => setEditQ((p) => ({ ...p, questionText: e.target.value }))}
                             rows={3}
                             className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
@@ -1489,7 +1493,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                             </span>
                             <input
                               id={`eq-chapter-${q.id}`}
-                              value={editQ.chapter}
+                              maxLength={120} value={editQ.chapter}
                               onChange={(e) => setEditQ((p) => ({ ...p, chapter: e.target.value }))}
                               className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
                             />
@@ -1534,7 +1538,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                                   </span>
                                   <input
                                     id={`eq-opt-${q.id}-${i}`}
-                                    value={optText}
+                                    maxLength={500} value={optText}
                                     onChange={(e) =>
                                       setEditQ((p) => ({
                                         ...p,
@@ -1556,7 +1560,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                           </span>
                           <textarea
                             id={`eq-explanation-${q.id}`}
-                            value={editQ.explanation}
+                            maxLength={4000} value={editQ.explanation}
                             onChange={(e) => setEditQ((p) => ({ ...p, explanation: e.target.value }))}
                             rows={2}
                             className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
@@ -1600,7 +1604,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                 <label htmlFor="test-title" className="block text-slate-400 mb-1">Test Title</label>
                   <input id="test-title"
                   type="text"
-                  value={testTitle}
+                  maxLength={120} value={testTitle}
                   onChange={(e) => setTestTitle(e.target.value)}
                   placeholder="e.g. Physics Rotational Motion Chapter Test"
                   className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
@@ -1823,7 +1827,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                             <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Test title</span>
                             <input
                               id={`et-title-${t.id}`}
-                              value={editT.title}
+                              maxLength={120} value={editT.title}
                               onChange={(e) => setEditT((p) => ({ ...p, title: e.target.value }))}
                               className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
                             />
@@ -1972,7 +1976,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                   <label htmlFor="resource-title" className="block text-slate-400 mb-1">Resource Title</label>
                   <input id="resource-title"
                     type="text"
-                    value={resTitle}
+                    maxLength={120} value={resTitle}
                     onChange={(e) => setResTitle(e.target.value)}
                     placeholder="e.g. Rotational Motion Formula Sheet"
                     className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
@@ -1983,7 +1987,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                   <label htmlFor="tag" className="block text-slate-400 mb-1">Tag</label>
                   <input id="tag"
                     type="text"
-                    value={resTag}
+                    maxLength={40} value={resTag}
                     onChange={(e) => setResTag(e.target.value)}
                     placeholder="e.g. JEE Main"
                     className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
@@ -2004,7 +2008,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                   <label htmlFor="file-link-url-optional" className="block text-slate-400 mb-1">File / link URL (optional)</label>
                   <input id="file-link-url-optional"
                     type="url"
-                    value={resUrl}
+                    maxLength={400} value={resUrl}
                     onChange={(e) => setResUrl(e.target.value)}
                     placeholder="https://… — students open this from their library"
                     className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
@@ -2072,7 +2076,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                       <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Title</span>
                       <input
                         id={`ei-title-${item.id}`}
-                        value={editItem.title}
+                        maxLength={120} value={editItem.title}
                         onChange={(e) => setEditItem((p) => ({ ...p, title: e.target.value }))}
                         className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
                       />
@@ -2094,7 +2098,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                         <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Tag</span>
                         <input
                           id={`ei-tag-${item.id}`}
-                          value={editItem.tag}
+                          maxLength={40} value={editItem.tag}
                           onChange={(e) => setEditItem((p) => ({ ...p, tag: e.target.value }))}
                           className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
                         />

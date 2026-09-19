@@ -17,7 +17,8 @@
     "test": "vitest run",
     "preview:ai-formatting": "esbuild scripts/render-ai-preview.tsx --bundle --platform=node --format=cjs --loader:.css=empty --external:@tailwindcss/node --external:@tailwindcss/oxide --outfile=node_modules/.cache/ai-formatting-preview.cjs --log-level=warning && node node_modules/.cache/ai-formatting-preview.cjs",
     "check:chat": "node scripts/check-chat-schema.mjs",
-    "check:schema": "node scripts/audit-schema-drift.mjs && node scripts/audit-schema-drift.mjs --setup"
+    "check:schema": "node scripts/audit-schema-drift.mjs && node scripts/audit-schema-drift.mjs --setup && node scripts/sync-setup-sql.mjs --check",
+    "sync:setup-sql": "node scripts/sync-setup-sql.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

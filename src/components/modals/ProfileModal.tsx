@@ -180,7 +180,8 @@ export const ProfileModal: React.FC = () => {
   const [savedInstitution, setSavedInstitution] = useState(false);
   // Real file upload for the institution logo/banner (M9): until this existed
   // the only way to set a logo was pasting an external URL by hand.
-  const [uploadBusy, setUploadBusy] = useState<'' | 'logo' | 'banner'>('');
+  const [uploadBusy, setUploadBusy] = useState<'' | 'logo' | 'banner' | 'avatar'>('');
+  const [avatarMsg, setAvatarMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [uploadMsg, setUploadMsg] = useState<{ ok: boolean; text: string } | null>(null);
   /** Validation error that blocks a save — a silent no-op is worse than a message. */
   const [editError, setEditError] = useState<string | null>(null);
@@ -206,6 +207,31 @@ export const ProfileModal: React.FC = () => {
       // Never print a raw exception (it can name a bucket, a key or a quota):
       // displayError() shows it only when the dev panel is open.
       setUploadMsg({
+        ok: false,
+        text: displayError((err as Error)?.message, 'Upload failed. Please try again.'),
+      });
+    } finally {
+      setUploadBusy('');
+    }
+  };
+  /* FIX(2026-09-19/N-1): personal avatars were read-only everywhere — the same
+   * M9 upload path that exists for the institution logo/banner is now wired to
+   * the profile edit form. Supabase mode stores via /api/uploads; local mode
+   * gets a data-URL preview, so the control never dead-ends. */
+  const handleAvatarUpload = async (file: File | null | undefined) => {
+    if (!file) return;
+    setUploadBusy('avatar');
+    setAvatarMsg(null);
+    try {
+      const res = await uploadImageFile(file);
+      if (!res.ok || !res.url) {
+        setAvatarMsg({ ok: false, text: res.error || 'Upload failed.' });
+        return;
+      }
+      setDraft((p) => ({ ...p, avatar: res.url as string }));
+      setAvatarMsg({ ok: true, text: 'Photo attached — press Save to keep it.' });
+    } catch (err) {
+      setAvatarMsg({
         ok: false,
         text: displayError((err as Error)?.message, 'Upload failed. Please try again.'),
       });
@@ -616,7 +642,7 @@ export const ProfileModal: React.FC = () => {
         {/* User Card */}
         <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-3.5">
           <img
-            src={avatarSrc(currentUser.avatar)}
+            src={avatarSrc(isEditing ? draft.avatar : currentUser.avatar)}
             alt={currentUser.name}
             className="w-14 h-14 rounded-full object-cover border-2 border-blue-500/50"
           />
@@ -1043,6 +1069,52 @@ export const ProfileModal: React.FC = () => {
           ) : (
             /* ---- Edit view ---- */
             <div className="space-y-3 text-xs">
+              <div className="flex items-center gap-3 rounded-xl bg-slate-900/60 border border-slate-800 p-2.5">
+                <img
+                  src={avatarSrc(draft.avatar)}
+                  alt="Avatar preview"
+                  className="w-12 h-12 rounded-full object-cover border border-slate-700 shrink-0"
+                />
+                <div className="flex-1 min-w-0">
+                  <span className={labelCls}>Profile photo</span>
+                  <div className="flex flex-wrap items-center gap-2 mt-1">
+                    <label
+                      htmlFor="profile-avatar-file"
+                      className={`px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-semibold transition cursor-pointer ${uploadBusy === 'avatar' ? 'opacity-50 pointer-events-none' : ''}`}
+                    >
+                      {uploadBusy === 'avatar' ? 'Uploading…' : draft.avatar ? 'Change photo' : 'Upload photo'}
+                      <input
+                        id="profile-avatar-file"
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp"
+                        className="hidden"
+                        disabled={uploadBusy === 'avatar'}
+                        onChange={(e) => {
+                          void handleAvatarUpload(e.target.files?.[0]);
+                          e.target.value = '';
+                        }}
+                      />
+                    </label>
+                    {draft.avatar ? (
+                      <button
+                        type="button"
+                        onClick={() => { set('avatar', ''); setAvatarMsg(null); }}
+                        className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-400 hover:text-rose-300 text-[11px] font-semibold transition"
+                      >
+                        Remove
+                      </button>
+                    ) : null}
+                  </div>
+                  {avatarMsg && (
+                    <p className={`text-[11px] mt-1 ${avatarMsg.ok ? 'text-emerald-300' : 'text-rose-300'}`}>
+                      {avatarMsg.text}
+                    </p>
+                  )}
+                  <p className="text-[10px] text-slate-500 mt-1">
+                    PNG, JPG or WEBP up to 2 MB. Stored on your account, visible to the people you share it with.
+                  </p>
+                </div>
+              </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="profile-field-1" className={labelCls}>Full Name</label>

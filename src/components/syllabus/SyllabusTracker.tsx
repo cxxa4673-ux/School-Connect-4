@@ -493,9 +493,14 @@ export const SyllabusTracker: React.FC = () => {
     // Scope: only students in this teacher's batches. Batch ids come from the
     // teacher's own enrollments plus their institution's batch list — a teacher
     // never sees another institution's students.
+    // FIX(2026-09-19/N-4): the campus batch list was added wholesale, which let
+    // every teacher track every colleague's students. Now only batches assigned
+    // to this teacher (or still unassigned) count toward the scope.
     const myBatchIds = new Set([
       ...(currentUser.enrolledBatches || []),
-      ...(institution?.batches || []).map((b) => b.id),
+      ...(institution?.batches || [])
+        .filter((b) => b.teacherId === currentUser.id || !b.teacherId)
+        .map((b) => b.id),
     ]);
     const enrolledRecords = studentSyllabusRecords.filter((rec) => {
       // No batches on the teacher profile (and none on the institution) means no

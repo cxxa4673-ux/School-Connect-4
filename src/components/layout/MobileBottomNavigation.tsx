@@ -77,10 +77,13 @@ export const MobileBottomNavigation: React.FC = () => {
       </button>
 
       {/* 2. STUDY / PYQs / TESTS TAB — non-students see a "Syllabus" label, so
-          the tap must actually open the syllabus (it used to open PYQs). */}
+          the tap must actually open the syllabus (it used to open PYQs).
+          FIX(2026-09-19/N-3): institution_admins have no 'syllabus' view (the role
+          allow-list in viewRoute.ts rejects it and the tap silently bounced home);
+          for admins the tab now opens their Tests workspace and says so. */}
       <button
         id="mobile-nav-study-tab"
-        onClick={() => setCurrentView(currentUser.role === 'student' ? 'pyq' : 'syllabus')}
+        onClick={() => setCurrentView(currentUser.role === 'student' ? 'pyq' : currentUser.role === 'institution_admin' ? 'institution-tests' : 'syllabus')}
         className={`flex flex-col items-center justify-center py-1 px-2 rounded-2xl transition-all duration-200 min-w-[56px] min-h-[44px] active:scale-95 relative cursor-pointer ${
           isStudyActive
             ? 'text-cyan-400 font-bold'
@@ -94,7 +97,7 @@ export const MobileBottomNavigation: React.FC = () => {
           )}
         </div>
         <span className="text-[10px] tracking-tight mt-1">
-          {currentUser.role === 'student' ? 'Study & PYQ' : 'Syllabus'}
+          {currentUser.role === 'student' ? 'Study & PYQ' : currentUser.role === 'institution_admin' ? 'Tests' : 'Syllabus'}
         </span>
       </button>
 
