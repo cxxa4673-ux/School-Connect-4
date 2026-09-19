@@ -11,7 +11,7 @@ import { findTeacherDirectory } from '../../services/dataService';
 interface AddTeacherModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSelectTeacher: (teacher: TeacherDirectoryItem) => void;
+  onSelectTeacher: (teacher: TeacherDirectoryItem) => void | { success: boolean; message: string } | Promise<void | { success: boolean; message: string }>;
   onAddByUniqueId: (teacherId: string) => Promise<{ success: boolean; message: string }>;
   existingTeacherIds?: string[];
   childName?: string;
@@ -33,6 +33,9 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [realTeachers, setRealTeachers] = useState<TeacherDirectoryItem[]>([]);
   const [dirLoading, setDirLoading] = useState(false);
+  const [dirError, setDirError] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0);
+  const [connecting, setConnecting] = useState(false);
 
   // Escape closes the modal — declared before the early return (hooks rule).
   useEffect(() => {
@@ -51,11 +54,12 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
   useEffect(() => {
     if (!isOpen || isDemoUser(currentUser)) return;
     let cancelled = false;
-    (async () => {
+    setDirError(null);
+    const timer = window.setTimeout(async () => {
       if (getStorageMode() === 'supabase') {
         setDirLoading(true);
         try {
-          const rows = await findTeacherDirectory(50);
+          const rows = await findTeacherDirectory(50, searchQuery);
           if (cancelled) return;
           setRealTeachers(
             rows.map((r) => ({
@@ -74,7 +78,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
             }))
           );
         } catch {
-          if (!cancelled) setRealTeachers([]);
+          if (!cancelled) { setRealTeachers([]); setDirError('Could not load the teacher directory. Please retry.'); }
         } finally {
           if (!cancelled) setDirLoading(false);
         }
@@ -97,11 +101,12 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
           }))
         );
       }
-    })();
+    }, 250);
     return () => {
+      window.clearTimeout(timer);
       cancelled = true;
     };
-  }, [isOpen, currentUser, childName]);
+  }, [isOpen, currentUser.id, childName, searchQuery, retry]);
 
   if (!isOpen) return null;
 
@@ -114,7 +119,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
 
   const filteredTeachers = directory.filter((tch) => {
     const matchesSubject = selectedSubject === 'All' || tch.subject === selectedSubject;
-    const q = searchQuery.toLowerCase();
+    const q = searchQuery.trim().toLowerCase();
     const matchesSearch =
       tch.name.toLowerCase().includes(q) ||
       tch.subject.toLowerCase().includes(q) ||
@@ -361,9 +366,19 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
 
                 <button
                   id={`select-teacher-btn-${teacher.id}`}
-                  onClick={() => {
-                    onSelectTeacher(teacher);
-                    onClose();
+                  disabled={connecting}
+                  onClick={async () => {
+                    setConnecting(true);
+                    setFeedback(null);
+                    try {
+                      const result = await onSelectTeacher(teacher);
+                      if (result && !result.success) setFeedback({ type: 'error', message: result.message });
+                      else onClose();
+                    } catch {
+                      setFeedback({ type: 'error', message: 'Could not open the conversation. Please retry.' });
+                    } finally {
+                      setConnecting(false);
+                    }
                   }}
                   className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs ${
                     hasChat
@@ -387,6 +402,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
             );
           })}
 
+          {dirError && <p role="alert" className="text-sm text-rose-300">{dirError} <button onClick={() => setRetry((n) => n + 1)}>Retry</button></p>}
           {dirLoading && (
             <div className="py-12 text-center text-slate-400 text-xs">
               Loading faculty directory…
@@ -399,7 +415,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
             </div>
           )}
 
-          {!dirLoading && directory.length === 0 && (
+          {!dirLoading && !dirError && directory.length === 0 && (
             <div className="py-12 text-center text-slate-400 text-xs space-y-1">
               <p className="font-semibold text-slate-400">No teacher accounts found{getStorageMode() === 'local' ? ' on this device yet' : ''}.</p>
               <p>{getStorageMode() === 'local' ? 'A teacher must register on this device first — or connect directly below if you know their School-Connect ID.' : 'You can still connect directly if you know their School-Connect ID.'}</p>

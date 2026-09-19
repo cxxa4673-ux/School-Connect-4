@@ -14,7 +14,7 @@ import type {
   UserRole,
 } from '../types';
 import { useApp } from './AppContext';
-import { deleteRow, fetchCollection, upsertCollection, findProfileBySchoolConnectId } from '../services/dataService';
+import { joinStudyGroup, deleteRow, fetchCollection, upsertCollection, findProfileBySchoolConnectId } from '../services/dataService';
 import { CLASSMATE_DIRECTORY } from '../data/mockData';
 import { getStorageMode } from '../lib/config';
 import { isDemoUser, stripDemoRecords } from '../lib/userScope';
@@ -132,7 +132,7 @@ interface StudyContextType {
    */
   discoverableGroups: StudyGroup[];
   createGroup: (input: { name: string; subject: StudyGroup['subject']; description: string; isPrivate: boolean; targetExam?: string }) => StudyGroup;
-  joinGroupByCode: (code: string) => { ok: boolean; message: string };
+  joinGroupByCode: (code: string) => Promise<{ ok: boolean; message: string }>;
   leaveGroup: (groupId: string) => void;
   deleteGroup: (groupId: string) => void;
   postGroupAnnouncement: (groupId: string, text: string) => void;
@@ -485,11 +485,12 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // joined, a thread I only replied to). Writing the whole list back re-upserted
   // every one of those with whatever copy this device happened to have cached,
   // which could overwrite a newer edit by their real owner. Only rows this
-  // account may legitimately speak for are sent.
+  // account may legitimately speak for are sent. Group membership is changed
+  // by RPC; a non-owner must never upsert another owner’s roster.
   useEffect(() => {
     if (currentUser.profileHydrationPending) return;
     const writable = stripDemoRecords(studyGroups, currentUser).filter(
-      (g) => g.userId === uid || (g.memberIds || []).includes(uid)
+      (g) => g.userId === uid
     );
     upsertCollection('studyGroups', writable as unknown as Record<string, unknown>[]);
   }, [studyGroups, currentUser, uid]);
@@ -523,7 +524,14 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         if (cancelled) return;
         const scoped = (rows: any[]) => stripDemoRecords(Array.isArray(rows) ? rows : [], currentUser);
         if (cardsDb.length) setFlashcards(scopeStarterCardIds(scoped(cardsDb), uid));
-        if (mapsDb.length) setMindMaps(scopeStarterMapIds(scoped(mapsDb), uid));
+        if (mapsDb.length) setMindMaps((prev) => {
+          const merged = new Map(scopeStarterMapIds(scoped(mapsDb), uid).map((m) => [m.id, m]));
+          for (const map of prev) {
+            const remote = merged.get(map.id);
+            if (!remote || map.updatedAt >= remote.updatedAt) merged.set(map.id, map);
+          }
+          return [...merged.values()];
+        });
         if (sessDb.length) setStudySessions(scoped(sessDb));
         // A friendship is one row per side: mine (user_id = me) plus any request
         // somebody else filed against me (friend_id = me).
@@ -1250,9 +1258,19 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const joinGroupByCode = useCallback<StudyContextType['joinGroupByCode']>(
-    (code) => {
+    async (code) => {
       const wanted = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
       if (wanted.length < 4) return { ok: false, message: 'Join codes are 6 characters.' };
+      if (getStorageMode() === 'supabase') {
+        try {
+          const joined = await joinStudyGroup(wanted);
+          if (lastUid.current !== uid) return { ok: false, message: 'Account changed. Please reopen your groups.' };
+          setStudyGroups((prev) => [joined, ...prev.filter((g) => g.id !== joined.id)]);
+          return { ok: true, message: `Joined “${joined.name}”.` };
+        } catch (error) {
+          return { ok: false, message: 'Could not join the group. Check the code and your connection, then retry.' };
+        }
+      }
       const me = { id: uid, name: currentUser.name || 'You', avatar: currentUser.avatar, role: currentUser.role };
       const group = studyGroups.find((g) => (g.joinCode || '').toUpperCase() === wanted);
       if (group) {
@@ -1264,9 +1282,6 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         };
         setStudyGroups((prev) => prev.map((g) => (g.id === group.id ? joined : g)));
         return { ok: true, message: `Joined “${group.name}”.` };
-      }
-      if (getStorageMode() === 'supabase') {
-        return { ok: false, message: 'No group with that code. Codes are shown on the group card.' };
       }
       // ---- LOCAL-mode cross-bucket join (H11) ----
       // The code may belong to another user's group on this same device —
@@ -1393,7 +1408,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const openGroupChat = useCallback(
     (groupId: string) => {
       const group = studyGroups.find((g) => g.id === groupId);
-      if (!group) return;
+      if (!group || !(group.memberIds || []).includes(uid)) return;
       if (group.channelId && channels.some((c) => c.id === group.channelId)) {
         setActiveChannelId(group.channelId);
         setCurrentView('doubt-chat');

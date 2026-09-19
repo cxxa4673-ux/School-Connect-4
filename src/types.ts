@@ -200,6 +200,8 @@ export interface Test {
 }
 
 export interface QuestionResponse {
+  /** Immutable submitted paper for history, including local-only practice sets. */
+  questionSnapshot?: Question;
   selectedOption?: number;
   numericalAnswer?: number;
   isMarkedForReview: boolean;

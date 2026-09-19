@@ -1097,31 +1097,49 @@ export async function findProfileBySchoolConnectId(
  * directory grants (subject/qualifications are NOT cross-row readable, so the
  * UI renders those as "not shared" instead of inventing them).
  */
-export async function findTeacherDirectory(
-  limit = 50
-): Promise<{ id: string; name: string; avatar: string; schoolConnectId: string; institutionName?: string }[]> {
+export interface DirectoryProfile {
+  id: string;
+  name: string;
+  avatar: string;
+  schoolConnectId: string;
+  standardClass?: string;
+  institutionName?: string;
+}
+
+/** Search BEFORE limiting, using only the public directory column grants. */
+export async function findProfileDirectory(
+  role: 'teacher' | 'student', search = '', limit = 50
+): Promise<DirectoryProfile[]> {
   const supabase = getSupabase();
   if (getStorageMode() !== 'supabase' || !supabase) return [];
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
   try {
-    const { data, error } = await supabase
-      .from('profiles')
-      .select('id, name, avatar, school_connect_id, institution_name')
-      .eq('role', 'teacher')
-      .order('name', { ascending: true })
-      .limit(Math.max(1, Math.min(limit, 100)));
-    if (error || !Array.isArray(data)) return [];
-    return (data as Record<string, unknown>[])
-      .filter((row) => row && row.id && row.school_connect_id)
+    let query = supabase.from('profiles')
+      .select('id, name, avatar, school_connect_id, standard_class, institution_name')
+      .eq('role', role);
+    // PostgREST OR syntax is not a SQL parameter: discard its punctuation and
+    // wildcard operators rather than interpolating arbitrary filter syntax.
+    const term = search.trim().replace(/[^\p{L}\p{N} @-]/gu, '').slice(0, 80);
+    if (term) query = query.or(`name.ilike.%${term}%,school_connect_id.ilike.%${term}%,institution_name.ilike.%${term}%`);
+    const { data, error } = await query.order('name', { ascending: true })
+      .limit(Math.max(1, Math.min(limit, 100))).abortSignal(controller.signal);
+    if (error) throw new Error(error.message);
+    return ((data || []) as Record<string, unknown>[])
+      .filter((row) => row.id && row.school_connect_id)
       .map((row) => ({
-        id: String(row.id),
-        name: String(row.name || 'Faculty'),
-        avatar: String(row.avatar || ''),
-        schoolConnectId: String(row.school_connect_id),
+        id: String(row.id), name: String(row.name || 'Member'),
+        avatar: String(row.avatar || ''), schoolConnectId: String(row.school_connect_id),
+        standardClass: (row.standard_class as string) || undefined,
         institutionName: (row.institution_name as string) || undefined,
       }));
-  } catch {
-    return [];
+  } finally {
+    clearTimeout(timeout);
   }
+}
+
+export async function findTeacherDirectory(limit = 50, search = ''): Promise<DirectoryProfile[]> {
+  return findProfileDirectory('teacher', search, limit);
 }
 
 /**
@@ -1160,7 +1178,8 @@ const FETCH_MAX_PAGES = 5; // 5000 rows; beyond that the caller must filter
 
 export async function fetchCollection<RowType>(
   collection: CollectionKey,
-  filter?: Record<string, unknown>
+  filter?: Record<string, unknown>,
+  signal?: AbortSignal
 ): Promise<RowType[]> {
   if (getStorageMode() !== 'supabase') return [];
   const supabase = getSupabase();
@@ -1201,7 +1220,7 @@ export async function fetchCollection<RowType>(
         }
       }
 
-      return query;
+      return signal ? query.abortSignal(signal) : query;
     };
 
     for (let page = 0; page < FETCH_MAX_PAGES; page++) {
@@ -1511,4 +1530,13 @@ export async function toggleChatReaction(
     console.warn('[dataService] toggle_message_reaction threw:', err);
     return false;
   }
+}
+
+/** Membership changes must pass the database's atomic, caller-scoped RPC. */
+export async function joinStudyGroup(code: string): Promise<import('../types').StudyGroup> {
+  const supabase = getSupabase();
+  if (!supabase) throw new Error('No backend configured.');
+  const { data, error } = await supabase.rpc('join_study_group', { p_code: code });
+  if (error || !data) throw new Error(error?.message || 'Could not join the group.');
+  return dbToRow<import('../types').StudyGroup>(data);
 }
