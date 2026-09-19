@@ -3,6 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import type { BookmarkItem, Question, Test } from '../../types';
 import { SubjectName } from '../../types';
+import { compareBookmarkRecency, formatBookmarkSavedAt } from '../../lib/bookmarkRecency';
 import {
   Bookmark,
   Trash2,
@@ -68,14 +69,14 @@ export const BookmarksView: React.FC = () => {
     list = [...list].sort((a, b) => {
       switch (sort) {
         case 'oldest':
-          return new Date(a.savedAt).getTime() - new Date(b.savedAt).getTime();
+          return compareBookmarkRecency(a, b, 'oldest');
         case 'subject':
-          return a.question.subject.localeCompare(b.question.subject) || a.question.chapter.localeCompare(b.question.chapter);
+          return a.question.subject.localeCompare(b.question.subject) || a.question.chapter.localeCompare(b.question.chapter) || compareBookmarkRecency(a, b, 'newest');
         case 'year':
-          return (b.question.year || 0) - (a.question.year || 0);
+          return (b.question.year || 0) - (a.question.year || 0) || compareBookmarkRecency(a, b, 'newest');
         case 'newest':
         default:
-          return new Date(b.savedAt).getTime() - new Date(a.savedAt).getTime();
+          return compareBookmarkRecency(a, b, 'newest');
       }
     });
     return list;
@@ -118,6 +119,7 @@ export const BookmarksView: React.FC = () => {
       attemptsCount: 0,
       avgScore: 0,
       isPublic: false,
+      localOnly: true,
       createdAt: new Date().toISOString(),
     };
     createTest(test);
@@ -396,7 +398,14 @@ export const BookmarksView: React.FC = () => {
                         {tag}
                       </span>
                     )}
-                    <span className="text-[10px] text-slate-500">saved {new Date(savedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
+                    <time
+                      className="text-[10px] text-slate-500 font-mono"
+                      dateTime={savedAt}
+                      title={`Exact saved time: ${savedAt} · stable key ${bookmarkId}`}
+                      data-recency-key={`${savedAt}|${bookmarkId}`}
+                    >
+                      saved {formatBookmarkSavedAt(savedAt)}
+                    </time>
                   </div>
 
                   <button

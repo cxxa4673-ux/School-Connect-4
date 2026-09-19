@@ -2678,8 +2678,8 @@ upsert carrying them failed (silently — `upsertCollection` only console.warns)
   `subject`, `subjects`, `experience`, `department`, `designation`,
   `availability`, `attempt_year`, `relationship`, `notification_prefs`,
   `purchased_items`
-- `institution_profile.enrolled_students`
-  (the real enrollment roster — previously only a counter incremented)
+- `institution_profile.enrolled_students` / `institution_profile.enrolled_teachers`
+  (the real student and verified faculty rosters — previously only counters/bare IDs changed)
 
 All idempotent (`IF NOT EXISTS`). Safe to run multiple times.
 
@@ -2713,8 +2713,9 @@ ALTER TABLE test_attempts ADD COLUMN IF NOT EXISTS user_school_connect_id text;
 ALTER TABLE questions ADD COLUMN IF NOT EXISTS author_id text;
 ALTER TABLE questions ADD COLUMN IF NOT EXISTS teacher_id text;
 
--- institution_profile: real enrollment roster
+-- institution_profile: real student + verified faculty rosters
 ALTER TABLE institution_profile ADD COLUMN IF NOT EXISTS enrolled_students jsonb DEFAULT '[]';
+ALTER TABLE institution_profile ADD COLUMN IF NOT EXISTS enrolled_teachers jsonb DEFAULT '[]';
 
 
 -- ============================================================================
@@ -5211,3 +5212,52 @@ BEGIN
   RAISE NOTICE 'profiles/questions write path checked.';
 END;
 $$;
+
+
+-- ============================================================================
+-- FILE: 20260919090000_chat_membership_lockdown.sql
+-- ============================================================================
+-- A sender id alone is not permission to inject into a guessed channel id.
+-- Keep message creation/author edits behind the same explicit
+-- participant-or-moderator boundary used for transcript reads.
+DROP POLICY IF EXISTS "message_insert_own" ON public.chat_messages;
+DROP POLICY IF EXISTS "message_insert_member" ON public.chat_messages;
+CREATE POLICY "message_insert_member" ON public.chat_messages
+  FOR INSERT TO authenticated
+  WITH CHECK (
+    sender_id = (select auth.uid())::text
+    AND EXISTS (
+      SELECT 1 FROM public.chat_channels c
+      WHERE c.id = chat_messages.channel_id
+        AND (
+          c.participant_ids && ARRAY[(select auth.uid())::text]
+          OR c.moderator_id = (select auth.uid())::text
+        )
+    )
+  );
+
+DROP POLICY IF EXISTS "message_update_own" ON public.chat_messages;
+CREATE POLICY "message_update_own" ON public.chat_messages
+  FOR UPDATE TO authenticated
+  USING (
+    sender_id = (select auth.uid())::text
+    AND EXISTS (
+      SELECT 1 FROM public.chat_channels c
+      WHERE c.id = chat_messages.channel_id
+        AND (
+          c.participant_ids && ARRAY[(select auth.uid())::text]
+          OR c.moderator_id = (select auth.uid())::text
+        )
+    )
+  )
+  WITH CHECK (
+    sender_id = (select auth.uid())::text
+    AND EXISTS (
+      SELECT 1 FROM public.chat_channels c
+      WHERE c.id = chat_messages.channel_id
+        AND (
+          c.participant_ids && ARRAY[(select auth.uid())::text]
+          OR c.moderator_id = (select auth.uid())::text
+        )
+    )
+  );

@@ -87,7 +87,7 @@ describe('filterScopedAttempts — staff are scoped to their own institution', (
   });
 });
 
-describe('filterScopedChannels — staff are scoped to their own institution', () => {
+describe('filterScopedChannels — chat access requires explicit membership', () => {
   const channel = (over: Partial<ChatChannel>): ChatChannel =>
     ({
       id: `ch_${Math.random().toString(36).slice(2)}`,
@@ -98,8 +98,13 @@ describe('filterScopedChannels — staff are scoped to their own institution', (
       ...over,
     }) as ChatChannel;
 
-  it('shows a teacher a class group from their own institution', () => {
-    const own = channel({ institutionId: 'inst_west' });
+  it('does not treat a shared institution as membership in every class group', () => {
+    const unrelated = channel({ institutionId: 'inst_west', participantIds: ['user_stu_west'] });
+    expect(filterScopedChannels([unrelated], teacher)).toHaveLength(0);
+  });
+
+  it('shows a teacher a class group they moderate', () => {
+    const own = channel({ institutionId: 'inst_west', moderatorId: teacher.id });
     expect(filterScopedChannels([own], teacher)).toHaveLength(1);
   });
 
@@ -118,9 +123,14 @@ describe('filterScopedChannels — staff are scoped to their own institution', (
     expect(filterScopedChannels([other], admin)).toHaveLength(0);
   });
 
-  it('still shows an admin their own institution\u2019s channels', () => {
-    const own = channel({ institutionId: 'inst_west', participantIds: ['user_stu_west'] });
-    expect(filterScopedChannels([own], admin)).toHaveLength(1);
+  it('does not let an admin read unrelated private chats from their institution', () => {
+    const unrelated = channel({ institutionId: 'inst_west', participantIds: ['user_stu_west'] });
+    expect(filterScopedChannels([unrelated], admin)).toHaveLength(0);
+  });
+
+  it('shows an admin a channel they explicitly moderate', () => {
+    const moderated = channel({ institutionId: 'inst_west', moderatorId: admin.id });
+    expect(filterScopedChannels([moderated], admin)).toHaveLength(1);
   });
 
   it('always shows a channel the staff member is a participant in', () => {

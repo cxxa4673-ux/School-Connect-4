@@ -20,7 +20,6 @@ import {
   CornerDownRight,
   PanelLeft,
 } from 'lucide-react';
-import { isDevPanelEnabled } from '../../lib/devPanel';
 
 /**
  * Mind Maps — a real, editable radial concept map.
@@ -69,6 +68,8 @@ export const MindMapView: React.FC = () => {
   const [isListOpen, setIsListOpen] = useState(true);
   const [editing, setEditing] = useState<{ nodeId: string; value: string } | null>(null);
   const [newNodeLabel, setNewNodeLabel] = useState('');
+  const [nodeNoteDraft, setNodeNoteDraft] = useState('');
+  const [nodeNoteStatus, setNodeNoteStatus] = useState<'editing' | 'saved' | null>(null);
   const [scale, setScale] = useState(0.85);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isCreating, setIsCreating] = useState(false);
@@ -81,6 +82,18 @@ export const MindMapView: React.FC = () => {
 
   const active = useMemo(() => mindMaps.find((m) => m.id === activeId) || mindMaps[0] || null, [mindMaps, activeId]);
   const layout = useMemo(() => (active ? layoutRadialTree(active.nodes) : null), [active]);
+  const selectedNodeRecord = useMemo(
+    () => active?.nodes.find((node) => node.id === selectedNode) || null,
+    [active, selectedNode]
+  );
+
+  useEffect(() => {
+    setNodeNoteDraft(selectedNodeRecord?.note || '');
+    setNodeNoteStatus(null);
+    // Switching maps/nodes replaces the draft. Changes to the node's note are
+    // intentionally excluded so the post-save "Saved" acknowledgement remains.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active?.id, selectedNode]);
 
   useEffect(() => {
     if (!toast) return;
@@ -135,6 +148,18 @@ export const MindMapView: React.FC = () => {
     addMindMapNode(active.id, parentId, text);
     setNewNodeLabel('');
     setSelectedNode(parentId);
+  };
+
+  const saveBranchDetails = () => {
+    if (!active || !selectedNodeRecord) return;
+    const note = nodeNoteDraft.trim();
+    updateMindMapNode(active.id, selectedNodeRecord.id, { note: note || undefined });
+    setNodeNoteDraft(note);
+    setNodeNoteStatus('saved');
+    setToast({
+      kind: 'ok',
+      text: `Branch details saved for “${selectedNodeRecord.label}”.`,
+    });
   };
 
   const exportSvg = () => {
@@ -210,8 +235,8 @@ export const MindMapView: React.FC = () => {
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-white mt-1">Concept Maps you can actually edit</h1>
           <p className="text-xs text-slate-300 max-w-2xl">
-            Every branch is a node you can add, rename, recolour or delete — and the whole map is stored, not
-            just this session. Ask the AI for a first draft, then make it yours.
+            Every branch is a node you can add, rename, annotate, recolour or delete — and the whole map is stored,
+            not just this session. Ask AI for a first draft; if it is unavailable, an editable local starter opens instead.
           </p>
         </div>
 
@@ -229,6 +254,8 @@ export const MindMapView: React.FC = () => {
 
       {toast && (
         <div
+          role={toast.kind === 'err' ? 'alert' : 'status'}
+          aria-live="polite"
           className={`px-4 py-2.5 rounded-xl text-sm border ${
             toast.kind === 'ok' ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-200' : 'bg-rose-500/10 border-rose-500/40 text-rose-200'
           }`}
@@ -653,6 +680,55 @@ export const MindMapView: React.FC = () => {
                   </div>
                 </div>
 
+                <div className="rounded-xl border border-slate-800 bg-slate-950/45 p-3 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <label htmlFor="mind-map-branch-details" className="text-[11px] uppercase tracking-wide font-bold text-slate-300">
+                      Branch details / notes
+                    </label>
+                    <span className="text-[11px] text-slate-500">
+                      Add definitions, formulae, examples or reminders for this selected branch.
+                    </span>
+                  </div>
+                  <textarea
+                    id="mind-map-branch-details"
+                    data-testid="mm-branch-details"
+                    aria-label={`Branch details and notes for ${selectedNodeRecord?.label || 'selected node'}`}
+                    className={`${inputCls} min-h-[92px] resize-y leading-relaxed`}
+                    placeholder="Write branch details here…"
+                    value={nodeNoteDraft}
+                    onChange={(event) => {
+                      setNodeNoteDraft(event.target.value);
+                      setNodeNoteStatus('editing');
+                    }}
+                    onKeyDown={(event) => {
+                      if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+                        event.preventDefault();
+                        saveBranchDetails();
+                      }
+                    }}
+                  />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      className={btnPrimary}
+                      data-testid="mm-save-branch-details"
+                      disabled={!selectedNodeRecord || nodeNoteStatus !== 'editing'}
+                      onClick={saveBranchDetails}
+                    >
+                      Save branch details
+                    </button>
+                    <span className="text-[11px] text-slate-400" role="status" aria-live="polite">
+                      {nodeNoteStatus === 'saved'
+                        ? 'Saved. These details will be here when you reopen the map.'
+                        : nodeNoteStatus === 'editing'
+                          ? 'Unsaved changes'
+                          : selectedNodeRecord?.note
+                            ? 'Saved details loaded.'
+                            : 'No details saved yet.'}
+                    </span>
+                  </div>
+                </div>
+
                 <div className="flex flex-col sm:flex-row gap-2">
                   <input
                     className={`${inputCls} flex-1`}
@@ -671,11 +747,7 @@ export const MindMapView: React.FC = () => {
                 <div className="flex flex-col sm:flex-row gap-2 pt-1 border-t border-slate-800">
                   <input
                     className={`${inputCls} flex-1`}
-                    placeholder={
-                      isDevPanelEnabled()
-                        ? 'Generate a draft map for a topic (needs GEMINI_API_KEY or FREEAI_API_KEY)'
-                        : 'Generate a draft map for a topic…'
-                    }
+                    placeholder="Generate a draft map for a topic…"
                     value={aiTopic}
                     onChange={(e) => setAiTopic(e.target.value)}
                     onKeyDown={(e) => {
@@ -689,8 +761,8 @@ export const MindMapView: React.FC = () => {
                 </div>
 
                 <p className="text-[11px] text-slate-500 leading-relaxed">
-                  Tip: double-click any node to rename it in place. Export the SVG for a poster, or copy the outline
-                  as text and paste it into the AI tutor to be quizzed on it.
+                  Tip: select a branch to save detailed notes, or double-click it to rename it. AI drafts fall back to a
+                  clearly labelled local outline when providers are unavailable, so you can always keep editing.
                 </p>
               </div>
             </>

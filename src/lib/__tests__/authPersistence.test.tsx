@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 import React from 'react';
-import { cleanup, render, screen, waitFor, act } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, act, fireEvent } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => {
@@ -10,10 +10,11 @@ const mocks = vi.hoisted(() => {
     authCallback: null as null | ((session: any, event: string) => Promise<void> | void),
     getSession: vi.fn(),
     ensureProfile: vi.fn(),
+    buildProfileHydrationFallback: vi.fn(),
     signout: vi.fn(async () => {}),
     clearDemoArtifacts: vi.fn(),
     unsubscribeAuth: vi.fn(),
-    upsertCollection: vi.fn(async () => {}),
+    upsertCollection: vi.fn(async (_collection: string, _rows?: unknown[]) => {}),
     upsertCollectionResult: vi.fn(async () => ({ ok: true })),
     fetchCollection: vi.fn(async () => []),
     fetchQuestionsSafe: vi.fn(async () => []),
@@ -59,6 +60,7 @@ vi.mock('../../services/authService', () => ({
   })),
   clearSession: vi.fn(),
   ensureProfile: mocks.ensureProfile,
+  buildProfileHydrationFallback: mocks.buildProfileHydrationFallback,
   revalidateSession: mocks.revalidateSession,
   completeFirebaseGoogleRedirect: vi.fn(async () => ({ ok: false })),
   verifyDeleteAccountCode: vi.fn(),
@@ -134,6 +136,7 @@ function resetMocks() {
   mocks.authCallback = null;
   mocks.getSession.mockReset();
   mocks.ensureProfile.mockReset();
+  mocks.buildProfileHydrationFallback.mockReset();
   mocks.signout.mockClear();
   mocks.clearDemoArtifacts.mockClear();
   mocks.unsubscribeAuth.mockClear();
@@ -144,6 +147,12 @@ function resetMocks() {
   mocks.subscribeToChatMessages.mockClear();
   mocks.subscribeToNewChannels.mockClear();
   mocks.ensureProfile.mockResolvedValue(TEST_PROFILE);
+  mocks.buildProfileHydrationFallback.mockImplementation((id: string, email: string) => ({
+    ...TEST_PROFILE,
+    id,
+    email,
+    profileHydrationPending: true,
+  }));
 }
 
 async function renderProbe({ strict = false }: { strict?: boolean } = {}) {
@@ -172,6 +181,32 @@ async function renderProbe({ strict = false }: { strict?: boolean } = {}) {
           <Probe />
         </AppProvider>
       )
+    );
+  });
+}
+
+async function renderAuthenticatedStudyFlows() {
+  const { AppProvider, useApp, markOnboardingComplete } = await import('../../context/AppContext');
+  const { NCERTHub } = await import('../../components/study/NCERTHub');
+  const { SyllabusTracker } = await import('../../components/syllabus/SyllabusTracker');
+  markOnboardingComplete(TEST_PROFILE.id);
+
+  const AuthState = () => {
+    const { isAuthLoading, isAuthenticated, currentUser } = useApp();
+    return (
+      <div data-testid="auth-state">
+        {isAuthLoading ? 'loading' : 'ready'}|{isAuthenticated ? 'auth' : 'guest'}|{currentUser.id}
+      </div>
+    );
+  };
+
+  await act(async () => {
+    render(
+      <AppProvider>
+        <AuthState />
+        <NCERTHub />
+        <SyllabusTracker />
+      </AppProvider>
     );
   });
 }
@@ -223,6 +258,60 @@ describe('Supabase auth persistence', () => {
       { name: TEST_PROFILE.name }
     );
     expect(screen.getByTestId('auth-state').textContent).toBe(`ready|auth|${TEST_PROFILE.id}`);
+  });
+
+  it('keeps the authenticated uid when profile hydration is temporarily unavailable', async () => {
+    mocks.getSession.mockResolvedValue({ data: { session: TEST_SESSION } });
+    mocks.ensureProfile.mockResolvedValue(null);
+
+    await renderProbe();
+
+    await waitFor(() =>
+      expect(screen.getByTestId('auth-state').textContent).toBe(`ready|auth|${TEST_PROFILE.id}`)
+    );
+    expect(mocks.buildProfileHydrationFallback).toHaveBeenCalledWith(
+      TEST_PROFILE.id,
+      TEST_PROFILE.email,
+      { name: TEST_PROFILE.name }
+    );
+    // The marked shell is for routing and user-scoped on-device progress only;
+    // it must never overwrite the real profile while that row is unreadable.
+    expect(
+      mocks.upsertCollection.mock.calls.some(([collection]) => collection === 'currentUser')
+    ).toBe(false);
+  });
+
+  it('keeps NCERT theory and personal topic progress usable under the authenticated uid', async () => {
+    mocks.getSession.mockResolvedValue({ data: { session: TEST_SESSION } });
+    mocks.ensureProfile.mockResolvedValue(null);
+
+    await renderAuthenticatedStudyFlows();
+    await waitFor(() =>
+      expect(screen.getByTestId('auth-state').textContent).toBe(`ready|auth|${TEST_PROFILE.id}`)
+    );
+
+    // Chapter theory is bundled curriculum content and must not be blocked by a
+    // transient private-profile read failure after valid authentication.
+    fireEvent.click(screen.getAllByRole('button', { name: 'Read Theory' })[0]);
+    expect(screen.getByText('Line-by-Line Key Highlights & Formulae')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+
+    // Personal progress must be scoped to the auth uid rather than the seeded
+    // guest id. Expand a chapter and complete one initially-unchecked topic.
+    fireEvent.click(screen.getByRole('button', { name: 'Expand Ray Optics & Optical Instruments' }));
+    const topic = screen.getByText('Prism Dispersion & Angle of Minimum Deviation');
+    expect(topic.className).not.toMatch(/line-through/);
+    fireEvent.click(topic);
+    expect(topic.className).toMatch(/line-through/);
+
+    await waitFor(() => {
+      const saved = JSON.parse(
+        localStorage.getItem(`sc_syllabus_${TEST_PROFILE.id}`) || '[]'
+      ) as Array<{ topics?: Array<{ id: string; completed: boolean }> }>;
+      expect(
+        saved.some((chapter) => chapter.topics?.some((row) => row.id === 'top_opt_4' && row.completed))
+      ).toBe(true);
+    });
   });
 
   it('re-runs boot restore after React StrictMode cancels the first mount', async () => {

@@ -3,8 +3,9 @@
  */
 import React from 'react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, screen, fireEvent, act, cleanup } from '@testing-library/react';
+import { render, screen, fireEvent, act, cleanup, waitFor } from '@testing-library/react';
 import { useStudy } from '../../context/StudyContext';
+import { isDue } from '../studyKit';
 
 /**
  * Study store contract tests.
@@ -25,6 +26,20 @@ import { useStudy } from '../../context/StudyContext';
 
 vi.stubEnv('VITE_SUPABASE_URL', '');
 vi.stubEnv('VITE_SUPABASE_ANON_KEY', '');
+
+vi.mock('../../services/aiService', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../services/aiService')>();
+  return {
+    ...actual,
+    generateStudyContent: vi.fn(async () => ({
+      ok: false,
+      reason: 'no-provider',
+      error: 'No provider configured',
+      flashcards: [],
+      mindmap: null,
+    })),
+  };
+});
 
 let clockOffset = 0;
 const realNow = Date.now;
@@ -58,13 +73,39 @@ const question = (id: string) =>
 
 const Harness = () => {
   const s = useStudy();
+  const firstMap = s.mindMaps[0];
+  const firstBranch = firstMap?.nodes.find((node) => node.parentId === 'root');
   return (
     <div>
       <span data-testid="cards">{s.flashcards.length}</span>
+      <span data-testid="first-card-id">{s.flashcards[0]?.id || ''}</span>
       <span data-testid="undoable">{String(s.canUndo)}</span>
       <span data-testid="sessions">{s.studySessions.length}</span>
       <span data-testid="reps">{String(s.flashcards[0]?.repetitions ?? 'x')}</span>
+      <span data-testid="probe-due">{s.flashcards.filter((c) => c.deck === 'Probe' && isDue(c)).length}</span>
+      <span data-testid="other-due">{s.flashcards.filter((c) => c.deck !== 'Probe' && isDue(c)).length}</span>
+      <span data-testid="maps">{s.mindMaps.length}</span>
+      <span data-testid="newest-map-title">{s.mindMaps[0]?.title || ''}</span>
+      <span data-testid="newest-map-root-note">{s.mindMaps[0]?.nodes.find((node) => node.parentId === null)?.note || ''}</span>
+      <span data-testid="branch-note">{firstBranch?.note || ''}</span>
       <button onClick={() => { const c = s.addFlashcard({ front: 'F', back: 'B', deck: 'Probe' }); document.title = c ? `ok:${c.id}` : 'null'; }}>add</button>
+      <button onClick={() => s.resetScheduling('Probe')}>reset probe</button>
+      <button
+        onClick={() => {
+          if (firstMap && firstBranch) s.updateMindMapNode(firstMap.id, firstBranch.id, { note: 'Persisted branch detail' });
+        }}
+      >
+        save map note
+      </button>
+      <button
+        onClick={() => {
+          void s.generateMindMapWithAI('Ray Optics', 'Physics').then((result) => {
+            document.title = `${result.ok}:${result.mapId || 'none'}:${result.message}`;
+          });
+        }}
+      >
+        generate map
+      </button>
       <button
         onClick={() => {
           const first = s.importQuestionAsCard(question('qq1'), 'Probe');
@@ -119,12 +160,67 @@ const mount = async () => {
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 
 describe('study store return contract', () => {
+  it('scopes starter flashcard primary keys to their owner', async () => {
+    await mount();
+    expect(screen.getByTestId('first-card-id').textContent).toMatch(/^fc_starter_user_stu_1_\d+$/);
+
+    const persisted = JSON.parse(localStorage.getItem('sc_flashcards') || '[]') as Array<{
+      id: string;
+      userId: string;
+    }>;
+    expect(persisted.length).toBeGreaterThan(0);
+    expect(persisted.every((card) => card.id.startsWith(`fc_starter_${card.userId}_`))).toBe(true);
+  });
+
   it('addFlashcard hands back the card it saved', async () => {
     const { findByTestId } = await mount();
     const before = Number((await findByTestId('cards')).textContent);
     click('add');
     expect(document.title).toMatch(/^ok:fc_/);
     expect(Number(screen.getByTestId('cards').textContent)).toBe(before + 1);
+  });
+
+  it('resetScheduling resets only the requested deck and makes it zero-due until tomorrow', async () => {
+    await mount();
+    click('add');
+    expect(screen.getByTestId('probe-due').textContent).toBe('1');
+    const otherBefore = screen.getByTestId('other-due').textContent;
+
+    click('reset probe');
+
+    expect(screen.getByTestId('probe-due').textContent).toBe('0');
+    expect(screen.getByTestId('other-due').textContent).toBe(otherBefore);
+    const persisted = JSON.parse(localStorage.getItem('sc_flashcards') || '[]') as Array<{ deck: string; dueAt: string }>;
+    expect(persisted.find((c) => c.deck === 'Probe')?.dueAt).toBeTruthy();
+  });
+
+  it('persists edited mind-map branch details across a provider remount', async () => {
+    const mounted = await mount();
+    click('save map note');
+    expect(screen.getByTestId('branch-note').textContent).toBe('Persisted branch detail');
+
+    await waitFor(() => {
+      const saved = JSON.parse(localStorage.getItem('sc_mindMaps') || '[]') as Array<{
+        nodes: Array<{ note?: string }>;
+      }>;
+      expect(saved.some((map) => map.nodes.some((node) => node.note === 'Persisted branch detail'))).toBe(true);
+    });
+
+    mounted.unmount();
+    await mount();
+    expect(screen.getByTestId('branch-note').textContent).toBe('Persisted branch detail');
+  });
+
+  it('opens a clearly labelled editable local map when the AI provider fails', async () => {
+    await mount();
+    const before = Number(screen.getByTestId('maps').textContent);
+    click('generate map');
+
+    await waitFor(() => expect(document.title).toMatch(/^true:mm_/));
+    expect(Number(screen.getByTestId('maps').textContent)).toBe(before + 1);
+    expect(screen.getByTestId('newest-map-title').textContent).toBe('Ray Optics — Local Starter');
+    expect(screen.getByTestId('newest-map-root-note').textContent).toMatch(/local starter outline/i);
+    expect(document.title).toMatch(/editable local starter map/i);
   });
 
   it('importQuestionAsCard is true once and false for the duplicate', async () => {

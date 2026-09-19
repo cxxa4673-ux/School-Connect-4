@@ -26,6 +26,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
   childName = 'your child',
 }) => {
   const { currentUser, onlineUserIds } = useApp();
+  const isStudentMode = currentUser.role === 'student';
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
   const [uniqueIdInput, setUniqueIdInput] = useState('');
@@ -159,7 +160,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
       id="add-teacher-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="School faculty directory"
+      aria-label={isStudentMode ? 'Find a teacher and start a conversation' : 'School faculty directory'}
       className="animate-fadeIn fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
@@ -176,10 +177,12 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
             </div>
             <div>
               <h2 className="text-lg font-bold text-white leading-snug">
-                Child&apos;s Subject Teachers
+                {isStudentMode ? 'Find a Teacher' : <>Child&apos;s Subject Teachers</>}
               </h2>
               <p className="text-xs text-emerald-100">
-                Direct faculty messaging & doubt discussions for {childName}
+                {isStudentMode
+                  ? 'Search faculty and start a direct doubt conversation'
+                  : `Direct faculty messaging & doubt discussions for ${childName}`}
               </p>
             </div>
           </div>
@@ -272,7 +275,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
         <div className="flex-1 overflow-y-auto p-5 divide-y divide-slate-800/70 space-y-3">
           <div className="flex items-center justify-between pb-1">
             <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-              Assigned School Faculty ({filteredTeachers.length})
+              {isStudentMode ? 'Available Faculty' : 'Assigned School Faculty'} ({filteredTeachers.length})
             </span>
             {/* Real institution from the profile — never a hardcoded academy. */}
             {currentUser.institutionName && (
@@ -406,7 +409,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
 
         {/* Modal Footer */}
         <div className="px-6 py-3 bg-slate-950/60 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-          <span>Parent Communication Portal</span>
+          <span>{isStudentMode ? 'Student–Faculty Doubt Chat' : 'Parent Communication Portal'}</span>
           <button
             onClick={onClose}
             className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium rounded-lg transition-colors"

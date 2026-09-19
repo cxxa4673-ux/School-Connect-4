@@ -122,7 +122,7 @@ export const Sidebar: React.FC = () => {
     { id: 'ncert', label: 'NCERT Hub', icon: Library },
     { id: 'history', label: 'My Tests History', icon: History, badge: totalAttempts },
     { id: 'bookmarks', label: 'Bookmark Questions', icon: Bookmark, badge: totalBookmarks },
-    { id: 'student-marketplace', label: 'Browse Study Materials', icon: ShoppingBag, badge: 'New', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
+    { id: 'student-marketplace', label: 'Study Repository', icon: ShoppingBag, badge: 'New', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
   ];
 
   const studentCommunityItems: NavItem[] = [

@@ -5,6 +5,7 @@ import {
   dayKey,
   levelFor,
   minutesByDay,
+  resetCardSchedule,
   scheduleCard,
   sortThreads,
   studyQueue,
@@ -94,6 +95,19 @@ describe('due queue', () => {
     });
     expect(isDue(mastered, now)).toBe(false);
     expect(studyQueue([mastered], now)).toEqual([]);
+  });
+
+  it('clears review history on reset and starts the fresh queue tomorrow, not immediately', () => {
+    const now = new Date('2026-03-01T10:00:00.000Z');
+    const reset = resetCardSchedule(
+      card({ repetitions: 8, intervalDays: 30, ease: 2.1, lapses: 3, mastered: true, lastReviewedAt: now.toISOString() }),
+      now
+    );
+    expect(reset).toMatchObject({ repetitions: 0, intervalDays: 0, ease: 2.5, lapses: 0, mastered: false });
+    expect(reset.lastReviewedAt).toBeUndefined();
+    expect(new Date(reset.dueAt!).getTime() - now.getTime()).toBe(DAY);
+    expect(isDue(reset, now)).toBe(false);
+    expect(isDue(reset, new Date(now.getTime() + DAY))).toBe(true);
   });
 });
 

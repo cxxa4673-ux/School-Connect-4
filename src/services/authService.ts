@@ -878,7 +878,14 @@ export async function signin(email: string, password: string): Promise<AuthResul
       // so consume the parked payload — but ONLY on success. If hydration
       // failed (offline/RLS), the payload must survive for the retry.
       if (profile) clearPendingSignup(cleanEmail);
-      return { ok: true, user: profile || undefined };
+      // Authentication itself succeeded. Returning `{ok:true}` with NO user made
+      // the form close as if login worked while AppContext had nothing to apply,
+      // leaving the visitor on the seeded guest identity. Use a marked,
+      // non-writeable auth shell until the private profile read can be retried.
+      return {
+        ok: true,
+        user: profile || buildProfileHydrationFallback(data.user.id, data.user.email || cleanEmail, data.user.user_metadata),
+      };
     } catch (err) {
       return { ok: false, error: (err as Error)?.message || 'Sign in failed.' };
     }
@@ -1647,6 +1654,73 @@ export function writeFallbackSession(profile: UserProfile, emailKey?: string): v
 // ---------------------------------------------------------------------------
 // Profile hydration / repair (cross-device name resolution)
 // ---------------------------------------------------------------------------
+
+/** Stable four-digit suffix used only by the temporary hydration shell. */
+function fallbackSchoolConnectSuffix(userId: string): number {
+  let hash = 2166136261;
+  for (let index = 0; index < userId.length; index++) {
+    hash ^= userId.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return 1000 + (Math.abs(hash >>> 0) % 9000);
+}
+
+/**
+ * Build a safe, stable shell from an already authenticated Supabase identity
+ * when the private `profiles` row is temporarily unreadable.
+ *
+ * A valid password/JWT must never leave the app rendering the seeded guest
+ * profile. At the same time this shell must not be written back over the real
+ * row, so `profileHydrationPending` lets AppContext keep remote profile writes
+ * paused until ensureProfile succeeds on a later auth event.
+ */
+export function buildProfileHydrationFallback(
+  userId: string,
+  email?: string | null,
+  userMetadata?: Record<string, unknown> | null
+): UserProfile {
+  try {
+    const raw = localStorage.getItem('sc_currentUser');
+    const cached = raw ? (JSON.parse(raw) as Partial<UserProfile>) : null;
+    if (cached?.id === userId && cached.email && cached.role && cached.schoolConnectId) {
+      return { ...(cached as UserProfile), profileHydrationPending: true };
+    }
+  } catch {
+    /* use identity metadata below */
+  }
+
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  const pending = cleanEmail ? readPendingSignupFor(cleanEmail) : null;
+  const metadataRole = userMetadata?.role;
+  const role: UserRole = pending?.role ||
+    (metadataRole === 'student' || metadataRole === 'parent' || metadataRole === 'teacher' || metadataRole === 'institution_admin'
+      ? metadataRole
+      : 'student');
+  const accountType = pending?.accountType ||
+    (userMetadata?.accountType === 'institution' || userMetadata?.account_type === 'institution' ? 'institution' : 'independent');
+  const metadataScId = String(userMetadata?.schoolConnectId || userMetadata?.school_connect_id || '').trim().toUpperCase();
+  const name = resolveProfileName({
+    pendingName: pending?.name,
+    metadataName: nameFromUserMetadata(userMetadata),
+    email: cleanEmail,
+  });
+  const targetExam = (userMetadata?.targetExam || userMetadata?.target_exam) as ExamType | undefined;
+
+  return {
+    id: userId,
+    name,
+    email: cleanEmail,
+    role,
+    accountType,
+    schoolConnectId: metadataScId || `SC-${roleCode(role)}-${fallbackSchoolConnectSuffix(userId)}`,
+    avatar: String(userMetadata?.avatar || userMetadata?.avatar_url || '') || defaultAvatarFor(cleanEmail || userId),
+    targetExam: targetExam || 'JEE Main',
+    standardClass: String(userMetadata?.standardClass || userMetadata?.standard_class || '') || undefined,
+    createdAt: String(userMetadata?.createdAt || userMetadata?.created_at || '') || new Date().toISOString(),
+    profileHydrationPending: true,
+  };
+}
+
 /**
  * Load (or create, or repair) the profile for a Supabase auth user.
  *

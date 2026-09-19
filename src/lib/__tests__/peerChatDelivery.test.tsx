@@ -136,6 +136,13 @@ const PEER = {
   standardClass: 'Class 12',
 };
 
+const TEACHER = {
+  id: 'auth-teacher',
+  name: 'Dr. Real Teacher',
+  role: 'teacher',
+  avatar: '/teacher.png',
+};
+
 const SESSION = {
   access_token: 'access-token',
   refresh_token: 'refresh-token',
@@ -145,8 +152,13 @@ const SESSION = {
 };
 
 /** Whatever the provider exposes, handed to the test body. */
-const api: { addPeer: null | ((id: string) => Promise<{ success: boolean; channelId?: string; message: string }>); send: null | ((channelId: string, text: string) => void) } = {
+const api: {
+  addPeer: null | ((id: string) => Promise<{ success: boolean; channelId?: string; message: string }>);
+  addTeacher: null | ((id: string) => Promise<{ success: boolean; channelId?: string; message: string }>);
+  send: null | ((channelId: string, text: string) => void);
+} = {
   addPeer: null,
+  addTeacher: null,
   send: null,
 };
 
@@ -157,6 +169,7 @@ async function renderProbe() {
   const Probe = () => {
     const app = useApp();
     api.addPeer = app.addPeerChatByUniqueId;
+    api.addTeacher = app.addTeacherChatByUniqueId;
     api.send = app.sendMessage;
     return <div data-testid="state">{app.isAuthenticated ? 'auth' : 'guest'}</div>;
   };
@@ -220,6 +233,28 @@ describe('Starting a peer chat by School-Connect ID', () => {
 
     // 3. The greeting itself was persisted, not just shown locally.
     expect(writesTo('chatMessages').at(-1)!.rows.some((r) => r.channelId === channelId)).toBe(true);
+  });
+
+  it('creates a student_teacher channel with the teacher’s real uid from the teacher picker', async () => {
+    mocks.findProfileBySchoolConnectId.mockResolvedValue(TEACHER);
+    await renderProbe();
+    mocks.writes = [];
+
+    let channelId = '';
+    await act(async () => {
+      const result = await api.addTeacher!('SC-TCH-9001');
+      expect(result.success).toBe(true);
+      channelId = result.channelId || '';
+    });
+
+    await waitFor(() => expect(writesTo('channels').length).toBeGreaterThan(0));
+    const row = writesTo('channels').at(-1)!.rows.find((item) => item.id === channelId) as
+      | Record<string, unknown>
+      | undefined;
+    expect(row?.type).toBe('student_teacher');
+    expect(row?.teacherId).toBe(TEACHER.id);
+    expect(row?.studentId).toBe(ME.id);
+    expect(row?.participantIds).toEqual(expect.arrayContaining([ME.id, TEACHER.id]));
   });
 
   it('sends a follow-up message through the same write path', async () => {

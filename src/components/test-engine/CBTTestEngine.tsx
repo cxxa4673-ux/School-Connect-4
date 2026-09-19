@@ -430,7 +430,11 @@ export const CBTTestEngine: React.FC = () => {
     // 401 "Invalid or expired session token." on every Submit). Skip straight to
     // the honest local scoring below, which this client CAN do because the
     // seeded questions carry their key.
-    const serverScoring = serverDataPlaneAvailable();
+    // Scorecard/bookmark drills are deliberately ephemeral and carry answer
+    // keys that were revealed only after the original submission. They do not
+    // exist in the server's tests table, so sending their ids to /submit can
+    // only return "paper not found"; score them through the honest local path.
+    const serverScoring = serverDataPlaneAvailable() && !activeTest.localOnly;
     try {
       // A backend-less deployment has no answer key and no scoring service, so
       // asking it could only produce an error — bail out to the local scoring

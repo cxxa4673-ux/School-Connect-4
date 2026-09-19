@@ -284,8 +284,17 @@ export function filterScopedAttempts(attempts: TestAttempt[], user: UserProfile)
   });
 }
 
+/** The exact client equivalent of chat RLS membership. */
+export function canReadChannel(channel: Pick<ChatChannel, 'participantIds' | 'moderatorId'>, userId?: string): boolean {
+  if (!userId) return false;
+  return Boolean(
+    channel.participantIds?.includes(userId) ||
+    channel.moderatorId === userId
+  );
+}
+
 /**
- * Scope and filter Chat Channels based on role and participant ID / organization.
+ * Scope chat channels to explicit participant/moderator ownership.
  */
 export function filterScopedChannels(channels: ChatChannel[], user: UserProfile): ChatChannel[] {
   if (!user || !user.id) return [];
@@ -297,46 +306,13 @@ export function filterScopedChannels(channels: ChatChannel[], user: UserProfile)
       return false;
     }
 
-    if (user.role === 'student') {
-      return ch.participantIds?.includes(user.id) || ch.studentId === user.id;
-    }
-
-    if (user.role === 'teacher') {
-      // A conversation the teacher is actually IN is always theirs, whatever
-      // school (or no school) it belongs to.
-      if (ch.participantIds?.includes(user.id)) return true;
-      if (ch.teacherId === user.id) return true;
-
-      // Migration 021: a class group belongs to a SCHOOL. This used to read
-      // `ch.type === 'class_group' && user.institutionId` — i.e. it checked only
-      // that the teacher HAS a school, never that the channel belongs to it, so
-      // every teacher in the platform was shown every class group that reached
-      // the client. Compare the two institutions instead.
-      return (
-        ch.type === 'class_group' &&
-        !!user.institutionId &&
-        ch.institutionId === user.institutionId
-      );
-    }
-
-    if (user.role === 'institution_admin') {
-      if (isDemo) return true;
-      if (ch.participantIds?.includes(user.id)) return true;
-      if (ch.moderatorId === user.id) return true;
-
-      // Same fix as the teacher branch: this used to return true for ANY
-      // non-demo channel in the platform, so an admin at one school saw every
-      // other school's conversations.
-      const staffInstId = user.institutionId;
-      if (!staffInstId) return false;
-      return ch.institutionId === staffInstId;
-    }
-
-    if (user.role === 'parent') {
-      return ch.participantIds?.includes(user.id) || ch.parentId === user.id;
-    }
-
-    return ch.participantIds?.includes(user.id);
+    // Match the database's `channel_member_select` policy exactly. Role, channel
+    // type, teacherId/studentId aliases and even a shared institution are NOT
+    // membership: they may help label or discover a conversation, but cannot
+    // grant access to its transcript. This fail-closed check also protects data
+    // restored from localStorage or delivered by an accidentally broad realtime
+    // feed, where RLS is not available as the final boundary.
+    return canReadChannel(ch, user.id);
   });
 }
 

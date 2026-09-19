@@ -1,6 +1,7 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Eye, FlaskConical } from 'lucide-react';
+import { SAMPLE_SCORECARD_ATTEMPT } from '../../data/sampleScorecard';
 // ✨ Animation: page fade, spring buttons, lift cards, stagger list
 import { PageLoadFade, AnimatedButton, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 
@@ -60,15 +61,34 @@ export const TestHistoryView: React.FC = () => {
           </AnimatedButton>
         </div>
       ) : testAttempts.length === 0 ? (
-        <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-3">
-          <p className="text-slate-400 text-xs">You haven't completed any tests yet.</p>
-          {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95) */}
-          <AnimatedButton
-            onClick={() => setCurrentView('test-series')}
-            className="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold shadow-md"
-          >
-            Explore Test Series
-          </AnimatedButton>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-3">
+            <p className="text-sm font-bold text-white">No completed tests yet</p>
+            <p className="text-slate-400 text-xs">Take a CBT to create your first real scorecard and analytics record.</p>
+            <AnimatedButton
+              onClick={() => setCurrentView('test-series')}
+              className="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold shadow-md"
+            >
+              Explore Test Series
+            </AnimatedButton>
+          </div>
+
+          <div className="p-6 bg-slate-900 border border-purple-500/30 rounded-xl space-y-3" data-testid="sample-scorecard-card">
+            <div className="flex items-center gap-2">
+              <FlaskConical className="w-4 h-4 text-purple-300" />
+              <span className="text-[10px] uppercase tracking-wider font-bold text-purple-300">Labelled sample — not your result</span>
+            </div>
+            <h2 className="text-sm font-bold text-white">See how a completed scorecard works</h2>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Preview analytics, subject insights, targeted practice and detailed solutions. This sample is never added to your history or progress.
+            </p>
+            <AnimatedButton
+              onClick={() => viewAttemptResult(SAMPLE_SCORECARD_ATTEMPT)}
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-purple-600 hover:bg-purple-500 text-white rounded-lg text-xs font-bold shadow-md"
+            >
+              <Eye className="w-4 h-4" /> Open Sample Scorecard
+            </AnimatedButton>
+          </div>
         </div>
       ) : (
         // ✨ Animation: result scorecards stagger in one-by-one (0.1s) + lift on hover

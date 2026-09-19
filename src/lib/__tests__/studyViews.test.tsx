@@ -265,6 +265,35 @@ describe('FlashcardStudio', () => {
     expect(study.toggleMastered).toHaveBeenCalledWith(card.id);
   });
 
+  it('opens the full interactive reviewer from a Manage-decks card without grading it', () => {
+    const scheduled = { ...card, dueAt: iso(new Date(now.getTime() + 86_400_000)) };
+    study.flashcards = [scheduled];
+    study.decks = [{ name: 'Ray Optics', total: 1, due: 0 }];
+    study.dueCount = 0;
+    render(<FlashcardStudio />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Manage decks/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Open interactive reviewer for Lens maker formula/i }));
+
+    expect(screen.getByText(/click to reveal/i)).toBeTruthy();
+    expect(study.reviewFlashcard).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText(/click to reveal/i));
+    expect(screen.getByRole('button', { name: /^Good/i })).toBeTruthy();
+  });
+
+  it('resets only the selected deck and promises a distinct zero-due state', () => {
+    study.flashcards = [card];
+    study.decks = [{ name: 'Ray Optics', total: 1, due: 1 }];
+    study.dueCount = 1;
+    render(<FlashcardStudio />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Ray Optics/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Reset schedule for Ray Optics/i }));
+
+    expect(study.resetScheduling).toHaveBeenCalledWith('Ray Optics');
+    expect(screen.getByText(/0 due now; fresh review starts tomorrow/i)).toBeTruthy();
+  });
+
   it('lets a deck card be edited and deleted from Manage decks', () => {
     study.flashcards = [card];
     study.decks = [{ name: 'Ray Optics', total: 1, due: 1 }];
@@ -392,6 +421,36 @@ describe('MindMapView', () => {
     fireEvent.click(screen.getByTestId('mm-chip-b1'));
     expect(screen.getByTestId('mm-selected-label').textContent).toMatch(/Branch 1/i);
     expect(screen.getByTestId('mm-rename-btn')).toBeTruthy();
+  });
+
+  it('edits and explicitly saves details for the selected branch', () => {
+    study.mindMaps = [
+      {
+        id: 'mm1',
+        userId: 'u1',
+        title: 'Ray Optics Map',
+        subject: 'Physics',
+        nodes: [
+          { id: 'root', label: 'Central Node', parentId: null },
+          { id: 'b1', label: 'Reflection', parentId: 'root', note: 'Old detail' },
+        ],
+        createdAt: iso(now),
+        updatedAt: iso(now),
+      },
+    ];
+    render(<MindMapView />);
+    fireEvent.click(screen.getByTestId('mm-chip-b1'));
+    const details = screen.getByTestId('mm-branch-details') as HTMLTextAreaElement;
+    expect(details.value).toBe('Old detail');
+
+    fireEvent.change(details, { target: { value: 'Angle of incidence equals angle of reflection.' } });
+    expect(screen.getByText('Unsaved changes')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('mm-save-branch-details'));
+
+    expect(study.updateMindMapNode).toHaveBeenCalledWith('mm1', 'b1', {
+      note: 'Angle of incidence equals angle of reflection.',
+    });
+    expect(screen.getByText(/details will be here when you reopen/i)).toBeTruthy();
   });
 });
 
