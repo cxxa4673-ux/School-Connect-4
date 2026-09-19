@@ -143,6 +143,8 @@ const study = vi.hoisted(() => ({
   updateMindMapNode: vi.fn(),
   deleteMindMapNode: vi.fn(),
   generateMindMapWithAI: vi.fn(async () => ({ ok: false, message: 'no provider' })),
+  refetchMindMaps: vi.fn(async () => {}),
+  invalidateMindMapCache: vi.fn(),
   allSessions: [] as any[],
   focus: { status: 'idle', startedAt: null, elapsedBeforePause: 0, targetMinutes: 45, subject: 'Physics', topic: '' },
   startFocus: vi.fn(),
@@ -451,6 +453,95 @@ describe('MindMapView', () => {
       note: 'Angle of incidence equals angle of reflection.',
     });
     expect(screen.getByText(/details will be here when you reopen/i)).toBeTruthy();
+  });
+
+  it('renames a branch via inline-edit and dispatches through the unified update path', () => {
+    study.mindMaps = [
+      {
+        id: 'mm1',
+        userId: 'u1',
+        title: 'Ray Optics Map',
+        subject: 'Physics',
+        nodes: [
+          { id: 'root', label: 'Central Node', parentId: null },
+          { id: 'b1', label: 'Branch 1', parentId: 'root' },
+          { id: 'b2', label: 'RenameTarget', parentId: 'root' },
+        ],
+        createdAt: iso(now),
+        updatedAt: iso(now),
+      },
+    ];
+    render(<MindMapView />);
+    fireEvent.click(screen.getByTestId('mm-chip-b2'));
+    fireEvent.click(screen.getByTestId('mm-rename-btn'));
+
+    const renameInput = screen.getByTestId('mm-rename-b2');
+    fireEvent.change(renameInput, { target: { value: 'Refraction Index' } });
+    fireEvent.keyDown(renameInput, { key: 'Enter' });
+
+    expect(study.updateMindMapNode).toHaveBeenCalledWith('mm1', 'b2', {
+      label: 'Refraction Index',
+      name: 'Refraction Index',
+    });
+  });
+
+  it('ensures double-click rename handler dispatches the same update path', () => {
+    study.mindMaps = [
+      {
+        id: 'mm1',
+        userId: 'u1',
+        title: 'Ray Optics Map',
+        subject: 'Physics',
+        nodes: [
+          { id: 'root', label: 'Central Node', parentId: null },
+          { id: 'b1', label: 'Branch 1', parentId: 'root' },
+        ],
+        createdAt: iso(now),
+        updatedAt: iso(now),
+      },
+    ];
+    render(<MindMapView />);
+    const nodeG = screen.getByTestId('mm-node-b1');
+    fireEvent.doubleClick(nodeG);
+    const renameInput = screen.getByTestId('mm-rename-b1');
+    expect(renameInput).toBeTruthy();
+    fireEvent.change(renameInput, { target: { value: 'Prism Dispersion' } });
+    fireEvent.blur(renameInput);
+
+    expect(study.updateMindMapNode).toHaveBeenCalledWith('mm1', 'b1', {
+      label: 'Prism Dispersion',
+      name: 'Prism Dispersion',
+    });
+  });
+
+  it('saves branch details with an edited branch name persisting name and label', () => {
+    study.mindMaps = [
+      {
+        id: 'mm1',
+        userId: 'u1',
+        title: 'Ray Optics Map',
+        subject: 'Physics',
+        nodes: [
+          { id: 'root', label: 'Central Node', parentId: null },
+          { id: 'b1', label: 'Reflection', parentId: 'root', note: 'Old detail' },
+        ],
+        createdAt: iso(now),
+        updatedAt: iso(now),
+      },
+    ];
+    render(<MindMapView />);
+    fireEvent.click(screen.getByTestId('mm-chip-b1'));
+    const nameInput = screen.getByTestId('mm-branch-name') as HTMLInputElement;
+    expect(nameInput.value).toBe('Reflection');
+
+    fireEvent.change(nameInput, { target: { value: 'Law of Reflection' } });
+    fireEvent.click(screen.getByTestId('mm-save-branch-details'));
+
+    expect(study.updateMindMapNode).toHaveBeenCalledWith('mm1', 'b1', {
+      label: 'Law of Reflection',
+      name: 'Law of Reflection',
+      note: 'Old detail',
+    });
   });
 });
 

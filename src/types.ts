@@ -725,6 +725,8 @@ export interface Flashcard {
 export interface MindMapNode {
   id: string;
   label: string;
+  /** Synonym for label used by branch records. */
+  name?: string;
   /** null for the root node. */
   parentId: string | null;
   color?: 'blue' | 'emerald' | 'amber' | 'rose' | 'purple' | 'cyan';

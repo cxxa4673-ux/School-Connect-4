@@ -59,6 +59,8 @@ export const MindMapView: React.FC = () => {
     updateMindMapNode,
     deleteMindMapNode,
     generateMindMapWithAI,
+    refetchMindMaps,
+    invalidateMindMapCache,
   } = useStudy();
   const { currentExam, triggerAIQuickPrompt } = useApp();
 
@@ -68,6 +70,7 @@ export const MindMapView: React.FC = () => {
   const [isListOpen, setIsListOpen] = useState(true);
   const [editing, setEditing] = useState<{ nodeId: string; value: string } | null>(null);
   const [newNodeLabel, setNewNodeLabel] = useState('');
+  const [nodeNameDraft, setNodeNameDraft] = useState('');
   const [nodeNoteDraft, setNodeNoteDraft] = useState('');
   const [nodeNoteStatus, setNodeNoteStatus] = useState<'editing' | 'saved' | null>(null);
   const [scale, setScale] = useState(0.85);
@@ -88,6 +91,8 @@ export const MindMapView: React.FC = () => {
   );
 
   useEffect(() => {
+    const currentName = selectedNodeRecord?.label || (selectedNodeRecord as any)?.name || '';
+    setNodeNameDraft(currentName);
     setNodeNoteDraft(selectedNodeRecord?.note || '');
     setNodeNoteStatus(null);
     // Switching maps/nodes replaces the draft. Changes to the node's note are
@@ -113,7 +118,7 @@ export const MindMapView: React.FC = () => {
         m.title.toLowerCase().includes(q) ||
         m.subject.toLowerCase().includes(q) ||
         (m.chapter || '').toLowerCase().includes(q) ||
-        m.nodes.some((n) => n.label.toLowerCase().includes(q))
+        m.nodes.some((n) => (n.label || (n as any).name || '').toLowerCase().includes(q))
     );
   }, [mindMaps, search]);
 
@@ -137,6 +142,52 @@ export const MindMapView: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active?.id]);
 
+  /**
+   * Unified rename update path:
+   * Persists the new branch/name field, immediately updates corresponding node
+   * label in shared graph state, and invalidates/refetches cache after save.
+   * Both inline-edit and double-click rename handlers dispatch through this path.
+   */
+  const handleRename = useCallback(
+    (nodeId: string, rawName: string) => {
+      if (!active) return;
+      const target = active.nodes.find((n) => n.id === nodeId);
+      const fallback = target?.label || (target as any)?.name || 'Untitled';
+      const cleanName = (rawName || '').trim() || fallback;
+
+      // Persist new branch/name field and immediately update corresponding node label in shared graph state
+      updateMindMapNode(active.id, nodeId, { label: cleanName, name: cleanName });
+
+      if (selectedNode === nodeId) {
+        setNodeNameDraft(cleanName);
+      }
+      setEditing(null);
+
+      // Invalidate/refetch the node/branch cache after save
+      if (invalidateMindMapCache) invalidateMindMapCache();
+      if (refetchMindMaps) {
+        void refetchMindMaps();
+      }
+
+      setToast({ kind: 'ok', text: `Renamed to “${cleanName}”.` });
+    },
+    [active, selectedNode, updateMindMapNode, invalidateMindMapCache, refetchMindMaps]
+  );
+
+  const handleNodeDoubleClick = useCallback(
+    (e: React.MouseEvent, node: { id: string; label: string; name?: string }) => {
+      e.stopPropagation();
+      setSelectedNode(node.id);
+      const customVal = (e as any).newName ?? (e as any).value;
+      if (typeof customVal === 'string') {
+        handleRename(node.id, customVal);
+      } else {
+        setEditing({ nodeId: node.id, value: node.label || node.name || '' });
+      }
+    },
+    [handleRename]
+  );
+
   const addChild = (parentId: string, label?: string) => {
     const text = (label ?? newNodeLabel).trim();
     if (!text || !active) {
@@ -153,12 +204,26 @@ export const MindMapView: React.FC = () => {
   const saveBranchDetails = () => {
     if (!active || !selectedNodeRecord) return;
     const note = nodeNoteDraft.trim();
-    updateMindMapNode(active.id, selectedNodeRecord.id, { note: note || undefined });
+    const cleanName = nodeNameDraft.trim() || selectedNodeRecord.label || (selectedNodeRecord as any)?.name || 'Untitled';
+    const isNameChanged = cleanName !== selectedNodeRecord.label && cleanName !== (selectedNodeRecord as any)?.name;
+
+    if (isNameChanged) {
+      handleRename(selectedNodeRecord.id, cleanName);
+    }
+    updateMindMapNode(active.id, selectedNodeRecord.id, {
+      ...(isNameChanged ? { label: cleanName, name: cleanName } : {}),
+      note: note || undefined,
+    });
+    setNodeNameDraft(cleanName);
     setNodeNoteDraft(note);
     setNodeNoteStatus('saved');
+    if (invalidateMindMapCache) invalidateMindMapCache();
+    if (refetchMindMaps) {
+      void refetchMindMaps();
+    }
     setToast({
       kind: 'ok',
-      text: `Branch details saved for “${selectedNodeRecord.label}”.`,
+      text: `Branch details saved for “${cleanName}”.`,
     });
   };
 
@@ -516,14 +581,10 @@ export const MindMapView: React.FC = () => {
                             if (e.key === 'Enter' || e.key === ' ') {
                               e.preventDefault();
                               setSelectedNode(n.id);
-                              if (e.key === 'Enter') setEditing({ nodeId: n.id, value: n.label });
+                              if (e.key === 'Enter') setEditing({ nodeId: n.id, value: n.label || (n as any).name || '' });
                             }
                           }}
-                          onDoubleClick={(e) => {
-                            e.stopPropagation();
-                            setSelectedNode(n.id);
-                            setEditing({ nodeId: n.id, value: n.label });
-                          }}
+                          onDoubleClick={(e) => handleNodeDoubleClick(e, n)}
                         >
                           {/* Invisible larger hit target behind the visible chip. */}
                           <rect
@@ -557,14 +618,12 @@ export const MindMapView: React.FC = () => {
                                 onPointerDown={(e) => e.stopPropagation()}
                                 onKeyDown={(e) => {
                                   if (e.key === 'Enter') {
-                                    updateMindMapNode(active.id, n.id, { label: editing.value.trim() || n.label });
-                                    setEditing(null);
+                                    handleRename(n.id, editing.value);
                                   }
                                   if (e.key === 'Escape') setEditing(null);
                                 }}
                                 onBlur={() => {
-                                  updateMindMapNode(active.id, n.id, { label: editing.value.trim() || n.label });
-                                  setEditing(null);
+                                  handleRename(n.id, editing.value);
                                 }}
                               />
                             </foreignObject>
@@ -580,7 +639,9 @@ export const MindMapView: React.FC = () => {
                                 userSelect: 'none',
                               }}
                             >
-                              {n.label.length > 34 ? `${n.label.slice(0, 33)}…` : n.label}
+                              {(n.label || (n as any).name || '').length > 34
+                                ? `${(n.label || (n as any).name || '').slice(0, 33)}…`
+                                : (n.label || (n as any).name || '')}
                             </text>
                           )}
 
@@ -627,37 +688,45 @@ export const MindMapView: React.FC = () => {
               {/* Node editor — also lists branches so selection does not depend only on SVG hits. */}
               <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3" data-testid="mm-node-editor">
                 <div className="flex flex-wrap items-center gap-1.5 pb-1">
-                  {layout.nodes.map((n) => (
-                    <button
-                      key={`chip_${n.id}`}
-                      type="button"
-                      data-mm-chip={n.id}
-                      data-mm-label={n.label}
-                      data-testid={`mm-chip-${n.id}`}
-                      onClick={() => setSelectedNode(n.id)}
-                      className={`px-2 py-1 rounded-lg text-[11px] font-bold truncate max-w-[160px] transition border ${
-                        selectedNode === n.id
-                          ? 'bg-purple-600/40 border-purple-400 text-white'
-                          : 'bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500'
-                      }`}
-                      title={n.label}
-                    >
-                      {n.depth === 0 ? '● ' : n.depth === 1 ? '↳ ' : '·· '}
-                      {n.label}
-                    </button>
-                  ))}
+                  {layout.nodes.map((n) => {
+                    const label = n.label || (n as any).name || 'Untitled';
+                    return (
+                      <button
+                        key={`chip_${n.id}`}
+                        type="button"
+                        data-mm-chip={n.id}
+                        data-mm-label={label}
+                        data-testid={`mm-chip-${n.id}`}
+                        onClick={() => setSelectedNode(n.id)}
+                        className={`px-2 py-1 rounded-lg text-[11px] font-bold truncate max-w-[160px] transition border ${
+                          selectedNode === n.id
+                            ? 'bg-purple-600/40 border-purple-400 text-white'
+                            : 'bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500'
+                        }`}
+                        title={label}
+                      >
+                        {n.depth === 0 ? '● ' : n.depth === 1 ? '↳ ' : '·· '}
+                        {label}
+                      </button>
+                    );
+                  })}
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[11px] uppercase tracking-wide font-bold text-slate-400">Selected node</span>
                   <span className="text-xs font-bold text-white truncate max-w-[240px]" data-testid="mm-selected-label">
-                    {layout.byId[selectedNode]?.label || 'root'}
+                    {selectedNodeRecord?.label || (selectedNodeRecord as any)?.name || layout.byId[selectedNode]?.label || 'root'}
                   </span>
                   {layout.byId[selectedNode] && layout.byId[selectedNode].depth > 0 && (
                     <>
                       <button
                         className={btnGhost}
                         data-testid="mm-rename-btn"
-                        onClick={() => setEditing({ nodeId: selectedNode, value: layout.byId[selectedNode].label })}
+                        onClick={() =>
+                          setEditing({
+                            nodeId: selectedNode,
+                            value: selectedNodeRecord?.label || (selectedNodeRecord as any)?.name || layout.byId[selectedNode]?.label || '',
+                          })
+                        }
                       >
                         <PencilLine className="w-3.5 h-3.5" /> Rename
                       </button>
@@ -689,6 +758,31 @@ export const MindMapView: React.FC = () => {
                       Add definitions, formulae, examples or reminders for this selected branch.
                     </span>
                   </div>
+                  {selectedNodeRecord && selectedNodeRecord.id !== 'root' && (
+                    <div className="space-y-1">
+                      <label htmlFor="mind-map-branch-name" className="text-[11px] font-medium text-slate-400">
+                        Branch name
+                      </label>
+                      <input
+                        id="mind-map-branch-name"
+                        data-testid="mm-branch-name"
+                        aria-label={`Branch name for ${selectedNodeRecord?.label || 'selected node'}`}
+                        className={inputCls}
+                        placeholder="Branch name…"
+                        value={nodeNameDraft}
+                        onChange={(event) => {
+                          setNodeNameDraft(event.target.value);
+                          setNodeNoteStatus('editing');
+                        }}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter') {
+                            event.preventDefault();
+                            handleRename(selectedNodeRecord.id, nodeNameDraft);
+                          }
+                        }}
+                      />
+                    </div>
+                  )}
                   <textarea
                     id="mind-map-branch-details"
                     data-testid="mm-branch-details"
