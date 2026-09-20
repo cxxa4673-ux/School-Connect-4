@@ -287,7 +287,10 @@ export function parseBulkImport(raw: string): ParsedImport {
   };
   const lines = text.split(/\r?\n/).filter((l) => l.trim());
   if (lines.length < 2) return { items: [], errors: ['CSV me header + kam se kam 1 question chahiye.'] };
-  const header = splitCsvLine(lines[0]).map((h) => h.toLowerCase().replace(/[^a-z]/g, ''));
+  // Keep digits too — the option1..option5 aliases must be able to match a
+  // header literally written "option1" (digits stripped → 'option' → never
+  // matched, and the whole numeric-alias format silently broke).
+  const header = splitCsvLine(lines[0]).map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ''));
   const idxOf = (...names: string[]) => {
     for (const n of names) {
       const i = header.indexOf(n);
