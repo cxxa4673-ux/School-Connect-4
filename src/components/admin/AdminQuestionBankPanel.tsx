@@ -6,9 +6,14 @@
  * (2) Single add, (3) Edit/Withdraw. Har question pe exam/subject/chapter/
  * year/difficulty tags — PYQ Explorer ke filters inhi pe chalte hain, isliye
  * bank bharte hi poora practice system jag ho jata hai.
+ *
+ * FIX for "Maine koi data upload nahi kiya fir bhi data dikh raha hai":
+ * - Bank platform-wide hai: sabhi admins ke uploads dikhte hain
+ * - "My Uploads" filter se sirf aapke uploads dekhein
+ * - Clear messaging jab aapne 0 upload kiya ho lekin bank me data ho
  */
 import React from 'react';
-import { Upload, Plus, RefreshCw, Trash2, Pencil, FileUp, Search, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Upload, Plus, RefreshCw, Trash2, Pencil, FileUp, Search, CheckCircle2, AlertCircle, Info, User } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import {
   listPlatformQuestions,
@@ -36,6 +41,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
   const [msg, setMsg] = React.useState<{ ok: boolean; text: string } | null>(null);
   const [filterExam, setFilterExam] = React.useState('');
   const [search, setSearch] = React.useState('');
+  const [showOnlyMine, setShowOnlyMine] = React.useState(false);
 
   // Single-add form
   const [showAdd, setShowAdd] = React.useState(false);
@@ -127,7 +133,10 @@ export const AdminQuestionBankPanel: React.FC = () => {
     } else flash(false, res.message || 'Withdraw fail hua.');
   };
 
-  const visible = questions.filter((q) => {
+  const myQuestions = questions.filter(q => q.authorId === currentUser.id);
+  const filteredByMine = showOnlyMine ? myQuestions : questions;
+
+  const visible = filteredByMine.filter((q) => {
     if (!search.trim()) return true;
     const hay = `${q.questionText} ${q.chapter} ${q.topic || ''} ${q.subject}`.toLowerCase();
     return hay.includes(search.trim().toLowerCase());
@@ -135,12 +144,24 @@ export const AdminQuestionBankPanel: React.FC = () => {
 
   return (
     <div className="space-y-4">
+      {/* WHY DATA SHOWS EXPLAINER */}
+      <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex gap-2">
+        <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
+        <div className="text-[11px] text-slate-400 leading-relaxed">
+          <b className="text-slate-200">Ye bank platform-wide hai:</b> yahan jo questions dikh rahe hain wo saare platform admins ne milke upload kiye hain. 
+          Aapne abhi tak <b className="text-indigo-300">{myQuestions.length} questions</b> upload kiye hain, jabki poore platform par <b className="text-slate-200">{total} questions</b> hain. 
+          {myQuestions.length === 0 && total > 0 && (
+            <span className="text-amber-300"> Isliye aapko data dikh raha hai bina upload ke — ye dusre admins ka ya pehle ka data hai.</span>
+          )}
+        </div>
+      </div>
+
       {/* Header actions */}
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
           <h3 className="font-bold text-slate-100 text-sm">📚 Question Bank (PYQ + Practice)</h3>
           <p className="text-xs text-slate-400 mt-0.5">
-            Bank me <b className="text-indigo-300">{total}</b> questions hain — jitna bank bharega, PYQ Explorer aur tests utne strong honge.
+            Bank me <b className="text-indigo-300">{total}</b> questions hain · Aapke uploads: <b className="text-emerald-300">{myQuestions.length}</b> · jitna bank bharega, PYQ Explorer aur tests utne strong honge.
           </p>
         </div>
         <div className="flex gap-2 flex-wrap">
@@ -252,15 +273,39 @@ export const AdminQuestionBankPanel: React.FC = () => {
           <option value="">Sab exams</option>
           {['JEE Main', 'JEE Advanced', 'NEET UG', 'CBSE Class 12', 'CBSE Class 11', 'CBSE Class 10', 'SSC CGL', 'UPSC CSE'].map((x) => <option key={x}>{x}</option>)}
         </select>
+        <button
+          onClick={() => setShowOnlyMine(!showOnlyMine)}
+          className={`px-3 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 border transition ${
+            showOnlyMine ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
+          }`}
+        >
+          <User className="w-3.5 h-3.5" /> {showOnlyMine ? `My Uploads (${myQuestions.length})` : `All (${total})`}
+        </button>
       </div>
+
+      {/* My uploads zero but total >0 banner */}
+      {myQuestions.length === 0 && total > 0 && !showOnlyMine && (
+        <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 flex gap-2">
+          <Info className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+          <p className="text-[11px] text-amber-200">
+            Aapne abhi <b>0 questions</b> upload kiye hain, lekin bank me <b>{total} questions</b> pehle se hain (dusre admins ya seed data). Apne uploads dekhne ke liye "My Uploads" filter dabayein — wahan 0 dikhega, jo sahi hai kyunki aapne abhi upload nahi kiya.
+          </p>
+        </div>
+      )}
 
       {/* List */}
       {loading ? (
         <div className="space-y-2">{[0, 1, 2].map((i) => <div key={i} className="h-16 rounded-xl bg-slate-900 border border-slate-800 animate-pulse" />)}</div>
       ) : visible.length === 0 ? (
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-8 text-center">
-          <p className="text-slate-200 font-semibold text-sm">Bank me abhi questions nahi hain</p>
-          <p className="text-xs text-slate-500 mt-1">Bulk Import se shuruaat karein — ek baar me 50-100 questions aa sakte hain.</p>
+          <p className="text-slate-200 font-semibold text-sm">
+            {showOnlyMine ? 'Aapne abhi koi question upload nahi kiya' : 'Bank me abhi questions nahi hain'}
+          </p>
+          <p className="text-xs text-slate-500 mt-1">
+            {showOnlyMine 
+              ? 'Ye normal hai — aap naye admin hain. "All" filter pe jayein to platform ka total data dikhega, ya Bulk Import se shuruaat karein.'
+              : 'Bulk Import se shuruaat karein — ek baar me 50-100 questions aa sakte hain.'}
+          </p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -275,6 +320,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
                     {q.year ? <span>· {q.year}</span> : null}
                     {q.difficulty ? <span>· {q.difficulty}</span> : null}
                     <span className="text-emerald-500/70">✓ {String.fromCharCode(65 + q.correctOptionIndex)}</span>
+                    {q.authorId === currentUser.id && <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px]">MY UPLOAD</span>}
                   </p>
                 </div>
                 <div className="flex gap-1.5">

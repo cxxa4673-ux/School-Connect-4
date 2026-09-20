@@ -5,9 +5,12 @@
  * (request ka wait kiye bina), badge WAPAS lena (revoke), aur directory me
  * sabse upar FEATURED karna. Approvals tab automatic requests handle karta
  * hai; ye tab seedha control hai.
+ *
+ * Clarification: Ye institutes ki list hai jo platform par registered hain,
+ * aapne upload nahi ki. Isliye bina upload ke bhi yahan institutes dikhenge.
  */
 import React from 'react';
-import { ShieldCheck, Star, RefreshCw, Check, X, MinusCircle } from 'lucide-react';
+import { ShieldCheck, Star, RefreshCw, Check, X, MinusCircle, Info } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '../../services/discoveryService';
 import { toggleInstituteFeatured } from '../../services/platformContentService';
@@ -71,10 +74,17 @@ export const AdminBadgesPanel: React.FC = () => {
 
   return (
     <div className="space-y-4">
+      <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex gap-2">
+        <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
+        <div className="text-[11px] text-slate-400 leading-relaxed">
+          <b className="text-slate-200">Ye institutes aapne upload nahi kiye — unhone khud register kiya hai.</b> Jab koi institute account banata hai aur public profile ON karta hai, wo yahan aata hai. Isliye bina kuch upload kiye bhi yahan list dikhegi. Aap yahan VERIFIED badge de sakte ho ya wapas le sakte ho.
+        </div>
+      </div>
+
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
           <h3 className="font-bold text-slate-100 text-sm">🏷️ Badges & Featured</h3>
-          <p className="text-xs text-slate-400 mt-0.5">VERIFIED badge grant/revoke + directory me featured pinning — sab aapke haath me.</p>
+          <p className="text-xs text-slate-400 mt-0.5">VERIFIED badge grant/revoke + directory me featured pinning — sab aapke haath me. Total institutes: {rows.length}</p>
         </div>
         <button onClick={load} className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center gap-1.5">
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
@@ -89,7 +99,7 @@ export const AdminBadgesPanel: React.FC = () => {
       ) : rows.length === 0 ? (
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-8 text-center">
           <p className="text-slate-200 font-semibold text-sm">Koi institute registered nahi hai</p>
-          <p className="text-xs text-slate-500 mt-1">Institute account banate hi yahan aa jayegi.</p>
+          <p className="text-xs text-slate-500 mt-1">Institute account banate hi yahan aa jayegi. Aapne upload nahi kiya to empty rahega — ye normal hai.</p>
         </div>
       ) : (
         <div className="space-y-2">

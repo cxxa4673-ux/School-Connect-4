@@ -5,9 +5,13 @@
  * students (independent included) ko Study Repository me "✓ Official" tag se
  * dikhta hai. Pricing ko yahan touch nahi kiya gaya: owner baad me decide
  * karega, is UI me koi tier nahi.
+ *
+ * Clarification: Is tab me list nahi dikhti, sirf publish form hai.
+ * Agar aapne kuch publish nahi kiya to yahan empty form dikhega — ye normal hai.
+ * Published notes Study Repository me jaate hain, yahan list nahi.
  */
 import React from 'react';
-import { BookOpen, Plus, Trash2, CheckCircle2, AlertCircle } from 'lucide-react';
+import { BookOpen, Plus, Trash2, CheckCircle2, AlertCircle, Info } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { publishPlatformNotes } from '../../services/platformContentService';
 
@@ -72,6 +76,15 @@ export const AdminNotesPublisherPanel: React.FC = () => {
 
   return (
     <div className="space-y-4">
+      <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex gap-2">
+        <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
+        <div className="text-[11px] text-slate-400 leading-relaxed">
+          <b className="text-slate-200">Is tab me aapke published notes ki list nahi dikhti</b> — sirf publish form hai. Aapne abhi kuch publish nahi kiya to form khali dikhega, ye normal hai.
+          Jo publish karoge wo <b className="text-indigo-300">Study Repository me ✓ Official</b> badge ke saath SAB students ko dikhega.
+          Analytics me "Official content" count se dekh sakte ho aapne kitna publish kiya.
+        </div>
+      </div>
+
       <div>
         <h3 className="font-bold text-slate-100 text-sm">📖 Notes & Material Publisher</h3>
         <p className="text-xs text-slate-400 mt-0.5">

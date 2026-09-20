@@ -5,9 +5,13 @@
  * Test Series me "School-Connect Official" author ke saath dikhta hai —
  * independent candidates isko FREE practice ki tarah use karte hain. Pricing
  * jaan-boojh kar yahan se door hai: koi tier nahi, koi paywall nahi.
+ *
+ * Clarification for empty-upload case:
+ * - Bank me questions platform-wide hain, isliye yahan bhi dikhenge bina upload ke
+ * - Agar aapne 0 questions upload kiye hain to bank me jo hai wo dusre admins ka hai
  */
 import React from 'react';
-import { Play, RefreshCw, CheckCircle2, AlertCircle, Search } from 'lucide-react';
+import { Play, RefreshCw, CheckCircle2, AlertCircle, Search, Info, User } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import {
   listPlatformQuestions,
@@ -27,6 +31,7 @@ export const AdminTestComposerPanel: React.FC = () => {
   const [selected, setSelected] = React.useState<Set<string>>(new Set());
   const [qSearch, setQSearch] = React.useState('');
   const [qExam, setQExam] = React.useState('');
+  const [showOnlyMine, setShowOnlyMine] = React.useState(false);
   const [msg, setMsg] = React.useState<{ ok: boolean; text: string } | null>(null);
   const [publishing, setPublishing] = React.useState(false);
 
@@ -86,7 +91,10 @@ export const AdminTestComposerPanel: React.FC = () => {
     } else flash(false, res.message || 'Publish fail hua.');
   };
 
-  const visible = bank.filter((q) => {
+  const myBank = bank.filter(q => q.authorId === currentUser.id);
+  const filteredBank = showOnlyMine ? myBank : bank;
+
+  const visible = filteredBank.filter((q) => {
     if (!qSearch.trim()) return true;
     const hay = `${q.questionText} ${q.chapter} ${q.subject} ${q.topic || ''}`.toLowerCase();
     return hay.includes(qSearch.trim().toLowerCase());
@@ -94,11 +102,21 @@ export const AdminTestComposerPanel: React.FC = () => {
 
   return (
     <div className="space-y-4">
+      <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex gap-2">
+        <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
+        <div className="text-[11px] text-slate-400 leading-relaxed">
+          <b className="text-slate-200">Bank platform-wide hai:</b> yahan {bank.length} questions me se {myBank.length} aapke hain. 
+          Bina upload ke bhi questions dikhenge kyunki ye dusre admins ne upload kiye hain. Test banane ke liye kisi bhi question ko select kar sakte ho — chahe wo aapka ho ya nahi.
+          {myBank.length === 0 && bank.length > 0 && <span className="text-amber-300"> Aapne abhi 0 upload kiye hain, isliye "My Uploads" me 0 dikhega.</span>}
+        </div>
+      </div>
+
       <div>
         <h3 className="font-bold text-slate-100 text-sm">🧪 Official Test Composer</h3>
         <p className="text-xs text-slate-400 mt-0.5">
-          Bank se questions chuno — test sab students ko Test Series me {" "}
+          Bank se questions chuno — test sab students ko Test Series me{" "}
           <span className="text-indigo-300 font-semibold">School-Connect Official</span> ke naam se dikhega.
+          <span className="text-[10px] text-slate-500 ml-1">({bank.length} total · {myBank.length} aapke)</span>
         </p>
       </div>
 
@@ -135,7 +153,7 @@ export const AdminTestComposerPanel: React.FC = () => {
       {/* Question picker */}
       <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
-          <h4 className="text-xs font-bold text-slate-300">Bank se questions chuno ({selected.size} selected)</h4>
+          <h4 className="text-xs font-bold text-slate-300">Bank se questions chuno ({selected.size} selected · {visible.length} visible)</h4>
           <div className="flex gap-2">
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
@@ -145,6 +163,12 @@ export const AdminTestComposerPanel: React.FC = () => {
               <option value="">Sab exams</option>
               {['JEE Main', 'JEE Advanced', 'NEET UG', 'CBSE Class 12', 'CBSE Class 11', 'CBSE Class 10', 'SSC CGL', 'UPSC CSE'].map((x) => <option key={x}>{x}</option>)}
             </select>
+            <button
+              onClick={() => setShowOnlyMine(!showOnlyMine)}
+              className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 border ${showOnlyMine ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-300'}`}
+            >
+              <User className="w-3 h-3" /> {showOnlyMine ? `Mine (${myBank.length})` : `All (${bank.length})`}
+            </button>
             <button onClick={load} className="p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white">
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             </button>
@@ -153,7 +177,9 @@ export const AdminTestComposerPanel: React.FC = () => {
         {loading ? (
           <div className="space-y-2">{[0, 1].map((i) => <div key={i} className="h-12 rounded-xl bg-slate-800/60 animate-pulse" />)}</div>
         ) : visible.length === 0 ? (
-          <p className="text-xs text-slate-500 py-4 text-center">Bank khali hai — pehle Question Bank tab se questions import karein.</p>
+          <p className="text-xs text-slate-500 py-4 text-center">
+            {showOnlyMine ? 'Aapne abhi koi question upload nahi kiya — ye normal hai. "All" pe jayein to platform ke questions dikhenge.' : 'Bank khali hai — pehle Question Bank tab se questions import karein.'}
+          </p>
         ) : (
           <div className="space-y-1.5 max-h-80 overflow-y-auto custom-scrollbar">
             {visible.map((q) => (
@@ -164,7 +190,7 @@ export const AdminTestComposerPanel: React.FC = () => {
                   selected.has(q.id) ? 'bg-indigo-500/15 border-indigo-500/60' : 'bg-slate-800/40 border-slate-800 hover:border-slate-600'
                 }`}
               >
-                <p className="text-slate-200 truncate">{q.questionText.slice(0, 110)}</p>
+                <p className="text-slate-200 truncate">{q.questionText.slice(0, 110)} {q.authorId === currentUser.id && <span className="text-emerald-400 text-[10px]">(MY)</span>}</p>
                 <p className="text-[10px] text-slate-500 mt-0.5">{q.examType} · {q.subject} · {q.chapter}{q.year ? ` · ${q.year}` : ''}</p>
               </button>
             ))}

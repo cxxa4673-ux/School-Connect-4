@@ -5,9 +5,14 @@
  * activity buckets, top tests), (2) kaun paid plan le sakta hai (user
  * activity buckets — abhi sirf dekhne ke liye, koi billing nahi).
  * Sab AGGREGATES hain: kisi student ka naam/email kabhi nahi aata.
+ *
+ * FIX for "Maine koi data upload nahi kiya fir bhi data dikh raha hai":
+ * - Ye analytics platform-wide aggregates hain, aapke uploads se nahi bante
+ * - Users ke registration, attempts se banta hai
+ * - Isliye bina upload ke bhi dikhega — ye normal hai
  */
 import React from 'react';
-import { BarChart3, RefreshCw, Users, FileQuestion, ClipboardList, BookOpen, GraduationCap } from 'lucide-react';
+import { BarChart3, RefreshCw, Users, FileQuestion, ClipboardList, BookOpen, GraduationCap, Info } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { fetchPlatformAnalytics, type PlatformAnalytics } from '../../services/platformContentService';
 
@@ -46,11 +51,22 @@ export const AdminAnalyticsPanel: React.FC = () => {
 
   return (
     <div className="space-y-4">
+      <div className="rounded-xl bg-blue-500/10 border border-blue-500/30 p-3 flex gap-2">
+        <Info className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
+        <div className="text-[11px] text-blue-200 leading-relaxed">
+          <b>Ye analytics aapke upload se nahi, poore platform ki activity se banta hai.</b><br/>
+          Students ke registrations, test attempts, downloads — ye sab users ne kiya hai. Isliye aapne kuch upload nahi kiya to bhi yahan numbers dikhenge. Ye normal hai — platform pehle se active hai.
+          <br/>
+          <span className="text-[10px] text-blue-300/70 mt-1 block">Agar platform naya hai aur 0 users hain, to yahan 0 dikhega. Agar users hain to counts dikhenge chahe aapne content upload kiya ho ya nahi.</span>
+        </div>
+      </div>
+
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
           <h3 className="font-bold text-slate-100 text-sm">📊 Platform Analytics</h3>
           <p className="text-xs text-slate-400 mt-0.5">
-            Kaunsa exam chal raha hai, kahan content kam hai — agla content isi se decide karo. (Paid-plan targeting ke liye activity buckets neeche.)
+            Kaunsa exam chal raha hai, kahan content kam hai — agla content isi se decide karo. (Paid-plan targeting ke liye activity buckets neeche.)<br/>
+            <span className="text-[10px] text-slate-500">Source: Saare registered users ke aggregates — aapke personal uploads nahi.</span>
           </p>
         </div>
         <button onClick={load} className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center gap-1.5">
@@ -66,7 +82,7 @@ export const AdminAnalyticsPanel: React.FC = () => {
         <>
           {/* Users */}
           <section>
-            <h4 className="text-xs font-bold text-slate-300 mb-2 inline-flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-blue-400" /> Users</h4>
+            <h4 className="text-xs font-bold text-slate-300 mb-2 inline-flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-blue-400" /> Users — ye aapne upload nahi kiye, users ne khud register kiya hai</h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
               <Card icon={<GraduationCap className="w-3 h-3" />} label="Students" value={data.students} sub={`${data.independentStudents} independent · ${data.connectedStudents} institute se`} />
               <Card icon={<Users className="w-3 h-3" />} label="Teachers" value={data.teachers} />
@@ -77,7 +93,7 @@ export const AdminAnalyticsPanel: React.FC = () => {
 
           {/* Attempts */}
           <section>
-            <h4 className="text-xs font-bold text-slate-300 mb-2 inline-flex items-center gap-1.5"><ClipboardList className="w-3.5 h-3.5 text-emerald-400" /> Test Attempts</h4>
+            <h4 className="text-xs font-bold text-slate-300 mb-2 inline-flex items-center gap-1.5"><ClipboardList className="w-3.5 h-3.5 text-emerald-400" /> Test Attempts — students ki activity se</h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
               <Card icon={<ClipboardList className="w-3 h-3" />} label="Total" value={data.attempts} />
               <Card icon={<ClipboardList className="w-3 h-3" />} label="Last 30 din" value={data.attempts30} tone="text-emerald-300" />
@@ -90,7 +106,7 @@ export const AdminAnalyticsPanel: React.FC = () => {
           <section className="rounded-2xl bg-slate-900 border border-slate-800 p-4">
             <h4 className="text-xs font-bold text-slate-300 mb-3">Kaunsa exam sabse zyada chal raha hai → wahi ka content badhao</h4>
             {examEntries.length === 0 ? (
-              <p className="text-xs text-slate-500">Abhi koi attempt nahi hua.</p>
+              <p className="text-xs text-slate-500">Abhi koi attempt nahi hua. Iska matlab students ne abhi tak koi test nahi diya — aapne upload nahi kiya isse iska koi lena-dena nahi.</p>
             ) : (
               <div className="space-y-2">
                 {examEntries.map(([ex, n]) => (
@@ -116,12 +132,12 @@ export const AdminAnalyticsPanel: React.FC = () => {
                 <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.light || 0}</b><span className="block text-slate-500">Light (1–5)</span></div>
                 <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.zero || 0}</b><span className="block text-slate-500">Bina attempt ke</span></div>
               </div>
-              <p className="text-[10px] text-slate-600 mt-2">Aggregates only — kisi user ka naam/email nahi aata.</p>
+              <p className="text-[10px] text-slate-600 mt-2">Aggregates only — kisi user ka naam/email nahi aata. Ye aapke uploads nahi, users ki activity hai.</p>
             </section>
             <section className="rounded-2xl bg-slate-900 border border-slate-800 p-4">
               <h4 className="text-xs font-bold text-slate-300 mb-2">Top tests (attempts)</h4>
               {data.topTests.length === 0 ? (
-                <p className="text-xs text-slate-500">Abhi koi attempt nahi.</p>
+                <p className="text-xs text-slate-500">Abhi koi attempt nahi — students ne test dena shuru nahi kiya.</p>
               ) : (
                 <div className="space-y-1.5">
                   {data.topTests.map((t, i) => (
