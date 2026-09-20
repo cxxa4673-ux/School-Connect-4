@@ -125,8 +125,13 @@ export const TestSeriesList: React.FC = () => {
         </div>
       </div>
 
-      {/* Test Cards Grid */}
-      {/* ✨ Animation: test cards stagger in one-by-one + lift on hover (spring 300) */}
+      {/* Test Cards Grid — ZERO-FAKE */}
+      {filteredTests.length === 0 ? (
+        <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
+          <p className="text-slate-200 text-sm font-bold">Test Series khali hai — koi fake test nahi</p>
+          <p className="text-slate-500 text-xs">Aapne koi test publish nahi kiya. Admin console → Test Composer se test publish hote hi yahan dikhega. Fresh deploy = 0.</p>
+        </div>
+      ) : (
       <StaggerList className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredTests.map((test) => {
           const isAIBooster = test.testType === 'AI Booster';
@@ -204,6 +209,7 @@ export const TestSeriesList: React.FC = () => {
           );
         })}
       </StaggerList>
+      )}
     </div>
     </PageLoadFade>
   );

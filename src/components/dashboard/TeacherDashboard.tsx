@@ -611,7 +611,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   // nothing at all. Default to empty, which the validator documents as free.
   const [resPrice, setResPrice] = useState('');
   const [resType, setResType] = useState<
-    'Notes' | 'Course' | 'Test Series' | 'Formula Sheet' | 'Practice Set'
+    'Notes' | 'Guide' | 'Course' | 'Test Series' | 'Formula Sheet' | 'Practice Set' | 'Concept Map'
   >('Notes');
   const [showAddResource, setShowAddResource] = useState(false);
   // F11: submitting-guard — bina iske tez double-click par do paper bante the.
@@ -2670,10 +2670,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
                     >
                       <option>Notes</option>
-                      <option>Course</option>
-                      <option>Test Series</option>
+                      <option>Guide</option>
+                      <option>Concept Map</option>
                       <option>Formula Sheet</option>
                       <option>Practice Set</option>
+                      <option>Course</option>
+                      <option>Test Series</option>
                     </select>
                   </div>
                 </div>

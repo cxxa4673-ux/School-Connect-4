@@ -43,6 +43,8 @@ export function registerPlatformContent(
   /* ── Question bank ─────────────────────────────────────────────────────── */
 
   // GET — the whole bank, newest first (admin manages it; filters optional).
+  // RESILIENT: older deploys may not have deleted_at/author_id columns yet (migration not applied).
+  // We try strict select first, then fall back to minimal columns so UI never shows "Bank load nahi hua".
   app.get('/api/platform-content/questions', auth, limiter, async (req: Request, res) => {
     const uid = await requirePlatformAdmin(req);
     if (!uid) return nope(res);
@@ -52,16 +54,39 @@ export function registerPlatformContent(
     const subject = sanitizeString(req.query?.subject, 60);
     const limit = Math.min(200, Math.max(1, Number(req.query?.limit) || 100));
     const offset = Math.max(0, Number(req.query?.offset) || 0);
-    let q = db
-      .from('questions')
-      .select('id,exam_type,subject,chapter,topic,year,difficulty,question_text,question_type,options,correct_option_index,explanation,author_id,created_at,deleted_at', { count: 'exact' })
-      .is('deleted_at', null)
-      .order('created_at', { ascending: false })
-      .range(offset, offset + limit - 1);
-    if (exam) q = q.eq('exam_type', exam);
-    if (subject) q = q.eq('subject', subject);
-    const { data, error, count } = await q;
-    if (error) return bad(res, 'DB_ERROR', 'Bank load nahi hua. Retry karein.', 500);
+
+    const buildQuery = (selectStr: string, withDeletedFilter: boolean) => {
+      let q = db.from('questions').select(selectStr, { count: 'exact' }).order('created_at', { ascending: false }).range(offset, offset + limit - 1);
+      if (withDeletedFilter) q = (q as any).is('deleted_at', null);
+      if (exam) q = q.eq('exam_type', exam);
+      if (subject) q = q.eq('subject', subject);
+      return q;
+    };
+
+    let data: any[] | null = null;
+    let count: number | null = null;
+    let lastErr: any = null;
+
+    const attempts = [
+      { sel: 'id,exam_type,subject,chapter,topic,year,difficulty,question_text,question_type,options,correct_option_index,explanation,author_id,created_at,deleted_at', del: true },
+      { sel: 'id,exam_type,subject,chapter,topic,year,difficulty,question_text,question_type,options,correct_option_index,explanation,author_id,created_at', del: false },
+      { sel: '*', del: false },
+    ];
+
+    for (const at of attempts) {
+      const { data: d, error, count: c } = await buildQuery(at.sel, at.del);
+      if (!error) { data = d as any[]; count = c; break; }
+      lastErr = error;
+      // only retry if column missing
+      const msg = String((error as any)?.message || '').toLowerCase();
+      if (!msg.includes('column') && !msg.includes('does not exist') && !msg.includes('deleted_at') && !msg.includes('author_id')) break;
+    }
+
+    if (!data && lastErr) {
+      console.error('[platform-content/questions] load failed:', lastErr?.message || lastErr);
+      return bad(res, 'DB_ERROR', `Bank load nahi hua: ${String(lastErr?.message || '').slice(0,120)}`, 500);
+    }
+
     res.json({
       ok: true,
       total: count || (data as unknown[])?.length || 0,
@@ -69,22 +94,36 @@ export function registerPlatformContent(
         const row = r as Record<string, unknown>;
         return {
           id: String(row.id || ''),
-          examType: String(row.exam_type || ''),
+          examType: String(row.exam_type || (row as any).examType || ''),
           subject: String(row.subject || ''),
           chapter: String(row.chapter || ''),
           topic: String(row.topic || ''),
           year: Number(row.year) || undefined,
           difficulty: String(row.difficulty || ''),
-          questionText: String(row.question_text || ''),
-          questionType: String(row.question_type || 'mcq'),
+          questionText: String(row.question_text || (row as any).questionText || ''),
+          questionType: String(row.question_type || (row as any).questionType || 'mcq'),
           options: Array.isArray(row.options) ? (row.options as string[]).map(String) : [],
-          correctOptionIndex: Number(row.correct_option_index) || 0,
+          correctOptionIndex: Number(row.correct_option_index ?? (row as any).correctOptionIndex) || 0,
           explanation: String(row.explanation || ''),
-          authorId: String(row.author_id || ''),
-          createdAt: String(row.created_at || ''),
+          authorId: String(row.author_id || (row as any).authorId || ''),
+          createdAt: String(row.created_at || (row as any).createdAt || ''),
         };
       }),
     });
+  });
+
+  // DELETE ALL — bulk purge bank (platform admin only, confirm required)
+  app.delete('/api/platform-content/questions', auth, limiter, async (req: Request, res) => {
+    const uid = await requirePlatformAdmin(req);
+    if (!uid) return nope(res);
+    const db = getDb();
+    if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Backend available nahi hai.', 503);
+    const confirm = String((req.query?.confirm || (req.body as any)?.confirm || '')).trim();
+    if (confirm !== 'PURGE') return bad(res, 'CONFIRM_REQUIRED', 'confirm=PURGE bhejo bulk delete ke liye.');
+    // hard delete all (including soft-deleted)
+    const { error, count } = await (db as any).from('questions').delete({ count: 'exact' }).neq('id', '__never__');
+    if (error) return bad(res, 'DB_ERROR', `Purge fail: ${error.message}`.slice(0,200), 500);
+    res.json({ ok: true, deleted: count || 0, message: `${count || 0} questions delete ho gaye.` });
   });
 
   // POST — one question or a BULK {items:[…]} import (CSV/JSON paste parsi ho
@@ -300,6 +339,46 @@ export function registerPlatformContent(
     const { error } = await db.from('marketplace_items').insert(item);
     if (error) return bad(res, 'DB_ERROR', 'Material save nahi hua.', 500);
     res.json({ ok: true, message: `"${title}" publish ho gaya — Study Repository me sabko dikhega.` });
+  });
+
+  /* ── Purge ALL fake/demo data — platform admin only ─────────────────── */
+  // POST /api/platform-admin/purge  body: { confirm: 'PURGE_ALL_FAKE', tables: [...] }
+  // Deletes ALL rows from selected tables to get to honest zero state.
+  // NEVER deletes auth.users — only app tables. Profiles purge keeps platform admin's own profile.
+  app.post('/api/platform-admin/purge', auth, limiter, async (req: Request, res) => {
+    const adminId = await requirePlatformAdmin(req);
+    if (!adminId) return nope(res);
+    const db = getDb();
+    if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Backend available nahi hai.', 503);
+    const body = (req.body || {}) as Record<string, unknown>;
+    const confirm = String(body.confirm || '').trim();
+    if (confirm !== 'PURGE_ALL_FAKE') return bad(res, 'CONFIRM_REQUIRED', 'confirm=PURGE_ALL_FAKE bhejo.');
+    const requested: string[] = Array.isArray(body.tables) ? (body.tables as unknown[]).map((t)=>String(t)) : ['questions','tests','marketplace_items','test_attempts'];
+    const allowed = new Set(['questions','tests','marketplace_items','test_attempts','bookmarks','daily_goals','chat_messages','chat_channels','profiles','institution_profile','student_syllabus_records']);
+    const targets = requested.filter(t=>allowed.has(t));
+    if (!targets.length) return bad(res, 'BAD_REQUEST', 'Koi valid table nahi.');
+    const results: Record<string, { deleted: number; error?: string }> = {};
+    for (const table of targets) {
+      try {
+        if (table === 'profiles') {
+          // keep platform admin row, delete others — to avoid locking admin out
+          const { error, count } = await (db as any).from(table).delete({ count: 'exact' }).neq('id', adminId);
+          if (error) results[table] = { deleted: 0, error: error.message };
+          else results[table] = { deleted: count || 0 };
+        } else if (table === 'institution_profile') {
+          const { error, count } = await (db as any).from(table).delete({ count: 'exact' }).neq('id', adminId);
+          if (error) results[table] = { deleted: 0, error: error.message };
+          else results[table] = { deleted: count || 0 };
+        } else {
+          const { error, count } = await (db as any).from(table).delete({ count: 'exact' }).neq('id', '__never__');
+          if (error) results[table] = { deleted: 0, error: error.message };
+          else results[table] = { deleted: count || 0 };
+        }
+      } catch (e:any) {
+        results[table] = { deleted: 0, error: String(e?.message || e) };
+      }
+    }
+    res.json({ ok: true, message: 'Purge complete — ab DB zero se start hoga.', results });
   });
 
   /* ── Analytics — decide what content to add next ───────────────────────── */

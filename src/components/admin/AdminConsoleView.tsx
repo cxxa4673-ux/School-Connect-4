@@ -12,9 +12,16 @@
  * Deliberately honest — a missing env var, a missing migration or an empty
  * queue are three different screens, never collapsed into one fake
  * "all clear".
+ *
+ * IMPORTANT CLARIFICATION FOR "Maine koi data upload nahi kiya fir bhi data dikh raha hai":
+ * - Approvals tab: Ye institutes NE KHUD submit kiya hai Go-Live ke liye, aapne upload nahi kiya.
+ * - Question Bank / Test Composer / Notes: Bank me pehle se jo hai wo platform-wide hai
+ *   (dusre admins, seed, ya purane uploads). Aapka personal upload count alag dikhaya gaya hai.
+ * - Analytics: Ye poore platform ke aggregates hain (saare users ke attempts), isliye
+ *   bina upload ke bhi dikhega.
  */
 import React from 'react';
-import { ShieldCheck, RefreshCw, Check, X, MapPin, Phone, CalendarDays, Inbox, BookOpen, FlaskConical, BookMarked, Tags, BarChart3 } from 'lucide-react';
+import { ShieldCheck, RefreshCw, Check, X, MapPin, Phone, CalendarDays, Inbox, BookOpen, FlaskConical, BookMarked, Tags, BarChart3, Info } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '../../services/discoveryService';
 import { AdminQuestionBankPanel } from './AdminQuestionBankPanel';
@@ -184,6 +191,14 @@ const AdminApprovalsPanel: React.FC = () => {
 
   return (
     <div>
+      <div className="rounded-xl bg-blue-500/10 border border-blue-500/30 p-3 mb-4 flex gap-2">
+        <Info className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
+        <div className="text-[11px] text-blue-200 leading-relaxed">
+          <b>Ye data aapne upload nahi kiya — institutes ne khud submit kiya hai.</b><br/>
+          Jab koi institute apna Public Profile ON karti hai, uski request yahan review ke liye aati hai. Isliye bina kuch upload kiye bhi yahan listings dikh sakti hain. Ye platform-wide queue hai, sirf aapka personal data nahi.
+        </div>
+      </div>
+
       <div className="flex items-center justify-between flex-wrap gap-2">
         <p className="text-xs text-slate-400">Institute listings review karein — approved hi public directory me jaati hain.</p>
         <button
@@ -227,7 +242,7 @@ const AdminApprovalsPanel: React.FC = () => {
       ) : rows.length === 0 ? (
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-8 text-center">
           <p className="text-slate-200 font-semibold">Koi listing request nahi hai</p>
-          <p className="text-xs text-slate-400 mt-1">Jaise hi koi institute apna Public Profile ON karegi, wo review ke liye yahan aayegi.</p>
+          <p className="text-xs text-slate-400 mt-1">Jaise hi koi institute apna Public Profile ON karegi, wo review ke liye yahan aayegi. Aapne upload nahi kiya to ye empty rahega — ye normal hai.</p>
         </div>
       ) : (
         <div className="space-y-6">
@@ -279,6 +294,24 @@ export const AdminConsoleView: React.FC = () => {
             <ShieldCheck className="w-5 h-5 text-emerald-400" /> Platform Admin Console
           </h1>
           <p className="text-xs text-slate-400 mt-0.5">Content publish, approvals, badges aur platform analytics — sab ek jagah.</p>
+        </div>
+      </div>
+
+      {/* WHY DATA SHOWS EVEN WITHOUT UPLOAD - Global explainer */}
+      <div className="rounded-2xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-pink-500/10 border border-indigo-500/30 p-4 my-4">
+        <div className="flex gap-3">
+          <div className="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center flex-shrink-0">
+            <Info className="w-4 h-4 text-indigo-300" />
+          </div>
+          <div className="flex-1">
+            <h3 className="text-xs font-bold text-indigo-200">Maine koi data upload nahi kiya fir bhi data kyu dikh raha hai? 🤔</h3>
+            <div className="text-[11px] text-slate-300 mt-1.5 leading-relaxed space-y-1">
+              <p><b className="text-slate-100">Approvals tab:</b> Ye institutes ne khud Go-Live request bheji hai — aapka upload nahi. Isliye bina upload ke bhi yahan pending requests dikhengi.</p>
+              <p><b className="text-slate-100">Question Bank / Tests / Notes:</b> Bank me jo data hai wo <b>platform-wide</b> hai — sabhi admins ke uploads + pehle ka data. Aapne 0 upload kiya to aapka "My Uploads" 0 dikhega, lekin platform total 0 se zyada ho sakta hai.</p>
+              <p><b className="text-slate-100">Analytics:</b> Ye saare users (students, teachers) ke aggregates hain — attempts, registrations. Ye aapke upload se nahi, users ki activity se banta hai.</p>
+              <p className="text-[10px] text-slate-500 mt-2">💡 Apna data dekhne ke liye Question Bank me "My Uploads" filter use karein.</p>
+            </div>
+          </div>
         </div>
       </div>
 

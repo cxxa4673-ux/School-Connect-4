@@ -745,6 +745,23 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
+      {/* WHY DATA SHOWS EVEN WITHOUT UPLOAD - Explainer for Institution Admin */}
+      {isDemoUser(currentUser) ? (
+        <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex gap-2 text-xs">
+          <AlertCircle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+          <div className="text-[11px] text-amber-200 leading-relaxed">
+            <b>Demo account hai:</b> Is account me 480 students, 24 teachers ka showcase data pehle se dikh raha hai — ye demo data hai, aapne upload nahi kiya. Real account banayein to shuruaat me 0 students dikhenge, aur aap jo add karoge wahi dikhega.
+          </div>
+        </div>
+      ) : realEnrollments.length === 0 && institution.batches.length === 0 ? (
+        <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 flex gap-2 text-xs">
+          <AlertCircle className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
+          <div className="text-[11px] text-blue-200 leading-relaxed">
+            <b>Aap naye institution admin hain:</b> Abhi koi batch ya student nahi hai — isliye 0 dikh raha hai, ye normal hai. "Create New Batch" se batch banayein, phir "Add Student by ID" se students add karein. Jo aap add karoge wahi yahan dikhega.
+          </div>
+        </div>
+      ) : null}
+
       {/* Institution Banner */}
       <div className="p-5 rounded-xl bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">

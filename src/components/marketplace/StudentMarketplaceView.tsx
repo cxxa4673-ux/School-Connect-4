@@ -21,6 +21,30 @@ import {
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 import { fetchSharedMarketplace } from '../../services/marketplaceService';
+import { isDemoUser } from '../../lib/userScope';
+import type { ExamType } from '../../types';
+
+// Exam -> subjects mapping for auto filter
+const EXAM_SUBJECTS: Record<string, Array<'Physics' | 'Chemistry' | 'Mathematics' | 'Biology'>> = {
+  'JEE Main': ['Physics', 'Chemistry', 'Mathematics'],
+  'JEE Advanced': ['Physics', 'Chemistry', 'Mathematics'],
+  'NEET UG': ['Physics', 'Chemistry', 'Biology'],
+  'Boards': ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+  'CBSE Class 12': ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+  'CBSE Class 11': ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+  'CBSE Class 10': ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+  'CUET UG': ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+  'NDA / CDS': ['Mathematics', 'Physics', 'Chemistry', 'Biology'],
+  'SSC CGL': ['Mathematics'],
+  'UPSC CSE': ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+  'Other': ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+};
+
+function subjectsForExam(exam?: string): Array<'Physics' | 'Chemistry' | 'Mathematics' | 'Biology'> {
+  if (!exam) return ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+  return EXAM_SUBJECTS[exam] || EXAM_SUBJECTS['Other'];
+}
+
 
 type CollectionFilter = 'All Resources' | 'Guides' | 'Notes' | 'Concept Maps' | 'Formula Sheets' | 'Practice';
 type SubjectFilter = 'All Subjects' | SubjectName;
@@ -38,7 +62,8 @@ const belongsToCollection = (item: ResourceItem, collection: CollectionFilter): 
 };
 
 export const StudentMarketplaceView: React.FC = () => {
-  const { marketplaceItems, currentUser, updateUserProfile } = useApp();
+  const { marketplaceItems, currentUser, updateUserProfile, institution, currentExam } = useApp();
+  const isReal = !isDemoUser(currentUser);
 
   const [search, setSearch] = useState('');
   const [collection, setCollection] = useState<CollectionFilter>('All Resources');
@@ -76,9 +101,41 @@ export const StudentMarketplaceView: React.FC = () => {
     };
     push(marketplaceItems);
     push(sharedItems);
-    push(STUDY_REPOSITORY_ITEMS);
+    // ZERO-FAKE: bundled STUDY_REPOSITORY_ITEMS are demo-only, real users see only platform-published
+    if (isDemoUser(currentUser)) push(STUDY_REPOSITORY_ITEMS);
     return merged;
-  }, [marketplaceItems, sharedItems]);
+  }, [marketplaceItems, sharedItems, currentUser]);
+
+  // ── Auto subject list based on user ──────────────────────────────────
+  const availableSubjects = React.useMemo(() => {
+    // If institute-linked student: subjects from institute's faculty roster
+    if (currentUser.institutionId && currentUser.institutionId !== 'indep' && institution?.enrolledTeachers?.length) {
+      const uniq = new Set<string>();
+      for (const t of institution.enrolledTeachers) {
+        const s = (t.subject || '').trim();
+        if (s && ['Physics','Chemistry','Mathematics','Biology'].includes(s)) uniq.add(s);
+      }
+      if (uniq.size) return ['All Subjects', ...Array.from(uniq)] as const;
+      // fallback: subjects from institution batches' exams
+      const batchExams = new Set<string>();
+      for (const b of institution.batches || []) if (b.targetExam) batchExams.add(b.targetExam);
+      const subjSet = new Set<string>();
+      for (const ex of batchExams) for (const s of subjectsForExam(ex)) subjSet.add(s);
+      if (subjSet.size) return ['All Subjects', ...Array.from(subjSet)] as const;
+    }
+    // Independent or no faculty: subjects from currentExam / targetExam
+    const exam = (currentUser as any).targetExam || currentExam;
+    const subs = subjectsForExam(exam);
+    return ['All Subjects', ...subs] as const;
+  }, [currentUser.institutionId, currentUser, institution?.enrolledTeachers, institution?.batches, currentExam]);
+
+  // Auto-select first relevant subject if current selection not in available list
+  React.useEffect(() => {
+    // @ts-ignore availableSubjects is const array
+    if (!availableSubjects.includes(subject)) {
+      setSubject('All Subjects');
+    }
+  }, [availableSubjects]); // eslint-disable-line react-hooks/exhaustive-deps
   const libraryItems = useMemo(
     () => allItems.filter((item) => purchased.includes(item.id)),
     [allItems, purchased]
@@ -179,7 +236,11 @@ export const StudentMarketplaceView: React.FC = () => {
               Browse Study Guides, Notes &amp; Concept Maps ({allItems.length})
             </h1>
             <p className="text-xs text-slate-300">
-              Search topic-level content, filter by subject, and open every included resource directly.
+              {isReal ? (
+                currentUser.institutionId && currentUser.institutionId !== 'indep'
+                  ? `Aap ${institution?.name || 'apne institute'} se linked ho — yahan ${availableSubjects.filter(s=>s!=='All Subjects').join(', ') || 'aapke school ke'} subjects dikh rahe hain (auto).`
+                  : `Independent candidate — aapne ${currentExam} select kiya hai, isliye ${availableSubjects.filter(s=>s!=='All Subjects').join(', ')} subjects auto dikh rahe hain.`
+              ) : 'Search topic-level content, filter by subject, and open every included resource directly.'}
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -291,7 +352,7 @@ export const StudentMarketplaceView: React.FC = () => {
           </div>
           <div className="flex items-center gap-2 flex-wrap text-xs font-semibold" aria-label="Filter repository by subject">
             <span className="text-[10px] uppercase tracking-wider text-slate-500 mr-1">Subject</span>
-            {SUBJECTS.map((name) => (
+            {availableSubjects.map((name) => (
               <button
                 key={name}
                 onClick={() => setSubject(name)}
@@ -313,7 +374,8 @@ export const StudentMarketplaceView: React.FC = () => {
       {filteredItems.length === 0 ? (
         <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-3">
           <ShoppingBag className="w-8 h-8 text-slate-600 mx-auto" />
-          <p className="text-slate-400 text-xs">No study materials match your search.</p>
+          <p className="text-slate-200 text-sm font-bold">{!isDemoUser(currentUser) ? 'Study Repository khali hai — koi fake data nahi' : 'No study materials match your search.'}</p>
+          <p className="text-slate-400 text-xs">{!isDemoUser(currentUser) ? 'Aapne koi material publish nahi kiya. Admin console se official notes publish hote hi yahan dikhenge. Fresh deploy = 0.' : 'No study materials match your search.'}</p>
           <button
             onClick={() => { setSearch(''); setCollection('All Resources'); setSubject('All Subjects'); }}
             className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold"
