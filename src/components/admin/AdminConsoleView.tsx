@@ -307,7 +307,7 @@ export const AdminConsoleView: React.FC = () => {
             <h3 className="text-xs font-bold text-indigo-200">Maine koi data upload nahi kiya fir bhi data kyu dikh raha hai? 🤔</h3>
             <div className="text-[11px] text-slate-300 mt-1.5 leading-relaxed space-y-1">
               <p><b className="text-slate-100">Approvals tab:</b> Ye institutes ne khud Go-Live request bheji hai — aapka upload nahi. Isliye bina upload ke bhi yahan pending requests dikhengi.</p>
-              <p><b className="text-slate-100">Question Bank / Tests / Notes:</b> Bank me jo data hai wo <b>platform-wide</b> hai — sabhi admins ke uploads + pehle ka data. Aapne 0 upload kiya to aapka "My Uploads" 0 dikhega, lekin platform total >0 ho sakta hai.</p>
+              <p><b className="text-slate-100">Question Bank / Tests / Notes:</b> Bank me jo data hai wo <b>platform-wide</b> hai — sabhi admins ke uploads + pehle ka data. Aapne 0 upload kiya to aapka "My Uploads" 0 dikhega, lekin platform total 0 se zyada ho sakta hai.</p>
               <p><b className="text-slate-100">Analytics:</b> Ye saare users (students, teachers) ke aggregates hain — attempts, registrations. Ye aapke upload se nahi, users ki activity se banta hai.</p>
               <p className="text-[10px] text-slate-500 mt-2">💡 Apna data dekhne ke liye Question Bank me "My Uploads" filter use karein.</p>
             </div>
