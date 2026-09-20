@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { isDemoUser } from '../../lib/userScope';
 import { FlashcardStudio } from './FlashcardStudio';
 import { useStudy } from '../../context/StudyContext';
 import { examTargetLabel } from '../../lib/examSchedule';
@@ -12,7 +13,9 @@ export const RevisionHub: React.FC = () => {
     testAttempts,
     triggerAIQuickPrompt,
     setCurrentView,
+    currentUser,
   } = useApp();
+  const isRealUser = !isDemoUser(currentUser);
 
   // Saved decks live in StudyContext (persisted per user), not in this file.
   const { flashcards: savedCards, dueCount } = useStudy();
@@ -27,8 +30,8 @@ export const RevisionHub: React.FC = () => {
   const [quizScore, setQuizScore] = useState(0);
   const [quizSubmitted, setQuizSubmitted] = useState(false);
 
-  // Quick 5-Question Revision Quiz items
-  const revisionQuizQuestions = [
+  // Quick 5-Question Revision Quiz items — ZERO-FAKE: demo only, real users get empty + AI generation
+  const demoQuizQuestions = [
     {
       id: 'q1',
       question: 'Which property of definite integrals is known as King’s property?',
@@ -66,6 +69,8 @@ export const RevisionHub: React.FC = () => {
       explanation: 'Since (μ_lens/μ_liq - 1) becomes negative, the focal length sign reverses, transforming a convex lens into a diverging lens.',
     },
   ];
+
+  const revisionQuizQuestions = isRealUser ? [] as typeof demoQuizQuestions : demoQuizQuestions;
 
   const handleQuizAnswer = (optionIdx: number) => {
     if (selectedQuizOption !== null) return;
@@ -359,9 +364,18 @@ export const RevisionHub: React.FC = () => {
         </div>
       )}
 
-      {/* TAB D: 5-MINUTE RAPID DRILL (QUIZ) */}
+      {/* TAB D: 5-MINUTE RAPID DRILL (QUIZ) — ZERO-FAKE */}
       {activeTab === 'quick-quiz' && (
         <div className="max-w-2xl mx-auto p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-5">
+          {isRealUser && revisionQuizQuestions.length === 0 ? (
+            <div className="text-center py-8 space-y-2">
+              <p className="text-sm font-bold text-slate-300">Rapid Drill khali hai — koi fake quiz nahi</p>
+              <p className="text-xs text-slate-500">Aapne koi rapid drill publish nahi kiya. AI se naya drill generate karo — fresh deploy = 0.</p>
+              <button onClick={() => triggerAIQuickPrompt(`Generate 5 new challenging MCQs for ${currentExam} on high-weightage topics with timer.`)} className="mt-2 px-4 py-2 rounded-xl bg-cyan-600 text-white text-xs font-bold">AI se Drill banao</button>
+            </div>
+          ) : (
+          <>
+
           {!quizSubmitted ? (
             <>
               {/* Quiz Header */}
@@ -468,10 +482,19 @@ export const RevisionHub: React.FC = () => {
             </div>
           )}
         </div>
+          </>
+          )}
+        </div>
       )}
 
-      {/* TAB E: HIGH-YIELD SHORT NOTES */}
+      {/* TAB E: HIGH-YIELD SHORT NOTES — ZERO-FAKE */}
       {activeTab === 'shortnotes' && (
+        isRealUser ? (
+          <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl">
+            <p className="text-sm font-bold text-slate-300">Short Notes khali hain — koi fake data nahi</p>
+            <p className="text-xs text-slate-500 mt-1">Platform se notes publish hote hi yahan dikhenge. AI se bhi generate kar sakte ho.</p>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {[
             {
@@ -544,6 +567,7 @@ export const RevisionHub: React.FC = () => {
             </div>
           ))}
         </div>
+        )
       )}
     </div>
   );

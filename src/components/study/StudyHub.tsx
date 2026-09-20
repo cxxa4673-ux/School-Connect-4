@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { isDemoUser } from '../../lib/userScope';
 import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, FileText, GraduationCap, Network, Eye } from 'lucide-react';
 import { SubjectName } from '../../types';
 
@@ -19,14 +20,15 @@ interface StudyResourceItem {
 }
 
 export const StudyHub: React.FC = () => {
-  const { currentExam, triggerAIQuickPrompt, launchAIFormulaSheet } = useApp();
+  const { currentExam, triggerAIQuickPrompt, launchAIFormulaSheet, currentUser } = useApp();
+  const isRealUser = !isDemoUser(currentUser);
 
   const [activeTab, setActiveTab] = useState<'all' | 'formulas' | 'mindmaps' | 'lectures'>('all');
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeReadingItem, setActiveReadingItem] = useState<StudyResourceItem | null>(null);
 
-  const studyResources: StudyResourceItem[] = [
+  const demoStudyResources: StudyResourceItem[] = [
     {
       id: 'res_1',
       title: 'Ray Optics & Optical Instruments: Complete Derivations & Sign Convention Guide',
@@ -165,6 +167,8 @@ export const StudyHub: React.FC = () => {
       },
     },
   ];
+  // ZERO-FAKE: real users see empty study hub until platform publishes
+  const studyResources: StudyResourceItem[] = isRealUser ? [] : demoStudyResources;
 
   const filteredResources = studyResources.filter((r) => {
     if (activeTab !== 'all' && r.type !== activeTab) return false;
@@ -277,12 +281,12 @@ export const StudyHub: React.FC = () => {
         </div>
       </div>
 
-      {/* Resources Grid */}
+      {/* Resources Grid — ZERO-FAKE */}
       {filteredResources.length === 0 ? (
         <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
           <BookOpen className="w-8 h-8 text-slate-600 mx-auto" />
-          <p className="text-slate-300 text-sm font-semibold">No study resources found for this filter.</p>
-          <p className="text-slate-500 text-xs">Try selecting a different tab, subject, or search term.</p>
+          <p className="text-slate-200 text-sm font-bold">{isRealUser ? 'Study Hub khali hai — koi fake guide nahi' : 'No study resources found for this filter.'}</p>
+          <p className="text-slate-500 text-xs">{isRealUser ? 'Aapne koi study guide publish nahi kiya. Admin console se official notes publish hote hi yahan dikhenge. Fresh deploy = 0.' : 'Try selecting a different tab, subject, or search term.'}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

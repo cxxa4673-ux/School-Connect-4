@@ -1010,13 +1010,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
 
   const [syllabus, setSyllabus] = useState<SyllabusChapter[]>(() =>
-    // A real user gets the curriculum with the progress wiped. The seed carries
-    // Aarav's `status: 'Completed'` and 21 topics flagged complete; the tracker,
-    // study plan and weak-topic analytics all read those, so leaving them in
-    // would plan a new user's preparation around someone else's finished work.
+    // ZERO-FAKE POLICY: real users start with EMPTY syllabus — no demo chapters.
+    // Demo accounts keep INITIAL_SYLLABUS for sandbox. Real curriculum is
+    // expected to come from platform content or admin uploads; if none, tracker
+    // shows honest empty state instead of fake progress.
     loadLocal(
       bootIsDemo ? 'syllabus' : `syllabus_${bootProfile?.id}`,
-      bootIsDemo ? INITIAL_SYLLABUS : resetSyllabusProgress(INITIAL_SYLLABUS)
+      seedIfDemo(INITIAL_SYLLABUS, [] as SyllabusChapter[])
     )
   );
 
@@ -1089,7 +1089,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     loadLocal(bootIsDemo ? 'dailyGoals' : `dailyGoals_${bootProfile?.id}`, seedIfDemo(INITIAL_DAILY_GOALS, [] as DailyGoal[]))
   );
 
-  const [ncertResources] = useState<NCERTResource[]>(INITIAL_NCERT_RESOURCES);
+  const [ncertResources] = useState<NCERTResource[]>(() => seedIfDemo(INITIAL_NCERT_RESOURCES, [] as NCERTResource[]));
 
   // Teacher-authored marketplace items (real, persisted; NOT a hardcoded stub).
   const [marketplaceItems, setMarketplaceItems] = useState<ResourceItem[]>(() =>
@@ -1298,7 +1298,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // Syllabus: the chapter/topic structure is shared curriculum and stays,
       // but any progress on it belongs to whoever earned it. A fresh account
       // (empty bucket) starts at 0%; a returning account keeps its completions.
-      setSyllabus(loadLocal<SyllabusChapter[]>(`syllabus_${currentUser.id}`, resetSyllabusProgress(INITIAL_SYLLABUS)));
+      setSyllabus(loadLocal<SyllabusChapter[]>(`syllabus_${currentUser.id}`, [] as SyllabusChapter[]));
 
       // Scoped institution representation
       //
@@ -3842,7 +3842,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setTestAttempts([]);
     setBookmarks([]);
     setDailyGoals([]);
-    setSyllabus(resetSyllabusProgress(INITIAL_SYLLABUS));
+    setSyllabus([] as SyllabusChapter[]);
     setQuestions([]);
     setMarketplaceItems([]);
     setChannels([]);

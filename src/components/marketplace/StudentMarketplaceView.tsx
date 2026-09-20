@@ -21,6 +21,7 @@ import {
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 import { fetchSharedMarketplace } from '../../services/marketplaceService';
+import { isDemoUser } from '../../lib/userScope';
 
 type CollectionFilter = 'All Resources' | 'Guides' | 'Notes' | 'Concept Maps' | 'Formula Sheets' | 'Practice';
 type SubjectFilter = 'All Subjects' | SubjectName;
@@ -76,9 +77,10 @@ export const StudentMarketplaceView: React.FC = () => {
     };
     push(marketplaceItems);
     push(sharedItems);
-    push(STUDY_REPOSITORY_ITEMS);
+    // ZERO-FAKE: bundled STUDY_REPOSITORY_ITEMS are demo-only, real users see only platform-published
+    if (isDemoUser(currentUser)) push(STUDY_REPOSITORY_ITEMS);
     return merged;
-  }, [marketplaceItems, sharedItems]);
+  }, [marketplaceItems, sharedItems, currentUser]);
   const libraryItems = useMemo(
     () => allItems.filter((item) => purchased.includes(item.id)),
     [allItems, purchased]
@@ -313,7 +315,8 @@ export const StudentMarketplaceView: React.FC = () => {
       {filteredItems.length === 0 ? (
         <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-3">
           <ShoppingBag className="w-8 h-8 text-slate-600 mx-auto" />
-          <p className="text-slate-400 text-xs">No study materials match your search.</p>
+          <p className="text-slate-200 text-sm font-bold">{!isDemoUser(currentUser) ? 'Study Repository khali hai — koi fake data nahi' : 'No study materials match your search.'}</p>
+          <p className="text-slate-400 text-xs">{!isDemoUser(currentUser) ? 'Aapne koi material publish nahi kiya. Admin console se official notes publish hote hi yahan dikhenge. Fresh deploy = 0.' : 'No study materials match your search.'}</p>
           <button
             onClick={() => { setSearch(''); setCollection('All Resources'); setSubject('All Subjects'); }}
             className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold"
