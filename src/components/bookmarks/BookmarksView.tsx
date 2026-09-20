@@ -1,3 +1,6 @@
+import { PrepSyncNotice } from '../preparation/PrepUI';
+import { BookmarkCollections } from '../preparation/BookmarkCollections';
+import { usePreparation } from '../../context/PreparationContext';
 import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
@@ -38,6 +41,10 @@ export const BookmarksView: React.FC = () => {
   const { bookmarks, toggleBookmark, removeBookmark, updateBookmark, createTest, startCBTTest, triggerAIQuickPrompt, setCurrentView, currentUser, currentExam } = useApp();
   const { importQuestionAsCard } = useStudy();
 
+  const {rows: prepRows, startPractice} = usePreparation();
+  const [activeCollection, setActiveCollection] = useState('');
+  const [examFilter, setExamFilter] = useState('All');
+  const collection = prepRows.find(r => r.id === activeCollection && !r.data.deleted);
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
   const [showSolution, setShowSolution] = useState<{ [qId: string]: boolean }>({});
   const [query, setQuery] = useState('');
@@ -56,6 +63,8 @@ export const BookmarksView: React.FC = () => {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     let list = bookmarks.filter((b) => {
+      if (collection && !(collection.data.questionIds as string[]).includes(b.questionId)) return false;
+      if (examFilter !== 'All' && b.question.examType !== examFilter) return false;
       if (selectedSubject !== 'All' && b.question.subject !== selectedSubject) return false;
       if (tagFilter !== 'All' && b.tag !== tagFilter) return false;
       if (!q) return true;
@@ -80,7 +89,7 @@ export const BookmarksView: React.FC = () => {
       }
     });
     return list;
-  }, [bookmarks, selectedSubject, tagFilter, query, sort]);
+  }, [bookmarks, selectedSubject, tagFilter, query, sort, collection, examFilter]);
 
   const checkedIds = Object.keys(checked).filter((k) => checked[k]);
 
@@ -96,35 +105,9 @@ export const BookmarksView: React.FC = () => {
 
   const practiseSet = (items: BookmarkItem[]) => {
     if (items.length === 0) return;
-    const questionsList: Question[] = items.map((b) => b.question);
-    const totalMarks = questionsList.length * 4;
-    const test: Test = {
-      id: `test_bm_${Date.now()}`,
-      title: `Bookmarked Practice Set (${questionsList.length} Qs)`,
-      durationMinutes: Math.max(10, questionsList.length * 2),
-      totalMarks,
-      targetExam: currentExam,
-      testType: 'Chapter Test',
-      subject: 'All',
-      chapter: 'Self-curated from bookmarks',
-      questions: questionsList,
-      instructions: [
-        'Self-curated set built from your bookmarked questions.',
-        '+4 for a correct answer, -1 for an incorrect one.',
-        'Read each solution afterwards — these are the ones you already flagged.',
-      ],
-      authorName: currentUser.name || 'You',
-      authorId: currentUser.id,
-      difficulty: 'Moderate',
-      attemptsCount: 0,
-      avgScore: 0,
-      isPublic: false,
-      localOnly: true,
-      createdAt: new Date().toISOString(),
-    };
-    createTest(test);
-    startCBTTest(test);
-    say('ok', `${questionsList.length}-question practice set created and started.`);
+    try {
+      startPractice(items.map(b => b.question), collection ? String(collection.data.name) : 'Bookmarked practice');
+    } catch (e) { say('err', (e as Error).message); }
   };
 
   const exportCsv = () => {
@@ -160,6 +143,7 @@ export const BookmarksView: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
+      <PrepSyncNotice />
       {/* Banner */}
       <div className="p-5 rounded-xl bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/30 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -215,6 +199,12 @@ export const BookmarksView: React.FC = () => {
         </div>
       )}
 
+      <BookmarkCollections active={activeCollection} onSelect={id => {setActiveCollection(id);setChecked({});}} selectedIds={checkedIds} />
+      <label className="block text-sm text-slate-300">Exam-wise bookmarks
+        <select className={inputCls + ' ml-3'} value={examFilter} onChange={e => {setExamFilter(e.target.value);setChecked({});}}>
+          <option value="All">All exams</option>{[...new Set(bookmarks.map(b => b.question.examType))].map(exam => <option key={exam}>{exam}</option>)}
+        </select>
+      </label>
       {/* Controls */}
       <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-2.5">
         <div className="flex flex-col sm:flex-row gap-2">

@@ -3,6 +3,11 @@ import { useApp } from '../../context/AppContext';
 import { Question, Test, ResourceItem } from '../../types';
 import { validateMarketplaceItem, validateQuestion } from '../../lib/validate';
 import { primarySubject } from '../../lib/teacherSubject';
+import {
+  MAX_EXAM_NAME_LENGTH,
+  NEW_EXAM_CHOICE,
+  resolveExamChoice,
+} from '../../lib/examCatalog';
 import { stripMarkup, hasMarkup } from '../../lib/plainText';
 
 /** The four subjects the question form offers. */
@@ -21,7 +26,16 @@ const ASSERTION_REASON_OPTIONS = [
   'A is true but R is false',
   'A is false but R is true',
 ] as const;
-import { Plus, Star, Search, X, CircleCheck as CheckCircle2, CircleAlert as AlertCircle, Circle as HelpCircle, Award } from 'lucide-react';
+import {
+  Plus,
+  Star,
+  Search,
+  X,
+  CircleCheck as CheckCircle2,
+  CircleAlert as AlertCircle,
+  Circle as HelpCircle,
+  Award,
+} from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
 import {
@@ -33,10 +47,19 @@ import {
 } from '../ui/animations';
 
 interface TeacherDashboardProps {
-  initialTab?: 'overview' | 'batches' | 'create-question' | 'create-test' | 'marketplace' | 'doubts' | 'my-questions';
+  initialTab?:
+    | 'overview'
+    | 'batches'
+    | 'create-question'
+    | 'create-test'
+    | 'marketplace'
+    | 'doubts'
+    | 'my-questions';
 }
 
-export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab = 'overview' }) => {
+export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
+  initialTab = 'overview',
+}) => {
   const {
     currentUser,
     addNewQuestion,
@@ -62,6 +85,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     testAttempts,
     deleteTest,
     startCBTTest,
+    availableExams,
   } = useApp();
 
   /**
@@ -72,13 +96,18 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
    * name and student count as if the teacher were on that school's staff.
    */
   const isLinkedToInstitution =
-    Boolean(currentUser.institutionId) && institution.id === currentUser.institutionId;
+    Boolean(currentUser.institutionId) &&
+    institution.id === currentUser.institutionId;
 
   /** Tests this teacher authored — the ones they are allowed to withdraw. */
   const myTests = tests.filter(
-    (t) => t.authorId === currentUser.id || (t.authorName && t.authorName === currentUser.name)
+    (t) =>
+      t.authorId === currentUser.id ||
+      (t.authorName && t.authorName === currentUser.name),
   );
-  const [pendingDeleteTestId, setPendingDeleteTestId] = useState<string | null>(null);
+  const [pendingDeleteTestId, setPendingDeleteTestId] = useState<string | null>(
+    null,
+  );
   const [testDeleteMsg, setTestDeleteMsg] = useState<string | null>(null);
   const confirmDeleteTest = (testId: string) => {
     const before = tests.length;
@@ -87,7 +116,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     // `tests` is the pre-render snapshot, so compare against the state setter's
     // next value rather than reading it back synchronously.
     setTestDeleteMsg(
-      before > 0 ? 'Test withdrawn from the series. Recorded attempts are kept.' : 'Test withdrawn.'
+      before > 0
+        ? 'Test withdrawn from the series. Recorded attempts are kept.'
+        : 'Test withdrawn.',
     );
     setTimeout(() => setTestDeleteMsg(null), 4000);
   };
@@ -95,10 +126,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
   /* FIX(T-001/T-002/T-005/T-006) — "My Question Bank" management state.
      Mirrors the pendingDeleteTestId/confirmDeleteTest pair above so the two
      management screens behave identically (inline confirm, transient message). */
-  const [pendingDeleteQuestionId, setPendingDeleteQuestionId] = useState<string | null>(null);
+  const [pendingDeleteQuestionId, setPendingDeleteQuestionId] = useState<
+    string | null
+  >(null);
   const [questionMsg, setQuestionMsg] = useState<string | null>(null);
   const [questionMsgKind, setQuestionMsgKind] = useState<'ok' | 'err'>('ok');
-  const [editingQuestionId, setEditingQuestionId] = useState<string | null>(null);
+  const [editingQuestionId, setEditingQuestionId] = useState<string | null>(
+    null,
+  );
   const [editQ, setEditQ] = useState({
     questionText: '',
     chapter: '',
@@ -123,7 +158,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       explanation: q.explanation || '',
       difficulty: q.difficulty || 'Medium',
       options: [0, 1, 2, 3].map((i) => q.options?.[i] ?? ''),
-      correctOptionIndex: typeof q.correctOptionIndex === 'number' ? q.correctOptionIndex : 0,
+      correctOptionIndex:
+        typeof q.correctOptionIndex === 'number' ? q.correctOptionIndex : 0,
     });
   };
 
@@ -150,11 +186,16 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       correctOptionIndex: editQ.correctOptionIndex,
     });
     if (!ok) {
-      flashQuestionMsg('That question could not be updated — it is not yours to edit.', 'err');
+      flashQuestionMsg(
+        'That question could not be updated — it is not yours to edit.',
+        'err',
+      );
       return;
     }
     setEditingQuestionId(null);
-    flashQuestionMsg('Question updated. Every test built from it picks up the change.');
+    flashQuestionMsg(
+      'Question updated. Every test built from it picks up the change.',
+    );
   };
 
   const confirmDeleteQuestion = (questionId: string) => {
@@ -162,10 +203,15 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     setPendingDeleteQuestionId(null);
     if (editingQuestionId === questionId) setEditingQuestionId(null);
     if (!ok) {
-      flashQuestionMsg('That question could not be deleted — it is not yours to withdraw.', 'err');
+      flashQuestionMsg(
+        'That question could not be deleted — it is not yours to withdraw.',
+        'err',
+      );
       return;
     }
-    flashQuestionMsg('Question withdrawn from the bank. Tests already composed from it keep their copy.');
+    flashQuestionMsg(
+      'Question withdrawn from the bank. Tests already composed from it keep their copy.',
+    );
   };
 
   /* FIX(T-003) — edit an authored test in place. The only option before was
@@ -199,7 +245,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       return;
     }
     if (!(editT.durationMinutes > 0) || !(editT.totalMarks >= 0)) {
-      setTestDeleteMsg('Duration must be above 0 and marks cannot be negative.');
+      setTestDeleteMsg(
+        'Duration must be above 0 and marks cannot be negative.',
+      );
       setTimeout(() => setTestDeleteMsg(null), 4000);
       return;
     }
@@ -210,7 +258,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       difficulty: editT.difficulty,
     });
     setEditingTestId(null);
-    setTestDeleteMsg(ok ? 'Test updated. Recorded attempts were kept.' : 'That test could not be updated — it is not yours to edit.');
+    setTestDeleteMsg(
+      ok
+        ? 'Test updated. Recorded attempts were kept.'
+        : 'That test could not be updated — it is not yours to edit.',
+    );
     setTimeout(() => setTestDeleteMsg(null), 4000);
   };
 
@@ -268,7 +320,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       contentType: editItem.contentType,
     });
     setEditingItemId(null);
-    flashItemMsg(ok ? 'Listing updated. Downloads and rating were kept.' : 'That listing could not be updated — it is not yours to edit.');
+    flashItemMsg(
+      ok
+        ? 'Listing updated. Downloads and rating were kept.'
+        : 'That listing could not be updated — it is not yours to edit.',
+    );
   };
 
   // Real doubts queue: unresolved doubt channels this teacher participates
@@ -278,7 +334,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     (ch) =>
       ch.isDoubtChannel &&
       !ch.isResolved &&
-      (ch.teacherId === currentUser.id || (ch.participantIds || []).includes(currentUser.id))
+      (ch.teacherId === currentUser.id ||
+        (ch.participantIds || []).includes(currentUser.id)),
   );
 
   /**
@@ -290,7 +347,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
    * kept and rendered in the "My Question Bank" tab.
    */
   const myQuestionList = questions.filter(
-    (q) => q.authorId === currentUser.id || q.teacherId === currentUser.id
+    (q) => q.authorId === currentUser.id || q.teacherId === currentUser.id,
   );
   const myQuestions = myQuestionList.length;
 
@@ -302,9 +359,18 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     .filter((r) => r > 0);
   const myReviewCount = myRatings.length;
   const myAvgRating = myReviewCount
-    ? Math.round((myRatings.reduce((a, b) => a + b, 0) / myReviewCount) * 10) / 10
+    ? Math.round((myRatings.reduce((a, b) => a + b, 0) / myReviewCount) * 10) /
+      10
     : 0;
-  const [activeTab, setActiveTab] = useState<'overview' | 'batches' | 'create-question' | 'create-test' | 'marketplace' | 'doubts' | 'my-questions'>(initialTab);
+  const [activeTab, setActiveTab] = useState<
+    | 'overview'
+    | 'batches'
+    | 'create-question'
+    | 'create-test'
+    | 'marketplace'
+    | 'doubts'
+    | 'my-questions'
+  >(initialTab);
 
   React.useEffect(() => {
     if (initialTab) {
@@ -325,14 +391,19 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
   // silently mislabelled. teacherSubject.ts warns against inventing a subject
   // for READ-ONLY surfaces (the syllabus portal, the sidebar badge) — those pass
   // no fallback and show an honest "not set" instead. See FIX(M1).
-  const ownSubject = primarySubject(currentUser, { fallback: 'Physics' }) as SubjectChoice;
+  const ownSubject = primarySubject(currentUser, {
+    fallback: 'Physics',
+  }) as SubjectChoice;
   const [newSubject, setNewSubject] = useState<SubjectChoice>(ownSubject);
   const [newChapter, setNewChapter] = useState('');
   const [newTopic, setNewTopic] = useState('');
   // FIX(m1): was `useState(2025)` with `onChange={setNewYear(Number(e.target.value))}`
   // and no min/max — clearing it stored year 0, and 99999 was accepted.
   const [newYear, setNewYear] = useState('2025');
-  const [newExam, setNewExam] = useState<'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12'>('JEE Main');
+  // Any known exam plus a free-text "new exam" — see examCatalog.ts. Publishing
+  // the first question of a new exam makes it appear for students automatically.
+  const [newExam, setNewExam] = useState<string>('JEE Main');
+  const [customExam, setCustomExam] = useState('');
   const [newQuestionText, setNewQuestionText] = useState('');
   const [opt1, setOpt1] = useState('');
   const [opt2, setOpt2] = useState('');
@@ -341,22 +412,32 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
   const [correctIdx, setCorrectIdx] = useState(0);
   const [explanation, setExplanation] = useState('');
   const [formulaUsed, setFormulaUsed] = useState('');
-  const [difficulty, setDifficulty] = useState<'Easy' | 'Medium' | 'Hard'>('Medium');
+  const [difficulty, setDifficulty] = useState<'Easy' | 'Medium' | 'Hard'>(
+    'Medium',
+  );
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
   // FIX(M9): `savedMsg` was a single state used for BOTH success and error text
   // and rendered only inside the create-question tab — always green, with a
   // CheckCircle2 tick. So an error looked like a success, and marketplace
   // errors (which also called setSavedMsg) were invisible on their own tab.
-  const [savedMsgKind, setSavedMsgKind] = useState<'success' | 'error'>('success');
+  const [savedMsgKind, setSavedMsgKind] = useState<'success' | 'error'>(
+    'success',
+  );
   const [resMsg, setResMsg] = useState<string | null>(null);
   const [resMsgKind, setResMsgKind] = useState<'success' | 'error'>('success');
   // Item 12: question type + numerical answer fields (JEE Advanced/NEET format).
-  const [newQuestionType, setNewQuestionType] = useState<'single_correct' | 'numerical' | 'assertion_reason'>('single_correct');
+  const [newQuestionType, setNewQuestionType] = useState<
+    'single_correct' | 'numerical' | 'assertion_reason'
+  >('single_correct');
   const [numericalAnswer, setNumericalAnswer] = useState('');
   const [numericalTolerance, setNumericalTolerance] = useState('0');
 
   /** Show a question-form message in the right colour, then clear it. */
-  const sayQuestion = (kind: 'success' | 'error', message: string, ms = kind === 'error' ? 6000 : 3000) => {
+  const sayQuestion = (
+    kind: 'success' | 'error',
+    message: string,
+    ms = kind === 'error' ? 6000 : 3000,
+  ) => {
     setSavedMsgKind(kind);
     setSavedMsg(message);
     setTimeout(() => setSavedMsg(null), ms);
@@ -376,14 +457,19 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     // Guarded parse: Number('') is 0 but Number('abc') is NaN, and a NaN
     // tolerance makes every submission wrong no matter what the student typed.
     const parsedTolerance = Number(numericalTolerance.replace(',', '.'));
-    const safeTolerance = Number.isFinite(parsedTolerance) ? Math.max(0, parsedTolerance) : 0;
+    const safeTolerance = Number.isFinite(parsedTolerance)
+      ? Math.max(0, parsedTolerance)
+      : 0;
     // MCQ/assertion need all 4 options; numerical needs a numeric answer.
     if (!isNumerical && (!opt1 || !opt2 || !opt3 || !opt4)) {
       const missing = [opt1, opt2, opt3, opt4]
         .map((v, i) => (v.trim() ? null : `Option ${i + 1}`))
         .filter(Boolean)
         .join(', ');
-      sayQuestion('error', `⚠️ ${missing} ${missing.includes(',') ? 'are' : 'is'} required for a ${newQuestionType === 'assertion_reason' ? 'Assertion–Reason' : 'multiple-choice'} question.`);
+      sayQuestion(
+        'error',
+        `⚠️ ${missing} ${missing.includes(',') ? 'are' : 'is'} required for a ${newQuestionType === 'assertion_reason' ? 'Assertion–Reason' : 'multiple-choice'} question.`,
+      );
       return;
     }
     if (isNumerical && numericalAnswer.trim() === '') {
@@ -395,8 +481,22 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     // box silently published a year-0 question into every year filter.
     const yearNum = Number(newYear);
     const maxYear = new Date().getFullYear() + 2;
-    if (!newYear.trim() || !Number.isInteger(yearNum) || yearNum < 1990 || yearNum > maxYear) {
-      sayQuestion('error', `⚠️ Enter a valid year between 1990 and ${maxYear}.`);
+    if (
+      !newYear.trim() ||
+      !Number.isInteger(yearNum) ||
+      yearNum < 1990 ||
+      yearNum > maxYear
+    ) {
+      sayQuestion(
+        'error',
+        `⚠️ Enter a valid year between 1990 and ${maxYear}.`,
+      );
+      return;
+    }
+
+    const examChoice = resolveExamChoice(newExam, customExam, availableExams);
+    if (!examChoice.exam) {
+      sayQuestion('error', `⚠️ ${examChoice.error}`);
       return;
     }
 
@@ -420,11 +520,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       subject: newSubject,
       chapter: newChapter,
       topic: newTopic,
-      examType: newExam,
+      examType: examChoice.exam,
       year: yearNum,
       // FIX(m4): the set name was hardcoded "… Faculty Curated Set" whatever the
       // exam, so a CBSE or NEET paper was filed as a curated set too.
-      shiftOrSet: `${yearNum} ${newExam} — Faculty Curated`,
+      shiftOrSet: `${yearNum} ${examChoice.exam} — Faculty Curated`,
       questionText: newQuestionText,
       questionType: newQuestionType,
       options: isNumerical ? [] : [opt1, opt2, opt3, opt4],
@@ -446,11 +546,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       // FIX(m3): 'NTA CBT Standard' was stamped on EVERY question — including
       // CBSE Class 12 and NEET papers — and 'Teacher Verified' was self-awarded
       // by the act of publishing, with no verification step anywhere.
-      tags: ['Faculty Curated', newSubject, newExam],
+      tags: ['Faculty Curated', newSubject, examChoice.exam],
     };
 
     addNewQuestion(q);
-    sayQuestion('success', '✅ Question successfully published to School-Connect Practice Bank!');
+    sayQuestion(
+      'success',
+      '✅ Question successfully published to School-Connect Practice Bank!',
+    );
     setNewQuestionText('');
     setOpt1('');
     setOpt2('');
@@ -473,6 +576,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
 
   // ===== CREATE TEST FORM STATE =====
   const [testTitle, setTestTitle] = useState('');
+  const [seriesTitle, setSeriesTitle] = useState('');
+  const [scheduledAt, setScheduledAt] = useState('');
   // FIX(M6): these were `number` states fed by `Number(e.target.value) || 60`.
   // Number("") is 0 and `0 || 60` is 60, so the box snapped back the instant you
   // cleared it — select-all-and-retype was impossible. Keep the raw string while
@@ -483,12 +588,17 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
   // FIX(m7): negative marking was hardcoded to 0 and the printed instruction was
   // the same sentence for every exam, although JEE Main/Advanced have negatives.
   const [negativeMarks, setNegativeMarks] = useState('0');
-  const [testExam, setTestExam] = useState<'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12'>('JEE Main');
-  const [testType, setTestType] = useState<'Full Mock' | 'Chapter Test' | 'PYQ Paper' | 'Institution Assessment'>('Chapter Test');
-  const [testSubject, setTestSubject] = useState<'Physics' | 'Chemistry' | 'Mathematics' | 'Biology' | 'All'>('Physics');
+  const [testExam, setTestExam] = useState<string>('JEE Main');
+  const [customTestExam, setCustomTestExam] = useState('');
+  const [testType, setTestType] = useState<Test['testType']>('Chapter Test');
+  const [testSubject, setTestSubject] = useState<
+    'Physics' | 'Chemistry' | 'Mathematics' | 'Biology' | 'All'
+  >('Physics');
   const [selectedQuestionIds, setSelectedQuestionIds] = useState<string[]>([]);
   const [createTestMsg, setCreateTestMsg] = useState<string | null>(null);
-  const [createTestMsgKind, setCreateTestMsgKind] = useState<'success' | 'error'>('success');
+  const [createTestMsgKind, setCreateTestMsgKind] = useState<
+    'success' | 'error'
+  >('success');
 
   // ===== ADD RESOURCE FORM STATE =====
   const [resTitle, setResTitle] = useState('');
@@ -500,18 +610,24 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
   // form shipped pre-filled with a value its own validator refuses — Publish did
   // nothing at all. Default to empty, which the validator documents as free.
   const [resPrice, setResPrice] = useState('');
-  const [resType, setResType] = useState<'Notes' | 'Course' | 'Test Series' | 'Formula Sheet' | 'Practice Set'>('Notes');
+  const [resType, setResType] = useState<
+    'Notes' | 'Course' | 'Test Series' | 'Formula Sheet' | 'Practice Set'
+  >('Notes');
   const [showAddResource, setShowAddResource] = useState(false);
   // F11: submitting-guard — bina iske tez double-click par do paper bante the.
   const [isPublishing, setIsPublishing] = useState(false);
 
   const toggleQuestionSelection = (qid: string) => {
     setSelectedQuestionIds((prev) =>
-      prev.includes(qid) ? prev.filter((id) => id !== qid) : [...prev, qid]
+      prev.includes(qid) ? prev.filter((id) => id !== qid) : [...prev, qid],
     );
   };
 
-  const sayTest = (kind: 'success' | 'error', message: string, ms = kind === 'error' ? 6000 : 4000) => {
+  const sayTest = (
+    kind: 'success' | 'error',
+    message: string,
+    ms = kind === 'error' ? 6000 : 4000,
+  ) => {
     setCreateTestMsgKind(kind);
     setCreateTestMsg(message);
     setTimeout(() => setCreateTestMsg(null), ms);
@@ -520,6 +636,19 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
   const handleCreateTest = (e: React.FormEvent) => {
     e.preventDefault();
     if (isPublishing) return;
+    if (scheduledAt && !Number.isFinite(Date.parse(scheduledAt))) {
+      sayTest('error', 'Choose a valid recommended practice date.');
+      return;
+    }
+    const examChoice = resolveExamChoice(
+      testExam,
+      customTestExam,
+      availableExams,
+    );
+    if (!examChoice.exam) {
+      sayTest('error', `⚠️ ${examChoice.error}`);
+      return;
+    }
     const chosen = questions.filter((q) => selectedQuestionIds.includes(q.id));
     if (!testTitle.trim() || chosen.length === 0) {
       sayTest('error', '⚠️ Enter a title and select at least 1 question.');
@@ -535,7 +664,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     // `Number(value) || 60` pattern meant the fields could not even be cleared.
     // Parse the raw strings here and validate for real.
     const durationNum = Number(testDuration);
-    if (!testDuration.trim() || !Number.isFinite(durationNum) || durationNum < 5) {
+    if (
+      !testDuration.trim() ||
+      !Number.isFinite(durationNum) ||
+      durationNum < 5
+    ) {
       sayTest('error', '⚠️ Duration must be at least 5 minutes.');
       return;
     }
@@ -555,12 +688,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     // real total; if the typed value disagrees, use the derived one and say so.
     const derivedTotal = Math.round(chosen.length * mpqNum * 100) / 100;
     const typedTotal = Number(testMarks);
-    const totalMarks = Number.isFinite(typedTotal) && typedTotal === derivedTotal ? derivedTotal : derivedTotal;
+    const totalMarks =
+      Number.isFinite(typedTotal) && typedTotal === derivedTotal
+        ? derivedTotal
+        : derivedTotal;
     const marksNote =
       Number.isFinite(typedTotal) && typedTotal !== derivedTotal
         ? ` (Total Marks corrected from ${typedTotal} to ${derivedTotal} = ${chosen.length} questions × ${mpqNum})`
         : '';
-
 
     // main's double-submit guard, deliberately placed AFTER the validation
     // returns above. Setting the flag first and then returning early on an
@@ -572,9 +707,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       // F11: random suffix — same-ms double submit par bhi id kabhi collide na ho.
       id: `test_fac_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
       title: testTitle.trim(),
+      seriesTitle: seriesTitle.trim() || undefined,
+      scheduledAt: scheduledAt
+        ? new Date(scheduledAt).toISOString()
+        : undefined,
       durationMinutes: durationNum,
       totalMarks,
-      targetExam: testExam,
+      targetExam: examChoice.exam,
       testType,
       subject: testSubject,
       questions: chosen,
@@ -597,7 +736,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       avgScore: 0,
     };
     createTest(test);
-    sayTest('success', `✅ "${test.title}" (${chosen.length} Qs · ${totalMarks} marks) published! Find it in Test Series.${marksNote}`);
+    sayTest(
+      'success',
+      `✅ "${test.title}" (${chosen.length} Qs · ${totalMarks} marks) published! Find it in Test Series.${marksNote}`,
+    );
     setTestTitle('');
     setSelectedQuestionIds([]);
     // keep duration/marks/negatives as sensible defaults for the next paper
@@ -613,7 +755,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
     }, 4000);
   };
 
-  const sayResource = (kind: 'success' | 'error', message: string, ms = kind === 'error' ? 6000 : 4000) => {
+  const sayResource = (
+    kind: 'success' | 'error',
+    message: string,
+    ms = kind === 'error' ? 6000 : 4000,
+  ) => {
     setResMsgKind(kind);
     setResMsg(message);
     setTimeout(() => setResMsg(null), ms);
@@ -637,14 +783,23 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       return;
     }
     if (hasMarkup(resTitle)) {
-      sayResource('success', `ℹ️ Markup was removed from the title — published as “${cleanTitle}”.`);
+      sayResource(
+        'success',
+        `ℹ️ Markup was removed from the title — published as “${cleanTitle}”.`,
+      );
     }
     // FIX(C4): pass the raw price. An EMPTY price means free (validate.ts falls
     // back to '0' and bugSweep.test.ts documents that as intended); the literal
     // string 'Free' is rejected on purpose because parsePrice cannot tell it
     // from 'free!!' or 'N/A'. The old code passed `resPrice.trim() || 'Free'`,
     // which guaranteed the default value could never validate.
-    const check = validateMarketplaceItem({ title: cleanTitle, tag: resTag, price: resPrice.trim(), authorName: currentUser.name, url: resUrl.trim() });
+    const check = validateMarketplaceItem({
+      title: cleanTitle,
+      tag: resTag,
+      price: resPrice.trim(),
+      authorName: currentUser.name,
+      url: resUrl.trim(),
+    });
     if (!check.valid) {
       // FIX(C4/M9): this error used to go into `savedMsg`, which renders ONLY
       // inside the create-question tab — so on the marketplace tab the teacher
@@ -669,7 +824,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
       url: resUrl.trim() || undefined,
     };
     addMarketplaceItem(item);
-    sayResource('success', `✅ "${item.title}" published to the Content Marketplace.`);
+    sayResource(
+      'success',
+      `✅ "${item.title}" published to the Content Marketplace.`,
+    );
     setResTitle('');
     setResUrl('');
     setShowAddResource(false);
@@ -678,332 +836,379 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
   return (
     // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
-    <div className="space-y-6 max-w-7xl mx-auto pb-10">
-      {/* Teacher Profile Banner */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-purple-950/60 via-slate-900 to-slate-900 border border-purple-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <img
-            src={avatarSrc(currentUser.avatar)}
-            alt={currentUser.name}
-            className="w-14 h-14 rounded-xl object-cover border border-purple-400/50"
-          />
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">
-                Faculty & Content Creator Portal
-              </span>
-              <span className="text-xs text-slate-400 font-mono">ID: {currentUser.schoolConnectId}</span>
-            </div>
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white mt-1">
-              {currentUser.name}
-            </h1>
-            <p className="text-xs text-slate-300">
-              {currentUser.qualifications || 'Faculty'}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          {/* FIX(m8): was hardcoded "New ★" + "0 Verified Student Reviews". */}
-          <div className="text-right hidden sm:block">
-            <div className="flex items-center gap-1 text-amber-400 font-bold text-sm justify-end">
-              <Star className="w-4 h-4 fill-amber-400" />
-              <span>{myReviewCount ? myAvgRating.toFixed(1) : 'New'}</span>
-            </div>
-            <span className="text-[10px] text-slate-400">
-              {myReviewCount} Verified Student Review{myReviewCount === 1 ? '' : 's'}
-            </span>
-          </div>
-          {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95, stiffness 400) */}
-          <AnimatedButton
-            onClick={() => setActiveTab('create-question')}
-            className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Create Question / Test</span>
-          </AnimatedButton>
-        </div>
-      </div>
-
-      {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-xs font-semibold overflow-x-auto">
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('overview')}
-          /* FIX(a11y): the selected tab was conveyed by colour alone
-             (bg-purple-600 vs text-slate-400). aria-current exposes it
-             programmatically too, so a screen reader announces which
-             panel is showing and the state is testable. */
-          aria-current={activeTab === 'overview' ? 'true' : undefined}
-          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'overview' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
-          Faculty Overview
-        </AnimatedButton>
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('batches')}
-          /* FIX(a11y): the selected tab was conveyed by colour alone
-             (bg-purple-600 vs text-slate-400). aria-current exposes it
-             programmatically too, so a screen reader announces which
-             panel is showing and the state is testable. */
-          aria-current={activeTab === 'batches' ? 'true' : undefined}
-          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'batches' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
-          My Batches & Students
-        </AnimatedButton>
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('create-question')}
-          /* FIX(a11y): the selected tab was conveyed by colour alone
-             (bg-purple-600 vs text-slate-400). aria-current exposes it
-             programmatically too, so a screen reader announces which
-             panel is showing and the state is testable. */
-          aria-current={activeTab === 'create-question' ? 'true' : undefined}
-          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'create-question' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
-          + Add Question / PYQ
-        </AnimatedButton>
-        {/* FIX(T-005/T-006): entry point to manage questions already published.
-            "+ Add Question / PYQ" could only ever create — there was no way back
-            in to correct or withdraw one. */}
-        <AnimatedButton
-          onClick={() => setActiveTab('my-questions')}
-          /* FIX(a11y): the selected tab was conveyed by colour alone
-             (bg-purple-600 vs text-slate-400). aria-current exposes it
-             programmatically too, so a screen reader announces which
-             panel is showing and the state is testable. */
-          aria-current={activeTab === 'my-questions' ? 'true' : undefined}
-          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'my-questions' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
-          My Question Bank ({myQuestions})
-        </AnimatedButton>
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('create-test')}
-          /* FIX(a11y): the selected tab was conveyed by colour alone
-             (bg-purple-600 vs text-slate-400). aria-current exposes it
-             programmatically too, so a screen reader announces which
-             panel is showing and the state is testable. */
-          aria-current={activeTab === 'create-test' ? 'true' : undefined}
-          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'create-test' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
-          + Create Test
-        </AnimatedButton>
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('doubts')}
-          /* FIX(a11y): the selected tab was conveyed by colour alone
-             (bg-purple-600 vs text-slate-400). aria-current exposes it
-             programmatically too, so a screen reader announces which
-             panel is showing and the state is testable. */
-          aria-current={activeTab === 'doubts' ? 'true' : undefined}
-          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'doubts' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
-          Student Doubts Queue ({openDoubts.length})
-        </AnimatedButton>
-        {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
-        <AnimatedButton
-          onClick={() => setActiveTab('marketplace')}
-          /* FIX(a11y): the selected tab was conveyed by colour alone
-             (bg-purple-600 vs text-slate-400). aria-current exposes it
-             programmatically too, so a screen reader announces which
-             panel is showing and the state is testable. */
-          aria-current={activeTab === 'marketplace' ? 'true' : undefined}
-          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'marketplace' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
-        >
-          Content Marketplace (Freemium)
-        </AnimatedButton>
-      </div>
-
-      {/* Tab: Batches */}
-      {activeTab === 'batches' && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-white uppercase tracking-wide">
-              Assigned Batches & Student Performance Roster
-            </h2>
-            <span className="text-xs text-purple-400 font-semibold">
-              {isLinkedToInstitution ? institution.name : 'Independent (no institution)'}
-            </span>
-          </div>
-
-          {!isLinkedToInstitution ? (
-            <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
-              <p className="text-sm font-bold text-white">You are not attached to an institution</p>
-              <p className="text-xs text-slate-400">
-                This account is independent, so there is no campus roster to show. Once an institution admin adds your
-                School-Connect ID to their faculty, their batches and students appear here.
+      <div className="space-y-6 max-w-7xl mx-auto pb-10">
+        {/* Teacher Profile Banner */}
+        <div className="p-5 rounded-xl bg-gradient-to-r from-purple-950/60 via-slate-900 to-slate-900 border border-purple-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <img
+              src={avatarSrc(currentUser.avatar)}
+              alt={currentUser.name}
+              className="w-14 h-14 rounded-xl object-cover border border-purple-400/50"
+            />
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                  Faculty & Content Creator Portal
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  ID: {currentUser.schoolConnectId}
+                </span>
+              </div>
+              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white mt-1">
+                {currentUser.name}
+              </h1>
+              <p className="text-xs text-slate-300">
+                {currentUser.qualifications || 'Faculty'}
               </p>
             </div>
-          ) : /* FIX(2026-09-19/N-4): the heading promised "Assigned" batches but
+          </div>
+
+          <div className="flex items-center gap-3">
+            {/* FIX(m8): was hardcoded "New ★" + "0 Verified Student Reviews". */}
+            <div className="text-right hidden sm:block">
+              <div className="flex items-center gap-1 text-amber-400 font-bold text-sm justify-end">
+                <Star className="w-4 h-4 fill-amber-400" />
+                <span>{myReviewCount ? myAvgRating.toFixed(1) : 'New'}</span>
+              </div>
+              <span className="text-[10px] text-slate-400">
+                {myReviewCount} Verified Student Review
+                {myReviewCount === 1 ? '' : 's'}
+              </span>
+            </div>
+            {/* ✨ Animation: spring CTA button (hover 1.05 / tap 0.95, stiffness 400) */}
+            <AnimatedButton
+              onClick={() => setActiveTab('create-question')}
+              className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Create Question / Test</span>
+            </AnimatedButton>
+          </div>
+        </div>
+
+        {/* Tabs */}
+        <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-xs font-semibold overflow-x-auto">
+          {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+          <AnimatedButton
+            onClick={() => setActiveTab('overview')}
+            /* FIX(a11y): the selected tab was conveyed by colour alone
+             (bg-purple-600 vs text-slate-400). aria-current exposes it
+             programmatically too, so a screen reader announces which
+             panel is showing and the state is testable. */
+            aria-current={activeTab === 'overview' ? 'true' : undefined}
+            className={`px-3.5 py-1.5 rounded-lg ${activeTab === 'overview' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+          >
+            Faculty Overview
+          </AnimatedButton>
+          {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+          <AnimatedButton
+            onClick={() => setActiveTab('batches')}
+            /* FIX(a11y): the selected tab was conveyed by colour alone
+             (bg-purple-600 vs text-slate-400). aria-current exposes it
+             programmatically too, so a screen reader announces which
+             panel is showing and the state is testable. */
+            aria-current={activeTab === 'batches' ? 'true' : undefined}
+            className={`px-3.5 py-1.5 rounded-lg ${activeTab === 'batches' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+          >
+            My Batches & Students
+          </AnimatedButton>
+          {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+          <AnimatedButton
+            onClick={() => setActiveTab('create-question')}
+            /* FIX(a11y): the selected tab was conveyed by colour alone
+             (bg-purple-600 vs text-slate-400). aria-current exposes it
+             programmatically too, so a screen reader announces which
+             panel is showing and the state is testable. */
+            aria-current={activeTab === 'create-question' ? 'true' : undefined}
+            className={`px-3.5 py-1.5 rounded-lg ${activeTab === 'create-question' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+          >
+            + Add Question / PYQ
+          </AnimatedButton>
+          {/* FIX(T-005/T-006): entry point to manage questions already published.
+            "+ Add Question / PYQ" could only ever create — there was no way back
+            in to correct or withdraw one. */}
+          <AnimatedButton
+            onClick={() => setActiveTab('my-questions')}
+            /* FIX(a11y): the selected tab was conveyed by colour alone
+             (bg-purple-600 vs text-slate-400). aria-current exposes it
+             programmatically too, so a screen reader announces which
+             panel is showing and the state is testable. */
+            aria-current={activeTab === 'my-questions' ? 'true' : undefined}
+            className={`px-3.5 py-1.5 rounded-lg ${activeTab === 'my-questions' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+          >
+            My Question Bank ({myQuestions})
+          </AnimatedButton>
+          {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+          <AnimatedButton
+            onClick={() => setActiveTab('create-test')}
+            /* FIX(a11y): the selected tab was conveyed by colour alone
+             (bg-purple-600 vs text-slate-400). aria-current exposes it
+             programmatically too, so a screen reader announces which
+             panel is showing and the state is testable. */
+            aria-current={activeTab === 'create-test' ? 'true' : undefined}
+            className={`px-3.5 py-1.5 rounded-lg ${activeTab === 'create-test' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+          >
+            + Create Test
+          </AnimatedButton>
+          {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+          <AnimatedButton
+            onClick={() => setActiveTab('doubts')}
+            /* FIX(a11y): the selected tab was conveyed by colour alone
+             (bg-purple-600 vs text-slate-400). aria-current exposes it
+             programmatically too, so a screen reader announces which
+             panel is showing and the state is testable. */
+            aria-current={activeTab === 'doubts' ? 'true' : undefined}
+            className={`px-3.5 py-1.5 rounded-lg ${activeTab === 'doubts' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+          >
+            Student Doubts Queue ({openDoubts.length})
+          </AnimatedButton>
+          {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
+          <AnimatedButton
+            onClick={() => setActiveTab('marketplace')}
+            /* FIX(a11y): the selected tab was conveyed by colour alone
+             (bg-purple-600 vs text-slate-400). aria-current exposes it
+             programmatically too, so a screen reader announces which
+             panel is showing and the state is testable. */
+            aria-current={activeTab === 'marketplace' ? 'true' : undefined}
+            className={`px-3.5 py-1.5 rounded-lg ${activeTab === 'marketplace' ? 'bg-purple-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+          >
+            Content Marketplace (Freemium)
+          </AnimatedButton>
+        </div>
+
+        {/* Tab: Batches */}
+        {activeTab === 'batches' && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-bold text-white uppercase tracking-wide">
+                Assigned Batches & Student Performance Roster
+              </h2>
+              <span className="text-xs text-purple-400 font-semibold">
+                {isLinkedToInstitution
+                  ? institution.name
+                  : 'Independent (no institution)'}
+              </span>
+            </div>
+
+            {!isLinkedToInstitution ? (
+              <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
+                <p className="text-sm font-bold text-white">
+                  You are not attached to an institution
+                </p>
+                <p className="text-xs text-slate-400">
+                  This account is independent, so there is no campus roster to
+                  show. Once an institution admin adds your School-Connect ID to
+                  their faculty, their batches and students appear here.
+                </p>
+              </div>
+            ) : /* FIX(2026-09-19/N-4): the heading promised "Assigned" batches but
               the tab listed every batch on campus. Now it is a real filter: my
               own plus still-unassigned ones (which the admin shares with all
               faculty until someone is picked). */
-              institution.batches.filter((b) => b.teacherId === currentUser.id || !b.teacherId).length === 0 ? (
-            <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
-              <p className="text-sm font-bold text-white">No batches assigned yet</p>
-              <p className="text-xs text-slate-400">Your institution admin creates batches and enrolls students — they will appear here.</p>
-              {/* FIX(INFO): accurate, but it stopped there — an independent
+            institution.batches.filter(
+                (b) => b.teacherId === currentUser.id || !b.teacherId,
+              ).length === 0 ? (
+              <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
+                <p className="text-sm font-bold text-white">
+                  No batches assigned yet
+                </p>
+                <p className="text-xs text-slate-400">
+                  Your institution admin creates batches and enrolls students —
+                  they will appear here.
+                </p>
+                {/* FIX(INFO): accurate, but it stopped there — an independent
                   teacher with no institution admin had no next step at all.
                   Batches cannot be self-created (that portal is role-gated to
                   institution admins), so point at what works without a batch:
                   reaching a student or parent directly by School-Connect ID. */}
-              <AnimatedButton
-                onClick={() => setCurrentView('doubt-chat')}
-                className="mt-1 px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-semibold"
-                title="Add a student or a parent by their School-Connect ID"
-              >
-                Message a student or parent by ID
-              </AnimatedButton>
-            </div>
-          ) : (
-          // ✨ Animation: batch cards stagger in 0.1s apart + lift on hover (spring 300)
-          <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {institution.batches.filter((b) => b.teacherId === currentUser.id || !b.teacherId).map((batch) => (
-              <StaggerItem key={batch.id}>
-              <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold border border-purple-500/30">
-                      {batch.targetExam}
-                    </span>
-                    <h3 className="text-sm font-bold text-white mt-1.5">{batch.name}</h3>
-                  </div>
-                  <span className="text-xs font-mono text-slate-400 font-bold">{batch.studentCount} Aspirants</span>
-                </div>
+                <AnimatedButton
+                  onClick={() => setCurrentView('doubt-chat')}
+                  className="mt-1 px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-semibold"
+                  title="Add a student or a parent by their School-Connect ID"
+                >
+                  Message a student or parent by ID
+                </AnimatedButton>
+              </div>
+            ) : (
+              // ✨ Animation: batch cards stagger in 0.1s apart + lift on hover (spring 300)
+              <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {institution.batches
+                  .filter((b) => b.teacherId === currentUser.id || !b.teacherId)
+                  .map((batch) => (
+                    <StaggerItem key={batch.id}>
+                      <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <span className="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold border border-purple-500/30">
+                              {batch.targetExam}
+                            </span>
+                            <h3 className="text-sm font-bold text-white mt-1.5">
+                              {batch.name}
+                            </h3>
+                          </div>
+                          <span className="text-xs font-mono text-slate-400 font-bold">
+                            {batch.studentCount} Aspirants
+                          </span>
+                        </div>
 
-                <div className="text-xs text-slate-300 space-y-1 pt-1 border-t border-slate-800">
-                  <p className="flex justify-between">
-                    <span className="text-slate-400">Class:</span> <strong>{batch.standardClass}</strong>
-                  </p>
-                  <p className="flex justify-between">
-                    <span className="text-slate-400">Verified enrollments:</span>{' '}
-                    <strong className="text-emerald-400">
-                      {(institution.enrolledStudents || []).filter((r) => r.batchId === batch.id).length}
-                    </strong>
-                  </p>
-                  <p className="text-[11px] text-slate-400 font-mono">{batch.schedule}</p>
-                </div>
+                        <div className="text-xs text-slate-300 space-y-1 pt-1 border-t border-slate-800">
+                          <p className="flex justify-between">
+                            <span className="text-slate-400">Class:</span>{' '}
+                            <strong>{batch.standardClass}</strong>
+                          </p>
+                          <p className="flex justify-between">
+                            <span className="text-slate-400">
+                              Verified enrollments:
+                            </span>{' '}
+                            <strong className="text-emerald-400">
+                              {
+                                (institution.enrolledStudents || []).filter(
+                                  (r) => r.batchId === batch.id,
+                                ).length
+                              }
+                            </strong>
+                          </p>
+                          <p className="text-[11px] text-slate-400 font-mono">
+                            {batch.schedule}
+                          </p>
+                        </div>
 
-                <div className="flex items-center gap-2 pt-2">
-                  {/* ✨ Animation: spring action buttons (hover 1.05 / tap 0.95) */}
-                  <AnimatedButton
-                    onClick={() => {
-                      setTestTitle(batch.name + ' — Practice Drill');
-                      setActiveTab('create-test');
-                    }}
-                    title="Compose a drill for this batch — the test appears in Test Series on creation."
-                    className="flex-1 py-1.5 rounded bg-purple-600 hover:bg-purple-500 text-xs font-semibold text-white"
-                  >
-                    Assign Practice Drill
-                  </AnimatedButton>
-                  <AnimatedButton
-                    onClick={() => setCurrentView('teacher-batches')}
-                    className="py-1.5 px-2.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs"
-                  >
-                    Student Roster
-                  </AnimatedButton>
-                </div>
-              </AnimatedCard>
-              </StaggerItem>
-            ))}
-          </StaggerList>
-          )}
-        </div>
-      )}
-
-      {/* Tab: Doubts */}
-      {activeTab === 'doubts' && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-white uppercase tracking-wide flex items-center gap-2">
-              <HelpCircle className="w-4 h-4 text-amber-400" />
-              <span>Active Student Doubts & Inquiries</span>
-            </h2>
-            <span className="text-xs text-slate-400">{openDoubts.length} Unresolved Doubt{openDoubts.length === 1 ? '' : 's'}</span>
+                        <div className="flex items-center gap-2 pt-2">
+                          {/* ✨ Animation: spring action buttons (hover 1.05 / tap 0.95) */}
+                          <AnimatedButton
+                            onClick={() => {
+                              setTestTitle(batch.name + ' — Practice Drill');
+                              setActiveTab('create-test');
+                            }}
+                            title="Compose a drill for this batch — the test appears in Test Series on creation."
+                            className="flex-1 py-1.5 rounded bg-purple-600 hover:bg-purple-500 text-xs font-semibold text-white"
+                          >
+                            Assign Practice Drill
+                          </AnimatedButton>
+                          <AnimatedButton
+                            onClick={() => setCurrentView('teacher-batches')}
+                            className="py-1.5 px-2.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs"
+                          >
+                            Student Roster
+                          </AnimatedButton>
+                        </div>
+                      </AnimatedCard>
+                    </StaggerItem>
+                  ))}
+              </StaggerList>
+            )}
           </div>
+        )}
 
-          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
-            {openDoubts.length === 0 ? (
-              <div className="py-10 text-center space-y-2">
-                <HelpCircle className="w-8 h-8 text-slate-600 mx-auto" />
-                <p className="text-sm font-bold text-white">No open doubts</p>
-                <p className="text-xs text-slate-400">When a student sends you a doubt, it lands here with their latest message.</p>
-                {/* FIX(T-012 / completes M15): the queue waits for a student to
+        {/* Tab: Doubts */}
+        {activeTab === 'doubts' && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-bold text-white uppercase tracking-wide flex items-center gap-2">
+                <HelpCircle className="w-4 h-4 text-amber-400" />
+                <span>Active Student Doubts & Inquiries</span>
+              </h2>
+              <span className="text-xs text-slate-400">
+                {openDoubts.length} Unresolved Doubt
+                {openDoubts.length === 1 ? '' : 's'}
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+              {openDoubts.length === 0 ? (
+                <div className="py-10 text-center space-y-2">
+                  <HelpCircle className="w-8 h-8 text-slate-600 mx-auto" />
+                  <p className="text-sm font-bold text-white">No open doubts</p>
+                  <p className="text-xs text-slate-400">
+                    When a student sends you a doubt, it lands here with their
+                    latest message.
+                  </p>
+                  {/* FIX(T-012 / completes M15): the queue waits for a student to
                     write first, and until now an empty queue was a dead end —
                     there was nothing a teacher with no linked students could DO.
                     M15 added "Add Student" on the Chat screen (where a
                     student_teacher channel actually gets created); this links to
                     it so the empty state offers the one action that can fill it. */}
-                <button
-                  type="button"
-                  onClick={() => setCurrentView('doubt-chat')}
-                  className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  Add a Student to start receiving doubts
-                </button>
-                <p className="text-[10px] text-slate-500 pt-1">
-                  Opens Chat, where you can add a student by their School-Connect ID.
-                </p>
-              </div>
-            ) : (
-              openDoubts.map((ch) => (
-                <div key={ch.id} className="p-3.5 rounded-lg bg-slate-800/80 border border-slate-700 space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-bold text-white text-xs truncate">{ch.studentName || ch.title}</span>
-                      {ch.subject && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold shrink-0">
-                          {ch.subject}
-                        </span>
-                      )}
-                    </div>
-                    <span className="text-[10px] text-slate-400 shrink-0">{ch.lastMessageTime}</span>
-                  </div>
-                  <p className="text-xs text-slate-200 line-clamp-3">
-                    {ch.lastMessage || 'New doubt thread — open it to read the question.'}
+                  <button
+                    type="button"
+                    onClick={() => setCurrentView('doubt-chat')}
+                    className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add a Student to start receiving doubts
+                  </button>
+                  <p className="text-[10px] text-slate-500 pt-1">
+                    Opens Chat, where you can add a student by their
+                    School-Connect ID.
                   </p>
+                </div>
+              ) : (
+                openDoubts.map((ch) => (
+                  <div
+                    key={ch.id}
+                    className="p-3.5 rounded-lg bg-slate-800/80 border border-slate-700 space-y-2"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="font-bold text-white text-xs truncate">
+                          {ch.studentName || ch.title}
+                        </span>
+                        {ch.subject && (
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold shrink-0">
+                            {ch.subject}
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-[10px] text-slate-400 shrink-0">
+                        {ch.lastMessageTime}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-200 line-clamp-3">
+                      {ch.lastMessage ||
+                        'New doubt thread — open it to read the question.'}
+                    </p>
 
-                  <div className="pt-2 border-t border-slate-700 flex items-center justify-end">
-                    <div className="flex items-center gap-2">
-                      {/* ✨ Animation: spring action buttons (hover 1.05 / tap 0.95) */}
-                      <AnimatedButton
-                        onClick={() => {
-                          setActiveChannelId(ch.id);
-                          setCurrentView('doubt-chat');
-                        }}
-                        className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shadow"
-                      >
-                        Reply in Doubt Chat
-                      </AnimatedButton>
+                    <div className="pt-2 border-t border-slate-700 flex items-center justify-end">
+                      <div className="flex items-center gap-2">
+                        {/* ✨ Animation: spring action buttons (hover 1.05 / tap 0.95) */}
+                        <AnimatedButton
+                          onClick={() => {
+                            setActiveChannelId(ch.id);
+                            setCurrentView('doubt-chat');
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shadow"
+                        >
+                          Reply in Doubt Chat
+                        </AnimatedButton>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))
-            )}
+                ))
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Tab 1: Overview */}
-      {activeTab === 'overview' && (
-        // ✨ Animation: overview cards stagger in + lift on hover
-        <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <StaggerItem>
-          <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
-            <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wide flex items-center gap-2">
-              <Award className="w-4 h-4 text-purple-400" />
-              <span>Teaching Stats</span>
-            </h2>
-            <div className="space-y-2 text-xs">
-              <div className="flex justify-between py-1 border-b border-slate-800">
-                <span className="text-slate-400">Total Questions Curated:</span>
-                <span className="font-bold text-white">{myQuestions}</span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-slate-800">
-                <span className="text-slate-400">Active Learners:</span>
-                {/* MERGE (M3 resolved by main, m12 kept): our M3 fix replaced this with a
+        {/* Tab 1: Overview */}
+        {activeTab === 'overview' && (
+          // ✨ Animation: overview cards stagger in + lift on hover
+          <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <StaggerItem>
+              <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+                <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wide flex items-center gap-2">
+                  <Award className="w-4 h-4 text-purple-400" />
+                  <span>Teaching Stats</span>
+                </h2>
+                <div className="space-y-2 text-xs">
+                  <div className="flex justify-between py-1 border-b border-slate-800">
+                    <span className="text-slate-400">
+                      Total Questions Curated:
+                    </span>
+                    <span className="font-bold text-white">{myQuestions}</span>
+                  </div>
+                  <div className="flex justify-between py-1 border-b border-slate-800">
+                    <span className="text-slate-400">Active Learners:</span>
+                    {/* MERGE (M3 resolved by main, m12 kept): our M3 fix replaced this with a
                     count of the teacher's own channel roster. PR #67 independently fixed the
                     harm M3 reported - `institution.totalStudents` came off the SHARED default
                     institution record, so a brand-new independent teacher with zero students
@@ -1012,882 +1217,765 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
                     institutionViewCoverage suite now pins. Keeping main's semantics so that
                     assertion stands, and keeping FIX(m12) on top of it: the template read
                     "1 Students" for a single learner. */}
-                <span className="font-bold text-emerald-400">
-                  {isLinkedToInstitution
-                    ? `${institution.totalStudents} ${institution.totalStudents === 1 ? 'Student' : 'Students'}`
-                    : '—'}
-                </span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-slate-800">
-                <span className="text-slate-400">Assigned Institution:</span>
-                <span className="font-bold text-blue-400">
-                  {isLinkedToInstitution ? institution.name : '—'}
-                </span>
-              </div>
-            </div>
-          </AnimatedCard>
-          </StaggerItem>
-
-          <StaggerItem className="md:col-span-2">
-          <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3 h-full">
-            <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wide flex items-center gap-2">
-              <HelpCircle className="w-4 h-4 text-amber-400" />
-              <span>Recent Student Doubts Queue</span>
-            </h2>
-            <div className="space-y-2.5">
-              {openDoubts.length === 0 ? (
-                <p className="text-xs text-slate-400">No open doubts right now. New student questions will appear here.</p>
-              ) : (
-                openDoubts.slice(0, 3).map((ch) => (
-                  <div key={ch.id} className="p-3 rounded-lg bg-slate-800/70 border border-slate-700/80 text-xs flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold text-white truncate">{ch.studentName || ch.title}</span>
-                        {ch.subject && (
-                          <span className="text-[10px] text-blue-400 font-semibold px-1.5 py-0.5 rounded bg-blue-500/10 shrink-0">{ch.subject}</span>
-                        )}
-                      </div>
-                      <p className="text-slate-300 mt-1 line-clamp-2">
-                        {ch.lastMessage || 'New doubt thread — open it to read the question.'}
-                      </p>
-                    </div>
-                    {/* ✨ Animation: spring reply button (hover 1.05 / tap 0.95) */}
-                    <AnimatedButton
-                      onClick={() => {
-                        setActiveChannelId(ch.id);
-                        setCurrentView('doubt-chat');
-                      }}
-                      className="px-2.5 py-1 rounded bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-semibold shrink-0"
-                    >
-                      Reply
-                    </AnimatedButton>
+                    <span className="font-bold text-emerald-400">
+                      {isLinkedToInstitution
+                        ? `${institution.totalStudents} ${institution.totalStudents === 1 ? 'Student' : 'Students'}`
+                        : '—'}
+                    </span>
                   </div>
-                ))
-              )}
-              {openDoubts.length > 3 && (
-                <button
-                  onClick={() => setActiveTab('doubts')}
-                  className="text-[11px] text-purple-300 hover:text-purple-200 font-semibold"
-                >
-                  View all {openDoubts.length} open doubts →
-                </button>
-              )}
-            </div>
-          </AnimatedCard>
-          </StaggerItem>
-        </StaggerList>
-      )}
+                  <div className="flex justify-between py-1 border-b border-slate-800">
+                    <span className="text-slate-400">
+                      Assigned Institution:
+                    </span>
+                    <span className="font-bold text-blue-400">
+                      {isLinkedToInstitution ? institution.name : '—'}
+                    </span>
+                  </div>
+                </div>
+              </AnimatedCard>
+            </StaggerItem>
 
-      {/* Tab 2: Create Question Form */}
-      {activeTab === 'create-question' && (
-        <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
-          <h2 className="text-sm font-bold text-white uppercase tracking-wide flex items-center gap-2">
-            <Plus className="w-4 h-4 text-purple-400" />
-            <span>Curate New CBT Exam / PYQ Question</span>
-          </h2>
+            <StaggerItem className="md:col-span-2">
+              <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3 h-full">
+                <h2 className="text-xs font-bold text-slate-300 uppercase tracking-wide flex items-center gap-2">
+                  <HelpCircle className="w-4 h-4 text-amber-400" />
+                  <span>Recent Student Doubts Queue</span>
+                </h2>
+                <div className="space-y-2.5">
+                  {openDoubts.length === 0 ? (
+                    <p className="text-xs text-slate-400">
+                      No open doubts right now. New student questions will
+                      appear here.
+                    </p>
+                  ) : (
+                    openDoubts.slice(0, 3).map((ch) => (
+                      <div
+                        key={ch.id}
+                        className="p-3 rounded-lg bg-slate-800/70 border border-slate-700/80 text-xs flex items-start justify-between gap-3"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-white truncate">
+                              {ch.studentName || ch.title}
+                            </span>
+                            {ch.subject && (
+                              <span className="text-[10px] text-blue-400 font-semibold px-1.5 py-0.5 rounded bg-blue-500/10 shrink-0">
+                                {ch.subject}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-slate-300 mt-1 line-clamp-2">
+                            {ch.lastMessage ||
+                              'New doubt thread — open it to read the question.'}
+                          </p>
+                        </div>
+                        {/* ✨ Animation: spring reply button (hover 1.05 / tap 0.95) */}
+                        <AnimatedButton
+                          onClick={() => {
+                            setActiveChannelId(ch.id);
+                            setCurrentView('doubt-chat');
+                          }}
+                          className="px-2.5 py-1 rounded bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-semibold shrink-0"
+                        >
+                          Reply
+                        </AnimatedButton>
+                      </div>
+                    ))
+                  )}
+                  {openDoubts.length > 3 && (
+                    <button
+                      onClick={() => setActiveTab('doubts')}
+                      className="text-[11px] text-purple-300 hover:text-purple-200 font-semibold"
+                    >
+                      View all {openDoubts.length} open doubts →
+                    </button>
+                  )}
+                </div>
+              </AnimatedCard>
+            </StaggerItem>
+          </StaggerList>
+        )}
 
-          {/* FIX(M9): this banner was hardcoded emerald + CheckCircle2 even
+        {/* Tab 2: Create Question Form */}
+        {activeTab === 'create-question' && (
+          <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
+            <h2 className="text-sm font-bold text-white uppercase tracking-wide flex items-center gap-2">
+              <Plus className="w-4 h-4 text-purple-400" />
+              <span>Curate New CBT Exam / PYQ Question</span>
+            </h2>
+
+            {/* FIX(M9): this banner was hardcoded emerald + CheckCircle2 even
               when savedMsg held a validation ERROR, so a rejection looked like
               a success. Colour and icon now follow the message kind. */}
-          {savedMsg && (
-            <div
-              role={savedMsgKind === 'error' ? 'alert' : 'status'}
-              className={`p-3 rounded-lg text-xs flex items-center gap-2 border ${
-                savedMsgKind === 'error'
-                  ? 'bg-rose-500/10 border-rose-500/30 text-rose-300'
-                  : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-              }`}
-            >
-              {savedMsgKind === 'error' ? <AlertCircle className="w-4 h-4 shrink-0" /> : <CheckCircle2 className="w-4 h-4 shrink-0" />}
-              <span>{savedMsg}</span>
-            </div>
-          )}
-
-          <form onSubmit={handleCreateQuestion} className="space-y-4 text-xs">
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-              <div>
-                <label htmlFor="tq-subject" className="block text-slate-400 mb-1">Subject</label>
-                <select
-                  id="tq-subject"
-                  value={newSubject}
-                  onChange={(e: any) => {
-                    setNewSubject(e.target.value);
-                    // FIX(M4): a chapter belongs to one subject — carrying the
-                    // old one over files the next question under the wrong
-                    // chapter.
-                    setNewChapter('');
-                    setNewTopic('');
-                  }}
-                  className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
-                >
-                  <option value="Physics">Physics</option>
-                  <option value="Chemistry">Chemistry</option>
-                  <option value="Mathematics">Mathematics</option>
-                  <option value="Biology">Biology</option>
-                </select>
+            {savedMsg && (
+              <div
+                role={savedMsgKind === 'error' ? 'alert' : 'status'}
+                className={`p-3 rounded-lg text-xs flex items-center gap-2 border ${
+                  savedMsgKind === 'error'
+                    ? 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                    : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                }`}
+              >
+                {savedMsgKind === 'error' ? (
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                ) : (
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                )}
+                <span>{savedMsg}</span>
               </div>
+            )}
 
-              <div>
-                <label htmlFor="target-exam" className="block text-slate-400 mb-1">Target Exam</label>
-                  <select id="target-exam"
-                  value={newExam}
-                  onChange={(e: any) => setNewExam(e.target.value)}
-                  className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
-                >
-                  <option value="JEE Main">JEE Main</option>
-                  <option value="JEE Advanced">JEE Advanced</option>
-                  <option value="NEET UG">NEET UG</option>
-                  <option value="CBSE Class 12">CBSE Class 12</option>
-                </select>
-              </div>
+            <form onSubmit={handleCreateQuestion} className="space-y-4 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div>
+                  <label
+                    htmlFor="tq-subject"
+                    className="block text-slate-400 mb-1"
+                  >
+                    Subject
+                  </label>
+                  <select
+                    id="tq-subject"
+                    value={newSubject}
+                    onChange={(e: any) => {
+                      setNewSubject(e.target.value);
+                      // FIX(M4): a chapter belongs to one subject — carrying the
+                      // old one over files the next question under the wrong
+                      // chapter.
+                      setNewChapter('');
+                      setNewTopic('');
+                    }}
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                  >
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Biology">Biology</option>
+                  </select>
+                </div>
 
-              <div>
-                {/* FIX(M16): every label in this dashboard was unassociated —
+                <div>
+                  <label
+                    htmlFor="target-exam"
+                    className="block text-slate-400 mb-1"
+                  >
+                    Target Exam
+                  </label>
+                  <select
+                    id="target-exam"
+                    value={newExam}
+                    onChange={(e: any) => setNewExam(e.target.value)}
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                  >
+                    {availableExams.map((ex) => (
+                      <option key={ex} value={ex}>
+                        {ex}
+                      </option>
+                    ))}
+                    <option value={NEW_EXAM_CHOICE}>➕ New exam…</option>
+                  </select>
+                  {newExam === NEW_EXAM_CHOICE && (
+                    <input
+                      aria-label="New exam name"
+                      value={customExam}
+                      onChange={(e) => setCustomExam(e.target.value)}
+                      maxLength={MAX_EXAM_NAME_LENGTH}
+                      placeholder="e.g. WBJEE, CUET"
+                      className="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-200"
+                    />
+                  )}
+                  <p className="text-[10px] text-slate-500 mt-1">
+                    A new exam becomes selectable for students automatically
+                    once its first question is published.
+                  </p>
+                </div>
+
+                <div>
+                  {/* FIX(M16): every label in this dashboard was unassociated —
                     30 label tags, 0 htmlFor. Screen readers could not tell which
                     box each caption belonged to. (Spelled without the literal tag
                     so the label-association count in teacherFixVerification stays
                     honest.) */}
-                <label htmlFor="tq-year" className="block text-slate-400 mb-1">Year / Shift</label>
-                <input
-                  id="tq-year"
-                  type="number"
-                  min={1990}
-                  max={new Date().getFullYear() + 2}
-                  value={newYear}
-                  onChange={(e) => setNewYear(e.target.value)}
-                  className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
-                />
+                  <label
+                    htmlFor="tq-year"
+                    className="block text-slate-400 mb-1"
+                  >
+                    Year / Shift
+                  </label>
+                  <input
+                    id="tq-year"
+                    type="number"
+                    min={1990}
+                    max={new Date().getFullYear() + 2}
+                    value={newYear}
+                    onChange={(e) => setNewYear(e.target.value)}
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="difficulty"
+                    className="block text-slate-400 mb-1"
+                  >
+                    Difficulty
+                  </label>
+                  <select
+                    id="difficulty"
+                    value={difficulty}
+                    onChange={(e: any) => setDifficulty(e.target.value)}
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                  >
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                  </select>
+                </div>
               </div>
 
-              <div>
-                <label htmlFor="difficulty" className="block text-slate-400 mb-1">Difficulty</label>
-                  <select id="difficulty"
-                  value={difficulty}
-                  onChange={(e: any) => setDifficulty(e.target.value)}
-                  className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
-                >
-                  <option value="Easy">Easy</option>
-                  <option value="Medium">Medium</option>
-                  <option value="Hard">Hard</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label htmlFor="tq-chapter" className="block text-slate-400 mb-1">Chapter Name</label>
-                <input
-                  id="tq-chapter"
-                  type="text"
-                  maxLength={120} value={newChapter}
-                  onChange={(e) => setNewChapter(e.target.value)}
-                  placeholder={`e.g. a ${newSubject} chapter`}
-                  className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
-                />
-              </div>
-              <div>
-                <label htmlFor="specific-micro-topic" className="block text-slate-400 mb-1">Specific Micro-Topic</label>
-                  <input id="specific-micro-topic"
-                  type="text"
-                  maxLength={120} value={newTopic}
-                  onChange={(e) => setNewTopic(e.target.value)}
-                  className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label htmlFor="question-text-markdown-formu" className="block text-slate-400 mb-1">Question Text (Markdown & Formula formatted)</label>
-                  <textarea id="question-text-markdown-formu"
-                rows={3}
-                maxLength={4000} value={newQuestionText}
-                onChange={(e) => setNewQuestionText(e.target.value)}
-                placeholder="Enter complete question statement..."
-                className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 focus:outline-none focus:border-purple-500"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="question-type" className="block text-slate-400 mb-1">Question Type</label>
-                  <select id="question-type"
-                value={newQuestionType}
-                onChange={(e) => {
-                  const next = e.target.value as typeof newQuestionType;
-                  setNewQuestionType(next);
-                  // FIX(m6): A–R uses the fixed standard option set — fill it in
-                  // and lock it, so a non-standard A–R question cannot be
-                  // published. Switching back to MCQ clears them for typing.
-                  if (next === 'assertion_reason') {
-                    setOpt1(ASSERTION_REASON_OPTIONS[0]);
-                    setOpt2(ASSERTION_REASON_OPTIONS[1]);
-                    setOpt3(ASSERTION_REASON_OPTIONS[2]);
-                    setOpt4(ASSERTION_REASON_OPTIONS[3]);
-                  } else if (opt1 === ASSERTION_REASON_OPTIONS[0]) {
-                    setOpt1(''); setOpt2(''); setOpt3(''); setOpt4('');
-                  }
-                }}
-                className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
-              >
-                <option value="single_correct">Single Correct (MCQ)</option>
-                <option value="numerical">Numerical Value</option>
-                <option value="assertion_reason">Assertion–Reason</option>
-              </select>
-              {newQuestionType === 'assertion_reason' && (
-                <p className="text-[10px] text-slate-500 mt-1">
-                  Assertion–Reason uses the four standard choices (locked). Put both the
-                  Assertion (A) and the Reason (R) in the Question Text.
-                </p>
-              )}
-            </div>
-
-            {newQuestionType === 'numerical' ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="correct-numerical-answer" className="block text-slate-400 mb-1">Correct Numerical Answer</label>
-                  <input id="correct-numerical-answer"
-                    type="number"
-                    step="any"
-                    value={numericalAnswer}
-                    onChange={(e) => setNumericalAnswer(e.target.value)}
-                    placeholder="e.g. 12.5"
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-emerald-400 font-bold"
+                  <label
+                    htmlFor="tq-chapter"
+                    className="block text-slate-400 mb-1"
+                  >
+                    Chapter Name
+                  </label>
+                  <input
+                    id="tq-chapter"
+                    type="text"
+                    maxLength={120}
+                    value={newChapter}
+                    onChange={(e) => setNewChapter(e.target.value)}
+                    placeholder={`e.g. a ${newSubject} chapter`}
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
                   />
                 </div>
                 <div>
-                  <label htmlFor="tolerance" className="block text-slate-400 mb-1">Tolerance (±)</label>
-                  <input id="tolerance"
-                    type="number"
-                    step="any"
-                    value={numericalTolerance}
-                    onChange={(e) => setNumericalTolerance(e.target.value)}
-                    placeholder="e.g. 0.01"
+                  <label
+                    htmlFor="specific-micro-topic"
+                    className="block text-slate-400 mb-1"
+                  >
+                    Specific Micro-Topic
+                  </label>
+                  <input
+                    id="specific-micro-topic"
+                    type="text"
+                    maxLength={120}
+                    value={newTopic}
+                    onChange={(e) => setNewTopic(e.target.value)}
                     className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
                   />
                 </div>
               </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label htmlFor="option-1" className="block text-slate-400 mb-1">Option 1</label>
-                  <input id="option-1"
-                    type="text"
-                    maxLength={500} value={opt1}
-                    onChange={(e) => setOpt1(e.target.value)}
-                    readOnly={newQuestionType === 'assertion_reason'}
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="option-2" className="block text-slate-400 mb-1">Option 2</label>
-                  <input id="option-2"
-                    type="text"
-                    maxLength={500} value={opt2}
-                    onChange={(e) => setOpt2(e.target.value)}
-                    readOnly={newQuestionType === 'assertion_reason'}
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="option-3" className="block text-slate-400 mb-1">Option 3</label>
-                  <input id="option-3"
-                    type="text"
-                    maxLength={500} value={opt3}
-                    onChange={(e) => setOpt3(e.target.value)}
-                    readOnly={newQuestionType === 'assertion_reason'}
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="option-4" className="block text-slate-400 mb-1">Option 4</label>
-                  <input id="option-4"
-                    type="text"
-                    maxLength={500} value={opt4}
-                    onChange={(e) => setOpt4(e.target.value)}
-                    readOnly={newQuestionType === 'assertion_reason'}
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
-                  />
-                </div>
-              </div>
-            )}
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {newQuestionType !== 'numerical' ? (
-                <div>
-                  <label htmlFor="correct-option" className="block text-slate-400 mb-1">Correct Option</label>
-                  <select id="correct-option"
-                    value={correctIdx}
-                    onChange={(e) => setCorrectIdx(Number(e.target.value))}
-                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-emerald-400 font-bold"
-                  >
-                    <option value={0}>Option 1</option>
-                    <option value={1}>Option 2</option>
-                    <option value={2}>Option 3</option>
-                    <option value={3}>Option 4</option>
-                  </select>
-                </div>
-              ) : null}
 
               <div>
-                <label htmlFor="key-formula-used" className="block text-slate-400 mb-1">Key Formula Used</label>
-                  <input id="key-formula-used"
-                  type="text"
-                  maxLength={500} value={formulaUsed}
-                  onChange={(e) => setFormulaUsed(e.target.value)}
-                  placeholder="e.g. 1/f = (μ-1)(1/R1 - 1/R2)"
-                  className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                <label
+                  htmlFor="question-text-markdown-formu"
+                  className="block text-slate-400 mb-1"
+                >
+                  Question Text (Markdown & Formula formatted)
+                </label>
+                <textarea
+                  id="question-text-markdown-formu"
+                  rows={3}
+                  maxLength={4000}
+                  value={newQuestionText}
+                  onChange={(e) => setNewQuestionText(e.target.value)}
+                  placeholder="Enter complete question statement..."
+                  className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 focus:outline-none focus:border-purple-500"
                 />
               </div>
-            </div>
 
-            <div>
-              <label htmlFor="detailed-step-by-step-soluti" className="block text-slate-400 mb-1">Detailed Step-by-Step Solution & Teacher Notes</label>
-                  <textarea id="detailed-step-by-step-soluti"
-                rows={3}
-                maxLength={4000} value={explanation}
-                onChange={(e) => setExplanation(e.target.value)}
-                placeholder="Explain the intuition and derivation..."
-                className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
-              />
-            </div>
+              <div>
+                <label
+                  htmlFor="question-type"
+                  className="block text-slate-400 mb-1"
+                >
+                  Question Type
+                </label>
+                <select
+                  id="question-type"
+                  value={newQuestionType}
+                  onChange={(e) => {
+                    const next = e.target.value as typeof newQuestionType;
+                    setNewQuestionType(next);
+                    // FIX(m6): A–R uses the fixed standard option set — fill it in
+                    // and lock it, so a non-standard A–R question cannot be
+                    // published. Switching back to MCQ clears them for typing.
+                    if (next === 'assertion_reason') {
+                      setOpt1(ASSERTION_REASON_OPTIONS[0]);
+                      setOpt2(ASSERTION_REASON_OPTIONS[1]);
+                      setOpt3(ASSERTION_REASON_OPTIONS[2]);
+                      setOpt4(ASSERTION_REASON_OPTIONS[3]);
+                    } else if (opt1 === ASSERTION_REASON_OPTIONS[0]) {
+                      setOpt1('');
+                      setOpt2('');
+                      setOpt3('');
+                      setOpt4('');
+                    }
+                  }}
+                  className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                >
+                  <option value="single_correct">Single Correct (MCQ)</option>
+                  <option value="numerical">Numerical Value</option>
+                  <option value="assertion_reason">Assertion–Reason</option>
+                </select>
+                {newQuestionType === 'assertion_reason' && (
+                  <p className="text-[10px] text-slate-500 mt-1">
+                    Assertion–Reason uses the four standard choices (locked).
+                    Put both the Assertion (A) and the Reason (R) in the
+                    Question Text.
+                  </p>
+                )}
+              </div>
 
-            {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
-            <AnimatedButton
-              type="submit"
-              className="px-5 py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md"
-            >
-              Publish to Question Bank
-            </AnimatedButton>
-          </form>
-        </div>
-      )}
+              {newQuestionType === 'numerical' ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label
+                      htmlFor="correct-numerical-answer"
+                      className="block text-slate-400 mb-1"
+                    >
+                      Correct Numerical Answer
+                    </label>
+                    <input
+                      id="correct-numerical-answer"
+                      type="number"
+                      step="any"
+                      value={numericalAnswer}
+                      onChange={(e) => setNumericalAnswer(e.target.value)}
+                      placeholder="e.g. 12.5"
+                      className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-emerald-400 font-bold"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="tolerance"
+                      className="block text-slate-400 mb-1"
+                    >
+                      Tolerance (±)
+                    </label>
+                    <input
+                      id="tolerance"
+                      type="number"
+                      step="any"
+                      value={numericalTolerance}
+                      onChange={(e) => setNumericalTolerance(e.target.value)}
+                      placeholder="e.g. 0.01"
+                      className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label
+                      htmlFor="option-1"
+                      className="block text-slate-400 mb-1"
+                    >
+                      Option 1
+                    </label>
+                    <input
+                      id="option-1"
+                      type="text"
+                      maxLength={500}
+                      value={opt1}
+                      onChange={(e) => setOpt1(e.target.value)}
+                      readOnly={newQuestionType === 'assertion_reason'}
+                      className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="option-2"
+                      className="block text-slate-400 mb-1"
+                    >
+                      Option 2
+                    </label>
+                    <input
+                      id="option-2"
+                      type="text"
+                      maxLength={500}
+                      value={opt2}
+                      onChange={(e) => setOpt2(e.target.value)}
+                      readOnly={newQuestionType === 'assertion_reason'}
+                      className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="option-3"
+                      className="block text-slate-400 mb-1"
+                    >
+                      Option 3
+                    </label>
+                    <input
+                      id="option-3"
+                      type="text"
+                      maxLength={500}
+                      value={opt3}
+                      onChange={(e) => setOpt3(e.target.value)}
+                      readOnly={newQuestionType === 'assertion_reason'}
+                      className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="option-4"
+                      className="block text-slate-400 mb-1"
+                    >
+                      Option 4
+                    </label>
+                    <input
+                      id="option-4"
+                      type="text"
+                      maxLength={500}
+                      value={opt4}
+                      onChange={(e) => setOpt4(e.target.value)}
+                      readOnly={newQuestionType === 'assertion_reason'}
+                      className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 disabled:opacity-60 read-only:opacity-70 read-only:cursor-not-allowed"
+                    />
+                  </div>
+                </div>
+              )}
 
-      {/* FIX(T-005/T-006): Tab — My Question Bank.
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {newQuestionType !== 'numerical' ? (
+                  <div>
+                    <label
+                      htmlFor="correct-option"
+                      className="block text-slate-400 mb-1"
+                    >
+                      Correct Option
+                    </label>
+                    <select
+                      id="correct-option"
+                      value={correctIdx}
+                      onChange={(e) => setCorrectIdx(Number(e.target.value))}
+                      className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-emerald-400 font-bold"
+                    >
+                      <option value={0}>Option 1</option>
+                      <option value={1}>Option 2</option>
+                      <option value={2}>Option 3</option>
+                      <option value={3}>Option 4</option>
+                    </select>
+                  </div>
+                ) : null}
+
+                <div>
+                  <label
+                    htmlFor="key-formula-used"
+                    className="block text-slate-400 mb-1"
+                  >
+                    Key Formula Used
+                  </label>
+                  <input
+                    id="key-formula-used"
+                    type="text"
+                    maxLength={500}
+                    value={formulaUsed}
+                    onChange={(e) => setFormulaUsed(e.target.value)}
+                    placeholder="e.g. 1/f = (μ-1)(1/R1 - 1/R2)"
+                    className="w-full p-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="detailed-step-by-step-soluti"
+                  className="block text-slate-400 mb-1"
+                >
+                  Detailed Step-by-Step Solution & Teacher Notes
+                </label>
+                <textarea
+                  id="detailed-step-by-step-soluti"
+                  rows={3}
+                  maxLength={4000}
+                  value={explanation}
+                  onChange={(e) => setExplanation(e.target.value)}
+                  placeholder="Explain the intuition and derivation..."
+                  className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                />
+              </div>
+
+              {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
+              <AnimatedButton
+                type="submit"
+                className="px-5 py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-md"
+              >
+                Publish to Question Bank
+              </AnimatedButton>
+            </form>
+          </div>
+        )}
+
+        {/* FIX(T-005/T-006): Tab — My Question Bank.
           The only place a question was listed before was the Compose-Test
           picker, which is read-only by design (you tick questions to include).
           A teacher who published a question with a wrong answer key had no way
           to fix it and no way to withdraw it. */}
-      {activeTab === 'my-questions' && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="text-sm font-bold text-white uppercase tracking-wide">
-              My Question Bank ({myQuestionList.length})
-            </h2>
-            {questionMsg && (
-              <span
-                role="status"
-                className={`text-[11px] font-semibold ${questionMsgKind === 'err' ? 'text-rose-300' : 'text-emerald-300'}`}
-              >
-                {questionMsg}
-              </span>
-            )}
-          </div>
-          <p className="text-[11px] text-slate-500">
-            Questions you authored. Edit to correct the text, options, answer key or explanation; withdraw to pull it out
-            of every student's practice pool.
-          </p>
-
-          {myQuestionList.length === 0 ? (
-            <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-6 text-center">
-              <p className="text-xs text-slate-400">You have not published any questions yet.</p>
-              <AnimatedButton
-                onClick={() => setActiveTab('create-question')}
-                className="mt-3 px-3.5 py-1.5 rounded-lg bg-purple-600 text-white text-[11px] font-bold"
-              >
-                + Add your first question
-              </AnimatedButton>
+        {activeTab === 'my-questions' && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-sm font-bold text-white uppercase tracking-wide">
+                My Question Bank ({myQuestionList.length})
+              </h2>
+              {questionMsg && (
+                <span
+                  role="status"
+                  className={`text-[11px] font-semibold ${questionMsgKind === 'err' ? 'text-rose-300' : 'text-emerald-300'}`}
+                >
+                  {questionMsg}
+                </span>
+              )}
             </div>
-          ) : (
-            <div className="divide-y divide-slate-800 rounded-lg border border-slate-800 overflow-hidden">
-              {myQuestionList.map((q) => {
-                const usedInTests = tests.filter((t) => (t.questions || []).some((tq) => tq.id === q.id)).length;
-                const isEditing = editingQuestionId === q.id;
-                return (
-                  <div key={q.id} className="p-3 bg-slate-900/70 hover:bg-slate-800/60 transition">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="text-[11px] text-slate-300 font-semibold">
-                          {q.subject} · {q.chapter || 'No chapter'} · {q.difficulty}
-                        </p>
-                        <p className="text-[11px] text-slate-400 mt-0.5 line-clamp-2">{q.questionText}</p>
-                        <p className="text-[10px] text-slate-500 mt-1">
-                          {q.examType}
-                          {q.year ? ` ${q.year}` : ''} · used in {usedInTests} of your test
-                          {usedInTests === 1 ? '' : 's'}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2 shrink-0">
-                        {isEditing ? (
-                          <>
-                            <button
-                              onClick={saveQuestionEdit}
-                              className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold transition"
-                              title="Save the changes to this question"
-                            >
-                              Save
-                            </button>
-                            <button
-                              onClick={() => setEditingQuestionId(null)}
-                              className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition"
-                              title="Discard the changes"
-                            >
-                              Cancel
-                            </button>
-                          </>
-                        ) : pendingDeleteQuestionId === q.id ? (
-                          <>
-                            <button
-                              onClick={() => confirmDeleteQuestion(q.id)}
-                              className="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold transition"
-                              title="Withdraw this question for good"
-                            >
-                              Confirm
-                            </button>
-                            <button
-                              onClick={() => setPendingDeleteQuestionId(null)}
-                              className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition"
-                              title="Keep this question"
-                            >
-                              Cancel
-                            </button>
-                          </>
-                        ) : (
-                          <>
-                            <button
-                              onClick={() => startEditQuestion(q)}
-                              className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
-                              title="Edit this question"
-                            >
-                              Edit
-                            </button>
-                            <button
-                              onClick={() => setPendingDeleteQuestionId(q.id)}
-                              className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-400 hover:text-white text-[10px] font-bold transition border border-slate-700"
-                              title="Withdraw this question from the bank"
-                            >
-                              Delete
-                            </button>
-                          </>
-                        )}
-                      </div>
-                    </div>
+            <p className="text-[11px] text-slate-500">
+              Questions you authored. Edit to correct the text, options, answer
+              key or explanation; withdraw to pull it out of every student's
+              practice pool.
+            </p>
 
-                    {isEditing && (
-                      <div className="mt-3 pt-3 border-t border-slate-800 space-y-3">
-                        <label className="block" htmlFor={`eq-text-${q.id}`}>
-                          <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
-                            Question text
-                          </span>
-                          <textarea
-                            id={`eq-text-${q.id}`}
-                            maxLength={4000} value={editQ.questionText}
-                            onChange={(e) => setEditQ((p) => ({ ...p, questionText: e.target.value }))}
-                            rows={3}
-                            className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
-                          />
-                        </label>
-
-                        <div className="grid grid-cols-2 gap-3">
-                          <label className="block" htmlFor={`eq-chapter-${q.id}`}>
-                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
-                              Chapter
-                            </span>
-                            <input
-                              id={`eq-chapter-${q.id}`}
-                              maxLength={120} value={editQ.chapter}
-                              onChange={(e) => setEditQ((p) => ({ ...p, chapter: e.target.value }))}
-                              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
-                            />
-                          </label>
-                          <label className="block" htmlFor={`eq-difficulty-${q.id}`}>
-                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
-                              Difficulty
-                            </span>
-                            <select
-                              id={`eq-difficulty-${q.id}`}
-                              value={editQ.difficulty}
-                              onChange={(e) =>
-                                setEditQ((p) => ({ ...p, difficulty: e.target.value as Question['difficulty'] }))
-                              }
-                              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
-                            >
-                              <option value="Easy">Easy</option>
-                              <option value="Medium">Medium</option>
-                              <option value="Hard">Hard</option>
-                            </select>
-                          </label>
-                        </div>
-
-                        <div role="group" aria-label="Options and correct answer">
-                          <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
-                            Options (tick the correct one)
-                          </span>
-                          <div className="space-y-2">
-                            {editQ.options.map((optText, i) => (
-                              <div key={i} className="flex items-center gap-2">
-                                <input
-                                  type="radio"
-                                  name={`correct-option-${q.id}`}
-                                  checked={editQ.correctOptionIndex === i}
-                                  onChange={() => setEditQ((p) => ({ ...p, correctOptionIndex: i }))}
-                                  aria-label={`Mark option ${String.fromCharCode(65 + i)} as correct`}
-                                  className="accent-emerald-500 shrink-0"
-                                />
-                                <label className="flex-1 flex items-center gap-2" htmlFor={`eq-opt-${q.id}-${i}`}>
-                                  <span className="text-[10px] font-bold text-slate-500 w-4 shrink-0">
-                                    {String.fromCharCode(65 + i)}
-                                  </span>
-                                  <input
-                                    id={`eq-opt-${q.id}-${i}`}
-                                    maxLength={500} value={optText}
-                                    onChange={(e) =>
-                                      setEditQ((p) => ({
-                                        ...p,
-                                        options: p.options.map((o, oi) => (oi === i ? e.target.value : o)),
-                                      }))
-                                    }
-                                    aria-label={`Option ${String.fromCharCode(65 + i)} text`}
-                                    className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
-                                  />
-                                </label>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        <label className="block" htmlFor={`eq-explanation-${q.id}`}>
-                          <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
-                            Explanation
-                          </span>
-                          <textarea
-                            id={`eq-explanation-${q.id}`}
-                            maxLength={4000} value={editQ.explanation}
-                            onChange={(e) => setEditQ((p) => ({ ...p, explanation: e.target.value }))}
-                            rows={2}
-                            className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
-                          />
-                        </label>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Tab: Create Test (compose from question bank) */}
-      {activeTab === 'create-test' && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-white uppercase tracking-wide">Compose a Test from the Question Bank</h2>
-            <span className="text-[11px] text-slate-400">{selectedQuestionIds.length} question(s) selected</span>
-          </div>
-
-          {/* FIX(M9): same hardcoded-green problem as the question banner. */}
-          {createTestMsg && (
-            <div
-              role={createTestMsgKind === 'error' ? 'alert' : 'status'}
-              className={`p-2.5 rounded-lg text-xs border ${
-                createTestMsgKind === 'error'
-                  ? 'bg-rose-500/10 border-rose-500/40 text-rose-300'
-                  : 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300'
-              }`}
-            >
-              {createTestMsg}
-            </div>
-          )}
-
-          <form onSubmit={handleCreateTest} className="space-y-3 text-xs">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="sm:col-span-2">
-                <label htmlFor="test-title" className="block text-slate-400 mb-1">Test Title</label>
-                  <input id="test-title"
-                  type="text"
-                  maxLength={120} value={testTitle}
-                  onChange={(e) => setTestTitle(e.target.value)}
-                  placeholder="e.g. Physics Rotational Motion Chapter Test"
-                  className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
-                  required
-                />
-              </div>
-              <div>
-                <label htmlFor="ct-duration" className="block text-slate-400 mb-1">Duration (minutes)</label>
-                <input
-                  id="ct-duration"
-                  type="number"
-                  min={5}
-                  max={240}
-                  value={testDuration}
-                  onChange={(e) => setTestDuration(e.target.value)}
-                  className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
-                />
-                {/* FIX(M7): min=5 is only native form validation, which this
-                    submit bypassed — a 1-minute paper could be published. */}
-                <p className="text-[10px] text-slate-500 mt-1">Minimum 5 minutes.</p>
-              </div>
-              <div>
-                <label htmlFor="ct-marks" className="block text-slate-400 mb-1">Total Marks</label>
-                <input
-                  id="ct-marks"
-                  type="number"
-                  min={1}
-                  value={testMarks}
-                  onChange={(e) => setTestMarks(e.target.value)}
-                  className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
-                />
-                {/* FIX(M5): live reconciliation so the declared total cannot
-                    silently disagree with the paper. */}
-                <p className="text-[10px] mt-1 text-slate-500">
-                  {selectedQuestionIds.length} selected × {marksPerQuestion || '0'} ={' '}
-                  <span
-                    className={
-                      Number(testMarks) === selectedQuestionIds.length * Number(marksPerQuestion || 0)
-                        ? 'text-emerald-400 font-bold'
-                        : 'text-amber-400 font-bold'
-                    }
-                  >
-                    {selectedQuestionIds.length * Number(marksPerQuestion || 0)}
-                  </span>{' '}
-                  {Number(testMarks) !== selectedQuestionIds.length * Number(marksPerQuestion || 0)
-                    ? '— will be corrected on publish'
-                    : ''}
+            {myQuestionList.length === 0 ? (
+              <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-6 text-center">
+                <p className="text-xs text-slate-400">
+                  You have not published any questions yet.
                 </p>
+                <AnimatedButton
+                  onClick={() => setActiveTab('create-question')}
+                  className="mt-3 px-3.5 py-1.5 rounded-lg bg-purple-600 text-white text-[11px] font-bold"
+                >
+                  + Add your first question
+                </AnimatedButton>
               </div>
-              <div>
-                <label htmlFor="ct-mpq" className="block text-slate-400 mb-1">Marks per question</label>
-                <input
-                  id="ct-mpq"
-                  type="number"
-                  min={1}
-                  value={marksPerQuestion}
-                  onChange={(e) => setMarksPerQuestion(e.target.value)}
-                  className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
-                />
-              </div>
-              <div>
-                <label htmlFor="ct-negative" className="block text-slate-400 mb-1">Negative marks</label>
-                <input
-                  id="ct-negative"
-                  type="number"
-                  min={0}
-                  step="0.25"
-                  value={negativeMarks}
-                  onChange={(e) => setNegativeMarks(e.target.value)}
-                  className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
-                />
-                {/* FIX(m7): negative marking was hardcoded to 0 with no control,
-                    yet JEE Main/Advanced papers have it. */}
-                <p className="text-[10px] text-slate-500 mt-1">0 for CBSE-style papers.</p>
-              </div>
-              <div>
-                <label htmlFor="target-exam-2" className="block text-slate-400 mb-1">Target Exam</label>
-                  <select id="target-exam-2" value={testExam} onChange={(e: any) => setTestExam(e.target.value)} className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
-                  <option>JEE Main</option>
-                  <option>JEE Advanced</option>
-                  <option>NEET UG</option>
-                  <option>CBSE Class 12</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="test-type" className="block text-slate-400 mb-1">Test Type</label>
-                  <select id="test-type" value={testType} onChange={(e: any) => setTestType(e.target.value)} className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
-                  <option>Full Mock</option>
-                  <option>Chapter Test</option>
-                  <option>PYQ Paper</option>
-                  <option>Institution Assessment</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="subject" className="block text-slate-400 mb-1">Subject</label>
-                  <select id="subject" value={testSubject} onChange={(e: any) => setTestSubject(e.target.value)} className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
-                  <option>Physics</option>
-                  <option>Chemistry</option>
-                  <option>Mathematics</option>
-                  <option>Biology</option>
-                  <option>All</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Question picker */}
-            {/* FIX(M16): this was a <label> heading a checkbox list — a label
-                with no single control to bind to. Expose it as a named group so
-                assistive tech announces the heading with the list. */}
-            <div role="group" aria-labelledby="ct-question-picker">
-              <span id="ct-question-picker" className="block text-slate-400 mb-1.5 text-xs">Select questions to include ({questions.length} in bank)</span>
-              <div className="max-h-72 overflow-y-auto round-lg border border-slate-800 rounded-lg divide-y divide-slate-800">
-                {questions.map((q) => (
-                  <label key={q.id} className={`flex items-start gap-3 p-3 cursor-pointer transition ${selectedQuestionIds.includes(q.id) ? 'bg-blue-600/10' : 'hover:bg-slate-800/50'}`}>
-                    <input
-                      type="checkbox"
-                      checked={selectedQuestionIds.includes(q.id)}
-                      onChange={() => toggleQuestionSelection(q.id)}
-                      className="mt-0.5 accent-blue-500"
-                    />
-                    <span className="flex-1">
-                      <span className="text-[11px] text-slate-300 font-semibold">{q.subject} · {q.chapter}</span>
-                      <span className="block text-[11px] text-slate-400 mt-0.5 line-clamp-2">{q.questionText}</span>
-                    </span>
-                  </label>
-                ))}
-                {questions.length === 0 && (
-                  <p className="p-3 text-xs text-slate-500">Question bank is empty. Add questions first via "+ Add Question / PYQ".</p>
-                )}
-              </div>
-            </div>
-
-            {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
-            <AnimatedButton
-              type="submit"
-              disabled={isPublishing}
-              className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs disabled:opacity-60 disabled:cursor-not-allowed"
-            >
-              {isPublishing ? 'Publishing…' : 'Publish Test to Test Series'}
-            </AnimatedButton>
-          </form>
-
-          {/* My published tests — the author can withdraw one for real.
-              `deleteTest` enforces ownership (author or institution admin),
-              soft-deletes in Supabase mode and writes an admin audit row. */}
-          <div className="pt-4 border-t border-slate-800 space-y-3">
-            <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wide">
-                My Published Tests ({myTests.length})
-              </h3>
-              {testDeleteMsg && <span className="text-[11px] text-amber-300">{testDeleteMsg}</span>}
-            </div>
-
-            {myTests.length === 0 ? (
-              <p className="text-[11px] text-slate-500">
-                Nothing published by you yet. Compose a test above and it will appear here.
-              </p>
             ) : (
               <div className="divide-y divide-slate-800 rounded-lg border border-slate-800 overflow-hidden">
-                {myTests.map((t) => {
-                  const attempts = (testAttempts || []).filter((a) => a.testId === t.id).length;
+                {myQuestionList.map((q) => {
+                  const usedInTests = tests.filter((t) =>
+                    (t.questions || []).some((tq) => tq.id === q.id),
+                  ).length;
+                  const isEditing = editingQuestionId === q.id;
                   return (
-                    <div key={t.id} className="p-3 bg-slate-900/70 hover:bg-slate-800/60 transition">
-                      <div className="flex items-center justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-white truncate">{t.title}</p>
-                        <p className="text-[10px] text-slate-400 mt-0.5">
-                          {t.targetExam} · {t.testType} · {t.durationMinutes} min · {attempts} attempt{attempts === 1 ? '' : 's'}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2 shrink-0">
-                        {/* FIX(T-003): edit in place — previously the only way to
-                            change a published test was Delete and rebuild it. */}
-                        {editingTestId !== t.id && (
-                          <button
-                            onClick={() => startEditTest(t)}
-                            className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
-                            title="Edit this test"
-                          >
-                            Edit
-                          </button>
-                        )}
-                        <button
-                          onClick={() => startCBTTest(t)}
-                          className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
-                          title="Preview this test in the CBT engine"
-                        >
-                          Preview
-                        </button>
-                        {pendingDeleteTestId === t.id ? (
-                          <>
-                            <button
-                              onClick={() => confirmDeleteTest(t.id)}
-                              className="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold transition"
-                            >
-                              Confirm
-                            </button>
-                            <button
-                              onClick={() => setPendingDeleteTestId(null)}
-                              className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition"
-                            >
-                              Cancel
-                            </button>
-                          </>
-                        ) : (
-                          <button
-                            onClick={() => setPendingDeleteTestId(t.id)}
-                            className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-400 hover:text-white text-[10px] font-bold transition border border-slate-700"
-                            title="Withdraw this test from the series"
-                          >
-                            Delete
-                          </button>
-                        )}
-                      </div>
+                    <div
+                      key={q.id}
+                      className="p-3 bg-slate-900/70 hover:bg-slate-800/60 transition"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="text-[11px] text-slate-300 font-semibold">
+                            {q.subject} · {q.chapter || 'No chapter'} ·{' '}
+                            {q.difficulty}
+                          </p>
+                          <p className="text-[11px] text-slate-400 mt-0.5 line-clamp-2">
+                            {q.questionText}
+                          </p>
+                          <p className="text-[10px] text-slate-500 mt-1">
+                            {q.examType}
+                            {q.year ? ` ${q.year}` : ''} · used in {usedInTests}{' '}
+                            of your test
+                            {usedInTests === 1 ? '' : 's'}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          {isEditing ? (
+                            <>
+                              <button
+                                onClick={saveQuestionEdit}
+                                className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold transition"
+                                title="Save the changes to this question"
+                              >
+                                Save
+                              </button>
+                              <button
+                                onClick={() => setEditingQuestionId(null)}
+                                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition"
+                                title="Discard the changes"
+                              >
+                                Cancel
+                              </button>
+                            </>
+                          ) : pendingDeleteQuestionId === q.id ? (
+                            <>
+                              <button
+                                onClick={() => confirmDeleteQuestion(q.id)}
+                                className="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold transition"
+                                title="Withdraw this question for good"
+                              >
+                                Confirm
+                              </button>
+                              <button
+                                onClick={() => setPendingDeleteQuestionId(null)}
+                                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition"
+                                title="Keep this question"
+                              >
+                                Cancel
+                              </button>
+                            </>
+                          ) : (
+                            <>
+                              <button
+                                onClick={() => startEditQuestion(q)}
+                                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
+                                title="Edit this question"
+                              >
+                                Edit
+                              </button>
+                              <button
+                                onClick={() => setPendingDeleteQuestionId(q.id)}
+                                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-400 hover:text-white text-[10px] font-bold transition border border-slate-700"
+                                title="Withdraw this question from the bank"
+                              >
+                                Delete
+                              </button>
+                            </>
+                          )}
+                        </div>
                       </div>
 
-                      {editingTestId === t.id && (
+                      {isEditing && (
                         <div className="mt-3 pt-3 border-t border-slate-800 space-y-3">
-                          <label className="block" htmlFor={`et-title-${t.id}`}>
-                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Test title</span>
-                            <input
-                              id={`et-title-${t.id}`}
-                              maxLength={120} value={editT.title}
-                              onChange={(e) => setEditT((p) => ({ ...p, title: e.target.value }))}
+                          <label className="block" htmlFor={`eq-text-${q.id}`}>
+                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                              Question text
+                            </span>
+                            <textarea
+                              id={`eq-text-${q.id}`}
+                              maxLength={4000}
+                              value={editQ.questionText}
+                              onChange={(e) =>
+                                setEditQ((p) => ({
+                                  ...p,
+                                  questionText: e.target.value,
+                                }))
+                              }
+                              rows={3}
                               className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
                             />
                           </label>
-                          <div className="grid grid-cols-3 gap-3">
-                            <label className="block" htmlFor={`et-duration-${t.id}`}>
-                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Duration (min)</span>
+
+                          <div className="grid grid-cols-2 gap-3">
+                            <label
+                              className="block"
+                              htmlFor={`eq-chapter-${q.id}`}
+                            >
+                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                                Chapter
+                              </span>
                               <input
-                                id={`et-duration-${t.id}`}
-                                type="number"
-                                min={1}
-                                value={editT.durationMinutes}
-                                onChange={(e) => setEditT((p) => ({ ...p, durationMinutes: Number(e.target.value) }))}
+                                id={`eq-chapter-${q.id}`}
+                                maxLength={120}
+                                value={editQ.chapter}
+                                onChange={(e) =>
+                                  setEditQ((p) => ({
+                                    ...p,
+                                    chapter: e.target.value,
+                                  }))
+                                }
                                 className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
                               />
                             </label>
-                            <label className="block" htmlFor={`et-marks-${t.id}`}>
-                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Total marks</span>
-                              <input
-                                id={`et-marks-${t.id}`}
-                                type="number"
-                                min={0}
-                                value={editT.totalMarks}
-                                onChange={(e) => setEditT((p) => ({ ...p, totalMarks: Number(e.target.value) }))}
-                                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
-                              />
-                            </label>
-                            <label className="block" htmlFor={`et-difficulty-${t.id}`}>
-                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Difficulty</span>
+                            <label
+                              className="block"
+                              htmlFor={`eq-difficulty-${q.id}`}
+                            >
+                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                                Difficulty
+                              </span>
                               <select
-                                id={`et-difficulty-${t.id}`}
-                                value={editT.difficulty}
-                                onChange={(e) => setEditT((p) => ({ ...p, difficulty: e.target.value as Test['difficulty'] }))}
+                                id={`eq-difficulty-${q.id}`}
+                                value={editQ.difficulty}
+                                onChange={(e) =>
+                                  setEditQ((p) => ({
+                                    ...p,
+                                    difficulty: e.target
+                                      .value as Question['difficulty'],
+                                  }))
+                                }
                                 className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
                               >
                                 <option value="Easy">Easy</option>
-                                <option value="Moderate">Moderate</option>
-                                <option value="Challenging">Challenging</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Hard">Hard</option>
                               </select>
                             </label>
                           </div>
-                          <p className="text-[10px] text-slate-500">
-                            The {t.questions?.length ?? 0} question{t.questions?.length === 1 ? '' : 's'} and all recorded attempts stay as they are.
-                          </p>
-                          <div className="flex items-center gap-2">
-                            <button
-                              onClick={saveTestEdit}
-                              className="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition"
-                              title="Save the changes to this test"
-                            >
-                              Save changes
-                            </button>
-                            <button
-                              onClick={() => setEditingTestId(null)}
-                              className="flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition"
-                              title="Discard the changes"
-                            >
-                              Cancel
-                            </button>
+
+                          <div
+                            role="group"
+                            aria-label="Options and correct answer"
+                          >
+                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                              Options (tick the correct one)
+                            </span>
+                            <div className="space-y-2">
+                              {editQ.options.map((optText, i) => (
+                                <div
+                                  key={i}
+                                  className="flex items-center gap-2"
+                                >
+                                  <input
+                                    type="radio"
+                                    name={`correct-option-${q.id}`}
+                                    checked={editQ.correctOptionIndex === i}
+                                    onChange={() =>
+                                      setEditQ((p) => ({
+                                        ...p,
+                                        correctOptionIndex: i,
+                                      }))
+                                    }
+                                    aria-label={`Mark option ${String.fromCharCode(65 + i)} as correct`}
+                                    className="accent-emerald-500 shrink-0"
+                                  />
+                                  <label
+                                    className="flex-1 flex items-center gap-2"
+                                    htmlFor={`eq-opt-${q.id}-${i}`}
+                                  >
+                                    <span className="text-[10px] font-bold text-slate-500 w-4 shrink-0">
+                                      {String.fromCharCode(65 + i)}
+                                    </span>
+                                    <input
+                                      id={`eq-opt-${q.id}-${i}`}
+                                      maxLength={500}
+                                      value={optText}
+                                      onChange={(e) =>
+                                        setEditQ((p) => ({
+                                          ...p,
+                                          options: p.options.map((o, oi) =>
+                                            oi === i ? e.target.value : o,
+                                          ),
+                                        }))
+                                      }
+                                      aria-label={`Option ${String.fromCharCode(65 + i)} text`}
+                                      className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                                    />
+                                  </label>
+                                </div>
+                              ))}
+                            </div>
                           </div>
+
+                          <label
+                            className="block"
+                            htmlFor={`eq-explanation-${q.id}`}
+                          >
+                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                              Explanation
+                            </span>
+                            <textarea
+                              id={`eq-explanation-${q.id}`}
+                              maxLength={4000}
+                              value={editQ.explanation}
+                              onChange={(e) =>
+                                setEditQ((p) => ({
+                                  ...p,
+                                  explanation: e.target.value,
+                                }))
+                              }
+                              rows={2}
+                              className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                            />
+                          </label>
                         </div>
                       )}
                     </div>
@@ -1896,292 +1984,901 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ initialTab =
               </div>
             )}
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Tab 3: Marketplace */}
-      {activeTab === 'marketplace' && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-white uppercase tracking-wide">
-              Marketplace Listings ({marketplaceItems.filter((i) => i.authorId === currentUser.id).length} by you · {marketplaceItems.length} total)
-            </h2>
-            {/* FIX(T-004): surfaces the edit result — a silent failure here would
-                look exactly like a button that does nothing. */}
-            {itemMsg && <span role="status" className="text-[11px] font-semibold text-emerald-300">{itemMsg}</span>}
-            {/* ✨ Animation: spring toggle button (hover 1.05 / tap 0.95) */}
-            <AnimatedButton
-              onClick={() => setShowAddResource((v) => !v)}
-              className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold"
-            >
-              {showAddResource ? 'Cancel' : '+ Add New Resource'}
-            </AnimatedButton>
-          </div>
-
-          {/* FIX(T-010): search the listings, matching the student marketplace. */}
-          {marketplaceItems.length > 0 && (
-            <div className="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5">
-              <Search className="w-4 h-4 text-slate-500 shrink-0" />
-              <label htmlFor="listing-search" className="sr-only">
-                Search your marketplace listings
-              </label>
-              <input
-                id="listing-search"
-                type="search"
-                value={listingSearch}
-                onChange={(e) => setListingSearch(e.target.value)}
-                placeholder="Search listings by title, tag, type or author…"
-                className="bg-transparent text-sm text-slate-200 placeholder:text-slate-500 outline-none flex-1 min-w-0"
-              />
-              {listingSearch && (
-                <button
-                  onClick={() => setListingSearch('')}
-                  className="text-slate-500 hover:text-slate-300"
-                  aria-label="Clear listing search"
-                  title="Clear listing search"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-              <span className="text-[10px] text-slate-500 shrink-0">
-                {visibleListings.length}/{marketplaceItems.length}
+        {/* Tab: Create Test (compose from question bank) */}
+        {activeTab === 'create-test' && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-bold text-white uppercase tracking-wide">
+                Compose a Test from the Question Bank
+              </h2>
+              <span className="text-[11px] text-slate-400">
+                {selectedQuestionIds.length} question(s) selected
               </span>
             </div>
-          )}
 
-          {/* FIX(C4): the marketplace tab rendered no message area whatsoever.
-              handleAddResource() wrote its validation errors into `savedMsg`,
-              which only exists inside the create-question tab — so a rejected
-              publish (including the default 'Free' price and a bad URL) was
-              completely invisible and the button looked dead. */}
-          {resMsg && (
-            <div
-              role={resMsgKind === 'error' ? 'alert' : 'status'}
-              className={`p-3 rounded-lg text-xs flex items-center gap-2 border ${
-                resMsgKind === 'error'
-                  ? 'bg-rose-500/10 border-rose-500/30 text-rose-300'
-                  : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-              }`}
-            >
-              {resMsgKind === 'error' ? <AlertCircle className="w-4 h-4 shrink-0" /> : <CheckCircle2 className="w-4 h-4 shrink-0" />}
-              <span>{resMsg}</span>
-            </div>
-          )}
+            {/* FIX(M9): same hardcoded-green problem as the question banner. */}
+            {createTestMsg && (
+              <div
+                role={createTestMsgKind === 'error' ? 'alert' : 'status'}
+                className={`p-2.5 rounded-lg text-xs border ${
+                  createTestMsgKind === 'error'
+                    ? 'bg-rose-500/10 border-rose-500/40 text-rose-300'
+                    : 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300'
+                }`}
+              >
+                {createTestMsg}
+              </div>
+            )}
 
-          {/* Add resource form (real, functional) */}
-          {showAddResource && (
-            <form onSubmit={handleAddResource} className="p-4 rounded-xl bg-slate-900 border border-slate-700 space-y-3 text-xs">
+            <form onSubmit={handleCreateTest} className="space-y-3 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="sm:col-span-2">
-                  <label htmlFor="resource-title" className="block text-slate-400 mb-1">Resource Title</label>
-                  <input id="resource-title"
+                  <label
+                    htmlFor="test-title"
+                    className="block text-slate-400 mb-1"
+                  >
+                    Test Title
+                  </label>
+                  <input
+                    id="test-title"
                     type="text"
-                    maxLength={120} value={resTitle}
-                    onChange={(e) => setResTitle(e.target.value)}
-                    placeholder="e.g. Rotational Motion Formula Sheet"
-                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
+                    maxLength={120}
+                    value={testTitle}
+                    onChange={(e) => setTestTitle(e.target.value)}
+                    placeholder="e.g. Physics Rotational Motion Chapter Test"
+                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
                     required
                   />
                 </div>
                 <div>
-                  <label htmlFor="tag" className="block text-slate-400 mb-1">Tag</label>
-                  <input id="tag"
-                    type="text"
-                    maxLength={40} value={resTag}
-                    onChange={(e) => setResTag(e.target.value)}
-                    placeholder="e.g. JEE Main"
-                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
+                  <label
+                    htmlFor="ct-duration"
+                    className="block text-slate-400 mb-1"
+                  >
+                    Duration (minutes)
+                  </label>
+                  <input
+                    id="ct-duration"
+                    type="number"
+                    min={5}
+                    max={240}
+                    value={testDuration}
+                    onChange={(e) => setTestDuration(e.target.value)}
+                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
+                  />
+                  {/* FIX(M7): min=5 is only native form validation, which this
+                    submit bypassed — a 1-minute paper could be published. */}
+                  <p className="text-[10px] text-slate-500 mt-1">
+                    Minimum 5 minutes.
+                  </p>
+                </div>
+                <div>
+                  <label
+                    htmlFor="ct-marks"
+                    className="block text-slate-400 mb-1"
+                  >
+                    Total Marks
+                  </label>
+                  <input
+                    id="ct-marks"
+                    type="number"
+                    min={1}
+                    value={testMarks}
+                    onChange={(e) => setTestMarks(e.target.value)}
+                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
+                  />
+                  {/* FIX(M5): live reconciliation so the declared total cannot
+                    silently disagree with the paper. */}
+                  <p className="text-[10px] mt-1 text-slate-500">
+                    {selectedQuestionIds.length} selected ×{' '}
+                    {marksPerQuestion || '0'} ={' '}
+                    <span
+                      className={
+                        Number(testMarks) ===
+                        selectedQuestionIds.length *
+                          Number(marksPerQuestion || 0)
+                          ? 'text-emerald-400 font-bold'
+                          : 'text-amber-400 font-bold'
+                      }
+                    >
+                      {selectedQuestionIds.length *
+                        Number(marksPerQuestion || 0)}
+                    </span>{' '}
+                    {Number(testMarks) !==
+                    selectedQuestionIds.length * Number(marksPerQuestion || 0)
+                      ? '— will be corrected on publish'
+                      : ''}
+                  </p>
+                </div>
+                <div>
+                  <label htmlFor="ct-mpq" className="block text-slate-400 mb-1">
+                    Marks per question
+                  </label>
+                  <input
+                    id="ct-mpq"
+                    type="number"
+                    min={1}
+                    value={marksPerQuestion}
+                    onChange={(e) => setMarksPerQuestion(e.target.value)}
+                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
                   />
                 </div>
                 <div>
-                  <label htmlFor="mr-price" className="block text-slate-400 mb-1">Price</label>
+                  <label
+                    htmlFor="ct-negative"
+                    className="block text-slate-400 mb-1"
+                  >
+                    Negative marks
+                  </label>
                   <input
-                    id="mr-price"
-                    type="text"
-                    value={resPrice}
-                    onChange={(e) => setResPrice(e.target.value)}
-                    placeholder="Empty = free · or ₹299"
-                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
+                    id="ct-negative"
+                    type="number"
+                    min={0}
+                    step="0.25"
+                    value={negativeMarks}
+                    onChange={(e) => setNegativeMarks(e.target.value)}
+                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
                   />
+                  {/* FIX(m7): negative marking was hardcoded to 0 with no control,
+                    yet JEE Main/Advanced papers have it. */}
+                  <p className="text-[10px] text-slate-500 mt-1">
+                    0 for CBSE-style papers.
+                  </p>
                 </div>
-                <div className="sm:col-span-2">
-                  <label htmlFor="file-link-url-optional" className="block text-slate-400 mb-1">File / link URL (optional)</label>
-                  <input id="file-link-url-optional"
-                    type="url"
-                    maxLength={400} value={resUrl}
-                    onChange={(e) => setResUrl(e.target.value)}
-                    placeholder="https://… — students open this from their library"
-                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label htmlFor="content-type" className="block text-slate-400 mb-1">Content Type</label>
-                  <select id="content-type"
-                    value={resType}
-                    onChange={(e: any) => setResType(e.target.value)}
+                <div>
+                  <label
+                    htmlFor="target-exam-2"
+                    className="block text-slate-400 mb-1"
+                  >
+                    Target Exam
+                  </label>
+                  <select
+                    id="target-exam-2"
+                    value={testExam}
+                    onChange={(e: any) => setTestExam(e.target.value)}
                     className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
                   >
-                    <option>Notes</option>
-                    <option>Course</option>
-                    <option>Test Series</option>
-                    <option>Formula Sheet</option>
-                    <option>Practice Set</option>
+                    {availableExams.map((ex) => (
+                      <option key={ex} value={ex}>
+                        {ex}
+                      </option>
+                    ))}
+                    <option value={NEW_EXAM_CHOICE}>➕ New exam…</option>
+                  </select>
+                  {testExam === NEW_EXAM_CHOICE && (
+                    <input
+                      aria-label="New exam name"
+                      value={customTestExam}
+                      onChange={(e) => setCustomTestExam(e.target.value)}
+                      maxLength={MAX_EXAM_NAME_LENGTH}
+                      placeholder="e.g. WBJEE, CUET"
+                      className="w-full mt-1 p-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-200"
+                    />
+                  )}
+                </div>
+                <div>
+                  <label
+                    htmlFor="test-type"
+                    className="block text-slate-400 mb-1"
+                  >
+                    Test Type
+                  </label>
+                  <select
+                    id="test-type"
+                    value={testType}
+                    onChange={(e: any) => setTestType(e.target.value)}
+                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                  >
+                    <option>Full Mock</option>
+                    <option>Chapter Test</option>
+                    <option>Topic Test</option>
+                    <option>Part Test</option>
+                    <option>PYQ Paper</option>
+                    <option>Institution Assessment</option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    htmlFor="subject"
+                    className="block text-slate-400 mb-1"
+                  >
+                    Subject
+                  </label>
+                  <select
+                    id="subject"
+                    value={testSubject}
+                    onChange={(e: any) => setTestSubject(e.target.value)}
+                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                  >
+                    <option>Physics</option>
+                    <option>Chemistry</option>
+                    <option>Mathematics</option>
+                    <option>Biology</option>
+                    <option>All</option>
                   </select>
                 </div>
               </div>
+
+              <div className="grid sm:grid-cols-2 gap-3 mb-4">
+                <label
+                  htmlFor="series-title"
+                  className="block text-xs text-slate-400"
+                >
+                  Series name (optional)
+                  <input
+                    id="series-title"
+                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    value={seriesTitle}
+                    maxLength={100}
+                    placeholder="e.g. JEE 2027 complete preparation"
+                    onChange={(e) => setSeriesTitle(e.target.value)}
+                  />
+                </label>
+                <label
+                  htmlFor="series-scheduled-at"
+                  className="block text-xs text-slate-400"
+                >
+                  Recommended practice date (optional)
+                  <input
+                    id="series-scheduled-at"
+                    className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    type="datetime-local"
+                    value={scheduledAt}
+                    onChange={(e) => setScheduledAt(e.target.value)}
+                  />
+                </label>
+              </div>
+              {/* Question picker */}
+              {/* FIX(M16): this was a <label> heading a checkbox list — a label
+                with no single control to bind to. Expose it as a named group so
+                assistive tech announces the heading with the list. */}
+              <div role="group" aria-labelledby="ct-question-picker">
+                <span
+                  id="ct-question-picker"
+                  className="block text-slate-400 mb-1.5 text-xs"
+                >
+                  Select questions to include ({questions.length} in bank)
+                </span>
+                <div className="max-h-72 overflow-y-auto round-lg border border-slate-800 rounded-lg divide-y divide-slate-800">
+                  {questions.map((q) => (
+                    <label
+                      key={q.id}
+                      className={`flex items-start gap-3 p-3 cursor-pointer transition ${selectedQuestionIds.includes(q.id) ? 'bg-blue-600/10' : 'hover:bg-slate-800/50'}`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={selectedQuestionIds.includes(q.id)}
+                        onChange={() => toggleQuestionSelection(q.id)}
+                        className="mt-0.5 accent-blue-500"
+                      />
+                      <span className="flex-1">
+                        <span className="text-[11px] text-slate-300 font-semibold">
+                          {q.subject} · {q.chapter}
+                        </span>
+                        <span className="block text-[11px] text-slate-400 mt-0.5 line-clamp-2">
+                          {q.questionText}
+                        </span>
+                      </span>
+                    </label>
+                  ))}
+                  {questions.length === 0 && (
+                    <p className="p-3 text-xs text-slate-500">
+                      Question bank is empty. Add questions first via "+ Add
+                      Question / PYQ".
+                    </p>
+                  )}
+                </div>
+              </div>
+
               {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
-              <AnimatedButton type="submit" className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold">
-                Publish Resource
+              <AnimatedButton
+                type="submit"
+                disabled={isPublishing}
+                className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                {isPublishing ? 'Publishing…' : 'Publish Test to Test Series'}
               </AnimatedButton>
-              {/* FIX(C4): publishing gave no confirmation either way. */}
-              <p className="text-[10px] text-slate-500">
-                Leave Price empty to list it as free. A number like <span className="font-mono">299</span> or{' '}
-                <span className="font-mono">₹299</span> sets a price.
-              </p>
             </form>
-          )}
 
-          {/* ✨ Animation: resource cards stagger in + lift on hover (spring 300) */}
-          <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {visibleListings.map((item) => (
-              <StaggerItem key={item.id}>
-              <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
-                <div className="flex items-start justify-between">
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold border border-purple-500/30">
-                    {item.tag}
+            {/* My published tests — the author can withdraw one for real.
+              `deleteTest` enforces ownership (author or institution admin),
+              soft-deletes in Supabase mode and writes an admin audit row. */}
+            <div className="pt-4 border-t border-slate-800 space-y-3">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wide">
+                  My Published Tests ({myTests.length})
+                </h3>
+                {testDeleteMsg && (
+                  <span className="text-[11px] text-amber-300">
+                    {testDeleteMsg}
                   </span>
-                  <span className="text-xs font-bold text-emerald-400">{item.price}</span>
-                </div>
+                )}
+              </div>
 
-                <h3 className="text-xs font-bold text-white leading-snug">{item.title}</h3>
-                <p className="text-[10px] text-slate-500">
-                  by {item.authorName}{item.authorId === currentUser.id ? ' (you)' : ''} · {item.contentType}
-                  {item.url ? '' : ' · no file attached'}
+              {myTests.length === 0 ? (
+                <p className="text-[11px] text-slate-500">
+                  Nothing published by you yet. Compose a test above and it will
+                  appear here.
                 </p>
+              ) : (
+                <div className="divide-y divide-slate-800 rounded-lg border border-slate-800 overflow-hidden">
+                  {myTests.map((t) => {
+                    const attempts = (testAttempts || []).filter(
+                      (a) => a.testId === t.id,
+                    ).length;
+                    return (
+                      <div
+                        key={t.id}
+                        className="p-3 bg-slate-900/70 hover:bg-slate-800/60 transition"
+                      >
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-white truncate">
+                              {t.title}
+                            </p>
+                            <p className="text-[10px] text-slate-400 mt-0.5">
+                              {t.targetExam} · {t.testType} ·{' '}
+                              {t.durationMinutes} min · {attempts} attempt
+                              {attempts === 1 ? '' : 's'}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            {/* FIX(T-003): edit in place — previously the only way to
+                            change a published test was Delete and rebuild it. */}
+                            {editingTestId !== t.id && (
+                              <button
+                                onClick={() => startEditTest(t)}
+                                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
+                                title="Edit this test"
+                              >
+                                Edit
+                              </button>
+                            )}
+                            <button
+                              onClick={() => startCBTTest(t)}
+                              className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition border border-slate-700"
+                              title="Preview this test in the CBT engine"
+                            >
+                              Preview
+                            </button>
+                            {pendingDeleteTestId === t.id ? (
+                              <>
+                                <button
+                                  onClick={() => confirmDeleteTest(t.id)}
+                                  className="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold transition"
+                                >
+                                  Confirm
+                                </button>
+                                <button
+                                  onClick={() => setPendingDeleteTestId(null)}
+                                  className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition"
+                                >
+                                  Cancel
+                                </button>
+                              </>
+                            ) : (
+                              <button
+                                onClick={() => setPendingDeleteTestId(t.id)}
+                                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-400 hover:text-white text-[10px] font-bold transition border border-slate-700"
+                                title="Withdraw this test from the series"
+                              >
+                                Delete
+                              </button>
+                            )}
+                          </div>
+                        </div>
 
-                <div className="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800">
-                  <span>{item.downloads} downloads</span>
-                  <span className="flex items-center gap-1 text-amber-400 font-bold">
-                    <Star className="w-3.5 h-3.5 fill-amber-400" />
-                    {item.rating}
-                  </span>
+                        {editingTestId === t.id && (
+                          <div className="mt-3 pt-3 border-t border-slate-800 space-y-3">
+                            <label
+                              className="block"
+                              htmlFor={`et-title-${t.id}`}
+                            >
+                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                                Test title
+                              </span>
+                              <input
+                                id={`et-title-${t.id}`}
+                                maxLength={120}
+                                value={editT.title}
+                                onChange={(e) =>
+                                  setEditT((p) => ({
+                                    ...p,
+                                    title: e.target.value,
+                                  }))
+                                }
+                                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                              />
+                            </label>
+                            <div className="grid grid-cols-3 gap-3">
+                              <label
+                                className="block"
+                                htmlFor={`et-duration-${t.id}`}
+                              >
+                                <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                                  Duration (min)
+                                </span>
+                                <input
+                                  id={`et-duration-${t.id}`}
+                                  type="number"
+                                  min={1}
+                                  value={editT.durationMinutes}
+                                  onChange={(e) =>
+                                    setEditT((p) => ({
+                                      ...p,
+                                      durationMinutes: Number(e.target.value),
+                                    }))
+                                  }
+                                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                                />
+                              </label>
+                              <label
+                                className="block"
+                                htmlFor={`et-marks-${t.id}`}
+                              >
+                                <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                                  Total marks
+                                </span>
+                                <input
+                                  id={`et-marks-${t.id}`}
+                                  type="number"
+                                  min={0}
+                                  value={editT.totalMarks}
+                                  onChange={(e) =>
+                                    setEditT((p) => ({
+                                      ...p,
+                                      totalMarks: Number(e.target.value),
+                                    }))
+                                  }
+                                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                                />
+                              </label>
+                              <label
+                                className="block"
+                                htmlFor={`et-difficulty-${t.id}`}
+                              >
+                                <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                                  Difficulty
+                                </span>
+                                <select
+                                  id={`et-difficulty-${t.id}`}
+                                  value={editT.difficulty}
+                                  onChange={(e) =>
+                                    setEditT((p) => ({
+                                      ...p,
+                                      difficulty: e.target
+                                        .value as Test['difficulty'],
+                                    }))
+                                  }
+                                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-200 outline-none focus:border-purple-500"
+                                >
+                                  <option value="Easy">Easy</option>
+                                  <option value="Moderate">Moderate</option>
+                                  <option value="Challenging">
+                                    Challenging
+                                  </option>
+                                </select>
+                              </label>
+                            </div>
+                            <p className="text-[10px] text-slate-500">
+                              The {t.questions?.length ?? 0} question
+                              {t.questions?.length === 1 ? '' : 's'} and all
+                              recorded attempts stay as they are.
+                            </p>
+                            <div className="flex items-center gap-2">
+                              <button
+                                onClick={saveTestEdit}
+                                className="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition"
+                                title="Save the changes to this test"
+                              >
+                                Save changes
+                              </button>
+                              <button
+                                onClick={() => setEditingTestId(null)}
+                                className="flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition"
+                                title="Discard the changes"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
-                {/* Only the author can edit or unlist their own item.
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Tab 3: Marketplace */}
+        {activeTab === 'marketplace' && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-bold text-white uppercase tracking-wide">
+                Marketplace Listings (
+                {
+                  marketplaceItems.filter((i) => i.authorId === currentUser.id)
+                    .length
+                }{' '}
+                by you · {marketplaceItems.length} total)
+              </h2>
+              {/* FIX(T-004): surfaces the edit result — a silent failure here would
+                look exactly like a button that does nothing. */}
+              {itemMsg && (
+                <span
+                  role="status"
+                  className="text-[11px] font-semibold text-emerald-300"
+                >
+                  {itemMsg}
+                </span>
+              )}
+              {/* ✨ Animation: spring toggle button (hover 1.05 / tap 0.95) */}
+              <AnimatedButton
+                onClick={() => setShowAddResource((v) => !v)}
+                className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold"
+              >
+                {showAddResource ? 'Cancel' : '+ Add New Resource'}
+              </AnimatedButton>
+            </div>
+
+            {/* FIX(T-010): search the listings, matching the student marketplace. */}
+            {marketplaceItems.length > 0 && (
+              <div className="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5">
+                <Search className="w-4 h-4 text-slate-500 shrink-0" />
+                <label htmlFor="listing-search" className="sr-only">
+                  Search your marketplace listings
+                </label>
+                <input
+                  id="listing-search"
+                  type="search"
+                  value={listingSearch}
+                  onChange={(e) => setListingSearch(e.target.value)}
+                  placeholder="Search listings by title, tag, type or author…"
+                  className="bg-transparent text-sm text-slate-200 placeholder:text-slate-500 outline-none flex-1 min-w-0"
+                />
+                {listingSearch && (
+                  <button
+                    onClick={() => setListingSearch('')}
+                    className="text-slate-500 hover:text-slate-300"
+                    aria-label="Clear listing search"
+                    title="Clear listing search"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+                <span className="text-[10px] text-slate-500 shrink-0">
+                  {visibleListings.length}/{marketplaceItems.length}
+                </span>
+              </div>
+            )}
+
+            {/* FIX(C4): the marketplace tab rendered no message area whatsoever.
+              handleAddResource() wrote its validation errors into `savedMsg`,
+              which only exists inside the create-question tab — so a rejected
+              publish (including the default 'Free' price and a bad URL) was
+              completely invisible and the button looked dead. */}
+            {resMsg && (
+              <div
+                role={resMsgKind === 'error' ? 'alert' : 'status'}
+                className={`p-3 rounded-lg text-xs flex items-center gap-2 border ${
+                  resMsgKind === 'error'
+                    ? 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                    : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                }`}
+              >
+                {resMsgKind === 'error' ? (
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                ) : (
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                )}
+                <span>{resMsg}</span>
+              </div>
+            )}
+
+            {/* Add resource form (real, functional) */}
+            {showAddResource && (
+              <form
+                onSubmit={handleAddResource}
+                className="p-4 rounded-xl bg-slate-900 border border-slate-700 space-y-3 text-xs"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="sm:col-span-2">
+                    <label
+                      htmlFor="resource-title"
+                      className="block text-slate-400 mb-1"
+                    >
+                      Resource Title
+                    </label>
+                    <input
+                      id="resource-title"
+                      type="text"
+                      maxLength={120}
+                      value={resTitle}
+                      onChange={(e) => setResTitle(e.target.value)}
+                      placeholder="e.g. Rotational Motion Formula Sheet"
+                      className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="tag" className="block text-slate-400 mb-1">
+                      Tag
+                    </label>
+                    <input
+                      id="tag"
+                      type="text"
+                      maxLength={40}
+                      value={resTag}
+                      onChange={(e) => setResTag(e.target.value)}
+                      placeholder="e.g. JEE Main"
+                      className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="mr-price"
+                      className="block text-slate-400 mb-1"
+                    >
+                      Price
+                    </label>
+                    <input
+                      id="mr-price"
+                      type="text"
+                      value={resPrice}
+                      onChange={(e) => setResPrice(e.target.value)}
+                      placeholder="Empty = free · or ₹299"
+                      className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label
+                      htmlFor="file-link-url-optional"
+                      className="block text-slate-400 mb-1"
+                    >
+                      File / link URL (optional)
+                    </label>
+                    <input
+                      id="file-link-url-optional"
+                      type="url"
+                      maxLength={400}
+                      value={resUrl}
+                      onChange={(e) => setResUrl(e.target.value)}
+                      placeholder="https://… — students open this from their library"
+                      className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label
+                      htmlFor="content-type"
+                      className="block text-slate-400 mb-1"
+                    >
+                      Content Type
+                    </label>
+                    <select
+                      id="content-type"
+                      value={resType}
+                      onChange={(e: any) => setResType(e.target.value)}
+                      className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200"
+                    >
+                      <option>Notes</option>
+                      <option>Course</option>
+                      <option>Test Series</option>
+                      <option>Formula Sheet</option>
+                      <option>Practice Set</option>
+                    </select>
+                  </div>
+                </div>
+                {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
+                <AnimatedButton
+                  type="submit"
+                  className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold"
+                >
+                  Publish Resource
+                </AnimatedButton>
+                {/* FIX(C4): publishing gave no confirmation either way. */}
+                <p className="text-[10px] text-slate-500">
+                  Leave Price empty to list it as free. A number like{' '}
+                  <span className="font-mono">299</span> or{' '}
+                  <span className="font-mono">₹299</span> sets a price.
+                </p>
+              </form>
+            )}
+
+            {/* ✨ Animation: resource cards stagger in + lift on hover (spring 300) */}
+            <StaggerList className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {visibleListings.map((item) => (
+                <StaggerItem key={item.id}>
+                  <AnimatedCard className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+                    <div className="flex items-start justify-between">
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold border border-purple-500/30">
+                        {item.tag}
+                      </span>
+                      <span className="text-xs font-bold text-emerald-400">
+                        {item.price}
+                      </span>
+                    </div>
+
+                    <h3 className="text-xs font-bold text-white leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-[10px] text-slate-500">
+                      by {item.authorName}
+                      {item.authorId === currentUser.id ? ' (you)' : ''} ·{' '}
+                      {item.contentType}
+                      {item.url ? '' : ' · no file attached'}
+                    </p>
+
+                    <div className="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800">
+                      <span>{item.downloads} downloads</span>
+                      <span className="flex items-center gap-1 text-amber-400 font-bold">
+                        <Star className="w-3.5 h-3.5 fill-amber-400" />
+                        {item.rating}
+                      </span>
+                    </div>
+                    {/* Only the author can edit or unlist their own item.
                     FIX(T-004): Edit joins Remove — a wrong price or typo used to
                     force a Remove + re-list, which reset downloads and rating. */}
-                {item.authorId === currentUser.id ? (
-                editingItemId === item.id ? (
-                  <div className="space-y-2 pt-2 border-t border-slate-800">
-                    <label className="block" htmlFor={`ei-title-${item.id}`}>
-                      <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Title</span>
-                      <input
-                        id={`ei-title-${item.id}`}
-                        maxLength={120} value={editItem.title}
-                        onChange={(e) => setEditItem((p) => ({ ...p, title: e.target.value }))}
-                        className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
-                      />
-                    </label>
-                    <div className="grid grid-cols-2 gap-2">
-                      <label className="block" htmlFor={`ei-price-${item.id}`}>
-                        <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
-                          Price (blank = Free)
-                        </span>
-                        <input
-                          id={`ei-price-${item.id}`}
-                          value={editItem.price}
-                          onChange={(e) => setEditItem((p) => ({ ...p, price: e.target.value }))}
-                          placeholder="Free"
-                          className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
-                        />
-                      </label>
-                      <label className="block" htmlFor={`ei-tag-${item.id}`}>
-                        <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Tag</span>
-                        <input
-                          id={`ei-tag-${item.id}`}
-                          maxLength={40} value={editItem.tag}
-                          onChange={(e) => setEditItem((p) => ({ ...p, tag: e.target.value }))}
-                          className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
-                        />
-                      </label>
-                    </div>
-                    <label className="block" htmlFor={`ei-type-${item.id}`}>
-                      <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">Content type</span>
-                      <select
-                        id={`ei-type-${item.id}`}
-                        value={editItem.contentType}
-                        onChange={(e) =>
-                          setEditItem((p) => ({ ...p, contentType: e.target.value as ResourceItem['contentType'] }))
-                        }
-                        className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
-                      >
-                        <option value="Notes">Notes</option>
-                        <option value="Course">Course</option>
-                        <option value="Test Series">Test Series</option>
-                        <option value="Formula Sheet">Formula Sheet</option>
-                        <option value="Practice Set">Practice Set</option>
-                      </select>
-                    </label>
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={saveItemEdit}
-                        className="flex-1 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition"
-                        title="Save the changes to this listing"
-                      >
-                        Save
-                      </button>
-                      <button
-                        onClick={() => setEditingItemId(null)}
-                        className="flex-1 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition"
-                        title="Discard the changes"
-                      >
-                        Cancel
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                <div className="flex items-center gap-2">
-                  <AnimatedButton
-                    onClick={() => startEditItem(item)}
-                    className="flex-1 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[11px] font-semibold"
-                    title="Edit this listing"
+                    {item.authorId === currentUser.id ? (
+                      editingItemId === item.id ? (
+                        <div className="space-y-2 pt-2 border-t border-slate-800">
+                          <label
+                            className="block"
+                            htmlFor={`ei-title-${item.id}`}
+                          >
+                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                              Title
+                            </span>
+                            <input
+                              id={`ei-title-${item.id}`}
+                              maxLength={120}
+                              value={editItem.title}
+                              onChange={(e) =>
+                                setEditItem((p) => ({
+                                  ...p,
+                                  title: e.target.value,
+                                }))
+                              }
+                              className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
+                            />
+                          </label>
+                          <div className="grid grid-cols-2 gap-2">
+                            <label
+                              className="block"
+                              htmlFor={`ei-price-${item.id}`}
+                            >
+                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                                Price (blank = Free)
+                              </span>
+                              <input
+                                id={`ei-price-${item.id}`}
+                                value={editItem.price}
+                                onChange={(e) =>
+                                  setEditItem((p) => ({
+                                    ...p,
+                                    price: e.target.value,
+                                  }))
+                                }
+                                placeholder="Free"
+                                className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
+                              />
+                            </label>
+                            <label
+                              className="block"
+                              htmlFor={`ei-tag-${item.id}`}
+                            >
+                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                                Tag
+                              </span>
+                              <input
+                                id={`ei-tag-${item.id}`}
+                                maxLength={40}
+                                value={editItem.tag}
+                                onChange={(e) =>
+                                  setEditItem((p) => ({
+                                    ...p,
+                                    tag: e.target.value,
+                                  }))
+                                }
+                                className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
+                              />
+                            </label>
+                          </div>
+                          <label
+                            className="block"
+                            htmlFor={`ei-type-${item.id}`}
+                          >
+                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1">
+                              Content type
+                            </span>
+                            <select
+                              id={`ei-type-${item.id}`}
+                              value={editItem.contentType}
+                              onChange={(e) =>
+                                setEditItem((p) => ({
+                                  ...p,
+                                  contentType: e.target
+                                    .value as ResourceItem['contentType'],
+                                }))
+                              }
+                              className="w-full px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-[11px] text-slate-200 outline-none focus:border-purple-500"
+                            >
+                              <option value="Notes">Notes</option>
+                              <option value="Course">Course</option>
+                              <option value="Test Series">Test Series</option>
+                              <option value="Formula Sheet">
+                                Formula Sheet
+                              </option>
+                              <option value="Practice Set">Practice Set</option>
+                            </select>
+                          </label>
+                          <div className="flex items-center gap-2">
+                            <button
+                              onClick={saveItemEdit}
+                              className="flex-1 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition"
+                              title="Save the changes to this listing"
+                            >
+                              Save
+                            </button>
+                            <button
+                              onClick={() => setEditingItemId(null)}
+                              className="flex-1 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition"
+                              title="Discard the changes"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-2">
+                          <AnimatedButton
+                            onClick={() => startEditItem(item)}
+                            className="flex-1 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[11px] font-semibold"
+                            title="Edit this listing"
+                          >
+                            Edit
+                          </AnimatedButton>
+                          <AnimatedButton
+                            onClick={() => removeMarketplaceItem(item.id)}
+                            className="flex-1 py-1.5 rounded-md bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-rose-300 text-[11px] font-semibold"
+                            title="Unlist this resource"
+                          >
+                            Remove
+                          </AnimatedButton>
+                        </div>
+                      )
+                    ) : (
+                      <p className="text-[10px] text-slate-500 text-center">
+                        Listed by another creator — read-only for you.
+                      </p>
+                    )}
+                  </AnimatedCard>
+                </StaggerItem>
+              ))}
+              {marketplaceItems.length === 0 && (
+                <p className="col-span-3 text-slate-500 text-xs">
+                  No resources yet. Click "+ Add New Resource" to publish your
+                  first one.
+                </p>
+              )}
+              {marketplaceItems.length > 0 && visibleListings.length === 0 && (
+                <p className="col-span-3 text-slate-500 text-xs">
+                  No listing matches “{listingSearch}”.{' '}
+                  <button
+                    onClick={() => setListingSearch('')}
+                    className="text-purple-400 hover:text-purple-300 font-semibold underline"
                   >
-                    Edit
-                  </AnimatedButton>
-                  <AnimatedButton
-                    onClick={() => removeMarketplaceItem(item.id)}
-                    className="flex-1 py-1.5 rounded-md bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-rose-300 text-[11px] font-semibold"
-                    title="Unlist this resource"
-                  >
-                    Remove
-                  </AnimatedButton>
-                </div>
-                )
-                ) : (
-                <p className="text-[10px] text-slate-500 text-center">Listed by another creator — read-only for you.</p>
-                )}
-              </AnimatedCard>
-              </StaggerItem>
-            ))}
-            {marketplaceItems.length === 0 && (
-              <p className="col-span-3 text-slate-500 text-xs">
-                No resources yet. Click "+ Add New Resource" to publish your first one.
-              </p>
-            )}
-            {marketplaceItems.length > 0 && visibleListings.length === 0 && (
-              <p className="col-span-3 text-slate-500 text-xs">
-                No listing matches “{listingSearch}”.{' '}
-                <button
-                  onClick={() => setListingSearch('')}
-                  className="text-purple-400 hover:text-purple-300 font-semibold underline"
-                >
-                  Clear the search
-                </button>
-              </p>
-            )}
-          </StaggerList>
-        </div>
-      )}
-    </div>
+                    Clear the search
+                  </button>
+                </p>
+              )}
+            </StaggerList>
+          </div>
+        )}
+      </div>
     </PageLoadFade>
   );
 };

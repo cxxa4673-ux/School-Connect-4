@@ -1,3 +1,5 @@
+import { CustomTestBuilder } from '../preparation/CustomTestBuilder';
+import { StructuredSeries } from '../preparation/StructuredSeries';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Play, Search } from 'lucide-react';
@@ -5,15 +7,16 @@ import { Play, Search } from 'lucide-react';
 import { PageLoadFade, AnimatedButton, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 
 export const TestSeriesList: React.FC = () => {
-  const { tests, startCBTTest, currentUser, setCurrentView } = useApp();
+  const { tests, startCBTTest, currentUser, currentExam, setCurrentView } = useApp();
   // NH4: a parent can open this screen via URL even though it is not in the
   // sidebar — the old Start buttons silently bounced back to the dashboard.
   const isParent = currentUser.role === 'parent';
 
-  const [selectedType, setSelectedType] = useState<'All' | 'Full Mock' | 'Chapter Test' | 'PYQ Paper' | 'AI Booster'>('All');
+  const [selectedType, setSelectedType] = useState<'All' | 'Full Mock' | 'Chapter Test' | 'Topic Test' | 'Part Test' | 'PYQ Paper' | 'AI Booster'>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredTests = tests.filter((t) => {
+    if (t.id.startsWith('practice_') || t.targetExam !== currentExam) return false;
     if (selectedType !== 'All' && t.testType !== selectedType) return false;
     if (searchQuery) {
       const text = (t.title + ' ' + t.targetExam).toLowerCase();
@@ -54,9 +57,12 @@ export const TestSeriesList: React.FC = () => {
             </AnimatedButton>
           ) : (
             <AnimatedButton
+              disabled={!tests.some(t => t.targetExam === currentExam && !t.id.startsWith('practice_'))}
+              title={tests.some(t => t.targetExam === currentExam && !t.id.startsWith('practice_')) ? 'Start an available mock' : 'No published tests for this exam yet. Use the custom-test builder below.'}
               onClick={() => {
-                const fullMock = tests.find((t) => t.testType === 'Full Mock') || tests[0];
-                startCBTTest(fullMock);
+                const available = tests.filter(t => t.targetExam === currentExam && !t.id.startsWith('practice_'));
+                const fullMock = available.find(t => t.testType === 'Full Mock') || available[0];
+                if (fullMock) startCBTTest(fullMock);
               }}
               className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-600/30"
             >
@@ -81,11 +87,13 @@ export const TestSeriesList: React.FC = () => {
         </div>
       )}
 
+      <CustomTestBuilder />
+      <StructuredSeries />
       {/* Filter & Search Bar */}
       <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           {/* ✨ Animation: spring filter chips (hover 1.05 / tap 0.95) */}
-          {(['All', 'Full Mock', 'Chapter Test', 'PYQ Paper', 'AI Booster'] as const).map((type) => (
+          {(['All', 'Full Mock', 'Chapter Test', 'Topic Test', 'Part Test', 'PYQ Paper', 'AI Booster'] as const).map((type) => (
             <AnimatedButton
               key={type}
               onClick={() => setSelectedType(type)}

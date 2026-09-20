@@ -452,6 +452,8 @@ export const CBTTestEngine: React.FC = () => {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             responses,
+            questionIds: activeTest.practiceQuestionIds,
+            practiceTitle: activeTest.practiceQuestionIds ? activeTest.title : undefined,
             startedAt: new Date(startTsRef.current).toISOString(),
             marksPerQuestion: activeTest.marksPerQuestion ?? 4,
             negativeMarks: activeTest.negativeMarks ?? 1,

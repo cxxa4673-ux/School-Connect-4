@@ -176,7 +176,10 @@ export interface Test {
   durationMinutes: number;
   totalMarks: number;
   targetExam: ExamType;
-  testType: 'Full Mock' | 'Chapter Test' | 'PYQ Paper' | 'AI Booster' | 'Institution Assessment';
+  testType: 'Full Mock' | 'Chapter Test' | 'Topic Test' | 'Part Test' | 'PYQ Paper' | 'AI Booster' | 'Institution Assessment';
+  seriesTitle?: string;
+  /** Optional recommended practice date, not an access-control lock. */
+  scheduledAt?: string;
   subject?: SubjectName | 'All';
   chapter?: string;
   year?: number;
@@ -196,6 +199,8 @@ export interface Test {
   createdAt?: string;
   /** Ephemeral on-device drills (bookmarks / scorecard mistakes) skip server lookup. */
   localOnly?: boolean;
+  /** Ad-hoc practice sets score stored question IDs on the server, never client answer keys. */
+  practiceQuestionIds?: string[];
   sourceAttemptId?: string;
 }
 
