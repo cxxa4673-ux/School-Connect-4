@@ -789,9 +789,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // exam — and every exam-filtered list they opened was filtered by it. Same
   // per-account rule as `institution` above: real users get their own bucket,
   // the demo profile keeps the shared key so the sandbox is unchanged.
-  const [currentExam, setCurrentExam] = useState<ExamType>(() =>
+  const [currentExam, setCurrentExamState] = useState<ExamType>(() =>
     loadLocal(bootIsDemo || !bootProfile ? 'currentExam' : `currentExam_${bootProfile.id}`, 'JEE Main')
   );
+  /**
+   * The exam a learner works in is the one on their profile (chosen at
+   * sign-up / onboarding, or set by their batch) — not a separate device-side
+   * setting that silently stayed on "JEE Main" for a NEET student. Switching
+   * exams from the navbar therefore writes the profile, so every screen (Test
+   * Series, PYQ Explorer, Study, syllabus) follows the same value everywhere.
+   */
+  const setCurrentExam = (exam: ExamType) => {
+    setCurrentExamState(exam);
+    if (currentUser?.role === 'student' && currentUser.targetExam !== exam) {
+      updateUserProfile({ targetExam: exam });
+    }
+  };
 
   const [institution, setInstitution] = useState<Institution>(() =>
     loadLocal(
@@ -1101,7 +1114,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setChatMessages(loadLocal('chatMessages', INITIAL_CHAT_MESSAGES));
       setTests(loadLocal('tests', INITIAL_TESTS));
       setInstitution(loadLocal('institution', INITIAL_INSTITUTION));
-      setCurrentExam(loadLocal<ExamType>('currentExam', 'JEE Main'));
+      setCurrentExamState(loadLocal<ExamType>('currentExam', 'JEE Main'));
       setActiveChannelId(loadLocal<string>('activeChannelId', 'chan_stu_tch_phy'));
     } else {
       // Real user: strictly isolate mock data!
@@ -1121,7 +1134,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // switching accounts kept the PREVIOUS student's exam and open channel in
       // state, and the save effects below wrote them into the new account's
       // bucket on the first render.
-      setCurrentExam(loadLocal<ExamType>(`currentExam_${currentUser.id}`, 'JEE Main'));
+      // The profile's exam wins over the device key (raw setter: this is a
+      // re-read, not a user choice, so it must never write back to the profile).
+      setCurrentExamState(
+        (currentUser.role === 'student' && (currentUser.targetExam as ExamType)) ||
+          loadLocal<ExamType>(`currentExam_${currentUser.id}`, 'JEE Main')
+      );
       setActiveChannelId(loadLocal<string>(`activeChannelId_${currentUser.id}`, 'chan_stu_tch_phy'));
       // Clear the preselected demo channel unless it is one this user actually
       // owns, so a new account opens the chat on a clean empty state.
@@ -1264,6 +1282,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (isDemoUser(currentUser)) saveLocal('currentExam', currentExam);
     else if (currentUser?.id) saveLocal(`currentExam_${currentUser.id}`, currentExam);
   }, [currentExam, currentUser.id, accountDataReady]);
+
+  // Profile is the source of truth for the exam: a student's targetExam (or,
+  // for an enrolled student, the batch's exam) becomes the working exam the
+  // moment the profile is known — no second "pick your exam" anywhere.
+  useEffect(() => {
+    if (!currentUser?.id || currentUser.role !== 'student') return;
+    let fromProfile: string | undefined = currentUser.targetExam;
+    if (!fromProfile && currentUser.institutionId) {
+      const enrolled = institution?.enrolledStudents?.find(
+        (e) => e.studentId === currentUser.schoolConnectId
+      );
+      const batch = enrolled ? institution?.batches?.find((b) => b.id === enrolled.batchId) : undefined;
+      fromProfile = batch?.targetExam;
+    }
+    if (!fromProfile) return;
+    const next = fromProfile as ExamType;
+    // Functional form: runs after the account-isolation re-read above, so the
+    // profile value is what survives regardless of what the device key held.
+    setCurrentExamState((prev) => (prev === next ? prev : next));
+  }, [currentUser.id, currentUser.role, currentUser.targetExam, currentUser.schoolConnectId, currentUser.institutionId, institution?.enrolledStudents, institution?.batches]);
   useEffect(() => {
     if (!accountDataReady) return;
     // Per-account key for real users: the shared `institution` key belongs to
@@ -3339,6 +3377,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         role: payload.role,
         accountType: payload.accountType,
         targetExam: (payload.targetExam || prev.targetExam) as ExamType,
+        standardClass: payload.standardClass || prev.standardClass,
         institutionName: payload.institutionName,
         schoolConnectId: `SC-${roleCode}-0000`,
       }));

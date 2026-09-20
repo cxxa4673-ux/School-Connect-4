@@ -242,6 +242,8 @@ export interface SignupPayload {
   role: UserRole;
   accountType: 'independent' | 'institution';
   targetExam?: ExamType | string;
+  /** Student's class at sign-up (Class 11 / Class 12 / Dropper) — drives NCERT / syllabus defaults. */
+  standardClass?: string;
   institutionName?: string;
 }
 
@@ -591,6 +593,7 @@ function buildProfile(p: SignupPayload, id?: string): UserProfile {
     schoolConnectId: `SC-${roleCode(p.role)}-${randomSuffix}`,
     avatar: defaultAvatarFor(p.email),
     targetExam: (p.targetExam || 'JEE Main') as ExamType,
+    standardClass: p.role === 'student' ? p.standardClass || undefined : undefined,
     institutionName: p.institutionName,
     institutionId: p.accountType === 'institution' ? `SC-INS-${randomSuffix}` : undefined,
     createdAt: new Date().toISOString(),
@@ -3177,6 +3180,7 @@ export interface SignUpInput {
   role?: UserRole;
   accountType?: 'independent' | 'institution';
   targetExam?: ExamType | string;
+  standardClass?: string;
   institutionName?: string;
 }
 
@@ -3233,6 +3237,7 @@ export async function signUpWithEmail(
       role: input.role || 'student',
       accountType: input.accountType || 'independent',
       targetExam: input.targetExam,
+      standardClass: input.standardClass,
       institutionName: input.institutionName,
     });
     if (!res.ok) {
@@ -3278,6 +3283,7 @@ export async function signUpWithEmail(
         role: input.role,
         account_type: input.accountType,
         target_exam: input.targetExam,
+        standard_class: input.standardClass,
         institution_name: input.institutionName,
       },
       // Confirm link comes back to this app's origin, not just the Site URL.

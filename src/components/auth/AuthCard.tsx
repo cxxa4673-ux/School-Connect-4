@@ -60,6 +60,7 @@ const ROLES: { value: UserRole; label: string }[] = [
 ];
 
 const EXAMS: ExamType[] = ['JEE Main', 'JEE Advanced', 'NEET UG', 'CBSE Class 12'];
+const STANDARD_CLASSES = ['Class 11', 'Class 12', 'Dropper Batch'];
 
 /** What is the user typing — an email, a mobile number, or not enough yet? */
 function detectKind(raw: string): Kind {
@@ -84,6 +85,7 @@ export const AuthCard: React.FC = () => {
   const [entryType, setEntryType] = useState<'independent' | 'institution'>('independent');
   const [role, setRole] = useState<UserRole>('student');
   const [targetExam, setTargetExam] = useState<ExamType>('JEE Main');
+  const [standardClass, setStandardClass] = useState<string>('Class 12');
   const [institutionName, setInstitutionName] = useState('');
   const [name, setName] = useState('');
 
@@ -219,6 +221,7 @@ export const AuthCard: React.FC = () => {
       accountType: entryType,
       institutionName: entryType === 'institution' ? institutionName.trim() || undefined : undefined,
       targetExam,
+      standardClass: effectiveRole === 'student' ? standardClass : undefined,
     });
     setBusy('');
     if (res.ok && res.needsConfirmation) {
@@ -606,6 +609,24 @@ export const AuthCard: React.FC = () => {
                       <option key={ex} value={ex}>
                         {ex}
                         {ex === 'JEE Main' ? ' (Engineering)' : ''}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              {/* Class (students) — NCERT hub, syllabus and AI tools read it from the profile */}
+              {role === 'student' && (
+                <div>
+                  <select
+                    aria-label="Class"
+                    value={standardClass}
+                    onChange={(e) => setStandardClass(e.target.value)}
+                    className="w-full bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                  >
+                    {STANDARD_CLASSES.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
                       </option>
                     ))}
                   </select>

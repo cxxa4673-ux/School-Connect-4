@@ -52,6 +52,13 @@ export const PYQExplorer: React.FC = () => {
   );
   const [page, setPage] = useState(1);
   const [selectedExam, setSelectedExam] = useState<string>(currentExam);
+  // Students never re-pick the exam here: it is the one on their profile
+  // (sign-up / navbar), and it follows that value when the profile changes.
+  const examFixedByProfile = currentUser?.role === 'student';
+  useEffect(() => {
+    if (examFixedByProfile && currentExam && selectedExam !== currentExam) setSelectedExam(currentExam);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentExam, examFixedByProfile]);
   // Exam → Subject → Chapter → Topic. The subject list is scoped: an
   // independent candidate sees the subjects of the chosen exam, a school /
   // institute account sees what its institution teaches (src/lib/subjectScope).
@@ -93,7 +100,7 @@ export const PYQExplorer: React.FC = () => {
     !!topic ||
     !!searchQuery ||
     selectedSubject !== 'All' ||
-    selectedExam !== 'All' ||
+    (examFixedByProfile ? selectedExam !== currentExam : selectedExam !== 'All') ||
     selectedYear !== 'All' ||
     selectedDifficulty !== 'All';
   const clearFilters = () => {
@@ -102,7 +109,7 @@ export const PYQExplorer: React.FC = () => {
     setPage(1);
     setSearchQuery('');
     setSelectedSubject('All');
-    setSelectedExam('All');
+    setSelectedExam(examFixedByProfile ? currentExam : 'All');
     setSelectedYear('All');
     setSelectedDifficulty('All');
   };
@@ -384,22 +391,34 @@ export const PYQExplorer: React.FC = () => {
           {chapter || 'All chapters'} → {topic || 'All topics'}
         </div>
         <div className="grid sm:grid-cols-[minmax(0,220px)_1fr] gap-3 items-start">
-          <label className="text-sm">
-            Exam
-            <select
-              aria-label="Exam"
-              className={field}
-              value={selectedExam}
-              onChange={(e) => setSelectedExam(e.target.value)}
-            >
-              <option value="All">All exams</option>
-              {availableExams.map((ex) => (
-                <option key={ex} value={ex}>
-                  {ex}
-                </option>
-              ))}
-            </select>
-          </label>
+          {examFixedByProfile ? (
+            <div className="text-sm">
+              Exam
+              <div className={`${field} flex items-center justify-between gap-2`} aria-label="Exam">
+                <span className="font-semibold text-white whitespace-nowrap">{selectedExam}</span>
+                <span className="text-[11px] text-slate-400 whitespace-nowrap">
+                  {currentUser?.standardClass ? `${currentUser.standardClass} · ` : ''}from your profile
+                </span>
+              </div>
+            </div>
+          ) : (
+            <label className="text-sm">
+              Exam
+              <select
+                aria-label="Exam"
+                className={field}
+                value={selectedExam}
+                onChange={(e) => setSelectedExam(e.target.value)}
+              >
+                <option value="All">All exams</option>
+                {availableExams.map((ex) => (
+                  <option key={ex} value={ex}>
+                    {ex}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <div className="text-sm">
             <div className="flex items-baseline justify-between gap-2">
               <span>Subject</span>

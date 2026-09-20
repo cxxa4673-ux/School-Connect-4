@@ -19,9 +19,13 @@ interface NCERTChapterData {
 }
 
 export const NCERTHub: React.FC = () => {
-  const { triggerAIQuickPrompt, launchAIFormulaSheet, ncertResources } = useApp();
+  const { triggerAIQuickPrompt, launchAIFormulaSheet, ncertResources, currentUser } = useApp();
 
-  const [selectedClass, setSelectedClass] = useState<'Class 12' | 'Class 11'>('Class 12');
+  // Class comes from the profile (sign-up / onboarding); Class 11 students
+  // land on their own books instead of a default they have to correct.
+  const [selectedClass, setSelectedClass] = useState<'Class 12' | 'Class 11'>(() =>
+    /11/.test(String(currentUser?.standardClass || '')) ? 'Class 11' : 'Class 12'
+  );
   const [selectedSubject, setSelectedSubject] = useState<'Physics' | 'Chemistry' | 'Mathematics' | 'Biology'>('Physics');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeReadingChapter, setActiveReadingChapter] = useState<NCERTChapterData | null>(null);
@@ -353,7 +357,7 @@ export const NCERTHub: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
-      <NCERTReader />
+      <NCERTReader defaultGrade={selectedClass === 'Class 11' ? '11' : '12'} />
       {/* Header */}
       <div className="p-5 rounded-xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
