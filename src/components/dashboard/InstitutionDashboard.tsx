@@ -1,3 +1,4 @@
+import { AffiliationPanel } from '../institution/AffiliationPanel';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Users, Plus, CircleCheck as CheckCircle2, Star, Award, CircleAlert as AlertCircle, Settings, History, Building2, Search } from 'lucide-react';
@@ -860,7 +861,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
             <span>Add Student by Unique School-Connect ID</span>
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
-            Instantly sync independent candidate profiles and mock test histories to your institutional batches.
+            Send an enrollment invite. The student joins only after approving it.
           </p>
         </div>
 
@@ -908,7 +909,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
             disabled={isEnrolling}
             className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-white text-xs font-semibold shrink-0"
           >
-            {isEnrolling ? 'Verifying…' : 'Enroll Student'}
+            {isEnrolling ? 'Verifying…' : 'Send Invite'}
           </AnimatedButton>
         </form>
         )}
@@ -949,7 +950,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
           onClick={() => setActiveTab('students')}
           className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'students' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
         >
-          Enrolled Students ({rosterCount})
+          Enrolled Students ({rosterCount}) · Requests ({(institution.joinRequests || []).filter(r => r.status === 'pending').length})
         </AnimatedButton>
         {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
         <AnimatedButton
@@ -1499,6 +1500,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       {/* Tab 2: Enrolled Students */}
       {activeTab === 'students' && (
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+          <AffiliationPanel />
           {rosterMsg && (
             <p role="status" className={`text-xs ${rosterMsg.ok ? 'text-emerald-300' : 'text-amber-300'}`}>
               {rosterMsg.text}

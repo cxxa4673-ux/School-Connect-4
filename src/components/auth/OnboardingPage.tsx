@@ -1,3 +1,4 @@
+import { ExamTrackPicker } from './ExamTrackPicker';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { UserRole, ExamType, SubjectName, Institution } from '../../types';
@@ -190,7 +191,8 @@ export const OnboardingPage: React.FC = () => {
     }, 350);
   };
 
-  const CLASS_6_TO_12 = [
+  const CLASS_1_TO_12 = [
+    'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5',
     'Class 6',
     'Class 7',
     'Class 8',
@@ -201,8 +203,8 @@ export const OnboardingPage: React.FC = () => {
   ];
   const classOptions = React.useMemo(() => {
     if (currentUser.accountType === 'institution') return classes;
-    const extras = classes.filter((c) => !CLASS_6_TO_12.includes(c));
-    return [...CLASS_6_TO_12, ...extras];
+    const extras = classes.filter((c) => !CLASS_1_TO_12.includes(c));
+    return [...CLASS_1_TO_12, ...extras];
   }, [classes, currentUser.accountType]);
 
   const inputCls =
@@ -357,18 +359,7 @@ export const OnboardingPage: React.FC = () => {
                     >
                       Target Exam
                     </label>
-                    <select
-                      id="onboarding-field-2"
-                      value={targetExam}
-                      onChange={(e: any) => setTargetExam(e.target.value)}
-                      className={inputCls}
-                    >
-                      {exams.map((ex) => (
-                        <option key={ex} value={ex}>
-                          {ex}
-                        </option>
-                      ))}
-                    </select>
+<ExamTrackPicker value={targetExam} onChange={setTargetExam} />
                   </div>
                   <div>
                     <label

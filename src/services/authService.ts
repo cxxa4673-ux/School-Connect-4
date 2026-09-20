@@ -613,6 +613,8 @@ function mapProfileRow(p: Record<string, unknown>): UserProfile {
     institutionId: p.institution_id ? String(p.institution_id) : undefined,
     linkedChildIds: Array.isArray(p.linked_child_ids) ? (p.linked_child_ids as string[]) : undefined,
     sentChildRequests: Array.isArray(p.sent_child_requests) ? (p.sent_child_requests as ChildLinkRequest[]) : undefined,
+    sentInstitutionRequest: p.sent_institution_request as UserProfile['sentInstitutionRequest'],
+    incomingInstitutionInvites: p.incoming_institution_invites as UserProfile['incomingInstitutionInvites'],
     incomingChildRequests: Array.isArray(p.incoming_child_requests) ? (p.incoming_child_requests as ChildLinkRequest[]) : undefined,
     purchasedItems: Array.isArray(p.purchased_items) ? (p.purchased_items as string[]) : undefined,
     bio: p.bio ? String(p.bio) : undefined,
@@ -622,6 +624,8 @@ function mapProfileRow(p: Record<string, unknown>): UserProfile {
     bloodGroup: p.blood_group ? String(p.blood_group) : undefined,
     phone: p.phone ? String(p.phone) : undefined,
     city: p.city ? String(p.city) : undefined,
+    attemptYear: p.attempt_year ? String(p.attempt_year) : undefined,
+    attemptStatus: p.attempt_status ? String(p.attempt_status) : undefined,
     createdAt: String(p.created_at ?? new Date().toISOString()),
     enrolledBatches: Array.isArray(p.enrolled_batches) ? (p.enrolled_batches as string[]) : undefined,
   };

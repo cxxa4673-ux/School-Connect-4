@@ -13,10 +13,14 @@ export const TestSeriesList: React.FC = () => {
   const isParent = currentUser.role === 'parent';
 
   const [selectedType, setSelectedType] = useState<'All' | 'Full Mock' | 'Chapter Test' | 'Topic Test' | 'Part Test' | 'PYQ Paper' | 'AI Booster'>('All');
+  const [visibility, setVisibility] = useState('All');
+  const affiliated = !!currentUser.institutionId && currentUser.institutionId !== 'indep';
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredTests = tests.filter((t) => {
     if (t.id.startsWith('practice_') || t.targetExam !== currentExam) return false;
+    if (affiliated && visibility === 'My Institution' && t.institutionId !== currentUser.institutionId) return false;
+    if (affiliated && visibility === 'Public' && t.isPublic !== true) return false;
     if (selectedType !== 'All' && t.testType !== selectedType) return false;
     if (searchQuery) {
       const text = (t.title + ' ' + t.targetExam).toLowerCase();
@@ -87,6 +91,7 @@ export const TestSeriesList: React.FC = () => {
         </div>
       )}
 
+      {affiliated && <div className="flex gap-2" role="group" aria-label="Test visibility">{['All', 'My Institution', 'Public'].map(v => <button type="button" key={v} aria-pressed={visibility === v} onClick={() => setVisibility(v)} className={`rounded-full px-4 py-2 text-xs border ${visibility === v ? 'bg-amber-950 border-amber-400 text-amber-200' : 'border-slate-700 text-slate-300'}`}>{v}</button>)}</div>}
       <CustomTestBuilder />
       <StructuredSeries />
       {/* Filter & Search Bar */}
@@ -149,6 +154,7 @@ export const TestSeriesList: React.FC = () => {
                 </div>
 
                 <h3 className="text-sm font-bold text-white leading-snug">{test.title}</h3>
+                {affiliated && <div className="flex gap-2 text-[10px] mt-1">{test.institutionId === currentUser.institutionId && <span className="rounded bg-amber-950 text-amber-200 px-2 py-1">🏫 Your Institution</span>}{test.isPublic === true && <span className="rounded bg-slate-700 text-slate-200 px-2 py-1">Public</span>}</div>}
 
                 <p className="text-xs text-slate-400 line-clamp-2">
                   {test.instructions || 'Standard examination format with real-time timer countdown.'}
