@@ -237,6 +237,9 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'contactEmail', 'contactPhone', 'totalStudents', 'totalTeachers',
     'establishedYear', 'batches', 'teachers', 'enrolledStudents',
     'enrolledTeachers', 'createdAt',
+    // Institute Discovery (migration 032): the admin-curated public listing.
+    'district', 'state', 'fullAddress', 'about', 'facilities', 'results',
+    'listingStatus', 'listingNote', 'listingSubmittedAt', 'listingReviewedAt',
   ],
   studentSyllabusRecords: [
     'id', 'studentId', 'institutionId', 'studentName', 'schoolConnectId', 'avatar',

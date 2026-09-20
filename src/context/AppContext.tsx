@@ -47,6 +47,7 @@ import {
 } from '../data/mockData';
 import { signup, signin, signout, signInWithGoogle, restoreLocalSession, clearSession, ensureProfile, buildProfileHydrationFallback, revalidateSession, completeFirebaseGoogleRedirect, verifyDeleteAccountCode, verifyDeleteAccountPassword, deleteAccountOnServer, purgeLocalAccountRecords, purgeLinkCounterparts, clearPendingSignup, findLocalProfileBySchoolConnectId, findLocalProfileById, listLocalProfilesByRole, patchLocalProfileById, hasLocalFallbackSession, markSessionSupabaseBacked, upgradeLocalSessionToSupabase, SignupPayload, AuthResult } from '../services/authService';
 import { requestParentLink, respondParentLink, cancelParentLink, unlinkParentLink } from '../services/parentLinkService';
+import { fetchPlatformAdminStatus } from '../services/discoveryService';
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService, setNotificationScope } from '../services/notificationService';
 import { adoptServerSessionFor } from '../services/authService';
@@ -182,6 +183,11 @@ export type AppView =
   | 'institution-faculty'
   | 'institution-tests'
   | 'institution-settings'
+  | 'institution-public-profile'
+  | 'institution-join-requests'
+  | 'institutes'
+  | 'institute-profile'
+  | 'admin-console'
   | 'ai-tools'
   | 'mind-maps'
   | 'analytics'
@@ -244,6 +250,14 @@ interface AppContextType {
    *   'none'     → signed out.
    */
   sessionBacking: 'supabase' | 'local' | 'none';
+  /**
+   * Institute Discovery: true when the signed-in account's email matches the
+   * deployment's PLATFORM_ADMIN_EMAIL(S). The server is the single source of
+   * truth — the client only mirrors its verdict, and every admin API answers
+   * for itself regardless of what this flag says. Default false; it only turns
+   * true after the status endpoint says so.
+   */
+  platformAdmin: boolean;
   /**
    * True while a signed-in shell has no Supabase session behind it, i.e. the
    * repair attempts have not succeeded yet. The UI says so honestly instead of
@@ -727,6 +741,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const suppressInstitutionSaveRef = useRef(false);
   /** Signed in on this device but no Supabase session behind it (yet). */
   const [isSessionDegraded, setIsSessionDegraded] = useState(false);
+
+  /**
+   * Institute Discovery: does THIS account hold the platform-admin capability?
+   * Asked once per signed-in identity from GET /api/platform-admin/status — the
+   * server compares the session email against PLATFORM_ADMIN_EMAIL(S). The
+   * flag only ever drives UI visibility (the sidebar entry, the console view);
+   * every admin endpoint re-verifies server-side, so a stale or missed fetch
+   * can never grant anything.
+   */
+  const [platformAdmin, setPlatformAdmin] = useState(false);
 
   /** One place sets all three, so they can never disagree. */
   const noteSessionBacking = (kind: 'supabase' | 'local' | 'none') => {
@@ -2883,6 +2907,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return;
     }
   }, [isAuthenticated, needsOnboarding, currentUser.role, currentView, setCurrentView]);
+
+  // Institute Discovery: ask the server, once per signed-in identity, whether
+  // this account holds the platform-admin capability. Failures stay silent and
+  // keep the flag false — the capability is invisible-by-default, and every
+  // admin API re-verifies regardless of what this UI flag says.
+  React.useEffect(() => {
+    if (!isAuthenticated || !currentUser?.id) {
+      setPlatformAdmin(false);
+      return;
+    }
+    let alive = true;
+    fetchPlatformAdminStatus({ id: currentUser.id, email: currentUser.email })
+      .then((isAdmin) => {
+        if (alive) setPlatformAdmin(isAdmin);
+      })
+      .catch(() => {
+        if (alive) setPlatformAdmin(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [isAuthenticated, currentUser?.id, currentUser?.email]);
 
   // B3: the name to show when a parent/teacher screen refers to "the child".
   // Derived from the linked child directory; falls back to the signed-in user so
@@ -6495,6 +6541,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         isAuthLoading,
         isAuthenticated,
         sessionBacking,
+        platformAdmin,
         isSessionDegraded,
         retrySessionUpgrade,
         registerAccount,

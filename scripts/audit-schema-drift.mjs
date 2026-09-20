@@ -151,6 +151,20 @@ const REQUIRED_TABLES = {
   call_signals: [
     'id', 'call_id', 'from_user_id', 'to_user_id', 'kind', 'payload', 'created_at',
   ],
+  // Institute Discovery (migration 032) — written ONLY by server routes on the
+  // service-role key, never by a collection in dataService. Without this list
+  // the audit would call a missing table CLEAN and the join/review endpoints
+  // would 500 at runtime with `relation "join_requests" does not exist`.
+  join_requests: [
+    'id', 'institution_id', 'institution_sc_id', 'institution_name',
+    'student_id', 'student_sc_id', 'student_name', 'student_role',
+    'standard_class', 'target_exam', 'message', 'status', 'created_at',
+    'responded_at',
+  ],
+  institution_reviews: [
+    'id', 'institution_id', 'author_id', 'author_name', 'author_role',
+    'author_class', 'rating', 'review_text', 'created_at',
+  ],
 };
 
 // ---- Report -----------------------------------------------------------------

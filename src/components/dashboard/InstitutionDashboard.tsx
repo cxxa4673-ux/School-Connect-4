@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
-import { Users, Plus, CircleCheck as CheckCircle2, Star, Award, CircleAlert as AlertCircle, Settings, History, Building2, Search } from 'lucide-react';
+import { Users, Plus, CircleCheck as CheckCircle2, Star, Award, CircleAlert as AlertCircle, Settings, History, Building2, Search, Globe } from 'lucide-react';
+import { PublicProfilePanel } from './PublicProfilePanel';
+import { JoinRequestsPanel } from './JoinRequestsPanel';
 import { validateLinkedId } from '../../lib/validate';
 import { STUDENT_PARENT_DIRECTORY, CLASSMATE_DIRECTORY } from '../../data/mockData';
 import { isDemoUser } from '../../lib/userScope';
@@ -33,7 +35,7 @@ interface AuditEntry {
 }
 
 /** The tabs the portal can open on. `overview` is the campus summary. */
-type InstitutionTab = 'overview' | 'batches' | 'students' | 'faculty' | 'tests' | 'settings' | 'audit';
+type InstitutionTab = 'overview' | 'batches' | 'students' | 'faculty' | 'tests' | 'settings' | 'audit' | 'public-profile' | 'join-requests';
 
 interface InstitutionDashboardProps {
   initialTab?: InstitutionTab;
@@ -257,6 +259,10 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
    * the whole campus as "Assigned". '' = unassigned (visible to all faculty
    * until the admin picks someone). */
   const [batchTeacherId, setBatchTeacherId] = useState('');
+  /** Institute Discovery: what this batch costs / how many seats it runs.
+   * Optional — empty means "not published", never ₹0 or 0 seats. */
+  const [batchFees, setBatchFees] = useState('');
+  const [batchSeats, setBatchSeats] = useState('');
   const [batchMsg, setBatchMsg] = useState<string | null>(null);
   /** Batch awaiting delete confirmation (batches were create-only before). */
   const [pendingDeleteBatch, setPendingDeleteBatch] = useState<string | null>(null);
@@ -406,12 +412,17 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       teacherId: batchTeacherId,
       studentCount: 0,
       schedule: batchSchedule.trim() || 'Mon - Fri 09:00 AM',
+      // Institute Discovery: published only when the admin types them.
+      ...(batchFees.trim() ? { fees: batchFees.trim() } : {}),
+      ...(batchSeats.trim() ? { totalSeats: Math.max(1, Math.round(Number(batchSeats))) } : {}),
     };
     updateInstitution({ batches: [...institution.batches, newBatch] });
     logInstitutionEvent('create_batch', institution.id, undefined, newBatch);
     setBatchMsg(`✅ Batch "${name}" created.`);
     setBatchName('');
     setBatchTeacherId('');
+    setBatchFees('');
+    setBatchSeats('');
     setShowCreateBatch(false);
     setTimeout(() => setBatchMsg(null), 3500);
   };
@@ -837,6 +848,31 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 Unassigned batches stay visible to every faculty member until you assign one.
               </p>
             </div>
+            {/* Institute Discovery: optional public pricing/seats for the directory */}
+            <div>
+              <label htmlFor="ib-batch-fees" className="block text-slate-400 mb-1">Fees (optional, public)</label>
+              <input
+                id="ib-batch-fees"
+                type="text"
+                maxLength={24} value={batchFees}
+                onChange={(e) => setBatchFees(e.target.value)}
+                placeholder="e.g. ₹4500/mo"
+                className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-amber-500"
+              />
+              <p className="text-[10px] text-slate-500 mt-1">Khali chhodne par fees public nahi hogi.</p>
+            </div>
+            <div>
+              <label htmlFor="ib-batch-seats" className="block text-slate-400 mb-1">Total seats (optional, public)</label>
+              <input
+                id="ib-batch-seats"
+                type="text"
+                inputMode="numeric"
+                maxLength={4} value={batchSeats}
+                onChange={(e) => setBatchSeats(e.target.value.replace(/\D/g, ''))}
+                placeholder="e.g. 40"
+                className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-amber-500"
+              />
+            </div>
           </div>
           {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
           <AnimatedButton type="submit" className="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs">
@@ -965,6 +1001,20 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
         >
           Institute CBT Exams & Ranks
         </AnimatedButton>
+        {/* Institute Discovery: curate the public listing + answer join requests */}
+        <AnimatedButton
+          onClick={() => setActiveTab('public-profile')}
+          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'public-profile' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+        >
+          <Globe className="w-3.5 h-3.5 inline mr-1" />
+          Public Profile {(institution.listingStatus || 'off') === 'pending' ? '⏳' : (institution.listingStatus || 'off') === 'approved' ? '✓' : ''}
+        </AnimatedButton>
+        <AnimatedButton
+          onClick={() => setActiveTab('join-requests')}
+          className={`px-3.5 py-1.5 rounded-lg ${            activeTab === 'join-requests' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+        >
+          Join Requests
+        </AnimatedButton>
         {/* ✨ Animation: spring tab button (hover 1.05 / tap 0.95, stiffness 400) */}
         <AnimatedButton
           onClick={() => setActiveTab('settings')}
@@ -982,6 +1032,12 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
           Activity Log
         </AnimatedButton>
       </div>
+
+      {/* Tab: Institute Discovery — public listing curator */}
+      {activeTab === 'public-profile' && <PublicProfilePanel />}
+
+      {/* Tab: Institute Discovery — incoming student/parent join requests */}
+      {activeTab === 'join-requests' && <JoinRequestsPanel />}
 
       {/* Tab: Activity Log (admin audit trail) */}
       {activeTab === 'audit' && (
