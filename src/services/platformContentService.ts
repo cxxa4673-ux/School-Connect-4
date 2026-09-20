@@ -209,6 +209,21 @@ export async function fetchOptionStats(
   return { ok: false, code: 'FAILED' };
 }
 
+/* ── Purge fake / demo data (platform admin only) ─────────────────────── */
+
+export function purgePlatformTables(
+  tables: string[],
+  profile?: Record<string, unknown> | null
+): Promise<ContentResult<{ results: Record<string, { deleted: number; error?: string }> }>> {
+  return send('POST', '/api/platform-admin/purge', { confirm: 'PURGE_ALL_FAKE', tables }, profile);
+}
+
+export function purgeQuestionBank(
+  profile?: Record<string, unknown> | null
+): Promise<ContentResult<{ deleted: number }>> {
+  return send('DELETE', '/api/platform-content/questions?confirm=PURGE', undefined, profile);
+}
+
 /* ── Featured (directory pinning) ───────────────────────────────────────── */
 
 export function toggleInstituteFeatured(

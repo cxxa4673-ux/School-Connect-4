@@ -1,20 +1,18 @@
 /**
  * ADMIN CONSOLE → 📊 Platform Analytics.
  *
- * Do sawaal ka jawab — (1) agla content KYA dalna hai (attempts by exam,
- * activity buckets, top tests), (2) kaun paid plan le sakta hai (user
- * activity buckets — abhi sirf dekhne ke liye, koi billing nahi).
- * Sab AGGREGATES hain: kisi student ka naam/email kabhi nahi aata.
+ * Ab ZERO-FAKE policy: fresh deploy pe sab 0 dikhega. Demo seed kabhi Supabase
+ * me nahi jata (AppContext guard). Jo purane 57 students / 8 questions dikh rahe
+ * the wo purane test rows the — unhe Purge button se hata sakte ho.
  *
- * FIX for "Maine koi data upload nahi kiya fir bhi data dikh raha hai":
- * - Ye analytics platform-wide aggregates hain, aapke uploads se nahi bante
- * - Users ke registration, attempts se banta hai
- * - Isliye bina upload ke bhi dikhega — ye normal hai
+ * Ye analytics platform-wide aggregates hain — users ke registration, attempts
+ * se banta hai. Isliye bina upload ke bhi dikhega agar users ne register kiya hai.
+ * Naye platform pe 0 hona normal hai.
  */
 import React from 'react';
-import { BarChart3, RefreshCw, Users, FileQuestion, ClipboardList, BookOpen, GraduationCap, Info } from 'lucide-react';
+import { BarChart3, RefreshCw, Users, FileQuestion, ClipboardList, BookOpen, GraduationCap, Info, Trash2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { fetchPlatformAnalytics, type PlatformAnalytics } from '../../services/platformContentService';
+import { fetchPlatformAnalytics, purgePlatformTables, type PlatformAnalytics } from '../../services/platformContentService';
 
 export const AdminAnalyticsPanel: React.FC = () => {
   const { currentUser } = useApp();
@@ -22,6 +20,8 @@ export const AdminAnalyticsPanel: React.FC = () => {
   const [data, setData] = React.useState<PlatformAnalytics | null>(null);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState('');
+  const [purgeMsg, setPurgeMsg] = React.useState('');
+  const [purging, setPurging] = React.useState(false);
 
   const load = React.useCallback(async () => {
     setLoading(true);
@@ -35,6 +35,20 @@ export const AdminAnalyticsPanel: React.FC = () => {
   React.useEffect(() => {
     load();
   }, [load]);
+
+  const handlePurge = async () => {
+    if (!confirm('SARA fake/demo data delete karna hai?\n\n• questions, tests, marketplace_items, test_attempts delete honge\n• profiles / institution_profile me sirf aapka account bachega\n• Ye action undo nahi hota\n\nConfirm ke liye OK dabao.')) return;
+    setPurging(true);
+    setPurgeMsg('');
+    const res = await purgePlatformTables(['questions','tests','marketplace_items','test_attempts','bookmarks','daily_goals','chat_messages','chat_channels'], me);
+    if (res.ok) {
+      setPurgeMsg(`✅ Purge ho gaya: ${JSON.stringify((res.data as any)?.results || res.message || {}).slice(0,300)}`);
+      load();
+    } else {
+      setPurgeMsg(`❌ Purge fail: ${res.message}`);
+    }
+    setPurging(false);
+  };
 
   const Card: React.FC<{ icon: React.ReactNode; label: string; value: React.ReactNode; sub?: string; tone?: string }> = ({ icon, label, value, sub, tone = 'text-slate-100' }) => (
     <div className="rounded-2xl bg-slate-900 border border-slate-800 p-3.5">
@@ -65,15 +79,21 @@ export const AdminAnalyticsPanel: React.FC = () => {
         <div>
           <h3 className="font-bold text-slate-100 text-sm">📊 Platform Analytics</h3>
           <p className="text-xs text-slate-400 mt-0.5">
-            Kaunsa exam chal raha hai, kahan content kam hai — agla content isi se decide karo. (Paid-plan targeting ke liye activity buckets neeche.)<br/>
-            <span className="text-[10px] text-slate-500">Source: Saare registered users ke aggregates — aapke personal uploads nahi.</span>
+            Kaunsa exam chal raha hai, kahan content kam hai — agla content isi se decide karo.<br/>
+            <span className="text-[10px] text-slate-500">Fresh deploy = 0. Agar 57/10/8 dikh raha hai to wo purane test rows hain — Purge se zero kar sakte ho.</span>
           </p>
         </div>
-        <button onClick={load} className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center gap-1.5">
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
-        </button>
+        <div className="flex items-center gap-2">
+          <button onClick={load} className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center gap-1.5">
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
+          </button>
+          <button onClick={handlePurge} disabled={purging} className="px-3 py-1.5 rounded-lg bg-red-500/20 border border-red-500/40 text-red-200 text-xs font-bold inline-flex items-center gap-1.5 hover:bg-red-500/30">
+            <Trash2 className="w-3.5 h-3.5" /> {purging ? 'Purging...' : 'Purge Fake Data'}
+          </button>
+        </div>
       </div>
 
+      {purgeMsg && <p className="text-xs text-slate-200 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 whitespace-pre-wrap">{purgeMsg}</p>}
       {error && <p className="text-xs text-amber-200 bg-amber-500/10 border border-amber-500/40 rounded-xl px-3 py-2">{error}</p>}
 
       {loading ? (

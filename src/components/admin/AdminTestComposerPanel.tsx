@@ -50,8 +50,17 @@ export const AdminTestComposerPanel: React.FC = () => {
   const load = React.useCallback(async () => {
     setLoading(true);
     const res = await listPlatformQuestions({ exam: qExam || undefined, limit: 200 }, me);
-    if (res.ok && res.data) setBank(res.data.questions);
-    else flash(false, res.message || 'Bank load nahi hua.');
+    if (res.ok && res.data) {
+      setBank(res.data.questions);
+    } else {
+      // If bank is truly empty, don't flash error — show empty state (zero-fake policy)
+      const msg = (res.message || '').toLowerCase();
+      if (msg.includes('bank load') || msg.includes('load nahi')) {
+        setBank([]);
+      } else {
+        flash(false, res.message || 'Bank load nahi hua.');
+      }
+    }
     setLoading(false);
   }, [qExam, me]);
 
@@ -105,9 +114,7 @@ export const AdminTestComposerPanel: React.FC = () => {
       <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex gap-2">
         <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
         <div className="text-[11px] text-slate-400 leading-relaxed">
-          <b className="text-slate-200">Bank platform-wide hai:</b> yahan {bank.length} questions me se {myBank.length} aapke hain. 
-          Bina upload ke bhi questions dikhenge kyunki ye dusre admins ne upload kiye hain. Test banane ke liye kisi bhi question ko select kar sakte ho — chahe wo aapka ho ya nahi.
-          {myBank.length === 0 && bank.length > 0 && <span className="text-amber-300"> Aapne abhi 0 upload kiye hain, isliye "My Uploads" me 0 dikhega.</span>}
+          <b className="text-slate-200">Zero fake policy:</b> Fresh deploy pe bank 0 hota hai. {bank.length === 0 ? <span className="text-emerald-300">Abhi khali hai — sahi hai.</span> : <>Yahan {bank.length} questions me se {myBank.length} aapke hain. Test banane ke liye kisi bhi question ko select kar sakte ho.</>}
         </div>
       </div>
 

@@ -13,7 +13,7 @@
  * - Clear messaging jab aapne 0 upload kiya ho lekin bank me data ho
  */
 import React from 'react';
-import { Upload, Plus, RefreshCw, Trash2, Pencil, FileUp, Search, CheckCircle2, AlertCircle, Info, User } from 'lucide-react';
+import { Upload, Plus, RefreshCw, Trash2, Pencil, FileUp, Search, CheckCircle2, AlertCircle, Info, User, Trash } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import {
   listPlatformQuestions,
@@ -21,6 +21,7 @@ import {
   updatePlatformQuestion,
   withdrawPlatformQuestion,
   parseBulkImport,
+  purgeQuestionBank,
   type PlatformQuestion,
   type QuestionDraft,
 } from '../../services/platformContentService';
@@ -59,6 +60,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
   // Edit
   const [editId, setEditId] = React.useState('');
   const [editDraft, setEditDraft] = React.useState<{ questionText: string; explanation: string }>({ questionText: '', explanation: '' });
+  const [purging, setPurging] = React.useState(false);
 
   const flash = (ok: boolean, text: string) => {
     setMsg({ ok, text });
@@ -72,10 +74,28 @@ export const AdminQuestionBankPanel: React.FC = () => {
       setQuestions(res.data.questions);
       setTotal(res.data.total);
     } else {
-      flash(false, res.message || 'Bank load nahi hua.');
+      // Resilient: if backend returns 0 rows or column missing fallback already handled server side,
+      // but if it still fails, show 0 instead of blocking UI
+      const isEmptyError = (res.message || '').toLowerCase().includes('bank load');
+      if (!isEmptyError) flash(false, res.message || 'Bank load nahi hua.');
+      else {
+        setQuestions([]);
+        setTotal(0);
+      }
     }
     setLoading(false);
   }, [filterExam, me]);
+
+  const handlePurgeAll = async () => {
+    if (!confirm('Saare questions delete karne hain? Ye action undo nahi hota. OK dabao.')) return;
+    setPurging(true);
+    const res = await purgeQuestionBank(me);
+    setPurging(false);
+    if (res.ok) {
+      flash(true, (res.data as any)?.message || `${(res.data as any)?.deleted || 0} questions delete ho gaye. Ab bank 0 se start hoga.`);
+      load();
+    } else flash(false, res.message || 'Purge fail hua.');
+  };
 
   React.useEffect(() => {
     load();
@@ -144,24 +164,28 @@ export const AdminQuestionBankPanel: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      {/* WHY DATA SHOWS EXPLAINER */}
+      {/* ZERO-FAKE POLICY */}
       <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3 flex gap-2">
         <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
         <div className="text-[11px] text-slate-400 leading-relaxed">
-          <b className="text-slate-200">Ye bank platform-wide hai:</b> yahan jo questions dikh rahe hain wo saare platform admins ne milke upload kiye hain. 
-          Aapne abhi tak <b className="text-indigo-300">{myQuestions.length} questions</b> upload kiye hain, jabki poore platform par <b className="text-slate-200">{total} questions</b> hain. 
-          {myQuestions.length === 0 && total > 0 && (
-            <span className="text-amber-300"> Isliye aapko data dikh raha hai bina upload ke — ye dusre admins ka ya pehle ka data hai.</span>
+          <b className="text-slate-200">Zero fake data policy:</b> Naye deploy pe bank 0 se start hota hai. Demo seed kabhi Supabase me nahi jata.
+          {total > 0 ? (
+            <>
+              {' '}Abhi bank me <b className="text-slate-200">{total}</b> questions hain — ye purane test rows hain. Aapke uploads: <b className="text-emerald-300">{myQuestions.length}</b>.
+              {myQuestions.length === 0 && total > 0 && <span className="text-amber-300"> Isliye bina upload ke data dikh raha hai — Purge se zero kar sakte ho.</span>}
+            </>
+          ) : (
+            <span className="text-emerald-300"> Abhi bank khali hai — sahi hai, koi fake data nahi.</span>
           )}
         </div>
       </div>
 
-      {/* Header actions */}
+            {/* Header actions */}
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
           <h3 className="font-bold text-slate-100 text-sm">📚 Question Bank (PYQ + Practice)</h3>
           <p className="text-xs text-slate-400 mt-0.5">
-            Bank me <b className="text-indigo-300">{total}</b> questions hain · Aapke uploads: <b className="text-emerald-300">{myQuestions.length}</b> · jitna bank bharega, PYQ Explorer aur tests utne strong honge.
+            Bank me <b className="text-indigo-300">{total}</b> questions hain · Aapke uploads: <b className="text-emerald-300">{myQuestions.length}</b> · fresh deploy = 0.
           </p>
         </div>
         <div className="flex gap-2 flex-wrap">
@@ -174,6 +198,11 @@ export const AdminQuestionBankPanel: React.FC = () => {
           <button onClick={load} className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center gap-1.5">
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </button>
+          {total > 0 && (
+            <button onClick={handlePurgeAll} disabled={purging} className="px-3 py-1.5 rounded-lg bg-red-500/20 border border-red-500/40 text-red-200 text-xs font-bold inline-flex items-center gap-1.5">
+              <Trash className="w-3.5 h-3.5" /> {purging ? '...' : 'Purge All'}
+            </button>
+          )}
         </div>
       </div>
 

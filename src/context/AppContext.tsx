@@ -1525,8 +1525,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Write-through to the real backend (Supabase) whenever data changes. These are
   // fire-and-forget — localStorage remains the instant render cache and Supabase
   // is the durable store, so the two stay in sync across devices.
+  // FIX: Demo accounts must NEVER write their seeded rows to Supabase — otherwise
+  // those rows become "real" data for every user (the 57 students / 8 questions bug).
   useEffect(() => {
     if (!accountDataReady) return;
+    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     // Without this, a fresh boot with no signed-in user would attempt upserts
     // that RLS rejects (new row violates row-level security policy), flooding
@@ -1537,6 +1540,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [isAuthenticated, tests, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
+    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     // Without this, a fresh boot with no signed-in user would attempt upserts
     // that RLS rejects (new row violates row-level security policy), flooding
@@ -1553,6 +1557,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [isAuthenticated, questions, currentUser.role, currentUser.profileHydrationPending, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
+    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
@@ -1562,6 +1567,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [isAuthenticated, testAttempts, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
+    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
@@ -1571,6 +1577,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [isAuthenticated, bookmarks, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
+    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
@@ -1580,6 +1587,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [isAuthenticated, dailyGoals, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
+    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     // Without this, the initial demo profile would be upserted on every boot,
     // causing RLS rejects since the demo profile has no owning user.
@@ -1639,6 +1647,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     hashes: new Map(),
   });
   useEffect(() => {
+    if (isDemoUser(currentUser)) return;
     if (getStorageModeFromConfig() !== 'supabase' || !isAuthenticated || currentUser.profileHydrationPending) return;
     const seq = ++chatWriteSeqRef.current;
     let cancelled = false;
@@ -1829,7 +1838,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // --- Sync the remaining collections that were localStorage-only (issue #1) ---
   // marketplaceItems: ensure each row carries the author id for RLS ownership.
+  // FIX: Demo data must never reach Supabase
   useEffect(() => {
+    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
@@ -1862,6 +1873,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     upsertCollection('institution', [{ ...institution, id: currentUser.id } as unknown as Record<string, unknown>]);
   }, [institution, currentUser, isAuthenticated]);
   useEffect(() => {
+    if (isDemoUser(currentUser)) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
