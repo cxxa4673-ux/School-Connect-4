@@ -5500,143 +5500,255 @@ CREATE TRIGGER preparation_update_guard BEFORE UPDATE ON public.preparation_reco
 NOTIFY pgrst, 'reload schema';
 
 -- ============================================================================
--- FILE: 20260920120000_auth_users_role_column.sql
+-- FILE: 20260920120000_dashboard_user_roles.sql
 -- ============================================================================
 -- ============================================================================
--- 20260920120000 — Show the account role in the Supabase dashboard Users list
+-- 20260920120000 — Every account's role, visible in the Supabase dashboard
 --
--- The dashboard's Authentication > Users table renders `auth.users`, which has
--- no role of its own — the app's role lives in public.profiles.role (chosen at
--- signup, sent as user metadata). This migration adds `role` directly to
--- auth.users so it appears in the dashboard's "All columns" dropdown, and
--- keeps it in sync with profiles so the two never diverge.
+-- RENAMED + REWRITTEN (was 20260920120000_auth_users_role_column.sql). Same
+-- version, so an engine that already recorded 20260920120000 does not re-run it.
 --
--- Sync paths (deliberately narrow — mirrors the 016/018 security model):
---   1. Sign-up: the app sends `role` in user metadata (options.data.role).
---      A BEFORE INSERT trigger on auth.users copies it to the new row.
---      'institution_admin' is NEVER self-served at sign-up (018 role gate) —
---      unknown values fall back to 'student'.
---   2. Operator change: profiles.role is locked against clients (016
---      lock_profile_role / 018 role gate), so the ONLY way it changes is a
---      service-role write (dashboard SQL / backend). An AFTER trigger on
---      profiles mirrors those changes back to auth.users.
---   3. Backfill: existing auth users get their role from profiles (one-off).
+-- WHY. The first version of this file put the role on auth.users itself
+-- (ALTER TABLE auth.users ADD COLUMN role … + two sync triggers) so the
+-- dashboard's Authentication > Users table would render it in its "All columns"
+-- dropdown. It passed on a scratch engine — where the migration runner is a
+-- superuser — and then failed on the hosted platform. Supabase Preview check
+-- 106039782455, commit 2ecadb8 (PR #88 merge):
 --
--- NOT mirrored on auth.users UPDATE: clients may edit their own user metadata
--- via the auth API (updateUser). Mirroring metadata->role there would let a
--- client self-promote, re-opening exactly the escalation 016/018 close.
--- To change an existing user's role, update profiles.role with the service
--- role:  UPDATE public.profiles SET role = 'teacher' WHERE id = '<uid>';
+--   ERROR: must be owner of table users (SQLSTATE 42501)
+--   At statement: 0
+--   ALTER TABLE auth.users ADD COLUMN IF NOT EXISTS role text NOT NULL …
+--
+-- That is not fixable from a migration, and it is not a misconfiguration:
+--   * auth.users is owned by supabase_auth_admin. ALTER TABLE, ADD CONSTRAINT
+--     and COMMENT ON all require ownership of the table.
+--   * Migrations and the SQL editor run as `postgres`, which is NOT a superuser
+--     on hosted Supabase, and `GRANT supabase_auth_admin TO postgres` is refused
+--     ("role memberships are reserved, only superusers can grant them").
+--   * Supabase restricts the auth schema on purpose: GoTrue depends on its exact
+--     shape, so custom columns there are unsupported by design.
+-- Worse, had the column and its BEFORE INSERT trigger somehow split across
+-- environments (created locally, missing on hosted), every sign-up on hosted
+-- would have died at runtime inside the trigger. The whole file rolled back
+-- instead — statement 0 — so nothing anywhere is half-applied.
+--
+-- WHAT REPLACES IT (same goal, supported primitives only):
+--   1. public.user_roles — a security_invoker VIEW over public.profiles. The
+--      dashboard lists it under Table Editor > public > Views, so "who has which
+--      role" is one click away, sortable and filterable like a table, and the
+--      SQL editor can query it directly. public.profiles.role stays the single
+--      source of truth; 016 lock_profile_role and 018's role gate are untouched.
+--      Limitation, stated plainly: an account that signed up but never wrote a
+--      profiles row has no role row yet, so it is not in this view. It appears
+--      on its next sign-in, and 027's diagnostics NOTICE counts them.
+--   2. Per-account, Authentication > Users > <user> already shows the sign-up
+--      role: src/services/authService.ts sends it in user metadata
+--      (options.data.role), i.e. auth.users.raw_user_meta_data->>'role'. That is
+--      a GoTrue-managed column, so it needs no DDL from us.
+--   3. Cleanup — if the previous version of this file DID apply somewhere with a
+--      superuser runner (local `supabase start`, self-hosted), its auth.users
+--      column, trigger and helper functions are removed again, so no environment
+--      keeps a second, stale copy of the role. Every auth.* attempt is guarded:
+--      on hosted Supabase there is nothing to clean and nothing here can fail.
+--
+-- Changing a role stays an operator action on profiles, exactly as before:
+--   UPDATE public.profiles SET role = 'teacher' WHERE id = '<uid>';
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
--- 1. The column (idempotent: constraint added separately so a partially
---    applied earlier run still converges).
+-- 1. Undo the previous version of this migration (best effort, never fatal).
 -- ----------------------------------------------------------------------------
-ALTER TABLE auth.users
-  ADD COLUMN IF NOT EXISTS role text NOT NULL DEFAULT 'student';
 
-ALTER TABLE auth.users DROP CONSTRAINT IF EXISTS auth_users_role_valid;
-ALTER TABLE auth.users ADD CONSTRAINT auth_users_role_valid
-  CHECK (role IN ('student','parent','teacher','institution_admin'));
-
-COMMENT ON COLUMN auth.users.role IS
-  'Account role, mirrored from public.profiles.role for the dashboard Users '
-  'list. Keep in sync via the trg_user_role_from_metadata / '
-  'trg_sync_user_role_from_profile triggers — operators change roles on '
-  'public.profiles (service role), not here.';
-
--- ----------------------------------------------------------------------------
--- 2. Sign-up: stamp role from user metadata.
--- ----------------------------------------------------------------------------
-CREATE OR REPLACE FUNCTION public.set_user_role_from_metadata()
-RETURNS trigger
-LANGUAGE plpgsql
-SET search_path = public
-AS $$
-DECLARE
-  v_role text;
-BEGIN
-  v_role := NEW.raw_user_meta_data->>'role';
-  IF v_role IN ('student','parent','teacher') THEN
-    NEW.role := v_role;
-  ELSE
-    -- Missing / unknown metadata, or 'institution_admin' — the latter is
-    -- granted by an operator via profiles (018 role gate), never self-served.
-    NEW.role := 'student';
-  END IF;
-  RETURN NEW;
-END;
-$$;
-
-REVOKE ALL ON FUNCTION public.set_user_role_from_metadata() FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.set_user_role_from_metadata() FROM anon;
-REVOKE ALL ON FUNCTION public.set_user_role_from_metadata() FROM authenticated;
-GRANT EXECUTE ON FUNCTION public.set_user_role_from_metadata() TO service_role;
-
-DROP TRIGGER IF EXISTS trg_user_role_from_metadata ON auth.users;
-CREATE TRIGGER trg_user_role_from_metadata
-  BEFORE INSERT ON auth.users
-  FOR EACH ROW EXECUTE FUNCTION public.set_user_role_from_metadata();
-
--- ----------------------------------------------------------------------------
--- 3. Operator role changes on profiles mirror back to auth.users.
--- ----------------------------------------------------------------------------
-CREATE OR REPLACE FUNCTION public.sync_user_role_from_profile()
-RETURNS trigger
-LANGUAGE plpgsql
-SET search_path = public
-AS $$
-BEGIN
-  IF NEW.role IN ('student','parent','teacher','institution_admin') THEN
-    UPDATE auth.users
-       SET role = NEW.role
-     WHERE id::text = NEW.id
-       AND role IS DISTINCT FROM NEW.role;
-  END IF;
-  RETURN NEW;
-END;
-$$;
-
-REVOKE ALL ON FUNCTION public.sync_user_role_from_profile() FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.sync_user_role_from_profile() FROM anon;
-REVOKE ALL ON FUNCTION public.sync_user_role_from_profile() FROM authenticated;
-GRANT EXECUTE ON FUNCTION public.sync_user_role_from_profile() TO service_role;
-
+-- 1a. The profiles-side trigger is ours to drop: migrations run as the owner of
+--     every public table.
 DROP TRIGGER IF EXISTS trg_sync_user_role_from_profile ON public.profiles;
-CREATE TRIGGER trg_sync_user_role_from_profile
-  AFTER INSERT OR UPDATE ON public.profiles
-  FOR EACH ROW EXECUTE FUNCTION public.sync_user_role_from_profile();
+
+-- 1b. Anything on auth.users needs the table owner, which `postgres` is not on
+--     the hosted platform. Detect through pg_catalog (readable by every role —
+--     unlike information_schema, which hides rows the caller has no privilege
+--     on and would report "no column" exactly where we cannot look), then try
+--     the drop, and downgrade a refusal to a WARNING.
+DO $$
+DECLARE
+  v_has_trigger boolean;
+  v_has_column  boolean;
+BEGIN
+  SELECT count(*) > 0 INTO v_has_trigger
+    FROM pg_trigger t
+    JOIN pg_class c     ON c.oid = t.tgrelid
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+   WHERE n.nspname = 'auth' AND c.relname = 'users'
+     AND t.tgname = 'trg_user_role_from_metadata'
+     AND NOT t.tgisinternal;
+
+  SELECT count(*) > 0 INTO v_has_column
+    FROM pg_attribute a
+    JOIN pg_class c     ON c.oid = a.attrelid
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+   WHERE n.nspname = 'auth' AND c.relname = 'users'
+     AND a.attname = 'role' AND a.attnum > 0 AND NOT a.attisdropped;
+
+  IF NOT v_has_trigger AND NOT v_has_column THEN
+    RAISE NOTICE
+      'auth.users: nothing to clean — the previous version of this migration '
+      'never applied here (hosted Supabase rolled it back at statement 0).';
+    RETURN;
+  END IF;
+
+  BEGIN
+    -- Trigger first: it depends on the function dropped in 1c.
+    IF v_has_trigger THEN
+      EXECUTE 'DROP TRIGGER trg_user_role_from_metadata ON auth.users';
+      RAISE NOTICE 'auth.users: dropped leftover trigger trg_user_role_from_metadata.';
+    END IF;
+    IF v_has_column THEN
+      EXECUTE 'ALTER TABLE auth.users DROP CONSTRAINT IF EXISTS auth_users_role_valid';
+      EXECUTE 'ALTER TABLE auth.users DROP COLUMN IF EXISTS role';
+      RAISE NOTICE
+        'auth.users: dropped the leftover role column — public.profiles.role is '
+        'the only copy of the role again.';
+    END IF;
+  EXCEPTION
+    WHEN insufficient_privilege THEN
+      RAISE WARNING
+        'auth.users: a leftover from the previous version of this migration is '
+        'still there but only its owner (supabase_auth_admin) can remove it, and '
+        'this session is `%`. It is inert — nothing in the app reads auth.users.role — '
+        'but it can show a stale role to any tool that sees auth columns. Remove '
+        'it as the table owner if you want it gone: '
+        'ALTER TABLE auth.users DROP COLUMN IF EXISTS role CASCADE;',
+        current_user;
+  END;
+END;
+$$;
+
+-- 1c. Helper functions last: a trigger we were not allowed to drop may still
+--     depend on one of them, so each gets its own guarded block — a refusal
+--     must neither fail the migration nor block the other function's removal.
+DO $$
+DECLARE
+  v_fn text;
+BEGIN
+  FOREACH v_fn IN ARRAY ARRAY[
+    'public.sync_user_role_from_profile()',
+    'public.set_user_role_from_metadata()'
+  ]
+  LOOP
+    BEGIN
+      EXECUTE format('DROP FUNCTION IF EXISTS %s', v_fn);
+    EXCEPTION
+      WHEN dependent_objects_still_exist OR insufficient_privilege THEN
+        RAISE WARNING
+          'public: kept % — a trigger on auth.users still depends on it and only '
+          'that table''s owner can drop the trigger. It is inert: no trigger on '
+          'public.profiles calls it and the app never does.', v_fn;
+    END;
+  END LOOP;
+END;
+$$;
 
 -- ----------------------------------------------------------------------------
--- 4. One-off backfill for accounts that predate the column.
---    (Local demo profile ids like 'user_stu_1' never match a uuid — the
---    join is a no-op for them.)
+-- 2. The dashboard-facing replacement: one row per account, role included.
 -- ----------------------------------------------------------------------------
-UPDATE auth.users u
-   SET role = p.role
-  FROM public.profiles p
- WHERE u.id::text = p.id
-   AND p.role IN ('student','parent','teacher','institution_admin')
-   AND u.role IS DISTINCT FROM p.role;
+
+-- security_invoker (never definer) so the view runs with the querying role's own
+-- grants + RLS: it can never widen what public.profiles itself allows, and it
+-- keeps Supabase advisor rule 0010_security_definer_view quiet — the same
+-- reasoning as 20260912100002_questions_safe_security_invoker.sql.
+--
+-- The REVOKEs are load-bearing, not decoration: Supabase's default privileges
+-- GRANT ALL on every new public relation to anon + authenticated, and this view
+-- carries every account's email — exactly the column 018 keeps out of every
+-- cross-row client read.
+DROP VIEW IF EXISTS public.user_roles;
+
+CREATE VIEW public.user_roles
+WITH (security_invoker = true)
+AS
+SELECT
+  p.id,
+  p.name,
+  p.email,
+  p.role,
+  p.account_type,
+  p.school_connect_id,
+  p.standard_class,
+  p.target_exam,
+  p.institution_id,
+  p.institution_name,
+  p.created_at
+FROM public.profiles p;
+
+REVOKE ALL    ON public.user_roles FROM PUBLIC;
+REVOKE ALL    ON public.user_roles FROM anon, authenticated;
+GRANT  SELECT ON public.user_roles TO service_role;
+
+COMMENT ON VIEW public.user_roles IS
+  'Operator directory: every account with its role, for the Supabase dashboard '
+  '(Table Editor > public > Views > user_roles) and the SQL editor. Read-only '
+  'mirror of public.profiles — auth.users cannot carry a column on hosted '
+  'Supabase (postgres does not own the auth schema). Change a role with the '
+  'service role: UPDATE public.profiles SET role = ''teacher'' WHERE id = ''<uid>''. '
+  'Not exposed to anon/authenticated: it carries email, which migration 018 '
+  'keeps out of cross-row client reads.';
 
 -- ----------------------------------------------------------------------------
--- 5. Privilege hygiene: the dashboard edit path is service-role only; the
---    client roles must not be able to touch auth.users at all. (No-op on a
---    stock project, where they already hold none of these — kept so a
---    mis-GRANTed setup can never grant a client self-promotion.)
+-- 3. Self-check — the runner's own output says whether this worked, instead of
+--    leaving it to someone re-reading the header in the SQL editor.
 -- ----------------------------------------------------------------------------
-REVOKE INSERT, UPDATE, DELETE ON auth.users FROM anon, authenticated;
+DO $$
+DECLARE
+  v_rows        int;
+  v_invoker     boolean;
+  v_client_leak boolean;
+BEGIN
+  EXECUTE 'SELECT count(*) FROM public.user_roles' INTO v_rows;
+  RAISE NOTICE 'public.user_roles: % account(s) readable by `%`.', v_rows, current_user;
+
+  SELECT coalesce((
+           SELECT array_to_string(c.reloptions, ',') LIKE '%security_invoker=true%'
+             FROM pg_class c
+             JOIN pg_namespace n ON n.oid = c.relnamespace
+            WHERE n.nspname = 'public' AND c.relname = 'user_roles'
+         ), false)
+    INTO v_invoker;
+  IF NOT v_invoker THEN
+    RAISE WARNING
+      'public.user_roles is NOT security_invoker — it would run with its owner''s '
+      'privileges and bypass the profiles column grants (018). Re-run section 2.';
+  END IF;
+
+  SELECT has_table_privilege('authenticated', 'public.user_roles', 'SELECT')
+      OR has_table_privilege('anon', 'public.user_roles', 'SELECT')
+    INTO v_client_leak;
+  IF v_client_leak THEN
+    RAISE WARNING
+      'public.user_roles is still SELECTable by a client role — it exposes every '
+      'account''s email. Re-run the REVOKEs in section 2.';
+  ELSE
+    RAISE NOTICE
+      'public.user_roles: anon/authenticated hold no SELECT (email stays server-side).';
+  END IF;
+END;
+$$;
 
 NOTIFY pgrst, 'reload schema';
 
 -- --------------------------------------------------------------------------
--- Verification (run by hand in the SQL editor after applying):
+-- WHERE TO LOOK IN THE DASHBOARD NOW
 --
---   SELECT email, role FROM auth.users ORDER BY created_at;
---   SELECT u.email, u.role, p.role
---     FROM auth.users u JOIN public.profiles p ON p.id = u.id::text
---    WHERE u.role IS DISTINCT FROM p.role;   -- expect: 0 rows
+--   Table Editor > public > Views > user_roles
+--       every account with its role — sortable, filterable, read-only.
+--   SQL editor
+--       SELECT * FROM public.user_roles ORDER BY created_at DESC;
+--       SELECT role, count(*) FROM public.user_roles GROUP BY role ORDER BY 2 DESC;
+--   Authentication > Users > <user>
+--       the sign-up role in User metadata (raw_user_meta_data->>'role').
+--       auth.users itself can NOT be given a column on hosted Supabase — that is
+--       the 42501 this migration was rewritten around.
 --
--- Dashboard: Authentication > Users > "All columns" dropdown -> tick "role".
+-- CHANGE A ROLE (operator, service role / SQL editor)
+--       UPDATE public.profiles SET role = 'teacher' WHERE id = '<uid>';
+--   The view picks it up immediately; 016/018 still stop any client from
+--   self-promoting to institution_admin.
 -- --------------------------------------------------------------------------
