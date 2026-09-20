@@ -31,6 +31,7 @@ export const TABLE_MAP = {
   testAttempts: 'test_attempts',
   syllabus: 'syllabus_chapters',
   dailyGoals: 'daily_goals',
+  preparation: 'preparation_records',
   bookmarks: 'bookmarks',
   channels: 'chat_channels',
   chatMessages: 'chat_messages',
@@ -177,7 +178,7 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'id', 'title', 'durationMinutes', 'totalMarks', 'targetExam', 'testType',
     'subject', 'chapter', 'year', 'questions', 'instructions', 'authorName',
     'authorId', 'institutionId', 'isPublic', 'difficulty', 'attemptsCount',
-    'avgScore', 'createdAt',
+    'avgScore', 'createdAt', 'seriesTitle', 'scheduledAt',
     // M1: the authoritative marking scheme (submit scores from these columns).
     'marksPerQuestion', 'negativeMarks',
   ],
@@ -202,6 +203,7 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'id', 'subject', 'name', 'standardClass', 'weightagePercent', 'topics',
     'status', 'isHighYield', 'formulaSheetAvailable', 'createdAt',
   ],
+  preparation: ['id', 'userId', 'kind', 'data', 'updatedAt'],
   dailyGoals: [
     'id', 'userId', 'date', 'title', 'targetCount', 'completedCount', 'unit',
     'isDone', 'category', 'createdAt',
@@ -1539,4 +1541,42 @@ export async function joinStudyGroup(code: string): Promise<import('../types').S
   const { data, error } = await supabase.rpc('join_study_group', { p_code: code });
   if (error || !data) throw new Error(error?.message || 'Could not join the group.');
   return dbToRow<import('../types').StudyGroup>(data);
+}
+
+/** Strict preparation transport: unlike legacy catalogue reads, a failed query
+ * must NOT masquerade as an empty account or silently drop unknown columns. */
+export async function readPreparationRows(userId: string): Promise<import('../lib/preparation').PrepRecord[]> {
+  const client = getSupabase();
+  if (!client || getStorageMode() !== 'supabase') throw new Error('Cloud database is not configured.');
+  const result: import('../lib/preparation').PrepRecord[] = [];
+  for (let page = 0; page < 100; page++) {
+    const {data, error} = await client.from('preparation_records')
+      .select('id,user_id,kind,data,updated_at').eq('user_id', userId).order('id')
+      .range(page * 1000, page * 1000 + 999);
+    if (error) {
+      recordCollectionError('preparation_records', error.message);
+      throw new Error('Preparation data could not be read. Check the database migration and your session.');
+    }
+    result.push(...(data || []).map(r => dbToRow<import('../lib/preparation').PrepRecord>(r)));
+    if ((data || []).length < 1000) { clearCollectionError('preparation_records'); return result; }
+  }
+  throw new Error('Preparation history is too large to load completely. No partial history was substituted.');
+}
+export async function writePreparationRows(rows: import('../lib/preparation').PrepRecord[]): Promise<{ok: boolean; rows?: import('../lib/preparation').PrepRecord[]; error?: string}> {
+  const client = getSupabase();
+  if (!client || getStorageMode() !== 'supabase') return {ok:false,error:'Cloud database is not configured.'};
+  const {data: session} = await client.auth.getSession();
+  const uid = session.session?.user.id;
+  if (!uid || rows.some(r => r.userId !== uid)) return {ok:false,error:'The active cloud session does not own these changes.'};
+  if (!rows.length) return {ok:true,rows:[]};
+  const {data, error} = await client.from('preparation_records').upsert(
+    rows.map(r => ({id:r.id,user_id:r.userId,kind:r.kind,data:r.data,updated_at:r.updatedAt})),
+    {onConflict:'id'},
+  ).select('id,user_id,kind,data,updated_at');
+  if (error || !data || data.length !== rows.length) {
+    recordCollectionError('preparation_records', error?.message || 'The server did not acknowledge every preparation record.');
+    return {ok:false,error:'Cloud save was not acknowledged. Your pending changes remain on this device.'};
+  }
+  clearCollectionError('preparation_records');
+  return {ok:true,rows:data.map(r => dbToRow<import('../lib/preparation').PrepRecord>(r))};
 }

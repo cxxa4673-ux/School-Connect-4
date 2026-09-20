@@ -1,6 +1,10 @@
 import { AccessibleDialog } from '../ui/AccessibleDialog';
 import React, { useEffect, useState, useSyncExternalStore } from 'react';
-import { getWriteStatus, getWriteVersion, subscribeWriteStatus } from '../../lib/writeStatus';
+import {
+  getWriteStatus,
+  getWriteVersion,
+  subscribeWriteStatus,
+} from '../../lib/writeStatus';
 import { useApp } from '../../context/AppContext';
 import { canSwitchRoles } from '../../lib/config';
 import { isDevPanelEnabled } from '../../lib/devPanel';
@@ -54,19 +58,43 @@ import { displayError } from '../../lib/userFacingError';
 import { copyText } from '../../lib/clipboard';
 import { forViewer } from '../../lib/userFacingError';
 
-const SUBJECT_OPTIONS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+const SUBJECT_OPTIONS: SubjectName[] = [
+  'Physics',
+  'Chemistry',
+  'Mathematics',
+  'Biology',
+];
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
-const RELATIONSHIPS: ParentRelationship[] = ['Father', 'Mother', 'Guardian', 'Sibling', 'Other'];
-const DESIGNATIONS = ['Principal', 'Director', 'Coordinator', 'Administrator', 'Owner'];
+const RELATIONSHIPS: ParentRelationship[] = [
+  'Father',
+  'Mother',
+  'Guardian',
+  'Sibling',
+  'Other',
+];
+const DESIGNATIONS = [
+  'Principal',
+  'Director',
+  'Coordinator',
+  'Administrator',
+  'Owner',
+];
 // Attempt years roll forward from the CURRENT year — a fixed list starting at
 // 2026 would go stale (and even offer past years) as time passes.
-const ATTEMPT_YEARS = Array.from({ length: 5 }, (_, i) => String(new Date().getFullYear() + i));
-const INSTITUTION_TYPES: Institution['type'][] = ['School', 'Coaching Institute', 'Tuition Center'];
+const ATTEMPT_YEARS = Array.from({ length: 5 }, (_, i) =>
+  String(new Date().getFullYear() + i),
+);
+const INSTITUTION_TYPES: Institution['type'][] = [
+  'School',
+  'Coaching Institute',
+  'Tuition Center',
+];
 
 /** `SC-INS-1234` — the shape every institution ID is issued in. */
 const INSTITUTION_ID_RE = /^SC-INS-\d{3,6}$/i;
 
-const labelCls = 'block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1';
+const labelCls =
+  'block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1';
 const inputCls =
   'w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-blue-500';
 
@@ -79,7 +107,7 @@ export const ProfileModal: React.FC = () => {
     institution,
     updateInstitution,
     deleteCurrentUserData,
-    exams,
+    availableExams,
     classes,
     testAttempts,
     dailyGoals,
@@ -104,7 +132,9 @@ export const ProfileModal: React.FC = () => {
   const [linkSuccess, setLinkSuccess] = useState(false);
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   // Verification method the user picked for the deletion proof.
-  const [deleteMethod, setDeleteMethod] = useState<'' | 'password' | 'email' | 'phone'>('');
+  const [deleteMethod, setDeleteMethod] = useState<
+    '' | 'password' | 'email' | 'phone'
+  >('');
   const [deletePassword, setDeletePassword] = useState('');
   const [deleteCode, setDeleteCode] = useState('');
   const [deleteCodeSent, setDeleteCodeSent] = useState(false);
@@ -165,7 +195,11 @@ export const ProfileModal: React.FC = () => {
     setLinkBusy(false);
     if (res.ok && res.user) {
       updateUserProfile({ email: res.user.email, phone: res.user.phone });
-      setLinkOk(linkKind === 'email' ? 'Email address added to your profile.' : 'Mobile number added to your profile.');
+      setLinkOk(
+        linkKind === 'email'
+          ? 'Email address added to your profile.'
+          : 'Mobile number added to your profile.',
+      );
       setLinkKind('');
     } else {
       setLinkErr(res.error || 'Verification failed.');
@@ -180,14 +214,22 @@ export const ProfileModal: React.FC = () => {
   const [savedInstitution, setSavedInstitution] = useState(false);
   // Real file upload for the institution logo/banner (M9): until this existed
   // the only way to set a logo was pasting an external URL by hand.
-  const [uploadBusy, setUploadBusy] = useState<'' | 'logo' | 'banner' | 'avatar'>('');
-  const [avatarMsg, setAvatarMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const [uploadMsg, setUploadMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [uploadBusy, setUploadBusy] = useState<
+    '' | 'logo' | 'banner' | 'avatar'
+  >('');
+  const [avatarMsg, setAvatarMsg] = useState<{
+    ok: boolean;
+    text: string;
+  } | null>(null);
+  const [uploadMsg, setUploadMsg] = useState<{
+    ok: boolean;
+    text: string;
+  } | null>(null);
   /** Validation error that blocks a save — a silent no-op is worse than a message. */
   const [editError, setEditError] = useState<string | null>(null);
   const handleBrandImageUpload = async (
     field: 'logo' | 'banner',
-    file: File | null | undefined
+    file: File | null | undefined,
   ) => {
     if (!file) return;
     setUploadBusy(field);
@@ -208,7 +250,10 @@ export const ProfileModal: React.FC = () => {
       // displayError() shows it only when the dev panel is open.
       setUploadMsg({
         ok: false,
-        text: displayError((err as Error)?.message, 'Upload failed. Please try again.'),
+        text: displayError(
+          (err as Error)?.message,
+          'Upload failed. Please try again.',
+        ),
       });
     } finally {
       setUploadBusy('');
@@ -229,36 +274,68 @@ export const ProfileModal: React.FC = () => {
         return;
       }
       setDraft((p) => ({ ...p, avatar: res.url as string }));
-      setAvatarMsg({ ok: true, text: 'Photo attached — press Save to keep it.' });
+      setAvatarMsg({
+        ok: true,
+        text: 'Photo attached — press Save to keep it.',
+      });
     } catch (err) {
       setAvatarMsg({
         ok: false,
-        text: displayError((err as Error)?.message, 'Upload failed. Please try again.'),
+        text: displayError(
+          (err as Error)?.message,
+          'Upload failed. Please try again.',
+        ),
       });
     } finally {
       setUploadBusy('');
     }
   };
-  const [savedVersions, setSavedVersions] = useState({ profile: 0, institution: 0 });
+  const [savedVersions, setSavedVersions] = useState({
+    profile: 0,
+    institution: 0,
+  });
   const editBase = React.useRef({ profile: currentUser, institution });
   // Send only fields edited in this form: a live contact/link update must not
   // be overwritten by an older full-profile draft.
   const changedFields = <T extends object>(draft: T, base: T): Partial<T> =>
-    Object.fromEntries(Object.entries(draft).filter(([key, value]) =>
-      JSON.stringify(value) !== JSON.stringify(base[key as keyof T]))) as Partial<T>;
-  const profileSync = useSyncExternalStore(subscribeWriteStatus, () => getWriteStatus(`currentUser:${currentUser.id}`));
-  const institutionSync = useSyncExternalStore(subscribeWriteStatus, () => getWriteStatus(`institution:${institution.id}`));
-  const dirty = JSON.stringify(draft) !== JSON.stringify(editBase.current.profile) ||
-    (currentUser.role === 'institution_admin' && JSON.stringify(instDraft) !== JSON.stringify(editBase.current.institution));
-  const freshProfileSync = getWriteVersion(`currentUser:${currentUser.id}`) > savedVersions.profile ? profileSync : 'unconfirmed';
-  const freshInstitutionSync = getWriteVersion(`institution:${institution.id}`) > savedVersions.institution ? institutionSync : 'unconfirmed';
-  const statuses = savedInstitution ? [freshProfileSync, freshInstitutionSync] : [freshProfileSync];
-  const saveMessage = getStorageMode() === 'local'
-    ? 'Profile updated on this device. Cloud sync is not enabled.'
-    : statuses.includes('error') ? 'Profile updated here, but cloud sync failed. Please retry.'
-    : statuses.includes('syncing') ? 'Profile updated here. Syncing to cloud…'
-    : statuses.every((s) => s === 'synced') ? 'Changes saved to cloud.'
-    : 'Profile updated here. Cloud sync is not confirmed yet.';
+    Object.fromEntries(
+      Object.entries(draft).filter(
+        ([key, value]) =>
+          JSON.stringify(value) !== JSON.stringify(base[key as keyof T]),
+      ),
+    ) as Partial<T>;
+  const profileSync = useSyncExternalStore(subscribeWriteStatus, () =>
+    getWriteStatus(`currentUser:${currentUser.id}`),
+  );
+  const institutionSync = useSyncExternalStore(subscribeWriteStatus, () =>
+    getWriteStatus(`institution:${institution.id}`),
+  );
+  const dirty =
+    JSON.stringify(draft) !== JSON.stringify(editBase.current.profile) ||
+    (currentUser.role === 'institution_admin' &&
+      JSON.stringify(instDraft) !==
+        JSON.stringify(editBase.current.institution));
+  const freshProfileSync =
+    getWriteVersion(`currentUser:${currentUser.id}`) > savedVersions.profile
+      ? profileSync
+      : 'unconfirmed';
+  const freshInstitutionSync =
+    getWriteVersion(`institution:${institution.id}`) > savedVersions.institution
+      ? institutionSync
+      : 'unconfirmed';
+  const statuses = savedInstitution
+    ? [freshProfileSync, freshInstitutionSync]
+    : [freshProfileSync];
+  const saveMessage =
+    getStorageMode() === 'local'
+      ? 'Profile updated on this device. Cloud sync is not enabled.'
+      : statuses.includes('error')
+        ? 'Profile updated here, but cloud sync failed. Please retry.'
+        : statuses.includes('syncing')
+          ? 'Profile updated here. Syncing to cloud…'
+          : statuses.every((s) => s === 'synced')
+            ? 'Changes saved to cloud.'
+            : 'Profile updated here. Cloud sync is not confirmed yet.';
 
   // Re-seed the drafts whenever the modal opens, so a stale draft from a
   // previous open never overwrites newer state.
@@ -274,7 +351,8 @@ export const ProfileModal: React.FC = () => {
   useEffect(() => {
     if (!isEditing) {
       editBase.current = { profile: currentUser, institution };
-      setDraft(currentUser); setInstDraft(institution);
+      setDraft(currentUser);
+      setInstDraft(institution);
     }
   }, [currentUser, institution, isEditing]);
 
@@ -287,7 +365,10 @@ export const ProfileModal: React.FC = () => {
   /** Student academic snapshot, from this user's own attempts only. */
   const academics = React.useMemo(() => {
     const scored = testAttempts.filter((a) => (a.totalQuestions || 0) > 0);
-    const attempted = scored.reduce((n, a) => n + (a.attemptedQuestions || 0), 0);
+    const attempted = scored.reduce(
+      (n, a) => n + (a.attemptedQuestions || 0),
+      0,
+    );
     const correct = scored.reduce((n, a) => n + (a.correctAnswers || 0), 0);
     const percentiles = scored
       .map((a) => Number(a.percentile))
@@ -305,7 +386,7 @@ export const ProfileModal: React.FC = () => {
   /** Teacher marketplace footprint, from items they authored. */
   const marketplace = React.useMemo(() => {
     const mine = marketplaceItems.filter(
-      (m) => m.authorId === currentUser.id || m.authorName === currentUser.name
+      (m) => m.authorId === currentUser.id || m.authorName === currentUser.name,
     );
     return {
       uploaded: mine.length,
@@ -323,12 +404,17 @@ export const ProfileModal: React.FC = () => {
   // the parent couldn't tell them apart. Resolve the server-stamped accept
   // name; unknown stays the code (never an invented name).
   const childNameFor = (code: string): string => {
-    const clean = String(code || '').trim().toUpperCase();
-    const fromLink = (currentUser.sentChildRequests || []).find(
-      (r) =>
-        String(r.studentSchoolConnectId || r.childId || '').trim().toUpperCase() === clean &&
-        r.status === 'accepted'
-    )?.childName?.trim();
+    const clean = String(code || '')
+      .trim()
+      .toUpperCase();
+    const fromLink = (currentUser.sentChildRequests || [])
+      .find(
+        (r) =>
+          String(r.studentSchoolConnectId || r.childId || '')
+            .trim()
+            .toUpperCase() === clean && r.status === 'accepted',
+      )
+      ?.childName?.trim();
     return fromLink || clean;
   };
 
@@ -365,7 +451,10 @@ export const ProfileModal: React.FC = () => {
   const validateInstitutionDraft = (): string | null => {
     // Only the fields this save actually touches are checked: saving a banner
     // during setup must not be blocked because the school has no name yet.
-    const changed = changedFields(instDraft, editBase.current.institution) as Partial<Institution>;
+    const changed = changedFields(
+      instDraft,
+      editBase.current.institution,
+    ) as Partial<Institution>;
     if ('contactEmail' in changed) {
       const email = (instDraft.contactEmail || '').trim();
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
@@ -418,7 +507,10 @@ export const ProfileModal: React.FC = () => {
       setPhoneError('');
     }
 
-    const institutionChanged = isAdmin && JSON.stringify(instDraft) !== JSON.stringify(editBase.current.institution);
+    const institutionChanged =
+      isAdmin &&
+      JSON.stringify(instDraft) !==
+        JSON.stringify(editBase.current.institution);
     if (institutionChanged) {
       const problem = validateInstitutionDraft();
       if (problem) {
@@ -428,9 +520,13 @@ export const ProfileModal: React.FC = () => {
     }
     setEditError(null);
     setSavedInstitution(institutionChanged);
-    setSavedVersions({ profile: getWriteVersion(`currentUser:${currentUser.id}`), institution: getWriteVersion(`institution:${institution.id}`) });
+    setSavedVersions({
+      profile: getWriteVersion(`currentUser:${currentUser.id}`),
+      institution: getWriteVersion(`institution:${institution.id}`),
+    });
     updateUserProfile(changedFields(draft, editBase.current.profile));
-    if (institutionChanged) updateInstitution(changedFields(instDraft, editBase.current.institution));
+    if (institutionChanged)
+      updateInstitution(changedFields(instDraft, editBase.current.institution));
     setIsEditing(false);
     setSavedFlash(true);
   };
@@ -446,7 +542,9 @@ export const ProfileModal: React.FC = () => {
     setLinkError('');
     const code = instCodeInput.trim().toUpperCase();
     if (!INSTITUTION_ID_RE.test(code)) {
-      setLinkError('That does not look like a School-Connect institution ID (format: SC-INS-1234).');
+      setLinkError(
+        'That does not look like a School-Connect institution ID (format: SC-INS-1234).',
+      );
       return;
     }
     updateUserProfile({ institutionId: code });
@@ -505,7 +603,9 @@ export const ProfileModal: React.FC = () => {
       // real exception, a visitor gets clean copy (rawErrorRender.test.tsx pins
       // this — raw exception text must never reach the UI).
       const why = (err as Error)?.message || String(err);
-      setPwError(forViewer(why, 'Could not update the password. Please try again.'));
+      setPwError(
+        forViewer(why, 'Could not update the password. Please try again.'),
+      );
     } finally {
       setPwLoading(false);
     }
@@ -534,13 +634,18 @@ export const ProfileModal: React.FC = () => {
   /** Send the 6-digit deletion OTP to the account's own email/phone. */
   const handleSendDeleteCode = async () => {
     if (deleteMethod !== 'email' && deleteMethod !== 'phone') return;
-    const contact = deleteMethod === 'email' ? currentUser.email || '' : currentUser.phone || '';
+    const contact =
+      deleteMethod === 'email'
+        ? currentUser.email || ''
+        : currentUser.phone || '';
     setDeleteSending(true);
     setDeleteError('');
     try {
       const res = await sendDeleteAccountCode(contact, deleteMethod);
       if (!res.ok) {
-        setDeleteError(res.error || 'Could not send the code. Please try again.');
+        setDeleteError(
+          res.error || 'Could not send the code. Please try again.',
+        );
         return;
       }
       setDeleteCodeSent(true);
@@ -559,13 +664,19 @@ export const ProfileModal: React.FC = () => {
           setDeleteError('Please enter your current password.');
           return;
         }
-        const result = await deleteCurrentUserData({ kind: 'password', password: deletePassword });
+        const result = await deleteCurrentUserData({
+          kind: 'password',
+          password: deletePassword,
+        });
         if (!result.ok) {
           setDeleteError(result.error || 'Could not verify. Please try again.');
           return;
         }
       } else if (deleteMethod === 'email' || deleteMethod === 'phone') {
-        const contact = deleteMethod === 'email' ? currentUser.email || '' : currentUser.phone || '';
+        const contact =
+          deleteMethod === 'email'
+            ? currentUser.email || ''
+            : currentUser.phone || '';
         if (deleteCode.trim().length !== 6) {
           setDeleteError('Enter the 6-digit code first.');
           return;
@@ -598,7 +709,8 @@ export const ProfileModal: React.FC = () => {
   // one; local mode only when a digest actually exists).
   const canEmailOtp = Boolean(currentUser.email);
   const canPhoneOtp = Boolean(currentUser.phone);
-  const canPassword = getStorageMode() === 'supabase' ? true : localAccountHasPassword();
+  const canPassword =
+    getStorageMode() === 'supabase' ? true : localAccountHasPassword();
   const hasAnyDeleteMethod = canEmailOtp || canPhoneOtp || canPassword;
 
   const maskEmail = (email: string) => {
@@ -611,10 +723,22 @@ export const ProfileModal: React.FC = () => {
     return digits.length > 4 ? `******${digits.slice(-4)}` : phone;
   };
 
-  const roleMeta: Record<UserProfile['role'], { icon: React.ReactNode; title: string }> = {
-    student: { icon: <GraduationCap className="w-4 h-4 text-blue-400" />, title: 'Student Details' },
-    parent: { icon: <Users className="w-4 h-4 text-emerald-400" />, title: 'Parent Details' },
-    teacher: { icon: <BookOpen className="w-4 h-4 text-violet-400" />, title: 'Teacher Details' },
+  const roleMeta: Record<
+    UserProfile['role'],
+    { icon: React.ReactNode; title: string }
+  > = {
+    student: {
+      icon: <GraduationCap className="w-4 h-4 text-blue-400" />,
+      title: 'Student Details',
+    },
+    parent: {
+      icon: <Users className="w-4 h-4 text-emerald-400" />,
+      title: 'Parent Details',
+    },
+    teacher: {
+      icon: <BookOpen className="w-4 h-4 text-violet-400" />,
+      title: 'Teacher Details',
+    },
     institution_admin: {
       icon: <Landmark className="w-4 h-4 text-amber-400" />,
       title: 'Administrator Details',
@@ -623,12 +747,19 @@ export const ProfileModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 select-none overflow-y-auto">
-      <AccessibleDialog aria-label="My School-Connect Profile" onClose={() => setIsProfileModalOpen(false)} dismissible={!(deleteLoading || deleteSending || pwLoading || linkBusy)} className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-5 shadow-2xl animate-scaleUp my-auto">
+      <AccessibleDialog
+        aria-label="My School-Connect Profile"
+        onClose={() => setIsProfileModalOpen(false)}
+        dismissible={!(deleteLoading || deleteSending || pwLoading || linkBusy)}
+        className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-5 shadow-2xl animate-scaleUp my-auto"
+      >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-3">
           <div className="flex items-center gap-2">
             <User className="w-5 h-5 text-blue-400" />
-            <h2 className="text-sm font-bold text-white">My School-Connect Profile</h2>
+            <h2 className="text-sm font-bold text-white">
+              My School-Connect Profile
+            </h2>
           </div>
           <button
             onClick={() => setIsProfileModalOpen(false)}
@@ -647,7 +778,9 @@ export const ProfileModal: React.FC = () => {
             className="w-14 h-14 rounded-full object-cover border-2 border-blue-500/50"
           />
           <div className="flex-1 min-w-0">
-            <h3 className="text-base font-bold text-white truncate">{currentUser.name}</h3>
+            <h3 className="text-base font-bold text-white truncate">
+              {currentUser.name}
+            </h3>
             <span className="text-xs text-blue-400 font-semibold capitalize block">
               {currentUser.role.replace('_', ' ')}
             </span>
@@ -660,7 +793,9 @@ export const ProfileModal: React.FC = () => {
                 {currentUser.email}
               </a>
             ) : (
-              <span className="text-[11px] text-slate-500 font-mono truncate block">No email added</span>
+              <span className="text-[11px] text-slate-500 font-mono truncate block">
+                No email added
+              </span>
             )}
           </div>
           {!isEditing && (
@@ -678,7 +813,13 @@ export const ProfileModal: React.FC = () => {
         {/* Unique School-Connect ID Display & Copy */}
         <div className="p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/40 space-y-1.5">
           <span className="text-[10px] font-bold text-blue-300 uppercase tracking-wider block">
-            Your Unique School-Connect ID{role === 'parent' ? ' (linking uses your CHILD’s Student ID, not this one)' : role === 'teacher' ? ' (share with your institution)' : ' (Share with Parents / Coaching)'}:
+            Your Unique School-Connect ID
+            {role === 'parent'
+              ? ' (linking uses your CHILD’s Student ID, not this one)'
+              : role === 'teacher'
+                ? ' (share with your institution)'
+                : ' (Share with Parents / Coaching)'}
+            :
           </span>
           <div className="flex items-center justify-between bg-slate-900 p-2 rounded-lg border border-slate-700">
             <span className="font-mono font-bold text-sm text-emerald-400 tracking-wider">
@@ -688,7 +829,11 @@ export const ProfileModal: React.FC = () => {
               onClick={handleCopyId}
               className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold transition"
             >
-              {copied ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? (
+                <CheckCircle2 className="w-3.5 h-3.5" />
+              ) : (
+                <Copy className="w-3.5 h-3.5" />
+              )}
               <span>{copied ? 'Copied!' : 'Copy ID'}</span>
             </button>
           </div>
@@ -707,7 +852,9 @@ export const ProfileModal: React.FC = () => {
             <div>
               <span className={labelCls}>Email</span>
               {currentUser.email ? (
-                <p className="text-slate-200 font-mono truncate">{currentUser.email}</p>
+                <p className="text-slate-200 font-mono truncate">
+                  {currentUser.email}
+                </p>
               ) : (
                 <p className="text-slate-500">Not added yet</p>
               )}
@@ -715,7 +862,9 @@ export const ProfileModal: React.FC = () => {
             <div>
               <span className={labelCls}>Mobile</span>
               {currentUser.phone ? (
-                <p className="text-slate-200 font-mono truncate">{currentUser.phone}</p>
+                <p className="text-slate-200 font-mono truncate">
+                  {currentUser.phone}
+                </p>
               ) : (
                 <p className="text-slate-500">Not added yet</p>
               )}
@@ -730,9 +879,9 @@ export const ProfileModal: React.FC = () => {
               the reason, and point at what this section does allow. */}
           {currentUser.email && !linkKind && (
             <p className="text-[10px] text-slate-500 leading-relaxed">
-              Your email is your sign-in identifier, so it cannot be edited here. A mobile number
-              or an email you have not added yet can be linked below and verified with a 6-digit
-              code.
+              Your email is your sign-in identifier, so it cannot be edited
+              here. A mobile number or an email you have not added yet can be
+              linked below and verified with a 6-digit code.
             </p>
           )}
 
@@ -791,9 +940,17 @@ export const ProfileModal: React.FC = () => {
               {linkStage === 'value' ? (
                 <div className="flex gap-2">
                   <input
-                    aria-label={linkKind === 'email' ? 'Email to add' : 'Mobile number to add'}
+                    aria-label={
+                      linkKind === 'email'
+                        ? 'Email to add'
+                        : 'Mobile number to add'
+                    }
                     type="text"
-                    placeholder={linkKind === 'email' ? 'you@school.edu' : '+91 98765 43210'}
+                    placeholder={
+                      linkKind === 'email'
+                        ? 'you@school.edu'
+                        : '+91 98765 43210'
+                    }
                     value={linkValue}
                     onChange={(e) => setLinkValue(e.target.value)}
                     className={inputCls}
@@ -816,7 +973,9 @@ export const ProfileModal: React.FC = () => {
                     maxLength={6}
                     placeholder="6-digit code"
                     value={linkCode}
-                    onChange={(e) => setLinkCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    onChange={(e) =>
+                      setLinkCode(e.target.value.replace(/\D/g, '').slice(0, 6))
+                    }
                     className={`${inputCls} font-mono tracking-[0.3em] text-center`}
                   />
                   <button
@@ -854,217 +1013,304 @@ export const ProfileModal: React.FC = () => {
               {roleMeta[role].icon}
               <span>{roleMeta[role].title}</span>
             </div>
-
           </div>
 
           {savedFlash && !isEditing && (
-            <div role="status" aria-live="polite" className="text-xs text-slate-300 space-y-2">
+            <div
+              role="status"
+              aria-live="polite"
+              className="text-xs text-slate-300 space-y-2"
+            >
               <p>{saveMessage}</p>
-              {getStorageMode() === 'supabase' && statuses.includes('error') && (
-                <button type="button" onClick={() => { updateUserProfile({}); if (savedInstitution) updateInstitution({}); }}
-                  className="px-3 py-1.5 rounded bg-slate-800 text-blue-300">Retry cloud sync</button>
-              )}
+              {getStorageMode() === 'supabase' &&
+                statuses.includes('error') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      updateUserProfile({});
+                      if (savedInstitution) updateInstitution({});
+                    }}
+                    className="px-3 py-1.5 rounded bg-slate-800 text-blue-300"
+                  >
+                    Retry cloud sync
+                  </button>
+                )}
             </div>
           )}
           {!isEditing ? (
             /* ---- Read view ---- */
             <>
-            <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs">
-              <ReadOnlyField label="Phone" value={currentUser.phone} />
-              <ReadOnlyField label="City" value={currentUser.city} />
-              {/* FIX(m11): blood group is a student/parent field — asking a
+              <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs">
+                <ReadOnlyField label="Phone" value={currentUser.phone} />
+                <ReadOnlyField label="City" value={currentUser.city} />
+                {/* FIX(m11): blood group is a student/parent field — asking a
                   teacher or an institution admin for it is meaningless. */}
-              {(role === 'student' || role === 'parent') && (
-                <ReadOnlyField label="Blood Group" value={currentUser.bloodGroup} />
-              )}
-
-              {role === 'student' && (
-                <>
-                  <ReadOnlyField label="Target Exam" value={currentUser.targetExam} />
-                  <ReadOnlyField label="Class" value={currentUser.standardClass} />
-                  <ReadOnlyField label="Attempt Year" value={currentUser.attemptYear} />
-                </>
-              )}
-
-              {isParent && (
-                <>
-                  <ReadOnlyField label="Relationship" value={currentUser.relationship} />
+                {(role === 'student' || role === 'parent') && (
                   <ReadOnlyField
-                    label="Linked Children"
-                    value={
-                      currentUser.linkedChildIds?.length
-                        ? `${currentUser.linkedChildIds.length} linked`
-                        : undefined
-                    }
+                    label="Blood Group"
+                    value={currentUser.bloodGroup}
                   />
-                </>
-              )}
+                )}
 
-              {isTeacher && (
-                <>
-                  <ReadOnlyField
-                    label="Subjects"
-                    value={
-                      currentUser.subjects?.length
-                        ? currentUser.subjects.join(', ')
-                        : currentUser.subject
-                    }
-                  />
-                  <ReadOnlyField label="Experience" value={currentUser.experience} />
-                  <ReadOnlyField label="Department" value={currentUser.department} />
-                  <ReadOnlyField label="Qualifications" value={currentUser.qualifications} />
-                  {currentUser.bio && (
-                    <div className="col-span-2">
-                      <span className={labelCls}>Bio</span>
-                      <p className="text-slate-300 leading-relaxed">{currentUser.bio}</p>
-                    </div>
-                  )}
-                </>
-              )}
+                {role === 'student' && (
+                  <>
+                    <ReadOnlyField
+                      label="Target Exam"
+                      value={currentUser.targetExam}
+                    />
+                    <ReadOnlyField
+                      label="Class"
+                      value={currentUser.standardClass}
+                    />
+                    <ReadOnlyField
+                      label="Attempt Year"
+                      value={currentUser.attemptYear}
+                    />
+                  </>
+                )}
 
-              {isAdmin && (
-                <>
-                  <ReadOnlyField label="Designation" value={currentUser.designation} />
-                  <ReadOnlyField label="Institution" value={institution?.name || undefined} />
-                  <ReadOnlyField label="Type" value={institution?.type} />
-                  <ReadOnlyField label="Established" value={institution?.establishedYear?.toString()} />
-                  <ReadOnlyField
-                    label="Students"
-                    value={institution?.totalStudents?.toString() ?? undefined}
-                  />
-                  <ReadOnlyField label="Batches" value={institution?.batches?.length?.toString()} />
-                </>
-              )}
-            </div>
+                {isParent && (
+                  <>
+                    <ReadOnlyField
+                      label="Relationship"
+                      value={currentUser.relationship}
+                    />
+                    <ReadOnlyField
+                      label="Linked Children"
+                      value={
+                        currentUser.linkedChildIds?.length
+                          ? `${currentUser.linkedChildIds.length} linked`
+                          : undefined
+                      }
+                    />
+                  </>
+                )}
 
-            {/* ---- Derived, read-only summaries ---- */}
-            <div className="mt-3 space-y-3">
-              {role === 'student' && (
-                <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                  <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
-                    Academic Snapshot
-                  </h4>
-                  <div className="grid grid-cols-3 gap-2 text-center">
-                    <div className="rounded-lg bg-slate-950/60 py-2">
-                      <div className="text-lg font-bold text-white">
-                        {academics.accuracy === null ? '—' : `${academics.accuracy}%`}
+                {isTeacher && (
+                  <>
+                    <ReadOnlyField
+                      label="Subjects"
+                      value={
+                        currentUser.subjects?.length
+                          ? currentUser.subjects.join(', ')
+                          : currentUser.subject
+                      }
+                    />
+                    <ReadOnlyField
+                      label="Experience"
+                      value={currentUser.experience}
+                    />
+                    <ReadOnlyField
+                      label="Department"
+                      value={currentUser.department}
+                    />
+                    <ReadOnlyField
+                      label="Qualifications"
+                      value={currentUser.qualifications}
+                    />
+                    {currentUser.bio && (
+                      <div className="col-span-2">
+                        <span className={labelCls}>Bio</span>
+                        <p className="text-slate-300 leading-relaxed">
+                          {currentUser.bio}
+                        </p>
                       </div>
-                      <div className="text-[10px] text-slate-500">Accuracy</div>
-                    </div>
-                    <div className="rounded-lg bg-slate-950/60 py-2">
-                      <div className="text-lg font-bold text-white">{academics.testsTaken}</div>
-                      <div className="text-[10px] text-slate-500">Tests</div>
-                    </div>
-                    <div className="rounded-lg bg-slate-950/60 py-2">
-                      <div className="text-lg font-bold text-white">
-                        {academics.bestPercentile === null ? '—' : academics.bestPercentile}
-                      </div>
-                      <div className="text-[10px] text-slate-500">Best %ile</div>
-                    </div>
-                  </div>
-                  <p className="mt-2 text-[10px] text-slate-500">
-                    Computed from your own attempts — nothing here is seeded or shared.
-                  </p>
-                </section>
-              )}
+                    )}
+                  </>
+                )}
 
-              {role === 'student' && (
-                <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                  <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                    Today&apos;s Goals
-                  </h4>
-                  {goalsToday.length === 0 ? (
-                    <p className="text-xs text-slate-500">No goals set for today.</p>
-                  ) : (
-                    <div className="space-y-1.5">
-                      {goalsToday.map((g) => (
-                        <div key={g.id} className="flex items-center gap-2 text-xs">
-                          <span
-                            className={`h-1.5 w-1.5 rounded-full shrink-0 ${
-                              g.isDone ? 'bg-emerald-400' : 'bg-slate-600'
-                            }`}
-                          />
-                          <span className={g.isDone ? 'text-slate-500 line-through' : 'text-slate-300'}>
-                            {g.title}
-                          </span>
-                        </div>
-                      ))}
-                      <p className="pt-1 text-[10px] text-slate-500">
-                        {goalsToday.filter((g) => g.isDone).length}/{goalsToday.length} done today
-                      </p>
-                    </div>
-                  )}
-                </section>
-              )}
-
-              {isParent && (
-                <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                  <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
-                    Linked Children
-                  </h4>
-                  {!currentUser.linkedChildIds?.length ? (
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs text-slate-500">
-                        No linked children yet. Send a request with the child&apos;s School-Connect ID.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIsProfileModalOpen(false);
-                          setCurrentView('parent-link');
-                        }}
-                        className="shrink-0 rounded-md border border-emerald-500/40 px-2 py-1 text-[10px] font-semibold text-emerald-300 hover:bg-emerald-500/10"
-                      >
-                        Link a child
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="space-y-2">
-                      {currentUser.linkedChildIds.map((childId) => (
-                        <div
-                          key={childId}
-                          className="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 p-2.5"
-                        >
-                          <div className="min-w-0">
-                            <div className="truncate text-xs font-semibold text-white">
-                              {childNameFor(childId)}
-                            </div>
-                            <div className="truncate text-[10px] text-slate-500 font-mono">{childId}</div>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setIsProfileModalOpen(false);
-                              setCurrentView('parent-reports');
-                            }}
-                            className="shrink-0 rounded-md border border-blue-500/40 px-2 py-1 text-[10px] font-semibold text-blue-300 hover:bg-blue-500/10"
-                          >
-                            View Full Report
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </section>
-              )}
-
-              {isTeacher && (
-                <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                  <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
-                    Affiliation &amp; Marketplace
-                  </h4>
-                  <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
+                {isAdmin && (
+                  <>
+                    <ReadOnlyField
+                      label="Designation"
+                      value={currentUser.designation}
+                    />
                     <ReadOnlyField
                       label="Institution"
-                      value={currentUser.institutionName || 'Independent'}
+                      value={institution?.name || undefined}
                     />
-                    <ReadOnlyField label="Availability" value={currentUser.availability} />
-                    <ReadOnlyField label="Resources Uploaded" value={String(marketplace.uploaded)} />
-                    <ReadOnlyField label="Total Downloads" value={String(marketplace.downloads)} />
-                  </div>
-                </section>
-              )}
-            </div>
+                    <ReadOnlyField label="Type" value={institution?.type} />
+                    <ReadOnlyField
+                      label="Established"
+                      value={institution?.establishedYear?.toString()}
+                    />
+                    <ReadOnlyField
+                      label="Students"
+                      value={
+                        institution?.totalStudents?.toString() ?? undefined
+                      }
+                    />
+                    <ReadOnlyField
+                      label="Batches"
+                      value={institution?.batches?.length?.toString()}
+                    />
+                  </>
+                )}
+              </div>
+
+              {/* ---- Derived, read-only summaries ---- */}
+              <div className="mt-3 space-y-3">
+                {role === 'student' && (
+                  <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                    <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                      Academic Snapshot
+                    </h4>
+                    <div className="grid grid-cols-3 gap-2 text-center">
+                      <div className="rounded-lg bg-slate-950/60 py-2">
+                        <div className="text-lg font-bold text-white">
+                          {academics.accuracy === null
+                            ? '—'
+                            : `${academics.accuracy}%`}
+                        </div>
+                        <div className="text-[10px] text-slate-500">
+                          Accuracy
+                        </div>
+                      </div>
+                      <div className="rounded-lg bg-slate-950/60 py-2">
+                        <div className="text-lg font-bold text-white">
+                          {academics.testsTaken}
+                        </div>
+                        <div className="text-[10px] text-slate-500">Tests</div>
+                      </div>
+                      <div className="rounded-lg bg-slate-950/60 py-2">
+                        <div className="text-lg font-bold text-white">
+                          {academics.bestPercentile === null
+                            ? '—'
+                            : academics.bestPercentile}
+                        </div>
+                        <div className="text-[10px] text-slate-500">
+                          Best %ile
+                        </div>
+                      </div>
+                    </div>
+                    <p className="mt-2 text-[10px] text-slate-500">
+                      Computed from your own attempts — nothing here is seeded
+                      or shared.
+                    </p>
+                  </section>
+                )}
+
+                {role === 'student' && (
+                  <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                    <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                      Today&apos;s Goals
+                    </h4>
+                    {goalsToday.length === 0 ? (
+                      <p className="text-xs text-slate-500">
+                        No goals set for today.
+                      </p>
+                    ) : (
+                      <div className="space-y-1.5">
+                        {goalsToday.map((g) => (
+                          <div
+                            key={g.id}
+                            className="flex items-center gap-2 text-xs"
+                          >
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full shrink-0 ${
+                                g.isDone ? 'bg-emerald-400' : 'bg-slate-600'
+                              }`}
+                            />
+                            <span
+                              className={
+                                g.isDone
+                                  ? 'text-slate-500 line-through'
+                                  : 'text-slate-300'
+                              }
+                            >
+                              {g.title}
+                            </span>
+                          </div>
+                        ))}
+                        <p className="pt-1 text-[10px] text-slate-500">
+                          {goalsToday.filter((g) => g.isDone).length}/
+                          {goalsToday.length} done today
+                        </p>
+                      </div>
+                    )}
+                  </section>
+                )}
+
+                {isParent && (
+                  <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                    <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                      Linked Children
+                    </h4>
+                    {!currentUser.linkedChildIds?.length ? (
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-xs text-slate-500">
+                          No linked children yet. Send a request with the
+                          child&apos;s School-Connect ID.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsProfileModalOpen(false);
+                            setCurrentView('parent-link');
+                          }}
+                          className="shrink-0 rounded-md border border-emerald-500/40 px-2 py-1 text-[10px] font-semibold text-emerald-300 hover:bg-emerald-500/10"
+                        >
+                          Link a child
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="space-y-2">
+                        {currentUser.linkedChildIds.map((childId) => (
+                          <div
+                            key={childId}
+                            className="flex items-center justify-between gap-2 rounded-lg bg-slate-950/60 p-2.5"
+                          >
+                            <div className="min-w-0">
+                              <div className="truncate text-xs font-semibold text-white">
+                                {childNameFor(childId)}
+                              </div>
+                              <div className="truncate text-[10px] text-slate-500 font-mono">
+                                {childId}
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setIsProfileModalOpen(false);
+                                setCurrentView('parent-reports');
+                              }}
+                              className="shrink-0 rounded-md border border-blue-500/40 px-2 py-1 text-[10px] font-semibold text-blue-300 hover:bg-blue-500/10"
+                            >
+                              View Full Report
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </section>
+                )}
+
+                {isTeacher && (
+                  <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                    <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                      Affiliation &amp; Marketplace
+                    </h4>
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
+                      <ReadOnlyField
+                        label="Institution"
+                        value={currentUser.institutionName || 'Independent'}
+                      />
+                      <ReadOnlyField
+                        label="Availability"
+                        value={currentUser.availability}
+                      />
+                      <ReadOnlyField
+                        label="Resources Uploaded"
+                        value={String(marketplace.uploaded)}
+                      />
+                      <ReadOnlyField
+                        label="Total Downloads"
+                        value={String(marketplace.downloads)}
+                      />
+                    </div>
+                  </section>
+                )}
+              </div>
             </>
           ) : (
             /* ---- Edit view ---- */
@@ -1082,7 +1328,11 @@ export const ProfileModal: React.FC = () => {
                       htmlFor="profile-avatar-file"
                       className={`px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-semibold transition cursor-pointer ${uploadBusy === 'avatar' ? 'opacity-50 pointer-events-none' : ''}`}
                     >
-                      {uploadBusy === 'avatar' ? 'Uploading…' : draft.avatar ? 'Change photo' : 'Upload photo'}
+                      {uploadBusy === 'avatar'
+                        ? 'Uploading…'
+                        : draft.avatar
+                          ? 'Change photo'
+                          : 'Upload photo'}
                       <input
                         id="profile-avatar-file"
                         type="file"
@@ -1098,7 +1348,10 @@ export const ProfileModal: React.FC = () => {
                     {draft.avatar ? (
                       <button
                         type="button"
-                        onClick={() => { set('avatar', ''); setAvatarMsg(null); }}
+                        onClick={() => {
+                          set('avatar', '');
+                          setAvatarMsg(null);
+                        }}
                         className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-400 hover:text-rose-300 text-[11px] font-semibold transition"
                       >
                         Remove
@@ -1106,19 +1359,25 @@ export const ProfileModal: React.FC = () => {
                     ) : null}
                   </div>
                   {avatarMsg && (
-                    <p className={`text-[11px] mt-1 ${avatarMsg.ok ? 'text-emerald-300' : 'text-rose-300'}`}>
+                    <p
+                      className={`text-[11px] mt-1 ${avatarMsg.ok ? 'text-emerald-300' : 'text-rose-300'}`}
+                    >
                       {avatarMsg.text}
                     </p>
                   )}
                   <p className="text-[10px] text-slate-500 mt-1">
-                    PNG, JPG or WEBP up to 2 MB. Stored on your account, visible to the people you share it with.
+                    PNG, JPG or WEBP up to 2 MB. Stored on your account, visible
+                    to the people you share it with.
                   </p>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="profile-field-1" className={labelCls}>Full Name</label>
-                  <input id="profile-field-1"
+                  <label htmlFor="profile-field-1" className={labelCls}>
+                    Full Name
+                  </label>
+                  <input
+                    id="profile-field-1"
                     className={inputCls}
                     maxLength={80}
                     value={draft.name}
@@ -1126,8 +1385,11 @@ export const ProfileModal: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label htmlFor="profile-field-2" className={labelCls}>Phone</label>
-                  <input id="profile-field-2"
+                  <label htmlFor="profile-field-2" className={labelCls}>
+                    Phone
+                  </label>
+                  <input
+                    id="profile-field-2"
                     className={inputCls}
                     value={draft.phone || ''}
                     onChange={(e) => set('phone', e.target.value)}
@@ -1137,17 +1399,24 @@ export const ProfileModal: React.FC = () => {
                       const raw = String(draft.phone || '').trim();
                       if (!raw) return;
                       const phone = normalizePhoneE164(raw);
-                      if (phone.ok) { set('phone', phone.value); setPhoneError(''); }
-                      else setPhoneError(phone.error);
+                      if (phone.ok) {
+                        set('phone', phone.value);
+                        setPhoneError('');
+                      } else setPhoneError(phone.error);
                     }}
                   />
                   {phoneError && (
-                    <p className="text-rose-400 text-[11px] mt-1" role="alert">{phoneError}</p>
+                    <p className="text-rose-400 text-[11px] mt-1" role="alert">
+                      {phoneError}
+                    </p>
                   )}
                 </div>
                 <div>
-                  <label htmlFor="profile-field-3" className={labelCls}>City</label>
-                  <input id="profile-field-3"
+                  <label htmlFor="profile-field-3" className={labelCls}>
+                    City
+                  </label>
+                  <input
+                    id="profile-field-3"
                     className={inputCls}
                     value={draft.city || ''}
                     onChange={(e) => set('city', e.target.value)}
@@ -1161,8 +1430,11 @@ export const ProfileModal: React.FC = () => {
                     never handed a Blood Group field at all. */}
                 {(role === 'student' || role === 'parent') && (
                   <div>
-                    <label htmlFor="profile-field-4" className={labelCls}>Blood Group</label>
-                    <select id="profile-field-4"
+                    <label htmlFor="profile-field-4" className={labelCls}>
+                      Blood Group
+                    </label>
+                    <select
+                      id="profile-field-4"
                       className={inputCls}
                       value={draft.bloodGroup || ''}
                       onChange={(e) => set('bloodGroup', e.target.value)}
@@ -1181,14 +1453,19 @@ export const ProfileModal: React.FC = () => {
               {role === 'student' && (
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="profile-field-5" className={labelCls}>Target Exam</label>
-                    <select id="profile-field-5"
+                    <label htmlFor="profile-field-5" className={labelCls}>
+                      Target Exam
+                    </label>
+                    <select
+                      id="profile-field-5"
                       className={inputCls}
                       value={draft.targetExam || ''}
-                      onChange={(e) => set('targetExam', e.target.value as ExamType)}
+                      onChange={(e) =>
+                        set('targetExam', e.target.value as ExamType)
+                      }
                     >
                       <option value="">Not set</option>
-                      {exams.map((ex) => (
+                      {availableExams.map((ex) => (
                         <option key={ex} value={ex}>
                           {ex}
                         </option>
@@ -1196,8 +1473,11 @@ export const ProfileModal: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="profile-field-6" className={labelCls}>Class</label>
-                    <select id="profile-field-6"
+                    <label htmlFor="profile-field-6" className={labelCls}>
+                      Class
+                    </label>
+                    <select
+                      id="profile-field-6"
                       className={inputCls}
                       value={draft.standardClass || ''}
                       onChange={(e) => set('standardClass', e.target.value)}
@@ -1211,8 +1491,11 @@ export const ProfileModal: React.FC = () => {
                     </select>
                   </div>
                   <div className="col-span-2">
-                    <label htmlFor="profile-field-7" className={labelCls}>Attempt Year</label>
-                    <select id="profile-field-7"
+                    <label htmlFor="profile-field-7" className={labelCls}>
+                      Attempt Year
+                    </label>
+                    <select
+                      id="profile-field-7"
                       className={inputCls}
                       value={draft.attemptYear || ''}
                       onChange={(e) => set('attemptYear', e.target.value)}
@@ -1230,11 +1513,16 @@ export const ProfileModal: React.FC = () => {
 
               {isParent && (
                 <div>
-                  <label htmlFor="profile-field-8" className={labelCls}>Relationship to Child</label>
-                  <select id="profile-field-8"
+                  <label htmlFor="profile-field-8" className={labelCls}>
+                    Relationship to Child
+                  </label>
+                  <select
+                    id="profile-field-8"
                     className={inputCls}
                     value={draft.relationship || ''}
-                    onChange={(e) => set('relationship', e.target.value as ParentRelationship)}
+                    onChange={(e) =>
+                      set('relationship', e.target.value as ParentRelationship)
+                    }
                   >
                     <option value="">Not set</option>
                     {RELATIONSHIPS.map((r) => (
@@ -1284,19 +1572,25 @@ export const ProfileModal: React.FC = () => {
                         branch below is therefore parent-only, which is also
                         what base and main both had. */}
                     {isTeacher
-                      ? ([
-                          ['doubtRaised', 'A student raised a doubt'],
-                          ['parentMessage', 'A parent messaged me'],
-                          ['testPublished', 'My test was published to a batch'],
-                          ['lowAttendance', 'Low attendance in my batch'],
-                        ] as const).map(([key, text]) => (
+                      ? (
+                          [
+                            ['doubtRaised', 'A student raised a doubt'],
+                            ['parentMessage', 'A parent messaged me'],
+                            [
+                              'testPublished',
+                              'My test was published to a batch',
+                            ],
+                            ['lowAttendance', 'Low attendance in my batch'],
+                          ] as const
+                        ).map(([key, text]) => (
                           <label
                             key={key}
                             className="flex cursor-not-allowed items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2 opacity-60"
                             title="Teacher alerts are not wired yet — nothing reads this preference, so it cannot fire until the app notifies teachers."
                           >
                             <span className="text-slate-400">
-                              {text} <span className="text-[10px]">(coming soon)</span>
+                              {text}{' '}
+                              <span className="text-[10px]">(coming soon)</span>
                             </span>
                             <input
                               type="checkbox"
@@ -1307,37 +1601,42 @@ export const ProfileModal: React.FC = () => {
                             />
                           </label>
                         ))
-                      : ([
-                          ['testScore', 'Test score published'],
-                          ['linkUpdates', 'Link requests accepted / declined'],
-                          ['doubtRaised', 'Child raised a doubt'],
-                        ] as const).map(([key, text]) => {
-                      // Absent means "on", so accounts created before this field
-                      // existed keep getting every alert.
-                      const on = draft.notificationPrefs?.[key] !== false;
-                      return (
-                        <label
-                          key={key}
-                          className="flex cursor-pointer items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2"
-                        >
-                          <span className="text-slate-300">{text}</span>
-                          <input
-                            type="checkbox"
-                            className="h-4 w-4 accent-blue-500"
-                            checked={on}
-                            onChange={(e) =>
-                              setDraft((prev) => ({
-                                ...prev,
-                                notificationPrefs: {
-                                  ...prev.notificationPrefs,
-                                  [key]: e.target.checked,
-                                },
-                              }))
-                            }
-                          />
-                        </label>
-                      );
-                    })}
+                      : (
+                          [
+                            ['testScore', 'Test score published'],
+                            [
+                              'linkUpdates',
+                              'Link requests accepted / declined',
+                            ],
+                            ['doubtRaised', 'Child raised a doubt'],
+                          ] as const
+                        ).map(([key, text]) => {
+                          // Absent means "on", so accounts created before this field
+                          // existed keep getting every alert.
+                          const on = draft.notificationPrefs?.[key] !== false;
+                          return (
+                            <label
+                              key={key}
+                              className="flex cursor-pointer items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2"
+                            >
+                              <span className="text-slate-300">{text}</span>
+                              <input
+                                type="checkbox"
+                                className="h-4 w-4 accent-blue-500"
+                                checked={on}
+                                onChange={(e) =>
+                                  setDraft((prev) => ({
+                                    ...prev,
+                                    notificationPrefs: {
+                                      ...prev.notificationPrefs,
+                                      [key]: e.target.checked,
+                                    },
+                                  }))
+                                }
+                              />
+                            </label>
+                          );
+                        })}
                     {/* NH2: no attendance data source exists anywhere in the app,
                         so a working toggle is impossible — shown disabled and
                         labelled instead of the old placebo switch that silently
@@ -1345,21 +1644,22 @@ export const ProfileModal: React.FC = () => {
                         for the parent block, and the teacher list above already
                         carries its own disabled attendance row. */}
                     {isParent && (
-                    <label
-                      className="flex cursor-not-allowed items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2 opacity-60"
-                      title="Attendance tracking is not available yet — this alert cannot fire until the app records attendance."
-                    >
-                      <span className="text-slate-400">
-                        Low attendance alert <span className="text-[10px]">(coming soon)</span>
-                      </span>
-                      <input
-                        type="checkbox"
-                        className="h-4 w-4 accent-blue-500"
-                        checked={false}
-                        disabled
-                        aria-label="Low attendance alert (unavailable — no attendance data yet)"
-                      />
-                    </label>
+                      <label
+                        className="flex cursor-not-allowed items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2 opacity-60"
+                        title="Attendance tracking is not available yet — this alert cannot fire until the app records attendance."
+                      >
+                        <span className="text-slate-400">
+                          Low attendance alert{' '}
+                          <span className="text-[10px]">(coming soon)</span>
+                        </span>
+                        <input
+                          type="checkbox"
+                          className="h-4 w-4 accent-blue-500"
+                          checked={false}
+                          disabled
+                          aria-label="Low attendance alert (unavailable — no attendance data yet)"
+                        />
+                      </label>
                     )}
                   </div>
                 </div>
@@ -1371,7 +1671,10 @@ export const ProfileModal: React.FC = () => {
                     <label className={labelCls}>Subjects You Teach</label>
                     <div className="flex flex-wrap gap-1.5">
                       {SUBJECT_OPTIONS.map((s) => {
-                        const active = (draft.subjects || (draft.subject ? [draft.subject] : [])).includes(s);
+                        const active = (
+                          draft.subjects ||
+                          (draft.subject ? [draft.subject] : [])
+                        ).includes(s);
                         return (
                           <button
                             key={s}
@@ -1391,8 +1694,11 @@ export const ProfileModal: React.FC = () => {
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label htmlFor="profile-field-9" className={labelCls}>Experience</label>
-                      <input id="profile-field-9"
+                      <label htmlFor="profile-field-9" className={labelCls}>
+                        Experience
+                      </label>
+                      <input
+                        id="profile-field-9"
                         className={inputCls}
                         value={draft.experience || ''}
                         onChange={(e) => set('experience', e.target.value)}
@@ -1400,11 +1706,16 @@ export const ProfileModal: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label htmlFor="profile-field-10" className={labelCls}>Department</label>
-                      <select id="profile-field-10"
+                      <label htmlFor="profile-field-10" className={labelCls}>
+                        Department
+                      </label>
+                      <select
+                        id="profile-field-10"
                         className={inputCls}
                         value={draft.department || ''}
-                        onChange={(e) => set('department', e.target.value as SubjectName)}
+                        onChange={(e) =>
+                          set('department', e.target.value as SubjectName)
+                        }
                       >
                         <option value="">Not set</option>
                         {SUBJECT_OPTIONS.map((s) => (
@@ -1416,8 +1727,11 @@ export const ProfileModal: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="profile-field-11" className={labelCls}>Qualifications</label>
-                    <input id="profile-field-11"
+                    <label htmlFor="profile-field-11" className={labelCls}>
+                      Qualifications
+                    </label>
+                    <input
+                      id="profile-field-11"
                       className={inputCls}
                       value={draft.qualifications || ''}
                       onChange={(e) => set('qualifications', e.target.value)}
@@ -1425,8 +1739,11 @@ export const ProfileModal: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label htmlFor="profile-field-12" className={labelCls}>Bio</label>
-                    <textarea id="profile-field-12"
+                    <label htmlFor="profile-field-12" className={labelCls}>
+                      Bio
+                    </label>
+                    <textarea
+                      id="profile-field-12"
                       className={`${inputCls} min-h-[72px] resize-y`}
                       maxLength={300}
                       value={draft.bio || ''}
@@ -1435,8 +1752,11 @@ export const ProfileModal: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label htmlFor="profile-field-13" className={labelCls}>Availability / Office Hours</label>
-                    <input id="profile-field-13"
+                    <label htmlFor="profile-field-13" className={labelCls}>
+                      Availability / Office Hours
+                    </label>
+                    <input
+                      id="profile-field-13"
                       className={inputCls}
                       value={draft.availability || ''}
                       onChange={(e) => set('availability', e.target.value)}
@@ -1452,8 +1772,11 @@ export const ProfileModal: React.FC = () => {
               {isAdmin && (
                 <div className="space-y-3">
                   <div>
-                    <label htmlFor="profile-field-14" className={labelCls}>Your Designation</label>
-                    <select id="profile-field-14"
+                    <label htmlFor="profile-field-14" className={labelCls}>
+                      Your Designation
+                    </label>
+                    <select
+                      id="profile-field-14"
                       className={inputCls}
                       value={draft.designation || ''}
                       onChange={(e) => set('designation', e.target.value)}
@@ -1473,20 +1796,34 @@ export const ProfileModal: React.FC = () => {
                     </span>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="col-span-2">
-                        <label htmlFor="profile-field-15" className={labelCls}>Institution Name</label>
-                        <input id="profile-field-15"
+                        <label htmlFor="profile-field-15" className={labelCls}>
+                          Institution Name
+                        </label>
+                        <input
+                          id="profile-field-15"
                           className={inputCls}
                           value={instDraft.name}
-                          onChange={(e) => setInstDraft((p) => ({ ...p, name: e.target.value }))}
+                          onChange={(e) =>
+                            setInstDraft((p) => ({
+                              ...p,
+                              name: e.target.value,
+                            }))
+                          }
                         />
                       </div>
                       <div>
-                        <label htmlFor="profile-field-16" className={labelCls}>Type</label>
-                        <select id="profile-field-16"
+                        <label htmlFor="profile-field-16" className={labelCls}>
+                          Type
+                        </label>
+                        <select
+                          id="profile-field-16"
                           className={inputCls}
                           value={instDraft.type}
                           onChange={(e) =>
-                            setInstDraft((p) => ({ ...p, type: e.target.value as Institution['type'] }))
+                            setInstDraft((p) => ({
+                              ...p,
+                              type: e.target.value as Institution['type'],
+                            }))
                           }
                         >
                           {INSTITUTION_TYPES.map((t) => (
@@ -1497,7 +1834,9 @@ export const ProfileModal: React.FC = () => {
                         </select>
                       </div>
                       <div>
-                        <label htmlFor="profile-field-17" className={labelCls}>Institution ID</label>
+                        <label htmlFor="profile-field-17" className={labelCls}>
+                          Institution ID
+                        </label>
                         {/* Read-only on purpose: this code IS the scoping key —
                             `profiles.institution_id` is what lets an admin see a
                             student's attempts (attempt_select_staff) and what a
@@ -1505,7 +1844,8 @@ export const ProfileModal: React.FC = () => {
                             Affiliation". A free-text box let an admin overwrite
                             it with any string, which silently broke every
                             student linked to the real code. */}
-                        <input id="profile-field-17"
+                        <input
+                          id="profile-field-17"
                           className={`${inputCls} font-mono opacity-70 cursor-not-allowed`}
                           value={instDraft.schoolConnectId}
                           readOnly
@@ -1513,15 +1853,24 @@ export const ProfileModal: React.FC = () => {
                           title="Issued by School-Connect — share this code with your students and parents."
                         />
                         <p className="text-[10px] text-slate-500 mt-1">
-                          Issued automatically. Share this code with students so they can link their account.
+                          Issued automatically. Share this code with students so
+                          they can link their account.
                         </p>
                       </div>
                       <div>
-                        <label htmlFor="profile-field-18" className={labelCls}>Logo URL</label>
-                        <input id="profile-field-18"
+                        <label htmlFor="profile-field-18" className={labelCls}>
+                          Logo URL
+                        </label>
+                        <input
+                          id="profile-field-18"
                           className={inputCls}
                           value={instDraft.logo || ''}
-                          onChange={(e) => setInstDraft((p) => ({ ...p, logo: e.target.value }))}
+                          onChange={(e) =>
+                            setInstDraft((p) => ({
+                              ...p,
+                              logo: e.target.value,
+                            }))
+                          }
                           placeholder="https://…"
                         />
                         <div className="mt-1.5 flex items-center gap-2">
@@ -1532,7 +1881,10 @@ export const ProfileModal: React.FC = () => {
                               className="h-8 w-8 rounded object-cover border border-slate-700 shrink-0"
                             />
                           ) : (
-                            <span className="h-8 w-8 rounded border border-slate-700 bg-slate-800 shrink-0" aria-hidden="true" />
+                            <span
+                              className="h-8 w-8 rounded border border-slate-700 bg-slate-800 shrink-0"
+                              aria-hidden="true"
+                            />
                           )}
                           {/* Real file picker (M9) — a URL box alone meant an
                               admin with a logo on disk could never use it. */}
@@ -1540,7 +1892,9 @@ export const ProfileModal: React.FC = () => {
                             htmlFor="profile-logo-file"
                             className="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
                           >
-                            {uploadBusy === 'logo' ? 'Uploading…' : 'Upload image'}
+                            {uploadBusy === 'logo'
+                              ? 'Uploading…'
+                              : 'Upload image'}
                           </label>
                           <input
                             id="profile-logo-file"
@@ -1549,18 +1903,29 @@ export const ProfileModal: React.FC = () => {
                             className="sr-only"
                             disabled={uploadBusy === 'logo'}
                             onChange={(e) => {
-                              void handleBrandImageUpload('logo', e.target.files?.[0]);
+                              void handleBrandImageUpload(
+                                'logo',
+                                e.target.files?.[0],
+                              );
                               e.target.value = '';
                             }}
                           />
                         </div>
                       </div>
                       <div>
-                        <label htmlFor="profile-field-19" className={labelCls}>Banner URL</label>
-                        <input id="profile-field-19"
+                        <label htmlFor="profile-field-19" className={labelCls}>
+                          Banner URL
+                        </label>
+                        <input
+                          id="profile-field-19"
                           className={inputCls}
                           value={instDraft.banner || ''}
-                          onChange={(e) => setInstDraft((p) => ({ ...p, banner: e.target.value }))}
+                          onChange={(e) =>
+                            setInstDraft((p) => ({
+                              ...p,
+                              banner: e.target.value,
+                            }))
+                          }
                           placeholder="https://…"
                         />
                         <div className="mt-1.5 flex items-center gap-2">
@@ -1568,7 +1933,9 @@ export const ProfileModal: React.FC = () => {
                             htmlFor="profile-banner-file"
                             className="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
                           >
-                            {uploadBusy === 'banner' ? 'Uploading…' : 'Upload image'}
+                            {uploadBusy === 'banner'
+                              ? 'Uploading…'
+                              : 'Upload image'}
                           </label>
                           <input
                             id="profile-banner-file"
@@ -1577,28 +1944,44 @@ export const ProfileModal: React.FC = () => {
                             className="sr-only"
                             disabled={uploadBusy === 'banner'}
                             onChange={(e) => {
-                              void handleBrandImageUpload('banner', e.target.files?.[0]);
+                              void handleBrandImageUpload(
+                                'banner',
+                                e.target.files?.[0],
+                              );
                               e.target.value = '';
                             }}
                           />
                         </div>
                       </div>
                       {uploadMsg && (
-                        <p className={`col-span-2 text-[11px] ${uploadMsg.ok ? 'text-emerald-300' : 'text-rose-300'}`}>
+                        <p
+                          className={`col-span-2 text-[11px] ${uploadMsg.ok ? 'text-emerald-300' : 'text-rose-300'}`}
+                        >
                           {uploadMsg.text}
                         </p>
                       )}
                       <div>
-                        <label htmlFor="profile-field-20" className={labelCls}>City</label>
-                        <input id="profile-field-20"
+                        <label htmlFor="profile-field-20" className={labelCls}>
+                          City
+                        </label>
+                        <input
+                          id="profile-field-20"
                           className={inputCls}
                           value={instDraft.city}
-                          onChange={(e) => setInstDraft((p) => ({ ...p, city: e.target.value }))}
+                          onChange={(e) =>
+                            setInstDraft((p) => ({
+                              ...p,
+                              city: e.target.value,
+                            }))
+                          }
                         />
                       </div>
                       <div>
-                        <label htmlFor="profile-field-21" className={labelCls}>Established Year</label>
-                        <input id="profile-field-21"
+                        <label htmlFor="profile-field-21" className={labelCls}>
+                          Established Year
+                        </label>
+                        <input
+                          id="profile-field-21"
                           className={inputCls}
                           type="number"
                           value={instDraft.establishedYear || ''}
@@ -1607,25 +1990,44 @@ export const ProfileModal: React.FC = () => {
                           onChange={(e) =>
                             // `Number('')` is 0, which rendered as "Estd. 0" on
                             // the dashboard. Keep an empty box empty.
-                            setInstDraft((p) => ({ ...p, establishedYear: Number(e.target.value) || 0 }))
+                            setInstDraft((p) => ({
+                              ...p,
+                              establishedYear: Number(e.target.value) || 0,
+                            }))
                           }
                         />
                       </div>
                       <div>
-                        <label htmlFor="profile-field-22" className={labelCls}>Contact Email</label>
-                        <input id="profile-field-22"
+                        <label htmlFor="profile-field-22" className={labelCls}>
+                          Contact Email
+                        </label>
+                        <input
+                          id="profile-field-22"
                           className={inputCls}
                           type="email"
                           value={instDraft.contactEmail}
-                          onChange={(e) => setInstDraft((p) => ({ ...p, contactEmail: e.target.value }))}
+                          onChange={(e) =>
+                            setInstDraft((p) => ({
+                              ...p,
+                              contactEmail: e.target.value,
+                            }))
+                          }
                         />
                       </div>
                       <div>
-                        <label htmlFor="profile-field-23" className={labelCls}>Contact Phone</label>
-                        <input id="profile-field-23"
+                        <label htmlFor="profile-field-23" className={labelCls}>
+                          Contact Phone
+                        </label>
+                        <input
+                          id="profile-field-23"
                           className={inputCls}
                           value={instDraft.contactPhone}
-                          onChange={(e) => setInstDraft((p) => ({ ...p, contactPhone: e.target.value }))}
+                          onChange={(e) =>
+                            setInstDraft((p) => ({
+                              ...p,
+                              contactPhone: e.target.value,
+                            }))
+                          }
                         />
                       </div>
                     </div>
@@ -1672,9 +2074,14 @@ export const ProfileModal: React.FC = () => {
               <span>Rating from students &amp; parents</span>
             </div>
             <span className="text-amber-300 font-bold">
-              {currentUser.rating ? `${currentUser.rating.toFixed(1)} / 5` : 'No ratings yet'}
+              {currentUser.rating
+                ? `${currentUser.rating.toFixed(1)} / 5`
+                : 'No ratings yet'}
               {currentUser.totalRatings ? (
-                <span className="text-slate-500 font-normal"> ({currentUser.totalRatings})</span>
+                <span className="text-slate-500 font-normal">
+                  {' '}
+                  ({currentUser.totalRatings})
+                </span>
               ) : null}
             </span>
           </div>
@@ -1700,10 +2107,12 @@ export const ProfileModal: React.FC = () => {
               </ul>
             ) : (
               <p className="text-[11px] text-slate-500">
-                No child linked yet. Use your child&apos;s School-Connect ID to connect.
+                No child linked yet. Use your child&apos;s School-Connect ID to
+                connect.
               </p>
             )}
-            {(currentUser.sentChildRequests?.length || currentUser.incomingChildRequests?.length) ? (
+            {currentUser.sentChildRequests?.length ||
+            currentUser.incomingChildRequests?.length ? (
               <p className="text-[11px] text-amber-300">
                 {currentUser.sentChildRequests?.length || 0} request(s) sent ·{' '}
                 {currentUser.incomingChildRequests?.length || 0} pending for you
@@ -1723,7 +2132,9 @@ export const ProfileModal: React.FC = () => {
             <div className="p-2.5 rounded-lg bg-emerald-950/30 border border-emerald-500/30 text-xs text-emerald-300 space-y-1">
               <p>
                 Linked to institution ID{' '}
-                <strong className="font-mono">{currentUser.institutionId}</strong>
+                <strong className="font-mono">
+                  {currentUser.institutionId}
+                </strong>
               </p>
               {currentUser.institutionName ? (
                 <p>
@@ -1736,12 +2147,17 @@ export const ProfileModal: React.FC = () => {
               )}
             </div>
           ) : (
-            <form onSubmit={handleLinkInstitution} className="space-y-2 text-xs">
+            <form
+              onSubmit={handleLinkInstitution}
+              className="space-y-2 text-xs"
+            >
               <p className="text-[11px] text-slate-400">
-                Enter your coaching or school ID (e.g. <code>SC-INS-9812</code>) to sync batch assignments.
+                Enter your coaching or school ID (e.g. <code>SC-INS-9812</code>)
+                to sync batch assignments.
               </p>
               <div className="flex items-center gap-2">
-                <input aria-label="Institution School-Connect ID"
+                <input
+                  aria-label="Institution School-Connect ID"
                   type="text"
                   placeholder="e.g. SC-INS-9812"
                   value={instCodeInput}
@@ -1755,7 +2171,9 @@ export const ProfileModal: React.FC = () => {
                   Link
                 </button>
               </div>
-              {linkError && <p className="text-[11px] text-rose-400">{linkError}</p>}
+              {linkError && (
+                <p className="text-[11px] text-rose-400">{linkError}</p>
+              )}
             </form>
           )}
 
@@ -1787,7 +2205,8 @@ export const ProfileModal: React.FC = () => {
 
           {isChangingPassword && (
             <form onSubmit={handleChangePassword} className="space-y-2 pt-1">
-              <input aria-label="Current password"
+              <input
+                aria-label="Current password"
                 type={showPw ? 'text' : 'password'}
                 placeholder="Current password"
                 value={currentPassword}
@@ -1796,7 +2215,8 @@ export const ProfileModal: React.FC = () => {
                 required
               />
               <div className="relative">
-                <input aria-label="New password (min 8 chars, letter + number)"
+                <input
+                  aria-label="New password (min 8 chars, letter + number)"
                   type={showPw ? 'text' : 'password'}
                   placeholder="New password (min 8 chars, letter + number)"
                   value={newPassword}
@@ -1810,11 +2230,16 @@ export const ProfileModal: React.FC = () => {
                   onClick={() => setShowPw(!showPw)}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
                 >
-                  {showPw ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                  {showPw ? (
+                    <EyeOff className="w-3.5 h-3.5" />
+                  ) : (
+                    <Eye className="w-3.5 h-3.5" />
+                  )}
                 </button>
               </div>
 
-              <input aria-label="Confirm new password"
+              <input
+                aria-label="Confirm new password"
                 type={showPw ? 'text' : 'password'}
                 placeholder="Confirm new password"
                 value={confirmNewPassword}
@@ -1823,8 +2248,12 @@ export const ProfileModal: React.FC = () => {
                 required
               />
 
-              {pwError && <p className="text-rose-400 text-[11px]">{pwError}</p>}
-              {pwSuccess && <p className="text-emerald-400 text-[11px]">{pwSuccess}</p>}
+              {pwError && (
+                <p className="text-rose-400 text-[11px]">{pwError}</p>
+              )}
+              {pwSuccess && (
+                <p className="text-emerald-400 text-[11px]">{pwSuccess}</p>
+              )}
 
               <div className="flex items-center gap-2 pt-1">
                 <button
@@ -1832,7 +2261,11 @@ export const ProfileModal: React.FC = () => {
                   disabled={pwLoading}
                   className="px-3 py-1.5 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[11px] transition flex items-center gap-1 disabled:opacity-60"
                 >
-                  {pwLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <CheckCircle2 className="w-3 h-3" />}
+                  {pwLoading ? (
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                  ) : (
+                    <CheckCircle2 className="w-3 h-3" />
+                  )}
                   Save Password
                 </button>
                 <button
@@ -1877,17 +2310,19 @@ export const ProfileModal: React.FC = () => {
               <div className="flex items-start gap-2 text-red-200 text-[11px]">
                 <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
                 <p>
-                  This <strong>permanently deletes your account</strong> — tests, bookmarks,
-                  syllabus progress, chats, study data and profile — from our servers{' '}
-                  <strong>and</strong> this device. It cannot be undone, and you will be signed
-                  out to the login page. First, prove it is really you:
+                  This <strong>permanently deletes your account</strong> —
+                  tests, bookmarks, syllabus progress, chats, study data and
+                  profile — from our servers <strong>and</strong> this device.
+                  It cannot be undone, and you will be signed out to the login
+                  page. First, prove it is really you:
                 </p>
               </div>
 
               {!hasAnyDeleteMethod && (
                 <p className="text-[11px] text-amber-300">
-                  Your account has no email, phone number or password to verify with. Add an
-                  email or mobile number in Contact details above, then come back here.
+                  Your account has no email, phone number or password to verify
+                  with. Add an email or mobile number in Contact details above,
+                  then come back here.
                 </p>
               )}
 
@@ -1902,7 +2337,10 @@ export const ProfileModal: React.FC = () => {
                     >
                       <Mail className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                       <span className="text-[11px] text-slate-200">
-                        Email OTP code <span className="text-slate-500 font-mono">→ {maskEmail(currentUser.email || '')}</span>
+                        Email OTP code{' '}
+                        <span className="text-slate-500 font-mono">
+                          → {maskEmail(currentUser.email || '')}
+                        </span>
                       </span>
                     </button>
                   )}
@@ -1914,7 +2352,10 @@ export const ProfileModal: React.FC = () => {
                     >
                       <Smartphone className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                       <span className="text-[11px] text-slate-200">
-                        SMS OTP code <span className="text-slate-500 font-mono">→ {maskPhone(currentUser.phone || '')}</span>
+                        SMS OTP code{' '}
+                        <span className="text-slate-500 font-mono">
+                          → {maskPhone(currentUser.phone || '')}
+                        </span>
                       </span>
                     </button>
                   )}
@@ -1925,7 +2366,9 @@ export const ProfileModal: React.FC = () => {
                       className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-500/50 text-left transition"
                     >
                       <KeyRound className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                      <span className="text-[11px] text-slate-200">My current password</span>
+                      <span className="text-[11px] text-slate-200">
+                        My current password
+                      </span>
                     </button>
                   )}
                   <button
@@ -1945,7 +2388,9 @@ export const ProfileModal: React.FC = () => {
                     <p className="text-[11px] text-slate-400">
                       We will send a 6-digit deletion code to{' '}
                       <strong className="text-slate-200 font-mono">
-                        {deleteMethod === 'email' ? maskEmail(currentUser.email || '') : maskPhone(currentUser.phone || '')}
+                        {deleteMethod === 'email'
+                          ? maskEmail(currentUser.email || '')
+                          : maskPhone(currentUser.phone || '')}
                       </strong>
                       . It is valid for 10 minutes.
                     </p>
@@ -1953,7 +2398,11 @@ export const ProfileModal: React.FC = () => {
                     <>
                       {deleteDevOtp && (
                         <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-[11px] flex items-center justify-between gap-2">
-                          <span>{isDevPanelEnabled() ? 'Demo inbox — tap to fill:' : 'Your code — tap to fill:'}</span>
+                          <span>
+                            {isDevPanelEnabled()
+                              ? 'Demo inbox — tap to fill:'
+                              : 'Your code — tap to fill:'}
+                          </span>
                           <button
                             type="button"
                             title="Tap to fill the code"
@@ -1971,13 +2420,19 @@ export const ProfileModal: React.FC = () => {
                         maxLength={6}
                         placeholder="6-digit code"
                         value={deleteCode}
-                        onChange={(e) => setDeleteCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                        onChange={(e) =>
+                          setDeleteCode(
+                            e.target.value.replace(/\D/g, '').slice(0, 6),
+                          )
+                        }
                         className="w-full py-2 px-3 rounded-md bg-slate-900 border border-red-500/40 text-slate-100 text-[11px] font-mono tracking-[0.3em] text-center focus:outline-none focus:border-red-500 placeholder-slate-500 placeholder:tracking-normal"
                       />
                     </>
                   )}
 
-                  {deleteError && <p className="text-red-300 text-[11px]">{deleteError}</p>}
+                  {deleteError && (
+                    <p className="text-red-300 text-[11px]">{deleteError}</p>
+                  )}
 
                   <div className="flex items-center gap-2 pt-1 flex-wrap">
                     {!deleteCodeSent ? (
@@ -1987,7 +2442,9 @@ export const ProfileModal: React.FC = () => {
                         disabled={deleteSending}
                         className="px-3 py-1.5 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] transition disabled:opacity-50 flex items-center gap-1"
                       >
-                        {deleteSending ? <Loader2 className="w-3 h-3 animate-spin" /> : null}
+                        {deleteSending ? (
+                          <Loader2 className="w-3 h-3 animate-spin" />
+                        ) : null}
                         {deleteSending ? 'Sending…' : 'Send the code'}
                       </button>
                     ) : (
@@ -1995,10 +2452,14 @@ export const ProfileModal: React.FC = () => {
                         <button
                           type="button"
                           onClick={handleDeleteData}
-                          disabled={deleteLoading || deleteCode.trim().length !== 6}
+                          disabled={
+                            deleteLoading || deleteCode.trim().length !== 6
+                          }
                           className="px-3 py-1.5 rounded-md bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] transition disabled:opacity-50"
                         >
-                          {deleteLoading ? 'Deleting…' : 'Verify & Delete My Account'}
+                          {deleteLoading
+                            ? 'Deleting…'
+                            : 'Verify & Delete My Account'}
                         </button>
                         <button
                           type="button"
@@ -2037,14 +2498,17 @@ export const ProfileModal: React.FC = () => {
               {/* Step 2b — password proof */}
               {deleteMethod === 'password' && (
                 <div className="space-y-2">
-                  <input aria-label="Enter your current password"
+                  <input
+                    aria-label="Enter your current password"
                     type="password"
                     value={deletePassword}
                     onChange={(e) => setDeletePassword(e.target.value)}
                     placeholder="Enter your current password"
                     className="w-full py-2 px-3 rounded-md bg-slate-900 border border-red-500/40 text-slate-100 text-[11px] focus:outline-none focus:border-red-500 placeholder-slate-500"
                   />
-                  {deleteError && <p className="text-red-300 text-[11px]">{deleteError}</p>}
+                  {deleteError && (
+                    <p className="text-red-300 text-[11px]">{deleteError}</p>
+                  )}
                   <div className="flex items-center gap-2 pt-1 flex-wrap">
                     <button
                       type="button"
@@ -2052,7 +2516,9 @@ export const ProfileModal: React.FC = () => {
                       disabled={deleteLoading || !deletePassword}
                       className="px-3 py-1.5 rounded-md bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] transition disabled:opacity-50"
                     >
-                      {deleteLoading ? 'Deleting…' : 'Verify & Delete My Account'}
+                      {deleteLoading
+                        ? 'Deleting…'
+                        : 'Verify & Delete My Account'}
                     </button>
                     <button
                       type="button"
@@ -2122,10 +2588,16 @@ export const ProfileModal: React.FC = () => {
   );
 };
 
-const ReadOnlyField: React.FC<{ label: string; value?: string | number }> = ({ label, value }) => (
+const ReadOnlyField: React.FC<{ label: string; value?: string | number }> = ({
+  label,
+  value,
+}) => (
   <div>
     <span className={labelCls}>{label}</span>
-    <p className="text-slate-200 truncate" title={value !== undefined ? String(value) : undefined}>
+    <p
+      className="text-slate-200 truncate"
+      title={value !== undefined ? String(value) : undefined}
+    >
       {value || <span className="text-slate-600">Not set</span>}
     </p>
   </div>

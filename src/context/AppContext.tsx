@@ -1,3 +1,4 @@
+import { PreparationProvider } from './PreparationContext';
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import {
@@ -73,6 +74,7 @@ import {
   filterScopedMarketplace,
   getScopedQueryFilter,
 } from '../lib/userScope';
+import { deriveAvailableExams } from '../lib/examCatalog';
 import { UpsertResult } from '../services/dataService';
 import { mergeRemoteMessages } from '../lib/chatMerge';
 import { canWriteChannelRow, rowFingerprint } from '../lib/chatWriteScope';
@@ -398,6 +400,8 @@ interface AppContextType {
 
   // Admin-managed exams & classes (used in auth/onboarding dropdowns)
   exams: ExamType[];
+  /** Admin-configured exams PLUS every exam that actually has questions or published papers. Derived — new content exams appear everywhere automatically. */
+  availableExams: ExamType[];
   classes: string[];
   addExam: (exam: string) => void;
   removeExam: (exam: string) => void;
@@ -788,16 +792,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
 
   const [tests, setTests] = useState<Test[]>(() =>
-    loadLocal('tests', seedIfDemo(INITIAL_TESTS, [] as Test[]))
+    loadLocal(bootIsDemo ? 'tests' : `tests_${bootProfile?.id}`, seedIfDemo(INITIAL_TESTS, [] as Test[]))
   );
 
   const [activeTest, setActiveTest] = useState<Test | null>(null);
   const [currentAttempt, setCurrentAttempt] = useState<TestAttempt | null>(() =>
-    loadLocal('currentAttempt', seedIfDemo(INITIAL_TEST_ATTEMPTS[0], null))
+    bootIsDemo ? loadLocal('currentAttempt', INITIAL_TEST_ATTEMPTS[0]) : null
   );
 
   const [testAttempts, setTestAttempts] = useState<TestAttempt[]>(() =>
-    loadLocal('testAttempts', seedIfDemo(INITIAL_TEST_ATTEMPTS, [] as TestAttempt[]))
+    loadLocal(bootIsDemo ? 'testAttempts' : `testAttempts_${bootProfile?.id}`, seedIfDemo(INITIAL_TEST_ATTEMPTS, [] as TestAttempt[]))
   );
 
   /**
@@ -882,7 +886,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Doubt Chat System state
   const [channels, setChannels] = useState<ChatChannel[]>(() =>
-    loadLocal('channels', seedIfDemo(INITIAL_CHANNELS, [] as ChatChannel[]))
+    loadLocal(bootIsDemo ? 'channels' : `channels_${bootProfile?.id}`, seedIfDemo(INITIAL_CHANNELS, [] as ChatChannel[]))
   );
 
   // QA-STU-11: the open chat channel likewise — a signed-out student's
@@ -895,7 +899,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
 
   const [chatMessages, setChatMessages] = useState<Record<string, ChatMessage[]>>(() =>
-    loadLocal('chatMessages', seedIfDemo(INITIAL_CHAT_MESSAGES, {} as Record<string, ChatMessage[]>))
+    loadLocal(bootIsDemo ? 'chatMessages' : `chatMessages_${bootProfile?.id}`, seedIfDemo(INITIAL_CHAT_MESSAGES, {} as Record<string, ChatMessage[]>))
   );
 
   // --- Chat delivery state -------------------------------------------------
@@ -935,11 +939,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const [bookmarks, setBookmarks] = useState<BookmarkItem[]>(() =>
-    loadLocal('bookmarks', seedIfDemo(INITIAL_BOOKMARKS, [] as BookmarkItem[]))
+    loadLocal(bootIsDemo ? 'bookmarks' : `bookmarks_${bootProfile?.id}`, seedIfDemo(INITIAL_BOOKMARKS, [] as BookmarkItem[]))
   );
 
   const [dailyGoals, setDailyGoals] = useState<DailyGoal[]>(() =>
-    loadLocal('dailyGoals', seedIfDemo(INITIAL_DAILY_GOALS, [] as DailyGoal[]))
+    loadLocal(bootIsDemo ? 'dailyGoals' : `dailyGoals_${bootProfile?.id}`, seedIfDemo(INITIAL_DAILY_GOALS, [] as DailyGoal[]))
   );
 
   const [ncertResources] = useState<NCERTResource[]>(INITIAL_NCERT_RESOURCES);
@@ -1072,6 +1076,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     saveLocal(aiHistoryKey, []);
   };
 
+  const userDataScope = `${currentUser.id}:${currentUser.role}:${currentUser.accountType}`;
+  const [loadedDataScope, setLoadedDataScope] = useState(userDataScope);
+  const accountDataReady = loadedDataScope === userDataScope;
+
   // DATA ISOLATION: Distinguish between dev/demo accounts and real registered users.
   // Real users must NEVER see Aarav Sharma's seeded attempts, bookmarks, or Apex Academy's internal data.
   useEffect(() => {
@@ -1088,9 +1096,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setActiveChannelId(loadLocal<string>('activeChannelId', 'chan_stu_tch_phy'));
     } else {
       // Real user: strictly isolate mock data!
-      setTestAttempts(loadLocal<TestAttempt[]>(`testAttempts_${currentUser.id}`, []));
-      setBookmarks(loadLocal<BookmarkItem[]>(`bookmarks_${currentUser.id}`, []));
-      setDailyGoals(loadLocal<DailyGoal[]>(`dailyGoals_${currentUser.id}`, []));
+      setTestAttempts(filterScopedAttempts(stripDemoRecords(loadLocal<TestAttempt[]>(`testAttempts_${currentUser.id}`, []), currentUser), currentUser));
+      setBookmarks(stripDemoRecords(loadLocal<BookmarkItem[]>(`bookmarks_${currentUser.id}`, []), currentUser).filter(b => b.userId === currentUser.id));
+      setDailyGoals(stripDemoRecords(loadLocal<DailyGoal[]>(`dailyGoals_${currentUser.id}`, []), currentUser).filter(g => g.userId === currentUser.id));
       // A fresh account has no conversations. Load only what this user owns and
       // drop any demo channel that might have leaked into the shared key.
       const ownChannels = filterScopedChannels(
@@ -1218,6 +1226,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         });
       }
     }
+    setLoadedDataScope(userDataScope);
     // `accountType` / `role` are part of the identity this effect scopes for:
     // a user who signed up as an independent candidate and later became an
     // institution admin (onboarding, or the dev role switcher) kept the
@@ -1236,15 +1245,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // shows), and a logged-out page does too. Set before any notification can be
   // built, because it tracks `currentUser` rather than a login callback.
   useEffect(() => {
+    if (!accountDataReady) return;
     setNotificationScope(
       currentUser?.id && !isDemoUser(currentUser) ? currentUser.id : null
     );
-  }, [currentUser.id]);
+  }, [currentUser.id, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     if (isDemoUser(currentUser)) saveLocal('currentExam', currentExam);
     else if (currentUser?.id) saveLocal(`currentExam_${currentUser.id}`, currentExam);
-  }, [currentExam, currentUser.id]);
+  }, [currentExam, currentUser.id, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     // Per-account key for real users: the shared `institution` key belongs to
     // the demo seed, and writing a real admin's record into it both leaked it
     // to the demo session and meant nothing was ever persisted for real
@@ -1257,8 +1269,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (suppressInstitutionSaveRef.current) return;
     if (isDemoUser(currentUser)) saveLocal('institution', institution);
     else if (currentUser?.id) saveLocal(`institution_${currentUser.id}`, institution);
-  }, [institution, currentUser]);
+  }, [institution, currentUser, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     if (isDemoUser(currentUser)) {
       saveLocal('tests', tests);
     } else {
@@ -1267,22 +1280,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // user's papers became visible to the demo account and vice versa.
       saveLocal(`tests_${currentUser.id}`, tests);
     }
-  }, [tests, currentUser]);
+  }, [tests, currentUser, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     if (isDemoUser(currentUser)) {
       saveLocal('questions', questions);
     } else {
       saveLocal(`questions_${currentUser.id}`, questions);
     }
-  }, [questions, currentUser]);
+  }, [questions, currentUser, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     if (isDemoUser(currentUser)) {
       saveLocal('testAttempts', testAttempts);
     } else {
       saveLocal(`testAttempts_${currentUser.id}`, testAttempts);
     }
-  }, [testAttempts, currentUser.id]);
+  }, [testAttempts, currentUser.id, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     if (isDemoUser(currentUser)) {
       saveLocal('syllabus', syllabus);
     } else {
@@ -1290,69 +1306,88 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // the shared key would hand the next user this user's completions.
       saveLocal(`syllabus_${currentUser.id}`, syllabus);
     }
-  }, [syllabus, currentUser]);
+  }, [syllabus, currentUser, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     if (isDemoUser(currentUser)) {
       saveLocal('studentSyllabusRecords', studentSyllabusRecords);
     } else {
       saveLocal(`studentSyllabusRecords_${currentUser.id}`, studentSyllabusRecords);
     }
-  }, [studentSyllabusRecords, currentUser]);
+  }, [studentSyllabusRecords, currentUser, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     if (isDemoUser(currentUser)) {
       saveLocal('channels', channels);
     } else {
       saveLocal(`channels_${currentUser.id}`, channels);
     }
-  }, [channels, currentUser.id]);
+  }, [channels, currentUser.id, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     if (isDemoUser(currentUser)) saveLocal('activeChannelId', activeChannelId);
     else if (currentUser?.id) saveLocal(`activeChannelId_${currentUser.id}`, activeChannelId);
-  }, [activeChannelId, currentUser.id]);
+  }, [activeChannelId, currentUser.id, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     if (isDemoUser(currentUser)) {
       saveLocal('chatMessages', chatMessages);
     } else {
       saveLocal(`chatMessages_${currentUser.id}`, chatMessages);
     }
-  }, [chatMessages, currentUser.id]);
+  }, [chatMessages, currentUser.id, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     if (isDemoUser(currentUser)) {
       saveLocal('bookmarks', bookmarks);
     } else {
       saveLocal(`bookmarks_${currentUser.id}`, bookmarks);
     }
-  }, [bookmarks, currentUser.id]);
+  }, [bookmarks, currentUser.id, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     if (isDemoUser(currentUser)) {
       saveLocal('dailyGoals', dailyGoals);
     } else {
       saveLocal(`dailyGoals_${currentUser.id}`, dailyGoals);
     }
-  }, [dailyGoals, currentUser.id]);
+  }, [dailyGoals, currentUser.id, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     if (isDemoUser(currentUser)) {
       saveLocal('marketplaceItems', marketplaceItems);
     } else {
       saveLocal(`marketplaceItems_${currentUser.id}`, marketplaceItems);
     }
-  }, [marketplaceItems, currentUser]);
+  }, [marketplaceItems, currentUser, accountDataReady]);
   useEffect(() => saveLocal('exams', exams), [exams]);
+
+  // DERIVED EXAM CATALOGUE — see src/lib/examCatalog.ts. The admin-managed
+  // `exams` list stays the curated base; any exam with real content (a bank
+  // question or a published paper) is offered automatically, so a teacher
+  // adding the first question of a new exam needs no admin action. Never
+  // persisted on its own: it is recomputed from state on every render.
+  const availableExams = React.useMemo(
+    () => deriveAvailableExams(exams, questions, tests),
+    [exams, questions, tests]
+  );
   useEffect(() => saveLocal('classes', classes), [classes]);
 
   // Write-through to the real backend (Supabase) whenever data changes. These are
   // fire-and-forget — localStorage remains the instant render cache and Supabase
   // is the durable store, so the two stay in sync across devices.
   useEffect(() => {
+    if (!accountDataReady) return;
     // Only write to the backend when a real authenticated session exists.
     // Without this, a fresh boot with no signed-in user would attempt upserts
     // that RLS rejects (new row violates row-level security policy), flooding
     // the console with errors. The localStorage cache stays intact and syncs
     // once the user signs in.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
-    upsertCollection('tests', stripDemoRecords(tests, currentUser) as unknown as Record<string, unknown>[]);
-  }, [isAuthenticated, tests, currentUser]);
+    upsertCollection('tests', stripDemoRecords(tests.filter(t => !t.localOnly && !t.practiceQuestionIds && !t.id.startsWith('practice_')), currentUser) as unknown as Record<string, unknown>[]);
+  }, [isAuthenticated, tests, currentUser, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     // Only write to the backend when a real authenticated session exists.
     // Without this, a fresh boot with no signed-in user would attempt upserts
     // that RLS rejects (new row violates row-level security policy), flooding
@@ -1366,38 +1401,42 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // nothing the user does can fix. Skip the write for non-staff roles.
     if (currentUser.role !== 'teacher' && currentUser.role !== 'institution_admin') return;
     upsertCollection('questions', questions as unknown as Record<string, unknown>[]);
-  }, [isAuthenticated, questions, currentUser.role, currentUser.profileHydrationPending]);
+  }, [isAuthenticated, questions, currentUser.role, currentUser.profileHydrationPending, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'testAttempts',
       stripDemoRecords(testAttempts, currentUser).filter((row) => row.userId === currentUser.id) as unknown as Record<string, unknown>[]
     );
-  }, [isAuthenticated, testAttempts, currentUser]);
+  }, [isAuthenticated, testAttempts, currentUser, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'bookmarks',
       stripDemoRecords(bookmarks, currentUser) as unknown as Record<string, unknown>[]
     );
-  }, [isAuthenticated, bookmarks, currentUser]);
+  }, [isAuthenticated, bookmarks, currentUser, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     // Only write to the backend when a real authenticated session exists.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection(
       'dailyGoals',
       stripDemoRecords(dailyGoals, currentUser) as unknown as Record<string, unknown>[]
     );
-  }, [isAuthenticated, dailyGoals, currentUser]);
+  }, [isAuthenticated, dailyGoals, currentUser, accountDataReady]);
   useEffect(() => {
+    if (!accountDataReady) return;
     // Only write to the backend when a real authenticated session exists.
     // Without this, the initial demo profile would be upserted on every boot,
     // causing RLS rejects since the demo profile has no owning user.
     if (!isAuthenticated || currentUser.profileHydrationPending) return;
     upsertCollection('currentUser', [currentUser as unknown as Record<string, unknown>]);
-  }, [isAuthenticated, currentUser]);
+  }, [isAuthenticated, currentUser, accountDataReady]);
   // institution is written exactly once, by the single guarded effect below —
   // a second, unguarded writer used to upsert the seeded Apex Academy row
   // (id inst_apex_1) for every signed-in account, which RLS
@@ -2056,7 +2095,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // Real user mode: strictly enforce role- and organization-scoped boundaries.
           // Real users NEVER see Aarav Sharma's mock scores or external school assessments.
           const scopedTests = filterScopedTests(testsDb as Test[], currentUser);
-          setTests(scopedTests);
+          setTests(prev => [...prev.filter(t => t.authorId === currentUser.id && (t.localOnly || t.id.startsWith('practice_'))), ...scopedTests]);
 
           if (questionsDb.length) setQuestions(questionsDb as unknown as Question[]);
 
@@ -3539,6 +3578,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // those — clearing only the shared `sc_*` keys deleted the DEMO dataset and
     // left the departing user's own rows behind.
     const SCOPED_COLLECTIONS = [
+      'preparation_v1',
       'tests',
       'testAttempts',
       'questions',
@@ -6488,41 +6528,42 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         removeStudentFromInstitution,
         moveStudentToBatch,
         logInstitutionEvent,
-        tests,
+        tests: accountDataReady ? tests : [],
         activeTest,
         startCBTTest,
-        currentAttempt,
+        currentAttempt: accountDataReady ? currentAttempt : null,
         submitTestAttempt,
         dataSyncErrors,
         refreshSyncErrors,
         viewAttemptResult,
-        testAttempts,
-        questions,
+        testAttempts: accountDataReady ? testAttempts : [],
+        questions: accountDataReady ? questions : [],
         addNewQuestion,
         updateQuestion,
         deleteQuestion,
         createTest,
         deleteTest,
         updateTest,
-        marketplaceItems,
+        marketplaceItems: accountDataReady ? marketplaceItems : [],
         addMarketplaceItem,
         removeMarketplaceItem,
         updateMarketplaceItem,
         exams,
+        availableExams,
         classes,
         addExam,
         removeExam,
         addClass,
         removeClass,
-        syllabus,
-        studentSyllabusRecords,
+        syllabus: accountDataReady ? syllabus : [],
+        studentSyllabusRecords: accountDataReady ? studentSyllabusRecords : [],
         toggleTopicCompletion,
         updateChapterStatus,
         updateStudentSyllabusTopic,
-        channels,
+        channels: accountDataReady ? channels : [],
         activeChannelId,
         setActiveChannelId,
-        chatMessages,
+        chatMessages: accountDataReady ? chatMessages : {},
         onlineUserIds,
         setPresenceChannel: setPresenceChannelId,
         sendMessage,
@@ -6546,12 +6587,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         markChannelRead,
         notifyTyping,
         typingPeers,
-        bookmarks,
+        bookmarks: accountDataReady ? bookmarks : [],
         toggleBookmark,
         updateBookmark,
         isBookmarked,
         removeBookmark,
-        dailyGoals,
+        dailyGoals: accountDataReady ? dailyGoals : [],
         toggleGoal,
         addDailyGoal,
         deleteDailyGoal,
@@ -6571,7 +6612,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         launchAIFormulaSheet,
       }}
     >
-      {children}
+      <PreparationProvider>{children}</PreparationProvider>
     </AppContext.Provider>
   );
 };

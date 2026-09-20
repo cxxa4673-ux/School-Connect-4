@@ -1,0 +1,298 @@
+/** @vitest-environment jsdom */
+import React from "react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { beforeEach, afterEach, describe, it, expect, vi } from "vitest";
+import {
+  PreparationProvider,
+  usePreparation,
+} from "../../context/PreparationContext";
+import { AutomaticGoals } from "../../components/preparation/AutomaticGoals";
+import { CustomTestBuilder } from "../../components/preparation/CustomTestBuilder";
+import { BookmarkCollections } from "../../components/preparation/BookmarkCollections";
+import { PreparationTracker } from "../../components/preparation/PreparationTracker";
+import { NCERTReader } from "../../components/preparation/NCERTReader";
+import { ReadinessOverview } from "../../components/preparation/ReadinessOverview";
+import { TestHistoryView } from "../../components/history/TestHistoryView";
+import { StructuredSeries } from "../../components/preparation/StructuredSeries";
+import { PYQExplorer } from "../../components/pyq/PYQExplorer";
+import type { Question } from "../../types";
+const state = vi.hoisted(() => ({
+  currentUser: { id: "student-a", name: "A", role: "student" },
+  currentExam: "JEE Main",
+  questions: [] as any[],
+  syllabus: [],
+  testAttempts: [] as any[],
+  tests: [] as any[],
+  bookmarks: [] as any[],
+  createTest: vi.fn(),
+  startCBTTest: vi.fn(),
+  setCurrentView: vi.fn(),
+  viewAttemptResult: vi.fn(),
+  toggleBookmark: vi.fn(),
+  isBookmarked: () => false,
+}));
+vi.mock("../../context/AppContext", () => ({ useApp: () => state }));
+vi.mock("../../lib/config", () => ({
+  getStorageMode: () => "local",
+  serverDataPlaneAvailable: () => false,
+}));
+vi.mock("../../services/preparationStore", async (original) => ({
+  ...(await original<typeof import("../../services/preparationStore")>()),
+  fetchPreparation: vi.fn(async () => []),
+  savePreparation: vi.fn(async () => ({ ok: true })),
+}));
+const question: Question = {
+  id: "q1",
+  subject: "Physics",
+  chapter: "Optics",
+  topic: "Lens",
+  examType: "JEE Main",
+  year: 2025,
+  questionText: "A test question",
+  questionType: "single_correct",
+  options: ["First", "Second"],
+  correctOptionIndex: 0,
+  explanation: "First is correct",
+  difficulty: "Easy",
+  tags: [],
+};
+function Probe() {
+  const p = usePreparation();
+  return (
+    <>
+      <button onClick={() => p.recordAnswer(question, 0, true)}>
+        Record correct
+      </button>
+      <button onClick={() => p.recordAnswer(question, 1, false)}>
+        Record wrong
+      </button>
+      <output data-testid="events">{JSON.stringify(p.events)}</output>
+    </>
+  );
+}
+const mount = (node: React.ReactNode) =>
+  render(<PreparationProvider>{node}</PreparationProvider>);
+beforeEach(() => {
+  localStorage.clear();
+  vi.clearAllMocks();
+  state.currentUser = { id: "student-a", name: "A", role: "student" };
+  state.questions = [question];
+  state.testAttempts = [];
+  state.tests = [];
+  state.bookmarks = [];
+});
+afterEach(cleanup);
+describe("connected preparation workflows", () => {
+  it("stores only the first checked answer daily and survives remount", () => {
+    mount(<Probe />);
+    fireEvent.click(screen.getByText("Record correct"));
+    fireEvent.click(screen.getByText("Record wrong"));
+    expect(JSON.parse(screen.getByTestId("events").textContent!)).toHaveLength(
+      1,
+    );
+    cleanup();
+    mount(<Probe />);
+    expect(
+      JSON.parse(screen.getByTestId("events").textContent!)[0].correct,
+    ).toBe(true);
+  });
+  it("switches accounts without reading or overwriting another user cache", () => {
+    const view = mount(<Probe />);
+    fireEvent.click(screen.getByText("Record correct"));
+    state.currentUser = { id: "student-b", name: "B", role: "student" };
+    view.rerender(
+      <PreparationProvider>
+        <Probe />
+      </PreparationProvider>,
+    );
+    expect(screen.getByTestId("events").textContent).toBe("[]");
+    fireEvent.click(screen.getByText("Record wrong"));
+    expect(
+      JSON.parse(localStorage.getItem("sc_preparation_v1_student-a")!).rows[0]
+        .data.correct,
+    ).toBe(true);
+  });
+  it("updates automatic targets from checked answers without manual completion", () => {
+    mount(
+      <>
+        <Probe />
+        <AutomaticGoals />
+      </>,
+    );
+    fireEvent.change(screen.getByLabelText("Questions per day"), {
+      target: { value: "1" },
+    });
+    fireEvent.click(screen.getByText("Save automatic targets"));
+    fireEvent.click(screen.getByText("Record correct"));
+    expect(screen.getByText("Daily target achieved!")).toBeTruthy();
+  });
+  it("filters, validates and launches a saved custom-test setup", () => {
+    mount(<CustomTestBuilder />);
+    fireEvent.click(screen.getByText("Open custom-test builder"));
+    fireEvent.click(screen.getByText("Start custom test"));
+    expect(screen.getByRole("status").textContent).toContain("Only 1");
+    fireEvent.change(screen.getByLabelText("Questions"), {
+      target: { value: "1" },
+    });
+    fireEvent.click(screen.getByText("Save setup"));
+    expect(screen.getByText("Setup saved.")).toBeTruthy();
+    fireEvent.click(screen.getByText("Start custom test"));
+    expect(state.startCBTTest).toHaveBeenCalledWith(
+      expect.objectContaining({
+        practiceQuestionIds: ["q1"],
+        localOnly: true,
+        totalMarks: 4,
+      }),
+    );
+    cleanup();
+    mount(<CustomTestBuilder />);
+    fireEvent.click(screen.getByText("Open custom-test builder"));
+    expect(
+      screen.getByRole("option", { name: "My practice test" }),
+    ).toBeTruthy();
+  });
+  it("creates bookmark collections and copies selected questions", () => {
+    state.bookmarks = [{ id: "b1", questionId: "q1", question }];
+    mount(
+      <BookmarkCollections
+        active=""
+        onSelect={() => {}}
+        selectedIds={["b1"]}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("New collection name"), {
+      target: { value: "Revise optics" },
+    });
+    fireEvent.click(screen.getByText("Create collection"));
+    const dest = screen.getByLabelText("Destination") as HTMLSelectElement;
+    fireEvent.change(dest, { target: { value: dest.options[1].value } });
+    fireEvent.click(screen.getByText("Copy selected"));
+    expect(screen.getByText("Revise optics · 1")).toBeTruthy();
+  });
+  it("saves independent preparation stages per chapter", () => {
+    mount(<PreparationTracker />);
+    fireEvent.click(screen.getByLabelText("Lecture / theory"));
+    cleanup();
+    mount(<PreparationTracker />);
+    expect(
+      (screen.getByLabelText("Lecture / theory") as HTMLInputElement).checked,
+    ).toBe(true);
+    expect(
+      (screen.getByLabelText("practice") as HTMLInputElement).checked,
+    ).toBe(false);
+  });
+  it("resumes an explicit NCERT page and tracks chapter completion", () => {
+    mount(<NCERTReader />);
+    fireEvent.click(
+      screen.getByRole("button", { name: /Physics XII · Part I\b/ }),
+    );
+    fireEvent.change(screen.getByLabelText("PDF page"), {
+      target: { value: "9" },
+    });
+    fireEvent.click(screen.getByText("Save & open reader"));
+    expect(
+      screen
+        .getByTitle("Physics XII · Part I chapter file 1")
+        .getAttribute("src"),
+    ).toContain("#page=9");
+    fireEvent.click(screen.getByLabelText("Chapter read"));
+    cleanup();
+    mount(<NCERTReader />);
+    fireEvent.click(
+      screen.getByRole("button", { name: /Physics XII · Part I\b/ }),
+    );
+    expect((screen.getByLabelText("PDF page") as HTMLInputElement).value).toBe(
+      "9",
+    );
+    expect(
+      (screen.getByLabelText("Chapter read") as HTMLInputElement).checked,
+    ).toBe(true);
+  });
+  it("renders readiness with honest empty values and an actionable next step", () => {
+    mount(<ReadinessOverview />);
+    expect(
+      screen.getByText(
+        "Complete some practice to reveal chapter-level insights.",
+      ),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByText("Continue preparation"));
+    expect(state.setCurrentView).toHaveBeenCalledWith("test-series");
+  });
+  it("groups actual series metadata without making up papers", () => {
+    state.tests = [
+      {
+        id: "t1",
+        seriesTitle: "Optics bootcamp",
+        authorId: "teacher",
+        targetExam: "JEE Main",
+        testType: "Topic Test",
+        questions: [question],
+        title: "Lens drill",
+        durationMinutes: 20,
+        totalMarks: 4,
+        instructions: [],
+      },
+    ];
+    mount(<StructuredSeries />);
+    expect(screen.getByText("JEE Main · Optics bootcamp")).toBeTruthy();
+    fireEvent.click(screen.getByText("Lens drill"));
+    fireEvent.click(screen.getByText("Start test"));
+    expect(state.startCBTTest).toHaveBeenCalledWith(state.tests[0]);
+  });
+  it("accepts a numerical PYQ and persists its actual verdict", async () => {
+    state.questions = [
+      {
+        ...question,
+        questionType: "numerical",
+        numericalAnswer: 2,
+        numericalTolerance: 0.01,
+        options: [],
+      },
+    ];
+    mount(
+      <>
+        <PYQExplorer />
+        <Probe />
+      </>,
+    );
+    fireEvent.change(screen.getByLabelText("Numerical answer"), {
+      target: { value: "2" },
+    });
+    fireEvent.click(screen.getByText("Check answer"));
+    await waitFor(() =>
+      expect(
+        JSON.parse(screen.getByTestId("events").textContent!)[0]?.correct,
+      ).toBe(true),
+    );
+  });
+  it("paginates history and filters custom attempts", () => {
+    state.testAttempts = Array.from({ length: 12 }, (_, i) => ({
+      id: `a${i}`,
+      testId: i === 0 ? "practice_abc" : `t${i}`,
+      userId: "student-a",
+      testTitle: `Paper ${i}`,
+      targetExam: "JEE Main",
+      completedAt: new Date(2026, 8, i + 1).toISOString(),
+      score: 10,
+      maxScore: 20,
+      accuracy: 50,
+      timeSpentSeconds: 60,
+      correctAnswers: 3,
+      incorrectAnswers: 2,
+      unattempted: 0,
+    }));
+    mount(<TestHistoryView />);
+    expect(screen.getAllByText(/^Paper \d+$/)).toHaveLength(10);
+    fireEvent.click(screen.getByText("Next"));
+    expect(screen.getAllByText(/^Paper \d+$/)).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: "Custom" }));
+    expect(screen.getAllByText(/^Paper \d+$/)).toHaveLength(1);
+  });
+});

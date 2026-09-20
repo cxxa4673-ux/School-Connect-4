@@ -1,0 +1,208 @@
+import { describe, it, expect } from "vitest";
+import {
+  activityDay,
+  dailyActivity,
+  questionStats,
+  ownAttempts,
+  chapterKey,
+  matchingQuestions,
+  selectQuestions,
+  validateTemplate,
+  mergePrepRecords,
+  attemptKind,
+  questionHasKey,
+  type PracticeEvent,
+  type PrepRecord,
+  type TestTemplate,
+} from "../preparation";
+import { parsePracticeQuestionIds } from "../practiceRequest";
+import { ncertPdf } from "../../data/ncertBooks";
+import type { Question, TestAttempt, Test } from "../../types";
+const q: Question = {
+  id: "q1",
+  subject: "Physics",
+  chapter: "Optics",
+  topic: "Lens",
+  examType: "JEE Main",
+  year: 2025,
+  questionText: "Q",
+  questionType: "single_correct",
+  options: ["a", "b"],
+  correctOptionIndex: 0,
+  explanation: "a",
+  difficulty: "Easy",
+  tags: [],
+};
+const at = "2026-09-20T12:00:00.000Z";
+const event: PracticeEvent = {
+  questionId: "q1",
+  exam: "JEE Main",
+  subject: "Physics",
+  chapter: "Optics",
+  topic: "Lens",
+  correct: true,
+  answer: 0,
+  at,
+};
+const attempt = {
+  id: "a1",
+  userId: "u1",
+  testId: "t1",
+  targetExam: "JEE Main",
+  completedAt: at,
+  questionResponses: {
+    q1: { selectedOption: 0, isCorrect: true },
+    q2: { selectedOption: 1, isCorrect: false },
+    q3: { isCorrect: false },
+  },
+} as unknown as TestAttempt;
+const template: TestTemplate = {
+  name: "Drill",
+  exam: "JEE Main",
+  subjects: [],
+  chapters: [],
+  difficulty: "All",
+  questionType: "All",
+  count: 1,
+  minutes: 10,
+};
+describe("preparation activity", () => {
+  it("deduplicates question IDs across direct practice and submitted tests", () => {
+    expect(
+      dailyActivity([event, event], [attempt], activityDay(at), "JEE Main"),
+    ).toEqual({ questions: 2, tests: 1 });
+  });
+  it("isolates exam and local day and excludes sample attempts", () => {
+    expect(
+      dailyActivity(
+        [event],
+        [{ ...attempt, isSample: true }],
+        activityDay(at),
+        "NEET UG",
+      ),
+    ).toEqual({ questions: 0, tests: 0 });
+    expect(
+      dailyActivity([event], [attempt], "2020-01-01", "JEE Main").questions,
+    ).toBe(0);
+  });
+  it("excludes other users and sample scorecards", () => {
+    expect(
+      ownAttempts(
+        [attempt, { ...attempt, userId: "u2" }, { ...attempt, isSample: true }],
+        "u1",
+      ),
+    ).toHaveLength(1);
+  });
+  it("uses the latest answered verdict, not an unattempted verdict", () => {
+    const result = questionStats(
+      [q, { ...q, id: "q3" }],
+      [{ ...event, correct: false }],
+      [{ ...attempt, completedAt: "2026-09-21T12:00:00.000Z" }],
+    );
+    expect(result).toEqual({
+      total: 2,
+      attempted: 1,
+      accuracy: 100,
+      coverage: 50,
+    });
+  });
+  it("empty accuracy is unknown rather than a fabricated zero", () => {
+    expect(questionStats([], []).accuracy).toBeNull();
+    expect(activityDay("bad")).toBe("");
+  });
+  it("keeps subjects/exams with identical chapter names separate", () => {
+    expect(chapterKey("JEE Main", "Physics", "Optics")).not.toBe(
+      chapterKey("NEET UG", "Physics", "Optics"),
+    );
+  });
+});
+describe("custom practice", () => {
+  it("combines exam, chapter, subject, difficulty and type filters", () => {
+    const config = {
+      ...template,
+      subjects: ["Physics"],
+      chapters: [chapterKey("JEE Main", "Physics", "Optics")],
+      difficulty: "Easy",
+      questionType: "single_correct",
+    };
+    expect(
+      matchingQuestions(
+        [q, { ...q, id: "other", examType: "NEET UG" }],
+        config,
+      ),
+    ).toEqual([q]);
+  });
+  it("draws distinct questions without mutating the bank", () => {
+    const bank = [q, q, { ...q, id: "q2" }];
+    expect(selectQuestions(bank, 200, () => 0)).toHaveLength(2);
+    expect(bank[0]).toBe(q);
+  });
+  it.each([0, -1, 201, 1.5, NaN])("rejects invalid count %s", (count) => {
+    expect(validateTemplate({ ...template, count }, 1000)).toBeTruthy();
+  });
+  it("validates name, duration and available inventory", () => {
+    expect(validateTemplate({ ...template, name: " " }, 10)).toBeTruthy();
+    expect(validateTemplate({ ...template, minutes: 361 }, 10)).toBeTruthy();
+    expect(validateTemplate(template, 0)).toContain("Only 0");
+    expect(validateTemplate(template, 1)).toBeNull();
+  });
+  it("requires numerical keys for numerical questions", () => {
+    expect(
+      questionHasKey({
+        ...q,
+        questionType: "numerical",
+        correctOptionIndex: 0,
+        numericalAnswer: undefined,
+      }),
+    ).toBe(false);
+    expect(
+      questionHasKey({ ...q, questionType: "numerical", numericalAnswer: 0 }),
+    ).toBe(true);
+  });
+  it.each([undefined, [], ["q", "q"], [12], [""], Array(201).fill("q")])(
+    "rejects malformed server practice requests",
+    (value) => expect(parsePracticeQuestionIds(value)).toBeNull(),
+  );
+  it("accepts only unique nonempty question IDs", () =>
+    expect(parsePracticeQuestionIds(["q1", "q2"])).toEqual(["q1", "q2"]));
+  it("classifies practice separately from official papers", () => {
+    expect(attemptKind({ ...attempt, testId: "practice_abc" }, [])).toBe(
+      "Custom",
+    );
+    expect(
+      attemptKind(attempt, [{ id: "t1", testType: "PYQ Paper" } as Test]),
+    ).toBe("PYQ");
+    expect(attemptKind(attempt, [])).toBe("Other");
+  });
+});
+describe("persistence and reading", () => {
+  const row: PrepRecord = {
+    id: "u1:collection:x",
+    userId: "u1",
+    kind: "collection",
+    data: { name: "Saved", questionIds: [] },
+    updatedAt: at,
+  };
+  it("preserves new local edits during a late hydrate, excludes other accounts", () => {
+    expect(
+      mergePrepRecords(
+        [{ ...row, updatedAt: "2026-09-21", data: { deleted: true } }],
+        [row, { ...row, id: "foreign", userId: "u2" }],
+        "u1",
+      ),
+    ).toEqual([{ ...row, updatedAt: "2026-09-21", data: { deleted: true } }]);
+  });
+  it("accepts a newer remote edit", () =>
+    expect(
+      mergePrepRecords([row], [{ ...row, updatedAt: "2026-09-22" }], "u1")[0]
+        .updatedAt,
+    ).toBe("2026-09-22"));
+  it("generates only allowlisted official NCERT links", () => {
+    expect(ncertPdf("leph1", 1)).toBe(
+      "https://ncert.nic.in/textbook/pdf/leph101.pdf",
+    );
+    expect(ncertPdf("https://evil", 1)).toBeNull();
+    expect(ncertPdf("leph1", -1)).toBeNull();
+    expect(ncertPdf("leph1", 100)).toBeNull();
+  });
+});

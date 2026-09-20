@@ -1,6 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
+import { PreparationProvider } from '../../context/PreparationContext';
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
@@ -311,7 +312,7 @@ describe('FlashcardStudio', () => {
 describe('BookmarksView', () => {
   it('renders saved questions and turns one into a flashcard', () => {
     app.bookmarks = [bookmark];
-    render(<BookmarksView />);
+    render(<PreparationProvider><BookmarksView /></PreparationProvider>);
     expect(screen.getByText(/A convex lens of focal length 20 cm/i)).toBeTruthy();
     expect(screen.getByText(/Sign convention tripped me up/i)).toBeTruthy();
 
@@ -321,7 +322,7 @@ describe('BookmarksView', () => {
 
   it('filters by search text', () => {
     app.bookmarks = [bookmark, { ...bookmark, id: 'bm2', question: { ...question, questionText: 'A concave mirror forms…' } }];
-    render(<BookmarksView />);
+    render(<PreparationProvider><BookmarksView /></PreparationProvider>);
     fireEvent.change(screen.getByPlaceholderText(/Search question text/i), { target: { value: 'concave' } });
     expect(screen.getByText(/A concave mirror forms/i)).toBeTruthy();
     expect(screen.queryByText(/A convex lens of focal length 20 cm/i)).not.toBeTruthy();
@@ -329,7 +330,7 @@ describe('BookmarksView', () => {
 
   it('builds a practice set out of the filtered questions', () => {
     app.bookmarks = [bookmark];
-    render(<BookmarksView />);
+    render(<PreparationProvider><BookmarksView /></PreparationProvider>);
     fireEvent.click(screen.getByRole('button', { name: /Practise these 1/i }));
     expect(app.createTest).toHaveBeenCalledTimes(1);
     const test = app.createTest.mock.calls[0][0];
@@ -340,7 +341,7 @@ describe('BookmarksView', () => {
 
   it('saves an edited note through updateBookmark', () => {
     app.bookmarks = [bookmark];
-    render(<BookmarksView />);
+    render(<PreparationProvider><BookmarksView /></PreparationProvider>);
     fireEvent.click(screen.getByRole('button', { name: /^Edit$/i }));
     fireEvent.change(screen.getByPlaceholderText(/Why did you save this/i), { target: { value: 'Revise sign rules' } });
     fireEvent.click(screen.getByRole('button', { name: /Save note/i }));
@@ -547,7 +548,7 @@ describe('MindMapView', () => {
 
 describe('StudyAnalyticsView', () => {
   it('logs a manual session block through the store', () => {
-    render(<StudyAnalyticsView />);
+    render(<PreparationProvider><StudyAnalyticsView /></PreparationProvider>);
     expect(screen.getAllByText(/Study Analytics|Heatmap|Focus Timer/i).length).toBeGreaterThan(0);
   });
 
@@ -565,7 +566,7 @@ describe('StudyAnalyticsView', () => {
         startedAt: '2026-03-04T18:00:00.000Z',
       },
     ];
-    render(<StudyAnalyticsView />);
+    render(<PreparationProvider><StudyAnalyticsView /></PreparationProvider>);
     expect(screen.getAllByText(/55m|0h 55m/i).length).toBeGreaterThan(0);
   });
 });

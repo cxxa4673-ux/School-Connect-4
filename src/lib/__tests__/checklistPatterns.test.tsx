@@ -1,9 +1,10 @@
 /** @vitest-environment jsdom */
 import React from 'react';
+import { PreparationProvider } from '../../context/PreparationContext';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { Flashcard } from '../../types';
-const state = vi.hoisted(() => ({ flashcards: [] as any[], questions: [] as any[], setCurrentView: vi.fn(), toggleBookmark: vi.fn(), currentUser: {id:'admin-test',name:'Admin',role:'institution_admin',accountType:'institution'}, institution:{id:'institution-test',name:'Test School',batches:[],teachers:[],enrolledStudents:[{studentId:'SC-STU-2222',studentName:'Test Learner'}]}, tests:[], testAttempts:[] }));
+const state = vi.hoisted(() => ({ currentExam: 'JEE Main', flashcards: [] as any[], questions: [] as any[], setCurrentView: vi.fn(), toggleBookmark: vi.fn(), currentUser: {id:'admin-test',name:'Admin',role:'institution_admin',accountType:'institution'}, institution:{id:'institution-test',name:'Test School',batches:[],teachers:[],enrolledStudents:[{studentId:'SC-STU-2222',studentName:'Test Learner'}]}, tests:[], testAttempts:[] }));
 vi.mock('../../context/StudyContext', () => ({ useStudy: () => state }));
 vi.mock('../../context/AppContext', () => ({ useApp: () => ({...state, isBookmarked: () => false}) }));
 vi.mock('../../services/aiService', () => ({ explainQuestionAI: vi.fn() }));
@@ -33,11 +34,11 @@ describe('Revision schedule', () => {
 });
 describe('PYQ filter recovery', () => {
   it('shows a first-use state without inventing questions', () => {
-    render(<PYQExplorer/>); expect(screen.getByRole('status').textContent).toContain('No questions available yet');
+    render(<PreparationProvider><PYQExplorer/></PreparationProvider>); expect(screen.getByRole('status').textContent).toContain('No questions available yet');
   });
   it('clears search and all filters without resetting bookmarks', () => {
     state.questions=[{id:'q1',questionText:'Force equals mass times acceleration',subject:'Physics',examType:'JEE Main',chapter:'Laws of Motion',topic:'Force',year:2025,difficulty:'Easy',questionType:'MCQ',options:['A','B','C','D'],tags:[]}];
-    render(<PYQExplorer/>);
+    render(<PreparationProvider><PYQExplorer/></PreparationProvider>);
     fireEvent.change(screen.getByLabelText('Search questions'),{target:{value:'unmatched'}});
     fireEvent.change(screen.getByLabelText('Difficulty'),{target:{value:'Hard'}});
     fireEvent.click(screen.getByRole('button',{name:'Biology'}));

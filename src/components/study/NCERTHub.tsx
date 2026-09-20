@@ -1,3 +1,4 @@
+import { NCERTReader } from '../preparation/NCERTReader';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, Bookmark } from 'lucide-react';
@@ -352,6 +353,7 @@ export const NCERTHub: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
+      <NCERTReader />
       {/* Header */}
       <div className="p-5 rounded-xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>

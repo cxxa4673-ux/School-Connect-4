@@ -1,35 +1,117 @@
-import React, { useMemo, useState } from 'react';
+import { usePreparation } from '../../context/PreparationContext';
+import {
+  questionStats,
+  ownAttempts,
+  questionHasKey,
+} from '../../lib/preparation';
+import {
+  Panel,
+  field,
+  button,
+  secondary,
+  PrepSyncNotice,
+} from '../preparation/PrepUI';
+import React, { useMemo, useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Question, SubjectName } from '../../types';
-import { explainQuestionAI, QuestionExplanationResponse } from '../../services/aiService';
+import {
+  explainQuestionAI,
+  QuestionExplanationResponse,
+} from '../../services/aiService';
 import { authorizedFetch, explainAuthFailure } from '../../services/serverAuth';
 import { serverDataPlaneAvailable } from '../../lib/config';
 import { RichText } from '../../utils/mathRenderer';
 import { AiAnswerBody } from '../../utils/richBlocks';
-import { Search, CircleCheck as CheckCircle2, Circle as XCircle, Bookmark, Sparkles, BookOpen } from 'lucide-react';
+import {
+  Search,
+  CircleCheck as CheckCircle2,
+  Circle as XCircle,
+  Bookmark,
+  Sparkles,
+  BookOpen,
+} from 'lucide-react';
 
 export const PYQExplorer: React.FC = () => {
-  const { questions, toggleBookmark, isBookmarked, currentUser } = useApp();
+  const {
+    questions,
+    toggleBookmark,
+    isBookmarked,
+    currentUser,
+    currentExam,
+    testAttempts,
+  } = useApp();
 
-  const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
-  const [selectedExam, setSelectedExam] = useState<string>('All');
+  const { events, recordAnswer, startPractice } = usePreparation();
+  const [chapter, setChapter] = useState(''),
+    [topic, setTopic] = useState('');
+  const [practiceError, setPracticeError] = useState('');
+  const [numericDrafts, setNumericDrafts] = useState<Record<string, string>>(
+    {},
+  );
+  const [page, setPage] = useState(1);
+  const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>(
+    'All',
+  );
+  const [selectedExam, setSelectedExam] = useState<string>(currentExam);
   const [selectedYear, setSelectedYear] = useState<number | 'All'>('All');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const hasFilters = !!searchQuery || selectedSubject !== 'All' || selectedExam !== 'All' || selectedYear !== 'All' || selectedDifficulty !== 'All';
+  useEffect(() => {
+    setChapter('');
+    setTopic('');
+  }, [selectedExam, selectedSubject]);
+  useEffect(() => {
+    setPage(1);
+  }, [
+    selectedExam,
+    selectedSubject,
+    chapter,
+    topic,
+    searchQuery,
+    selectedYear,
+    selectedDifficulty,
+  ]);
+  const hasFilters =
+    !!chapter ||
+    !!topic ||
+    !!searchQuery ||
+    selectedSubject !== 'All' ||
+    selectedExam !== 'All' ||
+    selectedYear !== 'All' ||
+    selectedDifficulty !== 'All';
   const clearFilters = () => {
-    setSearchQuery(''); setSelectedSubject('All'); setSelectedExam('All'); setSelectedYear('All'); setSelectedDifficulty('All');
+    setChapter('');
+    setTopic('');
+    setPage(1);
+    setSearchQuery('');
+    setSelectedSubject('All');
+    setSelectedExam('All');
+    setSelectedYear('All');
+    setSelectedDifficulty('All');
   };
 
   // User interaction state per question
-  const [userSelectedOptions, setUserSelectedOptions] = useState<{ [qId: string]: number }>({});
+  const [userSelectedOptions, setUserSelectedOptions] = useState<{
+    [qId: string]: number;
+  }>({});
   // Server-mode verdicts: Supabase questions arrive with the answer key
   // stripped, so each self-check goes to POST /api/pyq/check instead of
   // comparing against `undefined` (which showed every answer Incorrect).
-  const [serverChecks, setServerChecks] = useState<{ [qId: string]: { isCorrect: boolean; correctOptionIndex?: number; explanation?: string; error?: string } }>({});
+  const [serverChecks, setServerChecks] = useState<{
+    [qId: string]: {
+      isCorrect: boolean;
+      correctOptionIndex?: number;
+      explanation?: string;
+      error?: string;
+    };
+  }>({});
   const [checkingId, setCheckingId] = useState<string | null>(null);
-  const [showExplanations, setShowExplanations] = useState<{ [qId: string]: boolean }>({});
-  const [aiExplanations, setAiExplanations] = useState<{ [qId: string]: QuestionExplanationResponse }>({});
+  const [showExplanations, setShowExplanations] = useState<{
+    [qId: string]: boolean;
+  }>({});
+  const [aiExplanations, setAiExplanations] = useState<{
+    [qId: string]: QuestionExplanationResponse;
+  }>({});
   const [loadingAiId, setLoadingAiId] = useState<string | null>(null);
   /**
    * Why the last "AI Step-by-Step Breakdown" failed, per question. It used to
@@ -41,21 +123,39 @@ export const PYQExplorer: React.FC = () => {
   // Filter options come from the loaded questions — never a hardcoded ladder
   // of years/exams that may not exist in the bank.
   const availableYears = useMemo(
-    () => Array.from(new Set(questions.map((q) => q.year).filter(Boolean))).sort((a, b) => b - a),
-    [questions]
+    () =>
+      Array.from(new Set(questions.map((q) => q.year).filter(Boolean))).sort(
+        (a, b) => b - a,
+      ),
+    [questions],
   );
   const availableExams = useMemo(
-    () => Array.from(new Set(questions.map((q) => q.examType).filter(Boolean))).sort(),
-    [questions]
+    () =>
+      Array.from(
+        new Set(
+          [currentExam, ...questions.map((q) => q.examType)].filter(Boolean),
+        ),
+      ).sort(),
+    [questions, currentExam],
   );
 
   const filteredQuestions = questions.filter((q) => {
-    if (selectedSubject !== 'All' && q.subject !== selectedSubject) return false;
+    if (chapter && q.chapter !== chapter) return false;
+    if (topic && q.topic !== topic) return false;
+    if (selectedSubject !== 'All' && q.subject !== selectedSubject)
+      return false;
     if (selectedExam !== 'All' && q.examType !== selectedExam) return false;
     if (selectedYear !== 'All' && q.year !== selectedYear) return false;
-    if (selectedDifficulty !== 'All' && q.difficulty !== selectedDifficulty) return false;
+    if (selectedDifficulty !== 'All' && q.difficulty !== selectedDifficulty)
+      return false;
     if (searchQuery) {
-      const qText = (q.questionText + ' ' + q.chapter + ' ' + q.topic).toLowerCase();
+      const qText = (
+        q.questionText +
+        ' ' +
+        q.chapter +
+        ' ' +
+        q.topic
+      ).toLowerCase();
       if (!qText.includes(searchQuery.toLowerCase())) return false;
     }
     return true;
@@ -68,16 +168,22 @@ export const PYQExplorer: React.FC = () => {
       // the server is only the source of truth when this client does not have
       // it. Prefer the local key — it can never 401. Without a selectedOption
       // this is just a key reveal (no verdict yet), same as the server path.
-      if (q.correctOptionIndex !== undefined || (q.questionType === 'numerical' && q.numericalAnswer !== undefined)) {
+      if (questionHasKey(q)) {
         const hasChoice = selectedOption !== undefined;
         const isCorrect = !hasChoice
           ? false
           : q.questionType === 'numerical'
-          ? Math.abs(selectedOption - (q.numericalAnswer ?? 0)) <= (q.numericalTolerance || 0)
-          : selectedOption === q.correctOptionIndex;
+            ? Math.abs(selectedOption - (q.numericalAnswer ?? 0)) <=
+              (q.numericalTolerance || 0)
+            : selectedOption === q.correctOptionIndex;
+        if (hasChoice) recordAnswer(q, selectedOption!, isCorrect);
         setServerChecks((prev) => ({
           ...prev,
-          [q.id]: { isCorrect, correctOptionIndex: q.correctOptionIndex, explanation: q.explanation },
+          [q.id]: {
+            isCorrect,
+            correctOptionIndex: q.correctOptionIndex,
+            explanation: q.explanation,
+          },
         }));
         setCheckingId((cur) => (cur === q.id ? null : cur));
         return;
@@ -93,18 +199,31 @@ export const PYQExplorer: React.FC = () => {
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ questionId: q.id, selectedOption }),
+          body: JSON.stringify({
+            questionId: q.id,
+            ...(q.questionType === 'numerical'
+              ? { numericalAnswer: selectedOption }
+              : { selectedOption }),
+          }),
         },
-        { profile: currentUser as unknown as Record<string, unknown> }
+        { profile: currentUser as unknown as Record<string, unknown> },
       );
       const data = await res.json().catch(() => null);
       if (data?.ok) {
+        if (selectedOption !== undefined)
+          recordAnswer(q, selectedOption, data.isCorrect === true);
         setServerChecks((prev) => ({
           ...prev,
           [q.id]: {
             isCorrect: data.isCorrect === true,
-            correctOptionIndex: typeof data.correctOptionIndex === 'number' ? data.correctOptionIndex : undefined,
-            explanation: typeof data.explanation === 'string' ? data.explanation : undefined,
+            correctOptionIndex:
+              typeof data.correctOptionIndex === 'number'
+                ? data.correctOptionIndex
+                : undefined,
+            explanation:
+              typeof data.explanation === 'string'
+                ? data.explanation
+                : undefined,
           },
         }));
       } else {
@@ -126,19 +245,20 @@ export const PYQExplorer: React.FC = () => {
     } catch {
       setServerChecks((prev) => ({
         ...prev,
-        [q.id]: { isCorrect: false, error: 'Could not reach the server. Check your connection and retry.' },
+        [q.id]: {
+          isCorrect: false,
+          error: 'Could not reach the server. Check your connection and retry.',
+        },
       }));
     } finally {
       setCheckingId((cur) => (cur === q.id ? null : cur));
     }
   };
 
-  const handleSelectOption = (q: Question, optIdx: number) => {
-    setUserSelectedOptions((prev) => ({ ...prev, [q.id]: optIdx }));
-    // Local mode holds the key on the question; server mode must ask for it.
-    // `serverDataPlaneAvailable()` keeps a backend-less deployment from asking a
-    // server that has no answer key at all (it could only answer with an error).
-    if (q.correctOptionIndex === undefined && serverDataPlaneAvailable()) void runServerCheck(q, optIdx);
+  const handleSelectOption = (q: Question, answer: number) => {
+    if (!Number.isFinite(answer)) return;
+    setUserSelectedOptions((prev) => ({ ...prev, [q.id]: answer }));
+    void runServerCheck(q, answer);
   };
 
   const handleToggleExplanation = (q: Question) => {
@@ -148,7 +268,7 @@ export const PYQExplorer: React.FC = () => {
     // the key without a verdict so the solution box is not empty.
     if (
       opening &&
-      q.correctOptionIndex === undefined &&
+      !questionHasKey(q) &&
       serverDataPlaneAvailable() &&
       !serverChecks[q.id] &&
       checkingId !== q.id
@@ -175,7 +295,7 @@ export const PYQExplorer: React.FC = () => {
         q.options,
         q.correctOptionIndex,
         q.subject,
-        q.chapter
+        q.chapter,
       );
       setAiExplanations((prev) => ({ ...prev, [q.id]: res }));
       setShowExplanations((prev) => ({ ...prev, [q.id]: true }));
@@ -190,8 +310,106 @@ export const PYQExplorer: React.FC = () => {
     }
   };
 
+  const scope = questions.filter(
+    (q) =>
+      (selectedExam === 'All' || q.examType === selectedExam) &&
+      (selectedSubject === 'All' || q.subject === selectedSubject),
+  );
+  const chapters = [...new Set(scope.map((q) => q.chapter))].sort();
+  const topics = [
+    ...new Set(
+      scope
+        .filter((q) => !chapter || q.chapter === chapter)
+        .map((q) => q.topic),
+    ),
+  ]
+    .filter(Boolean)
+    .sort();
+  const stats = questionStats(
+    filteredQuestions,
+    events,
+    ownAttempts(testAttempts, currentUser.id),
+  );
+  const maxPage = Math.max(1, Math.ceil(filteredQuestions.length / 20));
+  const safePage = Math.min(page, maxPage);
+
   return (
     <div className="space-y-5 max-w-7xl mx-auto pb-10">
+      <PrepSyncNotice />
+      <Panel
+        title="Your PYQ learning path"
+        description="Choose an exam and subject below, then narrow down to a chapter and topic. Progress survives reloads and counts checked answers, not solution views."
+      >
+        <div className="text-xs text-blue-300">
+          {selectedExam} → {selectedSubject} → {chapter || 'All chapters'} →{' '}
+          {topic || 'All topics'}
+        </div>
+        <div className="grid sm:grid-cols-2 gap-3">
+          <label className="text-sm">
+            Chapter
+            <select
+              className={field}
+              value={chapter}
+              onChange={(e) => {
+                setChapter(e.target.value);
+                setTopic('');
+              }}
+            >
+              <option value="">All chapters</option>
+              {chapters.map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+          <label className="text-sm">
+            Topic
+            <select
+              className={field}
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+            >
+              <option value="">All topics</option>
+              {topics.map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div className="flex flex-wrap gap-4 text-sm">
+          <span>{stats.total} questions</span>
+          <span>{stats.attempted} attempted</span>
+          <span>
+            Latest-answer accuracy:{' '}
+            {stats.accuracy === null ? '—' : `${stats.accuracy}%`}
+          </span>
+          <span>{stats.coverage}% coverage</span>
+        </div>
+        <button
+          className={button}
+          disabled={!filteredQuestions.length}
+          onClick={() => {
+            try {
+              startPractice(
+                filteredQuestions.slice(0, 200),
+                `${chapter || selectedSubject} · ${topic || 'PYQ practice'}`,
+              );
+            } catch (e) {
+              setPracticeError((e as Error).message);
+            }
+          }}
+        >
+          Test this selection ({Math.min(filteredQuestions.length, 200)} Q)
+        </button>
+        <p className="text-xs text-slate-400">
+          Practice below at your own pace, or take a timed selection test (up to
+          200 questions, one exam, +4 / −1 practice scheme).
+        </p>
+        {practiceError && (
+          <p role="alert" className="text-sm text-amber-300">
+            {practiceError}
+          </p>
+        )}
+      </Panel>
       {/* Header & Filter Bar */}
       <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -200,7 +418,9 @@ export const PYQExplorer: React.FC = () => {
               <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
                 PYQ Practice Bank
               </span>
-              <span className="text-xs text-slate-400 font-mono">Real Exam Questions</span>
+              <span className="text-xs text-slate-400 font-mono">
+                Real Exam Questions
+              </span>
             </div>
             <h1 className="text-lg sm:text-xl font-black text-white mt-1">
               Previous Year Questions ({filteredQuestions.length} Found)
@@ -225,7 +445,9 @@ export const PYQExplorer: React.FC = () => {
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-2 border-t border-slate-800 text-xs">
           {/* Subject Pills (Scrollable on small mobile) */}
           <div className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700 overflow-x-auto max-w-full custom-scrollbar shrink-0">
-            {(['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => (
+            {(
+              ['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'] as const
+            ).map((sub) => (
               <button
                 key={sub}
                 onClick={() => setSelectedSubject(sub)}
@@ -260,7 +482,11 @@ export const PYQExplorer: React.FC = () => {
             <select
               aria-label="Year"
               value={selectedYear}
-              onChange={(e) => setSelectedYear(e.target.value === 'All' ? 'All' : Number(e.target.value))}
+              onChange={(e) =>
+                setSelectedYear(
+                  e.target.value === 'All' ? 'All' : Number(e.target.value),
+                )
+              }
               className="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 focus:outline-none text-xs"
             >
               <option value="All">All Years</option>
@@ -287,232 +513,372 @@ export const PYQExplorer: React.FC = () => {
         </div>
       </div>
 
-      {hasFilters && <button type="button" onClick={clearFilters} className="text-sm text-blue-300 underline">Clear all filters</button>}
+      {hasFilters && (
+        <button
+          type="button"
+          onClick={clearFilters}
+          className="text-sm text-blue-300 underline"
+        >
+          Clear all filters
+        </button>
+      )}
       {filteredQuestions.length === 0 && (
-        <div role="status" className="p-8 rounded-xl border border-slate-800 bg-slate-900 text-center space-y-2">
-          <BookOpen className="w-8 h-8 mx-auto text-slate-400" aria-hidden="true" />
-          <h2 className="font-bold text-white">{questions.length === 0 ? 'No questions available yet' : 'No questions match your filters'}</h2>
-          <p className="text-sm text-slate-400">{questions.length === 0 ? 'Questions will appear here when they are available. If a sync warning is shown, use its Retry action.' : 'Try a different search term or clear the filters above to see more questions.'}</p>
+        <div
+          role="status"
+          className="p-8 rounded-xl border border-slate-800 bg-slate-900 text-center space-y-2"
+        >
+          <BookOpen
+            className="w-8 h-8 mx-auto text-slate-400"
+            aria-hidden="true"
+          />
+          <h2 className="font-bold text-white">
+            {questions.length === 0
+              ? 'No questions available yet'
+              : 'No questions match your filters'}
+          </h2>
+          <p className="text-sm text-slate-400">
+            {questions.length === 0
+              ? 'Questions will appear here when they are available. If a sync warning is shown, use its Retry action.'
+              : 'Try a different search term or clear the filters above to see more questions.'}
+          </p>
         </div>
       )}
       {/* Questions List */}
       <div className="space-y-4">
-        {filteredQuestions.map((q, idx) => {
-          const userChoice = userSelectedOptions[q.id];
-          const hasAnswered = userChoice !== undefined;
-          const keyKnown = q.correctOptionIndex !== undefined;
-          const check = serverChecks[q.id];
-          const checking = checkingId === q.id;
-          const effectiveCorrectIdx = keyKnown ? q.correctOptionIndex : check?.correctOptionIndex;
-          const isCorrect = keyKnown ? userChoice === q.correctOptionIndex : check ? check.isCorrect : null;
-          const explanation = (!keyKnown ? check?.explanation : undefined) ?? q.explanation;
-          const bookmarked = isBookmarked(q.id);
-          const showExp = showExplanations[q.id];
-          const aiExp = aiExplanations[q.id];
+        {filteredQuestions
+          .slice((safePage - 1) * 20, safePage * 20)
+          .map((q, idx) => {
+            const userChoice = userSelectedOptions[q.id];
+            const hasAnswered = userChoice !== undefined;
+            const keyKnown = questionHasKey(q);
+            const check = serverChecks[q.id];
+            const checking = checkingId === q.id;
+            const effectiveCorrectIdx = keyKnown
+              ? q.correctOptionIndex
+              : check?.correctOptionIndex;
+            const isCorrect = check && !check.error ? check.isCorrect : null;
+            const explanation =
+              (!keyKnown ? check?.explanation : undefined) ?? q.explanation;
+            const bookmarked = isBookmarked(q.id);
+            const showExp = showExplanations[q.id];
+            const aiExp = aiExplanations[q.id];
 
-          return (
-            <div
-              key={q.id}
-              className="p-5 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-4 hover:border-slate-700 transition"
-            >
-              {/* Question Metadata Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-bold text-blue-400 font-mono">Q{idx + 1}.</span>
-                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
-                    {q.examType} {q.year}
-                  </span>
-                  <span className="text-[11px] text-slate-400 font-mono hidden sm:inline">
-                    {q.shiftOrSet || `${q.year} Main`}
-                  </span>
-                  <span className="text-[11px] text-slate-400">•</span>
-                  <span className="text-[11px] text-slate-300 font-medium">{q.chapter}</span>
-                  <span className="text-[11px] text-slate-500 font-normal">({q.topic})</span>
-                </div>
+            return (
+              <div
+                key={q.id}
+                className="p-5 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-4 hover:border-slate-700 transition"
+              >
+                {/* Question Metadata Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-bold text-blue-400 font-mono">
+                      Q{(safePage - 1) * 20 + idx + 1}.
+                    </span>
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                      {q.examType} {q.year}
+                    </span>
+                    <span className="text-[11px] text-slate-400 font-mono hidden sm:inline">
+                      {q.shiftOrSet || `${q.year} Main`}
+                    </span>
+                    <span className="text-[11px] text-slate-400">•</span>
+                    <span className="text-[11px] text-slate-300 font-medium">
+                      {q.chapter}
+                    </span>
+                    <span className="text-[11px] text-slate-500 font-normal">
+                      ({q.topic})
+                    </span>
+                  </div>
 
-                <div className="flex items-center gap-2">
-                  <span
-                    className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${
-                      q.difficulty === 'Easy'
-                        ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
-                        : q.difficulty === 'Medium'
-                        ? 'bg-amber-500/10 text-amber-300 border-amber-500/20'
-                        : 'bg-rose-500/10 text-rose-300 border-rose-500/20'
-                    }`}
-                  >
-                    {q.difficulty}
-                  </span>
-
-                  <button
-                    onClick={() => toggleBookmark(q)}
-                    className={`p-1.5 rounded-lg border transition ${
-                      bookmarked
-                        ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
-                        : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'
-                    }`}
-                    title={bookmarked ? 'Remove Bookmark' : 'Bookmark Question'}
-                  >
-                    <Bookmark className={`w-3.5 h-3.5 ${bookmarked ? 'fill-amber-400' : ''}`} />
-                  </button>
-                </div>
-              </div>
-
-              {/* Question Statement */}
-              <div className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed select-text whitespace-pre-line">
-                {q.questionText}
-              </div>
-
-              {/* Options Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                {q.options.map((opt, optIdx) => {
-                  let optStyle = 'bg-slate-800/70 border-slate-700 text-slate-200 hover:bg-slate-800 hover:border-slate-600';
-
-                  if (hasAnswered) {
-                    if (effectiveCorrectIdx !== undefined && optIdx === effectiveCorrectIdx) {
-                      optStyle = 'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-bold';
-                    } else if (optIdx === userChoice) {
-                      optStyle = 'bg-rose-950/60 border-rose-500 text-rose-200 font-bold';
-                    } else {
-                      optStyle = 'bg-slate-900 border-slate-800 text-slate-500 opacity-60';
-                    }
-                  }
-
-                  return (
-                    <button
-                      key={optIdx}
-                      onClick={() => handleSelectOption(q, optIdx)}
-                      className={`p-3 rounded-lg border text-left text-xs transition flex items-start gap-2.5 ${optStyle}`}
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${
+                        q.difficulty === 'Easy'
+                          ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
+                          : q.difficulty === 'Medium'
+                            ? 'bg-amber-500/10 text-amber-300 border-amber-500/20'
+                            : 'bg-rose-500/10 text-rose-300 border-rose-500/20'
+                      }`}
                     >
-                      <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center text-[10px] font-mono shrink-0 font-bold">
-                        {String.fromCharCode(65 + optIdx)}
-                      </span>
-                      <span className="flex-1 mt-0.5 leading-snug">{opt}</span>
-                      {hasAnswered && effectiveCorrectIdx !== undefined && optIdx === effectiveCorrectIdx && (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                      )}
-                      {hasAnswered && optIdx === userChoice && optIdx !== effectiveCorrectIdx && (
-                        <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
+                      {q.difficulty}
+                    </span>
 
-              {/* Answer Status & Explanation Action Buttons */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
-                <div className="flex items-center gap-2">
-                  {hasAnswered && (
-                    <div className="flex items-center gap-1.5 text-xs font-semibold">
-                      {checking && !check ? (
-                        <span className="text-slate-400 flex items-center gap-1">Checking…</span>
-                      ) : check?.error ? (
-                        <span className="text-amber-300 flex items-center gap-1">
-                          <XCircle className="w-4 h-4" /> {check.error}
-                        </span>
-                      ) : isCorrect === null ? (
-                        <span className="text-slate-400 flex items-center gap-1">Checking…</span>
-                      ) : isCorrect ? (
-                        <span className="text-emerald-400 flex items-center gap-1">
-                          <CheckCircle2 className="w-4 h-4" /> Correct (+4 Marks)
+                    <button
+                      onClick={() => toggleBookmark(q)}
+                      className={`p-1.5 rounded-lg border transition ${
+                        bookmarked
+                          ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
+                          : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'
+                      }`}
+                      title={
+                        bookmarked ? 'Remove Bookmark' : 'Bookmark Question'
+                      }
+                    >
+                      <Bookmark
+                        className={`w-3.5 h-3.5 ${bookmarked ? 'fill-amber-400' : ''}`}
+                      />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Question Statement */}
+                <div className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed select-text whitespace-pre-line">
+                  <RichText text={q.questionText} />
+                </div>
+
+                {q.questionType === 'numerical' && (
+                  <form
+                    className="flex flex-wrap items-end gap-2"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const draft = numericDrafts[q.id] || '';
+                      if (draft.trim()) handleSelectOption(q, Number(draft));
+                    }}
+                  >
+                    <label className="text-sm text-slate-300">
+                      Numerical answer
+                      <input
+                        className={field}
+                        type="number"
+                        step="any"
+                        required
+                        value={numericDrafts[q.id] || ''}
+                        disabled={hasAnswered && !check?.error}
+                        onChange={(e) =>
+                          setNumericDrafts((prev) => ({
+                            ...prev,
+                            [q.id]: e.target.value,
+                          }))
+                        }
+                      />
+                    </label>
+                    <button
+                      className={button}
+                      disabled={checking || (hasAnswered && !check?.error)}
+                    >
+                      Check answer
+                    </button>
+                  </form>
+                )}
+                {/* Options Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  {(q.questionType === 'numerical' ? [] : q.options).map(
+                    (opt, optIdx) => {
+                      let optStyle =
+                        'bg-slate-800/70 border-slate-700 text-slate-200 hover:bg-slate-800 hover:border-slate-600';
+
+                      if (hasAnswered) {
+                        if (
+                          effectiveCorrectIdx !== undefined &&
+                          optIdx === effectiveCorrectIdx
+                        ) {
+                          optStyle =
+                            'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-bold';
+                        } else if (optIdx === userChoice) {
+                          optStyle =
+                            'bg-rose-950/60 border-rose-500 text-rose-200 font-bold';
+                        } else {
+                          optStyle =
+                            'bg-slate-900 border-slate-800 text-slate-500 opacity-60';
+                        }
+                      }
+
+                      return (
+                        <button
+                          key={optIdx}
+                          disabled={checking || (hasAnswered && !check?.error)}
+                          onClick={() => handleSelectOption(q, optIdx)}
+                          className={`p-3 rounded-lg border text-left text-xs transition flex items-start gap-2.5 ${optStyle}`}
+                        >
+                          <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center text-[10px] font-mono shrink-0 font-bold">
+                            {String.fromCharCode(65 + optIdx)}
+                          </span>
+                          <span className="flex-1 mt-0.5 leading-snug">
+                            {opt}
+                          </span>
+                          {hasAnswered &&
+                            effectiveCorrectIdx !== undefined &&
+                            optIdx === effectiveCorrectIdx && (
+                              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                            )}
+                          {hasAnswered &&
+                            optIdx === userChoice &&
+                            optIdx !== effectiveCorrectIdx && (
+                              <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                            )}
+                        </button>
+                      );
+                    },
+                  )}
+                </div>
+
+                {/* Answer Status & Explanation Action Buttons */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+                  <div className="flex items-center gap-2">
+                    {hasAnswered && (
+                      <div className="flex items-center gap-1.5 text-xs font-semibold">
+                        {checking && !check ? (
+                          <span className="text-slate-400 flex items-center gap-1">
+                            Checking…
+                          </span>
+                        ) : check?.error ? (
+                          <span className="text-amber-300 flex items-center gap-1">
+                            <XCircle className="w-4 h-4" /> {check.error}{' '}
+                            <button
+                              onClick={() => void runServerCheck(q, userChoice)}
+                              className="underline"
+                            >
+                              Retry answer check
+                            </button>
+                          </span>
+                        ) : isCorrect === null ? (
+                          <span className="text-slate-400 flex items-center gap-1">
+                            Checking…
+                          </span>
+                        ) : isCorrect ? (
+                          <span className="text-emerald-400 flex items-center gap-1">
+                            <CheckCircle2 className="w-4 h-4" /> Correct (+4
+                            Marks)
+                          </span>
+                        ) : (
+                          <span className="text-rose-400 flex items-center gap-1">
+                            <XCircle className="w-4 h-4" /> Incorrect (-1 Mark)
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    {q.formulaUsed && (
+                      <span className="text-[11px] font-mono text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700">
+                        Formula: {q.formulaUsed}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => handleFetchAIExplanation(q)}
+                      disabled={loadingAiId === q.id}
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 text-xs font-semibold transition"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+                      <span>
+                        {loadingAiId === q.id
+                          ? 'Analyzing...'
+                          : aiErrors[q.id]
+                            ? 'Retry AI Breakdown'
+                            : 'AI Step-by-Step Breakdown'}
+                      </span>
+                    </button>
+
+                    <button
+                      onClick={() => handleToggleExplanation(q)}
+                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium transition"
+                    >
+                      {showExp ? 'Hide Solution' : 'View Solution'}
+                    </button>
+                  </div>
+
+                  {aiErrors[q.id] && (
+                    <p
+                      role="alert"
+                      className="text-[11px] leading-relaxed text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2"
+                    >
+                      AI explanation nahi mila — {aiErrors[q.id]}
+                    </p>
+                  )}
+                </div>
+
+                {/* Solution & AI Explanation Box */}
+                {showExp && (
+                  <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3 text-xs text-slate-300 animate-fadeIn">
+                    <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                      <span className="font-bold text-white uppercase tracking-wide flex items-center gap-1.5">
+                        <BookOpen className="w-3.5 h-3.5 text-blue-400" />
+                        Detailed Answer & Solution:
+                      </span>
+                      {effectiveCorrectIdx !== undefined ? (
+                        <span className="text-emerald-400 font-bold font-mono">
+                          Correct: Option{' '}
+                          {String.fromCharCode(65 + effectiveCorrectIdx)} (
+                          {q.options[effectiveCorrectIdx]})
                         </span>
                       ) : (
-                        <span className="text-rose-400 flex items-center gap-1">
-                          <XCircle className="w-4 h-4" /> Incorrect (-1 Mark)
+                        <span className="text-amber-300 font-semibold">
+                          {checking
+                            ? 'Fetching the answer key…'
+                            : check?.error ||
+                              'Answer key unavailable — answer the question above first.'}
                         </span>
                       )}
                     </div>
-                  )}
-                  {q.formulaUsed && (
-                    <span className="text-[11px] font-mono text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700">
-                      Formula: {q.formulaUsed}
-                    </span>
-                  )}
-                </div>
 
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => handleFetchAIExplanation(q)}
-                    disabled={loadingAiId === q.id}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 text-xs font-semibold transition"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-                    <span>{loadingAiId === q.id ? 'Analyzing...' : aiErrors[q.id] ? 'Retry AI Breakdown' : 'AI Step-by-Step Breakdown'}</span>
-                  </button>
+                    <div className="leading-relaxed font-sans text-slate-200">
+                      {explanation ? (
+                        // The shared AI-answer renderer, not a one-line <RichText>: a
+                        // written solution arrives with headings, steps and `$$` blocks,
+                        // and this panel was the surface still showing them raw.
+                        <AiAnswerBody text={explanation} tone="dark" />
+                      ) : (
+                        <span className="text-slate-400">
+                          No written solution is available for this question
+                          yet.
+                        </span>
+                      )}
+                    </div>
 
-                  <button
-                    onClick={() => handleToggleExplanation(q)}
-                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium transition"
-                  >
-                    {showExp ? 'Hide Solution' : 'View Solution'}
-                  </button>
-                </div>
-
-                {aiErrors[q.id] && (
-                  <p
-                    role="alert"
-                    className="text-[11px] leading-relaxed text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2"
-                  >
-                    AI explanation nahi mila — {aiErrors[q.id]}
-                  </p>
+                    {aiExp && (
+                      <div className="p-3 rounded-lg bg-blue-950/40 border border-blue-500/30 space-y-2 mt-3 text-xs">
+                        <div className="font-bold text-blue-300 flex items-center gap-1.5">
+                          <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+                          <span>Connect AI Intuition & Shortcut Trick</span>
+                        </div>
+                        {aiExp.note && (
+                          <p className="text-[11px] text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded p-2">
+                            {aiExp.note}
+                          </p>
+                        )}
+                        <p className="text-slate-300 font-medium">
+                          <RichText text={aiExp.intuition} />
+                        </p>
+                        <div className="text-amber-300 font-mono text-[11px] bg-slate-900 p-2 rounded border border-slate-800">
+                          <strong>Shortcut Trick:</strong>{' '}
+                          <RichText text={aiExp.shortcutTrick} />
+                        </div>
+                        <div className="text-rose-300 text-[11px]">
+                          <strong>Common Pitfall:</strong>{' '}
+                          <RichText text={aiExp.commonPitfall} />
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
-
-              {/* Solution & AI Explanation Box */}
-              {showExp && (
-                <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3 text-xs text-slate-300 animate-fadeIn">
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                    <span className="font-bold text-white uppercase tracking-wide flex items-center gap-1.5">
-                      <BookOpen className="w-3.5 h-3.5 text-blue-400" />
-                      Detailed Answer & Solution:
-                    </span>
-                    {effectiveCorrectIdx !== undefined ? (
-                      <span className="text-emerald-400 font-bold font-mono">
-                        Correct: Option {String.fromCharCode(65 + effectiveCorrectIdx)} ({q.options[effectiveCorrectIdx]})
-                      </span>
-                    ) : (
-                      <span className="text-amber-300 font-semibold">
-                        {checking ? 'Fetching the answer key…' : check?.error || 'Answer key unavailable — answer the question above first.'}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="leading-relaxed font-sans text-slate-200">
-                    {explanation ? (
-                      // The shared AI-answer renderer, not a one-line <RichText>: a
-                      // written solution arrives with headings, steps and `$$` blocks,
-                      // and this panel was the surface still showing them raw.
-                      <AiAnswerBody text={explanation} tone="dark" />
-                    ) : (
-                      <span className="text-slate-400">No written solution is available for this question yet.</span>
-                    )}
-                  </div>
-
-                  {aiExp && (
-                    <div className="p-3 rounded-lg bg-blue-950/40 border border-blue-500/30 space-y-2 mt-3 text-xs">
-                      <div className="font-bold text-blue-300 flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-                        <span>Connect AI Intuition & Shortcut Trick</span>
-                      </div>
-                      {aiExp.note && (
-                        <p className="text-[11px] text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded p-2">
-                          {aiExp.note}
-                        </p>
-                      )}
-                      <p className="text-slate-300 font-medium"><RichText text={aiExp.intuition} /></p>
-                      <div className="text-amber-300 font-mono text-[11px] bg-slate-900 p-2 rounded border border-slate-800">
-                        <strong>Shortcut Trick:</strong> <RichText text={aiExp.shortcutTrick} />
-                      </div>
-                      <div className="text-rose-300 text-[11px]">
-                        <strong>Common Pitfall:</strong> <RichText text={aiExp.commonPitfall} />
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          );
-        })}
+            );
+          })}
       </div>
+      {filteredQuestions.length > 0 && (
+        <nav
+          aria-label="PYQ pages"
+          className="flex items-center justify-between text-sm text-slate-300"
+        >
+          <button
+            className={secondary}
+            disabled={safePage === 1}
+            onClick={() => setPage(safePage - 1)}
+          >
+            Previous questions
+          </button>
+          <span>
+            Page {safePage} of {maxPage}
+          </span>
+          <button
+            className={secondary}
+            disabled={safePage === maxPage}
+            onClick={() => setPage(safePage + 1)}
+          >
+            Next questions
+          </button>
+        </nav>
+      )}
     </div>
   );
 };

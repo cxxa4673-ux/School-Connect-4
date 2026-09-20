@@ -68,6 +68,7 @@ vi.mock('../../context/AppContext', () => ({
     institution: state.institution,
     deleteCurrentUserData: state.deleteCurrentUserData,
     exams: state.exams,
+    availableExams: state.exams,
     classes: state.classes,
     testAttempts: state.testAttempts,
     dailyGoals: state.dailyGoals,

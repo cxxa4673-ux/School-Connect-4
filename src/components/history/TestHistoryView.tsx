@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { attemptKind } from '../../lib/preparation';
+import { field, secondary } from '../preparation/PrepUI';
 import { useApp } from '../../context/AppContext';
 import { ArrowRight, Eye, FlaskConical } from 'lucide-react';
 import { SAMPLE_SCORECARD_ATTEMPT } from '../../data/sampleScorecard';
@@ -6,12 +8,22 @@ import { SAMPLE_SCORECARD_ATTEMPT } from '../../data/sampleScorecard';
 import { PageLoadFade, AnimatedButton, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 
 export const TestHistoryView: React.FC = () => {
-  const { testAttempts, viewAttemptResult, setCurrentView, currentUser } = useApp();
+  const { tests, testAttempts, viewAttemptResult, setCurrentView, currentUser } = useApp();
   // NH4: this list reads the viewer's OWN attempts bucket — for a parent that
   // bucket is never the child's, so the old screen showed a misleading "you
   // haven't completed any tests yet" plus a Take-Test button that silently
   // bounced. Parents get a role-note + a link to the real scorecards instead.
   const isParent = currentUser.role === 'parent';
+  const [kind, setKind] = useState('All'), [exam, setExam] = useState('All'), [search, setSearch] = useState('');
+  const [from, setFrom] = useState(''), [to, setTo] = useState(''), [sort, setSort] = useState('newest');
+  const [page, setPage] = useState(1);
+  const own = testAttempts.filter(a => a.userId === currentUser.id && !a.isSample);
+  const filtered = own.filter(a => (kind === 'All' || attemptKind(a, tests) === kind) && (exam === 'All' || a.targetExam === exam) &&
+    a.testTitle.toLowerCase().includes(search.toLowerCase()) && (!from || new Date(a.completedAt) >= new Date(from + 'T00:00:00')) && (!to || new Date(a.completedAt) <= new Date(to + 'T23:59:59.999')))
+    .sort((a,b) => sort === 'score' ? b.score-a.score : sort === 'oldest' ? a.completedAt.localeCompare(b.completedAt) : b.completedAt.localeCompare(a.completedAt));
+  const pages = Math.max(1, Math.ceil(filtered.length/10));
+  const safePage = Math.min(page, pages);
+  const visible = filtered.slice((safePage-1)*10, safePage*10);
 
   return (
     // ✨ Animation: page load — fade in + slide up (0.5s)
@@ -46,6 +58,18 @@ export const TestHistoryView: React.FC = () => {
         </AnimatedButton>
       </div>
 
+      {!isParent && <section className="space-y-3 rounded-xl border border-slate-700 bg-slate-900 p-4 text-slate-200">
+        <div className="flex flex-wrap gap-2">{['All','PYQ','Mock','Custom','Other'].map(k => <button key={k} aria-pressed={kind===k} className={secondary + (kind===k?' ring-2 ring-blue-500':'')} onClick={()=>{setKind(k);setPage(1);}}>{k}</button>)}</div>
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+          <label className="text-xs">Search history<input className={field} value={search} onChange={e=>{setSearch(e.target.value);setPage(1);}}/></label>
+          <label className="text-xs">Exam<select className={field} value={exam} onChange={e=>{setExam(e.target.value);setPage(1);}}><option value="All">All exams</option>{[...new Set(own.map(a=>a.targetExam))].map(e=><option key={e}>{e}</option>)}</select></label>
+          <label className="text-xs">From date<input className={field} type="date" value={from} onChange={e=>{setFrom(e.target.value);setPage(1);}}/></label>
+          <label className="text-xs">To date<input className={field} type="date" value={to} onChange={e=>{setTo(e.target.value);setPage(1);}}/></label>
+          <label className="text-xs">Sort<select className={field} value={sort} onChange={e=>{setSort(e.target.value);setPage(1);}}><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="score">Highest raw score</option></select></label>
+        </div><p className="text-xs text-slate-400">{filtered.length} matching attempts · Raw scores across different papers are not directly comparable.</p>
+        {from && to && from > to && <p role="alert" className="text-amber-300 text-sm">From date must not be after To date.</p>}
+        {own.length > 0 && !filtered.length && <p role="status">No attempts match these filters.</p>}
+      </section>}
       {isParent ? (
         <div className="p-8 text-center bg-slate-900 border border-emerald-500/30 rounded-xl space-y-3">
           <p className="text-emerald-100 text-xs leading-relaxed">
@@ -93,7 +117,7 @@ export const TestHistoryView: React.FC = () => {
       ) : (
         // ✨ Animation: result scorecards stagger in one-by-one (0.1s) + lift on hover
         <StaggerList className="space-y-4">
-          {testAttempts.map((attempt) => (
+          {visible.map((attempt) => (
             <StaggerItem key={attempt.id}>
             <AnimatedCard
               className="p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm"
@@ -148,6 +172,7 @@ export const TestHistoryView: React.FC = () => {
           ))}
         </StaggerList>
       )}
+      {!isParent && filtered.length > 0 && <nav aria-label="History pages" className="flex items-center justify-between gap-3 text-sm text-slate-300"><button className={secondary} disabled={safePage<=1} onClick={()=>setPage(safePage-1)}>Previous</button><span>Page {safePage} of {pages}</span><button className={secondary} disabled={safePage>=pages} onClick={()=>setPage(safePage+1)}>Next</button></nav>}
     </div>
     </PageLoadFade>
   );

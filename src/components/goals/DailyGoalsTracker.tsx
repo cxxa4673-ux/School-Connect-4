@@ -1,3 +1,4 @@
+import { AutomaticGoals } from '../preparation/AutomaticGoals';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { localDayKey, todaysGoals, todayGoalProgress } from '../../lib/dailyGoals';
@@ -25,7 +26,7 @@ export const DailyGoalsTracker: React.FC = () => {
 
   const handleAddGoal = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title) return;
+    if (!title.trim() || !Number.isInteger(targetCount) || targetCount < 1 || targetCount > 10000) return;
     const newGoal: DailyGoal = {
       id: `goal_${Date.now()}`,
       userId: currentUser.id,
@@ -83,6 +84,7 @@ export const DailyGoalsTracker: React.FC = () => {
     // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
+      <AutomaticGoals />
       {/* Banner */}
       <div className="p-5 rounded-xl bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>

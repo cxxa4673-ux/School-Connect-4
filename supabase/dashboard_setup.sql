@@ -5451,3 +5451,50 @@ CREATE POLICY "question_delete_scoped" ON public.questions FOR DELETE
 -- test_insert_own (INSERT), test_update_scoped, test_delete_scoped. No
 -- role-only UPDATE/DELETE rows left anywhere.
 -- --------------------------------------------------------------------------
+
+-- ============================================================================
+-- FILE: 20260920090000_preparation_records.sql
+-- ============================================================================
+-- Account-owned preparation state. Collections use tombstones inside data so
+-- a late/offline client cannot resurrect a deleted collection on hydration.
+CREATE TABLE IF NOT EXISTS public.preparation_records (
+  id text PRIMARY KEY,
+  user_id text NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+  kind text NOT NULL CHECK (kind IN ('practice','stages','collection','template','reading','goal')),
+  data jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(data) = 'object'),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS preparation_records_owner_kind ON public.preparation_records(user_id, kind);
+ALTER TABLE public.preparation_records ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.preparation_records FROM anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.preparation_records TO authenticated;
+DROP POLICY IF EXISTS preparation_owner ON public.preparation_records;
+CREATE POLICY preparation_owner ON public.preparation_records FOR ALL TO authenticated
+  USING (user_id = auth.uid()::text) WITH CHECK (user_id = auth.uid()::text);
+
+ALTER TABLE public.tests ADD COLUMN IF NOT EXISTS series_title text;
+ALTER TABLE public.tests ADD COLUMN IF NOT EXISTS scheduled_at timestamptz;
+
+-- ============================================================================
+-- FILE: 20260920100000_preparation_sync_guard.sql
+-- ============================================================================
+-- Idempotent, owner-scoped conflict guard. Does not reset users or seed content.
+-- A stale offline tab must not overwrite a newer collection tombstone or page.
+CREATE OR REPLACE FUNCTION public.guard_preparation_update()
+RETURNS trigger LANGUAGE plpgsql SET search_path = public, pg_temp AS $$
+BEGIN
+  IF NEW.user_id IS DISTINCT FROM OLD.user_id OR NEW.kind IS DISTINCT FROM OLD.kind THEN
+    RAISE EXCEPTION 'Preparation owner and kind cannot change' USING ERRCODE = '23514';
+  END IF;
+  -- Preserve the first checked answer per question/day, including cross-device retries.
+  IF OLD.kind = 'practice' OR OLD.updated_at >= NEW.updated_at THEN
+    RETURN OLD;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.guard_preparation_update() FROM PUBLIC;
+DROP TRIGGER IF EXISTS preparation_update_guard ON public.preparation_records;
+CREATE TRIGGER preparation_update_guard BEFORE UPDATE ON public.preparation_records
+  FOR EACH ROW EXECUTE FUNCTION public.guard_preparation_update();
+NOTIFY pgrst, 'reload schema';

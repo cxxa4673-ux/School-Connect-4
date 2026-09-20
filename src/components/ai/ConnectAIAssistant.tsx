@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { sendAIChatMessage, ChatImagePayload } from '../../services/aiService';
-import { AIChatMessage, ExamType } from '../../types';
+import { AIChatMessage } from '../../types';
 import { CleanMessageContent } from '../../utils/cleanFormatter';
 import { plainMath, renderRichText } from '../../utils/mathRenderer';
 import {
@@ -41,8 +41,14 @@ import { learnerAiContext, recentMistakes } from '../../lib/studyKit';
 import { resolveAiAction, type ResolvedAiAction } from '../../lib/aiActions';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { getStorageMode } from '../../lib/config';
-import { findLocalProfileBySchoolConnectId, patchLocalProfileById } from '../../services/authService';
-import { looksLikeFlashcardDeck, parseFlashcardDeck } from '../../lib/parseFlashcardDeck';
+import {
+  findLocalProfileBySchoolConnectId,
+  patchLocalProfileById,
+} from '../../services/authService';
+import {
+  looksLikeFlashcardDeck,
+  parseFlashcardDeck,
+} from '../../lib/parseFlashcardDeck';
 
 export const ConnectAIAssistant: React.FC = () => {
   const {
@@ -55,6 +61,7 @@ export const ConnectAIAssistant: React.FC = () => {
     currentUser,
     currentExam,
     setCurrentExam,
+    availableExams,
     setCurrentView,
     currentView,
     testAttempts,
@@ -67,7 +74,10 @@ export const ConnectAIAssistant: React.FC = () => {
   const { addFlashcard } = useStudy();
   /** Deck names already imported from mentor replies this session (avoid re-saving). */
   const importedDeckKeysRef = useRef<Set<string>>(new Set());
-  const [lastImportedDeck, setLastImportedDeck] = useState<{ title: string; added: number } | null>(null);
+  const [lastImportedDeck, setLastImportedDeck] = useState<{
+    title: string;
+    added: number;
+  } | null>(null);
 
   // Local-mode parents have no attempts of their own: every attempts-driven
   // surface here (dropdown list, AI role context, latest-test card) reads the
@@ -112,7 +122,12 @@ export const ConnectAIAssistant: React.FC = () => {
     if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
     noticeTimerRef.current = setTimeout(() => setNotice(null), 4000);
   };
-  useEffect(() => () => { if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current); }, []);
+  useEffect(
+    () => () => {
+      if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
+    },
+    [],
+  );
   const [isExamDropdownOpen, setIsExamDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -120,8 +135,12 @@ export const ConnectAIAssistant: React.FC = () => {
   const [isExpandedWidth, setIsExpandedWidth] = useState(false);
 
   // Attached Image state for Vision / Multimodal Doubt Solving
-  const [attachedImage, setAttachedImage] = useState<ChatImagePayload | null>(null);
-  const [selectedPreviewImage, setSelectedPreviewImage] = useState<string | null>(null);
+  const [attachedImage, setAttachedImage] = useState<ChatImagePayload | null>(
+    null,
+  );
+  const [selectedPreviewImage, setSelectedPreviewImage] = useState<
+    string | null
+  >(null);
   // "New Topic" resets the VISIBLE conversation. aiMessages lives in the shared
   // context (used for AI memory), so we record how many messages were present at
   // the last reset and render only the messages added since.
@@ -169,7 +188,8 @@ export const ConnectAIAssistant: React.FC = () => {
       // chat — fall back to scrollTop.
       const el = messagesEndRef.current;
       if (el) {
-        if (typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth' });
+        if (typeof el.scrollIntoView === 'function')
+          el.scrollIntoView({ behavior: 'smooth' });
         else el.scrollTop = el.scrollHeight;
       }
     }
@@ -186,7 +206,9 @@ export const ConnectAIAssistant: React.FC = () => {
 
   // Voice recognition setup
   useEffect(() => {
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    const SpeechRecognition =
+      (window as any).SpeechRecognition ||
+      (window as any).webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
       recognition.continuous = false;
@@ -196,7 +218,9 @@ export const ConnectAIAssistant: React.FC = () => {
       recognition.onresult = (event: any) => {
         const transcript = event.results[0][0].transcript;
         if (transcript) {
-          setInputMessage((prev) => (prev ? `${prev} ${transcript}` : transcript));
+          setInputMessage((prev) =>
+            prev ? `${prev} ${transcript}` : transcript,
+          );
         }
         setIsListening(false);
       };
@@ -210,7 +234,9 @@ export const ConnectAIAssistant: React.FC = () => {
 
   const toggleVoiceInput = () => {
     if (!recognitionRef.current) {
-      showNotice('Voice dictation is not supported on this browser. Please type your query.');
+      showNotice(
+        'Voice dictation is not supported on this browser. Please type your query.',
+      );
       return;
     }
     if (isListening) {
@@ -238,10 +264,11 @@ export const ConnectAIAssistant: React.FC = () => {
     // So any photo over ~7.5 MB was accepted here and then died at the transport
     // as an HTML 413 page pasted into the chat. Cap it where the transport
     // actually breaks, and say why.
-    const MAX_INLINE_IMAGE_BYTES = Math.floor((10 * 1024 * 1024 * 3) / 4) - 128 * 1024; // ~7.4 MB
+    const MAX_INLINE_IMAGE_BYTES =
+      Math.floor((10 * 1024 * 1024 * 3) / 4) - 128 * 1024; // ~7.4 MB
     if (file.size > MAX_INLINE_IMAGE_BYTES) {
       showNotice(
-        `That image is ${(file.size / 1024 / 1024).toFixed(1)} MB. Attachments are sent base64-encoded, so keep it under ${(MAX_INLINE_IMAGE_BYTES / 1024 / 1024).toFixed(0)} MB — or send it in your doubt chat, where uploads are not limited this way.`
+        `That image is ${(file.size / 1024 / 1024).toFixed(1)} MB. Attachments are sent base64-encoded, so keep it under ${(MAX_INLINE_IMAGE_BYTES / 1024 / 1024).toFixed(0)} MB — or send it in your doubt chat, where uploads are not limited this way.`,
       );
       return;
     }
@@ -309,7 +336,10 @@ export const ConnectAIAssistant: React.FC = () => {
   };
 
   const handleSpeakMessage = (msgId: string, text: string) => {
-    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+    if (
+      !('speechSynthesis' in window) ||
+      !('SpeechSynthesisUtterance' in window)
+    ) {
       showNotice('Voice playback is not supported on this browser/device.');
       return;
     }
@@ -319,7 +349,10 @@ export const ConnectAIAssistant: React.FC = () => {
       return;
     }
     window.speechSynthesis.cancel();
-    const cleanText = (text || '').replace(/[*_#`>]/g, '').replace(/\[.*?\]/g, '').replace(/\n+/g, '. ');
+    const cleanText = (text || '')
+      .replace(/[*_#`>]/g, '')
+      .replace(/\[.*?\]/g, '')
+      .replace(/\n+/g, '. ');
 
     try {
       const utterance = new SpeechSynthesisUtterance(cleanText);
@@ -327,7 +360,8 @@ export const ConnectAIAssistant: React.FC = () => {
       utterance.pitch = 1.0;
       utterance.lang = 'en-IN';
       const voices = window.speechSynthesis.getVoices();
-      const preferred = voices.find((v) => v.lang.startsWith('en')) || voices[0];
+      const preferred =
+        voices.find((v) => v.lang.startsWith('en')) || voices[0];
       if (preferred) utterance.voice = preferred;
       utterance.onend = () => setSpeakingMsgId(null);
       utterance.onerror = () => setSpeakingMsgId(null);
@@ -372,7 +406,9 @@ export const ConnectAIAssistant: React.FC = () => {
       setCopiedMsgId(msgId);
       setTimeout(() => setCopiedMsgId(null), 2500);
     } else {
-      showNotice('Could not copy automatically. Please long-press the text and copy manually.');
+      showNotice(
+        'Could not copy automatically. Please long-press the text and copy manually.',
+      );
     }
   };
 
@@ -388,8 +424,15 @@ export const ConnectAIAssistant: React.FC = () => {
     const userMsg = {
       id: `msg_${Date.now()}`,
       sender: 'user' as const,
-      text: text || (imageToSend ? 'Please analyze this question image and provide a step-by-step solution with the final answer.' : 'Help me prepare.'),
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      text:
+        text ||
+        (imageToSend
+          ? 'Please analyze this question image and provide a step-by-step solution with the final answer.'
+          : 'Help me prepare.'),
+      timestamp: new Date().toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
       image: imageToSend
         ? {
             data: imageToSend.data,
@@ -412,22 +455,30 @@ export const ConnectAIAssistant: React.FC = () => {
       const realAttempts = attemptsForDisplay;
       const totalAttempted = realAttempts.reduce(
         (s, a) => s + (a.correctAnswers || 0) + (a.incorrectAnswers || 0),
-        0
+        0,
       );
-      const totalCorrect = realAttempts.reduce((s, a) => s + (a.correctAnswers || 0), 0);
+      const totalCorrect = realAttempts.reduce(
+        (s, a) => s + (a.correctAnswers || 0),
+        0,
+      );
       const realAccuracy =
-        totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : null;
+        totalAttempted > 0
+          ? Math.round((totalCorrect / totalAttempted) * 100)
+          : null;
       const lastAttempt = realAttempts[0];
       // One shared derivation for every screen: averages across ALL attempts, and
       // weak topics from the questions actually got wrong (src/lib/studyKit).
       // A per-component version here only read the newest row's subject scores
       // and called them "weak topics", which is a different claim.
       const learner = learnerAiContext(realAttempts);
-      const weakSubjects: string[] = learner.weakTopics.length ? learner.weakTopics : learner.weakSubjects;
+      const weakSubjects: string[] = learner.weakTopics.length
+        ? learner.weakTopics
+        : learner.weakSubjects;
 
       const roleContext = {
         userName: currentUser?.name,
-        childName: currentUser?.role === 'parent' ? childDisplayName : undefined,
+        childName:
+          currentUser?.role === 'parent' ? childDisplayName : undefined,
         // `subject`, `standardClass` and batch names are sent only when the
         // profile actually carries them. `|| 'Physics'` and `|| 'Class 12'` used
         // to sit here, and every reply then repeated them as if on file.
@@ -437,8 +488,8 @@ export const ConnectAIAssistant: React.FC = () => {
               ? `My ${currentUser.subject} batches`
               : 'My batches'
             : currentUser?.role === 'institution_admin'
-            ? 'All Institute Batches'
-            : undefined,
+              ? 'All Institute Batches'
+              : undefined,
         subject: currentUser?.subject || undefined,
         standardClass: currentUser?.standardClass || undefined,
         // Real numbers (null/omitted when there is no data yet — never fabricated).
@@ -447,14 +498,16 @@ export const ConnectAIAssistant: React.FC = () => {
           learner.avgAccuracyPct != null
             ? `${learner.avgAccuracyPct}%`
             : realAccuracy === null
-            ? 'no tests taken yet'
-            : `${realAccuracy}%`,
+              ? 'no tests taken yet'
+              : `${realAccuracy}%`,
         lastTest: lastAttempt
           ? `${lastAttempt.testTitle || 'Recent mock'} — ${lastAttempt.score}/${lastAttempt.maxScore || '?'}`
           : 'none yet',
         lastScorePct: learner.lastScorePct ?? undefined,
         weakTopics:
-          weakSubjects.length > 0 ? weakSubjects : ['no weak-topic data yet — take a mock test to diagnose'],
+          weakSubjects.length > 0
+            ? weakSubjects
+            : ['no weak-topic data yet — take a mock test to diagnose'],
         // Their own wrong answers, so the reply can point at a real mistake instead of a
         // generic "revise this topic". The server matches them against the question asked
         // and refuses the whole paragraph when nothing genuinely overlaps.
@@ -462,12 +515,15 @@ export const ConnectAIAssistant: React.FC = () => {
       };
 
       const answer = await sendAIChatMessage(
-        [...aiMessages.filter((m) => m.sender === 'user' || m.sender === 'ai'), userMsg],
+        [
+          ...aiMessages.filter((m) => m.sender === 'user' || m.sender === 'ai'),
+          userMsg,
+        ],
         currentUser.role,
         currentExam,
         currentUser.id,
         imageToSend || undefined,
-        roleContext
+        roleContext,
       );
 
       // When the mentor returns a topic/revision deck as a table (or numbered
@@ -503,7 +559,10 @@ export const ConnectAIAssistant: React.FC = () => {
                 /* ignore */
               }
               if (!actions.some((a) => a.action === 'VIEW_REVISION')) {
-                actions.push({ label: `Study “${deck.title}” in Revision Hub`, action: 'VIEW_REVISION' });
+                actions.push({
+                  label: `Study “${deck.title}” in Revision Hub`,
+                  action: 'VIEW_REVISION',
+                });
               }
             }
           }
@@ -536,7 +595,9 @@ export const ConnectAIAssistant: React.FC = () => {
       // cause can name the missing provider key or a quota limit — deployer
       // information a student cannot act on. Dev panel keeps the full text; the
       // bubble gets the clean reason.
-      const rawWhy = String((err as Error)?.message || 'the AI service did not respond').slice(0, 160);
+      const rawWhy = String(
+        (err as Error)?.message || 'the AI service did not respond',
+      ).slice(0, 160);
       const why = forViewer(rawWhy, userFacingMessage(rawWhy, 'the AI service did not respond'));
       let fallbackText = `I'm having trouble reaching the AI service right now (${why}), but I can still guide you for ${currentExam}. Try: (1) review your last mock's incorrect questions topic-by-topic, (2) spend 20 minutes on spaced revision of those topics, and (3) attempt a short booster test. Tap "Diagnose My Mistakes" above once you've taken a mock.`;
       if (currentUser.role === 'parent') {
@@ -548,7 +609,10 @@ export const ConnectAIAssistant: React.FC = () => {
         id: `msg_err_${Date.now()}`,
         sender: 'ai' as const,
         text: fallbackText,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        timestamp: new Date().toLocaleTimeString([], {
+          hour: '2-digit',
+          minute: '2-digit',
+        }),
       };
       addAIMessage(errorMsg);
     } finally {
@@ -659,51 +723,81 @@ export const ConnectAIAssistant: React.FC = () => {
     return defaultPrompts;
   };
 
-  const availableExams: ExamType[] = [
-    'JEE Main',
-    'JEE Advanced',
-    'NEET UG',
-    'SSC CGL',
-    'UPSC CSE',
-    'CBSE Class 12',
-    'CBSE Class 10',
-    'NDA / CDS',
-  ];
-
   // High-value one-tap actions shown above the input (role-aware).
   const getQuickActions = (): { label: string; prompt: string }[] => {
     if (currentUser?.role === 'parent') {
       return [
-        { label: '📊 Progress overview', prompt: `Give me a concise overview of ${childDisplayName}'s ${currentExam} preparation and one thing to focus on this week.` },
-        { label: '💡 How to support', prompt: `What are 3 practical ways I can support ${childDisplayName} during the final ${currentExam} prep phase?` },
-        { label: '🧘 Stress & routine', prompt: `Suggest a healthy daily routine and stress-management tips for an exam-going student.` },
+        {
+          label: '📊 Progress overview',
+          prompt: `Give me a concise overview of ${childDisplayName}'s ${currentExam} preparation and one thing to focus on this week.`,
+        },
+        {
+          label: '💡 How to support',
+          prompt: `What are 3 practical ways I can support ${childDisplayName} during the final ${currentExam} prep phase?`,
+        },
+        {
+          label: '🧘 Stress & routine',
+          prompt: `Suggest a healthy daily routine and stress-management tips for an exam-going student.`,
+        },
       ];
     }
     if (currentUser?.role === 'teacher') {
       return [
-        { label: '📝 5-question quiz', prompt: `Create a 5-question ${currentUser?.subject || 'current'} MCQ quiz with answer key${currentUser?.standardClass ? ` for ${currentUser.standardClass}` : ''}.` },
-        { label: '📋 Remedial DPP', prompt: `Draft a short remedial practice worksheet (DPP) for students scoring below 60%.` },
-        { label: '🎓 Lesson plan', prompt: `Give a 45-minute interactive lesson plan for a difficult ${currentUser?.subject || 'chosen'} topic.` },
+        {
+          label: '📝 5-question quiz',
+          prompt: `Create a 5-question ${currentUser?.subject || 'current'} MCQ quiz with answer key${currentUser?.standardClass ? ` for ${currentUser.standardClass}` : ''}.`,
+        },
+        {
+          label: '📋 Remedial DPP',
+          prompt: `Draft a short remedial practice worksheet (DPP) for students scoring below 60%.`,
+        },
+        {
+          label: '🎓 Lesson plan',
+          prompt: `Give a 45-minute interactive lesson plan for a difficult ${currentUser?.subject || 'chosen'} topic.`,
+        },
       ];
     }
     if (currentUser?.role === 'institution_admin') {
       return [
-        { label: '🏫 Campus summary', prompt: 'Summarize institution-wide mock participation and average performance, and flag at-risk batches.' },
-        { label: '📅 Schedule mock', prompt: 'Help me schedule and announce a Sunday full-syllabus CBT mega mock.' },
-        { label: '👩‍🏫 Faculty load', prompt: 'What metrics should I track to balance faculty teaching load and doubt-resolution time?' },
+        {
+          label: '🏫 Campus summary',
+          prompt:
+            'Summarize institution-wide mock participation and average performance, and flag at-risk batches.',
+        },
+        {
+          label: '📅 Schedule mock',
+          prompt:
+            'Help me schedule and announce a Sunday full-syllabus CBT mega mock.',
+        },
+        {
+          label: '👩‍🏫 Faculty load',
+          prompt:
+            'What metrics should I track to balance faculty teaching load and doubt-resolution time?',
+        },
       ];
     }
     return [
-      { label: '🗓️ Study plan', prompt: `Make a focused 7-day study plan for ${currentExam} prioritising my weak areas.` },
-      { label: '📝 Quiz me', prompt: `Give me a 5-question ${currentExam} practice quiz on a high-weightage topic with answers at the end.` },
-      { label: '⚡ Formula sheet', prompt: `Give a compact high-yield formula sheet for ${currentExam} with the trickiest conditions noted.` },
+      {
+        label: '🗓️ Study plan',
+        prompt: `Make a focused 7-day study plan for ${currentExam} prioritising my weak areas.`,
+      },
+      {
+        label: '📝 Quiz me',
+        prompt: `Give me a 5-question ${currentExam} practice quiz on a high-weightage topic with answers at the end.`,
+      },
+      {
+        label: '⚡ Formula sheet',
+        prompt: `Give a compact high-yield formula sheet for ${currentExam} with the trickiest conditions noted.`,
+      },
     ];
   };
 
   // Hide the floating AI button whenever the user is already inside a chat view
   // (teacher doubts, student/parent doubt chat, etc.) so it doesn't overlap
   // the chat UI. When the AI assistant drawer itself is open, it's hidden too.
-  const isChatView = ['doubt-chat', 'chat', 'teacher-doubts'].includes(currentView);
+  const isChatView = ['doubt-chat', 'chat', 'teacher-doubts'].includes(
+    currentView,
+  );
   const showFloatingButton = !isAIAssistantOpen && !isChatView;
 
   return (
@@ -814,7 +908,11 @@ export const ConnectAIAssistant: React.FC = () => {
                 className="absolute top-3 left-1/2 -translate-x-1/2 z-[70] max-w-[90%] px-3.5 py-2 rounded-xl bg-slate-900/95 border border-amber-500/40 text-amber-200 text-xs font-medium shadow-2xl flex items-center gap-2 animate-fadeIn"
               >
                 <span>{notice}</span>
-                <button onClick={() => setNotice(null)} className="text-slate-400 hover:text-white shrink-0" aria-label="Dismiss notice">
+                <button
+                  onClick={() => setNotice(null)}
+                  className="text-slate-400 hover:text-white shrink-0"
+                  aria-label="Dismiss notice"
+                >
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -823,7 +921,6 @@ export const ConnectAIAssistant: React.FC = () => {
             {!isFullChatView ? (
               /* HOME / HUB HEADER WITH GRADIENT, GREETING, START CHAT & MASCOT */
               <div className="relative bg-gradient-to-b from-[#168a9f] via-[#20a3ba] to-[#168a9f] text-white p-4 sm:p-5 pt-4 pb-6 rounded-b-[2rem] shadow-lg shrink-0">
-                
                 {/* Top Row: Role Pill Dropdown + Search + Calendar + Close */}
                 <div className="flex items-center justify-between gap-2 relative z-20">
                   {/* Left: Role-aware Pill */}
@@ -836,12 +933,14 @@ export const ConnectAIAssistant: React.FC = () => {
                         {currentUser?.role === 'parent'
                           ? 'My Child'
                           : currentUser?.role === 'teacher'
-                          ? 'My Batches'
-                          : currentUser?.role === 'institution_admin'
-                          ? 'Campus View'
-                          : 'My Exams'}
+                            ? 'My Batches'
+                            : currentUser?.role === 'institution_admin'
+                              ? 'Campus View'
+                              : 'My Exams'}
                       </span>
-                      <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isExamDropdownOpen ? 'rotate-180' : ''}`} />
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${isExamDropdownOpen ? 'rotate-180' : ''}`}
+                      />
                     </button>
 
                     {/* Role Dropdown Menu & Test History */}
@@ -854,10 +953,10 @@ export const ConnectAIAssistant: React.FC = () => {
                               {currentUser?.role === 'parent'
                                 ? "Child's Test Performance & Growth"
                                 : currentUser?.role === 'teacher'
-                                ? 'Batch Performance & Tests'
-                                : currentUser?.role === 'institution_admin'
-                                ? 'Campus Mock Analytics'
-                                : 'Attempted Tests & Mistake Help'}
+                                  ? 'Batch Performance & Tests'
+                                  : currentUser?.role === 'institution_admin'
+                                    ? 'Campus Mock Analytics'
+                                    : 'Attempted Tests & Mistake Help'}
                             </span>
                           </div>
                           <span className="text-[10px] bg-cyan-100 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 px-2 py-0.5 rounded-full font-mono font-semibold">
@@ -871,8 +970,12 @@ export const ConnectAIAssistant: React.FC = () => {
                             attemptsForDisplay.map((att) => {
                               const total = att.totalQuestions || 30;
                               const correct = att.correctAnswers;
-                              const incorrect = att.incorrectAnswers || (total - correct - (att.unattempted || 0));
-                              const accuracy = att.accuracy ?? Math.round((correct / (total || 1)) * 100);
+                              const incorrect =
+                                att.incorrectAnswers ||
+                                total - correct - (att.unattempted || 0);
+                              const accuracy =
+                                att.accuracy ??
+                                Math.round((correct / (total || 1)) * 100);
 
                               return (
                                 <div
@@ -892,15 +995,18 @@ export const ConnectAIAssistant: React.FC = () => {
                                   <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
                                     <div className="flex items-center gap-2">
                                       <span className="flex items-center gap-0.5 text-emerald-600 dark:text-emerald-400">
-                                        <CheckCircle2 className="w-3 h-3" /> {correct}
+                                        <CheckCircle2 className="w-3 h-3" />{' '}
+                                        {correct}
                                       </span>
                                       <span className="flex items-center gap-0.5 text-rose-500">
-                                        <XCircle className="w-3 h-3" /> {incorrect}
+                                        <XCircle className="w-3 h-3" />{' '}
+                                        {incorrect}
                                       </span>
                                       <span>• {accuracy}%</span>
                                     </div>
                                     <span className="text-cyan-600 dark:text-cyan-400 font-medium group-hover:underline flex items-center gap-0.5 text-[10px]">
-                                      Analyze <ChevronRight className="w-2.5 h-2.5" />
+                                      Analyze{' '}
+                                      <ChevronRight className="w-2.5 h-2.5" />
                                     </span>
                                   </div>
                                 </div>
@@ -921,7 +1027,9 @@ export const ConnectAIAssistant: React.FC = () => {
                         {/* Switch Target Exam */}
                         <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
-                            {currentUser?.role === 'parent' ? 'Exam focus:' : 'Change Target Exam:'}
+                            {currentUser?.role === 'parent'
+                              ? 'Exam focus:'
+                              : 'Change Target Exam:'}
                           </span>
                           <div className="grid grid-cols-2 gap-1.5">
                             {availableExams.slice(0, 6).map((exam) => (
@@ -934,13 +1042,26 @@ export const ConnectAIAssistant: React.FC = () => {
                                   // On this device (local mode) with exactly one linked child, the
                                   // choice is now also written to the child's profile; otherwise
                                   // the caption below says plainly that it is view-only.
-                                  if (currentUser?.role === 'parent' && getStorageMode() !== 'supabase') {
-                                    const childCodes = (currentUser.linkedChildIds || []).filter((id) =>
-                                      /^SC-STU-\d{4}$/i.test(String(id || '').trim())
+                                  if (
+                                    currentUser?.role === 'parent' &&
+                                    getStorageMode() !== 'supabase'
+                                  ) {
+                                    const childCodes = (
+                                      currentUser.linkedChildIds || []
+                                    ).filter((id) =>
+                                      /^SC-STU-\d{4}$/i.test(
+                                        String(id || '').trim(),
+                                      ),
                                     );
                                     if (childCodes.length === 1) {
-                                      const child = findLocalProfileBySchoolConnectId(childCodes[0]);
-                                      if (child) patchLocalProfileById(child.id, { targetExam: exam });
+                                      const child =
+                                        findLocalProfileBySchoolConnectId(
+                                          childCodes[0],
+                                        );
+                                      if (child)
+                                        patchLocalProfileById(child.id, {
+                                          targetExam: exam,
+                                        });
                                     }
                                   }
                                   setIsExamDropdownOpen(false);
@@ -958,8 +1079,12 @@ export const ConnectAIAssistant: React.FC = () => {
                           {currentUser?.role === 'parent' && (
                             <p className="text-[10px] text-slate-400 mt-1.5 leading-snug">
                               {(() => {
-                                const childCodes = (currentUser.linkedChildIds || []).filter((id) =>
-                                  /^SC-STU-\d{4}$/i.test(String(id || '').trim())
+                                const childCodes = (
+                                  currentUser.linkedChildIds || []
+                                ).filter((id) =>
+                                  /^SC-STU-\d{4}$/i.test(
+                                    String(id || '').trim(),
+                                  ),
                                 );
                                 if (getStorageMode() === 'supabase')
                                   return 'Your view only — only your child can change their target exam from their own login.';
@@ -991,11 +1116,17 @@ export const ConnectAIAssistant: React.FC = () => {
                             // M1: there is no calendar/schedule data source, so the old prompt
                             // ("what is the calendar") could only invite invention — ask for
                             // planning ADVICE grounded in the child's real attempts instead.
-                            handleSendMessage(`Based on ${childDisplayName}'s recent mock tests, how should we plan the next 7 days of revision before the next mock?`);
+                            handleSendMessage(
+                              `Based on ${childDisplayName}'s recent mock tests, how should we plan the next 7 days of revision before the next mock?`,
+                            );
                           } else if (currentUser?.role === 'teacher') {
-                            handleSendMessage('Show me this week\'s lecture and test schedule for my batch.');
+                            handleSendMessage(
+                              "Show me this week's lecture and test schedule for my batch.",
+                            );
                           } else {
-                            handleSendMessage(`What is today's high-priority study schedule and upcoming mock tests for ${currentExam}?`);
+                            handleSendMessage(
+                              `What is today's high-priority study schedule and upcoming mock tests for ${currentExam}?`,
+                            );
                           }
                         }}
                         className="p-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition active:scale-95"
@@ -1011,9 +1142,15 @@ export const ConnectAIAssistant: React.FC = () => {
                     <button
                       onClick={() => setIsExpandedWidth(!isExpandedWidth)}
                       className="hidden sm:flex p-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition active:scale-95"
-                      title={isExpandedWidth ? 'Standard width' : 'Expand width'}
+                      title={
+                        isExpandedWidth ? 'Standard width' : 'Expand width'
+                      }
                     >
-                      {isExpandedWidth ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+                      {isExpandedWidth ? (
+                        <Minimize2 className="w-4 h-4" />
+                      ) : (
+                        <Maximize2 className="w-4 h-4" />
+                      )}
                     </button>
 
                     <button
@@ -1056,22 +1193,22 @@ export const ConnectAIAssistant: React.FC = () => {
                           {currentUser?.name
                             ? currentUser.name.split(' ')[0]
                             : currentUser?.role === 'parent'
-                            ? 'Parent'
-                            : currentUser?.role === 'teacher'
-                            ? 'Faculty'
-                            : 'Aspirant'}
+                              ? 'Parent'
+                              : currentUser?.role === 'teacher'
+                                ? 'Faculty'
+                                : 'Aspirant'}
                         </span>
                       </h2>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                         {currentUser?.role === 'parent'
                           ? `Tracking ${childDisplayName}'s preparation for ${currentExam}`
                           : currentUser?.role === 'teacher'
-                          ? currentUser?.subject
-                            ? `Managing ${currentUser.subject}`
-                            : 'Faculty workspace'
-                          : currentUser?.role === 'institution_admin'
-                          ? `Campus Performance & Cohort Analytics`
-                          : `Ready for ${currentExam} preparation?`}
+                            ? currentUser?.subject
+                              ? `Managing ${currentUser.subject}`
+                              : 'Faculty workspace'
+                            : currentUser?.role === 'institution_admin'
+                              ? `Campus Performance & Cohort Analytics`
+                              : `Ready for ${currentExam} preparation?`}
                       </p>
                     </div>
 
@@ -1080,15 +1217,21 @@ export const ConnectAIAssistant: React.FC = () => {
                         setIsFullChatView(true);
                         if (visibleMessages.length === 0) {
                           if (currentUser?.role === 'parent') {
-                            handleSendMessage(`Hello Counselor! Please provide a performance overview for ${childDisplayName} in ${currentExam}.`);
+                            handleSendMessage(
+                              `Hello Counselor! Please provide a performance overview for ${childDisplayName} in ${currentExam}.`,
+                            );
                           } else if (currentUser?.role === 'teacher') {
                             handleSendMessage(
                               `Hello Assistant! How is my batch progressing${
-                                currentUser?.subject ? ` in ${currentUser.subject}` : ''
-                              }?`
+                                currentUser?.subject
+                                  ? ` in ${currentUser.subject}`
+                                  : ''
+                              }?`,
                             );
                           } else {
-                            handleSendMessage(`Hello Mentor! I am preparing for ${currentExam}. Guide me with today's high-yield study plan.`);
+                            handleSendMessage(
+                              `Hello Mentor! I am preparing for ${currentExam}. Guide me with today's high-yield study plan.`,
+                            );
                           }
                         }
                       }}
@@ -1099,48 +1242,183 @@ export const ConnectAIAssistant: React.FC = () => {
                         {currentUser?.role === 'parent'
                           ? 'Ask Child Advisor'
                           : currentUser?.role === 'teacher'
-                          ? 'Consult Faculty AI'
-                          : currentUser?.role === 'institution_admin'
-                          ? 'Open Admin AI'
-                          : 'Start Chat'}
+                            ? 'Consult Faculty AI'
+                            : currentUser?.role === 'institution_admin'
+                              ? 'Open Admin AI'
+                              : 'Start Chat'}
                       </span>
                     </button>
                   </div>
 
                   {/* Illustrated Mascot */}
                   <div className="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 flex items-center justify-center select-none pointer-events-none">
-                    <svg viewBox="0 0 160 160" className="w-full h-full drop-shadow-md">
-                      <rect x="25" y="45" width="48" height="75" rx="6" fill="#38bdf8" stroke="#0284c7" strokeWidth="3" />
-                      <rect x="73" y="45" width="48" height="75" rx="6" fill="#1e293b" stroke="#0f172a" strokeWidth="3" />
-                      <line x1="73" y1="45" x2="73" y2="120" stroke="#0284c7" strokeWidth="4" />
-                      
-                      <polygon points="75,8 140,28 75,44 10,28" fill="#1e293b" stroke="#0f172a" strokeWidth="2.5" />
-                      <rect x="58" y="30" width="34" height="12" rx="2" fill="#0f172a" />
+                    <svg
+                      viewBox="0 0 160 160"
+                      className="w-full h-full drop-shadow-md"
+                    >
+                      <rect
+                        x="25"
+                        y="45"
+                        width="48"
+                        height="75"
+                        rx="6"
+                        fill="#38bdf8"
+                        stroke="#0284c7"
+                        strokeWidth="3"
+                      />
+                      <rect
+                        x="73"
+                        y="45"
+                        width="48"
+                        height="75"
+                        rx="6"
+                        fill="#1e293b"
+                        stroke="#0f172a"
+                        strokeWidth="3"
+                      />
+                      <line
+                        x1="73"
+                        y1="45"
+                        x2="73"
+                        y2="120"
+                        stroke="#0284c7"
+                        strokeWidth="4"
+                      />
+
+                      <polygon
+                        points="75,8 140,28 75,44 10,28"
+                        fill="#1e293b"
+                        stroke="#0f172a"
+                        strokeWidth="2.5"
+                      />
+                      <rect
+                        x="58"
+                        y="30"
+                        width="34"
+                        height="12"
+                        rx="2"
+                        fill="#0f172a"
+                      />
                       <circle cx="75" cy="26" r="3.5" fill="#fbbf24" />
-                      <path d="M75,26 Q115,28 115,48" stroke="#fbbf24" strokeWidth="2.5" fill="none" />
+                      <path
+                        d="M75,26 Q115,28 115,48"
+                        stroke="#fbbf24"
+                        strokeWidth="2.5"
+                        fill="none"
+                      />
                       <circle cx="115" cy="50" r="3" fill="#fbbf24" />
 
-                      <ellipse cx="44" cy="72" rx="3.5" ry="5.5" fill="#0f172a" />
-                      <ellipse cx="58" cy="72" rx="3.5" ry="5.5" fill="#0f172a" />
+                      <ellipse
+                        cx="44"
+                        cy="72"
+                        rx="3.5"
+                        ry="5.5"
+                        fill="#0f172a"
+                      />
+                      <ellipse
+                        cx="58"
+                        cy="72"
+                        rx="3.5"
+                        ry="5.5"
+                        fill="#0f172a"
+                      />
                       <circle cx="45" cy="70" r="1.5" fill="#ffffff" />
                       <circle cx="59" cy="70" r="1.5" fill="#ffffff" />
-                      <circle cx="36" cy="80" r="4" fill="#f472b6" opacity="0.6" />
-                      <circle cx="65" cy="80" r="4" fill="#f472b6" opacity="0.6" />
-                      <path d="M46,82 Q51,88 56,82" stroke="#0f172a" strokeWidth="2" fill="none" strokeLinecap="round" />
+                      <circle
+                        cx="36"
+                        cy="80"
+                        r="4"
+                        fill="#f472b6"
+                        opacity="0.6"
+                      />
+                      <circle
+                        cx="65"
+                        cy="80"
+                        r="4"
+                        fill="#f472b6"
+                        opacity="0.6"
+                      />
+                      <path
+                        d="M46,82 Q51,88 56,82"
+                        stroke="#0f172a"
+                        strokeWidth="2"
+                        fill="none"
+                        strokeLinecap="round"
+                      />
 
-                      <ellipse cx="90" cy="72" rx="3.5" ry="5.5" fill="#ffffff" />
-                      <ellipse cx="104" cy="72" rx="3.5" ry="5.5" fill="#ffffff" />
+                      <ellipse
+                        cx="90"
+                        cy="72"
+                        rx="3.5"
+                        ry="5.5"
+                        fill="#ffffff"
+                      />
+                      <ellipse
+                        cx="104"
+                        cy="72"
+                        rx="3.5"
+                        ry="5.5"
+                        fill="#ffffff"
+                      />
                       <circle cx="91" cy="70" r="1.5" fill="#0f172a" />
                       <circle cx="105" cy="70" r="1.5" fill="#0f172a" />
-                      <path d="M92,82 Q97,88 102,82" stroke="#ffffff" strokeWidth="2" fill="none" strokeLinecap="round" />
+                      <path
+                        d="M92,82 Q97,88 102,82"
+                        stroke="#ffffff"
+                        strokeWidth="2"
+                        fill="none"
+                        strokeLinecap="round"
+                      />
 
-                      <path d="M25,75 Q5,65 10,50 Q18,48 25,60" fill="#38bdf8" stroke="#0284c7" strokeWidth="2.5" />
-                      <circle cx="10" cy="50" r="5" fill="#38bdf8" stroke="#0284c7" strokeWidth="2" />
+                      <path
+                        d="M25,75 Q5,65 10,50 Q18,48 25,60"
+                        fill="#38bdf8"
+                        stroke="#0284c7"
+                        strokeWidth="2.5"
+                      />
+                      <circle
+                        cx="10"
+                        cy="50"
+                        r="5"
+                        fill="#38bdf8"
+                        stroke="#0284c7"
+                        strokeWidth="2"
+                      />
 
-                      <ellipse cx="48" cy="128" rx="8" ry="5" fill="#38bdf8" stroke="#0284c7" strokeWidth="2.5" />
-                      <ellipse cx="98" cy="128" rx="8" ry="5" fill="#38bdf8" stroke="#0284c7" strokeWidth="2.5" />
-                      <line x1="48" y1="120" x2="48" y2="128" stroke="#0284c7" strokeWidth="3" />
-                      <line x1="98" y1="120" x2="98" y2="128" stroke="#0284c7" strokeWidth="3" />
+                      <ellipse
+                        cx="48"
+                        cy="128"
+                        rx="8"
+                        ry="5"
+                        fill="#38bdf8"
+                        stroke="#0284c7"
+                        strokeWidth="2.5"
+                      />
+                      <ellipse
+                        cx="98"
+                        cy="128"
+                        rx="8"
+                        ry="5"
+                        fill="#38bdf8"
+                        stroke="#0284c7"
+                        strokeWidth="2.5"
+                      />
+                      <line
+                        x1="48"
+                        y1="120"
+                        x2="48"
+                        y2="128"
+                        stroke="#0284c7"
+                        strokeWidth="3"
+                      />
+                      <line
+                        x1="98"
+                        y1="120"
+                        x2="98"
+                        y2="128"
+                        stroke="#0284c7"
+                        strokeWidth="3"
+                      />
                     </svg>
                   </div>
                 </div>
@@ -1172,27 +1450,27 @@ export const ConnectAIAssistant: React.FC = () => {
                           {currentUser?.role === 'parent'
                             ? 'Parent Mirror AI'
                             : currentUser?.role === 'teacher'
-                            ? 'Faculty AI Assistant'
-                            : currentUser?.role === 'institution_admin'
-                            ? 'Institutional AI'
-                            : 'AI Mentor'}
+                              ? 'Faculty AI Assistant'
+                              : currentUser?.role === 'institution_admin'
+                                ? 'Institutional AI'
+                                : 'AI Mentor'}
                         </span>
                         <span className="text-[10px] px-1.5 py-0.2 bg-black/25 rounded-full font-mono text-cyan-200">
                           {currentUser?.role === 'parent'
                             ? `Child: ${childDisplayName}`
                             : currentUser?.role === 'teacher'
-                            ? 'My batches'
-                            : currentExam}
+                              ? 'My batches'
+                              : currentExam}
                         </span>
                       </div>
                       <span className="text-[10px] text-cyan-100 block -mt-0.5">
                         {currentUser?.role === 'parent'
                           ? 'Academic & Well-being Advisor'
                           : currentUser?.role === 'teacher'
-                          ? 'Pedagogy & Quiz Assistant'
-                          : currentUser?.role === 'institution_admin'
-                          ? 'Campus Operations'
-                          : 'Academic Assistant'}
+                            ? 'Pedagogy & Quiz Assistant'
+                            : currentUser?.role === 'institution_admin'
+                              ? 'Campus Operations'
+                              : 'Academic Assistant'}
                       </span>
                     </div>
                   </div>
@@ -1205,7 +1483,11 @@ export const ConnectAIAssistant: React.FC = () => {
                     className="hidden sm:flex p-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition active:scale-95"
                     title={isExpandedWidth ? 'Standard width' : 'Expand width'}
                   >
-                    {isExpandedWidth ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+                    {isExpandedWidth ? (
+                      <Minimize2 className="w-3.5 h-3.5" />
+                    ) : (
+                      <Maximize2 className="w-3.5 h-3.5" />
+                    )}
                   </button>
 
                   <button
@@ -1230,7 +1512,11 @@ export const ConnectAIAssistant: React.FC = () => {
                         ? 'Click again to permanently erase the stored AI history'
                         : 'Clear stored AI history'
                     }
-                    aria-label={confirmClear ? 'Confirm clearing AI history' : 'Clear AI history'}
+                    aria-label={
+                      confirmClear
+                        ? 'Confirm clearing AI history'
+                        : 'Clear AI history'
+                    }
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -1248,7 +1534,6 @@ export const ConnectAIAssistant: React.FC = () => {
 
             {/* MAIN CONTENT AREA */}
             <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar bg-slate-50 dark:bg-slate-950">
-
               {/* IF IN ACTIVE FULL CHAT STREAM */}
               {isFullChatView ? (
                 <div className="space-y-4 pt-1">
@@ -1271,7 +1556,11 @@ export const ConnectAIAssistant: React.FC = () => {
                               : 'bg-gradient-to-tr from-cyan-600 to-blue-600 text-white'
                           }`}
                         >
-                          {isUser ? <User className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
+                          {isUser ? (
+                            <User className="w-3.5 h-3.5" />
+                          ) : (
+                            <Bot className="w-3.5 h-3.5" />
+                          )}
                         </div>
 
                         <div
@@ -1291,7 +1580,13 @@ export const ConnectAIAssistant: React.FC = () => {
                             <div className="mb-2 rounded-xl overflow-hidden border border-white/30 dark:border-slate-700 bg-black/20 max-w-[260px]">
                               <div
                                 className="relative group cursor-pointer"
-                                onClick={() => setSelectedPreviewImage(msg.image?.previewUrl || msg.image?.data || null)}
+                                onClick={() =>
+                                  setSelectedPreviewImage(
+                                    msg.image?.previewUrl ||
+                                      msg.image?.data ||
+                                      null,
+                                  )
+                                }
                               >
                                 <img
                                   src={msg.image.previewUrl || msg.image.data}
@@ -1303,10 +1598,18 @@ export const ConnectAIAssistant: React.FC = () => {
                                 </div>
                               </div>
                               <div className="p-1.5 px-2.5 bg-black/50 text-[10px] text-white/90 flex items-center justify-between font-mono">
-                                <span className="truncate max-w-[150px]">📸 {msg.image.fileName || 'Question image'}</span>
+                                <span className="truncate max-w-[150px]">
+                                  📸 {msg.image.fileName || 'Question image'}
+                                </span>
                                 <span
                                   className="text-[9px] text-cyan-200 underline cursor-pointer hover:text-white"
-                                  onClick={() => setSelectedPreviewImage(msg.image?.previewUrl || msg.image?.data || null)}
+                                  onClick={() =>
+                                    setSelectedPreviewImage(
+                                      msg.image?.previewUrl ||
+                                        msg.image?.data ||
+                                        null,
+                                    )
+                                  }
                                 >
                                   Zoom
                                 </span>
@@ -1321,26 +1624,34 @@ export const ConnectAIAssistant: React.FC = () => {
                               (a real answer with something worth knowing). The kind is
                               derived here rather than inlined so the colour and the
                               words cannot drift apart. */}
-                          {!isUser && (msg.source === 'fallback' || msg.note || msg.check === 'mismatch') && (
-                            <div
-                              data-ai-note={
-                                msg.source === 'fallback' ? 'fallback' : msg.check === 'mismatch' ? 'mismatch' : 'caveat'
-                              }
-                              className={
-                                'mb-1.5 rounded-md border px-2 py-1 text-[10px] font-semibold ' +
-                                (msg.source === 'fallback' || msg.check === 'mismatch'
-                                  ? 'border-rose-400/50 bg-rose-500/10 text-rose-700 dark:text-rose-300'
-                                  : 'border-amber-400/40 bg-amber-400/10 text-amber-700 dark:text-amber-300')
-                              }
-                            >
-                              {msg.source === 'fallback'
-                                ? '⚠️ Canned offline reply — the AI model did not answer'
-                                : msg.check === 'mismatch'
-                                ? '⚠️ This answer does not satisfy the equation you typed'
-                                : 'ℹ️ Note'}
-                              {msg.note ? `: ${msg.note}` : ''}
-                            </div>
-                          )}
+                          {!isUser &&
+                            (msg.source === 'fallback' ||
+                              msg.note ||
+                              msg.check === 'mismatch') && (
+                              <div
+                                data-ai-note={
+                                  msg.source === 'fallback'
+                                    ? 'fallback'
+                                    : msg.check === 'mismatch'
+                                      ? 'mismatch'
+                                      : 'caveat'
+                                }
+                                className={
+                                  'mb-1.5 rounded-md border px-2 py-1 text-[10px] font-semibold ' +
+                                  (msg.source === 'fallback' ||
+                                  msg.check === 'mismatch'
+                                    ? 'border-rose-400/50 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+                                    : 'border-amber-400/40 bg-amber-400/10 text-amber-700 dark:text-amber-300')
+                                }
+                              >
+                                {msg.source === 'fallback'
+                                  ? '⚠️ Canned offline reply — the AI model did not answer'
+                                  : msg.check === 'mismatch'
+                                    ? '⚠️ This answer does not satisfy the equation you typed'
+                                    : 'ℹ️ Note'}
+                                {msg.note ? `: ${msg.note}` : ''}
+                              </div>
+                            )}
                           {/* A verified answer says so: the green mark is the only
                               thing in this UI that distinguishes "the app re-solved
                               your equation and got the same number" from "a model
@@ -1351,7 +1662,8 @@ export const ConnectAIAssistant: React.FC = () => {
                               data-ai-note="verified"
                               className="mb-1.5 flex items-center gap-1 rounded-md border border-emerald-400/40 bg-emerald-400/10 px-2 py-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300"
                             >
-                              ✓ Answer verified: the app re-solved the equation you typed and got the same value
+                              ✓ Answer verified: the app re-solved the equation
+                              you typed and got the same value
                             </div>
                           )}
 
@@ -1366,92 +1678,126 @@ export const ConnectAIAssistant: React.FC = () => {
                               className="mb-1.5 rounded-md border border-violet-400/40 bg-violet-500/10 px-2 py-1 text-[10px] font-semibold text-violet-700 dark:text-violet-300"
                             >
                               <span className="mr-1">
-                                {msg.weaknessKind === 'pattern' ? '📌 Pattern in your past tests:' : '📌 From your own mistakes:'}
+                                {msg.weaknessKind === 'pattern'
+                                  ? '📌 Pattern in your past tests:'
+                                  : '📌 From your own mistakes:'}
                               </span>
-                              {msg.weakness!
-                                .slice(0, 2)
+                              {msg
+                                .weakness!.slice(0, 2)
                                 .map((w) => `${w.label} (${w.howMany} wrong)`)
                                 .join(' · ')}
                             </div>
                           )}
 
-                          <div className="select-text font-normal leading-relaxed text-xs sm:text-sm" data-ai-source={msg.source || undefined}>
+                          <div
+                            className="select-text font-normal leading-relaxed text-xs sm:text-sm"
+                            data-ai-source={msg.source || undefined}
+                          >
                             {isUser ? (
                               // The student's own words stay their own words: inline
                               // maths they typed still renders, but their text is not
                               // re-shaped into headings and answer cards — the block
                               // renderer is for what the MODEL wrote.
-                              <p className="whitespace-pre-wrap break-words">{renderRichText(msg.text)}</p>
+                              <p className="whitespace-pre-wrap break-words">
+                                {renderRichText(msg.text)}
+                              </p>
                             ) : (
                               <CleanMessageContent text={msg.text} />
                             )}
                           </div>
 
-                          {!isUser && lastImportedDeck && msg === visibleMessages[visibleMessages.length - 1] && (
-                            <div
-                              data-ai-deck-saved
-                              className="mt-1 flex flex-wrap items-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300"
-                            >
-                              <Layers className="w-3.5 h-3.5 shrink-0" />
-                              <span>
-                                {lastImportedDeck.added} cards saved to “{lastImportedDeck.title}” in Revision Hub
-                              </span>
-                              <button
-                                type="button"
-                                className="ml-auto inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-600/20 px-2 py-0.5 text-[10px] font-bold hover:bg-emerald-600/30"
-                                onClick={() => {
-                                  try {
-                                    sessionStorage.setItem('sc_last_ai_deck', lastImportedDeck.title);
-                                  } catch {
-                                    /* ignore */
-                                  }
-                                  setCurrentView('revise');
-                                  setIsAIAssistantOpen(false);
-                                }}
+                          {!isUser &&
+                            lastImportedDeck &&
+                            msg ===
+                              visibleMessages[visibleMessages.length - 1] && (
+                              <div
+                                data-ai-deck-saved
+                                className="mt-1 flex flex-wrap items-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300"
                               >
-                                Open deck
-                              </button>
-                            </div>
-                          )}
+                                <Layers className="w-3.5 h-3.5 shrink-0" />
+                                <span>
+                                  {lastImportedDeck.added} cards saved to “
+                                  {lastImportedDeck.title}” in Revision Hub
+                                </span>
+                                <button
+                                  type="button"
+                                  className="ml-auto inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-600/20 px-2 py-0.5 text-[10px] font-bold hover:bg-emerald-600/30"
+                                  onClick={() => {
+                                    try {
+                                      sessionStorage.setItem(
+                                        'sc_last_ai_deck',
+                                        lastImportedDeck.title,
+                                      );
+                                    } catch {
+                                      /* ignore */
+                                    }
+                                    setCurrentView('revise');
+                                    setIsAIAssistantOpen(false);
+                                  }}
+                                >
+                                  Open deck
+                                </button>
+                              </div>
+                            )}
 
-                          {!isUser && (msg.suggestedActions?.length ?? 0) > 0 && (
-                            <div className="flex flex-wrap gap-1.5 pt-2" data-ai-suggestions>
-                              {msg.suggestedActions!.slice(0, 3).map((act) => {
-                                const resolved = resolveAiAction(act.action, currentUser?.role);
-                                if (!resolved) return null;
-                                return (
-                                  <button
-                                    key={`${msg.id}-${act.action}`}
-                                    type="button"
-                                    data-ai-action={act.action}
-                                    onClick={() => handleSuggestedAction(resolved)}
-                                    className="inline-flex items-center gap-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[10px] font-bold text-cyan-700 transition hover:bg-cyan-500/25 dark:text-cyan-300"
-                                  >
-                                    <Zap className="w-3 h-3" />
-                                    {act.label}
-                                  </button>
-                                );
-                              })}
-                            </div>
-                          )}
+                          {!isUser &&
+                            (msg.suggestedActions?.length ?? 0) > 0 && (
+                              <div
+                                className="flex flex-wrap gap-1.5 pt-2"
+                                data-ai-suggestions
+                              >
+                                {msg
+                                  .suggestedActions!.slice(0, 3)
+                                  .map((act) => {
+                                    const resolved = resolveAiAction(act.action, currentUser?.role);
+                                    if (!resolved) return null;
+                                    return (
+                                      <button
+                                        key={`${msg.id}-${act.action}`}
+                                        type="button"
+                                        data-ai-action={act.action}
+                                        onClick={() =>
+                                          handleSuggestedAction(resolved)
+                                        }
+                                        className="inline-flex items-center gap-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[10px] font-bold text-cyan-700 transition hover:bg-cyan-500/25 dark:text-cyan-300"
+                                      >
+                                        <Zap className="w-3 h-3" />
+                                        {act.label}
+                                      </button>
+                                    );
+                                  })}
+                              </div>
+                            )}
 
                           {!isUser && (
                             <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-400">
                               <span className="font-mono">{msg.timestamp}</span>
                               <div className="flex items-center gap-2">
                                 <button
-                                  onClick={() => handleSpeakMessage(msg.id, msg.text)}
+                                  onClick={() =>
+                                    handleSpeakMessage(msg.id, msg.text)
+                                  }
                                   className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-cyan-600 transition"
                                   title="Listen with voice"
                                 >
-                                  {isSpeaking ? <VolumeX className="w-3.5 h-3.5 text-cyan-600" /> : <Volume2 className="w-3.5 h-3.5" />}
+                                  {isSpeaking ? (
+                                    <VolumeX className="w-3.5 h-3.5 text-cyan-600" />
+                                  ) : (
+                                    <Volume2 className="w-3.5 h-3.5" />
+                                  )}
                                 </button>
                                 <button
-                                  onClick={() => handleCopyMessage(msg.id, msg.text)}
+                                  onClick={() =>
+                                    handleCopyMessage(msg.id, msg.text)
+                                  }
                                   className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-cyan-600 transition"
                                   title="Copy text"
                                 >
-                                  {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                                  {isCopied ? (
+                                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                                  ) : (
+                                    <Copy className="w-3.5 h-3.5" />
+                                  )}
                                 </button>
                               </div>
                             </div>
@@ -1478,7 +1824,9 @@ export const ConnectAIAssistant: React.FC = () => {
                           </span>
                         </div>
                         <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                          Scanning your test attempts, diagnosing question traps, and formulating your personalized teacher-level practice plan.
+                          Scanning your test attempts, diagnosing question
+                          traps, and formulating your personalized teacher-level
+                          practice plan.
                         </p>
                       </div>
                     </div>
@@ -1499,8 +1847,8 @@ export const ConnectAIAssistant: React.FC = () => {
                             {currentUser?.role === 'parent'
                               ? `${childDisplayName}'s Last Test Analysis`
                               : currentUser?.role === 'teacher'
-                              ? 'Batch Performance Diagnosis'
-                              : 'Last Attempted Test Analysis'}
+                                ? 'Batch Performance Diagnosis'
+                                : 'Last Attempted Test Analysis'}
                           </span>
                         </div>
                         <span className="text-[10px] bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 px-2 py-0.5 rounded-full">
@@ -1512,30 +1860,40 @@ export const ConnectAIAssistant: React.FC = () => {
                           <>
                             {childDisplayName} recently completed{' '}
                             <strong className="text-slate-800 dark:text-slate-200">
-                              {attemptsForDisplay[attemptsForDisplay.length - 1].testTitle || 'Full Mock Test'}
+                              {attemptsForDisplay[attemptsForDisplay.length - 1]
+                                .testTitle || 'Full Mock Test'}
                             </strong>
-                            . Click to review mistake patterns and get guided advice to help them improve!
+                            . Click to review mistake patterns and get guided
+                            advice to help them improve!
                           </>
                         ) : currentUser?.role === 'teacher' ? (
                           <>
                             Batch recently attempted{' '}
                             <strong className="text-slate-800 dark:text-slate-200">
-                              {attemptsForDisplay[attemptsForDisplay.length - 1].testTitle || 'Full Mock Test'}
+                              {attemptsForDisplay[attemptsForDisplay.length - 1]
+                                .testTitle || 'Full Mock Test'}
                             </strong>
-                            . Click to analyze class error distribution and create targeted remedial questions!
+                            . Click to analyze class error distribution and
+                            create targeted remedial questions!
                           </>
                         ) : (
                           <>
                             You recently completed{' '}
                             <strong className="text-slate-800 dark:text-slate-200">
-                              {attemptsForDisplay[attemptsForDisplay.length - 1].testTitle || 'Full Mock Test'}
+                              {attemptsForDisplay[attemptsForDisplay.length - 1]
+                                .testTitle || 'Full Mock Test'}
                             </strong>
-                            . Click to get instant solutions and explanation for all incorrect questions!
+                            . Click to get instant solutions and explanation for
+                            all incorrect questions!
                           </>
                         )}
                       </p>
                       <button
-                        onClick={() => handleAnalyzeAttempt(attemptsForDisplay[attemptsForDisplay.length - 1])}
+                        onClick={() =>
+                          handleAnalyzeAttempt(
+                            attemptsForDisplay[attemptsForDisplay.length - 1],
+                          )
+                        }
                         className="mt-2.5 w-full py-1.5 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-95 shadow-sm cursor-pointer"
                       >
                         <Sparkles className="w-3.5 h-3.5 text-amber-300" />
@@ -1543,8 +1901,8 @@ export const ConnectAIAssistant: React.FC = () => {
                           {currentUser?.role === 'parent'
                             ? "Diagnose Child's Mistakes"
                             : currentUser?.role === 'teacher'
-                            ? 'Diagnose Batch Weaknesses'
-                            : 'Diagnose My Mistakes & Improve'}
+                              ? 'Diagnose Batch Weaknesses'
+                              : 'Diagnose My Mistakes & Improve'}
                         </span>
                       </button>
                     </div>
@@ -1658,7 +2016,11 @@ export const ConnectAIAssistant: React.FC = () => {
                 <div className="flex items-center gap-2 p-2 bg-white dark:bg-slate-900 rounded-2xl border border-cyan-500/40 shadow-lg animate-fadeIn">
                   <div
                     className="relative w-12 h-12 rounded-xl overflow-hidden bg-slate-800 shrink-0 cursor-pointer border border-cyan-500/30"
-                    onClick={() => setSelectedPreviewImage(attachedImage.previewUrl || attachedImage.data)}
+                    onClick={() =>
+                      setSelectedPreviewImage(
+                        attachedImage.previewUrl || attachedImage.data,
+                      )
+                    }
                   >
                     <img
                       src={attachedImage.previewUrl || attachedImage.data}
@@ -1717,17 +2079,20 @@ export const ConnectAIAssistant: React.FC = () => {
                     attachedImage
                       ? 'Ask any question about this photo...'
                       : currentUser?.role === 'parent'
-                      ? `Ask about ${childDisplayName}'s progress, scores, or guidance...`
-                      : currentUser?.role === 'teacher'
-                      ? 'Ask for quiz generation, batch analytics, or DPPs...'
-                      : currentUser?.role === 'institution_admin'
-                      ? 'Ask about institute performance, batches, or faculty...'
-                      : 'Ask anything or send question photo...'
+                        ? `Ask about ${childDisplayName}'s progress, scores, or guidance...`
+                        : currentUser?.role === 'teacher'
+                          ? 'Ask for quiz generation, batch analytics, or DPPs...'
+                          : currentUser?.role === 'institution_admin'
+                            ? 'Ask about institute performance, batches, or faculty...'
+                            : 'Ask anything or send question photo...'
                   }
                   value={inputMessage}
                   onChange={(e) => setInputMessage(e.target.value)}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter' && (inputMessage.trim() || attachedImage)) {
+                    if (
+                      e.key === 'Enter' &&
+                      (inputMessage.trim() || attachedImage)
+                    ) {
                       handleSendMessage();
                     }
                   }}
@@ -1747,14 +2112,20 @@ export const ConnectAIAssistant: React.FC = () => {
                   title={isListening ? 'Listening... Speak now' : 'Voice Input'}
                   aria-label={isListening ? 'Stop listening' : 'Start voice input'}
                 >
-                  {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                  {isListening ? (
+                    <MicOff className="w-4 h-4" />
+                  ) : (
+                    <Mic className="w-4 h-4" />
+                  )}
                 </button>
 
                 {/* Circular Up Arrow Send Button (↑) */}
                 <button
                   type="button"
                   onClick={() => handleSendMessage()}
-                  disabled={(!inputMessage.trim() && !attachedImage) || isLoading}
+                  disabled={
+                    (!inputMessage.trim() && !attachedImage) || isLoading
+                  }
                   className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#35b8cf] hover:bg-[#2aa3b9] disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 text-white flex items-center justify-center shrink-0 shadow-md shadow-cyan-500/30 transition active:scale-95 disabled:shadow-none cursor-pointer"
                   title="Send"
                   aria-label="Send message"
@@ -1766,10 +2137,11 @@ export const ConnectAIAssistant: React.FC = () => {
               {/* Fast Response Indicator */}
               <div className="flex items-center justify-center gap-1.5 text-[10px] text-slate-400 dark:text-slate-500">
                 <Zap className="w-3 h-3 text-amber-400 fill-amber-400" />
-                <span>Ultra-Fast AI · Multi-modal Image &amp; Voice Enabled</span>
+                <span>
+                  Ultra-Fast AI · Multi-modal Image &amp; Voice Enabled
+                </span>
               </div>
             </div>
-
           </div>
         </>
       )}

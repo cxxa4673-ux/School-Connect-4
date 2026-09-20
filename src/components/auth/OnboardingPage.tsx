@@ -27,7 +27,12 @@ import {
  *   Step 3 — Review + finish
  */
 export const OnboardingPage: React.FC = () => {
-  const { completeOnboarding, currentUser, exams, classes } = useApp();
+  const {
+    completeOnboarding,
+    currentUser,
+    availableExams: exams,
+    classes,
+  } = useApp();
 
   const [role, setRole] = useState<UserRole>('student');
   const [targetExam, setTargetExam] = useState<ExamType>('JEE Main');
@@ -67,7 +72,8 @@ export const OnboardingPage: React.FC = () => {
   const validateInstitutionContact = (): string | null => {
     const email = instEmail.trim();
     if (!email) return 'Please enter a contact email for the institution.';
-    if (!EMAIL_RE.test(email)) return 'Please enter a valid contact email (e.g. office@institution.in).';
+    if (!EMAIL_RE.test(email))
+      return 'Please enter a valid contact email (e.g. office@institution.in).';
     const phone = instPhone.trim();
     if (phone && !/^[+]?[0-9][0-9\s-]{7,14}$/.test(phone)) {
       return 'Please enter a valid contact phone number (10-15 digits), or leave it empty.';
@@ -78,7 +84,11 @@ export const OnboardingPage: React.FC = () => {
     // two write paths, two rules. One rule now, enforced at both doors.
     if (instYear.trim()) {
       const year = Number(instYear.trim());
-      if (!Number.isInteger(year) || year < 1800 || year > new Date().getFullYear()) {
+      if (
+        !Number.isInteger(year) ||
+        year < 1800 ||
+        year > new Date().getFullYear()
+      ) {
         return `Established year must be between 1800 and ${new Date().getFullYear()}.`;
       }
     }
@@ -92,12 +102,16 @@ export const OnboardingPage: React.FC = () => {
       setStep(2);
     } else if (step === 2) {
       if (role === 'teacher') {
-        if (!teacherQual.trim()) return setError('Please enter your qualifications.');
-        if (!teacherExp.trim()) return setError('Please enter your experience.');
+        if (!teacherQual.trim())
+          return setError('Please enter your qualifications.');
+        if (!teacherExp.trim())
+          return setError('Please enter your experience.');
       }
       if (role === 'institution_admin') {
-        if (!instName.trim()) return setError('Please enter your institution name.');
-        if (!instCity.trim()) return setError('Please enter the institution city.');
+        if (!instName.trim())
+          return setError('Please enter your institution name.');
+        if (!instCity.trim())
+          return setError('Please enter the institution city.');
         const problem = validateInstitutionContact();
         if (problem) return setError(problem);
       }
@@ -114,12 +128,15 @@ export const OnboardingPage: React.FC = () => {
     if (!name.trim()) return setError('Please enter your name.');
 
     if (role === 'teacher') {
-      if (!teacherQual.trim()) return setError('Please enter your qualifications.');
+      if (!teacherQual.trim())
+        return setError('Please enter your qualifications.');
       if (!teacherExp.trim()) return setError('Please enter your experience.');
     }
     if (role === 'institution_admin') {
-      if (!instName.trim()) return setError('Please enter your institution name.');
-      if (!instCity.trim()) return setError('Please enter the institution city.');
+      if (!instName.trim())
+        return setError('Please enter your institution name.');
+      if (!instCity.trim())
+        return setError('Please enter the institution city.');
       const problem = validateInstitutionContact();
       if (problem) return setError(problem);
     }
@@ -127,13 +144,23 @@ export const OnboardingPage: React.FC = () => {
       // Format-check only: the parent role lands on the profile a moment
       // later via completeOnboarding, so the real request is sent from the
       // Parent Dashboard, which pre-fills this stashed ID.
-      const idCheck = validateLinkedId(parentChildId.trim().toUpperCase(), { expected: 'STU' });
-      if (!idCheck.valid) { setError(idCheck.message); return; }
+      const idCheck = validateLinkedId(parentChildId.trim().toUpperCase(), {
+        expected: 'STU',
+      });
+      if (!idCheck.valid) {
+        setError(idCheck.message);
+        return;
+      }
       try {
-        localStorage.setItem('sc_pending_child_link', parentChildId.trim().toUpperCase());
+        localStorage.setItem(
+          'sc_pending_child_link',
+          parentChildId.trim().toUpperCase(),
+        );
         // NH8: no setParentMsg here — finish jumps straight to the dashboard,
         // so the confirmation lives on the step-3 review below instead.
-      } catch { /* private mode: parent can retype the ID */ }
+      } catch {
+        /* private mode: parent can retype the ID */
+      }
     }
 
     setLoading(true);
@@ -163,7 +190,15 @@ export const OnboardingPage: React.FC = () => {
     }, 350);
   };
 
-  const CLASS_6_TO_12 = ['Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12'];
+  const CLASS_6_TO_12 = [
+    'Class 6',
+    'Class 7',
+    'Class 8',
+    'Class 9',
+    'Class 10',
+    'Class 11',
+    'Class 12',
+  ];
   const classOptions = React.useMemo(() => {
     if (currentUser.accountType === 'institution') return classes;
     const extras = classes.filter((c) => !CLASS_6_TO_12.includes(c));
@@ -173,11 +208,41 @@ export const OnboardingPage: React.FC = () => {
   const inputCls =
     'w-full py-2.5 px-3.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-blue-500';
 
-  const roleCards: { id: UserRole; icon: React.ReactNode; title: string; desc: string; color: string }[] = [
-    { id: 'student', icon: <GraduationCap className="w-6 h-6" />, title: 'Student', desc: 'Prepare for exams, PYQs, tests', color: 'text-blue-400' },
-    { id: 'parent', icon: <Users className="w-6 h-6" />, title: 'Parent', desc: 'Monitor child progress & reports', color: 'text-emerald-400' },
-    { id: 'teacher', icon: <UserIcon className="w-6 h-6" />, title: 'Teacher', desc: 'Create tests, answer doubts', color: 'text-purple-400' },
-    { id: 'institution_admin', icon: <Building2 className="w-6 h-6" />, title: 'Institution', desc: 'Manage batches & students', color: 'text-amber-400' },
+  const roleCards: {
+    id: UserRole;
+    icon: React.ReactNode;
+    title: string;
+    desc: string;
+    color: string;
+  }[] = [
+    {
+      id: 'student',
+      icon: <GraduationCap className="w-6 h-6" />,
+      title: 'Student',
+      desc: 'Prepare for exams, PYQs, tests',
+      color: 'text-blue-400',
+    },
+    {
+      id: 'parent',
+      icon: <Users className="w-6 h-6" />,
+      title: 'Parent',
+      desc: 'Monitor child progress & reports',
+      color: 'text-emerald-400',
+    },
+    {
+      id: 'teacher',
+      icon: <UserIcon className="w-6 h-6" />,
+      title: 'Teacher',
+      desc: 'Create tests, answer doubts',
+      color: 'text-purple-400',
+    },
+    {
+      id: 'institution_admin',
+      icon: <Building2 className="w-6 h-6" />,
+      title: 'Institution',
+      desc: 'Manage batches & students',
+      color: 'text-amber-400',
+    },
   ];
 
   const roleTitle = roleCards.find((r) => r.id === role)?.title || 'Student';
@@ -190,22 +255,37 @@ export const OnboardingPage: React.FC = () => {
           <div className="mx-auto w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-cyan-500/30 mb-3">
             <Sparkles className="w-7 h-7 text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-white">Welcome to School-Connect!</h1>
-          <p className="text-sm text-slate-400 mt-1">Let's set up your profile so we can show the right dashboard.</p>
+          <h1 className="text-2xl font-bold text-white">
+            Welcome to School-Connect!
+          </h1>
+          <p className="text-sm text-slate-400 mt-1">
+            Let's set up your profile so we can show the right dashboard.
+          </p>
           <p className="text-[11px] text-slate-500 mt-2">
-            Signed in as <span className="text-cyan-300">{currentUser.email}</span>
+            Signed in as{' '}
+            <span className="text-cyan-300">{currentUser.email}</span>
           </p>
         </div>
 
         {/* Card */}
-        <form onSubmit={handleFinish} className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-2xl">
+        <form
+          onSubmit={handleFinish}
+          className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-2xl"
+        >
           {/* Progress dots */}
-          <div className="flex items-center justify-center gap-2" aria-label={`Step ${step} of ${TOTAL_STEPS}`}>
+          <div
+            className="flex items-center justify-center gap-2"
+            aria-label={`Step ${step} of ${TOTAL_STEPS}`}
+          >
             {Array.from({ length: TOTAL_STEPS }, (_, i) => i + 1).map((s) => (
               <span
                 key={s}
                 className={`h-2.5 rounded-full transition-all duration-300 ${
-                  step === s ? 'w-7 bg-blue-500' : step > s ? 'w-2.5 bg-blue-400/60' : 'w-2.5 bg-slate-700'
+                  step === s
+                    ? 'w-7 bg-blue-500'
+                    : step > s
+                      ? 'w-2.5 bg-blue-400/60'
+                      : 'w-2.5 bg-slate-700'
                 }`}
               />
             ))}
@@ -218,8 +298,14 @@ export const OnboardingPage: React.FC = () => {
           {step === 1 && (
             <>
               <div>
-                <label htmlFor="onboarding-field-1" className="block text-slate-400 mb-1 text-xs font-semibold">Your Name</label>
-                <input id="onboarding-field-1"
+                <label
+                  htmlFor="onboarding-field-1"
+                  className="block text-slate-400 mb-1 text-xs font-semibold"
+                >
+                  Your Name
+                </label>
+                <input
+                  id="onboarding-field-1"
                   type="text"
                   placeholder="e.g. Aarav Sharma"
                   value={name}
@@ -230,7 +316,9 @@ export const OnboardingPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-2 text-xs font-semibold">Select your role</label>
+                <label className="block text-slate-400 mb-2 text-xs font-semibold">
+                  Select your role
+                </label>
                 <div className="grid grid-cols-2 gap-2.5">
                   {roleCards.map((r) => (
                     <button
@@ -238,12 +326,18 @@ export const OnboardingPage: React.FC = () => {
                       type="button"
                       onClick={() => setRole(r.id)}
                       className={`p-3 rounded-xl border text-left transition ${
-                        role === r.id ? 'bg-blue-600/20 border-blue-500 ring-1 ring-blue-500' : 'bg-slate-800 border-slate-700 hover:border-slate-600'
+                        role === r.id
+                          ? 'bg-blue-600/20 border-blue-500 ring-1 ring-blue-500'
+                          : 'bg-slate-800 border-slate-700 hover:border-slate-600'
                       }`}
                     >
                       <div className={`mb-1.5 ${r.color}`}>{r.icon}</div>
-                      <span className="block font-bold text-white text-sm">{r.title}</span>
-                      <span className="text-[10px] text-slate-400">{r.desc}</span>
+                      <span className="block font-bold text-white text-sm">
+                        {r.title}
+                      </span>
+                      <span className="text-[10px] text-slate-400">
+                        {r.desc}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -257,15 +351,43 @@ export const OnboardingPage: React.FC = () => {
               {role === 'student' && (
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label htmlFor="onboarding-field-2" className="block text-slate-400 mb-1 text-xs font-semibold">Target Exam</label>
-                    <select id="onboarding-field-2" value={targetExam} onChange={(e: any) => setTargetExam(e.target.value)} className={inputCls}>
-                      {exams.map((ex) => (<option key={ex} value={ex}>{ex}</option>))}
+                    <label
+                      htmlFor="onboarding-field-2"
+                      className="block text-slate-400 mb-1 text-xs font-semibold"
+                    >
+                      Target Exam
+                    </label>
+                    <select
+                      id="onboarding-field-2"
+                      value={targetExam}
+                      onChange={(e: any) => setTargetExam(e.target.value)}
+                      className={inputCls}
+                    >
+                      {exams.map((ex) => (
+                        <option key={ex} value={ex}>
+                          {ex}
+                        </option>
+                      ))}
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="onboarding-field-3" className="block text-slate-400 mb-1 text-xs font-semibold">Class / Standard</label>
-                    <select id="onboarding-field-3" value={standardClass} onChange={(e) => setStandardClass(e.target.value)} className={inputCls}>
-                      {classOptions.map((c) => (<option key={c} value={c}>{c}</option>))}
+                    <label
+                      htmlFor="onboarding-field-3"
+                      className="block text-slate-400 mb-1 text-xs font-semibold"
+                    >
+                      Class / Standard
+                    </label>
+                    <select
+                      id="onboarding-field-3"
+                      value={standardClass}
+                      onChange={(e) => setStandardClass(e.target.value)}
+                      className={inputCls}
+                    >
+                      {classOptions.map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
@@ -274,18 +396,63 @@ export const OnboardingPage: React.FC = () => {
               {role === 'teacher' && (
                 <div className="space-y-3">
                   <div>
-                    <label htmlFor="onboarding-field-4" className="block text-slate-400 mb-1 text-xs font-semibold">Subject</label>
-                    <select id="onboarding-field-4" value={teacherSubject} onChange={(e: any) => setTeacherSubject(e.target.value)} className={inputCls}>
-                      {(['Physics', 'Chemistry', 'Mathematics', 'Biology'] as SubjectName[]).map((s) => (<option key={s} value={s}>{s}</option>))}
+                    <label
+                      htmlFor="onboarding-field-4"
+                      className="block text-slate-400 mb-1 text-xs font-semibold"
+                    >
+                      Subject
+                    </label>
+                    <select
+                      id="onboarding-field-4"
+                      value={teacherSubject}
+                      onChange={(e: any) => setTeacherSubject(e.target.value)}
+                      className={inputCls}
+                    >
+                      {(
+                        [
+                          'Physics',
+                          'Chemistry',
+                          'Mathematics',
+                          'Biology',
+                        ] as SubjectName[]
+                      ).map((s) => (
+                        <option key={s} value={s}>
+                          {s}
+                        </option>
+                      ))}
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="onboarding-field-5" className="block text-slate-400 mb-1 text-xs font-semibold">Qualifications</label>
-                    <input id="onboarding-field-5" type="text" placeholder="e.g. M.Sc Physics, B.Ed" value={teacherQual} onChange={(e) => setTeacherQual(e.target.value)} className={inputCls} />
+                    <label
+                      htmlFor="onboarding-field-5"
+                      className="block text-slate-400 mb-1 text-xs font-semibold"
+                    >
+                      Qualifications
+                    </label>
+                    <input
+                      id="onboarding-field-5"
+                      type="text"
+                      placeholder="e.g. M.Sc Physics, B.Ed"
+                      value={teacherQual}
+                      onChange={(e) => setTeacherQual(e.target.value)}
+                      className={inputCls}
+                    />
                   </div>
                   <div>
-                    <label htmlFor="onboarding-field-6" className="block text-slate-400 mb-1 text-xs font-semibold">Experience</label>
-                    <input id="onboarding-field-6" type="text" placeholder="e.g. 6 years teaching JEE Physics" value={teacherExp} onChange={(e) => setTeacherExp(e.target.value)} className={inputCls} />
+                    <label
+                      htmlFor="onboarding-field-6"
+                      className="block text-slate-400 mb-1 text-xs font-semibold"
+                    >
+                      Experience
+                    </label>
+                    <input
+                      id="onboarding-field-6"
+                      type="text"
+                      placeholder="e.g. 6 years teaching JEE Physics"
+                      value={teacherExp}
+                      onChange={(e) => setTeacherExp(e.target.value)}
+                      className={inputCls}
+                    />
                   </div>
                 </div>
               )}
@@ -293,9 +460,11 @@ export const OnboardingPage: React.FC = () => {
               {role === 'parent' && (
                 <div className="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30">
                   <label className="block text-emerald-300 mb-1.5 text-xs font-semibold flex items-center gap-1.5">
-                    <Hash className="w-3.5 h-3.5" /> Add your child (by School-Connect ID)
+                    <Hash className="w-3.5 h-3.5" /> Add your child (by
+                    School-Connect ID)
                   </label>
-                  <input aria-label="Child School-Connect ID"
+                  <input
+                    aria-label="Child School-Connect ID"
                     type="text"
                     placeholder="e.g. SC-STU-4821"
                     value={parentChildId}
@@ -303,7 +472,9 @@ export const OnboardingPage: React.FC = () => {
                     className={inputCls}
                   />
                   <p className="text-[10px] text-emerald-200/70 mt-1.5">
-                    Saved for now — press Link ID on your Parent Mirror dashboard to send the request. Your child appears once they accept it. (Optional)
+                    Saved for now — press Link ID on your Parent Mirror
+                    dashboard to send the request. Your child appears once they
+                    accept it. (Optional)
                   </p>
                 </div>
               )}
@@ -311,39 +482,131 @@ export const OnboardingPage: React.FC = () => {
               {role === 'institution_admin' && (
                 <div className="space-y-3">
                   <div>
-                    <label htmlFor="onboarding-field-7" className="block text-slate-400 mb-1 text-xs font-semibold">Institution Name</label>
-                    <input id="onboarding-field-7" type="text" placeholder="e.g. Apex Science Academy" value={instName} onChange={(e) => setInstName(e.target.value)} className={inputCls} />
+                    <label
+                      htmlFor="onboarding-field-7"
+                      className="block text-slate-400 mb-1 text-xs font-semibold"
+                    >
+                      Institution Name
+                    </label>
+                    <input
+                      id="onboarding-field-7"
+                      type="text"
+                      placeholder="e.g. Apex Science Academy"
+                      value={instName}
+                      onChange={(e) => setInstName(e.target.value)}
+                      className={inputCls}
+                    />
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     <div>
-                      <label htmlFor="onboarding-field-8" className="block text-slate-400 mb-1 text-xs font-semibold">Type</label>
-                      <select id="onboarding-field-8" value={instType} onChange={(e) => setInstType(e.target.value as Institution['type'])} className={inputCls}>
+                      <label
+                        htmlFor="onboarding-field-8"
+                        className="block text-slate-400 mb-1 text-xs font-semibold"
+                      >
+                        Type
+                      </label>
+                      <select
+                        id="onboarding-field-8"
+                        value={instType}
+                        onChange={(e) =>
+                          setInstType(e.target.value as Institution['type'])
+                        }
+                        className={inputCls}
+                      >
                         <option value="School">School</option>
-                        <option value="Coaching Institute">Coaching Institute</option>
+                        <option value="Coaching Institute">
+                          Coaching Institute
+                        </option>
                         <option value="Tuition Center">Tuition Center</option>
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="onboarding-field-9" className="block text-slate-400 mb-1 text-xs font-semibold">City</label>
-                      <input id="onboarding-field-9" type="text" placeholder="e.g. Kota" value={instCity} onChange={(e) => setInstCity(e.target.value)} className={inputCls} />
+                      <label
+                        htmlFor="onboarding-field-9"
+                        className="block text-slate-400 mb-1 text-xs font-semibold"
+                      >
+                        City
+                      </label>
+                      <input
+                        id="onboarding-field-9"
+                        type="text"
+                        placeholder="e.g. Kota"
+                        value={instCity}
+                        onChange={(e) => setInstCity(e.target.value)}
+                        className={inputCls}
+                      />
                     </div>
                     <div>
-                      <label htmlFor="onboarding-field-10" className="block text-slate-400 mb-1 text-xs font-semibold">Contact Email</label>
-                      <input id="onboarding-field-10" type="email" placeholder="office@institution.in" value={instEmail} onChange={(e) => setInstEmail(e.target.value)} className={inputCls} />
+                      <label
+                        htmlFor="onboarding-field-10"
+                        className="block text-slate-400 mb-1 text-xs font-semibold"
+                      >
+                        Contact Email
+                      </label>
+                      <input
+                        id="onboarding-field-10"
+                        type="email"
+                        placeholder="office@institution.in"
+                        value={instEmail}
+                        onChange={(e) => setInstEmail(e.target.value)}
+                        className={inputCls}
+                      />
                     </div>
                     <div>
-                      <label htmlFor="onboarding-field-11" className="block text-slate-400 mb-1 text-xs font-semibold">Contact Phone</label>
-                      <input id="onboarding-field-11" type="tel" placeholder="e.g. 9876543210" value={instPhone} onChange={(e) => setInstPhone(e.target.value)} className={inputCls} />
+                      <label
+                        htmlFor="onboarding-field-11"
+                        className="block text-slate-400 mb-1 text-xs font-semibold"
+                      >
+                        Contact Phone
+                      </label>
+                      <input
+                        id="onboarding-field-11"
+                        type="tel"
+                        placeholder="e.g. 9876543210"
+                        value={instPhone}
+                        onChange={(e) => setInstPhone(e.target.value)}
+                        className={inputCls}
+                      />
                     </div>
                     <div>
-                      <label htmlFor="onboarding-field-12" className="block text-slate-400 mb-1 text-xs font-semibold">Established Year</label>
-                      <input id="onboarding-field-12" type="number" placeholder="e.g. 2005" value={instYear} onChange={(e) => setInstYear(e.target.value)} className={inputCls} />
+                      <label
+                        htmlFor="onboarding-field-12"
+                        className="block text-slate-400 mb-1 text-xs font-semibold"
+                      >
+                        Established Year
+                      </label>
+                      <input
+                        id="onboarding-field-12"
+                        type="number"
+                        placeholder="e.g. 2005"
+                        value={instYear}
+                        onChange={(e) => setInstYear(e.target.value)}
+                        className={inputCls}
+                      />
                     </div>
                     <div>
-                      <label htmlFor="onboarding-field-13" className="block text-slate-400 mb-1 text-xs font-semibold">Your Designation</label>
-                      <select id="onboarding-field-13" value={designation} onChange={(e) => setDesignation(e.target.value)} className={inputCls}>
-                        {['Principal', 'Director', 'Coordinator', 'Administrator', 'Owner'].map((d) => (
-                          <option key={d} value={d}>{d}</option>
+                      <label
+                        htmlFor="onboarding-field-13"
+                        className="block text-slate-400 mb-1 text-xs font-semibold"
+                      >
+                        Your Designation
+                      </label>
+                      <select
+                        id="onboarding-field-13"
+                        value={designation}
+                        onChange={(e) => setDesignation(e.target.value)}
+                        className={inputCls}
+                      >
+                        {[
+                          'Principal',
+                          'Director',
+                          'Coordinator',
+                          'Administrator',
+                          'Owner',
+                        ].map((d) => (
+                          <option key={d} value={d}>
+                            {d}
+                          </option>
                         ))}
                       </select>
                     </div>
@@ -356,28 +619,58 @@ export const OnboardingPage: React.FC = () => {
           {/* STEP 3: Review */}
           {step === 3 && (
             <div className="space-y-2 rounded-xl bg-slate-800/60 border border-slate-700 p-4 text-sm">
-              <div className="flex justify-between"><span className="text-slate-400">Name</span><span className="text-white font-semibold">{name || '—'}</span></div>
-              <div className="flex justify-between"><span className="text-slate-400">Role</span><span className="text-white font-semibold">{roleTitle}</span></div>
+              <div className="flex justify-between">
+                <span className="text-slate-400">Name</span>
+                <span className="text-white font-semibold">{name || '—'}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-400">Role</span>
+                <span className="text-white font-semibold">{roleTitle}</span>
+              </div>
               {role === 'student' && (
                 <>
-                  <div className="flex justify-between"><span className="text-slate-400">Target Exam</span><span className="text-white">{targetExam}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-400">Class</span><span className="text-white">{standardClass}</span></div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-400">Target Exam</span>
+                    <span className="text-white">{targetExam}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-400">Class</span>
+                    <span className="text-white">{standardClass}</span>
+                  </div>
                 </>
               )}
               {role === 'teacher' && (
                 <>
-                  <div className="flex justify-between"><span className="text-slate-400">Subject</span><span className="text-white">{teacherSubject}</span></div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-400">Subject</span>
+                    <span className="text-white">{teacherSubject}</span>
+                  </div>
                   {/* FIX(T-001): Qualifications and Experience are both REQUIRED on
                       step 2 (see the guards in goToStep/handleFinish) and both get
                       saved to the profile, but the review step echoed neither — so
                       the one screen whose whole job is "check this before you
                       finish" hid two of the three teacher fields. */}
-                  <div className="flex justify-between gap-4"><span className="text-slate-400 shrink-0">Qualifications</span><span className="text-white text-right break-words">{teacherQual.trim() || '—'}</span></div>
-                  <div className="flex justify-between gap-4"><span className="text-slate-400 shrink-0">Experience</span><span className="text-white text-right break-words">{teacherExp.trim() || '—'}</span></div>
+                  <div className="flex justify-between gap-4">
+                    <span className="text-slate-400 shrink-0">
+                      Qualifications
+                    </span>
+                    <span className="text-white text-right break-words">
+                      {teacherQual.trim() || '—'}
+                    </span>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <span className="text-slate-400 shrink-0">Experience</span>
+                    <span className="text-white text-right break-words">
+                      {teacherExp.trim() || '—'}
+                    </span>
+                  </div>
                 </>
               )}
               {role === 'institution_admin' && (
-                <div className="flex justify-between"><span className="text-slate-400">Institution</span><span className="text-white">{instName || '—'}</span></div>
+                <div className="flex justify-between">
+                  <span className="text-slate-400">Institution</span>
+                  <span className="text-white">{instName || '—'}</span>
+                </div>
               )}
               {/* NH8 (+NM4 bonus): the typed child ID is reviewable here before
                   finish — previously it never appeared on this screen, so a
@@ -386,20 +679,29 @@ export const OnboardingPage: React.FC = () => {
                 <div className="flex justify-between gap-3">
                   <span className="text-slate-400">Child ID</span>
                   <span className="text-white font-mono text-[13px] text-right">
-                    {parentChildId.trim() ? parentChildId.trim().toUpperCase() : '— skipped (link later)'}
+                    {parentChildId.trim()
+                      ? parentChildId.trim().toUpperCase()
+                      : '— skipped (link later)'}
                   </span>
                 </div>
               )}
               {role === 'parent' && parentChildId.trim() && (
                 <p className="text-[11px] text-emerald-300/90 pt-1">
-                  Child ID saved — press Link ID on your dashboard to send the request.
+                  Child ID saved — press Link ID on your dashboard to send the
+                  request.
                 </p>
               )}
-              <p className="text-[11px] text-slate-500 pt-1">Review your details, then finish to open your dashboard.</p>
+              <p className="text-[11px] text-slate-500 pt-1">
+                Review your details, then finish to open your dashboard.
+              </p>
             </div>
           )}
 
-          {error && <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">{error}</div>}
+          {error && (
+            <div className="py-2.5 px-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs">
+              {error}
+            </div>
+          )}
 
           {step < 3 ? (
             <div className="flex gap-2">
@@ -442,7 +744,16 @@ export const OnboardingPage: React.FC = () => {
                   </>
                 ) : (
                   <>
-                    <span>Continue to {role === 'parent' ? 'Parent Mirror' : role === 'teacher' ? 'Teacher Portal' : role === 'institution_admin' ? 'Institution Portal' : 'Dashboard'}</span>
+                    <span>
+                      Continue to{' '}
+                      {role === 'parent'
+                        ? 'Parent Mirror'
+                        : role === 'teacher'
+                          ? 'Teacher Portal'
+                          : role === 'institution_admin'
+                            ? 'Institution Portal'
+                            : 'Dashboard'}
+                    </span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}

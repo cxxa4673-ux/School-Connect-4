@@ -1,3 +1,4 @@
+import { ReadinessOverview } from '../preparation/ReadinessOverview';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { SubjectName } from '../../types';
 import { useStudy } from '../../context/StudyContext';
@@ -147,6 +148,7 @@ export const StudyAnalyticsView: React.FC = () => {
 
   return (
     <div className="space-y-5 max-w-[1400px] mx-auto pb-12">
+      <ReadinessOverview />
       {/* Header */}
       <div className="p-5 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950/70 to-slate-900 border border-indigo-500/30 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>

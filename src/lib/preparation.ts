@@ -1,0 +1,190 @@
+import type { Question, Test, TestAttempt } from "../types";
+import { localDayKey } from "./dailyGoals";
+
+export interface PracticeEvent {
+  questionId: string;
+  exam: string;
+  subject: string;
+  chapter: string;
+  topic: string;
+  correct: boolean;
+  answer: number;
+  at: string;
+}
+export interface PrepRecord {
+  id: string;
+  userId: string;
+  kind: "practice" | "stages" | "collection" | "template" | "reading" | "goal";
+  data: Record<string, unknown>;
+  updatedAt: string;
+}
+export interface Collection {
+  name: string;
+  questionIds: string[];
+  deleted?: boolean;
+}
+export interface TestTemplate {
+  name: string;
+  exam: string;
+  subjects: string[];
+  chapters: string[];
+  difficulty: string;
+  questionType: string;
+  count: number;
+  minutes: number;
+}
+export interface ReadingPosition {
+  book: string;
+  chapter: number;
+  page: number;
+  completed: boolean;
+}
+export const chapterKey = (exam: string, subject: string, chapter: string) =>
+  JSON.stringify([exam, subject, chapter]);
+export const questionHasKey = (q: Question) =>
+  q.questionType === "numerical"
+    ? Number.isFinite(q.numericalAnswer)
+    : Number.isInteger(q.correctOptionIndex);
+
+/** Local timestamps are converted to the same local day used by goals. */
+export function activityDay(at: string) {
+  const d = new Date(at);
+  return Number.isNaN(d.getTime()) ? "" : localDayKey(d);
+}
+export function ownAttempts(
+  attempts: TestAttempt[],
+  uid: string,
+  exam?: string,
+) {
+  return attempts.filter(
+    (a) => a.userId === uid && !a.isSample && (!exam || a.targetExam === exam),
+  );
+}
+/** One question counts once per day, including questions encountered in both practice and tests. */
+export function dailyActivity(
+  events: PracticeEvent[],
+  attempts: TestAttempt[],
+  day: string,
+  exam: string,
+) {
+  const ids = new Set(
+    events
+      .filter((e) => e.exam === exam && activityDay(e.at) === day)
+      .map((e) => e.questionId),
+  );
+  const todayTests = attempts.filter(
+    (a) =>
+      a.targetExam === exam &&
+      activityDay(a.completedAt) === day &&
+      !a.isSample,
+  );
+  for (const a of todayTests)
+    for (const [id, r] of Object.entries(a.questionResponses || {})) {
+      if (
+        typeof r.selectedOption === "number" ||
+        typeof r.numericalAnswer === "number"
+      )
+        ids.add(id);
+    }
+  return {
+    questions: ids.size,
+    tests: new Set(todayTests.map((a) => a.id)).size,
+  };
+}
+export function questionStats(
+  questions: Question[],
+  events: PracticeEvent[],
+  attempts: TestAttempt[] = [],
+) {
+  const latest = new Map<string, { correct: boolean; at: string }>();
+  const ids = new Set(questions.map((q) => q.id));
+  const put = (id: string, correct: boolean, at: string) => {
+    if (ids.has(id) && (!latest.has(id) || at > latest.get(id)!.at))
+      latest.set(id, { correct, at });
+  };
+  for (const e of events) put(e.questionId, e.correct, e.at);
+  for (const a of attempts)
+    for (const [id, r] of Object.entries(a.questionResponses || {})) {
+      if (
+        typeof r.isCorrect === "boolean" &&
+        (typeof r.selectedOption === "number" ||
+          typeof r.numericalAnswer === "number")
+      )
+        put(id, r.isCorrect, a.completedAt);
+    }
+  const correct = [...latest.values()].filter((v) => v.correct).length;
+  return {
+    total: ids.size,
+    attempted: latest.size,
+    accuracy: latest.size ? Math.round((correct / latest.size) * 100) : null,
+    coverage: ids.size ? Math.round((latest.size / ids.size) * 100) : 0,
+  };
+}
+export function matchingQuestions(questions: Question[], t: TestTemplate) {
+  return questions.filter(
+    (q) =>
+      q.examType === t.exam &&
+      (!t.subjects.length || t.subjects.includes(q.subject)) &&
+      (!t.chapters.length ||
+        t.chapters.includes(chapterKey(q.examType, q.subject, q.chapter))) &&
+      (t.difficulty === "All" || q.difficulty === t.difficulty) &&
+      (t.questionType === "All" || q.questionType === t.questionType),
+  );
+}
+export function selectQuestions(
+  questions: Question[],
+  count: number,
+  random = Math.random,
+) {
+  const list = [...new Map(questions.map((q) => [q.id, q])).values()];
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list.slice(0, Math.min(count, list.length));
+}
+export function validateTemplate(
+  t: TestTemplate,
+  available: number,
+): string | null {
+  if (!t.name.trim()) return "Give your test a name.";
+  if (!Number.isInteger(t.count) || t.count < 1 || t.count > 200)
+    return "Choose 1–200 questions.";
+  if (!Number.isInteger(t.minutes) || t.minutes < 1 || t.minutes > 360)
+    return "Choose a duration of 1–360 minutes.";
+  if (available < t.count)
+    return `Only ${available} matching questions are available. Reduce the count or change filters.`;
+  return null;
+}
+export function attemptKind(
+  a: TestAttempt,
+  tests: Test[],
+): "Custom" | "PYQ" | "Mock" | "Other" {
+  if (/^(practice_|test_bm_|test_targeted_|test_mistake_)/.test(a.testId))
+    return "Custom";
+  const type = tests.find((t) => t.id === a.testId)?.testType;
+  if (type === "PYQ Paper") return "PYQ";
+  if (type === "Full Mock" || type === "Institution Assessment") return "Mock";
+  if (
+    type === "Chapter Test" ||
+    type === "Topic Test" ||
+    type === "Part Test" ||
+    type === "AI Booster"
+  )
+    return "Custom";
+  return "Other";
+}
+export function mergePrepRecords(
+  local: PrepRecord[],
+  remote: PrepRecord[],
+  uid: string,
+) {
+  const result = new Map<string, PrepRecord>();
+  for (const r of [...remote, ...local])
+    if (
+      r.userId === uid &&
+      (!result.has(r.id) || r.updatedAt >= result.get(r.id)!.updatedAt)
+    )
+      result.set(r.id, r);
+  return [...result.values()];
+}

@@ -1,3 +1,4 @@
+import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
 import express, { Request, Response, NextFunction } from 'express';
 import path from 'path';
 import fs from 'fs';
@@ -5788,14 +5789,17 @@ app.post('/api/tests/:testId/start', testStartLimiter, async (req: Request, res:
     // (question text is the product), but it must only serve PUBLIC tests —
     // drafts/private tests stay 404 here even when the service-role fallback
     // client is in use (it bypasses RLS).
-    const { data: test, error: tErr } = await supabase.from('tests').select('id,title,duration_minutes,total_marks,target_exam,test_type,subject,chapter,year,instructions,difficulty,is_public,deleted_at').eq('id', testId).maybeSingle();
+    const { data: test, error: tErr } = await supabase.from('tests').select('id,title,duration_minutes,total_marks,target_exam,test_type,subject,chapter,year,instructions,difficulty,is_public,institution_id,deleted_at,questions').eq('id', testId).maybeSingle();
     if (tErr || !test) return res.status(404).json({ error: 'Not Found', message: 'Test not found.' });
-    if ((test as any).is_public === false || (test as any).deleted_at) {
+    if ((test as any).is_public !== true || (test as any).institution_id || (test as any).deleted_at) {
       return res.status(404).json({ error: 'Not Found', message: 'Test not found.' });
     }
 
     // Fetch the questions WITHOUT answer columns.
-    const { data: qRows, error: qErr } = await supabase.from('questions').select(ANSWER_COLUMNS_REMOVED).eq('test_id', testId);
+    const selectedIds = storedQuestionIds((test as any).questions);
+    const publicQuestions = supabase.from('questions').select(ANSWER_COLUMNS_REMOVED).is('deleted_at', null);
+    const { data: qRows, error: qErr } = selectedIds ? await publicQuestions.in('id', selectedIds) : await publicQuestions.eq('test_id', testId);
+    if (selectedIds && qRows?.length !== selectedIds.length) return res.status(409).json({error: 'INCOMPLETE_PAPER', message: 'Some test questions are unavailable.'});
     if (qErr) return res.status(500).json({ error: 'Server Error', message: 'Could not load questions.' });
 
     const questions = (qRows || []).map((r: any) => {
@@ -5816,8 +5820,10 @@ app.post('/api/tests/:testId/start', testStartLimiter, async (req: Request, res:
       };
     });
 
-    res.json({ test, questions, startedAt: new Date().toISOString() });
+    const {questions: _embedded, ...safeTest} = test as any;
+    res.json({ test: safeTest, questions: selectedIds ? selectedIds.map(id => questions.find(q => q.id === id)) : questions, startedAt: new Date().toISOString() });
   } catch (err: any) {
+    if (err instanceof PaperError) return res.status(err.status).json({error: err.code, message: err.message});
     console.error('[Test Start Error]:', err?.message);
     res.status(500).json({ error: 'Server Error', message: 'Could not start test.' });
   }
@@ -5827,6 +5833,7 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
   try {
     const testId = sanitizeString(req.params.testId, 120);
     const responses = req.body?.responses || {};
+
     // M1: the marking scheme comes from the DB (tests.marks_per_question /
     // tests.negative_marks, migration 017) — NEVER from the request. The old
     // code clamped a client-sent scheme, which still let anyone inflate
@@ -5859,53 +5866,22 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
     const startedAtMs = Date.parse(String(req.body?.startedAt || ''));
     let timeLimitSeconds: number | null = null;
     let overtime = false;
-    let testMeta: { title?: string; target_exam?: string; duration_minutes?: unknown; marks_per_question?: unknown; negative_marks?: unknown; } | null = null;
-    try {
-      const { data: testRow } = await supabase
-        .from('tests')
-        .select('id,title,target_exam,duration_minutes,marks_per_question,negative_marks')
-        .eq('id', testId)
-        .maybeSingle();
-      testMeta = (testRow as { title?: string; target_exam?: string; duration_minutes?: unknown; marks_per_question?: unknown; negative_marks?: unknown } | null) || null;
-      const durationMin = Number(testMeta?.duration_minutes);
-      if (Number.isFinite(durationMin) && durationMin > 0) {
-        timeLimitSeconds = Math.round(durationMin * 60);
-        if (Number.isFinite(startedAtMs)) {
-          const elapsedSec = (Date.now() - startedAtMs) / 1000;
-          if (elapsedSec > timeLimitSeconds + 120) overtime = true;
-        }
-      }
-    } catch {
-      // A failed duration lookup must never block scoring — proceed unflagged.
-    }
-
-    // Fetch the full answer key SERVER-SIDE only. The anon key cannot read these
-    // columns (migration 004 revokes them), which is exactly why this endpoint
-    // requires the service-role key.
-    const { data: qRows, error: qErr } = await supabase.from('questions').select('id,subject,chapter,topic,question_text,question_type,exam_type,year,options,correct_option_index,numerical_answer,numerical_tolerance,explanation,difficulty,formula_used,key_concept').eq('test_id', testId);
-    if (qErr) {
-      console.error('[Test Submit] answer key fetch failed:', qErr.message);
-      return res.status(503).json({
-        evaluated: false,
-        code: 'ANSWER_KEY_UNAVAILABLE',
-        error: 'Answer key unavailable',
-        message: 'The answer key could not be read, so this attempt was NOT scored. No marks were recorded.',
-      });
-    }
-    if (!qRows || qRows.length === 0) {
-      return res.status(404).json({
-        evaluated: false,
-        code: 'NO_QUESTIONS',
-        error: 'Not Found',
-        message: 'This test has no questions on the server, so it cannot be scored.',
-      });
+    const paper = await loadScorablePaper(supabase, getSupabaseAnonRest(), {
+      testId, userId: String((req as Request & {user?: {id?: string}}).user?.id || ''),
+      questionIds: req.body?.questionIds, title: sanitizeString(req.body?.practiceTitle,120),
+    });
+    const {meta: testMeta, questions: qRows, custom: customPractice} = paper;
+    const durationMin = Number(testMeta.duration_minutes);
+    if (Number.isFinite(durationMin) && durationMin > 0) {
+      timeLimitSeconds = Math.round(durationMin * 60);
+      overtime = Number.isFinite(startedAtMs) && (Date.now() - startedAtMs)/1000 > timeLimitSeconds + 120;
     }
 
     // M1: test-level scheme from the DB row (migration 017), clamped
     // defensively — a corrupt row can only shrink inside 0..10. Missing test
     // row (ad-hoc practice sets) falls back to the 4/1 JEE default.
     const dbMark = (v: unknown, dflt: number) => {
-      const n = typeof v === 'number' ? v : Number(v);
+      const n = v == null ? NaN : typeof v === 'number' ? v : Number(v);
       return Number.isFinite(n) ? Math.min(10, Math.max(0, n)) : dflt;
     };
     // Reuses the test row already fetched for the M15 time check above.
@@ -5979,7 +5955,7 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
         supabase.from('test_attempts').select('id', { count: 'exact', head: true }).eq('test_id', testId),
         supabase.from('test_attempts').select('id', { count: 'exact', head: true }).eq('test_id', testId).lt('score', score),
       ]);
-      if (!totalPeers.error && !lowerPeers.error && (totalPeers.count || 0) >= 2) {
+      if (!customPractice && !totalPeers.error && !lowerPeers.error && (totalPeers.count || 0) >= 2) {
         percentile = Math.round(((lowerPeers.count || 0) / totalPeers.count!) * 1000) / 10;
       }
     } catch {
@@ -6037,6 +6013,7 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
       },
     });
   } catch (err: any) {
+    if (err instanceof PaperError) return res.status(err.status).json({evaluated:false, code:err.code, message:err.message});
     console.error('[Test Submit Error]:', err?.message);
     res.status(500).json({
       evaluated: false,

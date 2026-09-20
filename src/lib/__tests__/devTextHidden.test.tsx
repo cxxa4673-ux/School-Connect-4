@@ -257,7 +257,9 @@ function harvestStrings(code: string): Array<{ text: string; line: number }> {
     const text = (m[2] ?? m[3] ?? m[4] ?? '').replace(/\s+/g, ' ').trim();
     if (text) found.push({ text, line: lineAt(m.index) });
   }
-  const jsxRe = />((?:[^<>{}]|\n)+)</g;
+  // The negated class already includes newlines. A second newline branch
+  // makes unmatched JSX-like text catastrophically backtrack during this scan.
+  const jsxRe = />([^<>{}]+)</g;
   while ((m = jsxRe.exec(code))) {
     const text = m[1].replace(/\s+/g, ' ').trim();
     if (/[A-Za-z]/.test(text)) found.push({ text, line: lineAt(m.index) });

@@ -1,0 +1,292 @@
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { useApp } from "./AppContext";
+import {
+  cachePreparation,
+  fetchPreparation,
+  loadPreparation,
+  savePreparation,
+} from "../services/preparationStore";
+import { getStorageMode, serverDataPlaneAvailable } from "../lib/config";
+import {
+  mergePrepRecords,
+  questionHasKey,
+  type PrepRecord,
+  type PracticeEvent,
+} from "../lib/preparation";
+import type { Question, Test } from "../types";
+import { localDayKey } from "../lib/dailyGoals";
+
+type Context = {
+  storageStatus: "device" | "loading" | "saving" | "synced" | "error";
+  rows: PrepRecord[];
+  events: PracticeEvent[];
+  error: string;
+  retry: () => void;
+  put: (kind: PrepRecord["kind"], key: string, data: object) => void;
+  recordAnswer: (q: Question, answer: number, correct: boolean) => void;
+  startPractice: (
+    questions: Question[],
+    title: string,
+    minutes?: number,
+  ) => void;
+};
+const PreparationContext = createContext<Context | null>(null);
+export function PreparationProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const { currentUser } = useApp();
+  // Keep descendants mounted during sign-in; the store resets synchronously by owner below.
+  return (
+    <AccountPreparation uid={currentUser.id}>{children}</AccountPreparation>
+  );
+}
+function AccountPreparation({
+  uid,
+  children,
+}: {
+  uid: string;
+  children: React.ReactNode;
+}) {
+  const { currentUser, createTest, startCBTTest, isAuthenticated } = useApp();
+  const [initial] = useState(() => loadPreparation(uid));
+  const [rows, setRows] = useState(initial.rows);
+  const rowsRef = useRef(rows);
+  const dirty = useRef(new Set(initial.dirty));
+  const [error, setError] = useState("");
+  const [tick, setTick] = useState(0);
+  const [storageStatus, setStorageStatus] = useState<Context["storageStatus"]>(
+    getStorageMode() === "supabase" ? "loading" : "device",
+  );
+  const [cacheError, setCacheError] = useState("");
+  const syncQueue = useRef<Promise<void>>(Promise.resolve());
+  const alive = useRef(true);
+  const ownerRef = useRef(uid);
+  const [owner, setOwner] = useState(uid);
+  // React rerenders this component before its children when own state changes
+  // during render. No frame can expose the previous account's rows, and the
+  // auth form is not remounted midway through its success/OTP flow.
+  if (owner !== uid) {
+    const next = loadPreparation(uid);
+    ownerRef.current = uid;
+    rowsRef.current = next.rows;
+    dirty.current = new Set(next.dirty);
+    setOwner(uid);
+    setRows(next.rows);
+    setError("");
+    setCacheError("");
+    setStorageStatus(getStorageMode() === "supabase" ? "loading" : "device");
+  }
+  const retry = () => setTick((v) => v + 1);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
+  const persistCache = () => {
+    const saved = cachePreparation(uid, rowsRef.current, [...dirty.current]);
+    setCacheError(
+      saved
+        ? ""
+        : "Device storage is full. Pending changes are only in memory; keep this page open and retry after freeing space.",
+    );
+  };
+  const syncError =
+    "Cloud sync is unavailable. Pending changes have not been confirmed by the database. Check your connection, session and preparation migration, then retry.";
+  useEffect(() => {
+    if (!uid || !isAuthenticated || getStorageMode() !== "supabase") return;
+    let cancelled = false;
+    const active = () =>
+      !cancelled && alive.current && ownerRef.current === uid;
+    const timer = window.setTimeout(() => {
+      // Serialize network jobs: an older save can never land after a newer save
+      // from this tab. Database trigger handles competing devices as well.
+      syncQueue.current = syncQueue.current
+        .catch(() => {})
+        .then(async () => {
+          if (!active()) return;
+          try {
+            setStorageStatus("loading");
+            const remote = await fetchPreparation(uid);
+            if (!active()) return;
+            // Read before writing: offline stale snapshots cannot overwrite fresh cloud rows.
+            rowsRef.current = mergePrepRecords(rowsRef.current, remote, uid);
+            setRows(rowsRef.current);
+            persistCache();
+            const pending = rowsRef.current.filter((r) =>
+              dirty.current.has(r.id),
+            );
+            if (pending.length) setStorageStatus("saving");
+            for (let i = 0; i < pending.length; i += 100) {
+              if (!active()) return;
+              const batch = pending.slice(i, i + 100);
+              const result = await savePreparation(batch);
+              if (!active()) return;
+              if (
+                !result.ok ||
+                !result.rows ||
+                result.rows.length !== batch.length
+              )
+                throw new Error("Save not acknowledged");
+              for (const sent of batch) {
+                const accepted = result.rows.find(
+                  (r) => r.id === sent.id && r.userId === uid,
+                );
+                if (!accepted) throw new Error("Incomplete acknowledgment");
+                // Only replace the version sent, not a newer edit made during this request.
+                if (
+                  rowsRef.current.find((r) => r.id === sent.id)?.updatedAt ===
+                  sent.updatedAt
+                ) {
+                  rowsRef.current = rowsRef.current.map((r) =>
+                    r.id === sent.id ? accepted : r,
+                  );
+                  dirty.current.delete(sent.id);
+                }
+              }
+              setRows(rowsRef.current);
+              persistCache();
+            }
+            if (active()) {
+              setError("");
+              setStorageStatus(dirty.current.size ? "saving" : "synced");
+            }
+          } catch {
+            if (active()) {
+              setError(syncError);
+              setStorageStatus("error");
+            }
+          }
+        });
+    }, 300);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [uid, tick, isAuthenticated]);
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState !== "hidden") retry();
+    };
+    window.addEventListener("online", retry);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.removeEventListener("online", retry);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+  const put = (kind: PrepRecord["kind"], key: string, data: object) => {
+    if (!alive.current || ownerRef.current !== uid) return;
+    const id = `${uid}:${kind}:${key}`;
+    const previous = rowsRef.current.find((r) => r.id === id);
+    const row: PrepRecord = {
+      id,
+      userId: uid,
+      kind,
+      data: { ...data },
+      updatedAt: new Date(
+        Math.max(Date.now(), Date.parse(previous?.updatedAt || "") + 1 || 0),
+      ).toISOString(),
+    };
+    rowsRef.current = [...rowsRef.current.filter((r) => r.id !== id), row];
+    dirty.current.add(id);
+    setRows(rowsRef.current);
+    if (getStorageMode() === "supabase") setStorageStatus("saving");
+    persistCache();
+    retry();
+  };
+  const recordAnswer = (q: Question, answer: number, correct: boolean) => {
+    // First checked answer per question/day; changing an answer after seeing the solution cannot inflate accuracy.
+    const key = `${localDayKey()}:${q.id}`;
+    if (rowsRef.current.some((r) => r.id === `${uid}:practice:${key}`)) return;
+    put("practice", key, {
+      questionId: q.id,
+      exam: q.examType,
+      subject: q.subject,
+      chapter: q.chapter,
+      topic: q.topic,
+      correct,
+      answer,
+      at: new Date().toISOString(),
+    });
+  };
+  const startPractice = (
+    questions: Question[],
+    title: string,
+    minutes = Math.min(360, Math.max(5, questions.length * 2)),
+  ) => {
+    if (!questions.length || questions.length > 200)
+      throw new Error("Choose between 1 and 200 questions.");
+    if (new Set(questions.map((q) => q.examType)).size !== 1)
+      throw new Error("Choose questions from one exam at a time.");
+    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 360)
+      throw new Error("Choose a duration of 1–360 minutes.");
+    const localOnly = questions.every(questionHasKey);
+    if (!localOnly && !serverDataPlaneAvailable())
+      throw new Error(
+        "These questions need the scoring server. Connect the backend before starting.",
+      );
+    const test: Test = {
+      id: `practice_${crypto.randomUUID()}`,
+      title: title.slice(0, 120),
+      targetExam: questions[0].examType,
+      testType: "Chapter Test",
+      durationMinutes: minutes,
+      totalMarks: questions.length * 4,
+      marksPerQuestion: 4,
+      negativeMarks: 1,
+      questions,
+      difficulty: "Moderate",
+      instructions: [
+        "Personal practice drill, not an official exam or ranked attempt.",
+        "+4 correct; −1 incorrect; 0 unattempted.",
+      ],
+      authorId: currentUser.id,
+      authorName: currentUser.name,
+      isPublic: false,
+      attemptsCount: 0,
+      avgScore: 0,
+      localOnly,
+      practiceQuestionIds: questions.map((q) => q.id),
+      createdAt: new Date().toISOString(),
+    };
+    createTest(test);
+    startCBTTest(test);
+  };
+  return (
+    <PreparationContext.Provider
+      value={{
+        storageStatus,
+        rows,
+        events: rows
+          .filter((r) => r.kind === "practice")
+          .map((r) => r.data as unknown as PracticeEvent),
+        error: cacheError || error,
+        retry: () => {
+          persistCache();
+          retry();
+        },
+        put,
+        recordAnswer,
+        startPractice,
+      }}
+    >
+      {children}
+    </PreparationContext.Provider>
+  );
+}
+export function usePreparation() {
+  const context = useContext(PreparationContext);
+  if (!context) throw new Error("PreparationProvider is required");
+  return context;
+}
