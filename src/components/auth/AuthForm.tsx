@@ -1,3 +1,4 @@
+import { ExamTrackPicker } from './ExamTrackPicker';
 import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import { PhoneOtpForm, SmsOwnerSetup } from './PhoneOtpForm';
@@ -66,7 +67,7 @@ export const AuthForm: React.FC<{
   const [confirm, setConfirm] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRemember] = useState(true);
-  const [targetExam, setTargetExam] = useState<'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12'>('JEE Main');
+  const [targetExam, setTargetExam] = useState<import('../../types').ExamType>('JEE Main');
 
   // Password Recovery States
   const [otp, setOtp] = useState('');
@@ -318,7 +319,7 @@ export const AuthForm: React.FC<{
           name: name.trim(),
           email: email.trim(),
           password,
-          role: selectedRole,
+          role: entryType === 'institution' ? 'institution_admin' : selectedRole,
           accountType: entryType,
           targetExam,
           institutionName: entryType === 'institution' ? instName.trim() : undefined,
@@ -1484,12 +1485,7 @@ export const AuthForm: React.FC<{
 
             {/* Student: target exam */}
             {entryType === 'independent' && selectedRole === 'student' && (
-              <select aria-label="Target exam" value={targetExam} onChange={(e: any) => setTargetExam(e.target.value)} className={inputCls}>
-                <option value="JEE Main">JEE Main (Engineering)</option>
-                <option value="JEE Advanced">JEE Advanced (IIT)</option>
-                <option value="NEET UG">NEET UG (Medical)</option>
-                <option value="CBSE Class 12">CBSE Class 12 Boards</option>
-              </select>
+<ExamTrackPicker value={targetExam} onChange={setTargetExam} />
             )}
 
             {/* Teacher: subject, qualifications, experience */}

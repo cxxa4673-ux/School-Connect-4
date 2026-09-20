@@ -6,7 +6,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { Flashcard } from '../../types';
 const state = vi.hoisted(() => ({ currentExam: 'JEE Main', flashcards: [] as any[], questions: [] as any[], setCurrentView: vi.fn(), toggleBookmark: vi.fn(), currentUser: {id:'admin-test',name:'Admin',role:'institution_admin',accountType:'institution'}, institution:{id:'institution-test',name:'Test School',batches:[],teachers:[],enrolledStudents:[{studentId:'SC-STU-2222',studentName:'Test Learner'}]}, tests:[], testAttempts:[] }));
 vi.mock('../../context/StudyContext', () => ({ useStudy: () => state }));
-vi.mock('../../context/AppContext', () => ({ useApp: () => ({...state, isBookmarked: () => false}) }));
+vi.mock('../../context/AppContext', () => ({ useApp: () => ({...state, refreshInstitutionLinks: async () => ({ ok: true, message: 'Refreshed' }), isBookmarked: () => false}) }));
 vi.mock('../../services/aiService', () => ({ explainQuestionAI: vi.fn() }));
 import { RevisionSchedule, revisionSchedule } from '../../components/dashboard/RevisionSchedule';
 import { InstitutionDashboard } from '../../components/dashboard/InstitutionDashboard';

@@ -1,3 +1,4 @@
+import { registerInstitutionLinks } from './src/server/institutionLinks';
 import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
 import express, { Request, Response, NextFunction } from 'express';
 import path from 'path';
@@ -5500,6 +5501,7 @@ const ANSWER_COLUMNS_REMOVED = 'id,test_id,subject,chapter,topic,exam_type,year,
 // The endpoint is the same shape as /api/parent-link/*: authenticated caller,
 // service-role write, and the caller must actually BE an institution_admin.
 // ---------------------------------------------------------------------------
+registerInstitutionLinks(app, requireAppAuth, institutionLimiter, getSupabaseRest);
 // ---------------------------------------------------------------------------
 // INSTITUTE DISCOVERY (public directory + Go-Live review + join requests)
 //
@@ -6039,17 +6041,7 @@ app.post('/api/institution/enroll', requireAppAuth, institutionLimiter, async (r
       });
     }
 
-    const batches = Array.isArray(student.enrolled_batches) ? student.enrolled_batches : [];
-    const nextBatches = batchId && !batches.includes(batchId) ? [...batches, batchId] : batches;
-    const { error } = await supabase
-      .from('profiles')
-      .update({ institution_id: institutionId, enrolled_batches: nextBatches })
-      .eq('id', student.id);
-    if (error) {
-      console.error('[institution-enroll] persist failed:', (error as { message?: string }).message);
-      return res.status(500).json({ ok: false, code: 'PERSIST_FAILED', message: 'Could not save the enrollment. Please retry.' });
-    }
-    return res.json({ ok: true, code: 'ENROLLED', message: `${studentCode} is now linked to your institution.` });
+    return res.status(409).json({ ok: false, message: 'Direct enrollment is disabled. Send an invite or approve a pending join request.' });
   } catch (err: unknown) {
     console.error('[institution-enroll] error:', (err as Error)?.message);
     res.status(500).json({ ok: false, code: 'ENROLL_FAILED', message: 'Could not complete the enrollment. Please retry.' });
