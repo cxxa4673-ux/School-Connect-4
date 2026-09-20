@@ -456,11 +456,11 @@ export const AIStudyTools: React.FC = () => {
   useEffect(() => {
     setCustom(loadCustomOptions(userId));
     setHistory(loadHistory(userId));
+    setSubject('');
   }, [userId]);
 
   // Remember the student's last tool / language / count, per account. Subject
-  // and Level are not restored: they are derived from the profile, and the
-  // effect below keeps them pointing at something that actually exists.
+  // is intentionally Auto on every visit; Level is derived from the profile.
   const restoredFor = useRef<string | null>(null);
   useEffect(() => {
     if (!userId || restoredFor.current === userId) return;
@@ -518,7 +518,7 @@ export const AIStudyTools: React.FC = () => {
   );
 
   useEffect(() => {
-    setSubject((prev) => (prev && subjects.includes(prev) ? prev : subjects[0] || ''));
+    setSubject((prev) => (prev && subjects.includes(prev) ? prev : ''));
   }, [subjects]);
   useEffect(() => {
     setLevel((prev) => (prev && levels.includes(prev) ? prev : levels[0] || ''));
@@ -526,7 +526,8 @@ export const AIStudyTools: React.FC = () => {
 
   /** Quick-start topics, phrased with the student's own subject. */
   const examples = useMemo(() => {
-    const s = subject || 'this topic';
+    if (!subject) return [tool.placeholder.replace(/^e\.g\.\s*/, '')];
+    const s = subject;
     if (tool.kind === 'quiz') {
       return [`${s} — mixed difficulty quiz`, `${s} numericals only`, `${s} — previous-year style`];
     }
@@ -534,7 +535,7 @@ export const AIStudyTools: React.FC = () => {
       return [`${s} key formulae`, `${s} definitions`, `${s} — high-yield facts`];
     }
     return [`${s} ka quick revision`, `${s} — most asked questions`, `${s} me common mistakes`];
-  }, [tool.kind, subject]);
+  }, [tool.kind, tool.placeholder, subject]);
 
   const resultText = useMemo(() => {
     if (!result) return '';
@@ -589,12 +590,13 @@ export const AIStudyTools: React.FC = () => {
         language,
         count: tool.countable ? count : undefined,
       }, { signal: controller.signal });
+      if (controller.signal.aborted || inFlightRef.current !== controller) return;
       setResult(data);
       // Persist flashcard decks into Revision Hub immediately — previously the
       // AI panel only rendered cards and required a separate "Save all" click,
       // so generated decks never appeared in the study workspace.
       if (data.kind === 'flashcards' && Array.isArray(data.flashcards) && data.flashcards.length > 0) {
-        saveCards(data.flashcards, topic.trim().slice(0, 60) || 'AI Study Tools');
+        saveCards(data.flashcards, topic.trim().slice(0, 60) || 'AI Study Tools', data.subject);
       }
       const entry: HistoryEntry = {
         id: `${Date.now()}`,
@@ -611,7 +613,7 @@ export const AIStudyTools: React.FC = () => {
     } catch (err) {
       // A cancelled request is not a failure: the student asked for something
       // else (or left the page). Never overwrite the new answer with its error.
-      if ((err as Error)?.name === 'AbortError') return;
+      if (controller.signal.aborted || inFlightRef.current !== controller || (err as Error)?.name === 'AbortError') return;
       // Raw exception text reaches `{error}` in a role="alert" below. It can
       // carry the provider's own wording — a missing API key, a quota notice, a
       // model name — which is deployer information, not something a student
@@ -620,9 +622,17 @@ export const AIStudyTools: React.FC = () => {
       const raw = String((err as Error)?.message || err);
       setError(forViewer(raw, userFacingMessage(raw, AI_UNAVAILABLE)));
     } finally {
-      if (inFlightRef.current === controller) inFlightRef.current = null;
-      setBusy(false);
+      if (inFlightRef.current === controller) {
+        inFlightRef.current = null;
+        setBusy(false);
+      }
     }
+  };
+
+  const cancelGeneration = () => {
+    inFlightRef.current?.abort();
+    inFlightRef.current = null;
+    setBusy(false);
   };
 
   useEffect(() => () => inFlightRef.current?.abort(), []);
@@ -713,7 +723,7 @@ export const AIStudyTools: React.FC = () => {
     }
   }, [audioUrl]);
 
-  const saveCards = (cards: StudyFlashcard[], deckName?: string): number => {
+  const saveCards = (cards: StudyFlashcard[], deckName?: string, cardSubject = result?.subject || subject): number => {
     const deck = (deckName || topic.trim() || 'AI Study Tools').slice(0, 60);
     let added = 0;
     cards.forEach((card) => {
@@ -722,7 +732,7 @@ export const AIStudyTools: React.FC = () => {
         back: card.back,
         formula: card.formula,
         deck,
-        subject: toFlashcardSubject(subject),
+        subject: toFlashcardSubject(cardSubject),
         difficulty: card.difficulty,
       });
       if (created) added += 1;
@@ -793,7 +803,7 @@ export const AIStudyTools: React.FC = () => {
         <p className="relative text-sm text-slate-300 mt-1.5">
           {currentUser?.role === 'parent'
             ? `${childDisplayName} ke liye subject, level aur topic chuno — Explain, Quiz, Notes, Flashcards jaise tools se turant study material ban jayega, jise aap bachche ke saath revise kar sakte ho.`
-            : 'Apna subject, level aur topic chuno — Explain, Quiz, Notes, Flashcards jaise tools se turant study material ban jayega.'}
+            : 'Topic likho — subject Auto rahega, ya khud subject aur level chuno — Explain, Quiz, Notes, Flashcards jaise tools se turant study material ban jayega.'}
         </p>
         {currentUser && (
           <div className="relative mt-3 flex flex-wrap gap-1.5 text-[11px]">
@@ -825,7 +835,13 @@ export const AIStudyTools: React.FC = () => {
             <StaggerItem key={t.id}>
               <motion.button
                 type="button"
-                onClick={() => setToolId(t.id)}
+                onClick={() => {
+                  if (t.id === toolId) return;
+                  cancelGeneration();
+                  setToolId(t.id);
+                  setResult(null);
+                  setError(null);
+                }}
                 whileHover={reduceMotion ? undefined : { y: -4 }}
                 whileTap={reduceMotion ? undefined : { scale: 0.97 }}
                 transition={cardSpring}
@@ -920,7 +936,7 @@ export const AIStudyTools: React.FC = () => {
                     else setSubject(e.target.value);
                   }}
                 >
-                  {subjects.length === 0 && <option value="">Koi subject nahi mila — add karein</option>}
+                  <option value="">Auto — question ke hisaab se</option>
                   {subjects.map((s) => (
                     <option key={s} value={s}>
                       {s}
@@ -930,6 +946,9 @@ export const AIStudyTools: React.FC = () => {
                 </motion.select>
               )}
             </AnimatePresence>
+            <p className="mt-1.5 text-[11px] text-slate-500">
+              Auto mein AI har question se subject pehchanega. Aap chahein to khud bhi chun sakte hain.
+            </p>
           </div>
 
           {/* Level */}
@@ -1286,6 +1305,7 @@ export const AIStudyTools: React.FC = () => {
                   whileTap={reduceMotion ? undefined : { scale: 0.97 }}
                   transition={cardSpring}
                   onClick={() => {
+                    cancelGeneration();
                     setToolId(entry.task);
                     setSubject(entry.subject);
                     setLevel(entry.level);
