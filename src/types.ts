@@ -157,6 +157,34 @@ export interface Institution {
    */
   enrolledTeachers?: EnrolledTeacher[];
   /**
+   * ── Institute Discovery (migration 032) ──────────────────────────────────
+   * Fields the admin fills in the dashboard's "Public Profile" tab so the
+   * institute can appear in the student-facing directory. Everything except
+   * these five blocks was ALREADY collected (name, type, city, contacts, logo,
+   * batches, faculty) — the public layer only re-publishes it.
+   */
+  /** District + state complete the location line the directory searches on. */
+  district?: string;
+  state?: string;
+  /** Street-level address parents need to actually find the campus. */
+  fullAddress?: string;
+  /** 2–3 line description the admin writes for the profile's About tab. */
+  about?: string;
+  /** Comma-separated facilities list (library, doubt counter, transport…). */
+  facilities?: string[];
+  /** Comma-separated results / achievements shown on the profile. */
+  results?: string[];
+  /** Public listing lifecycle — see InstitutionListingStatus. */
+  listingStatus?: InstitutionListingStatus;
+  /** Rejection reason (or an approval note) written by the platform admin. */
+  listingNote?: string;
+  /** When the admin last asked for a Go-Live review (ISO timestamp). */
+  listingSubmittedAt?: string;
+  /** When the platform admin last approved/rejected (ISO timestamp). */
+  listingReviewedAt?: string;
+  /** Platform admin ne isse directory me FEATURED kiya (top pe dikhta hai). */
+  featured?: boolean;
+  /**
    * Student → institution join requests waiting for this admin's decision.
    * Rendered in the Campus console's "Join Requests" panel; a request only
    * becomes a roster row when an admin approves it here.
@@ -169,6 +197,76 @@ export interface Institution {
    */
   pendingInvites?: InstitutionLinkRequest[];
 }
+
+/** One student/parent "let me in" request filed from a public profile page. */
+export interface InstitutionJoinRequest {
+  id: string;
+  institutionId: string; // the institution_profile row id (= admin's uid)
+  institutionScId: string; // the institute's public SC-INS-… id
+  institutionName: string;
+  studentId: string; // requesting account's uid
+  studentScId: string; // requester's SC-STU-…
+  studentName: string;
+  studentRole: 'student' | 'parent';
+  standardClass?: string;
+  targetExam?: string;
+  message?: string;
+  status: 'pending' | 'approved' | 'rejected';
+  createdAt: string;
+  respondedAt?: string;
+}
+
+/** A verified (enrolled) student/parent review on a public institute profile. */
+export interface InstitutionReview {
+  id: string;
+  institutionId: string;
+  authorId: string;
+  authorName: string;
+  authorRole: 'student' | 'parent';
+  authorClass?: string;
+  rating: number; // 1..5
+  text: string;
+  createdAt: string;
+}
+
+/**
+ * What the PUBLIC directory endpoint returns per institute — a sanitised
+ * projection of `Institution`. Deliberately NO contact email, NO enrolled
+ * student roster, NO teacher account ids: those stay private. The public gets
+ * what a parent choosing a coaching needs and nothing more.
+ */
+export interface PublicInstitutionListing {
+  id: string;
+  name: string;
+  type: string;
+  schoolConnectId: string;
+  logo: string;
+  banner?: string;
+  city: string;
+  district?: string;
+  state?: string;
+  fullAddress?: string;
+  contactPhone: string;
+  establishedYear?: number;
+  totalStudents?: number;
+  totalTeachers?: number;
+  about?: string;
+  facilities?: string[];
+  results?: string[];
+  /** ReviewedAt drives the VERIFIED badge; the endpoint only returns approved rows. */
+  listingReviewedAt?: string;
+  /** Directory me sabse upar pinned (platform admin choose karta hai). */
+  featured?: boolean;
+  batches: Array<{
+    id: string;
+    name: string;
+    targetExam?: string;
+    standardClass?: string;
+    schedule?: string;
+    studentCount?: number;
+    totalSeats?: number;
+    fees?: string;
+  }>;}
 
 /** One row of an institution's faculty roster. */
 export interface EnrolledTeacher {
@@ -206,7 +304,27 @@ export interface Batch {
    * such field — callers must treat a missing value as "nothing assigned".
    */
   assignedTests?: string[];
+  /**
+   * Institute Discovery (migration 032): what the batch costs and how many
+   * seats it runs. Optional — batches created before the public-profile feature
+   * have neither, and fees are deliberately optional even going forward (an
+   * institute may not want to publish pricing). Empty string / undefined means
+   * "not published", never ₹0.
+   */
+  fees?: string;
+  totalSeats?: number;
 }
+
+/**
+ * Lifecycle of an institute's PUBLIC search listing (Institute Discovery).
+ *
+ *   'off'      → not public, nobody outside the campus can see the profile.
+ *   'pending'  → admin filled the mandatory fields and asked for a Go-Live
+ *                review; the platform admin has not answered yet.
+ *   'approved' → live in the public directory with the VERIFIED badge.
+ *   'rejected' → the platform admin said no; `listingNote` carries the reason.
+ */
+export type InstitutionListingStatus = 'off' | 'pending' | 'approved' | 'rejected';
 
 export interface Question {
   id: string;
@@ -466,6 +584,16 @@ export interface ResourceItem {
   /** Bundled editorial resources are shared reference content, not user-owned rows. */
   isBundled?: boolean;
   url?: string;
+  /**
+   * ── Real marketplace (migration 033) ─────────────────────────────────────
+   * 'all'        → har student ko dikhta hai (platform/official content).
+   * 'institution'→ sirf isi school/coaching ke students ko (teacher content).
+   */
+  audience?: 'all' | 'institution';
+  /** Owning institute (teacher-published rows are stamped with it). */
+  institutionId?: string;
+  /** Platform-authoritative content — "✓ Official" badge in the repository. */
+  isOfficial?: boolean;
 }
 
 export interface AIChatMessage {

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Institute Discovery — Design Mockup | School-Connect</title>
+<style>
+  :root{
+    --bg:#020617; --card:#0f172a; --card2:#1e293b; --border:#334155;
+    --text:#f1f5f9; --muted:#94a3b8; --dim:#64748b;
+    --blue:#2563eb; --indigo:#6366f1; --purple:#a855f7; --pink:#ec4899;
+    --green:#22c55e; --amber:#f59e0b; --red:#ef4444;
+    --grad:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+  body{background:var(--bg);color:var(--text);min-height:100vh}
+  .mockup-bar{position:sticky;top:0;z-index:50;background:#0f172add;backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);padding:10px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .mockup-bar .tag{font-size:11px;font-weight:700;letter-spacing:1px;color:#fbbf24;border:1px dashed #fbbf24;
+    padding:3px 8px;border-radius:6px}
+  .mockup-bar .hint{font-size:12px;color:var(--muted)}
+  .switch{display:flex;gap:6px;margin-left:auto}
+  .switch button{background:var(--card2);border:1px solid var(--border);color:var(--muted);
+    padding:7px 14px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600}
+  .switch button.active{background:var(--grad);color:#fff;border-color:transparent}
+  .screen{display:none;max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+  .screen.visible{display:block}
+
+  /* ══════════ SCREEN 1 : SEARCH / DIRECTORY ══════════ */
+  .hero{text-align:center;padding:26px 0 22px}
+  .hero h1{font-size:30px;font-weight:800}
+  .hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);margin-top:6px;font-size:14px}
+  .searchwrap{max-width:640px;margin:20px auto 0;display:flex;gap:8px}
+  .searchwrap input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:12px;
+    padding:13px 16px;color:var(--text);font-size:15px;outline:none}
+  .searchwrap input:focus{border-color:var(--indigo)}
+  .searchwrap button{background:var(--grad);border:none;border-radius:12px;padding:0 22px;
+    color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 8px}
+  .chip{background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:12.5px;
+    padding:7px 14px;border-radius:999px;cursor:pointer}
+  .chip.on{background:#6366f126;border-color:var(--indigo);color:#c7d2fe}
+  .resultmeta{color:var(--dim);font-size:12.5px;margin:14px 4px 12px;display:flex;justify-content:space-between;max-width:960px;margin-inline:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;max-width:960px;margin:0 auto}
+  .icard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;cursor:pointer;
+    transition:.18s}
+  .icard:hover{border-color:var(--indigo);transform:translateY(-2px)}
+  .icard .top{display:flex;gap:12px;align-items:flex-start}
+  .logo{width:48px;height:48px;border-radius:12px;background:var(--grad);display:flex;align-items:center;
+    justify-content:center;font-weight:800;font-size:16px;color:#fff;flex-shrink:0}
+  .icard h3{font-size:15.5px;display:flex;align-items:center;gap:6px}
+  .vbadge{font-size:10px;background:#22c55e22;color:var(--green);border:1px solid #22c55e55;
+    padding:1.5px 6px;border-radius:5px;font-weight:700}
+  .icard .loc{color:var(--muted);font-size:12.5px;margin-top:3px}
+  .rate{margin-left:auto;text-align:right}
+  .rate .stars{color:#fbbf24;font-size:12.5px}
+  .rate .num{font-size:12px;color:var(--muted)}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+  .t{font-size:11px;background:var(--card2);border:1px solid var(--border);color:#cbd5e1;
+    padding:3px 9px;border-radius:6px}
+  .t.exam{background:#6366f11a;border-color:#6366f166;color:#c7d2fe}
+  .icard .foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #1e293b;padding-top:11px}
+  .fee{font-size:13px;color:var(--muted)}
+  .fee b{color:var(--text);font-size:15px}
+  .viewbtn{background:var(--blue);color:#fff;border:none;border-radius:9px;padding:8px 15px;
+    font-size:12.5px;font-weight:700;cursor:pointer}
+
+  /* ══════════ SCREEN 2 : INSTITUTE PROFILE ══════════ */
+  .cover{height:170px;border-radius:18px;background:
+    linear-gradient(rgba(2,6,23,.35),rgba(2,6,23,.75)),
+    linear-gradient(120deg,#1e3a8a,#6d28d9,#be185d);position:relative;overflow:hidden}
+  .cover .photo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:40px;letter-spacing:8px;opacity:.5}
+  .phead{display:flex;gap:16px;margin-top:-38px;padding:0 22px;align-items:flex-end;position:relative;z-index:2}
+  .plogo{width:88px;height:88px;border-radius:20px;background:var(--grad);border:4px solid var(--bg);
+    display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+  .ptitle h2{font-size:23px;display:flex;gap:8px;align-items:center;margin-top:10px}
+  .ptitle .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  .ctas{margin-left:auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
+  .btn{border:none;border-radius:11px;padding:11px 18px;font-size:13.5px;font-weight:700;cursor:pointer}
+  .btn.primary{background:var(--grad);color:#fff}
+  .btn.ghost{background:var(--card2);color:#cbd5e1;border:1px solid var(--border)}
+  .btn.wa{background:#16a34a;color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px;text-align:center}
+  .stat b{font-size:19px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:8px 0 18px;flex-wrap:wrap}
+  .tabs button{background:none;border:none;color:var(--muted);font-size:13.5px;font-weight:600;
+    padding:11px 15px;cursor:pointer;border-bottom:2px solid transparent}
+  .tabs button.active{color:#fff;border-bottom-color:var(--indigo)}
+  .panel{display:none}
+  .panel.visible{display:block;animation:fade .25s}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .about p{color:#cbd5e1;font-size:14px;line-height:1.75}
+  .fac{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+  .fc{background:#6366f11a;border:1px solid #6366f166;color:#c7d2fe;font-size:12px;padding:4px 11px;border-radius:8px}
+  h4.sec{font-size:15px;margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+  .btable{width:100%;border-collapse:collapse;font-size:13px}
+  .btable th{color:var(--muted);text-align:left;font-weight:600;padding:9px 12px;border-bottom:1px solid var(--border);font-size:12px}
+  .btable td{padding:11px 12px;border-bottom:1px solid #1e293b;color:#e2e8f0}
+  .btable .seats{color:var(--green);font-size:12px}
+  .btable .almost{color:var(--amber);font-size:12px}
+  .rev{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:11px}
+  .rev .rh{display:flex;gap:10px;align-items:center;margin-bottom:7px}
+  .avatar{width:36px;height:36px;border-radius:50%;background:var(--card2);display:flex;align-items:center;
+    justify-content:center;font-weight:700;font-size:13px;color:#c7d2fe;border:1px solid var(--border)}
+  .rev .who{font-size:13.5px;font-weight:700}
+  .rev .meta{font-size:11.5px;color:var(--dim)}
+  .rev .stars{color:#fbbf24;font-size:12px;margin-left:auto}
+  .rev p{color:#cbd5e1;font-size:13px;line-height:1.65}
+  .notice{margin-top:26px;background:#f59e0b0f;border:1px dashed #f59e0b66;border-radius:12px;
+    padding:13px 16px;color:#fcd34d;font-size:12.5px;line-height:1.6}
+
+  /* ══════════ SCREEN 3 : ADMIN EDITOR ══════════ */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:960px;margin:0 auto}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+  .box.ok{border-color:#22c55e55;background:linear-gradient(180deg,#22c55e0d,var(--card))}
+  .box.new{border-color:#f59e0b55;background:linear-gradient(180deg,#f59e0b0d,var(--card))}
+  .box h4{font-size:14.5px;margin-bottom:4px}
+  .box .cap{font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+  .frow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #1e293b;font-size:13px}
+  .frow:last-child{border-bottom:none}
+  .frow .fname{flex:1;color:#e2e8f0}
+  .frow .src{font-size:10.5px;font-weight:700;padding:2.5px 8px;border-radius:5px;white-space:nowrap}
+  .src.auto{background:#22c55e22;color:#4ade80;border:1px solid #22c55e44}
+  .src.nw{background:#f59e0b22;color:#fcd34d;border:1px solid #f59e0b44}
+  .flabel{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px;font-weight:600}
+  .finput{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:9px;
+    padding:9px 12px;color:var(--text);font-size:13px;outline:none}
+  .finput:focus{border-color:var(--indigo)}
+  textarea.finput{resize:vertical;min-height:64px;line-height:1.6}
+  .toggle{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--border);
+    border-radius:12px;padding:12px 14px;margin-top:14px}
+  .tgl{width:44px;height:24px;border-radius:999px;background:var(--green);position:relative;flex-shrink:0}
+  .tgl::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;right:3px}
+  .toggle b{font-size:13px}
+  .toggle span{display:block;font-size:11.5px;color:var(--muted)}
+  .save{width:100%;margin-top:14px;background:var(--grad);color:#fff;border:none;border-radius:11px;
+    padding:13px;font-size:14px;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="mockup-bar">
+  <span class="tag">🎨 DESIGN MOCKUP</span>
+  <span class="hint">Ye final app nahi hai — sirf dikhane ke liye ki feature kaisa dikhega</span>
+  <div class="switch">
+    <button id="btnA" class="active" onclick="show('A')">🔍 Search Page</button>
+    <button id="btnB" onclick="show('B')">🏫 Institute Profile</button>
+    <button id="btnC" onclick="show('C')">⚙️ Admin: Data kahan se?</button>
+  </div>
+</div>
+
+<!-- ═══════════ SCREEN A : DIRECTORY ═══════════ -->
+<div class="screen visible" id="scrA">
+  <div class="hero">
+    <h1>Apna perfect coaching <span>khojein</span></h1>
+    <p>City, exam aur fees ke hisaab se institutes compare karein — login ke bina bhi browse kar sakte hain</p>
+    <div class="searchwrap">
+      <input placeholder="🔍 Institute ka naam, subject ya area likhein…  jaise 'Physics Kota'">
+      <button>Search</button>
+    </div>
+    <div class="filters">
+      <span class="chip on">📍 Kota, Rajasthan</span>
+      <span class="chip">🎯 JEE</span>
+      <span class="chip">🩺 NEET</span>
+      <span class="chip">📚 Boards</span>
+      <span class="chip">💰 ₹3,000–6,000/mo</span>
+      <span class="chip">⭐ 4.5+ rating</span>
+    </div>
+  </div>
+
+  <div class="resultmeta">
+    <span>23 institutes mile · Kota me</span>
+    <span>Sort: ⭐ Rating (highest first) ▾</span>
+  </div>
+
+  <div class="grid">
+    <div class="icard" onclick="show('B')">
+      <div class="top">
+        <div class="logo">AA</div>
+        <div style="flex:1">
+          <h3>Apex Academy <span class="vbadge">✔ VERIFIED</span></h3>
+          <div class="loc">📍 Talwandi, Kota · 850m door</div>
+        </div>
+        <div class="rate"><div class="stars">★★★★★</div><div class="num">4.8 (214 reviews)</div></div>
+      </div>
+      <div class="tags">
+        <span class="t exam">JEE Main+Adv</span><span class="t">Class 11–12</span>
+        <span class="t">Doubt sessions</span><span class="t">Library</span>
+      </div>
+      <div class="foot">
+        <div class="fee">₹<b>4,500</b>/month se</div>
+        <button class="viewbtn">Profile dekhein →</button>
+      </div>
+    </div>
+
+    <div class="icard" onclick="show('B')">
+      <div class="top">
+        <div class="logo" style="background:linear-gradient(135deg,#059669,#0d9488)">RB</div>
+        <div style="flex:1">
+          <h3>Rao Biology Classes <span class="vbadge">✔ VERIFIED</span></h3>
+          <div class="loc">📍 Landmark City, Kunadi, Kota</div>
+        </div>
+        <div class="rate"><div class="stars">★★★★★</div><div class="num">4.7 (156 reviews)</div></div>
+      </div>
+      <div class="tags">
+        <span class="t exam">NEET-UG</span><span class="t">Class 11–12</span>
+        <span class="t">Dropper batch</span><span class="t">Test series</span>
+      </div>
+      <div class="foot">
+        <div class="fee">₹<b>3,800</b>/month se</div>
+        <button class="viewbtn">Profile dekhein →</button>
+      </div>
+    </div>
+
+    <div class="icard" onclick="show('B')">
+      <div class="top">
+        <div class="logo" style="background:linear-gradient(135deg,#d97706,#dc2626)">MF</div>
+        <div style="flex:1">
+          <h3>Maths Formula Point</h3>
+          <div class="loc">📍 Gumanpura, Kota</div>
+        </div>
+        <div class="rate"><div class="stars">★★★★☆</div><div class="num">4.3 (89 reviews)</div></div>
+      </div>
+      <div class="tags">
+        <span class="t exam">JEE Main</span><span class="t">Class 9–12</span>
+        <span class="t">Foundation</span><span class="t">Olympiad</span>
+      </div>
+      <div class="foot">
+        <div class="fee">₹<b>2,500</b>/month se</div>
+        <button class="viewbtn">Profile dekhein →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SCREEN B : PROFILE ═══════════ -->
+<div class="screen" id="scrB">
+  <div class="cover"><div class="photo">🏫 📚 🎓</div></div>
+
+  <div class="phead">
+    <div class="plogo">AA</div>
+    <div class="ptitle">
+      <h2>Apex Academy <span class="vbadge">✔ VERIFIED INSTITUTE</span></h2>
+      <div class="sub">📍 Talwandi, Kota, Rajasthan · 📞 +91 98xxxxxx21 · JEE Main + Advanced coaching</div>
+    </div>
+    <div class="ctas">
+      <button class="btn primary">✋ Join Request bhejein</button>
+      <button class="btn wa">💬 WhatsApp enquiry</button>
+      <button class="btn ghost">↗ Share</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>4.8 ★</b><span>214 reviews</span></div>
+    <div class="stat"><b>850+</b><span>Students</span></div>
+    <div class="stat"><b>12</b><span>Batches</span></div>
+    <div class="stat"><b>14 saal</b><span>Experience</span></div>
+  </div>
+
+  <div class="tabs">
+    <button class="active" onclick="tab(this,'about')">About</button>
+    <button onclick="tab(this,'faculty')">👨‍🏫 Faculty</button>
+    <button onclick="tab(this,'batches')">📅 Batches & Fees</button>
+    <button onclick="tab(this,'reviews')">⭐ Reviews (214)</button>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="panel visible" id="p-about">
+    <div class="about">
+      <p>Apex Academy me hum JEE Main aur Advanced ki focused preparation karate hain — chhote batch size
+      (max 40 students), roz ka doubt session, aur har mahine full syllabus CBT test. Hamare 14 saal ke
+      experience me 200+ students IIT aur NIT pahunch chuke hain.</p>
+      <h4 class="sec">🧭 Facilities</h4>
+      <div class="fac">
+        <span class="fc">📚 Apni library</span><span class="fc">🧪 Doubt counter</span>
+        <span class="fc">🖥️ CBT test lab</span><span class="fc">📝 Weekly test report parents ko</span>
+        <span class="fc">🚌 Pick-up route</span>
+      </div>
+      <h4 class="sec">🏆 Results</h4>
+      <div class="fac">
+        <span class="fc">JEE Adv 2025 · 3 IIT (AIR 412 best)</span>
+        <span class="fc">JEE Main 2025 · 41 students 99%ile+</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACULTY -->
+  <div class="panel" id="p-faculty">
+    <div class="rev"><div class="rh"><div class="avatar">RS</div>
+      <div><div class="who">Rakesh Sharma — Physics (HOD)</div>
+      <div class="meta">M.Sc. Physics, 14 saal ka experience · IIT Delhi alumnni</div></div></div>
+      <p>"Concept-first teaching — rote learning nahi. Har chapter ke baad DPP aur weekly mini-test."</p></div>
+    <div class="rev"><div class="rh"><div class="avatar">PV</div>
+      <div><div class="who">Priya Verma — Mathematics</div>
+      <div class="meta">M.Sc. Mathematics, 9 saal ka experience</div></div></div>
+      <p>"Shortcuts nahi, fundamentals. 500+ solved examples har topic pe."</p></div>
+  </div>
+
+  <!-- BATCHES & FEES -->
+  <div class="panel" id="p-batches">
+    <table class="btable">
+      <tr><th>Batch</th><th>Timing</th><th>Seats</th><th>Fees</th></tr>
+      <tr><td>JEE 2027 — Class 11 (Angels)</td><td>Mon–Sat · 4–7 PM</td><td class="seats">8 seats bachi</td><td>₹4,500/mo</td></tr>
+      <tr><td>JEE 2026 — Class 12 (Warriors)</td><td>Mon–Sat · 7–10 AM</td><td class="almost">Sirf 2 seats!</td><td>₹5,000/mo</td></tr>
+      <tr><td>Dropper — JEE 2026 (Target)</td><td>Mon–Sat · 9 AM–2 PM</td><td class="seats">12 seats</td><td>₹6,500/mo</td></tr>
+      <tr><td>Crash course (Jan 2026)</td><td>6 hafte · full day</td><td class="seats">30 seats</td><td>₹18,000 one-time</td></tr>
+    </table>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="panel" id="p-reviews">
+    <div class="rev">
+      <div class="rh"><div class="avatar">SK</div>
+        <div><div class="who">Sunita Kumari</div><div class="meta">Parent · Class 12 · 6 mahine se</div></div>
+        <div class="stars">★★★★★</div></div>
+      <p>"Beta ke test ke scores mujhe app pe turant dikhte hain, fee ki receipt bhi milti hai. Teachers ka response achha hai."</p>
+    </div>
+    <div class="rev">
+      <div class="rh"><div class="avatar">AR</div>
+        <div><div class="who">Aman Raj</div><div class="meta">Student · JEE 2026 · 1 saal se</div></div>
+        <div class="stars">★★★★☆</div></div>
+      <p>"Physics ka concept clear hota hai. Bas seat kam hai — jaldi enroll karna chahiye."</p>
+    </div>
+  </div>
+
+  <div class="notice">
+    💡 <b>Ye screen aapke existing app se kaise judegi:</b> Faculty data aapke Institution console ke
+    <b>Faculty Showcase</b> se aayega · Batches aapke <b>Active Batches</b> se · Reviews sirf
+    <b>verified (enrolled) students/parents</b> de sakte hain · "Join Request" dabate hi institute admin ke
+    dashboard me <b>approval tab</b> me aayega · Institute ye poora page apne admin panel se edit karega
+    (logo, fees, timing, photos).
+  </div>
+</div>
+
+<!-- ═══════════ SCREEN C : ADMIN EDITOR ═══════════ -->
+<div class="screen" id="scrC">
+  <div class="hero" style="padding-top:8px">
+    <h1 style="font-size:24px">Institution Dashboard → naya tab: <span>"🌐 Public Profile"</span></h1>
+    <p style="max-width:700px;margin:8px auto 0">Signup me institute se kuch extra <b>nahi</b> maangna — ye form dashboard me hoga.
+    Jo data system me pehle se hai wo <b style="color:#4ade80">auto-fill (🟢)</b> dikhega, sirf thode naye fields <b style="color:#fcd34d">(🟡)</b> bharna hai.</p>
+  </div>
+
+  <div class="two">
+    <!-- LEFT: auto data -->
+    <div class="box ok">
+      <h4>🟢 Ye sab PEHLE SE hai — auto-filled, kuch nahi karna</h4>
+      <div class="cap">Ye fields aapke current system me <b>already collect ho chuki hain</b> (onboarding + batches + faculty showcase + enrollments se)</div>
+      <div class="frow"><span class="fname">Institute ka naam + type</span><span class="src auto">✓ auto</span></div>
+      <div class="frow"><span class="fname">School-Connect ID (SC-INS-9812)</span><span class="src auto">✓ auto</span></div>
+      <div class="frow"><span class="fname">City, contact email, phone</span><span class="src auto">✓ auto</span></div>
+      <div class="frow"><span class="fname">Logo + banner photo</span><span class="src auto">✓ auto</span></div>
+      <div class="frow"><span class="fname">Established year → "14 saal experience"</span><span class="src auto">✓ auto</span></div>
+      <div class="frow"><span class="fname">Total students + teachers count</span><span class="src auto">✓ auto</span></div>
+      <div class="frow"><span class="fname">Faculty list (naam, subject, qualification, experience)</span><span class="src auto">✓ Faculty Showcase se</span></div>
+      <div class="frow"><span class="fname">Batch naam, exam, class, teacher</span><span class="src auto">✓ Active Batches se</span></div>
+      <div class="frow"><span class="fname">Batch timing (Mon–Fri 09:00 AM)</span><span class="src auto">✓ schedule field hai</span></div>
+      <div class="frow"><span class="fname">Batch me kitne students hain (live)</span><span class="src auto">✓ enroll se count hota hai</span></div>
+    </div>
+
+    <!-- RIGHT: new fields -->
+    <div class="box new">
+      <h4>🟡 Bas ye 5 kaam bache hain — ek baar bharna hai</h4>
+      <div class="cap">Har batch me sirf 2 field judengi (fees + seats), aur ek chhota form</div>
+
+      <label class="flabel">1. About — 2-3 line me apni institute batayein</label>
+      <textarea class="finput" placeholder="Jaise: Chhote batch size, roz doubt session, har mahine CBT test…">JEE Main aur Advanced ki focused preparation — max 40 students per batch, roz doubt session, monthly CBT test.</textarea>
+
+      <label class="flabel">2. Facilities (comma se alag)</label>
+      <input class="finput" value="Library, Doubt counter, CBT test lab, Weekly parent report">
+
+      <label class="flabel">3. Results / achievements (comma se alag)</label>
+      <input class="finput" value="JEE Adv 2025: 3 IIT, JEE Main 2025: 41 students 99%ile+">
+
+      <label class="flabel">4. Pura address (city pehle se hai)</label>
+      <input class="finput" value="Talwandi, Kota, Rajasthan — 324005">
+
+      <label class="flabel">5. Har batch me: 💰 Fees + 🪑 Total seats</label>
+      <div class="frow" style="border:1px solid var(--border);border-radius:9px;margin-bottom:6px">
+        <span class="fname">JEE 2027 — Class 11 · Mon–Sat 4–7 PM</span>
+        <input class="finput" style="width:90px;padding:5px 8px" value="₹4500/mo">
+        <input class="finput" style="width:64px;padding:5px 8px" value="40 seats">
+      </div>
+      <div class="frow" style="border:1px solid var(--border);border-radius:9px">
+        <span class="fname">JEE 2026 — Class 12 · Mon–Sat 7–10 AM</span>
+        <input class="finput" style="width:90px;padding:5px 8px" value="₹5000/mo">
+        <input class="finput" style="width:64px;padding:5px 8px" value="40 seats">
+      </div>
+
+      <div class="toggle">
+        <div class="tgl"></div>
+        <div><b>Public Profile LIVE karein</b>
+        <span>ON karne par ye page search me sabko dikhega · OFF = sirf aap dikha sakte hain</span></div>
+      </div>
+
+      <button class="save">💾 Save & Go Live → profile search me dikhegi</button>
+    </div>
+  </div>
+
+  <div class="notice">
+    🔄 <b>Data ka flow:</b> Institute account banata hai (jaise abhi hota hai) → dashboard me apna kaam karta rehta hai
+    (batches, faculty, students) → jab chahe <b>"Public Profile"</b> tab khole → 🟢 auto data already bhara milega →
+    sirf 🟡 5 cheezein poori kare → <b>ON</b> kare → usi waqt uska page search me live. Baad me batch banate waqt
+    fees/seats ke 2 chhote field add ho jayenge, bas.
+  </div>
+</div>
+
+<script>
+  function show(s){
+    document.getElementById('scrA').classList.toggle('visible', s==='A');
+    document.getElementById('scrB').classList.toggle('visible', s==='B');
+    document.getElementById('scrC').classList.toggle('visible', s==='C');
+    document.getElementById('btnA').classList.toggle('active', s==='A');
+    document.getElementById('btnB').classList.toggle('active', s==='B');
+    document.getElementById('btnC').classList.toggle('active', s==='C');
+    window.scrollTo(0,0);
+  }
+  function tab(btn,id){
+    document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('visible'));
+    document.getElementById('p-'+id).classList.add('visible');
+  }
+</script>
+</body>
+</html>

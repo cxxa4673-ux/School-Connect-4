@@ -2425,6 +2425,80 @@ NOTIFY pgrst, 'reload schema';
 --   self-promoting to institution_admin.
 -- --------------------------------------------------------------------------
 
+
+-- ===========================================================================
+-- INSTITUTE DISCOVERY (migration 032)
+--   1. institution_profile: admin-curated public-listing columns
+--   2. join_requests + institution_reviews — server-only tables (RLS on,
+--      NO client policies; every read/write goes through server routes on
+--      the service-role key, which bypasses RLS by design).
+-- ===========================================================================
+ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS district text DEFAULT '';
+ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS state text DEFAULT '';
+ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS full_address text DEFAULT '';
+ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS about text DEFAULT '';
+ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS facilities jsonb DEFAULT '[]';
+ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS results jsonb DEFAULT '[]';
+-- 'off' | 'pending' | 'approved' | 'rejected' — see src/types.ts InstitutionListingStatus
+ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS listing_status text DEFAULT 'off';
+ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS listing_note text;
+ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS listing_submitted_at timestamptz;
+ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS listing_reviewed_at timestamptz;
+
+-- The public directory scans exactly the approved rows.
+CREATE INDEX IF NOT EXISTS idx_institution_listing_status
+  ON public.institution_profile (listing_status)
+  WHERE listing_status = 'approved';
+
+-- ── 2. join_requests ────────────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS public.join_requests (
+  id text PRIMARY KEY,
+  institution_id text NOT NULL,        -- institution_profile row (= admin's uid)
+  institution_sc_id text DEFAULT '',   -- the public SC-INS-… id
+  institution_name text DEFAULT '',
+  student_id text NOT NULL,            -- requesting account uid
+  student_sc_id text DEFAULT '',       -- requester's SC-STU-/SC-PAR-…
+  student_name text DEFAULT '',
+  student_role text DEFAULT 'student', -- 'student' | 'parent'
+  standard_class text DEFAULT '',
+  target_exam text DEFAULT '',
+  message text DEFAULT '',
+  status text DEFAULT 'pending',       -- 'pending' | 'approved' | 'rejected'
+  created_at timestamptz DEFAULT now(),
+  responded_at timestamptz
+);
+
+ALTER TABLE public.join_requests ENABLE ROW LEVEL SECURITY;
+-- Intentionally NO client policies: only the server (service role) touches
+-- this table. A student reads their own requests through the join API later.
+
+CREATE INDEX IF NOT EXISTS idx_join_requests_institution
+  ON public.join_requests (institution_id, status, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_join_requests_student
+  ON public.join_requests (student_id, status);
+
+-- ── 3. institution_reviews ──────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS public.institution_reviews (
+  id text PRIMARY KEY,
+  institution_id text NOT NULL,
+  author_id text NOT NULL,
+  author_name text DEFAULT '',
+  author_role text DEFAULT 'student',  -- 'student' | 'parent'
+  author_class text DEFAULT '',
+  rating integer NOT NULL DEFAULT 5 CHECK (rating BETWEEN 1 AND 5),
+  review_text text DEFAULT '',
+  created_at timestamptz DEFAULT now(),
+  -- one review per account per institute (a re-review UPDATES, never spams)
+  UNIQUE (institution_id, author_id)
+);
+
+ALTER TABLE public.institution_reviews ENABLE ROW LEVEL SECURITY;
+-- Same lockdown: the public detail endpoint (service role) serves reads, and
+-- the review endpoint verifies enrolment before any write.
+CREATE INDEX IF NOT EXISTS idx_institution_reviews_institution
+  ON public.institution_reviews (institution_id, created_at DESC);
+
+NOTIFY pgrst, 'reload schema';
 -- ============================================================================
 -- FILE: 20260920130000_institution_link_approvals.sql
 -- ============================================================================
@@ -2522,3 +2596,26 @@ CREATE TRIGGER guard_institution_affiliation BEFORE INSERT OR UPDATE ON public.i
 -- ============================================================================
 -- Optional attempt status is distinct from the existing target exam year.
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS attempt_status text;
+
+-- ===========================================================================
+-- PLATFORM CONTENT (migration 033) — real marketplace + official content
+-- ===========================================================================
+ALTER TABLE public.marketplace_items ADD COLUMN IF NOT EXISTS description text DEFAULT '';
+ALTER TABLE public.marketplace_items ADD COLUMN IF NOT EXISTS topics jsonb DEFAULT '[]';
+ALTER TABLE public.marketplace_items ADD COLUMN IF NOT EXISTS sections jsonb DEFAULT '[]';
+-- Optional subject tag — Study Repository ka subject filter isi pe chalta hai.
+ALTER TABLE public.marketplace_items ADD COLUMN IF NOT EXISTS subject text DEFAULT '';
+-- 'all' = har student ko dikhe · 'institution' = sirf isi school/coaching ke
+ALTER TABLE public.marketplace_items ADD COLUMN IF NOT EXISTS audience text DEFAULT 'all';
+ALTER TABLE public.marketplace_items ADD COLUMN IF NOT EXISTS institution_id text DEFAULT '';
+ALTER TABLE public.marketplace_items ADD COLUMN IF NOT EXISTS is_official boolean DEFAULT false;
+ALTER TABLE public.marketplace_items ADD COLUMN IF NOT EXISTS featured boolean DEFAULT false;
+
+CREATE INDEX IF NOT EXISTS idx_marketplace_audience
+  ON public.marketplace_items (audience, institution_id);
+
+-- institution_profile: platform admin directory me kisi institute ko
+-- FEATURED kar sakta hai (search me sabse upar).
+ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS featured boolean DEFAULT false;
+
+NOTIFY pgrst, 'reload schema';

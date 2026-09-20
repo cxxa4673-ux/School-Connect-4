@@ -1,4 +1,5 @@
 import { registerInstitutionLinks } from './src/server/institutionLinks';
+import { registerPlatformContent } from './src/server/platformContent';
 import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
 import express, { Request, Response, NextFunction } from 'express';
 import path from 'path';
@@ -668,6 +669,9 @@ const pyqCheckLimiter = makeLimiter('rl:pyq', 60 * 1000, 60, 'Too many answer ch
 // H4 — parent-link endpoints.
 const parentLinkLimiter = makeLimiter('rl:plink', 60 * 1000, 20, 'Too many link requests. Please wait a minute and retry.');
 const institutionLimiter = makeLimiter('rl:inst', 60 * 1000, 30, 'Too many institution updates. Please wait a minute and retry.');
+// Institute Discovery — public read-only directory (no session needed, so it
+// still gets its own budget instead of riding PUBLIC_BY_DESIGN).
+const directoryLimiter = makeLimiter('rl:dir', 60 * 1000, 60, 'Too many directory requests. Please wait a moment and retry.');
 // M5 — purchase receipt endpoint.
 const purchaseLimiter = makeLimiter('rl:buy', 60 * 1000, 10, 'Too many purchase confirmations. Please wait a minute and retry.');
 // M9 — verification-status oracle (kept unauthenticated for cross-device checks,
@@ -5499,6 +5503,611 @@ const ANSWER_COLUMNS_REMOVED = 'id,test_id,subject,chapter,topic,exam_type,year,
 // service-role write, and the caller must actually BE an institution_admin.
 // ---------------------------------------------------------------------------
 registerInstitutionLinks(app, requireAppAuth, institutionLimiter, getSupabaseRest);
+// ---------------------------------------------------------------------------
+// INSTITUTE DISCOVERY (public directory + Go-Live review + join requests)
+//
+// Three journeys, one rule: the browser never touches another account's row.
+// RLS keeps `institution_profile` owner-only, so every cross-account read the
+// directory needs goes through here on the service-role key.
+//
+//   • PUBLIC   — approved institutes only, sanitised projection (no contact
+//                email, no enrolled-student roster, no teacher account ids).
+//   • JOIN     — a student/parent asks to join; the INSTITUTE's admin answers.
+//   • PLATFORM — the deployment owner (PLATFORM_ADMIN_EMAIL(S)) reviews
+//                Go-Live requests. Every admin route re-checks the email; the
+//                client-side flag is cosmetic only.
+// ---------------------------------------------------------------------------
+const platformAdminEmails = (): string[] =>
+  [envValue('PLATFORM_ADMIN_EMAIL'), envValue('PLATFORM_ADMIN_EMAILS')]
+    .filter(Boolean)
+    .join(',')
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+
+const isPlatformAdminEmail = (email: unknown): boolean => {
+  const allowed = platformAdminEmails();
+  if (!allowed.length || typeof email !== 'string' || !email.trim()) return false;
+  return allowed.includes(email.trim().toLowerCase());
+};
+
+// Platform content: official question bank / tests / notes + analytics
+// (ExamGoal-model — the PLATFORM itself authors content for every student,
+// independent candidates included).
+registerPlatformContent(app, requireAppAuth, institutionLimiter, getSupabaseRest, isPlatformAdminEmail);
+
+const sessionUser = (req: Request): { id: string; email: string } => {
+  const u = (req as Request & { user?: { id?: string; email?: string } }).user;
+  return { id: String(u?.id || ''), email: String(u?.email || '') };
+};
+
+/** camelCase rows the admin console / directory consume. */
+const publicListingFromRow = (row: Record<string, unknown>) => {
+  const batches = Array.isArray(row.batches) ? (row.batches as Record<string, unknown>[]) : [];
+  return {
+    id: String(row.id || ''),
+    name: String(row.name || ''),
+    type: String(row.type || ''),
+    schoolConnectId: String(row.school_connect_id || ''),
+    logo: String(row.logo || ''),
+    banner: row.banner ? String(row.banner) : undefined,
+    city: String(row.city || ''),
+    district: row.district ? String(row.district) : undefined,
+    state: row.state ? String(row.state) : undefined,
+    fullAddress: row.full_address ? String(row.full_address) : undefined,
+    contactPhone: String(row.contact_phone || ''),
+    establishedYear: Number(row.established_year) || undefined,
+    totalStudents: Number(row.total_students) || 0,
+    totalTeachers: Number(row.total_teachers) || 0,
+    about: row.about ? String(row.about) : undefined,
+    facilities: Array.isArray(row.facilities) ? (row.facilities as string[]).map(String) : [],
+    results: Array.isArray(row.results) ? (row.results as string[]).map(String) : [],
+    listingStatus: String(row.listing_status || 'off'),
+    listingNote: row.listing_note ? String(row.listing_note) : undefined,
+    listingSubmittedAt: row.listing_submitted_at ? String(row.listing_submitted_at) : undefined,
+    listingReviewedAt: row.listing_reviewed_at ? String(row.listing_reviewed_at) : undefined,
+    featured: row.featured === true,
+    contactEmail: row.contact_email ? String(row.contact_email) : undefined, // admin console only
+    batches: batches.map((b) => ({
+      id: String(b.id || ''),
+      name: String(b.name || ''),
+      targetExam: b.targetExam ? String(b.targetExam) : undefined,
+      standardClass: b.standardClass ? String(b.standardClass) : undefined,
+      schedule: b.schedule ? String(b.schedule) : undefined,
+      studentCount: Number(b.studentCount) || 0,
+      totalSeats: Number(b.totalSeats) || undefined,
+      fees: b.fees ? String(b.fees) : undefined,
+    })),
+  };
+};
+
+const LISTING_COLUMNS =
+  'id,name,type,school_connect_id,logo,banner,city,district,state,full_address,contact_phone,contact_email,total_students,total_teachers,established_year,about,facilities,results,batches,listing_status,listing_note,listing_submitted_at,listing_reviewed_at';
+
+/** GET /api/platform-admin/status — does THIS session hold the owner capability? */
+app.get('/api/platform-admin/status', requireAppAuth, async (req: Request, res: Response) => {
+  const { email } = sessionUser(req);
+  const configured = platformAdminEmails().length > 0;
+  res.json({ ok: true, configured, isAdmin: configured && isPlatformAdminEmail(email) });
+});
+
+/** GET /api/platform-admin/listings — the Go-Live queue + everything reviewed. */
+app.get('/api/platform-admin/listings', requireAppAuth, async (req: Request, res: Response) => {
+  const { email } = sessionUser(req);
+  if (!isPlatformAdminEmail(email)) {
+    return res.status(403).json({ ok: false, code: 'NOT_PLATFORM_ADMIN', error: 'This account is not the platform admin.' });
+  }
+  const supabase = getSupabaseRest();
+  if (!supabase) {
+    return res.status(503).json({
+      ok: false,
+      code: 'BACKEND_NOT_CONFIGURED',
+      error: 'The review queue is not available on this deployment yet. Please try again later.',
+      ...deployerDetail(req, 'platform-admin-listings', 'Set SUPABASE_SERVICE_ROLE_KEY (and SUPABASE_URL) on the server.'),
+    });
+  }
+  const { data, error } = await supabase
+    .from('institution_profile')
+    .select(LISTING_COLUMNS)
+    .in('listing_status', ['pending', 'approved', 'rejected', 'off'])
+    .order('listing_submitted_at', { ascending: true, nullsFirst: false });
+  if (error) {
+    // A deployment that has not applied migration 032 yet reports the missing
+    // column honestly instead of an empty queue that looks like "no requests".
+    if (/does not exist/i.test(String(error.message))) {
+      return res.status(503).json({
+        ok: false,
+        code: 'MIGRATION_MISSING',
+        error: 'Migration 032 (institute discovery) is not applied to this database yet.',
+        ...deployerDetail(req, 'platform-admin-listings', 'Apply supabase/migrations/032_institute_discovery.sql.'),
+      });
+    }
+    return res.status(500).json({ ok: false, code: 'DB_ERROR', error: 'Could not load listings.' });
+  }
+  res.json({
+    ok: true,
+    adminConfigured: platformAdminEmails().length > 0,
+    listings: ((data as unknown[]) || []).map((r) => publicListingFromRow(r as Record<string, unknown>)),
+  });
+});
+
+/** POST /api/platform-admin/listings/review — approve (Go Live) or reject. */
+app.post('/api/platform-admin/listings/review', requireAppAuth, parentLinkLimiter, async (req: Request, res: Response) => {
+  const { email } = sessionUser(req);
+  if (!isPlatformAdminEmail(email)) {
+    return res.status(403).json({ ok: false, code: 'NOT_PLATFORM_ADMIN', error: 'This account is not the platform admin.' });
+  }
+  const supabase = getSupabaseRest();
+  if (!supabase) {
+    return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', error: 'Reviews need the service-role backend.' });
+  }
+  const institutionId = sanitizeString(req.body?.institutionId, 120);
+  const approve = req.body?.approve === true;
+  const revoke = req.body?.revoke === true; // manual badge withdrawal (admin ka direct control)
+  const note = sanitizeString(req.body?.note, 400);
+  if (!institutionId) return res.status(400).json({ ok: false, code: 'BAD_REQUEST', error: 'institutionId is required.' });
+  if (!approve && !revoke && !note) {
+    return res.status(400).json({ ok: false, code: 'NOTE_REQUIRED', error: 'Write a short reason so the institute can fix the listing.' });
+  }
+  const nextStatus = revoke ? 'off' : approve ? 'approved' : 'rejected';
+  const { error } = await supabase
+    .from('institution_profile')
+    .update({
+      listing_status: nextStatus,
+      ...(revoke ? { featured: false } : {}),
+      listing_note: note || null,
+      listing_reviewed_at: new Date().toISOString(),
+    })
+    .eq('id', institutionId);
+  if (error) return res.status(500).json({ ok: false, code: 'DB_ERROR', error: 'Could not save the review.' });
+  res.json({ ok: true, status: nextStatus });
+});
+
+/** GET /api/institutions/public — approved institutes, no session needed. */
+app.get('/api/institutions/public', directoryLimiter, async (req: Request, res: Response) => {
+  const supabase = getSupabaseRest();
+  if (!supabase) {
+    return res.status(503).json({
+      ok: false,
+      code: 'BACKEND_NOT_CONFIGURED',
+      error: 'The public directory is not available on this deployment yet. Please try again later.',
+    });
+  }
+  const { data, error } = await supabase
+    .from('institution_profile')
+    .select(LISTING_COLUMNS)
+    .eq('listing_status', 'approved')
+    .order('featured', { ascending: false })
+    .order('listing_reviewed_at', { ascending: false });
+  if (error) {
+    if (/does not exist/i.test(String(error.message))) {
+      return res.status(503).json({ ok: false, code: 'MIGRATION_MISSING', error: 'Migration 032 is not applied yet.' });
+    }
+    return res.status(500).json({ ok: false, code: 'DB_ERROR', error: 'Could not load the directory.' });
+  }
+  // Strip the admin-only column before publishing.
+  const rows = ((data as unknown[]) || []).map((r) => {
+    const { contactEmail: _omit, ...listing } = publicListingFromRow(r as Record<string, unknown>);
+    return listing;
+  });
+  res.json({ ok: true, institutions: rows });
+});
+
+/** GET /api/institutions/public/detail?id=… — one institute + its reviews. */
+app.get('/api/institutions/public/detail', directoryLimiter, async (req: Request, res: Response) => {
+  const supabase = getSupabaseRest();
+  if (!supabase) return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', error: 'The directory needs the backend.' });
+  const id = sanitizeString(req.query?.id, 120);
+  if (!id) return res.status(400).json({ ok: false, code: 'BAD_REQUEST', error: 'id is required.' });
+  const [{ data: rows, error }, { data: reviewRows, error: reviewError }] = await Promise.all([
+    supabase.from('institution_profile').select(LISTING_COLUMNS).eq('id', id).limit(1),
+    supabase
+      .from('institution_reviews')
+      .select('id,institution_id,author_id,author_name,author_role,author_class,rating,review_text,created_at')
+      .eq('institution_id', id)
+      .order('created_at', { ascending: false })
+      .limit(100),
+  ]);
+  if (error || reviewError) {
+    if (/does not exist/i.test(String(error?.message || reviewError?.message))) {
+      return res.status(503).json({ ok: false, code: 'MIGRATION_MISSING', error: 'Migration 032 is not applied yet.' });
+    }
+    return res.status(500).json({ ok: false, code: 'DB_ERROR', error: 'Could not load the profile.' });
+  }
+  const row = (rows as unknown[] | null)?.[0] as Record<string, unknown> | undefined;
+  if (!row || String(row.listing_status || '') !== 'approved') {
+    return res.status(404).json({ ok: false, code: 'NOT_LISTED', error: 'This institute is not listed publicly.' });
+  }
+  const { contactEmail: _omit, ...listing } = publicListingFromRow(row);
+  const reviews = ((reviewRows as unknown[]) || []).map((r) => {
+    const rev = r as Record<string, unknown>;
+    return {
+      id: String(rev.id || ''),
+      institutionId: String(rev.institution_id || ''),
+      authorId: String(rev.author_id || ''),
+      authorName: String(rev.author_name || ''),
+      authorRole: rev.author_role === 'parent' ? 'parent' : 'student',
+      authorClass: rev.author_class ? String(rev.author_class) : undefined,
+      rating: Math.min(5, Math.max(1, Number(rev.rating) || 0)),
+      text: String(rev.review_text || ''),
+      createdAt: String(rev.created_at || ''),
+    };
+  });
+  res.json({ ok: true, institution: listing, reviews });
+});
+
+/** POST /api/institution-join/request — a student/parent asks to join. */
+app.post('/api/institution-join/request', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  const supabase = getSupabaseRest();
+  if (!supabase) {
+    return res.status(503).json({
+      ok: false,
+      code: 'BACKEND_NOT_CONFIGURED',
+      message: 'Join requests need the live backend. Please try again later.',
+      ...deployerDetail(req, 'institution-join', 'SUPABASE_SERVICE_ROLE_KEY is not set.'),
+    });
+  }
+  const { id: callerId } = sessionUser(req);
+  if (!callerId) return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+  const institutionId = sanitizeString(req.body?.institutionId, 120);
+  const message = sanitizeString(req.body?.message, 300);
+  if (!institutionId) return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'institutionId is required.' });
+
+  const [{ data: callerRows }, { data: instRows }] = await Promise.all([
+    supabase.from('profiles').select('id,role,school_connect_id,name,standard_class,target_exam,institution_id').eq('id', callerId).limit(1),
+    supabase.from('institution_profile').select('id,name,school_connect_id,listing_status,contact_phone').eq('id', institutionId).limit(1),
+  ]);
+  const caller = (callerRows as unknown[] | null)?.[0] as
+    | { id?: string; role?: string; school_connect_id?: string; name?: string; standard_class?: string; target_exam?: string; institution_id?: string | null }
+    | undefined;
+  const inst = (instRows as unknown[] | null)?.[0] as
+    | { id?: string; name?: string; school_connect_id?: string; listing_status?: string }
+    | undefined;
+  if (!caller?.id) return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+  if (caller.role !== 'student' && caller.role !== 'parent') {
+    return res.status(403).json({ ok: false, code: 'NOT_A_STUDENT', message: 'Only a student or parent account can send a join request.' });
+  }
+  if (!inst?.id || inst.listing_status !== 'approved') {
+    return res.status(404).json({ ok: false, code: 'NOT_LISTED', message: 'This institute is not accepting join requests right now.' });
+  }
+  if ((caller.institution_id || '') === (inst.school_connect_id || '')) {
+    return res.status(409).json({ ok: false, code: 'ALREADY_ENROLLED', message: `You are already part of ${inst.name || 'this institute'}.` });
+  }
+  const { data: dupRows } = await supabase
+    .from('join_requests')
+    .select('id')
+    .eq('student_id', callerId)
+    .eq('institution_id', institutionId)
+    .eq('status', 'pending')
+    .limit(1);
+  if ((dupRows as unknown[] | null)?.length) {
+    return res.status(409).json({ ok: false, code: 'ALREADY_PENDING', message: 'Your request is already waiting for the institute to respond.' });
+  }
+  const { error } = await supabase.from('join_requests').insert({
+    id: `jr_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+    institution_id: inst.id,
+    institution_sc_id: inst.school_connect_id || '',
+    institution_name: inst.name || '',
+    student_id: callerId,
+    student_sc_id: caller.school_connect_id || '',
+    student_name: caller.name || 'Student',
+    student_role: caller.role,
+    standard_class: caller.standard_class || '',
+    target_exam: caller.target_exam || '',
+    message,
+    status: 'pending',
+  });
+  if (error) {
+    if (/does not exist/i.test(String(error.message))) {
+      return res.status(503).json({ ok: false, code: 'MIGRATION_MISSING', message: 'Migration 032 is not applied yet.' });
+    }
+    return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not file the request. Please retry.' });
+  }
+  res.json({ ok: true, message: 'Request bhej diya gaya. Institute respond karega to pata chalega.' });
+});
+
+/** GET /api/institution-join/incoming — the institute admin's queue. */
+app.get('/api/institution-join/incoming', requireAppAuth, async (req: Request, res: Response) => {
+  const supabase = getSupabaseRest();
+  if (!supabase) return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', error: 'Join requests need the live backend.' });
+  const { id: callerId } = sessionUser(req);
+  const { data: callerRows } = await supabase.from('profiles').select('id,role').eq('id', callerId).limit(1);
+  const caller = (callerRows as unknown[] | null)?.[0] as { role?: string } | undefined;
+  if (!caller || caller.role !== 'institution_admin') {
+    return res.status(403).json({ ok: false, code: 'NOT_AN_ADMIN', error: 'Only an institute admin can view join requests.' });
+  }
+  const { data, error } = await supabase
+    .from('join_requests')
+    .select('*')
+    .eq('institution_id', callerId)
+    .order('created_at', { ascending: false })
+    .limit(200);
+  if (error) {
+    if (/does not exist/i.test(String(error.message))) return res.status(503).json({ ok: false, code: 'MIGRATION_MISSING', error: 'Migration 032 is not applied yet.' });
+    return res.status(500).json({ ok: false, code: 'DB_ERROR', error: 'Could not load join requests.' });
+  }
+  const requests = ((data as unknown[]) || []).map((r) => {
+    const row = r as Record<string, unknown>;
+    return {
+      id: String(row.id || ''),
+      institutionId: String(row.institution_id || ''),
+      institutionScId: String(row.institution_sc_id || ''),
+      institutionName: String(row.institution_name || ''),
+      studentId: String(row.student_id || ''),
+      studentScId: String(row.student_sc_id || ''),
+      studentName: String(row.student_name || ''),
+      studentRole: row.student_role === 'parent' ? 'parent' : 'student',
+      standardClass: row.standard_class ? String(row.standard_class) : undefined,
+      targetExam: row.target_exam ? String(row.target_exam) : undefined,
+      message: row.message ? String(row.message) : undefined,
+      status: ['pending', 'approved', 'rejected'].includes(String(row.status)) ? (String(row.status) as 'pending' | 'approved' | 'rejected') : 'pending',
+      createdAt: String(row.created_at || ''),
+      respondedAt: row.responded_at ? String(row.responded_at) : undefined,
+    };
+  });
+  res.json({ ok: true, requests });
+});
+
+/** POST /api/institution-join/respond — approve (enrol) or reject one request. */
+app.post('/api/institution-join/respond', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  const supabase = getSupabaseRest();
+  if (!supabase) return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', message: 'Join requests need the live backend.' });
+  const { id: callerId } = sessionUser(req);
+  if (!callerId) return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+  const requestId = sanitizeString(req.body?.requestId, 120);
+  const accept = req.body?.accept === true;
+  if (!requestId) return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'requestId is required.' });
+
+  const [{ data: callerRows }, { data: reqRows }] = await Promise.all([
+    supabase.from('profiles').select('id,role').eq('id', callerId).limit(1),
+    supabase
+      .from('join_requests')
+      .select('id,institution_id,institution_sc_id,institution_name,student_id,student_sc_id,student_name,student_role,status')
+      .eq('id', requestId)
+      .limit(1),
+  ]);
+  const caller = (callerRows as unknown[] | null)?.[0] as { role?: string } | undefined;
+  const jr = (reqRows as unknown[] | null)?.[0] as
+    | { id?: string; institution_id?: string; institution_sc_id?: string; institution_name?: string; student_id?: string; student_sc_id?: string; student_name?: string; student_role?: string; status?: string }
+    | undefined;
+  if (!caller || caller.role !== 'institution_admin') {
+    return res.status(403).json({ ok: false, code: 'NOT_AN_ADMIN', message: 'Only an institute admin can respond to join requests.' });
+  }
+  if (!jr?.id) return res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'This request no longer exists.' });
+  if (jr.institution_id !== callerId) {
+    return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'You can only respond to requests for your own institute.' });
+  }
+  if (jr.status !== 'pending') {
+    return res.status(409).json({ ok: false, code: 'ALREADY_ANSWERED', message: 'This request was already answered.' });
+  }
+
+  const { error: upErr } = await supabase
+    .from('join_requests')
+    .update({ status: accept ? 'approved' : 'rejected', responded_at: new Date().toISOString() })
+    .eq('id', requestId);
+  if (upErr) return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not save the response. Please retry.' });
+
+  if (!accept || jr.student_role !== 'student' || !jr.student_id) {
+    return res.json({ ok: true, enrolled: false });
+  }
+
+  // Approve a STUDENT → the same link the SC-INS ID flow stamps: profile gets
+  // the institute's SC id + name, and the campus roster gains the row so
+  // campus analytics light up. No batch is assigned here — the admin moves the
+  // student into a batch from Enrolled Students as usual.
+  const { data: instRows } = await supabase
+    .from('institution_profile')
+    .select('id,enrolled_students')
+    .eq('id', callerId)
+    .limit(1);
+  const inst = (instRows as unknown[] | null)?.[0] as { enrolled_students?: unknown } | undefined;
+  const roster = Array.isArray(inst?.enrolled_students) ? (inst!.enrolled_students as Record<string, unknown>[]) : [];
+  const already = roster.some((r) => String(r.studentId || r.student_id || '').toUpperCase() === String(jr.student_sc_id || '').toUpperCase());
+  const nextRoster = already
+    ? roster
+    : [
+        ...roster,
+        {
+          studentId: jr.student_sc_id || '',
+          studentName: jr.student_name || '',
+          schoolConnectId: jr.student_sc_id || '',
+          enrolledAt: new Date().toISOString(),
+          viaJoinRequest: requestId,
+        },
+      ];
+  await Promise.all([
+    supabase
+      .from('profiles')
+      .update({ institution_id: jr.institution_sc_id || '', institution_name: jr.institution_name || '' })
+      .eq('id', jr.student_id),
+    supabase.from('institution_profile').update({ enrolled_students: nextRoster }).eq('id', callerId),
+  ]);
+  res.json({ ok: true, enrolled: true });
+});
+
+/** POST /api/institution-review — a VERIFIED (enrolled) student/parent reviews. */
+app.post('/api/institution-review', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  const supabase = getSupabaseRest();
+  if (!supabase) return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', message: 'Reviews need the live backend.' });
+  const { id: callerId } = sessionUser(req);
+  if (!callerId) return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+  const institutionId = sanitizeString(req.body?.institutionId, 120);
+  const rating = Math.round(Number(req.body?.rating));
+  const text = sanitizeString(req.body?.text, 600).trim();
+  if (!institutionId || !rating || rating < 1 || rating > 5) {
+    return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'Rating 1–5 aur institute zaroori hai.' });
+  }
+  if (text.length < 10) return res.status(400).json({ ok: false, code: 'TOO_SHORT', message: 'Thora detail me likhein (kam se kam 10 akshar).' });
+
+  const [{ data: callerRows }, { data: instRows }] = await Promise.all([
+    supabase.from('profiles').select('id,role,school_connect_id,name,standard_class,institution_id').eq('id', callerId).limit(1),
+    supabase.from('institution_profile').select('id,school_connect_id,listing_status,enrolled_students').eq('id', institutionId).limit(1),
+  ]);
+  const caller = (callerRows as unknown[] | null)?.[0] as
+    | { id?: string; role?: string; school_connect_id?: string; name?: string; standard_class?: string; institution_id?: string | null }
+    | undefined;
+  const inst = (instRows as unknown[] | null)?.[0] as
+    | { school_connect_id?: string; listing_status?: string; enrolled_students?: unknown }
+    | undefined;
+  if (!caller?.id) return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+  if (caller.role !== 'student' && caller.role !== 'parent') {
+    return res.status(403).json({ ok: false, code: 'NOT_ELIGIBLE', message: 'Only students and parents can review.' });
+  }
+  if (!inst?.school_connect_id || inst.listing_status !== 'approved') {
+    return res.status(404).json({ ok: false, code: 'NOT_LISTED', message: 'This institute is not listed publicly.' });
+  }
+  // Verified reviewers only: the caller's profile is stamped with THIS
+  // institute's SC id (the join/enrol flows both stamp it), or the campus
+  // roster already carries the caller's SC id.
+  const roster = Array.isArray(inst.enrolled_students) ? (inst.enrolled_students as Record<string, unknown>[]) : [];
+  const inRoster = roster.some(
+    (r) =>
+      String(r.schoolConnectId || r.studentId || '').toUpperCase() === String(caller.school_connect_id || '').toUpperCase()
+  );
+  if ((caller.institution_id || '').toUpperCase() !== String(inst.school_connect_id).toUpperCase() && !inRoster) {
+    return res.status(403).json({ ok: false, code: 'NOT_ENROLLED', message: 'Sirf isi institute ke verified students/parents review de sakte hain.' });
+  }
+
+  const row = {
+    institution_id: institutionId,
+    author_id: callerId,
+    author_name: caller.name || 'Student',
+    author_role: caller.role,
+    author_class: caller.standard_class || '',
+    rating,
+    review_text: text,
+  };
+  const { data: existing } = await supabase
+    .from('institution_reviews')
+    .select('id')
+    .eq('institution_id', institutionId)
+    .eq('author_id', callerId)
+    .limit(1);
+  const oldId = (existing as unknown[] | null)?.[0] as { id?: string } | undefined;
+  const { error } = oldId?.id
+    ? await supabase.from('institution_reviews').update({ ...row, created_at: new Date().toISOString() }).eq('id', oldId.id)
+    : await supabase.from('institution_reviews').insert({ id: `ir_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`, ...row });
+  if (error) {
+    if (/does not exist/i.test(String(error.message))) return res.status(503).json({ ok: false, code: 'MIGRATION_MISSING', message: 'Migration 032 is not applied yet.' });
+    return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not save the review.' });
+  }
+  res.json({ ok: true, message: 'Review save ho gaya. Shukriya!' });
+});
+
+// GET /api/marketplace/shared — the REAL marketplace read path. Students currently
+// only see bundled editorial items + their own rows; this endpoint returns the
+// shared rows they should ALSO see:
+//   • audience 'all'          → platform-published (incl. Official) — everyone
+//   • audience 'institution'  → teacher-published, only viewers of that school
+// Rows map snake_case DB columns back to the app's camelCase ResourceItem.
+// Personal rows (own listings) stay client-side; the client dedupes by id.
+app.get('/api/marketplace/shared', requireAppAuth, pyqCheckLimiter, async (req: Request, res: Response) => {
+  const supabase = getSupabaseRest();
+  if (!supabase) return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', error: 'Marketplace abhi available nahi hai.' });
+  const { id: viewerId } = sessionUser(req);
+  // Viewer ki institute (ho to teacher items tak falaaenge) — 'indep' =
+  // independent candidate, unhe sirf audience 'all' waale rows milte hain.
+  let instId = '';
+  if (viewerId) {
+    const { data: prof } = await supabase.from('profiles').select('institution_id').eq('id', viewerId).maybeSingle();
+    const raw = (prof as Record<string, unknown> | null)?.institution_id;
+    if (raw !== null && raw !== undefined && String(raw).trim() && String(raw) !== 'indep') instId = String(raw);
+  }
+  const PAGE = 300;
+  const fetchPage = async (audience: 'all' | 'institution') => {
+    let q = supabase
+      .from('marketplace_items')
+      .select('id,title,tag,price,downloads,rating,author_name,author_id,created_at,content_type,url,description,topics,sections,subject,audience,institution_id,is_official,featured')
+      .eq('audience', audience)
+      .is('deleted_at', null)
+      .order('created_at', { ascending: false })
+      .limit(PAGE);
+    if (audience === 'institution' && instId) q = q.eq('institution_id', instId);
+    const { data, error } = await q;
+    if (error) throw new Error('read failed');
+    return ((data as unknown[]) || []) as Record<string, unknown>[];
+  };
+  try {
+    const [allRows, instRows] = await Promise.all([fetchPage('all'), instId ? fetchPage('institution') : Promise.resolve([] as Record<string, unknown>[])]);
+
+    const mapItem = (row: Record<string, unknown>) => ({
+      id: String(row.id || ''),
+      title: String(row.title || ''),
+      tag: String(row.tag || ''),
+      price: String(row.price ?? ''),
+      downloads: Number(row.downloads) || 0,
+      rating: Number(row.rating) || 0,
+      authorName: String(row.author_name || ''),
+      authorId: String(row.author_id || ''),
+      createdAt: String(row.created_at || ''),
+      contentType: String(row.content_type || 'Notes'),
+      url: row.url ? String(row.url) : undefined,
+      description: row.description ? String(row.description) : undefined,
+      topics: Array.isArray(row.topics) ? (row.topics as unknown[]).map(String) : [],
+      sections: Array.isArray(row.sections) ? (row.sections as Record<string, unknown>[]) : [],
+      subject: row.subject ? String(row.subject) : undefined,
+      audience: String(row.audience || 'all') as 'all' | 'institution',
+      institutionId: String(row.institution_id || '') || undefined,
+      isOfficial: row.is_official === true,
+      featured: row.featured === true,
+    });
+    const items = [...allRows, ...instRows].map(mapItem);
+    res.json({ ok: true, items, scoped: Boolean(instId) });
+  } catch {
+    res.status(500).json({ ok: false, code: 'DB_ERROR', error: 'Marketplace load nahi hua.' });
+  }
+});
+
+// GET /api/tests/:testId/option-stats — ExamGoal-style "kitne % logo ne kaunsa
+// option chuna" during test review. AGGREGATE only: per-question per-option
+// counts across all attempts of this paper. No user ids ever leave the server,
+// so any signed-in user may read the distribution of a paper they sat.
+app.get('/api/tests/:testId/option-stats', requireAppAuth, pyqCheckLimiter, async (req: Request, res: Response) => {
+  const supabase = getSupabaseRest();
+  if (!supabase) return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', error: 'Stats abhi available nahi hain.' });
+  const testId = sanitizeString(req.params?.testId, 160);
+  if (!testId) return res.status(400).json({ ok: false, code: 'BAD_REQUEST', error: 'testId chahiye.' });
+  const { data, error } = await supabase
+    .from('test_attempts')
+    .select('question_responses')
+    .eq('test_id', testId)
+    .limit(5000);
+  if (error) return res.status(500).json({ ok: false, code: 'DB_ERROR', error: 'Stats load nahi hue.' });
+  const distribution: Record<string, Record<string, number>> = {};
+  let attempts = 0;
+  ((data as unknown[]) || []).forEach((r) => {
+    const responses = (r as Record<string, unknown>).question_responses as Record<string, Record<string, unknown>> | null;
+    if (!responses || typeof responses !== 'object') return;
+    attempts++;
+    Object.entries(responses).forEach(([qid, resp]) => {
+      if (!resp || typeof resp !== 'object') return;
+      const chosen = resp.selectedOption;
+      if (chosen === undefined || chosen === null) return;
+      const key = String(chosen);
+      distribution[qid] = distribution[qid] || {};
+      distribution[qid][key] = (distribution[qid][key] || 0) + 1;
+    });
+  });
+  res.json({ ok: true, attempts, distribution });
+});
+
+// POST /api/platform-admin/listings/feature — pin/unpin an institute at the
+// top of the public directory (a VERIFIED listing ke saath hi matlab rakhta hai).
+app.post('/api/platform-admin/listings/feature', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  const { email } = sessionUser(req);
+  if (!isPlatformAdminEmail(email)) {
+    return res.status(403).json({ ok: false, code: 'NOT_PLATFORM_ADMIN', error: 'Sirf platform admin ye kar sakta hai.' });
+  }
+  const supabase = getSupabaseRest();
+  if (!supabase) return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', error: 'Backend available nahi hai.' });
+  const institutionId = sanitizeString(req.body?.institutionId, 120);
+  const featured = req.body?.featured === true;
+  if (!institutionId) return res.status(400).json({ ok: false, code: 'BAD_REQUEST', error: 'institutionId chahiye.' });
+  const { error } = await supabase.from('institution_profile').update({ featured }).eq('id', institutionId);
+  if (error) return res.status(500).json({ ok: false, code: 'DB_ERROR', error: 'Feature toggle fail hua.' });
+  res.json({ ok: true, featured });
+});
+
 app.post('/api/institution/enroll', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
   try {
     const supabase = getSupabaseRest();

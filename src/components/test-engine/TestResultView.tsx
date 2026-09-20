@@ -3,6 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { TestAttempt } from '../../types';
 import { CircleCheck as CheckCircle2, Circle as XCircle, TriangleAlert as AlertTriangle, Sparkles, RotateCcw, BookOpen, ArrowRight, MessageSquare, Circle as HelpCircle, MessageCircle, Play } from 'lucide-react';
 import { SAMPLE_SCORECARD_TEST } from '../../data/sampleScorecard';
+import { fetchOptionStats, type OptionStats } from '../../services/platformContentService';
 import { buildTargetedPracticeTest, deriveScorecardInsights } from '../../lib/scorecardInsights';
 import { shareToWhatsApp } from '../../utils/whatsappShare';
 import { exportTestResults } from '../../utils/pdfExport';
@@ -17,6 +18,26 @@ export const TestResultView: React.FC = () => {
   const [doubtErr, setDoubtErr] = useState<string | null>(null);
 
   const latestAttempt: TestAttempt | undefined = currentAttempt || testAttempts[0];
+
+  // ExamGoal-style peer stats: "kitne % logo ne kaunsa option chuna". Aggregate
+  // only (server counts every attempt of this paper, no user ids). Bahut kam
+  // attempts pe distribution misleading hoti hai, isliye MIN ke neeche hidden.
+  const [optionStats, setOptionStats] = useState<OptionStats | null>(null);
+  const OPTION_STATS_MIN_ATTEMPTS = 3;
+  React.useEffect(() => {
+    const testId = latestAttempt?.testId;
+    if (!testId || !currentUser) return;
+    let alive = true;
+    void (async () => {
+      const res = await fetchOptionStats(testId, currentUser as unknown as Record<string, unknown>);
+      if (alive && res.ok && res.data) {
+        setOptionStats(res.data.attempts >= OPTION_STATS_MIN_ATTEMPTS ? res.data : null);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [latestAttempt?.testId, currentUser]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!latestAttempt) {
     return (
@@ -544,6 +565,39 @@ export const TestResultView: React.FC = () => {
                     );
                   })}
                 </div>
+
+                {/* Peer stats: ExamGoal jaisa "kaunsa option kitne % logo ne chuna".
+                    Distribution ek learning signal hai — popular trap options
+                    dikhte hain. Chhote attempt counts pe hidden. */}
+                {!isNumerical && optionStats && optionStats.distribution[q.id] && (
+                  <div className="pt-2.5 mt-0.5 border-t border-slate-800/70 space-y-1.5">
+                    <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+                      📊 {optionStats.attempts} attempts — kaunsa option kitne % logo ne chuna
+                    </p>
+                    {q.options.map((opt, i) => {
+                      const counts: Record<string, number> = optionStats.distribution[q.id] || {};
+                      const totalChoices = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
+                      const c = counts[String(i)] || 0;
+                      const pct = Math.round((c / totalChoices) * 100);
+                      return (
+                        <div key={i} className="flex items-center gap-2 text-[11px]">
+                          <span className={`w-4 font-mono font-bold ${i === correctIdx ? 'text-emerald-400' : 'text-slate-500'}`}>
+                            {String.fromCharCode(65 + i)}
+                          </span>
+                          <div className="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden">
+                            <div
+                              className={`h-full rounded-full ${i === correctIdx ? 'bg-emerald-500/70' : 'bg-slate-600'}`}
+                              style={{ width: `${Math.max(2, pct)}%` }}
+                            />
+                          </div>
+                          <span className={`w-9 text-right font-mono ${i === userChoice ? 'text-indigo-300 font-bold' : 'text-slate-400'}`}>
+                            {pct}%
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
 
                 {/* Numerical: show your answer next to the correct value (was hidden). */}
                 {isNumerical && (
