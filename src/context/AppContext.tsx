@@ -1195,10 +1195,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (savedInstitution && savedInstitution.id === instId) {
           setInstitution(normalizeInstitution(savedInstitution, EMPTY_INSTITUTION));
         } else {
+          const parked = loadLocal<{ type?: Institution['type']; city?: string; establishedYear?: number } | null>(
+            `pendingInstitution_${String(currentUser.email || '').toLowerCase()}`,
+            null
+          );
           setInstitution({
             id: instId,
             name: currentUser.institutionName || '',
-            type: 'School',
+            type: parked?.type || 'School',
             // The code an admin shares with students MUST be the one the scoping
             // filters compare against (`profiles.institution_id`). It used to be
             // a hash of the uid, which looked like a real Org ID but matched
@@ -1210,7 +1214,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             // No borrowed stock photo: an institution with no logo renders the
             // Building2 placeholder instead of a fake building.
             logo: '',
-            city: currentUser.city || '',
+            city: currentUser.city || parked?.city || '',
             contactEmail: currentUser.email,
             contactPhone: currentUser.phone || '',
             // A brand-new institution is EMPTY. It used to claim 1 student,
@@ -1218,7 +1222,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             // the sidebar, the banner and the tabs show three different counts.
             totalStudents: 0,
             totalTeachers: 0,
-            establishedYear: 0,
+            establishedYear: parked?.establishedYear || 0,
             batches: [],
             teachers: [],
             enrolledStudents: [],
@@ -3353,6 +3357,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const registerAccount = async (payload: SignupPayload): Promise<AuthResult> => {
     const result = await signup(payload);
+    // Institution basics typed at sign-up (type / city / established year) are
+    // parked per e-mail: the institution record itself is only scaffolded once
+    // the admin is signed in (after confirmation), see the DATA ISOLATION effect.
+    if (result.ok && payload.role === 'institution_admin') {
+      saveLocal(`pendingInstitution_${payload.email.trim().toLowerCase()}`, {
+        type: payload.institutionType,
+        city: payload.city?.trim() || undefined,
+        establishedYear: payload.establishedYear,
+      });
+    }
 
     if (result.ok && result.user) {
       applyAuthResult(result);
@@ -3379,6 +3393,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         targetExam: (payload.targetExam || prev.targetExam) as ExamType,
         standardClass: payload.standardClass || prev.standardClass,
         institutionName: payload.institutionName,
+        subject: payload.subject || prev.subject,
+        qualifications: payload.qualifications || prev.qualifications,
+        experience: payload.experience || prev.experience,
+        designation: payload.designation || prev.designation,
+        city: payload.city || prev.city,
         schoolConnectId: `SC-${roleCode}-0000`,
       }));
       setIsAuthenticated(false);
