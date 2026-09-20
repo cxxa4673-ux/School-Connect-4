@@ -85,6 +85,40 @@ describe('runStudyTool', () => {
     expect(sent.deadlineMs).toBeLessThan(Date.now() + STUDY_BROWSER_WAIT_MS);
   });
 
+  it.each([null, {}, { task: 'explain', kind: 'text', text: '   ' }, { task: 'solve', kind: 'text', text: 'Wrong tool' }])(
+    'rejects an empty or mismatched success payload: %j', async (body) => {
+      vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(200, body)));
+      await expect(runStudyTool(input)).rejects.toThrow(/poora jawab nahi mila/);
+    }
+  );
+
+  it('keeps the timeout active while reading the response body', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit) => ({
+      ok: true,
+      status: 200,
+      json: () => new Promise((_, reject) => {
+        init.signal!.addEventListener('abort', () => reject(abortError()), { once: true });
+      }),
+    })));
+    try {
+      const assertion = expect(runStudyTool(input)).rejects.toThrow(/second ke andar nahi bana/);
+      await vi.advanceTimersByTimeAsync(STUDY_BROWSER_WAIT_MS + 1);
+      await assertion;
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('does not make a network call for a request that is already cancelled', async () => {
+    const fetcher = vi.fn();
+    vi.stubGlobal('fetch', fetcher);
+    const controller = new AbortController();
+    controller.abort();
+    await expect(runStudyTool(input, { signal: controller.signal })).rejects.toMatchObject({ name: 'AbortError' });
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+
   it('waits longer than the server budget before giving up', () => {
     // Browser patience > server budget: our own honest "could not finish" answer
     // should win the race, never a bare timeout.

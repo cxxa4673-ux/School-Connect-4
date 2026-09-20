@@ -102,9 +102,8 @@ function messageFor(status: number, payload: unknown): string {
 }
 
 /**
- * The server bounds each upstream call at 45s and may retry once, so a slow
- * answer can legitimately take ~90s. Past that the student is staring at a
- * spinner that will never stop, so the browser gives up and says so.
+ * Keep the deadline active until the entire response body has arrived, not
+ * just its headers. A stalled body must not leave Generating running forever.
  */
 
 /** Run one study tool. Throws an Error whose `message` is safe to show in the UI. */
@@ -119,7 +118,13 @@ export async function runStudyTool(
   callerSignal?.addEventListener('abort', relayAbort);
 
   let res: Response;
+  let data: StudyResult | { error?: string } | null = null;
   try {
+    if (callerSignal?.aborted) {
+      const cancelled = new Error('cancelled');
+      cancelled.name = 'AbortError';
+      throw cancelled;
+    }
     res = await authorizedFetch('/api/freeai/study', {
       method: 'POST',
       signal: controller.signal,
@@ -138,8 +143,15 @@ export async function runStudyTool(
         deadlineMs: Date.now() + STUDY_BUDGET_MS,
       }),
     });
+    try {
+      data = await res.json();
+    } catch (err) {
+      if (controller.signal.aborted || (err as Error)?.name === 'AbortError') throw err;
+      // A proxy can return HTML with HTTP 200. Do not turn it into a blank result.
+      data = null;
+    }
   } catch (err) {
-    const aborted = (err as Error)?.name === 'AbortError';
+    const aborted = controller.signal.aborted || (err as Error)?.name === 'AbortError';
     if (aborted && callerSignal?.aborted) {
       // The student cancelled (component unmount / new request) — stay quiet.
       const cancelled = new Error('cancelled');
@@ -166,11 +178,19 @@ export async function runStudyTool(
     callerSignal?.removeEventListener('abort', relayAbort);
   }
 
-  const data = (await res.json().catch(() => null)) as StudyResult | { error?: string } | null;
   if (!res.ok) {
     throw new Error(messageFor(res.status, data));
   }
-  return data as StudyResult;
+  const result = data as StudyResult | null;
+  const hasContent = result?.kind === 'text'
+    ? typeof result.text === 'string' && Boolean(result.text.trim())
+    : result?.kind === 'quiz'
+      ? Array.isArray(result.questions) && result.questions.length > 0
+      : result?.kind === 'flashcards' && Array.isArray(result.flashcards) && result.flashcards.length > 0;
+  if (!result || result.task !== input.task || !hasContent) {
+    throw new Error('AI se poora jawab nahi mila. Dobara Generate dabayein.');
+  }
+  return result;
 }
 
 export default runStudyTool;

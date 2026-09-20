@@ -70,6 +70,8 @@ export interface AiRequest {
   maxTokens?: number;
   /** Per-call timeout; defaults to AI_TIMEOUT_MS (45s). */
   timeoutMs?: number;
+  /** Reserve time for a configured backup instead of letting the first stall consume the deadline. */
+  reserveFallbackMs?: number;
   /**
    * Wall-clock budget for the WHOLE chain walk, as an absolute epoch ms.
    *
@@ -382,7 +384,16 @@ async function fetchWithTimeout(url: string, init: RequestInit, timeoutMs: numbe
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    return await fetch(url, { ...init, signal: controller.signal });
+    const response = await fetch(url, { ...init, signal: controller.signal });
+    // fetch resolves at headers. Buffer the non-streaming completion while the
+    // abort timer is still alive, otherwise a stalled body consumes the whole
+    // study budget and the backup provider never gets a turn.
+    const body = await response.text();
+    return new Response([204, 205, 304].includes(response.status) ? null : body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: response.headers,
+    });
   } finally {
     clearTimeout(timer);
   }
@@ -755,7 +766,7 @@ async function callNvidia(req: AiRequest, cfg: ProviderConfig, withImage: boolea
   let res = await send(model);
 
   if (!res.ok) {
-    const detail = await res.text().catch(() => '');
+    const detail = await res.clone().text().catch(() => '');
     const mayRecover = !withImage && cfg.nvidia.autoModel && nvidiaModelUnavailable(res.status, detail);
     if (mayRecover) {
       // Do not try the rejected model again; use the freshly listed model for
@@ -1005,8 +1016,8 @@ export async function generateWithFallback(req: AiRequest): Promise<AiResult | n
   // A probe names the provider it wants tested; everything else walks the chain.
   const scoped = req.only && req.only.length ? order.filter((n) => req.only!.includes(n)) : order;
 
-  for (const name of scoped) {
-    if (!canHandle(name, req, cfg)) continue;
+  const eligible = scoped.filter((name) => canHandle(name, req, cfg));
+  for (const [index, name] of eligible.entries()) {
     // The caller's budget is gone: another attempt would be killed by the
     // platform instead of answered by a provider, so the chain stops here.
     if (deadlineExhausted(req)) {
@@ -1014,7 +1025,16 @@ export async function generateWithFallback(req: AiRequest): Promise<AiResult | n
       break;
     }
     try {
-      const result = await dispatch(name, req, cfg);
+      const hasBackup = index < eligible.length - 1;
+      const remaining = req.deadlineMs === undefined ? 0 : req.deadlineMs - Date.now();
+      const reserve = Math.max(0, req.reserveFallbackMs || 0);
+      // With only one provider it retains the whole budget. Near the deadline,
+      // spend the remaining time on the current provider rather than splitting
+      // it into attempts too short to produce an answer.
+      const attemptReq = hasBackup && reserve && remaining > reserve + MIN_ATTEMPT_MS
+        ? { ...req, timeoutMs: Math.min(req.timeoutMs ?? cfg.timeoutMs, remaining - reserve) }
+        : req;
+      const result = await dispatch(name, attemptReq, cfg);
       noteSuccess(name);
       return result;
     } catch (err) {
