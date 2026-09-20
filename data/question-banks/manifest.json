@@ -1,0 +1,430 @@
+{
+  "generatedAt": "2026-09-20T15:31:27.618Z",
+  "generator": "scripts/build-question-banks.mjs",
+  "format": "School-Connect `Question` / `Test` interfaces (src/types.ts), camelCase. SQL seed uses the snake_case Supabase columns.",
+  "files": {
+    "jee-main-pyq.json": {
+      "questions": 370,
+      "bySubject": {
+        "Mathematics": 123,
+        "Physics": 124,
+        "Chemistry": 123
+      },
+      "byPaper": {
+        "2025 Jan 22 Shift 1": 72,
+        "2025 Jan 22 Shift 2": 74,
+        "2026 Apr 02 Shift 1": 75,
+        "2026 Apr 02 Shift 2": 75,
+        "2026 Apr 04 Shift 1": 74
+      },
+      "byDifficulty": {
+        "Medium": 208,
+        "Easy": 108,
+        "Hard": 54
+      },
+      "numerical": 73
+    },
+    "neet.json": {
+      "questions": 144,
+      "bySubject": {
+        "Physics": 36,
+        "Chemistry": 36,
+        "Biology": 72
+      },
+      "bySet": {
+        "School-Connect Practice Set 1": 80,
+        "Community Sample Set": 64
+      },
+      "byDifficulty": {
+        "Easy": 61,
+        "Medium": 83
+      }
+    },
+    "tests.json": {
+      "tests": 7,
+      "ids": [
+        "pyq-jee-main-2025-01-22-s1",
+        "pyq-jee-main-2025-01-22-s2",
+        "pyq-jee-main-2026-04-02-s1",
+        "pyq-jee-main-2026-04-02-s2",
+        "pyq-jee-main-2026-04-04-s1",
+        "neet-practice-sc-set-1",
+        "neet-practice-community-sample"
+      ]
+    },
+    "supabase/seed_question_banks.sql": {
+      "rows": {
+        "tests": 7,
+        "questions": 514
+      }
+    },
+    "install-bundle.json": {
+      "banks": [
+        "jee-main-pyq-2025",
+        "jee-main-pyq-2026",
+        "neet-ug-practice"
+      ],
+      "note": "Consumed by the in-app \"Question banks\" installer (src/server/questionBanks.ts)."
+    }
+  },
+  "licences": {
+    "JEE Main PYQ (questions)": "ExamOven Non-Commercial licence (github.com/Samkarya/online-exam-questions) – free for personal/educational use, commercial use requires permission from ExamOven.",
+    "JEE Main 2025 solutions + corrections": "School-Connect original content – free to use inside School-Connect.",
+    "NEET School-Connect set": "School-Connect original content – free to use inside School-Connect.",
+    "NEET community sample set": "MIT licence (github.com/AkashPriyadarshii/neet-cbt) – community sample, verify against NCERT."
+  },
+  "papers": [
+    {
+      "paper": "JEE Main 2025 – 22 Jan Shift 1 (Official PYQ)",
+      "source": "jeeMain_2025_22Jan_shift1.json (ExamOven)",
+      "total": 75,
+      "kept": 72,
+      "excluded": [
+        {
+          "q": 22,
+          "reason": "Source transcription is inconsistent: with the printed sum Σ ⁵⁰C_r/(r+2) the value (25·2⁵² + 1)/2652 does not match any option. Verify against the official NTA paper before use."
+        },
+        {
+          "q": 25,
+          "reason": "With the printed data (α = 13 from the intersection, A(1,1,−1), B(7/4, 3/2, −3/4)) the value 26α(PB)² = 338 × 289/856 ≈ 114, which is not an integer and matches no option; the transcription is unreliable. Verify against the official NTA paper before use."
+        },
+        {
+          "q": 33,
+          "reason": "Question depends on five circuit diagrams (A)–(E) that are not present in the source file."
+        }
+      ],
+      "corrections": [
+        {
+          "q": 2,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 5,
+          "tags": [
+            "key_corrected"
+          ],
+          "keyChanged": "a→d"
+        },
+        {
+          "q": 8,
+          "tags": [
+            "text_corrected"
+          ],
+          "keyChanged": "a→a"
+        },
+        {
+          "q": 14,
+          "tags": [
+            "text_corrected"
+          ],
+          "keyChanged": "d→d"
+        },
+        {
+          "q": 15,
+          "tags": [
+            "text_corrected"
+          ],
+          "keyChanged": "b→b"
+        },
+        {
+          "q": 20,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 26,
+          "tags": [
+            "key_disputed"
+          ]
+        },
+        {
+          "q": 28,
+          "tags": [
+            "key_corrected"
+          ],
+          "keyChanged": "d→c"
+        },
+        {
+          "q": 31,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 35,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 38,
+          "tags": [
+            "text_corrected",
+            "key_corrected"
+          ],
+          "keyChanged": "d→b"
+        },
+        {
+          "q": 42,
+          "tags": [
+            "key_corrected"
+          ],
+          "keyChanged": "d→a"
+        },
+        {
+          "q": 45,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 49,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 63,
+          "tags": [
+            "text_corrected"
+          ],
+          "keyChanged": "c→c"
+        }
+      ],
+      "figures": []
+    },
+    {
+      "paper": "JEE Main 2025 – 22 Jan Shift 2 (Official PYQ)",
+      "source": "jeeMain_2025_22Jan_shift2.json (ExamOven)",
+      "total": 75,
+      "kept": 74,
+      "excluded": [
+        {
+          "q": 52,
+          "reason": "Depends on four Fischer-projection structures supplied only as SVG in the source; not renderable in School-Connect."
+        }
+      ],
+      "corrections": [
+        {
+          "q": 1,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 7,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 10,
+          "tags": [
+            "key_corrected"
+          ],
+          "keyChanged": "b→d"
+        },
+        {
+          "q": 12,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 13,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 24,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 26,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 30,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 34,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 38,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 43,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 45,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 46,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 47,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 50,
+          "tags": [
+            "text_corrected",
+            "figure_described"
+          ]
+        },
+        {
+          "q": 54,
+          "tags": [
+            "text_corrected",
+            "key_corrected",
+            "figure_described"
+          ],
+          "keyChanged": "c→a"
+        },
+        {
+          "q": 55,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 57,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 59,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 63,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 67,
+          "tags": [
+            "text_corrected"
+          ]
+        },
+        {
+          "q": 68,
+          "tags": [
+            "key_corrected"
+          ],
+          "keyChanged": "d→b"
+        },
+        {
+          "q": 70,
+          "tags": [
+            "key_corrected"
+          ],
+          "keyChanged": "c→d"
+        },
+        {
+          "q": 74,
+          "tags": [
+            "key_corrected"
+          ],
+          "keyChanged": "a→b"
+        }
+      ],
+      "figures": []
+    },
+    {
+      "paper": "JEE Main 2026 – 2 Apr Shift 1 (Official PYQ)",
+      "source": "jeeMain_2026_02April_shift1.json (ExamOven)",
+      "total": 75,
+      "kept": 75,
+      "excluded": [],
+      "corrections": [],
+      "figures": [
+        32,
+        36,
+        39,
+        41
+      ]
+    },
+    {
+      "paper": "JEE Main 2026 – 2 Apr Shift 2 (Official PYQ)",
+      "source": "jeeMain_2026_02April_shift2.json (ExamOven)",
+      "total": 75,
+      "kept": 75,
+      "excluded": [],
+      "corrections": [],
+      "figures": [
+        28,
+        30,
+        42,
+        50,
+        67
+      ]
+    },
+    {
+      "paper": "JEE Main 2026 – 4 Apr Shift 1 (Official PYQ)",
+      "source": "jeeMain_2026_04April_shift1.json (ExamOven)",
+      "total": 75,
+      "kept": 74,
+      "excluded": [
+        {
+          "q": 64,
+          "reason": "All four options are structure images (no text alternative in the source)."
+        }
+      ],
+      "corrections": [],
+      "figures": [
+        38,
+        39,
+        42,
+        43,
+        45
+      ]
+    }
+  ],
+  "neet": [
+    {
+      "bank": "NEET UG Practice Set – School-Connect Original",
+      "source": "Authored for School-Connect (NCERT Class 11–12 based). Original content, free to use in the app; verify against NCERT before publishing.",
+      "total": 80,
+      "kept": 80
+    },
+    {
+      "bank": "Sample bank (SAMPLE)",
+      "source": "Community practice questions. SAMPLE ONLY — verify against NCERT before trusting.",
+      "total": 64,
+      "kept": 64
+    }
+  ]
+}

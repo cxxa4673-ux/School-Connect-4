@@ -1,0 +1,4042 @@
+[
+  {
+    "id": "neet-sc-phy-001",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Units and Measurements",
+    "topic": "Dimensional formula",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The dimensional formula of Planck's constant is:",
+    "questionType": "single_correct",
+    "options": [
+      "[ML²T⁻¹]",
+      "[MLT⁻¹]",
+      "[ML²T⁻²]",
+      "[ML⁻¹T⁻¹]"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "E = hν ⇒ h = E/ν. [E] = ML²T⁻² and [ν] = T⁻¹, so [h] = ML²T⁻²/T⁻¹ = ML²T⁻¹ (same as angular momentum).",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-002",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Motion in a Straight Line",
+    "topic": "Vertical motion under gravity",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "A stone is thrown vertically upwards with a speed of 20 m/s. The time after which it returns to the thrower is (g = 10 m/s²):",
+    "questionType": "single_correct",
+    "options": [
+      "2 s",
+      "4 s",
+      "1 s",
+      "8 s"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Time of flight T = 2u/g = 2 × 20/10 = 4 s (2 s up, 2 s down).",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-003",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Laws of Motion",
+    "topic": "Apparent weight in a lift",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "A person of mass 50 kg stands on a weighing machine in a lift accelerating upwards at 2 m/s². The reading of the machine is (g = 10 m/s²):",
+    "questionType": "single_correct",
+    "options": [
+      "500 N",
+      "600 N",
+      "400 N",
+      "700 N"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "N − mg = ma ⇒ N = m(g + a) = 50 × (10 + 2) = 600 N.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-004",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Work, Energy and Power",
+    "topic": "Energy conservation",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "A body of mass 2 kg is released from rest at a height of 10 m. Its kinetic energy just before hitting the ground is (g = 10 m/s², neglect air resistance):",
+    "questionType": "single_correct",
+    "options": [
+      "200 J",
+      "100 J",
+      "20 J",
+      "400 J"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "By conservation of mechanical energy, KE = loss in PE = mgh = 2 × 10 × 10 = 200 J.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-005",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "System of Particles and Rotational Motion",
+    "topic": "Moment of inertia",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The moment of inertia of a uniform solid sphere of mass M and radius R about its diameter is:",
+    "questionType": "single_correct",
+    "options": [
+      "(2/3)MR²",
+      "(1/2)MR²",
+      "(2/5)MR²",
+      "(7/5)MR²"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Solid sphere about a diameter: (2/5)MR². (2/3)MR² is for a thin hollow sphere, (1/2)MR² for a disc about its axis, (7/5)MR² for a solid sphere about a tangent.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-006",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Gravitation",
+    "topic": "Escape velocity",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The escape velocity from the Earth is 11.2 km/s. For a planet having the same radius as the Earth but four times its mass, the escape velocity would be:",
+    "questionType": "single_correct",
+    "options": [
+      "11.2 km/s",
+      "22.4 km/s",
+      "44.8 km/s",
+      "5.6 km/s"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "v_e = √(2GM/R) ∝ √M for the same R. Four times the mass ⇒ v_e doubles: 22.4 km/s.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-007",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Mechanical Properties of Solids",
+    "topic": "Young's modulus",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The SI unit of Young's modulus is the same as that of:",
+    "questionType": "single_correct",
+    "options": [
+      "force",
+      "pressure",
+      "energy",
+      "strain"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Y = stress/strain; strain is dimensionless, so Y has the unit of stress = N/m² = pascal, the unit of pressure.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-008",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Thermodynamics",
+    "topic": "Carnot engine",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "A Carnot engine operates between a source at 500 K and a sink at 300 K. Its efficiency is:",
+    "questionType": "single_correct",
+    "options": [
+      "60 %",
+      "40 %",
+      "30 %",
+      "20 %"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "η = 1 − T₂/T₁ = 1 − 300/500 = 0.4 = 40 %.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-009",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Kinetic Theory",
+    "topic": "Average kinetic energy",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The average translational kinetic energy of a molecule of an ideal gas at absolute temperature T is (k = Boltzmann constant):",
+    "questionType": "single_correct",
+    "options": [
+      "(3/2)kT",
+      "(1/2)kT",
+      "kT",
+      "3kT"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Each of the three translational degrees of freedom contributes (1/2)kT (equipartition), giving (3/2)kT per molecule irrespective of the type of gas.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-010",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Oscillations",
+    "topic": "Energy in SHM",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "A particle executes SHM with amplitude A. The displacement at which its kinetic energy equals its potential energy is:",
+    "questionType": "single_correct",
+    "options": [
+      "A/2",
+      "A/√2",
+      "A/4",
+      "A"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "PE = ½kx², KE = ½k(A² − x²). Equal when x² = A² − x² ⇒ x = A/√2.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-011",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Waves",
+    "topic": "Speed of sound and temperature",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The speed of sound in air at 0 °C is 332 m/s. Its speed at 273 °C will be approximately:",
+    "questionType": "single_correct",
+    "options": [
+      "664 m/s",
+      "469 m/s",
+      "332 m/s",
+      "235 m/s"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "v ∝ √T (absolute). T₁ = 273 K, T₂ = 546 K ⇒ v₂ = 332 × √2 ≈ 469 m/s.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-012",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Electrostatic Potential and Capacitance",
+    "topic": "Capacitors in series",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Three capacitors of 2 μF each are connected in series. The equivalent capacitance is:",
+    "questionType": "single_correct",
+    "options": [
+      "6 μF",
+      "2/3 μF",
+      "2 μF",
+      "3/2 μF"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "1/C = 1/2 + 1/2 + 1/2 = 3/2 ⇒ C = 2/3 μF.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-013",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "topic": "Resistance of a stretched wire",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "A wire of resistance R is stretched uniformly so that its length becomes double. Its new resistance is:",
+    "questionType": "single_correct",
+    "options": [
+      "2R",
+      "4R",
+      "R/2",
+      "R/4"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Volume is constant, so doubling the length halves the area. R = ρl/A ⇒ R' = ρ(2l)/(A/2) = 4R.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-014",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Moving Charges and Magnetism",
+    "topic": "Lorentz force",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "A charged particle moves with velocity v parallel to a uniform magnetic field B. The magnetic force on it is:",
+    "questionType": "single_correct",
+    "options": [
+      "qvB",
+      "zero",
+      "qvB/2",
+      "2qvB"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "F = qvB sinθ. For motion parallel to B, θ = 0° ⇒ F = 0.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-015",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Electromagnetic Induction",
+    "topic": "Self-inductance",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The SI unit of self-inductance is:",
+    "questionType": "single_correct",
+    "options": [
+      "weber",
+      "henry",
+      "tesla",
+      "farad"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "ε = −L dI/dt ⇒ L has unit V·s/A = henry (H). Weber is magnetic flux, tesla is magnetic field, farad is capacitance.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-016",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Alternating Current",
+    "topic": "Phase in a pure inductor",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "In a purely inductive AC circuit, the current:",
+    "questionType": "single_correct",
+    "options": [
+      "leads the voltage by π/2",
+      "lags behind the voltage by π/2",
+      "is in phase with the voltage",
+      "lags behind the voltage by π"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "For an ideal inductor V = L dI/dt; with I = I₀ sin ωt, V = ωLI₀ cos ωt = ωLI₀ sin(ωt + π/2), so the current lags the voltage by π/2.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-017",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Ray Optics and Optical Instruments",
+    "topic": "Power of a lens",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "A convex lens has a focal length of 20 cm in air. Its power is:",
+    "questionType": "single_correct",
+    "options": [
+      "+5 D",
+      "−5 D",
+      "+0.05 D",
+      "+2 D"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "P = 1/f (f in metres) = 1/0.20 = +5 D (positive for a converging lens).",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-018",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Dual Nature of Radiation and Matter",
+    "topic": "Threshold wavelength",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The work function of a metal is 2 eV. Its threshold wavelength is approximately (hc = 1240 eV·nm):",
+    "questionType": "single_correct",
+    "options": [
+      "620 nm",
+      "310 nm",
+      "1240 nm",
+      "248 nm"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "λ₀ = hc/φ = 1240 eV·nm / 2 eV = 620 nm.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-019",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Nuclei",
+    "topic": "Radioactive decay",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The half-life of a radioactive sample is 20 minutes. The fraction of the sample left undecayed after 1 hour is:",
+    "questionType": "single_correct",
+    "options": [
+      "1/2",
+      "1/4",
+      "1/8",
+      "1/16"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "1 hour = 3 half-lives ⇒ fraction left = (1/2)³ = 1/8.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-phy-020",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Physics",
+    "chapter": "Semiconductor Electronics",
+    "topic": "Doping",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Which of the following impurities, when added to pure silicon, produces a p-type semiconductor?",
+    "questionType": "single_correct",
+    "options": [
+      "Phosphorus",
+      "Arsenic",
+      "Boron",
+      "Antimony"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "A trivalent (group 13) impurity such as boron, aluminium, gallium or indium creates holes ⇒ p-type. P, As, Sb are pentavalent and give n-type.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-001",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Some Basic Concepts of Chemistry",
+    "topic": "Mole concept",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The number of molecules present in 4.4 g of CO₂ is (N_A = 6.022 × 10²³):",
+    "questionType": "single_correct",
+    "options": [
+      "6.022 × 10²²",
+      "6.022 × 10²³",
+      "3.011 × 10²³",
+      "1.204 × 10²³"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Moles of CO₂ = 4.4/44 = 0.1 mol ⇒ molecules = 0.1 × 6.022 × 10²³ = 6.022 × 10²².",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-002",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Structure of Atom",
+    "topic": "Quantum numbers",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The maximum number of electrons that can be accommodated in the orbitals with n = 3 and l = 2 is:",
+    "questionType": "single_correct",
+    "options": [
+      "6",
+      "10",
+      "14",
+      "2"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "n = 3, l = 2 is the 3d subshell, which has 5 orbitals (m = −2 … +2), each holding 2 electrons ⇒ 10 electrons.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-003",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Classification of Elements and Periodicity in Properties",
+    "topic": "Atomic radius trend",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Which of the following elements has the largest atomic radius?",
+    "questionType": "single_correct",
+    "options": [
+      "Na",
+      "Mg",
+      "Al",
+      "Si"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Across a period the effective nuclear charge increases and atomic radius decreases: Na > Mg > Al > Si.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-004",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Chemical Bonding and Molecular Structure",
+    "topic": "VSEPR theory",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "According to VSEPR theory, the shape of the NH₃ molecule is:",
+    "questionType": "single_correct",
+    "options": [
+      "trigonal planar",
+      "trigonal pyramidal",
+      "tetrahedral",
+      "bent"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "N in NH₃ has 3 bond pairs + 1 lone pair (sp³). The electron-pair geometry is tetrahedral but the molecular shape is trigonal pyramidal with a bond angle of ~107°.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-005",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Thermodynamics",
+    "topic": "Isothermal process",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "For the isothermal reversible expansion of an ideal gas, which of the following is correct?",
+    "questionType": "single_correct",
+    "options": [
+      "ΔU = 0",
+      "q = 0",
+      "w = 0",
+      "ΔH ≠ 0"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "The internal energy of an ideal gas depends only on temperature, so at constant T, ΔU = 0 (and ΔH = 0). Heat absorbed equals the work done by the gas: q = −w ≠ 0.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-006",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Equilibrium",
+    "topic": "pH of strong acids",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The pH of a 0.001 M HCl solution is:",
+    "questionType": "single_correct",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "11"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "HCl is a strong acid: [H⁺] = 10⁻³ M ⇒ pH = −log(10⁻³) = 3.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-007",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Redox Reactions",
+    "topic": "Oxidation number",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The oxidation number of chromium in K₂Cr₂O₇ is:",
+    "questionType": "single_correct",
+    "options": [
+      "+3",
+      "+6",
+      "+7",
+      "+2"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "2(+1) + 2x + 7(−2) = 0 ⇒ 2x = 12 ⇒ x = +6.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-008",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "The s-Block Elements",
+    "topic": "Ionisation enthalpy of alkali metals",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Which alkali metal has the highest first ionisation enthalpy?",
+    "questionType": "single_correct",
+    "options": [
+      "Li",
+      "Na",
+      "K",
+      "Cs"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Down the group the atomic size increases and the outer electron is held less tightly, so ionisation enthalpy decreases: Li > Na > K > Rb > Cs.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-009",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Organic Chemistry – Some Basic Principles and Techniques",
+    "topic": "IUPAC nomenclature",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The IUPAC name of CH₃–CH(CH₃)–CH₂–CHO is:",
+    "questionType": "single_correct",
+    "options": [
+      "2-methylbutanal",
+      "3-methylbutanal",
+      "3-methylbutan-1-ol",
+      "2-methylpropanal"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "The aldehyde carbon is C-1. The longest chain containing it has 4 carbons (butanal) and the methyl group is on C-3 ⇒ 3-methylbutanal.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-010",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Hydrocarbons",
+    "topic": "Markovnikov addition",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The major product formed when HBr adds to propene (in the absence of peroxide) is:",
+    "questionType": "single_correct",
+    "options": [
+      "1-bromopropane",
+      "2-bromopropane",
+      "1,2-dibromopropane",
+      "propan-2-ol"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Markovnikov's rule: H⁺ adds to the CH₂ carbon giving the more stable secondary carbocation, which is captured by Br⁻ ⇒ 2-bromopropane.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-011",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Solutions",
+    "topic": "Colligative properties",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The colligative property most suitable for determining the molar mass of proteins and polymers is:",
+    "questionType": "single_correct",
+    "options": [
+      "relative lowering of vapour pressure",
+      "elevation of boiling point",
+      "depression of freezing point",
+      "osmotic pressure"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Osmotic pressure is measurable even for very dilute solutions of high-molar-mass solutes and is measured at room temperature, so it is preferred for biomolecules and polymers.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-012",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Electrochemistry",
+    "topic": "Standard cell potential",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Given E°(Zn²⁺/Zn) = −0.76 V and E°(Cu²⁺/Cu) = +0.34 V, the standard EMF of the Daniell cell is:",
+    "questionType": "single_correct",
+    "options": [
+      "1.10 V",
+      "−1.10 V",
+      "0.42 V",
+      "−0.42 V"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "E°cell = E°cathode − E°anode = 0.34 − (−0.76) = 1.10 V.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-013",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Chemical Kinetics",
+    "topic": "Units of rate constant",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The unit of the rate constant of a first-order reaction is:",
+    "questionType": "single_correct",
+    "options": [
+      "mol L⁻¹ s⁻¹",
+      "s⁻¹",
+      "L mol⁻¹ s⁻¹",
+      "mol L⁻¹"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Rate = k[A]; rate has unit mol L⁻¹ s⁻¹ and [A] has unit mol L⁻¹, so k has unit s⁻¹ (independent of concentration units).",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-014",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "The d- and f-Block Elements",
+    "topic": "Colour of transition metal ions",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Which of the following ions is colourless in aqueous solution?",
+    "questionType": "single_correct",
+    "options": [
+      "Ti³⁺",
+      "Cu²⁺",
+      "Sc³⁺",
+      "Fe³⁺"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Colour arises from d–d transitions. Sc³⁺ has a 3d⁰ configuration, so no d–d transition is possible and it is colourless. Ti³⁺ (d¹), Cu²⁺ (d⁹) and Fe³⁺ (d⁵) are coloured.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-015",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Coordination Compounds",
+    "topic": "IUPAC nomenclature",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The IUPAC name of [Co(NH₃)₆]Cl₃ is:",
+    "questionType": "single_correct",
+    "options": [
+      "hexaamminecobalt(III) chloride",
+      "hexaamminecobalt(II) chloride",
+      "cobalt hexaammine trichloride",
+      "hexaamminecobaltate(III) chloride"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Three Cl⁻ outside the sphere ⇒ the complex cation carries +3 and NH₃ is neutral, so Co is +3. Cationic complex ⇒ 'cobalt' (not 'cobaltate'): hexaamminecobalt(III) chloride.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-016",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Haloalkanes and Haloarenes",
+    "topic": "SN2 reactivity",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Which of the following alkyl bromides reacts fastest by the SN2 mechanism?",
+    "questionType": "single_correct",
+    "options": [
+      "(CH₃)₃CBr",
+      "(CH₃)₂CHBr",
+      "CH₃CH₂Br",
+      "CH₃Br"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "SN2 needs backside attack, so steric hindrance slows it: CH₃X > primary > secondary > tertiary. Methyl bromide is the fastest.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-017",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Alcohols, Phenols and Ethers",
+    "topic": "Lucas test",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "In the Lucas test (conc. HCl + anhydrous ZnCl₂), turbidity appears immediately with:",
+    "questionType": "single_correct",
+    "options": [
+      "primary alcohols",
+      "secondary alcohols",
+      "tertiary alcohols",
+      "methanol"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "The test proceeds by an SN1 mechanism; tertiary alcohols form stable carbocations and give turbidity (insoluble alkyl chloride) immediately, secondary in ~5 min, primary only on heating.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-018",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+    "topic": "Cannizzaro reaction",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Which of the following compounds undergoes the Cannizzaro reaction with concentrated NaOH?",
+    "questionType": "single_correct",
+    "options": [
+      "Acetaldehyde",
+      "Propanal",
+      "Benzaldehyde",
+      "Acetone"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "The Cannizzaro reaction (self oxidation–reduction) is given by aldehydes that have no α-hydrogen, such as HCHO and benzaldehyde. Acetaldehyde and propanal have α-H (they undergo aldol), acetone is a ketone.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-019",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Amines",
+    "topic": "Hinsberg test",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Hinsberg's reagent, used to distinguish primary, secondary and tertiary amines, is:",
+    "questionType": "single_correct",
+    "options": [
+      "benzenesulphonyl chloride (C₆H₅SO₂Cl)",
+      "benzoyl chloride (C₆H₅COCl)",
+      "chloroform and alcoholic KOH",
+      "NaNO₂ and HCl"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Benzenesulphonyl chloride gives an alkali-soluble sulphonamide with 1° amines, an alkali-insoluble sulphonamide with 2° amines and does not react with 3° amines.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-che-020",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Chemistry",
+    "chapter": "Biomolecules",
+    "topic": "Reducing and non-reducing sugars",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Which of the following is a non-reducing sugar?",
+    "questionType": "single_correct",
+    "options": [
+      "Maltose",
+      "Lactose",
+      "Sucrose",
+      "Glucose"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "In sucrose the glycosidic linkage joins C-1 of α-D-glucose to C-2 of β-D-fructose, so both reducing (anomeric) carbons are blocked; it does not reduce Fehling's or Tollens' reagent.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-001",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "The Living World",
+    "topic": "Nomenclature",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The system of binomial nomenclature was given by:",
+    "questionType": "single_correct",
+    "options": [
+      "Aristotle",
+      "Carolus Linnaeus",
+      "R. H. Whittaker",
+      "Bentham and Hooker"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Carolus Linnaeus introduced binomial nomenclature (generic name + specific epithet, e.g. Mangifera indica) in Species Plantarum (1753).",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-002",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Biological Classification",
+    "topic": "Five-kingdom classification",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The five-kingdom system of classification was proposed by:",
+    "questionType": "single_correct",
+    "options": [
+      "Linnaeus",
+      "Haeckel",
+      "R. H. Whittaker",
+      "Copeland"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "R. H. Whittaker (1969) proposed the kingdoms Monera, Protista, Fungi, Plantae and Animalia based on cell structure, body organisation, mode of nutrition, reproduction and phylogenetic relationships.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-003",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Plant Kingdom",
+    "topic": "Bryophytes",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Which group of plants is called the 'amphibians of the plant kingdom'?",
+    "questionType": "single_correct",
+    "options": [
+      "Algae",
+      "Bryophytes",
+      "Pteridophytes",
+      "Gymnosperms"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Bryophytes (mosses, liverworts) live on land but need water for the motile antherozoids to reach the archegonia for fertilisation.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-004",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Morphology of Flowering Plants",
+    "topic": "Fruit",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The edible part of a mango fruit is the:",
+    "questionType": "single_correct",
+    "options": [
+      "epicarp",
+      "mesocarp",
+      "endocarp",
+      "seed"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Mango is a drupe: the thin epicarp is the skin, the fleshy edible mesocarp is the pulp, and the hard stony endocarp encloses the seed.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-005",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Anatomy of Flowering Plants",
+    "topic": "Root anatomy",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Casparian strips, made of suberin, are found in the:",
+    "questionType": "single_correct",
+    "options": [
+      "epidermis",
+      "cortex",
+      "endodermis",
+      "pericycle"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "The radial and tangential walls of endodermal cells have suberin deposits (Casparian strips) that block the apoplastic movement of water into the stele.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-006",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Cell: The Unit of Life",
+    "topic": "Ribosomes",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The ribosomes present in prokaryotic cells are of the type:",
+    "questionType": "single_correct",
+    "options": [
+      "80S",
+      "70S",
+      "60S",
+      "50S"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Prokaryotic ribosomes are 70S (50S + 30S subunits); eukaryotic cytoplasmic ribosomes are 80S (60S + 40S). 'S' is the Svedberg unit of sedimentation coefficient.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-007",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Cell Cycle and Cell Division",
+    "topic": "Meiosis I",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Crossing over between non-sister chromatids of homologous chromosomes occurs during:",
+    "questionType": "single_correct",
+    "options": [
+      "leptotene",
+      "zygotene",
+      "pachytene",
+      "diplotene"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Synapsis occurs in zygotene; crossing over (mediated by recombinase) occurs in pachytene; chiasmata become visible in diplotene as the synaptonemal complex dissolves.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-008",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Transport in Plants",
+    "topic": "Water potential",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The water potential of pure water at standard temperature and atmospheric pressure is:",
+    "questionType": "single_correct",
+    "options": [
+      "zero",
+      "positive",
+      "negative",
+      "infinite"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "By convention, pure water has the maximum water potential, taken as zero. Dissolving solutes makes it negative (solute potential is always negative).",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-009",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Mineral Nutrition",
+    "topic": "Biological nitrogen fixation",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The symbiotic nitrogen-fixing bacterium found in the root nodules of leguminous plants is:",
+    "questionType": "single_correct",
+    "options": [
+      "Azotobacter",
+      "Rhizobium",
+      "Nostoc",
+      "Clostridium"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Rhizobium forms nodules on legume roots and fixes N₂ using nitrogenase in the anaerobic environment maintained by leg-haemoglobin. Azotobacter and Clostridium are free-living fixers; Nostoc is a cyanobacterium.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-010",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Photosynthesis in Higher Plants",
+    "topic": "C4 pathway",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The first stable product of CO₂ fixation in the C₄ (Hatch–Slack) pathway is:",
+    "questionType": "single_correct",
+    "options": [
+      "3-phosphoglyceric acid",
+      "oxaloacetic acid",
+      "ribulose bisphosphate",
+      "phosphoenolpyruvate"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "In mesophyll cells PEP carboxylase fixes CO₂ (as HCO₃⁻) onto phosphoenolpyruvate to give the 4-carbon oxaloacetic acid (OAA). 3-PGA is the first product of the C₃ (Calvin) cycle.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-011",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Respiration in Plants",
+    "topic": "Glycolysis",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The net gain of ATP molecules during glycolysis of one molecule of glucose is:",
+    "questionType": "single_correct",
+    "options": [
+      "2",
+      "4",
+      "8",
+      "36"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Glycolysis uses 2 ATP (hexokinase and phosphofructokinase steps) and produces 4 ATP by substrate-level phosphorylation ⇒ net gain of 2 ATP (plus 2 NADH).",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-012",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Plant Growth and Development",
+    "topic": "Plant hormones",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The plant growth regulator that promotes bolting (internode elongation just before flowering) in rosette plants such as cabbage is:",
+    "questionType": "single_correct",
+    "options": [
+      "auxin",
+      "gibberellin",
+      "cytokinin",
+      "abscisic acid"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Gibberellins cause bolting in rosette plants and beet, elongate grape stalks, delay senescence and are used to increase sugarcane yield.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-013",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "topic": "Double fertilisation",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The primary endosperm nucleus formed by triple fusion in angiosperms is:",
+    "questionType": "single_correct",
+    "options": [
+      "haploid (n)",
+      "diploid (2n)",
+      "triploid (3n)",
+      "tetraploid (4n)"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "One male gamete fuses with the two polar nuclei (or the diploid secondary nucleus) of the central cell, giving a triploid (3n) primary endosperm nucleus.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-014",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "topic": "Pollen grain",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The exine of a pollen grain is made up of the highly resistant substance:",
+    "questionType": "single_correct",
+    "options": [
+      "cellulose",
+      "pectin",
+      "sporopollenin",
+      "lignin"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Sporopollenin is one of the most resistant organic materials known; it withstands high temperatures, strong acids and alkalis and no enzyme degrades it, which is why pollen is well preserved as fossils.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-015",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Principles of Inheritance and Variation",
+    "topic": "Dihybrid cross",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The phenotypic ratio obtained in the F₂ generation of a Mendelian dihybrid cross is:",
+    "questionType": "single_correct",
+    "options": [
+      "3 : 1",
+      "1 : 2 : 1",
+      "9 : 3 : 3 : 1",
+      "1 : 1 : 1 : 1"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Independent assortment of two gene pairs gives 9 (both dominant) : 3 : 3 : 1 (both recessive). 3:1 is the monohybrid phenotypic ratio; 1:2:1 the monohybrid genotypic ratio; 1:1:1:1 the dihybrid test-cross ratio.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-016",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Molecular Basis of Inheritance",
+    "topic": "DNA replication",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The enzyme that unwinds the DNA double helix at the replication fork is:",
+    "questionType": "single_correct",
+    "options": [
+      "DNA ligase",
+      "helicase",
+      "primase",
+      "DNA polymerase"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Helicase breaks the hydrogen bonds between the strands to open the fork; primase lays RNA primers, DNA polymerase extends them, and ligase joins Okazaki fragments.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-017",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Microbes in Human Welfare",
+    "topic": "Microbial products",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Statins, used as blood-cholesterol-lowering agents, are produced by the yeast:",
+    "questionType": "single_correct",
+    "options": [
+      "Aspergillus niger",
+      "Monascus purpureus",
+      "Saccharomyces cerevisiae",
+      "Trichoderma polysporum"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Statins from Monascus purpureus competitively inhibit the enzyme responsible for cholesterol synthesis. A. niger gives citric acid, T. polysporum gives cyclosporin A.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-018",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Biotechnology: Principles and Processes",
+    "topic": "Tools of recombinant DNA technology",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The enzymes referred to as 'molecular scissors' in recombinant DNA technology are:",
+    "questionType": "single_correct",
+    "options": [
+      "DNA ligases",
+      "restriction endonucleases",
+      "DNA polymerases",
+      "reverse transcriptases"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Restriction endonucleases (e.g. EcoRI) cut DNA at specific palindromic recognition sequences, producing fragments that can be joined by DNA ligase ('molecular glue').",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-019",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Ecosystem",
+    "topic": "Ecological pyramids",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Which ecological pyramid is always upright and can never be inverted?",
+    "questionType": "single_correct",
+    "options": [
+      "Pyramid of numbers",
+      "Pyramid of biomass",
+      "Pyramid of energy",
+      "All of these"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Energy flows unidirectionally and is lost as heat at each trophic level (10 % law), so the pyramid of energy is always upright. Pyramids of number (tree ecosystem) and biomass (aquatic ecosystem) can be inverted.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-bot-020",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Biodiversity and Conservation",
+    "topic": "Ex situ conservation",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Which of the following is an example of ex situ conservation?",
+    "questionType": "single_correct",
+    "options": [
+      "National park",
+      "Wildlife sanctuary",
+      "Biosphere reserve",
+      "Seed bank"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Ex situ conservation protects species outside their natural habitat – seed banks, botanical gardens, zoos, cryopreservation of gametes. National parks, sanctuaries and biosphere reserves are in situ.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Botany"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-001",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Animal Kingdom",
+    "topic": "Phylum characteristics",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The water vascular system used for locomotion, food capture and respiration is characteristic of phylum:",
+    "questionType": "single_correct",
+    "options": [
+      "Porifera",
+      "Cnidaria",
+      "Echinodermata",
+      "Mollusca"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Echinoderms (starfish, sea urchin) possess a water vascular system with tube feet. Porifera have a canal system; Mollusca have a mantle and radula.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-002",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Structural Organisation in Animals",
+    "topic": "Epithelial tissue",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The inner lining of blood vessels is formed by:",
+    "questionType": "single_correct",
+    "options": [
+      "cuboidal epithelium",
+      "columnar epithelium",
+      "squamous epithelium",
+      "ciliated epithelium"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Simple squamous epithelium (endothelium) lines blood vessels and the air sacs of lungs, providing a thin diffusion barrier.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-003",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Biomolecules",
+    "topic": "Proteins",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The most abundant protein in the animal world is:",
+    "questionType": "single_correct",
+    "options": [
+      "haemoglobin",
+      "collagen",
+      "keratin",
+      "albumin"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Collagen, a fibrous protein of connective tissue, is the most abundant protein in animals; RuBisCO is the most abundant protein in the whole biosphere.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-004",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Digestion and Absorption",
+    "topic": "Salivary digestion",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The enzyme present in saliva that begins the digestion of starch is:",
+    "questionType": "single_correct",
+    "options": [
+      "pepsin",
+      "trypsin",
+      "salivary amylase",
+      "lipase"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Salivary amylase (ptyalin) hydrolyses about 30 % of starch to maltose at pH 6.8. Pepsin (stomach) and trypsin (pancreas) digest proteins.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-005",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Breathing and Exchange of Gases",
+    "topic": "Oxygen dissociation curve",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Which of the following conditions shifts the oxygen–haemoglobin dissociation curve to the right?",
+    "questionType": "single_correct",
+    "options": [
+      "low pCO₂",
+      "high pH",
+      "high temperature",
+      "low H⁺ concentration"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "High pCO₂, high H⁺ (low pH) and high temperature – conditions in active tissues – reduce the affinity of Hb for O₂ and shift the curve to the right, favouring O₂ release (Bohr effect).",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-006",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Body Fluids and Circulation",
+    "topic": "Conducting system of the heart",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The pacemaker of the human heart is the:",
+    "questionType": "single_correct",
+    "options": [
+      "AV node",
+      "SA node",
+      "bundle of His",
+      "Purkinje fibres"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "The sino-atrial node in the right atrium generates the maximum number of action potentials (70–75 per minute) and sets the heart rhythm.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-007",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Excretory Products and their Elimination",
+    "topic": "Loop of Henle",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Which part of the nephron is impermeable to water?",
+    "questionType": "single_correct",
+    "options": [
+      "proximal convoluted tubule",
+      "descending limb of loop of Henle",
+      "ascending limb of loop of Henle",
+      "collecting duct"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "The ascending limb is impermeable to water but transports electrolytes (Na⁺, K⁺, Cl⁻) out, making the filtrate dilute and the medullary interstitium hypertonic (counter-current mechanism).",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-008",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Locomotion and Movement",
+    "topic": "Human skeleton",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The total number of bones in an adult human skeleton is:",
+    "questionType": "single_correct",
+    "options": [
+      "206",
+      "212",
+      "200",
+      "306"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Adult humans have 206 bones: 80 in the axial skeleton (skull, vertebral column, sternum, ribs) and 126 in the appendicular skeleton.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-009",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Neural Control and Coordination",
+    "topic": "Resting membrane potential",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The resting membrane potential of a typical neuron is approximately:",
+    "questionType": "single_correct",
+    "options": [
+      "+70 mV",
+      "−70 mV",
+      "−20 mV",
+      "0 mV"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "At rest the axoplasm is negative relative to the outside (about −70 mV) because of K⁺ leakage outward and the Na⁺–K⁺ pump (3 Na⁺ out, 2 K⁺ in).",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-010",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Chemical Coordination and Integration",
+    "topic": "Hormonal disorders",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Diabetes insipidus is caused by the deficiency of:",
+    "questionType": "single_correct",
+    "options": [
+      "insulin",
+      "antidiuretic hormone (vasopressin)",
+      "thyroxine",
+      "cortisol"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "ADH from the posterior pituitary promotes water reabsorption in the distal tubule and collecting duct; its deficiency causes excessive dilute urine (diuresis) – diabetes insipidus. Insulin deficiency causes diabetes mellitus.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-011",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Human Reproduction",
+    "topic": "Fertilisation",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "In humans, fertilisation of the ovum normally takes place in the:",
+    "questionType": "single_correct",
+    "options": [
+      "uterus",
+      "ovary",
+      "ampulla of the fallopian tube",
+      "cervix"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Fertilisation occurs at the ampullary–isthmic junction of the fallopian (uterine) tube; the zygote then travels to the uterus for implantation.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-012",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Reproductive Health",
+    "topic": "Contraceptive methods",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "'Saheli', developed by CDRI Lucknow, is a:",
+    "questionType": "single_correct",
+    "options": [
+      "copper-releasing intra-uterine device",
+      "non-steroidal once-a-week oral contraceptive pill",
+      "hormone-releasing subdermal implant",
+      "barrier method"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Saheli is a non-steroidal oral contraceptive taken once a week, with high contraceptive value and very few side effects.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-013",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Principles of Inheritance and Variation",
+    "topic": "Sex-linked inheritance",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Haemophilia in humans is inherited as a/an:",
+    "questionType": "single_correct",
+    "options": [
+      "autosomal dominant trait",
+      "autosomal recessive trait",
+      "X-linked recessive trait",
+      "Y-linked trait"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "The gene for the clotting factor lies on the X chromosome; heterozygous females are carriers and pass the disease to half their sons. Affected females are extremely rare.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-014",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Evolution",
+    "topic": "Homology and analogy",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The forelimbs of whales, bats, cheetahs and humans have the same basic bone structure. This is an example of:",
+    "questionType": "single_correct",
+    "options": [
+      "convergent evolution",
+      "divergent evolution",
+      "parallel evolution",
+      "adaptive radiation only in birds"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Homologous organs – same origin and structure but different functions – indicate divergent evolution from a common ancestor. Analogous organs (wings of insect and bird) indicate convergent evolution.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-015",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Human Health and Disease",
+    "topic": "Malaria",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The infective stage of Plasmodium injected into the human blood by a female Anopheles mosquito is the:",
+    "questionType": "single_correct",
+    "options": [
+      "merozoite",
+      "gametocyte",
+      "sporozoite",
+      "trophozoite"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Sporozoites from the mosquito's salivary glands enter the blood, multiply in liver cells and then invade RBCs, where rupture releases haemozoin causing the chill and fever.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-016",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Human Health and Disease",
+    "topic": "Immunity",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The antibody abundant in colostrum that provides passive immunity to the new-born is:",
+    "questionType": "single_correct",
+    "options": [
+      "IgG",
+      "IgA",
+      "IgM",
+      "IgE"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Colostrum secreted by the mother in the first days of lactation is rich in IgA. IgG crosses the placenta; IgE mediates allergies; IgM is the first antibody produced in an infection.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-017",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Human Health and Disease",
+    "topic": "Drugs and alcohol abuse",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "Cocaine (coke/crack) is obtained from the plant:",
+    "questionType": "single_correct",
+    "options": [
+      "Papaver somniferum",
+      "Cannabis sativa",
+      "Erythroxylum coca",
+      "Atropa belladonna"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Cocaine, from the coca plant Erythroxylum coca (South America), interferes with dopamine transport and is a potent CNS stimulant. Opioids come from Papaver somniferum and cannabinoids from Cannabis sativa.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-018",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Biotechnology and its Applications",
+    "topic": "Bt crops",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The Bt toxin gene product that controls the corn borer is coded by:",
+    "questionType": "single_correct",
+    "options": [
+      "cryIAc",
+      "cryIIAb",
+      "cryIAb",
+      "cryIIIA"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "According to NCERT, cryIAc and cryIIAb control cotton bollworms, whereas cryIAb controls the corn borer.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-019",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Organisms and Populations",
+    "topic": "Population growth",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "In the logistic growth equation dN/dt = rN[(K − N)/K], K represents the:",
+    "questionType": "single_correct",
+    "options": [
+      "biotic potential",
+      "carrying capacity",
+      "intrinsic rate of natural increase",
+      "death rate"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "K is the carrying capacity – the maximum population size the habitat's resources can support. r is the intrinsic rate of natural increase.",
+    "difficulty": "Easy",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-sc-zoo-020",
+    "testId": "neet-practice-sc-set-1",
+    "subject": "Biology",
+    "chapter": "Animal Kingdom",
+    "topic": "Chordates",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "School-Connect Practice Set 1",
+    "questionText": "The notochord persists throughout life in members of the sub-phylum:",
+    "questionType": "single_correct",
+    "options": [
+      "Urochordata",
+      "Cephalochordata",
+      "Vertebrata",
+      "Hemichordata"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "In Cephalochordata (Branchiostoma/Amphioxus) the notochord extends from head to tail and persists throughout life. In urochordates it is present only in the larval tail, and in vertebrates it is replaced by the vertebral column.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "NCERT-based",
+      "Source: School-Connect original",
+      "Solution: School-Connect",
+      "Zoology"
+    ],
+    "authorName": "School-Connect"
+  },
+  {
+    "id": "neet-cbt-phy-001",
+    "testId": "neet-practice-community-sample",
+    "subject": "Physics",
+    "chapter": "Units & Measurement",
+    "topic": "Units & Measurement",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "The SI unit of force is:",
+    "questionType": "single_correct",
+    "options": [
+      "Watt",
+      "Newton",
+      "Joule",
+      "Pascal"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Force = mass × acceleration → kg·m/s² = Newton.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-phy-002",
+    "testId": "neet-practice-community-sample",
+    "subject": "Physics",
+    "chapter": "Units & Measurement",
+    "topic": "Units & Measurement",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Speed of light in vacuum is approximately:",
+    "questionType": "single_correct",
+    "options": [
+      "3 × 10^6 m/s",
+      "3 × 10^8 m/s",
+      "3 × 10^10 m/s",
+      "3 × 10^4 m/s"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "c ≈ 3 × 10⁸ m/s (NCERT Class 11).",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-phy-003",
+    "testId": "neet-practice-community-sample",
+    "subject": "Physics",
+    "chapter": "Electrostatics",
+    "topic": "Electrostatics",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "SI unit of electric charge:",
+    "questionType": "single_correct",
+    "options": [
+      "Ampere",
+      "Volt",
+      "Coulomb",
+      "Ohm"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Charge is measured in coulomb (C).",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-phy-004",
+    "testId": "neet-practice-community-sample",
+    "subject": "Physics",
+    "chapter": "Laws of Motion",
+    "topic": "Laws of Motion",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Newton's second law of motion is expressed as:",
+    "questionType": "single_correct",
+    "options": [
+      "F = ma",
+      "E = mc^2",
+      "V = IR",
+      "P = F/A"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "F = ma — rate of change of momentum.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-phy-005",
+    "testId": "neet-practice-community-sample",
+    "subject": "Physics",
+    "chapter": "Work, Energy & Power",
+    "topic": "Work, Energy & Power",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Work done by the centripetal force on a body moving uniformly in a circle:",
+    "questionType": "single_correct",
+    "options": [
+      "Positive",
+      "Negative",
+      "Zero",
+      "Depends on radius"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Force is perpendicular to displacement → W = Fd cos 90° = 0.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-phy-006",
+    "testId": "neet-practice-community-sample",
+    "subject": "Physics",
+    "chapter": "Current Electricity",
+    "topic": "Current Electricity",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Ohm's law relates:",
+    "questionType": "single_correct",
+    "options": [
+      "V = IR",
+      "F = ma",
+      "KE = ½mv^2",
+      "W = Fd"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "V = IR, where R is constant at fixed temperature.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-phy-007",
+    "testId": "neet-practice-community-sample",
+    "subject": "Physics",
+    "chapter": "Gravitation",
+    "topic": "Gravitation",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Acceleration due to gravity near Earth's surface is about:",
+    "questionType": "single_correct",
+    "options": [
+      "9.8 m/s^2",
+      "8.9 m/s^2",
+      "11.2 m/s^2",
+      "3.0 × 10^8 m/s^2"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "g ≈ 9.8 m/s² at Earth's surface.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-phy-008",
+    "testId": "neet-practice-community-sample",
+    "subject": "Physics",
+    "chapter": "Dual Nature of Matter",
+    "topic": "Dual Nature of Matter",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Energy of a photon is given by:",
+    "questionType": "single_correct",
+    "options": [
+      "E = hν",
+      "E = mc",
+      "E = qV",
+      "E = ½mv^2"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "E = hν (Planck relation).",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-phy-009",
+    "testId": "neet-practice-community-sample",
+    "subject": "Physics",
+    "chapter": "Laws of Motion",
+    "topic": "Laws of Motion",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "SI unit of momentum:",
+    "questionType": "single_correct",
+    "options": [
+      "N",
+      "J",
+      "kg·m/s",
+      "W"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Momentum p = mv → kg·m/s.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-phy-010",
+    "testId": "neet-practice-community-sample",
+    "subject": "Physics",
+    "chapter": "Kinematics",
+    "topic": "Kinematics",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Which of the following is a vector quantity?",
+    "questionType": "single_correct",
+    "options": [
+      "Speed",
+      "Distance",
+      "Velocity",
+      "Mass"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Velocity has both magnitude and direction.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-phy-011",
+    "testId": "neet-practice-community-sample",
+    "subject": "Physics",
+    "chapter": "Work, Energy & Power",
+    "topic": "Work, Energy & Power",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Kinetic energy of a body of mass m moving with speed v:",
+    "questionType": "single_correct",
+    "options": [
+      "mgh",
+      "½mv^2",
+      "mv",
+      "mg"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "KE = ½mv².",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-phy-012",
+    "testId": "neet-practice-community-sample",
+    "subject": "Physics",
+    "chapter": "Work, Energy & Power",
+    "topic": "Work, Energy & Power",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "SI unit of power:",
+    "questionType": "single_correct",
+    "options": [
+      "Joule",
+      "Watt",
+      "Newton",
+      "Hertz"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Power = work/time → joule/s = watt.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-phy-013",
+    "testId": "neet-practice-community-sample",
+    "subject": "Physics",
+    "chapter": "Waves",
+    "topic": "Waves",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "SI unit of frequency:",
+    "questionType": "single_correct",
+    "options": [
+      "Hertz",
+      "Watt",
+      "Tesla",
+      "Farad"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Frequency is measured in hertz (Hz).",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-phy-014",
+    "testId": "neet-practice-community-sample",
+    "subject": "Physics",
+    "chapter": "Ray Optics",
+    "topic": "Ray Optics",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Which lens diverges parallel rays of light?",
+    "questionType": "single_correct",
+    "options": [
+      "Convex",
+      "Concave",
+      "Plano-convex",
+      "Biconvex"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Concave lens is diverging.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-phy-015",
+    "testId": "neet-practice-community-sample",
+    "subject": "Physics",
+    "chapter": "Thermodynamics",
+    "topic": "Thermodynamics",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Absolute zero is equal to:",
+    "questionType": "single_correct",
+    "options": [
+      "−273.15 °C",
+      "−100 °C",
+      "0 °C",
+      "273.15 °C"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "0 K = −273.15 °C.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-phy-016",
+    "testId": "neet-practice-community-sample",
+    "subject": "Physics",
+    "chapter": "Kinematics",
+    "topic": "Kinematics",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Who first demonstrated that falling bodies accelerate equally (ignoring air resistance)?",
+    "questionType": "single_correct",
+    "options": [
+      "Newton",
+      "Galileo",
+      "Einstein",
+      "Archimedes"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Galileo's experiments on inclined planes.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-che-001",
+    "testId": "neet-practice-community-sample",
+    "subject": "Chemistry",
+    "chapter": "Structure of Atom",
+    "topic": "Structure of Atom",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "The atomic number of an element equals the number of:",
+    "questionType": "single_correct",
+    "options": [
+      "Protons",
+      "Neutrons",
+      "Nucleons",
+      "Electrons + neutrons"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Z = number of protons.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-che-002",
+    "testId": "neet-practice-community-sample",
+    "subject": "Chemistry",
+    "chapter": "Equilibrium",
+    "topic": "Equilibrium",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "pH of pure water at 25 °C:",
+    "questionType": "single_correct",
+    "options": [
+      "0",
+      "7",
+      "14",
+      "1"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "[H⁺] = 10⁻⁷ M → pH = 7.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-che-003",
+    "testId": "neet-practice-community-sample",
+    "subject": "Chemistry",
+    "chapter": "Some Basic Concepts",
+    "topic": "Some Basic Concepts",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Avogadro's number is:",
+    "questionType": "single_correct",
+    "options": [
+      "6.022 × 10^23",
+      "3.14 × 10^23",
+      "1.6 × 10^−19",
+      "9.1 × 10^−31"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Nₐ = 6.022 × 10²³ mol⁻¹.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-che-004",
+    "testId": "neet-practice-community-sample",
+    "subject": "Chemistry",
+    "chapter": "Some Basic Concepts",
+    "topic": "Some Basic Concepts",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Chemical formula of water:",
+    "questionType": "single_correct",
+    "options": [
+      "H_2O_2",
+      "H_2O",
+      "OH^−",
+      "H_3O^+"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Water = H₂O.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-che-005",
+    "testId": "neet-practice-community-sample",
+    "subject": "Chemistry",
+    "chapter": "Environmental Chemistry",
+    "topic": "Environmental Chemistry",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Most abundant gas in Earth's atmosphere:",
+    "questionType": "single_correct",
+    "options": [
+      "Oxygen",
+      "Nitrogen",
+      "Carbon dioxide",
+      "Argon"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "N₂ ≈ 78% of dry air.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-che-006",
+    "testId": "neet-practice-community-sample",
+    "subject": "Chemistry",
+    "chapter": "Some Basic Concepts",
+    "topic": "Some Basic Concepts",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Valency of oxygen:",
+    "questionType": "single_correct",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Oxygen needs 2 electrons to complete its octet.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-che-007",
+    "testId": "neet-practice-community-sample",
+    "subject": "Chemistry",
+    "chapter": "Acids & Bases",
+    "topic": "Acids & Bases",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Which of the following is an acid?",
+    "questionType": "single_correct",
+    "options": [
+      "NaOH",
+      "HCl",
+      "NaCl",
+      "KOH"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "HCl releases H⁺ in water.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-che-008",
+    "testId": "neet-practice-community-sample",
+    "subject": "Chemistry",
+    "chapter": "Structure of Atom",
+    "topic": "Structure of Atom",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Smallest particle of an element that retains its chemical properties:",
+    "questionType": "single_correct",
+    "options": [
+      "Molecule",
+      "Atom",
+      "Electron",
+      "Proton"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Atom is the smallest unit of an element.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-che-009",
+    "testId": "neet-practice-community-sample",
+    "subject": "Chemistry",
+    "chapter": "Organic Chemistry",
+    "topic": "Organic Chemistry",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Organic compounds are compounds of:",
+    "questionType": "single_correct",
+    "options": [
+      "Oxygen",
+      "Carbon",
+      "Nitrogen",
+      "Silicon"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Organic chemistry = chemistry of carbon compounds.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-che-010",
+    "testId": "neet-practice-community-sample",
+    "subject": "Chemistry",
+    "chapter": "Equilibrium",
+    "topic": "Equilibrium",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "An acidic solution has pH:",
+    "questionType": "single_correct",
+    "options": [
+      "greater than 7",
+      "less than 7",
+      "equal to 7",
+      "always 0"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "pH < 7 for acidic solutions.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-che-011",
+    "testId": "neet-practice-community-sample",
+    "subject": "Chemistry",
+    "chapter": "Some Basic Concepts",
+    "topic": "Some Basic Concepts",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Chemical formula of common salt:",
+    "questionType": "single_correct",
+    "options": [
+      "KCl",
+      "NaCl",
+      "CaCl_2",
+      "MgCl_2"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Common salt = sodium chloride.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-che-012",
+    "testId": "neet-practice-community-sample",
+    "subject": "Chemistry",
+    "chapter": "Classification of Elements",
+    "topic": "Classification of Elements",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Which of the following is a noble gas?",
+    "questionType": "single_correct",
+    "options": [
+      "O_2",
+      "He",
+      "Cl_2",
+      "N_2"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Helium belongs to group 18 (noble gases).",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-che-013",
+    "testId": "neet-practice-community-sample",
+    "subject": "Chemistry",
+    "chapter": "Redox Reactions",
+    "topic": "Redox Reactions",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Oxidation is:",
+    "questionType": "single_correct",
+    "options": [
+      "Loss of electrons",
+      "Gain of electrons",
+      "Gain of protons",
+      "Loss of neutrons"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Oxidation = loss of electrons (OIL RIG).",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-che-014",
+    "testId": "neet-practice-community-sample",
+    "subject": "Chemistry",
+    "chapter": "Some Basic Concepts",
+    "topic": "Some Basic Concepts",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "One mole of any substance contains:",
+    "questionType": "single_correct",
+    "options": [
+      "6.022 × 10^23 particles",
+      "3 × 10^8 particles",
+      "10^10 particles",
+      "22.4 particles"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "1 mol = 6.022 × 10²³ particles.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-che-015",
+    "testId": "neet-practice-community-sample",
+    "subject": "Chemistry",
+    "chapter": "Acids & Bases",
+    "topic": "Acids & Bases",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Which of the following is a base?",
+    "questionType": "single_correct",
+    "options": [
+      "HCl",
+      "H_2SO_4",
+      "NaOH",
+      "HNO_3"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "NaOH releases OH⁻ in water.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-che-016",
+    "testId": "neet-practice-community-sample",
+    "subject": "Chemistry",
+    "chapter": "Classification of Elements",
+    "topic": "Classification of Elements",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Valency of sodium:",
+    "questionType": "single_correct",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Na has one valence electron (electronic config 2,8,1).",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-bot-001",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Photosynthesis",
+    "topic": "Photosynthesis",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Main photosynthetic pigment in plants:",
+    "questionType": "single_correct",
+    "options": [
+      "Chlorophyll",
+      "Xanthophyll",
+      "Carotene",
+      "Phycoerythrin"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Chlorophyll a is the primary pigment.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Botany"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-bot-002",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Cell Structure",
+    "topic": "Cell Structure",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Plant cell wall is mainly made of:",
+    "questionType": "single_correct",
+    "options": [
+      "Cellulose",
+      "Chitin",
+      "Peptidoglycan",
+      "Pectin only"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Cellulose microfibrils form the cell wall.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Botany"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-bot-003",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Cell Structure",
+    "topic": "Cell Structure",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "'Powerhouse of the cell' is:",
+    "questionType": "single_correct",
+    "options": [
+      "Nucleus",
+      "Mitochondrion",
+      "Ribosome",
+      "Golgi body"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Mitochondria produce ATP via cellular respiration.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Botany"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-bot-004",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Photosynthesis",
+    "topic": "Photosynthesis",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Photosynthesis releases:",
+    "questionType": "single_correct",
+    "options": [
+      "CO_2",
+      "O_2",
+      "N_2",
+      "H_2"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Oxygen is released as a by-product.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Botany"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-bot-005",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Transport in Plants",
+    "topic": "Transport in Plants",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Water-conducting tissue in plants:",
+    "questionType": "single_correct",
+    "options": [
+      "Phloem",
+      "Xylem",
+      "Cambium",
+      "Epidermis"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Xylem conducts water and minerals upward.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Botany"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-bot-006",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Transport in Plants",
+    "topic": "Transport in Plants",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Loss of water vapour from plant leaves:",
+    "questionType": "single_correct",
+    "options": [
+      "Transpiration",
+      "Respiration",
+      "Guttation",
+      "Photosynthesis"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Transpiration occurs mainly through stomata.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Botany"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-bot-007",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Photosynthesis",
+    "topic": "Photosynthesis",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Photosynthesis occurs in:",
+    "questionType": "single_correct",
+    "options": [
+      "Chloroplast",
+      "Nucleus",
+      "Vacuole",
+      "Cell wall"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Chloroplasts contain chlorophyll and the Calvin cycle enzymes.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Botany"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-bot-008",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Mineral Nutrition",
+    "topic": "Mineral Nutrition",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Nitrogen-fixing bacterium found in root nodules of legumes:",
+    "questionType": "single_correct",
+    "options": [
+      "E. coli",
+      "Rhizobium",
+      "Streptococcus",
+      "Yeast"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Rhizobium symbiotically fixes atmospheric nitrogen.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Botany"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-bot-009",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Biomolecules",
+    "topic": "Biomolecules",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Food is stored in plants mainly as:",
+    "questionType": "single_correct",
+    "options": [
+      "Glucose",
+      "Starch",
+      "Glycogen",
+      "Cellulose"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Starch is the storage polysaccharide in plants.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Botany"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-bot-010",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "topic": "Sexual Reproduction in Flowering Plants",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Male reproductive organ of a flower:",
+    "questionType": "single_correct",
+    "options": [
+      "Stamen",
+      "Carpel",
+      "Petal",
+      "Sepal"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Stamen = anther + filament, produces pollen.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Botany"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-bot-011",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Plant Growth",
+    "topic": "Plant Growth",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Which hormone promotes plant growth?",
+    "questionType": "single_correct",
+    "options": [
+      "Insulin",
+      "Auxin",
+      "Thyroxine",
+      "Adrenaline"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Auxin promotes cell elongation and growth.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Botany"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-bot-012",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Mineral Nutrition",
+    "topic": "Mineral Nutrition",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Roots mainly absorb:",
+    "questionType": "single_correct",
+    "options": [
+      "Water and minerals",
+      "Carbon dioxide",
+      "Oxygen only",
+      "Light"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Root hairs absorb water and dissolved minerals from soil.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Botany"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-bot-013",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Diversity of Life",
+    "topic": "Diversity of Life",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Scientific name of mango:",
+    "questionType": "single_correct",
+    "options": [
+      "Mangifera indica",
+      "Ficus religiosa",
+      "Oryza sativa",
+      "Solanum tuberosum"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Binomial nomenclature — Mangifera indica.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Botany"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-bot-014",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Transport in Plants",
+    "topic": "Transport in Plants",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Food-conducting tissue in plants:",
+    "questionType": "single_correct",
+    "options": [
+      "Phloem",
+      "Xylem",
+      "Sclerenchyma",
+      "Collenchyma"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Phloem translocates food (sugars) from source to sink.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Botany"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-bot-015",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Transport in Plants",
+    "topic": "Transport in Plants",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Transpiration occurs mainly through:",
+    "questionType": "single_correct",
+    "options": [
+      "Cuticle",
+      "Stomata",
+      "Lenticels",
+      "Root hairs"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Stomata are the primary sites of transpiration.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Botany"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-bot-016",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Sexual Reproduction in Flowering Plants",
+    "topic": "Sexual Reproduction in Flowering Plants",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Pollination carried out by insects is called:",
+    "questionType": "single_correct",
+    "options": [
+      "Anemophily",
+      "Entomophily",
+      "Hydrophily",
+      "Zoochory"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Entomophily = insect pollination.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Botany"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-zoo-001",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Cell Structure",
+    "topic": "Cell Structure",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Basic structural and functional unit of life:",
+    "questionType": "single_correct",
+    "options": [
+      "Cell",
+      "Tissue",
+      "Organ",
+      "Atom"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Cell is the fundamental unit of life.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Zoology"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-zoo-002",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Body Fluids & Circulation",
+    "topic": "Body Fluids & Circulation",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Red blood cells are produced in the:",
+    "questionType": "single_correct",
+    "options": [
+      "Liver",
+      "Bone marrow",
+      "Spleen",
+      "Kidney"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Haematopoiesis (RBC production) occurs in bone marrow.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Zoology"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-zoo-003",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Body Fluids & Circulation",
+    "topic": "Body Fluids & Circulation",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Oxygen-carrying pigment in human blood:",
+    "questionType": "single_correct",
+    "options": [
+      "Haemoglobin",
+      "Insulin",
+      "Fibrinogen",
+      "Albumin"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Haemoglobin binds oxygen in RBCs.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Zoology"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-zoo-004",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Digestion",
+    "topic": "Digestion",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Largest gland in the human body:",
+    "questionType": "single_correct",
+    "options": [
+      "Pancreas",
+      "Liver",
+      "Thyroid",
+      "Pituitary"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Liver is the largest gland (~1.5 kg).",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Zoology"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-zoo-005",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Breathing & Respiration",
+    "topic": "Breathing & Respiration",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Normal human body temperature is about:",
+    "questionType": "single_correct",
+    "options": [
+      "40 °C",
+      "37 °C",
+      "35 °C",
+      "42 °C"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Normal ≈ 37 °C (98.6 °F).",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Zoology"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-zoo-006",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Breathing & Respiration",
+    "topic": "Breathing & Respiration",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Respiratory organ of fish:",
+    "questionType": "single_correct",
+    "options": [
+      "Lungs",
+      "Skin",
+      "Gills",
+      "Trachea"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Fish breathe through gills.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Zoology"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-zoo-007",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Chemical Coordination",
+    "topic": "Chemical Coordination",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Insulin is secreted by the:",
+    "questionType": "single_correct",
+    "options": [
+      "Liver",
+      "Kidney",
+      "Pancreas",
+      "Stomach"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "β-cells of pancreatic islets secrete insulin.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Zoology"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-zoo-008",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Body Fluids & Circulation",
+    "topic": "Body Fluids & Circulation",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Human heart has:",
+    "questionType": "single_correct",
+    "options": [
+      "4 chambers",
+      "2 chambers",
+      "3 chambers",
+      "5 chambers"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Two atria + two ventricles.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Zoology"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-zoo-009",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Molecular Basis of Inheritance",
+    "topic": "Molecular Basis of Inheritance",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "DNA stands for:",
+    "questionType": "single_correct",
+    "options": [
+      "Deoxyribonucleic acid",
+      "Ribonucleic acid",
+      "Dinucleic acid",
+      "Deoxyribose acid"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "DNA = deoxyribonucleic acid, the genetic material.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Zoology"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-zoo-010",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Neural Control",
+    "topic": "Neural Control",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Body coordination is controlled by the:",
+    "questionType": "single_correct",
+    "options": [
+      "Digestive system",
+      "Nervous system",
+      "Excretory system",
+      "Respiratory system"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Nervous system + endocrine system coordinate body functions.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Zoology"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-zoo-011",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Digestion",
+    "topic": "Digestion",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Scurvy is caused by deficiency of:",
+    "questionType": "single_correct",
+    "options": [
+      "Vitamin D",
+      "Vitamin C",
+      "Vitamin A",
+      "Vitamin B_12"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Vitamin C (ascorbic acid) deficiency → scurvy.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Zoology"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-zoo-012",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Digestion",
+    "topic": "Digestion",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Main site of digestion and absorption:",
+    "questionType": "single_correct",
+    "options": [
+      "Stomach",
+      "Small intestine",
+      "Large intestine",
+      "Mouth"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Small intestine absorbs most nutrients.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Zoology"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-zoo-013",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Digestion",
+    "topic": "Digestion",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Vitamin synthesised in the skin on sunlight exposure:",
+    "questionType": "single_correct",
+    "options": [
+      "Vitamin C",
+      "Vitamin K",
+      "Vitamin D",
+      "Vitamin B_12"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Vitamin D₃ synthesised from cholesterol in sunlight.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Zoology"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-zoo-014",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Molecular Basis of Inheritance",
+    "topic": "Molecular Basis of Inheritance",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Hereditary material of a cell:",
+    "questionType": "single_correct",
+    "options": [
+      "DNA",
+      "RNA",
+      "Protein",
+      "Lipid"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "DNA carries genetic information.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Zoology"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-zoo-015",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Human Physiology",
+    "topic": "Human Physiology",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Normal blood pressure of a healthy adult is about:",
+    "questionType": "single_correct",
+    "options": [
+      "120/80 mmHg",
+      "80/120 mmHg",
+      "100/60 mmHg",
+      "140/100 mmHg"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Normal ≈ 120/80 mmHg (systolic/diastolic).",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Zoology"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  },
+  {
+    "id": "neet-cbt-zoo-016",
+    "testId": "neet-practice-community-sample",
+    "subject": "Biology",
+    "chapter": "Locomotion & Movement",
+    "topic": "Locomotion & Movement",
+    "examType": "NEET UG",
+    "year": 2026,
+    "shiftOrSet": "Community Sample Set",
+    "questionText": "Which vitamin is essential for calcium absorption?",
+    "questionType": "single_correct",
+    "options": [
+      "Vitamin A",
+      "Vitamin B_1",
+      "Vitamin C",
+      "Vitamin D"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Vitamin D promotes calcium absorption.",
+    "difficulty": "Medium",
+    "tags": [
+      "NEET Practice",
+      "Source: neet-cbt (MIT, community sample)",
+      "Verify against NCERT",
+      "Zoology"
+    ],
+    "authorName": "neet-cbt community (MIT)"
+  }
+]

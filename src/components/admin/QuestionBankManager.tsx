@@ -1,0 +1,210 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Database, Download, RefreshCw, CheckCircle2, AlertTriangle, ShieldAlert } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import { getStorageMode } from '../../lib/config';
+import {
+  listQuestionBanks,
+  installQuestionBank,
+  type QuestionBankSummary,
+} from '../../services/questionBankService';
+
+/**
+ * Staff panel: install the question banks that ship with School-Connect
+ * (official JEE Main PYQ papers with solutions, NEET practice sets).
+ *
+ * Nothing is fetched until the panel is opened — the dashboards render this on
+ * every visit and the list is only interesting when someone wants to install.
+ *
+ * Supabase mode: the server writes the rows (service role) and we re-hydrate,
+ * so the papers show up in the Test Series / PYQ Explorer for everyone.
+ * Local/demo mode: the server returns the papers and they are stored on this
+ * device through AppContext.importQuestionBank.
+ */
+export const QuestionBankManager: React.FC = () => {
+  const { importQuestionBank, refreshSyncErrors, currentUser } = useApp();
+  const isStaff = currentUser?.role === 'teacher' || currentUser?.role === 'institution_admin';
+
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [banks, setBanks] = useState<QuestionBankSummary[] | null>(null);
+  const [serverCanInstall, setServerCanInstall] = useState(true);
+  const [installing, setInstalling] = useState<string | null>(null);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const alive = useRef(true);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
+
+  const load = async () => {
+    setLoading(true);
+    setMsg(null);
+    const result = await listQuestionBanks();
+    if (!alive.current) return;
+    setLoading(false);
+    if (!result.ok) {
+      setBanks([]);
+      setMsg({ ok: false, text: result.message || 'Could not load the question banks.' });
+      return;
+    }
+    setBanks(result.banks);
+    setServerCanInstall(result.serverCanInstall);
+  };
+
+  const toggle = () => {
+    const next = !open;
+    setOpen(next);
+    if (next && banks === null) void load();
+  };
+
+  const install = async (bank: QuestionBankSummary) => {
+    setInstalling(bank.id);
+    setMsg(null);
+    const result = await installQuestionBank(bank.id);
+    if (!alive.current) return;
+    setInstalling(null);
+    if (!result.ok) {
+      setMsg({ ok: false, text: result.message });
+      return;
+    }
+    if (result.mode === 'local') {
+      importQuestionBank({ tests: result.tests || [], questions: result.questions || [] });
+      setMsg({ ok: true, text: `${result.message} Open the Test Series or PYQ Explorer to use them.` });
+      return;
+    }
+    // The rows are in the database; pull them into this session and update the
+    // installed counters without a second round trip.
+    refreshSyncErrors();
+    setBanks((prev) =>
+      (prev || []).map((b) =>
+        b.id === bank.id && result.installed
+          ? { ...b, installed: { tests: result.installed.tests, questions: result.installed.questions } }
+          : b
+      )
+    );
+    setMsg({ ok: true, text: `${result.message} Every student now sees these papers in the Test Series and PYQ Explorer.` });
+  };
+
+  const localMode = getStorageMode() !== 'supabase';
+
+  return (
+    <section className="rounded-xl border border-slate-800 bg-slate-900/70" aria-label="Question banks">
+      <button
+        type="button"
+        onClick={toggle}
+        aria-expanded={open}
+        className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left"
+      >
+        <span className="flex items-center gap-2 text-sm font-bold text-white">
+          <Database className="w-4 h-4 text-cyan-400" />
+          Question banks
+          <span className="hidden sm:inline text-[11px] font-medium text-slate-400">
+            JEE Main PYQ papers with solutions · NEET practice sets
+          </span>
+        </span>
+        <span className="text-[11px] font-semibold text-cyan-300">{open ? 'Hide' : 'Install / update'}</span>
+      </button>
+
+      {open && (
+        <div className="px-4 pb-4 space-y-3 border-t border-slate-800 pt-3">
+          <p className="text-[11px] text-slate-400 leading-relaxed">
+            Installing adds ready-made papers to the Test Series and their questions to the PYQ Explorer
+            {localMode ? ' on this device.' : ' for every student on this site.'} Installing again refreshes a bank in place — nothing is duplicated.
+          </p>
+
+          {!isStaff && (
+            <div className="flex items-start gap-2 text-[11px] text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-lg p-2.5">
+              <ShieldAlert className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+              Only teachers and institution admins can install question banks.
+            </div>
+          )}
+
+          {msg && (
+            <div
+              role="status"
+              className={`py-2 px-3 rounded-lg text-xs border ${
+                msg.ok ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300' : 'bg-rose-500/10 border-rose-500/40 text-rose-200'
+              }`}
+            >
+              {msg.text}
+            </div>
+          )}
+
+          {loading && <p className="text-xs text-slate-400">Loading available banks…</p>}
+
+          {!loading && banks && banks.length === 0 && !msg && (
+            <p className="text-xs text-slate-400">No question banks are available yet.</p>
+          )}
+
+          {!loading && banks && banks.length > 0 && !serverCanInstall && !localMode && (
+            <div className="flex items-start gap-2 text-[11px] text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-lg p-2.5">
+              <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+              This server cannot write to the database right now, so installs will not work until whoever runs the site finishes its setup.
+            </div>
+          )}
+
+          <ul className="space-y-2">
+            {(banks || []).map((bank) => {
+              const installedAll = bank.installed && bank.installed.tests === bank.tests.length && bank.installed.questions >= bank.questionCount;
+              const partly = bank.installed && !installedAll && bank.installed.tests > 0;
+              const busy = installing === bank.id;
+              return (
+                <li key={bank.id} className="rounded-lg border border-slate-800 bg-slate-950/60 p-3">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-sm font-bold text-white">{bank.title}</h3>
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">
+                          {bank.exam}
+                        </span>
+                        {installedAll && (
+                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300">
+                            <CheckCircle2 className="w-3 h-3" /> Installed
+                          </span>
+                        )}
+                        {partly && (
+                          <span className="text-[10px] font-semibold text-amber-300">
+                            Partly installed ({bank.installed?.tests}/{bank.tests.length} papers)
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">{bank.description}</p>
+                      <p className="text-[11px] text-slate-300 mt-1">
+                        {bank.tests.length} paper{bank.tests.length === 1 ? '' : 's'} · {bank.questionCount} questions, all with solutions
+                      </p>
+                      <ul className="mt-1 text-[11px] text-slate-500 space-y-0.5">
+                        {bank.tests.map((t) => (
+                          <li key={t.id}>
+                            • {t.title} <span className="text-slate-600">({t.questionCount} Q)</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="text-[10px] text-slate-500 mt-1.5">Licence: {bank.licence}</p>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={!isStaff || busy || installing !== null}
+                      onClick={() => install(bank)}
+                      className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold transition"
+                    >
+                      {busy ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+                      {busy ? 'Installing…' : installedAll ? 'Reinstall / update' : 'Install'}
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+
+          {banks && (
+            <button type="button" onClick={() => void load()} disabled={loading} className="text-[11px] font-semibold text-slate-400 hover:text-slate-200 inline-flex items-center gap-1">
+              <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} /> Refresh status
+            </button>
+          )}
+        </div>
+      )}
+    </section>
+  );
+};

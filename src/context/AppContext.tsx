@@ -374,6 +374,15 @@ interface AppContextType {
    * kept and hidden via `deleted_at`, mirroring `deleteTest`).
    */
   deleteQuestion: (questionId: string) => boolean;
+  /**
+   * Merge an installed question bank (papers + their questions) into state.
+   *
+   * Used by the "Question banks" installer. In Supabase mode the server has
+   * already written the rows and the caller re-hydrates instead; this path is
+   * for local/demo mode, where the browser is the only store. Existing rows
+   * with the same id are replaced, so re-installing refreshes a bank in place.
+   */
+  importQuestionBank: (payload: { tests: Test[]; questions: Question[] }) => void;
 
   // Content creation (teacher / institution)
   createTest: (test: Test) => void;
@@ -4605,6 +4614,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return true;
   };
 
+  const importQuestionBank = (payload: { tests: Test[]; questions: Question[] }) => {
+    const incomingTests = Array.isArray(payload?.tests) ? payload.tests : [];
+    const incomingQuestions = Array.isArray(payload?.questions) ? payload.questions : [];
+    if (incomingQuestions.length) {
+      const ids = new Set(incomingQuestions.map((q) => q.id));
+      setQuestions((prev) => [...incomingQuestions, ...prev.filter((q) => !ids.has(q.id))]);
+    }
+    if (incomingTests.length) {
+      const ids = new Set(incomingTests.map((t) => t.id));
+      // Platform content: public, no institution — the same shape the server
+      // writes, so `filterScopedTests` keeps it for every role.
+      const owned = incomingTests.map((t) => ({ ...t, isPublic: true, institutionId: undefined }));
+      setTests((prev) => [...owned, ...prev.filter((t) => !ids.has(t.id))]);
+    }
+  };
+
   // Create a new test (teacher/institution). Adds to the shared test list so it
   // appears in the Test Series, is takeable in the CBT engine, and flows into
   // attempt/report data. Persists via the existing `tests` effect.
@@ -6541,6 +6566,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addNewQuestion,
         updateQuestion,
         deleteQuestion,
+        importQuestionBank,
         createTest,
         deleteTest,
         updateTest,

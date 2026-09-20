@@ -6,6 +6,7 @@ import { STUDENT_PARENT_DIRECTORY, CLASSMATE_DIRECTORY } from '../../data/mockDa
 import { isDemoUser } from '../../lib/userScope';
 import { avatarSrc } from '../../lib/avatar';
 import { ExamClassManager } from '../admin/ExamClassManager';
+import { QuestionBankManager } from '../admin/QuestionBankManager';
 import { fetchCollection } from '../../services/dataService';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
 import {
@@ -1116,6 +1117,10 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               + Open Test Series
             </AnimatedButton>
           </div>
+
+          {/* Ready-made papers (official JEE Main PYQs with solutions, NEET
+              practice sets) — installs once for the whole platform. */}
+          <QuestionBankManager />
 
           {pendingDeleteTest && (
             <div className="p-3.5 rounded-xl bg-rose-950/40 border border-rose-500/40 flex items-center justify-between gap-3">

@@ -1,0 +1,116 @@
+/**
+ * Question-bank installer API client.
+ *
+ * The app ships curated content (official JEE Main PYQ papers with solutions,
+ * NEET practice sets) inside the server bundle. Staff install a bank from the
+ * dashboard; the server writes it with the service role (the browser cannot
+ * bulk-write `questions`, and the answer key never originates client-side).
+ *
+ * In local/demo mode there is no database: the server hands the papers back
+ * (`mode: 'local'`) and AppContext.importQuestionBank stores them on-device.
+ */
+import type { Question, Test } from '../types';
+import { authorizedFetch, authFailureMessage, explainAuthFailure } from './serverAuth';
+import { getStorageMode } from '../lib/config';
+
+export interface QuestionBankSummary {
+  id: string;
+  title: string;
+  exam: string;
+  description: string;
+  licence: string;
+  questionCount: number;
+  tests: { id: string; title: string; questionCount: number }[];
+  /** null when the server cannot look (no privileged backend access). */
+  installed: { tests: number; questions: number } | null;
+}
+
+export interface QuestionBankList {
+  ok: boolean;
+  code?: string;
+  message?: string;
+  serverCanInstall: boolean;
+  banks: QuestionBankSummary[];
+}
+
+export interface QuestionBankInstallResult {
+  ok: boolean;
+  code?: string;
+  message: string;
+  mode?: 'supabase' | 'local';
+  installed?: { tests: number; questions: number };
+  /** Present only for `mode: 'local'` — the papers to store on this device. */
+  tests?: Test[];
+  questions?: Question[];
+}
+
+type ErrorBody = { ok?: boolean; message?: string; code?: string; error?: string };
+
+function failure(res: Response, data: ErrorBody): { code?: string; message: string } {
+  return {
+    code: data.code || (res.status === 401 ? 'SESSION_EXPIRED' : res.status === 403 ? 'FORBIDDEN' : undefined),
+    message:
+      res.status === 401 || res.status === 403
+        ? explainAuthFailure(res.status, data)
+        : data.message || data.error || `Server answered with status ${res.status}. Please retry.`,
+  };
+}
+
+export async function listQuestionBanks(): Promise<QuestionBankList> {
+  let res: Response;
+  try {
+    res = await authorizedFetch('/api/question-banks', { method: 'GET' });
+  } catch {
+    return { ok: false, code: 'NETWORK_ERROR', message: 'Could not reach the server. Check your connection and retry.', serverCanInstall: false, banks: [] };
+  }
+  let data: Partial<QuestionBankList> & ErrorBody = {};
+  try {
+    data = (await res.json()) as typeof data;
+  } catch {
+    const authMessage = authFailureMessage(res);
+    return { ok: false, code: 'BAD_RESPONSE', message: authMessage || `Server answered with status ${res.status}. Please retry.`, serverCanInstall: false, banks: [] };
+  }
+  if (!res.ok || data.ok !== true) {
+    return { ok: false, ...failure(res, data), serverCanInstall: false, banks: [] };
+  }
+  return {
+    ok: true,
+    serverCanInstall: Boolean(data.serverCanInstall),
+    banks: Array.isArray(data.banks) ? data.banks : [],
+  };
+}
+
+/**
+ * Install one bank. Sends the client's storage mode so a local/demo browser
+ * receives the papers instead of the server writing a database it does not use.
+ */
+export async function installQuestionBank(bankId: string): Promise<QuestionBankInstallResult> {
+  const mode = getStorageMode() === 'supabase' ? 'supabase' : 'local';
+  let res: Response;
+  try {
+    res = await authorizedFetch(`/api/question-banks/${encodeURIComponent(bankId)}/install`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode }),
+    });
+  } catch {
+    return { ok: false, code: 'NETWORK_ERROR', message: 'Could not reach the server. Check your connection and retry.' };
+  }
+  let data: Partial<QuestionBankInstallResult> & ErrorBody = {};
+  try {
+    data = (await res.json()) as typeof data;
+  } catch {
+    const authMessage = authFailureMessage(res);
+    return { ok: false, code: 'BAD_RESPONSE', message: authMessage || `Server answered with status ${res.status}. Please retry.` };
+  }
+  if (!res.ok || data.ok !== true) return { ok: false, ...failure(res, data) };
+  return {
+    ok: true,
+    code: data.code,
+    mode: data.mode,
+    message: data.message || 'Installed.',
+    installed: data.installed,
+    tests: Array.isArray(data.tests) ? (data.tests as Test[]) : undefined,
+    questions: Array.isArray(data.questions) ? (data.questions as Question[]) : undefined,
+  };
+}
