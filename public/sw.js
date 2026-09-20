@@ -30,7 +30,7 @@
 
 /* eslint-disable no-restricted-globals */
 
-const CACHE_VERSION = 'sc-v3';
+const CACHE_VERSION = 'sc-v4'; // bump: shell now includes manifest+icons (N-2)
 const CACHE_NAMES = {
   APP_SHELL: `${CACHE_VERSION}-shell`,
   ASSETS: `${CACHE_VERSION}-assets`,
@@ -39,7 +39,16 @@ const CACHE_NAMES = {
 
 // Only the true boot shell. Hashed bundles are cached on first use instead
 // (their URLs change every deploy, so precaching them here would go stale).
-const APP_SHELL_FILES = ['/', '/index.html', '/login-illustration.png'];
+// FIX(2026-09-19/N-2): the manifest + install icons are part of the shell now,
+// so an offline-installed app still passes Chrome's installability checks.
+const APP_SHELL_FILES = [
+  '/',
+  '/index.html',
+  '/login-illustration.png',
+  '/manifest.webmanifest',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png',
+];
 
 // ============================================================================
 // INSTALL — cache the shell, take over immediately

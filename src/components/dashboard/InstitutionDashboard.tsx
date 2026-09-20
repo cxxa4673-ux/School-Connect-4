@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Users, Plus, CircleCheck as CheckCircle2, Star, Award, CircleAlert as AlertCircle, Settings, History, Building2, Search } from 'lucide-react';
 import { validateLinkedId } from '../../lib/validate';
@@ -251,6 +251,12 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
   const [batchExam, setBatchExam] = useState<'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12'>('JEE Main');
   const [batchClass, setBatchClass] = useState('Class 12');
   const [batchSchedule, setBatchSchedule] = useState('Mon/Wed/Fri · 5-7 PM');
+  /* FIX(2026-09-19/N-4): batch→teacher assignment. Before this, creating a
+   * batch silently stamped the ADMIN as its teacher and there was no way to
+   * put a real faculty member on it — while every teacher's dashboard showed
+   * the whole campus as "Assigned". '' = unassigned (visible to all faculty
+   * until the admin picks someone). */
+  const [batchTeacherId, setBatchTeacherId] = useState('');
   const [batchMsg, setBatchMsg] = useState<string | null>(null);
   /** Batch awaiting delete confirmation (batches were create-only before). */
   const [pendingDeleteBatch, setPendingDeleteBatch] = useState<string | null>(null);
@@ -261,6 +267,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     targetExam: 'JEE Main' as 'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12',
     standardClass: '',
     schedule: '',
+    teacherId: '',
   });
 
   const startEditBatch = (batch: (typeof institution.batches)[number]) => {
@@ -271,6 +278,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       targetExam: batch.targetExam as typeof editBatchDraft.targetExam,
       standardClass: batch.standardClass,
       schedule: batch.schedule,
+      teacherId: batch.teacherId || '',
     });
   };
 
@@ -301,6 +309,8 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       targetExam: editBatchDraft.targetExam,
       standardClass: editBatchDraft.standardClass.trim() || before?.standardClass,
       schedule: editBatchDraft.schedule.trim() || before?.schedule,
+      teacherId: editBatchDraft.teacherId,
+      teacherName: resolveTeacherLabel(editBatchDraft.teacherId),
     });
     updateInstitution({
       batches: institution.batches.map((b) =>
@@ -311,6 +321,8 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               targetExam: editBatchDraft.targetExam,
               standardClass: editBatchDraft.standardClass.trim() || b.standardClass,
               schedule: editBatchDraft.schedule.trim() || b.schedule,
+              teacherId: editBatchDraft.teacherId,
+              teacherName: resolveTeacherLabel(editBatchDraft.teacherId),
             }
           : b
       ),
@@ -344,6 +356,22 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     setTimeout(() => setBatchMsg(null), 3500);
   };
 
+  /** Distinct faculty rows this admin can assign a batch to (roster order). */
+  const facultyPickerOptions = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const r of institution.enrolledTeachers || []) {
+      if (r && r.teacherId && !seen.has(r.teacherId)) {
+        seen.set(r.teacherId, r.teacherName || r.teacherId);
+      }
+    }
+    return [...seen.entries()].map(([id, name]) => ({ id, name }));
+  }, [institution.enrolledTeachers]);
+  const resolveTeacherLabel = (tid: string) => {
+    if (!tid) return 'Unassigned';
+    if (tid === currentUser.id) return `${currentUser.name} (Admin)`;
+    return facultyPickerOptions.find((f) => f.id === tid)?.name || 'Former faculty';
+  };
+
   const handleCreateBatch = (e: React.FormEvent) => {
     e.preventDefault();
     // F7: the bare `return` left an empty submit looking broken-but-silent.
@@ -374,8 +402,8 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       name,
       targetExam: batchExam,
       standardClass: batchClass.trim() || 'Class 12',
-      teacherName: currentUser.name,
-      teacherId: currentUser.id,
+      teacherName: resolveTeacherLabel(batchTeacherId),
+      teacherId: batchTeacherId,
       studentCount: 0,
       schedule: batchSchedule.trim() || 'Mon - Fri 09:00 AM',
     };
@@ -383,6 +411,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
     logInstitutionEvent('create_batch', institution.id, undefined, newBatch);
     setBatchMsg(`✅ Batch "${name}" created.`);
     setBatchName('');
+    setBatchTeacherId('');
     setShowCreateBatch(false);
     setTimeout(() => setBatchMsg(null), 3500);
   };
@@ -781,7 +810,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               <input
                 id="ib-batch-class"
                 type="text"
-                value={batchClass}
+                maxLength={40} value={batchClass}
                 onChange={(e) => setBatchClass(e.target.value)}
                 className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-amber-500"
               />
@@ -791,10 +820,22 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
               <input
                 id="ib-batch-schedule"
                 type="text"
-                value={batchSchedule}
+                maxLength={80} value={batchSchedule}
                 onChange={(e) => setBatchSchedule(e.target.value)}
                 className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-amber-500"
               />
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="ib-batch-teacher" className="block text-slate-400 mb-1">Class Teacher</label>
+              <select id="ib-batch-teacher" value={batchTeacherId} onChange={(e) => setBatchTeacherId(e.target.value)} className="w-full p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
+                <option value="">— Unassigned —</option>
+                {facultyPickerOptions.map((f) => (
+                  <option key={f.id} value={f.id}>{f.name}</option>
+                ))}
+              </select>
+              <p className="text-[10px] text-slate-500 mt-1">
+                Unassigned batches stay visible to every faculty member until you assign one.
+              </p>
             </div>
           </div>
           {/* ✨ Animation: spring submit button (hover 1.05 / tap 0.95) */}
@@ -844,7 +885,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
             type="text"
             aria-label="Student School-Connect ID"
             placeholder="Student ID (e.g. SC-STU-4821)"
-            value={studentIdInput}
+            maxLength={24} value={studentIdInput}
             onChange={(e) => setStudentIdInput(e.target.value)}
             className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono text-white placeholder-slate-500 uppercase focus:outline-none focus:border-blue-500"
           />
@@ -1320,7 +1361,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                       <span className="text-slate-400">Class</span>
                       <input
                         type="text"
-                        value={editBatchDraft.standardClass}
+                        maxLength={40} value={editBatchDraft.standardClass}
                         onChange={(e) => setEditBatchDraft((d) => ({ ...d, standardClass: e.target.value }))}
                         aria-label={`Class for batch ${batch.name}`}
                         className="mt-0.5 w-full px-2 py-1 rounded bg-slate-800 border border-slate-700 text-white text-xs"
@@ -1331,11 +1372,25 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                     <span className="text-slate-400">Schedule</span>
                     <input
                       type="text"
-                      value={editBatchDraft.schedule}
+                      maxLength={80} value={editBatchDraft.schedule}
                       onChange={(e) => setEditBatchDraft((d) => ({ ...d, schedule: e.target.value }))}
                       aria-label={`Schedule for batch ${batch.name}`}
                       className="mt-0.5 w-full px-2 py-1 rounded bg-slate-800 border border-slate-700 text-white text-xs"
                     />
+                  </label>
+                  <label className="block">
+                    <span className="text-slate-400">Class teacher</span>
+                    <select
+                      value={editBatchDraft.teacherId}
+                      onChange={(e) => setEditBatchDraft((d) => ({ ...d, teacherId: e.target.value }))}
+                      aria-label={`Assign a class teacher to batch ${batch.name}`}
+                      className="mt-0.5 w-full px-2 py-1 rounded bg-slate-800 border border-slate-700 text-white text-xs"
+                    >
+                      <option value="">— Unassigned —</option>
+                      {facultyPickerOptions.map((f) => (
+                        <option key={f.id} value={f.id}>{f.name}</option>
+                      ))}
+                    </select>
                   </label>
                   <div className="flex items-center gap-2 pt-1">
                     <button

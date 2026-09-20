@@ -72,6 +72,16 @@ export const OnboardingPage: React.FC = () => {
     if (phone && !/^[+]?[0-9][0-9\s-]{7,14}$/.test(phone)) {
       return 'Please enter a valid contact phone number (10-15 digits), or leave it empty.';
     }
+    // FIX(2026-09-19 / N-6, audit): the SAME field is range-checked when the
+    // institution profile is edited (ProfileModal rejects anything outside
+    // 1800…this year), but onboarding accepted `-5`/`9999999` straight through —
+    // two write paths, two rules. One rule now, enforced at both doors.
+    if (instYear.trim()) {
+      const year = Number(instYear.trim());
+      if (!Number.isInteger(year) || year < 1800 || year > new Date().getFullYear()) {
+        return `Established year must be between 1800 and ${new Date().getFullYear()}.`;
+      }
+    }
     return null;
   };
 

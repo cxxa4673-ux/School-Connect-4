@@ -32,6 +32,27 @@ export function todaysGoals(goals: DailyGoal[], today = localDayKey()): DailyGoa
   return goals.filter((g) => !g.date || goalDayKey(g) === today);
 }
 
+/**
+ * Consecutive days (ending today or yesterday) with at least one completed
+ * goal. Shared by the dashboard card and the app-shell reminder scheduler
+ * (FIX 2026-09-19/N-11) so the two can never disagree.
+ */
+export function currentStreakDays(goals: DailyGoal[]): number {
+  const list = Array.isArray(goals) ? goals : [];
+  const doneDays = new Set(list.filter((g) => g.isDone && g.date).map((g) => goalDayKey(g)));
+  if (doneDays.size === 0) return 0;
+  let streak = 0;
+  const cursor = new Date();
+  // Local day keys (goals are stamped local); a UTC key skewed the streak in
+  // the evening when the UTC date had already rolled past local midnight.
+  if (!doneDays.has(localDayKey(cursor))) cursor.setDate(cursor.getDate() - 1); // allow "not started today"
+  while (doneDays.has(localDayKey(cursor))) {
+    streak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
+
 /** Completed / total for today, as a 0-100 percentage that is never NaN. */
 export function todayGoalProgress(goals: DailyGoal[], today = localDayKey()): {
   done: number;

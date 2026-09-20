@@ -333,7 +333,7 @@ export const MindMapView: React.FC = () => {
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 grid gap-3 sm:grid-cols-[1fr_180px_1fr_auto] items-end">
           <label className="block">
             <span className="text-[11px] uppercase tracking-wide text-slate-400 font-bold">Map title</span>
-            <input className={inputCls} placeholder="Thermodynamics — Full Map" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
+            <input className={inputCls} placeholder="Thermodynamics — Full Map" maxLength={120} value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
           </label>
           <label className="block">
             <span className="text-[11px] uppercase tracking-wide text-slate-400 font-bold">Subject</span>
@@ -345,7 +345,7 @@ export const MindMapView: React.FC = () => {
           </label>
           <label className="block">
             <span className="text-[11px] uppercase tracking-wide text-slate-400 font-bold">Chapter / topic</span>
-            <input className={inputCls} placeholder="Used as the centre node" value={draft.chapter} onChange={(e) => setDraft({ ...draft, chapter: e.target.value })} />
+            <input className={inputCls} placeholder="Used as the centre node" maxLength={120} value={draft.chapter} onChange={(e) => setDraft({ ...draft, chapter: e.target.value })} />
           </label>
           <button
             className={btnPrimary}
@@ -612,7 +612,7 @@ export const MindMapView: React.FC = () => {
                                 autoFocus
                                 data-testid={`mm-rename-${n.id}`}
                                 className="w-full h-full px-2 rounded bg-slate-900 border border-blue-500 text-white text-xs outline-none"
-                                value={editing.value}
+                                maxLength={80} value={editing.value}
                                 onChange={(e) => setEditing({ nodeId: n.id, value: e.target.value })}
                                 onClick={(e) => e.stopPropagation()}
                                 onPointerDown={(e) => e.stopPropagation()}
@@ -772,7 +772,7 @@ export const MindMapView: React.FC = () => {
                         aria-label={`Branch name for ${selectedNodeRecord?.label || 'selected node'}`}
                         className={inputCls}
                         placeholder="Branch name…"
-                        value={nodeNameDraft}
+                        maxLength={80} value={nodeNameDraft}
                         onChange={(event) => {
                           setNodeNameDraft(event.target.value);
                           setNodeNoteStatus('editing');

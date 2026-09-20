@@ -101,7 +101,7 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
                 Student Parents Directory
               </h2>
               <p className="text-xs text-blue-100">
-                Connect with parents to share performance, attendance & progress updates
+                Connect with parents over test results, syllabus progress and upcoming tests
               </p>
             </div>
           </div>

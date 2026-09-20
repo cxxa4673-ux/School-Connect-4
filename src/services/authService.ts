@@ -2929,6 +2929,147 @@ export function purgeLocalAccountRecords(profile: UserProfile): void {
  * existence) showed the deleted child as a ghost: 0% progress, chat to
  * nobody. Returns how many counterpart rows were touched.
  */
+/* FIX(2026-09-19/S-3, local parity): the cross-account chat mirroring
+ * (`mirrorChatToLocalPeer` in AppContext) drops MY channel row and MY messages
+ * into every peer's bucket — `sc_channels_<peer>`, `sc_chatMessages_<peer>` —
+ * and study groups / institution rosters reference peers by account id too.
+ * Deleting an account cleared its OWN keys, but the peer-side copies survived:
+ * ghost channel members (with unread badges), phantom study-group members and
+ * departed teachers parked on a campus roster. This scrubs my id from every
+ * other local account's namespaces — best-effort, same contract as the server
+ * wipe (a throwing key never aborts the others). */
+function scrubSelfFromPeerBuckets(myId: string): number {
+  let touched = 0;
+  const peers = new Set<string>();
+  try {
+    for (const rec of Object.values(readDemoAccounts())) {
+      const id = (rec as { profile?: { id?: string } } | undefined)?.profile?.id;
+      if (typeof id === 'string' && id && id !== myId) peers.add(id);
+    }
+  } catch {
+    /* registry unreadable — nothing to scrub */
+  }
+  for (const peer of peers) {
+    // --- channels + their mirrored messages ---
+    try {
+      const chanKey = `sc_channels_${peer}`;
+      const rows = JSON.parse(localStorage.getItem(chanKey) || '[]') as Array<{
+        id?: string; participantIds?: string[]; moderatorId?: string;
+      }>;
+      if (Array.isArray(rows) && rows.length > 0) {
+        const soloDmIds: string[] = [];
+        let changed = false;
+        const kept = rows
+          .map((ch) => {
+            const parts = Array.isArray(ch?.participantIds) ? ch.participantIds : [];
+            if (parts.length <= 2 && parts.includes(myId)) {
+              if (ch?.id) soloDmIds.push(ch.id);
+              changed = true;
+              return null; // the DM dies with one of its two members — parity with the server wipe
+            }
+            const isMember = parts.includes(myId);
+            const isMod = ch?.moderatorId === myId;
+            if (!isMember && !isMod) return ch;
+            changed = true;
+            return {
+              ...ch,
+              ...(isMember ? { participantIds: parts.filter((x) => x !== myId) } : {}),
+              ...(isMod ? { moderatorId: undefined } : {}),
+            };
+          })
+          .filter(Boolean);
+        if (changed) {
+          localStorage.setItem(chanKey, JSON.stringify(kept));
+          touched++;
+          const msgKey = `sc_chatMessages_${peer}`;
+          try {
+            const buckets = JSON.parse(localStorage.getItem(msgKey) || '{}') as Record<string, unknown>;
+            if (buckets && typeof buckets === 'object' && !Array.isArray(buckets)) {
+              let msgChanged = false;
+              for (const id of soloDmIds) {
+                if (buckets[id]) { delete buckets[id]; msgChanged = true; }
+              }
+              for (const key of Object.keys(buckets)) {
+                const list = Array.isArray(buckets[key]) ? (buckets[key] as Array<{ senderId?: string }>) : null;
+                if (!list) continue;
+                const keptList = list.filter((m) => m?.senderId !== myId);
+                if (keptList.length !== list.length) { buckets[key] = keptList; msgChanged = true; }
+              }
+              if (msgChanged) localStorage.setItem(msgKey, JSON.stringify(buckets));
+            }
+          } catch { /* messages untouched; the channel scrub already landed */ }
+        }
+      }
+    } catch { /* private mode / quota */ }
+    // --- joined study groups: no phantom member ---
+    try {
+      const gKey = `sc_studyGroups_${peer}`;
+      const groups = JSON.parse(localStorage.getItem(gKey) || '[]') as Array<{
+        memberIds?: string[]; members?: Array<{ id?: string }>;
+      }>;
+      if (Array.isArray(groups) && groups.length > 0) {
+        let gChanged = false;
+        const next = groups.map((g) => {
+          const ids = Array.isArray(g?.memberIds) ? g.memberIds : null;
+          const mem = Array.isArray(g?.members) ? g.members : null;
+          const nIds = ids ? ids.filter((x) => x !== myId) : ids;
+          const nMem = mem ? mem.filter((m) => m?.id !== myId) : mem;
+          if ((ids && nIds && nIds.length !== ids.length) || (mem && nMem && nMem.length !== mem.length)) {
+            gChanged = true;
+            return { ...g, ...(nIds ? { memberIds: nIds } : {}), ...(nMem ? { members: nMem } : {}) };
+          }
+          return g;
+        });
+        if (gChanged) {
+          localStorage.setItem(gKey, JSON.stringify(next));
+          touched++;
+        }
+      }
+    } catch { /* ignore */ }
+    // --- institution rosters on the peer's own campus record ---
+    try {
+      const iKey = `sc_institution_${peer}`;
+      const inst = JSON.parse(localStorage.getItem(iKey) || 'null') as {
+        enrolledTeachers?: Array<{ teacherId?: string }>;
+        enrolledStudents?: Array<{ studentId?: string }>;
+        batches?: Array<{ teacherId?: string; teacherName?: string }>;
+      } | null;
+      if (inst && typeof inst === 'object') {
+        let iChanged = false;
+        const et = Array.isArray(inst.enrolledTeachers) ? inst.enrolledTeachers : null;
+        if (et) {
+          const n = et.filter((r) => r?.teacherId !== myId);
+          if (n.length !== et.length) { inst.enrolledTeachers = n; iChanged = true; }
+        }
+        const es = Array.isArray(inst.enrolledStudents) ? inst.enrolledStudents : null;
+        if (es) {
+          const n = es.filter((r) => r?.studentId !== myId);
+          if (n.length !== es.length) { inst.enrolledStudents = n; iChanged = true; }
+        }
+        const bs = Array.isArray(inst.batches) ? inst.batches : null;
+        if (bs) {
+          let bChanged = false;
+          const nb = bs.map((b) => {
+            if (b && b.teacherId === myId) {
+              bChanged = true;
+              // '' is this app's documented "Unassigned" marker (see Batch type).
+              return { ...b, teacherId: '', teacherName: 'Unassigned' };
+            }
+            return b;
+          });
+          if (bChanged) inst.batches = nb;
+          iChanged = iChanged || bChanged;
+        }
+        if (iChanged) {
+          localStorage.setItem(iKey, JSON.stringify(inst));
+          touched++;
+        }
+      }
+    } catch { /* ignore */ }
+  }
+  return touched;
+}
+
 export function purgeLinkCounterparts(profile: UserProfile): number {
   const myCode = (profile.schoolConnectId || '').trim().toUpperCase();
   const myId = profile.id;
@@ -2971,6 +3112,8 @@ export function purgeLinkCounterparts(profile: UserProfile): number {
     }
   }
   if (touched) writeDemoAccounts(accounts);
+  // S-3 parity: also scrub me out of every peer's mirrored buckets/rosters.
+  if (myId) touched += scrubSelfFromPeerBuckets(myId);
   return touched;
 }
 

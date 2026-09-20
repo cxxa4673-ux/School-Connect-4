@@ -4388,6 +4388,10 @@ app.post('/api/auth/resend-verification', authMailLimiter, async (req: Request, 
 //      row the account owns across ALL tables, the profiles row, and finally
 //      the auth user itself (admin.deleteUser), so the account can never log
 //      back in and nothing of it remains in the database.
+//      Since S-3 the wipe ALSO scrubs rows that outlive the account but
+//      referenced it: membership in shared chat channels (solo DMs are removed
+//      with their messages), study-group rosters, other admins' campus rosters
+//      and batch assignments, and every counterpart profile's link state.
 //
 // Every endpoint here requires the caller's Supabase Bearer token, and the OTP
 // is only ever sent to a contact address stored on THAT account — never to an
@@ -4845,6 +4849,160 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     await wipe('questions', 'teacher_id', 'questionsByTeacher');
     await wipe('chat_messages', 'sender_id', 'chatMessages');
     await wipe('marketplace_items', 'author_id', 'marketplaceItems');
+    /* FIX(2026-09-19/S-3): rows that SURVIVE the account but referenced it.
+     * Deleting only owned rows left ghosts behind: the peer's DM channel still
+     * listed a participant id that no longer resolves (the thread rendered an
+     * empty name and a dead call target); study groups kept a phantom member;
+     * and a departed teacher stayed in every other admin's campus roster + as
+     * `teacherId` on their batches, which N-4's new scoping then happily kept
+     * rendering as "their" assignment. All of this is best-effort, like the
+     * rest of the wipe — one table failing never aborts the others. */
+    // Chat channels: scrub membership from shared ones; a 1:1 DM with the
+    // departed account is useless to the other side, so it goes with its
+    // messages (calls/call_signals hang off the same channel id and lose their
+    // rows through the FK cascade when the channel dies).
+    try {
+      const { data: chs, error: chErr } = await admin
+        .from('chat_channels')
+        .select('id, participant_ids, moderator_id')
+        .or(`participant_ids.cs.{${uid}},moderator_id.eq.${uid}`);
+      if (chErr) throw chErr;
+      const soloDmIds: string[] = [];
+      let channelsScrubbed = 0;
+      for (const ch of (chs || []) as Array<{
+        id: string;
+        participant_ids?: string[] | null;
+        moderator_id?: string | null;
+      }>) {
+        const parts = Array.isArray(ch.participant_ids) ? ch.participant_ids : [];
+        if (parts.length <= 2 && parts.includes(uid)) {
+          soloDmIds.push(ch.id);
+          continue;
+        }
+        const patch: Record<string, unknown> = {};
+        if (parts.includes(uid)) patch.participant_ids = parts.filter((x) => x !== uid);
+        if (ch.moderator_id === uid) patch.moderator_id = null;
+        if (Object.keys(patch).length > 0) {
+          const { error: upErr } = await admin.from('chat_channels').update(patch).eq('id', ch.id);
+          if (upErr) {
+            console.warn('[delete-account] channel scrub failed for', ch.id, upErr.message);
+            if (!failures.includes('chatChannels')) failures.push('chatChannels');
+            continue;
+          }
+          channelsScrubbed += 1;
+        }
+      }
+      if (soloDmIds.length > 0) {
+        // Messages first: chat_messages' FK is not guaranteed to cascade on every
+        // deploy (014-era tables were created before the constraint existed).
+        await admin.from('chat_messages').delete().in('channel_id', soloDmIds);
+        const { error: rmErr } = await admin.from('chat_channels').delete().in('id', soloDmIds);
+        if (rmErr) {
+          console.warn('[delete-account] solo-DM channel removal failed:', rmErr.message);
+          if (!failures.includes('chatChannels')) failures.push('chatChannels');
+        } else {
+          channelsScrubbed += soloDmIds.length;
+        }
+      }
+      if (channelsScrubbed > 0) wiped.chatChannels = channelsScrubbed;
+    } catch (err: any) {
+      console.warn('[delete-account] chat channel scrub threw:', err?.message || err);
+      if (!failures.includes('chatChannels')) failures.push('chatChannels');
+    }
+    // Call history for the departed side. The shared `calls` rows of surviving
+    // peers stay (their history, their view); only rows keyed to ME go.
+    await wipe('calls', 'caller_id', 'callsMade');
+    await wipe('call_participants', 'user_id', 'callParticipants');
+    await wipe('call_signals', 'from_user_id', 'callSignalsFrom');
+    await wipe('call_signals', 'to_user_id', 'callSignalsTo');
+    // Study groups the departing user merely JOINED (not owned) — stay alive
+    // without a phantom member.
+    try {
+      const { data: groups, error: gErr } = await admin.from('study_groups').select('id, member_ids, members');
+      if (gErr) throw gErr;
+      let groupsTouched = 0;
+      for (const g of (groups || []) as Array<{ id: string; member_ids?: unknown; members?: unknown }>) {
+        const ids = Array.isArray(g.member_ids) ? (g.member_ids as unknown[]) : null;
+        const mem = Array.isArray(g.members) ? (g.members as any[]) : null;
+        if (!ids && !mem) continue;
+        const nIds = ids ? ids.filter((x) => String(x) !== uid) : ids;
+        const nMem = mem ? mem.filter((m) => String(m?.id ?? m?.userId ?? '') !== uid) : mem;
+        const changed = (ids && nIds && nIds.length !== ids.length) || (mem && nMem && nMem.length !== mem.length);
+        if (!changed) continue;
+        const patch: Record<string, unknown> = {};
+        if (nIds) patch.member_ids = nIds;
+        if (nMem) patch.members = nMem;
+        const { error: uErr } = await admin.from('study_groups').update(patch).eq('id', g.id);
+        if (uErr) {
+          console.warn('[delete-account] study group scrub failed for', g.id, uErr.message);
+          if (!failures.includes('studyGroupMemberships')) failures.push('studyGroupMemberships');
+        } else {
+          groupsTouched += 1;
+        }
+      }
+      if (groupsTouched > 0) wiped.studyGroupMemberships = groupsTouched;
+    } catch (err: any) {
+      console.warn('[delete-account] study group scrub threw:', err?.message || err);
+      if (!failures.includes('studyGroupMemberships')) failures.push('studyGroupMemberships');
+    }
+    // OTHER admins' institution rows: drop a departed teacher from the faculty
+    // roster and un-assign them from batches; same for a departed student in the
+    // enrolment roster. (The departing admin's OWN row is wiped below.)
+    try {
+      const { data: insts, error: iErr } = await admin
+        .from('institution_profile')
+        .select('id, teachers, batches, enrolled_teachers, enrolled_students')
+        .neq('id', uid);
+      if (iErr) throw iErr;
+      let instsTouched = 0;
+      for (const row of (insts || []) as Array<{
+        id: string;
+        teachers?: unknown;
+        batches?: unknown;
+        enrolled_teachers?: unknown;
+        enrolled_students?: unknown;
+      }>) {
+        const roster = Array.isArray(row.enrolled_teachers) ? (row.enrolled_teachers as any[]) : [];
+        const nRoster = roster.filter((r) => String(r?.teacherId ?? r?.id ?? '') !== uid);
+        const studs = Array.isArray(row.enrolled_students) ? (row.enrolled_students as any[]) : [];
+        const nStuds = studs.filter((r) => String(r?.studentId ?? r?.id ?? '') !== uid);
+        const batches = Array.isArray(row.batches) ? (row.batches as any[]) : [];
+        let batchChanged = false;
+        const nBatches = batches.map((b) => {
+          if (b && String(b.teacherId ?? '') === uid) {
+            batchChanged = true;
+            // '' is this app's documented "Unassigned" marker (see Batch type).
+            return { ...b, teacherId: '', teacherName: 'Unassigned' };
+          }
+          return b;
+        });
+        const legacyTeachers = Array.isArray(row.teachers) ? (row.teachers as unknown[]) : null;
+        const nLegacy = legacyTeachers ? legacyTeachers.filter((t) => String(t) !== uid) : null;
+        const changed =
+          nRoster.length !== roster.length ||
+          nStuds.length !== studs.length ||
+          batchChanged ||
+          (legacyTeachers && nLegacy && nLegacy.length !== legacyTeachers.length);
+        if (!changed) continue;
+        const patch: Record<string, unknown> = {};
+        if (Array.isArray(row.enrolled_teachers)) patch.enrolled_teachers = nRoster;
+        if (Array.isArray(row.enrolled_students)) patch.enrolled_students = nStuds;
+        if (batchChanged) patch.batches = nBatches;
+        if (nLegacy) patch.teachers = nLegacy;
+        const { error: uErr } = await admin.from('institution_profile').update(patch).eq('id', row.id);
+        if (uErr) {
+          console.warn('[delete-account] institution roster scrub failed for', row.id, uErr.message);
+          if (!failures.includes('institutionRosters')) failures.push('institutionRosters');
+        } else {
+          instsTouched += 1;
+        }
+      }
+      if (instsTouched > 0) wiped.institutionRosters = instsTouched;
+    } catch (err: any) {
+      console.warn('[delete-account] institution roster scrub threw:', err?.message || err);
+      if (!failures.includes('institutionRosters')) failures.push('institutionRosters');
+    }
+
     await wipe('flashcards', 'user_id', 'flashcards');
     await wipe('mind_maps', 'user_id', 'mindMaps');
     await wipe('study_sessions', 'user_id', 'studySessions');
@@ -6736,10 +6894,17 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
     const rawContext = req.body?.context || {};
     // Optional multi-turn conversation history from the client.
     const rawHistory = Array.isArray(req.body?.history) ? req.body.history : [];
-    // Best-effort user id for per-user AI token capping (issue #9). The client
-    // sends the authenticated user id in body.userId; if absent we can't cap per
-    // user so we fall back to no per-user cap (request-count still applies).
-    const userId = sanitizeString(req.body?.userId, 120);
+    // Best-effort user id for per-user AI token capping (issue #9).
+    // FIX(2026-09-19 / S-4, audit): this used to trust `body.userId` outright,
+    // so any client could attribute its tokens to ANOTHER account (poisoning
+    // their 50k/day cap) or to nobody (laundering its own usage). The
+    // authenticated session id wins whenever one exists; the body value is only
+    // honoured for local/demo visitors where no credential is resolved at all.
+    const sessionUserId = String(
+      (req as Request & { user?: { id?: string } }).user?.id || ''
+    ).trim();
+    const bodyUserId = sanitizeString(req.body?.userId, 120);
+    const userId = sessionUserId || bodyUserId;
 
     // Sanitize user inputs
     // Math-aware cleaning (PUA/control glyphs from PDF pastes, dash/dot

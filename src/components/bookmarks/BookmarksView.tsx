@@ -446,7 +446,7 @@ export const BookmarksView: React.FC = () => {
                         autoFocus
                         className={`${inputCls} w-full`}
                         rows={2}
-                        value={noteDraft.text}
+                        maxLength={500} value={noteDraft.text}
                         onChange={(e) => setNoteDraft({ id: bookmarkId, text: e.target.value })}
                         placeholder="Why did you save this? Which step broke you?"
                       />

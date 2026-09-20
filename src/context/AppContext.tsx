@@ -4612,11 +4612,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // FIX(T-003): edit an owned test in place. Ownership mirrors deleteTest exactly
   // so the two helpers can never disagree about who may touch a row. Persistence
   // rides the existing `upsertCollection('tests', ...)` effect.
+  // FIX(2026-09-19 / S-2, audit): the display-name clause ("authorName === name")
+  // used to live here — two users sharing a display name could each edit the
+  // other's paper. Deletion had already moved to id-only; editing does too.
+  // "Who authored this" is an id question, never a name question.
   const updateTest = (testId: string, patch: Partial<Test>): boolean => {
     const target = tests.find((t) => t.id === testId);
     if (!target) return false;
     const isOwner =
-      target.authorName === currentUser.name ||
       target.authorId === currentUser.id ||
       currentUser.role === 'institution_admin';
     if (!isOwner) return false;
@@ -6112,7 +6115,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       senderName: currentUser.name,
       senderRole: 'teacher',
       senderAvatar: currentUser.avatar,
-      text: `Namaste ${item.parentName}, I am ${currentUser.name}${institution?.name ? ` (Faculty at ${institution.name})` : ' (Faculty)'}. Reaching out regarding ${item.studentName}’s class attendance and performance.`,
+      text: `Namaste ${item.parentName}, I am ${currentUser.name}${institution?.name ? ` (Faculty at ${institution.name})` : ' (Faculty)'}. Reaching out regarding ${item.studentName}’s test performance and syllabus progress.`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       sentAtIso: new Date().toISOString(),
     };

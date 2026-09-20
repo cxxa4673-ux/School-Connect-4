@@ -17,6 +17,8 @@
 #   -> chat realtime/columns -> security linter fixes (015/016)
 #   -> performance linter fixes (017) -> deep-audit hardening (015b/016b/017b/018-021)
 #   -> 022 advisory-clear fix + deep-audit initplan/search_path polish
+#   -> 023-030 (chat guard, calls, roster, mirrors, channel stamp)
+#   -> 031 staff write scoping for tests/questions (S-1)
 #
 # Validated 2026-09-11 against a scratch Postgres (PGlite/Postgres 16):
 #   whole file runs clean, second-run idempotent, re-run-after-failure safe.
@@ -5303,3 +5305,149 @@ GRANT EXECUTE ON FUNCTION public.join_study_group(text) TO authenticated;
 -- History and percentile queries filter on these fields.
 CREATE INDEX IF NOT EXISTS idx_test_attempts_test_score ON public.test_attempts(test_id, score);
 CREATE INDEX IF NOT EXISTS idx_profiles_directory_role_name ON public.profiles(role, name);
+
+
+-- ============================================================
+-- FILE: 031_tighten_staff_write_scoping.sql
+-- ============================================================
+-- ============================================================================
+-- 031 — tests / questions write scoping (S-1): drop the role-only UPDATE/
+--         DELETE policies 022 re-created on top of 016's scoped ones, and
+--         recreate them author-or-institution scoped. See
+--         supabase/migrations/031_tighten_staff_write_scoping.sql for the full
+--         rationale. Idempotent: safe to re-run after a partial application.
+-- ============================================================================
+
+-- ------------------------------------------------------------
+-- tests — one UPDATE + one DELETE policy, both scoped.
+-- ------------------------------------------------------------
+DROP POLICY IF EXISTS "test_write_auth"     ON public.tests;
+DROP POLICY IF EXISTS "test_delete_auth"    ON public.tests;
+DROP POLICY IF EXISTS "test_update_scoped"  ON public.tests;
+DROP POLICY IF EXISTS "test_delete_scoped"  ON public.tests;
+
+CREATE POLICY "test_update_scoped" ON public.tests FOR UPDATE
+  TO authenticated
+  USING (
+    author_id = (select auth.uid())::text
+    OR (
+      (SELECT p.role FROM public.profiles p
+        WHERE p.id = (select auth.uid())::text) IN ('teacher', 'institution_admin')
+      AND (
+        (institution_id IS NOT NULL AND institution_id =
+          (SELECT p2.institution_id FROM public.profiles p2
+            WHERE p2.id = (select auth.uid())::text))
+        OR (is_public = true AND author_id IS NULL)
+      )
+    )
+  )
+  WITH CHECK (
+    author_id = (select auth.uid())::text
+    OR (
+      (SELECT p.role FROM public.profiles p
+        WHERE p.id = (select auth.uid())::text) IN ('teacher', 'institution_admin')
+      AND (
+        (institution_id IS NOT NULL AND institution_id =
+          (SELECT p2.institution_id FROM public.profiles p2
+            WHERE p2.id = (select auth.uid())::text))
+        OR (is_public = true AND author_id IS NULL)
+      )
+    )
+  );
+
+CREATE POLICY "test_delete_scoped" ON public.tests FOR DELETE
+  TO authenticated
+  USING (
+    author_id = (select auth.uid())::text
+    OR (
+      (SELECT p.role FROM public.profiles p
+        WHERE p.id = (select auth.uid())::text) IN ('teacher', 'institution_admin')
+      AND (
+        (institution_id IS NOT NULL AND institution_id =
+          (SELECT p2.institution_id FROM public.profiles p2
+            WHERE p2.id = (select auth.uid())::text))
+        OR (is_public = true AND author_id IS NULL)
+      )
+    )
+  );
+
+-- ------------------------------------------------------------
+-- questions — author (current author_id, legacy teacher_id) or staff whose
+-- institution owns the parent test. Role-only UPDATE/DELETE policies die here.
+-- ------------------------------------------------------------
+DROP POLICY IF EXISTS "question_update_staff" ON public.questions;
+DROP POLICY IF EXISTS "question_delete_auth" ON public.questions;
+DROP POLICY IF EXISTS "question_delete_staff" ON public.questions;
+
+CREATE POLICY "question_update_scoped" ON public.questions FOR UPDATE
+  TO authenticated
+  USING (
+    COALESCE(author_id, teacher_id) = (select auth.uid())::text
+    OR (
+      (SELECT p.role FROM public.profiles p
+        WHERE p.id = (select auth.uid())::text) IN ('teacher', 'institution_admin')
+      AND test_id IS NOT NULL
+      AND EXISTS (
+        SELECT 1 FROM public.tests t
+        WHERE t.id = questions.test_id
+          AND t.institution_id IS NOT NULL
+          AND t.institution_id =
+            (SELECT p2.institution_id FROM public.profiles p2
+              WHERE p2.id = (select auth.uid())::text)
+      )
+    )
+  )
+  WITH CHECK (
+    COALESCE(author_id, teacher_id) = (select auth.uid())::text
+    OR (
+      (SELECT p.role FROM public.profiles p
+        WHERE p.id = (select auth.uid())::text) IN ('teacher', 'institution_admin')
+      AND test_id IS NOT NULL
+      AND EXISTS (
+        SELECT 1 FROM public.tests t
+        WHERE t.id = questions.test_id
+          AND t.institution_id IS NOT NULL
+          AND t.institution_id =
+            (SELECT p2.institution_id FROM public.profiles p2
+              WHERE p2.id = (select auth.uid())::text)
+      )
+    )
+  );
+
+CREATE POLICY "question_delete_scoped" ON public.questions FOR DELETE
+  TO authenticated
+  USING (
+    COALESCE(author_id, teacher_id) = (select auth.uid())::text
+    OR (
+      (SELECT p.role FROM public.profiles p
+        WHERE p.id = (select auth.uid())::text) IN ('teacher', 'institution_admin')
+      AND test_id IS NOT NULL
+      AND EXISTS (
+        SELECT 1 FROM public.tests t
+        WHERE t.id = questions.test_id
+          AND t.institution_id IS NOT NULL
+          AND t.institution_id =
+            (SELECT p2.institution_id FROM public.profiles p2
+              WHERE p2.id = (select auth.uid())::text)
+      )
+    )
+  );
+
+-- Soft-delete is an UPDATE on questions/tests — the scoped UPDATE policy above
+-- covers it, so `deleteQuestion()` (which flips deleted_at via the base table
+-- when the view path is unavailable) keeps working for the rightful owner.
+
+
+
+-- --------------------------------------------------------------------------
+-- Verification (run by hand in the SQL editor after applying):
+--
+--   SELECT policyname, tablename, cmd FROM pg_policies
+--    WHERE tablename IN ('tests','questions') AND cmd <> 'SELECT'
+--    ORDER BY tablename, cmd;
+--
+-- Expect EXACTLY: questions: question_insert_staff (INSERT),
+-- question_update_scoped, question_delete_scoped; tests: test_insert_auth +
+-- test_insert_own (INSERT), test_update_scoped, test_delete_scoped. No
+-- role-only UPDATE/DELETE rows left anywhere.
+-- --------------------------------------------------------------------------

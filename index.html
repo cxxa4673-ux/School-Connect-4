@@ -35,11 +35,16 @@
     <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="https://school-connect-4-bvtv.vercel.app/" />
 
-    <!-- PWA / Mobile -->
+    <!-- PWA / Mobile — FIX(2026-09-19/N-2): the service worker was registered
+         from day one but there was no web app manifest, so "PWA installable"
+         was never actually true (Chrome needs manifest+SW+icons to offer
+         install). Manifest + PNG icons now live in /public/icons (generated,
+         no external image hosts). -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="School-Connect" />
+    <link rel="manifest" href="/manifest.webmanifest" />
 
     <!-- Social -->
     <meta property="og:site_name" content="School-Connect" />
@@ -53,7 +58,8 @@
 
     <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2338bdf8'><path d='M12 2L1 7l11 5 9-4.09V17h2V7L12 2zm-8.2 8.7L12 14.3l8.2-3.6-2.2 6.7c-.3.9-1.2 1.6-2.2 1.6H8.2c-1 0-1.9-.7-2.2-1.6L3.8 10.7z'/></svg>" />
-    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2338bdf8'><path d='M12 2L1 7l11 5 9-4.09V17h2V7L12 2z'/></svg>" />
+    <!-- iOS ignores SVG touch icons; point at the real 180px PNG instead. -->
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   </head>
   <body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-slate-950">
     <!-- Visible boot state (sibling of #root) so a slow module graph is never a blank page; removed once React mounts -->

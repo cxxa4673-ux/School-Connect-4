@@ -285,7 +285,7 @@ export const ForumView: React.FC = () => {
               <input
                 className={`${inputCls} w-full mt-1`}
                 placeholder="Why does benzaldehyde not reduce Fehling’s solution but formaldehyde does?"
-                value={draft.title}
+                maxLength={120} value={draft.title}
                 onChange={(e) => setDraft({ ...draft, title: e.target.value })}
               />
             </label>
@@ -296,7 +296,7 @@ export const ForumView: React.FC = () => {
                 className={`${inputCls} w-full mt-1`}
                 rows={6}
                 placeholder="I read that aromatic aldehydes are less reactive because of resonance with the ring, but I can’t reconcile that with Tollens working on benzaldehyde…"
-                value={draft.body}
+                maxLength={5000} value={draft.body}
                 onChange={(e) => setDraft({ ...draft, body: e.target.value })}
               />
             </label>
@@ -312,7 +312,7 @@ export const ForumView: React.FC = () => {
               </label>
               <label className="block">
                 <span className="text-[11px] uppercase tracking-wide text-slate-400 font-bold">Tags (comma separated)</span>
-                <input className={`${inputCls} w-full mt-1`} placeholder="organic, aldehydes, neet" value={draft.tags} onChange={(e) => setDraft({ ...draft, tags: e.target.value })} />
+                <input className={`${inputCls} w-full mt-1`} placeholder="organic, aldehydes, neet" maxLength={120} value={draft.tags} onChange={(e) => setDraft({ ...draft, tags: e.target.value })} />
               </label>
             </div>
 
@@ -486,7 +486,7 @@ export const ForumView: React.FC = () => {
                       className={`${inputCls} w-full flex-1`}
                       rows={3}
                       placeholder={currentUser.id ? 'Write an answer — cite the NCERT page or the formula you used.' : 'Sign in to answer'}
-                      value={replyText}
+                      maxLength={2000} value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
                     />
                     <button
