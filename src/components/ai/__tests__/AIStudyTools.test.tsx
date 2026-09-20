@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
@@ -98,6 +98,55 @@ describe('AIStudyTools', () => {
     expect(options).toContain('__add_new__');
   });
 
+  it('starts in Auto, permits manual selection, and resets to Auto after a refresh', () => {
+    const view = render(<AIStudyTools />);
+    const subject = screen.getByLabelText('Subject') as HTMLSelectElement;
+    expect(subject.value).toBe('');
+    fireEvent.change(subject, { target: { value: 'Chemistry' } });
+    expect(subject.value).toBe('Chemistry');
+    fireEvent.change(subject, { target: { value: '' } });
+    expect(subject.value).toBe('');
+    fireEvent.change(subject, { target: { value: 'Physics' } });
+    view.unmount();
+    render(<AIStudyTools />);
+    expect((screen.getByLabelText('Subject') as HTMLSelectElement).value).toBe('');
+  });
+
+  it.each([
+    ['explain', 'Explain', 'What is photosynthesis?', 'Biology'],
+    ['solve', 'Step-by-Step Solve', 'Solve 2x + 4 = 10', 'Mathematics'],
+  ])('generates %s without forcing Physics and displays the detected subject', async (task, label, topic, subject) => {
+    runStudyTool.mockResolvedValue({ task, kind: 'text', subject, text: '## Worked answer\nHere is the explanation.' });
+    render(<AIStudyTools />);
+    if (task === 'solve') fireEvent.click(screen.getByRole('button', { name: /Step-by-Step Solve/ }));
+    fireEvent.change(screen.getByLabelText('Topic / Question'), { target: { value: topic } });
+    fireEvent.click(screen.getByRole('button', { name: `Generate ${label}` }));
+    await screen.findByText('Worked answer');
+    expect(runStudyTool).toHaveBeenCalledWith(
+      expect.objectContaining({ task, topic, subject: '' }), expect.anything()
+    );
+    expect(screen.getAllByText(subject).some((node) => node.tagName === 'SPAN')).toBe(true);
+    // Detection is not made sticky: the next question can be a different subject.
+    expect((screen.getByLabelText('Subject') as HTMLSelectElement).value).toBe('');
+  });
+
+  it('switching from Explain to Solve cancels a pending request and ignores its late answer', async () => {
+    let finishOld!: (value: unknown) => void;
+    runStudyTool.mockImplementationOnce(() => new Promise((resolve) => { finishOld = resolve; }));
+    render(<AIStudyTools />);
+    fireEvent.change(screen.getByLabelText('Topic / Question'), { target: { value: 'Solve 2x = 6' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Generate Explain' }));
+    const oldSignal = runStudyTool.mock.calls[0][1].signal as AbortSignal;
+    fireEvent.click(screen.getByRole('button', { name: /Step-by-Step Solve/ }));
+    expect(oldSignal.aborted).toBe(true);
+    runStudyTool.mockResolvedValueOnce({ task: 'solve', kind: 'text', subject: 'Mathematics', text: '## Solution\nx = 3' });
+    fireEvent.click(screen.getByRole('button', { name: 'Generate Step-by-Step Solve' }));
+    await screen.findByText('Solution');
+    await act(async () => finishOld({ task: 'explain', kind: 'text', text: 'Stale explanation' }));
+    expect(screen.queryByText('Stale explanation')).toBeNull();
+    expect(screen.getByText('Solution')).toBeTruthy();
+  });
+
   it('builds the level list from the student’s class and exam', () => {
     render(<AIStudyTools />);
     const select = screen.getByLabelText('Level / Class') as HTMLSelectElement;
@@ -148,6 +197,7 @@ describe('AIStudyTools', () => {
     });
 
     render(<AIStudyTools />);
+    fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'Physics' } });
     fireEvent.change(screen.getByLabelText('Topic / Question'), { target: { value: 'What is torque?' } });
     fireEvent.click(screen.getByRole('button', { name: /Generate Explain/i }));
 
