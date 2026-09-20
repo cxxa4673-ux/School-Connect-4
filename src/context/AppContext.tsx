@@ -4614,6 +4614,34 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return true;
   };
 
+  // Backend-less deployments: pull the bundled papers (JEE Main PYQ, NEET) into
+  // this device once per session so the Test Series / PYQ Explorer are not
+  // empty. The server only answers this route when it has no Supabase.
+  const localSeedDoneRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!isAuthenticated || !currentUser?.id || getStorageModeFromConfig() !== 'local') return;
+    if (typeof fetch !== 'function' || localSeedDoneRef.current === currentUser.id) return;
+    localSeedDoneRef.current = currentUser.id;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/question-banks/local-seed');
+        if (!res.ok) return;
+        const data = (await res.json()) as { ok?: boolean; tests?: Test[]; questions?: Question[] };
+        const tests = Array.isArray(data?.tests) ? data.tests.filter((t) => t && typeof t.id === 'string' && Array.isArray(t.questions)) : [];
+        const questions = Array.isArray(data?.questions) ? data.questions.filter((q) => q && typeof q.id === 'string' && typeof q.questionText === 'string') : [];
+        if (cancelled || data?.ok !== true || (!tests.length && !questions.length)) return;
+        importQuestionBank({ tests, questions });
+      } catch {
+        /* offline or not a backend-less deployment — nothing to seed */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, currentUser?.id]);
+
   const importQuestionBank = (payload: { tests: Test[]; questions: Question[] }) => {
     const incomingTests = Array.isArray(payload?.tests) ? payload.tests : [];
     const incomingQuestions = Array.isArray(payload?.questions) ? payload.questions : [];

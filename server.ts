@@ -666,7 +666,7 @@ function makeLimiter(
 const submitLimiter = makeLimiter('rl:submit', 60 * 1000, 30, 'Too many submissions. Please wait a minute and retry.');
 const pyqCheckLimiter = makeLimiter('rl:pyq', 60 * 1000, 60, 'Too many answer checks. Please wait a minute and retry.');
 // Question-bank installs write ~500 rows each; a handful per minute is plenty.
-const bankInstallLimiter = makeLimiter('rl:bankinstall', 60 * 1000, 6, 'Too many install requests. Please wait a minute and retry.');
+const bankInstallLimiter = makeLimiter('rl:bankinstall', 60 * 1000, 30, 'Too many requests. Please wait a minute and retry.');
 // H4 — parent-link endpoints.
 const parentLinkLimiter = makeLimiter('rl:plink', 60 * 1000, 20, 'Too many link requests. Please wait a minute and retry.');
 const institutionLimiter = makeLimiter('rl:inst', 60 * 1000, 30, 'Too many institution updates. Please wait a minute and retry.');
@@ -6108,6 +6108,27 @@ app.post('/api/pyq/check', requireAppAuth, pyqCheckLimiter, async (req: Request,
 // a paper published by an independent teacher. Installing twice is a no-op
 // refresh (ON CONFLICT (id) DO UPDATE).
 // ---------------------------------------------------------------------------
+// Backend-less (local/demo) deployments: the browser is the only store, so the
+// bundled papers are handed to every signed-in device at boot — the same
+// content a Supabase site gets after an admin clicks Install once. Disabled the
+// moment Supabase auth is configured (the answer key then stays server-side).
+app.get('/api/question-banks/local-seed', bankInstallLimiter, (_req: Request, res: Response) => {
+  if (!localAuthEnabled()) {
+    return res.status(404).json({ ok: false, code: 'NOT_AVAILABLE', message: 'Not available on this deployment.' });
+  }
+  const tests: unknown[] = [];
+  const questions: unknown[] = [];
+  for (const summary of listQuestionBanks()) {
+    const bank = getQuestionBank(summary.id);
+    if (!bank) continue;
+    const payload = bankAsClientPayload(bank);
+    tests.push(...payload.tests);
+    questions.push(...payload.questions);
+  }
+  res.setHeader('Cache-Control', 'private, max-age=300');
+  res.json({ ok: true, mode: 'local', tests, questions });
+});
+
 app.get('/api/question-banks', requireAppAuth, async (req: Request, res: Response) => {
   try {
     const banks = listQuestionBanks();

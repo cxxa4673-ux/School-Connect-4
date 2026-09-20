@@ -336,10 +336,12 @@ export const StudentMarketplaceView: React.FC = () => {
                   <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                     {item.tag}
                   </span>
-                  <span className="flex items-center gap-1 text-[11px] text-slate-400">
-                    <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                    {item.rating}
-                  </span>
+                  {Number(item.rating) > 0 && (
+                    <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                      <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                      {item.rating}
+                    </span>
+                  )}
                 </div>
 
                 <div className="mt-3 flex items-center justify-between">
@@ -347,7 +349,7 @@ export const StudentMarketplaceView: React.FC = () => {
                     <span className="text-[11px] text-slate-300 truncate">by {item.authorName}</span>
                   </div>
                   <span className="text-[11px] text-slate-500 shrink-0">
-                    {item.downloads} downloads
+                    {Number(item.downloads) > 0 ? `${item.downloads} downloads` : 'New'}
                   </span>
                 </div>
 
@@ -486,7 +488,7 @@ export const StudentMarketplaceView: React.FC = () => {
             <footer className="p-4 border-t border-slate-800 bg-slate-950/70 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-xs text-slate-400">
                 <Library className="w-4 h-4" />
-                {alreadyOwned(selectedItem) ? 'Saved in My Library' : `${selectedItem.downloads} learners accessed this`}
+                {alreadyOwned(selectedItem) ? 'Saved in My Library' : Number(selectedItem.downloads) > 0 ? `${selectedItem.downloads} learners accessed this` : 'Newly added resource'}
               </div>
               <div className="flex items-center gap-2 ml-auto">
                 {selectedItem.url && isSafeExternalUrl(selectedItem.url) && (isFree(selectedItem) || alreadyOwned(selectedItem)) && (
