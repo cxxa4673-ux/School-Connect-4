@@ -3,15 +3,18 @@ export type UserRole = 'student' | 'parent' | 'teacher' | 'institution_admin';
 export type AccountType = 'independent' | 'institution';
 
 export type ExamType =
+  | 'Boards'
   | 'JEE Main'
   | 'JEE Advanced'
   | 'NEET UG'
+  | 'CUET UG'
   | 'SSC CGL'
   | 'UPSC CSE'
   | 'CBSE Class 12'
   | 'CBSE Class 11'
   | 'CBSE Class 10'
-  | 'NDA / CDS';
+  | 'NDA / CDS'
+  | 'Other';
 
 export type SubjectName = 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology';
 
@@ -29,6 +32,54 @@ export interface ChildLinkRequest {
   childName?: string; // parent side: stamped on accept so the parent sees WHO linked
   requestedAt?: string;
   status?: 'pending' | 'accepted' | 'rejected';
+}
+
+/**
+ * A pending institution↔student affiliation. Used BOTH directions:
+ *
+ *  • Student → institution ("join request"): the student files it from their
+ *    profile; it stays `pending` on the institution's `joinRequests` list
+ *    until an admin approves or rejects it. Nothing is linked before that.
+ *  • Institution → student ("enrollment invite"): an admin invites a student
+ *    by School-Connect ID; it stays `pending` on the student's
+ *    `incomingInstitutionInvites` list until the student accepts or declines.
+ *
+ * Only the snapshot fields needed to RENDER the decision are carried here —
+ * scores, attempts, chats and syllabus progress are deliberately NOT part of
+ * a pending request (they only become visible after approval).
+ */
+export interface InstitutionLinkRequest {
+  id: string;
+  /** Student snapshot (identity + academic fit, nothing more). */
+  studentId?: string; // student's account uid
+  studentName?: string;
+  studentSchoolConnectId?: string;
+  studentClass?: string; // e.g. "Class 12"
+  studentTargetExam?: ExamType;
+  studentCity?: string;
+  studentAttemptYear?: string;
+  studentAttemptStatus?: string;
+  studentMemberSince?: string;
+  studentMaskedEmail?: string;
+  institutionBatchCount?: number;
+  institutionStudentCount?: number;
+  studentAvatar?: string;
+  /** Free-text note the student attaches to a join request (~140 chars). */
+  studentNote?: string;
+  /** Institution side. */
+  institutionId?: string; // join key stamped on approval (institution.id)
+  institutionCode?: string; // SC-INS-xxxx
+  institutionName?: string;
+  institutionCity?: string;
+  institutionType?: string;
+  adminId?: string; // inviting admin's uid (invite direction)
+  adminName?: string;
+  /** Batch chosen by the admin (invite) or at approval time (join request). */
+  batchId?: string;
+  batchName?: string;
+  requestedAt?: string;
+  decidedAt?: string;
+  status?: 'pending' | 'approved' | 'rejected' | 'cancelled';
 }
 
 export interface UserProfile {
@@ -59,7 +110,8 @@ export interface UserProfile {
   department?: string;
   designation?: string;
   availability?: string;
-  attemptYear?: string; // e.g. "1st attempt" / "Dropper"
+  attemptYear?: string; // Target exam year, e.g. "2027"
+  attemptStatus?: string; // Optional: First attempt / Repeat attempt / Dropper
   relationship?: ParentRelationship;
   notificationPrefs?: Record<string, boolean>;
   purchasedItems?: string[]; // marketplace item ids a student bought
@@ -67,6 +119,14 @@ export interface UserProfile {
   profileHydrationPending?: boolean;
   sentChildRequests?: ChildLinkRequest[]; // parent → child
   incomingChildRequests?: ChildLinkRequest[]; // student side: parents who asked to link
+  /**
+   * Student → institution join request the student filed, still waiting for an
+   * admin's decision. `null`/absent means no pending request. A `rejected`
+   * status survives until the student dismisses it, so the UI can say so.
+   */
+  sentInstitutionRequest?: InstitutionLinkRequest | null;
+  /** Institution → student enrollment invites waiting for THIS student's call. */
+  incomingInstitutionInvites?: InstitutionLinkRequest[];
 }
 
 export interface Institution {
@@ -96,6 +156,18 @@ export interface Institution {
    * name, so a real institution's Faculty tab rendered empty).
    */
   enrolledTeachers?: EnrolledTeacher[];
+  /**
+   * Student → institution join requests waiting for this admin's decision.
+   * Rendered in the Campus console's "Join Requests" panel; a request only
+   * becomes a roster row when an admin approves it here.
+   */
+  joinRequests?: InstitutionLinkRequest[];
+  /**
+   * Institution → student enrollment invites this admin has sent, kept until
+   * the student accepts/declines so the console can show their status and let
+   * the admin withdraw one.
+   */
+  pendingInvites?: InstitutionLinkRequest[];
 }
 
 /** One row of an institution's faculty roster. */

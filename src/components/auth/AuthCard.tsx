@@ -1,3 +1,4 @@
+import { ExamTrackPicker } from './ExamTrackPicker';
 import React, { useEffect, useState } from 'react';
 import {
   Building2,
@@ -59,7 +60,6 @@ const ROLES: { value: UserRole; label: string }[] = [
   { value: 'teacher', label: 'Teacher' },
 ];
 
-const EXAMS: ExamType[] = ['JEE Main', 'JEE Advanced', 'NEET UG', 'CBSE Class 12'];
 
 /** What is the user typing — an email, a mobile number, or not enough yet? */
 function detectKind(raw: string): Kind {
@@ -596,19 +596,7 @@ export const AuthCard: React.FC = () => {
               {/* Exam (students) */}
               {entryType === 'independent' && role === 'student' && (
                 <div>
-                  <select
-                    aria-label="Target exam"
-                    value={targetExam}
-                    onChange={(e) => setTargetExam(e.target.value as ExamType)}
-                    className="w-full bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
-                  >
-                    {EXAMS.map((ex) => (
-                      <option key={ex} value={ex}>
-                        {ex}
-                        {ex === 'JEE Main' ? ' (Engineering)' : ''}
-                      </option>
-                    ))}
-                  </select>
+<ExamTrackPicker value={targetExam} onChange={setTargetExam} />
                 </div>
               )}
             </>

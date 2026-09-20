@@ -171,8 +171,10 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'linkedChildIds', 'bio', 'qualifications', 'rating', 'totalRatings',
     'bloodGroup', 'phone', 'city', 'createdAt', 'enrolledBatches',
     'subject', 'subjects', 'experience', 'department', 'designation',
-    'availability', 'attemptYear', 'relationship', 'notificationPrefs',
+    'availability', 'attemptYear', 'attemptStatus', 'relationship', 'notificationPrefs',
     'purchasedItems', 'sentChildRequests', 'incomingChildRequests',
+    // Institution↔student approval flows (mirrors the child-link columns).
+    'sentInstitutionRequest', 'incomingInstitutionInvites',
   ],
   tests: [
     'id', 'title', 'durationMinutes', 'totalMarks', 'targetExam', 'testType',
@@ -236,7 +238,7 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'id', 'name', 'type', 'schoolConnectId', 'logo', 'banner', 'city',
     'contactEmail', 'contactPhone', 'totalStudents', 'totalTeachers',
     'establishedYear', 'batches', 'teachers', 'enrolledStudents',
-    'enrolledTeachers', 'createdAt',
+    'enrolledTeachers', 'joinRequests', 'pendingInvites', 'createdAt',
   ],
   studentSyllabusRecords: [
     'id', 'studentId', 'institutionId', 'studentName', 'schoolConnectId', 'avatar',
@@ -421,6 +423,11 @@ function rowToDb<RowType extends Record<string, unknown>>(
   const dropped = unsupportedColumns.get(TABLE_MAP[collection]);
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(row)) {
+    // Request queues are service-owned. A stale open tab must never upsert
+    // an old queue over another user's decision.
+    if (collection === 'currentUser' && ['sentInstitutionRequest', 'incomingInstitutionInvites'].includes(key)) continue;
+    if (collection === 'currentUser' && row.role === 'student' && ['institutionId', 'institutionName', 'enrolledBatches'].includes(key)) continue;
+    if (collection === 'institution' && ['joinRequests', 'pendingInvites'].includes(key)) continue;
     const snake = toSnake(key);
     // A column the live schema does not have is skipped — see
     // `unsupportedColumns`. Sending it would reject the ENTIRE batch.
