@@ -67,7 +67,8 @@ export const PublicInstitutesView: React.FC = () => {
         .join(' ')}`.toLowerCase();
       return hay.includes(q);
     })
-    .sort((a, b) => a.name.localeCompare(b.name));
+    // Featured institutes pin to the top (platform admin sets them), then A-Z.
+    .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.name.localeCompare(b.name));
 
   return (
     <div className="max-w-6xl mx-auto w-full">
@@ -188,6 +189,11 @@ export const PublicInstitutesView: React.FC = () => {
                       <h3 className="font-bold text-slate-100 text-sm flex items-center gap-1.5">
                         <span className="truncate">{l.name}</span>
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
+                        {l.featured && (
+                          <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/40 flex-shrink-0">
+                            ⭐ FEATURED
+                          </span>
+                        )}
                       </h3>
                       <p className="text-xs text-slate-400 mt-0.5 truncate">
                         {locationLine([l.city, l.district, l.state])}

@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
+import { fetchSharedMarketplace } from '../../services/marketplaceService';
 
 type CollectionFilter = 'All Resources' | 'Guides' | 'Notes' | 'Concept Maps' | 'Formula Sheets' | 'Practice';
 type SubjectFilter = 'All Subjects' | SubjectName;
@@ -48,13 +49,36 @@ export const StudentMarketplaceView: React.FC = () => {
   const [purchaseDone, setPurchaseDone] = useState<ResourceItem | null>(null);
 
   const purchased = currentUser.purchasedItems || [];
-  // Editorial resources are shared curriculum content. Merge rather than seed
-  // them into user state, so real accounts get the repository without uploading
-  // fake marketplace rows under their own uid.
+  // REAL marketplace read path: bundled editorial items + apni listings ke
+  // alawa ab SERVER se shared rows bhi — platform ka audience-'all' content
+  // (Official) aur apne institute ke teachers ka content. Server hi scoping
+  // karta hai; client sirf merge + dedupe karta hai (own > shared > bundled).
+  const [sharedItems, setSharedItems] = useState<ResourceItem[]>([]);
+  React.useEffect(() => {
+    let alive = true;
+    void (async () => {
+      const res = await fetchSharedMarketplace(currentUser as unknown as Record<string, unknown>);
+      if (alive && res.ok && res.items) setSharedItems(res.items);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [currentUser.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const allItems = useMemo(() => {
-    const authoredIds = new Set(marketplaceItems.map((item) => item.id));
-    return [...STUDY_REPOSITORY_ITEMS.filter((item) => !authoredIds.has(item.id)), ...marketplaceItems];
-  }, [marketplaceItems]);
+    const seen = new Set<string>();
+    const merged: ResourceItem[] = [];
+    const push = (list: ResourceItem[]) => {
+      for (const item of list) {
+        if (seen.has(item.id)) continue;
+        seen.add(item.id);
+        merged.push(item);
+      }
+    };
+    push(marketplaceItems);
+    push(sharedItems);
+    push(STUDY_REPOSITORY_ITEMS);
+    return merged;
+  }, [marketplaceItems, sharedItems]);
   const libraryItems = useMemo(
     () => allItems.filter((item) => purchased.includes(item.id)),
     [allItems, purchased]
@@ -211,7 +235,10 @@ export const StudentMarketplaceView: React.FC = () => {
                 >
                   {item.title}
                 </button>
-                <p className="mt-1 text-[11px] text-slate-400">by {item.authorName} • {item.tag}</p>
+                <p className="mt-1 text-[11px] text-slate-400">
+                  by {item.authorName} • {item.tag}
+                  {item.isOfficial && <span className="ml-1.5 text-indigo-300 font-semibold">✓ Official</span>}
+                </p>
                 <div className="mt-auto pt-4">
                   <button
                     type="button"
@@ -336,6 +363,11 @@ export const StudentMarketplaceView: React.FC = () => {
                   <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                     {item.tag}
                   </span>
+                  {item.isOfficial && (
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/40 inline-flex items-center gap-1">
+                      <BadgeCheck className="w-3 h-3" /> Official
+                    </span>
+                  )}
                   <span className="flex items-center gap-1 text-[11px] text-slate-400">
                     <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
                     {item.rating}
@@ -413,6 +445,11 @@ export const StudentMarketplaceView: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
                   <span className="text-emerald-300">{selectedItem.contentType}</span>
                   {selectedItem.subject && <span className="text-blue-300">{selectedItem.subject}</span>}
+                  {selectedItem.isOfficial && (
+                    <span className="rounded bg-indigo-500/15 border border-indigo-500/40 px-1.5 py-0.5 text-indigo-300 inline-flex items-center gap-1">
+                      <BadgeCheck className="w-3 h-3" /> Official
+                    </span>
+                  )}
                   {selectedItem.isBundled && (
                     <span className="rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-slate-300">Included resource</span>
                   )}

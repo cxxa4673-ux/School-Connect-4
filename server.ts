@@ -1,4 +1,5 @@
 import { registerInstitutionLinks } from './src/server/institutionLinks';
+import { registerPlatformContent } from './src/server/platformContent';
 import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
 import express, { Request, Response, NextFunction } from 'express';
 import path from 'path';
@@ -5530,6 +5531,11 @@ const isPlatformAdminEmail = (email: unknown): boolean => {
   return allowed.includes(email.trim().toLowerCase());
 };
 
+// Platform content: official question bank / tests / notes + analytics
+// (ExamGoal-model — the PLATFORM itself authors content for every student,
+// independent candidates included).
+registerPlatformContent(app, requireAppAuth, institutionLimiter, getSupabaseRest, isPlatformAdminEmail);
+
 const sessionUser = (req: Request): { id: string; email: string } => {
   const u = (req as Request & { user?: { id?: string; email?: string } }).user;
   return { id: String(u?.id || ''), email: String(u?.email || '') };
@@ -5560,6 +5566,7 @@ const publicListingFromRow = (row: Record<string, unknown>) => {
     listingNote: row.listing_note ? String(row.listing_note) : undefined,
     listingSubmittedAt: row.listing_submitted_at ? String(row.listing_submitted_at) : undefined,
     listingReviewedAt: row.listing_reviewed_at ? String(row.listing_reviewed_at) : undefined,
+    featured: row.featured === true,
     contactEmail: row.contact_email ? String(row.contact_email) : undefined, // admin console only
     batches: batches.map((b) => ({
       id: String(b.id || ''),
@@ -5602,7 +5609,7 @@ app.get('/api/platform-admin/listings', requireAppAuth, async (req: Request, res
   const { data, error } = await supabase
     .from('institution_profile')
     .select(LISTING_COLUMNS)
-    .in('listing_status', ['pending', 'approved', 'rejected'])
+    .in('listing_status', ['pending', 'approved', 'rejected', 'off'])
     .order('listing_submitted_at', { ascending: true, nullsFirst: false });
   if (error) {
     // A deployment that has not applied migration 032 yet reports the missing
@@ -5636,21 +5643,24 @@ app.post('/api/platform-admin/listings/review', requireAppAuth, parentLinkLimite
   }
   const institutionId = sanitizeString(req.body?.institutionId, 120);
   const approve = req.body?.approve === true;
+  const revoke = req.body?.revoke === true; // manual badge withdrawal (admin ka direct control)
   const note = sanitizeString(req.body?.note, 400);
   if (!institutionId) return res.status(400).json({ ok: false, code: 'BAD_REQUEST', error: 'institutionId is required.' });
-  if (!approve && !note) {
+  if (!approve && !revoke && !note) {
     return res.status(400).json({ ok: false, code: 'NOTE_REQUIRED', error: 'Write a short reason so the institute can fix the listing.' });
   }
+  const nextStatus = revoke ? 'off' : approve ? 'approved' : 'rejected';
   const { error } = await supabase
     .from('institution_profile')
     .update({
-      listing_status: approve ? 'approved' : 'rejected',
+      listing_status: nextStatus,
+      ...(revoke ? { featured: false } : {}),
       listing_note: note || null,
       listing_reviewed_at: new Date().toISOString(),
     })
     .eq('id', institutionId);
   if (error) return res.status(500).json({ ok: false, code: 'DB_ERROR', error: 'Could not save the review.' });
-  res.json({ ok: true, status: approve ? 'approved' : 'rejected' });
+  res.json({ ok: true, status: nextStatus });
 });
 
 /** GET /api/institutions/public — approved institutes, no session needed. */
@@ -5667,6 +5677,7 @@ app.get('/api/institutions/public', directoryLimiter, async (req: Request, res: 
     .from('institution_profile')
     .select(LISTING_COLUMNS)
     .eq('listing_status', 'approved')
+    .order('featured', { ascending: false })
     .order('listing_reviewed_at', { ascending: false });
   if (error) {
     if (/does not exist/i.test(String(error.message))) {
@@ -5981,6 +5992,120 @@ app.post('/api/institution-review', requireAppAuth, institutionLimiter, async (r
     return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not save the review.' });
   }
   res.json({ ok: true, message: 'Review save ho gaya. Shukriya!' });
+});
+
+// GET /api/marketplace/shared — the REAL marketplace read path. Students currently
+// only see bundled editorial items + their own rows; this endpoint returns the
+// shared rows they should ALSO see:
+//   • audience 'all'          → platform-published (incl. Official) — everyone
+//   • audience 'institution'  → teacher-published, only viewers of that school
+// Rows map snake_case DB columns back to the app's camelCase ResourceItem.
+// Personal rows (own listings) stay client-side; the client dedupes by id.
+app.get('/api/marketplace/shared', requireAppAuth, pyqCheckLimiter, async (req: Request, res: Response) => {
+  const supabase = getSupabaseRest();
+  if (!supabase) return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', error: 'Marketplace abhi available nahi hai.' });
+  const { id: viewerId } = sessionUser(req);
+  // Viewer ki institute (ho to teacher items tak falaaenge) — 'indep' =
+  // independent candidate, unhe sirf audience 'all' waale rows milte hain.
+  let instId = '';
+  if (viewerId) {
+    const { data: prof } = await supabase.from('profiles').select('institution_id').eq('id', viewerId).maybeSingle();
+    const raw = (prof as Record<string, unknown> | null)?.institution_id;
+    if (raw !== null && raw !== undefined && String(raw).trim() && String(raw) !== 'indep') instId = String(raw);
+  }
+  const PAGE = 300;
+  const fetchPage = async (audience: 'all' | 'institution') => {
+    let q = supabase
+      .from('marketplace_items')
+      .select('id,title,tag,price,downloads,rating,author_name,author_id,created_at,content_type,url,description,topics,sections,subject,audience,institution_id,is_official,featured')
+      .eq('audience', audience)
+      .is('deleted_at', null)
+      .order('created_at', { ascending: false })
+      .limit(PAGE);
+    if (audience === 'institution' && instId) q = q.eq('institution_id', instId);
+    const { data, error } = await q;
+    if (error) throw new Error('read failed');
+    return ((data as unknown[]) || []) as Record<string, unknown>[];
+  };
+  try {
+    const [allRows, instRows] = await Promise.all([fetchPage('all'), instId ? fetchPage('institution') : Promise.resolve([] as Record<string, unknown>[])]);
+
+    const mapItem = (row: Record<string, unknown>) => ({
+      id: String(row.id || ''),
+      title: String(row.title || ''),
+      tag: String(row.tag || ''),
+      price: String(row.price ?? ''),
+      downloads: Number(row.downloads) || 0,
+      rating: Number(row.rating) || 0,
+      authorName: String(row.author_name || ''),
+      authorId: String(row.author_id || ''),
+      createdAt: String(row.created_at || ''),
+      contentType: String(row.content_type || 'Notes'),
+      url: row.url ? String(row.url) : undefined,
+      description: row.description ? String(row.description) : undefined,
+      topics: Array.isArray(row.topics) ? (row.topics as unknown[]).map(String) : [],
+      sections: Array.isArray(row.sections) ? (row.sections as Record<string, unknown>[]) : [],
+      subject: row.subject ? String(row.subject) : undefined,
+      audience: String(row.audience || 'all') as 'all' | 'institution',
+      institutionId: String(row.institution_id || '') || undefined,
+      isOfficial: row.is_official === true,
+      featured: row.featured === true,
+    });
+    const items = [...allRows, ...instRows].map(mapItem);
+    res.json({ ok: true, items, scoped: Boolean(instId) });
+  } catch {
+    res.status(500).json({ ok: false, code: 'DB_ERROR', error: 'Marketplace load nahi hua.' });
+  }
+});
+
+// GET /api/tests/:testId/option-stats — ExamGoal-style "kitne % logo ne kaunsa
+// option chuna" during test review. AGGREGATE only: per-question per-option
+// counts across all attempts of this paper. No user ids ever leave the server,
+// so any signed-in user may read the distribution of a paper they sat.
+app.get('/api/tests/:testId/option-stats', requireAppAuth, pyqCheckLimiter, async (req: Request, res: Response) => {
+  const supabase = getSupabaseRest();
+  if (!supabase) return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', error: 'Stats abhi available nahi hain.' });
+  const testId = sanitizeString(req.params?.testId, 160);
+  if (!testId) return res.status(400).json({ ok: false, code: 'BAD_REQUEST', error: 'testId chahiye.' });
+  const { data, error } = await supabase
+    .from('test_attempts')
+    .select('question_responses')
+    .eq('test_id', testId)
+    .limit(5000);
+  if (error) return res.status(500).json({ ok: false, code: 'DB_ERROR', error: 'Stats load nahi hue.' });
+  const distribution: Record<string, Record<string, number>> = {};
+  let attempts = 0;
+  ((data as unknown[]) || []).forEach((r) => {
+    const responses = (r as Record<string, unknown>).question_responses as Record<string, Record<string, unknown>> | null;
+    if (!responses || typeof responses !== 'object') return;
+    attempts++;
+    Object.entries(responses).forEach(([qid, resp]) => {
+      if (!resp || typeof resp !== 'object') return;
+      const chosen = resp.selectedOption;
+      if (chosen === undefined || chosen === null) return;
+      const key = String(chosen);
+      distribution[qid] = distribution[qid] || {};
+      distribution[qid][key] = (distribution[qid][key] || 0) + 1;
+    });
+  });
+  res.json({ ok: true, attempts, distribution });
+});
+
+// POST /api/platform-admin/listings/feature — pin/unpin an institute at the
+// top of the public directory (a VERIFIED listing ke saath hi matlab rakhta hai).
+app.post('/api/platform-admin/listings/feature', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  const { email } = sessionUser(req);
+  if (!isPlatformAdminEmail(email)) {
+    return res.status(403).json({ ok: false, code: 'NOT_PLATFORM_ADMIN', error: 'Sirf platform admin ye kar sakta hai.' });
+  }
+  const supabase = getSupabaseRest();
+  if (!supabase) return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', error: 'Backend available nahi hai.' });
+  const institutionId = sanitizeString(req.body?.institutionId, 120);
+  const featured = req.body?.featured === true;
+  if (!institutionId) return res.status(400).json({ ok: false, code: 'BAD_REQUEST', error: 'institutionId chahiye.' });
+  const { error } = await supabase.from('institution_profile').update({ featured }).eq('id', institutionId);
+  if (error) return res.status(500).json({ ok: false, code: 'DB_ERROR', error: 'Feature toggle fail hua.' });
+  res.json({ ok: true, featured });
 });
 
 app.post('/api/institution/enroll', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {

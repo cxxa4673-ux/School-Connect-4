@@ -7,17 +7,36 @@
  * nobody else, and even if someone forged their way in, every endpoint here
  * re-verifies the capability server-side and answers 403.
  *
- * Today: the Go-Live review queue (Institute Discovery). Deliberately honest —
- * a missing env var, a missing migration or an empty queue are three different
- * screens, never collapsed into one fake "all clear".
+ * Tabs: 📥 Approvals (Go-Live review queue) · 📚 Question Bank · 🧪 Test
+ * Composer · 📖 Notes Publisher · 🏷️ Badges & Featured · 📊 Analytics.
+ * Deliberately honest — a missing env var, a missing migration or an empty
+ * queue are three different screens, never collapsed into one fake
+ * "all clear".
  */
 import React from 'react';
-import { ShieldCheck, RefreshCw, Check, X, MapPin, Phone, CalendarDays } from 'lucide-react';
+import { ShieldCheck, RefreshCw, Check, X, MapPin, Phone, CalendarDays, Inbox, BookOpen, FlaskConical, BookMarked, Tags, BarChart3 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '../../services/discoveryService';
+import { AdminQuestionBankPanel } from './AdminQuestionBankPanel';
+import { AdminTestComposerPanel } from './AdminTestComposerPanel';
+import { AdminNotesPublisherPanel } from './AdminNotesPublisherPanel';
+import { AdminBadgesPanel } from './AdminBadgesPanel';
+import { AdminAnalyticsPanel } from './AdminAnalyticsPanel';
 
-export const AdminConsoleView: React.FC = () => {
-  const { platformAdmin, currentUser } = useApp();
+type TabId = 'approvals' | 'bank' | 'composer' | 'notes' | 'badges' | 'analytics';
+
+const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
+  { id: 'approvals', label: 'Approvals', icon: <Inbox className="w-3.5 h-3.5" /> },
+  { id: 'bank', label: 'Question Bank', icon: <BookOpen className="w-3.5 h-3.5" /> },
+  { id: 'composer', label: 'Test Composer', icon: <FlaskConical className="w-3.5 h-3.5" /> },
+  { id: 'notes', label: 'Notes Publisher', icon: <BookMarked className="w-3.5 h-3.5" /> },
+  { id: 'badges', label: 'Badges & Featured', icon: <Tags className="w-3.5 h-3.5" /> },
+  { id: 'analytics', label: 'Analytics', icon: <BarChart3 className="w-3.5 h-3.5" /> },
+];
+
+/** 📥 Approvals — institute listing review queue (Go-Live gate). */
+const AdminApprovalsPanel: React.FC = () => {
+  const { currentUser } = useApp();
   const [rows, setRows] = React.useState<AdminListingRow[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState('');
@@ -41,9 +60,8 @@ export const AdminConsoleView: React.FC = () => {
   }, [currentUser.id, currentUser.email, currentUser.role]);
 
   React.useEffect(() => {
-    if (platformAdmin) load();
-    else setLoading(false);
-  }, [platformAdmin, load]);
+    load();
+  }, [load]);
 
   const decide = async (row: AdminListingRow, approve: boolean) => {
     if (!approve && note.trim().length < 3 && noteFor === row.id) {
@@ -66,18 +84,6 @@ export const AdminConsoleView: React.FC = () => {
       setFlash(res.message || 'Action fail hua.');
     }
   };
-
-  if (!platformAdmin) {
-    return (
-      <div className="max-w-lg mx-auto text-center py-12">
-        <ShieldCheck className="w-10 h-10 text-slate-600 mx-auto mb-3" />
-        <h2 className="font-bold text-slate-200">Ye console sirf platform admin ke liye hai</h2>
-        <p className="text-sm text-slate-400 mt-1">
-          Is account ke paas platform-admin ki permission nahi hai. Aapka idhar kaam nahi banta.
-        </p>
-      </div>
-    );
-  }
 
   const pending = rows.filter((r) => r.listingStatus === 'pending');
   const approved = rows.filter((r) => r.listingStatus === 'approved');
@@ -177,14 +183,9 @@ export const AdminConsoleView: React.FC = () => {
   );
 
   return (
-    <div className="max-w-5xl mx-auto w-full">
+    <div>
       <div className="flex items-center justify-between flex-wrap gap-2">
-        <div>
-          <h1 className="text-xl font-extrabold text-slate-100 inline-flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-emerald-400" /> Platform Admin
-          </h1>
-          <p className="text-xs text-slate-400 mt-0.5">Institute listings review karein — approved hi public directory me jaati hain.</p>
-        </div>
+        <p className="text-xs text-slate-400">Institute listings review karein — approved hi public directory me jaati hain.</p>
         <button
           onClick={load}
           className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold inline-flex items-center gap-1.5"
@@ -250,6 +251,58 @@ export const AdminConsoleView: React.FC = () => {
           ))}
         </div>
       )}
+    </div>
+  );
+};
+
+export const AdminConsoleView: React.FC = () => {
+  const { platformAdmin } = useApp();
+  const [tab, setTab] = React.useState<TabId>('approvals');
+
+  if (!platformAdmin) {
+    return (
+      <div className="max-w-lg mx-auto text-center py-12">
+        <ShieldCheck className="w-10 h-10 text-slate-600 mx-auto mb-3" />
+        <h2 className="font-bold text-slate-200">Ye console sirf platform admin ke liye hai</h2>
+        <p className="text-sm text-slate-400 mt-1">
+          Is account ke paas platform-admin ki permission nahi hai. Aapka idhar kaam nahi banta.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-5xl mx-auto w-full">
+      <div className="flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <h1 className="text-xl font-extrabold text-slate-100 inline-flex items-center gap-2">
+            <ShieldCheck className="w-5 h-5 text-emerald-400" /> Platform Admin Console
+          </h1>
+          <p className="text-xs text-slate-400 mt-0.5">Content publish, approvals, badges aur platform analytics — sab ek jagah.</p>
+        </div>
+      </div>
+
+      {/* Tab bar */}
+      <div className="flex gap-1.5 flex-wrap my-4 p-1 rounded-2xl bg-slate-900/80 border border-slate-800">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            onClick={() => setTab(t.id)}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition ${
+              tab === t.id ? 'bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+            }`}
+          >
+            {t.icon} {t.label}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'approvals' && <AdminApprovalsPanel />}
+      {tab === 'bank' && <AdminQuestionBankPanel />}
+      {tab === 'composer' && <AdminTestComposerPanel />}
+      {tab === 'notes' && <AdminNotesPublisherPanel />}
+      {tab === 'badges' && <AdminBadgesPanel />}
+      {tab === 'analytics' && <AdminAnalyticsPanel />}
     </div>
   );
 };

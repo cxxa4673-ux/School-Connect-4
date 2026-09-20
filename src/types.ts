@@ -182,6 +182,8 @@ export interface Institution {
   listingSubmittedAt?: string;
   /** When the platform admin last approved/rejected (ISO timestamp). */
   listingReviewedAt?: string;
+  /** Platform admin ne isse directory me FEATURED kiya (top pe dikhta hai). */
+  featured?: boolean;
   /**
    * Student → institution join requests waiting for this admin's decision.
    * Rendered in the Campus console's "Join Requests" panel; a request only
@@ -253,6 +255,8 @@ export interface PublicInstitutionListing {
   results?: string[];
   /** ReviewedAt drives the VERIFIED badge; the endpoint only returns approved rows. */
   listingReviewedAt?: string;
+  /** Directory me sabse upar pinned (platform admin choose karta hai). */
+  featured?: boolean;
   batches: Array<{
     id: string;
     name: string;
@@ -580,6 +584,16 @@ export interface ResourceItem {
   /** Bundled editorial resources are shared reference content, not user-owned rows. */
   isBundled?: boolean;
   url?: string;
+  /**
+   * ── Real marketplace (migration 033) ─────────────────────────────────────
+   * 'all'        → har student ko dikhta hai (platform/official content).
+   * 'institution'→ sirf isi school/coaching ke students ko (teacher content).
+   */
+  audience?: 'all' | 'institution';
+  /** Owning institute (teacher-published rows are stamped with it). */
+  institutionId?: string;
+  /** Platform-authoritative content — "✓ Official" badge in the repository. */
+  isOfficial?: boolean;
 }
 
 export interface AIChatMessage {

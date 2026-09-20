@@ -231,6 +231,9 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
   marketplaceItems: [
     'id', 'title', 'tag', 'price', 'downloads', 'rating', 'authorName',
     'authorId', 'createdAt', 'contentType', 'url',
+    // Real marketplace (migration 033): rich notes + audience scoping.
+    'description', 'topics', 'sections', 'audience', 'institutionId',
+    'isOfficial', 'featured',
   ],
   exams: ['id', 'label', 'createdAt'],
   classes: ['id', 'label', 'createdAt'],
@@ -242,6 +245,7 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     // Institute Discovery (migration 032): the admin-curated public listing.
     'district', 'state', 'fullAddress', 'about', 'facilities', 'results',
     'listingStatus', 'listingNote', 'listingSubmittedAt', 'listingReviewedAt',
+    'featured',
   ],
   studentSyllabusRecords: [
     'id', 'studentId', 'institutionId', 'studentName', 'schoolConnectId', 'avatar',

@@ -186,7 +186,7 @@ export async function fetchPlatformAdminStatus(profile?: Record<string, unknown>
 }
 
 export interface AdminListingRow extends PublicInstitutionListing {
-  listingStatus: string;
+  listingStatus: string; // 'off' | 'pending' | 'approved' | 'rejected'
   listingNote?: string;
   listingSubmittedAt?: string;
   contactEmail?: string;
@@ -228,12 +228,17 @@ export async function fetchAdminListings(
   };
 }
 
-/** Approve or reject one listing. `note` is the rejection reason (or kudos). */
+/**
+ * Approve, reject, ya REVOKE one listing. `note` rejection ka reason hai
+ * (institute ko dikhta hai). revoke = admin ka manual badge withdrawal —
+ * listing 'off' ho jaati hai, featured bhi hat jaata hai.
+ */
 export function reviewAdminListing(
   institutionId: string,
   approve: boolean,
   note: string,
-  profile?: Record<string, unknown> | null
+  profile?: Record<string, unknown> | null,
+  revoke = false
 ): Promise<DiscoveryResult<undefined>> {
-  return postJson('/api/platform-admin/listings/review', { institutionId, approve, note }, profile);
+  return postJson('/api/platform-admin/listings/review', { institutionId, approve, note, revoke }, profile);
 }

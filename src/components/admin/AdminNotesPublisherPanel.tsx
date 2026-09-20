@@ -1,0 +1,148 @@
+/**
+ * ADMIN CONSOLE → 📖 Notes Publisher.
+ *
+ * Study material ko REAL marketplace row ban ke publish karta hai — sab
+ * students (independent included) ko Study Repository me "✓ Official" tag se
+ * dikhta hai. Pricing ko yahan touch nahi kiya gaya: owner baad me decide
+ * karega, is UI me koi tier nahi.
+ */
+import React from 'react';
+import { BookOpen, Plus, Trash2, CheckCircle2, AlertCircle } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import { publishPlatformNotes } from '../../services/platformContentService';
+
+const inputCls =
+  'w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500';
+
+type Section = { heading: string; body: string; points: string };
+
+export const AdminNotesPublisherPanel: React.FC = () => {
+  const { currentUser } = useApp();
+  const me = React.useMemo(() => ({ id: currentUser.id, email: currentUser.email, role: currentUser.role }), [currentUser.id, currentUser.email, currentUser.role]);
+
+  const [title, setTitle] = React.useState('');
+  const [contentType, setContentType] = React.useState('Notes');
+  const [tag, setTag] = React.useState('JEE Main');
+  const [subject, setSubject] = React.useState('');
+  const [description, setDescription] = React.useState('');
+  const [url, setUrl] = React.useState('');
+  const [sections, setSections] = React.useState<Section[]>([]);
+  const [busy, setBusy] = React.useState(false);
+  const [msg, setMsg] = React.useState<{ ok: boolean; text: string } | null>(null);
+
+  const flash = (ok: boolean, text: string) => {
+    setMsg({ ok, text });
+    setTimeout(() => setMsg(null), 6000);
+  };
+
+  const publish = async () => {
+    if (!title.trim()) return flash(false, 'Title zaroori hai.');
+    const cleaned = sections
+      .filter((s) => s.heading.trim())
+      .map((s) => ({
+        heading: s.heading.trim(),
+        body: s.body.trim() || undefined,
+        points: s.points.split('\n').map((p) => p.trim()).filter(Boolean),
+      }));
+    if (!description.trim() && !url.trim() && !cleaned.length) {
+      return flash(false, 'Description, sections ya link — kuch content to do.');
+    }
+    setBusy(true);
+    const res = await publishPlatformNotes(
+      {
+        title: title.trim(),
+        contentType,
+        tag: tag.trim(),
+        subject: subject.trim() || undefined,
+        description: description.trim() || undefined,
+        url: url.trim() || undefined,
+        sections: cleaned,
+      },
+      me
+    );
+    setBusy(false);
+    if (res.ok) {
+      flash(true, res.message || 'Publish ho gaya!');
+      setTitle('');
+      setDescription('');
+      setUrl('');
+      setSections([]);
+    } else flash(false, res.message || 'Publish fail hua.');
+  };
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <h3 className="font-bold text-slate-100 text-sm">📖 Notes & Material Publisher</h3>
+        <p className="text-xs text-slate-400 mt-0.5">
+          Jo yahan publish karoge wo Study Repository me <span className="text-indigo-300 font-semibold">✓ Official</span> badge ke saath SAB students ko dikhega.
+        </p>
+      </div>
+
+      {msg && (
+        <p className={`text-xs rounded-xl px-3 py-2 border inline-flex items-center gap-1.5 ${msg.ok ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/30' : 'text-rose-300 bg-rose-500/10 border-rose-500/30'}`}>
+          {msg.ok ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertCircle className="w-3.5 h-3.5" />} {msg.text}
+        </p>
+      )}
+
+      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2.5">
+        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title — jaise 'Ray Optics: Complete Chapter Notes'" className={inputCls} />
+        <div className="grid sm:grid-cols-3 gap-2">
+          <select value={contentType} onChange={(e) => setContentType(e.target.value)} className={inputCls}>
+            {['Notes', 'Guide', 'Formula Sheet', 'Concept Map', 'Practice Set', 'Course'].map((x) => <option key={x}>{x}</option>)}
+          </select>
+          <input value={tag} onChange={(e) => setTag(e.target.value)} placeholder="Exam tag (JEE Main / NEET…)" className={inputCls} />
+          <input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject (optional)" className={inputCls} />
+        </div>
+        <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} placeholder="Short description — kya milega is material me?" className={inputCls} />
+        <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="Link (optional — PDF/hosted content ka URL)" className={inputCls} />
+
+        {/* Sections: asli content yahan likha jata hai */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-xs text-slate-400 font-semibold">Sections (asli notes content)</span>
+            <button
+              onClick={() => setSections((s) => [...s, { heading: '', body: '', points: '' }])}
+              className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-indigo-300 font-bold inline-flex items-center gap-1"
+            >
+              <Plus className="w-3 h-3" /> Section
+            </button>
+          </div>
+          {sections.map((s, i) => (
+            <div key={i} className="rounded-xl bg-slate-800/40 border border-slate-800 p-2.5 space-y-1.5">
+              <div className="flex gap-1.5">
+                <input
+                  value={s.heading}
+                  onChange={(e) => setSections((arr) => arr.map((x, k) => (k === i ? { ...x, heading: e.target.value } : x)))}
+                  placeholder={`Section ${i + 1} heading`}
+                  className={`${inputCls} text-xs`}
+                />
+                <button onClick={() => setSections((arr) => arr.filter((_, k) => k !== i))} className="p-2 rounded-lg bg-slate-800 border border-slate-700 text-rose-300">
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <textarea
+                value={s.body}
+                onChange={(e) => setSections((arr) => arr.map((x, k) => (k === i ? { ...x, body: e.target.value } : x)))}
+                rows={2}
+                placeholder="Is section ka content…"
+                className={`${inputCls} text-xs`}
+              />
+              <textarea
+                value={s.points}
+                onChange={(e) => setSections((arr) => arr.map((x, k) => (k === i ? { ...x, points: e.target.value } : x)))}
+                rows={2}
+                placeholder="Key points — har line pe ek point"
+                className={`${inputCls} text-xs`}
+              />
+            </div>
+          ))}
+        </div>
+
+        <button onClick={publish} disabled={busy} className="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 hover:opacity-90 disabled:opacity-50 text-white text-xs font-bold inline-flex items-center gap-1.5">
+          <BookOpen className="w-3.5 h-3.5" /> {busy ? 'Publish ho raha…' : 'Publish karein'}
+        </button>
+      </div>
+    </div>
+  );
+};

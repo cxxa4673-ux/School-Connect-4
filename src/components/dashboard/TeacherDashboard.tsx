@@ -822,11 +822,16 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       createdAt: new Date().toISOString(),
       contentType: resType,
       url: resUrl.trim() || undefined,
+      // Teacher-authored material is scoped to THEIR institute's students.
+      // Platform-authored items (audience 'all') are the ones that reach
+      // everyone — teachers ke content school ke bahar nahi jaata.
+      audience: 'institution',
+      institutionId: currentUser.institutionId || '',
     };
     addMarketplaceItem(item);
     sayResource(
       'success',
-      `✅ "${item.title}" published to the Content Marketplace.`,
+      `✅ "${item.title}" published — aapke institute ke students ko Content Marketplace me dikhega.`,
     );
     setResTitle('');
     setResUrl('');
