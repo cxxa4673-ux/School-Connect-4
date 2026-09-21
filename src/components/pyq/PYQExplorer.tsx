@@ -22,7 +22,7 @@ import {
 import { authorizedFetch, explainAuthFailure } from '../../services/serverAuth';
 import { serverDataPlaneAvailable } from '../../lib/config';
 import { RichText } from '../../utils/mathRenderer';
-import { AiAnswerBody } from '../../utils/richBlocks';
+import { SolutionPanel } from '../study/SolutionPanel';
 import {
   Search,
   CircleCheck as CheckCircle2,
@@ -813,7 +813,7 @@ export const PYQExplorer: React.FC = () => {
                             {String.fromCharCode(65 + optIdx)}
                           </span>
                           <span className="flex-1 mt-0.5 leading-snug">
-                            {opt}
+                            <RichText text={opt} />
                           </span>
                           {hasAnswered &&
                             effectiveCorrectIdx !== undefined &&
@@ -931,19 +931,24 @@ export const PYQExplorer: React.FC = () => {
                       )}
                     </div>
 
-                    <div className="leading-relaxed font-sans text-slate-200">
-                      {explanation ? (
-                        // The shared AI-answer renderer, not a one-line <RichText>: a
-                        // written solution arrives with headings, steps and `$$` blocks,
-                        // and this panel was the surface still showing them raw.
-                        <AiAnswerBody text={explanation} tone="dark" />
-                      ) : (
-                        <span className="text-slate-400">
-                          No written solution is available for this question
-                          yet.
-                        </span>
-                      )}
-                    </div>
+                    {/* Concept box + numbered steps + final answer + chapter links.
+                        A one-paragraph explanation is restructured into steps here,
+                        so every bank (shipped or imported) reads the same way. */}
+                    <SolutionPanel
+                      subject={q.subject}
+                      chapter={q.chapter}
+                      topic={q.topic}
+                      questionText={q.questionText}
+                      explanation={explanation}
+                      finalAnswer={
+                        effectiveCorrectIdx !== undefined && q.options[effectiveCorrectIdx] !== undefined
+                          ? `Option ${String.fromCharCode(65 + effectiveCorrectIdx)} — ${q.options[effectiveCorrectIdx]}`
+                          : q.questionType === 'numerical' && q.numericalAnswer !== undefined
+                            ? String(q.numericalAnswer)
+                            : undefined
+                      }
+                      tone="dark"
+                    />
 
                     {aiExp && (
                       <div className="p-3 rounded-lg bg-blue-950/40 border border-blue-500/30 space-y-2 mt-3 text-xs">

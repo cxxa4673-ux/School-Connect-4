@@ -115,3 +115,16 @@ without errors.
 Not included: the 14k-question `jee_mains_pyqs_data_base` bank – it is content
 scraped from a paid site and the pickle release cannot be downloaded from here;
 using it in a commercial product would be legally unsafe.
+
+## Solutions (updated)
+
+Every question now carries a structured solution — `### Concept` → `### Solution` (numbered steps) →
+`**Final answer:**` (→ `### Why the other options are wrong` for NEET). Sources:
+
+- NEET (144): hand-written in `scripts/solutions/neet_*.py`, tag `Solution: detailed (School-Connect)`.
+- JEE Main (370): the original derivations wrapped with a chapter concept opener from
+  `scripts/solutions/jee_concepts.py`, tag `Solution: structured (School-Connect)`.
+
+After editing `jee-main-pyq.json` / `neet.json` in place, run
+`node scripts/refresh-question-bank-derivatives.mjs` to re-sync `tests.json`, `install-bundle.json`
+and `supabase/seed_question_banks.sql` (they embed copies of the question objects).

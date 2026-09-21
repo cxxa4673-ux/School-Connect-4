@@ -1,0 +1,2026 @@
+[
+ {
+  "id": "math-quadratic",
+  "subject": "Mathematics",
+  "chapter": "Quadratic Equations",
+  "aliases": [
+   "Complex Numbers and Quadratic Equations",
+   "Quadratic Equations and Inequalities"
+  ],
+  "classLevel": "Class 11",
+  "exams": [
+   "JEE Main"
+  ],
+  "weightage": "JEE Main 1–2 Q (every paper)",
+  "summary": "Roots, discriminant, Vieta's relations, symmetric functions, nature/location of roots and the sign of a quadratic. Most PYQs combine Vieta with a recurrence or with a location-of-roots condition.",
+  "map": {
+   "label": "Quadratic Equations",
+   "children": [
+    {
+     "label": "Roots",
+     "children": [
+      {
+       "label": "x = [−b ± √(b² − 4ac)]/2a"
+      },
+      {
+       "label": "D > 0 real distinct, D = 0 equal, D < 0 complex conjugates"
+      },
+      {
+       "label": "Rational roots iff D perfect square (rational coefficients)"
+      },
+      {
+       "label": "Irrational roots occur in conjugate pairs"
+      }
+     ]
+    },
+    {
+     "label": "Vieta",
+     "children": [
+      {
+       "label": "α + β = −b/a, αβ = c/a"
+      },
+      {
+       "label": "α² + β² = (α+β)² − 2αβ"
+      },
+      {
+       "label": "α³ + β³ = (α+β)³ − 3αβ(α+β)"
+      },
+      {
+       "label": "|α − β| = √D/|a|"
+      },
+      {
+       "label": "Cubic: Σα = −b/a, Σαβ = c/a, αβγ = −d/a"
+      }
+     ]
+    },
+    {
+     "label": "Recurrence",
+     "children": [
+      {
+       "label": "Sₙ = αⁿ + βⁿ satisfies a Sₙ + b Sₙ₋₁ + c Sₙ₋₂ = 0"
+      },
+      {
+       "label": "Use to get α⁵ + β⁵ without expanding"
+      }
+     ]
+    },
+    {
+     "label": "Graph & sign",
+     "children": [
+      {
+       "label": "a > 0 opens up, vertex (−b/2a, −D/4a)"
+      },
+      {
+       "label": "ax² + bx + c > 0 ∀x ⇔ a > 0, D < 0"
+      },
+      {
+       "label": "Range of quadratic; max/min at vertex"
+      }
+     ]
+    },
+    {
+     "label": "Location of roots",
+     "children": [
+      {
+       "label": "Both roots > k: D ≥ 0, −b/2a > k, a·f(k) > 0"
+      },
+      {
+       "label": "k between roots: a·f(k) < 0"
+      },
+      {
+       "label": "Roots in (k₁,k₂): D ≥ 0, a f(k₁) > 0, a f(k₂) > 0, k₁ < −b/2a < k₂"
+      }
+     ]
+    },
+    {
+     "label": "Common roots",
+     "children": [
+      {
+       "label": "Both common: a₁/a₂ = b₁/b₂ = c₁/c₂"
+      },
+      {
+       "label": "One common: (c₁a₂ − c₂a₁)² = (a₁b₂ − a₂b₁)(b₁c₂ − b₂c₁)"
+      }
+     ]
+    },
+    {
+     "label": "Polynomial facts",
+     "children": [
+      {
+       "label": "Degree n → n roots (counting multiplicity)"
+      },
+      {
+       "label": "Rolle: between two real roots of f lies a root of f′"
+      },
+      {
+       "label": "Descartes' rule of signs"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Quadratic formula",
+    "expr": "x = (−b ± √(b² − 4ac)) / 2a,  D = b² − 4ac",
+    "note": "Sum = −b/a, product = c/a"
+   },
+   {
+    "name": "Symmetric functions",
+    "expr": "α² + β² = S² − 2P;  α³ + β³ = S³ − 3PS;  (α − β)² = S² − 4P;  α⁴ + β⁴ = (S² − 2P)² − 2P²",
+    "note": "S = α + β, P = αβ"
+   },
+   {
+    "name": "Newton-type recurrence",
+    "expr": "If α, β roots of x² − Sx + P = 0 then Sₙ = S·Sₙ₋₁ − P·Sₙ₋₂",
+    "note": "Fast route to high powers"
+   },
+   {
+    "name": "Equation from roots",
+    "expr": "x² − (α + β)x + αβ = 0",
+    "note": "Transform roots: replace x by (x − k), 1/x, etc."
+   },
+   {
+    "name": "Vertex & extreme value",
+    "expr": "Vertex at x = −b/2a; extreme value = −D/4a = c − b²/4a",
+    "note": "Minimum if a > 0"
+   },
+   {
+    "name": "Cubic Vieta",
+    "expr": "ax³ + bx² + cx + d: Σα = −b/a, Σαβ = c/a, αβγ = −d/a",
+    "note": "Σα² = (Σα)² − 2Σαβ"
+   },
+   {
+    "name": "Condition for one common root",
+    "expr": "(a₁c₂ − a₂c₁)² = (b₁c₂ − b₂c₁)(a₁b₂ − a₂b₁)",
+    "note": "Or subtract equations to find the root"
+   },
+   {
+    "name": "Both roots positive",
+    "expr": "D ≥ 0,  −b/a > 0,  c/a > 0",
+    "note": "Both negative: D ≥ 0, −b/a < 0, c/a > 0"
+   },
+   {
+    "name": "Root of opposite signs",
+    "expr": "c/a < 0 (D automatically > 0)",
+    "note": "Equal magnitude opposite sign: b = 0, c/a < 0"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Vieta workflow",
+    "points": [
+     "Never solve for α and β explicitly when only a symmetric expression is asked — express in S and P.",
+     "For αⁿ + βⁿ with n ≥ 4 use the recurrence Sₙ = S·Sₙ₋₁ − P·Sₙ₋₂ with S₀ = 2, S₁ = S.",
+     "If the expression is not symmetric (e.g. α² + β), find the roots or use one root's equation α² = Sα − P."
+    ]
+   },
+   {
+    "heading": "Location of roots",
+    "points": [
+     "Three conditions always: discriminant, vertex position, sign of a·f(k) at the boundary.",
+     "For 'exactly one root in (k₁, k₂)': f(k₁)·f(k₂) < 0.",
+     "Draw the parabola — the graph makes the sign conditions obvious and avoids memorisation errors."
+    ]
+   },
+   {
+    "heading": "Inequalities and range",
+    "points": [
+     "ax² + bx + c ≥ 0 for all x ⇔ a > 0 and D ≤ 0.",
+     "Range of (ax² + bx + c)/(px² + qx + r): set equal to y, cross-multiply, impose D ≥ 0 in x.",
+     "Wavy-curve method for rational inequalities: mark roots on the number line, alternate signs."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Forgetting the case a = 0 when a parameter multiplies x² ('equation' may become linear).",
+   "Using D > 0 when the question says 'real roots' (D ≥ 0 allows equal roots).",
+   "Applying conjugate-root rules when coefficients are not rational/real."
+  ],
+  "strategy": [
+   "Solve every PYQ of the last 5 years — the Vieta + recurrence pattern is repeated with new numbers.",
+   "Practise 10 location-of-roots problems with the parabola drawn each time.",
+   "Link with Sequences (roots in AP/GP) and Complex Numbers (non-real roots)."
+  ]
+ },
+ {
+  "id": "math-sequences-series",
+  "subject": "Mathematics",
+  "chapter": "Sequences and Series",
+  "aliases": [
+   "Sequences & Series",
+   "Progressions"
+  ],
+  "classLevel": "Class 11",
+  "exams": [
+   "JEE Main"
+  ],
+  "weightage": "JEE Main 2 Q (every paper)",
+  "summary": "AP, GP, HP with their means and inequalities, sums of special series (Σn, Σn², Σn³), arithmetico-geometric series and telescoping (method of differences). Speed comes from recognising the series type.",
+  "map": {
+   "label": "Sequences & Series",
+   "children": [
+    {
+     "label": "AP",
+     "children": [
+      {
+       "label": "aₙ = a + (n−1)d"
+      },
+      {
+       "label": "Sₙ = n/2 [2a + (n−1)d] = n/2 (a + l)"
+      },
+      {
+       "label": "aₙ = Sₙ − Sₙ₋₁"
+      },
+      {
+       "label": "Three terms: a − d, a, a + d"
+      },
+      {
+       "label": "Sₙ quadratic in n ⇔ AP"
+      }
+     ]
+    },
+    {
+     "label": "GP",
+     "children": [
+      {
+       "label": "aₙ = arⁿ⁻¹"
+      },
+      {
+       "label": "Sₙ = a(rⁿ − 1)/(r − 1)"
+      },
+      {
+       "label": "S∞ = a/(1 − r), |r| < 1"
+      },
+      {
+       "label": "Three terms: a/r, a, ar"
+      }
+     ]
+    },
+    {
+     "label": "HP & means",
+     "children": [
+      {
+       "label": "Reciprocals in AP"
+      },
+      {
+       "label": "AM ≥ GM ≥ HM, G² = A·H"
+      },
+      {
+       "label": "Insert n means"
+      }
+     ]
+    },
+    {
+     "label": "Special sums",
+     "children": [
+      {
+       "label": "Σn = n(n+1)/2"
+      },
+      {
+       "label": "Σn² = n(n+1)(2n+1)/6"
+      },
+      {
+       "label": "Σn³ = [n(n+1)/2]²"
+      },
+      {
+       "label": "Sum of first n odd numbers = n²"
+      }
+     ]
+    },
+    {
+     "label": "AGP",
+     "children": [
+      {
+       "label": "Multiply by r, subtract"
+      },
+      {
+       "label": "S∞ = a/(1−r) + dr/(1−r)²"
+      }
+     ]
+    },
+    {
+     "label": "Telescoping",
+     "children": [
+      {
+       "label": "1/(k(k+1)) = 1/k − 1/(k+1)"
+      },
+      {
+       "label": "Vₙ method: tₙ = Vₙ − Vₙ₋₁"
+      },
+      {
+       "label": "Products of consecutive integers"
+      }
+     ]
+    },
+    {
+     "label": "Inequalities",
+     "children": [
+      {
+       "label": "AM–GM for max/min"
+      },
+      {
+       "label": "Cauchy–Schwarz (advanced)"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Arithmetic progression",
+    "expr": "aₙ = a + (n − 1)d;  Sₙ = n/2 [2a + (n − 1)d];  aₙ = Sₙ − Sₙ₋₁",
+    "note": "Middle term of odd-count AP = mean"
+   },
+   {
+    "name": "Geometric progression",
+    "expr": "aₙ = arⁿ⁻¹;  Sₙ = a(1 − rⁿ)/(1 − r);  S∞ = a/(1 − r) for |r| < 1",
+    "note": "Product of terms equidistant from ends is constant"
+   },
+   {
+    "name": "Means",
+    "expr": "AM = (a+b)/2, GM = √(ab), HM = 2ab/(a+b);  AM ≥ GM ≥ HM;  GM² = AM × HM",
+    "note": "Equality iff a = b"
+   },
+   {
+    "name": "n arithmetic means between a and b",
+    "expr": "d = (b − a)/(n + 1); sum of means = n(a + b)/2",
+    "note": "n geometric means: r = (b/a)^{1/(n+1)}"
+   },
+   {
+    "name": "Power sums",
+    "expr": "Σk = n(n+1)/2;  Σk² = n(n+1)(2n+1)/6;  Σk³ = [n(n+1)/2]²",
+    "note": "Σ(2k − 1) = n²"
+   },
+   {
+    "name": "AGP infinite sum",
+    "expr": "Σ [a + (k−1)d] r^{k−1} = a/(1 − r) + dr/(1 − r)²",
+    "note": "Derive by S − rS when unsure"
+   },
+   {
+    "name": "Telescoping identities",
+    "expr": "1/(k(k+1)) = 1/k − 1/(k+1);  1/(k(k+1)(k+2)) = ½[1/(k(k+1)) − 1/((k+1)(k+2))]",
+    "note": "k·k! = (k+1)! − k!"
+   },
+   {
+    "name": "Sum of products of consecutive integers",
+    "expr": "Σ k(k+1) = n(n+1)(n+2)/3;  Σ k(k+1)(k+2) = n(n+1)(n+2)(n+3)/4",
+    "note": "Pattern: multiply by (n + r)/(r + 1)"
+   },
+   {
+    "name": "Harmonic progression",
+    "expr": "nth term = 1/[a + (n − 1)d] where 1/a₁ = a",
+    "note": "No closed-form sum — convert to AP"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Recognising the series",
+    "points": [
+     "Differences constant → AP; ratios constant → GP; differences form an AP → tₙ quadratic (use Vₙ method); term = (AP)×(GP) → AGP.",
+     "tₙ given as a polynomial in n: split into Σn³, Σn², Σn, Σ1.",
+     "tₙ a rational function with factorable denominator → partial fractions and telescoping."
+    ]
+   },
+   {
+    "heading": "Working with conditions",
+    "points": [
+     "'Three numbers in AP whose sum is S' → take S/3 − d, S/3, S/3 + d.",
+     "If a, b, c are in AP and also in GP then a = b = c.",
+     "Common terms of two APs form an AP with common difference = lcm(d₁, d₂)."
+    ]
+   },
+   {
+    "heading": "AM–GM in optimisation",
+    "points": [
+     "To minimise a sum of positive terms with fixed product (or maximise product with fixed sum), make the terms equal.",
+     "Split a term to balance: x + 4/x² = x/2 + x/2 + 4/x² ≥ 3·(1)^{1/3}.",
+     "Check the equality condition is attainable within the domain."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Using S∞ = a/(1 − r) when |r| ≥ 1.",
+   "Writing Σk² formula with (n + 1)(2n + 1)/3 — the denominator is 6.",
+   "Treating the sum of first n odd numbers as n(n+1)."
+  ],
+  "strategy": [
+   "Memorise the power sums and telescoping identities cold; compute Σ(2k−1)² etc. by expansion.",
+   "Practise 15 AGP and 15 Vₙ-method problems — two guaranteed JEE items.",
+   "When stuck, compute the first 3–4 terms numerically and guess the pattern, then verify."
+  ]
+ },
+ {
+  "id": "math-matrices-determinants",
+  "subject": "Mathematics",
+  "chapter": "Matrices and Determinants",
+  "aliases": [
+   "Matrices & Determinants",
+   "Matrices",
+   "Determinants"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 2 Q (every paper) · Boards 6–8 marks",
+  "summary": "Matrix algebra (products, transpose, inverse, adjoint), determinant properties, systems of linear equations (Cramer, consistency) and special matrices (symmetric, orthogonal, idempotent, nilpotent). Trace and adjoint identities recur in PYQs.",
+  "map": {
+   "label": "Matrices & Determinants",
+   "children": [
+    {
+     "label": "Matrix algebra",
+     "children": [
+      {
+       "label": "(AB)ᵀ = BᵀAᵀ, (AB)⁻¹ = B⁻¹A⁻¹"
+      },
+      {
+       "label": "AB ≠ BA in general; (A + B)² ≠ A² + 2AB + B²"
+      },
+      {
+       "label": "Trace: tr(AB) = tr(BA)"
+      },
+      {
+       "label": "Skew-symmetric odd order ⇒ det = 0"
+      }
+     ]
+    },
+    {
+     "label": "Determinants",
+     "children": [
+      {
+       "label": "Row/column operations: Rᵢ → Rᵢ + kRⱼ keeps det"
+      },
+      {
+       "label": "det(kA) = kⁿ det A, det(AB) = det A det B"
+      },
+      {
+       "label": "det(Aᵀ) = det A, det(A⁻¹) = 1/det A"
+      },
+      {
+       "label": "Two identical rows ⇒ 0"
+      }
+     ]
+    },
+    {
+     "label": "Adjoint & inverse",
+     "children": [
+      {
+       "label": "A·adj A = |A| I"
+      },
+      {
+       "label": "|adj A| = |A|ⁿ⁻¹, adj(adj A) = |A|ⁿ⁻² A"
+      },
+      {
+       "label": "A⁻¹ = adj A/|A|, |A| ≠ 0"
+      },
+      {
+       "label": "adj(AB) = adj B · adj A"
+      }
+     ]
+    },
+    {
+     "label": "Linear systems",
+     "children": [
+      {
+       "label": "Cramer: x = Dₓ/D"
+      },
+      {
+       "label": "D ≠ 0 unique; D = 0 & all Dᵢ = 0 infinite/none; D = 0 & some Dᵢ ≠ 0 none"
+      },
+      {
+       "label": "Homogeneous: non-trivial iff D = 0"
+      }
+     ]
+    },
+    {
+     "label": "Special matrices",
+     "children": [
+      {
+       "label": "Symmetric Aᵀ = A, skew Aᵀ = −A"
+      },
+      {
+       "label": "Orthogonal AAᵀ = I, det = ±1"
+      },
+      {
+       "label": "Idempotent A² = A; involutory A² = I; nilpotent Aᵏ = 0"
+      },
+      {
+       "label": "Cayley–Hamilton: A² − (tr A)A + |A| I = 0 (2×2)"
+      }
+     ]
+    },
+    {
+     "label": "Powers & patterns",
+     "children": [
+      {
+       "label": "Diagonal / upper-triangular powers"
+      },
+      {
+       "label": "Rotation matrix product = angle addition"
+      },
+      {
+       "label": "Aⁿ by induction or Cayley–Hamilton"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Inverse of 2×2",
+    "expr": "[[a,b],[c,d]]⁻¹ = (1/(ad − bc)) [[d,−b],[−c,a]]",
+    "note": "Swap diagonal, negate off-diagonal"
+   },
+   {
+    "name": "Adjoint identities (n×n)",
+    "expr": "A(adj A) = |A|I;  |adj A| = |A|^{n−1};  adj(adj A) = |A|^{n−2}A;  |adj(adj A)| = |A|^{(n−1)²}",
+    "note": "For 3×3: |adj A| = |A|²"
+   },
+   {
+    "name": "Determinant rules",
+    "expr": "|AB| = |A||B|;  |kA| = kⁿ|A|;  |A⁻¹| = 1/|A|;  |Aᵀ| = |A|;  |Aⁿ| = |A|ⁿ",
+    "note": "Determinant of a triangular matrix = product of diagonal"
+   },
+   {
+    "name": "Cayley–Hamilton (2×2)",
+    "expr": "A² − (a + d)A + (ad − bc)I = 0",
+    "note": "Gives A⁻¹ = [(tr A)I − A]/|A|"
+   },
+   {
+    "name": "Cramer's rule",
+    "expr": "x = D₁/D, y = D₂/D, z = D₃/D",
+    "note": "Replace the variable's column by constants"
+   },
+   {
+    "name": "Symmetric decomposition",
+    "expr": "A = (A + Aᵀ)/2 + (A − Aᵀ)/2",
+    "note": "Every square matrix = symmetric + skew-symmetric"
+   },
+   {
+    "name": "Area of triangle",
+    "expr": "Area = ½ |det [[x₁,y₁,1],[x₂,y₂,1],[x₃,y₃,1]]|",
+    "note": "Zero determinant ⇔ collinear points"
+   },
+   {
+    "name": "Rotation matrix",
+    "expr": "R(θ) = [[cosθ, −sinθ],[sinθ, cosθ]];  R(α)R(β) = R(α + β);  R(θ)ⁿ = R(nθ)",
+    "note": "Orthogonal with det 1"
+   },
+   {
+    "name": "Counting matrices",
+    "expr": "Number of n×n matrices with entries from a set of size k = k^{n²}; symmetric: k^{n(n+1)/2}",
+    "note": "Frequent JEE counting item"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Determinant evaluation tactics",
+    "points": [
+     "Create zeros with row/column operations before expanding; factor common terms out of a row.",
+     "Determinants with rows like (a, a², a³): factor (a − b)(b − c)(c − a) patterns.",
+     "If rows/columns sum to the same value, add all columns to C₁ and factor."
+    ]
+   },
+   {
+    "heading": "System consistency",
+    "points": [
+     "Unique solution ⇔ D ≠ 0; for D = 0 check whether D₁ = D₂ = D₃ = 0 (infinite solutions or inconsistent) — verify by elimination.",
+     "Homogeneous AX = 0 has non-trivial solutions iff |A| = 0; the solution set is then a line or plane through the origin.",
+     "Geometric picture: three planes — meet at a point, along a line, or not at all."
+    ]
+   },
+   {
+    "heading": "Matrix identities used in PYQs",
+    "points": [
+     "tr(A + B) = tr A + tr B, tr(kA) = k tr A, tr(AB) = tr(BA) — but tr(AB) ≠ tr A · tr B.",
+     "(A + B)ᵀ = Aᵀ + Bᵀ; (kA)⁻¹ = A⁻¹/k; (Aᵀ)⁻¹ = (A⁻¹)ᵀ.",
+     "If AB = A and BA = B then A and B are idempotent."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Cancelling matrices: AB = AC does not imply B = C unless A is invertible.",
+   "Writing |kA| = k|A| instead of kⁿ|A|.",
+   "Expanding a determinant without checking for an obvious zero row after operations."
+  ],
+  "strategy": [
+   "Practise 20 determinant simplifications using operations — speed matters more than theory here.",
+   "Memorise the adjoint identity chain; JEE asks |adj(adj A)| or |A adj A| almost every year.",
+   "Solve 10 consistency problems for systems with a parameter λ and interpret each case."
+  ]
+ },
+ {
+  "id": "math-permutations-combinations",
+  "subject": "Mathematics",
+  "chapter": "Permutations and Combinations",
+  "aliases": [
+   "Permutations & Combinations",
+   "P&C"
+  ],
+  "classLevel": "Class 11",
+  "exams": [
+   "JEE Main"
+  ],
+  "weightage": "JEE Main 1–2 Q",
+  "summary": "Fundamental counting principle, arrangements and selections with restrictions, circular permutations, distribution problems (stars and bars), derangements and rank of a word. The skill is translating words into cases without double counting.",
+  "map": {
+   "label": "Permutations & Combinations",
+   "children": [
+    {
+     "label": "Counting principles",
+     "children": [
+      {
+       "label": "Multiplication (AND) vs addition (OR)"
+      },
+      {
+       "label": "Complement: total − unwanted"
+      },
+      {
+       "label": "Inclusion–exclusion"
+      }
+     ]
+    },
+    {
+     "label": "Permutations",
+     "children": [
+      {
+       "label": "ⁿPᵣ = n!/(n−r)!"
+      },
+      {
+       "label": "Repeated objects: n!/(p!q!…)"
+      },
+      {
+       "label": "Circular: (n−1)!; necklace: (n−1)!/2"
+      },
+      {
+       "label": "With repetition allowed: nʳ"
+      }
+     ]
+    },
+    {
+     "label": "Combinations",
+     "children": [
+      {
+       "label": "ⁿCᵣ = n!/(r!(n−r)!)"
+      },
+      {
+       "label": "ⁿCᵣ = ⁿCₙ₋ᵣ; ⁿCᵣ + ⁿCᵣ₋₁ = ⁿ⁺¹Cᵣ"
+      },
+      {
+       "label": "Selections from identical objects"
+      },
+      {
+       "label": "Geometry counts: lines ⁿC₂, triangles ⁿC₃, diagonals ⁿC₂ − n"
+      }
+     ]
+    },
+    {
+     "label": "Restrictions",
+     "children": [
+      {
+       "label": "Together → bundle; never together → gap method"
+      },
+      {
+       "label": "Fixed positions, alternate arrangement"
+      },
+      {
+       "label": "Vowels/consonants in order: divide by k!"
+      }
+     ]
+    },
+    {
+     "label": "Distributions",
+     "children": [
+      {
+       "label": "n identical into r distinct: ⁿ⁺ʳ⁻¹Cᵣ₋₁"
+      },
+      {
+       "label": "Each at least one: ⁿ⁻¹Cᵣ₋₁"
+      },
+      {
+       "label": "Integral solutions x₁ + … + xᵣ = n"
+      },
+      {
+       "label": "Groups: (mn)!/((m!)ⁿ n!) equal unlabelled groups"
+      }
+     ]
+    },
+    {
+     "label": "Special counts",
+     "children": [
+      {
+       "label": "Derangements Dₙ = n!(1 − 1/1! + 1/2! − …)"
+      },
+      {
+       "label": "Dictionary rank of a word"
+      },
+      {
+       "label": "Divisors of N = Π(aᵢ + 1)"
+      },
+      {
+       "label": "Sum of digits of all numbers formed"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Permutations & combinations",
+    "expr": "ⁿPᵣ = n!/(n − r)!;  ⁿCᵣ = n!/(r!(n − r)!);  ⁿPᵣ = r!·ⁿCᵣ",
+    "note": "0! = 1"
+   },
+   {
+    "name": "Arrangements with repeats",
+    "expr": "n!/(p₁! p₂! … pₖ!)",
+    "note": "MISSISSIPPI: 11!/(4!4!2!)"
+   },
+   {
+    "name": "Circular arrangements",
+    "expr": "(n − 1)! distinct; (n − 1)!/2 if clockwise = anticlockwise",
+    "note": "Garlands and necklaces use the halved version"
+   },
+   {
+    "name": "Stars and bars",
+    "expr": "Non-negative solutions of x₁ + … + xᵣ = n: ⁿ⁺ʳ⁻¹Cᵣ₋₁;  positive solutions: ⁿ⁻¹Cᵣ₋₁",
+    "note": "Lower bounds: substitute yᵢ = xᵢ − aᵢ"
+   },
+   {
+    "name": "Derangements",
+    "expr": "D₁ = 0, D₂ = 1, D₃ = 2, D₄ = 9, D₅ = 44;  Dₙ = (n − 1)(Dₙ₋₁ + Dₙ₋₂)",
+    "note": "Letters in wrong envelopes"
+   },
+   {
+    "name": "Number of divisors",
+    "expr": "N = p^a q^b r^c ⇒ divisors = (a+1)(b+1)(c+1);  sum = Π(p^{a+1} − 1)/(p − 1)",
+    "note": "Odd divisors: ignore the factor of 2"
+   },
+   {
+    "name": "Sum of all numbers from distinct digits",
+    "expr": "(sum of digits) × (n − 1)! × (111…1, n ones)",
+    "note": "No zero digit case"
+   },
+   {
+    "name": "Gap method",
+    "expr": "Arrange m others (m!), place k non-adjacent items in m + 1 gaps: ᵐ⁺¹Pₖ",
+    "note": "Together: bundle k items → (n − k + 1)!·k!"
+   },
+   {
+    "name": "Selection of at least one",
+    "expr": "From n distinct: 2ⁿ − 1;  from p identical + q identical + r distinct: (p+1)(q+1)2ʳ − 1",
+    "note": "Empty selection excluded"
+   },
+   {
+    "name": "Handshakes / diagonals",
+    "expr": "Handshakes ⁿC₂; diagonals of n-gon ⁿC₂ − n = n(n − 3)/2",
+    "note": "Triangles from n points, m collinear: ⁿC₃ − ᵐC₃"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Translating the problem",
+    "points": [
+     "Ask: order matters? repetition allowed? objects identical? — this selects P vs C vs stars-and-bars.",
+     "Break into disjoint cases by the most restrictive condition first (e.g. position of zero, seat of the special person).",
+     "Prefer complement counting when 'at least one' appears."
+    ]
+   },
+   {
+    "heading": "Number formation",
+    "points": [
+     "Leading digit cannot be zero; count it first.",
+     "Divisible by 5: last digit 0 or 5; by 4: last two digits; by 3/9: digit-sum condition.",
+     "Numbers greater than a given number: count by the first differing digit."
+    ]
+   },
+   {
+    "heading": "Distribution and grouping",
+    "points": [
+     "Distinct objects to distinct boxes: rⁿ; identical objects: stars and bars.",
+     "Dividing 2n distinct objects into two equal unlabelled groups: (2n)!/(2 (n!)²).",
+     "Labelled groups (teams named): do not divide by the number of groups factorial."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Multiplying cases that should be added (or vice versa).",
+   "Dividing by k! for identical groups when the groups are actually distinguishable.",
+   "Forgetting that ⁿCᵣ requires 0 ≤ r ≤ n when solving equations in n."
+  ],
+  "strategy": [
+   "Solve 50 word problems by type — restriction, circular, distribution, number formation, geometry.",
+   "Verify small cases by direct listing when the formula feels uncertain.",
+   "This chapter powers Binomial Theorem and Probability; finish it first."
+  ]
+ },
+ {
+  "id": "math-binomial-theorem",
+  "subject": "Mathematics",
+  "chapter": "Binomial Theorem",
+  "aliases": [],
+  "classLevel": "Class 11",
+  "exams": [
+   "JEE Main"
+  ],
+  "weightage": "JEE Main 1 Q (every paper)",
+  "summary": "General term, middle terms, term independent of x, greatest term/coefficient, sums of binomial coefficients (with standard tricks), divisibility/remainder problems and the binomial series for negative or fractional index.",
+  "map": {
+   "label": "Binomial Theorem",
+   "children": [
+    {
+     "label": "Expansion",
+     "children": [
+      {
+       "label": "(x + y)ⁿ = Σ ⁿCᵣ xⁿ⁻ʳ yʳ"
+      },
+      {
+       "label": "Tᵣ₊₁ = ⁿCᵣ xⁿ⁻ʳ yʳ"
+      },
+      {
+       "label": "n + 1 terms; coefficients symmetric"
+      }
+     ]
+    },
+    {
+     "label": "Special terms",
+     "children": [
+      {
+       "label": "Middle: n even → T_{n/2+1}; n odd → two middle terms"
+      },
+      {
+       "label": "Independent of x: power of x = 0"
+      },
+      {
+       "label": "Greatest term: T_{r+1}/T_r ≥ 1"
+      },
+      {
+       "label": "Greatest coefficient ⁿC_{n/2}"
+      }
+     ]
+    },
+    {
+     "label": "Coefficient sums",
+     "children": [
+      {
+       "label": "ΣCᵣ = 2ⁿ; Σ(−1)ʳCᵣ = 0"
+      },
+      {
+       "label": "C₀ + C₂ + … = C₁ + C₃ + … = 2ⁿ⁻¹"
+      },
+      {
+       "label": "Σ r Cᵣ = n 2ⁿ⁻¹; Σ r² Cᵣ = n(n+1)2ⁿ⁻²"
+      },
+      {
+       "label": "Σ Cᵣ/(r+1) = (2ⁿ⁺¹ − 1)/(n+1)"
+      },
+      {
+       "label": "Σ Cᵣ² = ²ⁿCₙ"
+      }
+     ]
+    },
+    {
+     "label": "Divisibility & remainders",
+     "children": [
+      {
+       "label": "Write base as (multiple ± 1)ⁿ"
+      },
+      {
+       "label": "Last digits via mod 10, 100"
+      },
+      {
+       "label": "(1 + x)ⁿ − 1 − nx divisible by x²"
+      }
+     ]
+    },
+    {
+     "label": "Multinomial",
+     "children": [
+      {
+       "label": "Terms in (x₁ + … + xₖ)ⁿ: ⁿ⁺ᵏ⁻¹Cₖ₋₁"
+      },
+      {
+       "label": "Coefficient n!/(a!b!c!)"
+      }
+     ]
+    },
+    {
+     "label": "Any index",
+     "children": [
+      {
+       "label": "(1 + x)ⁿ = 1 + nx + n(n−1)x²/2! + …, |x| < 1"
+      },
+      {
+       "label": "(1 − x)⁻¹, (1 − x)⁻², √(1 + x) approximations"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "General term",
+    "expr": "Tᵣ₊₁ = ⁿCᵣ · xⁿ⁻ʳ · yʳ  in (x + y)ⁿ",
+    "note": "For (x − y)ⁿ include (−1)ʳ"
+   },
+   {
+    "name": "Ratio of consecutive terms",
+    "expr": "Tᵣ₊₁/Tᵣ = [(n − r + 1)/r]·(y/x)",
+    "note": "Greatest term: find r where ratio crosses 1"
+   },
+   {
+    "name": "Sums of coefficients",
+    "expr": "ΣCᵣ = 2ⁿ;  Σ(−1)ʳCᵣ = 0;  Σ r Cᵣ = n 2ⁿ⁻¹;  Σ r(r−1)Cᵣ = n(n−1)2ⁿ⁻²;  Σ Cᵣ/(r + 1) = (2ⁿ⁺¹ − 1)/(n + 1)",
+    "note": "Differentiate/integrate (1 + x)ⁿ and put x = 1"
+   },
+   {
+    "name": "Vandermonde-type",
+    "expr": "Σ Cᵣ² = ²ⁿCₙ;  Σ Cᵣ Cᵣ₊ₖ = ²ⁿCₙ₋ₖ;  Σ ᵐCᵣ ⁿCₖ₋ᵣ = ᵐ⁺ⁿCₖ",
+    "note": "Compare coefficients in (1+x)ᵐ(1+x)ⁿ"
+   },
+   {
+    "name": "Sum of all coefficients",
+    "expr": "Put every variable = 1 in the expression",
+    "note": "E.g. (1 + x − 3x²)²⁰ → (1 + 1 − 3)²⁰ = 1"
+   },
+   {
+    "name": "Middle term",
+    "expr": "n even: T_{n/2 + 1};  n odd: T_{(n+1)/2} and T_{(n+3)/2}",
+    "note": "Greatest binomial coefficient is the middle one"
+   },
+   {
+    "name": "Number of terms",
+    "expr": "(x + y)ⁿ: n + 1;  (x + y + z)ⁿ: (n+1)(n+2)/2;  (x + a)ⁿ + (x − a)ⁿ: ⌊n/2⌋ + 1",
+    "note": "Rational terms: count r making exponents integers"
+   },
+   {
+    "name": "Binomial approximation",
+    "expr": "(1 + x)ⁿ ≈ 1 + nx (|x| ≪ 1)",
+    "note": "Also used in physics error analysis"
+   },
+   {
+    "name": "Remainder trick",
+    "expr": "aⁿ mod m: write a = km ± 1 or use (a²)^{n/2}",
+    "note": "7^{100} mod 5: 7 ≡ 2, 2⁴ ≡ 1 ⇒ 2^{100} ≡ 1"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Term-hunting routine",
+    "points": [
+     "Write Tᵣ₊₁ with all powers of x combined into one exponent (linear in r); set it to the required value and solve for r.",
+     "Rational terms in (√2 + ³√3)ⁿ: need r divisible by 3 and n − r even — count such r.",
+     "Coefficient of xᵏ in a product: pair terms from each factor whose powers add to k."
+    ]
+   },
+   {
+    "heading": "Coefficient-sum identities",
+    "points": [
+     "Odd/even r sums: use x = 1 and x = −1 and add/subtract.",
+     "Sums with r in numerator → differentiate; with 1/(r + 1) → integrate from 0 to 1.",
+     "Products Cᵣ Cₛ → compare coefficients in (1 + x)ⁿ(1 + x)ⁿ or (1 + x)ⁿ(x + 1)ⁿ."
+    ]
+   },
+   {
+    "heading": "Divisibility problems",
+    "points": [
+     "Expand (1 + k)ⁿ; all terms except the first few are divisible by k².",
+     "For 'last two digits' work mod 100 with (1 + 10k)ⁿ or (a)^{φ}.",
+     "Use 3ⁿ = (4 − 1)ⁿ or 9ⁿ = (8 + 1)ⁿ to relate to divisibility by 8, 4."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Taking Tᵣ instead of Tᵣ₊₁ as the (r + 1)th term.",
+   "Forgetting (−1)ʳ in alternating expansions.",
+   "Using the finite binomial theorem for fractional/negative index without the |x| < 1 condition."
+  ],
+  "strategy": [
+   "Master 6 patterns: independent term, middle term, greatest term, coefficient sum, divisibility, product of expansions.",
+   "Practise the differentiation/integration trick on 10 identities until it is automatic.",
+   "Keep the Vandermonde identity handy — 'ΣCᵣ²' type questions are annual."
+  ]
+ },
+ {
+  "id": "math-limits-continuity-differentiability",
+  "subject": "Mathematics",
+  "chapter": "Limits and Derivatives",
+  "aliases": [
+   "Limits, Continuity and Differentiability",
+   "Continuity and Differentiability",
+   "Limits",
+   "Differentiation"
+  ],
+  "classLevel": "Class 11",
+  "exams": [
+   "JEE Main",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 2 Q (limits + continuity/differentiability)",
+  "summary": "Evaluate limits (standard forms, L'Hôpital, expansions, 1^∞), test continuity and differentiability (especially at joins of piecewise functions and with |x|, [x], {x}), and differentiate every kind of function (chain, implicit, parametric, logarithmic).",
+  "map": {
+   "label": "Limits, Continuity, Differentiability",
+   "children": [
+    {
+     "label": "Standard limits",
+     "children": [
+      {
+       "label": "lim sin x/x = 1, tan x/x = 1 (x→0)"
+      },
+      {
+       "label": "lim (eˣ − 1)/x = 1, (aˣ − 1)/x = ln a"
+      },
+      {
+       "label": "lim ln(1 + x)/x = 1"
+      },
+      {
+       "label": "lim (xⁿ − aⁿ)/(x − a) = n aⁿ⁻¹"
+      },
+      {
+       "label": "lim (1 + 1/x)ˣ = e (x→∞)"
+      }
+     ]
+    },
+    {
+     "label": "Techniques",
+     "children": [
+      {
+       "label": "Factor/rationalise 0/0"
+      },
+      {
+       "label": "L'Hôpital (0/0, ∞/∞)"
+      },
+      {
+       "label": "Series: sin x = x − x³/6, cos x = 1 − x²/2, eˣ, ln(1+x)"
+      },
+      {
+       "label": "1^∞: e^{lim (f − 1)g}"
+      },
+      {
+       "label": "Sandwich theorem, [x] limits"
+      }
+     ]
+    },
+    {
+     "label": "Continuity",
+     "children": [
+      {
+       "label": "LHL = RHL = f(a)"
+      },
+      {
+       "label": "Types of discontinuity: removable, jump, infinite"
+      },
+      {
+       "label": "Composite/sum rules; IVT"
+      }
+     ]
+    },
+    {
+     "label": "Differentiability",
+     "children": [
+      {
+       "label": "LHD = RHD (finite)"
+      },
+      {
+       "label": "Differentiable ⇒ continuous, not converse (|x|)"
+      },
+      {
+       "label": "Corners, cusps, vertical tangents"
+      },
+      {
+       "label": "Piecewise: match value and slope"
+      }
+     ]
+    },
+    {
+     "label": "Derivatives",
+     "children": [
+      {
+       "label": "Chain, product, quotient"
+      },
+      {
+       "label": "Implicit, parametric dy/dx = (dy/dt)/(dx/dt)"
+      },
+      {
+       "label": "Logarithmic: y = f^g"
+      },
+      {
+       "label": "Inverse trig derivatives, substitution tricks"
+      },
+      {
+       "label": "Higher order; d²y/dx² for parametric"
+      }
+     ]
+    },
+    {
+     "label": "Theorems",
+     "children": [
+      {
+       "label": "Rolle, LMVT: f′(c) = (f(b) − f(a))/(b − a)"
+      },
+      {
+       "label": "Applications: number of roots"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Standard limits (x → 0)",
+    "expr": "sin x/x → 1;  (1 − cos x)/x² → ½;  tan x/x → 1;  (eˣ − 1)/x → 1;  (aˣ − 1)/x → ln a;  ln(1 + x)/x → 1;  (1 + x)^{1/x} → e",
+    "note": "Arguments in radians"
+   },
+   {
+    "name": "1^∞ form",
+    "expr": "lim f^g = e^{lim (f − 1)·g} when f → 1, g → ∞",
+    "note": "E.g. lim (1 + ax)^{b/x} = e^{ab}"
+   },
+   {
+    "name": "Series expansions",
+    "expr": "sin x = x − x³/6 + x⁵/120…;  cos x = 1 − x²/2 + x⁴/24…;  eˣ = 1 + x + x²/2…;  ln(1+x) = x − x²/2 + x³/3…;  tan x = x + x³/3…;  (1+x)ⁿ = 1 + nx + n(n−1)x²/2…",
+    "note": "Keep terms up to the needed order"
+   },
+   {
+    "name": "L'Hôpital",
+    "expr": "lim f/g = lim f′/g′ for 0/0 or ∞/∞",
+    "note": "Verify the form each time before reapplying"
+   },
+   {
+    "name": "Derivative table",
+    "expr": "(xⁿ)′ = nxⁿ⁻¹;  (sin)′ = cos;  (cos)′ = −sin;  (tan)′ = sec²;  (sec)′ = sec tan;  (ln x)′ = 1/x;  (aˣ)′ = aˣ ln a;  (sin⁻¹x)′ = 1/√(1−x²);  (tan⁻¹x)′ = 1/(1+x²);  (sec⁻¹x)′ = 1/(|x|√(x²−1))",
+    "note": "(cos⁻¹)′ and (cot⁻¹)′ are the negatives"
+   },
+   {
+    "name": "Parametric second derivative",
+    "expr": "d²y/dx² = [d/dt(dy/dx)] / (dx/dt)",
+    "note": "Not (d²y/dt²)/(d²x/dt²)"
+   },
+   {
+    "name": "Logarithmic differentiation",
+    "expr": "y = u^v ⇒ y′ = u^v [v′ ln u + v u′/u]",
+    "note": "Also for long products/quotients"
+   },
+   {
+    "name": "Mean value theorem",
+    "expr": "f′(c) = [f(b) − f(a)]/(b − a) for some c ∈ (a, b)",
+    "note": "Rolle: f(a) = f(b) ⇒ f′(c) = 0"
+   },
+   {
+    "name": "Inverse-trig substitutions",
+    "expr": "tan⁻¹[2x/(1−x²)] = 2tan⁻¹x (|x|<1);  sin⁻¹[2x/(1+x²)] = 2tan⁻¹x;  cos⁻¹[(1−x²)/(1+x²)] = 2tan⁻¹x (x ≥ 0)",
+    "note": "Watch the domain branches"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Choosing a limit method",
+    "points": [
+     "Polynomial/radical 0/0 → factor or rationalise; trig/exponential 0/0 → standard limits or series; ∞ − ∞ → combine or rationalise; 1^∞ → exponential form.",
+     "Series expansion is safest when the numerator has several cancelling terms (e.g. x − sin x ≈ x³/6).",
+     "For [x] and {x} evaluate left and right limits separately."
+    ]
+   },
+   {
+    "heading": "Continuity & differentiability checks",
+    "points": [
+     "At a join x = a of a piecewise function: value match for continuity, derivative match for differentiability (and differentiable requires continuous first).",
+     "|f(x)| is non-differentiable where f changes sign; max(f, g) and min(f, g) at crossings; [x] at integers; {x} at integers.",
+     "f(x)·|x − a| type: differentiable at a iff f(a) = 0."
+    ]
+   },
+   {
+    "heading": "Derivative technique",
+    "points": [
+     "Simplify before differentiating: use log properties, trig identities, inverse-trig substitutions.",
+     "Implicit: differentiate term by term treating y = y(x), collect dy/dx.",
+     "For f(g(x)) equations like f(x + y) = f(x)f(y), differentiate with respect to x, then set variables strategically."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Using L'Hôpital when the form is not 0/0 or ∞/∞.",
+   "Concluding differentiability from continuity.",
+   "Dropping the ln a factor in the derivative of aˣ."
+  ],
+  "strategy": [
+   "Memorise the standard limits and 6 series expansions to third order.",
+   "Practise 20 piecewise continuity/differentiability items with graphs drawn.",
+   "Do functional-equation derivatives (f(x+y) = f(x) + f(y) + …) — a JEE regular."
+  ]
+ },
+ {
+  "id": "math-application-derivatives",
+  "subject": "Mathematics",
+  "chapter": "Application of Derivatives",
+  "aliases": [
+   "Applications of Derivatives",
+   "AOD"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 1–2 Q · Boards 6 marks",
+  "summary": "Rate of change, tangents and normals, monotonicity, maxima–minima (first/second derivative tests, word problems) and mean value theorems. Turn the geometry into equations and use the derivative as slope.",
+  "map": {
+   "label": "Application of Derivatives",
+   "children": [
+    {
+     "label": "Rate of change",
+     "children": [
+      {
+       "label": "Related rates via chain rule"
+      },
+      {
+       "label": "dA/dt = (dA/dr)(dr/dt)"
+      },
+      {
+       "label": "Marginal cost/revenue"
+      }
+     ]
+    },
+    {
+     "label": "Tangents & normals",
+     "children": [
+      {
+       "label": "Slope m = dy/dx at point"
+      },
+      {
+       "label": "Tangent: y − y₁ = m(x − x₁); normal slope −1/m"
+      },
+      {
+       "label": "Parallel/perpendicular to lines"
+      },
+      {
+       "label": "Angle between curves: tanθ = |(m₁ − m₂)/(1 + m₁m₂)|"
+      },
+      {
+       "label": "Lengths of tangent/normal/subtangent/subnormal"
+      }
+     ]
+    },
+    {
+     "label": "Monotonicity",
+     "children": [
+      {
+       "label": "f′ > 0 increasing; f′ < 0 decreasing"
+      },
+      {
+       "label": "Find critical points, sign chart"
+      },
+      {
+       "label": "Inequalities via monotonic function"
+      }
+     ]
+    },
+    {
+     "label": "Maxima & minima",
+     "children": [
+      {
+       "label": "Critical points: f′ = 0 or undefined"
+      },
+      {
+       "label": "First derivative test (sign change)"
+      },
+      {
+       "label": "Second derivative test: f″ < 0 max, > 0 min"
+      },
+      {
+       "label": "Absolute extrema on [a,b]: compare endpoints"
+      },
+      {
+       "label": "Word problems: express in one variable"
+      }
+     ]
+    },
+    {
+     "label": "Standard optimisation results",
+     "children": [
+      {
+       "label": "Cylinder in sphere max volume: h = 2R/√3"
+      },
+      {
+       "label": "Cone max volume: h = 4R/3"
+      },
+      {
+       "label": "Rectangle in circle max area: square"
+      },
+      {
+       "label": "Open box from square: cut a/6"
+      }
+     ]
+    },
+    {
+     "label": "Mean value theorems",
+     "children": [
+      {
+       "label": "Rolle, Lagrange"
+      },
+      {
+       "label": "Approximation f(x + Δx) ≈ f(x) + f′(x)Δx"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Tangent and normal",
+    "expr": "Tangent: y − y₁ = f′(x₁)(x − x₁);  Normal: y − y₁ = −(1/f′(x₁))(x − x₁)",
+    "note": "Horizontal tangent f′ = 0; vertical tangent dx/dy = 0"
+   },
+   {
+    "name": "Angle between curves",
+    "expr": "tanθ = |(m₁ − m₂)/(1 + m₁m₂)|;  orthogonal if m₁m₂ = −1",
+    "note": "m's are slopes of tangents at the intersection"
+   },
+   {
+    "name": "Sub-lengths",
+    "expr": "Subtangent = |y/y′|;  subnormal = |y y′|;  tangent length = |y√(1 + y′²)/y′|;  normal length = |y√(1 + y′²)|",
+    "note": "At the point (x, y)"
+   },
+   {
+    "name": "Second derivative test",
+    "expr": "f′(c) = 0: f″(c) < 0 ⇒ local max, f″(c) > 0 ⇒ local min, f″(c) = 0 ⇒ inconclusive (use higher derivatives)",
+    "note": "First non-zero derivative of even order decides"
+   },
+   {
+    "name": "Approximation",
+    "expr": "f(x + Δx) ≈ f(x) + f′(x)Δx;  Δy ≈ dy",
+    "note": "Percentage error problems"
+   },
+   {
+    "name": "Cylinder inscribed in sphere R",
+    "expr": "Max volume when h = 2R/√3, r = R√(2/3); V_max = 4πR³/(3√3)",
+    "note": "Standard result"
+   },
+   {
+    "name": "Cone of max volume in sphere R",
+    "expr": "h = 4R/3, V_max = (8/27) × volume of sphere",
+    "note": "Semi-vertical angle tan⁻¹(1/√2); for a cone of GIVEN slant height, max volume at semi-vertical angle tan⁻¹√2"
+   },
+   {
+    "name": "Wire cut into square and circle",
+    "expr": "Sum of areas minimum when side of square = 2 × radius of circle",
+    "note": "Total length L: circle takes πL/(4 + π)"
+   },
+   {
+    "name": "Monotonic test",
+    "expr": "f increasing on I ⇔ f′(x) ≥ 0 on I (f′ = 0 at isolated points allowed)",
+    "note": "Strictly increasing if f′ > 0 except at isolated points"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Optimisation word problems",
+    "points": [
+     "Draw, name variables, write the constraint, substitute to get one variable, differentiate, check the domain endpoints.",
+     "Distance problems: minimise the square of distance to avoid roots.",
+     "If f′ = 0 has one critical point in an open interval and f → worse at both ends, it is the global optimum."
+    ]
+   },
+   {
+    "heading": "Tangent problems",
+    "points": [
+     "Tangent from an external point: let the point of contact be (t, f(t)), impose that the tangent passes through the external point.",
+     "Tangent parallel to a given line: solve f′(x) = m.",
+     "Common tangent to two curves: equate slopes and the tangent lines."
+    ]
+   },
+   {
+    "heading": "Using monotonicity",
+    "points": [
+     "To prove f(x) > g(x) for x > 0, show h = f − g has h(0) ≥ 0 and h′ > 0.",
+     "Number of real roots: count sign changes of f using critical values (f at maxima and minima).",
+     "Increasing on R with parameter: f′ ≥ 0 ∀x → discriminant conditions."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Reporting the critical point as the answer when the question asks for the maximum VALUE.",
+   "Forgetting to check endpoints for absolute extrema on a closed interval.",
+   "Concluding a maximum from f″ = 0."
+  ],
+  "strategy": [
+   "Keep a list of 8 standard optimisation results with their derivations sketched once.",
+   "Practise 15 tangent/normal problems on parametric curves and implicit curves.",
+   "Pair with Integrals: area problems often need the extremum point first."
+  ]
+ },
+ {
+  "id": "math-integrals",
+  "subject": "Mathematics",
+  "chapter": "Integrals",
+  "aliases": [
+   "Integral Calculus",
+   "Definite Integrals",
+   "Indefinite Integration",
+   "Definite Integrals & Differential Equations",
+   "Integration"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 2–3 Q (indefinite + definite) · Boards 8–10 marks",
+  "summary": "Indefinite integration by substitution, parts and partial fractions with the standard forms; definite integrals with properties (King, Queen, periodicity, even/odd), Leibniz rule and limit of a sum. Property-based definite integrals are the highest-frequency JEE item.",
+  "map": {
+   "label": "Integrals",
+   "children": [
+    {
+     "label": "Standard forms",
+     "children": [
+      {
+       "label": "∫1/(x² + a²) = (1/a)tan⁻¹(x/a)"
+      },
+      {
+       "label": "∫1/√(a² − x²) = sin⁻¹(x/a)"
+      },
+      {
+       "label": "∫1/√(x² ± a²) = ln|x + √(x² ± a²)|"
+      },
+      {
+       "label": "∫sec x = ln|sec x + tan x|"
+      },
+      {
+       "label": "∫√(a² − x²), ∫√(x² ± a²)"
+      }
+     ]
+    },
+    {
+     "label": "Substitution",
+     "children": [
+      {
+       "label": "f(g(x))g′(x) dx"
+      },
+      {
+       "label": "Trig: x = a sinθ, a tanθ, a secθ"
+      },
+      {
+       "label": "Weierstrass t = tan(x/2)"
+      },
+      {
+       "label": "∫f′/f = ln|f|"
+      }
+     ]
+    },
+    {
+     "label": "By parts",
+     "children": [
+      {
+       "label": "ILATE order"
+      },
+      {
+       "label": "∫eˣ[f + f′] = eˣf"
+      },
+      {
+       "label": "∫eᵃˣ sin bx, cyclic"
+      },
+      {
+       "label": "∫ln x, ∫tan⁻¹x"
+      }
+     ]
+    },
+    {
+     "label": "Partial fractions",
+     "children": [
+      {
+       "label": "Linear, repeated, quadratic factors"
+      },
+      {
+       "label": "Improper → divide first"
+      }
+     ]
+    },
+    {
+     "label": "Definite properties",
+     "children": [
+      {
+       "label": "King: ∫₀ᵃ f(x) = ∫₀ᵃ f(a − x)"
+      },
+      {
+       "label": "∫₋ₐᵃ: 2∫₀ᵃ if even, 0 if odd"
+      },
+      {
+       "label": "∫₀²ᵃ f = 2∫₀ᵃ f if f(2a − x) = f(x)"
+      },
+      {
+       "label": "Periodic: ∫₀ⁿᵀ = n∫₀ᵀ"
+      },
+      {
+       "label": "Queen: ∫ₐᵇ f(x) = ∫ₐᵇ f(a + b − x)"
+      }
+     ]
+    },
+    {
+     "label": "Leibniz & sums",
+     "children": [
+      {
+       "label": "d/dx ∫_{u}^{v} f(t)dt = f(v)v′ − f(u)u′"
+      },
+      {
+       "label": "lim Σ f(r/n)/n = ∫₀¹ f"
+      },
+      {
+       "label": "Walli's formula for ∫₀^{π/2} sinⁿx"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Inverse-trig forms",
+    "expr": "∫dx/(x² + a²) = (1/a)tan⁻¹(x/a);  ∫dx/√(a² − x²) = sin⁻¹(x/a);  ∫dx/(x² − a²) = (1/2a)ln|(x − a)/(x + a)|;  ∫dx/√(x² ± a²) = ln|x + √(x² ± a²)|",
+    "note": "Complete the square to reach these"
+   },
+   {
+    "name": "Root forms",
+    "expr": "∫√(a² − x²) = (x/2)√(a² − x²) + (a²/2)sin⁻¹(x/a);  ∫√(x² ± a²) = (x/2)√(x² ± a²) ± (a²/2)ln|x + √(x² ± a²)|",
+    "note": "Add + C"
+   },
+   {
+    "name": "Trig integrals",
+    "expr": "∫tan = ln|sec|;  ∫cot = ln|sin|;  ∫sec = ln|sec + tan|;  ∫cosec = ln|tan(x/2)|;  ∫sec² = tan;  ∫sec tan = sec",
+    "note": "∫sin²x = x/2 − sin 2x/4"
+   },
+   {
+    "name": "By parts",
+    "expr": "∫u v dx = u∫v − ∫(u′∫v)dx;  ∫eˣ[f(x) + f′(x)]dx = eˣ f(x) + C",
+    "note": "Choose u by ILATE"
+   },
+   {
+    "name": "Exponential-trig",
+    "expr": "∫eᵃˣ sin bx = eᵃˣ(a sin bx − b cos bx)/(a² + b²);  ∫eᵃˣ cos bx = eᵃˣ(a cos bx + b sin bx)/(a² + b²)",
+    "note": "Or solve the cyclic by-parts"
+   },
+   {
+    "name": "King & Queen properties",
+    "expr": "∫₀ᵃ f(x)dx = ∫₀ᵃ f(a − x)dx;  ∫ₐᵇ f(x)dx = ∫ₐᵇ f(a + b − x)dx",
+    "note": "Add the two forms to kill awkward pieces"
+   },
+   {
+    "name": "Symmetry",
+    "expr": "∫₋ₐᵃ f = 0 (odd), 2∫₀ᵃ f (even);  ∫₀²ᵃ f = 2∫₀ᵃ f if f(2a − x) = f(x), 0 if f(2a − x) = −f(x)",
+    "note": "Check f(−x) first for every symmetric interval"
+   },
+   {
+    "name": "Standard definite values",
+    "expr": "∫₀^{π/2} ln sin x dx = −(π/2)ln 2;  ∫₀^{π/2} sinⁿ/(sinⁿ + cosⁿ) = π/4;  ∫₀^∞ e^{−x²} = √π/2",
+    "note": "First two follow from King"
+   },
+   {
+    "name": "Leibniz rule",
+    "expr": "d/dx ∫_{g(x)}^{h(x)} f(t)dt = f(h(x))h′(x) − f(g(x))g′(x)",
+    "note": "Used for limits of the form F(x)/xⁿ"
+   },
+   {
+    "name": "Limit of a sum",
+    "expr": "lim_{n→∞} (1/n) Σ_{r=1}^{n} f(r/n) = ∫₀¹ f(x)dx",
+    "note": "Replace r/n → x, 1/n → dx"
+   },
+   {
+    "name": "Walli's formula",
+    "expr": "∫₀^{π/2} sinⁿx dx = [(n−1)(n−3)…]/[n(n−2)…] × (π/2 if n even)",
+    "note": "Same for cosⁿx"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Indefinite decision tree",
+    "points": [
+     "Rational function → partial fractions (divide first if improper); √(quadratic) → complete square + trig substitution; product of unlike functions → by parts.",
+     "∫(px + q)/√(ax² + bx + c): write px + q = A·(derivative) + B.",
+     "∫dx/(a + b cos x): t = tan(x/2); ∫dx/(a sin²x + b cos²x): divide by cos²x, t = tan x."
+    ]
+   },
+   {
+    "heading": "Definite integral tactics",
+    "points": [
+     "Before computing, test: odd/even, King (a − x), periodicity, and whether the integrand simplifies with f(x) + f(a − x).",
+     "Modulus and greatest-integer integrands: split the interval at breakpoints.",
+     "If an integral I appears with a parameter, differentiate under the sign (Leibniz) or use I + I(a − x)."
+    ]
+   },
+   {
+    "heading": "Common evaluation values",
+    "points": [
+     "∫₀^{π} x f(sin x)dx = (π/2)∫₀^{π} f(sin x)dx.",
+     "∫₀^{2π} sin^{2n}x = 4∫₀^{π/2} sin^{2n}x.",
+     "∫₀¹ xᵐ(1 − x)ⁿ dx = m!n!/(m + n + 1)! (Beta function form)."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Forgetting the constant C and, worse, the factor 1/a in tan⁻¹(x/a).",
+   "Applying King's property with limits not starting at 0 (use a + b − x).",
+   "Splitting |x − 1| without changing the sign on the left piece."
+  ],
+  "strategy": [
+   "Drill the standard-form table daily for a week; recognition speed is everything.",
+   "Solve 30 property-based definite integrals — the single most repeated JEE Main type.",
+   "Follow with Application of Integrals and Differential Equations while these forms are fresh."
+  ]
+ },
+ {
+  "id": "math-conic-sections",
+  "subject": "Mathematics",
+  "chapter": "Conic Sections",
+  "aliases": [
+   "Conics",
+   "Parabola, Ellipse and Hyperbola",
+   "Circles and Conics"
+  ],
+  "classLevel": "Class 11",
+  "exams": [
+   "JEE Main"
+  ],
+  "weightage": "JEE Main 2–3 Q (with circles: 3–4 Q)",
+  "summary": "Circle, parabola, ellipse and hyperbola in standard and shifted forms: focus, directrix, eccentricity, latus rectum, tangent and normal equations (point, slope, parametric), chord of contact and focal-chord properties. Most PYQs are computations from standard formulas.",
+  "map": {
+   "label": "Conic Sections",
+   "children": [
+    {
+     "label": "Circle",
+     "children": [
+      {
+       "label": "(x − h)² + (y − k)² = r²; x² + y² + 2gx + 2fy + c = 0"
+      },
+      {
+       "label": "Tangent: T = 0; length √S₁"
+      },
+      {
+       "label": "Condition of tangency c² = r²(1 + m²)"
+      },
+      {
+       "label": "Family through intersection S₁ + λS₂ = 0"
+      },
+      {
+       "label": "Orthogonal circles 2g₁g₂ + 2f₁f₂ = c₁ + c₂"
+      }
+     ]
+    },
+    {
+     "label": "Parabola y² = 4ax",
+     "children": [
+      {
+       "label": "Focus (a,0), directrix x = −a, LR = 4a"
+      },
+      {
+       "label": "Parametric (at², 2at)"
+      },
+      {
+       "label": "Tangent: ty = x + at²; y = mx + a/m"
+      },
+      {
+       "label": "Normal: y = mx − 2am − am³"
+      },
+      {
+       "label": "Focal chord: t₁t₂ = −1"
+      }
+     ]
+    },
+    {
+     "label": "Ellipse x²/a² + y²/b² = 1",
+     "children": [
+      {
+       "label": "b² = a²(1 − e²), foci (±ae, 0)"
+      },
+      {
+       "label": "LR = 2b²/a; directrix x = ±a/e"
+      },
+      {
+       "label": "Tangent: xx₁/a² + yy₁/b² = 1; y = mx ± √(a²m² + b²)"
+      },
+      {
+       "label": "Parametric (a cosθ, b sinθ)"
+      },
+      {
+       "label": "Sum of focal distances = 2a"
+      }
+     ]
+    },
+    {
+     "label": "Hyperbola x²/a² − y²/b² = 1",
+     "children": [
+      {
+       "label": "b² = a²(e² − 1), foci (±ae, 0)"
+      },
+      {
+       "label": "Asymptotes y = ±(b/a)x"
+      },
+      {
+       "label": "Tangent: y = mx ± √(a²m² − b²)"
+      },
+      {
+       "label": "Rectangular xy = c², e = √2"
+      },
+      {
+       "label": "Conjugate hyperbola: 1/e₁² + 1/e₂² = 1"
+      }
+     ]
+    },
+    {
+     "label": "Common tools",
+     "children": [
+      {
+       "label": "Chord of contact T = 0"
+      },
+      {
+       "label": "Chord with midpoint T = S₁"
+      },
+      {
+       "label": "Director circle (locus of ⊥ tangents)"
+      },
+      {
+       "label": "Pair of tangents SS₁ = T²"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Circle basics",
+    "expr": "Centre (−g, −f), r = √(g² + f² − c);  tangent at (x₁,y₁): xx₁ + yy₁ + g(x + x₁) + f(y + y₁) + c = 0;  tangent length = √S₁",
+    "note": "Line y = mx + c touches x² + y² = r² iff c² = r²(1 + m²)"
+   },
+   {
+    "name": "Parabola y² = 4ax",
+    "expr": "Focus (a, 0); directrix x = −a; LR = 4a;  tangent at t: ty = x + at²;  slope form y = mx + a/m (contact (a/m², 2a/m));  normal at t: y = −tx + 2at + at³",
+    "note": "Focal chord ends t₁t₂ = −1; length of focal chord = a(t + 1/t)²"
+   },
+   {
+    "name": "Ellipse x²/a² + y²/b² = 1 (a > b)",
+    "expr": "e² = 1 − b²/a²;  foci (±ae, 0);  LR = 2b²/a;  tangent y = mx ± √(a²m² + b²);  normal at (a cosθ, b sinθ): ax secθ − by cosecθ = a² − b²",
+    "note": "Director circle x² + y² = a² + b²; auxiliary circle x² + y² = a²"
+   },
+   {
+    "name": "Hyperbola x²/a² − y²/b² = 1",
+    "expr": "e² = 1 + b²/a²;  foci (±ae, 0);  LR = 2b²/a;  tangent y = mx ± √(a²m² − b²);  asymptotes bx ± ay = 0",
+    "note": "Director circle x² + y² = a² − b² (exists if a > b)"
+   },
+   {
+    "name": "Parametric points",
+    "expr": "Parabola (at², 2at);  ellipse (a cosθ, b sinθ);  hyperbola (a secθ, b tanθ);  xy = c²: (ct, c/t)",
+    "note": "Tangent to xy = c² at t: x + t²y = 2ct"
+   },
+   {
+    "name": "Chord formulas",
+    "expr": "Chord of contact from (x₁, y₁): T = 0;  chord with midpoint (x₁, y₁): T = S₁",
+    "note": "T is obtained by replacing x² → xx₁, x → (x + x₁)/2 etc."
+   },
+   {
+    "name": "Focal properties",
+    "expr": "Ellipse: PF₁ + PF₂ = 2a;  hyperbola: |PF₁ − PF₂| = 2a;  parabola: PF = distance to directrix",
+    "note": "Foot of perpendicular from focus to tangent lies on the auxiliary circle"
+   },
+   {
+    "name": "Latus rectum endpoints",
+    "expr": "Parabola (a, ±2a);  ellipse (±ae, ±b²/a);  hyperbola (±ae, ±b²/a)",
+    "note": "Semi-latus rectum = b²/a"
+   },
+   {
+    "name": "Number of normals",
+    "expr": "From a point, at most 3 normals to a parabola; sum of slopes m₁ + m₂ + m₃ = 0",
+    "note": "Feet of co-normal points: t₁ + t₂ + t₃ = 0"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Identify and standardise",
+    "points": [
+     "Complete squares to bring the conic to (x − h)²/a² ± (y − k)²/b² = 1 or (y − k)² = 4a(x − h); then shift.",
+     "Which is a and which is b: the larger denominator in an ellipse is a² and lies along the major axis.",
+     "Given e and a focus/directrix, use PS = e·PM to write the equation directly."
+    ]
+   },
+   {
+    "heading": "Tangent/normal problem patterns",
+    "points": [
+     "'Tangent with slope m' → slope form, gives point of contact instantly.",
+     "'Tangent from external point' → slope form through the point, quadratic in m; product of slopes gives angle conditions.",
+     "Common tangent to two conics: equate the slope forms' intercepts."
+    ]
+   },
+   {
+    "heading": "Locus questions",
+    "points": [
+     "Parametrise the moving point, write the condition, eliminate the parameter.",
+     "Midpoint of chord → T = S₁; foot of perpendicular from focus → auxiliary circle.",
+     "Intersection point of perpendicular tangents lies on the director circle (parabola: directrix)."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Using LR = 4a for an ellipse (it is 2b²/a).",
+   "Mixing sign in the slope-form intercept: + for ellipse (a²m² + b²), − for hyperbola.",
+   "Forgetting that a and b swap roles when the major axis is along y."
+  ],
+  "strategy": [
+   "Make one A4 table: for each conic — focus, directrix, e, LR, parametric point, tangent (three forms), normal.",
+   "Solve 40 PYQs sorted by conic; the same 10 configurations repeat.",
+   "Do Straight Lines and Circles first — every conic problem ends in coordinate-geometry algebra."
+  ]
+ },
+ {
+  "id": "math-probability",
+  "subject": "Mathematics",
+  "chapter": "Probability",
+  "aliases": [
+   "Probability & Statistics"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "JEE Main",
+   "CBSE Class 12"
+  ],
+  "weightage": "JEE Main 1–2 Q · Boards 4–6 marks",
+  "summary": "Classical probability with counting, addition/multiplication rules, conditional probability and Bayes' theorem, independence, random variables (mean/variance) and the binomial distribution. Bayes and binomial questions appear almost every session.",
+  "map": {
+   "label": "Probability",
+   "children": [
+    {
+     "label": "Basics",
+     "children": [
+      {
+       "label": "P = favourable/total (equally likely)"
+      },
+      {
+       "label": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)"
+      },
+      {
+       "label": "P(A′) = 1 − P(A); De Morgan"
+      },
+      {
+       "label": "Odds in favour a:b ⇒ P = a/(a+b)"
+      }
+     ]
+    },
+    {
+     "label": "Conditional",
+     "children": [
+      {
+       "label": "P(A|B) = P(A ∩ B)/P(B)"
+      },
+      {
+       "label": "Multiplication rule"
+      },
+      {
+       "label": "Independent: P(A ∩ B) = P(A)P(B)"
+      },
+      {
+       "label": "Mutually exclusive ≠ independent"
+      }
+     ]
+    },
+    {
+     "label": "Total probability & Bayes",
+     "children": [
+      {
+       "label": "P(A) = Σ P(Eᵢ)P(A|Eᵢ)"
+      },
+      {
+       "label": "P(Eᵢ|A) = P(Eᵢ)P(A|Eᵢ)/Σ…"
+      },
+      {
+       "label": "Reverse-cause problems (which bag/machine)"
+      }
+     ]
+    },
+    {
+     "label": "Random variables",
+     "children": [
+      {
+       "label": "Mean μ = Σxᵢpᵢ"
+      },
+      {
+       "label": "Variance = Σxᵢ²pᵢ − μ²"
+      },
+      {
+       "label": "Distribution table sums to 1"
+      }
+     ]
+    },
+    {
+     "label": "Binomial",
+     "children": [
+      {
+       "label": "P(X = r) = ⁿCᵣ pʳ qⁿ⁻ʳ"
+      },
+      {
+       "label": "Mean np, variance npq"
+      },
+      {
+       "label": "At least/at most via complement"
+      },
+      {
+       "label": "Mode near (n+1)p"
+      }
+     ]
+    },
+    {
+     "label": "Classic set-ups",
+     "children": [
+      {
+       "label": "Dice sums, cards, coins"
+      },
+      {
+       "label": "Geometric: repeated until success p/(1 − q²) etc."
+      },
+      {
+       "label": "Drawing without replacement (hypergeometric counting)"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Addition rule",
+    "expr": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B);  P(A ∪ B ∪ C) = ΣP(A) − ΣP(A ∩ B) + P(A ∩ B ∩ C)",
+    "note": "Exactly one of A, B: P(A) + P(B) − 2P(A ∩ B)"
+   },
+   {
+    "name": "Conditional probability",
+    "expr": "P(A|B) = P(A ∩ B)/P(B);  P(A ∩ B) = P(B)P(A|B)",
+    "note": "Reduce the sample space to B"
+   },
+   {
+    "name": "Independence",
+    "expr": "P(A ∩ B) = P(A)P(B) ⇔ P(A|B) = P(A)",
+    "note": "If A, B independent so are A′, B and A′, B′"
+   },
+   {
+    "name": "Total probability",
+    "expr": "P(A) = Σᵢ P(Eᵢ) P(A|Eᵢ)",
+    "note": "Eᵢ partition the sample space"
+   },
+   {
+    "name": "Bayes' theorem",
+    "expr": "P(Eₖ|A) = P(Eₖ)P(A|Eₖ) / Σᵢ P(Eᵢ)P(A|Eᵢ)",
+    "note": "Posterior = (prior × likelihood)/evidence"
+   },
+   {
+    "name": "Random variable",
+    "expr": "E(X) = Σ xᵢpᵢ;  Var(X) = Σ xᵢ²pᵢ − [E(X)]²;  σ = √Var",
+    "note": "E(aX + b) = aE(X) + b; Var(aX + b) = a²Var(X)"
+   },
+   {
+    "name": "Binomial distribution",
+    "expr": "P(X = r) = ⁿCᵣ pʳ qⁿ⁻ʳ;  mean = np;  variance = npq;  q = 1 − p",
+    "note": "Mean > variance always"
+   },
+   {
+    "name": "First success on the nth trial",
+    "expr": "P = qⁿ⁻¹p;  A wins alternating game: P(A) = p_A/(1 − q_A q_B)",
+    "note": "Infinite GP sums"
+   },
+   {
+    "name": "Counting standards",
+    "expr": "Two dice: 36 outcomes, sum s has (6 − |s − 7|) ways;  52 cards: 4 suits × 13, 12 face cards;  n coins: 2ⁿ",
+    "note": "Leap year: 366 days = 52 weeks + 2 days"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Setting up",
+    "points": [
+     "Define events in words before symbols; write given data as conditional probabilities carefully (P(A|B) vs P(B|A)).",
+     "With/without replacement changes independence; draw a tree diagram for sequential draws.",
+     "'At least one' → 1 − P(none)."
+    ]
+   },
+   {
+    "heading": "Bayes problems",
+    "points": [
+     "Identify the causes (bags, machines, persons) as Eᵢ with prior probabilities and the observed event A.",
+     "Compute each branch P(Eᵢ)P(A|Eᵢ); the answer is the branch of interest over the sum.",
+     "Probability that a reported event is true given a truthful-with-probability witness is a Bayes classic."
+    ]
+   },
+   {
+    "heading": "Binomial & distributions",
+    "points": [
+     "Check the three conditions: fixed n, independent trials, constant p.",
+     "For 'P(X ≥ 1) ≥ 0.9, find minimum n': solve qⁿ ≤ 0.1 with logs.",
+     "Given mean and variance, get q = variance/mean, then p and n."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Treating mutually exclusive events as independent.",
+   "Forgetting the ⁿCᵣ factor in binomial probabilities.",
+   "Confusing P(A|B) with P(B|A) when translating 'given that'."
+  ],
+  "strategy": [
+   "Solve 20 Bayes problems until the tree diagram is reflex.",
+   "Practise the dice-sum and card-draw counts; P&C fluency prevents most errors.",
+   "Learn the binomial mean/variance relations — they generate quick numerical answers."
+  ]
+ }
+]

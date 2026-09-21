@@ -117,6 +117,24 @@ const Harness = () => {
       </button>
       <button
         onClick={() => {
+          void s.generateMindMapWithAI('Zorbian Flux Theory', 'Physics').then((result) => {
+            document.title = `${result.ok}:${result.mapId || 'none'}:${result.message}`;
+          });
+        }}
+      >
+        generate unknown map
+      </button>
+      <button
+        onClick={() => {
+          void s.importEditorialMindMap('chem-coordination').then((result) => {
+            document.title = `${result.ok}:${result.mapId || 'none'}:${result.message}`;
+          });
+        }}
+      >
+        import editorial map
+      </button>
+      <button
+        onClick={() => {
           const first = s.importQuestionAsCard(question('qq1'), 'Probe');
           const second = s.importQuestionAsCard(question('qq1'), 'Probe');
           document.title = `${first}:${second}`;
@@ -276,16 +294,42 @@ describe('study store return contract', () => {
     expect(merged[0].nodes.find((n) => n.id === 'b1')?.name).toBe('Carnot Cycle (Renamed)');
   });
 
-  it('opens a clearly labelled editable local map when the AI provider fails', async () => {
+  it('falls back to the bundled School-Connect chapter map when the AI provider fails for a known chapter', async () => {
     await mount();
     const before = Number(screen.getByTestId('maps').textContent);
     click('generate map');
 
     await waitFor(() => expect(document.title).toMatch(/^true:mm_/));
     expect(Number(screen.getByTestId('maps').textContent)).toBe(before + 1);
-    expect(screen.getByTestId('newest-map-title').textContent).toBe('Ray Optics — Local Starter');
+    // "Ray Optics" has an editorial map, so the student gets real content, not a scaffold.
+    expect(screen.getByTestId('newest-map-title').textContent).toBe('Ray Optics and Optical Instruments');
+    expect(screen.getByTestId('newest-map-root-note').textContent).toMatch(/School-Connect editorial map/i);
+    expect(document.title).toMatch(/School-Connect map/i);
+  });
+
+  it('opens a clearly labelled editable local map when the AI fails for an unknown topic', async () => {
+    await mount();
+    const before = Number(screen.getByTestId('maps').textContent);
+    document.title = '';
+    click('generate unknown map');
+
+    await waitFor(() => expect(document.title).toMatch(/^true:mm_/));
+    expect(Number(screen.getByTestId('maps').textContent)).toBe(before + 1);
+    expect(screen.getByTestId('newest-map-title').textContent).toBe('Zorbian Flux Theory — Local Starter');
     expect(screen.getByTestId('newest-map-root-note').textContent).toMatch(/local starter outline/i);
     expect(document.title).toMatch(/editable local starter map/i);
+  });
+
+  it('imports a bundled chapter map as a persisted, editable map with branch notes', async () => {
+    await mount();
+    const before = Number(screen.getByTestId('maps').textContent);
+    document.title = '';
+    click('import editorial map');
+
+    await waitFor(() => expect(document.title).toMatch(/^true:mm_/));
+    expect(Number(screen.getByTestId('maps').textContent)).toBe(before + 1);
+    expect(screen.getByTestId('newest-map-title').textContent).toBe('Coordination Compounds');
+    expect(document.title).toMatch(/Coordination Compounds/);
   });
 
   it('importQuestionAsCard is true once and false for the duplicate', async () => {

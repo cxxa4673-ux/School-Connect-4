@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, FileText, GraduationCap, Network, Eye } from 'lucide-react';
+import { useChapterKnowledge } from '../../data/chapterKnowledge';
+import { buildChapterResources } from '../../lib/chapterContent';
+import { consumeStudyOpen, requestStudyOpen } from '../../lib/studyHandoff';
+import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, FileText, GraduationCap, Network, Eye, ChevronRight } from 'lucide-react';
 import { SubjectName } from '../../types';
 
 interface StudyResourceItem {
@@ -16,6 +19,11 @@ interface StudyResourceItem {
     keyFormulas: string[];
     importantPoints: string[];
   };
+  /** Chapter-library items carry full sections instead of the three fixed blocks. */
+  sections?: Array<{ heading: string; body?: string; points?: string[] }>;
+  /** Set for items generated from the bundled chapter knowledge base. */
+  knowledgeId?: string;
+  chapter?: string;
 }
 
 export const StudyHub: React.FC = () => {
@@ -25,6 +33,77 @@ export const StudyHub: React.FC = () => {
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeReadingItem, setActiveReadingItem] = useState<StudyResourceItem | null>(null);
+  const { setCurrentView } = useApp();
+
+  // ---- Chapter library: guide / formula sheet / concept map / lecture notes per chapter ----
+  const { items: knowledge } = useChapterKnowledge();
+  const chapterItems = useMemo<StudyResourceItem[]>(
+    () =>
+      knowledge.flatMap((k) => {
+        const [guide, notes, formulas, map] = buildChapterResources(k);
+        const branches = (k.map.children || []).length;
+        const common = { subject: k.subject, knowledgeId: k.id, chapter: k.chapter };
+        return [
+          {
+            ...common,
+            id: guide.id,
+            title: guide.title,
+            type: 'notes' as const,
+            readTime: `${8 + k.notes.length * 3} min read`,
+            badge: 'Study Guide',
+            preview: k.summary,
+            sections: guide.sections,
+          },
+          {
+            ...common,
+            id: formulas.id,
+            title: formulas.title,
+            type: 'formulas' as const,
+            readTime: `${k.formulas.length} formulas`,
+            badge: 'Formula Sheet',
+            preview: formulas.description || '',
+            sections: formulas.sections,
+          },
+          {
+            ...common,
+            id: map.id,
+            title: map.title,
+            type: 'mindmaps' as const,
+            readTime: `${branches} branches`,
+            badge: 'Concept Map',
+            preview: map.description || '',
+            sections: map.sections,
+          },
+          {
+            ...common,
+            id: notes.id,
+            title: notes.title,
+            type: 'lectures' as const,
+            readTime: `${10 + k.notes.length * 4} min read`,
+            badge: 'Lecture Notes',
+            preview: notes.description || '',
+            sections: notes.sections,
+          },
+        ];
+      }),
+    [knowledge]
+  );
+
+  // Another screen asked us to open a specific chapter resource.
+  const handoffDone = useRef(false);
+  useEffect(() => {
+    if (handoffDone.current || !chapterItems.length) return;
+    const req = consumeStudyOpen();
+    handoffDone.current = true;
+    if (!req) return;
+    const suffix = req.kind === 'formulas' ? '_formulas' : req.kind === 'map' ? '_map' : req.kind === 'notes' ? '_notes' : '_guide';
+    const item = chapterItems.find((it) => it.id === `sc_${req.knowledgeId}${suffix}`);
+    if (item) {
+      setActiveTab(item.type === 'notes' ? 'all' : item.type);
+      setSelectedSubject(item.subject);
+      setActiveReadingItem(item);
+    }
+  }, [chapterItems]);
 
   const studyResources: StudyResourceItem[] = [
     {
@@ -166,7 +245,20 @@ export const StudyHub: React.FC = () => {
     },
   ];
 
-  const filteredResources = studyResources.filter((r) => {
+  // Subjects outside the student's stream (e.g. Biology for a JEE aspirant) stay
+  // reachable through the subject filter but the default list starts focused.
+  const streamSubjects: SubjectName[] | null = /NEET/i.test(currentExam)
+    ? ['Physics', 'Chemistry', 'Biology']
+    : /JEE/i.test(currentExam)
+      ? ['Physics', 'Chemistry', 'Mathematics']
+      : null;
+  const allResources = useMemo(() => [...chapterItems, ...studyResources], [chapterItems, studyResources]);
+  const streamKnowledgeCount = streamSubjects ? knowledge.filter((k) => streamSubjects.includes(k.subject)).length : knowledge.length;
+  const streamResourceCount = streamSubjects ? allResources.filter((r) => streamSubjects.includes(r.subject)).length : allResources.length;
+  const ctaLabel = (type: StudyResourceItem['type']) =>
+    type === 'formulas' ? 'Open Formula Sheet' : type === 'mindmaps' ? 'Open Concept Map' : type === 'lectures' ? 'Open Lecture Notes' : 'Open Study Guide';
+  const filteredResources = allResources.filter((r) => {
+    if (selectedSubject === 'All' && streamSubjects && !streamSubjects.includes(r.subject) && !searchQuery.trim()) return false;
     if (activeTab !== 'all' && r.type !== activeTab) return false;
     if (selectedSubject !== 'All' && r.subject !== selectedSubject) return false;
     if (searchQuery.trim()) {
@@ -174,7 +266,9 @@ export const StudyHub: React.FC = () => {
       return (
         r.title.toLowerCase().includes(q) ||
         r.preview.toLowerCase().includes(q) ||
-        r.badge.toLowerCase().includes(q)
+        r.badge.toLowerCase().includes(q) ||
+        (r.chapter || '').toLowerCase().includes(q) ||
+        (r.sections || []).some((sec) => sec.heading.toLowerCase().includes(q) || (sec.points || []).some((pt) => pt.toLowerCase().includes(q)))
       );
     }
     return true;
@@ -189,7 +283,7 @@ export const StudyHub: React.FC = () => {
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
               Study Repository
             </span>
-            <span className="text-xs text-slate-400 font-mono">Curated for {currentExam} • {studyResources.length} guides</span>
+            <span className="text-xs text-slate-400 font-mono">Curated for {currentExam} • {streamKnowledgeCount} chapters • {streamResourceCount} resources</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
             Study Guides, Formula Sheets & Lecture Notes
@@ -318,7 +412,7 @@ export const StudyHub: React.FC = () => {
                     className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition flex items-center gap-1.5"
                   >
                     <Eye className="w-3.5 h-3.5" />
-                    <span>Open Study Guide</span>
+                    <span>{ctaLabel(res.type)}</span>
                   </button>
                 </div>
               </div>
@@ -347,6 +441,39 @@ export const StudyHub: React.FC = () => {
                 <X className="w-5 h-5" />
               </button>
             </div>
+
+            {/* Chapter-library items: full sections */}
+            {activeReadingItem.sections && (
+              <div className={activeReadingItem.type === 'mindmaps' ? 'grid sm:grid-cols-2 gap-3' : 'space-y-3'}>
+                {activeReadingItem.sections.map((section, idx) => (
+                  <section key={`${section.heading}_${idx}`} className="rounded-xl bg-slate-950 border border-slate-800 p-4">
+                    <h3 className="flex items-center gap-2 text-sm font-bold text-white">
+                      {activeReadingItem.type === 'mindmaps' ? (
+                        <Network className="w-4 h-4 text-purple-300" />
+                      ) : (
+                        <ChevronRight className="w-4 h-4 text-blue-300" />
+                      )}
+                      {section.heading}
+                    </h3>
+                    {section.body && (
+                      <p className={`mt-2 text-xs leading-relaxed ${activeReadingItem.type === 'formulas' ? 'font-mono text-blue-200' : 'text-slate-300'}`}>
+                        {section.body}
+                      </p>
+                    )}
+                    {(section.points || []).length > 0 && (
+                      <ul className="mt-2 space-y-1.5 text-xs text-slate-300">
+                        {section.points!.map((pt, i) => (
+                          <li key={`${pt}_${i}`} className="flex items-start gap-2">
+                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                ))}
+              </div>
+            )}
 
             {/* Overview Summary */}
             {activeReadingItem.detailedContent && (
@@ -391,6 +518,19 @@ export const StudyHub: React.FC = () => {
 
             {/* Footer Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-800">
+              {activeReadingItem.type === 'mindmaps' && activeReadingItem.knowledgeId && (
+                <button
+                  onClick={() => {
+                    requestStudyOpen({ knowledgeId: activeReadingItem.knowledgeId!, kind: 'map' });
+                    setActiveReadingItem(null);
+                    setCurrentView('mind-maps');
+                  }}
+                  className="w-full sm:w-auto px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition flex items-center justify-center gap-1.5"
+                >
+                  <Network className="w-4 h-4" />
+                  <span>Open in Mind Maps (edit or improve with AI)</span>
+                </button>
+              )}
               <button
                 onClick={() => {
                   triggerAIQuickPrompt(`Generate 5 challenging NTA/NEET practice questions with full explanations based on: ${activeReadingItem.title}`);

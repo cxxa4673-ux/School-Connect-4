@@ -7931,11 +7931,23 @@ app.post('/api/ai/study-content', requireAiAuth, claimAiBudgetMw, async (req: Re
     const examType = sanitizeString(req.body?.examType || 'JEE Main', 50);
     const count = clampInt(req.body?.count, 3, 15, 8);
     const want = req.body?.kind === 'mindmap' ? 'mindmap' : req.body?.kind === 'flashcards' ? 'flashcards' : 'both';
+    // The client sends the bundled editorial map for known chapters. The model
+    // then improves a verified skeleton (keeps every correct node, adds depth,
+    // formulas, exam traps) rather than inventing a structure from scratch.
+    const baseOutline = sanitizeString(req.body?.baseOutline, 4000);
 
     if (!topic) return res.status(400).json({ ok: false, error: 'A topic is required.' });
 
+    const baseBlock = baseOutline
+      ? `\nAn editorial base map for this topic already exists (indented outline below). Treat it as correct and complete-enough:
+keep every node that is right, merge or rename only where it clearly improves clarity, and ADD what is missing —
+deeper sub-topics, the exact formulas/laws/reactions, exam traps and links between branches. Return the IMPROVED
+COMPLETE map (not only the additions), still within the size limits.
+BASE MAP:\n${baseOutline}\n`
+      : '';
+
     const prompt = `You are building study material for a ${examType} student (${subject}).
-Topic: "${topic}".
+Topic: "${topic}".${baseBlock}
 Return ONLY valid JSON:
 {
   "flashcards": [ ${count} items: { "front": "exam-style question", "back": "precise answer in <=60 words", "formula": "optional one-line equation", "difficulty": "High Yield" | "Frequently Asked" | "Tricky Concept" } ],

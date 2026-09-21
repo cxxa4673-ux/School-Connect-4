@@ -20,6 +20,9 @@ import {
 } from 'lucide-react';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
+import { useChapterKnowledge } from '../../data/chapterKnowledge';
+import { buildAllChapterResources, knowledgeIdOfResource } from '../../lib/chapterContent';
+import { requestStudyOpen } from '../../lib/studyHandoff';
 
 type CollectionFilter = 'All Resources' | 'Guides' | 'Notes' | 'Concept Maps' | 'Formula Sheets' | 'Practice';
 type SubjectFilter = 'All Subjects' | SubjectName;
@@ -37,7 +40,11 @@ const belongsToCollection = (item: ResourceItem, collection: CollectionFilter): 
 };
 
 export const StudentMarketplaceView: React.FC = () => {
-  const { marketplaceItems, currentUser, updateUserProfile } = useApp();
+  const { marketplaceItems, currentUser, updateUserProfile, setCurrentView } = useApp();
+  // Per-chapter editorial material (guide / notes / formula sheet / concept map)
+  // generated from the bundled knowledge base; arrives async in its own chunk.
+  const { items: knowledge } = useChapterKnowledge();
+  const chapterResources = useMemo(() => buildAllChapterResources(knowledge), [knowledge]);
 
   const [search, setSearch] = useState('');
   const [collection, setCollection] = useState<CollectionFilter>('All Resources');
@@ -53,8 +60,12 @@ export const StudentMarketplaceView: React.FC = () => {
   // fake marketplace rows under their own uid.
   const allItems = useMemo(() => {
     const authoredIds = new Set(marketplaceItems.map((item) => item.id));
-    return [...STUDY_REPOSITORY_ITEMS.filter((item) => !authoredIds.has(item.id)), ...marketplaceItems];
-  }, [marketplaceItems]);
+    return [
+      ...STUDY_REPOSITORY_ITEMS.filter((item) => !authoredIds.has(item.id)),
+      ...chapterResources.filter((item) => !authoredIds.has(item.id)),
+      ...marketplaceItems,
+    ];
+  }, [marketplaceItems, chapterResources]);
   const libraryItems = useMemo(
     () => allItems.filter((item) => purchased.includes(item.id)),
     [allItems, purchased]
@@ -491,6 +502,19 @@ export const StudentMarketplaceView: React.FC = () => {
                 {alreadyOwned(selectedItem) ? 'Saved in My Library' : Number(selectedItem.downloads) > 0 ? `${selectedItem.downloads} learners accessed this` : 'Newly added resource'}
               </div>
               <div className="flex items-center gap-2 ml-auto">
+                {selectedItem.contentType === 'Concept Map' && knowledgeIdOfResource(selectedItem) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      requestStudyOpen({ knowledgeId: knowledgeIdOfResource(selectedItem)!, kind: 'map' });
+                      setSelectedItem(null);
+                      setCurrentView('mind-maps');
+                    }}
+                    className="inline-flex items-center gap-2 rounded-lg bg-purple-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-purple-500"
+                  >
+                    <Network className="w-4 h-4" /> Open in Mind Maps
+                  </button>
+                )}
                 {selectedItem.url && isSafeExternalUrl(selectedItem.url) && (isFree(selectedItem) || alreadyOwned(selectedItem)) && (
                   <a
                     href={safeExternalUrl(selectedItem.url)!}

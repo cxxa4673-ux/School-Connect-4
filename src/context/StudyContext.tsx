@@ -18,7 +18,7 @@ import { joinStudyGroup, deleteRow, fetchCollection, upsertCollection, findProfi
 import { CLASSMATE_DIRECTORY } from '../data/mockData';
 import { getStorageMode } from '../lib/config';
 import { isDemoUser, stripDemoRecords } from '../lib/userScope';
-import { generateStudyContent, type GeneratedMindNode } from '../services/aiService';
+import { generateStudyContent } from '../services/aiService';
 import {
   dayKey,
   isDue,
@@ -31,6 +31,8 @@ import {
 } from '../lib/studyKit';
 import { AI_UNAVAILABLE, forViewer } from '../lib/userFacingError';
 import { buildLocalMindMapOutline } from '../lib/mindMapStarter';
+import { loadChapterKnowledge, type ChapterKnowledge } from '../data/chapterKnowledge';
+import { findChapterKnowledge, knowledgeOutlineText, knowledgeToOutline, type OutlineNode } from '../lib/chapterContent';
 
 /**
  * StudyContext — the state behind the study-layer features:
@@ -99,7 +101,13 @@ interface StudyContextType {
   addMindMapNode: (mapId: string, parentId: string, label: string) => void;
   updateMindMapNode: (mapId: string, nodeId: string, patch: Partial<MindMapNode>) => void;
   deleteMindMapNode: (mapId: string, nodeId: string) => void;
-  generateMindMapWithAI: (topic: string, subject: MindMap['subject']) => Promise<{ ok: boolean; mapId?: string; message: string }>;
+  generateMindMapWithAI: (
+    topic: string,
+    subject: MindMap['subject'],
+    options?: { baseKnowledgeId?: string }
+  ) => Promise<{ ok: boolean; mapId?: string; message: string; source?: 'ai' | 'editorial' | 'scaffold' }>;
+  /** Opens a bundled School-Connect chapter map as an editable, persisted map of the user's own. */
+  importEditorialMindMap: (knowledgeId: string) => Promise<{ ok: boolean; mapId?: string; message: string }>;
   refetchMindMaps?: () => Promise<void>;
   invalidateMindMapCache?: () => void;
 
@@ -992,10 +1000,17 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [currentUser, uid, loadLocal]);
 
   const flattenGenerated = useCallback(
-    (nodes: GeneratedMindNode[], parentId: string, depth: number, out: MindMapNode[], palette: MindMap['nodes'][number]['color'][]) => {
+    (nodes: OutlineNode[], parentId: string, depth: number, out: MindMapNode[], palette: MindMap['nodes'][number]['color'][]) => {
       for (const n of nodes.slice(0, depth === 0 ? 8 : 6)) {
         const id = rid('n');
-        out.push({ id, label: String(n.label || '').slice(0, 120) || 'Idea', parentId, color: depth === 0 ? palette[out.length % palette.length] : undefined });
+        const parentColor = out.find((x) => x.id === parentId)?.color;
+        out.push({
+          id,
+          label: String(n.label || '').slice(0, 120) || 'Idea',
+          parentId,
+          color: depth === 0 ? palette[out.filter((x) => x.parentId === 'root').length % palette.length] : parentColor,
+          ...(n.note ? { note: String(n.note).slice(0, 600) } : {}),
+        });
         if (Array.isArray(n.children) && n.children.length && depth < 2) {
           flattenGenerated(n.children, id, depth + 1, out, palette);
         }
@@ -1004,53 +1019,141 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     []
   );
 
-  const generateMindMapWithAI = useCallback<StudyContextType['generateMindMapWithAI']>(
-    async (topic, subject) => {
-      const cleanTopic = topic.trim().replace(/\s+/g, ' ').slice(0, 90) || 'Untitled topic';
-      const res = await generateStudyContent({ topic: cleanTopic, subject, examType: currentExam, kind: 'mindmap', count: 6 });
-
-      // Provider/network/auth failures must not make concept mapping a dead end.
-      // The fallback is deliberately a scaffold (prompts to fill), not fabricated
-      // facts, and its name/note/message all identify it as local content.
-      const hasProviderTree = Boolean(res.ok && res.mindmap && res.mindmap.nodes.length);
-      const generated = hasProviderTree && res.mindmap
-        ? res.mindmap
-        : buildLocalMindMapOutline(cleanTopic, subject);
-      const isLocalFallback = !hasProviderTree;
-
+  /**
+   * Builds a persisted map from an outline tree. Shared by the AI draft, the
+   * editorial import and the fallback scaffold so all three land in storage the
+   * same way `createMindMap` does (the AI draft used to live only in memory).
+   */
+  const commitOutlineMap = useCallback(
+    (input: { title: string; subject: MindMap['subject']; chapter: string; rootLabel: string; nodes: OutlineNode[]; rootNote?: string }) => {
       const stamp = nowIso();
-      const palette = ['blue', 'emerald', 'amber', 'rose', 'purple', 'cyan'] as const;
       const nodes: MindMapNode[] = [
-        {
-          id: 'root',
-          label: generated.title || cleanTopic,
-          parentId: null,
-          note: isLocalFallback
-            ? 'Local starter outline created because the AI provider was unavailable. Replace these prompts with your own branch details.'
-            : undefined,
-        },
+        { id: 'root', label: input.rootLabel.slice(0, 80), name: input.rootLabel.slice(0, 80), parentId: null, ...(input.rootNote ? { note: input.rootNote } : {}) },
       ];
-      flattenGenerated(generated.nodes, 'root', 0, nodes, [...palette]);
+      flattenGenerated(input.nodes, 'root', 0, nodes, [...MAP_COLORS]);
       const map: MindMap = {
         id: rid('mm'),
         userId: uid,
-        title: isLocalFallback ? `${cleanTopic} — Local Starter` : cleanTopic,
-        subject,
-        chapter: cleanTopic,
+        title: input.title.slice(0, 90),
+        subject: input.subject,
+        chapter: input.chapter.slice(0, 90),
         nodes,
         createdAt: stamp,
         updatedAt: stamp,
       };
-      setMindMaps((prev) => [map, ...prev].slice(0, MAX_MAPS));
+      setMindMaps((prev) => {
+        const next = [map, ...prev].slice(0, MAX_MAPS);
+        const scopedNext = stripDemoRecords(next, currentUser);
+        saveLocal(storageKey('mindMaps'), scopedNext);
+        if (!currentUser.profileHydrationPending) {
+          upsertCollection('mindMaps', scopedNext as unknown as Record<string, unknown>[]);
+        }
+        return next;
+      });
+      return map;
+    },
+    [currentUser, flattenGenerated, saveLocal, storageKey, uid]
+  );
+
+  const editorialMap = useCallback(
+    (k: ChapterKnowledge, titleSuffix = '') => {
+      const outline = knowledgeToOutline(k);
+      return commitOutlineMap({
+        title: `${k.chapter}${titleSuffix}`,
+        subject: k.subject,
+        chapter: k.chapter,
+        rootLabel: outline.title,
+        nodes: outline.nodes,
+        rootNote: `School-Connect editorial map for ${k.chapter} (${k.classLevel}). ${k.summary}`,
+      });
+    },
+    [commitOutlineMap]
+  );
+
+  const importEditorialMindMap = useCallback<StudyContextType['importEditorialMindMap']>(
+    async (knowledgeId) => {
+      const all = await loadChapterKnowledge().catch(() => [] as ChapterKnowledge[]);
+      const k = all.find((x) => x.id === knowledgeId);
+      if (!k) return { ok: false, message: 'That chapter map is not available in this version.' };
+      const map = editorialMap(k);
+      return { ok: true, mapId: map.id, message: `Opened the School-Connect map for “${k.chapter}” — every branch is now yours to edit.` };
+    },
+    [editorialMap]
+  );
+
+  const generateMindMapWithAI = useCallback<StudyContextType['generateMindMapWithAI']>(
+    async (topic, subject, options) => {
+      const cleanTopic = topic.trim().replace(/\s+/g, ' ').slice(0, 90) || 'Untitled topic';
+
+      // The bundled chapter map (if this topic has one) is the AI's starting
+      // point: it is sent along so the model improves a correct skeleton instead
+      // of inventing one, and it is also the fallback when no provider answers.
+      const all = await loadChapterKnowledge().catch(() => [] as ChapterKnowledge[]);
+      const baseKnowledge =
+        (options?.baseKnowledgeId ? all.find((k) => k.id === options.baseKnowledgeId) : undefined) ??
+        findChapterKnowledge(all, subject === 'General' ? undefined : subject, cleanTopic);
+
+      const res = await generateStudyContent({
+        topic: cleanTopic,
+        subject,
+        examType: currentExam,
+        kind: 'mindmap',
+        count: 6,
+        baseOutline: baseKnowledge ? knowledgeOutlineText(baseKnowledge) : undefined,
+      });
+
+      const hasProviderTree = Boolean(res.ok && res.mindmap && res.mindmap.nodes.length);
+      if (hasProviderTree && res.mindmap) {
+        const map = commitOutlineMap({
+          title: baseKnowledge ? `${baseKnowledge.chapter} — AI enhanced` : cleanTopic,
+          subject,
+          chapter: baseKnowledge?.chapter || cleanTopic,
+          rootLabel: res.mindmap.title || cleanTopic,
+          nodes: res.mindmap.nodes,
+          rootNote: baseKnowledge
+            ? `AI-enhanced version of the School-Connect editorial map for ${baseKnowledge.chapter}. Compare with the bundled map and keep what helps you.`
+            : undefined,
+        });
+        return {
+          ok: true,
+          mapId: map.id,
+          source: 'ai',
+          message: baseKnowledge
+            ? `AI improved the School-Connect map for “${baseKnowledge.chapter}” and opened it.`
+            : `Mind map for “${cleanTopic}” created and opened.`,
+        };
+      }
+
+      if (baseKnowledge) {
+        const map = editorialMap(baseKnowledge);
+        return {
+          ok: true,
+          mapId: map.id,
+          source: 'editorial',
+          message: `AI is unavailable right now, so the School-Connect map for “${baseKnowledge.chapter}” was opened instead — it is complete and fully editable.`,
+        };
+      }
+
+      // Provider/network/auth failures must not make concept mapping a dead end.
+      // The fallback is deliberately a scaffold (prompts to fill), not fabricated
+      // facts, and its name/note/message all identify it as local content.
+      const generated = buildLocalMindMapOutline(cleanTopic, subject);
+      const map = commitOutlineMap({
+        title: `${cleanTopic} — Local Starter`,
+        subject,
+        chapter: cleanTopic,
+        rootLabel: generated.title || cleanTopic,
+        nodes: generated.nodes,
+        rootNote: 'Local starter outline created because the AI provider was unavailable. Replace these prompts with your own branch details.',
+      });
       return {
         ok: true,
         mapId: map.id,
-        message: isLocalFallback
-          ? `AI is unavailable, so an editable local starter map for “${cleanTopic}” was created and opened.`
-          : `Mind map for “${cleanTopic}” created and opened.`,
+        source: 'scaffold',
+        message: `AI is unavailable, so an editable local starter map for “${cleanTopic}” was created and opened.`,
       };
     },
-    [currentExam, flattenGenerated, uid]
+    [commitOutlineMap, currentExam, editorialMap]
   );
 
   /* ======================= TIME TRACKING ======================= */
@@ -1697,6 +1800,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       updateMindMapNode,
       deleteMindMapNode,
       generateMindMapWithAI,
+      importEditorialMindMap,
       refetchMindMaps,
       invalidateMindMapCache,
       studySessions,

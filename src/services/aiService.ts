@@ -416,6 +416,12 @@ export async function generateStudyContent(input: {
   examType?: string;
   count?: number;
   kind?: 'flashcards' | 'mindmap' | 'both';
+  /**
+   * Plain-text outline of the bundled editorial map for this topic. When
+   * present the server asks the model to improve THIS map (keep, reorganise,
+   * extend) instead of drafting from nothing.
+   */
+  baseOutline?: string;
 }): Promise<StudyContentResult> {
   const empty: StudyContentResult = { ok: false, flashcards: [], mindmap: null };
   try {
@@ -428,6 +434,7 @@ export async function generateStudyContent(input: {
         examType: input.examType || 'JEE Main',
         count: input.count ?? 8,
         kind: input.kind || 'both',
+        ...(input.baseOutline ? { baseOutline: input.baseOutline.slice(0, 4000) } : {}),
       }),
     });
     const data = (await res.json().catch(() => null)) as Partial<StudyContentResult> | null;

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { SolutionPanel } from '../study/SolutionPanel';
 import { useApp } from '../../context/AppContext';
 import { TestAttempt } from '../../types';
 import { CircleCheck as CheckCircle2, Circle as XCircle, TriangleAlert as AlertTriangle, Sparkles, RotateCcw, BookOpen, ArrowRight, MessageSquare, Circle as HelpCircle, MessageCircle, Play } from 'lucide-react';
@@ -6,6 +7,7 @@ import { SAMPLE_SCORECARD_TEST } from '../../data/sampleScorecard';
 import { buildTargetedPracticeTest, deriveScorecardInsights } from '../../lib/scorecardInsights';
 import { shareToWhatsApp } from '../../utils/whatsappShare';
 import { exportTestResults } from '../../utils/pdfExport';
+import { RichText } from '../../utils/mathRenderer';
 
 export const TestResultView: React.FC = () => {
   const { testAttempts, currentAttempt, tests, startCBTTest, setCurrentView, viewAttemptResult, triggerAIQuickPrompt, openChatWithTeacher, openDirectChat, currentUser } = useApp();
@@ -516,7 +518,7 @@ export const TestResultView: React.FC = () => {
 
                 {/* Statement */}
                 <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed select-text">
-                  {q.questionText}
+                  <RichText text={q.questionText} />
                 </p>
 
                 {/* Options */}
@@ -537,7 +539,7 @@ export const TestResultView: React.FC = () => {
                         <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center font-mono text-[10px] font-bold">
                           {String.fromCharCode(65 + optIdx)}
                         </span>
-                        <span className="flex-1">{opt}</span>
+                        <span className="flex-1"><RichText text={opt} /></span>
                         {isRight && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
                         {isChosen && !isRight && <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />}
                       </div>
@@ -628,11 +630,23 @@ export const TestResultView: React.FC = () => {
                         the local question bank carries no answer keys (safe view), so
                         the review screen showed an empty solution even though the
                         server's post-submit snapshot had one. */}
-                    {explanation ? (
-                      <p className="whitespace-pre-line leading-relaxed">{explanation}</p>
-                    ) : (
-                      <p className="italic text-slate-400">No written solution is available for this question yet.</p>
-                    )}
+                    <SolutionPanel
+                      subject={q.subject}
+                      chapter={q.chapter}
+                      topic={q.topic}
+                      questionText={q.questionText}
+                      explanation={explanation}
+                      finalAnswer={
+                        isNumerical
+                          ? correctNum !== undefined
+                            ? String(correctNum)
+                            : undefined
+                          : correctIdx !== undefined && q.options?.[correctIdx] !== undefined
+                            ? `Option ${String.fromCharCode(65 + correctIdx)} — ${q.options[correctIdx]}`
+                            : undefined
+                      }
+                      tone="dark"
+                    />
                     {q.formulaUsed && (
                       <span className="inline-block text-[11px] font-mono bg-slate-900 text-slate-300 px-2 py-0.5 rounded border border-slate-800 mt-1">
                         Formula: {q.formulaUsed}

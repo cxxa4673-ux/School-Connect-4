@@ -678,4 +678,8 @@ function main() {
   for (const p of jee) console.log(`  ${p.report.paper}: ${p.report.kept}/${p.report.total} kept, ${p.report.corrections.length} corrected, ${p.report.figures.length} figure-based, excluded ${p.report.excluded.map((e) => 'Q' + e.q).join(' ') || '-'}`);
 }
 
-main();
+export { buildSql };
+
+// Only run the full pipeline when executed directly; scripts/refresh-question-bank-derivatives.mjs
+// imports buildSql to re-emit the SQL seed after solutions are edited in place.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
