@@ -2,6 +2,9 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, Brain, ChevronDown, ChevronRight, Flame, Network, Search, Sigma, Sparkles, Target, TriangleAlert } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
+import { usePreparation } from '../../context/PreparationContext';
+import { readWeakPack } from '../../lib/weakTopics';
+import { AiAnswerBody } from '../../utils/richBlocks';
 import { useChapterKnowledge, type ChapterKnowledge } from '../../data/chapterKnowledge';
 import { buildChapterDeck } from '../../lib/revisionContent';
 import { usePyqIndex } from './usePyqIndex';
@@ -28,7 +31,11 @@ const readMinutes = (k: ChapterKnowledge) => Math.max(3, Math.round(k.notes.redu
 export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId, onOpenDeck, onOpenFormulas, onOpenDrill }) => {
   const { currentUser, institution, currentExam, setCurrentView, triggerAIQuickPrompt } = useApp();
   const { importLibraryCards } = useStudy();
+  const { rows: prepRows } = usePreparation();
   const { items, ready } = useChapterKnowledge();
+  // Notes the weak-topic pack wrote for this student (AI, or editorial when AI was off).
+  const packNotes = useMemo(() => (readWeakPack(prepRows)?.items || []).filter((it) => it.notes), [prepRows]);
+  const [openPackNote, setOpenPackNote] = useState<string | null>(null);
 
   const scope = useMemo(() => subjectScope(currentUser, institution, currentExam), [currentUser, institution, currentExam]);
   const scopedSubjects: SubjectName[] = scope.subjects.length ? scope.subjects : ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
@@ -105,6 +112,42 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({ focusKnowledgeId
       </div>
 
       {flash && <div className="px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-200 text-xs">{flash}</div>}
+
+      {packNotes.length > 0 && (subject === 'All' || packNotes.some((it) => it.subject === subject)) && (
+        <div className="p-4 rounded-2xl bg-violet-950/30 border border-violet-800/60 space-y-2" data-testid="short-notes-weak-pack">
+          <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-200 flex items-center gap-2">
+            <Target className="w-4 h-4" /> Notes from your weak-topic pack
+          </h4>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+            {packNotes
+              .filter((it) => subject === 'All' || it.subject === subject)
+              .map((it) => {
+                const expanded = openPackNote === it.key;
+                return (
+                  <div key={it.key} className={`rounded-xl bg-slate-900 border p-3 ${expanded ? 'border-violet-500/60 md:col-span-3' : 'border-slate-800'}`}>
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <div className="text-sm font-bold text-white">{it.chapter}</div>
+                        <div className="text-[10px] text-slate-400">
+                          {it.subject} · {it.notes!.source === 'ai' ? 'AI-written for your weak sub-topics' : 'editorial notes, weak sub-topics first'}
+                          {it.topics.length ? ` · ${it.topics.join(', ')}` : ''}
+                        </div>
+                      </div>
+                      <button type="button" onClick={() => setOpenPackNote(expanded ? null : it.key)} className="text-[11px] font-bold text-cyan-300 hover:underline">
+                        {expanded ? 'Hide' : 'Read'}
+                      </button>
+                    </div>
+                    {expanded && (
+                      <div className="mt-3 pt-3 border-t border-slate-800 text-[13px] leading-relaxed">
+                        <AiAnswerBody text={it.notes!.text} tone="dark" />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
         {visible.map((k) => {

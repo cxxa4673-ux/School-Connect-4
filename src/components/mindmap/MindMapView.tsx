@@ -68,6 +68,8 @@ export const MindMapView: React.FC = () => {
   } = useStudy();
   const { currentExam, triggerAIQuickPrompt } = useApp();
 
+  const [handoffTick, setHandoffTick] = useState(0);
+
   const [activeId, setActiveId] = useState<string | null>(mindMaps[0]?.id ?? null);
   const [selectedNode, setSelectedNode] = useState<string>('root');
   const [search, setSearch] = useState('');
@@ -126,22 +128,49 @@ export const MindMapView: React.FC = () => {
     [generateMindMapWithAI, knowledge]
   );
 
-  // Another screen (solution panel, repository card) asked for a chapter map.
+  // Another screen (solution panel, repository card, weak-topic pack) asked for
+  // a chapter map. A request naming a saved `mapId` selects that map once the
+  // collection holds it; only if it never shows up (deleted, other device)
+  // does the request fall back to opening the bundled chapter map.
   const handoffDone = useRef(false);
+  const pendingHandoff = useRef<ReturnType<typeof consumeStudyOpen>>(null);
+  const handoffWaitedSince = useRef<number | null>(null);
   useEffect(() => {
     if (handoffDone.current || !knowledge.length) return;
-    const req = consumeStudyOpen();
-    if (!req) {
-      handoffDone.current = true;
-      return;
+    if (!pendingHandoff.current) {
+      pendingHandoff.current = consumeStudyOpen();
+      if (!pendingHandoff.current) {
+        handoffDone.current = true;
+        return;
+      }
+    }
+    const req = pendingHandoff.current;
+    const k = knowledge.find((x) => x.id === req.knowledgeId);
+    if (req.mapId) {
+      if (mindMaps.some((m) => m.id === req.mapId)) {
+        handoffDone.current = true;
+        setActiveId(req.mapId);
+        if (k) {
+          setLibSubject(k.subject);
+          setLibChapterId(k.id);
+        }
+        return;
+      }
+      // Give hydration a moment before giving up on the saved map.
+      const now = Date.now();
+      if (handoffWaitedSince.current === null) handoffWaitedSince.current = now;
+      if (now - handoffWaitedSince.current < 2500) {
+        const timer = window.setTimeout(() => setHandoffTick((n) => n + 1), 400);
+        return () => window.clearTimeout(timer);
+      }
     }
     handoffDone.current = true;
-    const k = knowledge.find((x) => x.id === req.knowledgeId);
     if (!k) return;
     setLibSubject(k.subject);
     setLibChapterId(k.id);
     void (req.improveWithAI ? improveEditorial(k.id) : openEditorial(k.id));
-  }, [knowledge, improveEditorial, openEditorial]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [knowledge, mindMaps, improveEditorial, openEditorial, handoffTick]);
   const dragRef = useRef<{ x: number; y: number; ox: number; oy: number; moved?: boolean } | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
 

@@ -14,7 +14,7 @@ export interface PracticeEvent {
 export interface PrepRecord {
   id: string;
   userId: string;
-  kind: "practice" | "stages" | "collection" | "template" | "reading" | "goal";
+  kind: "practice" | "stages" | "collection" | "template" | "reading" | "goal" | "weakpack";
   data: Record<string, unknown>;
   updatedAt: string;
 }

@@ -9,6 +9,7 @@ import { buildTargetedPracticeTest, deriveScorecardInsights } from '../../lib/sc
 import { shareToWhatsApp } from '../../utils/whatsappShare';
 import { exportTestResults } from '../../utils/pdfExport';
 import { RichText } from '../../utils/mathRenderer';
+import { requestRevisionOpen } from '../../lib/studyHandoff';
 
 export const TestResultView: React.FC = () => {
   const { testAttempts, currentAttempt, tests, startCBTTest, setCurrentView, viewAttemptResult, triggerAIQuickPrompt, openChatWithTeacher, openDirectChat, currentUser } = useApp();
@@ -396,6 +397,21 @@ export const TestResultView: React.FC = () => {
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 <span>Start Targeted Practice on Mistakes</span>
+              </button>
+            )}
+            {!isParentViewer && !latestAttempt.isSample && (
+              <button
+                type="button"
+                onClick={() => {
+                  requestRevisionOpen({ tab: 'weak', autoBuild: true });
+                  setCurrentView('revise');
+                }}
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow-lg shadow-violet-600/20 transition"
+                data-testid="scorecard-weak-pack"
+                title="Flashcards, mind map, revision notes, 7-day plan and a booster test for the chapters you lost marks in — saved in Revise & Flashcards"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Build Weak-Topic AI Pack</span>
               </button>
             )}
             <button

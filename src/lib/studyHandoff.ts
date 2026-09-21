@@ -11,6 +11,8 @@ export interface StudyOpenRequest {
   kind: StudyOpenKind;
   /** When true the Mind Maps view should ask the AI to improve the base map. */
   improveWithAI?: boolean;
+  /** A specific saved map to select (e.g. the one a weak-topic pack built); falls back to `knowledgeId`. */
+  mapId?: string;
 }
 
 const KEY = 'sc_pending_study_open';
@@ -30,7 +32,12 @@ export function consumeStudyOpen(): StudyOpenRequest | null {
     sessionStorage.removeItem(KEY);
     const parsed = JSON.parse(raw) as Partial<StudyOpenRequest>;
     if (!parsed || typeof parsed.knowledgeId !== 'string' || !parsed.kind) return null;
-    return { knowledgeId: parsed.knowledgeId, kind: parsed.kind, improveWithAI: Boolean(parsed.improveWithAI) };
+    return {
+      knowledgeId: parsed.knowledgeId,
+      kind: parsed.kind,
+      improveWithAI: Boolean(parsed.improveWithAI),
+      mapId: typeof parsed.mapId === 'string' ? parsed.mapId : undefined,
+    };
   } catch {
     return null;
   }
@@ -76,7 +83,7 @@ export function consumePyqOpen(): PyqOpenRequest | null {
 /* ------------------------------------------------------------------ */
 /* Revision handoff: land on a specific Revise & Flashcards tab/deck.  */
 /* ------------------------------------------------------------------ */
-export type RevisionTab = 'flashcards' | 'formulas' | 'mistakes' | 'quick-quiz' | 'shortnotes';
+export type RevisionTab = 'weak' | 'flashcards' | 'formulas' | 'mistakes' | 'quick-quiz' | 'shortnotes';
 
 export interface RevisionOpenRequest {
   tab: RevisionTab;
@@ -84,6 +91,8 @@ export interface RevisionOpenRequest {
   deck?: string;
   /** Chapter knowledge id to focus (formula sheet / notes / deck library). */
   knowledgeId?: string;
+  /** Weak-topic tab: start building/updating the AI pack as soon as it mounts. */
+  autoBuild?: boolean;
 }
 
 const REVISION_KEY = 'sc_pending_revision_open';
@@ -110,6 +119,7 @@ export function consumeRevisionOpen(): RevisionOpenRequest | null {
       tab: parsed.tab as RevisionTab,
       deck: typeof parsed.deck === 'string' ? parsed.deck : undefined,
       knowledgeId: typeof parsed.knowledgeId === 'string' ? parsed.knowledgeId : undefined,
+      autoBuild: Boolean(parsed.autoBuild),
     };
   } catch {
     return null;

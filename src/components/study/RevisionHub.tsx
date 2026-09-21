@@ -5,6 +5,7 @@ import { FormulaBrowser } from './FormulaBrowser';
 import { RapidDrill } from './RapidDrill';
 import { ShortNotesGrid } from './ShortNotesGrid';
 import { MistakeNotebook } from './MistakeNotebook';
+import { WeakTopicPack } from './WeakTopicPack';
 import { useStudy } from '../../context/StudyContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
@@ -12,7 +13,7 @@ import { examTargetLabel } from '../../lib/examSchedule';
 import { buildChapterDeck, latestWrongAnswers } from '../../lib/revisionContent';
 import { consumeRevisionOpen, LAST_DECK_KEY, type RevisionTab } from '../../lib/studyHandoff';
 import { subjectScope } from '../../lib/subjectScope';
-import { RotateCcw, Zap, Bookmark, TriangleAlert as AlertTriangle, Sparkles, Flame, Brain, FileText } from 'lucide-react';
+import { RotateCcw, Zap, Bookmark, TriangleAlert as AlertTriangle, Sparkles, Flame, Brain, FileText, Target } from 'lucide-react';
 import type { SubjectName } from '../../types';
 
 const SEEDED_FLAG = (uid: string) => `sc_revision_seeded_${uid}`;
@@ -119,6 +120,17 @@ export const RevisionHub: React.FC = () => {
     setFocusKnowledgeId(knowledgeId || null);
     setActiveTab(tab);
   };
+  /** Open the flashcard studio on a deck by name (the weak-topic pack's AI decks have no chapter id). */
+  const openDeckByName = (deck: string) => {
+    try {
+      sessionStorage.setItem(LAST_DECK_KEY, deck);
+    } catch {
+      /* ignore */
+    }
+    setFocusKnowledgeId(null);
+    setActiveTab('flashcards');
+    setStudioKey((n) => n + 1);
+  };
 
   const tabCls = (tab: RevisionTab) =>
     `flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
@@ -177,6 +189,10 @@ export const RevisionHub: React.FC = () => {
 
       {/* 2. REVISION MODES TABS BAR */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none border-b border-slate-800">
+        <button onClick={() => openTab('weak')} className={tabCls('weak')} data-testid="revision-tab-weak">
+          <Target className="w-4 h-4" />
+          Weak Topics · AI Pack
+        </button>
         <button onClick={() => openTab('flashcards')} className={tabCls('flashcards')}>
           <Brain className="w-4 h-4" />
           <span>
@@ -203,6 +219,15 @@ export const RevisionHub: React.FC = () => {
       </div>
 
       {/* 3. TAB CONTENT VIEWS */}
+      {activeTab === 'weak' && (
+        <WeakTopicPack
+          autoBuild={Boolean(pending.current?.autoBuild)}
+          onOpenDeck={openDeckByName}
+          onOpenFormulas={(id) => openTab('formulas', id)}
+          onOpenNotes={(id) => openTab('shortnotes', id)}
+          onOpenDrill={(id) => openTab('quick-quiz', id)}
+        />
+      )}
       {activeTab === 'flashcards' && (
         <FlashcardStudio
           key={studioKey}

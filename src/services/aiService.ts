@@ -307,6 +307,51 @@ export async function getWeaknessAnalysis(
   return data;
 }
 
+export interface SmartRevisionDay {
+  day: string;
+  subject: string;
+  topic: string;
+  timeEstimate: string;
+  taskType: string;
+}
+
+export interface SmartRevisionPlan {
+  days: SmartRevisionDay[];
+  aiTip: string;
+  /** Provider that answered; 'local' when the server built the week from data only. */
+  source: string;
+}
+
+/**
+ * 7-day spaced-revision plan for the given weak topics (`/api/ai/smart-revision`).
+ * The server already falls back to a data-derived week when no provider can
+ * answer, so a null here means the request itself failed (offline / auth).
+ */
+export async function getSmartRevisionPlan(input: { weakTopics: string[]; targetExam: string }): Promise<SmartRevisionPlan | null> {
+  try {
+    const data = await postJson<Partial<SmartRevisionPlan>>('/api/ai/smart-revision', {
+      weakTopics: input.weakTopics.slice(0, 10),
+      userProfile: { targetExam: input.targetExam },
+    });
+    const days = Array.isArray(data?.days)
+      ? data!.days
+          .filter((d) => d && typeof d === 'object' && typeof d.topic === 'string' && d.topic.trim())
+          .slice(0, 7)
+          .map((d, i) => ({
+            day: String(d.day || `Day ${i + 1}`).slice(0, 24),
+            subject: String(d.subject || '').slice(0, 40),
+            topic: String(d.topic).slice(0, 160),
+            timeEstimate: String(d.timeEstimate || '').slice(0, 40),
+            taskType: String(d.taskType || '').slice(0, 120),
+          }))
+      : [];
+    if (!days.length) return null;
+    return { days, aiTip: String(data?.aiTip || '').slice(0, 600), source: String(data?.source || 'local') };
+  } catch {
+    return null;
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Simple one-shot helpers (`askAI` / `generateStudyHelp` / `solveDoubt`).
 //

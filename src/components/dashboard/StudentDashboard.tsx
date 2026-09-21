@@ -13,7 +13,7 @@ import { DailyChallenges } from './DailyChallenges';
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { shareToWhatsApp } from '../../utils/whatsappShare';
 import { subjectScope } from '../../lib/subjectScope';
-import { requestPyqOpen } from '../../lib/studyHandoff';
+import { requestPyqOpen, requestRevisionOpen } from '../../lib/studyHandoff';
 import type { SubjectName } from '../../types';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists, streak pop, confetti)
 import {
@@ -407,6 +407,18 @@ export const StudentDashboard: React.FC = () => {
             >
               <Play className="w-3.5 h-3.5 fill-slate-950" />
               <span>{aiBoosterTest ? 'Start 10-Min AI Booster' : 'Browse Test Series'}</span>
+            </AnimatedButton>
+            {/* Weak-topic AI pack: flashcards + mind map + notes + plan + booster, saved in Revise */}
+            <AnimatedButton
+              onClick={() => {
+                requestRevisionOpen({ tab: 'weak' });
+                setCurrentView('revise');
+              }}
+              className="px-3.5 py-2 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition"
+              title="Flashcards, mind map, revision notes, 7-day plan and a booster test for your weak chapters"
+              data-testid="dashboard-weak-pack"
+            >
+              Weak-Topic AI Pack
             </AnimatedButton>
             {/* ✨ Animation: spring button (hover 1.05 / tap 0.95) */}
             <AnimatedButton
