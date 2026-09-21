@@ -1,3 +1,5 @@
+import { ExamTrackPicker } from './ExamTrackPicker';
+import { DEFAULT_CLASS_CATALOG, mergeCatalogWithDefaults } from '../../lib/examCatalog';
 import React, { useEffect, useState } from 'react';
 import {
   Building2,
@@ -62,16 +64,6 @@ const ROLES: { value: UserRole; label: string }[] = [
 // Same choices as the onboarding page, so both doors offer identical options.
 // The live lists come from the app context (admins can extend them); these are
 // the fallbacks when the context lists are empty.
-const EXAMS_FALLBACK: ExamType[] = ['JEE Main', 'JEE Advanced', 'NEET UG', 'SSC CGL', 'UPSC CSE', 'CBSE Class 12', 'CBSE Class 10', 'NDA / CDS'];
-const CLASS_6_TO_12 = ['Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12'];
-const CLASSES_FALLBACK = [...CLASS_6_TO_12, 'Dropper Batch', 'Graduate / Other'];
-const EXAM_HINT: Partial<Record<ExamType, string>> = {
-  'JEE Main': 'Engineering',
-  'JEE Advanced': 'IIT',
-  'NEET UG': 'Medical',
-  'CBSE Class 12': 'Boards',
-  'CBSE Class 10': 'Boards',
-};
 const TEACHER_SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
 const INSTITUTION_TYPES: Institution['type'][] = ['School', 'Coaching Institute', 'Tuition Center'];
 const DESIGNATIONS = ['Principal', 'Director', 'Coordinator', 'Administrator', 'Owner'];
@@ -94,13 +86,11 @@ const selectCls =
 const toggleBase = 'py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2';
 
 export const AuthCard: React.FC = () => {
-  const { loginAccount, registerAccount, loginWithGoogle, applyAuthResult, availableExams, classes } = useApp();
-  const examOptions: ExamType[] = availableExams?.length ? availableExams : EXAMS_FALLBACK;
+  const { loginAccount, registerAccount, loginWithGoogle, applyAuthResult, classes } = useApp();
   // Independent candidates study from Class 6 upwards (same ordering as onboarding).
-  const classOptions: string[] = [
-    ...CLASS_6_TO_12,
-    ...(classes?.length ? classes : CLASSES_FALLBACK).filter((c) => !CLASS_6_TO_12.includes(c)),
-  ];
+  // Same class list as onboarding: the curated Class 1–12 catalogue first,
+  // then any extra labels the admin configured (Dropper Batch, …).
+  const classOptions: string[] = mergeCatalogWithDefaults(classes, DEFAULT_CLASS_CATALOG);
 
   const [mode, setMode] = useState<Mode>('signup');
   const [view, setView] = useState<View>('form');
@@ -667,20 +657,7 @@ export const AuthCard: React.FC = () => {
                     <label className={labelCls} htmlFor="ac-exam">
                       Target exam
                     </label>
-                    <select
-                      id="ac-exam"
-                      aria-label="Target exam"
-                      value={targetExam}
-                      onChange={(e) => setTargetExam(e.target.value as ExamType)}
-                      className={selectCls}
-                    >
-                      {examOptions.map((ex) => (
-                        <option key={ex} value={ex}>
-                          {ex}
-                          {EXAM_HINT[ex] ? ` (${EXAM_HINT[ex]})` : ''}
-                        </option>
-                      ))}
-                    </select>
+                    <ExamTrackPicker id="ac-exam" value={targetExam} onChange={setTargetExam} className={selectCls} />
                   </div>
                   <div>
                     <label className={labelCls} htmlFor="ac-class">

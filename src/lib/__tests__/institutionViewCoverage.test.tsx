@@ -89,6 +89,31 @@ const INSTITUTION_VIEWS: Array<{ view: AppView; marker: RegExp }> = [
   { view: 'institution-settings', marker: /Manage Exams & Classes/i },
 ];
 
+/** New consent contract: exercise the student's actual UI before roster assertions. */
+async function acceptEnrollmentInvite(studentCode: string) {
+  const admin = JSON.parse(localStorage.getItem('sc_currentUser') || '{}');
+  const accounts = JSON.parse(localStorage.getItem('sc_demo_accounts') || '{}');
+  const studentEntry = Object.entries(accounts).find(([, a]: any) => a.profile?.schoolConnectId === studentCode);
+  expect(studentEntry).toBeTruthy();
+  const student = (studentEntry![1] as any).profile;
+  expect(student.institutionId || '').toBe(''); // inviting alone must NOT enroll
+  expect(student.incomingInstitutionInvites).toHaveLength(1);
+  cleanup();
+  window.history.replaceState({}, '', '/');
+  await signIn(studentEntry![0]);
+  await boot();
+  await completeOnboarding('student');
+  await goToView('dashboard');
+  fireEvent.click(await screen.findByRole('button', { name: /View Institution \/ Respond/ }, { timeout: 15000 }));
+  fireEvent.click(await screen.findByRole('button', { name: /Approve/ }));
+  await waitFor(() => expect(document.body.textContent).toMatch(/now enrolled at/));
+  cleanup();
+  window.history.replaceState({}, '', '/');
+  await signIn(admin.email);
+  await boot();
+  await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin));
+}
+
 beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
@@ -232,8 +257,9 @@ describe('institution_admin — batch actions stay batch-scoped (M7)', () => {
 
     // Enrol the student into the first batch (the dropdown defaults to it).
     fireEvent.change(screen.getByPlaceholderText(/Student ID/i), { target: { value: studentId } });
-    fireEvent.click(buttonByText(/^Enroll Student$/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/Enrolled .* into NEET 2026 Target AIIMS/), { timeout: 10000 });
+    fireEvent.click(buttonByText(/^Send Invite$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/Invite sent/), { timeout: 10000 });
+    await acceptEnrollmentInvite(studentId);
     log('enrolled:', (document.body.textContent || '').match(/Enrolled [^.]*\./)?.[0]);
 
     // Batch cards live on the Active Batches tab. The tab is component state
@@ -436,8 +462,9 @@ describe('institution_admin — batch rename + move student + student-scoped tes
     await createBatch('NEET 2026 Target AIIMS');
     await createBatch('JEE 2027 Pinnacle');
     fireEvent.change(screen.getByPlaceholderText(/Student ID/i), { target: { value: studentId } });
-    fireEvent.click(buttonByText(/^Enroll Student$/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/Enrolled .* into NEET 2026 Target AIIMS/), { timeout: 10000 });
+    fireEvent.click(buttonByText(/^Send Invite$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/Invite sent/), { timeout: 10000 });
+    await acceptEnrollmentInvite(studentId);
 
     // --- 1. Rename the batch (M3) and prove the roster follows the new name ---
     await goToView('institution-batches');
@@ -459,7 +486,7 @@ describe('institution_admin — batch rename + move student + student-scoped tes
     fireEvent.click(buttonByText(/^Cancel$/)!);
 
     // --- 2. Move the student to the other batch (M4) ---
-    fireEvent.click(buttonByText(/^Enrolled Students \(\d+\)$/)!);
+    fireEvent.click(buttonByText(/^Enrolled Students \(\d+\)/)!);
     await waitFor(() => expect(document.body.textContent).toMatch(/Student Name & ID/), { timeout: 10000 });
     log('row before move:', (document.body.textContent || '').match(/Riya StudentSC-STU-\d+[^A]*/)?.[0]?.slice(0, 60));
     fireEvent.click(buttonByText(/^Move$/)!);
@@ -594,8 +621,9 @@ describe('institution_admin — third pass: sorting, honest counts, contact vali
 
     for (const id of [idB, idA]) {
       fireEvent.change(screen.getByPlaceholderText(/Student ID/i), { target: { value: id } });
-      fireEvent.click(buttonByText(/^Enroll Student$/)!);
-      await waitFor(() => expect(document.body.textContent).toMatch(/Enrolled .* into Sort Batch/), { timeout: 10000 });
+      fireEvent.click(buttonByText(/^Send Invite$/)!);
+      await waitFor(() => expect(document.body.textContent).toMatch(/Invite sent/), { timeout: 10000 });
+    await acceptEnrollmentInvite(id);
     }
 
     // The card count must come from the roster, not from a hand-maintained field.
@@ -605,7 +633,7 @@ describe('institution_admin — third pass: sorting, honest counts, contact vali
 
     const rowOrder = () =>
       Array.from(document.querySelectorAll('tbody tr')).map((tr) => (tr.textContent || '').slice(0, 14));
-    fireEvent.click(buttonByText(/^Enrolled Students \(\d+\)$/)!);
+    fireEvent.click(buttonByText(/^Enrolled Students \(\d+\)/)!);
     await waitFor(() => expect(document.body.textContent).toMatch(/Student Name & ID/), { timeout: 10000 });
     log('default order (name asc):', JSON.stringify(rowOrder()));
     expect(rowOrder()[0]).toContain('Aarav Alpha');
@@ -734,15 +762,16 @@ describe('institution_admin — the student side of the link stays truthful', ()
     await waitFor(() => expect(document.body.textContent).toMatch(/Batch .Link Batch. created/), { timeout: 10000 });
 
     fireEvent.change(screen.getByPlaceholderText(/Student ID/i), { target: { value: studentId } });
-    fireEvent.click(buttonByText(/^Enroll Student$/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/Enrolled .* into Link Batch/), { timeout: 10000 });
+    fireEvent.click(buttonByText(/^Send Invite$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/Invite sent/), { timeout: 10000 });
+    await acceptEnrollmentInvite(studentId);
     await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
     log('after enrol :', JSON.stringify({ id: stored().institutionId, batches: stored().enrolledBatches?.length }));
     expect(stored().institutionId || '').not.toBe('');
     expect((stored().enrolledBatches || []).length).toBe(1);
 
     // Remove them: the roster row goes, and so must the student's own claim.
-    fireEvent.click(buttonByText(/^Enrolled Students \(\d+\)$/)!);
+    fireEvent.click(buttonByText(/^Enrolled Students \(\d+\)/)!);
     await waitFor(() => expect(document.body.textContent).toMatch(/Student Name & ID/), { timeout: 10000 });
     fireEvent.click(buttonByText(/^Remove$/)!);
     fireEvent.click(buttonByText(/^Yes, remove$/)!);
@@ -753,4 +782,50 @@ describe('institution_admin — the student side of the link stays truthful', ()
     expect(stored().institutionId || '').toBe('');
     expect(stored().institutionName || '').toBe('');
   }, 300000);
+});
+
+describe('institution join request consent', () => {
+  it('verifies the code, previews a Class 3 student, and only links after admin approval', async () => {
+    await signupConfirmed('institution_admin', 'join.admin@example.com', 'School Admin');
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin));
+    const admin = JSON.parse(localStorage.getItem('sc_currentUser') || '{}');
+    const institution = JSON.parse(localStorage.getItem(`sc_institution_${admin.id}`) || '{}');
+    expect(institution.schoolConnectId).toMatch(/^SC-INS-/);
+    cleanup();
+    window.history.replaceState({}, '', '/');
+    await signupConfirmed('student', 'join.student@example.com', 'Junior Student');
+    await boot();
+    await completeOnboarding('student');
+    await goToView('dashboard');
+    const auth = await import('../../services/authService');
+    const p = auth.findLocalProfileBySchoolConnectId(JSON.parse(localStorage.getItem('sc_currentUser') || '{}').schoolConnectId)!;
+    auth.patchLocalProfileById(p.id, { standardClass: 'Class 3', targetExam: 'Boards' });
+    cleanup();
+    await signIn('join.student@example.com');
+    await boot();
+    fireEvent.click(await screen.findByRole('button', { name: /Edit profile for .*top bar/ }, { timeout: 15000 }));
+    const input = await screen.findByRole('textbox', { name: 'Institution code' });
+    fireEvent.change(input, { target: { value: institution.schoolConnectId } });
+    fireEvent.click(screen.getByRole('button', { name: 'Verify institution' }));
+    expect(await screen.findByText(`Institution: ${institution.name}`)).toBeTruthy();
+    fireEvent.change(screen.getByRole('textbox', { name: 'Optional student note' }), { target: { value: 'Please help with school studies.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send join request' }));
+    await waitFor(() => expect(auth.findLocalProfileById(p.id)?.sentInstitutionRequest?.status).toBe('pending'));
+    expect(auth.findLocalProfileById(p.id)?.institutionId).toBeFalsy();
+    cleanup();
+    window.history.replaceState({}, '', '/');
+    await signIn('join.admin@example.com');
+    await boot();
+    await goToView('institution-students');
+    fireEvent.click(await screen.findByRole('button', { name: /View Profile/ }, { timeout: 15000 }));
+    const dialog = await screen.findByRole('dialog', { name: 'Student profile preview' });
+    expect(dialog.textContent).toContain('Class 3'); expect(dialog.textContent).toContain('Boards');
+    expect(dialog.textContent).toContain('Please help with school studies.');
+    expect(dialog.textContent).not.toContain('join.student@example.com');
+    fireEvent.click(screen.getByRole('button', { name: /Approve/ }));
+    await waitFor(() => expect(auth.findLocalProfileById(p.id)?.institutionId).toBe(institution.id));
+    expect(auth.findLocalProfileById(p.id)?.sentInstitutionRequest).toBeNull();
+  }, 90000);
 });

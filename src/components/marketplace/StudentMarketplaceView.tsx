@@ -23,6 +23,31 @@ import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { buildAllChapterResources, knowledgeIdOfResource } from '../../lib/chapterContent';
 import { requestStudyOpen } from '../../lib/studyHandoff';
+import { fetchSharedMarketplace } from '../../services/marketplaceService';
+import { isDemoUser } from '../../lib/userScope';
+import type { ExamType } from '../../types';
+
+// Exam -> subjects mapping for auto filter
+const EXAM_SUBJECTS: Record<string, Array<'Physics' | 'Chemistry' | 'Mathematics' | 'Biology'>> = {
+  'JEE Main': ['Physics', 'Chemistry', 'Mathematics'],
+  'JEE Advanced': ['Physics', 'Chemistry', 'Mathematics'],
+  'NEET UG': ['Physics', 'Chemistry', 'Biology'],
+  'Boards': ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+  'CBSE Class 12': ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+  'CBSE Class 11': ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+  'CBSE Class 10': ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+  'CUET UG': ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+  'NDA / CDS': ['Mathematics', 'Physics', 'Chemistry', 'Biology'],
+  'SSC CGL': ['Mathematics'],
+  'UPSC CSE': ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+  'Other': ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+};
+
+function subjectsForExam(exam?: string): Array<'Physics' | 'Chemistry' | 'Mathematics' | 'Biology'> {
+  if (!exam) return ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+  return EXAM_SUBJECTS[exam] || EXAM_SUBJECTS['Other'];
+}
+
 
 type CollectionFilter = 'All Resources' | 'Guides' | 'Notes' | 'Concept Maps' | 'Formula Sheets' | 'Practice';
 type SubjectFilter = 'All Subjects' | SubjectName;
@@ -40,7 +65,8 @@ const belongsToCollection = (item: ResourceItem, collection: CollectionFilter): 
 };
 
 export const StudentMarketplaceView: React.FC = () => {
-  const { marketplaceItems, currentUser, updateUserProfile, setCurrentView } = useApp();
+  const { marketplaceItems, currentUser, updateUserProfile, setCurrentView, institution, currentExam } = useApp();
+  const isReal = !isDemoUser(currentUser);
   // Per-chapter editorial material (guide / notes / formula sheet / concept map)
   // generated from the bundled knowledge base; arrives async in its own chunk.
   const { items: knowledge } = useChapterKnowledge();
@@ -55,17 +81,72 @@ export const StudentMarketplaceView: React.FC = () => {
   const [purchaseDone, setPurchaseDone] = useState<ResourceItem | null>(null);
 
   const purchased = currentUser.purchasedItems || [];
-  // Editorial resources are shared curriculum content. Merge rather than seed
-  // them into user state, so real accounts get the repository without uploading
-  // fake marketplace rows under their own uid.
+  // REAL marketplace read path: bundled editorial items + apni listings ke
+  // alawa ab SERVER se shared rows bhi — platform ka audience-'all' content
+  // (Official) aur apne institute ke teachers ka content. Server hi scoping
+  // karta hai; client sirf merge + dedupe karta hai (own > shared > bundled).
+  const [sharedItems, setSharedItems] = useState<ResourceItem[]>([]);
+  React.useEffect(() => {
+    let alive = true;
+    void (async () => {
+      const res = await fetchSharedMarketplace(currentUser as unknown as Record<string, unknown>);
+      if (alive && res.ok && res.items) setSharedItems(res.items);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [currentUser.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const allItems = useMemo(() => {
-    const authoredIds = new Set(marketplaceItems.map((item) => item.id));
-    return [
-      ...STUDY_REPOSITORY_ITEMS.filter((item) => !authoredIds.has(item.id)),
-      ...chapterResources.filter((item) => !authoredIds.has(item.id)),
-      ...marketplaceItems,
-    ];
-  }, [marketplaceItems, chapterResources]);
+    const seen = new Set<string>();
+    const merged: ResourceItem[] = [];
+    const push = (list: ResourceItem[]) => {
+      for (const item of list) {
+        if (seen.has(item.id)) continue;
+        seen.add(item.id);
+        merged.push(item);
+      }
+    };
+    push(marketplaceItems);
+    push(sharedItems);
+    // Bundled editorial chapter material (guides, notes, formula sheets, concept
+    // maps for every chapter) is real content for every account.
+    push(chapterResources);
+    // The sample STUDY_REPOSITORY_ITEMS are demo-only; real users see only
+    // published + bundled editorial content.
+    if (isDemoUser(currentUser)) push(STUDY_REPOSITORY_ITEMS);
+    return merged;
+  }, [marketplaceItems, sharedItems, chapterResources, currentUser]);
+
+  // ── Auto subject list based on user ──────────────────────────────────
+  const availableSubjects = React.useMemo(() => {
+    // If institute-linked student: subjects from institute's faculty roster
+    if (currentUser.institutionId && currentUser.institutionId !== 'indep' && institution?.enrolledTeachers?.length) {
+      const uniq = new Set<string>();
+      for (const t of institution.enrolledTeachers) {
+        const s = (t.subject || '').trim();
+        if (s && ['Physics','Chemistry','Mathematics','Biology'].includes(s)) uniq.add(s);
+      }
+      if (uniq.size) return ['All Subjects', ...Array.from(uniq)] as const;
+      // fallback: subjects from institution batches' exams
+      const batchExams = new Set<string>();
+      for (const b of institution.batches || []) if (b.targetExam) batchExams.add(b.targetExam);
+      const subjSet = new Set<string>();
+      for (const ex of batchExams) for (const s of subjectsForExam(ex)) subjSet.add(s);
+      if (subjSet.size) return ['All Subjects', ...Array.from(subjSet)] as const;
+    }
+    // Independent or no faculty: subjects from currentExam / targetExam
+    const exam = (currentUser as any).targetExam || currentExam;
+    const subs = subjectsForExam(exam);
+    return ['All Subjects', ...subs] as const;
+  }, [currentUser.institutionId, currentUser, institution?.enrolledTeachers, institution?.batches, currentExam]);
+
+  // Auto-select first relevant subject if current selection not in available list
+  React.useEffect(() => {
+    // @ts-ignore availableSubjects is const array
+    if (!availableSubjects.includes(subject)) {
+      setSubject('All Subjects');
+    }
+  }, [availableSubjects]); // eslint-disable-line react-hooks/exhaustive-deps
   const libraryItems = useMemo(
     () => allItems.filter((item) => purchased.includes(item.id)),
     [allItems, purchased]
@@ -166,7 +247,11 @@ export const StudentMarketplaceView: React.FC = () => {
               Browse Study Guides, Notes &amp; Concept Maps ({allItems.length})
             </h1>
             <p className="text-xs text-slate-300">
-              Search topic-level content, filter by subject, and open every included resource directly.
+              {isReal ? (
+                currentUser.institutionId && currentUser.institutionId !== 'indep'
+                  ? `Aap ${institution?.name || 'apne institute'} se linked ho — yahan ${availableSubjects.filter(s=>s!=='All Subjects').join(', ') || 'aapke school ke'} subjects dikh rahe hain (auto).`
+                  : `Independent candidate — aapne ${currentExam} select kiya hai, isliye ${availableSubjects.filter(s=>s!=='All Subjects').join(', ')} subjects auto dikh rahe hain.`
+              ) : 'Search topic-level content, filter by subject, and open every included resource directly.'}
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -222,7 +307,10 @@ export const StudentMarketplaceView: React.FC = () => {
                 >
                   {item.title}
                 </button>
-                <p className="mt-1 text-[11px] text-slate-400">by {item.authorName} • {item.tag}</p>
+                <p className="mt-1 text-[11px] text-slate-400">
+                  by {item.authorName} • {item.tag}
+                  {item.isOfficial && <span className="ml-1.5 text-indigo-300 font-semibold">✓ Official</span>}
+                </p>
                 <div className="mt-auto pt-4">
                   <button
                     type="button"
@@ -275,10 +363,10 @@ export const StudentMarketplaceView: React.FC = () => {
           </div>
           <div className="flex items-center gap-2 flex-wrap text-xs font-semibold" aria-label="Filter repository by subject">
             <span className="text-[10px] uppercase tracking-wider text-slate-500 mr-1">Subject</span>
-            {SUBJECTS.map((name) => (
+            {availableSubjects.map((name) => (
               <button
                 key={name}
-                onClick={() => setSubject(name)}
+                onClick={() => setSubject(name as SubjectFilter)}
                 aria-pressed={subject === name}
                 className={`px-3 py-1.5 rounded-lg border transition ${
                   subject === name
@@ -297,7 +385,8 @@ export const StudentMarketplaceView: React.FC = () => {
       {filteredItems.length === 0 ? (
         <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-3">
           <ShoppingBag className="w-8 h-8 text-slate-600 mx-auto" />
-          <p className="text-slate-400 text-xs">No study materials match your search.</p>
+          <p className="text-slate-200 text-sm font-bold">{!isDemoUser(currentUser) ? 'Study Repository khali hai — koi fake data nahi' : 'No study materials match your search.'}</p>
+          <p className="text-slate-400 text-xs">{!isDemoUser(currentUser) ? 'Aapne koi material publish nahi kiya. Admin console se official notes publish hote hi yahan dikhenge. Fresh deploy = 0.' : 'No study materials match your search.'}</p>
           <button
             onClick={() => { setSearch(''); setCollection('All Resources'); setSubject('All Subjects'); }}
             className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold"
@@ -347,6 +436,11 @@ export const StudentMarketplaceView: React.FC = () => {
                   <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
                     {item.tag}
                   </span>
+                  {item.isOfficial && (
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/40 inline-flex items-center gap-1">
+                      <BadgeCheck className="w-3 h-3" /> Official
+                    </span>
+                  )}
                   {Number(item.rating) > 0 && (
                     <span className="flex items-center gap-1 text-[11px] text-slate-400">
                       <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
@@ -426,6 +520,11 @@ export const StudentMarketplaceView: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
                   <span className="text-emerald-300">{selectedItem.contentType}</span>
                   {selectedItem.subject && <span className="text-blue-300">{selectedItem.subject}</span>}
+                  {selectedItem.isOfficial && (
+                    <span className="rounded bg-indigo-500/15 border border-indigo-500/40 px-1.5 py-0.5 text-indigo-300 inline-flex items-center gap-1">
+                      <BadgeCheck className="w-3 h-3" /> Official
+                    </span>
+                  )}
                   {selectedItem.isBundled && (
                     <span className="rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-slate-300">Included resource</span>
                   )}

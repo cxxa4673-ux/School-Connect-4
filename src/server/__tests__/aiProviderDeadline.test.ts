@@ -61,12 +61,10 @@ describe('generateWithFallback with a deadline', () => {
       'fetch',
       vi.fn(async (_url: any, init: any = {}) => {
         calls.push({ body: JSON.parse(String(init.body || '{}')) });
-        return {
-          ok: true,
+        return new Response(JSON.stringify({ choices: [{ message: { content: 'Answer.' } }] }), {
           status: 200,
-          json: async () => ({ choices: [{ message: { content: 'Answer.' } }] }),
-          text: async () => '',
-        } as unknown as Response;
+          headers: { 'Content-Type': 'application/json' },
+        });
       })
     );
 

@@ -1,6 +1,7 @@
 import { NCERTReader } from '../preparation/NCERTReader';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { isDemoUser } from '../../lib/userScope';
 import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, Bookmark } from 'lucide-react';
 import { ChapterLinks } from './ChapterLinks';
 
@@ -21,6 +22,7 @@ interface NCERTChapterData {
 
 export const NCERTHub: React.FC = () => {
   const { triggerAIQuickPrompt, launchAIFormulaSheet, ncertResources, currentUser } = useApp();
+  const isRealUser = !isDemoUser(currentUser);
 
   // Class comes from the profile (sign-up / onboarding); Class 11 students
   // land on their own books instead of a default they have to correct.
@@ -340,7 +342,8 @@ export const NCERTHub: React.FC = () => {
       return !ncertChapters.some((c) => localKey(c.subject, null, c.title) === key);
     });
 
-  const allChapters = [...ncertChapters, ...fromContext];
+  // ZERO-FAKE: real users see only platform-published NCERT (fromContext). Hardcoded capsules are demo-only.
+  const allChapters = isRealUser ? fromContext : [...ncertChapters, ...fromContext];
 
   const filteredChapters = allChapters.filter((c) => {
     if (c.classLevel !== selectedClass) return false;
@@ -434,12 +437,12 @@ export const NCERTHub: React.FC = () => {
         </div>
       </div>
 
-      {/* Chapters Cards */}
+      {/* Chapters Cards — ZERO-FAKE */}
       {filteredChapters.length === 0 ? (
         <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
           <BookOpen className="w-8 h-8 text-slate-600 mx-auto" />
-          <p className="text-slate-300 text-sm font-semibold">No chapters found for this filter.</p>
-          <p className="text-slate-500 text-xs">Try selecting a different subject, class level, or clearing your search.</p>
+          <p className="text-slate-300 text-sm font-semibold">{isRealUser ? 'NCERT Hub khali hai — koi fake data nahi' : 'No chapters found for this filter.'}</p>
+          <p className="text-slate-500 text-xs">{isRealUser ? 'Aapne koi NCERT content publish nahi kiya. Admin console se notes publish hote hi yahan dikhenge. Fresh deploy = 0.' : 'Try selecting a different subject, class level, or clearing your search.'}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

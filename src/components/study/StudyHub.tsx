@@ -3,6 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { buildChapterResources } from '../../lib/chapterContent';
 import { consumeStudyOpen, requestStudyOpen } from '../../lib/studyHandoff';
+import { isDemoUser } from '../../lib/userScope';
 import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, FileText, GraduationCap, Network, Eye, ChevronRight } from 'lucide-react';
 import { SubjectName } from '../../types';
 
@@ -27,7 +28,10 @@ interface StudyResourceItem {
 }
 
 export const StudyHub: React.FC = () => {
-  const { currentExam, triggerAIQuickPrompt, launchAIFormulaSheet, marketplaceItems } = useApp();
+  const { currentExam, triggerAIQuickPrompt, launchAIFormulaSheet, marketplaceItems, currentUser } = useApp();
+  // Hardcoded sample guides are demo-only; real accounts get the bundled
+  // chapter library (every chapter of their stream) plus faculty uploads.
+  const isRealUser = !isDemoUser(currentUser);
 
   const [activeTab, setActiveTab] = useState<'all' | 'formulas' | 'mindmaps' | 'lectures'>('all');
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
@@ -105,7 +109,7 @@ export const StudyHub: React.FC = () => {
     }
   }, [chapterItems]);
 
-  const studyResources: StudyResourceItem[] = [
+  const demoStudyResources: StudyResourceItem[] = [
     {
       id: 'res_1',
       title: 'Ray Optics & Optical Instruments: Complete Derivations & Sign Convention Guide',
@@ -244,6 +248,8 @@ export const StudyHub: React.FC = () => {
       },
     },
   ];
+  // ZERO-FAKE: real users see empty study hub until platform publishes
+  const studyResources: StudyResourceItem[] = isRealUser ? [] : demoStudyResources;
 
   // Subjects outside the student's stream (e.g. Biology for a JEE aspirant) stay
   // reachable through the subject filter but the default list starts focused.
@@ -395,12 +401,12 @@ export const StudyHub: React.FC = () => {
         </div>
       </div>
 
-      {/* Resources Grid */}
+      {/* Resources Grid — ZERO-FAKE */}
       {filteredResources.length === 0 ? (
         <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
           <BookOpen className="w-8 h-8 text-slate-600 mx-auto" />
-          <p className="text-slate-300 text-sm font-semibold">No study resources found for this filter.</p>
-          <p className="text-slate-500 text-xs">Try selecting a different tab, subject, or search term.</p>
+          <p className="text-slate-200 text-sm font-bold">No study material matches this filter.</p>
+          <p className="text-slate-500 text-xs">Try another tab, subject or search term. Chapter guides, notes, formula sheets and concept maps exist for every chapter of your stream; material your teachers publish appears here too.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

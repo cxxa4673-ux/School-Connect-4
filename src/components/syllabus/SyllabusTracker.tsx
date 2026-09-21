@@ -792,8 +792,24 @@ export const SyllabusTracker: React.FC = () => {
   }
 
   // ==========================================
-  // 4. STUDENT VIEW (Personal Multi-Subject Tracker)
+  // 4. STUDENT VIEW (Personal Multi-Subject Tracker) — ZERO-FAKE
   // ==========================================
+  // If syllabus is empty (real user, no platform content yet), show honest empty state
+  if (syllabus.length === 0) {
+    return (
+      <div className="space-y-6 max-w-7xl mx-auto pb-12">
+        <div className="p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center">
+          <BookOpen className="w-10 h-10 text-slate-600 mx-auto mb-3" />
+          <h2 className="text-lg font-bold text-slate-200">Syllabus Tracker khali hai</h2>
+          <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+            Aapne abhi koi syllabus upload nahi kiya aur platform pe bhi koi official syllabus publish nahi hua hai.
+            Ye sahi hai — koi fake demo data nahi dikhega. Admin console se syllabus publish hote hi yahan dikhega.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   const filteredChapters = syllabus.filter((ch) => {
     if (selectedSubject !== 'All' && ch.subject !== selectedSubject) return false;
     return true;

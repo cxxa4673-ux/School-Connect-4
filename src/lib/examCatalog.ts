@@ -78,3 +78,71 @@ export function resolveExamChoice(
   );
   return { exam: (existing ?? draft) as ExamType };
 }
+
+/**
+ * Exam catalog helpers.
+ *
+ * The default catalog is deliberately SHORT (user decision: a Class 6 kid and
+ * a JEE dropper must not stare at a wall of entrance exams). Admins can still
+ * add their own exams from "Exams & Classes"; loaded catalogs are always
+ * merged with these defaults additively so every account — old or new — sees
+ * them without anyone's custom exam being removed.
+ */
+
+/** Board exams are one family: "Boards" replaces the old per-class splits,
+ * but papers authored earlier against CBSE Class 10/11/12 stay reachable. */
+const BOARDS_FAMILY: ReadonlySet<string> = new Set<ExamType>([
+  'Boards',
+  'CBSE Class 10',
+  'CBSE Class 11',
+  'CBSE Class 12',
+]);
+
+/** Curated default exams, in picker order. Legacy values stay at the end so
+ * existing profiles/tests keep resolving, without crowding the new picker. */
+export const DEFAULT_EXAM_CATALOG: ExamType[] = [
+  'Boards',
+  'JEE Main',
+  'JEE Advanced',
+  'NEET UG',
+  'CUET UG',
+  'NDA / CDS',
+  'Other',
+
+];
+
+/** Classes 1–12 for every student (independent candidates always get the full
+ * range; institution admins may configure their own labels on top). */
+export const DEFAULT_CLASS_CATALOG: string[] = [
+  'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5', 'Class 6',
+  'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12',
+  'Dropper Batch', 'Graduate / Other',
+];
+
+/**
+ * Merge a loaded catalog with the defaults ADDITIVELY: defaults first (so the
+ * curated order wins), then anything saved that is not a default. Never
+ * removes — an admin-added exam survives, and an old account that never had
+ * "Boards" still gets it.
+ */
+export function mergeCatalogWithDefaults<T extends string>(
+  saved: T[] | undefined | null,
+  defaults: T[]
+): T[] {
+  const savedList = Array.isArray(saved) ? saved.filter(Boolean) : [];
+  if (savedList.length === 0) return [...defaults];
+  const defaultSet = new Set<string>(defaults);
+  // Curated defaults keep their order up front; anything saved that is not a
+  // default (admin-added exams, legacy labels) is appended after them.
+  const extras = [...new Set(savedList.filter((s) => typeof s === 'string' && s.trim() && !defaultSet.has(s)))];
+  return [...defaults, ...extras];
+}
+
+/** True when a paper authored for `testExam` belongs in `currentExam`.
+ * Exact match always wins; board-family exams match each other so the new
+ * single "Boards" option still surfaces older CBSE-labelled papers. */
+export function examsCompatible(testExam: ExamType | string | undefined, currentExam: ExamType | string | undefined): boolean {
+  if (!testExam || !currentExam) return false;
+  if (testExam === currentExam) return true;
+  return BOARDS_FAMILY.has(testExam) && BOARDS_FAMILY.has(currentExam);
+}

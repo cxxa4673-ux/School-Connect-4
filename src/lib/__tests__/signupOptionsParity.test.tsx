@@ -21,6 +21,7 @@ vi.mock('../../context/AppContext', () => ({ useApp: () => ctx, useOptionalApp: 
 vi.mock('../../services/analytics', () => ({ trackEvent: vi.fn(), initAnalytics: vi.fn() }));
 
 import { AuthCard } from '../../components/auth/AuthCard';
+import { DEFAULT_CLASS_CATALOG, DEFAULT_EXAM_CATALOG, mergeCatalogWithDefaults } from '../../lib/examCatalog';
 
 const optionsOf = (label: string) =>
   Array.from((screen.getByLabelText(label) as HTMLSelectElement).options).map((o) => o.value);
@@ -30,10 +31,15 @@ const pickRole = (label: string) => fireEvent.click(screen.getByRole('radio', { 
 afterEach(cleanup);
 
 describe('sign-up card offers the onboarding choices', () => {
-  it('student: all eight exams and Class 6 → 12 + Dropper + Graduate', () => {
+  it('student: the shared exam catalogue (plain dropdown) and Class 1 → 12 + Dropper + Graduate', () => {
     render(<AuthCard />);
-    expect(optionsOf('Target exam')).toEqual(ctx.availableExams);
-    expect(optionsOf('Class')).toEqual(ctx.classes);
+    // Same derivation the onboarding page uses: curated catalogue first, then
+    // every exam the context offers — nothing from the context list is dropped.
+    const exams = optionsOf('Target exam');
+    expect(exams).toEqual(mergeCatalogWithDefaults(ctx.availableExams, DEFAULT_EXAM_CATALOG));
+    for (const ex of ctx.availableExams) expect(exams).toContain(ex);
+    expect(optionsOf('Class')).toEqual(mergeCatalogWithDefaults(ctx.classes, DEFAULT_CLASS_CATALOG));
+    expect(optionsOf('Class').slice(0, 12)).toEqual(DEFAULT_CLASS_CATALOG.slice(0, 12));
     // Defaults stay sensible.
     expect((screen.getByLabelText('Target exam') as HTMLSelectElement).value).toBe('JEE Main');
     expect((screen.getByLabelText('Class') as HTMLSelectElement).value).toBe('Class 12');
@@ -70,8 +76,8 @@ describe('sign-up card offers the onboarding choices', () => {
     ctx.classes = [];
     try {
       render(<AuthCard />);
-      expect(optionsOf('Target exam')).toEqual(saved.exams);
-      expect(optionsOf('Class')).toEqual(saved.classes);
+      expect(optionsOf('Target exam')).toEqual(DEFAULT_EXAM_CATALOG);
+      expect(optionsOf('Class')).toEqual(DEFAULT_CLASS_CATALOG);
     } finally {
       ctx.availableExams = saved.exams;
       ctx.classes = saved.classes;
