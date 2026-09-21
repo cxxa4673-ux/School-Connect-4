@@ -11,6 +11,9 @@ import { StudyTimer } from '../study/StudyTimer';
 import { DailyChallenges } from './DailyChallenges';
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { shareToWhatsApp } from '../../utils/whatsappShare';
+import { subjectScope } from '../../lib/subjectScope';
+import { requestPyqOpen } from '../../lib/studyHandoff';
+import type { SubjectName } from '../../types';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists, streak pop, confetti)
 import {
   PageLoadFade,
@@ -22,6 +25,13 @@ import {
   fireGoalConfetti,
 } from '../ui/animations';
 
+const PYQ_CARD_TONE: Record<string, { text: string; badge: string; hover: string }> = {
+  Physics: { text: 'text-blue-300', badge: 'bg-blue-500/20 text-blue-300', hover: 'group-hover:text-blue-400' },
+  Chemistry: { text: 'text-emerald-300', badge: 'bg-emerald-500/20 text-emerald-300', hover: 'group-hover:text-emerald-400' },
+  Mathematics: { text: 'text-purple-300', badge: 'bg-purple-500/20 text-purple-300', hover: 'group-hover:text-purple-400' },
+  Biology: { text: 'text-rose-300', badge: 'bg-rose-500/20 text-rose-300', hover: 'group-hover:text-rose-400' },
+};
+
 export const StudentDashboard: React.FC = () => {
   const {
     currentUser,
@@ -30,6 +40,7 @@ export const StudentDashboard: React.FC = () => {
     startCBTTest,
     tests,
     questions,
+    institution,
     syllabus,
     dailyGoals,
     toggleGoal,
@@ -146,26 +157,40 @@ export const StudentDashboard: React.FC = () => {
   const syllabusPercent = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
 
   // PYQ launcher cards: per-subject counts + year span from the loaded bank.
+  // Only this student's exam counts here — a NEET aspirant must not see JEE
+  // papers (or a Mathematics card) on their own dashboard.
+  const examQuestions = useMemo(
+    () => (questions || []).filter((q) => !currentExam || q.examType === currentExam),
+    [questions, currentExam]
+  );
   const pyqYearRange = useMemo(() => {
-    const years = (questions || []).map((q) => q.year).filter(Boolean);
+    const years = examQuestions.map((q) => q.year).filter(Boolean);
     if (years.length === 0) return '';
     return `(${Math.max(...years)} - ${Math.min(...years)})`;
-  }, [questions]);
+  }, [examQuestions]);
+  const pyqSubjects = useMemo(() => {
+    const scoped = subjectScope(currentUser, institution, currentExam).subjects;
+    return (scoped.length ? scoped : (['Physics', 'Chemistry', 'Mathematics'] as SubjectName[])).slice(0, 3);
+  }, [currentUser, institution, currentExam]);
   const pyqSubjectCards = useMemo(() => {
     const bySubj = new Map<string, { count: number; chapters: Map<string, number>; maxYear: number | null }>();
-    for (const q of questions || []) {
+    for (const q of examQuestions) {
       const e = bySubj.get(q.subject) || { count: 0, chapters: new Map(), maxYear: null };
       e.count += 1;
       e.chapters.set(q.chapter, (e.chapters.get(q.chapter) || 0) + 1);
       if (q.year && (e.maxYear == null || q.year > e.maxYear)) e.maxYear = q.year;
       bySubj.set(q.subject, e);
     }
-    return ['Physics', 'Chemistry', 'Mathematics'].map((subj) => {
+    return pyqSubjects.map((subj) => {
       const e = bySubj.get(subj);
       const topChapter = e ? Array.from(e.chapters.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] : null;
       return { subj, count: e?.count || 0, topChapter, maxYear: e?.maxYear ?? null };
     });
-  }, [questions]);
+  }, [examQuestions, pyqSubjects]);
+  const openPyqSubject = (subj: string, chapter: string | null) => {
+    requestPyqOpen({ subject: subj, chapter: chapter || undefined });
+    setCurrentView('pyq');
+  };
 
   // C: every number on this dashboard must come from the signed-in user's own
   // data. These used to be hardcoded ("6 Days", "420", "82% First-try accuracy"),
@@ -679,56 +704,27 @@ export const StudentDashboard: React.FC = () => {
 
             {/* ✨ Animation: PYQ exam cards stagger in + lift on hover (y:-8, spring 300) */}
             <StaggerList className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <StaggerItem>
-              <AnimatedCard
-                onClick={() => setCurrentView('pyq')}
-                lift={-5}
-                className="p-3 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 cursor-pointer group"
-              >
-                <div className="flex items-center justify-between text-xs font-semibold text-blue-300">
-                  <span>Physics</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300">{pyqSubjectCards[0].maxYear || '—'}</span>
-                </div>
-                <p className="text-xs text-slate-300 font-bold mt-1.5 group-hover:text-blue-400 transition">
-                  {pyqSubjectCards[0].topChapter || 'No questions yet'}
-                </p>
-                <span className="text-[10px] text-slate-400 mt-1 block">{pyqSubjectCards[0].count} Questions</span>
-              </AnimatedCard>
-              </StaggerItem>
-
-              <StaggerItem>
-              <AnimatedCard
-                onClick={() => setCurrentView('pyq')}
-                lift={-5}
-                className="p-3 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 cursor-pointer group"
-              >
-                <div className="flex items-center justify-between text-xs font-semibold text-emerald-300">
-                  <span>Chemistry</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">{pyqSubjectCards[1].maxYear || '—'}</span>
-                </div>
-                <p className="text-xs text-slate-300 font-bold mt-1.5 group-hover:text-emerald-400 transition">
-                  {pyqSubjectCards[1].topChapter || 'No questions yet'}
-                </p>
-                <span className="text-[10px] text-slate-400 mt-1 block">{pyqSubjectCards[1].count} Questions</span>
-              </AnimatedCard>
-              </StaggerItem>
-
-              <StaggerItem>
-              <AnimatedCard
-                onClick={() => setCurrentView('pyq')}
-                lift={-5}
-                className="p-3 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 cursor-pointer group"
-              >
-                <div className="flex items-center justify-between text-xs font-semibold text-purple-300">
-                  <span>Mathematics</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">{pyqSubjectCards[2].maxYear || '—'}</span>
-                </div>
-                <p className="text-xs text-slate-300 font-bold mt-1.5 group-hover:text-purple-400 transition">
-                  {pyqSubjectCards[2].topChapter || 'No questions yet'}
-                </p>
-                <span className="text-[10px] text-slate-400 mt-1 block">{pyqSubjectCards[2].count} Questions</span>
-              </AnimatedCard>
-              </StaggerItem>
+              {pyqSubjectCards.map((card) => {
+                const tone = PYQ_CARD_TONE[card.subj] || PYQ_CARD_TONE.Physics;
+                return (
+                  <StaggerItem key={card.subj}>
+                    <AnimatedCard
+                      onClick={() => openPyqSubject(card.subj, card.topChapter)}
+                      lift={-5}
+                      className="p-3 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 cursor-pointer group"
+                    >
+                      <div className={`flex items-center justify-between text-xs font-semibold ${tone.text}`}>
+                        <span>{card.subj}</span>
+                        <span className={`text-[10px] px-1.5 py-0.5 rounded ${tone.badge}`}>{card.maxYear || '—'}</span>
+                      </div>
+                      <p className={`text-xs text-slate-300 font-bold mt-1.5 transition ${tone.hover}`}>
+                        {card.topChapter || 'No questions yet'}
+                      </p>
+                      <span className="text-[10px] text-slate-400 mt-1 block">{card.count} Questions</span>
+                    </AnimatedCard>
+                  </StaggerItem>
+                );
+              })}
             </StaggerList>
           </div>
 

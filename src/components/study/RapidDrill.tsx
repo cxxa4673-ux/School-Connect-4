@@ -1,0 +1,330 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Brain, ChevronRight, Circle as XCircle, CircleCheck as CheckCircle2, Flame, RotateCcw, Sparkles, Target, Timer, X } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import { usePreparation } from '../../context/PreparationContext';
+import { useStudy } from '../../context/StudyContext';
+import { useChapterKnowledge } from '../../data/chapterKnowledge';
+import { findChapterKnowledge } from '../../lib/chapterContent';
+import { answerLabel, correctlyAnsweredIds, pickDrillQuestions } from '../../lib/revisionContent';
+import { requestPyqOpen } from '../../lib/studyHandoff';
+import { subjectScope } from '../../lib/subjectScope';
+import { RichText } from '../../utils/mathRenderer';
+import { SolutionPanel } from './SolutionPanel';
+import { usePyqIndex } from './usePyqIndex';
+import type { Question, SubjectName } from '../../types';
+import { displayError } from '../../lib/userFacingError';
+
+const DRILL_SIZE = 5;
+
+interface RapidDrillProps {
+  /** Open the flashcard deck for a chapter (knowledge id). */
+  onOpenDeck: (knowledgeId: string) => void;
+  /** Restrict the drill to one bundled chapter (knowledge id) — e.g. "Drill this chapter" from notes or the mistake notebook. */
+  focusKnowledgeId?: string | null;
+}
+
+export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowledgeId }) => {
+  const { currentUser, institution, currentExam, questions, setCurrentView, triggerAIQuickPrompt, toggleBookmark, isBookmarked } = useApp();
+  const { events, recordAnswer, startPractice } = usePreparation();
+  const { importQuestionAsCard } = useStudy();
+  const { items } = useChapterKnowledge();
+  const { byKnowledge: pyqIndex } = usePyqIndex();
+
+  const scope = useMemo(() => subjectScope(currentUser, institution, currentExam), [currentUser, institution, currentExam]);
+  const scopedSubjects: SubjectName[] = scope.subjects.length ? scope.subjects : ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+
+  const [subject, setSubject] = useState<SubjectName | 'All'>('All');
+  const [chapterId, setChapterId] = useState<string | null>(focusKnowledgeId || null);
+  const [seed, setSeed] = useState(() => Date.now());
+  const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [answers, setAnswers] = useState<{ q: Question; answer: number; correct: boolean }[]>([]);
+  const [done, setDone] = useState(false);
+  const [startedAt, setStartedAt] = useState(() => Date.now());
+  const [elapsed, setElapsed] = useState(0);
+  const [flash, setFlash] = useState<string | null>(null);
+
+  const solved = useMemo(() => correctlyAnsweredIds(events), [events]);
+  // Chapter focus: the bank may spell a chapter differently from the study
+  // guide, so drill on every bank chapter that maps to the chosen knowledge id.
+  const focus = chapterId ? items.find((k) => k.id === chapterId) || null : null;
+  const focusBankChapters = useMemo(() => (chapterId ? pyqIndex.get(chapterId)?.bankChapters || [] : []), [chapterId, pyqIndex]);
+  const drillSource = useMemo(
+    () => (focus ? questions.filter((q) => q.subject === focus.subject && (focusBankChapters.includes(q.chapter) || q.chapter === focus.chapter)) : questions),
+    [questions, focus, focusBankChapters]
+  );
+  const drill = useMemo(
+    () => pickDrillQuestions(drillSource, { exam: currentExam, subjects: scopedSubjects, subject: focus ? 'All' : subject, count: DRILL_SIZE, seed, answeredCorrectly: solved }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [drillSource, currentExam, scopedSubjects.join('|'), subject, seed, focus?.id]
+  );
+  const examPool = useMemo(
+    () => questions.filter((q) => q.examType === currentExam && scopedSubjects.includes(q.subject)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [questions, currentExam, scopedSubjects.join('|')]
+  );
+
+  useEffect(() => {
+    if (focusKnowledgeId === undefined) return;
+    if ((focusKnowledgeId || null) === chapterId) return;
+    restart(undefined, focusKnowledgeId || null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusKnowledgeId]);
+  useEffect(() => {
+    if (done) return;
+    const t = window.setInterval(() => setElapsed(Math.floor((Date.now() - startedAt) / 1000)), 1000);
+    return () => window.clearInterval(t);
+  }, [done, startedAt]);
+  useEffect(() => {
+    if (!flash) return;
+    const t = window.setTimeout(() => setFlash(null), 3000);
+    return () => window.clearTimeout(t);
+  }, [flash]);
+
+  const restart = (nextSubject?: SubjectName | 'All', nextChapterId?: string | null) => {
+    if (nextSubject !== undefined) setSubject(nextSubject);
+    if (nextChapterId !== undefined) setChapterId(nextChapterId);
+    setSeed(Date.now());
+    setIndex(0);
+    setPicked(null);
+    setAnswers([]);
+    setDone(false);
+    setStartedAt(Date.now());
+    setElapsed(0);
+  };
+
+  const current = drill[index];
+  const answer = (optionIdx: number) => {
+    if (picked !== null || !current) return;
+    const correct = optionIdx === current.correctOptionIndex;
+    setPicked(optionIdx);
+    setAnswers((prev) => [...prev, { q: current, answer: optionIdx, correct }]);
+    try {
+      recordAnswer(current, optionIdx, correct);
+    } catch {
+      /* practice log is best-effort */
+    }
+  };
+  const next = () => {
+    if (index < drill.length - 1) {
+      setIndex((i) => i + 1);
+      setPicked(null);
+    } else {
+      setDone(true);
+    }
+  };
+
+  const score = answers.filter((a) => a.correct).length;
+  const wrongChapters = Array.from(new Set(answers.filter((a) => !a.correct).map((a) => `${a.q.subject}|${a.q.chapter}`)));
+
+  const practiceMore = () => {
+    const chapters = new Set(drill.map((q) => q.chapter));
+    const pool = examPool.filter((q) => chapters.has(q.chapter) && !drill.some((d) => d.id === q.id));
+    const list = (pool.length >= 10 ? pool : examPool).slice(0, 15);
+    if (!list.length) return;
+    try {
+      startPractice(list, `Rapid drill follow-up · ${Array.from(chapters).slice(0, 2).join(', ')}`, 20);
+    } catch (e) {
+      setFlash(displayError(e instanceof Error ? e.message : '', 'Could not start the practice set.'));
+    }
+  };
+
+  const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
+  const ss = String(elapsed % 60).padStart(2, '0');
+
+  if (examPool.length === 0) {
+    return (
+      <div className="p-8 text-center bg-slate-900 rounded-2xl border border-slate-800 space-y-2">
+        <p className="text-sm font-bold text-white">No {currentExam} questions are installed yet</p>
+        <p className="text-xs text-slate-400">Ask your teacher or institution to install the question bank — the drill picks 5 fresh questions from it every time.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4" data-testid="rapid-drill">
+      <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center gap-3">
+        <div className="flex-1 min-w-[200px]">
+          <h3 className="text-sm font-bold text-white flex items-center gap-2"><Flame className="w-4 h-4 text-rose-400" /> 5-minute rapid drill</h3>
+          <p className="text-xs text-slate-400 mt-0.5">
+            {focus
+              ? `${Math.min(DRILL_SIZE, drillSource.filter((q) => q.examType === currentExam).length)} real ${currentExam} questions from ${focus.chapter} — unsolved ones first. Every answer counts towards your chapter readiness.`
+              : `${DRILL_SIZE} real ${currentExam} questions from ${examPool.length} in the bank — new set every time, unsolved ones first. Every answer counts towards your chapter readiness.`}
+          </p>
+          {focus && (
+            <button type="button" onClick={() => restart(undefined, null)} className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-cyan-200 text-[11px] font-bold hover:bg-cyan-500/20" title="Back to a mixed drill">
+              Chapter: {focus.chapter} <X className="w-3 h-3" />
+            </button>
+          )}
+        </div>
+        <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
+          {(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => restart(s, null)}
+              className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition ${!focus && subject === s ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+        <span className="inline-flex items-center gap-1 text-xs font-mono text-slate-300"><Timer className="w-3.5 h-3.5 text-slate-500" /> {mm}:{ss}</span>
+      </div>
+
+      {flash && <div className="px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/40 text-amber-200 text-xs">{flash}</div>}
+
+      {!done && !current && focus && (
+        <div className="p-8 text-center bg-slate-900 rounded-2xl border border-slate-800 space-y-2">
+          <p className="text-sm font-bold text-white">No {currentExam} questions for {focus.chapter} in the bank yet</p>
+          <p className="text-xs text-slate-400">Revise the chapter deck and formula sheet instead, or run a mixed drill.</p>
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <button type="button" onClick={() => onOpenDeck(focus.id)} className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">Chapter deck</button>
+            <button type="button" onClick={() => restart(undefined, null)} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">Mixed drill</button>
+          </div>
+        </div>
+      )}
+
+      {!done && current && (
+        <div className="max-w-3xl mx-auto p-5 sm:p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800">Question {index + 1} of {drill.length}</span>
+              <span className="text-[11px] text-slate-400">{current.subject} · {current.chapter}{current.topic && current.topic !== current.chapter ? ` · ${current.topic}` : ''}</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">{current.examType} {current.year}</span>
+            </div>
+            <span className="text-xs text-slate-400 font-mono">Score {score}/{answers.length}</span>
+          </div>
+
+          <div className="text-sm sm:text-base font-semibold text-white leading-relaxed">
+            <RichText text={current.questionText} />
+          </div>
+
+          <div className="space-y-2">
+            {current.options.map((opt, i) => {
+              const showResult = picked !== null;
+              const isCorrect = i === current.correctOptionIndex;
+              const isPicked = picked === i;
+              let cls = 'bg-slate-950 hover:bg-slate-800 border-slate-800 text-slate-200';
+              if (showResult && isCorrect) cls = 'bg-emerald-950 border-emerald-500 text-emerald-200 font-semibold';
+              else if (showResult && isPicked) cls = 'bg-rose-950 border-rose-500 text-rose-200 font-semibold';
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  disabled={showResult}
+                  onClick={() => answer(i)}
+                  className={`w-full p-3 rounded-xl border text-xs sm:text-sm text-left transition flex items-start justify-between gap-3 ${cls}`}
+                >
+                  <span className="flex gap-2 min-w-0"><span className="font-mono text-slate-500">({String.fromCharCode(97 + i)})</span><span className="min-w-0"><RichText text={opt} /></span></span>
+                  {showResult && isCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />}
+                  {showResult && isPicked && !isCorrect && <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />}
+                </button>
+              );
+            })}
+          </div>
+
+          {picked !== null && (
+            <div className="p-4 rounded-xl bg-slate-950 border border-cyan-500/30 space-y-3 animate-fadeIn">
+              <SolutionPanel
+                subject={current.subject}
+                chapter={current.chapter}
+                topic={current.topic}
+                questionText={current.questionText}
+                explanation={current.explanation}
+                finalAnswer={answerLabel(current)}
+              />
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const k = findChapterKnowledge(items, current.subject, current.chapter);
+                    const ok = importQuestionAsCard(current, k ? `PYQ · ${k.chapter}` : `PYQ · ${current.chapter}`);
+                    setFlash(ok ? 'Saved as a flashcard.' : 'This question is already in your flashcards.');
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
+                >
+                  <Brain className="w-3.5 h-3.5 text-cyan-300" /> Add to flashcards
+                </button>
+                <button
+                  type="button"
+                  onClick={() => toggleBookmark(current)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
+                >
+                  {isBookmarked(current.id) ? 'Bookmarked ✓' : 'Bookmark'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { requestPyqOpen({ subject: current.subject, chapter: current.chapter }); setCurrentView('pyq'); }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200"
+                >
+                  <Target className="w-3.5 h-3.5 text-rose-300" /> More from this chapter
+                </button>
+              </div>
+            </div>
+          )}
+
+          {picked !== null && (
+            <div className="flex justify-end">
+              <button type="button" onClick={next} className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-md shadow-cyan-600/30">
+                <span>{index < drill.length - 1 ? 'Next question' : 'See drill result'}</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {done && (
+        <div className="max-w-3xl mx-auto p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-5" data-testid="drill-result">
+          <div className="text-center space-y-2">
+            <div className="w-16 h-16 rounded-full bg-cyan-950 border-2 border-cyan-500 flex items-center justify-center mx-auto text-cyan-400"><Flame className="w-8 h-8" /></div>
+            <h3 className="text-lg font-black text-white">Drill complete — {score}/{drill.length} in {mm}:{ss}</h3>
+            <p className="text-xs text-slate-400">
+              {score === drill.length ? 'Clean sweep. Try another set or a harder subject.' : `Revise the ${wrongChapters.length} chapter${wrongChapters.length === 1 ? '' : 's'} you slipped on, then retry.`}
+            </p>
+          </div>
+
+          <ul className="space-y-2">
+            {answers.map(({ q, correct }, i) => {
+              const k = findChapterKnowledge(items, q.subject, q.chapter);
+              return (
+                <li key={q.id} className={`p-3 rounded-xl border text-xs ${correct ? 'bg-emerald-950/30 border-emerald-800/50' : 'bg-rose-950/30 border-rose-800/50'}`}>
+                  <div className="flex items-start gap-2">
+                    {correct ? <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" /> : <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />}
+                    <div className="min-w-0 flex-1">
+                      <div className="text-slate-200 line-clamp-2"><span className="font-mono text-slate-500 mr-1">Q{i + 1}.</span><RichText text={q.questionText} /></div>
+                      <div className="text-[11px] text-slate-400 mt-1">Answer: {answerLabel(q)} · {q.subject} · {q.chapter}</div>
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1.5 text-[11px]">
+                        {k && <button type="button" onClick={() => onOpenDeck(k.id)} className="text-cyan-300 hover:underline">Chapter flashcards</button>}
+                        <button type="button" onClick={() => { requestPyqOpen({ subject: q.subject, chapter: q.chapter }); setCurrentView('pyq'); }} className="text-cyan-300 hover:underline">More PYQs from {q.chapter}</button>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+            <button type="button" onClick={() => restart()} className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition inline-flex items-center gap-1.5">
+              <RotateCcw className="w-3.5 h-3.5" /> New 5-question set
+            </button>
+            <button type="button" onClick={practiceMore} className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition shadow-md shadow-cyan-600/30 inline-flex items-center gap-1.5">
+              <Target className="w-3.5 h-3.5" /> Timed 15-question practice
+            </button>
+            <button
+              type="button"
+              onClick={() => triggerAIQuickPrompt(`I just did a ${currentExam} rapid drill and got ${score}/${drill.length}. I went wrong on: ${answers.filter((a) => !a.correct).map((a) => `${a.q.chapter} (${a.q.topic || a.q.subject})`).join(', ') || 'nothing'}. Give me a 10-minute revision plan for exactly these weak points with one worked example each.`)}
+              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition inline-flex items-center gap-1.5"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-300" /> AI revision plan
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default RapidDrill;

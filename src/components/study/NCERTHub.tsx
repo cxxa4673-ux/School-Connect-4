@@ -2,6 +2,7 @@ import { NCERTReader } from '../preparation/NCERTReader';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, Bookmark } from 'lucide-react';
+import { ChapterLinks } from './ChapterLinks';
 
 interface NCERTChapterData {
   id: string;
@@ -467,6 +468,8 @@ export const NCERTHub: React.FC = () => {
                   <strong>NCERT Exam Trap: </strong>
                   {ch.aiTrapWarning}
                 </div>
+
+                <ChapterLinks subject={ch.subject} chapter={ch.title.replace(/\s*\(Chapter\s*\d+\)\s*$/i, '')} />
               </div>
 
               <div className="flex items-center justify-between pt-3 border-t border-slate-800 text-xs">

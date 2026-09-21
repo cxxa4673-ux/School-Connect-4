@@ -27,7 +27,7 @@ interface StudyResourceItem {
 }
 
 export const StudyHub: React.FC = () => {
-  const { currentExam, triggerAIQuickPrompt, launchAIFormulaSheet } = useApp();
+  const { currentExam, triggerAIQuickPrompt, launchAIFormulaSheet, marketplaceItems } = useApp();
 
   const [activeTab, setActiveTab] = useState<'all' | 'formulas' | 'mindmaps' | 'lectures'>('all');
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>('All');
@@ -252,7 +252,31 @@ export const StudyHub: React.FC = () => {
     : /JEE/i.test(currentExam)
       ? ['Physics', 'Chemistry', 'Mathematics']
       : null;
-  const allResources = useMemo(() => [...chapterItems, ...studyResources], [chapterItems, studyResources]);
+  // Material teachers / institutions uploaded (Markdown → sections) sits next to
+  // the bundled chapter library so students find it in the same place.
+  const facultyItems = useMemo<StudyResourceItem[]>(
+    () =>
+      (marketplaceItems || [])
+        .filter((item) => !item.isBundled && Array.isArray(item.sections) && item.sections.length > 0)
+        .map((item) => {
+          const type: StudyResourceItem['type'] =
+            item.contentType === 'Formula Sheet' ? 'formulas' : item.contentType === 'Concept Map' ? 'mindmaps' : item.contentType === 'Notes' ? 'lectures' : 'notes';
+          const points = (item.sections || []).reduce((n, sec) => n + (sec.points?.length || 0), 0);
+          return {
+            id: item.id,
+            title: item.title,
+            subject: (item.subject || 'Physics') as SubjectName,
+            type,
+            readTime: `${Math.max(3, Math.round(points / 3) + (item.sections?.length || 0))} min read`,
+            badge: `Faculty · ${item.authorName}`,
+            preview: item.description || (item.sections?.[0]?.body ?? '') || (item.sections?.[0]?.points || []).slice(0, 2).join(' · '),
+            sections: item.sections,
+            chapter: item.topics?.[0],
+          };
+        }),
+    [marketplaceItems]
+  );
+  const allResources = useMemo(() => [...facultyItems, ...chapterItems, ...studyResources], [facultyItems, chapterItems, studyResources]);
   const streamKnowledgeCount = streamSubjects ? knowledge.filter((k) => streamSubjects.includes(k.subject)).length : knowledge.length;
   const streamResourceCount = streamSubjects ? allResources.filter((r) => streamSubjects.includes(r.subject)).length : allResources.length;
   const ctaLabel = (type: StudyResourceItem['type']) =>

@@ -51,7 +51,7 @@ import { findChapterKnowledge, knowledgeOutlineText, knowledgeToOutline, type Ou
  * can be uploaded, so nobody's data is seeded into somebody else's.
  */
 
-const MAX_CARDS_TOTAL = 500;
+export const MAX_CARDS_TOTAL = 1500;
 const MAX_MAPS = 60;
 const MAX_SESSIONS_KEPT = 1200;
 
@@ -73,6 +73,8 @@ interface StudyContextType {
   flashcards: Flashcard[];
   decks: { name: string; total: number; due: number; mastered: number }[];
   dueCount: number;
+  /** False while this account's cards are still being fetched from the backend (always true in local mode). */
+  cardsHydrated: boolean;
   addFlashcard: (input: {
     front: string;
     back: string;
@@ -91,6 +93,17 @@ interface StudyContextType {
   /** Reset only `deck` when supplied; "All"/undefined resets every deck. */
   resetScheduling: (deck?: string) => void;
   importQuestionAsCard: (question: Question, deck?: string) => boolean;
+  /**
+   * Adds ready-made library cards (chapter decks built from the bundled study
+   * material) under `deck`. Ids are deterministic per user + card key, so
+   * importing the same deck twice never duplicates. Returns how many were
+   * added, how many already existed and how many did not fit under the cap.
+   */
+  importLibraryCards: (
+    cards: { key: string; front: string; back: string; formula?: string; subject: Flashcard['subject']; difficulty: Flashcard['difficulty'] }[],
+    deck: string,
+    deckId: string
+  ) => { added: number; existing: number; skipped: number };
   generateCardsWithAI: (topic: string, subject: Flashcard['subject'], deck?: string) => Promise<{ ok: boolean; added: number; message: string }>;
 
   // ---- Mind maps ----
@@ -166,6 +179,13 @@ export const useStudy = () => {
   if (!ctx) throw new Error('useStudy must be used within a StudyProvider');
   return ctx;
 };
+
+/**
+ * Same store, but tolerant of a missing provider — for screens whose core job
+ * is not study data (the PYQ explorer only offers "save as flashcard") and that
+ * are also rendered on their own in tests / embeds.
+ */
+export const useStudyOptional = (): StudyContextType | null => useContext(StudyContext) ?? null;
 
 /** Curated, subject-agnostic starter cards — reference content, not anyone's progress. */
 const STARTER_CARDS: Omit<Flashcard, 'id' | 'userId' | 'dueAt' | 'intervalDays' | 'repetitions' | 'ease' | 'lapses' | 'mastered' | 'createdAt'>[] = [
@@ -552,6 +572,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // ------------------------------------------------------------- hydration
   const hydratedFor = useRef<string>('');
+  const [hydratedUid, setHydratedUid] = useState<string>(() => (getStorageMode() === 'supabase' ? '' : uid));
+  const cardsHydrated = getStorageMode() !== 'supabase' || hydratedUid === uid;
   useEffect(() => {
     if (getStorageMode() !== 'supabase') return;
     if (hydratedFor.current === uid) return;
@@ -587,6 +609,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         if (threadsDb.length) setForumThreads(scoped(threadsDb));
       } catch {
         /* localStorage remains the render cache; sync is best-effort */
+      } finally {
+        if (!cancelled) setHydratedUid(uid);
       }
     })();
 
@@ -802,6 +826,51 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return true;
     },
     [uid, commitCards]
+  );
+
+  const importLibraryCards: StudyContextType['importLibraryCards'] = useCallback(
+    (cards, deck, deckId) => {
+      const prev = flashcardsRef.current;
+      const have = new Set(prev.map((c) => c.id));
+      const deckName = (deck || 'General').trim().slice(0, 60) || 'General';
+      const room = Math.max(0, MAX_CARDS_TOTAL - prev.length);
+      const fresh: Flashcard[] = [];
+      let existing = 0;
+      for (const card of cards) {
+        const id = `fc_lib_${uid}_${deckId}_${card.key}`;
+        if (have.has(id)) {
+          existing += 1;
+          continue;
+        }
+        if (fresh.length >= room) break;
+        const front = (card.front || '').trim();
+        const back = (card.back || '').trim();
+        if (!front || !back) continue;
+        have.add(id);
+        fresh.push({
+          id,
+          userId: uid,
+          deck: deckName,
+          subject: card.subject || 'General',
+          front: front.slice(0, 600),
+          back: back.slice(0, 2000),
+          formula: card.formula?.slice(0, 300) || undefined,
+          examTag: currentExam,
+          difficulty: card.difficulty || 'High Yield',
+          dueAt: null,
+          intervalDays: 0,
+          repetitions: 0,
+          ease: 2.5,
+          lapses: 0,
+          mastered: false,
+          createdAt: nowIso(),
+        });
+      }
+      if (fresh.length) commitCards([...fresh, ...prev]);
+      const skipped = Math.max(0, cards.length - existing - fresh.length);
+      return { added: fresh.length, existing, skipped };
+    },
+    [uid, currentExam, commitCards]
   );
 
   const generateCardsWithAI = useCallback<StudyContextType['generateCardsWithAI']>(
@@ -1782,6 +1851,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       flashcards,
       decks,
       dueCount,
+      cardsHydrated,
       addFlashcard,
       updateFlashcard,
       deleteFlashcard,
@@ -1791,6 +1861,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       toggleMastered,
       resetScheduling,
       importQuestionAsCard,
+      importLibraryCards,
       generateCardsWithAI,
       mindMaps,
       createMindMap,
@@ -1839,9 +1910,9 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       registerThreadView,
     }),
     [
-      flashcards, decks, dueCount, addFlashcard, updateFlashcard, deleteFlashcard, reviewFlashcard, undoLastReview,
+      flashcards, decks, dueCount, cardsHydrated, addFlashcard, updateFlashcard, deleteFlashcard, reviewFlashcard, undoLastReview,
       canUndo,
-      toggleMastered, resetScheduling, importQuestionAsCard, generateCardsWithAI, mindMaps, createMindMap,
+      toggleMastered, resetScheduling, importQuestionAsCard, importLibraryCards, generateCardsWithAI, mindMaps, createMindMap,
       deleteMindMap, renameMindMap, addMindMapNode, updateMindMapNode, deleteMindMapNode, generateMindMapWithAI,
       refetchMindMaps, invalidateMindMapCache, studySessions,
       allSessions, logSession, deleteSession, focus, startFocus, pauseFocus, resumeFocus, stopFocus, friendRows, friends,

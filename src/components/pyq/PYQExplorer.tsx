@@ -11,9 +11,12 @@ import {
   secondary,
   PrepSyncNotice,
 } from '../preparation/PrepUI';
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect, useRef } from 'react';
+import { consumePyqOpen } from '../../lib/studyHandoff';
+import { normalizeChapterKey } from '../../lib/chapterContent';
 import { subjectScope } from '../../lib/subjectScope';
 import { useApp } from '../../context/AppContext';
+import { useStudyOptional } from '../../context/StudyContext';
 import { Question, SubjectName } from '../../types';
 import {
   explainQuestionAI,
@@ -44,9 +47,18 @@ export const PYQExplorer: React.FC = () => {
   } = useApp();
 
   const { events, recordAnswer, startPractice } = usePreparation();
-  const [chapter, setChapter] = useState(''),
+  // Another screen (revision decks, formula sheet, mistake notebook) may have
+  // asked us to open pre-filtered to a chapter. Consumed once, on first render.
+  const pendingOpen = useRef(consumePyqOpen());
+  const [chapter, setChapter] = useState(pendingOpen.current?.chapter || ''),
     [topic, setTopic] = useState('');
   const [practiceError, setPracticeError] = useState('');
+  const importQuestionAsCard = useStudyOptional()?.importQuestionAsCard;
+  const [savedCardNote, setSavedCardNote] = useState<{ id: string; text: string } | null>(null);
+  const saveAsFlashcard = (q: Question) => {
+    const ok = typeof importQuestionAsCard === 'function' && importQuestionAsCard(q, `PYQ · ${q.chapter}`.slice(0, 60));
+    setSavedCardNote({ id: q.id, text: ok ? 'Saved to your flashcards (deck “PYQ · ' + q.chapter + '”). Open Revise & Flashcards to study it.' : 'This question is already in your flashcards.' });
+  };
   const [numericDrafts, setNumericDrafts] = useState<Record<string, string>>(
     {},
   );
@@ -67,9 +79,12 @@ export const PYQExplorer: React.FC = () => {
     [currentUser, institution, selectedExam],
   );
   const subjectOptions = scopeInfo.subjects;
-  const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>(
-    () => subjectScope(currentUser, institution, currentExam).subjects[0] ?? 'All',
-  );
+  const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>(() => {
+    const scoped = subjectScope(currentUser, institution, currentExam).subjects;
+    const asked = pendingOpen.current?.subject as SubjectName | undefined;
+    if (asked && scoped.includes(asked)) return asked;
+    return scoped[0] ?? 'All';
+  });
   useEffect(() => {
     // Exam or institution changed under us: keep the pick inside the new scope.
     if (selectedSubject !== 'All' && !subjectOptions.includes(selectedSubject)) {
@@ -79,8 +94,14 @@ export const PYQExplorer: React.FC = () => {
   }, [subjectOptions.join('|')]);
   const [selectedYear, setSelectedYear] = useState<number | 'All'>('All');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('All');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(pendingOpen.current?.search || '');
+  // Reset the chapter/topic only when the exam or subject actually changes —
+  // not on mount, where a handoff may have pre-filled them.
+  const scopeSeen = useRef(`${selectedExam}|${selectedSubject}`);
   useEffect(() => {
+    const key = `${selectedExam}|${selectedSubject}`;
+    if (scopeSeen.current === key) return;
+    scopeSeen.current = key;
     setChapter('');
     setTopic('');
   }, [selectedExam, selectedSubject]);
@@ -362,6 +383,21 @@ export const PYQExplorer: React.FC = () => {
       };
     })
     .filter((g) => g.chapters.length);
+  // A handed-off chapter may be spelled the way the study guides spell it;
+  // map it onto the bank's name once the chapter list is known.
+  const availableChapterNames = chapterGroups.flatMap((g) => g.chapters.map((c) => c.name));
+  useEffect(() => {
+    if (!chapter || availableChapterNames.includes(chapter) || availableChapterNames.length === 0) return;
+    const wanted = normalizeChapterKey(chapter);
+    const match =
+      availableChapterNames.find((n) => normalizeChapterKey(n) === wanted) ||
+      availableChapterNames.find((n) => {
+        const key = normalizeChapterKey(n);
+        return key.length >= 6 && wanted.length >= 6 && (key.includes(wanted) || wanted.includes(key));
+      });
+    setChapter(match || '');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chapter, availableChapterNames.join('|')]);
   const topicCounts = new Map<string, number>();
   scope
     .filter((q) => !chapter || q.chapter === chapter)
@@ -948,7 +984,11 @@ export const PYQExplorer: React.FC = () => {
                             : undefined
                       }
                       tone="dark"
+                      onSaveFlashcard={importQuestionAsCard ? () => saveAsFlashcard(q) : undefined}
                     />
+                    {savedCardNote?.id === q.id && (
+                      <p className="mt-2 text-[11px] text-emerald-300" role="status">{savedCardNote.text}</p>
+                    )}
 
                     {aiExp && (
                       <div className="p-3 rounded-lg bg-blue-950/40 border border-blue-500/30 space-y-2 mt-3 text-xs">

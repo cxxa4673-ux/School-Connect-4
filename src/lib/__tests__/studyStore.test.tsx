@@ -144,6 +144,21 @@ const Harness = () => {
       </button>
       <button
         onClick={() => {
+          const cards = [
+            { key: 'f0', front: 'Lens formula?', back: '1/v − 1/u = 1/f', formula: '1/v − 1/u = 1/f', subject: 'Physics' as const, difficulty: 'High Yield' as const },
+            { key: 'n0', front: 'Sign convention', back: '• Cartesian\n• Left negative', subject: 'Physics' as const, difficulty: 'Frequently Asked' as const },
+          ];
+          const first = s.importLibraryCards(cards, 'Ray Optics', 'lib_phy-ray-optics');
+          const second = s.importLibraryCards(cards, 'Ray Optics', 'lib_phy-ray-optics');
+          document.title = `${first.added}/${first.existing}:${second.added}/${second.existing}`;
+        }}
+      >
+        import library
+      </button>
+      <span data-testid="library-ids">{s.flashcards.filter((c) => c.id.startsWith('fc_lib_')).map((c) => c.id).join(',')}</span>
+      <span data-testid="hydrated">{String(s.cardsHydrated)}</span>
+      <button
+        onClick={() => {
           const target = s.flashcards[0];
           const res = target ? s.reviewFlashcard(target.id, 'good') : null;
           document.title = res ? `due:${res.intervalDays}` : 'none';
@@ -187,6 +202,23 @@ const mount = async () => {
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 
 describe('study store return contract', () => {
+  it('imports library decks idempotently under deterministic per-user ids', async () => {
+    await mount();
+    expect(screen.getByTestId('hydrated').textContent).toBe('true');
+    const before = Number(screen.getByTestId('cards').textContent);
+    document.title = '';
+    click('import library');
+    await waitFor(() => expect(document.title).toBe('2/0:0/2'));
+    expect(Number(screen.getByTestId('cards').textContent)).toBe(before + 2);
+    const ids = screen.getByTestId('library-ids').textContent!.split(',');
+    expect(ids).toEqual(['fc_lib_user_stu_1_lib_phy-ray-optics_f0', 'fc_lib_user_stu_1_lib_phy-ray-optics_n0']);
+    // A second click must not add anything (StrictMode double-invocation included).
+    document.title = '';
+    click('import library');
+    await waitFor(() => expect(document.title).toBe('0/2:0/2'));
+    expect(Number(screen.getByTestId('cards').textContent)).toBe(before + 2);
+  });
+
   it('scopes starter flashcard primary keys to their owner', async () => {
     await mount();
     expect(screen.getByTestId('first-card-id').textContent).toMatch(/^fc_starter_user_stu_1_\d+$/);

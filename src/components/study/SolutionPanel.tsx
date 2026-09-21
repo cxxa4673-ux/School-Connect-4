@@ -1,10 +1,10 @@
 import React, { useMemo } from 'react';
-import { BookOpen, Lightbulb, Network, Sigma } from 'lucide-react';
+import { BookOpen, Brain, Lightbulb, Network, Plus, Sigma } from 'lucide-react';
 import { AiAnswerBody } from '../../utils/richBlocks';
 import { RichText } from '../../utils/mathRenderer';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { findChapterKnowledge, relatedFormulas, structureSolution } from '../../lib/chapterContent';
-import { requestStudyOpen } from '../../lib/studyHandoff';
+import { requestRevisionOpen, requestStudyOpen } from '../../lib/studyHandoff';
 import { useApp } from '../../context/AppContext';
 
 /**
@@ -31,6 +31,8 @@ export interface SolutionPanelProps {
   tone?: 'dark' | 'auto';
   /** Hide the chapter-resource links (e.g. inside a timed test). */
   hideLinks?: boolean;
+  /** When provided, shows a "Save as flashcard" action (the caller owns the question object). */
+  onSaveFlashcard?: () => void;
 }
 
 export const SolutionPanel: React.FC<SolutionPanelProps> = ({
@@ -42,6 +44,7 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
   finalAnswer,
   tone = 'dark',
   hideLinks,
+  onSaveFlashcard,
 }) => {
   const { items } = useChapterKnowledge();
   const { setCurrentView } = useApp();
@@ -56,6 +59,11 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
     if (!knowledge) return;
     requestStudyOpen({ knowledgeId: knowledge.id, kind });
     setCurrentView(kind === 'map' ? 'mind-maps' : 'study');
+  };
+  const openDeck = () => {
+    if (!knowledge) return;
+    requestRevisionOpen({ tab: 'flashcards', knowledgeId: knowledge.id, deck: knowledge.chapter });
+    setCurrentView('revise');
   };
 
   const dark = tone === 'dark';
@@ -121,6 +129,21 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
           </button>
           <button type="button" onClick={() => open('map')} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200">
             <Network className="w-3.5 h-3.5 text-purple-300" /> Concept map
+          </button>
+          <button type="button" onClick={openDeck} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200">
+            <Brain className="w-3.5 h-3.5 text-amber-300" /> Chapter flashcards
+          </button>
+          {onSaveFlashcard && (
+            <button type="button" onClick={onSaveFlashcard} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200">
+              <Plus className="w-3.5 h-3.5 text-cyan-300" /> Save as flashcard
+            </button>
+          )}
+        </div>
+      )}
+      {!hideLinks && !knowledge && onSaveFlashcard && (
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <button type="button" onClick={onSaveFlashcard} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200">
+            <Plus className="w-3.5 h-3.5 text-cyan-300" /> Save as flashcard
           </button>
         </div>
       )}

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Database, Download, RefreshCw, CheckCircle2, AlertTriangle, ShieldAlert } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { getStorageMode } from '../../lib/config';
+import { BulkContentUpload } from './BulkContentUpload';
 import {
   listQuestionBanks,
   installQuestionBank,
@@ -89,7 +90,45 @@ export const QuestionBankManager: React.FC = () => {
 
   const localMode = getStorageMode() !== 'supabase';
 
+  const isInstalledAll = (bank: QuestionBankSummary) =>
+    !!bank.installed && bank.installed.tests === bank.tests.length && bank.installed.questions >= bank.questionCount;
+  const pendingBanks = (banks || []).filter((b) => !isInstalledAll(b));
+  const [installingAll, setInstallingAll] = useState(false);
+  const installAll = async () => {
+    if (!pendingBanks.length) return;
+    setInstallingAll(true);
+    let done = 0;
+    let failed = 0;
+    for (const bank of pendingBanks) {
+      // eslint-disable-next-line no-await-in-loop
+      const result = await installQuestionBank(bank.id);
+      if (!alive.current) return;
+      if (!result.ok) {
+        failed += 1;
+        continue;
+      }
+      done += 1;
+      if (result.mode === 'local') importQuestionBank({ tests: result.tests || [], questions: result.questions || [] });
+      else {
+        setBanks((prev) =>
+          (prev || []).map((b) =>
+            b.id === bank.id && result.installed ? { ...b, installed: { tests: result.installed.tests, questions: result.installed.questions } } : b
+          )
+        );
+      }
+    }
+    if (!localMode) refreshSyncErrors();
+    setInstallingAll(false);
+    setMsg({
+      ok: failed === 0,
+      text: failed === 0
+        ? `${done} bank${done === 1 ? '' : 's'} installed. Students now have every paper in the Test Series, PYQ Explorer, rapid drills and revision decks${localMode ? ' on this device' : ''}.`
+        : `${done} installed, ${failed} failed — try the failed banks individually.`,
+    });
+  };
+
   return (
+    <>
     <section className="rounded-xl border border-slate-800 bg-slate-900/70" aria-label="Question banks">
       <button
         type="button"
@@ -133,6 +172,26 @@ export const QuestionBankManager: React.FC = () => {
           )}
 
           {loading && <p className="text-xs text-slate-400">Loading available banks…</p>}
+
+          {!loading && banks && banks.length > 1 && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/5 p-2.5">
+              <span className="text-[11px] text-slate-300">
+                {pendingBanks.length === 0
+                  ? 'Every bundled bank is installed.'
+                  : `${pendingBanks.length} of ${banks.length} banks still to install — one click sets up everything students need.`}
+              </span>
+              <button
+                type="button"
+                disabled={!isStaff || installingAll || installing !== null || pendingBanks.length === 0}
+                onClick={() => void installAll()}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold transition"
+                data-testid="install-all-banks"
+              >
+                {installingAll ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+                {installingAll ? 'Installing…' : pendingBanks.length === 0 ? 'All installed' : `Install all (${pendingBanks.reduce((n, b) => n + b.questionCount, 0)} questions)`}
+              </button>
+            </div>
+          )}
 
           {!loading && banks && banks.length === 0 && !msg && (
             <p className="text-xs text-slate-400">No question banks are available yet.</p>
@@ -206,5 +265,7 @@ export const QuestionBankManager: React.FC = () => {
         </div>
       )}
     </section>
+    <BulkContentUpload />
+    </>
   );
 };
