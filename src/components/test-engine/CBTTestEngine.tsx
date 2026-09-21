@@ -6,6 +6,7 @@ import { authorizedFetch, explainAuthFailure } from '../../services/serverAuth';
 import { serverDataPlaneAvailable } from '../../lib/config';
 import confetti from 'canvas-confetti';
 import { Clock, ChevronLeft, ChevronRight, FileText, Send, Layers } from 'lucide-react';
+import { RichText } from '../../utils/mathRenderer';
 
 // Helper to read/write the in-progress test from localStorage (crash/refresh safe).
 const persistKey = (testId: string) => `sc_active_test_${testId}`;
@@ -787,7 +788,7 @@ export const CBTTestEngine: React.FC = () => {
 
             {/* Question Text */}
             <div className="text-sm sm:text-base text-slate-100 font-medium leading-relaxed select-text whitespace-pre-line">
-              {currentQ.questionText}
+              <RichText text={currentQ.questionText} />
             </div>
 
             {/* Answer Area: numerical input vs MCQ options */}
@@ -830,7 +831,7 @@ export const CBTTestEngine: React.FC = () => {
                       >
                         {String.fromCharCode(65 + optIdx)}
                       </span>
-                      <span className="flex-1 leading-relaxed">{opt}</span>
+                      <span className="flex-1 leading-relaxed"><RichText text={opt} /></span>
                     </button>
                   );
                 })}
@@ -1051,7 +1052,7 @@ export const CBTTestEngine: React.FC = () => {
                     <span>Q{idx + 1}. {q.subject} - {q.chapter}</span>
                     <span>{q.difficulty}</span>
                   </div>
-                  <p className="text-slate-100">{q.questionText}</p>
+                  <p className="text-slate-100"><RichText text={q.questionText} /></p>
                 </div>
               ))}
             </div>

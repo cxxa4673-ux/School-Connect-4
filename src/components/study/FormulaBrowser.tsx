@@ -1,0 +1,252 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { BookOpen, Brain, ChevronRight, Network, Search, Sigma, Sparkles, Target, TriangleAlert } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import { useStudy } from '../../context/StudyContext';
+import { useChapterKnowledge, type ChapterKnowledge } from '../../data/chapterKnowledge';
+import { buildChapterDeck, libraryCardId } from '../../lib/revisionContent';
+import { usePyqIndex } from './usePyqIndex';
+import { requestPyqOpen, requestStudyOpen } from '../../lib/studyHandoff';
+import { subjectScope } from '../../lib/subjectScope';
+import type { SubjectName } from '../../types';
+
+interface FormulaBrowserProps {
+  focusKnowledgeId?: string | null;
+  /** Jump to the flashcard deck for this chapter (adds it first if needed). */
+  onOpenDeck: (knowledgeId: string) => void;
+  /** Jump to the short notes of this chapter. */
+  onOpenNotes?: (knowledgeId: string) => void;
+}
+
+const SUBJECT_TONE: Record<string, string> = {
+  Physics: 'text-blue-300',
+  Chemistry: 'text-emerald-300',
+  Mathematics: 'text-purple-300',
+  Biology: 'text-rose-300',
+};
+
+export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({ focusKnowledgeId, onOpenDeck, onOpenNotes }) => {
+  const { currentUser, institution, currentExam, setCurrentView, triggerAIQuickPrompt } = useApp();
+  const { flashcards, importLibraryCards } = useStudy();
+  const { items, ready } = useChapterKnowledge();
+  const uid = currentUser.id;
+
+  const scope = useMemo(() => subjectScope(currentUser, institution, currentExam), [currentUser, institution, currentExam]);
+  const scopedSubjects: SubjectName[] = scope.subjects.length ? scope.subjects : ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+  const chapters = useMemo(
+    () => items.filter((k) => scopedSubjects.includes(k.subject)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [items, scopedSubjects.join('|')]
+  );
+
+  const [selectedId, setSelectedId] = useState<string | null>(focusKnowledgeId || null);
+  const [query, setQuery] = useState('');
+  const [flash, setFlash] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (focusKnowledgeId) setSelectedId(focusKnowledgeId);
+  }, [focusKnowledgeId]);
+  useEffect(() => {
+    if (!selectedId && chapters.length) setSelectedId(chapters[0].id);
+  }, [chapters, selectedId]);
+  useEffect(() => {
+    if (!flash) return;
+    const t = window.setTimeout(() => setFlash(null), 3600);
+    return () => window.clearTimeout(t);
+  }, [flash]);
+
+  const selected = chapters.find((k) => k.id === selectedId) || null;
+
+  /** Global search across every formula (name / expression / note). */
+  const hits = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const out: { k: ChapterKnowledge; index: number }[] = [];
+    chapters.forEach((k) =>
+      k.formulas.forEach((f, index) => {
+        if (`${f.name} ${f.expr} ${f.note}`.toLowerCase().includes(q)) out.push({ k, index });
+      })
+    );
+    return out.slice(0, 40);
+  }, [chapters, query]);
+
+  const { byKnowledge: pyqIndex } = usePyqIndex();
+
+  const ownIds = useMemo(() => new Set(flashcards.map((c) => c.id)), [flashcards]);
+
+  const addFormulaCards = (k: ChapterKnowledge) => {
+    const deck = buildChapterDeck(k);
+    const formulaCards = deck.cards.filter((c) => c.key.startsWith('f'));
+    const r = importLibraryCards(formulaCards, deck.deck, deck.id);
+    setFlash(r.added ? `${r.added} formula cards added to “${deck.deck}”.` : 'These formulas are already in your flashcards.');
+  };
+
+  const grouped = useMemo(() => {
+    const bySubject = new Map<SubjectName, ChapterKnowledge[]>();
+    chapters.forEach((k) => bySubject.set(k.subject, [...(bySubject.get(k.subject) || []), k]));
+    return Array.from(bySubject.entries());
+  }, [chapters]);
+
+  if (!ready) {
+    return <div className="p-6 text-center text-xs text-slate-400 bg-slate-900 rounded-2xl border border-slate-800">Loading formula sheets…</div>;
+  }
+
+  return (
+    <div className="space-y-4" data-testid="formula-browser">
+      <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center gap-3">
+        <div className="flex-1 min-w-[200px]">
+          <h3 className="text-sm font-bold text-white flex items-center gap-2">
+            <Sigma className="w-4 h-4 text-cyan-300" /> Formula sheets — every chapter, {currentExam}
+          </h3>
+          <p className="text-xs text-slate-400 mt-0.5">
+            {chapters.length} chapters · {chapters.reduce((n, k) => n + k.formulas.length, 0)} relations with when-to-use notes. Search across all of them or open a chapter.
+          </p>
+        </div>
+        <div className="relative flex-1 min-w-[200px]">
+          <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+          <input
+            className="w-full bg-slate-950/60 border border-slate-700 rounded-lg pl-8 pr-3 py-2 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+            placeholder="Search a formula, e.g. Nernst, torque, King's property…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+      </div>
+
+      {flash && <div className="px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-200 text-xs">{flash}</div>}
+
+      {hits.length > 0 && (
+        <div className="p-4 rounded-2xl bg-slate-900 border border-cyan-500/30 space-y-2">
+          <div className="text-[11px] font-bold text-cyan-300 uppercase tracking-wide">{hits.length} matching formulas</div>
+          <ul className="space-y-1.5">
+            {hits.map(({ k, index }) => {
+              const f = k.formulas[index];
+              return (
+                <li key={`${k.id}-${index}`} className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs flex flex-wrap items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="text-slate-200"><span className="font-semibold">{f.name}:</span> <span className="font-mono text-cyan-200">{f.expr}</span></div>
+                    <div className="text-[11px] text-slate-400 mt-0.5">{f.note}</div>
+                  </div>
+                  <button type="button" onClick={() => { setSelectedId(k.id); setQuery(''); }} className={`text-[11px] font-semibold ${SUBJECT_TONE[k.subject]} hover:underline whitespace-nowrap`}>
+                    {k.chapter} <ChevronRight className="w-3 h-3 inline" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-4">
+        <aside className="p-3 rounded-2xl bg-slate-900 border border-slate-800 max-h-[70vh] overflow-y-auto custom-scrollbar space-y-3">
+          {grouped.map(([subj, list]) => (
+            <div key={subj}>
+              <div className={`text-[10px] font-extrabold uppercase tracking-wider px-2 mb-1 ${SUBJECT_TONE[subj]}`}>{subj}</div>
+              <ul className="space-y-0.5">
+                {list.map((k) => (
+                  <li key={k.id}>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedId(k.id)}
+                      className={`w-full text-left px-2 py-1.5 rounded-lg text-xs transition flex items-center justify-between gap-2 ${
+                        selectedId === k.id ? 'bg-cyan-600/20 text-cyan-100 border border-cyan-500/40' : 'text-slate-300 hover:bg-slate-800 border border-transparent'
+                      }`}
+                    >
+                      <span className="truncate">{k.chapter}</span>
+                      <span className="text-[10px] font-mono text-slate-500 shrink-0">{k.formulas.length}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </aside>
+
+        {selected ? (
+          <section className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4" data-testid="formula-sheet">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div className={`text-[11px] font-bold ${SUBJECT_TONE[selected.subject]}`}>
+                  {selected.subject} · {selected.classLevel}{selected.weightage ? ` · ${selected.weightage}` : ''}
+                </div>
+                <h3 className="text-base font-black text-white">{selected.chapter} — formula sheet</h3>
+                <p className="text-xs text-slate-400 mt-1 leading-relaxed">{selected.summary}</p>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => addFormulaCards(selected)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-bold"
+                >
+                  <Brain className="w-3 h-3" /> Add as flashcards
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenDeck(selected.id)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold"
+                >
+                  <Brain className="w-3 h-3 text-cyan-300" /> Chapter deck
+                </button>
+              </div>
+            </div>
+
+            <ol className="space-y-2">
+              {selected.formulas.map((f, i) => {
+                const inDeck = ownIds.has(libraryCardId(uid, `lib_${selected.id}`, `f${i}`));
+                return (
+                  <li key={i} className="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="text-xs text-slate-200 font-semibold">{i + 1}. {f.name}</div>
+                      {inDeck && <span className="text-[10px] text-emerald-300">in your deck</span>}
+                    </div>
+                    <div className="mt-1 font-mono text-sm text-cyan-200 break-words">{f.expr}</div>
+                    <div className="mt-1 text-[11px] text-slate-400 leading-relaxed">{f.note}</div>
+                  </li>
+                );
+              })}
+            </ol>
+
+            {selected.mistakes.length > 0 && (
+              <div className="p-3 rounded-xl bg-amber-950/30 border border-amber-500/30">
+                <div className="text-[11px] font-bold text-amber-300 flex items-center gap-1 mb-1"><TriangleAlert className="w-3.5 h-3.5" /> Common traps</div>
+                <ul className="space-y-1 text-[11px] text-slate-300">
+                  {selected.mistakes.slice(0, 4).map((m, i) => (
+                    <li key={i} className="flex gap-1.5"><span className="text-amber-400">•</span><span>{m}</span></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800 text-[11px]">
+              <span className="text-slate-500">Go deeper:</span>
+              <button type="button" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'guide' }); setCurrentView('study'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
+                <BookOpen className="w-3.5 h-3.5 text-emerald-300" /> Study guide
+              </button>
+              <button type="button" onClick={() => (onOpenNotes ? onOpenNotes(selected.id) : (requestStudyOpen({ knowledgeId: selected.id, kind: 'notes' }), setCurrentView('study')))} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
+                <Sparkles className="w-3.5 h-3.5 text-amber-300" /> Short notes
+              </button>
+              <button type="button" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'map' }); setCurrentView('mind-maps'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
+                <Network className="w-3.5 h-3.5 text-purple-300" /> Mind map
+              </button>
+              {(pyqIndex.get(selected.id)?.count || 0) > 0 && (
+                <button type="button" onClick={() => { requestPyqOpen({ subject: selected.subject, chapter: pyqIndex.get(selected.id)?.bankChapters[0] }); setCurrentView('pyq'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
+                  <Target className="w-3.5 h-3.5 text-rose-300" /> Solve {pyqIndex.get(selected.id)?.count} PYQs
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => triggerAIQuickPrompt(`Extend this ${currentExam} formula sheet for "${selected.chapter}" (${selected.subject}). Base list: ${selected.formulas.map((f) => `${f.name}: ${f.expr}`).join('; ')}. Add the derived/special-case relations I am missing, one memory trick per formula, and the units/sign conventions students confuse.`)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-cyan-300" /> Ask AI to extend
+              </button>
+            </div>
+          </section>
+        ) : (
+          <div className="p-8 text-center text-xs text-slate-400 bg-slate-900 rounded-2xl border border-slate-800">Pick a chapter to open its formula sheet.</div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default FormulaBrowser;

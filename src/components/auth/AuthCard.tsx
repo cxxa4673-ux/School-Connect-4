@@ -1,4 +1,5 @@
 import { ExamTrackPicker } from './ExamTrackPicker';
+import { DEFAULT_CLASS_CATALOG, mergeCatalogWithDefaults } from '../../lib/examCatalog';
 import React, { useEffect, useState } from 'react';
 import {
   Building2,
@@ -19,9 +20,9 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { UserRole, ExamType } from '../../types';
+import { UserRole, ExamType, SubjectName, Institution } from '../../types';
 import { getStorageMode, isFirebaseConfigured, getSupabaseUrl } from '../../lib/config';
-import { validatePassword } from '../../lib/validate';
+import { validatePassword, validateLinkedId } from '../../lib/validate';
 import {
   confirmPasswordReset,
   requestPasswordReset,
@@ -60,6 +61,12 @@ const ROLES: { value: UserRole; label: string }[] = [
   { value: 'teacher', label: 'Teacher' },
 ];
 
+// Same choices as the onboarding page, so both doors offer identical options.
+// The live lists come from the app context (admins can extend them); these are
+// the fallbacks when the context lists are empty.
+const TEACHER_SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
+const INSTITUTION_TYPES: Institution['type'][] = ['School', 'Coaching Institute', 'Tuition Center'];
+const DESIGNATIONS = ['Principal', 'Director', 'Coordinator', 'Administrator', 'Owner'];
 
 /** What is the user typing — an email, a mobile number, or not enough yet? */
 function detectKind(raw: string): Kind {
@@ -74,18 +81,34 @@ function detectKind(raw: string): Kind {
 const inputCls =
   'w-full bg-slate-800/80 border border-slate-700 rounded-xl pl-10 pr-10 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500/60 transition';
 const labelCls = 'block text-[11px] font-semibold text-slate-400 mb-1';
+const selectCls =
+  'w-full bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/40';
 const toggleBase = 'py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2';
 
 export const AuthCard: React.FC = () => {
-  const { loginAccount, registerAccount, loginWithGoogle, applyAuthResult } = useApp();
+  const { loginAccount, registerAccount, loginWithGoogle, applyAuthResult, classes } = useApp();
+  // Independent candidates study from Class 6 upwards (same ordering as onboarding).
+  // Same class list as onboarding: the curated Class 1–12 catalogue first,
+  // then any extra labels the admin configured (Dropper Batch, …).
+  const classOptions: string[] = mergeCatalogWithDefaults(classes, DEFAULT_CLASS_CATALOG);
 
   const [mode, setMode] = useState<Mode>('signup');
   const [view, setView] = useState<View>('form');
   const [entryType, setEntryType] = useState<'independent' | 'institution'>('independent');
   const [role, setRole] = useState<UserRole>('student');
   const [targetExam, setTargetExam] = useState<ExamType>('JEE Main');
+  const [standardClass, setStandardClass] = useState<string>('Class 12');
   const [institutionName, setInstitutionName] = useState('');
   const [name, setName] = useState('');
+  // Role-specific extras — the same fields the onboarding wizard asks for.
+  const [teacherSubject, setTeacherSubject] = useState<SubjectName>('Physics');
+  const [teacherQual, setTeacherQual] = useState('');
+  const [teacherExp, setTeacherExp] = useState('');
+  const [parentChildId, setParentChildId] = useState('');
+  const [instType, setInstType] = useState<Institution['type']>('School');
+  const [designation, setDesignation] = useState('Principal');
+  const [instCity, setInstCity] = useState('');
+  const [instYear, setInstYear] = useState('');
 
   // The single auto-detecting identifier field.
   const [identifier, setIdentifier] = useState('');
@@ -210,6 +233,25 @@ export const AuthCard: React.FC = () => {
       setError('Passwords do not match.');
       return;
     }
+    const childId = parentChildId.trim().toUpperCase();
+    if (effectiveRole === 'parent' && childId) {
+      // Format-check only: the link request itself is sent from the Parent
+      // dashboard, which pre-fills this ID (same stash the onboarding page uses).
+      const idCheck = validateLinkedId(childId, { expected: 'STU' });
+      if (!idCheck.valid) {
+        setError(idCheck.message);
+        return;
+      }
+    }
+    let establishedYear: number | undefined;
+    if (entryType === 'institution' && instYear.trim()) {
+      const year = Number(instYear.trim());
+      if (!Number.isInteger(year) || year < 1800 || year > new Date().getFullYear()) {
+        setError(`Established year must be between 1800 and ${new Date().getFullYear()}.`);
+        return;
+      }
+      establishedYear = year;
+    }
     setBusy('form');
     const res = await registerAccount({
       name: name.trim(),
@@ -219,7 +261,22 @@ export const AuthCard: React.FC = () => {
       accountType: entryType,
       institutionName: entryType === 'institution' ? institutionName.trim() || undefined : undefined,
       targetExam,
+      standardClass: effectiveRole === 'student' ? standardClass : undefined,
+      subject: effectiveRole === 'teacher' ? teacherSubject : undefined,
+      qualifications: effectiveRole === 'teacher' ? teacherQual.trim() || undefined : undefined,
+      experience: effectiveRole === 'teacher' ? teacherExp.trim() || undefined : undefined,
+      designation: effectiveRole === 'institution_admin' ? designation : undefined,
+      city: effectiveRole === 'institution_admin' ? instCity.trim() || undefined : undefined,
+      institutionType: effectiveRole === 'institution_admin' ? instType : undefined,
+      establishedYear,
     });
+    if (res.ok && effectiveRole === 'parent' && childId) {
+      try {
+        localStorage.setItem('sc_pending_child_link', childId);
+      } catch {
+        /* private mode: the parent can retype the ID on the dashboard */
+      }
+    }
     setBusy('');
     if (res.ok && res.needsConfirmation) {
       setNotice('Account created. Confirm your email to continue — enter the 6-digit code.');
@@ -593,10 +650,154 @@ export const AuthCard: React.FC = () => {
                 />
               </div>
 
-              {/* Exam (students) */}
+              {/* Student: exam + class — the same lists as the onboarding page */}
               {entryType === 'independent' && role === 'student' && (
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className={labelCls} htmlFor="ac-exam">
+                      Target exam
+                    </label>
+                    <ExamTrackPicker id="ac-exam" value={targetExam} onChange={setTargetExam} className={selectCls} />
+                  </div>
+                  <div>
+                    <label className={labelCls} htmlFor="ac-class">
+                      Class
+                    </label>
+                    <select
+                      id="ac-class"
+                      aria-label="Class"
+                      value={standardClass}
+                      onChange={(e) => setStandardClass(e.target.value)}
+                      className={selectCls}
+                    >
+                      {classOptions.map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              )}
+
+              {/* Teacher: subject + credentials */}
+              {entryType === 'independent' && role === 'teacher' && (
+                <div className="space-y-2">
+                  <div>
+                    <label className={labelCls} htmlFor="ac-subject">
+                      Teaching subject
+                    </label>
+                    <select
+                      id="ac-subject"
+                      aria-label="Teaching subject"
+                      value={teacherSubject}
+                      onChange={(e) => setTeacherSubject(e.target.value as SubjectName)}
+                      className={selectCls}
+                    >
+                      {TEACHER_SUBJECTS.map((sub) => (
+                        <option key={sub} value={sub}>
+                          {sub}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <input
+                    aria-label="Qualifications"
+                    type="text"
+                    maxLength={120}
+                    placeholder="Qualifications (e.g. M.Sc Physics, B.Ed)"
+                    value={teacherQual}
+                    onChange={(e) => setTeacherQual(e.target.value)}
+                    className={`${inputCls} pl-3`}
+                  />
+                  <input
+                    aria-label="Experience"
+                    type="text"
+                    maxLength={120}
+                    placeholder="Experience (e.g. 6 years teaching JEE)"
+                    value={teacherExp}
+                    onChange={(e) => setTeacherExp(e.target.value)}
+                    className={`${inputCls} pl-3`}
+                  />
+                </div>
+              )}
+
+              {/* Parent: link a child now (optional) */}
+              {entryType === 'independent' && role === 'parent' && (
                 <div>
-<ExamTrackPicker value={targetExam} onChange={setTargetExam} />
+                  <input
+                    aria-label="Child's School-Connect ID"
+                    type="text"
+                    maxLength={16}
+                    placeholder="Child's School-Connect ID (e.g. SC-STU-4821) — optional"
+                    value={parentChildId}
+                    onChange={(e) => setParentChildId(e.target.value)}
+                    className={`${inputCls} pl-3 uppercase placeholder:normal-case`}
+                  />
+                  <p className="text-[10px] text-slate-500 mt-1">
+                    Saved for now — the link request goes out from your dashboard, and your child appears once they accept.
+                  </p>
+                </div>
+              )}
+
+              {/* Institution: type, your designation, city, year */}
+              {entryType === 'institution' && (
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className={labelCls} htmlFor="ac-inst-type">
+                      Type
+                    </label>
+                    <select
+                      id="ac-inst-type"
+                      aria-label="Institution type"
+                      value={instType}
+                      onChange={(e) => setInstType(e.target.value as Institution['type'])}
+                      className={selectCls}
+                    >
+                      {INSTITUTION_TYPES.map((t) => (
+                        <option key={t} value={t}>
+                          {t}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className={labelCls} htmlFor="ac-designation">
+                      Your designation
+                    </label>
+                    <select
+                      id="ac-designation"
+                      aria-label="Your designation"
+                      value={designation}
+                      onChange={(e) => setDesignation(e.target.value)}
+                      className={selectCls}
+                    >
+                      {DESIGNATIONS.map((d) => (
+                        <option key={d} value={d}>
+                          {d}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <input
+                    aria-label="City"
+                    type="text"
+                    maxLength={60}
+                    placeholder="City (optional)"
+                    value={instCity}
+                    onChange={(e) => setInstCity(e.target.value)}
+                    className={`${inputCls} pl-3`}
+                  />
+                  <input
+                    aria-label="Established year"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={4}
+                    placeholder="Est. year (optional)"
+                    value={instYear}
+                    onChange={(e) => setInstYear(e.target.value.replace(/\D/g, ''))}
+                    className={`${inputCls} pl-3`}
+                  />
                 </div>
               )}
             </>

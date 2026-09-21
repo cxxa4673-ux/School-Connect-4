@@ -11,8 +11,12 @@ import {
   secondary,
   PrepSyncNotice,
 } from '../preparation/PrepUI';
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect, useRef } from 'react';
+import { consumePyqOpen } from '../../lib/studyHandoff';
+import { normalizeChapterKey } from '../../lib/chapterContent';
+import { subjectScope } from '../../lib/subjectScope';
 import { useApp } from '../../context/AppContext';
+import { useStudyOptional } from '../../context/StudyContext';
 import { Question, SubjectName } from '../../types';
 import {
   explainQuestionAI,
@@ -21,7 +25,7 @@ import {
 import { authorizedFetch, explainAuthFailure } from '../../services/serverAuth';
 import { serverDataPlaneAvailable } from '../../lib/config';
 import { RichText } from '../../utils/mathRenderer';
-import { AiAnswerBody } from '../../utils/richBlocks';
+import { SolutionPanel } from '../study/SolutionPanel';
 import {
   Search,
   CircleCheck as CheckCircle2,
@@ -39,24 +43,65 @@ export const PYQExplorer: React.FC = () => {
     currentUser,
     currentExam,
     testAttempts,
+    institution,
   } = useApp();
 
   const { events, recordAnswer, startPractice } = usePreparation();
-  const [chapter, setChapter] = useState(''),
+  // Another screen (revision decks, formula sheet, mistake notebook) may have
+  // asked us to open pre-filtered to a chapter. Consumed once, on first render.
+  const pendingOpen = useRef(consumePyqOpen());
+  const [chapter, setChapter] = useState(pendingOpen.current?.chapter || ''),
     [topic, setTopic] = useState('');
   const [practiceError, setPracticeError] = useState('');
+  const importQuestionAsCard = useStudyOptional()?.importQuestionAsCard;
+  const [savedCardNote, setSavedCardNote] = useState<{ id: string; text: string } | null>(null);
+  const saveAsFlashcard = (q: Question) => {
+    const ok = typeof importQuestionAsCard === 'function' && importQuestionAsCard(q, `PYQ · ${q.chapter}`.slice(0, 60));
+    setSavedCardNote({ id: q.id, text: ok ? 'Saved to your flashcards (deck “PYQ · ' + q.chapter + '”). Open Revise & Flashcards to study it.' : 'This question is already in your flashcards.' });
+  };
   const [numericDrafts, setNumericDrafts] = useState<Record<string, string>>(
     {},
   );
   const [page, setPage] = useState(1);
-  const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>(
-    'All',
-  );
   const [selectedExam, setSelectedExam] = useState<string>(currentExam);
+  // Students never re-pick the exam here: it is the one on their profile
+  // (sign-up / navbar), and it follows that value when the profile changes.
+  const examFixedByProfile = currentUser?.role === 'student';
+  useEffect(() => {
+    if (examFixedByProfile && currentExam && selectedExam !== currentExam) setSelectedExam(currentExam);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentExam, examFixedByProfile]);
+  // Exam → Subject → Chapter → Topic. The subject list is scoped: an
+  // independent candidate sees the subjects of the chosen exam, a school /
+  // institute account sees what its institution teaches (src/lib/subjectScope).
+  const scopeInfo = useMemo(
+    () => subjectScope(currentUser, institution, selectedExam),
+    [currentUser, institution, selectedExam],
+  );
+  const subjectOptions = scopeInfo.subjects;
+  const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>(() => {
+    const scoped = subjectScope(currentUser, institution, currentExam).subjects;
+    const asked = pendingOpen.current?.subject as SubjectName | undefined;
+    if (asked && scoped.includes(asked)) return asked;
+    return scoped[0] ?? 'All';
+  });
+  useEffect(() => {
+    // Exam or institution changed under us: keep the pick inside the new scope.
+    if (selectedSubject !== 'All' && !subjectOptions.includes(selectedSubject)) {
+      setSelectedSubject(subjectOptions[0] ?? 'All');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subjectOptions.join('|')]);
   const [selectedYear, setSelectedYear] = useState<number | 'All'>('All');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('All');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(pendingOpen.current?.search || '');
+  // Reset the chapter/topic only when the exam or subject actually changes —
+  // not on mount, where a handoff may have pre-filled them.
+  const scopeSeen = useRef(`${selectedExam}|${selectedSubject}`);
   useEffect(() => {
+    const key = `${selectedExam}|${selectedSubject}`;
+    if (scopeSeen.current === key) return;
+    scopeSeen.current = key;
     setChapter('');
     setTopic('');
   }, [selectedExam, selectedSubject]);
@@ -76,7 +121,7 @@ export const PYQExplorer: React.FC = () => {
     !!topic ||
     !!searchQuery ||
     selectedSubject !== 'All' ||
-    selectedExam !== 'All' ||
+    (examFixedByProfile ? selectedExam !== currentExam : selectedExam !== 'All') ||
     selectedYear !== 'All' ||
     selectedDifficulty !== 'All';
   const clearFilters = () => {
@@ -85,7 +130,7 @@ export const PYQExplorer: React.FC = () => {
     setPage(1);
     setSearchQuery('');
     setSelectedSubject('All');
-    setSelectedExam('All');
+    setSelectedExam(examFixedByProfile ? currentExam : 'All');
     setSelectedYear('All');
     setSelectedDifficulty('All');
   };
@@ -139,11 +184,14 @@ export const PYQExplorer: React.FC = () => {
     [questions, currentExam],
   );
 
+  const inSubjectScope = (q: Question) =>
+    selectedSubject === 'All'
+      ? (subjectOptions as string[]).includes(q.subject)
+      : q.subject === selectedSubject;
   const filteredQuestions = questions.filter((q) => {
     if (chapter && q.chapter !== chapter) return false;
     if (topic && q.topic !== topic) return false;
-    if (selectedSubject !== 'All' && q.subject !== selectedSubject)
-      return false;
+    if (!inSubjectScope(q)) return false;
     if (selectedExam !== 'All' && q.examType !== selectedExam) return false;
     if (selectedYear !== 'All' && q.year !== selectedYear) return false;
     if (selectedDifficulty !== 'All' && q.difficulty !== selectedDifficulty)
@@ -310,21 +358,55 @@ export const PYQExplorer: React.FC = () => {
     }
   };
 
-  const scope = questions.filter(
-    (q) =>
-      (selectedExam === 'All' || q.examType === selectedExam) &&
-      (selectedSubject === 'All' || q.subject === selectedSubject),
+  const examScope = questions.filter(
+    (q) => selectedExam === 'All' || q.examType === selectedExam,
   );
-  const chapters = [...new Set(scope.map((q) => q.chapter))].sort();
-  const topics = [
-    ...new Set(
+  const subjectCounts = subjectOptions.reduce<Record<string, number>>((acc, sub) => {
+    acc[sub] = examScope.filter((q) => q.subject === sub).length;
+    return acc;
+  }, {});
+  const scope = examScope.filter(inSubjectScope);
+  // Chapters belong to a subject; when the whole scope is shown they are
+  // grouped per subject instead of one long mixed list.
+  const chapterGroups = subjectOptions
+    .filter((sub) => selectedSubject === 'All' || sub === selectedSubject)
+    .map((sub) => {
+      const counts = new Map<string, number>();
       scope
-        .filter((q) => !chapter || q.chapter === chapter)
-        .map((q) => q.topic),
-    ),
-  ]
-    .filter(Boolean)
-    .sort();
+        .filter((q) => q.subject === sub)
+        .forEach((q) => counts.set(q.chapter, (counts.get(q.chapter) || 0) + 1));
+      return {
+        subject: sub,
+        chapters: [...counts.entries()]
+          .sort((a, b) => a[0].localeCompare(b[0]))
+          .map(([name, count]) => ({ name, count })),
+      };
+    })
+    .filter((g) => g.chapters.length);
+  // A handed-off chapter may be spelled the way the study guides spell it;
+  // map it onto the bank's name once the chapter list is known.
+  const availableChapterNames = chapterGroups.flatMap((g) => g.chapters.map((c) => c.name));
+  useEffect(() => {
+    if (!chapter || availableChapterNames.includes(chapter) || availableChapterNames.length === 0) return;
+    const wanted = normalizeChapterKey(chapter);
+    const match =
+      availableChapterNames.find((n) => normalizeChapterKey(n) === wanted) ||
+      availableChapterNames.find((n) => {
+        const key = normalizeChapterKey(n);
+        return key.length >= 6 && wanted.length >= 6 && (key.includes(wanted) || wanted.includes(key));
+      });
+    setChapter(match || '');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chapter, availableChapterNames.join('|')]);
+  const topicCounts = new Map<string, number>();
+  scope
+    .filter((q) => !chapter || q.chapter === chapter)
+    .forEach((q) => {
+      if (q.topic) topicCounts.set(q.topic, (topicCounts.get(q.topic) || 0) + 1);
+    });
+  const topics = [...topicCounts.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([name, count]) => ({ name, count }));
   const stats = questionStats(
     filteredQuestions,
     events,
@@ -338,16 +420,83 @@ export const PYQExplorer: React.FC = () => {
       <PrepSyncNotice />
       <Panel
         title="Your PYQ learning path"
-        description="Choose an exam and subject below, then narrow down to a chapter and topic. Progress survives reloads and counts checked answers, not solution views."
+        description="Exam → Subject → Chapter → Topic. Pick a subject first; chapters and topics narrow to it. Progress survives reloads and counts checked answers, not solution views."
       >
         <div className="text-xs text-blue-300">
-          {selectedExam} → {selectedSubject} → {chapter || 'All chapters'} →{' '}
-          {topic || 'All topics'}
+          {selectedExam} → {selectedSubject === 'All' ? 'All subjects' : selectedSubject} →{' '}
+          {chapter || 'All chapters'} → {topic || 'All topics'}
+        </div>
+        <div className="grid sm:grid-cols-[minmax(0,220px)_1fr] gap-3 items-start">
+          {examFixedByProfile ? (
+            <div className="text-sm">
+              Exam
+              <div className={`${field} flex items-center justify-between gap-2`} aria-label="Exam">
+                <span className="font-semibold text-white whitespace-nowrap">{selectedExam}</span>
+                <span className="text-[11px] text-slate-400 whitespace-nowrap">
+                  {currentUser?.standardClass ? `${currentUser.standardClass} · ` : ''}from your profile
+                </span>
+              </div>
+            </div>
+          ) : (
+            <label className="text-sm">
+              Exam
+              <select
+                aria-label="Exam"
+                className={field}
+                value={selectedExam}
+                onChange={(e) => setSelectedExam(e.target.value)}
+              >
+                <option value="All">All exams</option>
+                {availableExams.map((ex) => (
+                  <option key={ex} value={ex}>
+                    {ex}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <div className="text-sm">
+            <div className="flex items-baseline justify-between gap-2">
+              <span>Subject</span>
+              <span className="text-[11px] text-slate-400">{scopeInfo.label}</span>
+            </div>
+            <div className="mt-1 flex flex-wrap gap-2" role="group" aria-label="Subject">
+              {subjectOptions.map((sub) => {
+                const active = selectedSubject === sub;
+                const count = subjectCounts[sub] || 0;
+                return (
+                  <button
+                    key={sub}
+                    type="button"
+                    onClick={() => setSelectedSubject(sub)}
+                    aria-pressed={active}
+                    className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${
+                      active
+                        ? 'bg-blue-600 border-blue-500 text-white'
+                        : count
+                          ? 'bg-slate-800 border-slate-700 text-slate-200 hover:border-slate-500'
+                          : 'bg-slate-900 border-slate-800 text-slate-500 hover:border-slate-600'
+                    }`}
+                    title={count ? `${count} questions` : 'No questions yet for this subject'}
+                  >
+                    {sub}
+                    <span className={`ml-1.5 font-normal ${active ? 'text-blue-100' : 'text-slate-400'}`}>{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+            {scopeInfo.source === 'institution' && (
+              <p className="mt-1 text-[11px] text-slate-500">
+                Subjects come from your institute&apos;s faculty roster; the admin can add more under Add Faculty.
+              </p>
+            )}
+          </div>
         </div>
         <div className="grid sm:grid-cols-2 gap-3">
           <label className="text-sm">
             Chapter
             <select
+              aria-label="Chapter"
               className={field}
               value={chapter}
               onChange={(e) => {
@@ -355,26 +504,48 @@ export const PYQExplorer: React.FC = () => {
                 setTopic('');
               }}
             >
-              <option value="">All chapters</option>
-              {chapters.map((c) => (
-                <option key={c}>{c}</option>
-              ))}
+              <option value="">
+                {selectedSubject === 'All' ? 'All chapters' : `All ${selectedSubject} chapters`}
+              </option>
+              {chapterGroups.length === 1
+                ? chapterGroups[0].chapters.map((c) => (
+                    <option key={c.name} value={c.name}>
+                      {c.name} ({c.count})
+                    </option>
+                  ))
+                : chapterGroups.map((g) => (
+                    <optgroup key={g.subject} label={g.subject}>
+                      {g.chapters.map((c) => (
+                        <option key={c.name} value={c.name}>
+                          {c.name} ({c.count})
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
             </select>
           </label>
           <label className="text-sm">
             Topic
             <select
+              aria-label="Topic"
               className={field}
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
             >
-              <option value="">All topics</option>
+              <option value="">{chapter ? `All topics in ${chapter}` : 'All topics'}</option>
               {topics.map((t) => (
-                <option key={t}>{t}</option>
+                <option key={t.name} value={t.name}>
+                  {t.name} ({t.count})
+                </option>
               ))}
             </select>
           </label>
         </div>
+        {selectedSubject !== 'All' && !chapterGroups.length && (
+          <p className="text-xs text-amber-300/90">
+            No {selectedSubject} questions for {selectedExam === 'All' ? 'any exam' : selectedExam} yet — pick another subject, or ask your teacher to add some.
+          </p>
+        )}
         <div className="flex flex-wrap gap-4 text-sm">
           <span>{stats.total} questions</span>
           <span>{stats.attempted} attempted</span>
@@ -445,9 +616,7 @@ export const PYQExplorer: React.FC = () => {
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-2 border-t border-slate-800 text-xs">
           {/* Subject Pills (Scrollable on small mobile) */}
           <div className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700 overflow-x-auto max-w-full custom-scrollbar shrink-0">
-            {(
-              ['All', 'Physics', 'Chemistry', 'Mathematics', 'Biology'] as const
-            ).map((sub) => (
+            {(['All', ...subjectOptions] as const).map((sub) => (
               <button
                 key={sub}
                 onClick={() => setSelectedSubject(sub)}
@@ -464,20 +633,7 @@ export const PYQExplorer: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            {/* Exam Filter */}
-            <select
-              aria-label="Exam"
-              value={selectedExam}
-              onChange={(e) => setSelectedExam(e.target.value)}
-              className="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 focus:outline-none text-xs"
-            >
-              <option value="All">All Exams</option>
-              {availableExams.map((ex) => (
-                <option key={ex} value={ex}>
-                  {ex}
-                </option>
-              ))}
-            </select>
+            {/* Exam is chosen in the learning path above (single control). */}
             {/* Year Filter */}
             <select
               aria-label="Year"
@@ -693,7 +849,7 @@ export const PYQExplorer: React.FC = () => {
                             {String.fromCharCode(65 + optIdx)}
                           </span>
                           <span className="flex-1 mt-0.5 leading-snug">
-                            {opt}
+                            <RichText text={opt} />
                           </span>
                           {hasAnswered &&
                             effectiveCorrectIdx !== undefined &&
@@ -811,19 +967,28 @@ export const PYQExplorer: React.FC = () => {
                       )}
                     </div>
 
-                    <div className="leading-relaxed font-sans text-slate-200">
-                      {explanation ? (
-                        // The shared AI-answer renderer, not a one-line <RichText>: a
-                        // written solution arrives with headings, steps and `$$` blocks,
-                        // and this panel was the surface still showing them raw.
-                        <AiAnswerBody text={explanation} tone="dark" />
-                      ) : (
-                        <span className="text-slate-400">
-                          No written solution is available for this question
-                          yet.
-                        </span>
-                      )}
-                    </div>
+                    {/* Concept box + numbered steps + final answer + chapter links.
+                        A one-paragraph explanation is restructured into steps here,
+                        so every bank (shipped or imported) reads the same way. */}
+                    <SolutionPanel
+                      subject={q.subject}
+                      chapter={q.chapter}
+                      topic={q.topic}
+                      questionText={q.questionText}
+                      explanation={explanation}
+                      finalAnswer={
+                        effectiveCorrectIdx !== undefined && q.options[effectiveCorrectIdx] !== undefined
+                          ? `Option ${String.fromCharCode(65 + effectiveCorrectIdx)} — ${q.options[effectiveCorrectIdx]}`
+                          : q.questionType === 'numerical' && q.numericalAnswer !== undefined
+                            ? String(q.numericalAnswer)
+                            : undefined
+                      }
+                      tone="dark"
+                      onSaveFlashcard={importQuestionAsCard ? () => saveAsFlashcard(q) : undefined}
+                    />
+                    {savedCardNote?.id === q.id && (
+                      <p className="mt-2 text-[11px] text-emerald-300" role="status">{savedCardNote.text}</p>
+                    )}
 
                     {aiExp && (
                       <div className="p-3 rounded-lg bg-blue-950/40 border border-blue-500/30 space-y-2 mt-3 text-xs">

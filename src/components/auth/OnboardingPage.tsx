@@ -359,7 +359,7 @@ export const OnboardingPage: React.FC = () => {
                     >
                       Target Exam
                     </label>
-<ExamTrackPicker value={targetExam} onChange={setTargetExam} />
+                    <ExamTrackPicker id="onboarding-field-2" value={targetExam} onChange={setTargetExam} className={inputCls} />
                   </div>
                   <div>
                     <label

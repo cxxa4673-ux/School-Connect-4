@@ -1485,7 +1485,12 @@ export const AuthForm: React.FC<{
 
             {/* Student: target exam */}
             {entryType === 'independent' && selectedRole === 'student' && (
-<ExamTrackPicker value={targetExam} onChange={setTargetExam} />
+              <div>
+                <label className="block text-xs font-semibold text-slate-400 mb-1" htmlFor="af-exam">
+                  Target exam
+                </label>
+                <ExamTrackPicker id="af-exam" value={targetExam} onChange={setTargetExam} />
+              </div>
             )}
 
             {/* Teacher: subject, qualifications, experience */}

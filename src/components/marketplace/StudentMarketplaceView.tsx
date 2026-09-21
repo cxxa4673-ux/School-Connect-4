@@ -20,6 +20,9 @@ import {
 } from 'lucide-react';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
+import { useChapterKnowledge } from '../../data/chapterKnowledge';
+import { buildAllChapterResources, knowledgeIdOfResource } from '../../lib/chapterContent';
+import { requestStudyOpen } from '../../lib/studyHandoff';
 import { fetchSharedMarketplace } from '../../services/marketplaceService';
 import { isDemoUser } from '../../lib/userScope';
 import type { ExamType } from '../../types';
@@ -62,8 +65,12 @@ const belongsToCollection = (item: ResourceItem, collection: CollectionFilter): 
 };
 
 export const StudentMarketplaceView: React.FC = () => {
-  const { marketplaceItems, currentUser, updateUserProfile, institution, currentExam } = useApp();
+  const { marketplaceItems, currentUser, updateUserProfile, setCurrentView, institution, currentExam } = useApp();
   const isReal = !isDemoUser(currentUser);
+  // Per-chapter editorial material (guide / notes / formula sheet / concept map)
+  // generated from the bundled knowledge base; arrives async in its own chunk.
+  const { items: knowledge } = useChapterKnowledge();
+  const chapterResources = useMemo(() => buildAllChapterResources(knowledge), [knowledge]);
 
   const [search, setSearch] = useState('');
   const [collection, setCollection] = useState<CollectionFilter>('All Resources');
@@ -101,10 +108,14 @@ export const StudentMarketplaceView: React.FC = () => {
     };
     push(marketplaceItems);
     push(sharedItems);
-    // ZERO-FAKE: bundled STUDY_REPOSITORY_ITEMS are demo-only, real users see only platform-published
+    // Bundled editorial chapter material (guides, notes, formula sheets, concept
+    // maps for every chapter) is real content for every account.
+    push(chapterResources);
+    // The sample STUDY_REPOSITORY_ITEMS are demo-only; real users see only
+    // published + bundled editorial content.
     if (isDemoUser(currentUser)) push(STUDY_REPOSITORY_ITEMS);
     return merged;
-  }, [marketplaceItems, sharedItems, currentUser]);
+  }, [marketplaceItems, sharedItems, chapterResources, currentUser]);
 
   // ── Auto subject list based on user ──────────────────────────────────
   const availableSubjects = React.useMemo(() => {
@@ -355,7 +366,7 @@ export const StudentMarketplaceView: React.FC = () => {
             {availableSubjects.map((name) => (
               <button
                 key={name}
-                onClick={() => setSubject(name)}
+                onClick={() => setSubject(name as SubjectFilter)}
                 aria-pressed={subject === name}
                 className={`px-3 py-1.5 rounded-lg border transition ${
                   subject === name
@@ -430,10 +441,12 @@ export const StudentMarketplaceView: React.FC = () => {
                       <BadgeCheck className="w-3 h-3" /> Official
                     </span>
                   )}
-                  <span className="flex items-center gap-1 text-[11px] text-slate-400">
-                    <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                    {item.rating}
-                  </span>
+                  {Number(item.rating) > 0 && (
+                    <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                      <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                      {item.rating}
+                    </span>
+                  )}
                 </div>
 
                 <div className="mt-3 flex items-center justify-between">
@@ -441,7 +454,7 @@ export const StudentMarketplaceView: React.FC = () => {
                     <span className="text-[11px] text-slate-300 truncate">by {item.authorName}</span>
                   </div>
                   <span className="text-[11px] text-slate-500 shrink-0">
-                    {item.downloads} downloads
+                    {Number(item.downloads) > 0 ? `${item.downloads} downloads` : 'New'}
                   </span>
                 </div>
 
@@ -585,9 +598,22 @@ export const StudentMarketplaceView: React.FC = () => {
             <footer className="p-4 border-t border-slate-800 bg-slate-950/70 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-xs text-slate-400">
                 <Library className="w-4 h-4" />
-                {alreadyOwned(selectedItem) ? 'Saved in My Library' : `${selectedItem.downloads} learners accessed this`}
+                {alreadyOwned(selectedItem) ? 'Saved in My Library' : Number(selectedItem.downloads) > 0 ? `${selectedItem.downloads} learners accessed this` : 'Newly added resource'}
               </div>
               <div className="flex items-center gap-2 ml-auto">
+                {selectedItem.contentType === 'Concept Map' && knowledgeIdOfResource(selectedItem) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      requestStudyOpen({ knowledgeId: knowledgeIdOfResource(selectedItem)!, kind: 'map' });
+                      setSelectedItem(null);
+                      setCurrentView('mind-maps');
+                    }}
+                    className="inline-flex items-center gap-2 rounded-lg bg-purple-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-purple-500"
+                  >
+                    <Network className="w-4 h-4" /> Open in Mind Maps
+                  </button>
+                )}
                 {selectedItem.url && isSafeExternalUrl(selectedItem.url) && (isFree(selectedItem) || alreadyOwned(selectedItem)) && (
                   <a
                     href={safeExternalUrl(selectedItem.url)!}

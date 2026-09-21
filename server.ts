@@ -1,6 +1,7 @@
 import { registerInstitutionLinks } from './src/server/institutionLinks';
 import { registerPlatformContent } from './src/server/platformContent';
 import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
+import { listQuestionBanks, getQuestionBank, allBankTestIds, bankAsClientPayload, installBank } from './src/server/questionBanks';
 import express, { Request, Response, NextFunction } from 'express';
 import path from 'path';
 import fs from 'fs';
@@ -666,6 +667,8 @@ function makeLimiter(
 // H1/H2/M15 — scoring + answer reveal endpoints.
 const submitLimiter = makeLimiter('rl:submit', 60 * 1000, 30, 'Too many submissions. Please wait a minute and retry.');
 const pyqCheckLimiter = makeLimiter('rl:pyq', 60 * 1000, 60, 'Too many answer checks. Please wait a minute and retry.');
+// Question-bank installs write ~500 rows each; a handful per minute is plenty.
+const bankInstallLimiter = makeLimiter('rl:bankinstall', 60 * 1000, 30, 'Too many requests. Please wait a minute and retry.');
 // H4 — parent-link endpoints.
 const parentLinkLimiter = makeLimiter('rl:plink', 60 * 1000, 20, 'Too many link requests. Please wait a minute and retry.');
 const institutionLimiter = makeLimiter('rl:inst', 60 * 1000, 30, 'Too many institution updates. Please wait a minute and retry.');
@@ -6689,6 +6692,129 @@ app.post('/api/pyq/check', requireAppAuth, pyqCheckLimiter, async (req: Request,
   }
 });
 
+// ---------------------------------------------------------------------------
+// Question banks — curated content bundled with the app (official JEE Main PYQ
+// papers with solutions, NEET practice sets; see data/question-banks/README.md).
+//
+//   GET  /api/question-banks                 → what is available + what is installed
+//   POST /api/question-banks/:bankId/install → write one bank (staff only)
+//
+// Why a server route: the browser cannot bulk-write `questions` (dataService
+// blocks upserts on that table; its row-by-row fallback caps at 50 rows) and the
+// answer key must only ever be written by the service role. The rows are shaped
+// exactly like the app's own papers — see src/server/questionBanks.ts.
+//
+// Scope: installed papers are PUBLIC platform content (is_public, no
+// institution_id), i.e. visible to every student of every institution, same as
+// a paper published by an independent teacher. Installing twice is a no-op
+// refresh (ON CONFLICT (id) DO UPDATE).
+// ---------------------------------------------------------------------------
+// Backend-less (local/demo) deployments: the browser is the only store, so the
+// bundled papers are handed to every signed-in device at boot — the same
+// content a Supabase site gets after an admin clicks Install once. Disabled the
+// moment Supabase auth is configured (the answer key then stays server-side).
+app.get('/api/question-banks/local-seed', bankInstallLimiter, (_req: Request, res: Response) => {
+  if (!localAuthEnabled()) {
+    return res.status(404).json({ ok: false, code: 'NOT_AVAILABLE', message: 'Not available on this deployment.' });
+  }
+  const tests: unknown[] = [];
+  const questions: unknown[] = [];
+  for (const summary of listQuestionBanks()) {
+    const bank = getQuestionBank(summary.id);
+    if (!bank) continue;
+    const payload = bankAsClientPayload(bank);
+    tests.push(...payload.tests);
+    questions.push(...payload.questions);
+  }
+  res.setHeader('Cache-Control', 'private, max-age=300');
+  res.json({ ok: true, mode: 'local', tests, questions });
+});
+
+app.get('/api/question-banks', requireAppAuth, async (req: Request, res: Response) => {
+  try {
+    const banks = listQuestionBanks();
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.json({ ok: true, serverCanInstall: false, banks: banks.map((b) => ({ ...b, installed: null })) });
+    }
+    const ids = allBankTestIds();
+    // Soft-deleted papers (migration 009) do not count as installed; schemas
+    // without the column fall back to a plain id lookup.
+    type InstalledRow = { id: string; deleted_at?: string | null };
+    let lookup: { data: unknown; error: unknown } = await supabase.from('tests').select('id, deleted_at').in('id', ids);
+    if (lookup.error) lookup = await supabase.from('tests').select('id').in('id', ids);
+    const present = new Set(
+      ((lookup.data as InstalledRow[] | null) || []).filter((r) => !r.deleted_at).map((r) => r.id)
+    );
+    const withStatus = await Promise.all(
+      banks.map(async (b) => {
+        const installedTests = b.tests.filter((t) => present.has(t.id)).length;
+        if (!installedTests) return { ...b, installed: { tests: 0, questions: 0 } };
+        const { count } = await supabase
+          .from('questions')
+          .select('id', { count: 'exact', head: true })
+          .in('test_id', b.tests.map((t) => t.id));
+        return { ...b, installed: { tests: installedTests, questions: count ?? 0 } };
+      })
+    );
+    res.json({ ok: true, serverCanInstall: true, banks: withStatus });
+  } catch (err: unknown) {
+    console.error('[question-banks] list failed:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'LIST_FAILED', message: 'Could not load the question banks. Please retry.' });
+  }
+});
+
+app.post(
+  '/api/question-banks/:bankId/install',
+  requireAppAuth,
+  requireRole('institution_admin', 'teacher') as unknown as (req: Request, res: Response, next: NextFunction) => void,
+  bankInstallLimiter,
+  async (req: Request, res: Response) => {
+    try {
+      const bank = getQuestionBank(sanitizeString(req.params?.bankId, 80));
+      if (!bank) {
+        return res.status(404).json({ ok: false, code: 'BANK_NOT_FOUND', message: 'That question bank does not exist.' });
+      }
+      const callerId = String((req as AuthedRequest).user?.id || '');
+
+      // A client in local/demo mode has no database: hand it the papers and it
+      // stores them on-device (its own seeded questions already live there with
+      // their keys, so this does not widen what that browser can see).
+      if (req.body?.mode === 'local') {
+        const payload = bankAsClientPayload(bank);
+        return res.json({
+          ok: true,
+          code: 'LOCAL_PAYLOAD',
+          mode: 'local',
+          message: `${bank.title}: ${payload.tests.length} paper(s), ${payload.questions.length} questions ready for this device.`,
+          ...payload,
+        });
+      }
+
+      const supabase = getSupabaseRest();
+      if (!supabase) {
+        return res.status(503).json({
+          ok: false,
+          code: 'BACKEND_NOT_CONFIGURED',
+          message: 'Question banks cannot be installed on this server right now. Please try again later.',
+          ...deployerDetail(req, 'question-banks', 'SUPABASE_SERVICE_ROLE_KEY is not set, so the bank cannot be written.'),
+        });
+      }
+      const counts = await installBank(supabase, bank, callerId || null);
+      return res.json({
+        ok: true,
+        code: 'INSTALLED',
+        mode: 'supabase',
+        message: `${bank.title} installed: ${counts.tests} paper(s), ${counts.questions} questions.`,
+        installed: counts,
+      });
+    } catch (err: unknown) {
+      console.error('[question-banks] install failed:', (err as Error)?.message);
+      res.status(500).json({ ok: false, code: 'INSTALL_FAILED', message: 'Could not install the question bank. Please retry.' });
+    }
+  }
+);
+
 // Helper: Supabase REST client (server-side, PRIVILEGED). Returns null when the
 // service-role key is not configured.
 //
@@ -8406,11 +8532,23 @@ app.post('/api/ai/study-content', requireAiAuth, claimAiBudgetMw, async (req: Re
     const examType = sanitizeString(req.body?.examType || 'JEE Main', 50);
     const count = clampInt(req.body?.count, 3, 15, 8);
     const want = req.body?.kind === 'mindmap' ? 'mindmap' : req.body?.kind === 'flashcards' ? 'flashcards' : 'both';
+    // The client sends the bundled editorial map for known chapters. The model
+    // then improves a verified skeleton (keeps every correct node, adds depth,
+    // formulas, exam traps) rather than inventing a structure from scratch.
+    const baseOutline = sanitizeString(req.body?.baseOutline, 4000);
 
     if (!topic) return res.status(400).json({ ok: false, error: 'A topic is required.' });
 
+    const baseBlock = baseOutline
+      ? `\nAn editorial base map for this topic already exists (indented outline below). Treat it as correct and complete-enough:
+keep every node that is right, merge or rename only where it clearly improves clarity, and ADD what is missing —
+deeper sub-topics, the exact formulas/laws/reactions, exam traps and links between branches. Return the IMPROVED
+COMPLETE map (not only the additions), still within the size limits.
+BASE MAP:\n${baseOutline}\n`
+      : '';
+
     const prompt = `You are building study material for a ${examType} student (${subject}).
-Topic: "${topic}".
+Topic: "${topic}".${baseBlock}
 Return ONLY valid JSON:
 {
   "flashcards": [ ${count} items: { "front": "exam-style question", "back": "precise answer in <=60 words", "formula": "optional one-line equation", "difficulty": "High Yield" | "Frequently Asked" | "Tricky Concept" } ],

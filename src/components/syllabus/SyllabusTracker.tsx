@@ -6,6 +6,7 @@ import { SubjectName } from '../../types';
 import { examTargetLabel } from '../../lib/examSchedule';
 import { BookOpen, CircleCheck as CheckCircle2, Sparkles, Layers, ChevronDown, ChevronUp, User, Users, Heart, GraduationCap, MessageSquare, ShieldAlert, ArrowRight, RefreshCw, Search } from 'lucide-react';
 import { primarySubject } from '../../lib/teacherSubject';
+import { ChapterLinks } from '../study/ChapterLinks';
 
 export const SyllabusTracker: React.FC = () => {
   const {
@@ -970,6 +971,8 @@ export const SyllabusTracker: React.FC = () => {
                       </button>
                     ))}
                   </div>
+
+                  <ChapterLinks subject={ch.subject} chapter={ch.name} className="mb-3" />
 
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
                     Micro-Topics Checklist:

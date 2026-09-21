@@ -3,19 +3,42 @@ import { useApp } from '../../context/AppContext';
 import { DEFAULT_EXAM_CATALOG, mergeCatalogWithDefaults } from '../../lib/examCatalog';
 import type { ExamType } from '../../types';
 
-export function ExamTrackPicker({ value, onChange }: { value: string; onChange: (exam: ExamType) => void }) {
+/**
+ * Target-exam chooser used by Create Account, the sign-in form and onboarding.
+ *
+ * A plain dropdown — the same control as the Class field next to it. The list
+ * is the live exam catalogue (admin-curated base list + every exam that has
+ * content), so all three doors always offer identical choices.
+ */
+const EXAM_HINT: Partial<Record<string, string>> = {
+  'JEE Main': 'Engineering',
+  'JEE Advanced': 'IIT',
+  'NEET UG': 'Medical',
+  'CUET UG': 'University',
+  'Boards': 'School · Class 1–12',
+  'CBSE Class 12': 'Boards',
+  'CBSE Class 10': 'Boards',
+};
+
+export function ExamTrackPicker({ value, onChange, id, className }: { value: string; onChange: (exam: ExamType) => void; id?: string; className?: string }) {
   const { exams, availableExams } = useApp();
-  const catalog = mergeCatalogWithDefaults(availableExams || exams, DEFAULT_EXAM_CATALOG);
-  const board = ['Boards', 'CBSE Class 10', 'CBSE Class 11', 'CBSE Class 12'];
-  const engineering = ['JEE Main', 'JEE Advanced'];
-  const track = board.includes(value) ? 'Boards' : engineering.includes(value) ? 'Engineering' : value === 'NEET UG' ? 'Medical' : 'University / Other';
-  const choices = track === 'Engineering' ? engineering : catalog.filter(e => !board.includes(e) && !engineering.includes(e) && e !== 'NEET UG');
-  return <div className="space-y-2">
-    <div className="grid grid-cols-2 gap-2" role="group" aria-label="Preparation track">
-      {[['Boards', '🏫', 'Boards'], ['Engineering', '🛠', 'JEE Main'], ['Medical', '🩺', 'NEET UG'], ['University / Other', '🎓', 'CUET UG']].map(([label, icon, exam]) => <button type="button" key={label} aria-pressed={track === label} onClick={() => onChange(exam as ExamType)} className={`rounded-xl p-3 text-xs border text-left ${track === label ? 'border-blue-400 bg-blue-950 text-white' : 'border-slate-700 bg-slate-800 text-slate-300'}`}>{icon} {label}{label === 'Boards' && <small className="block mt-1">School studies · Class 1–12</small>}</button>)}
-    </div>
-    {(track === 'Engineering' || track === 'University / Other') && <select aria-label="Target exam" className="w-full bg-slate-800 border border-slate-600 rounded-lg p-2 text-white text-sm" value={value} onChange={e => onChange(e.target.value as ExamType)}>{choices.map(e => <option key={e} value={e}>{e}</option>)}</select>}
-    {track === 'Boards' && <p className="text-xs text-slate-400">Your class sets your school level. Class 10/12 are board-exam years.</p>}
-    {track === 'Medical' && <p className="text-xs text-slate-400">Target: NEET UG</p>}
-  </div>;
+  const catalog = mergeCatalogWithDefaults(availableExams?.length ? availableExams : exams, DEFAULT_EXAM_CATALOG);
+  // Never lose the current value (e.g. a legacy label) — show it even if the catalogue lacks it.
+  const options = value && !catalog.includes(value as ExamType) ? [value as ExamType, ...catalog] : catalog;
+  return (
+    <select
+      id={id}
+      aria-label="Target exam"
+      value={value}
+      onChange={(e) => onChange(e.target.value as ExamType)}
+      className={className || 'w-full bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/40'}
+    >
+      {options.map((ex) => (
+        <option key={ex} value={ex}>
+          {ex}
+          {EXAM_HINT[ex] ? ` (${EXAM_HINT[ex]})` : ''}
+        </option>
+      ))}
+    </select>
+  );
 }

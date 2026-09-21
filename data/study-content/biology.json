@@ -1,0 +1,1859 @@
+[
+ {
+  "id": "bio-cell-unit-of-life",
+  "subject": "Biology",
+  "chapter": "Cell: The Unit of Life",
+  "aliases": [
+   "Cell Structure",
+   "Cell Structure and Function",
+   "Cell - The Unit of Life"
+  ],
+  "classLevel": "Class 11",
+  "exams": [
+   "NEET UG"
+  ],
+  "weightage": "NEET 3–4 Q (Cell unit total ≈ 9%)",
+  "summary": "Cell theory, prokaryotic vs eukaryotic organisation, and every organelle with its structure and function — membrane (fluid mosaic), endomembrane system, mitochondria, plastids, ribosomes, cytoskeleton, cilia/flagella, centrioles and nucleus. NCERT lines are asked verbatim.",
+  "map": {
+   "label": "Cell: The Unit of Life",
+   "children": [
+    {
+     "label": "Cell theory",
+     "children": [
+      {
+       "label": "Schleiden & Schwann (1838–39)"
+      },
+      {
+       "label": "Virchow: omnis cellula-e cellula"
+      },
+      {
+       "label": "Smallest: Mycoplasma 0.3 µm; largest: ostrich egg"
+      }
+     ]
+    },
+    {
+     "label": "Prokaryotic cell",
+     "children": [
+      {
+       "label": "Glycocalyx, cell wall (peptidoglycan), plasma membrane"
+      },
+      {
+       "label": "Mesosome (respiration, replication)"
+      },
+      {
+       "label": "70S ribosomes, plasmids, nucleoid"
+      },
+      {
+       "label": "Flagellum: filament, hook, basal body; pili, fimbriae"
+      }
+     ]
+    },
+    {
+     "label": "Plasma membrane",
+     "children": [
+      {
+       "label": "Fluid mosaic (Singer & Nicolson 1972)"
+      },
+      {
+       "label": "Lipid bilayer, 52% protein 40% lipid (RBC)"
+      },
+      {
+       "label": "Passive: diffusion, osmosis; facilitated; active (ATP)"
+      }
+     ]
+    },
+    {
+     "label": "Endomembrane system",
+     "children": [
+      {
+       "label": "RER (protein), SER (lipid, steroid, detox)"
+      },
+      {
+       "label": "Golgi: cis → trans, glycosylation, packaging"
+      },
+      {
+       "label": "Lysosomes: hydrolases, acidic"
+      },
+      {
+       "label": "Vacuoles: tonoplast, 90% volume in plants"
+      }
+     ]
+    },
+    {
+     "label": "Energy organelles",
+     "children": [
+      {
+       "label": "Mitochondria: cristae, matrix, 70S, circular DNA"
+      },
+      {
+       "label": "Chloroplast: thylakoid, grana, stroma"
+      },
+      {
+       "label": "Chromoplast, leucoplast (amyloplast, elaioplast, aleuroplast)"
+      },
+      {
+       "label": "Semi-autonomous, endosymbiotic"
+      }
+     ]
+    },
+    {
+     "label": "Ribosomes & cytoskeleton",
+     "children": [
+      {
+       "label": "80S = 60S + 40S; 70S = 50S + 30S"
+      },
+      {
+       "label": "Microtubules, microfilaments, intermediate filaments"
+      },
+      {
+       "label": "Cilia/flagella 9+2; centriole 9+0 triplets"
+      }
+     ]
+    },
+    {
+     "label": "Nucleus",
+     "children": [
+      {
+       "label": "Double membrane with pores, nucleoplasm"
+      },
+      {
+       "label": "Nucleolus: rRNA synthesis"
+      },
+      {
+       "label": "Chromatin; chromosome types by centromere: metacentric, sub-, acro-, telocentric"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Ribosome sizes",
+    "expr": "Prokaryote 70S (50S + 30S); Eukaryote 80S (60S + 40S); mitochondria/chloroplast 70S",
+    "note": "S = Svedberg unit (sedimentation), not additive"
+   },
+   {
+    "name": "Axoneme arrangement",
+    "expr": "Cilia/flagella: 9 doublets + 2 central singlets (9+2); Centriole/basal body: 9 triplets + 0 (9+0)",
+    "note": "Hub and radial spokes in axoneme"
+   },
+   {
+    "name": "Membrane composition (RBC)",
+    "expr": "Protein ≈ 52%, lipid ≈ 40%",
+    "note": "Cholesterol stabilises fluidity"
+   },
+   {
+    "name": "Cell sizes",
+    "expr": "Mycoplasma 0.3 µm; bacteria 3–5 µm; RBC 7 µm; ostrich egg largest single cell; nerve cell longest",
+    "note": "Viruses, viroids and PPLO are smaller than most bacteria"
+   },
+   {
+    "name": "Chromosome types",
+    "expr": "Metacentric (middle), submetacentric, acrocentric (near end), telocentric (terminal)",
+    "note": "Satellite chromosome has secondary constriction"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Prokaryote vs eukaryote quick table",
+    "points": [
+     "Prokaryote: no nuclear membrane, no membrane-bound organelles, 70S ribosomes, single circular chromosome, cell wall of peptidoglycan (murein), mesosome.",
+     "Eukaryote: true nucleus, endomembrane system, 80S ribosomes (cytoplasm), linear chromosomes with histones, cytoskeleton.",
+     "Both: plasma membrane, ribosomes, DNA as genetic material, cytoplasm."
+    ]
+   },
+   {
+    "heading": "Organelle one-liners NEET asks",
+    "points": [
+     "Golgi apparatus: site of glycoprotein and glycolipid formation; forms lysosomes; cis face near ER, trans face away.",
+     "Mitochondria are power houses; inner membrane cristae bear F₁ particles (oxysomes); matrix has enzymes of Krebs cycle.",
+     "Lysosomes are suicide bags — hydrolytic enzymes active at acidic pH; vacuoles (plant) maintain turgor; contractile vacuole (Amoeba) osmoregulates."
+    ]
+   },
+   {
+    "heading": "Plant vs animal cell",
+    "points": [
+     "Plant: cell wall (cellulose), plastids, large central vacuole, plasmodesmata, no centriole (in higher plants).",
+     "Animal: centrioles, lysosomes prominent, small vacuoles, glycocalyx.",
+     "Middle lamella (calcium pectate) glues adjacent plant cells; primary wall grows, secondary wall is inner and thick."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Writing 70S + 80S as if S units add (60S + 40S = 80S is a sedimentation value, not a sum).",
+   "Placing the nucleolus inside a membrane — it is not membrane-bound.",
+   "Calling mesosome a eukaryotic structure."
+  ],
+  "strategy": [
+   "Read NCERT chapter twice and underline every number, name and year — that is the question bank.",
+   "Draw and label the animal and plant cell, mitochondrion, chloroplast and nucleus from memory.",
+   "Solve 60 NEET PYQs on this chapter — 'match the column' and 'which statement is incorrect' dominate."
+  ]
+ },
+ {
+  "id": "bio-cell-cycle-division",
+  "subject": "Biology",
+  "chapter": "Cell Cycle and Cell Division",
+  "aliases": [
+   "Cell Division"
+  ],
+  "classLevel": "Class 11",
+  "exams": [
+   "NEET UG"
+  ],
+  "weightage": "NEET 2–3 Q",
+  "summary": "Phases of the cell cycle (G₁, S, G₂, M, G₀), the stages of mitosis and meiosis with their events, and the significance of each. Exam favourites: what happens in S phase, prophase I sub-stages, and mitosis vs meiosis comparison.",
+  "map": {
+   "label": "Cell Cycle & Division",
+   "children": [
+    {
+     "label": "Cell cycle",
+     "children": [
+      {
+       "label": "Interphase (95%): G₁ growth, S DNA replication, G₂"
+      },
+      {
+       "label": "Human cell cycle ≈ 24 h; yeast ≈ 90 min"
+      },
+      {
+       "label": "G₀ quiescent (heart cells)"
+      },
+      {
+       "label": "S phase: DNA doubles, chromosome number same"
+      }
+     ]
+    },
+    {
+     "label": "Mitosis (equational)",
+     "children": [
+      {
+       "label": "Prophase: condensation, spindle, centrosomes move"
+      },
+      {
+       "label": "Metaphase: plate, kinetochores, best for karyotype"
+      },
+      {
+       "label": "Anaphase: centromere splits, chromatids to poles"
+      },
+      {
+       "label": "Telophase: nuclear envelope reforms"
+      },
+      {
+       "label": "Cytokinesis: furrow (animal), cell plate (plant)"
+      }
+     ]
+    },
+    {
+     "label": "Meiosis I (reductional)",
+     "children": [
+      {
+       "label": "Prophase I: leptotene, zygotene (synapsis, SC), pachytene (crossing over, recombination nodules), diplotene (chiasmata, dictyotene), diakinesis"
+      },
+      {
+       "label": "Metaphase I: bivalents at plate"
+      },
+      {
+       "label": "Anaphase I: homologues separate, centromeres intact"
+      },
+      {
+       "label": "Telophase I + interkinesis (no DNA replication)"
+      }
+     ]
+    },
+    {
+     "label": "Meiosis II",
+     "children": [
+      {
+       "label": "Like mitosis; sister chromatids separate"
+      },
+      {
+       "label": "Four haploid cells"
+      }
+     ]
+    },
+    {
+     "label": "Significance",
+     "children": [
+      {
+       "label": "Mitosis: growth, repair, same genome"
+      },
+      {
+       "label": "Meiosis: chromosome number halved, variation"
+      },
+      {
+       "label": "Open vs closed mitosis (yeast)"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "DNA amount through the cycle",
+    "expr": "G₁: 2C, 2n → S: 4C, 2n → G₂/M: 4C, 2n → after mitosis 2C, 2n;  meiosis I → 2C, n;  meiosis II → C, n",
+    "note": "C = DNA content, n = chromosome sets"
+   },
+   {
+    "name": "Interphase share",
+    "expr": "Interphase ≈ 95% of cycle; M phase ≈ 5%; human cell ≈ 24 h with M ~1 h",
+    "note": "Yeast cycle ~90 minutes"
+   },
+   {
+    "name": "Meiosis products",
+    "expr": "1 diploid cell → 4 haploid cells; 2ⁿ combinations from independent assortment (n = haploid number)",
+    "note": "Humans: 2²³ ≈ 8.4 million"
+   },
+   {
+    "name": "Chiasmata count",
+    "expr": "Number of chiasmata seen at diplotene = number of crossovers",
+    "note": "Terminalisation moves them to ends"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Key phase facts",
+    "points": [
+     "Centriole duplication happens in S phase (cytoplasm); DNA replication in nucleus in S.",
+     "Metaphase chromosomes are most condensed — used for karyotyping; kinetochores are disc-shaped structures on centromeres.",
+     "Anaphase of mitosis splits centromeres; anaphase I of meiosis does NOT (homologues move apart with centromeres intact)."
+    ]
+   },
+   {
+    "heading": "Prophase I in order",
+    "points": [
+     "Leptotene (thread-like), Zygotene (pairing, synaptonemal complex forms), Pachytene (tetrad visible, crossing over), Diplotene (SC dissolves, chiasmata visible, dictyotene arrest in oocytes for years), Diakinesis (terminalisation, spindle assembles).",
+     "Mnemonic: Leaping Zebras Pace Down Dales.",
+     "Recombination nodules appear in pachytene, catalysed by recombinase."
+    ]
+   },
+   {
+    "heading": "Plant-specific points",
+    "points": [
+     "Cytokinesis by cell plate from the centre outward (phragmoplast); cell plate becomes middle lamella.",
+     "Higher plants lack centrioles yet form spindles.",
+     "Karyokinesis without cytokinesis → syncytium (liquid endosperm of coconut)."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Saying chromosome number doubles in S phase (only DNA doubles).",
+   "Placing crossing over in zygotene (it is pachytene).",
+   "Assuming interkinesis includes DNA replication."
+  ],
+  "strategy": [
+   "Draw the DNA-content vs phase graph and label chromosome numbers at each stage.",
+   "Memorise the prophase I sub-stages with one event each — asked nearly every year.",
+   "Compare mitosis and meiosis in a two-column table with 10 differences."
+  ]
+ },
+ {
+  "id": "bio-biomolecules",
+  "subject": "Biology",
+  "chapter": "Biomolecules",
+  "aliases": [
+   "Biomolecules (Biology)"
+  ],
+  "classLevel": "Class 11",
+  "exams": [
+   "NEET UG"
+  ],
+  "weightage": "NEET 2–3 Q",
+  "summary": "Chemical composition of living tissue, the four classes of macromolecules (carbohydrates, proteins, lipids, nucleic acids) with structures and bonds, enzymes (properties, mechanism, factors, classification, cofactors) and metabolism concepts.",
+  "map": {
+   "label": "Biomolecules",
+   "children": [
+    {
+     "label": "Analysis of tissue",
+     "children": [
+      {
+       "label": "Acid-soluble pool: micromolecules (<800 Da)"
+      },
+      {
+       "label": "Acid-insoluble: macromolecules + lipids"
+      },
+      {
+       "label": "Water 70–90%, proteins 10–15% of cell"
+      },
+      {
+       "label": "Elements by mass in body: O > C > H > N"
+      }
+     ]
+    },
+    {
+     "label": "Amino acids & proteins",
+     "children": [
+      {
+       "label": "20 amino acids; glycine simplest, proline imino"
+      },
+      {
+       "label": "Peptide bond (C–N), zwitterion"
+      },
+      {
+       "label": "Primary → secondary (α-helix, β-sheet) → tertiary → quaternary"
+      },
+      {
+       "label": "Most abundant protein: RuBisCO (biosphere), collagen (animal)"
+      }
+     ]
+    },
+    {
+     "label": "Carbohydrates",
+     "children": [
+      {
+       "label": "Glycosidic bond"
+      },
+      {
+       "label": "Cellulose unbranched, starch (amylose + amylopectin) helical, glycogen branched"
+      },
+      {
+       "label": "Chitin: N-acetyl glucosamine"
+      },
+      {
+       "label": "Inulin: fructose polymer"
+      }
+     ]
+    },
+    {
+     "label": "Lipids",
+     "children": [
+      {
+       "label": "Fatty acids + glycerol; ester bond"
+      },
+      {
+       "label": "Saturated vs unsaturated"
+      },
+      {
+       "label": "Phospholipids (lecithin), cholesterol"
+      },
+      {
+       "label": "Not true macromolecules"
+      }
+     ]
+    },
+    {
+     "label": "Nucleic acids",
+     "children": [
+      {
+       "label": "Nucleoside = sugar + base; nucleotide + phosphate"
+      },
+      {
+       "label": "Phosphodiester bond"
+      },
+      {
+       "label": "Purines A, G; pyrimidines C, T, U"
+      },
+      {
+       "label": "B-DNA right-handed, 10 bp per turn"
+      }
+     ]
+    },
+    {
+     "label": "Enzymes",
+     "children": [
+      {
+       "label": "Lower activation energy; not consumed"
+      },
+      {
+       "label": "Active site; lock–key vs induced fit"
+      },
+      {
+       "label": "Factors: T, pH, substrate conc. (Vmax, Km)"
+      },
+      {
+       "label": "Competitive inhibition (malonate on SDH)"
+      },
+      {
+       "label": "6 classes: Oxidoreductase, Transferase, Hydrolase, Lyase, Isomerase, Ligase"
+      },
+      {
+       "label": "Cofactors: prosthetic group (haem), coenzyme (NAD), metal ion (Zn)"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Enzyme classes (in order)",
+    "expr": "1 Oxidoreductases, 2 Transferases, 3 Hydrolases, 4 Lyases, 5 Isomerases, 6 Ligases",
+    "note": "Mnemonic: Over The HILL"
+   },
+   {
+    "name": "Km & Vmax",
+    "expr": "Km = substrate concentration at ½ Vmax; low Km = high affinity",
+    "note": "Competitive inhibitor raises apparent Km, Vmax unchanged"
+   },
+   {
+    "name": "Bonds in macromolecules",
+    "expr": "Proteins: peptide;  polysaccharides: glycosidic;  nucleic acids: phosphodiester;  lipids: ester",
+    "note": "Hydrogen bonds hold secondary structure and DNA strands"
+   },
+   {
+    "name": "Element abundance (human body, by mass)",
+    "expr": "O > C > H > N > Ca > P",
+    "note": "Earth's crust: O > Si > Al"
+   },
+   {
+    "name": "Cellular composition",
+    "expr": "Water 70–90%, proteins 10–15%, nucleic acids 5–7%, carbohydrates 3%, lipids 2%",
+    "note": "NCERT Table 9.2 approximate"
+   },
+   {
+    "name": "DNA helix geometry",
+    "expr": "B-DNA: 10 bp per turn, pitch 3.4 nm, rise 0.34 nm, diameter 2 nm",
+    "note": "A–T 2 H-bonds, G–C 3 H-bonds"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Protein structure",
+    "points": [
+     "Primary = sequence; secondary = local H-bonded α-helix/β-pleated sheet; tertiary = 3-D fold with disulphide, ionic, hydrophobic bonds; quaternary = multiple polypeptides (haemoglobin 2α2β).",
+     "Collagen is a triple helix; insulin has two chains linked by disulphide bonds; RuBisCO is the most abundant protein on Earth.",
+     "Amino acids are classified by R group: acidic (Glu), basic (Lys), neutral (Val); aromatic: Tyr, Phe, Trp."
+    ]
+   },
+   {
+    "heading": "Enzyme kinetics and regulation",
+    "points": [
+     "Rate doubles per 10 °C rise until denaturation; each enzyme has an optimum pH (pepsin ~2, trypsin ~8).",
+     "Competitive inhibitors resemble the substrate and bind the active site (malonate vs succinate for succinate dehydrogenase).",
+     "Apoenzyme + cofactor = holoenzyme; coenzymes are organic (NAD, FAD, vitamins), prosthetic groups tightly bound (haem in catalase)."
+    ]
+   },
+   {
+    "heading": "Metabolism concepts",
+    "points": [
+     "Anabolic pathways consume energy (protein synthesis), catabolic release it (glycolysis).",
+     "Living state = non-equilibrium steady state; metabolites in dynamic flux.",
+     "Secondary metabolites (alkaloids, rubber, pigments) are not essential for growth but have ecological/economic value."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Calling lipids macromolecules — they are in the acid-insoluble fraction but are small molecules.",
+   "Confusing nucleoside (no phosphate) with nucleotide.",
+   "Writing that competitive inhibition lowers Vmax."
+  ],
+  "strategy": [
+   "Memorise the NCERT tables: average composition of cells, amino-acid examples, enzyme classes.",
+   "Make flashcards for 'example → class' (e.g. lipase → hydrolase, hexokinase → transferase).",
+   "Revisit with Respiration in Plants — enzyme names recur."
+  ]
+ },
+ {
+  "id": "bio-photosynthesis",
+  "subject": "Biology",
+  "chapter": "Photosynthesis in Higher Plants",
+  "aliases": [
+   "Photosynthesis"
+  ],
+  "classLevel": "Class 11",
+  "exams": [
+   "NEET UG"
+  ],
+  "weightage": "NEET 2–3 Q",
+  "summary": "Experiments and pigments, light reactions (PS II → PS I, Z-scheme, photophosphorylation), chemiosmosis, the Calvin cycle with carbon budgeting, C₄ and CAM pathways, photorespiration and limiting factors.",
+  "map": {
+   "label": "Photosynthesis",
+   "children": [
+    {
+     "label": "History & pigments",
+     "children": [
+      {
+       "label": "Priestley (bell jar), Ingenhousz (light), Engelmann (action spectrum), Van Niel (O₂ from water), Hill reaction"
+      },
+      {
+       "label": "Chl a (blue-green, reaction centre), Chl b (yellow-green), xanthophylls, carotenoids"
+      },
+      {
+       "label": "Action vs absorption spectrum; blue and red peaks"
+      }
+     ]
+    },
+    {
+     "label": "Light reactions",
+     "children": [
+      {
+       "label": "PS II P680, PS I P700; LHC antenna"
+      },
+      {
+       "label": "Water splitting on lumen side (Mn, Ca, Cl), O₂ evolved"
+      },
+      {
+       "label": "Z-scheme: PS II → PQ → cyt b₆f → PC → PS I → Fd → NADP reductase"
+      },
+      {
+       "label": "Non-cyclic: ATP + NADPH + O₂; cyclic (PS I only, stroma lamellae): ATP only"
+      }
+     ]
+    },
+    {
+     "label": "Chemiosmosis",
+     "children": [
+      {
+       "label": "Proton gradient across thylakoid (lumen acidic)"
+      },
+      {
+       "label": "ATP synthase CF₀–CF₁; ATP in stroma"
+      },
+      {
+       "label": "Proton sources: water splitting, PQ shuttle, NADP⁺ reduction uses stromal H⁺"
+      }
+     ]
+    },
+    {
+     "label": "Calvin cycle (C₃)",
+     "children": [
+      {
+       "label": "Carboxylation: RuBP + CO₂ → 2 × 3-PGA (RuBisCO)"
+      },
+      {
+       "label": "Reduction: ATP + NADPH → triose phosphate"
+      },
+      {
+       "label": "Regeneration of RuBP (ATP)"
+      },
+      {
+       "label": "Per glucose: 6 CO₂, 18 ATP, 12 NADPH"
+      }
+     ]
+    },
+    {
+     "label": "C₄ pathway",
+     "children": [
+      {
+       "label": "Kranz anatomy: mesophyll + bundle sheath"
+      },
+      {
+       "label": "PEP carboxylase (mesophyll), OAA first product"
+      },
+      {
+       "label": "Malate → bundle sheath → CO₂ released → Calvin"
+      },
+      {
+       "label": "No photorespiration; 30 ATP per glucose"
+      },
+      {
+       "label": "Maize, sorghum, sugarcane"
+      }
+     ]
+    },
+    {
+     "label": "Photorespiration & CAM",
+     "children": [
+      {
+       "label": "RuBisCO oxygenase → phosphoglycolate, loses CO₂, no ATP"
+      },
+      {
+       "label": "CAM: stomata open at night, malic acid stored (succulents)"
+      }
+     ]
+    },
+    {
+     "label": "Factors",
+     "children": [
+      {
+       "label": "Blackman's law of limiting factors"
+      },
+      {
+       "label": "Light, CO₂ (main limiting), temperature, water"
+      },
+      {
+       "label": "C₄ saturate at higher light, lower CO₂ compensation point"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Overall equation",
+    "expr": "6CO₂ + 12H₂O → C₆H₁₂O₆ + 6H₂O + 6O₂ (light, chlorophyll)",
+    "note": "O₂ comes from water (Ruben & Kamen, ¹⁸O)"
+   },
+   {
+    "name": "Calvin cycle budget",
+    "expr": "1 CO₂ fixed: 3 ATP + 2 NADPH;  1 glucose: 6 CO₂, 18 ATP, 12 NADPH, 6 turns",
+    "note": "C₄ plants: 30 ATP (extra 2 per CO₂ for PEP regeneration)"
+   },
+   {
+    "name": "First products",
+    "expr": "C₃: 3-phosphoglycerate (3-PGA);  C₄: oxaloacetic acid (OAA, 4C)",
+    "note": "C₄ acid transported = malate/aspartate"
+   },
+   {
+    "name": "Enzymes",
+    "expr": "RuBisCO (bundle sheath in C₄, mesophyll in C₃); PEP carboxylase (mesophyll of C₄, no oxygenase activity)",
+    "note": "RuBisCO: most abundant enzyme, has affinity for CO₂ and O₂"
+   },
+   {
+    "name": "Photophosphorylation products",
+    "expr": "Non-cyclic: ATP + NADPH + O₂ (PS II + PS I);  cyclic: only ATP (PS I, stroma lamellae)",
+    "note": "Cyclic occurs when light > 680 nm"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Light reaction sequence",
+    "points": [
+     "Light hits LHC of PS II → P680 excited → electron to primary acceptor → PQ → cytochrome b₆f → plastocyanin → PS I (P700) → ferredoxin → NADP⁺ reductase → NADPH.",
+     "P680⁺ is replaced by electrons from water splitting (2H₂O → 4H⁺ + O₂ + 4e⁻) on the inner (lumen) side.",
+     "ATP synthesis is driven by the proton gradient: lumen pH drops, protons exit through CF₀ to the stroma, CF₁ makes ATP."
+    ]
+   },
+   {
+    "heading": "C₃ vs C₄ vs CAM",
+    "points": [
+     "C₄ leaves show Kranz anatomy: bundle-sheath cells with thick walls, no intercellular spaces, many chloroplasts (agranal); mesophyll chloroplasts granal.",
+     "C₄ plants are more productive in hot, bright, dry climates: photorespiration avoided, CO₂ pump, higher water-use efficiency.",
+     "CAM plants separate CO₂ fixation (night, PEP carboxylase) and Calvin cycle (day) in time, not space."
+    ]
+   },
+   {
+    "heading": "Photorespiration",
+    "points": [
+     "At high O₂/low CO₂ RuBisCO binds O₂ → 1 PGA + 1 phosphoglycolate → pathway through peroxisome and mitochondrion releases CO₂ and uses ATP, no sugar made.",
+     "Absent in C₄ because bundle sheath CO₂ is high.",
+     "Not the same as respiration — no ATP produced."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Placing water splitting in the stroma (it is on the lumen side of the thylakoid).",
+   "Saying C₄ plants lack RuBisCO (they have it in bundle sheath).",
+   "Confusing the first stable product of C₃ (3-PGA, 3C) with C₄ (OAA, 4C)."
+  ],
+  "strategy": [
+   "Draw the Z-scheme and the thylakoid membrane with the location of every complex — one question per year.",
+   "Make a C₃/C₄/CAM comparison table (enzyme, cell, first product, anatomy, ATP, examples).",
+   "Learn the historical experiments with scientist names; NEET asks them as match-the-columns."
+  ]
+ },
+ {
+  "id": "bio-principles-inheritance",
+  "subject": "Biology",
+  "chapter": "Principles of Inheritance and Variation",
+  "aliases": [
+   "Genetics",
+   "Inheritance and Variation"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "NEET UG"
+  ],
+  "weightage": "NEET 3–4 Q (Genetics & Evolution unit ≈ 18%)",
+  "summary": "Mendel's laws with mono/dihybrid ratios, deviations (incomplete dominance, codominance, multiple alleles, pleiotropy, polygenic), chromosomal theory and linkage, sex determination, sex-linked and Mendelian disorders, pedigree analysis and chromosomal disorders.",
+  "map": {
+   "label": "Principles of Inheritance",
+   "children": [
+    {
+     "label": "Mendel",
+     "children": [
+      {
+       "label": "Pea, 7 traits, 1856–63"
+      },
+      {
+       "label": "Law of dominance, segregation, independent assortment"
+      },
+      {
+       "label": "Monohybrid 3:1 (1:2:1 genotypic); test cross 1:1"
+      },
+      {
+       "label": "Dihybrid 9:3:3:1; test cross 1:1:1:1"
+      }
+     ]
+    },
+    {
+     "label": "Deviations",
+     "children": [
+      {
+       "label": "Incomplete dominance: snapdragon 1:2:1"
+      },
+      {
+       "label": "Codominance: ABO (Iᴬ Iᴮ), MN blood group"
+      },
+      {
+       "label": "Multiple alleles: ABO 3 alleles, 6 genotypes"
+      },
+      {
+       "label": "Pleiotropy: phenylketonuria, starch grain size in pea"
+      },
+      {
+       "label": "Polygenic: human skin colour, height (3 genes → 7 phenotypes)"
+      }
+     ]
+    },
+    {
+     "label": "Chromosomal theory",
+     "children": [
+      {
+       "label": "Sutton & Boveri 1902"
+      },
+      {
+       "label": "Morgan: Drosophila, linkage & recombination"
+      },
+      {
+       "label": "Recombination frequency ∝ distance; Sturtevant maps"
+      }
+     ]
+    },
+    {
+     "label": "Sex determination",
+     "children": [
+      {
+       "label": "XX–XY (human, Drosophila): male heterogamety"
+      },
+      {
+       "label": "XX–XO (grasshopper), ZW–ZZ (birds): female heterogamety"
+      },
+      {
+       "label": "Haplodiploidy (honeybee): males from unfertilised eggs"
+      }
+     ]
+    },
+    {
+     "label": "Disorders",
+     "children": [
+      {
+       "label": "X-linked recessive: haemophilia, colour blindness (criss-cross)"
+      },
+      {
+       "label": "Autosomal recessive: sickle cell (Glu→Val, 6th, β-chain), PKU, cystic fibrosis"
+      },
+      {
+       "label": "Autosomal dominant: myotonic dystrophy, Huntington"
+      },
+      {
+       "label": "Aneuploidy: Down 21 trisomy, Klinefelter XXY, Turner XO"
+      }
+     ]
+    },
+    {
+     "label": "Pedigree",
+     "children": [
+      {
+       "label": "Symbols: square male, circle female, filled affected"
+      },
+      {
+       "label": "Skips generation → recessive; every generation → dominant"
+      },
+      {
+       "label": "Affected sons of carrier mothers → X-linked"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Mendelian ratios",
+    "expr": "Monohybrid F₂ 3:1 (genotype 1:2:1); dihybrid F₂ 9:3:3:1; test cross mono 1:1, di 1:1:1:1",
+    "note": "Incomplete dominance/codominance: 1:2:1 phenotypic"
+   },
+   {
+    "name": "Gametes and genotypes",
+    "expr": "Heterozygous for n genes: 2ⁿ gametes, 3ⁿ genotypes, 2ⁿ phenotypes (complete dominance) in F₂",
+    "note": "Trihybrid F₂ phenotypic ratio 27:9:9:9:3:3:3:1"
+   },
+   {
+    "name": "Polygenic phenotypes",
+    "expr": "n gene pairs (additive) → 2n + 1 phenotypic classes",
+    "note": "3 genes: 7 classes; ratio 1:6:15:20:15:6:1"
+   },
+   {
+    "name": "Recombination frequency",
+    "expr": "RF (%) = recombinants/total × 100 = map units (cM)",
+    "note": "Max 50% for unlinked genes"
+   },
+   {
+    "name": "ABO genotypes",
+    "expr": "A: IᴬIᴬ, Iᴬi;  B: IᴮIᴮ, Iᴮi;  AB: IᴬIᴮ;  O: ii",
+    "note": "AB × O parents → only A or B children"
+   },
+   {
+    "name": "Chromosome counts in disorders",
+    "expr": "Down 47 (trisomy 21); Klinefelter 47, XXY; Turner 45, XO",
+    "note": "Aneuploidy from non-disjunction; polyploidy in plants"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Solving crosses fast",
+    "points": [
+     "Use the forked-line (branch) method instead of a 16-box Punnett square for dihybrids.",
+     "Probability of a specific genotype = product of independent monohybrid probabilities.",
+     "Test cross reveals genotype of dominant phenotype; back cross is with either parent."
+    ]
+   },
+   {
+    "heading": "Sex-linked inheritance",
+    "points": [
+     "X-linked recessive traits show criss-cross inheritance (father → carrier daughter → grandson) and affect males more.",
+     "A colour-blind daughter needs a colour-blind father and at least a carrier mother.",
+     "Haemophilia: Queen Victoria pedigree; sickle-cell is autosomal — heterozygotes (HbA HbS) are carriers, resistant to malaria."
+    ]
+   },
+   {
+    "heading": "Pedigree logic",
+    "points": [
+     "Two unaffected parents with an affected child → recessive; if only sons affected → likely X-linked recessive.",
+     "Affected father with all daughters affected and no sons → X-linked dominant.",
+     "Trait in every generation, both sexes equally → autosomal dominant."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Mixing up incomplete dominance (pink flowers) with codominance (both alleles expressed, AB blood).",
+   "Counting Down syndrome as sex-chromosomal.",
+   "Assuming linked genes give 9:3:3:1 — linkage reduces recombinants."
+  ],
+  "strategy": [
+   "Practise 20 pedigrees and 20 probability crosses; each NEET paper has one of each.",
+   "Memorise the disorders table: type, cause, chromosome/allele, symptom.",
+   "Study with Molecular Basis of Inheritance for the molecular explanation of mutations."
+  ]
+ },
+ {
+  "id": "bio-molecular-inheritance",
+  "subject": "Biology",
+  "chapter": "Molecular Basis of Inheritance",
+  "aliases": [
+   "Molecular Genetics"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "NEET UG"
+  ],
+  "weightage": "NEET 3–4 Q (highest-yield Biology chapter)",
+  "summary": "Structure and packaging of DNA, the search for genetic material (Griffith, Avery, Hershey–Chase), replication (Meselson–Stahl, enzymes), transcription and the lac operon, genetic code, translation, HGP and DNA fingerprinting. Facts, numbers and experiment names are asked directly.",
+  "map": {
+   "label": "Molecular Basis of Inheritance",
+   "children": [
+    {
+     "label": "DNA structure & packaging",
+     "children": [
+      {
+       "label": "Watson–Crick 1953; Chargaff A = T, G = C"
+      },
+      {
+       "label": "Antiparallel, 2 nm, 3.4 nm pitch, 10 bp/turn"
+      },
+      {
+       "label": "Nucleosome: 200 bp on histone octamer (H2A, H2B, H3, H4 ×2), H1 linker"
+      },
+      {
+       "label": "Euchromatin (active) vs heterochromatin"
+      }
+     ]
+    },
+    {
+     "label": "Genetic material",
+     "children": [
+      {
+       "label": "Griffith 1928 transformation (S, R strains)"
+      },
+      {
+       "label": "Avery, MacLeod, McCarty 1944: DNA transforms"
+      },
+      {
+       "label": "Hershey–Chase 1952: ³²P (DNA) vs ³⁵S (protein), bacteriophage"
+      },
+      {
+       "label": "RNA world; RNA unstable (2'-OH)"
+      }
+     ]
+    },
+    {
+     "label": "Replication",
+     "children": [
+      {
+       "label": "Semi-conservative: Meselson–Stahl 1958, ¹⁵N, E. coli, 20 min generation"
+      },
+      {
+       "label": "Origin (ori), helicase, primase, DNA pol III, ligase"
+      },
+      {
+       "label": "Leading continuous, lagging Okazaki (5'→3' synthesis)"
+      },
+      {
+       "label": "S phase; dNTPs supply energy"
+      }
+     ]
+    },
+    {
+     "label": "Transcription",
+     "children": [
+      {
+       "label": "Template 3'→5', coding strand = mRNA (T for U)"
+      },
+      {
+       "label": "Unit: promoter, structural gene, terminator"
+      },
+      {
+       "label": "Prokaryote: one RNA pol + sigma (initiation) + rho (termination)"
+      },
+      {
+       "label": "Eukaryote: RNA pol I (rRNA), II (hnRNA), III (tRNA, 5S, snRNA)"
+      },
+      {
+       "label": "Processing: capping (7-methyl G), tailing (poly A), splicing (introns out)"
+      }
+     ]
+    },
+    {
+     "label": "Genetic code & translation",
+     "children": [
+      {
+       "label": "Triplet, degenerate, unambiguous, universal, non-overlapping, commaless"
+      },
+      {
+       "label": "61 sense + UAA, UAG, UGA stop; AUG start (Met)"
+      },
+      {
+       "label": "tRNA anticodon, wobble; charging by aminoacyl-tRNA synthetase"
+      },
+      {
+       "label": "Ribosome: peptidyl transferase is 23S rRNA (ribozyme)"
+      },
+      {
+       "label": "UTRs, Shine–Dalgarno"
+      }
+     ]
+    },
+    {
+     "label": "Regulation: lac operon",
+     "children": [
+      {
+       "label": "Jacob & Monod 1961"
+      },
+      {
+       "label": "i (repressor), p, o, z (β-galactosidase), y (permease), a (transacetylase)"
+      },
+      {
+       "label": "Lactose = inducer (allolactose)"
+      },
+      {
+       "label": "Negative regulation"
+      }
+     ]
+    },
+    {
+     "label": "HGP & fingerprinting",
+     "children": [
+      {
+       "label": "1990–2003, 3.1647 billion bp, ~30,000 genes, chromosome 1 most genes, Y fewest"
+      },
+      {
+       "label": "<2% codes protein; 1.4 million SNPs"
+      },
+      {
+       "label": "Alec Jeffreys 1985, VNTRs, Southern blotting"
+      },
+      {
+       "label": "Steps: isolate → digest → electrophoresis → blot → probe → autoradiograph"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "DNA length",
+    "expr": "Length = number of bp × 0.34 nm;  human diploid cell ≈ 6.6 × 10⁹ bp ≈ 2.2 m;  E. coli 4.6 × 10⁶ bp ≈ 1.36 mm",
+    "note": "Bacteriophage φ174: 5386 nucleotides; λ: 48,502 bp"
+   },
+   {
+    "name": "Chargaff's rule",
+    "expr": "A = T, G = C, (A + G) = (T + C);  A + T / G + C varies by species",
+    "note": "Only for double-stranded DNA"
+   },
+   {
+    "name": "Nucleosome",
+    "expr": "~200 bp per nucleosome; histone octamer = 2 × (H2A, H2B, H3, H4); H1 outside",
+    "note": "Histones are basic (Lys, Arg rich)"
+   },
+   {
+    "name": "Codon count",
+    "expr": "4³ = 64 codons: 61 code amino acids, 3 stop (UAA, UAG, UGA); AUG = Met/start; UGG = Trp (single codon)",
+    "note": "Met and Trp have one codon each"
+   },
+   {
+    "name": "Meselson–Stahl outcomes",
+    "expr": "Gen 0: heavy; gen 1 (20 min): all hybrid; gen 2 (40 min): ½ hybrid + ½ light",
+    "note": "CsCl density gradient centrifugation"
+   },
+   {
+    "name": "HGP numbers",
+    "expr": "3.1647 × 10⁹ bp; ~30,000 genes; avg gene 3000 bp; dystrophin 2.4 Mb largest; 99.9% identical between humans",
+    "note": "Chromosome 1: 2968 genes; Y: 231"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Replication essentials",
+    "points": [
+     "DNA polymerase adds nucleotides only to a free 3'-OH, in the 5'→3' direction; hence one strand is made in Okazaki fragments joined by ligase.",
+     "Replication is bidirectional from ori; E. coli replicates at ~2000 bp/s; a primer (RNA) is required.",
+     "Semi-conservative was proved in E. coli by Meselson & Stahl (1958) and in Vicia faba by Taylor (1958, tritiated thymidine)."
+    ]
+   },
+   {
+    "heading": "Transcription and translation differences",
+    "points": [
+     "Prokaryotes: transcription and translation coupled in cytoplasm; eukaryotes: transcription in nucleus, processing, then export.",
+     "Split genes: exons (expressed) and introns removed by spliceosome (snRNPs); hnRNA → mRNA.",
+     "Translation: initiation (small subunit + mRNA + Met-tRNA), elongation (A, P, E sites), termination (release factors)."
+    ]
+   },
+   {
+    "heading": "lac operon logic",
+    "points": [
+     "Repressor made constitutively by i gene binds operator → blocks RNA polymerase; lactose (allolactose) inactivates repressor → transcription of z, y, a.",
+     "Glucose presence lowers cAMP → weak operon activity (catabolite repression, beyond NCERT).",
+     "Polycistronic mRNA: one transcript, three enzymes."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Writing that Hershey–Chase used ³⁵S for DNA (S labels protein; P labels DNA).",
+   "Saying peptide bond formation is catalysed by a protein enzyme (it is 23S rRNA).",
+   "Confusing template strand (3'→5') with coding strand."
+  ],
+  "strategy": [
+   "Memorise experiments as a timeline with scientist, organism, isotope and conclusion.",
+   "Draw the transcription unit and lac operon; label every gene product.",
+   "Solve all NEET PYQs 2013–2025 of this chapter — repetition is very high."
+  ]
+ },
+ {
+  "id": "bio-body-fluids-circulation",
+  "subject": "Biology",
+  "chapter": "Body Fluids and Circulation",
+  "aliases": [
+   "Body Fluids & Circulation",
+   "Circulation"
+  ],
+  "classLevel": "Class 11",
+  "exams": [
+   "NEET UG"
+  ],
+  "weightage": "NEET 2 Q",
+  "summary": "Blood composition and formed elements, blood groups and coagulation, lymph, the human heart with the cardiac cycle and its conduction system, ECG, double circulation, regulation and disorders.",
+  "map": {
+   "label": "Body Fluids & Circulation",
+   "children": [
+    {
+     "label": "Blood",
+     "children": [
+      {
+       "label": "Plasma 55%: 90–92% water, albumin, globulin, fibrinogen"
+      },
+      {
+       "label": "RBC 5–5.5 million/mm³, 120 days, no nucleus, 12–16 g Hb/100 mL"
+      },
+      {
+       "label": "WBC 6000–8000/mm³: neutrophils 60–65%, lymphocytes 20–25%, monocytes 6–8%, eosinophils 2–3%, basophils 0.5–1%"
+      },
+      {
+       "label": "Platelets 1.5–3.5 lakh/mm³ from megakaryocytes"
+      }
+     ]
+    },
+    {
+     "label": "Blood groups",
+     "children": [
+      {
+       "label": "ABO: antigens on RBC, antibodies in plasma; O universal donor, AB universal recipient"
+      },
+      {
+       "label": "Rh: erythroblastosis foetalis (Rh⁻ mother, Rh⁺ foetus, anti-Rh)"
+      }
+     ]
+    },
+    {
+     "label": "Coagulation",
+     "children": [
+      {
+       "label": "Thrombokinase → prothrombin → thrombin"
+      },
+      {
+       "label": "Fibrinogen → fibrin; needs Ca²⁺"
+      },
+      {
+       "label": "Clot = fibrin network + cells"
+      }
+     ]
+    },
+    {
+     "label": "Lymph",
+     "children": [
+      {
+       "label": "Tissue fluid, lymphocytes, fats from intestine (lacteals)"
+      },
+      {
+       "label": "No RBC, fewer proteins"
+      }
+     ]
+    },
+    {
+     "label": "Heart",
+     "children": [
+      {
+       "label": "Mesodermal, pericardium; 4 chambers; tricuspid (R), bicuspid/mitral (L); semilunar valves"
+      },
+      {
+       "label": "SAN pacemaker (70–75/min) → AVN → bundle of His → Purkinje"
+      },
+      {
+       "label": "Cardiac output = SV × HR = 70 mL × 72 ≈ 5 L/min"
+      }
+     ]
+    },
+    {
+     "label": "Cardiac cycle (0.8 s)",
+     "children": [
+      {
+       "label": "Joint diastole 0.4 s → atrial systole 0.1 s → ventricular systole 0.3 s"
+      },
+      {
+       "label": "Lub (AV valves close), dub (semilunar close)"
+      },
+      {
+       "label": "ECG: P atrial depolarisation, QRS ventricular depolarisation, T repolarisation"
+      }
+     ]
+    },
+    {
+     "label": "Circulation & regulation",
+     "children": [
+      {
+       "label": "Double circulation; hepatic portal system"
+      },
+      {
+       "label": "Medulla; sympathetic ↑, parasympathetic ↓"
+      },
+      {
+       "label": "Disorders: hypertension >140/90, CAD, angina, heart failure"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Cardiac output",
+    "expr": "CO = stroke volume × heart rate ≈ 70 mL × 72/min ≈ 5 L/min",
+    "note": "Athletes: higher SV"
+   },
+   {
+    "name": "Cardiac cycle duration",
+    "expr": "0.8 s at 72 bpm: atrial systole 0.1 s, ventricular systole 0.3 s, joint diastole 0.4 s",
+    "note": "Ventricular diastole = 0.5 s"
+   },
+   {
+    "name": "Blood cell counts",
+    "expr": "RBC 5–5.5 million/mm³; WBC 6000–8000/mm³; platelets 1.5–3.5 lakh/mm³",
+    "note": "Hb 12–16 g/100 mL"
+   },
+   {
+    "name": "WBC differential order",
+    "expr": "Neutrophils > Lymphocytes > Monocytes > Eosinophils > Basophils (Never Let Monkeys Eat Bananas)",
+    "note": "Basophils rarest; neutrophils & monocytes phagocytic"
+   },
+   {
+    "name": "Normal blood pressure",
+    "expr": "120/80 mm Hg (systolic/diastolic); hypertension ≥ 140/90",
+    "note": "Measured by sphygmomanometer"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Blood facts most asked",
+    "points": [
+     "Erythropoiesis in red bone marrow (adult); RBCs destroyed in spleen (graveyard of RBCs).",
+     "Basophils secrete histamine, serotonin, heparin; eosinophils fight allergies; monocytes become macrophages.",
+     "Plasma without clotting factors = serum."
+    ]
+   },
+   {
+    "heading": "Heart conduction and ECG",
+    "points": [
+     "Nodal tissue is autoexcitable; SAN generates the maximum action potentials so it sets the rhythm.",
+     "QRS complex marks the start of ventricular systole; the T wave marks the end; P–R interval is atrial to ventricular conduction time.",
+     "Heart sounds: first (lub) at AV valve closure at start of ventricular systole; second (dub) at semilunar closure at start of diastole."
+    ]
+   },
+   {
+    "heading": "Circulation types",
+    "points": [
+     "Fish: single circulation, 2-chambered heart; amphibians and reptiles (except crocodiles) incomplete double; birds and mammals complete double.",
+     "Pulmonary artery carries deoxygenated blood; pulmonary veins carry oxygenated blood.",
+     "Hepatic portal vein connects gut capillaries to liver before the vena cava."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Placing the mitral valve on the right side.",
+   "Taking the P wave as ventricular activity.",
+   "Assuming 'universal donor' O blood has no antibodies — it has anti-A and anti-B in plasma (matters for plasma transfusion)."
+  ],
+  "strategy": [
+   "Draw the heart with valves and the conduction path; label the ECG waves against the cardiac-cycle phases.",
+   "Memorise all numbers (counts, durations, pressures) on a single card.",
+   "Practise 30 PYQs — 'incorrect statement' items dominate."
+  ]
+ },
+ {
+  "id": "bio-human-health-disease",
+  "subject": "Biology",
+  "chapter": "Human Health and Disease",
+  "aliases": [
+   "Health and Disease"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "NEET UG"
+  ],
+  "weightage": "NEET 2–3 Q",
+  "summary": "Common infectious diseases with pathogen, vector and symptom, the immune system (innate/acquired, antibodies, active/passive, vaccines), allergies, autoimmunity, AIDS, cancer and drugs/alcohol abuse. Pathogen–disease matching is the top question type.",
+  "map": {
+   "label": "Human Health & Disease",
+   "children": [
+    {
+     "label": "Infectious diseases",
+     "children": [
+      {
+       "label": "Bacterial: typhoid (Salmonella typhi, Widal), pneumonia (Streptococcus, Haemophilus), plague, diphtheria"
+      },
+      {
+       "label": "Viral: common cold (rhinovirus), dengue (Aedes), chikungunya"
+      },
+      {
+       "label": "Protozoan: malaria (Plasmodium, female Anopheles), amoebiasis (Entamoeba histolytica, housefly)"
+      },
+      {
+       "label": "Helminth: ascariasis, filariasis (Wuchereria, Culex)"
+      },
+      {
+       "label": "Fungal: ringworm (Microsporum, Trichophyton, Epidermophyton)"
+      }
+     ]
+    },
+    {
+     "label": "Malaria life cycle",
+     "children": [
+      {
+       "label": "Sporozoites → liver → RBC → haemozoin (chills)"
+      },
+      {
+       "label": "Gametocytes → mosquito gut → sporozoites in salivary gland"
+      },
+      {
+       "label": "P. falciparum most severe"
+      }
+     ]
+    },
+    {
+     "label": "Immunity",
+     "children": [
+      {
+       "label": "Innate: physical, physiological, cellular (PMNL, macrophages, NK), cytokine (interferon)"
+      },
+      {
+       "label": "Acquired: specific, memory; primary vs secondary response"
+      },
+      {
+       "label": "Humoral (B cells, antibodies) vs cell-mediated (T cells, graft rejection)"
+      },
+      {
+       "label": "Antibody: 2 H + 2 L chains; IgA, IgM, IgE, IgG, IgD"
+      },
+      {
+       "label": "Active (infection/vaccine) vs passive (colostrum IgA, antitoxin)"
+      }
+     ]
+    },
+    {
+     "label": "Immune organs",
+     "children": [
+      {
+       "label": "Primary: bone marrow, thymus"
+      },
+      {
+       "label": "Secondary: spleen, lymph nodes, tonsils, Peyer's patches, MALT (50%)"
+      }
+     ]
+    },
+    {
+     "label": "Immune disorders",
+     "children": [
+      {
+       "label": "Allergy: IgE, histamine, mast cells; anti-histamines"
+      },
+      {
+       "label": "Autoimmune: rheumatoid arthritis"
+      },
+      {
+       "label": "AIDS: HIV retrovirus, helper T cells, ELISA, AZT"
+      }
+     ]
+    },
+    {
+     "label": "Cancer",
+     "children": [
+      {
+       "label": "Benign vs malignant, metastasis"
+      },
+      {
+       "label": "Carcinogens, oncogenic viruses, proto-oncogenes"
+      },
+      {
+       "label": "Detection: biopsy, CT, MRI, antibodies; treatment: surgery, radiation, chemo, α-interferon"
+      }
+     ]
+    },
+    {
+     "label": "Drugs & alcohol",
+     "children": [
+      {
+       "label": "Opioids (morphine, heroin: diacetylmorphine, Papaver somniferum)"
+      },
+      {
+       "label": "Cannabinoids (Cannabis sativa)"
+      },
+      {
+       "label": "Cocaine (Erythroxylum coca), Atropa, Datura"
+      },
+      {
+       "label": "Barbiturates, LSD, adolescence & addiction"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Antibody structure",
+    "expr": "H₂L₂: two heavy + two light chains, Y-shaped; classes IgA, IgD, IgE, IgG, IgM",
+    "note": "IgA in colostrum; IgE in allergy; IgM first responder; IgG crosses placenta"
+   },
+   {
+    "name": "Disease → pathogen → vector",
+    "expr": "Malaria: Plasmodium/Anopheles ♀;  Filariasis: Wuchereria/Culex;  Dengue & chikungunya: virus/Aedes;  Amoebiasis, typhoid, ascariasis: housefly/contaminated food-water",
+    "note": "Ringworm spreads by contact/soil"
+   },
+   {
+    "name": "Typhoid test",
+    "expr": "Widal test (antibody agglutination); Mary Mallon (Typhoid Mary)",
+    "note": "Salmonella typhi via contaminated food/water"
+   },
+   {
+    "name": "HIV facts",
+    "expr": "Retrovirus (RNA + reverse transcriptase), infects macrophages → helper T (CD4⁺); diagnosis ELISA; drugs anti-retroviral (AZT)",
+    "note": "Not spread by touch, food, air, mosquitoes"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Innate vs acquired",
+    "points": [
+     "Innate: non-specific, present from birth — skin/mucus (physical), acid/saliva/tears (physiological), phagocytes (cellular), interferons (cytokine barrier).",
+     "Acquired: pathogen-specific with memory — primary response low intensity, secondary (anamnestic) high intensity; mediated by B and T lymphocytes.",
+     "Vaccination gives active immunity (antigen → memory cells); antitoxin/antivenom gives passive immunity (ready-made antibodies)."
+    ]
+   },
+   {
+    "heading": "Malaria details",
+    "points": [
+     "Sporozoite is the infective stage injected by female Anopheles; asexual cycle in liver then RBC; ruptured RBCs release haemozoin → chills and fever every 3–4 days.",
+     "Sexual stages (gametocytes) develop in the mosquito; parasite completes life cycle in two hosts (mosquito is the definitive host).",
+     "P. vivax common; P. falciparum causes malignant malaria; P. malariae quartan."
+    ]
+   },
+   {
+    "heading": "Cancer and drugs",
+    "points": [
+     "Contact inhibition lost in cancer cells; metastasis only in malignant tumours.",
+     "Carcinogens: ionising radiation (X-rays, γ), UV, tobacco smoke chemicals; oncogenic viruses carry viral oncogenes.",
+     "Heroin is a depressant, cocaine a stimulant; morphine is an effective sedative and painkiller."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Writing that Aedes transmits malaria (it is Anopheles; Aedes → dengue/chikungunya).",
+   "Calling the spleen a primary lymphoid organ.",
+   "Saying HIV is transmitted by insect bites."
+  ],
+  "strategy": [
+   "Build the disease table (pathogen, type, vector, organ, symptom, test) — 12 rows, learn cold.",
+   "Draw the antibody and the malaria life cycle once with labels.",
+   "Read NCERT for drug plant names and chemical names; they appear as single-line questions."
+  ]
+ },
+ {
+  "id": "bio-sexual-reproduction-plants",
+  "subject": "Biology",
+  "chapter": "Sexual Reproduction in Flowering Plants",
+  "aliases": [
+   "Reproduction in Flowering Plants"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "NEET UG"
+  ],
+  "weightage": "NEET 3 Q (Reproduction unit ≈ 9%)",
+  "summary": "Stamen and pistil structure, microsporogenesis and megasporogenesis, pollen and embryo-sac development, pollination types and agents, outbreeding devices, pollen–pistil interaction, double fertilisation, endosperm and embryo development, seed, fruit, apomixis and polyembryony.",
+  "map": {
+   "label": "Sexual Reproduction in Flowering Plants",
+   "children": [
+    {
+     "label": "Male gametophyte",
+     "children": [
+      {
+       "label": "Anther: tetrasporangiate; wall — epidermis, endothecium, middle layers, tapetum (nutrition, pollenkitt)"
+      },
+      {
+       "label": "Microsporogenesis: PMC (2n) → meiosis → tetrad"
+      },
+      {
+       "label": "Pollen: exine (sporopollenin, germ pores), intine (cellulose+pectin)"
+      },
+      {
+       "label": "2-celled (vegetative + generative) at shedding in 60%; 3-celled in 40%"
+      }
+     ]
+    },
+    {
+     "label": "Female gametophyte",
+     "children": [
+      {
+       "label": "Ovule: funicle, hilum, integuments, micropyle, chalaza, nucellus"
+      },
+      {
+       "label": "Megasporogenesis: MMC → 4 megaspores, 1 functional (monosporic)"
+      },
+      {
+       "label": "Embryo sac 7-celled 8-nucleate: egg apparatus (egg + 2 synergids with filiform apparatus), 3 antipodals, central cell 2 polar nuclei"
+      }
+     ]
+    },
+    {
+     "label": "Pollination",
+     "children": [
+      {
+       "label": "Autogamy, geitonogamy (genetically self), xenogamy"
+      },
+      {
+       "label": "Cleistogamous flowers (Oxalis, Commelina): assured seed set"
+      },
+      {
+       "label": "Wind: light pollen, feathery stigma, single ovule (grasses)"
+      },
+      {
+       "label": "Water: Vallisneria, Zostera; Insect: Yucca–moth mutualism, Amorphophallus"
+      },
+      {
+       "label": "Outbreeding devices: dichogamy, herkogamy, self-incompatibility, unisexuality"
+      }
+     ]
+    },
+    {
+     "label": "Pollen–pistil & fertilisation",
+     "children": [
+      {
+       "label": "Stigma recognition, pollen tube via style, enters ovule through micropyle (porogamy), guided by synergid filiform apparatus"
+      },
+      {
+       "label": "Double fertilisation: syngamy (2n zygote) + triple fusion (3n PEN)"
+      },
+      {
+       "label": "Artificial hybridisation: emasculation, bagging"
+      }
+     ]
+    },
+    {
+     "label": "Post-fertilisation",
+     "children": [
+      {
+       "label": "Endosperm first: free-nuclear (coconut water), cellular"
+      },
+      {
+       "label": "Embryo: proembryo → globular → heart → mature; dicot: 2 cotyledons, plumule, radicle"
+      },
+      {
+       "label": "Monocot: scutellum, coleoptile, coleorhiza"
+      },
+      {
+       "label": "Seed: albuminous (castor, wheat) vs non-albuminous (pea, groundnut); perisperm (black pepper, beet)"
+      },
+      {
+       "label": "Fruit: true vs false (apple, strawberry, cashew); parthenocarpy (banana)"
+      }
+     ]
+    },
+    {
+     "label": "Apomixis & polyembryony",
+     "children": [
+      {
+       "label": "Seeds without fertilisation (grasses, Asteraceae)"
+      },
+      {
+       "label": "Nucellar polyembryony in Citrus, mango"
+      },
+      {
+       "label": "Hybrid vigour fixed by apomixis"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Ploidy checklist",
+    "expr": "MMC/PMC 2n; megaspore, microspore, egg, synergids, antipodals, vegetative & generative cells n; zygote 2n; PEN/endosperm 3n; nucellus/integuments 2n; perisperm 2n",
+    "note": "Endosperm in gymnosperms is n"
+   },
+   {
+    "name": "Embryo sac",
+    "expr": "7 cells, 8 nuclei: 3 (egg apparatus) + 3 antipodals + 1 central cell (2 polar nuclei)",
+    "note": "Polygonum type, monosporic"
+   },
+   {
+    "name": "Counting",
+    "expr": "1 PMC → 4 pollen;  n pollen from n/4 PMCs;  1 MMC → 1 embryo sac; 100 seeds need ≥ 100 pollen grains and 25 PMCs (minimum)",
+    "note": "Each fertilised ovule = 1 seed"
+   },
+   {
+    "name": "Seed-viability extremes",
+    "expr": "Pollen viability: 30 min (rice, wheat) to months (Rosaceae, Leguminosae, Solanaceae); oldest viable seed: lupine (10,000 yr), date palm 2000 yr",
+    "note": "Pollen banks in liquid nitrogen (−196 °C)"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Anther and pollen",
+    "points": [
+     "Tapetum is the innermost wall layer, nourishing developing pollen; its cells are multinucleate/polyploid.",
+     "Sporopollenin is the most resistant organic material — pollen fossilises; germ pores lack it.",
+     "Pollen allergies: Parthenium (carrot grass); pollen tablets as supplements."
+    ]
+   },
+   {
+    "heading": "Embryo sac and fertilisation",
+    "points": [
+     "Functional megaspore undergoes three mitoses (2 → 4 → 8 nuclei) without cell division, then cellularises.",
+     "Pollen tube discharges two male gametes into a synergid; one fuses with the egg (syngamy), the other with two polar nuclei (triple fusion) → primary endosperm nucleus.",
+     "Double fertilisation is unique to angiosperms (discovered by Nawaschin)."
+    ]
+   },
+   {
+    "heading": "Seeds and fruits",
+    "points": [
+     "Endosperm develops before the embryo; may be consumed (non-albuminous) or persist (albuminous).",
+     "Seed coat from integuments (testa outer, tegmen inner); micropyle allows water/O₂ entry during germination.",
+     "False fruits derive from thalamus (apple, strawberry); parthenocarpic fruits are seedless (banana), can be induced by auxin."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Calling geitonogamy genetically cross-pollination (it is functionally cross but genetically self).",
+   "Writing that endosperm is 2n in angiosperms.",
+   "Confusing scutellum (monocot cotyledon) with coleoptile (shoot sheath)."
+  ],
+  "strategy": [
+   "Draw the anther T.S., pollen grain, ovule L.S. and embryo sac with all labels — diagram-based questions are guaranteed.",
+   "Make the ploidy checklist a flashcard; 'which is triploid/haploid' appears annually.",
+   "Memorise plant examples for every pollination type and fruit type."
+  ]
+ },
+ {
+  "id": "bio-ecosystem",
+  "subject": "Biology",
+  "chapter": "Ecosystem",
+  "aliases": [
+   "Ecosystems"
+  ],
+  "classLevel": "Class 12",
+  "exams": [
+   "NEET UG"
+  ],
+  "weightage": "NEET 2 Q (Ecology unit ≈ 12%)",
+  "summary": "Ecosystem structure (productivity, decomposition, energy flow), ecological pyramids, food chains and trophic levels, ecological succession (hydrarch, xerarch) and nutrient cycling (carbon, phosphorus). NCERT-based factual and 10% law questions.",
+  "map": {
+   "label": "Ecosystem",
+   "children": [
+    {
+     "label": "Structure & function",
+     "children": [
+      {
+       "label": "Stratification, species composition"
+      },
+      {
+       "label": "Productivity: GPP − R = NPP; secondary productivity"
+      },
+      {
+       "label": "Global NPP 170 billion tons (oceans 55)"
+      }
+     ]
+    },
+    {
+     "label": "Decomposition",
+     "children": [
+      {
+       "label": "Fragmentation → leaching → catabolism → humification → mineralisation"
+      },
+      {
+       "label": "Detritus; slower in cold/anaerobic, high lignin/chitin"
+      },
+      {
+       "label": "Humus: dark, colloidal, resistant"
+      }
+     ]
+    },
+    {
+     "label": "Energy flow",
+     "children": [
+      {
+       "label": "PAR = 50% of incident; plants capture 2–10% of PAR"
+      },
+      {
+       "label": "Unidirectional; Lindeman 10% law"
+      },
+      {
+       "label": "GFC (grazing) vs DFC (detritus) — DFC dominant on land"
+      },
+      {
+       "label": "Food web; trophic level = functional position"
+      }
+     ]
+    },
+    {
+     "label": "Pyramids",
+     "children": [
+      {
+       "label": "Number, biomass, energy"
+      },
+      {
+       "label": "Energy pyramid always upright"
+      },
+      {
+       "label": "Inverted number (tree), inverted biomass (sea)"
+      },
+      {
+       "label": "Limitations: omnivores, decomposers, saprophytes not shown"
+      }
+     ]
+    },
+    {
+     "label": "Succession",
+     "children": [
+      {
+       "label": "Primary (bare rock, new lake) vs secondary (abandoned farm)"
+      },
+      {
+       "label": "Hydrarch: phytoplankton → rooted submerged → floating → reed-swamp → marsh-meadow → scrub → forest"
+      },
+      {
+       "label": "Xerarch: lichens → mosses → herbs → shrubs → trees"
+      },
+      {
+       "label": "Climax community, sere, pioneer species"
+      }
+     ]
+    },
+    {
+     "label": "Nutrient cycling",
+     "children": [
+      {
+       "label": "Gaseous (C, N) — atmosphere reservoir"
+      },
+      {
+       "label": "Sedimentary (P, S) — Earth's crust"
+      },
+      {
+       "label": "Carbon: 71% in oceans; 4 × 10¹³ kg fixed/yr"
+      },
+      {
+       "label": "Phosphorus: no gaseous phase, no atmospheric input"
+      }
+     ]
+    },
+    {
+     "label": "Ecosystem services",
+     "children": [
+      {
+       "label": "Costanza: US$33 trillion/yr; soil formation 50%"
+      },
+      {
+       "label": "Pollination, climate regulation, recreation"
+      }
+     ]
+    }
+   ]
+  },
+  "formulas": [
+   {
+    "name": "Productivity",
+    "expr": "NPP = GPP − R (respiration);  standing crop = biomass at a time",
+    "note": "Units g m⁻² yr⁻¹ or kcal m⁻² yr⁻¹"
+   },
+   {
+    "name": "Ten percent law",
+    "expr": "Energy at level n+1 ≈ 10% of level n;  producers 1000 J → herbivores 100 J → carnivores 10 J",
+    "note": "Lindeman 1942"
+   },
+   {
+    "name": "Light use",
+    "expr": "PAR ≈ 50% of incident solar radiation; plants fix 2–10% of PAR",
+    "note": "Basis of energy pyramid"
+   },
+   {
+    "name": "Global numbers",
+    "expr": "Biosphere NPP ≈ 170 billion tons dry matter/yr; oceans only 55 billion tons; carbon in oceans ≈ 71%",
+    "note": "Oceans have low productivity despite area"
+   },
+   {
+    "name": "Ecosystem services value",
+    "expr": "≈ US$33 trillion/yr (Costanza et al.); soil formation ≈ 50%, recreation & nutrient cycling <10% each",
+    "note": "Global GNP ≈ 18 trillion at that time"
+   }
+  ],
+  "notes": [
+   {
+    "heading": "Decomposition steps",
+    "points": [
+     "Fragmentation by detritivores (earthworms) → leaching of soluble nutrients → catabolism by bacterial/fungal enzymes → humification (humus formation) → mineralisation (release of inorganic nutrients).",
+     "Warm, moist, aerobic conditions favour decomposition; lignin- and chitin-rich detritus decomposes slowly.",
+     "Decomposition is an oxygen-requiring process."
+    ]
+   },
+   {
+    "heading": "Pyramids and food chains",
+    "points": [
+     "In a forest, pyramid of numbers is inverted (one tree supports many insects) but biomass is upright; in the sea biomass is inverted (phytoplankton biomass < zooplankton at a time).",
+     "Energy pyramid is never inverted because energy is lost at every transfer.",
+     "A species can occupy more than one trophic level (sparrow: seeds and insects)."
+    ]
+   },
+   {
+    "heading": "Succession sequence",
+    "points": [
+     "Primary succession is slow (soil must form); secondary is faster (soil present).",
+     "In hydrarch the sere moves toward mesic conditions (from water to forest) and in xerarch too (from dry rock to forest) — both converge on a mesophytic climax.",
+     "Pioneers: lichens (rock), phytoplankton (water)."
+    ]
+   }
+  ],
+  "mistakes": [
+   "Calling the phosphorus cycle gaseous.",
+   "Saying secondary productivity is the rate of organic-matter formation by producers (it is by consumers).",
+   "Drawing the energy pyramid inverted for any ecosystem."
+  ],
+  "strategy": [
+   "Memorise the numbers (170, 55, 71%, 10%, 33 trillion) — direct questions.",
+   "Draw the two succession sequences and the carbon cycle from memory.",
+   "Combine with Organisms & Populations and Biodiversity for the Ecology block — 10+ questions in NEET."
+  ]
+ }
+]

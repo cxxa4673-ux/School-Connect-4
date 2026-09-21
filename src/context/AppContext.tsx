@@ -419,6 +419,15 @@ interface AppContextType {
    * kept and hidden via `deleted_at`, mirroring `deleteTest`).
    */
   deleteQuestion: (questionId: string) => boolean;
+  /**
+   * Merge an installed question bank (papers + their questions) into state.
+   *
+   * Used by the "Question banks" installer. In Supabase mode the server has
+   * already written the rows and the caller re-hydrates instead; this path is
+   * for local/demo mode, where the browser is the only store. Existing rows
+   * with the same id are replaced, so re-installing refreshes a bank in place.
+   */
+  importQuestionBank: (payload: { tests: Test[]; questions: Question[] }) => void;
 
   // Content creation (teacher / institution)
   createTest: (test: Test) => void;
@@ -923,9 +932,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // exam — and every exam-filtered list they opened was filtered by it. Same
   // per-account rule as `institution` above: real users get their own bucket,
   // the demo profile keeps the shared key so the sandbox is unchanged.
-  const [currentExam, setCurrentExam] = useState<ExamType>(() =>
+  const [currentExam, setCurrentExamState] = useState<ExamType>(() =>
     loadLocal(bootIsDemo || !bootProfile ? 'currentExam' : `currentExam_${bootProfile.id}`, 'JEE Main')
   );
+  /**
+   * The exam a learner works in is the one on their profile (chosen at
+   * sign-up / onboarding, or set by their batch) — not a separate device-side
+   * setting that silently stayed on "JEE Main" for a NEET student. Switching
+   * exams from the navbar therefore writes the profile, so every screen (Test
+   * Series, PYQ Explorer, Study, syllabus) follows the same value everywhere.
+   */
+  const setCurrentExam = (exam: ExamType) => {
+    setCurrentExamState(exam);
+    if (currentUser?.role === 'student' && currentUser.targetExam !== exam) {
+      updateUserProfile({ targetExam: exam });
+    }
+  };
 
   const [institution, setInstitution] = useState<Institution>(() =>
     loadLocal(
@@ -1241,7 +1263,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setChatMessages(loadLocal('chatMessages', INITIAL_CHAT_MESSAGES));
       setTests(loadLocal('tests', INITIAL_TESTS));
       setInstitution(loadLocal('institution', INITIAL_INSTITUTION));
-      setCurrentExam(loadLocal<ExamType>('currentExam', 'JEE Main'));
+      setCurrentExamState(loadLocal<ExamType>('currentExam', 'JEE Main'));
       setActiveChannelId(loadLocal<string>('activeChannelId', 'chan_stu_tch_phy'));
     } else {
       // Real user: strictly isolate mock data!
@@ -1261,7 +1283,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // switching accounts kept the PREVIOUS student's exam and open channel in
       // state, and the save effects below wrote them into the new account's
       // bucket on the first render.
-      setCurrentExam(loadLocal<ExamType>(`currentExam_${currentUser.id}`, 'JEE Main'));
+      // The profile's exam wins over the device key (raw setter: this is a
+      // re-read, not a user choice, so it must never write back to the profile).
+      setCurrentExamState(
+        (currentUser.role === 'student' && (currentUser.targetExam as ExamType)) ||
+          loadLocal<ExamType>(`currentExam_${currentUser.id}`, 'JEE Main')
+      );
       setActiveChannelId(loadLocal<string>(`activeChannelId_${currentUser.id}`, 'chan_stu_tch_phy'));
       // Clear the preselected demo channel unless it is one this user actually
       // owns, so a new account opens the chat on a clean empty state.
@@ -1317,10 +1344,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (savedInstitution && savedInstitution.id === instId) {
           setInstitution(normalizeInstitution(savedInstitution, EMPTY_INSTITUTION));
         } else {
+          const parked = loadLocal<{ type?: Institution['type']; city?: string; establishedYear?: number } | null>(
+            `pendingInstitution_${String(currentUser.email || '').toLowerCase()}`,
+            null
+          );
           setInstitution({
             id: instId,
             name: currentUser.institutionName || '',
-            type: 'School',
+            type: parked?.type || 'School',
             // The code an admin shares with students MUST be the one the scoping
             // filters compare against (`profiles.institution_id`). It used to be
             // a hash of the uid, which looked like a real Org ID but matched
@@ -1332,7 +1363,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             // No borrowed stock photo: an institution with no logo renders the
             // Building2 placeholder instead of a fake building.
             logo: '',
-            city: currentUser.city || '',
+            city: currentUser.city || parked?.city || '',
             contactEmail: currentUser.email,
             contactPhone: currentUser.phone || '',
             // A brand-new institution is EMPTY. It used to claim 1 student,
@@ -1340,7 +1371,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             // the sidebar, the banner and the tabs show three different counts.
             totalStudents: 0,
             totalTeachers: 0,
-            establishedYear: 0,
+            establishedYear: parked?.establishedYear || 0,
             batches: [],
             teachers: [],
             enrolledStudents: [],
@@ -1404,6 +1435,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (isDemoUser(currentUser)) saveLocal('currentExam', currentExam);
     else if (currentUser?.id) saveLocal(`currentExam_${currentUser.id}`, currentExam);
   }, [currentExam, currentUser.id, accountDataReady]);
+
+  // Profile is the source of truth for the exam: a student's targetExam (or,
+  // for an enrolled student, the batch's exam) becomes the working exam the
+  // moment the profile is known — no second "pick your exam" anywhere.
+  useEffect(() => {
+    if (!currentUser?.id || currentUser.role !== 'student') return;
+    let fromProfile: string | undefined = currentUser.targetExam;
+    if (!fromProfile && currentUser.institutionId) {
+      const enrolled = institution?.enrolledStudents?.find(
+        (e) => e.studentId === currentUser.schoolConnectId
+      );
+      const batch = enrolled ? institution?.batches?.find((b) => b.id === enrolled.batchId) : undefined;
+      fromProfile = batch?.targetExam;
+    }
+    if (!fromProfile) return;
+    const next = fromProfile as ExamType;
+    // Functional form: runs after the account-isolation re-read above, so the
+    // profile value is what survives regardless of what the device key held.
+    setCurrentExamState((prev) => (prev === next ? prev : next));
+  }, [currentUser.id, currentUser.role, currentUser.targetExam, currentUser.schoolConnectId, currentUser.institutionId, institution?.enrolledStudents, institution?.batches]);
   useEffect(() => {
     if (!accountDataReady) return;
     // Per-account key for real users: the shared `institution` key belongs to
@@ -3489,6 +3540,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const registerAccount = async (payload: SignupPayload): Promise<AuthResult> => {
     const result = await signup(payload);
+    // Institution basics typed at sign-up (type / city / established year) are
+    // parked per e-mail: the institution record itself is only scaffolded once
+    // the admin is signed in (after confirmation), see the DATA ISOLATION effect.
+    if (result.ok && payload.role === 'institution_admin') {
+      saveLocal(`pendingInstitution_${payload.email.trim().toLowerCase()}`, {
+        type: payload.institutionType,
+        city: payload.city?.trim() || undefined,
+        establishedYear: payload.establishedYear,
+      });
+    }
 
     if (result.ok && result.user) {
       applyAuthResult(result);
@@ -3513,7 +3574,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         role: payload.role,
         accountType: payload.accountType,
         targetExam: (payload.targetExam || prev.targetExam) as ExamType,
+        standardClass: payload.standardClass || prev.standardClass,
         institutionName: payload.institutionName,
+        subject: payload.subject || prev.subject,
+        qualifications: payload.qualifications || prev.qualifications,
+        experience: payload.experience || prev.experience,
+        designation: payload.designation || prev.designation,
+        city: payload.city || prev.city,
         schoolConnectId: `SC-${roleCode}-0000`,
       }));
       setIsAuthenticated(false);
@@ -5208,6 +5275,50 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       currentUser.role
     );
     return true;
+  };
+
+  // Backend-less deployments: pull the bundled papers (JEE Main PYQ, NEET) into
+  // this device once per session so the Test Series / PYQ Explorer are not
+  // empty. The server only answers this route when it has no Supabase.
+  const localSeedDoneRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!isAuthenticated || !currentUser?.id || getStorageModeFromConfig() !== 'local') return;
+    if (typeof fetch !== 'function' || localSeedDoneRef.current === currentUser.id) return;
+    localSeedDoneRef.current = currentUser.id;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/question-banks/local-seed');
+        if (!res.ok) return;
+        const data = (await res.json()) as { ok?: boolean; tests?: Test[]; questions?: Question[] };
+        const tests = Array.isArray(data?.tests) ? data.tests.filter((t) => t && typeof t.id === 'string' && Array.isArray(t.questions)) : [];
+        const questions = Array.isArray(data?.questions) ? data.questions.filter((q) => q && typeof q.id === 'string' && typeof q.questionText === 'string') : [];
+        if (cancelled || data?.ok !== true || (!tests.length && !questions.length)) return;
+        importQuestionBank({ tests, questions });
+      } catch {
+        /* offline or not a backend-less deployment — nothing to seed */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, currentUser?.id]);
+
+  const importQuestionBank = (payload: { tests: Test[]; questions: Question[] }) => {
+    const incomingTests = Array.isArray(payload?.tests) ? payload.tests : [];
+    const incomingQuestions = Array.isArray(payload?.questions) ? payload.questions : [];
+    if (incomingQuestions.length) {
+      const ids = new Set(incomingQuestions.map((q) => q.id));
+      setQuestions((prev) => [...incomingQuestions, ...prev.filter((q) => !ids.has(q.id))]);
+    }
+    if (incomingTests.length) {
+      const ids = new Set(incomingTests.map((t) => t.id));
+      // Platform content: public, no institution — the same shape the server
+      // writes, so `filterScopedTests` keeps it for every role.
+      const owned = incomingTests.map((t) => ({ ...t, isPublic: true, institutionId: undefined }));
+      setTests((prev) => [...owned, ...prev.filter((t) => !ids.has(t.id))]);
+    }
   };
 
   // Create a new test (teacher/institution). Adds to the shared test list so it
@@ -7156,6 +7267,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addNewQuestion,
         updateQuestion,
         deleteQuestion,
+        importQuestionBank,
         createTest,
         deleteTest,
         updateTest,

@@ -37,6 +37,7 @@ import {
   Award,
 } from 'lucide-react';
 import { avatarSrc } from '../../lib/avatar';
+import { QuestionBankManager } from '../admin/QuestionBankManager';
 // ✨ Animation: shared motion primitives (page fade, spring buttons, lift cards, stagger lists)
 import {
   PageLoadFade,
@@ -2002,6 +2003,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 {selectedQuestionIds.length} question(s) selected
               </span>
             </div>
+
+            {/* Ready-made papers (official JEE Main PYQs with solutions, NEET
+                practice sets) — one click fills the bank below with them. */}
+            <QuestionBankManager />
 
             {/* FIX(M9): same hardcoded-green problem as the question banner. */}
             {createTestMsg && (

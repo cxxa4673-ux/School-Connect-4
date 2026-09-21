@@ -1,11 +1,13 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { usePreparation } from "../../context/PreparationContext";
 import { NCERT_BOOKS, ncertPdf } from "../../data/ncertBooks";
 import { Panel, button, secondary, field, PrepSyncNotice } from "./PrepUI";
-export function NCERTReader() {
+/** `defaultGrade` comes from the student's profile class (NCERTHub); "All" when unknown. */
+export function NCERTReader({ defaultGrade = "All" }: { defaultGrade?: "All" | "11" | "12" } = {}) {
   const { rows, put } = usePreparation();
-  const [grade, setGrade] = useState("All"),
+  const [grade, setGrade] = useState<string>(defaultGrade),
     [subject, setSubject] = useState("All");
+  useEffect(() => setGrade(defaultGrade), [defaultGrade]);
   const [book, setBook] = useState<string>(""),
     [chapter, setChapter] = useState(1),
     [page, setPage] = useState(1),

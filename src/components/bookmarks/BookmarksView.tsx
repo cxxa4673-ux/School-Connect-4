@@ -1,4 +1,5 @@
 import { PrepSyncNotice } from '../preparation/PrepUI';
+import { SolutionPanel } from '../study/SolutionPanel';
 import { BookmarkCollections } from '../preparation/BookmarkCollections';
 import { usePreparation } from '../../context/PreparationContext';
 import React, { useMemo, useState } from 'react';
@@ -21,6 +22,7 @@ import {
   X,
   Filter,
 } from 'lucide-react';
+import { RichText } from '../../utils/mathRenderer';
 
 /**
  * Bookmarks — from a flat list to a workable review queue.
@@ -408,7 +410,7 @@ export const BookmarksView: React.FC = () => {
                   </button>
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed whitespace-pre-line">{q.questionText}</p>
+                <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed whitespace-pre-line"><RichText text={q.questionText} /></p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   {q.options.map((opt, idx) => (
@@ -423,7 +425,7 @@ export const BookmarksView: React.FC = () => {
                       <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center font-mono text-[10px] font-bold">
                         {String.fromCharCode(65 + idx)}
                       </span>
-                      <span>{opt}</span>
+                      <span><RichText text={opt} /></span>
                     </div>
                   ))}
                 </div>
@@ -505,7 +507,21 @@ export const BookmarksView: React.FC = () => {
                 {isExp && (
                   <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200 space-y-2 mt-2">
                     <span className="font-bold text-white block">Step-by-step solution:</span>
-                    <p className="whitespace-pre-line leading-relaxed">{q.explanation}</p>
+                    <SolutionPanel
+                      subject={q.subject}
+                      chapter={q.chapter}
+                      topic={q.topic}
+                      questionText={q.questionText}
+                      explanation={q.explanation}
+                      finalAnswer={
+                        q.correctOptionIndex !== undefined && q.options?.[q.correctOptionIndex] !== undefined
+                          ? `Option ${String.fromCharCode(65 + q.correctOptionIndex)} — ${q.options[q.correctOptionIndex]}`
+                          : q.numericalAnswer !== undefined
+                            ? String(q.numericalAnswer)
+                            : undefined
+                      }
+                      tone="dark"
+                    />
                     {q.keyConcept && (
                       <p className="text-[11px] text-cyan-200/90">
                         <span className="font-bold text-white">Key concept:</span> {q.keyConcept}
