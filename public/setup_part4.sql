@@ -2619,3 +2619,30 @@ CREATE INDEX IF NOT EXISTS idx_marketplace_audience
 ALTER TABLE public.institution_profile ADD COLUMN IF NOT EXISTS featured boolean DEFAULT false;
 
 NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20260921090000_weak_topic_pack.sql
+-- ============================================================================
+-- Weak-topic AI pack: one owner-scoped preparation record per account
+-- (id `<uid>:weakpack:latest`). Idempotent: only widens the `kind` CHECK.
+ALTER TABLE public.preparation_records DROP CONSTRAINT IF EXISTS preparation_records_kind_check;
+ALTER TABLE public.preparation_records
+  ADD CONSTRAINT preparation_records_kind_check
+  CHECK (kind IN ('practice','stages','collection','template','reading','goal','weakpack'));
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20260922120000_remove_preparation_stages.sql
+-- ============================================================================
+-- Retire the Four-stage preparation tracker. Its UI, record kind and data are
+-- gone; the table stays for the other preparation features (practice, goals,
+-- collections, templates, reading progress, weak-topic packs).
+-- Delete first (old CHECK still allows 'stages'), then tighten the kind list.
+-- The final list keeps 'weakpack' from 20260921090000 and drops only 'stages'.
+DELETE FROM public.preparation_records WHERE kind = 'stages';
+ALTER TABLE public.preparation_records
+  DROP CONSTRAINT IF EXISTS preparation_records_kind_check;
+ALTER TABLE public.preparation_records
+  ADD CONSTRAINT preparation_records_kind_check
+  CHECK (kind IN ('practice','collection','template','reading','goal','weakpack'));
+NOTIFY pgrst, 'reload schema';
