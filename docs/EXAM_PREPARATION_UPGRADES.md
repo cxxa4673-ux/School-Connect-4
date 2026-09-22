@@ -1,6 +1,6 @@
 # Exam preparation upgrades
 
-Nine extensions to existing School-Connect pages, inspired by the supplied flow maps and screenshots. No ExamGOAL branding, question bank, credentials, or private content was copied.
+Eight extensions to existing School-Connect pages, inspired by the supplied flow maps and screenshots. No ExamGOAL branding, question bank, credentials, or private content was copied. The Four-stage preparation tracker (Syllabus Tracker) has since been retired, including its `stages` record kind and stored data.
 
 ## Where to find them
 
@@ -8,7 +8,6 @@ Nine extensions to existing School-Connect pages, inspired by the supplied flow 
 | ---------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Guided PYQ navigation  | Previous Year Questions (`?view=pyq`) | Exam/subject → chapter/topic; counts, actual coverage and accuracy; 20-question pagination; timed selection tests; numerical self-check                                           |
 | Automatic daily goals  | Daily Goals                           | Recurring per-exam question/test targets, computed from recorded checks and submitted attempts. Existing manually completed goals remain separate.                                |
-| Four-stage preparation | Syllabus Tracker (student)            | Theory, practice and revision checkboxes per exam/subject/chapter; automatic PYQ coverage from the available bank                                                                 |
 | Custom-test builder    | Test Series                           | Multi-subject/chapter filters, difficulty/type, 1–200 questions, 1–360 minutes; reusable saved setups and shuffled questions                                                      |
 | Structured test series | Test Series; teacher Compose Test     | Named teacher series (scoped by author) or exam/type collections; topic/chapter/part/full filters, instructions/syllabus, optional recommended dates, attempt status and progress |
 | Bookmark collections   | Bookmark Questions                    | Create/rename/delete, copy or move selected questions, collection-based practice, exam filter. Deleting a collection retains bookmarks.                                           |
@@ -20,7 +19,7 @@ Nine extensions to existing School-Connect pages, inspired by the supplied flow 
 
 - `PreparationContext` is mounted inside `AppProvider`. It resets its data synchronously on account changes **without remounting the login form**. Late hydration/writes are guarded by account ownership and effect cancellation.
 - Device cache: `sc_preparation_v1_<user-id>`. Failed writes keep their dirty IDs for retry/reconnect/remount. Device storage failure has a visible warning. Account deletion removes this cache.
-- Cloud: `preparation_records` through strict, paginated transport that throws on read failures and requires returned database rows to acknowledge writes, with owner-only RLS. Kinds: practice, stages, goal, collection, template, reading. No answer keys are uploaded by this store.
+- Cloud: `preparation_records` through strict, paginated transport that throws on read failures and requires returned database rows to acknowledge writes, with owner-only RLS. Kinds: practice, goal, collection, template, reading. No answer keys are uploaded by this store.
 - First checked answer per question/local day is persisted; opening a solution is not activity. Questions are deduplicated across direct checks and tests for daily targets. Sample scorecards and another user's attempts are excluded.
 - Custom drills use an explicitly disclosed **+4/−1 practice scheme**, not an official pattern for every exam. A drill may contain only one exam.
 - Questions with existing answer keys can be scored locally. Keyless questions use the authenticated test-submit endpoint: 1–200 unique IDs, public-question visibility validation before privileged answer-key lookup, one exam, fixed server-side scheme, no percentile. Client-provided answer keys/marking rules are not trusted.
@@ -45,7 +44,7 @@ Books are linked to NCERT, not hosted or scraped into the repository. PDFs can c
 
 ## Validation
 
-- New unit and component tests cover activity deduplication, exam/user isolation, latest-answer statistics, filters/random selection, malformed custom scoring requests, storage merge/tombstones, numerical checks, persistent targets/stages/templates/reading, collections, history pagination and readiness empty states.
+- New unit and component tests cover activity deduplication, exam/user isolation, latest-answer statistics, filters/random selection, malformed custom scoring requests, storage merge/tombstones, numerical checks, persistent targets/templates/reading, collections, history pagination and readiness empty states.
 - TypeScript check, production build and schema drift/setup-copy checks.
 - Desktop browser route checks for all eight affected destinations and a 390px mobile custom-builder check (no page overflow or JavaScript page errors). A real local custom-test flow reached a persisted 4/4 result after answering and submitting. A local isolated QA fixture was used; no question inventory was added to real accounts.
 - The exam catalogue is derived from real content (admin options ∪ bank questions ∪ published papers), so new exams added by teachers appear everywhere automatically; practice drills cannot introduce phantom exams and case-insensitive duplicates merge. Covered by `examCatalog`, `examAvailability` and `teacherNewExam` tests.

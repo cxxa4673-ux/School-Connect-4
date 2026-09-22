@@ -1,4 +1,3 @@
-import { PreparationTracker } from '../preparation/PreparationTracker';
 import React, { useEffect, useState } from 'react';
 import { getStorageMode } from '../../lib/config';
 import { useApp } from '../../context/AppContext';
@@ -824,7 +823,6 @@ export const SyllabusTracker: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
-      <PreparationTracker />
       {/* Banner */}
       <div className="p-5 rounded-2xl bg-gradient-to-r from-indigo-950/70 via-slate-900 to-slate-900 border border-indigo-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
