@@ -417,6 +417,26 @@ export const PYQExplorer: React.FC = () => {
     <div className="space-y-5 max-w-7xl mx-auto pb-10">
       <PrepSyncNotice />
 
+      {/* Honest first-use notice: the live bank is empty, so everything below
+          is the labelled demo subject (Computer Science). */}
+      {questions.length === 0 && (
+        <div
+          role="status"
+          className="p-4 rounded-xl border border-blue-500/40 bg-blue-950/40 text-sm text-blue-200 space-y-1"
+        >
+          <p className="font-bold text-white">No questions available yet</p>
+          <p className="text-xs text-slate-300">
+            Aapka PYQ bank abhi khaali hai, isliye demo subject{' '}
+            <span className="font-semibold text-cyan-300">
+              Computer Science
+            </span>{' '}
+            dikhaya ja raha hai — iske chapters, topics, must-do sets aur
+            progress tabs poora flow explore karne ke liye. Real questions
+            sync hote hi wo yahan shaamil ho jayenge.
+          </p>
+        </div>
+      )}
+
       {/* header */}
       <div className="p-4 sm:p-5 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -449,8 +469,8 @@ export const PYQExplorer: React.FC = () => {
         </div>
       </div>
 
-      {/* sticky tabs */}
-      <div className="sticky top-0 z-20 -my-1 py-2 bg-slate-950/90 backdrop-blur border-b border-slate-800">
+      {/* tabs — normal page flow (scrolls away like everything else) */}
+      <div className="pt-1">
         <div
           role="tablist"
           aria-label="PYQ sections"
