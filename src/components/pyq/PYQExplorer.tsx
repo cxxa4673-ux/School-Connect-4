@@ -1,11 +1,10 @@
 import { usePreparation } from '../../context/PreparationContext';
 import { questionStats, ownAttempts } from '../../lib/preparation';
-import { field, button, secondary, PrepSyncNotice } from '../preparation/PrepUI';
+import { button, PrepSyncNotice } from '../preparation/PrepUI';
 import { CustomTestBuilder } from '../preparation/CustomTestBuilder';
 import { TestSeriesList } from '../test-engine/TestSeriesList';
 import { SubjectPage } from './SubjectPage';
 import { ChapterPage } from './ChapterPage';
-import { QuestionCard } from './QuestionCard';
 import { mergeDemoQuestions } from '../../lib/pyqEnrich';
 import {
   scopeKey,
@@ -14,7 +13,7 @@ import {
   timeSpentSeconds,
   formatDuration,
 } from '../../lib/pyqStats';
-import React, { useMemo, useState, useEffect, useRef } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   AnimatedCard,
@@ -25,7 +24,6 @@ import {
 import { useApp } from '../../context/AppContext';
 import { SubjectName } from '../../types';
 import {
-  Search,
   BookOpen,
   CalendarDays,
   Clock,
@@ -145,130 +143,24 @@ export const PYQExplorer: React.FC = () => {
    *  so the honest first-use empty state survives). */
   const bank = useMemo(() => mergeDemoQuestions(questions), [questions]);
 
-  const [chapter, setChapter] = useState(''),
-    [topic, setTopic] = useState('');
-  const [practiceError, setPracticeError] = useState('');
-  const [page, setPage] = useState(1);
-  const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>(
-    'All',
-  );
-  const [selectedExam, setSelectedExam] = useState<string>(currentExam);
-  const [selectedYear, setSelectedYear] = useState<number | 'All'>('All');
-  const [selectedShift, setSelectedShift] = useState<string>('');
-  const [selectedDifficulty, setSelectedDifficulty] = useState<string>('All');
-  const [searchQuery, setSearchQuery] = useState('');
   const [tab, setTab] = useState<'subjects' | 'mocks'>('subjects');
   const [level, setLevel] = useState<Level>({ t: 'home' });
   const [menuOpen, setMenuOpen] = useState<SubjectName | null>(null);
   const [statsTarget, setStatsTarget] = useState<SubjectName | null>(null);
   const [builderOpen, setBuilderOpen] = useState(false);
-  const [moreFilters, setMoreFilters] = useState(false);
-  const streamRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    setChapter('');
-    setTopic('');
-  }, [selectedExam, selectedSubject]);
-  useEffect(() => {
-    setPage(1);
-  }, [
-    selectedExam,
-    selectedSubject,
-    chapter,
-    topic,
-    searchQuery,
-    selectedYear,
-    selectedShift,
-    selectedDifficulty,
-  ]);
-  const hasFilters =
-    !!chapter ||
-    !!topic ||
-    !!searchQuery ||
-    !!selectedShift ||
-    selectedSubject !== 'All' ||
-    selectedExam !== 'All' ||
-    selectedYear !== 'All' ||
-    selectedDifficulty !== 'All';
-  const clearFilters = () => {
-    setChapter('');
-    setTopic('');
-    setPage(1);
-    setSearchQuery('');
-    setSelectedSubject('All');
-    setSelectedExam('All');
-    setSelectedYear('All');
-    setSelectedShift('');
-    setSelectedDifficulty('All');
-  };
-
-  const scrollToStream = () => {
-    streamRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
-  };
-  const openPaper = (year: number, paper: PaperEntry) => {
-    setSelectedYear(year);
-    setSelectedShift(paper.shift ?? '');
-    setPage(1);
-    scrollToStream();
-  };
-  const runSelectionTest = (count: number, label: string) => {
-    const qs = filteredQuestions;
-    if (!qs.length) return;
-    try {
-      startPractice(qs.slice(0, count), label);
-    } catch (e) {
-      setPracticeError((e as Error).message);
-      scrollToStream();
-    }
-  };
+  /** The home filter panel is gone — the chapter flow owns filtering now,
+   *  so the exam scope simply follows the app-wide current exam. */
+  const selectedExam = currentExam;
 
   const attempts = useMemo(
     () => ownAttempts(testAttempts, currentUser.id),
     [testAttempts, currentUser.id],
   );
 
-  const availableYears = useMemo(
-    () =>
-      Array.from(new Set(bank.map((q) => q.year).filter(Boolean))).sort(
-        (a, b) => b - a,
-      ),
-    [bank],
-  );
-  const availableExams = useMemo(
-    () =>
-      Array.from(
-        new Set(
-          [currentExam, ...bank.map((q) => q.examType)].filter(Boolean),
-        ),
-      ).sort(),
-    [bank, currentExam],
-  );
-
-  const filteredQuestions = bank.filter((q) => {
-    if (chapter && q.chapter !== chapter) return false;
-    if (topic && q.topic !== topic) return false;
-    if (selectedSubject !== 'All' && q.subject !== selectedSubject)
-      return false;
-    if (selectedExam !== 'All' && q.examType !== selectedExam) return false;
-    if (selectedYear !== 'All' && q.year !== selectedYear) return false;
-    if (selectedShift && (q.shiftOrSet || '') !== selectedShift) return false;
-    if (selectedDifficulty !== 'All' && q.difficulty !== selectedDifficulty)
-      return false;
-    if (searchQuery) {
-      const qText = (q.questionText + ' ' + q.chapter + ' ' + q.topic).toLowerCase();
-      if (!qText.includes(searchQuery.toLowerCase())) return false;
-    }
-    return true;
-  });
-
   const directoryQuestions = useMemo(
-    () =>
-      bank.filter(
-        (q) =>
-          (selectedExam === 'All' || q.examType === selectedExam) &&
-          (selectedSubject === 'All' || q.subject === selectedSubject),
-      ),
-    [bank, selectedExam, selectedSubject],
+    () => bank.filter((q) => q.examType === selectedExam),
+    [bank, selectedExam],
   );
 
   const subjectCards = useMemo(
@@ -277,7 +169,7 @@ export const PYQExplorer: React.FC = () => {
         const qs = bank.filter(
           (q) =>
             q.subject === subject &&
-            (selectedExam === 'All' || q.examType === selectedExam),
+            (q.examType === selectedExam),
         );
         if (!qs.length) return null;
         const ys = qs.map((q) => q.year).filter(Boolean);
@@ -328,13 +220,28 @@ export const PYQExplorer: React.FC = () => {
       });
   }, [directoryQuestions]);
 
+  const paperQuestions = (year: number, paper: PaperEntry) =>
+    directoryQuestions.filter(
+      (q) => q.year === year && (q.shiftOrSet || '') === (paper.shift ?? ''),
+    );
+  const runPaper = (year: number, paper: PaperEntry) => {
+    const qs = paperQuestions(year, paper);
+    if (!qs.length) return;
+    try {
+      startPractice(qs.slice(0, 200), `${year} · ${paper.label}`);
+    } catch (e) {
+      console.warn('practice start failed', e);
+    }
+  };
+
+
   /** ExamGoal statistics popover payload (subject scope, reset-aware). */
   const statsData = useMemo(() => {
     if (!statsTarget) return null;
     const qs = bank.filter(
       (q) =>
         q.subject === statsTarget &&
-        (selectedExam === 'All' || q.examType === selectedExam),
+        (q.examType === selectedExam),
     );
     const resetAt = resetAtFor(rows, scopeKey(['subject', statsTarget]));
     const verdicts = latestVerdicts(qs, events, attempts, resetAt);
@@ -354,29 +261,15 @@ export const PYQExplorer: React.FC = () => {
     };
   }, [statsTarget, bank, selectedExam, rows, events, attempts]);
 
-  const scope = bank.filter(
-    (q) =>
-      (selectedExam === 'All' || q.examType === selectedExam) &&
-      (selectedSubject === 'All' || q.subject === selectedSubject),
-  );
-  const chapters = [...new Set(scope.map((q) => q.chapter))].sort();
-  const topics = [
-    ...new Set(
-      scope.filter((q) => !chapter || q.chapter === chapter).map((q) => q.topic),
-    ),
-  ]
-    .filter(Boolean)
-    .sort();
-  const stats = questionStats(filteredQuestions, events, attempts);
-  const maxPage = Math.max(1, Math.ceil(filteredQuestions.length / 20));
-  const safePage = Math.min(page, maxPage);
+  const scope = bank.filter((q) => q.examType === selectedExam);
+  const stats = questionStats(scope, events, attempts);
 
   /* ---------------------------------------------------- deeper levels */
   if (level.t === 'subject') {
     const subjectQs = bank.filter(
       (q) =>
         q.subject === level.subject &&
-        (selectedExam === 'All' || q.examType === selectedExam),
+        (q.examType === selectedExam),
     );
     return (
       <div className="max-w-7xl mx-auto pb-10">
@@ -397,7 +290,7 @@ export const PYQExplorer: React.FC = () => {
       (q) =>
         q.subject === level.subject &&
         q.chapter === level.chapter &&
-        (selectedExam === 'All' || q.examType === selectedExam),
+        (q.examType === selectedExam),
     );
     return (
       <div className="max-w-7xl mx-auto pb-10">
@@ -453,9 +346,9 @@ export const PYQExplorer: React.FC = () => {
               Previous Year Questions
             </h1>
             <p className="text-xs text-slate-400 mt-1 max-w-xl">
-              Browse subjects, chapters and papers, build a custom test, or
-              practise the stream below. Progress survives reloads and counts
-              checked answers, not solution views.
+              Browse subjects, chapters and year-wise papers, or build a
+              custom test. Progress survives reloads and counts checked
+              answers, not solution views.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[11px]">
@@ -532,11 +425,7 @@ export const PYQExplorer: React.FC = () => {
                   <StaggerItem key={card.subject}>
                     <AnimatedCard
                       lift={-4}
-                      className={`rounded-xl border bg-slate-900 shadow-sm overflow-hidden transition-colors ${
-                        selectedSubject === card.subject
-                          ? 'border-blue-500/60'
-                          : 'border-slate-800 hover:border-blue-500/40'
-                      }`}
+                      className="rounded-xl border border-slate-800 hover:border-blue-500/40 bg-slate-900 shadow-sm overflow-hidden transition-colors"
                     >
                       <div className="p-3 flex items-start justify-between gap-2">
                         <div className="flex items-start gap-3 min-w-0">
@@ -739,13 +628,12 @@ export const PYQExplorer: React.FC = () => {
                           lift={-4}
                           className="flex flex-col gap-2.5 rounded-xl border border-slate-800 bg-slate-900 p-3 hover:border-blue-500/40 transition-colors"
                         >
-                          <button
-                            onClick={() => openPaper(section.year, paper)}
-                            className="block w-full text-left truncate text-sm font-semibold text-slate-100 hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded transition"
-                            title={`Open ${paper.label}`}
+                          <p
+                            className="block w-full text-left truncate text-sm font-semibold text-slate-100"
+                            title={paper.label}
                           >
                             {paper.label}
-                          </button>
+                          </p>
                           <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-400">
                             <span>{paper.count} Qs</span>
                             <span aria-hidden="true">·</span>
@@ -757,24 +645,9 @@ export const PYQExplorer: React.FC = () => {
                           <div className="flex items-center gap-1.5">
                             <AnimatedButton
                               className={rowPrimary}
-                              onClick={() => openPaper(section.year, paper)}
+                              onClick={() => runPaper(section.year, paper)}
                             >
                               Practice
-                            </AnimatedButton>
-                            <AnimatedButton
-                              className={rowAmber}
-                              onClick={() => {
-                                setSelectedYear(section.year);
-                                setSelectedShift(paper.shift ?? '');
-                                setStatsTarget(null);
-                                scrollToStream();
-                              }}
-                            >
-                              <BarChart3
-                                className="w-3.5 h-3.5"
-                                aria-hidden="true"
-                              />
-                              View in stream
                             </AnimatedButton>
                           </div>
                         </AnimatedCard>
@@ -785,247 +658,12 @@ export const PYQExplorer: React.FC = () => {
               ))}
               {yearSections.length === 0 && (
                 <div className="p-6 rounded-xl border border-slate-800 bg-slate-900 text-center text-sm text-slate-400">
-                  No papers available for this subject and exam combination
-                  yet — try another subject pill or exam.
+                  No papers available yet — year-wise papers appear here as
+                  questions sync.
                 </div>
               )}
             </section>
 
-            {/* search + year select */}
-            <div
-              ref={streamRef}
-              className="p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-2 scroll-mt-14"
-            >
-              <div className="flex flex-col lg:flex-row gap-2">
-                <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    aria-label="Search questions"
-                    placeholder="Search chapter, topic, formula..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
-                  />
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <select
-                    aria-label="Year"
-                    value={selectedYear}
-                    onChange={(e) =>
-                      setSelectedYear(
-                        e.target.value === 'All' ? 'All' : Number(e.target.value),
-                      )
-                    }
-                    className={selectCls}
-                  >
-                    <option value="All">All Years</option>
-                    {availableYears.map((yr) => (
-                      <option key={yr} value={yr}>
-                        {yr} Papers
-                      </option>
-                    ))}
-                  </select>
-                  <select
-                    aria-label="Difficulty"
-                    value={selectedDifficulty}
-                    onChange={(e) => setSelectedDifficulty(e.target.value)}
-                    className={selectCls}
-                  >
-                    <option value="All">Difficulty</option>
-                    <option value="Easy">Easy</option>
-                    <option value="Medium">Medium</option>
-                    <option value="Hard">Hard</option>
-                  </select>
-                  <button
-                    type="button"
-                    onClick={() => setMoreFilters((v) => !v)}
-                    aria-expanded={moreFilters}
-                    className={rowGhost}
-                  >
-                    {moreFilters ? 'Fewer filters' : 'More filters'}
-                  </button>
-                </div>
-              </div>
-
-              <AnimatePresence initial={false}>
-                {moreFilters && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.18 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                      <label className="text-xs text-slate-400">
-                        Chapter
-                        <select
-                          className={field}
-                          value={chapter}
-                          onChange={(e) => {
-                            setChapter(e.target.value);
-                            setTopic('');
-                          }}
-                        >
-                          <option value="">All chapters</option>
-                          {chapters.map((c) => (
-                            <option key={c}>{c}</option>
-                          ))}
-                        </select>
-                      </label>
-                      <label className="text-xs text-slate-400">
-                        Topic
-                        <select
-                          className={field}
-                          value={topic}
-                          onChange={(e) => setTopic(e.target.value)}
-                        >
-                          <option value="">All topics</option>
-                          {topics.map((t) => (
-                            <option key={t}>{t}</option>
-                          ))}
-                        </select>
-                      </label>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800">
-                <div className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700 overflow-x-auto max-w-full custom-scrollbar shrink-0">
-                  {(['All', ...SUBJECTS] as const).map((sub) => (
-                    <button
-                      key={sub}
-                      onClick={() => setSelectedSubject(sub)}
-                      aria-pressed={selectedSubject === sub}
-                      className={`px-2.5 py-1 rounded-md transition font-medium whitespace-nowrap text-xs ${
-                        selectedSubject === sub
-                          ? 'bg-blue-600 text-white font-bold'
-                          : 'text-slate-400 hover:text-slate-200'
-                      }`}
-                    >
-                      {sub}
-                    </button>
-                  ))}
-                </div>
-                <select
-                  aria-label="Exam"
-                  value={selectedExam}
-                  onChange={(e) => setSelectedExam(e.target.value)}
-                  className={selectCls}
-                >
-                  <option value="All">All Exams</option>
-                  {availableExams.map((ex) => (
-                    <option key={ex} value={ex}>
-                      {ex}
-                    </option>
-                  ))}
-                </select>
-                {selectedShift && (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedShift('')}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/40 bg-blue-500/10 px-2.5 py-1 text-[11px] font-semibold text-blue-300 hover:bg-blue-500/20 transition"
-                  >
-                    Paper: {selectedShift}
-                    <X className="w-3 h-3" aria-hidden="true" />
-                  </button>
-                )}
-                <span className="ml-auto text-xs text-blue-300 truncate">
-                  {selectedExam} → {selectedSubject} →{' '}
-                  {chapter || 'All chapters'} → {topic || 'All topics'}
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                {hasFilters && (
-                  <button
-                    type="button"
-                    onClick={clearFilters}
-                    className="text-sm text-blue-300 underline"
-                  >
-                    Clear all filters
-                  </button>
-                )}
-                <button
-                  className={button}
-                  disabled={!filteredQuestions.length}
-                  onClick={() =>
-                    runSelectionTest(
-                      Math.min(filteredQuestions.length, 200),
-                      `${chapter || selectedSubject} · ${topic || 'PYQ practice'}`,
-                    )
-                  }
-                >
-                  Test this selection (
-                  {Math.min(filteredQuestions.length, 200)} Q)
-                </button>
-                {practiceError && (
-                  <p role="alert" className="text-sm text-amber-300">
-                    {practiceError}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* question stream */}
-            {filteredQuestions.length === 0 && (
-              <div
-                role="status"
-                className="p-8 rounded-xl border border-slate-800 bg-slate-900 text-center space-y-2"
-              >
-                <BookOpen
-                  className="w-8 h-8 mx-auto text-slate-400"
-                  aria-hidden="true"
-                />
-                <h2 className="font-bold text-white">
-                  {bank.length === 0
-                    ? 'No questions available yet'
-                    : 'No questions match your filters'}
-                </h2>
-                <p className="text-sm text-slate-400">
-                  {bank.length === 0
-                    ? 'Questions will appear here when they are available. If a sync warning is shown, use its Retry action.'
-                    : 'Try a different search term or clear the filters above to see more questions.'}
-                </p>
-              </div>
-            )}
-            <div className="space-y-3">
-              {filteredQuestions
-                .slice((safePage - 1) * 20, safePage * 20)
-                .map((q, idx) => (
-                  <QuestionCard
-                    key={q.id}
-                    q={q}
-                    index={(safePage - 1) * 20 + idx + 1}
-                  />
-                ))}
-            </div>
-            {filteredQuestions.length > 0 && (
-              <nav
-                aria-label="PYQ pages"
-                className="flex items-center justify-between text-sm text-slate-300"
-              >
-                <button
-                  className={secondary}
-                  disabled={safePage === 1}
-                  onClick={() => setPage(safePage - 1)}
-                >
-                  Previous questions
-                </button>
-                <span>
-                  Page {safePage} of {maxPage}
-                </span>
-                <button
-                  className={secondary}
-                  disabled={safePage === maxPage}
-                  onClick={() => setPage(safePage + 1)}
-                >
-                  Next questions
-                </button>
-              </nav>
-            )}
           </motion.div>
         )}
       </AnimatePresence>

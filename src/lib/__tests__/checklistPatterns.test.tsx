@@ -32,22 +32,23 @@ describe('Revision schedule', () => {
     expect(screen.getByText('1 new card ready to study.')).toBeTruthy();
   });
 });
-describe('PYQ filter recovery', () => {
+describe('PYQ home directory', () => {
   it('shows a first-use state without inventing questions', () => {
     render(<PreparationProvider><PYQExplorer/></PreparationProvider>); expect(screen.getByRole('status').textContent).toContain('No questions available yet');
   });
-  it('clears search and all filters without resetting bookmarks', () => {
+  it('leads from subject cards into the chapter flow, without the old filter panel', () => {
     state.questions=[{id:'q1',questionText:'Force equals mass times acceleration',subject:'Physics',examType:'JEE Main',chapter:'Laws of Motion',topic:'Force',year:2025,difficulty:'Easy',questionType:'MCQ',options:['A','B','C','D'],tags:[]}];
     render(<PreparationProvider><PYQExplorer/></PreparationProvider>);
-    fireEvent.change(screen.getByLabelText('Search questions'),{target:{value:'unmatched'}});
-    fireEvent.change(screen.getByLabelText('Difficulty'),{target:{value:'Hard'}});
-    fireEvent.click(screen.getByRole('button',{name:'Biology'}));
-    expect(screen.getByRole('status').textContent).toContain('No questions match your filters');
-    fireEvent.click(screen.getByRole('button',{name:'Clear all filters'}));
-    expect((screen.getByLabelText('Search questions') as HTMLInputElement).value).toBe('');
-    expect((screen.getByLabelText('Difficulty') as HTMLSelectElement).value).toBe('All');
-    expect(screen.getByRole('button',{name:'All'}).getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByText(/Force equals mass/)).toBeTruthy();
+    // the redundant home filter panel + stream are gone
+    expect(screen.queryByLabelText('Search questions')).toBeNull();
+    expect(screen.queryByRole('button',{name:'Clear all filters'})).toBeNull();
+    // real subject + labelled demo subject both explorable
+    const explorers = screen.getAllByRole('button',{name:'Explore chapters'});
+    expect(explorers.length).toBeGreaterThanOrEqual(2);
+    fireEvent.click(explorers[0]);
+    expect(screen.getByLabelText('Search Physics chapters')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:/Laws of Motion/}));
+    expect(screen.getByRole('tablist',{name:'Laws of Motion sections'})).toBeTruthy();
     expect(state.toggleBookmark).not.toHaveBeenCalled();
   });
 });

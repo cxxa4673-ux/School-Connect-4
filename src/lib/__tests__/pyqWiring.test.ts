@@ -61,7 +61,7 @@ describe('PYQ buttons are all wired', () => {
     expect(src).toContain("put('reset'");
     expect(src).toContain('startPractice');
     expect(src).toContain('CustomTestBuilder');
-    expect(src).toContain('openPaper');
+    expect(src).toContain('runPaper');
   });
 
   it('question card checks answers server-side and bookmarks for real', () => {

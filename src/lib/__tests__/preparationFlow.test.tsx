@@ -262,6 +262,10 @@ describe("connected preparation workflows", () => {
         <Probe />
       </>,
     );
+    // home → subject → chapter → expanded year accordion → question card
+    fireEvent.click(screen.getAllByRole("button", { name: "Explore chapters" })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /Optics/ }));
+    fireEvent.click(screen.getByRole("button", { name: /2025/ }));
     fireEvent.change(screen.getByLabelText("Numerical answer"), {
       target: { value: "2" },
     });
