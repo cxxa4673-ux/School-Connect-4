@@ -82,9 +82,9 @@ const subjectAccent: Record<
 
 /** Compact action buttons used on directory rows. */
 const rowPrimary =
-  'shrink-0 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500 transition';
+  'shrink-0 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition';
 const rowGhost =
-  'shrink-0 flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-blue-500 hover:text-white transition';
+  'shrink-0 flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-blue-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition';
 const selectCls =
   'px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 focus:outline-none focus:border-blue-500 text-xs';
 const statChip =
@@ -94,6 +94,8 @@ interface ChapterEntry {
   name: string;
   questions: Question[];
   topics: number;
+  /** Year span present in the bank for this chapter, e.g. "2019–2025". */
+  years: string;
   stats: {
     total: number;
     attempted: number;
@@ -104,6 +106,7 @@ interface ChapterEntry {
 interface SubjectSection {
   subject: SubjectName;
   total: number;
+  attempted: number;
   chapters: ChapterEntry[];
 }
 interface PaperEntry {
@@ -471,14 +474,25 @@ export const PYQExplorer: React.FC = () => {
         byChapter.set(q.chapter, list);
       }
       const chapters: ChapterEntry[] = [...byChapter.entries()]
-        .map(([name, cqs]) => ({
-          name,
-          questions: cqs,
-          topics: new Set(cqs.map((q) => q.topic).filter(Boolean)).size,
-          stats: questionStats(cqs, events, attempts),
-        }))
+        .map(([name, cqs]) => {
+          const ys = cqs.map((q) => q.year).filter(Boolean);
+          const lo = ys.length ? Math.min(...ys) : 0;
+          const hi = ys.length ? Math.max(...ys) : 0;
+          return {
+            name,
+            questions: cqs,
+            topics: new Set(cqs.map((q) => q.topic).filter(Boolean)).size,
+            years: ys.length ? (lo === hi ? `${lo}` : `${lo}–${hi}`) : '',
+            stats: questionStats(cqs, events, attempts),
+          };
+        })
         .sort((a, b) => a.name.localeCompare(b.name));
-      sections.push({ subject, total: qs.length, chapters });
+      sections.push({
+        subject,
+        total: qs.length,
+        attempted: chapters.reduce((s, c) => s + c.stats.attempted, 0),
+        chapters,
+      });
     }
     return sections;
   }, [directoryQuestions, events, attempts]);
@@ -587,9 +601,13 @@ export const PYQExplorer: React.FC = () => {
           </span>
           <span className={statChip}>{stats.coverage}% coverage</span>
         </div>
+      </div>
 
-        {/* Browse bar: mode tabs + subject pills + exam filter */}
-        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-800">
+      {/* Sticky browse bar: mode tabs + subject pills + exam filter. Sticks to
+          the top of the scrolling <main> so the directory can be re-filtered
+          mid-scroll, ExamGoal-style. */}
+      <div className="sticky top-0 z-20 -my-1 py-2 bg-slate-950/90 backdrop-blur border-b border-slate-800">
+        <div className="flex flex-wrap items-center gap-2">
           <div
             role="tablist"
             aria-label="Browse PYQs by"
@@ -681,17 +699,20 @@ export const PYQExplorer: React.FC = () => {
                       questions
                     </p>
                   </div>
+                  <span className="ml-auto text-[11px] text-slate-400">
+                    {section.attempted}/{section.total} attempted
+                  </span>
                 </div>
                 <div className="grid gap-2.5 md:grid-cols-2">
                   {section.chapters.map((ch) => (
                     <div
                       key={ch.name}
-                      className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900 p-3 hover:border-blue-500/40 transition"
+                      className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900 p-3 hover:border-blue-500/40 hover:bg-slate-850 transition"
                     >
                       <div className="min-w-0 flex-1">
                         <button
                           onClick={() => openChapter(section.subject, ch.name)}
-                          className="block w-full text-left truncate text-sm font-semibold text-slate-100 hover:text-blue-300 transition"
+                          className="block w-full text-left truncate text-sm font-semibold text-slate-100 hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded transition"
                           title={`Open ${ch.name} questions`}
                         >
                           {ch.name}
@@ -700,6 +721,12 @@ export const PYQExplorer: React.FC = () => {
                           <span>{ch.topics} topics</span>
                           <span aria-hidden="true">·</span>
                           <span>{ch.stats.total} Qs</span>
+                          {ch.years && (
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span className="font-mono">{ch.years}</span>
+                            </>
+                          )}
                           <span aria-hidden="true">·</span>
                           {ch.stats.accuracy === null ? (
                             <span>not attempted yet</span>
@@ -779,12 +806,12 @@ export const PYQExplorer: React.FC = () => {
                   {section.papers.map((paper) => (
                     <div
                       key={paper.label}
-                      className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900 p-3 hover:border-blue-500/40 transition"
+                      className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900 p-3 hover:border-blue-500/40 hover:bg-slate-850 transition"
                     >
                       <div className="min-w-0 flex-1">
                         <button
                           onClick={() => openPaper(section.year, paper)}
-                          className="block w-full text-left truncate text-sm font-semibold text-slate-100 hover:text-blue-300 transition"
+                          className="block w-full text-left truncate text-sm font-semibold text-slate-100 hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded transition"
                           title={`Open ${paper.label}`}
                         >
                           {paper.label}
