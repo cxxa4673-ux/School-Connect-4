@@ -48,9 +48,7 @@ describe('authed API calls carry the Supabase session', () => {
   });
 
   it('PYQ check goes through authorizedFetch() with the raw-fetch pattern gone', () => {
-    // The check logic lives in the shared QuestionCard since the ExamGoal-
-    // style chapter tabs reuse the same practisable card.
-    const src = code(read('src', 'components', 'pyq', 'QuestionCard.tsx'));
+    const src = code(read('src', 'components', 'pyq', 'PYQExplorer.tsx'));
     expect(src).toMatch(/authorizedFetch\(\s*'\/api\/pyq\/check'/);
     expect(src).toContain('explainAuthFailure(res.status, data)');
     expect(src).not.toMatch(/(?<!authorized)fetch\(\s*'\/api\/pyq\/check'/);

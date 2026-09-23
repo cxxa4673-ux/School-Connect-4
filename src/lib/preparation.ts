@@ -14,18 +14,7 @@ export interface PracticeEvent {
 export interface PrepRecord {
   id: string;
   userId: string;
-  /** `session` / `reset` / `note` back the PYQ chapter flow: resumable
-   *  practice sessions, scoped progress resets and per-question notes. */
-  kind:
-    | "practice"
-    | "stages"
-    | "collection"
-    | "template"
-    | "reading"
-    | "goal"
-    | "session"
-    | "reset"
-    | "note";
+  kind: "practice" | "stages" | "collection" | "template" | "reading" | "goal";
   data: Record<string, unknown>;
   updatedAt: string;
 }

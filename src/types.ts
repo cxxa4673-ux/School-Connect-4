@@ -13,13 +13,7 @@ export type ExamType =
   | 'CBSE Class 10'
   | 'NDA / CDS';
 
-export type SubjectName =
-  | 'Physics'
-  | 'Chemistry'
-  | 'Mathematics'
-  | 'Biology'
-  /** Demo showcase subject seeded by the PYQ chapter flow (pyqEnrich). */
-  | 'Computer Science';
+export type SubjectName = 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology';
 
 /** How a parent is related to the child they link to. */
 export type ParentRelationship = 'Father' | 'Mother' | 'Guardian' | 'Sibling' | 'Other';
@@ -161,21 +155,6 @@ export interface Question {
   keyConcept?: string;
   difficulty: 'Easy' | 'Medium' | 'Hard';
   tags: string[];
-  /** ExamGoal-parity PYQ browsing (all optional — older banks simply omit
-   *  them and the UI derives sensible fallbacks): */
-  /** Unit grouping header above chapter lists, e.g. "MECHANICS". */
-  unit?: string;
-  /** Flags the chapter's "Must Do Qs" bucket (year-wise important sets). */
-  mustDo?: boolean;
-  /** Syllabus pills: default 'in'; 'out' = Out of Syllabus, 'reduced'. */
-  syllabusStatus?: 'in' | 'out' | 'reduced';
-  /** Question structure bucket for the filters sheet. */
-  structure?:
-    | 'Matching Table'
-    | 'Odd one Out'
-    | 'Table Data'
-    | 'Assertion Reason'
-    | 'Multiple Statements';
   authorId?: string; // teacher/institution who authored the question
   teacherId?: string; // legacy alias used by TeacherDashboard filters
   /** Display name of the author, mirroring Test/ResourceItem. Added with the

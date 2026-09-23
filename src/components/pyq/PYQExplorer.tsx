@@ -454,7 +454,7 @@ export const PYQExplorer: React.FC = () => {
         <div
           role="tablist"
           aria-label="PYQ sections"
-          className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700 w-fit"
+          className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700 w-fit mx-auto"
         >
           <button
             role="tab"

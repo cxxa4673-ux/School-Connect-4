@@ -3,14 +3,10 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, Bookmark } from 'lucide-react';
 
-type NcertSubject = 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology';
-const isNcertSubject = (s: string): s is NcertSubject =>
-  s === 'Physics' || s === 'Chemistry' || s === 'Mathematics' || s === 'Biology';
-
 interface NCERTChapterData {
   id: string;
   title: string;
-  subject: NcertSubject;
+  subject: 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology';
   classLevel: 'Class 12' | 'Class 11';
   aiTrapWarning: string;
   readSnippet: string;
@@ -26,7 +22,7 @@ export const NCERTHub: React.FC = () => {
   const { triggerAIQuickPrompt, launchAIFormulaSheet, ncertResources } = useApp();
 
   const [selectedClass, setSelectedClass] = useState<'Class 12' | 'Class 11'>('Class 12');
-  const [selectedSubject, setSelectedSubject] = useState<NcertSubject>('Physics');
+  const [selectedSubject, setSelectedSubject] = useState<'Physics' | 'Chemistry' | 'Mathematics' | 'Biology'>('Physics');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeReadingChapter, setActiveReadingChapter] = useState<NCERTChapterData | null>(null);
 
@@ -308,7 +304,6 @@ export const NCERTHub: React.FC = () => {
   };
 
   const fromContext: NCERTChapterData[] = (ncertResources || [])
-    .filter((r) => isNcertSubject(r.subject))
     .map((r) => {
       const numInTitle = r.chapterTitle.match(/chapter\s*(\d+)/i);
       const title = numInTitle
@@ -317,7 +312,7 @@ export const NCERTHub: React.FC = () => {
       return {
         id: r.id,
         title,
-        subject: r.subject as NcertSubject,
+        subject: r.subject,
         classLevel: r.standardClass === 'Class 11' ? ('Class 11' as const) : ('Class 12' as const),
         // The shared rows carry formulas + key points rather than an editor's
         // trap note, so surface the read time and derive an honest hint.
