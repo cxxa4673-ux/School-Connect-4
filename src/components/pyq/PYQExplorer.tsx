@@ -407,7 +407,7 @@ export const PYQExplorer: React.FC = () => {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22 }}
           >
-            <TestSeriesList />
+            <TestSeriesList context="prep" />
           </motion.div>
         ) : (
           <motion.div

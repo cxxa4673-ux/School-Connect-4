@@ -5,6 +5,7 @@ import {
   getWriteVersion,
   subscribeWriteStatus,
 } from '../../lib/writeStatus';
+import { canSelectExam } from '../../lib/trackRules';
 import { useApp } from '../../context/AppContext';
 import { canSwitchRoles } from '../../lib/config';
 import { isDevPanelEnabled } from '../../lib/devPanel';
@@ -1451,7 +1452,8 @@ export const ProfileModal: React.FC = () => {
               </div>
 
               {role === 'student' && (
-                <div className="grid grid-cols-2 gap-3">
+                <div className={canSelectExam(draft.standardClass) ? 'grid grid-cols-2 gap-3' : ''}>
+                  {canSelectExam(draft.standardClass) && (
                   <div>
                     <label htmlFor="profile-field-5" className={labelCls}>
                       Target Exam
@@ -1472,6 +1474,7 @@ export const ProfileModal: React.FC = () => {
                       ))}
                     </select>
                   </div>
+                  )}
                   <div>
                     <label htmlFor="profile-field-6" className={labelCls}>
                       Class

@@ -59,6 +59,7 @@ import {
   syncViewToUrl,
   viewFromUrl,
 } from '../lib/viewRoute';
+import { trackViewAllowed } from '../lib/trackRules';
 import { sendAIChatMessage, getWeaknessAnalysis } from '../services/aiService';
 import { validateLinkedId } from '../lib/validate';
 import {
@@ -753,7 +754,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const setCurrentView = React.useCallback(
     (view: AppView) => {
       const role = currentUser.role;
-      if (isViewAllowedForRole(view, role)) {
+      if (isViewAllowedForRole(view, role) && trackViewAllowed(view, currentUser)) {
         setCurrentViewState(view);
         // A legitimate navigation is exactly when the refusal notice has done
         // its job. (Clearing it from the correction effect instead would wipe it
@@ -2872,7 +2873,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // `AppView` has an owner and that the aliases cannot drift apart.
   useEffect(() => {
     if (!isAuthenticated || needsOnboarding) return;
-    if (!isViewAllowedForRole(currentView, currentUser.role)) {
+    if (
+      !isViewAllowedForRole(currentView, currentUser.role) ||
+      !trackViewAllowed(currentView, currentUser)
+    ) {
       // Boot / role-change path (a stale or hand-typed `?view=` the setter never
       // saw). Notice first, then the state+URL correction — and NOT via
       // `setCurrentView`, whose allowed branch would clear it in the same batch.

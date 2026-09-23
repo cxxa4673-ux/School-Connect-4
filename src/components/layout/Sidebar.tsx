@@ -2,7 +2,8 @@ import React from 'react';
 import { useApp, AppView } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { todaysGoals } from '../../lib/dailyGoals';
-import { LayoutDashboard, BookOpen, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings, Network, BarChart3, UserPlus, MessagesSquare } from 'lucide-react';
+import { LayoutDashboard, BookOpen, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings, Network, BarChart3, UserPlus, MessagesSquare, ListChecks } from 'lucide-react';
+import { seesPYQ, seesClassroomTests } from '../../lib/trackRules';
 import { avatarSrc } from '../../lib/avatar';
 import { getStorageMode } from '../../lib/config';
 import { primarySubject } from '../../lib/teacherSubject';
@@ -117,8 +118,12 @@ export const Sidebar: React.FC = () => {
     { id: 'revise', label: 'Revise & Flashcards', icon: RotateCcw, badge: dueCount > 0 ? `${dueCount} due` : 'Up to date', badgeColor: dueCount > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'mind-maps', label: 'Mind Maps', icon: Network, badge: mindMaps.length > 0 ? mindMaps.length : undefined },
     { id: 'study', label: 'Study', icon: BookOpen },
-    { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion, badge: (questions || []).length > 0 ? (questions || []).length : undefined, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
-    { id: 'test-series', label: 'Test Series & CBT Engine', icon: Timer, badge: 'CBT Mode', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
+    ...(seesPYQ(currentUser)
+      ? [{ id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion, badge: (questions || []).length > 0 ? (questions || []).length : undefined, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' } as NavItem]
+      : []),
+    ...(seesClassroomTests(currentUser)
+      ? [{ id: 'test-series', label: 'Classroom Tests', icon: Timer, badge: 'CBT Mode', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' } as NavItem]
+      : []),
     { id: 'ncert', label: 'NCERT Hub', icon: Library },
     { id: 'history', label: 'My Tests History', icon: History, badge: totalAttempts },
     { id: 'bookmarks', label: 'Bookmark Questions', icon: Bookmark, badge: totalBookmarks },
@@ -168,6 +173,7 @@ export const Sidebar: React.FC = () => {
     { id: 'teacher-doubts', label: 'Doubt Resolution Queue', icon: HelpCircle, badge: teacherDoubtBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'teacher-create-question', label: '+ Add Question / PYQ', icon: FilePlus },
     { id: 'teacher-create-test', label: '+ Compose Test', icon: Timer },
+    { id: 'test-series', label: 'Classroom Tests', icon: ListChecks, badge: 'Schedule & manage', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'teacher-marketplace', label: 'Content Marketplace', icon: ShoppingBag, badge: marketplaceBadge, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'study-groups', label: 'Study Groups', icon: Users, badge: studyGroups.length > 0 ? studyGroups.length : undefined },
     { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare, badge: forumThreads.length > 0 ? forumThreads.length : undefined },
@@ -182,6 +188,7 @@ export const Sidebar: React.FC = () => {
     { id: 'institution-faculty', label: 'Faculty Showcase', icon: GraduationCap, badge: institutionTeacherBadge, badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
     { id: 'institution-tests', label: 'Campus CBT Exams & Ranks', icon: Award, badge: 'Sync', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'institution-settings', label: 'Exams & Classes', icon: Settings, badge: 'Edit', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
+    { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion, badge: 'Exam prep', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
   ];
 

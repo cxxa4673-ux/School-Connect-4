@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Users, Plus, CircleCheck as CheckCircle2, Star, Award, CircleAlert as AlertCircle, Settings, History, Building2, Search } from 'lucide-react';
 import { validateLinkedId } from '../../lib/validate';
+import { seesClassroomTests } from '../../lib/trackRules';
 import { STUDENT_PARENT_DIRECTORY, CLASSMATE_DIRECTORY } from '../../data/mockData';
 import { isDemoUser } from '../../lib/userScope';
 import { avatarSrc } from '../../lib/avatar';
@@ -1108,13 +1109,15 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
                 tests are authored. It used to read "+ Schedule Institute Test"
                 and then dump the admin on a platform-wide screen with no way
                 back to the campus report. */}
-            <AnimatedButton
-              onClick={() => setCurrentView('test-series')}
-              title="Opens the Test Series — publish the test there and it appears in this campus report"
-              className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold"
-            >
-              + Open Test Series
-            </AnimatedButton>
+            {seesClassroomTests(currentUser) && (
+              <AnimatedButton
+                onClick={() => setCurrentView('test-series')}
+                title="Opens the Test Series — publish the test there and it appears in this campus report"
+                className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold"
+              >
+                + Open Test Series
+              </AnimatedButton>
+            )}
           </div>
 
           {pendingDeleteTest && (

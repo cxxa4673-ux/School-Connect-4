@@ -68,9 +68,11 @@ describe('canRoleView — who may render what', () => {
   });
 
   it('keeps the links each portal actually renders reachable for its own role', () => {
-    // InstitutionDashboard links 'history' and 'test-series' directly.
+    // Admins live on the independent side: PYQ + scorecards yes, the school's
+    // Classroom Tests no (teachers author and schedule those now).
     expect(canRoleView('institution_admin', 'history')).toBe(true);
-    expect(canRoleView('institution_admin', 'test-series')).toBe(true);
+    expect(canRoleView('institution_admin', 'pyq')).toBe(true);
+    expect(canRoleView('institution_admin', 'test-series')).toBe(false);
     expect(canRoleView('institution_admin', 'institution-settings')).toBe(true);
     expect(canRoleView('institution_admin', 'student-marketplace')).toBe(false);
     // A teacher answering a doubt opens the test screens.

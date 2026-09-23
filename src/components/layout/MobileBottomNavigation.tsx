@@ -83,7 +83,7 @@ export const MobileBottomNavigation: React.FC = () => {
           for admins the tab now opens their Tests workspace and says so. */}
       <button
         id="mobile-nav-study-tab"
-        onClick={() => setCurrentView(currentUser.role === 'student' ? 'pyq' : currentUser.role === 'institution_admin' ? 'institution-tests' : 'syllabus')}
+        onClick={() => setCurrentView(currentUser.role === 'student' ? (currentUser.targetExam ? 'pyq' : 'syllabus') : currentUser.role === 'institution_admin' ? 'pyq' : 'syllabus')}
         className={`flex flex-col items-center justify-center py-1 px-2 rounded-2xl transition-all duration-200 min-w-[56px] min-h-[44px] active:scale-95 relative cursor-pointer ${
           isStudyActive
             ? 'text-cyan-400 font-bold'

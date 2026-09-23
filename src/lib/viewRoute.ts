@@ -111,7 +111,11 @@ export const VIEW_ROLES: Record<UserRole, AppView[]> = {
   institution_admin: [
     'institution-portal', 'institution-batches', 'institution-students',
     'institution-faculty', 'institution-tests', 'institution-settings',
-    ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, 'ai-tools',
+    // Admins live on the independent-candidate side: PYQ yes, Classroom
+    // Tests (the school's scheduled series) no. Scorecards + engine stay so
+    // their own practice attempts still open.
+    'pyq', 'history', 'test-result', 'cbt-engine', 'cbt-live',
+    ...SOCIAL_VIEWS, ...LEGAL_VIEWS, 'ai-tools',
   ],
 };
 

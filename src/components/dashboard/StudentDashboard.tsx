@@ -248,6 +248,62 @@ export const StudentDashboard: React.FC = () => {
     // ✨ Animation: page load — fade in + slide up (0.5s)
     <PageLoadFade>
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
+      {/* Aaj ka test — the student's next classroom test, top of dashboard */}
+      {currentUser.role === 'student' && currentUser.institutionId && (() => {
+        const mine = tests.filter(
+          (t) =>
+            !t.id.startsWith('practice_') &&
+            t.institutionId === currentUser.institutionId,
+        );
+        const now = Date.now();
+        const byDate = (a: { scheduledAt?: string }, b: { scheduledAt?: string }) =>
+          (a.scheduledAt || '').localeCompare(b.scheduledAt || '');
+        const today = mine
+          .filter(
+            (t) =>
+              t.scheduledAt &&
+              new Date(t.scheduledAt).toDateString() ===
+                new Date().toDateString(),
+          )
+          .sort(byDate)[0];
+        const next = mine
+          .filter((t) => t.scheduledAt && Date.parse(t.scheduledAt) > now)
+          .sort(byDate)[0];
+        const pick = today || next;
+        if (!pick) return null;
+        return (
+          <button
+            onClick={() => setCurrentView('test-series')}
+            className="w-full text-left p-3 rounded-xl border border-blue-500/40 bg-blue-950/40 hover:bg-blue-950/60 transition flex flex-wrap items-center gap-x-3 gap-y-1"
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-300">
+              <Calendar className="w-4 h-4" aria-hidden="true" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[11px] font-bold uppercase tracking-wider text-blue-300">
+                {today ? 'Aaj ka test' : 'Agla test'}
+              </span>
+              <span className="block text-sm font-bold text-white truncate">
+                {pick.title}
+              </span>
+              <span className="block text-[11px] text-slate-400">
+                {pick.scheduledAt
+                  ? new Date(pick.scheduledAt).toLocaleString([], {
+                      day: 'numeric',
+                      month: 'short',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })
+                  : ''}{' '}
+                · {pick.durationMinutes} min
+              </span>
+            </span>
+            <span className="flex items-center gap-1 text-xs font-semibold text-blue-300">
+              Open <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </span>
+          </button>
+        );
+      })()}
       {/* Parent link requests — student accepts/rejects before parent sees data */}
       {currentUser.incomingChildRequests && currentUser.incomingChildRequests.length > 0 && (
         <div className="p-4 rounded-xl bg-amber-950/40 border border-amber-500/40 space-y-3">

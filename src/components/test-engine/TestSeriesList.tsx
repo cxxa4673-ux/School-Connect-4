@@ -6,7 +6,10 @@ import { Play, Search } from 'lucide-react';
 // ✨ Animation: page fade, spring buttons, lift cards, stagger list
 import { PageLoadFade, AnimatedButton, AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 
-export const TestSeriesList: React.FC = () => {
+export const TestSeriesList: React.FC<{
+  /** 'classroom' = school-side scheduled tests; 'prep' = independent exam prep. */
+  context?: 'classroom' | 'prep';
+}> = ({ context = 'classroom' }) => {
   const { tests, startCBTTest, currentUser, currentExam, setCurrentView } = useApp();
   // NH4: a parent can open this screen via URL even though it is not in the
   // sidebar — the old Start buttons silently bounced back to the dashboard.
@@ -34,12 +37,14 @@ export const TestSeriesList: React.FC = () => {
         <div>
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
-              Test Series & CBT Engine
+              {context === 'prep' ? 'Mock Tests & Series' : 'Classroom Tests'}
             </span>
             <span className="text-xs text-slate-400 font-mono">Authentic NTA CBT Interface</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
-            Standard Mock Tests & AI Boosters
+            {context === 'prep'
+              ? 'Standard Mock Tests & AI Boosters'
+              : "Your school's tests, series & CBT engine"}
           </h1>
           <p className="text-xs text-slate-300">
             Real-time timer countdowns, negative marking simulation (+4 / -1), and instant AI weakness diagnosis.
@@ -87,7 +92,7 @@ export const TestSeriesList: React.FC = () => {
         </div>
       )}
 
-      <CustomTestBuilder />
+      {context === 'prep' && <CustomTestBuilder />}
       <StructuredSeries />
       {/* Filter & Search Bar */}
       <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3">

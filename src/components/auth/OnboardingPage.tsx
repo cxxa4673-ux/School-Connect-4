@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { UserRole, ExamType, SubjectName, Institution } from '../../types';
 import { validateLinkedId } from '../../lib/validate';
+import { canSelectExam } from '../../lib/trackRules';
 import {
   GraduationCap,
   Users,
@@ -37,6 +38,9 @@ export const OnboardingPage: React.FC = () => {
   const [role, setRole] = useState<UserRole>('student');
   const [targetExam, setTargetExam] = useState<ExamType>('JEE Main');
   const [standardClass, setStandardClass] = useState('Class 12');
+  // Exam track is for Class 9-12 + Dropper only; younger students never see
+  // the target-exam field (trackRules.canSelectExam).
+  const examEligible = canSelectExam(standardClass);
   const [name, setName] = useState(currentUser.name || '');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -167,7 +171,8 @@ export const OnboardingPage: React.FC = () => {
     setTimeout(() => {
       completeOnboarding({
         role,
-        targetExam: role === 'student' ? targetExam : undefined,
+        targetExam:
+          role === 'student' && examEligible ? targetExam : undefined,
         standardClass: role === 'student' ? standardClass : undefined,
         name: name.trim(),
         subject: role === 'teacher' ? teacherSubject : undefined,
@@ -202,7 +207,8 @@ export const OnboardingPage: React.FC = () => {
   const classOptions = React.useMemo(() => {
     if (currentUser.accountType === 'institution') return classes;
     const extras = classes.filter((c) => !CLASS_6_TO_12.includes(c));
-    return [...CLASS_6_TO_12, ...extras];
+    const withDropper = extras.includes('Dropper') ? extras : [...extras, 'Dropper'];
+    return [...CLASS_6_TO_12, ...withDropper];
   }, [classes, currentUser.accountType]);
 
   const inputCls =
@@ -349,7 +355,8 @@ export const OnboardingPage: React.FC = () => {
           {step === 2 && (
             <>
               {role === 'student' && (
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className={examEligible ? 'grid grid-cols-2 gap-2.5' : ''}>
+                  {examEligible && (
                   <div>
                     <label
                       htmlFor="onboarding-field-2"
@@ -369,7 +376,11 @@ export const OnboardingPage: React.FC = () => {
                         </option>
                       ))}
                     </select>
+                    <p className="mt-1 text-[11px] text-slate-500">
+                      Exam prep (PYQ) isi exam ke liye khulega.
+                    </p>
                   </div>
+                  )}
                   <div>
                     <label
                       htmlFor="onboarding-field-3"
@@ -629,10 +640,12 @@ export const OnboardingPage: React.FC = () => {
               </div>
               {role === 'student' && (
                 <>
+                  {examEligible && (
                   <div className="flex justify-between">
                     <span className="text-slate-400">Target Exam</span>
                     <span className="text-white">{targetExam}</span>
                   </div>
+                  )}
                   <div className="flex justify-between">
                     <span className="text-slate-400">Class</span>
                     <span className="text-white">{standardClass}</span>
