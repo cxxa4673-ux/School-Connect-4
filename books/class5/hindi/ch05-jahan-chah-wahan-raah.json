@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 5,
+  "chapterTitle": "Jahan Chah Wahan Raah (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Jahan Chah Wahan Raah (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Jahan Chah Wahan Raah (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Jahan chah wahan raah\" - jahan ichchha, wahan rasta."
+  },
+  {
+   "type": "p",
+   "text": "Ichchha (will power) se mushkil kaam bhi aasaan."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka patra apne sapne poore karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Rukawat (obstacle) aaye to himmat nahi khoni."
+  },
+  {
+   "type": "p",
+   "text": "Mehnat aur prayas ka phal mitha hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Doosron ki madad aur sahayata (support) bhi milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka sandesh: sankalp (determination) ki shakti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Chah",
+     "ichchha"
+    ],
+    [
+     "Raah",
+     "rasta"
+    ],
+    [
+     "Sankalp",
+     "drida nishchay"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Jahan chah wahan raah\" ka matlab?",
+    "Rukawat kaise paar ki?",
+    "Kahani se seekh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dream board",
+   "text": "Apne 3 sapne likho aur unka pehla kadam."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chah",
+    "raah",
+    "sankalp",
+    "mehnat",
+    "sapna"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"Chah\" ka matlab?",
+       "options": [
+        "ichchha",
+        "darr",
+        "krodh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rukawat aane par kya karna?",
+       "options": [
+        "himmat rakhna",
+        "ro dena",
+        "chhod dena"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sankalp ka matlab?",
+       "options": [
+        "drida nishchay",
+        "lalach",
+        "aalam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Raah ka matlab likho.",
+       "a": "Rasta."
+      },
+      {
+       "q": "Mehnat ka phal kaisa?",
+       "a": "Mitha."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: \"Jahan chah wahan raah\" - jahan ichchha, wahan rasta. Ichchha (will power) se mushkil kaam bhi aasaan."
+      },
+      {
+       "q": "Apna ek sapna likho aur usse paane ka plan.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek kaam jo tumne mushkil se kiya - 5 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: apne shabdon me seekh likho - answer strong lagega."
+  }
+ ]
+}

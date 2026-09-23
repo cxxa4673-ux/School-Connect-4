@@ -1,0 +1,30 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Sanskrit",
+  "tagline": "Class 7 Sanskrit (Deepakam 7 inspired) - 12 paath + vyakaran aur anuvad, saral bhasha me",
+  "level": "middle",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class7/sanskrit/ch01-vande-bharatamataram.json",
+  "/home/user/School-Connect-4/books/class7/sanskrit/ch02-subhashitarasam.json",
+  "/home/user/School-Connect-4/books/class7/sanskrit/ch03-mitraya-namah.json",
+  "/home/user/School-Connect-4/books/class7/sanskrit/ch04-drakshaphalam.json",
+  "/home/user/School-Connect-4/books/class7/sanskrit/ch05-seva-hi-paramo-dharmah.json",
+  "/home/user/School-Connect-4/books/class7/sanskrit/ch06-shlokantyakshari.json",
+  "/home/user/School-Connect-4/books/class7/sanskrit/ch07-ishavasyam-idam-sarvam.json",
+  "/home/user/School-Connect-4/books/class7/sanskrit/ch08-hitam-manohari-vachah.json",
+  "/home/user/School-Connect-4/books/class7/sanskrit/ch09-annad-bhavanti-bhutani.json",
+  "/home/user/School-Connect-4/books/class7/sanskrit/ch10-dashamah-kah.json",
+  "/home/user/School-Connect-4/books/class7/sanskrit/ch11-andaman-dvipah.json",
+  "/home/user/School-Connect-4/books/class7/sanskrit/ch12-pannadhaya.json",
+  "/home/user/School-Connect-4/books/class7/sanskrit/ch13-varnochcharana.json",
+  "/home/user/School-Connect-4/books/class7/sanskrit/ch14-shabdarupa.json",
+  "/home/user/School-Connect-4/books/class7/sanskrit/ch15-anuvad-abhyas.json"
+ ],
+ "coverArt": "books/assets/school-extra-cover.jpg",
+ "howToUse": "Shabd zor se bolo, arth likho, phir vakya aur anuvad ka abhyas karo."
+}

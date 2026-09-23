@@ -1,0 +1,216 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 10,
+  "chapterTitle": "Circles",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Circles",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sparsh rekha, sparsh bindu aur tangent ke gun."
+  },
+  {
+   "type": "p",
+   "text": "Vritt (circle) ke saath rekha ke sambandh: chhedne wali (secant) aur sparsh karne wali (tangent)."
+  },
+  {
+   "type": "p",
+   "text": "Sparsh rekha (tangent) vritt ko ek hi bindu par chhooti hai - sparsh bindu (point of contact)."
+  },
+  {
+   "type": "p",
+   "text": "Pramey: tangent sparsh bindu par trijya ke lambavat (perpendicular) hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Do tangent bahari bindu se barabar lambai ke hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Pramey (do tangent): bahari bindu se khinche do tangent ki lambaiyaan barabar hoti hain - isse kaee sawaal bante hain."
+  },
+  {
+   "type": "p",
+   "text": "Kon aur tangent: tangent aur chord ke beech ka kona, viprit chhap (alternate segment) ke kone ke barabar."
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: pramey ke proof, do tangent wale sawaal, aur trijya-tangent ke sambandh."
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Vritt, trijya, sparsh rekha aur sparsh bindu."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pad",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Trijya (r)",
+     "kendra se doori"
+    ],
+    [
+     "Sparsh rekha",
+     "ek bindu par chhooti rekha"
+    ],
+    [
+     "Jya (chord)",
+     "do bindu ko jodne wali rekha"
+    ],
+    [
+     "Vyas",
+     "2r"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tangent aur secant me kya farak hai?",
+    "Sparsh bindu par trijya ka kona kitna?",
+    "Bahari bindu se do tangents barabar hote hain - kya sahi?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tangent banao",
+   "text": "Ek glass ki thali (circle) rakho aur scale se aisi rekha banao jo ek hi bindu chhue. Phir do tangents ka diagram banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vritt",
+    "sparsh rekha",
+    "sparsh bindu",
+    "trijya",
+    "jya"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Tangent sparsh bindu par trijya se?",
+       "options": [
+        "lambavat",
+        "samantar",
+        "45°"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vyas = ?",
+       "options": [
+        "2r",
+        "r/2",
+        "4r"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bahari bindu se tangents?",
+       "options": [
+        "barabar",
+        "alag",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Secant vritt ko kitne bindu par kaatti?",
+       "options": [
+        "2",
+        "1",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tangent kitne bindu chhooti hai?",
+       "options": [
+        "1",
+        "2",
+        "0"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Teen tangent wale chaturbhuj ka kya naam hai?",
+       "a": "Sparsh chaturbhuj (tangential quadrilateral)."
+      },
+      {
+       "q": "Tangent ki lambai 5 cm aur r = 12 cm - bahari bindu ki doori?",
+       "a": "sqrt(25+144) = 13 cm."
+      },
+      {
+       "q": "Kya tangent chord ke samantar ho sakta hai?",
+       "a": "Haan - sparsh bindu par."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Pramey: sparsh bindu par trijya tangent ke lambavat hoti hai - praman likho.",
+       "a": "Agar lambavat nahi hoti to tangent vritt ko doosre bindu par bhi chhuti - jo asambhav hai."
+      },
+      {
+       "q": "Do tangent bahari bindu P se khinche hain - dono ki lambai barabar hai, sabit karo.",
+       "a": "Dono triangle (POQ, POR) me OP saman, OQ = OR = r, kona 90° - RHS se congruent -> PA = PB."
+      },
+      {
+       "q": "Vritt ke bahari bindu se 8 cm door, tangent ki lambai 6 cm - trijya nikaalo.",
+       "a": "r^2 = 64 - 36 = 28 -> r = 2sqrt7 lagbhag 5.3 cm."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Chaar tangents se bana chaturbhuj ABCD - sidh karo AB + CD = BC + DA.",
+       "a": "Barabar tangent lambaaiyon se jodne/ghatane par sambandh milta hai."
+      },
+      {
+       "q": "Kyun cycle ke pahiye me tangent ki soch zaroori hai? 4 line likho.",
+       "a": "Sadak aur pahiya ek bindu par chhoote hain - isliye tangent gaadi ki gati ki disha deta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: circle ke pramey proof me \"diya hua - banana - sidh karna\" ka format likho."
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Social Science",
+  "chapterNo": 10,
+  "chapterTitle": "A Journey Through Indian Architecture",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "A Journey Through Indian Architecture",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Pathar me likhi kahani - mandir se mahal tak!"
+  },
+  {
+   "type": "p",
+   "text": "Bharatiya architecture me sthapatya (architecture) ka itihaas chhupa hai - prachin, madhyakaalin aur aadhunik daur."
+  },
+  {
+   "type": "p",
+   "text": "Prachin: Mohenjodaro ke snanagar aur kaun, Sanchi ka stup, Mahabalipuram ke rath mandir, Ellora-Ajanta ki gufaayein."
+  },
+  {
+   "type": "p",
+   "text": "Mandir shaili: nagara (uttar - shikhra upar), dravida (dakshin - gopuram), aur vesara (donon ka mishran)."
+  },
+  {
+   "type": "p",
+   "text": "Madhyakaalin: Qutab Minar (indo-islamic), Taj Mahal (safed sangmarmar, Mughal), Fatehpur Sikri, Charminar."
+  },
+  {
+   "type": "p",
+   "text": "Aadhunik: Lutyens ka New Delhi, Parliament House, aur aaj ke \"green buildings\"."
+  },
+  {
+   "type": "p",
+   "text": "Architecture sirf imarat nahi - samay, mausam, dharm, samaj aur takneek ki kahani."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ke 43 UNESCO World Heritage sites (jaise Taj, Konark, Hampi) - inki raksha hamari zimmedari."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shaili",
+    "Khaas chinh",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Nagara",
+     "shikhra, mandap",
+     "Khajuraho"
+    ],
+    [
+     "Dravida",
+     "gopuram, prahar",
+     "Brihadeeswarar"
+    ],
+    [
+     "Indo-Islamic",
+     "gumbad, minaar",
+     "Qutab Minar"
+    ],
+    [
+     "Mughal",
+     "char bagh, mehrab",
+     "Taj Mahal"
+    ]
+   ],
+   "widths": [
+    160,
+    160,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nagara aur dravida shaili me kya farak hai?",
+    "Taj Mahal kis daur ka hai?",
+    "UNESCO kya karta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Build a monument",
+   "text": "Kagaz-pen/dabbe se kisi ek monument ka model banao (Taj, stup ya mandir). Photo lene ke baad likho uski 3 khaas baat."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sthapatya",
+    "nagara",
+    "dravida",
+    "indo-islamic",
+    "UNESCO"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Shikhra kis shaili me?",
+       "options": [
+        "nagara",
+        "dravida",
+        "vesara"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Taj Mahal kisne banwaya?",
+       "options": [
+        "Shah Jahan",
+        "Akbar",
+        "Qutbuddin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Konark kis cheez ke liye prasiddh?",
+       "options": [
+        "Surya mandir",
+        "kila",
+        "gumbad"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Gopuram kya hai?",
+       "a": "Dravida mandir ka dwar-mahaakash."
+      },
+      {
+       "q": "Sanchi ka stup kis liye hai?",
+       "a": "Buddh se juda smarak."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne sheher ki ek purani imarat ke bare me 5 line likho.",
+       "a": "Apne shabdon me likho: Bharatiya architecture me sthapatya (architecture) ka itihaas chhupa hai - prachin, madhyakaalin aur aadhunik daur. Prachin: Mohenjodaro ke snanagar aur kaun, Sanchi ka stup, Mahabalipuram ke rath mandir, Ellora-Ajanta ki gufaayein."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Imarat hi nahi, unke peeche ki soch ko samjho."
+  }
+ ]
+}

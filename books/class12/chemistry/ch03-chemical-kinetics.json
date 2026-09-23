@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 3,
+  "chapterTitle": "Chemical Kinetics",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Chemical Kinetics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chemical Kinetics - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik gatiki (kinetics) - reaction ki chaal (rate) ka adhyayan."
+  },
+  {
+   "type": "p",
+   "text": "Rate = k [A]^x [B]^y; k = rate constant; x + y = order."
+  },
+  {
+   "type": "p",
+   "text": "Order aur molecularity me farak."
+  },
+  {
+   "type": "p",
+   "text": "Rate ko prabhavit karte hain: sadrata, taap, surface area, aur catalyst."
+  },
+  {
+   "type": "p",
+   "text": "Shunya order reaction: rate = k (sadhra se swatantra)."
+  },
+  {
+   "type": "p",
+   "text": "Pratham order: k = (2.303/t) log (a / (a - x)); half-life t1/2 = 0.693/k."
+  },
+  {
+   "type": "p",
+   "text": "Arrhenius samikaran: k = A e^(-Ea/RT); log (k2/k1) = Ea/2.303R (1/T1 - 1/T2)."
+  },
+  {
+   "type": "p",
+   "text": "Ashkit (activation) urja - Ea kam karne me catalyst ki bhumika."
+  },
+  {
+   "type": "p",
+   "text": "Sanpatti siddhant (collision theory) - sabhi takraav se reaction nahi hota."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Order",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Zero",
+     "k = x/t"
+    ],
+    [
+     "First",
+     "k = (2.303/t) log(a/(a-x))"
+    ],
+    [
+     "Half life (first)",
+     "0.693/k"
+    ],
+    [
+     "Arrhenius",
+     "k = A e^(-Ea/RT)"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rate constant kya hai?",
+    "Pratham order ka half-life?",
+    "Arrhenius samikaran likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rate race",
+   "text": "Garam aur thande paani me cheeni ka ghol banau - kaunsi jaldi gholi? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chemical kinetics"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pratham order ka t1/2?",
+       "options": [
+        "0.693/k",
+        "k/0.693",
+        "2k"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rate ka unit zero order me?",
+       "options": [
+        "mol L-1 s-1",
+        "s-1",
+        "mol"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ea ka matlab?",
+       "options": [
+        "activation urja",
+        "energy absorbed",
+        "electrode"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Arrhenius me k?",
+       "options": [
+        "A e^(-Ea/RT)",
+        "A + Ea",
+        "RT/Ea"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Taap badhne par rate?",
+       "options": [
+        "badhta",
+        "ghatta",
+        "same"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Order aur molecularity me farak.",
+       "a": "Order prabandh (experimental), molecularity ganit."
+      },
+      {
+       "q": "Catalyst rate kaise badhata hai?",
+       "a": "Ea kam karta hai."
+      },
+      {
+       "q": "Rate ka matlab likho.",
+       "a": "Ekank samay me sadrata ka parivartan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Pratham order, k = 0.02 /s - half life nikaalo.",
+       "a": "t1/2 = 0.693/0.02 = 34.65 s."
+      },
+      {
+       "q": "Arrhenius se Ea nikaalo jab taap 300 se 310 K, rate double.",
+       "a": "Ea = lagbhag 53 kJ/mol."
+      },
+      {
+       "q": "Taap 10 K badhne par rate lagbhag double kyun? 5 line.",
+       "a": "Takraav badhte hain, Ea paar karne wale anu badhte hain."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Fridge me khaana kyun rakhate hain - 4 line.",
+       "a": "Rate dheemi hoti hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: first order ke numerical aur Arrhenius - har saal aate hain."
+  }
+ ]
+}

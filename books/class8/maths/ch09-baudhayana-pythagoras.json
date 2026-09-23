@@ -1,0 +1,174 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Mathematics",
+  "chapterNo": 9,
+  "chapterTitle": "The Baudhayana-Pythagoras Theorem",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "The Baudhayana-Pythagoras Theorem",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Samkon triangle ka sabse bada niyam - jiski khoj Bharat me hui!"
+  },
+  {
+   "type": "p",
+   "text": "Baudhayana Shulbasutra me samkon triangle ka niyam likha hua hai - Pythagoras se lagbhag 300 saal pehle."
+  },
+  {
+   "type": "p",
+   "text": "Niyam: samkon triangle me (karn)^2 = (aadhaar)^2 + (lamb)^2."
+  },
+  {
+   "type": "p",
+   "text": "Jaise 3, 4, 5 ka triangle samkon hota hai: 9 + 16 = 25."
+  },
+  {
+   "type": "p",
+   "text": "Karn (hypotenuse) hamesha sabse badi bhuja hoti hai, samkon ke saamne."
+  },
+  {
+   "type": "p",
+   "text": "Pythagorean triplets: 3-4-5, 5-12-13, 8-15-17, 7-24-25."
+  },
+  {
+   "type": "p",
+   "text": "Is niyam se doori bhi nikaal sakte hain - nakshe par ya khule maidan me."
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Samkon triangle: aadhaar, lamb aur karn."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhuja a",
+    "Bhuja b",
+    "Karn c"
+   ],
+   "rows": [
+    [
+     "3",
+     "4",
+     "5"
+    ],
+    [
+     "5",
+     "12",
+     "13"
+    ],
+    [
+     "8",
+     "15",
+     "17"
+    ],
+    [
+     "7",
+     "24",
+     "25"
+    ]
+   ],
+   "widths": [
+    150,
+    150,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Niyam likho.",
+    "6, 8, ? - karn kitna hoga?",
+    "Karn samkon ke saamne kyun hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rope trick",
+   "text": "Ek 12 m rassi lo aur 3-4-5 ke naapon par gaanth lagao - 90° ka kona ban jayega. Khet me aazmao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "Baudhayana",
+    "karn (hypotenuse)",
+    "samkon (right angle)",
+    "triplet"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "6, 8 ka karn?",
+       "options": [
+        "10",
+        "12",
+        "14"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "9, 12 ka karn?",
+       "options": [
+        "15",
+        "16",
+        "13"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Niyam kaun se sambandh me hai?",
+       "options": [
+        "karn^2 = a^2 + b^2",
+        "a + b = c",
+        "a x b = c"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "5, 12 ke saath kaun sa triplet banta hai?",
+       "a": "13."
+      },
+      {
+       "q": "Ek samkon triangle me aadhaar 9, lamb 40 ho to karn?",
+       "a": "41."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek seedhi 13 m lambi hai aur deewar se 5 m door hai. Deewar ki unchai batao.",
+       "a": "varg-mool(169 - 25) = 12 m."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bharat ki khoj ko bhoolna nahi - Baudhayana-Pythagoras niyam."
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 15,
+  "chapterTitle": "Making Pots",
+  "level": "primary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Making Pots",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mitti se ghada, matka aur kulhad - kumhar ke haath ka kamaal!"
+  },
+  {
+   "type": "p",
+   "text": "Kumhar (potter) mitti ko paani se gundh kar chak par rakhta hai aur ghumakar bartan banata hai. Phir unhe aanch me pakata hai (aavon me)."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mitti ko gundhna - paani ke saath.",
+    "Chak par ghumana - haath se shape dena.",
+    "Sukhana - dhoop me.",
+    "Aavon me pakana - mazboot banane ke liye."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kumhar kis cheez se bartan banata hai?",
+    "Matka kis kaam aata hai?",
+    "Plastic ke bartan aur mitti ke bartan me kya farak hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mitti ki kala",
+   "text": "Geeli mitti ya aata le kar chhota kulhad banao. Sukhne do. Likho kaun-kaun se kadam kiye."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kumhar (potter)",
+    "chak (wheel)",
+    "mitti (clay)",
+    "aavon (kiln)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kumhar kya banata hai?",
+       "options": [
+        "bartan",
+        "kapde",
+        "khana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Matka kis kaam aata hai?",
+       "options": [
+        "paani thanda rakhna",
+        "khana pakana",
+        "kapde dhona"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bartan ko pakka karne ke liye kya karte hain?",
+       "options": [
+        "aavon me pakate hain",
+        "paani me rakhte hain",
+        "rang dete hain"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Mitti ke bartan ki ek achhi baat batao.",
+       "a": "Paani thanda rakhte hain aur sehat ke liye achhe hain."
+      },
+      {
+       "q": "Mitti kahan se aati hai?",
+       "a": "Zameen/khet se."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kumhar ke kaam ka varnan 4 line me likho.",
+       "a": "Apne shabdon me likho: Kumhar (potter) mitti ko paani se gundh kar chak par rakhta hai aur ghumakar bartan banata hai. Phir unhe aanch me pakata hai (aavon me)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Mitti ke bartan bina bijli ke sabzi taaza aur paani thanda rakhte hain."
+  }
+ ]
+}

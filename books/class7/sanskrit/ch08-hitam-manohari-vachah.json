@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Sanskrit",
+  "chapterNo": 8,
+  "chapterTitle": "Hitam Manohari Cha Durlabham Vachah (Vani)",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Hitam Manohari Cha Durlabham Vachah (Vani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hitam Manohari Cha Durlabham Vachah (Vani) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Hitam manohari cha durlabham vachah\" - hit aur priya vani durlabh hai."
+  },
+  {
+   "type": "p",
+   "text": "Sach bolna aur mitha bolna - dono kathin."
+  },
+  {
+   "type": "p",
+   "text": "Vani (speech) me sanyam rakho."
+  },
+  {
+   "type": "p",
+   "text": "Shabd - hitam (hita wali), manohari (man ko harne wali)."
+  },
+  {
+   "type": "p",
+   "text": "Katu (kadwi) vani se rishte toot jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: vani, satya aur vinamrata."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "hitam",
+     "hita wala"
+    ],
+    [
+     "manohari",
+     "man bhaana wala"
+    ],
+    [
+     "vachah",
+     "vachan"
+    ],
+    [
+     "durlabham",
+     "dushprapt"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kaisi vani durlabh hai?",
+    "\"Manohari\" ka arth?",
+    "Katu vani se kya hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sweet speech",
+   "text": "Ek din mitha bolne ka sankalp likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "hitam",
+    "manohari",
+    "vachah",
+    "durlabham"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "hitam ka matlab kya hai?",
+       "options": [
+        "hitam - hita wala",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me kriya (verb) kaun hoti hai?",
+       "options": [
+        "\"Hitam manohari cha durlabham vachah\" - hit aur priya vani...",
+        "sangya",
+        "sarvanam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Hitam manohari cha durlabham vachah\" - hit aur priya vani durlabh hai. Sach bolna aur mitha bolna - dono kathin."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Hitam manohari cha durlabham vachah\" - hit aur priya vani durlabh hai. Sach bolna aur mitha bolna - dono kathin."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5-6 line me likho.",
+       "a": "Saar: \"Hitam manohari cha durlabham vachah\" - hit aur priya vani durlabh hai. Sach bolna aur mitha bolna - dono kathin."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Hitam manohari cha durlabham vachah\" - hit aur priya vani durlabh hai. Sach bolna aur mitha bolna - dono kathin."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: din me ek baar mithi vani ka abhyas karo."
+  }
+ ]
+}

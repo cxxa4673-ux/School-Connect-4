@@ -1,0 +1,186 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 19,
+  "chapterTitle": "Sectors of the Indian Economy",
+  "level": "senior"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "Sectors of the Indian Economy",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part D - Economics"
+  },
+  {
+   "type": "p",
+   "text": "Arthavyavastha ke 3 kshetra: prathmik (kheti, khanan), dvitiyak (udyog) aur tritiyak (seva - bank, school, dukaana)."
+  },
+  {
+   "type": "p",
+   "text": "Prathmik me pratyaksh prakriti se kaam; dvitiyak me kachcha maal tayyar banana; tritiyak me seva."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me ab bhi sabse zyada log kheti me kaam karte hain (prathmik kshetra)."
+  },
+  {
+   "type": "p",
+   "text": "GDP me sabse bada hissa tritiyak kshetra ka hai - par wahan kaam kam logon ko milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Aspashth (unorganised) kshetra me log kam tankhwah, bina suraksha ke kaam karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Rojgar badhane ke liye manufacturing aur chhoti udyog ko badhana zaroori hai."
+  },
+  {
+   "type": "p",
+   "text": "MGNREGA (2005) gaon me 100 din ka rozgaar deti hai."
+  },
+  {
+   "type": "p",
+   "text": "Saksharta aur kaushal (skill) se log aage badh sakte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Udaharan",
+    "GDP me"
+   ],
+   "rows": [
+    [
+     "Prathmik",
+     "kheti, machhli",
+     "kam"
+    ],
+    [
+     "Dvitiyak",
+     "kapda, gadi",
+     "medium"
+    ],
+    [
+     "Tritiyak",
+     "bank, IT, school",
+     "sabse zyada"
+    ]
+   ],
+   "widths": [
+    130,
+    180,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Teen kshetra ke naam likho.",
+    "Tritiyak kshetra me kya aata hai?",
+    "MGNREGA kya deti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Job survey",
+   "text": "Apne ghar ke 10 logon ke kaam likho aur unhe kshetra me baanto (prathmik/dvitiyak/tritiyak). Kaun sa sabse zyada?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "prathmik",
+    "dvitiyak",
+    "tritiyak",
+    "MGNREGA",
+    "unorganised"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kheti kis kshetra me?",
+       "options": [
+        "prathmik",
+        "dvitiyak",
+        "tritiyak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bank kis kshetra me?",
+       "options": [
+        "tritiyak",
+        "prathmik",
+        "dvitiyak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "MGNREGA kab?",
+       "options": [
+        "2005",
+        "1991",
+        "1950"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "GDP me sabse bada?",
+       "options": [
+        "tritiyak",
+        "prathmik",
+        "dvitiyak"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Dvitiyak kshetra ka udaharan.",
+       "a": "Kapda ya Gadi banane wali udyog."
+      },
+      {
+       "q": "Unorganised sector ka matlab?",
+       "a": "Bina suraksha aur kam tankhwah wala kaam."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Teen kshetra ki tulna karo (5 line).",
+       "a": "Prathmik - prakriti, dvitiyak - udyog, tritiyak - seva."
+      },
+      {
+       "q": "Rojgar badhane ke 5 upay likho.",
+       "a": "Manufacturing, skill, MSME, MGNREGA, tourism."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen kshetra aur unke udaharan - table banao."
+  }
+ ]
+}

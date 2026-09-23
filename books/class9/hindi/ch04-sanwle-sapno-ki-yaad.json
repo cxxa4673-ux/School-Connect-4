@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 4,
+  "chapterTitle": "Sanwle Sapno ki Yaad (Sansmaran)",
+  "level": "secondary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Sanwle Sapno ki Yaad (Sansmaran)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sanwle Sapno ki Yaad (Sansmaran) - sansmaran | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Jabir Husain apne bachpan ke jeevan ki yaadein likhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Bhai-behan ka rishta aur parivar ki sthiti."
+  },
+  {
+   "type": "p",
+   "text": "Ghar ki aarthik (economic) mushkilein."
+  },
+  {
+   "type": "p",
+   "text": "Bachpan me sapne aur unki samajh."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me karuna aur satya (truthfulness)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: smriti, parivar aur sangharsh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Sansmaran",
+     "memory"
+    ],
+    [
+     "Aarthik",
+     "economic"
+    ],
+    [
+     "Sangharsh",
+     "struggle"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lekhak ko kya yaad hai?",
+    "Parivar ki halat kaisi thi?",
+    "Bhasha ka swad kaisa?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family story",
+   "text": "Apne parivar ki ek yaad likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "yaad",
+    "bachpan",
+    "parivar",
+    "sangharsh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Jabir Husain apne bachpan ke jeevan ki yaadein likhte hain",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Bhai-behan ka rishta aur parivar ki sthiti",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Jabir Husain apne bachpan ke jeevan ki yaadein likhte hain. Bhai-behan ka rishta aur parivar ki sthiti."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Jabir Husain apne bachpan ke jeevan ki yaadein likhte hain. Bhai-behan ka rishta aur parivar ki sthiti."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Jabir Husain apne bachpan ke jeevan ki yaadein likhte hain. Bhai-behan ka rishta aur parivar ki sthiti."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: sansmaran me kram (order) ka dhyan rakho."
+  }
+ ]
+}

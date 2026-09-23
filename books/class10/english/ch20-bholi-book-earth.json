@@ -1,0 +1,216 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 20,
+  "chapterTitle": "Bholi & The Book that Saved the Earth",
+  "level": "senior"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Bholi & The Book that Saved the Earth",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Footprints without Feet - 9 & 10"
+  },
+  {
+   "type": "p",
+   "text": "\"Bholi\" - Sulekha (Bholi) ko bachpan me girne se dimaag ki chot lagi; wo dheere samajhti thi."
+  },
+  {
+   "type": "p",
+   "text": "Ghar me sab usko \"bewakoof\" kehte; school jaana shuru kiya to usne bolna-padhna seekha."
+  },
+  {
+   "type": "p",
+   "text": "Shaadi ke din pata chala - dulha usse umar (age) me bada aur mansik (disabled) hai."
+  },
+  {
+   "type": "p",
+   "text": "Bholi ne himmat se shaadi se mana kar diya - \"main padh-likh kar apna jeevan banaungi\"."
+  },
+  {
+   "type": "p",
+   "text": "Sabak: shiksha se himmat aati hai; nazarandaz ki gayi ladki bhi khud ka faisla le sakti hai."
+  },
+  {
+   "type": "p",
+   "text": "\"The Book that Saved the Earth\" - 2040 me ek \"Think-Tank\" (Mars) duniya ko bachane ki sochta hai."
+  },
+  {
+   "type": "p",
+   "text": "Uski team Earth par aati hai - library me \"Mother Goose\" kitaab milti hai; wo usko shastra samajhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Aakhir me Mars wale darr kar bhaag jaate hain - chhoti si kitaab ne Earth bacha liya."
+  },
+  {
+   "type": "p",
+   "text": "Dono kahaniyan batati hain - gyaan aur himmat ki taakat."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/kids-reading.jpg",
+   "caption": "Ped ke neeche baithkar padhna.",
+   "frac": 0.74
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kahani",
+    "Nayak",
+    "Sabak"
+   ],
+   "rows": [
+    [
+     "Bholi",
+     "Sulekha",
+     "shiksha = himmat"
+    ],
+    [
+     "Book that Saved the Earth",
+     "Think-Tank",
+     "kitaab ki taakat"
+    ]
+   ],
+   "widths": [
+    220,
+    130,
+    133
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bholi ka asli naam kya tha?",
+    "Usne shaadi se kyun mana kar diya?",
+    "Kitaab ne Earth ko kaise bachaaya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Book power",
+   "text": "Ek kitaab likho jisne tumhe badla. Kya seekha - 6 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "education",
+    "courage",
+    "knowledge",
+    "satire"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bholi ka asli naam?",
+       "options": [
+        "Sulekha",
+        "Bholi",
+        "Ramla"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bholi ko chot kab lagi?",
+       "options": [
+        "bachpan me",
+        "school me",
+        "shaadi me"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bholi ne kya kiya?",
+       "options": [
+        "shaadi se mana",
+        "haan kahi",
+        "chhip gayi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Think-Tank kahan ka?",
+       "options": [
+        "Mars",
+        "Moon",
+        "Earth"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kitaab kaun si thi?",
+       "options": [
+        "Mother Goose",
+        "Ramayan",
+        "Science"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Bholi ne himmat kaise payi?",
+       "a": "Shiksha aur adhyapak ke sahara se."
+      },
+      {
+       "q": "Mars walon ne kya samjha?",
+       "a": "Kitaab ko shastra (pooja ki cheez)."
+      },
+      {
+       "q": "Dono kahaniyon ka saanjha bhav?",
+       "a": "Gyaan aur himmat."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Bholi ke charitran ka vikas likho - 100 shabdon me.",
+       "a": "Dheere se aatm-vishwasi tak."
+      },
+      {
+       "q": "\"Shiksha sabse badi taakat hai\" - 6 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ladkiyon ki shiksha kyun zaroori hai - 5 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "\"Books are our best friends\" - 4 line.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Bholi ka badlav (character development) aur play ka vyang - dono note karo."
+  }
+ ]
+}

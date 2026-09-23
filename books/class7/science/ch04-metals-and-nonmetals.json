@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Science",
+  "chapterNo": 4,
+  "chapterTitle": "The World of Metals and Non-metals",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "The World of Metals and Non-metals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Loha mazboot, sulphur naram - dhaatu aur adhaatu ki duniya!"
+  },
+  {
+   "type": "p",
+   "text": "Dhaatu (metals) ke gun: chamakdar, taar kheenche jaa sake (ductile), chadar ban sake (malleable), achhe conductor, khatakti awaaz."
+  },
+  {
+   "type": "p",
+   "text": "Adhaatu (non-metals) ke gun: chamak kam, bhaurbhur (brittle), kharab conductor - jaise sulphur, carbon, oxygen."
+  },
+  {
+   "type": "p",
+   "text": "Har dhaatu ka apna ghatnaank (melting point) hota hai - mercury kamre ke taapman par bhi drav rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Dhaatu aur adhaatu ke mishran ko mishradhatu (alloy) kehte hain - peetal (copper + zinc), kansa (copper + tin)."
+  },
+  {
+   "type": "p",
+   "text": "Dhaatuon ka istemaal: bijli ke taar (copper), bartan (aluminium), zevraat (sona). Adhaatuon ka istemaal: oxygen (saans), carbon (pencil), chlorine (paani saaf)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gun",
+    "Dhaatu",
+    "Adhaatu"
+   ],
+   "rows": [
+    [
+     "Chamak",
+     "haan",
+     "kam"
+    ],
+    [
+     "Bijli ka chaalak",
+     "haan",
+     "nahi"
+    ],
+    [
+     "Taar/patti banna",
+     "haan",
+     "nahi"
+    ],
+    [
+     "Udaharan",
+     "loha, copper",
+     "sulphur, oxygen"
+    ]
+   ],
+   "widths": [
+    150,
+    140,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dhaatu ke 3 gun likho.",
+    "Mishradhatu kya hota hai?",
+    "Do adhaatu ke naam aur unke upyog likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sort the objects",
+   "text": "Ghar ki 10 cheezein lo aur unhe dhaatu/adhaatu wale hisson me baanto. Table banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dhaatu (metal)",
+    "adhaatu (non-metal)",
+    "mishradhatu (alloy)",
+    "ductile"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bijli ke taar kis dhaatu ke hote hain?",
+       "options": [
+        "copper",
+        "sulphur",
+        "carbon"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Peetal kis ka mishran hai?",
+       "options": [
+        "copper + zinc",
+        "copper + tin",
+        "iron + carbon"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaun sa adhaatu hai?",
+       "options": [
+        "sulphur",
+        "aluminium",
+        "sona"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Dhaatu ke 3 gun likho.",
+       "a": "Chamakdar, ductile, achha conductor."
+      },
+      {
+       "q": "Kansa kya hai?",
+       "a": "Copper aur tin ka mishran (bronze)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek cheez chuno (jaise cycle) aur likho usme kaun-kaun si dhaatu/adhaatu lagi hai. 4 line.",
+       "a": "Apne shabdon me likho: Dhaatu (metals) ke gun: chamakdar, taar kheenche jaa sake (ductile), chadar ban sake (malleable), achhe conductor, khatakti awaaz. Adhaatu (non-metals) ke gun: chamak kam, bhaurbhur (brittle), kharab conductor - jaise sulphur, carbon, oxygen."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Dhaatu mazboot, adhaatu halka - dono ka apna kaam hai."
+  }
+ ]
+}

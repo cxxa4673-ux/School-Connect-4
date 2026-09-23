@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 7,
+  "chapterTitle": "IT 402: Employability Skills - Entrepreneurship and Green Skills",
+  "level": "secondary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "IT 402: Employability Skills - Entrepreneurship and Green Skills",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "IT 402: Employability Skills - Entrepreneurship and Green Skills (Information Technology (IT 402)) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Udyamita - samasya ka samadhan dhoondhna."
+  },
+  {
+   "type": "p",
+   "text": "Business idea, cost aur customer ka basic idea."
+  },
+  {
+   "type": "p",
+   "text": "Green skills - paryavaran ke anukool kaam."
+  },
+  {
+   "type": "p",
+   "text": "Waste management aur energy saving at workplace."
+  },
+  {
+   "type": "p",
+   "text": "Kaushal + naitikta = tikau (sustainable) safalta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Green skill",
+     "solar, recycling"
+    ],
+    [
+     "Entrepreneur",
+     "naya product"
+    ],
+    [
+     "Sustainable",
+     "kam kachra"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Green skill ka udaharan?",
+    "Business idea kaise milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Idea pitch",
+   "text": "Ek business idea 5 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "entrepreneur",
+    "green skill",
+    "sustainable",
+    "waste"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Udyamita - samasya ka samadhan dhoondhna",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Employability Skills - Entrepreneurship and Green Skills se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Business idea, cost aur customer ka basic idea",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills ke bare me ek line likho.",
+       "a": "Udyamita - samasya ka samadhan dhoondhna"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: entrepreneur"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "IT 402: Employability Skills - Entrepreneurship and Green Skills par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 10,
+  "chapterTitle": "Computer Science / Informatics Practices",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Computer Science / Informatics Practices",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Computer Science / Informatics Practices - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "p",
+   "text": "Python me functions - def, argument, return value."
+  },
+  {
+   "type": "p",
+   "text": "File handling - text file kholna, padhna, likhna."
+  },
+  {
+   "type": "p",
+   "text": "Data structures: list, tuple, dictionary aur unke methods."
+  },
+  {
+   "type": "p",
+   "text": "Stack aur queue - data ka aavagman."
+  },
+  {
+   "type": "p",
+   "text": "Database (SQL): table banana, INSERT, SELECT, WHERE."
+  },
+  {
+   "type": "p",
+   "text": "Joins aur aggregate functions (SUM, AVG, COUNT)."
+  },
+  {
+   "type": "p",
+   "text": "Computer networks: protocol, IP address, topologies."
+  },
+  {
+   "type": "p",
+   "text": "Data communication: bandwidth, switching, aur modem."
+  },
+  {
+   "type": "p",
+   "text": "Cyber kanoon aur suraksha - IT Act, privacy."
+  },
+  {
+   "type": "p",
+   "text": "Project work - data se report banana."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Function",
+     "kaam ka block"
+    ],
+    [
+     "SQL",
+     "database ki bhasha"
+    ],
+    [
+     "Protocol",
+     "baatcheet ke niyam"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Function kyun likhte hain?",
+    "SQL me SELECT ka kaam?",
+    "Stack aur queue me farak?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mini program",
+   "text": "Python me apne 5 vishay ke marks ka list banao - average nikalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "computer science / informatics practices"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Function banane ke liye?",
+       "options": [
+        "def",
+        "print",
+        "for"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "SQL me data nikalne ke liye?",
+       "options": [
+        "SELECT",
+        "DELETE",
+        "DROP"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Stack ka kaam?",
+       "options": [
+        "LIFO",
+        "FIFO",
+        "random"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "IP address kis liye?",
+       "options": [
+        "network me pehchaan",
+        "printing",
+        "storage"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "File kholne ke liye?",
+       "options": [
+        "open()",
+        "read",
+        "list"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "FIFO kya hai?",
+       "a": "Pehle aaya, pehle gaya (queue)."
+      },
+      {
+       "q": "DBMS kya hai?",
+       "a": "Database management system."
+      },
+      {
+       "q": "Ek protocol likho.",
+       "a": "HTTP / TCP-IP."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Python me 5 numbers ka average nikalne ka program likho.",
+       "a": "sum(list)/len(list)."
+      },
+      {
+       "q": "SQL me table banao aur 2 records daalo.",
+       "a": "CREATE TABLE + INSERT."
+      },
+      {
+       "q": "Network ke 3 labh likho.",
+       "a": "Sharing, communication, speed."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne school ke computer lab ka ek sudhaar likho (5 line).",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: program aur SQL query likhne ke baad output likho - warna marks kat te hain."
+  }
+ ]
+}

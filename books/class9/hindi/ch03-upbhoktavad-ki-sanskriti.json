@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 3,
+  "chapterTitle": "Upbhoktavad ki Sanskriti (Nibandh)",
+  "level": "secondary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Upbhoktavad ki Sanskriti (Nibandh)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Upbhoktavad ki Sanskriti (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Upbhoktavad (consumerism) ki sanskriti ka vishleshan."
+  },
+  {
+   "type": "p",
+   "text": "Vigyapan (advertisement) se nayi zaruratein banti hain."
+  },
+  {
+   "type": "p",
+   "text": "Cheezon ke bina khushi ki talash."
+  },
+  {
+   "type": "p",
+   "text": "Gandhiji ka \"simplify\" ka sandesh."
+  },
+  {
+   "type": "p",
+   "text": "Aavashyakta (need) aur ichchha (want) ka farak."
+  },
+  {
+   "type": "p",
+   "text": "Paryavaran par upbhog ka asar."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: samajshastra, sanyam aur vichar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Upbhoktavad",
+     "consumerism"
+    ],
+    [
+     "Vigyapan",
+     "advertisement"
+    ],
+    [
+     "Aavashyakta",
+     "need"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Upbhoktavad kya hai?",
+    "Vigyapan ka kya kaam?",
+    "Aavashyakta aur ichchha me farak?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ad watch",
+   "text": "Ek vigyapan dekho aur uski appeal likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "upbhoktavad",
+    "vigyapan",
+    "aavashyakta",
+    "sanyam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Upbhoktavad (consumerism) ki sanskriti ka vishleshan",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Vigyapan (advertisement) se nayi zaruratein banti hain",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Upbhoktavad (consumerism) ki sanskriti ka vishleshan. Vigyapan (advertisement) se nayi zaruratein banti hain."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Upbhoktavad (consumerism) ki sanskriti ka vishleshan. Vigyapan (advertisement) se nayi zaruratein banti hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Upbhoktavad (consumerism) ki sanskriti ka vishleshan. Vigyapan (advertisement) se nayi zaruratein banti hain."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: nibandh ke udaharan apne jeevan se do."
+  }
+ ]
+}

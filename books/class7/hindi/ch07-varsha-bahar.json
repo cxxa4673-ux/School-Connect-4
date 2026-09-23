@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Hindi",
+  "chapterNo": 7,
+  "chapterTitle": "Varsha-Bahar (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Varsha-Bahar (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Varsha-Bahar (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Varsha ke aane par prakriti ka utsav."
+  },
+  {
+   "type": "p",
+   "text": "Bahar aur hariyali ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Mor ka nritya aur papiha ka swar."
+  },
+  {
+   "type": "p",
+   "text": "Barish ke baad ki surabhi (fragrance)."
+  },
+  {
+   "type": "p",
+   "text": "Kavi ke chitr aur upma (simile) ka prayog."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: ritu varnan aur prakriti prem."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Varsha",
+     "barish"
+    ],
+    [
+     "Upma",
+     "simile"
+    ],
+    [
+     "Surabhi",
+     "khushbu"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Varsha me kya hota hai?",
+    "Kavi ne kis jaanvar ka zikr kiya?",
+    "Upma ka udaharan?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Season poem",
+   "text": "Apni pasandida ritu par kavita likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "varsha",
+    "bahar",
+    "mor",
+    "upma"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Varsha ka matlab?",
+       "options": [
+        "barish",
+        "garmi",
+        "thand"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Baad me kya khilta hai?",
+       "options": [
+        "phool aur hariyali",
+        "barf",
+        "registan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Upma ka matlab likho.",
+       "a": "Tulna (comparison)."
+      },
+      {
+       "q": "Ek ritu ka naam likho.",
+       "a": "Varsha / hemant / vasanta."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kavita ka saar 6 line me likho.",
+       "a": "Saar: Varsha ke aane par prakriti ka utsav. Bahar aur hariyali ka varnan."
+      },
+      {
+       "q": "Barish ke baad ka drishya 5 line me likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek ritu par 4 line ki kavita likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita me upma aur anupras dhoondho."
+  }
+ ]
+}

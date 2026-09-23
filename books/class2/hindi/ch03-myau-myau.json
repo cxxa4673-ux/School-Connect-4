@@ -1,0 +1,158 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "chapterNo": 3,
+  "chapterTitle": "Myau, Myau!! (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Myau, Myau!! (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Myau, Myau!! (Kavita) - kavita | padho, samjho aur maza karo."
+  },
+  {
+   "type": "p",
+   "text": "Billi (cat) ki aawaz myau-myau."
+  },
+  {
+   "type": "p",
+   "text": "Billi ka bachcha (kitten) chhota aur pyara."
+  },
+  {
+   "type": "p",
+   "text": "Billi dudh (milk) peeti hai."
+  },
+  {
+   "type": "p",
+   "text": "Jaanvaron ki aawaz se unki pehchan."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: jaanvar, aawaz aur pyar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jaanvar",
+    "Aawaz"
+   ],
+   "rows": [
+    [
+     "Billi",
+     "myau-myau"
+    ],
+    [
+     "Kutta",
+     "bhow-bhow"
+    ],
+    [
+     "Gai",
+     "moo-moo"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Billi ki aawaz kaisi?",
+    "Billi kya peeti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Animal voices",
+   "text": "5 jaanvaron ki aawaz ki nakal karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "billi",
+    "myau",
+    "dudh",
+    "bachcha"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Billi ki aawaz?",
+       "options": [
+        "myau",
+        "bhow",
+        "moo"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Billi kya peeti hai?",
+       "options": [
+        "dudh",
+        "chaay",
+        "paani"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Billi ke bachche ko kya kehte hain?",
+       "a": "Billi ka bachcha (kitten)."
+      },
+      {
+       "q": "Kutte ki aawaz likho.",
+       "a": "Bhow-bhow."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Billi par 3 line likho.",
+       "a": "Billi ka arth: myau-myau."
+      },
+      {
+       "q": "5 jaanvar aur unki aawaz likho.",
+       "a": "Apne shabdon me likho: Billi (cat) ki aawaz myau-myau. Billi ka bachcha (kitten) chhota aur pyara."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar ke paas kisi jaanvar ki aawaz suno aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: jaanvaron ki aawaz nakal se yaad karo."
+  }
+ ]
+}

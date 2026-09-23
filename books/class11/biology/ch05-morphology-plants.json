@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 5,
+  "chapterTitle": "Morphology of Flowering Plants",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Morphology of Flowering Plants",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Morphology of Flowering Plants - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Morphology ka matlab bahari aakar aur uske bhaag."
+  },
+  {
+   "type": "p",
+   "text": "Jad (root): mool jad, apradhan (tap) aur rekhika (fibrous); vishesh jad: gas jad, stambh jad."
+  },
+  {
+   "type": "p",
+   "text": "Tanabind (stem): kaanv (node), antara (internode), kalika (bud); sanchit bhandar - alu (potato)."
+  },
+  {
+   "type": "p",
+   "text": "Patra (leaf): pattra-dand (petiole), blade, shirika (venation) - jalmagg (reticulate) aur samantr (parallel)."
+  },
+  {
+   "type": "p",
+   "text": "Phool (flower) ke chaar chakra: bahiryad (calyx), dal (corolla), pumang (androecium), mool-ya (gynoecium)."
+  },
+  {
+   "type": "p",
+   "text": "Phool ka aadhar par vargikaran - purn (complete), apurn, eklingi (unisexual) aur ubhaylingi."
+  },
+  {
+   "type": "p",
+   "text": "Phal (fruit) ke prakar: saras (fleshy) aur sookhe; beej (seed) ke bhaag."
+  },
+  {
+   "type": "p",
+   "text": "Podhon ke khane yogya bhaag: jad (gaajar), tana (aloo), patta (palak), phool (gobhi)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Jad",
+     "sinchai ke liye"
+    ],
+    [
+     "Tanabind",
+     "khada rakhta hai"
+    ],
+    [
+     "Patra",
+     "bhojan banaata hai"
+    ],
+    [
+     "Phool",
+     "janan ke liye"
+    ],
+    [
+     "Phal",
+     "beej ki raksha"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Jad ke 2 prakar likho.",
+    "Phool ke 4 chakra likho.",
+    "Patra ka mukhya kaam?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Flower dissection",
+   "text": "Ek phool ke bhaag alag karo aur naam likho (bade ki madad se)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "morphology of flowering plants"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Gaajar kya hai?",
+       "options": [
+        "jad",
+        "tana",
+        "patta"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Alu kya hai?",
+       "options": [
+        "tanabind",
+        "jad",
+        "phool"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Phool ka chakra kitne?",
+       "options": [
+        "4",
+        "3",
+        "5"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parallel venation kis me?",
+       "options": [
+        "monocot",
+        "dicot",
+        "gymnosperm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bhojan banana kis me?",
+       "options": [
+        "patra",
+        "jad",
+        "phool"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Stambh jad ka udaharan do.",
+       "a": "Banyan (bargad) ki jad."
+      },
+      {
+       "q": "Ubhaylingi phool kya hai?",
+       "a": "Jisme pumang aur mool-ya dono hon."
+      },
+      {
+       "q": "Sookhe phal ka udaharan do.",
+       "a": "Mungfali, badam."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Phool ke chaar chakra aur unka kaam likho.",
+       "a": "Calyx - raksha; corolla - aakarshan; androecium - nar; gynoecium - maada."
+      },
+      {
+       "q": "Podh ke khane wale 5 bhaag likho (udaharan ke saath).",
+       "a": "Jad - gaajar; tana - aloo; patta - palak; phool - gobhi; phal - seb."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne bagiche ke podhe ka ek patta le kar shirika (venation) dekho.",
+       "a": "Apne shabdon me likho: Morphology ka matlab bahari aakar aur uske bhaag. Jad (root): mool jad, apradhan (tap) aur rekhika (fibrous); vishesh jad: gas jad, stambh jad."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: jad, tana, patra, phool ke udaharan - table bana kar yaad karo."
+  }
+ ]
+}

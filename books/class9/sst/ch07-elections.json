@@ -1,0 +1,191 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 7,
+  "chapterTitle": "Elections",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Elections",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vote ka safar - chunav kaise hote hain!"
+  },
+  {
+   "type": "p",
+   "text": "Chunav wo tarika hai jisse janta apne pratinidhi chunti hai."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me Lok Sabha, Vidhan Sabha aur Panchayat chunav hote hain; Rajya Sabha aur Rashtrapati ka chunav apratyakch hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Nirvachan aayog (Election Commission) chunav ka sanchalan karta hai - mukhya nirvachan aayukt ke netritva me."
+  },
+  {
+   "type": "p",
+   "text": "Chunav ke charan: matdata suchi banana, naamankan (nomination), prachar, matdan, ginti aur elaan."
+  },
+  {
+   "type": "p",
+   "text": "Matdan 18 saal se; EVM aur VVPAT use hoti hai; NOTA ka option bhi hai."
+  },
+  {
+   "type": "p",
+   "text": "Aachar sanhita (model code of conduct) chunav ke elaan se lagu hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Nirwachan kshetra (constituency) me matdata vote daalte hain; delimitation se seema tay hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Chunav ki chunautiyaan: paisa-shakti, jhuthe vade, aur jati-dharm ka istemaal - in par nazar rakhna nagrik ka kaam hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Election",
+    "Kaun chunta hai",
+    "Kaun chune jaate hain"
+   ],
+   "rows": [
+    [
+     "Lok Sabha",
+     "sab nagrik",
+     "MP"
+    ],
+    [
+     "Vidhan Sabha",
+     "rajya ke nagrik",
+     "MLA"
+    ],
+    [
+     "Panchayat",
+     "gaon ke nagrik",
+     "sarpanch, panch"
+    ],
+    [
+     "Rajya Sabha",
+     "vidhayak",
+     "MP (rajya)"
+    ]
+   ],
+   "widths": [
+    160,
+    170,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nirvachan aayog ka kaam kya hai?",
+    "NOTA kya hai?",
+    "Aachar sanhita kab lagti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mock election",
+   "text": "Class me 3 ummedwar, 1 nirvachan aayukt aur matdata banao. Chunav karwao, vote gino aur natija likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nirvachan aayog",
+    "EVM",
+    "VVPAT",
+    "NOTA",
+    "constituency"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Vote ki umar?",
+       "options": [
+        "18 saal",
+        "16",
+        "21"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "EVM/VVPAT kis liye?",
+       "options": [
+        "matdan",
+        "ginti",
+        "prachar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rajya Sabha ka chunav?",
+       "options": [
+        "apratyaksh",
+        "pratyaksh",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chunav ka sanchalan?",
+       "options": [
+        "Election Commission",
+        "Supreme Court",
+        "PM"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Nomination kya hai?",
+       "a": "Ummedwar ka naam likhwana."
+      },
+      {
+       "q": "NOTA ka matlab?",
+       "a": "None of the above - koi bhi nahi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Chunav ke 5 charan likho.",
+       "a": "Matdata suchi, nomination, prachar, matdan, ginti."
+      },
+      {
+       "q": "Chunav me paisa-shakti kyun khatarnak hai - 5 line.",
+       "a": "Apne shabdon me likho: Chunav wo tarika hai jisse janta apne pratinidhi chunti hai. Bharat me Lok Sabha, Vidhan Sabha aur Panchayat chunav hote hain; Rajya Sabha aur Rashtrapati ka chunav apratyakch hota hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Vote kagaz nahi - badlav ka hathiyar hai."
+  }
+ ]
+}

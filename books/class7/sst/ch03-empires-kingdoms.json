@@ -1,0 +1,169 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Social Science",
+  "chapterNo": 3,
+  "chapterTitle": "Empires and Kingdoms: 6th to 10th Centuries",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Empires and Kingdoms: 6th to 10th Centuries",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Harshavardhana se Chola tak - dakshin aur uttar ke raja!"
+  },
+  {
+   "type": "p",
+   "text": "6th se 10th shatabdi me Bharat me kaee bade rajyasthapit hue."
+  },
+  {
+   "type": "p",
+   "text": "Harshavardhana (606-647) ne Kannauj se uttar Bharat par raaj kiya. Unke darbar me Banabhatta the."
+  },
+  {
+   "type": "p",
+   "text": "Dakshin me Chalukya, Pallav aur Rashtrakuta rajvansh lade aur san-skriti ko badhaya."
+  },
+  {
+   "type": "p",
+   "text": "Pallav rajvansh ne Mahabalipuram ke mandir banwaye; Chola rajvansh ne Brihadeshwara mandir (Thanjavur) banwaya."
+  },
+  {
+   "type": "p",
+   "text": "Rajput rajvansh (Prithviraj Chauhan, Maharana Pratap) ne bahaduri se seema ki raksha ki."
+  },
+  {
+   "type": "p",
+   "text": "Is daur me videshi vyapaar, kala, mandir-nirman aur tamil-sanskrit sahitya ka vikas hua."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rajvansh",
+    "Kshetra",
+    "Khaas kaam"
+   ],
+   "rows": [
+    [
+     "Harshavardhana",
+     "uttar Bharat",
+     "Kannauj ka saamrajya"
+    ],
+    [
+     "Chalukya",
+     "Karnataka",
+     "Badami, Pattadakal"
+    ],
+    [
+     "Pallav",
+     "Tamil Nadu",
+     "Mahabalipuram"
+    ],
+    [
+     "Chola",
+     "Tamil Nadu",
+     "Brihadeshwara mandir"
+    ]
+   ],
+   "widths": [
+    150,
+    140,
+    193
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Harshavardhana ne kis shehar se raaj kiya?",
+    "Chola rajvansh ne kya banwaya?",
+    "Is daur me kala ka vikas kaise hua?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Temple study",
+   "text": "Ek dakshin bharatiya mandir ka chitra/photo dhoondo aur uske 3 khaas lakshan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "saamrajya (empire)",
+    "rajvansh (dynasty)",
+    "mandir (temple)",
+    "vyapaar (trade)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Harshavardhana ka kaal?",
+       "options": [
+        "606-647",
+        "1206-1526",
+        "1526-1707"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mahabalipuram kis rajvansh ne banwaya?",
+       "options": [
+        "Pallav",
+        "Chola",
+        "Chalukya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Brihadeshwara mandir kahan hai?",
+       "options": [
+        "Thanjavur",
+        "Delhi",
+        "Patna"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do rajvansh ke naam likho jo dakshin me raaj kar rahe the.",
+       "a": "Pallav aur Chola (koi bhi do)."
+      },
+      {
+       "q": "Harshavardhana ke darbar ke kavi ka naam?",
+       "a": "Banabhatta."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek mandir ke baare me 5 line likho - kahan hai, kisne banwaya, khaas baat.",
+       "a": "Apne shabdon me likho: 6th se 10th shatabdi me Bharat me kaee bade rajyasthapit hue. Harshavardhana (606-647) ne Kannauj se uttar Bharat par raaj kiya. Unke darbar me Banabhatta the."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Raja badalte rahe - par kala aur sanskriti aage badhti rahi."
+  }
+ ]
+}

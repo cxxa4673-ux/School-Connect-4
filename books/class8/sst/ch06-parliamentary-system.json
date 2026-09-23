@@ -1,0 +1,169 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Social Science",
+  "chapterNo": 6,
+  "chapterTitle": "The Parliamentary System: Legislature and Executive",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "The Parliamentary System: Legislature and Executive",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sansad aur sarkar kaise kaam karte hain!"
+  },
+  {
+   "type": "p",
+   "text": "Loktantra me kanoon banane wali sanstha vidhayika (legislature) hai - Bharat me Sansad."
+  },
+  {
+   "type": "p",
+   "text": "Sansad ke do sadan: Lok Sabha (lower house - janta se chune) aur Rajya Sabha (upper house - state vidhayakon se chune)."
+  },
+  {
+   "type": "p",
+   "text": "Karyapalika (executive) kanoon lagu karti hai: rashtrapati, pradhanmantri aur mantriparishad."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me sansadiya shasan hai - PM aur mantri Lok Sabha/Vidhan Sabha ke sadasy hote hain aur vidhayika ke prati jawabdeh hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Kanoon kaise banta hai: bill laya jaata hai -> dono sadan me charcha aur mat -> rashtrapati ki anumati -> adhiniyam."
+  },
+  {
+   "type": "p",
+   "text": "Vipaksh (opposition) sarkar se sawaal poochta hai - yeh loktantra ki achhi nishani hai."
+  },
+  {
+   "type": "p",
+   "text": "Sansad ke kaam: kanoon, budget, sawaal kaal (Question Hour), avishwas prastav, samitiyan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanstha",
+    "Kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Vidhayika (Legislature)",
+     "kanoon banana",
+     "Lok Sabha"
+    ],
+    [
+     "Karyapalika (Executive)",
+     "kanoon lagu karna",
+     "Mantriparishad"
+    ],
+    [
+     "Nyaypalika (Judiciary)",
+     "insaaf, kanoon ki vyakhya",
+     "Supreme Court"
+    ]
+   ],
+   "widths": [
+    210,
+    160,
+    113
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sansad ke do sadan kaun-kaun hain?",
+    "Karyapalika ka kaam kya hai?",
+    "Bill kaise kanoon banta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class Sansad",
+   "text": "Ek \"bill\" banao - jaise \"school me har hafte khel ka period ho\". 3 point ke paksh aur 3 vipaksh me likho. Phir matdan."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vidhayika",
+    "karyapalika",
+    "bill",
+    "adhiniyam",
+    "vipaksh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lok Sabha ke sadan ko kya kehte hain?",
+       "options": [
+        "lower house",
+        "upper house",
+        "court"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kanoon lagu kaun karta hai?",
+       "options": [
+        "karyapalika",
+        "vidhayika",
+        "nyaypalika"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bill ko kanoon banne ke liye kis ki anumati chahiye?",
+       "options": [
+        "rashtrapati",
+        "PM",
+        "sarpanch"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Rajya Sabha ke sadasy kaise chune jaate hain?",
+       "a": "State vidhayakon dwara."
+      },
+      {
+       "q": "Question Hour kya hai?",
+       "a": "Sansad me sarkar se sawaal poochne ka samay."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Sansad ke 5 mukhya kaam likho.",
+       "a": "Kanoon, budget, sawaal, samiti, avishwas prastav."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Vidhayika kanoon banati hai, karyapalika chalti hai - dono kaam milkar."
+  }
+ ]
+}

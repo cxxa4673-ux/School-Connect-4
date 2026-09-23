@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 1,
+  "chapterTitle": "Rakh ki Rassi (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Rakh ki Rassi (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rakh ki Rassi (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Ek chatur vyakti rakh (ash) se rassi (rope) banane ki baat karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Raja ki shart - rassi banane par inaam, warna saza."
+  },
+  {
+   "type": "p",
+   "text": "Buddhi (cleverness) se bade se bada kaam ho jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Rakh se rassi nahi banti - par sawaal ka jawaab chatur the."
+  },
+  {
+   "type": "p",
+   "text": "Raja ko apni galti samajh aati hai."
+  },
+  {
+   "type": "p",
+   "text": "Kahani kehta hai: shart lagane se pehle socho."
+  },
+  {
+   "type": "p",
+   "text": "Hasya (humour) aur vyang (satire) dono is kahani me."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Rakh",
+     "ash"
+    ],
+    [
+     "Rassi",
+     "rope"
+    ],
+    [
+     "Shart",
+     "condition"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Raja ne kya shart rakhi?",
+    "Rassi kaise banti hai?",
+    "Kahani ka vyang kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Logic trick",
+   "text": "Ek aisi shart socho jise poora karna mushkil ho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rakh",
+    "rassi",
+    "raja",
+    "shart",
+    "buddhi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rakh se kya banaya ja sakta hai?",
+       "options": [
+        "kuch nahi",
+        "rassi",
+        "kapda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Raja ne kya kaha?",
+       "options": [
+        "rassi banao",
+        "khelo",
+        "so jao"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "buddhi aur vyang",
+        "khel",
+        "yuddh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Vyang ka matlab likho.",
+       "a": "Hasi ke saath sudhaar."
+      },
+      {
+       "q": "Chatur vyakti ne kya kiya?",
+       "a": "Shart chatur tarike se poori ki."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Ek chatur vyakti rakh (ash) se rassi (rope) banane ki baat karta hai. Raja ki shart - rassi banane par inaam, warna saza."
+      },
+      {
+       "q": "Ek aur chatur kahani likho jo tum jaante ho.",
+       "a": "Apne shabdon me likho: Ek chatur vyakti rakh (ash) se rassi (rope) banane ki baat karta hai. Raja ki shart - rassi banane par inaam, warna saza."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek shart banao jo dost poora kar sake - likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ka vyang alag line me likho."
+  }
+ ]
+}

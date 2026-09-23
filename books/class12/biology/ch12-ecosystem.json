@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 12,
+  "chapterTitle": "Ecosystem",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Ecosystem",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ecosystem - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "p",
+   "text": "Pariytantra (ecosystem) = jeev + bhautik paryavaran."
+  },
+  {
+   "type": "p",
+   "text": "Components: abhiotic (hawa, paani, mitti) aur biotic (paudhe, jaanvar, microbes)."
+  },
+  {
+   "type": "p",
+   "text": "Kharja (energy) ka pravah - sooraj se shuru, ek disha me."
+  },
+  {
+   "type": "p",
+   "text": "Kharja piramid - number, biomass aur energy ki piramid."
+  },
+  {
+   "type": "p",
+   "text": "Bhojan shrinkhla (food chain) aur bhojan jaal (web)."
+  },
+  {
+   "type": "p",
+   "text": "Utpadak (producer), uplabhakta (consumer), apghatak (decomposer)."
+  },
+  {
+   "type": "p",
+   "text": "Stithi (productivity): primary aur secondary."
+  },
+  {
+   "type": "p",
+   "text": "Upbhoga-samarth (decomposition) ke charan."
+  },
+  {
+   "type": "p",
+   "text": "Poshak chakra (nutrient cycle): carbon, phosphorus."
+  },
+  {
+   "type": "p",
+   "text": "Utsarge (ecological succession) aur climax community."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Staar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Producer",
+     "paudhe"
+    ],
+    [
+     "Herbivore",
+     "ghas khane wale"
+    ],
+    [
+     "Carnivore",
+     "mansahari"
+    ],
+    [
+     "Decomposer",
+     "bacteria/fungi"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ecosystem ke do bhaag likho.",
+    "Energy piramid kya dikhati hai?",
+    "Decomposition ke 4 charan?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Food web",
+   "text": "Apne aas-paas ka ek chhota food web banao - 6 jeev likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ecosystem"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Energy ka pravah?",
+       "options": [
+        "ek disha",
+        "do disha",
+        "chakra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Producer kaun?",
+       "options": [
+        "paudhe",
+        "sher",
+        "mushroom"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Decomposer kaun?",
+       "options": [
+        "fungi",
+        "ghas",
+        "bakri"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Piramid kitne prakar?",
+       "options": [
+        "3",
+        "2",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Succesion ka ant?",
+       "options": [
+        "climax",
+        "pond",
+        "rock"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Food chain aur food web me farak.",
+       "a": "Rekha aur jaal."
+      },
+      {
+       "q": "Nutrient cycle kya hai?",
+       "a": "Poshak ka chakra - mitti se jeev aur wapas."
+      },
+      {
+       "q": "10% niyam kya hai?",
+       "a": "Energy ka 10% agle star me jaata hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ecosystem ke components samjhao (6 line).",
+       "a": "Abiotic + biotic."
+      },
+      {
+       "q": "Energy piramid aur number piramid me farak likho.",
+       "a": "Apne shabdon me likho: Pariytantra (ecosystem) = jeev + bhautik paryavaran. Components: abhiotic (hawa, paani, mitti) aur biotic (paudhe, jaanvar, microbes)."
+      },
+      {
+       "q": "Carbon cycle ka chitra mann me banao aur likho (5 line).",
+       "a": "Photosynthesis, respiration, combustion."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek talaab ka ecosystem likho (5 line) - kaun kise khata hai?",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: food chain/web aur energy piramid - diagram banao to marks pakke."
+  }
+ ]
+}

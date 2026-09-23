@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 15,
+  "chapterTitle": "Mahavir Prasad Dwivedi - Stri Shiksha ke Virodhi Kutarkon ka Khandan",
+  "level": "secondary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Mahavir Prasad Dwivedi - Stri Shiksha ke Virodhi Kutarkon ka Khandan",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mahavir Prasad Dwivedi - Stri Shiksha ke Virodhi Kutarkon ka Khandan - nibandh | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Dwivedi ka tark-yukta (logical) nibandh."
+  },
+  {
+   "type": "p",
+   "text": "Stri shiksha (women education) ke virodh ka khandan."
+  },
+  {
+   "type": "p",
+   "text": "Poorv-aagrah (prejudice) aur andhvishwas."
+  },
+  {
+   "type": "p",
+   "text": "Shiksha se samaj ka vikas."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me tark aur dridhta."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: shiksha, adhikar aur samajik sudhar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Kutark",
+     "false argument"
+    ],
+    [
+     "Khandan",
+     "refutation"
+    ],
+    [
+     "Poorv-aagrah",
+     "prejudice"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lekhak ka tark kya hai?",
+    "Shiksha se kya badalta hai?",
+    "Bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tark likho",
+   "text": "Ek vichaar ke paksh me 3 kaaran likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "stri shiksha",
+    "kutark",
+    "sudhar",
+    "adhikar"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Dwivedi ka tark-yukta (logical) nibandh",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Stri shiksha (women education) ke virodh ka khandan",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Dwivedi ka tark-yukta (logical) nibandh. Stri shiksha (women education) ke virodh ka khandan."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Dwivedi ka tark-yukta (logical) nibandh. Stri shiksha (women education) ke virodh ka khandan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Dwivedi ka tark-yukta (logical) nibandh. Stri shiksha (women education) ke virodh ka khandan."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: tark (argument) wale uttar me do kaaran likho."
+  }
+ ]
+}

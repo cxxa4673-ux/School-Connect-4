@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Hindi",
+  "chapterNo": 8,
+  "chapterTitle": "Naye Mehman (Ekanki)",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Naye Mehman (Ekanki)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Naye Mehman (Ekanki) - ekanki | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Ghar me naye mehman (guest) ka aana - ekanki."
+  },
+  {
+   "type": "p",
+   "text": "Mehman ke saath vyavhaar aur seva."
+  },
+  {
+   "type": "p",
+   "text": "Bachchon ki khushi aur jigyasa."
+  },
+  {
+   "type": "p",
+   "text": "Mehman se nayi jaankari aur anubhav."
+  },
+  {
+   "type": "p",
+   "text": "Ekanki me samvad (dialogue) aur patra."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: atithi satkar aur samajik jeevan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Mehman",
+     "guest"
+    ],
+    [
+     "Satkar",
+     "hospitality"
+    ],
+    [
+     "Ekanki",
+     "one-act play"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Naye mehman kaun the?",
+    "Ghar walon ne kya kiya?",
+    "Ekanki ka andaaz kaisa?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Welcome guest",
+   "text": "Mehman ke swagat ka samvad likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mehman",
+    "satkar",
+    "ekanki",
+    "jigyasa"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Ghar me naye mehman (guest) ka aana - ekanki",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Mehman ke saath vyavhaar aur seva",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Ghar me naye mehman (guest) ka aana - ekanki. Mehman ke saath vyavhaar aur seva."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Ghar me naye mehman (guest) ka aana - ekanki. Mehman ke saath vyavhaar aur seva."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Ghar me naye mehman (guest) ka aana - ekanki. Mehman ke saath vyavhaar aur seva."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: samvad wale hisse dhyaan se likho."
+  }
+ ]
+}

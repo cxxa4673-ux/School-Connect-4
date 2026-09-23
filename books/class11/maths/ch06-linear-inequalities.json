@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 6,
+  "chapterTitle": "Linear Inequalities",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Linear Inequalities",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Linear Inequalities - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Asamikaran (inequality) me <, >, <=, >= ke chinh hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Sankhya rekha par asamikaran ka hal dikhaya jaata hai - khule aur bharay bindu."
+  },
+  {
+   "type": "p",
+   "text": "Dono taraf ek hi dhanatmak (positive) sankhya se guna karne par chinh nahi badalta."
+  },
+  {
+   "type": "p",
+   "text": "Rinatmak (negative) sankhya se guna karne par chinh palat jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Do chalar wale asamikaran ka hal kshetra (region) hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Ek-charal asamikaran ka hal: 3x + 5 < 11 -> x < 2."
+  },
+  {
+   "type": "p",
+   "text": "Ghat (modulus) wale asamikaran: |x| < a ka matlab -a < x < a."
+  },
+  {
+   "type": "p",
+   "text": "Vyavharik udaharan: budget, tankhwah (wage), khel ke niyam aur dawa ki matra."
+  },
+  {
+   "type": "p",
+   "text": "Nirupan (solution set) ko antaral (interval) me likhna: (2, 5], [-3, infinity)."
+  },
+  {
+   "type": "p",
+   "text": "Graaf par kshetra shade karke hal dikhaate hain - doosra kshetra nahi."
+  },
+  {
+   "type": "p",
+   "text": "Asamikaran ke niyam yeh hain: add/subtract se chinh nahi badalta, multiply/divide rinatmak se badalta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Asamikaran",
+    "Hal ka antaral"
+   ],
+   "rows": [
+    [
+     "x > 3",
+     "(3, infinity)"
+    ],
+    [
+     "x <= -2",
+     "(-infinity, -2]"
+    ],
+    [
+     "-1 < x <= 4",
+     "(-1, 4]"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Asamikaran ka chinh kab palatta hai?",
+    "|x| < 5 ka matlab?",
+    "Interval me khule-aur band bracket ka matlab?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Budget plan",
+   "text": "Apne mahine ke kharch ka asamikaran banao - khaana + yatayat <= jeb kharch. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "linear inequalities"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "3x + 5 < 11 me x?",
+       "options": [
+        "x < 2",
+        "x > 2",
+        "x = 2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rinatmak se guna karne par?",
+       "options": [
+        "chinh palatta",
+        "chinh same",
+        "hal nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "|x| < 4 ka matlab?",
+       "options": [
+        "-4 < x < 4",
+        "x < 4",
+        "x > -4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "(2, 5] me 5 shaamil hai?",
+       "options": [
+        "haan",
+        "nahi",
+        "shayad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "x >= 1 ka hal?",
+       "options": [
+        "[1, infinity)",
+        "(1, infinity)",
+        "(-infinity, 1]"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Asamikaran aur samikaran me farak likho.",
+       "a": "Asamikaran me hal ka kshetra/antaral hota hai."
+      },
+      {
+       "q": "2x - 3 > 7 ka hal likho.",
+       "a": "x > 5."
+      },
+      {
+       "q": "Interval [0, 10) ka matlab?",
+       "a": "0 shaamil, 10 shaamil nahi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek dukaan 5000 rupaye me 25 rupaye prati kitaab bechkar labh chahti hai - kitni kitaabein bechne padengi?",
+       "a": "25n > 5000 -> n > 200."
+      },
+      {
+       "q": "Asamikaran 5x - 3 <= 3x + 7 hal karo.",
+       "a": "2x <= 10 -> x <= 5."
+      },
+      {
+       "q": "Do chalar wale asamikaran x + y <= 5 ka graaf banao.",
+       "a": "Apne shabdon me likho: Asamikaran (inequality) me <, >, <=, >= ke chinh hote hain. Sankhya rekha par asamikaran ka hal dikhaya jaata hai - khule aur bharay bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Budget ka ek asamikaran banao (jaise 3 pen + 2 copy <= 100).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chinh palatne ka niyam aur interval notation - dono likhna zaroori."
+  }
+ ]
+}

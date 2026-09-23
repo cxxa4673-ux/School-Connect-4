@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 13,
+  "chapterTitle": "Plant Growth and Development",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Plant Growth and Development",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Plant Growth and Development - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Vriddhi (growth) - anubhaag (permanent) badlav; vikas (development) - poori jeevan yatra."
+  },
+  {
+   "type": "p",
+   "text": "Vriddhi ki dar: arithmetical aur geometrical."
+  },
+  {
+   "type": "p",
+   "text": "Vriddhi ka maap: lambai, bhaar, kshetrafal se."
+  },
+  {
+   "type": "p",
+   "text": "Vriddhi ke charan: vilamb (lag), turant (log) aur sthira (stationary) phase."
+  },
+  {
+   "type": "p",
+   "text": "Paanch pramukh paudh hormon: auxin, gibberellin, cytokinin, abscisic acid, ethylene."
+  },
+  {
+   "type": "p",
+   "text": "Auxin: tana badhta hai, apikal prabhutva (dominance) me kaam."
+  },
+  {
+   "type": "p",
+   "text": "Gibberellin: tanabind ki lambai aur beej ke ankur."
+  },
+  {
+   "type": "p",
+   "text": "Abscisic acid (ABA): vriddhi ko rokti hai - \"stress hormone\"; ethylene: pakna aur jhadna."
+  },
+  {
+   "type": "p",
+   "text": "Prakash avdhi-vad (photoperiodism) - podh din/raat ki lambai se phool dete hain."
+  },
+  {
+   "type": "p",
+   "text": "Vernalisation: sardi ka asar phool aane par; dormancy (susupti) bhi ek chunauti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hormon",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Auxin",
+     "tana ki lambai"
+    ],
+    [
+     "Gibberellin",
+     "lambai aur ankur"
+    ],
+    [
+     "Cytokinin",
+     "koshika vibhajan"
+    ],
+    [
+     "ABA",
+     "vriddhi rok"
+    ],
+    [
+     "Ethylene",
+     "pakna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Paanch hormon likho.",
+    "ABA ko stress hormone kyun?",
+    "Photoperiodism kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Growth log",
+   "text": "Ek bean (sem) ke beej ko geeli rui me ugao aur 5 din tak lambai naapo. Graaf banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "plant growth and development"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Patta murjhane wala hormon?",
+       "options": [
+        "ABA",
+        "auxin",
+        "ethylene"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fal pakne ka hormon?",
+       "options": [
+        "ethylene",
+        "auxin",
+        "cytokinin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Auxin ka kaam?",
+       "options": [
+        "vriddhi",
+        "pakna",
+        "rokna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Photoperiodism kis se juda?",
+       "options": [
+        "din-ratri ki lambai",
+        "taap",
+        "paani"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Apikal prabhutva me kaun?",
+       "options": [
+        "auxin",
+        "ABA",
+        "cytokinin"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Vriddhi ke 3 charan likho.",
+       "a": "Lag, log, stationary."
+      },
+      {
+       "q": "Vernalisation kya hai?",
+       "a": "Sardi ka phool aane par prabhav."
+      },
+      {
+       "q": "Cytokinin ka kaam likho.",
+       "a": "Koshika vibhajan badhana."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paanch paudh hormon aur unka kaam likho.",
+       "a": "Auxin, gibberellin, cytokinin, ABA, ethylene."
+      },
+      {
+       "q": "Vriddhi ko prabhavit karne wale kaarak likho (5 line).",
+       "a": "Prakash, paani, taap, khanij, hormon."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me rakhe podhe ki vriddhi 1 hafte tak naapo aur likho.",
+       "a": "Apne shabdon me likho: Vriddhi (growth) - anubhaag (permanent) badlav; vikas (development) - poori jeevan yatra. Vriddhi ki dar: arithmetical aur geometrical."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: paanch hormon aur unke kaam - table bana kar yaad karo."
+  }
+ ]
+}

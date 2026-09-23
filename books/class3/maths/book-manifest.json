@@ -1,0 +1,29 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Mathematics",
+  "tagline": "Bade numbers, guna-bhaag, naap-taul aur paise - khel aur kahani ke saath (Maths-Magic 3 ke adhyay)",
+  "level": "primary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class3/maths/ch01-where-to-look-from.json",
+  "/home/user/School-Connect-4/books/class3/maths/ch02-fun-with-numbers.json",
+  "/home/user/School-Connect-4/books/class3/maths/ch03-give-and-take.json",
+  "/home/user/School-Connect-4/books/class3/maths/ch04-long-and-short.json",
+  "/home/user/School-Connect-4/books/class3/maths/ch05-shapes-and-designs.json",
+  "/home/user/School-Connect-4/books/class3/maths/ch06-fun-with-give-and-take.json",
+  "/home/user/School-Connect-4/books/class3/maths/ch07-time-goes-on.json",
+  "/home/user/School-Connect-4/books/class3/maths/ch08-who-is-heavier.json",
+  "/home/user/School-Connect-4/books/class3/maths/ch09-how-many-times.json",
+  "/home/user/School-Connect-4/books/class3/maths/ch10-play-with-patterns.json",
+  "/home/user/School-Connect-4/books/class3/maths/ch11-jugs-and-mugs.json",
+  "/home/user/School-Connect-4/books/class3/maths/ch12-can-we-share.json",
+  "/home/user/School-Connect-4/books/class3/maths/ch13-smart-charts.json",
+  "/home/user/School-Connect-4/books/class3/maths/ch14-rupees-and-paise.json"
+ ],
+ "coverArt": "books/assets/class1-maths-shapes-cover.jpg",
+ "howToUse": "Har chapter me pehle \"Socho aur batao\" muh se, phir \"Abhyas\" likhkar. Bachche ko ginti ya naap karne do, jaldi jawaab na do. Answer key chapter ke ant me hai - pehle khud koshish karwao."
+}

@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 11,
+  "chapterTitle": "Word Processor Basics",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Word Processor Basics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Word Processor Basics (Computer) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Word processor me sudhri likhai hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Font - akshar ka aakaar aur roop."
+  },
+  {
+   "type": "p",
+   "text": "Bold, Italic, Underline se akshar ubharte hain."
+  },
+  {
+   "type": "p",
+   "text": "Alignment - left, centre, right."
+  },
+  {
+   "type": "p",
+   "text": "Print se kaagaz par chhapai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tool",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Font",
+     "aakaar"
+    ],
+    [
+     "Bold",
+     "gehra"
+    ],
+    [
+     "Align",
+     "seedha karna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bold ka kaam?",
+    "Centre alignment kab use karte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Format text",
+   "text": "Ek paragraph likho aur bold/italic karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "word",
+    "font",
+    "bold",
+    "print"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Word Processor Basics ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Word processor me sudhri likhai hoti hai",
+        "Ye baat paath me nahi aati",
+        "Iska Word Processor Basics se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Word Processor Basics ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Font - akshar ka aakaar aur roop",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Word Processor Basics ke bare me ek line likho.",
+       "a": "Word processor me sudhri likhai hoti hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: word"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Word Processor Basics par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

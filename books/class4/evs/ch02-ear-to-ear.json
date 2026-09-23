@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 2,
+  "chapterTitle": "Ear to Ear",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Ear to Ear",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kutta bhaunkta hai, gaay bolti hai, chuha cheekhta hai - kaun kaun si awaazein sunte hain?"
+  },
+  {
+   "type": "p",
+   "text": "Janwar bina bole bhi kaee tarah ki awaaz nikalte hain - koi bhaunkta hai, koi tarraata hai."
+  },
+  {
+   "type": "p",
+   "text": "Kuch awaazein insaan sun nahi sakta, par janwar sun lete hain. Kaano ke alawa janwar soonghna aur chehre se pehchaan bhi karte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Janwar",
+    "Awaaz"
+   ],
+   "rows": [
+    [
+     "Kutta",
+     "bhaunkna (bhow-bhow)"
+    ],
+    [
+     "Gaay",
+     "raptaa (moo)"
+    ],
+    [
+     "Sher",
+     "dahadna"
+    ],
+    [
+     "Chidiya",
+     "cheeh-cheeh"
+    ],
+    [
+     "Haathi",
+     "tarraana"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kaun kaun se janwar tumhare ilaake me hain?",
+    "Janwar apni baat kaise samjhaate hain?",
+    "Tumhare paas kaun sa sense sabse tez hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Awaaz pehchaano",
+   "text": "Aankh band karo. Teacher ek janwar ki awaaz nikalega - tum pehchaano. 8 janwar ke naam likho jinki awaaz tum jaante ho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "awaaz (sound)",
+    "bhaunkna (bark)",
+    "ishaara (signal)",
+    "soonghna (smell)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kutta kaise bolta hai?",
+       "options": [
+        "bhaunkta hai",
+        "tarraata hai",
+        "cheekhta hai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sher ki awaaz?",
+       "options": [
+        "dahaad",
+        "meow",
+        "cheeh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Janwar apni baat kaise samjhaate hain?",
+       "options": [
+        "awaaz aur ishaare se",
+        "likhkar",
+        "sirf bolkar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do janwar ke naam likho jo dahadte ya tarraate hain.",
+       "a": "Sher aur haathi."
+      },
+      {
+       "q": "Janwaron ki kuch aawazein hum kyun nahi sun paate?",
+       "a": "Wo bahut halki (high frequency) hoti hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne paas ke janwar ki 3 awaazein likho.",
+       "a": "Jaise kutta: bhaunkna, keenta, cheekhna."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Janwaron ki awaaz sun kar unki bhaav samajhna seekho."
+  }
+ ]
+}

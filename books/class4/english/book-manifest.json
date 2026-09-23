@@ -1,0 +1,35 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "tagline": "Kahaniyan, kavitayein aur achhe sawaal - Marigold 4 ke vishayon par apni writing",
+  "level": "primary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class4/english/ch01-wake-up.json",
+  "/home/user/School-Connect-4/books/class4/english/ch02-nehas-alarm-clock.json",
+  "/home/user/School-Connect-4/books/class4/english/ch03-noses.json",
+  "/home/user/School-Connect-4/books/class4/english/ch04-the-little-fir-tree.json",
+  "/home/user/School-Connect-4/books/class4/english/ch05-run.json",
+  "/home/user/School-Connect-4/books/class4/english/ch06-nasruddins-aim.json",
+  "/home/user/School-Connect-4/books/class4/english/ch07-why.json",
+  "/home/user/School-Connect-4/books/class4/english/ch08-alice-in-wonderland.json",
+  "/home/user/School-Connect-4/books/class4/english/ch09-dont-be-afraid-of-the-dark.json",
+  "/home/user/School-Connect-4/books/class4/english/ch10-helen-keller.json",
+  "/home/user/School-Connect-4/books/class4/english/ch11-i-had-a-little-pony.json",
+  "/home/user/School-Connect-4/books/class4/english/ch12-the-milkmans-cow.json",
+  "/home/user/School-Connect-4/books/class4/english/ch13-hiawatha.json",
+  "/home/user/School-Connect-4/books/class4/english/ch14-scholars-mother-tongue.json",
+  "/home/user/School-Connect-4/books/class4/english/ch15-a-watering-rhyme.json",
+  "/home/user/School-Connect-4/books/class4/english/ch16-the-giving-tree.json",
+  "/home/user/School-Connect-4/books/class4/english/ch17-books.json",
+  "/home/user/School-Connect-4/books/class4/english/ch18-going-to-buy-a-book.json",
+  "/home/user/School-Connect-4/books/class4/english/ch19-the-naughty-boy.json",
+  "/home/user/School-Connect-4/books/class4/english/ch20-pinocchio.json"
+ ],
+ "coverArt": "books/assets/class1-english-cover.jpg",
+ "howToUse": "Pehle kahani/kavita padho, phir \"New words\" ka matlab samjho. Bich ke sawaal (Socho aur batao) zor se jawab do, phir Abhyas likho. Activity har hafte karo - bolne aur likhne ki practice ban jayegi. Answer key chapter ke ant me hai."
+}

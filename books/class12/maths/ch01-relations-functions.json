@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "Relations and Functions",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Relations and Functions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Relations and Functions - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "p",
+   "text": "Sambandh (relation) - do samuchay (sets) ke elements ke beech jodi."
+  },
+  {
+   "type": "p",
+   "text": "Sambandh ke prakar: tatstha (reflexive), samasit (symmetric), sancharak (transitive)."
+  },
+  {
+   "type": "p",
+   "text": "Tulyata sambandh (equivalence relation) - teenon gun ek saath."
+  },
+  {
+   "type": "p",
+   "text": "Falan (function) - har input ka ek hi output; domain, co-domain, range."
+  },
+  {
+   "type": "p",
+   "text": "Falan ke prakar: ek-aik (one-one), aachchhadak (onto), aik-aik aur aachchhadak."
+  },
+  {
+   "type": "p",
+   "text": "Inverse function f^-1 - sirf one-one onto ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Falanon ka sanyojan (composition): (fog)(x) = f(g(x))."
+  },
+  {
+   "type": "p",
+   "text": "Sanyojan ka sambandh inverse se - (fog)^-1 = g^-1 o f^-1."
+  },
+  {
+   "type": "p",
+   "text": "Binary operation aur unke gun - kram-vinimay (commutative), sahayak (associative)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gun",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Reflexive",
+     "(a,a) sabhi a ke liye"
+    ],
+    [
+     "Symmetric",
+     "(a,b) to (b,a)"
+    ],
+    [
+     "Transitive",
+     "(a,b) aur (b,c) to (a,c)"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Equivalence relation ki 3 shartein?",
+    "One-one aur onto me farak?",
+    "(fog)^-1 ka sutra?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Relation map",
+   "text": "Apne parivar ke naam ke aadhar par ek sambandh banao - reflexive hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "relations and functions"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Equivalence relation me kitne gun?",
+       "options": [
+        "3",
+        "2",
+        "1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "f^-1 ke liye f kaisa ho?",
+       "options": [
+        "one-one onto",
+        "one-one",
+        "onto"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "(fog)(x) = ?",
+       "options": [
+        "f(g(x))",
+        "g(f(x))",
+        "f(x)g(x)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Binary operation ka gun?",
+       "options": [
+        "associative",
+        "linear",
+        "binary"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Range ka matlab?",
+       "options": [
+        "output values",
+        "inputs",
+        "subset"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Reflexive ka matlab likho.",
+       "a": "Har element khud se juda ho."
+      },
+      {
+       "q": "Aik-aik falan kya hai?",
+       "a": "One-one aur onto dono."
+      },
+      {
+       "q": "Domain aur range me farak.",
+       "a": "Input aur output ke samuchay."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "R = {(1,1),(2,2),(1,2),(2,1)} - kaunse gun hain?",
+       "a": "Reflexive, symmetric, transitive (equivalence)."
+      },
+      {
+       "q": "f(x) = 2x + 3 ka inverse nikaalo.",
+       "a": "f^-1(x) = (x - 3)/2."
+      },
+      {
+       "q": "Sanyojan ka udaharan do aur samjhao.",
+       "a": "fog aur gof dono."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Roll number ke aadhar par ek sambandh banao - kya equivalence hai? 4 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: equivalence relation aur inverse function ke sawaal - 2-3 mark me pakka."
+  }
+ ]
+}

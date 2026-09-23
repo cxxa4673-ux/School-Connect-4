@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Hindi",
+  "chapterNo": 7,
+  "chapterTitle": "Daan ka Hisaab (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Daan ka Hisaab (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Daan ka Hisaab (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Daan (donation) aur hisaab (accounts) ka kissa."
+  },
+  {
+   "type": "p",
+   "text": "Daan karne se bhi samajhdari (wisdom) chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Lalach (greed) aur sanyam (control) me farak."
+  },
+  {
+   "type": "p",
+   "text": "Sahi jagah aur sahi samay par dena hi daan."
+  },
+  {
+   "type": "p",
+   "text": "Paise ka hisaab rakhna - ghar aur desh dono ke liye zaroori."
+  },
+  {
+   "type": "p",
+   "text": "Imaandaari (honesty) sabse bada gun."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka sandesh: soch samajh kar dein."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Daan",
+     "dena"
+    ],
+    [
+     "Hisaab",
+     "ganit/accounts"
+    ],
+    [
+     "Lalach",
+     "zyada lene ki ichchha"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Daan kya hai?",
+    "Hisaab rakhna kyun zaroori?",
+    "Kahani ki seekh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Piggy bank",
+   "text": "Ek hafte ka bachaya paisa likho aur batao kahan use karoge."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "daan",
+    "hisaab",
+    "imaandaari",
+    "lalach",
+    "sanyam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Daan ka matlab?",
+       "options": [
+        "dena",
+        "lena",
+        "bechna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Imaandaari kis ke liye?",
+       "options": [
+        "sab ke liye",
+        "sirf bade",
+        "sirf kisan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lalach kis ki buri aadat?",
+       "options": [
+        "zyada lene",
+        "dene",
+        "sonay"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sahi daan kaisa hota hai?",
+       "a": "Sahi samay aur jagah par."
+      },
+      {
+       "q": "Hisaab rakhna kyun zaroori?",
+       "a": "Paisa pata rahe."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Daan (donation) aur hisaab (accounts) ka kissa. Daan karne se bhi samajhdari (wisdom) chahiye."
+      },
+      {
+       "q": "Sachcha daan ke 4 udaharan likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne ek din ka kharch likho - hisaab banao.",
+       "a": "Hisaab ka arth: ganit/accounts."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ke patra ke sahi-gal comfortable kaam pe focus karo."
+  }
+ ]
+}

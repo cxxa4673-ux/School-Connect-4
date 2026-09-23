@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 6,
+  "chapterTitle": "Twin Melodies | A Friend Found in Music",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Twin Melodies | A Friend Found in Music",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 6"
+  },
+  {
+   "type": "p",
+   "text": "Do behne ek hi gharonde (shelter) me pali - ek gaana gaati thi, doosri bajaati thi."
+  },
+  {
+   "type": "p",
+   "text": "Unki zindagi me sangit (music) hi unki bhasha thi - khushi aur dukh, dono suron me."
+  },
+  {
+   "type": "p",
+   "text": "Gaon ke mela me unhone imaandaari se pesh kiya; logon ne kaha - \"Do sur, ek dil.\""
+  },
+  {
+   "type": "p",
+   "text": "Unhone sikhaya - kala se rishte bante hain, aur sangeet sabko jodta hai."
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"A Friend Found in Music\": Sangit wo dost hai jo kabhi saath nahi chhodta; suron me sukoon aur himmat milti hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "melody",
+     "sur, dhun"
+    ],
+    [
+     "harmony",
+     "surtal"
+    ],
+    [
+     "rhythm",
+     "taal"
+    ],
+    [
+     "companion",
+     "saathi"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Do behno me kya farak tha?",
+    "Logon ne kya kaha?",
+    "Sangit ka kya mahatva hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Music diary",
+   "text": "Ek hafte tak roz ek gaana suno aur likho - kis din kis gaane se kya mehsoos hua (2 line daily)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "melody",
+    "harmony",
+    "music",
+    "companion"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ek behna kya karti thi?",
+       "options": [
+        "gaana",
+        "bajaana",
+        "likhna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Logon ne kya kaha?",
+       "options": [
+        "do sur, ek dil",
+        "band karo",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sangit kaisa dost hai?",
+       "options": [
+        "kabhi chhodta nahi",
+        "bhaag jaata",
+        "chhup jaata"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Harmony\" ka matlab likho.",
+       "a": "Surtal, milaap."
+      },
+      {
+       "q": "Sangit kya jodta hai?",
+       "a": "Logon ke dil."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Sangit tumhare jeevan me kya karta hai - 6 line likho.",
+       "a": "Apne shabdon me likho: Do behne ek hi gharonde (shelter) me pali - ek gaana gaati thi, doosri bajaati thi. Unki zindagi me sangit (music) hi unki bhasha thi - khushi aur dukh, dono suron me."
+      },
+      {
+       "q": "Apni 6 line ki kavita \"Sangit\" likho.",
+       "a": "Apne shabdon me likho: Do behne ek hi gharonde (shelter) me pali - ek gaana gaati thi, doosri bajaati thi. Unki zindagi me sangit (music) hi unki bhasha thi - khushi aur dukh, dono suron me."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sangit dilon ka sabse purana pul hai."
+  }
+ ]
+}

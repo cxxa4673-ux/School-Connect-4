@@ -1,0 +1,147 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "How Many Squares?",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "How Many Squares?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kitne square bhare jaate hain - area ginne ka aasan tarika!"
+  },
+  {
+   "type": "p",
+   "text": "Kisi cheez ki jitni jagah wo ghere hue hai, use area kehte hain. Chaaron taraf ka ghera perimeter kehlata hai."
+  },
+  {
+   "type": "p",
+   "text": "Agar chhote square ki har bhuja 1 cm ho, to us square ka area 1 sq cm hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Rectangle me kitne 1-cm square fit hote hain, wahi us rectangle ka area hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shape",
+    "Area"
+   ],
+   "rows": [
+    [
+     "2 cm x 3 cm",
+     "6 sq cm"
+    ],
+    [
+     "4 cm x 4 cm",
+     "16 sq cm"
+    ],
+    [
+     "5 cm x 2 cm",
+     "10 sq cm"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rectangle ka area kaise nikalte hain?",
+    "Square ka area kaise nikalte hain?",
+    "Area aur perimeter me kya farak hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Squares count",
+   "text": "Graph paper par apni hatheli ka outline banao. Kitne poore square bharte hain - gino."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kshetrafal (area)",
+    "perimeter",
+    "square",
+    "rectangle"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "3 cm x 5 cm rectangle ka area?",
+       "options": [
+        "15 sq cm",
+        "8 sq cm",
+        "10 sq cm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "4 cm bhuja ke square ka area?",
+       "options": [
+        "16 sq cm",
+        "8 sq cm",
+        "12 sq cm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Area kis unit me naapte hain?",
+       "options": [
+        "square units",
+        "cm",
+        "kilo"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "6 cm lamba aur 2 cm chauda rectangle ka area?",
+       "a": "12 sq cm."
+      },
+      {
+       "q": "Perimeter kya hota hai?",
+       "a": "Boundary ki lambai - chaaron bhujaon ka jod."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne kamre ke farsh ka area nikaalo - lambai aur chaurai naap kar.",
+       "a": "Apne shabdon me likho: Kisi cheez ki jitni jagah wo ghere hue hai, use area kehte hain. Chaaron taraf ka ghera perimeter kehlata hai. Agar chhote square ki har bhuja 1 cm ho, to us square ka area 1 sq cm hota hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Area = lambai x chaurai."
+  }
+ ]
+}

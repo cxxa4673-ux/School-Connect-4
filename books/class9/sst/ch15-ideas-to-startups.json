@@ -1,0 +1,189 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 15,
+  "chapterTitle": "From Ideas to Startups",
+  "level": "senior"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "From Ideas to Startups",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vichaar se ustaad - startup kaise banta hai!"
+  },
+  {
+   "type": "p",
+   "text": "Startup ek naya dhandha hai jo naye vichaar (idea) par banta hai aur tez badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Kaarak (resources) chahiye: vichaar, mehnat (shram), paisa (punji), kaushal, bazaar ki jaankari."
+  },
+  {
+   "type": "p",
+   "text": "Entrepreneur wo hota hai jo jokhim (risk) le kar naya kaam shuru karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Udaharan: Amul (sahakari), Infosys, Zomato, Ola, Paper Boat, Chai Point - aur gaon ke chhote startup."
+  },
+  {
+   "type": "p",
+   "text": "Business plan: kya bechna, kisko, kitne daam par, kitna kharch, aur kitna labh."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me \"Make in India\", MSME aur Standup India startups ko madad dete hain."
+  },
+  {
+   "type": "p",
+   "text": "Digital India ne UPI, mobile aur internet se chhote vyapariyon ko bazaar diya."
+  },
+  {
+   "type": "p",
+   "text": "Creative destruction: purani takneek ki jagah nayi kareeb - jaise taxi ki jagah app cab."
+  },
+  {
+   "type": "p",
+   "text": "Fail hona bhi seekhna hai - phir sudhaar kar aage badho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaarak",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Vichaar",
+     "naya product"
+    ],
+    [
+     "Punji",
+     "paisa, mashin"
+    ],
+    [
+     "Shram",
+     "team ka kaam"
+    ],
+    [
+     "Bazaar",
+     "grahak kaun"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Startup kya hota hai?",
+    "Business plan me kya likha jaata hai?",
+    "Make in India kya karta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My startup",
+   "text": "Ek chhota startup socho (jaise school ke liye tiffin service). Business plan 6 point me likho - grahak, daam, kharch, labh."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "startup",
+    "entrepreneur",
+    "business plan",
+    "MSME",
+    "Make in India"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Risk kaun leta hai?",
+       "options": [
+        "entrepreneur",
+        "grahak",
+        "sarkar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Amul kis tarah ka?",
+       "options": [
+        "sahakari",
+        "private",
+        "sarkari"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "MSME kis liye?",
+       "options": [
+        "chhote udyog",
+        "kheti",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Creative destruction ka matlab?",
+       "options": [
+        "purana hata, naya lao",
+        "tod-phod",
+        "naya kar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Kaarak ke 3 naam likho.",
+       "a": "Punji, shram, vichaar."
+      },
+      {
+       "q": "UPI ne vyapar me kya badla?",
+       "a": "Digital payment aasan kiya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek startup ki kahani likho (10 line) - vichaar se safalta tak.",
+       "a": "Vichaar ka arth: naya product."
+      },
+      {
+       "q": "Startup ke 4 jokhim (risks) likho aur unka samadhan batao.",
+       "a": "Paisa kam - loan; grahak kam - prachar; takneek - seekho; muqabla - naya suvidha."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Vichaar chhota ho ya bada - mehnat se hi bada hota hai."
+  }
+ ]
+}

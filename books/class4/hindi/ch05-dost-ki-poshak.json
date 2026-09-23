@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Hindi",
+  "chapterNo": 5,
+  "chapterTitle": "Dost ki Poshak (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Dost ki Poshak (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Dost ki Poshak (Kahani) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Do bachche - ek ameer, ek gareeb; poshak (dress) ka mudda."
+  },
+  {
+   "type": "p",
+   "text": "Ameer ladke ne gareeb dost ko apni poshak di."
+  },
+  {
+   "type": "p",
+   "text": "Dosti (friendship) me bhedbhav (discrimination) nahi hona chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Kapde se bada insaan ka mann hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Dene ki khushi (joy of giving) lene se badi hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Sachcha dost sukh-dukh me saath deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Kahani ka sandesh: samanata (equality) aur prem (love)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Poshak",
+     "kapde"
+    ],
+    [
+     "Bhedbhav",
+     "antar karna"
+    ],
+    [
+     "Samanata",
+     "baraabar"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ladke ne kya kiya?",
+    "Dosti me kya zaroori hai?",
+    "Kahani ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Share it",
+   "text": "Apni ek cheez dost ke saath share karo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "poshak",
+    "dost",
+    "samanata",
+    "bhedbhav",
+    "prem"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ameer ladke ne kya diya?",
+       "options": [
+        "apni poshak",
+        "paisa",
+        "kitab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "dosti aur samanata",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bhedbhav kaisa hai?",
+       "options": [
+        "galat",
+        "sahi",
+        "zaroori"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sachcha dost kaisa hota hai?",
+       "a": "Sukh-dukh me saath dene wala."
+      },
+      {
+       "q": "Dene ki khushi par 1 line likho.",
+       "a": "Apne shabdon me likho: Do bachche - ek ameer, ek gareeb; poshak (dress) ka mudda. Ameer ladke ne gareeb dost ko apni poshak di."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 5 line me likho.",
+       "a": "Saar: Do bachche - ek ameer, ek gareeb; poshak (dress) ka mudda. Ameer ladke ne gareeb dost ko apni poshak di."
+      },
+      {
+       "q": "Dosti me samanata par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apna ek khel khilona kisi zarooratmand ko do (papa-mummy se poochh kar).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ke patra ke gun table me likho."
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 5,
+  "chapterTitle": "Print Culture and the Modern World",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Print Culture and the Modern World",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part A - History"
+  },
+  {
+   "type": "p",
+   "text": "Chhapai (print) se gyaan sabke paas pahuncha - pehle kitaabein haath se likhi jaati thi (khaas logon ke liye)."
+  },
+  {
+   "type": "p",
+   "text": "China me pehle chhapai hui, phir Gutenberg ne 1430s me printing press banaya (Europe)."
+  },
+  {
+   "type": "p",
+   "text": "Print se kitabein sasti hui - padhne wale badhe, naye vichaar phaile."
+  },
+  {
+   "type": "p",
+   "text": "1857 ke baad Bharat me bhi press badhe - akhbaar, patrika aur upanyas (novels) chhape."
+  },
+  {
+   "type": "p",
+   "text": "Print ne reform (sudhar) kaam badhaya - Raja Ram Mohan Roy aur Ishwar Chandra Vidyasagar ke lekhe."
+  },
+  {
+   "type": "p",
+   "text": "Print se andolan (national movement) ko sandesh phailane me madad mili."
+  },
+  {
+   "type": "p",
+   "text": "Censor (niyantran) bhi aaya - angrezi sarkar ne galat khabrein rokne ke liye kanoon banaye."
+  },
+  {
+   "type": "p",
+   "text": "Aaj internet ne print ka roop badal diya, par padhai ka aadhar wahi hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Daur",
+    "Kaam",
+    "Asar"
+   ],
+   "rows": [
+    [
+     "Handwritten",
+     "haath se lekh",
+     "kam log padh sakte"
+    ],
+    [
+     "Gutenberg",
+     "press",
+     "kitab sasti"
+    ],
+    [
+     "Bharat 1857+",
+     "akhbaar, novel",
+     "jaagrukta"
+    ]
+   ],
+   "widths": [
+    140,
+    170,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Gutenberg ne kya banaya?",
+    "Print se sudhar kaam kaise badha?",
+    "Censor kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class newspaper",
+   "text": "Class ka ek chhota akhbaar banao - 3 khabrein, ek sawaal, ek chitr. 10 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "printing press",
+    "Gutenberg",
+    "akhbaar",
+    "censor",
+    "novel"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Printing press kisne banaya?",
+       "options": [
+        "Gutenberg",
+        "Newton",
+        "Mazzini"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Print se kitabein?",
+       "options": [
+        "sasti",
+        "mehngi",
+        "gayab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Censor ka matlab?",
+       "options": [
+        "niyantran",
+        "chhapai",
+        "khushi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me press ka daur?",
+       "options": [
+        "1857 ke baad",
+        "1500",
+        "1900 ke baad"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Akhbaar ke 2 fayde likho.",
+       "a": "Khabar aur vichaar sab tak pahunchna."
+      },
+      {
+       "q": "Print ne andolan me kaise madad ki?",
+       "a": "Sandesh door-door pahunchaya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Print culture ke 5 asar likho.",
+       "a": "Shiksha, jaagrukta, sudhar, andolan, bhasha ka vikas."
+      },
+      {
+       "q": "Digital daur me akhbaar ka bhavishya - 5 line likho.",
+       "a": "Online news, par padhne ki aadat ka mahatva."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: print ke fayde aur censor - dono yaad rakho."
+  }
+ ]
+}

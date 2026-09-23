@@ -1,0 +1,143 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 18,
+  "chapterTitle": "The Magic Porridge Pot",
+  "level": "primary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "The Magic Porridge Pot",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek chhota katora jo khud khichdi banata hai - bas jaadu ka shabd bolna!"
+  },
+  {
+   "type": "p",
+   "text": "A kind girl met an old woman who gave her a magic pot."
+  },
+  {
+   "type": "p",
+   "text": "\"Say, 'Cook, little pot, cook!' and it will make porridge,\" she said."
+  },
+  {
+   "type": "p",
+   "text": "The girl took the pot home. The family ate happily every day."
+  },
+  {
+   "type": "p",
+   "text": "One day the girl went out. Her mother said the magic words."
+  },
+  {
+   "type": "p",
+   "text": "The pot cooked and cooked, but the mother did not know how to stop it!"
+  },
+  {
+   "type": "p",
+   "text": "Porridge filled the kitchen, the room, the street and the whole village."
+  },
+  {
+   "type": "p",
+   "text": "The girl ran back and said, \"Stop, little pot, stop!\""
+  },
+  {
+   "type": "p",
+   "text": "The pot stopped. Everyone ate porridge and laughed. The girl learnt to teach others the magic words."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Jaadu ka katora kya banata tha?",
+    "Maa ko kya nahi aata tha?",
+    "Gaanv me kya-kya hua?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Magic words",
+   "text": "Class me ek \"magic word\" choose karo (jaise \"please-cook\"). Sab milkar bolo aur dekho kaun pehle ruk sakta hai - jaise katora ruka tha."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "magic",
+    "porridge",
+    "cook",
+    "stop",
+    "village"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The pot made ___",
+       "options": [
+        "porridge",
+        "rice",
+        "roti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What were the magic words to stop the pot?",
+       "options": [
+        "Stop, little pot, stop!",
+        "Go, little pot!",
+        "Cook now!"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who forgot to stop the pot?",
+       "options": [
+        "the girl",
+        "the mother",
+        "the old woman"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Who gave the girl the pot?",
+       "a": "An old woman."
+      },
+      {
+       "q": "What did the girl learn?",
+       "a": "That she should teach others how to use things carefully."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write the two magic sentences of the story.",
+       "a": "Cook, little pot, cook! Stop, little pot, stop!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chhoti galti se bada gadbad ho sakta hai - dhyaan se kaam karo."
+  }
+ ]
+}

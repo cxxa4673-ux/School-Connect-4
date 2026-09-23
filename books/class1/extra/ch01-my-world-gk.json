@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Fun & Skills (GK + Drawing + Rhymes + Computers)",
+  "chapterNo": 1,
+  "chapterTitle": "My World: Colours, Animals and Me (GK)",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "My World: Colours, Animals and Me (GK)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chalo apni duniya ke baare me jaanen - rang, janwar, mausam aur mere desh!"
+  },
+  {
+   "type": "h2",
+   "text": "Rang pehchaano (Colours)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Laal - gubbara",
+    "Peela - sooraj",
+    "Hara - patta",
+    "Neela - aasmaan",
+    "Kaala - kaale baal",
+    "Safed - doodh"
+   ]
+  },
+  {
+   "type": "objects",
+   "shape": "ball",
+   "count": 6,
+   "caption": "Gino: ek, do, teen, chaar, paanch, chhe rang ki gend!",
+   "perRow": 3
+  },
+  {
+   "type": "h2",
+   "text": "Janwar aur unki awaazein"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Janwar",
+    "Awaaz",
+    "Ghar"
+   ],
+   "rows": [
+    [
+     "Gaay",
+     "moo-moo",
+     "gaay ka gaushala (shed)"
+    ],
+    [
+     "Kutta",
+     "bhow-bhow",
+     "kennel"
+    ],
+    [
+     "Billi",
+     "meow-meow",
+     "ghar"
+    ],
+    [
+     "Murgi",
+     "kakad-ko",
+     "murgikhana"
+    ],
+    [
+     "Sher",
+     "dahaad",
+     "jangal"
+    ]
+   ],
+   "widths": [
+    110,
+    130,
+    243
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Mausam (Seasons)"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Garmi - barf, topi, aam",
+    "Baarish - chhata, keechad, mendak",
+    "Sardi - sweater, garam chai, dhoop"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Mera desh"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Mera desh ka naam - Bharat / India",
+    "Hamara jhanda - tiranga (kesariya, safed, hara)",
+    "Rashtriya pakshi - mor",
+    "Rashtriya pashu - baagh",
+    "Rashtriya phool - kamal"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhara pasandida rang kaunsa hai? Kyun?",
+    "Sardi me tum kya pehente ho?",
+    "Tiranga me kitne rang hote hain - naam batao."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Colour hunt",
+   "text": "Kamre me rakhi 6 cheezein dhoondo - ek laal, ek peela, ek hara, ek neela, ek kaala, ek safed. Naam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rang (colour)",
+    "janwar (animal)",
+    "mausam (weather)",
+    "tiranga (tricolour)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rashtriya pakshi kaunsa hai?",
+       "options": [
+        "mor",
+        "kabutar",
+        "tota"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaay ki awaaz kaisi hoti hai?",
+       "options": [
+        "moo-moo",
+        "bhow-bhow",
+        "meow"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sardi me hum kya pehente hain?",
+       "options": [
+        "sweater",
+        "chhata",
+        "topi school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Baarish me kaam aata hai?",
+       "options": [
+        "chhata",
+        "chashma",
+        "pankha"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Tiranga me kaun-kaun se rang hain?",
+       "a": "Kesariya, safed, hara (beech me neela chakra)."
+      },
+      {
+       "q": "Do janwar ke naam likho jo ghar me rehte hain.",
+       "a": "Billi aur kutta."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne pasandida mausam ke baare me 3 line likho.",
+       "a": "Paath ke bindu yaad karke likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Mere desh ka naam Bharat hai, aur hum sab iski izzat karte hain."
+  }
+ ]
+}

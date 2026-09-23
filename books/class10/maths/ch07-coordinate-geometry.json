@@ -1,0 +1,220 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "Coordinate Geometry",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Coordinate Geometry",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bindu, doori aur vibhajan - nakshe par ganit."
+  },
+  {
+   "type": "p",
+   "text": "Do binduon ke beech doori: d = sqrt[(x2 - x1)^2 + (y2 - y1)^2]."
+  },
+  {
+   "type": "p",
+   "text": "Vibhajan sutra (section formula): P = ((m1x2 + m2x1)/(m1+m2), (m1y2 + m2y1)/(m1+m2))."
+  },
+  {
+   "type": "p",
+   "text": "Madhya bindu (midpoint): ((x1+x2)/2, (y1+y2)/2)."
+  },
+  {
+   "type": "p",
+   "text": "Trikon ka kshetrafal: 1/2 |x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2)|."
+  },
+  {
+   "type": "p",
+   "text": "Khaas baatein: origin se doori sqrt(x^2 + y^2); x-aksh par y = 0, y-aksh par x = 0."
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: doori nikaalo, kya teen bindu ek rekha me hain, aur trikon ka aakar batana."
+  },
+  {
+   "type": "p",
+   "text": "Tip: calculation ke liye x1, y1, x2, y2 pehle likho - galti kam hoti hai."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "A(1, 2) aur B(4, 6) ke beech doori nikaalo.",
+   "text": "d = sqrt[(4-1)^2 + (6-2)^2] = sqrt(9 + 16) = sqrt25 = 5 units."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sutra",
+    "Prayog"
+   ],
+   "rows": [
+    [
+     "Doori sutra",
+     "do bindu ke beech lambai"
+    ],
+    [
+     "Vibhajan sutra",
+     "anupat me bindu"
+    ],
+    [
+     "Madhya bindu",
+     "barabar vibhajan"
+    ],
+    [
+     "Kshetrafal",
+     "trikon ka area"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Doori sutra likho.",
+    "Madhya bindu ka sutra kya hai?",
+    "x-aksh par y ka maan kya hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Map maths",
+   "text": "Apne school ke class ke 4 kone ke nirdesh (coordinates) likho aur do kone ke beech doori nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nirdeshank",
+    "doori sutra",
+    "vibhajan sutra",
+    "kshetrafal"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "(0,0) se (3,4) ki doori?",
+       "options": [
+        "5",
+        "7",
+        "1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "(2,3) aur (4,3) ka madhya bindu?",
+       "options": [
+        "(3,3)",
+        "(2,3)",
+        "(4,3)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "x-aksh par bindu ka roop?",
+       "options": [
+        "(x, 0)",
+        "(0, y)",
+        "(x, y)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Doori sutra me varg kaise?",
+       "options": [
+        "x aur y ke antar ka varg",
+        "x*y",
+        "x + y"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kshetrafal ka unit?",
+       "options": [
+        "varg ikai",
+        "ikai",
+        "ghanaik"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "(1,1) aur (4,5) ki doori.",
+       "a": "5 units."
+      },
+      {
+       "q": "(-1, 2) aur (3, 6) ka madhya bindu.",
+       "a": "(1, 4)."
+      },
+      {
+       "q": "y-aksh par bindu ka roop kya hai?",
+       "a": "(0, y)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Sidh karo ki A(1,7), B(4,2), C(-1,-1) se bana triangle samkon nahi hai.",
+       "a": "AB = sqrt34, BC = sqrt34, AC = sqrt68; AC^2 = AB^2 + BC^2 - samkon hai (waise hi))."
+      },
+      {
+       "q": "Bindu P(2, -3) aur Q(10, y) ki doori 10 hai. y nikaalo.",
+       "a": "64 + (y+3)^2 = 100 -> (y+3)^2 = 36 -> y = 3 ya -9."
+      },
+      {
+       "q": "A(2, 3), B(4, 1) ko 1:1 me milane wala bindu aur doori nikaalo.",
+       "a": "Madhya = (3, 2); AB = sqrt8 = 2sqrt2."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek virasat-sthal ke nakshe me mandir (1, 2), kuan (5, 6) aur bazaar (9, 10) hai. Kya tino ek hi rekha me hain?",
+       "a": "Haan - slopes saman (1) hain, isliye sath-rekhiya hain."
+      },
+      {
+       "q": "Ek chaurahe se school 3 km north, 4 km east par hai. Seedhi doori kitni?",
+       "a": "5 km."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: doori ka answer hamesha simplified karo (sqrt25 = 5)."
+  }
+ ]
+}

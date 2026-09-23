@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 11,
+  "chapterTitle": "Thermodynamics",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Thermodynamics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Thermodynamics - concept + numerical, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Sifr (zeroth) niyam: do vastuein teesre ke saath sameep (equilibrium) me ho to apas me bhi."
+  },
+  {
+   "type": "p",
+   "text": "Pehla niyam: delta Q = delta U + delta W (urja sanrakshan)."
+  },
+  {
+   "type": "p",
+   "text": "Antarik urja (internal energy) U sirf taap par nirbhar (ideal gas ke liye)."
+  },
+  {
+   "type": "p",
+   "text": "Kaam delta W = P delta V - gas failne par dhanatmak."
+  },
+  {
+   "type": "p",
+   "text": "Doosra niyam: ooshma khud se thande se garam nahi jaati (Clausius); engine ki kshamta 100% nahi ho sakti."
+  },
+  {
+   "type": "p",
+   "text": "Usma engine ki kshamta (efficiency) eta = 1 - Q2/Q1 = 1 - T2/T1 (Carnot)."
+  },
+  {
+   "type": "p",
+   "text": "Carnot chakra (cycle) - sabse achha sambhavit engine; Kelvin scale isi par."
+  },
+  {
+   "type": "p",
+   "text": "Samshiti (isothermal) aur rudhoshma (adiabatic) prakriya: samshiti me P V = sthir, rudhoshma me P V^gamma = sthir."
+  },
+  {
+   "type": "p",
+   "text": "Samshiti me taap sthir, rudhoshma me ooshma ka aadan-pradan nahi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakriya",
+    "Sthir rehta hai"
+   ],
+   "rows": [
+    [
+     "Samshiti (isothermal)",
+     "taap"
+    ],
+    [
+     "Rudhoshma (adiabatic)",
+     "ooshma 0"
+    ],
+    [
+     "Sthir dabav",
+     "dabav"
+    ],
+    [
+     "Sthir aayatan",
+     "kaam 0"
+    ]
+   ],
+   "widths": [
+    190,
+    293
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pehla niyam likho.",
+    "Carnot engine ki kshamta ka sutra?",
+    "Rudhoshma me Q kitna?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Hot-cold",
+   "text": "Thande paani ke gilas me garm cheez daalo - taap kaise badalti hai? 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "thermodynamics"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pehla niyam?",
+       "options": [
+        "delta Q = delta U + delta W",
+        "F = ma",
+        "P V = nRT"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Carnot kshamta?",
+       "options": [
+        "1 - T2/T1",
+        "T1/T2",
+        "1 + T2/T1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samshiti me sthir?",
+       "options": [
+        "taap",
+        "dabav",
+        "aayatan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Adiabatic me Q?",
+       "options": [
+        "0",
+        "1",
+        "max"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sthir aayatan me kaam?",
+       "options": [
+        "0",
+        "max",
+        "1"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Doosra niyam kya kehta hai?",
+       "a": "Ooshma khud se thande se garam nahi ja sakti."
+      },
+      {
+       "q": "Internal energy kya hai?",
+       "a": "Andar ki kinetik + sthitij urja ka sum."
+      },
+      {
+       "q": "Usma engine ka kaam kya hai?",
+       "a": "Ooshma ko kaam me badalna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek engine 500 K aur 300 K ke beech chalta hai - Carnot kshamta nikaalo.",
+       "a": "eta = 1 - 300/500 = 0.4 (40%)."
+      },
+      {
+       "q": "Samshiti aur rudhoshma me 4 farak likho.",
+       "a": "Taap, ooshma, P V sambandh, kaam."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Fridge doosre niyam ka ullanghan nahi karta - kyun? 4 line.",
+       "a": "Bahar se kaam lagta hai (bijli)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: pehla niyam + Carnot kshamta ka numerical - har saal aata hai."
+  }
+ ]
+}

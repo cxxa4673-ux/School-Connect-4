@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 4,
+  "chapterTitle": "Moving Charges and Magnetism",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Moving Charges and Magnetism",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Moving Charges and Magnetism - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Chumbakiya kshetra B; dhaara lekar chalne wale taar ke aas-paas chumbakiya kshetra banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Biot-Savart ka niyam: dB = (mu0/4pi) I dl sin theta / r^2."
+  },
+  {
+   "type": "p",
+   "text": "Ampere ka paripath (circuital) niyam - phir se sammitata ka fayda."
+  },
+  {
+   "type": "p",
+   "text": "Lamba sphai (straight) taar: B = mu0 I / 2 pi r."
+  },
+  {
+   "type": "p",
+   "text": "Bala-kumbh (solenoid) ke andar B = mu0 n I."
+  },
+  {
+   "type": "p",
+   "text": "Chumbakiya bal: F = q v B sin theta; F = B I L sin theta."
+  },
+  {
+   "type": "p",
+   "text": "Fleming ka bayen haath ka niyam (motor ke liye) aur daayen haath ka niyam (generator)."
+  },
+  {
+   "type": "p",
+   "text": "Dhaara loop (current loop) chumbakiya dvi-dhruv ki tarah - moment m = N I A."
+  },
+  {
+   "type": "p",
+   "text": "Galvanometer (dhaara naapak) aur uska conversion (ammeter, voltmeter)."
+  },
+  {
+   "type": "p",
+   "text": "Do samantar taar ke beech bal - same disha me aakarshan, vipreet me pratikarshan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Biot-Savart",
+     "mu0 I dl sin theta / 4 pi r^2"
+    ],
+    [
+     "Taar ka B",
+     "mu0 I / 2 pi r"
+    ],
+    [
+     "Bal",
+     "B I L sin theta"
+    ],
+    [
+     "Solenoid",
+     "mu0 n I"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Biot-Savart ka niyam likho.",
+    "Fleming ke niyam ka upyog?",
+    "Solenoid me B ka sutra?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Compass map",
+   "text": "Compass se apne ghar me 4 dishaayein likho - kis taraf uttar hai?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "moving charges and magnetism"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "B ka sutra lamba taar?",
+       "options": [
+        "mu0 I/2pi r",
+        "mu0 nI",
+        "BIL"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chumbakiya bal?",
+       "options": [
+        "qvB sin theta",
+        "qE",
+        "mgh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fleming ka niyam kis liye?",
+       "options": [
+        "motor/generator",
+        "dhaara",
+        "taap"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dhaara loop kis tarah?",
+       "options": [
+        "magnetic dipole",
+        "charge",
+        "capacitor"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "mu0 ka maan?",
+       "options": [
+        "4pi x 10^-7",
+        "9 x 10^9",
+        "3.14"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ampere ka niyam likho.",
+       "a": "Kul B.dl = mu0 I (enclosed)."
+      },
+      {
+       "q": "Galvanometer ka upyog?",
+       "a": "Chhoti dhaara naapna."
+      },
+      {
+       "q": "Ampere aur voltmeter me farak.",
+       "a": "Ammeter shreni me, voltmeter samantar me."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "2 A dhaara wale lamba taar se 20 cm door B nikaalo.",
+       "a": "B = 2 x 10^-6 T."
+      },
+      {
+       "q": "Dhaara loop ka magnetic moment ka sutra likho aur 20 turn, 0.1 A, 0.02 m^2 ke liye nikaalo.",
+       "a": "m = N I A = 0.04 A m^2."
+      },
+      {
+       "q": "Motor aur generator ke kaam me farak samjhao.",
+       "a": "Bijli se gati; gati se bijli."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Compass kahan kaam aata hai - 4 line likho.",
+       "a": "Disha (direction) jaanne ke liye."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Biot-Savart, Ampere aur bal ke sutra - numerical me pakke."
+  }
+ ]
+}

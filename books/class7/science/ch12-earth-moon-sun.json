@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Science",
+  "chapterNo": 12,
+  "chapterTitle": "Earth, Moon and the Sun",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Earth, Moon and the Sun",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Din-raat, mahine aur saal - teen aakashiya jismo ka khel!"
+  },
+  {
+   "type": "p",
+   "text": "Prithvi apni dhuri (axis) par ghoomti hai - 24 ghante me ek chakkar. Isse din aur raat hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Prithvi sooraj ke chaaron taraf ghoomti hai - 365¼ din me ek chakkar. Isse saal banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Chaand prithvi ke chaaron taraf 27.3 din me ghoomta hai. Chaand ka apna roshni nahi - wo sooraj ki roshni palat kar dikhata hai."
+  },
+  {
+   "type": "p",
+   "text": "Chaand ke kaalaon (phases): amavasya (naya chaand), pratipada, shukla paksh, poornima, krishna paksh."
+  },
+  {
+   "type": "p",
+   "text": "Sooraj-gahan (solar eclipse) me chaand sooraj aur prithvi ke beech aa jaata hai; chandra-gahan me prithvi beech me."
+  },
+  {
+   "type": "p",
+   "text": "Saur-mandla ke 8 grah sooraj ke chaaron taraf ghoomte hain - Budh, Shukra, Prithvi, Mangal, Brihaspati, Shani, Arun (Uranus), Varun (Neptune)."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-night-owl.jpg",
+   "caption": "Ullu raat ko jaagta hai - chanda aur taaron ke beech.",
+   "frac": 0.74
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Kaun beech me",
+    "Kya dikhta hai"
+   ],
+   "rows": [
+    [
+     "Sooraj-gahan",
+     "chaand",
+     "sooraj dhak jaata hai"
+    ],
+    [
+     "Chandra-gahan",
+     "prithvi",
+     "chaand laal/kaala"
+    ]
+   ],
+   "widths": [
+    180,
+    140,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Din aur raat kaise hote hain?",
+    "Chaand ka roshni kahan se aati hai?",
+    "Sooraj-gahan me kaun beech me aata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Moon diary",
+   "text": "Ek hafte tak roz raat chaand ki shakal likho/chitran karo. Poornima aur amavasya ke beech ka farak dekho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dhuri (axis)",
+    "ghoornan (rotation)",
+    "parikrama (revolution)",
+    "gahan (eclipse)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Prithvi apni dhuri par kitne ghante me ghoomti hai?",
+       "options": [
+        "24",
+        "12",
+        "365"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chaand ka ek parikrama kitne din?",
+       "options": [
+        "27.3",
+        "30",
+        "24"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sooraj-gahan me kaun beech me?",
+       "options": [
+        "chaand",
+        "prithvi",
+        "Shukra"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Saur-mandla ke 8 grahon ke naam likho.",
+       "a": "Budh, Shukla, Prithvi, Mangal, Brihaspati, Shani, Arun, Varun."
+      },
+      {
+       "q": "Chandra-gahan me chaand kaisa dikhta hai?",
+       "a": "Laal ya kaala (dharti ki chhaya me)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Din-raat aur saal kaise bante hain - 5 line me likho.",
+       "a": "Apne shabdon me likho: Prithvi apni dhuri (axis) par ghoomti hai - 24 ghante me ek chakkar. Isse din aur raat hote hain. Prithvi sooraj ke chaaron taraf ghoomti hai - 365¼ din me ek chakkar. Isse saal banta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Prithvi ghoomti hai - isliye samay chalta dikhta hai."
+  }
+ ]
+}

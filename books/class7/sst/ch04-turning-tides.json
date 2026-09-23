@@ -1,0 +1,134 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Social Science",
+  "chapterNo": 4,
+  "chapterTitle": "Turning Tides: 11th and 12th Centuries",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Turning Tides: 11th and 12th Centuries",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Naye rajyavansh aur naye muhavare - 11th-12th shatabdi!"
+  },
+  {
+   "type": "p",
+   "text": "11th-12th shatabdi me Bharat me Chola saamrajya ka vistar, Chalukya-Chola sangharsh aur naye rajyavansh hue."
+  },
+  {
+   "type": "p",
+   "text": "Chola raja Rajendra Chola ne samundar ke paar (Sri Lanka, Maldives) tak safar kiya."
+  },
+  {
+   "type": "p",
+   "text": "Is daur me mandir-nagar (temple towns) bade - mandir chhatra, vyapaar aur shram ka kendra bane."
+  },
+  {
+   "type": "p",
+   "text": "Kala me Nataraja ki murti, Chola bronze ki kala aur Chola shilalekh prasiddh hain."
+  },
+  {
+   "type": "p",
+   "text": "Isi samay me Kaithal, Turko-Afghan prabhav ke sanket bhi dikhne lage - 1191, 1192 ke Tarain ke yudh is daur ke badlav ka hissa hain."
+  },
+  {
+   "type": "p",
+   "text": "Yeh samay udyog, vyapaar aur bhasha-sahitya (Tamil, Kannada, Telugu) ke vikas ka bhi tha."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rajendra Chola ne kahan tak safar kiya?",
+    "Mandir-nagar kya hote the?",
+    "Chola bronze kala kaisi thi?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Timeline",
+   "text": "600 se 1200 tak ki 6 ghatnaon ki timeline banao - rajvansh aur kala ka vikas dikhao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "Chola",
+    "mandir-nagar",
+    "bronze",
+    "saamrajya (empire)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rajendra Chola kis rajvansh ka raja tha?",
+       "options": [
+        "Chola",
+        "Pallav",
+        "Mughal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chola bronze kis liye prasiddh hai?",
+       "options": [
+        "murtiyan",
+        "kapde",
+        "gehne"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tarain ka yudh kis shatabdi me hua?",
+       "options": [
+        "12th",
+        "9th",
+        "15th"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Mandir-nagar kya hote the?",
+       "a": "Mandir ke aas-paas bane vyapaarik nagar."
+      },
+      {
+       "q": "Chola shilalekh kya batate hain?",
+       "a": "Raja ke daan, yudh aur prabandhan ki jaankari."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Nadi aur samundar sabhyata ko jodte the\" - 4 line likho.",
+       "a": "Apne shabdon me likho: 11th-12th shatabdi me Bharat me Chola saamrajya ka vistar, Chalukya-Chola sangharsh aur naye rajyavansh hue. Chola raja Rajendra Chola ne samundar ke paar (Sri Lanka, Maldives) tak safar kiya."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Dakshin Bharat ne vyapaar aur kala me duniya ko joda."
+  }
+ ]
+}

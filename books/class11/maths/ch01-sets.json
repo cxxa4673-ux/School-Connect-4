@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 1,
+  "chapterTitle": "Sets",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Sets",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sets - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Samooh (set) vastuon ka sankalan hai - jaise {1, 2, 3} ya varnamaala ke swar."
+  },
+  {
+   "type": "p",
+   "text": "Nirupan (roster) vidhi: {1, 2, 3}; gun-dharm (set-builder) vidhi: {x : x ek sam prakritik sankhya}."
+  },
+  {
+   "type": "p",
+   "text": "Khaali samooh (empty set) phi, seemit (finite) aur aseemit (infinite) samooh."
+  },
+  {
+   "type": "p",
+   "text": "Upasamooh (subset): A  subset  B ka matlab A ke sab tattv B me hain."
+  },
+  {
+   "type": "p",
+   "text": "Kul (universal) samooh U aur purak (complement) A'."
+  },
+  {
+   "type": "p",
+   "text": "Sangya (union) A  U  B - dono ke tattv; chhish (intersection) A  N  B - sirf saanjhe tattv."
+  },
+  {
+   "type": "p",
+   "text": "Antar (difference) A - B = keval A ke tattv jo B me nahi."
+  },
+  {
+   "type": "p",
+   "text": "Venn aarekh se do samoohon ke sambandh saaf dikhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Ganit (cardinal) sankhya: n(A  U  B) = n(A) + n(B) - n(A  N  B)."
+  },
+  {
+   "type": "p",
+   "text": "Ghan (power) samooh: A ke sab upasamooh ka samooh; ghan sankhya = 2 raised to n."
+  },
+  {
+   "type": "p",
+   "text": "Samooh ka upyog: ganit ki poora bhasha aur computer ke database me."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankriya",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "A  U  B",
+     "dono ke tattv"
+    ],
+    [
+     "A  N  B",
+     "saanjhe tattv"
+    ],
+    [
+     "A - B",
+     "A me par B me nahi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Khaali samooh kya hota hai?",
+    "n(A  U  B) ka sutra likho.",
+    "Power set kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class survey",
+   "text": "Apni class me 20 bachchon se poochho - kitne cricket, kitne football khelte hain. Union-intersection nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sets"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "A = {1,2,3} ke upasamooh kitne?",
+       "options": [
+        "8",
+        "6",
+        "3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A  U  B me kaun tattv?",
+       "options": [
+        "dono ke",
+        "saanjhe",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Empty set ka chinh?",
+       "options": [
+        "phi",
+        "U",
+        "N"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A - B ka matlab?",
+       "options": [
+        "A me par B me nahi",
+        "B me par A me nahi",
+        "dono ke"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cardinal sankhya batati hai?",
+       "options": [
+        "tattv ki ginti",
+        "samooh ka rang",
+        "tattv ka bhaar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Roster aur set-builder me farak likho.",
+       "a": "Roster me tattv likhe jaate hain; set-builder me niyam."
+      },
+      {
+       "q": "n(A) = 12, n(B) = 15, n(A  N  B) = 5 ho to n(A  U  B)?",
+       "a": "12 + 15 - 5 = 22."
+      },
+      {
+       "q": "Complement ka udaharan do.",
+       "a": "U = 1..10 me A = even, to A' = odd."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek class me 40 bachche hain - 25 cricket khelte hain, 20 badminton, 10 dono. Kitne koi khel nahi khelte?",
+       "a": "n(A  U  B) = 25 + 20 - 10 = 35; koi khel nahi = 5."
+      },
+      {
+       "q": "Shakti (power) samooh ka udaharan do A = {a, b} ke liye.",
+       "a": "phi, {a}, {b}, {a, b} - 4 upasamooh."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Venn aarekh mein A  N  B ko shade karo.",
+       "a": "A  N  B ka arth: saanjhe tattv."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: n(A  U  B) ka sutra aur power set (2^n) - har saal sawaal."
+  }
+ ]
+}

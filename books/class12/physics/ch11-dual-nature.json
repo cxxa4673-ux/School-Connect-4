@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 11,
+  "chapterTitle": "Dual Nature of Radiation and Matter",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Dual Nature of Radiation and Matter",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Dual Nature of Radiation and Matter - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Prakash-vidyut prabhav (photoelectric effect) - dhaatu par roshni se electron nikalna."
+  },
+  {
+   "type": "p",
+   "text": "Dehli (threshold) aavritti aur nirvachan (work function) - kam aavritti par kuch nahi hota."
+  },
+  {
+   "type": "p",
+   "text": "Einstein ka samikaran: h nu = phi + KE(max)."
+  },
+  {
+   "type": "p",
+   "text": "Prakash ka kand (photon) - urja E = h nu = hc/lambda."
+  },
+  {
+   "type": "p",
+   "text": "De Broglie tarang: lambda = h / p = h / mv."
+  },
+  {
+   "type": "p",
+   "text": "Davisson-Germer pramey - electron ki tarang prakriti."
+  },
+  {
+   "type": "p",
+   "text": "Prakash aur padarth dono ki dvi-prakriti (dual nature)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: solar cell, photodiode, aur electron microscope."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Photon urja",
+     "h nu"
+    ],
+    [
+     "Photoelectric",
+     "h nu = phi + KE"
+    ],
+    [
+     "De Broglie",
+     "lambda = h/mv"
+    ],
+    [
+     "h ka maan",
+     "6.63 x 10^-34 J s"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Photoelectric effect kya hai?",
+    "De Broglie tarang likho.",
+    "Threshold aavritti kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Photon idea",
+   "text": "Sooraj ki roshni me kaunsi cheez garm hoti hai - list banao (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dual nature of radiation and matter"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Photon ki urja?",
+       "options": [
+        "h nu",
+        "mv",
+        "qE"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Photoelectric me kya nikalta hai?",
+       "options": [
+        "electron",
+        "proton",
+        "neutron"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "De Broglie lambda?",
+       "options": [
+        "h/mv",
+        "mv/h",
+        "h/m"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "h ka maan?",
+       "options": [
+        "6.63 x 10^-34",
+        "9 x 10^9",
+        "1.6 x 10^-19"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Threshold aavritti se kam par?",
+       "options": [
+        "kuch nahi",
+        "ke zyada",
+        "sab nikal"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Work function kya hai?",
+       "a": "Electron nikalne ke liye chahiye nyuntam urja."
+      },
+      {
+       "q": "Photon ki chaal kitni?",
+       "a": "c = 3 x 10^8 m/s."
+      },
+      {
+       "q": "Dvi-prakriti kya hai?",
+       "a": "Prakash aur padarth ke tarang aur kan gun."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Nirvachan 2 eV hai, aavritti 1.5 x 10^15 Hz - KE(max) nikaalo.",
+       "a": "nu0 = phi/h = 4.8 x 10^14 Hz; KE = h(nu - nu0) = lagbhag 4.3 eV."
+      },
+      {
+       "q": "De Broglie tarang ka udaharan: 100 g gend 10 m/s se - lambda nikaalo.",
+       "a": "lambda = 6.63e-34/1 = 6.63 x 10^-34 m (bahut chhoti)."
+      },
+      {
+       "q": "Photoelectric effect ke 3 niyam likho.",
+       "a": "Nirvachan, tivrata se dhaara, taap se kuch nahi."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Solar cell paryavaran ke liye achha kyun - 4 line.",
+       "a": "Saaf urja, koi pradushan nahi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: photoelectric samikaran aur De Broglie - numerical me pakke."
+  }
+ ]
+}

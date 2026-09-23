@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Hindi",
+  "chapterNo": 8,
+  "chapterTitle": "Kaun? (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Kaun? (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kaun? (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me prashn (questions) hain - kaun kya karta hai?"
+  },
+  {
+   "type": "p",
+   "text": "Prashn poochhna seekhne ka pehla kadam hai."
+  },
+  {
+   "type": "p",
+   "text": "Har kaam ke peeche ek vyakti ka shram (labour) hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Kaam chhota ya bada nahi hota - sab zaroori hai."
+  },
+  {
+   "type": "p",
+   "text": "Shram ka samman karna chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Jigyasa (curiosity) se gyaan badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Kavita ka bhav: sawaal karo aur shram ko samman do."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Prashn",
+     "question"
+    ],
+    [
+     "Shram",
+     "mehnat"
+    ],
+    [
+     "Jigyasa",
+     "jaan ne ki ichchha"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita me kaun-kaun se kaam likhe hain?",
+    "Shram ka samman kyun?",
+    "Prashn poochhna kaisa lagta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Who does what?",
+   "text": "Ghar me 5 kaam aur unko karne wale likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kaun",
+    "shram",
+    "prashn",
+    "jigyasa",
+    "samman"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita ka vishay?",
+       "options": [
+        "kaam aur shram",
+        "khel",
+        "gaadi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Prashn poochhne se?",
+       "options": [
+        "gyaan badhta",
+        "sharm",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bade kaam aur chhote kaam?",
+       "options": [
+        "sab zaroori",
+        "chhota bekaar",
+        "bada bekaar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Shram ka matlab likho.",
+       "a": "Mehnat."
+      },
+      {
+       "q": "Ek kaam karne wale ka naam likho.",
+       "a": "Kisan, driver, safaiwala."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "5 kaam aur unko karne wale ka naam likho.",
+       "a": "Apne shabdon me likho: Kavita me prashn (questions) hain - kaun kya karta hai? Prashn poochhna seekhne ka pehla kadam hai."
+      },
+      {
+       "q": "Shram ka samman kaise karein - 4 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me kisi ke kaam ki tareef karo aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: prashn wale kavita bolo aur uttar dhundo - dono seekhoge."
+  }
+ ]
+}

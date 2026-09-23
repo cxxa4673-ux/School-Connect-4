@@ -1,0 +1,139 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 16,
+  "chapterTitle": "My Silly Sister",
+  "level": "primary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "My Silly Sister",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Meri chhoti behen kitni mazedaar baatein karti hai - suno!"
+  },
+  {
+   "type": "p",
+   "text": "My sister Riya is four years old. She says the funniest things."
+  },
+  {
+   "type": "p",
+   "text": "Yesterday she put my cap on her teddy bear. \"Now he will go to school,\" she said."
+  },
+  {
+   "type": "p",
+   "text": "She called a cucumber a \"green banana\". She thinks rain is the sky’s tears."
+  },
+  {
+   "type": "p",
+   "text": "She eats roti by first making a hole in the middle - always."
+  },
+  {
+   "type": "p",
+   "text": "She told our grandmother, \"I am small, so I know everything small.\""
+  },
+  {
+   "type": "p",
+   "text": "When she is tired she says, \"My eyes are sleeping, my ears are not!\""
+  },
+  {
+   "type": "p",
+   "text": "Everyone laughs. But Riya never minds - she laughs the loudest."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Riya ne teddy bear ko kya pehnaya?",
+    "Riya kheera (cucumber) ko kya kehti hai?",
+    "Thaki hone par Riya kya kehti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Silly sayings",
+   "text": "Apne ghar ke chhote bachche ki 3 mazedaar baatein likho jo tumne suni hain. Uske naam ke saath likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "silly",
+    "funny",
+    "laugh",
+    "teddy",
+    "mind"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Riya is ___ years old.",
+       "options": [
+        "four",
+        "six",
+        "eight"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "She called the cucumber a green ___",
+       "options": [
+        "banana",
+        "ball",
+        "apple"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "When tired she says her ___ are sleeping.",
+       "options": [
+        "eyes",
+        "feet",
+        "hands"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Where did Riya put the cap?",
+       "a": "On her teddy bear."
+      },
+      {
+       "q": "Why does everyone laugh?",
+       "a": "Because Riya says funny things."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write three funny things a small child might say.",
+       "a": "Apne shabdon me likho: My sister Riya is four years old. She says the funniest things. Yesterday she put my cap on her teddy bear. \"Now he will go to school,\" she said."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chhote bachchon ki baatein hasi aur sikh deti hain - unko gussa mat karo."
+  }
+ ]
+}

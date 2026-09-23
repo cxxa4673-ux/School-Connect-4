@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 14,
+  "chapterTitle": "Breathing and Exchange of Gases",
+  "level": "senior"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Breathing and Exchange of Gases",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Breathing and Exchange of Gases - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Shaans (breathing) me O2 lena aur CO2 chhodna - gas ka aadan-pradan."
+  },
+  {
+   "type": "p",
+   "text": "Manav ke shaans ang: naak, gala (pharynx), swashnali (trachea), bronchi, phuphphus (lungs)."
+  },
+  {
+   "type": "p",
+   "text": "Phuphphus me alveoli - gas ka aadan-pradan yahin hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Shaans ki kriya: prabhav (inspiration) aur nichhvas (expiration) - diaphargm aur pasliyon se."
+  },
+  {
+   "type": "p",
+   "text": "Shaans ki maatra (tidal volume 500 mL, vital capacity 4000-4500 mL)."
+  },
+  {
+   "type": "p",
+   "text": "Gas ka parivahan: O2 haemoglobin se, CO2 plasma aur bikarbonat se."
+  },
+  {
+   "type": "p",
+   "text": "Shaans ka niyantran medulla oblongata se - CO2 ki matra se."
+  },
+  {
+   "type": "p",
+   "text": "Shaans rog: asthma, emphysema, aur dhue se hone wale rog."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Maatra"
+   ],
+   "rows": [
+    [
+     "Tidal volume",
+     "500 mL"
+    ],
+    [
+     "Vital capacity",
+     "4000-4500 mL"
+    ],
+    [
+     "O2 haemoglobin",
+     "4 anu O2"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Shaans ke ang likho.",
+    "Gas ka aadan-pradan kahan hota hai?",
+    "Shaans ka niyantran kaun karta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Breath rate",
+   "text": "Baithkar aur 20 jumping ke baad shaans ki dar naapo - farak likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "breathing and exchange of gases"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Gas ka aadan-pradan kahan?",
+       "options": [
+        "alveoli",
+        "trachea",
+        "naak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tidal volume kitna?",
+       "options": [
+        "500 mL",
+        "4000 mL",
+        "100 mL"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "O2 kis se dhalta hai?",
+       "options": [
+        "haemoglobin",
+        "plasma",
+        "platelet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shaans ka kendra?",
+       "options": [
+        "medulla",
+        "cerebrum",
+        "cerebellum"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Emphysema kis ka rog?",
+       "options": [
+        "phuphphus",
+        "hriday",
+        "gurda"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Prabhav aur nichhvas me farak likho.",
+       "a": "Andar lena aur bahar chhodna."
+      },
+      {
+       "q": "Vital capacity kya hai?",
+       "a": "Adhiktam hawa jo bahar nikaal sakte hain."
+      },
+      {
+       "q": "CO2 ka parivahan kaise hota hai?",
+       "a": "Plasma aur bikarbonat ke roop me."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Manav ke shaans tantra ka varnan likho (6 line).",
+       "a": "Naak se alveoli tak."
+      },
+      {
+       "q": "Shaans rog ke 3 kaaran aur bachav likho.",
+       "a": "Dhuan, pradushan, dhool; mask aur saaf hawa."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apni shaans ki dar naapo (1 minute me kitni baar).",
+       "a": "Apne shabdon me likho: Shaans (breathing) me O2 lena aur CO2 chhodna - gas ka aadan-pradan. Manav ke shaans ang: naak, gala (pharynx), swashnali (trachea), bronchi, phuphphus (lungs)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: shaans ki maatra (volume) aur gas parivahan - numerical wale sawaal."
+  }
+ ]
+}

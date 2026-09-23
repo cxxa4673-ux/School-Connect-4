@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 14,
+  "chapterTitle": "Authority",
+  "level": "senior"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Authority",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Satta aur adhikar - kaun chalata hai aur kaise?"
+  },
+  {
+   "type": "p",
+   "text": "Authority (adhikar/satta) ka matlab: kisi vyakti ya sanstha ka niyam banane aur lagu karne ka adhikar."
+  },
+  {
+   "type": "p",
+   "text": "Authority ke prakar: paramparik (raja), kanooni (samvidhan se), aur charismatika (vyakti ke gun se)."
+  },
+  {
+   "type": "p",
+   "text": "Kautilya ke Arthashastra me \"danda\" (dand/dharm) aur \"nyaya\" par satta ka aadhar bataya gaya."
+  },
+  {
+   "type": "p",
+   "text": "Shukranitisara me naitik (ethical) shasan aur praja ke kalyan ki baat hai."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me samvidhan hi sabse bada adhikar ka srot hai - janta se satta aati hai."
+  },
+  {
+   "type": "p",
+   "text": "Satta ke saath zimmedari, jawabdehi aur paratantra (checks and balances) chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me teen ang: vidhayika (kanoon), karyapalika (lagu), nyaypalika (insaaf) - ek doosre par nazar."
+  },
+  {
+   "type": "p",
+   "text": "Sahi authority wahi hai jo janta ke vishwas se bane aur kanoon ke andar kaam kare."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Aadhar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Paramparik",
+     "virasat",
+     "raja, maharaja"
+    ],
+    [
+     "Kanooni",
+     "samvidhan/niyam",
+     "PM, CM, adalat"
+    ],
+    [
+     "Charismatika",
+     "vyakti ke gun",
+     "neta, teacher"
+    ]
+   ],
+   "widths": [
+    150,
+    140,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Authority ke 3 prakar likho.",
+    "Kautilya ne kis par bal diya?",
+    "Checks and balances kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Authority chart",
+   "text": "Apne school ki satta ka chart banao: principal, teacher, monitor, student council. Kaun kya faisla karta hai?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "authority",
+    "danda",
+    "nyaya",
+    "checks and balances"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Samvidhan se aane wali satta?",
+       "options": [
+        "kanooni",
+        "paramparik",
+        "charismatika"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Arthashastra kisne likhi?",
+       "options": [
+        "Kautilya",
+        "Ashoka",
+        "Chanakya se pehle"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me satta ka srot?",
+       "options": [
+        "janta",
+        "fauj",
+        "raja"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Teen ang me se kanoon kaunsa banata hai?",
+       "options": [
+        "vidhayika",
+        "karyapalika",
+        "nyaypalika"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Zimmedari aur jawabdehi me farak likho.",
+       "a": "Kaam karna (zimmedari) aur uski jaanch (jawabdehi)."
+      },
+      {
+       "q": "Shukranitisara me kya likha hai?",
+       "a": "Naitik shasan aur praja ka kalyan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Authority ke 4 gun likho (sahi satta ke).",
+       "a": "Kanoon ke andar, jawabdeh, nishpaksh, janta ke vishwas wala."
+      },
+      {
+       "q": "Bharat ke 3 ang likho aur unka kaam.",
+       "a": "Vidhayika - kanoon; Karyapalika - lagu; Nyaypalika - insaaf."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sahi satta kanoon aur janta ke vishwas par tike."
+  }
+ ]
+}

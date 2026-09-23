@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 4,
+  "chapterTitle": "Spreadsheet: Formulas, Functions and Charts",
+  "level": "secondary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Spreadsheet: Formulas, Functions and Charts",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Spreadsheet: Formulas, Functions and Charts (Information Technology) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Relative aur absolute reference ($A$1)."
+  },
+  {
+   "type": "p",
+   "text": "Functions - SUM, AVERAGE, IF, COUNTIF."
+  },
+  {
+   "type": "p",
+   "text": "Sort aur filter se data vyavasthit."
+  },
+  {
+   "type": "p",
+   "text": "Chart - bar, pie, line, column."
+  },
+  {
+   "type": "p",
+   "text": "What-if analysis se anumaan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Function",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "SUM",
+     "total"
+    ],
+    [
+     "COUNTIF",
+     "shart se ginti"
+    ],
+    [
+     "IF",
+     "faisla"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Absolute reference kya hai?",
+    "COUNTIF ka kaam?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Result analysis",
+   "text": "20 students ke marks analyse karo aur chart banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "reference",
+    "countif",
+    "filter",
+    "chart"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Spreadsheet: Formulas, Functions and Charts ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Relative aur absolute reference ($A$1)",
+        "Ye baat paath me nahi aati",
+        "Iska Spreadsheet: Formulas, Functions and Charts se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Spreadsheet: Formulas, Functions and Charts ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Functions - SUM, AVERAGE, IF, COUNTIF",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Spreadsheet: Formulas, Functions and Charts ke bare me ek line likho.",
+       "a": "Relative aur absolute reference ($A$1)"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: reference"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Spreadsheet: Formulas, Functions and Charts par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

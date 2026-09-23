@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 12,
+  "chapterTitle": "Albert Einstein at School",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Albert Einstein at School",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Snapshots - 4"
+  },
+  {
+   "type": "p",
+   "text": "Albert Einstein ek rochak bachche the - school ke tarike unhe pasand nahi the."
+  },
+  {
+   "type": "p",
+   "text": "Unhe yaad karne se zyada sochne me maza aata tha - isliye padhai me peeche lagte the."
+  },
+  {
+   "type": "p",
+   "text": "Adhyaapak unhe \"bewakoof\" kehte the - par Albert ko vigyan (science) pasand tha."
+  },
+  {
+   "type": "p",
+   "text": "Ek adhyaapak ne kaha - \"tum fail ho jaoge\" to shahar chhod do."
+  },
+  {
+   "type": "p",
+   "text": "Albert ne Germany chhodkar Italy jaane ka faisla kiya - par medical certificate chahiye tha."
+  },
+  {
+   "type": "p",
+   "text": "Doctor ne unhe anxiety ki advice di - aur Albert ne school chhoda."
+  },
+  {
+   "type": "p",
+   "text": "Aage chal kar wo duniya ke sabse bade vaigyanik bane."
+  },
+  {
+   "type": "p",
+   "text": "Kahani batati hai - sabke liye ek hi tarika theek nahi hota."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bindu",
+    "Vivaran"
+   ],
+   "rows": [
+    [
+     "Albert ka gun",
+     "sochna, sawaal poochhna"
+    ],
+    [
+     "School",
+     "ratne par zor"
+    ],
+    [
+     "Aage",
+     "mahan vaigyanik"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Albert ko school kyun pasand nahi tha?",
+    "Adhyaapak ka vyavhaar kaisa tha?",
+    "Kahani ka mool bhav?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Question box",
+   "text": "Vigyan ke 5 sawaal likho jinka jawaab tum jaanna chahte ho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "albert einstein at school"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Albert kis desh me tha?",
+       "options": [
+        "Germany",
+        "Italy",
+        "France"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Albert ko kya pasand tha?",
+       "options": [
+        "vigyan aur sochna",
+        "khel",
+        "sangeet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Adhyaapak ne kya kaha?",
+       "options": [
+        "tum fail ho jaoge",
+        "tum aage badhoge",
+        "tum shant ho"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Albert ne kya kiya?",
+       "options": [
+        "school chhoda",
+        "padhai badhai",
+        "sab yaad kiya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aage Albert kya bane?",
+       "options": [
+        "vaigyanik",
+        "adhyaapak",
+        "daktar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Albert ki soch kaisi thi?",
+       "a": "Sawaal poochhna aur samajhna."
+      },
+      {
+       "q": "School ka tareeka kaisa tha?",
+       "a": "Ratne (rote learning) par zor."
+      },
+      {
+       "q": "Albert ne Italy kyun jaana chaha?",
+       "a": "Bhai ke paas aur azaad mahaul."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Har bachche ka tarika alag hota hai\" - 100 shabdon me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Einstein ke jeevan se 4 seekh likho.",
+       "a": "Curiosity, sabra, sawaal, himmat."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Kya tumhe ratne se ya samajhne se padhai achhi lagti hai - 5 line.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Einstein ki soch aur school ka farak - 5 mark."
+  }
+ ]
+}

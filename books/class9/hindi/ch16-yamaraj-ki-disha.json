@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 16,
+  "chapterTitle": "Yamaraj ki Disha (Kavita)",
+  "level": "secondary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Yamaraj ki Disha (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Yamaraj ki Disha (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Chandrakant Devtale ki kavita - mrityu (death) ka vichaar."
+  },
+  {
+   "type": "p",
+   "text": "Jeevan aur mrityu ke beech ke aarth (meaning)."
+  },
+  {
+   "type": "p",
+   "text": "Naash (destruction) aur punar-janm ki soch."
+  },
+  {
+   "type": "p",
+   "text": "Kavi ka darshanik (philosophical) drishtikon."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me gambhirta (gravity)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: jeevan darshan, dukh aur chintan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Disha",
+     "direction"
+    ],
+    [
+     "Naash",
+     "destruction"
+    ],
+    [
+     "Darshanik",
+     "philosophical"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita ka vishay kya hai?",
+    "Kavi ka drishtikon kaisa?",
+    "Bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Life talk",
+   "text": "Jeevan ka ek safal niyam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mrityu",
+    "jeevan",
+    "chintan",
+    "disha"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Chandrakant Devtale ki kavita - mrityu (death) ka vichaar",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Jeevan aur mrityu ke beech ke aarth (meaning)",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Chandrakant Devtale ki kavita - mrityu (death) ka vichaar. Jeevan aur mrityu ke beech ke aarth (meaning)."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Chandrakant Devtale ki kavita - mrityu (death) ka vichaar. Jeevan aur mrityu ke beech ke aarth (meaning)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Chandrakant Devtale ki kavita - mrityu (death) ka vichaar. Jeevan aur mrityu ke beech ke aarth (meaning)."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: gambhir kavita me dheere padho - arth khulega."
+  }
+ ]
+}

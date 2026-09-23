@@ -1,0 +1,147 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "Wake Up!",
+  "level": "primary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Wake Up!",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sooraj ki pehli kiran khidki par dastak deti hai - \"utho, utho!\""
+  },
+  {
+   "type": "p",
+   "text": "Wake up, wake up, the sun is here,"
+  },
+  {
+   "type": "p",
+   "text": "the little birds are singing near."
+  },
+  {
+   "type": "p",
+   "text": "The sleepy cat has left her bed,"
+  },
+  {
+   "type": "p",
+   "text": "the rooster shakes his bright red head."
+  },
+  {
+   "type": "p",
+   "text": "The school bell rings a happy tune,"
+  },
+  {
+   "type": "p",
+   "text": "come out and meet the morning soon."
+  },
+  {
+   "type": "h2",
+   "text": "New words"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "tune - dhun",
+    "rooster - murga",
+    "near - paas",
+    "bright - chamakdar"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Subah uthne ko kaun-kaun bula rahe hain?",
+    "Murga kaisa dikhta hai?",
+    "Tum subah kitne baje uthte ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Morning habit",
+   "text": "Ek hafte tak roz ka samay likho - uthna, school, khel, sona. Sabse achha din kaunsa raha?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "wake up",
+    "morning",
+    "rooster",
+    "bell"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Who shakes his bright red head?",
+       "options": [
+        "the rooster",
+        "the cat",
+        "the bird"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The birds are ___ in the morning.",
+       "options": [
+        "singing",
+        "sleeping",
+        "playing"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The poem asks us to wake up in the ___",
+       "options": [
+        "morning",
+        "night",
+        "evening"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What does the school bell do?",
+       "a": "It rings a happy tune."
+      },
+      {
+       "q": "Why should we get up early?",
+       "a": "To reach school on time and stay healthy."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 4 lines about your morning routine.",
+       "a": "Apne shabdon me likho: Wake up, wake up, the sun is here, the little birds are singing near."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Subah jaldi uthne se din lamba milta hai."
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 10,
+  "chapterTitle": "Change of Heart",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Change of Heart",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 4 - Sports and Wellness"
+  },
+  {
+   "type": "p",
+   "text": "Vikram school ka sabse achha khiladi tha - par wo haar se bahut gussa hota tha."
+  },
+  {
+   "type": "p",
+   "text": "Ek din usne jeet ke liye galat tarika apnaya - doosre khiladi ko gira diya."
+  },
+  {
+   "type": "p",
+   "text": "Coach ne usse kaha - \"Jeetne se bada kuch nahi? Ya jeetne ka tarika bada hai?\""
+  },
+  {
+   "type": "p",
+   "text": "Vikram ne khiladi se maafi maangi aur agle match me imaandaari se khela - haar gaya par sabne tareef ki."
+  },
+  {
+   "type": "p",
+   "text": "Agle saal usne team ka captain bana kar state championship jeeta."
+  },
+  {
+   "type": "p",
+   "text": "Sabak: jeet se badi cheez hai sahi tarika."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "foul",
+     "galat khel"
+    ],
+    [
+     "apology",
+     "maafi"
+    ],
+    [
+     "fair play",
+     "sahi khel"
+    ],
+    [
+     "respect",
+     "samman"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vikram kaisa khiladi tha?",
+    "Coach ne kya kaha?",
+    "Ant me kya hua?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fair play pledge",
+   "text": "Khel ke 5 niyam likho jo tum hamesha maanoge (jaise bushraa nahi, sabko jagah do)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "fair play",
+    "respect",
+    "coach",
+    "apology"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Vikram kis cheez me gussa karta?",
+       "options": [
+        "haar",
+        "jeet",
+        "khana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Coach ne kya kaha?",
+       "options": [
+        "tarika bada hai",
+        "jeet bada hai",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Agle saal Vikram?",
+       "options": [
+        "captain bana",
+        "khel chhoda",
+        "school badla"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Fair play\" ka matlab likho.",
+       "a": "Imaandaari se khelna."
+      },
+      {
+       "q": "Vikram ne kya galti ki?",
+       "a": "Doosre khiladi ko giraya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Jeet se zyada zaroori hai sahi tarika\" - 5 line likho.",
+       "a": "Apne shabdon me likho: Vikram school ka sabse achha khiladi tha - par wo haar se bahut gussa hota tha. Ek din usne jeet ke liye galat tarika apnaya - doosre khiladi ko gira diya."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sahi tareeke se jeetna - asli jeet."
+  }
+ ]
+}

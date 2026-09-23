@@ -1,0 +1,137 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Mathematics",
+  "chapterNo": 5,
+  "chapterTitle": "Shapes and Designs",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Shapes and Designs",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Tiling, rangoli aur borders - shapes se design banate hain!"
+  },
+  {
+   "type": "p",
+   "text": "Ek hi shape ko baar-baar jod kar poora farash bharna \"tiling\" kehta hai. Square, rectangle, triangle se tiling aasani se hoti hai."
+  },
+  {
+   "type": "diagram",
+   "name": "shapes_board",
+   "caption": "Square aur triangle se tiling ka pattern banao - koi jagah khaali nahi bachegi."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Border design: ek jaisa shape dohrao - circle-square-circle-square.",
+    "Rangoli: gol shape ke andar triangle aur star banao.",
+    "Tiling ke liye square aur hexagon sabse achhe hain."
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhare ghar ke farash me kaun sa shape dohraya gaya hai?",
+    "Rangoli me tum kaun se shape banaoge?",
+    "Circle se tiling kyun nahi hoti (bina jagah chhode)?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Design banao",
+   "text": "Kagaz ke tukde kat kar tiling karo - square aur triangle se poora page bharo, bina khaali jagah chhode."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "design",
+    "tiling",
+    "border",
+    "pattern",
+    "shape"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Farash bharne ko kya kehte hain?",
+       "options": [
+        "tiling",
+        "drawing",
+        "cutting"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tiling ke liye best shape:",
+       "options": [
+        "square",
+        "star",
+        "heart"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Border me shapes kaise lagte hain?",
+       "options": [
+        "ek hi kram me",
+        "random",
+        "sirf gol"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do shape batao jinse tiling ho sakti hai.",
+       "a": "Square aur rectangle."
+      },
+      {
+       "q": "Ek design ka naam batao jo ghar me dekha.",
+       "a": "Rangoli / border."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne kamre ke farash ka pattern likho - kaun se shape hain aur kaun se rang.",
+       "a": "Apne shabdon me likho: Ek hi shape ko baar-baar jod kar poora farash bharna \"tiling\" kehta hai. Square, rectangle, triangle se tiling aasani se hoti hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Aisa design banao jisme sirf ek shape use ho.",
+       "a": "Jaise sirf squares se banaya gaya checkerboard."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Shapes ko jod kar sundar design banta hai - khaali jagah chhodo mat."
+  }
+ ]
+}

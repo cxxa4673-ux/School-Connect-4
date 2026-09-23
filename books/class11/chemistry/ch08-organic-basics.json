@@ -1,0 +1,229 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 8,
+  "chapterTitle": "Organic Chemistry: Some Basic Principles and Techniques",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Organic Chemistry: Some Basic Principles and Techniques",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Organic Chemistry: Some Basic Principles and Techniques - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "p",
+   "text": "Karbanik rasayan (organic chemistry) karbon ke yogikon ka adhyayan hai."
+  },
+  {
+   "type": "p",
+   "text": "Karbon ka chatur-sanyojakta (tetravalency) aur katne (catenation) - lambi shrinkhala bana sakta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vargeekaran (classification): khand (chain), shakha (branched), chakra (cyclic) aur sugandhi (aromatic)."
+  },
+  {
+   "type": "p",
+   "text": "Samrudhh (functional) samooh: alkohol (-OH), aldehyde (-CHO), ketone (-CO-), tezaab (-COOH), amine (-NH2)."
+  },
+  {
+   "type": "p",
+   "text": "Samghat (isomerism): saman sutra par alag sanrachna - chain, position, functional aur stereo."
+  },
+  {
+   "type": "p",
+   "text": "Samrup (homologous) shreni: ek hi samooh, CH2 ka antar - gun milte-julte."
+  },
+  {
+   "type": "p",
+   "text": "Electron ka khinchav: prerna (inductive), anugundhan (resonance) aur hyperconjugation."
+  },
+  {
+   "type": "p",
+   "text": "Toot-phoot (fission): homolysis (free radical) aur heterolysis (carbocation aur carbanion)."
+  },
+  {
+   "type": "p",
+   "text": "Kriya ke prakar: substitution, addition, elimination aur rearrangement."
+  },
+  {
+   "type": "p",
+   "text": "Shudhikaran (purification): distillation, crystallisation, sublimation aur chromatography."
+  },
+  {
+   "type": "p",
+   "text": "Karbanik yogik ki pehchaan: qualitative (Lassaigne) aur quantitative (Kjeldahl) vishleshan."
+  },
+  {
+   "type": "p",
+   "text": "IUPAC naamkaran ke niyam - sabse lambi shrinkhala chuno aur number do."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samooh",
+    "Naam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "-OH",
+     "alkohol",
+     "ethanol"
+    ],
+    [
+     "-CHO",
+     "aldehyde",
+     "ethanal"
+    ],
+    [
+     "-COOH",
+     "carboxylic acid",
+     "ethanoic acid"
+    ],
+    [
+     "-NH2",
+     "amine",
+     "methylamine"
+    ]
+   ],
+   "widths": [
+    140,
+    180,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Karbon ki chatur-sanyojakta kya hai?",
+    "Samghat (isomer) kya hai?",
+    "Homolysis aur heterolysis me farak?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Soap making",
+   "text": "Tel aur sabun ka ghonsla (soap) banao (naariyal tel + kshaar) - 5 line likho (bade ki nigrani me)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "organic chemistry: some basic principles and techniques"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Functional group -COOH ka naam?",
+       "options": [
+        "carboxylic acid",
+        "alcohol",
+        "amine"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Homologous me antar?",
+       "options": [
+        "CH2",
+        "O2",
+        "H2O"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chromatography kis liye?",
+       "options": [
+        "shudhikaran",
+        "jodna",
+        "jalana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Addlition kriya kis me?",
+       "options": [
+        "alkene",
+        "alkane",
+        "arene"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "C ka valency?",
+       "options": [
+        "4",
+        "2",
+        "3"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Samghat ke 2 prakar likho.",
+       "a": "Chain aur functional isomerism."
+      },
+      {
+       "q": "Heterolysis se kya banta hai?",
+       "a": "Carbocation aur carbanion."
+      },
+      {
+       "q": "IUPAC me sabse pehle kya dekhte hain?",
+       "a": "Sabse lambi chain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ethanol aur ethanoic acid ki sanrachna banao aur functional group batao.",
+       "a": "Ethanol - OH; acid - COOH."
+      },
+      {
+       "q": "Karbanik yogik ke shudhikaran ke 3 tarike likho.",
+       "a": "Distillation, crystallization, chromatography."
+      },
+      {
+       "q": "Samghat (isomerism) ke 3 prakar samjhao.",
+       "a": "Chain, position, functional."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne ghar me 5 karbanik padarth likho aur upyog batao.",
+       "a": "Cheeni, tel, sirka, kapda, plastic."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: functional groups + IUPAC naam - organic ka aadhar."
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Mathematics",
+  "chapterNo": 10,
+  "chapterTitle": "Proportional Reasoning 2",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Proportional Reasoning 2",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Anupat me baantna, pie chart aur vyutkram samanupat!"
+  },
+  {
+   "type": "p",
+   "text": "Kisi sankhya ko anupat me baantne ke liye pehle kul hisse gino: 2:3 me kul 5 hisse."
+  },
+  {
+   "type": "p",
+   "text": "Jaise 500 rupaye 2:3 me baanto - 200 aur 300."
+  },
+  {
+   "type": "p",
+   "text": "Do se zyada pad wala anupat: 1:2:3 matlab 6 hisse."
+  },
+  {
+   "type": "p",
+   "text": "Pie chart me 360° ko hisson me baantte hain: 25% = 90°, 50% = 180°."
+  },
+  {
+   "type": "p",
+   "text": "Inverse proportion me: zyada naukar - kam din; zyada speed - kam samay (same doori)."
+  },
+  {
+   "type": "p",
+   "text": "Speed, time, distance ka rishta: doori = chaal x samay."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Sutra/udaharan"
+   ],
+   "rows": [
+    [
+     "Anupat me baantna",
+     "2:3 me 500 -> 200 aur 300"
+    ],
+    [
+     "Pie chart",
+     "25% = 90°"
+    ],
+    [
+     "Inverse",
+     "chaal x samay = sthir"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "300 rupaye 1:2 me baanto.",
+    "25% pie chart me kitne degree?",
+    "Inverse proportion ka udaharan do."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pie chart",
+   "text": "Apne ek din ke 24 ghante ka pie chart banao - school, khel, padhai, neend, khaana. Degree me bhi likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "anupat (ratio)",
+    "pie chart",
+    "inverse proportion",
+    "chaal (speed)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "600 rupaye 3:2 me baanto.",
+       "options": [
+        "360 aur 240",
+        "300 aur 300",
+        "400 aur 200"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "50% pie me kitne degree?",
+       "options": [
+        "180°",
+        "90°",
+        "360°"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chaali 60 km/h se 3 ghante me kitni doori?",
+       "options": [
+        "180 km",
+        "20 km",
+        "120 km"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek tanki 4 nal se 6 ghante me bharti hai. 8 nal se kitne ghante me?",
+       "a": "3 ghante (inverse)."
+      },
+      {
+       "q": "Anupat 5:7 ka kul hissa kitna?",
+       "a": "12 hisse."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek dukan me 3 samaan ka anupat 2:3:5 hai aur kul keemat 1000 hai. Har samaan ka daam batao.",
+       "a": "200, 300, 500."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Anupat me pehle kul hisse gino - phir baanto."
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 3,
+  "chapterTitle": "Dev - Savaiya",
+  "level": "secondary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Dev - Savaiya",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Dev - Savaiya - kavita | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Dev ke savaiye - shringar aur ritikal ki kavita."
+  },
+  {
+   "type": "p",
+   "text": "Dev ke prem aur vivah ke varnan."
+  },
+  {
+   "type": "p",
+   "text": "Shringar ras (erotic devotional) ka prakar."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha: Braj bhasha ka chhand."
+  },
+  {
+   "type": "p",
+   "text": "Dev ka vilakshan (unique) andaaz."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: ritikal, shringar aur kala."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Shringar",
+     "beauty/love"
+    ],
+    [
+     "Ritikal",
+     "period"
+    ],
+    [
+     "Chhand",
+     "metre"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dev kis kaal ke kavi?",
+    "Savaiya ka vishay?",
+    "Shringar ras kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Metre clap",
+   "text": "Chhand ki taal par taali bajao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dev",
+    "savaiya",
+    "shringar",
+    "braj"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Dev ke savaiye - shringar aur ritikal ki kavita",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Dev ke prem aur vivah ke varnan",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Dev ke savaiye - shringar aur ritikal ki kavita. Dev ke prem aur vivah ke varnan."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Dev ke savaiye - shringar aur ritikal ki kavita. Dev ke prem aur vivah ke varnan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Dev ke savaiye - shringar aur ritikal ki kavita. Dev ke prem aur vivah ke varnan."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: kavi ka kaal (ritikal) aur ras likho - 2 marks."
+  }
+ ]
+}

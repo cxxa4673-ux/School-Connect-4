@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 3,
+  "chapterTitle": "Plant Kingdom",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Plant Kingdom",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Plant Kingdom - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Algae: jal me rehne wale, photosynthetik - Chlorophyceae, Phaeophyceae, Rhodophyceae."
+  },
+  {
+   "type": "p",
+   "text": "Bryophytes (\"podhon ke ubharte\"): shaiv (moss) aur liverworts - jal ke bina janan nahi."
+  },
+  {
+   "type": "p",
+   "text": "Pteridophytes: pehle samvahan (vascular) podhe - fern; beej ke bina."
+  },
+  {
+   "type": "p",
+   "text": "Gymnosperms (nagnbeej): beej khaal (fruit) ke bina - pine, cycas."
+  },
+  {
+   "type": "p",
+   "text": "Angiosperms (pushpi podhe): phool aur phal ke saath - sabse vikasit."
+  },
+  {
+   "type": "p",
+   "text": "Angiosperms ke do varga: dicot aur monocot."
+  },
+  {
+   "type": "p",
+   "text": "Podhon ke janan me peedhi (generation) ka ekantaran (alternation)."
+  },
+  {
+   "type": "p",
+   "text": "Har samooh ke udaharan aur unke arthik mahatva (khaana, dawa, kagaz)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samooh",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Algae",
+     "jal, chlorophyll"
+    ],
+    [
+     "Bryophyte",
+     "jal par nirbhar"
+    ],
+    [
+     "Pteridophyte",
+     "vascular"
+    ],
+    [
+     "Gymnosperm",
+     "nagn beej"
+    ],
+    [
+     "Angiosperm",
+     "phool aur phal"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Angiosperm aur gymnosperm me farak?",
+    "Bryophyte ko \"ubharte podhe\" kyun?",
+    "Algae ka mahatva likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Leaf study",
+   "text": "5 patte lo aur unke aakar/tanabind (veins) likho - monocot ya dicot?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "plant kingdom"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Fern kis samooh me?",
+       "options": [
+        "Pteridophyte",
+        "Bryophyte",
+        "Algae"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pine kis samooh me?",
+       "options": [
+        "Gymnosperm",
+        "Angiosperm",
+        "Fungi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dicot aur monocot me farak?",
+       "options": [
+        "beej patti",
+        "phool ka rang",
+        "root (jad)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Algae kahan?",
+       "options": [
+        "jal",
+        "maru",
+        "pahaad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse vikasit podhe?",
+       "options": [
+        "Angiosperm",
+        "Gymnosperm",
+        "Pteridophyte"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Bryophyte ka ek udaharan likho.",
+       "a": "Moss (shaiv)."
+      },
+      {
+       "q": "Angiosperms ke 2 varga likho.",
+       "a": "Dicot aur monocot."
+      },
+      {
+       "q": "Algae ka arthik mahatva likho.",
+       "a": "Khaana, agar, dawa."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Podhon ke samooh ko kram me likho aur har ek ki visheshta batao.",
+       "a": "Algae, bryophyte, pteridophyte, gymnosperm, angiosperm."
+      },
+      {
+       "q": "Gymnosperm aur angiosperm me 5 farak likho.",
+       "a": "Beej khaal, phool, samvahan, vriddhi, vividhta."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne ghar ke 3 podhe - monocot ya dicot? Kaise pehchaana?",
+       "a": "Beej patti ki ginti se."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: podh samooh ke kram aur udaharan - table bana kar yaad karo."
+  }
+ ]
+}

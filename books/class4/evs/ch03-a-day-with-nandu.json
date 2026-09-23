@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 3,
+  "chapterTitle": "A Day with Nandu",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "A Day with Nandu",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nandu haathi hai - uske din ka safar jaan lo!"
+  },
+  {
+   "type": "p",
+   "text": "Haathi subah uthta hai, soond se paani bharta hai aur geeli mitti apne shareer par lagata hai."
+  },
+  {
+   "type": "p",
+   "text": "Nandu ke ghar me dadi, maa aur bachche haathi sab saath rehte hain - haathi jhund me rehte hain."
+  },
+  {
+   "type": "p",
+   "text": "Haathi paani me khel bhi karte hain - soond se paani uchhalte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samay",
+    "Nandu kya karta hai"
+   ],
+   "rows": [
+    [
+     "Subah",
+     "uthna, paani peena, mitti lagana"
+    ],
+    [
+     "Dopahar",
+     "pedon ki chhaya me jhund ke saath"
+    ],
+    [
+     "Shaam",
+     "paani me khelna"
+    ],
+    [
+     "Raat",
+     "jhund ke saath sona"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nandu subah kya karta hai?",
+    "Haathi mitti kyun lagate hain?",
+    "Haathi akele rehte hain ya jhund me?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Haathi ki diary",
+   "text": "Haathi ke din ka table banao. Phir apne din ka table banao. Dono me kya-kya same hai - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "haathi (elephant)",
+    "jhund (herd)",
+    "soond (trunk)",
+    "chhaya (shade)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Haathi apne shareer par kya lagate hain?",
+       "options": [
+        "geeli mitti",
+        "tel",
+        "rang"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Haathi kahan rehte hain?",
+       "options": [
+        "jhund me",
+        "akele",
+        "ped ke upar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Haathi kis cheez se paani bharte hain?",
+       "options": [
+        "soond",
+        "pair",
+        "kaan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Haathi kis cheez se khana uthate hain?",
+       "a": "Soond se."
+      },
+      {
+       "q": "Ek haathi kya-kya khaata hai?",
+       "a": "Chara, ghaas, chhilka, ganna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Haathi aur insaan ke din me 3 farak likho.",
+       "a": "Haathi char ke khaate hain, hum rasoi se; haathi jhund me rehte hain; etc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Haathi samajhdar janwar hai - unhe tang karna galat hai."
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 10,
+  "chapterTitle": "Circles: Chords, Arcs and Angles",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Circles: Chords, Arcs and Angles",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vritt (circle) aur uske bhag - jya, chhap aur kon."
+  },
+  {
+   "type": "p",
+   "text": "Kendra (centre) se saman doori par binduon ka path - vritt; trijya (radius) r."
+  },
+  {
+   "type": "p",
+   "text": "Jya (chord): vritt ke do binduon ko jodne wala rekhakhand; sabse badi jya = vyas (diameter) = 2r."
+  },
+  {
+   "type": "p",
+   "text": "Kendra se jya par khincha lamb (perpendicular) jya ko samdvibhajit karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Ek hi chhap (arc) ke kon kendra par dugne hote hain (central angle = 2 x inscribed angle)."
+  },
+  {
+   "type": "p",
+   "text": "Ardhvritt (semicircle) ka kon 90 degree hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Cyclic quadrilateral ke sammukh konon ka jod 180 degree."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: pahiya, ghoomta fan, khel ka maidan, aur architecture ke dome."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "Vritt ki trijya 13 cm hai aur kendra se jya ki doori 5 cm - jya ki lambai?",
+   "text": "Aadhi jya = sqrt(13^2 - 5^2) = sqrt(144) = 12 cm; poori jya = 24 cm."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Trijya",
+     "kendra se vritt tak"
+    ],
+    [
+     "Jya",
+     "do binduon ko jodne wali rekha"
+    ],
+    [
+     "Chhap",
+     "vritt ka bhag"
+    ],
+    [
+     "Dhanush",
+     "chhap aur jya ka kshetra"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sabse badi jya kaun hoti hai?",
+    "Semicircle ka kon kitna?",
+    "Cyclic quadrilateral ke konon ka jod?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Circle design",
+   "text": "Kaagaz par circular design banao - trijya, jya aur dhanush alag rang me dikhao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "circle",
+    "radius",
+    "chord",
+    "arc",
+    "segment"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sabse badi jya?",
+       "options": [
+        "vyas",
+        "trijya",
+        "chhap"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Semicircle ka kon?",
+       "options": [
+        "90",
+        "180",
+        "60"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kendra kon aur chhap kon me sambandh?",
+       "options": [
+        "kendra dugna",
+        "barabar",
+        "aadha"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Vyas aur trijya ka sambandh likho.",
+       "a": "d = 2r."
+      },
+      {
+       "q": "Cyclic quadrilateral ke sammukh kon?",
+       "a": "Jod 180 degree."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Trijya 10 cm, kendra se jya ki doori 6 cm - jya nikaalo.",
+       "a": "Aadhi jya = 8 cm, jya = 16 cm."
+      },
+      {
+       "q": "Ek vritt me barabar jya barabar chhap katati hain - kaaran likho.",
+       "a": "Kendra se saman doori par jya barabar hoti hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kendra se lamb jya ko aadha karta hai - yeh sabse zyada kaam aata hai."
+  }
+ ]
+}

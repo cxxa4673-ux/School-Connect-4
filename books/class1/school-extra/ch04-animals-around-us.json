@@ -1,0 +1,166 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 4,
+  "chapterTitle": "Animals Around Us",
+  "level": "primary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Animals Around Us",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Animals Around Us (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Jaanvar ghar ke paas aur jungle me rehte hain."
+  },
+  {
+   "type": "p",
+   "text": "Paltoo jaanvar (pet animals) - gaay, kutta, billi."
+  },
+  {
+   "type": "p",
+   "text": "Jungle ke jaanvar - sher, haathi, bandar."
+  },
+  {
+   "type": "p",
+   "text": "Jaanvaron ko dana-paani dena chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Jaanvaron ke saath daya (kindness) rakho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jaanvar",
+    "Aawaz"
+   ],
+   "rows": [
+    [
+     "Gaay",
+     "moo-moo"
+    ],
+    [
+     "Kutta",
+     "bhow-bhow"
+    ],
+    [
+     "Billi",
+     "myau"
+    ],
+    [
+     "Sher",
+     "dahaad"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "5 jaanvaron ke naam likho?",
+    "Paltoo jaanvar kaun-kaun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Animal voices",
+   "text": "5 jaanvaron ki aawaz nakal karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "gaay",
+    "kutta",
+    "sher",
+    "haathi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Animals Around Us ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Jaanvar ghar ke paas aur jungle me rehte hain",
+        "Ye baat paath me nahi aati",
+        "Iska Animals Around Us se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Animals Around Us ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Paltoo jaanvar (pet animals) - gaay, kutta, billi",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Animals Around Us ke bare me ek line likho.",
+       "a": "Jaanvar ghar ke paas aur jungle me rehte hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: gaay"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Animals Around Us par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

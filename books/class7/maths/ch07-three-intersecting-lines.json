@@ -1,0 +1,159 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "A Tale of Three Intersecting Lines",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "A Tale of Three Intersecting Lines",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Teen lakeerein milkar triangle banati hain - aur uske jaadu!"
+  },
+  {
+   "type": "p",
+   "text": "Teen rekha-khands mil kar triangle banate hain. Triangle ke teen kone aur teen bhujaayein hoti hain."
+  },
+  {
+   "type": "p",
+   "text": "Kono ka khaas niyam: triangle ke teenon andar ke kono ka jod 180° hota hai (angle sum property)."
+  },
+  {
+   "type": "p",
+   "text": "Bahari kone (exterior angle) ka niyam: bahari kona apne door ke do andar ke kono ke jod ke barabar hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Triangle ke prakar: samabahu, samdvibahu, vishambahu; nyoonkon (acute), samkon (right), adhik kon (obtuse)."
+  },
+  {
+   "type": "p",
+   "text": "Triangle ki do bhujaon ka jod teesri bhuja se bada hota hai (triangle inequality)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Triangle",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Samabahu",
+     "teenon bhuja barabar, har kona 60°"
+    ],
+    [
+     "Samdvibahu",
+     "do bhuja barabar"
+    ],
+    [
+     "Vishambahu",
+     "teenon bhuja alag"
+    ],
+    [
+     "Samkon",
+     "ek kona 90°"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Triangle ke kono ka jod kitna hota hai?",
+    "Exterior angle ka niyam kya hai?",
+    "Samabahu triangle me har kona kitne degree ka hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Angle sum proof",
+   "text": "Kagaz par ek triangle banao, teenon kone kaato aur ek seedhi lakeer par jodo - 180° banega."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "triangle",
+    "angle sum",
+    "exterior angle",
+    "inequality"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Triangle ke andar ke kono ka jod?",
+       "options": [
+        "180°",
+        "90°",
+        "360°"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samabahu triangle me har kona?",
+       "options": [
+        "60°",
+        "90°",
+        "45°"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bahari kona = ?",
+       "options": [
+        "door ke do andar kono ka jod",
+        "90°",
+        "180°"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Triangle ki do bhujaayein 3 cm aur 5 cm hain. Teesri bhuja 9 cm ho sakti hai?",
+       "a": "Nahi, kyunki 3+5 < 9."
+      },
+      {
+       "q": "Samdvibahu triangle me do kone 70° hain. Teesra kona batao.",
+       "a": "40°."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek triangle me do kone 45° aur 65° hain. Teesra kona aur bahari kona batao.",
+       "a": "Teesra 70°, bahari 110°."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "180° - triangle ka jaadu number."
+  }
+ ]
+}

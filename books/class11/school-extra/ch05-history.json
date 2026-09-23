@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "School Subjects",
+  "chapterNo": 5,
+  "chapterTitle": "History (Itihaas)",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "History (Itihaas)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "History (Itihaas) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Itihaas - atit (past) ko samajhne ka vigyan."
+  },
+  {
+   "type": "p",
+   "text": "Class 11 me \"Themes in World History\" - duniya ka itihaas."
+  },
+  {
+   "type": "p",
+   "text": "Praacheen sabhyataayein: Mesopotamia, Egypt, Indus, China."
+  },
+  {
+   "type": "p",
+   "text": "Yunan aur Rome - ganatantra (republic) aur kanoon."
+  },
+  {
+   "type": "p",
+   "text": "Islam ka uday aur madhyakaal (medieval) duniya."
+  },
+  {
+   "type": "p",
+   "text": "Europe me punarjagaran (Renaissance) aur dharm sudhar."
+  },
+  {
+   "type": "p",
+   "text": "Audyogik kranti (industrial revolution) - mazdoor, shahar, vyapar."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me Mughal kaal aur Europe ka aana."
+  },
+  {
+   "type": "p",
+   "text": "Itihaas ke srot (sources): abhilekh, sikke, smarak, kitabein."
+  },
+  {
+   "type": "p",
+   "text": "Itihaas padhne ka tarika - tithi, srot, aur drishti (perspective)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaal",
+    "Ghatna"
+   ],
+   "rows": [
+    [
+     "Praacheen",
+     "sabhyataayein"
+    ],
+    [
+     "Madhyakaal",
+     "Islam aur Mughal"
+    ],
+    [
+     "Aadhunik",
+     "kranti aur azaadi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Itihaas ke srot kya hain?",
+    "Renaissance kya hai?",
+    "Industrial revolution ka prabhav?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Old place",
+   "text": "Apne kshetra ka ek purana mandir/makatab dekh kar 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "history (itihaas)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Indus sabhyata kahan?",
+       "options": [
+        "Bharat-Pakistan",
+        "Egypt",
+        "Iraq"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Renaissance ka matlab?",
+       "options": [
+        "punarjagaran",
+        "yuddh",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Industrial revolution kahan se?",
+       "options": [
+        "Britain",
+        "Bharat",
+        "China"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Itihaas ke srot?",
+       "options": [
+        "abhilekh aur sikke",
+        "sirf kitaab",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mughal kaal me kaun aaya?",
+       "options": [
+        "Europe ke vyapari",
+        "koi nahi",
+        "America"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sabhyata aur sanskriti me farak.",
+       "a": "Sabhyata - vyavastha; sanskriti - reet."
+      },
+      {
+       "q": "Islam ka uday kab?",
+       "a": "7vi sadi me Arabia me."
+      },
+      {
+       "q": "Ek itihaas ka srot likho.",
+       "a": "Abhilekh, sikke, smarak."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Praacheen sabhyata ke 4 udaharan likho.",
+       "a": "Mesopotamia, Egypt, Indus, China."
+      },
+      {
+       "q": "Punarjagaran ka mahatva likho (5 line).",
+       "a": "Vigyan, kala, soch ki azaadi."
+      },
+      {
+       "q": "Audyogik kranti ke 3 natije likho.",
+       "a": "Factory, mazdoor, shaharikaran."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne shahar ka ek purana sthal likho - 5 line.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Exam tip: kaal (dates) yaad rakho aur ghatna ka kaaran-natija likho."
+  }
+ ]
+}

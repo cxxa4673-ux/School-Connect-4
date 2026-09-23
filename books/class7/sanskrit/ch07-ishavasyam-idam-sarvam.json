@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Sanskrit",
+  "chapterNo": 7,
+  "chapterTitle": "Ishavasyam Idam Sarvam (Upanishad)",
+  "level": "middle"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Ishavasyam Idam Sarvam (Upanishad)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ishavasyam Idam Sarvam (Upanishad) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Ishavasyam idam sarvam\" - sab jagah ishwar vyapt hai."
+  },
+  {
+   "type": "p",
+   "text": "Ishavasyopanishad ka pratham mantra."
+  },
+  {
+   "type": "p",
+   "text": "Sanyam (renunciation) aur upbhog ka santulan."
+  },
+  {
+   "type": "p",
+   "text": "Dhan aur prakriti ka sahi upyog."
+  },
+  {
+   "type": "p",
+   "text": "Shabd - isha (ishwar), sarvam (sab), vasya (vyapt)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: darshan, sanyam aur dharm."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "ishavasyam",
+     "ishwar se vyapt"
+    ],
+    [
+     "sarvam",
+     "sab"
+    ],
+    [
+     "tena",
+     "uske dwara"
+    ],
+    [
+     "bhunjitah",
+     "bhog karo"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mantra ka arth kya hai?",
+    "\"Sarvam\" ka matlab?",
+    "Sanyam kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mantra practice",
+   "text": "Mantra 5 baar bolo aur arth likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ishavasyam",
+    "sarvam",
+    "sanyam",
+    "dharmah"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "ishavasyam ka matlab kya hai?",
+       "options": [
+        "ishavasyam - ishwar se vyapt",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me kriya (verb) kaun hoti hai?",
+       "options": [
+        "\"Ishavasyam idam sarvam\" - sab jagah ishwar vyapt hai",
+        "sangya",
+        "sarvanam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Ishavasyam idam sarvam\" - sab jagah ishwar vyapt hai. Ishavasyopanishad ka pratham mantra."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Ishavasyam idam sarvam\" - sab jagah ishwar vyapt hai. Ishavasyopanishad ka pratham mantra."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5-6 line me likho.",
+       "a": "Saar: \"Ishavasyam idam sarvam\" - sab jagah ishwar vyapt hai. Ishavasyopanishad ka pratham mantra."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Ishavasyam idam sarvam\" - sab jagah ishwar vyapt hai. Ishavasyopanishad ka pratham mantra."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: mantra ke saath arth likhna zaroori hai."
+  }
+ ]
+}

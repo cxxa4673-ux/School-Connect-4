@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 12,
+  "chapterTitle": "Kinetic Theory",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Kinetic Theory",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kinetic Theory - concept + numerical, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Gais ke anu (molecules) nirantar gatishil hote hain - yahi dabav aur taap banate hain."
+  },
+  {
+   "type": "p",
+   "text": "Aadarsh gais samikaran: P V = n R T (R = 8.314 J/mol K)."
+  },
+  {
+   "type": "p",
+   "text": "Boyle ka niyam: T sthir par P V = sthir. Charles: P sthir par V ~ T."
+  },
+  {
+   "type": "p",
+   "text": "Gais ke anu ki ausat gati urja = (3/2) k T - taap hi yeh tay karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Varg-mool (rms) chaal: v_rms = sqrt(3 R T / M); ausat chaal thodi kam hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Dalton ka aanshik (partial) dabav niyam: P = P1 + P2 + ..."
+  },
+  {
+   "type": "p",
+   "text": "Mean free path - anu ek takraav se doosre tak kitna chalta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishesh (specific) ooshma gais ke liye: Cp - Cv = R (Mayer ka sambandh)."
+  },
+  {
+   "type": "p",
+   "text": "Cp/Cv = gamma; ek-parmanu (monatomic) gais ke liye gamma = 1.67, dviparmanu ke liye 1.4."
+  },
+  {
+   "type": "p",
+   "text": "Svabhavik (real) gais ka vya??pan (deviation) uchch dabav aur nich taap par zyada."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gais",
+    "gamma"
+   ],
+   "rows": [
+    [
+     "Ek-parmanu (He)",
+     "1.67"
+    ],
+    [
+     "Dviparmanu (O2)",
+     "1.4"
+    ],
+    [
+     "Bahuparmanu (CO2)",
+     "1.3"
+    ]
+   ],
+   "widths": [
+    190,
+    293
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aadarsh gais samikaran likho.",
+    "rms chaal ka sutra?",
+    "Cp - Cv = ?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Balloon heat",
+   "text": "Ek gubbaara fridge me aur ek sooraj me rakho - 10 min baad aayatan tulna karo. 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kinetic theory"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "R ka maan?",
+       "options": [
+        "8.314",
+        "9.8",
+        "3.14"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "PV = nRT kaunsa niyam?",
+       "options": [
+        "aadarsh gais",
+        "Boyle",
+        "Charles"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Monatomic gamma?",
+       "options": [
+        "1.67",
+        "1.4",
+        "1.3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gati urja = ?",
+       "options": [
+        "3/2 kT",
+        "kT",
+        "2kT"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Charles niyam me?",
+       "options": [
+        "V ~ T",
+        "P ~ V",
+        "T ~ P"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Boyle ka niyam likho.",
+       "a": "T sthir par P V = sthir."
+      },
+      {
+       "q": "Mean free path kya hai?",
+       "a": "Do takraav ke beech ausat doori."
+      },
+      {
+       "q": "Real gas ideal se kyun hatta hai?",
+       "a": "Anu ka aayatan aur aakarshan bal."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "0.5 mol gais 300 K par 2 litre me hai - dabav nikaalo (R = 8.314).",
+       "a": "P = nRT/V = 0.5 x 8.314 x 300 / 0.002 = 623,550 Pa lagbhag 6.2 x 10^5 Pa."
+      },
+      {
+       "q": "Taap badhne par anu ki chaal kaise badalti hai - samjhao.",
+       "a": "v_rms ~ sqrt(T)."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Tin (3) gais ke naam likho jo hamare jeevan me kaam aate hain.",
+       "a": "Oxygen, nitrogen, CO2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: PV = nRT aur v_rms - dono numerical me pakke karo."
+  }
+ ]
+}

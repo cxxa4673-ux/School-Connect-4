@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 13,
+  "chapterTitle": "Health & PE: Nutrition, Drugs and Substance Abuse",
+  "level": "secondary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Health & PE: Nutrition, Drugs and Substance Abuse",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Health & PE: Nutrition, Drugs and Substance Abuse (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Santulit aahar aur hydration."
+  },
+  {
+   "type": "p",
+   "text": "Nasha (drugs, tobacco, alcohol) sharir aur dimaag ko nuksaan."
+  },
+  {
+   "type": "p",
+   "text": "Peer pressure me \"na\" kehna seekho."
+  },
+  {
+   "type": "p",
+   "text": "Nasha chhodne me madad - counsellor aur helpline."
+  },
+  {
+   "type": "p",
+   "text": "Khel aur acchi sangat - sabse achha bachav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Nuksaan",
+    "Asar"
+   ],
+   "rows": [
+    [
+     "Tobacco",
+     "phephde"
+    ],
+    [
+     "Alcohol",
+     "liver"
+    ],
+    [
+     "Drugs",
+     "dimaag"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Peer pressure kya hai?",
+    "Nasha chhodne me kaun madad karega?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Say no script",
+   "text": "Nasha ke liye \"na\" kehne ke 3 tareeke likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nasha",
+    "peer pressure",
+    "tobacco",
+    "helpline"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Health & PE: Nutrition, Drugs and Substance Abuse ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Santulit aahar aur hydration",
+        "Ye baat paath me nahi aati",
+        "Iska Health & PE: Nutrition, Drugs and Substance Abuse se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Health & PE: Nutrition, Drugs and Substance Abuse ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Nasha (drugs, tobacco, alcohol) sharir aur dimaag ko nuksaan",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Health & PE: Nutrition, Drugs and Substance Abuse ke bare me ek line likho.",
+       "a": "Santulit aahar aur hydration"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: nasha"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Health & PE: Nutrition, Drugs and Substance Abuse par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

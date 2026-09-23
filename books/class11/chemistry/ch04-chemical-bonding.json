@@ -1,0 +1,229 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 4,
+  "chapterTitle": "Chemical Bonding and Molecular Structure",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Chemical Bonding and Molecular Structure",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chemical Bonding and Molecular Structure - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik bandh (bond) - do paramanu ke beech aakarshan jo sthir yogik banata hai."
+  },
+  {
+   "type": "p",
+   "text": "Ayanik (ionic) bandh: electron ka pura hatna - dhatu se adhatu; jaise NaCl."
+  },
+  {
+   "type": "p",
+   "text": "Sahyojak (covalent) bandh: electron ka saanjha - Lewis sanket se dikhate hain."
+  },
+  {
+   "type": "p",
+   "text": "Bindu (octet) niyam: 8 electron ki sthiti noble gas jaisi."
+  },
+  {
+   "type": "p",
+   "text": "Bandh koti (bond order) = (bandhi electron - virodhi electron)/2."
+  },
+  {
+   "type": "p",
+   "text": "Bandh lambai aur bandh urja: chhoti lambai = zyada urja."
+  },
+  {
+   "type": "p",
+   "text": "VSEPR: aakar electron jodiyaan (pairs) ke dhakelav se tay hota hai."
+  },
+  {
+   "type": "p",
+   "text": "CH4 tetrahedral (109.5°), NH3 pyramidal (107°), H2O bent (104.5°) - akela joda (lone pair) kone ko ghatata hai."
+  },
+  {
+   "type": "p",
+   "text": "Sanhyojakta (hybridisation): sp (seedha 180°), sp2 (traykon 120°), sp3 (chaturbhuj 109.5°)."
+  },
+  {
+   "type": "p",
+   "text": "Anugundhan (resonance): O3, CO3^2- me; MO siddhant se O2 ka anuchumbakiya vyaavhaar samjha jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "H-bond: paani, HF, aur DNA me; isse ubalnaank (boiling point) badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Dipolar (polar) aur apolar anu: vidyut-rinata antar se polarity."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Anu",
+    "Aakar",
+    "Kona"
+   ],
+   "rows": [
+    [
+     "CH4",
+     "tetrahedral",
+     "109.5°"
+    ],
+    [
+     "NH3",
+     "pyramidal",
+     "107°"
+    ],
+    [
+     "H2O",
+     "bent",
+     "104.5°"
+    ],
+    [
+     "CO2",
+     "linear",
+     "180°"
+    ]
+   ],
+   "widths": [
+    150,
+    180,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ionic aur covalent bandh me farak likho.",
+    "VSEPR kya batata hai?",
+    "H-bond ka ek udaharan do?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ball and stick",
+   "text": "Matchstick/toothpick aur mitti se paani (H2O) ka model banao - kona dikhao. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chemical bonding and molecular structure"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "NaCl me kaunsa bandh?",
+       "options": [
+        "ionic",
+        "covalent",
+        "H-bond"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "CH4 ka aakar?",
+       "options": [
+        "tetrahedral",
+        "linear",
+        "bent"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "sp2 ka kona?",
+       "options": [
+        "120°",
+        "180°",
+        "109.5°"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bandh order ka sutra?",
+       "options": [
+        "(bandhi - virodhi)/2",
+        "bandhi + virodhi",
+        "n/2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pani me kaun sa bandh?",
+       "options": [
+        "H-bond",
+        "ionic",
+        "metallic"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Bindu niyam likho.",
+       "a": "Atom 8 electron paana chahta hai."
+      },
+      {
+       "q": "Hybridisation ke 3 prakar likho.",
+       "a": "sp, sp2, sp3."
+      },
+      {
+       "q": "Resonance kya hai?",
+       "a": "Ek hi anu ke kai samvidha (structures)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "CH4, NH3 aur H2O ke aakar aur kone samjhao.",
+       "a": "Lone pair ke karan kona ghatta hai: 109.5 -> 107 -> 104.5."
+      },
+      {
+       "q": "O2 ke anu ka MO varnan likho.",
+       "a": "Do apari (unpaired) electron - paramagnetic."
+      },
+      {
+       "q": "Covalent bandh ki 2 khasiyat likho.",
+       "a": "Saanjha electron, nishchit disha."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apni kitaab me 3 yogik chuno aur bandh batao.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: VSEPR shapes aur hybridisation ki table - har saal ka sawaal."
+  }
+ ]
+}

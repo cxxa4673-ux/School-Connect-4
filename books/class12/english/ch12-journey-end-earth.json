@@ -1,0 +1,203 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 12,
+  "chapterTitle": "Journey to the End of the Earth",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Journey to the End of the Earth",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vistas - 3"
+  },
+  {
+   "type": "p",
+   "text": "Tishani Doshi ki Antarctica yatra ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Antarctica - dharti ka sabse thanda, sukha aur hawadar (windy) mahadeep."
+  },
+  {
+   "type": "p",
+   "text": "Student group ka \"Journey to the end of the Earth\" - 3 week ka daora."
+  },
+  {
+   "type": "p",
+   "text": "Gondwana - 650 million saal pehle ka mahadeep."
+  },
+  {
+   "type": "p",
+   "text": "Antarctica paryavaran parivartan ka sanket (indicator) hai."
+  },
+  {
+   "type": "p",
+   "text": "Global warming aur ice pighalne ka khatra."
+  },
+  {
+   "type": "p",
+   "text": "Hum Antarctica se kya seekh sakte hain - santulan."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: paryavaran, paryatan aur mansik jagriti."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"travelling aur conservation\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bindu",
+    "Tathya"
+   ],
+   "rows": [
+    [
+     "Antarctica",
+     "thanda mahadeep"
+    ],
+    [
+     "Gondwana",
+     "purana mahadeep"
+    ],
+    [
+     "Khatra",
+     "global warming"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Antarctica kaisa mahadeep hai?",
+    "Gondwana kya hai?",
+    "Paryavaran ka sandesh kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Carbon diary",
+   "text": "Ek din me bijli/paani ka istemal likho - kam karne ka plan banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "journey to the end of the earth"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhika kaun?",
+       "options": [
+        "Tishani Doshi",
+        "Kamala Das",
+        "Rich"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Antarctica ka mahatva?",
+       "options": [
+        "paryavaran indicator",
+        "vyapar",
+        "yuddh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Yatra kitne hafte?",
+       "options": [
+        "3",
+        "1",
+        "6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Global warming se?",
+       "options": [
+        "barf pighalti",
+        "thand",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vishay?",
+       "options": [
+        "paryavaran",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Antarctica ki 3 visheshata likho.",
+       "a": "Thanda, sukha, hawadar."
+      },
+      {
+       "q": "Gondwana ka kya matlab?",
+       "a": "Ek purana mahadeep."
+      },
+      {
+       "q": "Hum kya seekhein?",
+       "a": "Santulan aur sanrakshan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Lekhika ki yatra ka varnan likho (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Global warming ke 3 prabhav likho.",
+       "a": "Ice melt, samudra level, jeev khatra."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paryavaran ke liye apne 3 kadam likho (5 line).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Antarctica ka mahatva aur paryavaran ka sandesh - 5 mark."
+  }
+ ]
+}

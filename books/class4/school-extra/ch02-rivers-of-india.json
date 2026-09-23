@@ -1,0 +1,166 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 2,
+  "chapterTitle": "Rivers of India",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Rivers of India",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rivers of India (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Himalaya se nikalne wali nadiyan - Ganga, Yamuna, Brahmaputra."
+  },
+  {
+   "type": "p",
+   "text": "Ganga sabse lambi nadi hai - Bharat ki jeevandayini."
+  },
+  {
+   "type": "p",
+   "text": "Dakshin (south) ki nadiyan - Godavari, Krishna, Kaveri."
+  },
+  {
+   "type": "p",
+   "text": "Nadi se paani, kheti, bijli aur safai."
+  },
+  {
+   "type": "p",
+   "text": "Nadi ko pradushan (pollution) se bachao."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Nadi",
+    "Kshetra"
+   ],
+   "rows": [
+    [
+     "Ganga",
+     "uttar"
+    ],
+    [
+     "Godavari",
+     "dakshin"
+    ],
+    [
+     "Narmada",
+     "pashchim"
+    ],
+    [
+     "Kaveri",
+     "dakshin"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sabse lambi nadi kaun?",
+    "Nadi ka paani kahan use hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "River map",
+   "text": "Naksha par 3 nadi likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ganga",
+    "yamuna",
+    "godavari",
+    "kaveri"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rivers of India ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Himalaya se nikalne wali nadiyan - Ganga, Yamuna, Brahmaputra",
+        "Ye baat paath me nahi aati",
+        "Iska Rivers of India se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rivers of India ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Ganga sabse lambi nadi hai - Bharat ki jeevandayini",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Rivers of India ke bare me ek line likho.",
+       "a": "Himalaya se nikalne wali nadiyan - Ganga, Yamuna, Brahmaputra"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: ganga"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Rivers of India par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

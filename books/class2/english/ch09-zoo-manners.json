@@ -1,0 +1,143 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 9,
+  "chapterTitle": "Zoo Manners",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Zoo Manners",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Zoo me jaakar tamasha nahi, adab dekho - janwar bhi humari tarah mehsoos karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Be careful what you say or do"
+  },
+  {
+   "type": "p",
+   "text": "when you visit the animals at the zoo."
+  },
+  {
+   "type": "p",
+   "text": "Don’t make fun of the camel’s hump -"
+  },
+  {
+   "type": "p",
+   "text": "don’t call the elephant slow and plump."
+  },
+  {
+   "type": "p",
+   "text": "The lion in his cage is sad,"
+  },
+  {
+   "type": "p",
+   "text": "the monkey misses his mother and dad."
+  },
+  {
+   "type": "p",
+   "text": "Take your time, be gentle and kind -"
+  },
+  {
+   "type": "p",
+   "text": "the zoo is their home, keep that in mind."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Zoo me humein kaisa behaviour karna chahiye?",
+    "Sher kaisa lag raha hai?",
+    "Bandar kiski yaad kar raha hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Zoo rules chart",
+   "text": "Kagaz par 4 zoo rules likho aur drawing banao. School ke notice board par lagao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "zoo",
+    "camel (oont)",
+    "elephant",
+    "gentle (narm)",
+    "kind"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "We should not make fun of the camel’s ___",
+       "options": [
+        "hump",
+        "tail",
+        "legs"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The lion in his cage is ___",
+       "options": [
+        "sad",
+        "happy",
+        "sleepy"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The zoo is the animals’ ___",
+       "options": [
+        "home",
+        "school",
+        "shop"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why is the monkey sad?",
+       "a": "It misses its family."
+      },
+      {
+       "q": "Write one zoo rule.",
+       "a": "Do not tease the animals."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write three things you should not do at a zoo.",
+       "a": "Do not shout; do not throw things; do not tease animals."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Janwar humare dost hain - unse pyaar aur adab se baat karo."
+  }
+ ]
+}

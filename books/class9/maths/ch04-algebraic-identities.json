@@ -1,0 +1,228 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 4,
+  "chapterTitle": "Exploring Algebraic Identities",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Exploring Algebraic Identities",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sarvalikaran (identities) - hisaab ka shortcut."
+  },
+  {
+   "type": "p",
+   "text": "Sarvalikaran wo samikaran hai jo sab maanon ke liye sahi hota hai."
+  },
+  {
+   "type": "p",
+   "text": "(a + b)^2 = a^2 + 2ab + b^2; (a - b)^2 = a^2 - 2ab + b^2."
+  },
+  {
+   "type": "p",
+   "text": "(a + b)(a - b) = a^2 - b^2."
+  },
+  {
+   "type": "p",
+   "text": "(x + a)(x + b) = x^2 + (a + b)x + ab."
+  },
+  {
+   "type": "p",
+   "text": "(a + b)^3 = a^3 + b^3 + 3ab(a + b); (a - b)^3 = a^3 - b^3 - 3ab(a - b)."
+  },
+  {
+   "type": "p",
+   "text": "a^3 + b^3 = (a + b)(a^2 - ab + b^2); a^3 - b^3 = (a - b)(a^2 + ab + b^2)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bade guna aasani se - 99 x 101 = (100 - 1)(100 + 1) = 10000 - 1 = 9999."
+  },
+  {
+   "type": "p",
+   "text": "Gunankhandan (factorisation) me yeh identities reversed use hoti hain."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "103^2 nikaalo identity se.",
+   "text": "(100 + 3)^2 = 10000 + 600 + 9 = 10609."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Identity",
+    "Vistar"
+   ],
+   "rows": [
+    [
+     "(a + b)^2",
+     "a^2 + 2ab + b^2"
+    ],
+    [
+     "(a - b)^2",
+     "a^2 - 2ab + b^2"
+    ],
+    [
+     "a^2 - b^2",
+     "(a + b)(a - b)"
+    ],
+    [
+     "(x + a)(x + b)",
+     "x^2 + (a+b)x + ab"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "(a + b)^2 ka vistar likho.",
+    "a^2 - b^2 ko gunankhand me likho.",
+    "99 x 101 ka shortcut kya hoga?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Speed maths",
+   "text": "Identity se 98^2, 102^2 aur 51 x 49 nikaalo. Ratti se (normally) bhi nikaal kar jaancho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "identity",
+    "vistar",
+    "gunankhandan",
+    "shortcut"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "(x + 5)^2?",
+       "options": [
+        "x^2 + 10x + 25",
+        "x^2 + 25",
+        "x^2 + 5x + 25"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "a^2 - 16 ka factor?",
+       "options": [
+        "(a+4)(a-4)",
+        "(a-16)^2",
+        "(a+8)(a-2)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "(2x + 3)^2 me middle term?",
+       "options": [
+        "12x",
+        "6x",
+        "9x"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "99^2?",
+       "options": [
+        "9801",
+        "9901",
+        "9999"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "x^3 + 8 ka factor?",
+       "options": [
+        "(x+2)(x^2-2x+4)",
+        "(x+2)^3",
+        "(x-2)(x^2+2x+4)"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "(a + 4)^2 ka vistar likho.",
+       "a": "a^2 + 8a + 16."
+      },
+      {
+       "q": "x^2 - 25 ka gunankhand.",
+       "a": "(x + 5)(x - 5)."
+      },
+      {
+       "q": "102 x 98 nikaalo.",
+       "a": "9996."
+      },
+      {
+       "q": "27a^3 + 8 ka factor (shortcut).",
+       "a": "(3a + 2)(9a^2 - 6a + 4)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Sidh karo (a + b)^2 - (a - b)^2 = 4ab.",
+       "a": "Vistar ghatane par 4ab."
+      },
+      {
+       "q": "x + 1/x = 5 ho to x^2 + 1/x^2 nikaalo.",
+       "a": "(x + 1/x)^2 = 25 -> x^2 + 1/x^2 = 23."
+      },
+      {
+       "q": "Factorise: x^2 + 7x + 12.",
+       "a": "(x + 3)(x + 4)."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek square ka kshetrafal (x + 3)^2 hai. Uska parimap likho.",
+       "a": "Side = x + 3; parimap = 4(x + 3)."
+      },
+      {
+       "q": "Identity se 1.02^2 nikaalo.",
+       "a": "1.0404."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Identities yaad rakho - ganit aadha aasan ho jaata hai."
+  }
+ ]
+}

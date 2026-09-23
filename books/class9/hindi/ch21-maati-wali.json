@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 21,
+  "chapterTitle": "Maati Wali (Kahani - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 21,
+ "chapterTitle": "Maati Wali (Kahani - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Maati Wali (Kahani - Kritika) - kahani | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Vidyasagar Nautiyal ki kahani - Maati Wali."
+  },
+  {
+   "type": "p",
+   "text": "Pahadi gaon ki stri ka jeevan aur mehnat."
+  },
+  {
+   "type": "p",
+   "text": "Gareebi (poverty) aur atma-samman (self-respect)."
+  },
+  {
+   "type": "p",
+   "text": "Mitti (soil) se juda jeevan."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me sahajata aur karuna."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: shram, atm-samman aur gaon."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Maati",
+     "soil"
+    ],
+    [
+     "Atma-samman",
+     "self respect"
+    ],
+    [
+     "Gareebi",
+     "poverty"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Maati wali kaun thi?",
+    "Uska sangharsh kya tha?",
+    "Kahani ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dignity talk",
+   "text": "Shram ka samman par 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "maati",
+    "shram",
+    "samman",
+    "gaon"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Vidyasagar Nautiyal ki kahani - Maati Wali",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Pahadi gaon ki stri ka jeevan aur mehnat",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Vidyasagar Nautiyal ki kahani - Maati Wali. Pahadi gaon ki stri ka jeevan aur mehnat."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Vidyasagar Nautiyal ki kahani - Maati Wali. Pahadi gaon ki stri ka jeevan aur mehnat."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Vidyasagar Nautiyal ki kahani - Maati Wali. Pahadi gaon ki stri ka jeevan aur mehnat."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ke patra ka charitra (character) likho."
+  }
+ ]
+}

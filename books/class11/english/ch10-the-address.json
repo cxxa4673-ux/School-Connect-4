@@ -1,0 +1,203 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 10,
+  "chapterTitle": "The Address",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "The Address",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Snapshots - 2"
+  },
+  {
+   "type": "p",
+   "text": "Marga Minco ki kahani - ek ladki apni maa ki purani dost (Mrs. Dorling) ke ghar jaati hai."
+  },
+  {
+   "type": "p",
+   "text": "Yudhh ke samay Mrs. Dorling ne unke ghar se saamaan lekar \"rakh\" liya tha."
+  },
+  {
+   "type": "p",
+   "text": "Ladki ko pata chalta hai - wo saamaan ab unke ghar ki shaan ban gaya hai."
+  },
+  {
+   "type": "p",
+   "text": "Mrs. Dorling ne usse pehchaana nahi - aur ladki ka bharama (trust) toot jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Ladki samajh jaati hai - yaadein saamaan me nahi hoti."
+  },
+  {
+   "type": "p",
+   "text": "Ant me wo saamaan lene se inkaar kar deti hai - apne aap ko azaad (free) karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kahani vishwasghaat (betrayal), yaadein aur aatm-samman ki baat karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"theme of loss aur identity\" par sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Charan",
+    "Bhaav"
+   ],
+   "rows": [
+    [
+     "Ghar jaana",
+     "umeed"
+    ],
+    [
+     "Saamaan dekhna",
+     "dukh"
+    ],
+    [
+     "Pehchan na hona",
+     "vishwasghaat"
+    ],
+    [
+     "Chhod dena",
+     "azaadi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ladki kis se milne gayi?",
+    "Mrs. Dorling ne kya kiya?",
+    "Ladki ne ant me kya kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Memory box",
+   "text": "Ek purani cheez chuno aur usse judi yaad likho (6 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the address"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhika kaun?",
+       "options": [
+        "Marga Minco",
+        "Saroyan",
+        "A.J. Cronin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Saamaan kis ka tha?",
+       "options": [
+        "ladki ke parivar ka",
+        "Dorling ka",
+        "sarkar ka"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mrs. Dorling ne pehchaana?",
+       "options": [
+        "nahi",
+        "haan",
+        "shayad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ladki ne ant me kya kiya?",
+       "options": [
+        "saamaan chhod diya",
+        "sab le liya",
+        "shikayat ki"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "yaadein aur vishwasghaat",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ladki ko address kaise mila?",
+       "a": "Maa ke saaman/purane kagazon se."
+      },
+      {
+       "q": "Yaadein saamaan me kyun nahi hoti?",
+       "a": "Yaadein mann me hoti hain."
+      },
+      {
+       "q": "Mrs. Dorling ka vyavhaar kaisa tha?",
+       "a": "Lalchi aur dhokhebaaz."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Cheezein rishton se badhkar nahi hoti\" - 100 shabdon me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Ladki ka manobhaav (psychological state) likho.",
+       "a": "Umeed se vishwasghaat, phir mukti."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apni koi purani cheez dekh kar kya yaad aata hai - 5 line.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: yaadein vs saamaan aur vishwasghaat - 5 mark ka sawaal."
+  }
+ ]
+}

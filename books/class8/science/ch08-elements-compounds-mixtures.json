@@ -1,0 +1,174 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Science",
+  "chapterNo": 8,
+  "chapterTitle": "Nature of Matter: Elements, Compounds and Mixtures",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Nature of Matter: Elements, Compounds and Mixtures",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Shudh padarth aur mishran - alag karne ke tarike!"
+  },
+  {
+   "type": "p",
+   "text": "Element ek hi tarah ke parmaanu (atoms) se bana padarth - jaise loha, taamba, oxygen."
+  },
+  {
+   "type": "p",
+   "text": "Element ke chinh (symbol): H (hydrogen), O (oxygen), Fe (loha), Cu (taamba), Au (sona)."
+  },
+  {
+   "type": "p",
+   "text": "Compound do ya zyada element ek nishchit anupat me milkar banta hai - paani H2O, namak NaCl, chuna CaCO3."
+  },
+  {
+   "type": "p",
+   "text": "Mixture me cheezein kisi bhi anupat me mili hoti hain - hawa, samundar paani, chai."
+  },
+  {
+   "type": "p",
+   "text": "Mixture ko alag karne ke tarike: chhaanta (filtration), evaporation, distillation, chromatography, magnet se."
+  },
+  {
+   "type": "p",
+   "text": "Compound ke gun uske element se alag hote hain - hydrogen jalta hai aur oxygen jalaati hai, par paani aag bujhaata hai!"
+  },
+  {
+   "type": "p",
+   "text": "Alloy (mishradhatu) bhi mixture hai - steel, brass, bronze."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Kya hai",
+    "Alag karne ka tarika"
+   ],
+   "rows": [
+    [
+     "Namak + paani",
+     "mixture",
+     "evaporation"
+    ],
+    [
+     "Rait + paani",
+     "mixture",
+     "filtration"
+    ],
+    [
+     "Loha + sand",
+     "mixture",
+     "magnet"
+    ],
+    [
+     "Inkn (dye)",
+     "mixture",
+     "chromatography"
+    ]
+   ],
+   "widths": [
+    170,
+    130,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Element aur compound me kya farak hai?",
+    "Mixture ke 3 udaharan do.",
+    "Chromatography kis liye use hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Separate a mixture",
+   "text": "Rait, namak aur loha milao. Teen tarike se alag karo - magnet, paani+filtration, evaporation. Kaun sa tarika kis ke liye?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "element",
+    "compound",
+    "mixture",
+    "alloy",
+    "chromatography"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paani ka formula?",
+       "options": [
+        "H2O",
+        "HO2",
+        "H2O2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Loha aur rait alag karne ka aasan tarika?",
+       "options": [
+        "magnet",
+        "distillation",
+        "chromatography"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Steel kya hai?",
+       "options": [
+        "alloy",
+        "element",
+        "compound"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Compound ki ek pehchaan likho.",
+       "a": "Element nishchit anupat me milte hain."
+      },
+      {
+       "q": "Hawa kya hai - element, compound ya mixture?",
+       "a": "Mixture."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Namak ke paani me se namak kaise nikaloge - steps likho.",
+       "a": "Evaporation: paani bhaap ban kar udd jata hai, namak bacha rehta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Element, compound, mixture - teenon ki pehchaan clear rakho."
+  }
+ ]
+}

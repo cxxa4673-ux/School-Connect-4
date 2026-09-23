@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 12,
+  "chapterTitle": "Yashpal - Lakhnavi Andaz",
+  "level": "secondary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Yashpal - Lakhnavi Andaz",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Yashpal - Lakhnavi Andaz - kahani | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Yashpal ki kahani - Lakhnavi andaaz (style)."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha ki chanchalata aur hasya."
+  },
+  {
+   "type": "p",
+   "text": "Fauji (army) aur samaj ka vyang."
+  },
+  {
+   "type": "p",
+   "text": "Lakhnau ki sanskriti ka chitr."
+  },
+  {
+   "type": "p",
+   "text": "Vyang se samaj ki kamzoriyan ubharti hain."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: vyang, bhasha aur samaj."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Andaz",
+     "style"
+    ],
+    [
+     "Vyang",
+     "satire"
+    ],
+    [
+     "Chanchalata",
+     "playfulness"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lakhnavi andaaz kya hai?",
+    "Vyang kis par?",
+    "Bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Satire watch",
+   "text": "Ek vyang wala kissa likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "yashpal",
+    "lakhnau",
+    "vyang",
+    "bhasha"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Yashpal ki kahani - Lakhnavi andaaz (style)",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Bhasha ki chanchalata aur hasya",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Yashpal ki kahani - Lakhnavi andaaz (style). Bhasha ki chanchalata aur hasya."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Yashpal ki kahani - Lakhnavi andaaz (style). Bhasha ki chanchalata aur hasya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Yashpal ki kahani - Lakhnavi andaaz (style). Bhasha ki chanchalata aur hasya."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: vyang ka lakshya aur hasya ka swar likho."
+  }
+ ]
+}

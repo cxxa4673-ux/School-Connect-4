@@ -1,0 +1,135 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Mathematics",
+  "chapterNo": 12,
+  "chapterTitle": "Give and Take",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Give and Take",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kuch do, kuch lo - ghatane ka khel! Chalo bade numbers ka ghatav karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Ghatav me ikai se ikai aur dahai se dahai nikaalte hain. Ikai chhoti ho to dahai se 10 udhaar lete hain (borrow)."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "48 - 26: 8 - 6 = 2 (ikai), 4 - 2 = 2 (dahai) -> 22",
+    "52 - 37: 2 me se 7 nahi nikalta -> 12 - 7 = 5, 4 - 3 = 1 -> 15",
+    "60 - 24 = 36"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "45 - 23 kitna hoga?",
+    "Borrow kab karte hain?",
+    "70 - 35 kitna hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dukan ka ghatav",
+   "text": "Dost ko dukan banao. 50 rupaye do, 28 rupaye ki cheez kharido. Kitne paise bache? Likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ghatav (subtraction)",
+    "borrow (udhaar)",
+    "bacha (left)",
+    "farak (difference)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "45 - 23 = ?",
+       "options": [
+        "22",
+        "23",
+        "32"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "52 - 37 = ?",
+       "options": [
+        "15",
+        "25",
+        "85"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghatav me jawaab chhota ya bada hota hai?",
+       "options": [
+        "chhota",
+        "bada",
+        "wahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "64 - 29 = ___",
+       "a": "35"
+      },
+      {
+       "q": "80 - 46 = ___",
+       "a": "34"
+      },
+      {
+       "q": "57 - 38 = ___",
+       "a": "19"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek dukan me 90 laddoo the. 47 bik gaye. Kitne bache?",
+       "a": "90 - 47 = 43 laddoo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Aisa sawaal banao jiska jawaab 25 ho.",
+       "a": "Jaise 50 - 25 = 25."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jahan ikai kam pade, wahan dahai se 10 udhaar lo."
+  }
+ ]
+}

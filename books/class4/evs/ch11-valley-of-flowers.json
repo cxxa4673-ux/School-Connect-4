@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 11,
+  "chapterTitle": "The Valley of Flowers",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "The Valley of Flowers",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Uttarakhand me ek vaadi hai jahan sainkdon rangon ke phool khilte hain!"
+  },
+  {
+   "type": "p",
+   "text": "Valley of Flowers Uttarakhand ke Chamoli zile me hai. Yahan June se September tak sainkdon phool khilte hain."
+  },
+  {
+   "type": "p",
+   "text": "Yahan blue poppy, brahmakamal aur primula jaise phool hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Isi ilaake me Hemkund Sahib bhi hai. Log yahan paidal yatra par aate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Phool",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Brahmakamal",
+     "rajya pushp"
+    ],
+    [
+     "Blue poppy",
+     "neela-safed"
+    ],
+    [
+     "Primula",
+     "rang-birangi"
+    ],
+    [
+     "Rhododendron",
+     "laal-pink"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Valley of Flowers kahan hai?",
+    "Wahan kaun sa phool famous hai?",
+    "Yahan log kaise pahunchte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Phool album",
+   "text": "Apne ilaake ke 6 phoolon ke naam likho aur unka rang likho. Kisi ek phool ka chitra banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vaadi (valley)",
+    "phool (flower)",
+    "brahmakamal",
+    "yatra (trek)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Valley of Flowers kis rajya me hai?",
+       "options": [
+        "Uttarakhand",
+        "Kerala",
+        "Gujarat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Uttarakhand ka rajya pushp?",
+       "options": [
+        "brahmakamal",
+        "gulab",
+        "kamal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaun se mahine phool khilte hain?",
+       "options": [
+        "June-September",
+        "December-January",
+        "March"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Valley of Flowers kyun mashhoor hai?",
+       "a": "Yahan sainkdon tarah ke phool khilte hain."
+      },
+      {
+       "q": "Wahan kaise pahunchte hain?",
+       "a": "Paidal yatra (trek) se."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Agar tum vaadi me jaao to kya-kya dekhna chahoge? 3 line likho.",
+       "a": "Apne shabdon me likho: Valley of Flowers Uttarakhand ke Chamoli zile me hai. Yahan June se September tak sainkdon phool khilte hain. Yahan blue poppy, brahmakamal aur primula jaise phool hote hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Phoolon ko todna nahi - unka ghar vaadi hai."
+  }
+ ]
+}

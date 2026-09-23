@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 6,
+  "chapterTitle": "Political Science (Rajnitishastra)",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Political Science (Rajnitishastra)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Political Science (Rajnitishastra) - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "p",
+   "text": "Samkaleen vishv rajniti (contemporary world politics)."
+  },
+  {
+   "type": "p",
+   "text": "Shit-yuddh (Cold War) - do khintro ka samna."
+  },
+  {
+   "type": "p",
+   "text": "Dwidhruviyata ka ant (end of bipolarity) - 1991 USSR ka patan."
+  },
+  {
+   "type": "p",
+   "text": "Ameriki prabhutva (US hegemony) aur uski seemayein."
+  },
+  {
+   "type": "p",
+   "text": "Suraksha ka arth - paramparik aur gair-paramparik (non-traditional)."
+  },
+  {
+   "type": "p",
+   "text": "Paryavaran aur vishv sansthaayein - UNFCCC, Kyoto, Paris samjhauta."
+  },
+  {
+   "type": "p",
+   "text": "Vishvikaran (globalisation) - fayde aur nuksaan."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me rajniti - ek dal varchasv (Congress system) aur uska ant."
+  },
+  {
+   "type": "p",
+   "text": "Krisak, gareebi aur kshanit ki rajniti (emergency)."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki videsh niti (foreign policy) aur padosi desh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Saal"
+   ],
+   "rows": [
+    [
+     "Shit-yuddh shuru",
+     "1945"
+    ],
+    [
+     "USSR ka patan",
+     "1991"
+    ],
+    [
+     "Paris samjhauta",
+     "2015"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Cold War kya tha?",
+    "Globalisation ke fayde?",
+    "Bharat ki videsh niti ke 2 aadhar?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "News notes",
+   "text": "Ek newspaper se vishv rajniti ki khabar likho aur 5 line me samjhao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "political science (rajnitishastra)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Cold War ka kaal?",
+       "options": [
+        "1945-1991",
+        "1914-18",
+        "2001"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "USSR ka patan?",
+       "options": [
+        "1991",
+        "1947",
+        "1989"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Globalisation me?",
+       "options": [
+        "vyapar aur nivesh",
+        "yuddh",
+        "koi nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paris samjhauta kis liye?",
+       "options": [
+        "vishv taap",
+        "vyapar",
+        "yuddh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat ki niti me?",
+       "options": [
+        "panchsil aur guatniryapaksheelta",
+        "yuddh",
+        "koi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Shit-yuddh ka matlab likho.",
+       "a": "Do mahaashaktiyon ke beech tanav."
+      },
+      {
+       "q": "NPT kya hai?",
+       "a": "Nuclear Non-Proliferation Treaty."
+      },
+      {
+       "q": "Ek gair-paramparik suraksha mudda likho.",
+       "a": "Aatankwad, cyber, jansankhya, paryavaran."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Globalisation ke 3 fayde aur 2 nuksaan likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "US hegemony ke 3 pramaan likho.",
+       "a": "Military, economy, culture."
+      },
+      {
+       "q": "Paryavaran ke liye vishv prayas likho (5 line).",
+       "a": "UNFCCC, Kyoto, Paris."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek samachar article padho aur 5 line me samjhao.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: ghatna aur saal - table banakar yaad karo; rajniti me isse poore marks."
+  }
+ ]
+}

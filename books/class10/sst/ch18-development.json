@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 18,
+  "chapterTitle": "Development",
+  "level": "senior"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Development",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part D - Economics"
+  },
+  {
+   "type": "p",
+   "text": "Vikas (development) ka matlab alag logon ke liye alag hota hai - kisan ke liye paani, mazdoor ke liye kaam."
+  },
+  {
+   "type": "p",
+   "text": "Vikas ki maap (measure): aay (income), saaksharta, swasthya, aur samanata."
+  },
+  {
+   "type": "p",
+   "text": "Rashtriya aay (national income) average hai - isse garibi aur beth chhupti hai."
+  },
+  {
+   "type": "p",
+   "text": "HDI (Human Development Index) me saaksharta, umar aur aay - teenon hoti hain."
+  },
+  {
+   "type": "p",
+   "text": "Sustaintable development: aaj ki zaroorat poori karo par kal ke liye bacha rakhna."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me vikas ka lakshya: garibi hataana, shiksha, swasthya, aur rojgar."
+  },
+  {
+   "type": "p",
+   "text": "Vikas me paryavaran ka dhyan rakhna zaroori - pradushan se tabahi hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Sabke liye vikas (inclusive growth) hi asli vikas hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Maap",
+    "Kya dikhata hai"
+   ],
+   "rows": [
+    [
+     "Aay",
+     "paisa"
+    ],
+    [
+     "Saaksharta",
+     "padhai"
+    ],
+    [
+     "Swasthya",
+     "jeene ka samay"
+    ],
+    [
+     "HDI",
+     "teenon milkar"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vikas ki 3 maapein likho.",
+    "Sustaintable development kya hai?",
+    "Average aay ka nuksaan kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My goal",
+   "text": "Apne parivar ke liye \"vikas\" ka matlab 5 line me likho (shiksha, ghar, swasthya, paani)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vikas",
+    "aay",
+    "HDI",
+    "sustaintable",
+    "inclusive"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "HDI me kya shaamil?",
+       "options": [
+        "saaksharta, umar, aay",
+        "sirf aay",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sustaintable ka matlab?",
+       "options": [
+        "kal ke liye bachana",
+        "sab kharch karna",
+        "kheti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat ka lakshya?",
+       "options": [
+        "garibi hataana",
+        "tax",
+        "railway"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Average aay se kya chhupta hai?",
+       "options": [
+        "beth",
+        "jod",
+        "guna"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Vikas ka matlab kya hai?",
+       "a": "Jeevan ka behtar hona."
+      },
+      {
+       "q": "Inclusive growth kya hai?",
+       "a": "Sabko shaamil karke vikas."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Vikas ki 4 maap likho aur ek udaharan do.",
+       "a": "Aay, shiksha, swasthya, samanata."
+      },
+      {
+       "q": "Sustaintable development kyun zaroori hai - 5 line.",
+       "a": "Paryavaran bachana, aane wali peedhi, kheti, paani."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: vikas ki maap aur sustainable development - 3 mark ka sawaal."
+  }
+ ]
+}

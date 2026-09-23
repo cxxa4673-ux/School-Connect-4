@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 11,
+  "chapterTitle": "Organisms and Populations",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Organisms and Populations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Organisms and Populations - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "p",
+   "text": "Jeev ka anukulan (adaptation) - registan, pahad, samudra me."
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya (population) - ek jagah ek hi jaati ke jeev."
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya ke gun: janm-dar, mrityu-dar, pravasan (migration)."
+  },
+  {
+   "type": "p",
+   "text": "Vriddhi model: exponential aur logistic (S-akar)."
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya ghanatva (density) aur usse prabhavit hone wale kaarak."
+  },
+  {
+   "type": "p",
+   "text": "Sahyog (mutualism), sahyogita (commensalism), pravog (parasitism), preydation."
+  },
+  {
+   "type": "p",
+   "text": "Interspecific (antarjatiya) aur intraspecific sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Jeev aur paryavaran - niche aur habitat me farak."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: fasal, machhli palan, aur sanrakshan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sambandh",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Mutualism",
+     "dono ko fayda"
+    ],
+    [
+     "Commensalism",
+     "ek ko fayda, doosre ko nahi"
+    ],
+    [
+     "Parasitism",
+     "ek ko fayda, doosre ko hani"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Exponential aur logistic vriddhi me farak?",
+    "Mutualism ka udaharan?",
+    "Anukulan kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Population count",
+   "text": "Apne mohalle me ek ped par 5 min me kitne pakshi aaye - ginti karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "organisms and populations"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Logistic vriddhi ka graph?",
+       "options": [
+        "S-akar",
+        "J-akar",
+        "line"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mutualism ka udaharan?",
+       "options": [
+        "lichen",
+        "ghas aur bakri",
+        "amla aur keeda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parasitism ka udaharan?",
+       "options": [
+        "cuscuta",
+        "lichen",
+        "mycorrhiza"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Population ghanatva ka matlab?",
+       "options": [
+        "per area jeev",
+        "total jeev",
+        "weight"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anukulan ka udaharan?",
+       "options": [
+        "oont ka registan",
+        "kutte ka bhaunkna",
+        "billi ka sona"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Habitat aur niche me farak.",
+       "a": "Ghar aur kaam (role)."
+      },
+      {
+       "q": "Commensalism ka udaharan.",
+       "a": "Orchid ped par, machhli aur shark."
+      },
+      {
+       "q": "Jansankhya vriddhi ke 2 model likho.",
+       "a": "Exponential aur logistic."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Logistic vriddhi ka samikaran likho aur samjhao.",
+       "a": "dN/dt = rN(K-N)/K."
+      },
+      {
+       "q": "Antarjatiya sambandh ke 3 prakar likho.",
+       "a": "Mutualism, commensalism, parasitism."
+      },
+      {
+       "q": "Registan me jeev ka anukulan likho (5 line).",
+       "a": "Kantile paudhe, mote patte, paani bachana."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne kshetra ke 3 ped ka naam likho aur unke jeev likho (5 line).",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: vriddhi model aur sambandh ke prakar - dono table me yaad karo."
+  }
+ ]
+}

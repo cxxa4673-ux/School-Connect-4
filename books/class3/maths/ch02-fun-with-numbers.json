@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Fun with Numbers",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Fun with Numbers",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bade numbers bhi mazedaar hote hain - 100 se 1000 tak ginte hain!"
+  },
+  {
+   "type": "p",
+   "text": "999 ke baad 1000 aata hai. Saikde me teen anka hote hain: sau, dahai aur ikai. Jaise 345 = 3 sau + 4 dahai + 5 ikai."
+  },
+  {
+   "type": "numberline",
+   "from": 0,
+   "to": 1000,
+   "step": 100,
+   "caption": "Sau-sau karke ginti: 100, 200, 300 ... 1000."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Number",
+    "Sau",
+    "Dahai",
+    "Ikai",
+    "Shabdon me"
+   ],
+   "rows": [
+    [
+     "125",
+     "1",
+     "2",
+     "5",
+     "ek sau pachees"
+    ],
+    [
+     "340",
+     "3",
+     "4",
+     "0",
+     "teen sau chalees"
+    ],
+    [
+     "508",
+     "5",
+     "0",
+     "8",
+     "paanch sau aath"
+    ],
+    [
+     "999",
+     "9",
+     "9",
+     "9",
+     "nau sau ninyaanve"
+    ]
+   ],
+   "widths": [
+    90,
+    70,
+    70,
+    70,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "786 me sau, dahai, ikai likho.",
+    "1000 me kitne saikde hote hain?",
+    "Sabse bada teen anka number kaun hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Number cards",
+   "text": "Kagaz par 0-9 ke cards banao. Inse 3 anka ka sabse bada aur sabse chhota number banao. Jaise 8, 3, 5 se - 853 aur 358."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "saikda (hundred)",
+    "dahai (tens)",
+    "ikai (ones)",
+    "hazaar (thousand)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "999 ke baad kya aata hai?",
+       "options": [
+        "998",
+        "1000",
+        "1001"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "508 me dahai ka anka kaun hai?",
+       "options": [
+        "5",
+        "0",
+        "8"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Sabse bada teen anka number:",
+       "options": [
+        "100",
+        "999",
+        "1000"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "450 ko shabdon me likho.",
+       "a": "Chaar sau pachaas."
+      },
+      {
+       "q": "2 sau + 3 dahai + 4 ikai = ?",
+       "a": "234"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "4, 7, 0 anko se bane sabse bada aur sabse chhota number likho.",
+       "a": "Bada: 740; Chhota: 407 (0 pehle nahi aa sakta)."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Aisa number banao jisme 5 sau, 0 dahai aur 6 ikai ho.",
+       "a": "506"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har anka ki apni jagah hoti hai - jagah badalne se number badal jaata hai."
+  }
+ ]
+}

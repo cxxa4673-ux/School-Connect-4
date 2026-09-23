@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 8,
+  "chapterTitle": "Sociology (Samajshastra)",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Sociology (Samajshastra)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sociology (Samajshastra) - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "p",
+   "text": "Bharatiya samaj - vividhata aur ekta."
+  },
+  {
+   "type": "p",
+   "text": "Samajik sanrachna: jaati, varg, ling aur samuday."
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya (demography) - sankhyiki aur parivartan."
+  },
+  {
+   "type": "p",
+   "text": "Samajik sansthaayein: parivar, vivah aur natedari."
+  },
+  {
+   "type": "p",
+   "text": "Samajik parivartan: sanskritikaran (Sanskritisation) aur pashchatikaran (Westernisation)."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me samajik sudhar (social reform) ke aandolan."
+  },
+  {
+   "type": "p",
+   "text": "Gramin (rural) aur shahari (urban) jeevan ka farak."
+  },
+  {
+   "type": "p",
+   "text": "Samajik samasyaayein: gareebi, bhedbhav, dalit mudde."
+  },
+  {
+   "type": "p",
+   "text": "Vikas aur visthapan (displacement) ka prabhav."
+  },
+  {
+   "type": "p",
+   "text": "Samajshastra ka prayog: niti nirmaan aur samajik nyay."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankalp",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Sanskritisation",
+     "upar ki jaati ke riwaz apnana"
+    ],
+    [
+     "Westernisation",
+     "pashchatya tarike apnana"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sanskritisation kya hai?",
+    "Shahar aur gaon me farak likho.",
+    "Samajik sudhar ke 2 naam likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Community map",
+   "text": "Apne mohalle ke 5 prakar ke log (vyavsay) likho - vividhata dikhao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sociology (samajshastra)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sanskritisation ka matlab?",
+       "options": [
+        "upar ki jaati ke riwaz",
+        "dharm badalna",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Demography kya hai?",
+       "options": [
+        "jansankhya ka adhyayan",
+        "bhoomi",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samajik sudharak ka ek naam.",
+       "options": [
+        "Raja Ram Mohan Roy",
+        "Napoleon",
+        "Darwin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vikas se visthapan?",
+       "options": [
+        "log jagah badalte",
+        "koi asar nahi",
+        "faayda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samajshastra kis ka?",
+       "options": [
+        "samaj",
+        "mann",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Jaati aur varg me farak.",
+       "a": "Janm vs aay."
+      },
+      {
+       "q": "Ek samajik samasya likho.",
+       "a": "Gareebi ya bhedbhav."
+      },
+      {
+       "q": "Vivah ki 2 rasm likho.",
+       "a": "Apne kshetra ka udaharan likho."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Bharat ki vividhata ka varnan likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Samajik parivartan ke 3 kaaran likho.",
+       "a": "Shiksha, shaharikaran, kanoon."
+      },
+      {
+       "q": "Samajik nyay ke liye 3 kadam likho.",
+       "a": "Shiksha, aarakshan, jaagrukta."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne gaon/mohalle ka ek tyohaar likho - 5 line.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: definition + udaharan + apni raay - teenon likho."
+  }
+ ]
+}

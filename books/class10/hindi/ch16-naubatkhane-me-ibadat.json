@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 16,
+  "chapterTitle": "Yatindra Mishra - Naubatkhane me Ibadat",
+  "level": "secondary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Yatindra Mishra - Naubatkhane me Ibadat",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Yatindra Mishra - Naubatkhane me Ibadat - nibandh | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Nibandh - sangeet aur aadhyatmikta (spirituality)."
+  },
+  {
+   "type": "p",
+   "text": "Bismillah Khan jaise kalakar aur unki sadhana."
+  },
+  {
+   "type": "p",
+   "text": "Sangeet aur bhakti ka sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Kala ka samman aur parampara."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me bhaavukata aur chitran."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: kala, sangeet aur shraddha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Ibadat",
+     "worship"
+    ],
+    [
+     "Sadhana",
+     "devoted practice"
+    ],
+    [
+     "Parampara",
+     "tradition"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nibandh ka vishay kya hai?",
+    "Sangeet aur bhakti ka rishta?",
+    "Lekhak ki bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Music mood",
+   "text": "Apna pasandida geet aur kyun - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sangeet",
+    "ibadat",
+    "kala",
+    "sadhana"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Nibandh - sangeet aur aadhyatmikta (spirituality)",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Bismillah Khan jaise kalakar aur unki sadhana",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Nibandh - sangeet aur aadhyatmikta (spirituality). Bismillah Khan jaise kalakar aur unki sadhana."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Nibandh - sangeet aur aadhyatmikta (spirituality). Bismillah Khan jaise kalakar aur unki sadhana."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Nibandh - sangeet aur aadhyatmikta (spirituality). Bismillah Khan jaise kalakar aur unki sadhana."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: kala wale prashn me kalakar ka naam zaroor likho."
+  }
+ ]
+}

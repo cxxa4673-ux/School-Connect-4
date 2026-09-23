@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Sanskrit",
+  "chapterNo": 12,
+  "chapterTitle": "Samyagvarnaprayogena Brahmaloke Mahiyate (Uchcharan)",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Samyagvarnaprayogena Brahmaloke Mahiyate (Uchcharan)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Samyagvarnaprayogena Brahmaloke Mahiyate (Uchcharan) - shabd-arth, subhashit aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Samyagvarnaprayogena\" - varnon ke sahi prayog se."
+  },
+  {
+   "type": "p",
+   "text": "Sahi uchcharan se arth saaf hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Galat uchcharan se arth badal jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Shabd - samyak (sahi), varna (akshar), prayogah (prayog)."
+  },
+  {
+   "type": "p",
+   "text": "Uchcharan abhyas roz karo."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: uchcharan aur bhasha shuddhi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "samyak",
+     "sahi tarah"
+    ],
+    [
+     "varnah",
+     "akshar"
+    ],
+    [
+     "prayogah",
+     "prayog"
+    ],
+    [
+     "shuddhih",
+     "shuddhata"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Samyak\" ka arth?",
+    "Sahi uchcharan se kya hota hai?",
+    "Galat uchcharan ka nuksaan?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pronunciation",
+   "text": "10 shabd zor se bolo aur rikord karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "samyak",
+    "varnah",
+    "prayogah",
+    "shuddhih"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "samyak ka matlab kya hai?",
+       "options": [
+        "samyak - sahi tarah",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanskrit me kriya aam taur par kahan aati hai?",
+       "options": [
+        "aant me",
+        "shuru me",
+        "beech me"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Samyagvarnaprayogena\" - varnon ke sahi prayog se. Sahi uchcharan se arth saaf hota hai."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Samyagvarnaprayogena\" - varnon ke sahi prayog se. Sahi uchcharan se arth saaf hota hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6 line me likho.",
+       "a": "Saar: \"Samyagvarnaprayogena\" - varnon ke sahi prayog se. Sahi uchcharan se arth saaf hota hai."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Samyagvarnaprayogena\" - varnon ke sahi prayog se. Sahi uchcharan se arth saaf hota hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 shabd sahi uchcharan ke saath bolo."
+  }
+ ]
+}

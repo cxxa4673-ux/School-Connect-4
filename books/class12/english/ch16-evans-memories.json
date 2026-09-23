@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 16,
+  "chapterTitle": "Evans Tries an O-level & Memories of Childhood",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Evans Tries an O-level & Memories of Childhood",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vistas - 7 aur 8"
+  },
+  {
+   "type": "p",
+   "text": "\"Evans Tries an O-level\" (Colin Dexter) - jail ka kaidi Evans pariksha dena chahta hai."
+  },
+  {
+   "type": "p",
+   "text": "Governor (jail adhikari) aur shikshak ke saath tayaari."
+  },
+  {
+   "type": "p",
+   "text": "Pariksha ke din Evans dhokha deta hai - bhaag jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Ant me pakda jaata hai - par vardi (dress) ka raaz."
+  },
+  {
+   "type": "p",
+   "text": "Vyang: kaid ka chatur dimag aur adhikariyon ki laparwahi."
+  },
+  {
+   "type": "p",
+   "text": "\"Memories of Childhood\" - do aatmkathayein: Zitkala-Sa aur Bama."
+  },
+  {
+   "type": "p",
+   "text": "Zitkala-Sa - Native American ladki ka school me baalon ka katna."
+  },
+  {
+   "type": "p",
+   "text": "Bama - Dalit ladki ka anyay aur shiksha ka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Dono rachnaayen: bachpan ki yaadein, anyay aur samman ki bhookh."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"memoir aur samajik anyay\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rachna",
+    "Vishay"
+   ],
+   "rows": [
+    [
+     "Evans",
+     "jaanjach aur dhokha"
+    ],
+    [
+     "Zitkala-Sa",
+     "asamman"
+    ],
+    [
+     "Bama",
+     "jati aur shiksha"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Evans kaise bhaaga?",
+    "Zitkala-Sa ka dukh kya tha?",
+    "Bama ne kya seekha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mood diary",
+   "text": "Apne bachpan ki 3 yaadein likho - khushi, dukh, seekh."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "evans tries an o-level & memories of childhood"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Evans kis ki kahani?",
+       "options": [
+        "Colin Dexter",
+        "Susan Hill",
+        "Updike"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Evans kahan tha?",
+       "options": [
+        "jail",
+        "school",
+        "ghar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Zitkala-Sa ke saath kya hua?",
+       "options": [
+        "baal kaate",
+        "kuch nahi",
+        "inam mila"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bama kaun thi?",
+       "options": [
+        "Dalit ladki",
+        "shikshika",
+        "anya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vishay?",
+       "options": [
+        "yaadein aur anyay",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Evans ka kaam kya tha?",
+       "a": "Jail me pariksha dena (chatur kaid)."
+      },
+      {
+       "q": "Zitkala-Sa kaisi thi?",
+       "a": "Swabhimani, asanmaan se dukhi."
+      },
+      {
+       "q": "Bama ki shiksha ka sandesh.",
+       "a": "Shiksha se anyay se ladna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Memories of Childhood\" ki dono rachnaon ka varnan likho (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Samajik anyay ke viruddh shiksha ki shakti samjhao.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne bachpan ki ek yaad likho jo tumhe badal gayi (6 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Evans ka ant aur do aatmkathayein - 5 mark ke sawaal me poochha jaata hai."
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 15,
+  "chapterTitle": "Indian Contemporary Art",
+  "level": "middle"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Indian Contemporary Art",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Indian Contemporary Art (Art Education) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Aadhunik Bharat ke chitrakar - Raja Ravi Verma."
+  },
+  {
+   "type": "p",
+   "text": "Rabindranath Tagore aur Bengal School."
+  },
+  {
+   "type": "p",
+   "text": "Amrita Sher-Gil - jeevan aur rang."
+  },
+  {
+   "type": "p",
+   "text": "Jamini Roy - lok-kala ka adhunik roop."
+  },
+  {
+   "type": "p",
+   "text": "Unke chitr Bharat ki katha kehte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kalaakar",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Ravi Verma",
+     "mythology"
+    ],
+    [
+     "Sher-Gil",
+     "portrait"
+    ],
+    [
+     "Jamini Roy",
+     "folk"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Raja Ravi Verma kis liye mashhur?",
+    "Bengal School kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Artist study",
+   "text": "Ek kalaakar par 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ravi verma",
+    "bengal school",
+    "amrita sher-gil",
+    "jamini roy"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Indian Contemporary Art ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Aadhunik Bharat ke chitrakar - Raja Ravi Verma",
+        "Ye baat paath me nahi aati",
+        "Iska Indian Contemporary Art se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Indian Contemporary Art ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Rabindranath Tagore aur Bengal School",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Indian Contemporary Art ke bare me ek line likho.",
+       "a": "Aadhunik Bharat ke chitrakar - Raja Ravi Verma"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: ravi verma"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Indian Contemporary Art par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

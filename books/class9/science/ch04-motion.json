@@ -1,0 +1,227 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 4,
+  "chapterTitle": "Describing Motion Around Us",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Describing Motion Around Us",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Gati, chaal aur dravya - motion ka hisaab."
+  },
+  {
+   "type": "p",
+   "text": "Gati (motion) tab hoti hai jab cheez ka sthan samay ke saath badalta hai; visham aur samaan gati bhi hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Doori (distance) aur visthapan (displacement) me farak: doori kul chal, visthapan seedha antar."
+  },
+  {
+   "type": "p",
+   "text": "Chaal (speed) = doori/samay; veg (velocity) = visthapan/samay (disha ke saath)."
+  },
+  {
+   "type": "p",
+   "text": "Tvaran (acceleration) = veg me badlav/samay - unit m/s^2."
+  },
+  {
+   "type": "p",
+   "text": "Samaan tvaran ke samikaran: v = u + at; s = ut + (1/2)at^2; v^2 = u^2 + 2as."
+  },
+  {
+   "type": "p",
+   "text": "Graph: samay-chaal graaf ka dhalan tvaran deta hai; samay-sthan graaf ka kshetrafal doori."
+  },
+  {
+   "type": "p",
+   "text": "Numerical tip: pehle u, v, a, t, s likho - phir jo chahiye uska samikaran chuno."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "Ek bus 0 se 20 m/s tak 10 s me pahunchti hai. Tvaran aur doori nikaalo.",
+   "text": "a = (v - u)/t = 20/10 = 2 m/s^2; s = ut + (1/2)at^2 = 0 + (1/2)(2)(100) = 100 m."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Chinh",
+    "Unit"
+   ],
+   "rows": [
+    [
+     "Doori",
+     "s",
+     "meter"
+    ],
+    [
+     "Chaal/Veg",
+     "u, v",
+     "m/s"
+    ],
+    [
+     "Tvaran",
+     "a",
+     "m/s^2"
+    ],
+    [
+     "Samay",
+     "t",
+     "second"
+    ]
+   ],
+   "widths": [
+    140,
+    120,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Doori aur visthapan me farak likho.",
+    "Tvaran ka formula kya hai?",
+    "Samay-chaal graaf ka dhalan kya batata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Motion log",
+   "text": "School jaane wale raste ki doori aur visthapan likho. Ghar se school ka samay naapo aur chaal nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "gati",
+    "chaal",
+    "veg",
+    "tvaran",
+    "visthapan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chaal ka unit?",
+       "options": [
+        "m/s",
+        "m",
+        "s"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "v = u + at me a kya?",
+       "options": [
+        "tvaran",
+        "chaal",
+        "doori"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Visthapan ka unit?",
+       "options": [
+        "meter",
+        "m/s",
+        "m/s^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samay-sthan graaf ka dhalan?",
+       "options": [
+        "chaal",
+        "tvaran",
+        "doori"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ek vartul ka aadha chakkar (r = 7) - doori?",
+       "options": [
+        "22 m",
+        "14 m",
+        "44 m"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "10 s me 100 m chalne wali chaal?",
+       "a": "10 m/s."
+      },
+      {
+       "q": "Kya chaal shunya ho par veg nahi? ",
+       "a": "Haan - jab cheez ghoom kar wapas aa jaaye."
+      },
+      {
+       "q": "Ek car ki chaal 36 km/h - m/s me?",
+       "a": "10 m/s."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek gadi 72 km/h se 5 s me rukti hai. Tvaran aur doori nikaalo.",
+       "a": "u = 20 m/s, v = 0, t = 5; a = -4 m/s^2; s = 20x5 - (1/2)(4)(25) = 50 m."
+      },
+      {
+       "q": "Ek pathar 5 s me gire (g = 10 m/s^2). Kitni doori aur antim veg?",
+       "a": "s = (1/2)(10)(25) = 125 m; v = 50 m/s."
+      },
+      {
+       "q": "Samaan gati aur visham gati me 4 farak likho.",
+       "a": "Samaan: barabar antar samay me barabar doori, seedhi line graaf; visham: alag doori."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek bachcha 300 m east, phir 400 m north chala. Doori aur visthapan nikaalo.",
+       "a": "Doori = 700 m; visthapan = sqrt(300^2+400^2) = 500 m (north-east)."
+      },
+      {
+       "q": "Kyun graaf banana aasan hai - 4 line likho.",
+       "a": "Graaf se pattern dikhta hai aur ganit se nateeja nikalna aasan hota hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Numerical me pehle diya hua likho - aadha answer wahin mil jaata hai."
+  }
+ ]
+}

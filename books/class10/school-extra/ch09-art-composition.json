@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 9,
+  "chapterTitle": "Art: Painting with Composition",
+  "level": "secondary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Art: Painting with Composition",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Art: Painting with Composition (Art Education) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Composition - chitr me cheezon ka sanyojan."
+  },
+  {
+   "type": "p",
+   "text": "Rule of thirds - chitr ko 3x3 me socho."
+  },
+  {
+   "type": "p",
+   "text": "Focus (mukhya bindu) ek rakho."
+  },
+  {
+   "type": "p",
+   "text": "Foreground, middle ground, background."
+  },
+  {
+   "type": "p",
+   "text": "Composition se chitr baat karta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Kya"
+   ],
+   "rows": [
+    [
+     "Foreground",
+     "paas"
+    ],
+    [
+     "Middle",
+     "beech"
+    ],
+    [
+     "Background",
+     "door"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rule of thirds kya hai?",
+    "Focus kaise banate hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Compose a scene",
+   "text": "Ek drishya ke 3 composition ke sketch banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "composition",
+    "rule of thirds",
+    "focus",
+    "background"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Art: Painting with Composition ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Composition - chitr me cheezon ka sanyojan",
+        "Ye baat paath me nahi aati",
+        "Iska Art: Painting with Composition se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Art: Painting with Composition ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Rule of thirds - chitr ko 3x3 me socho",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Art: Painting with Composition ke bare me ek line likho.",
+       "a": "Composition - chitr me cheezon ka sanyojan"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: composition"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Art: Painting with Composition par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

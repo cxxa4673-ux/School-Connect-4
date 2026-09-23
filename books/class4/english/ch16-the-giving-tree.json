@@ -1,0 +1,134 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 16,
+  "chapterTitle": "The Giving Tree",
+  "level": "primary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "The Giving Tree",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek ped jo de-de kar bhi khush rehta hai!"
+  },
+  {
+   "type": "p",
+   "text": "A tree loved a little boy. Every day the boy came to play, ate its apples and slept in its shade."
+  },
+  {
+   "type": "p",
+   "text": "The boy grew up. \"I need money,\" he said. \"Take my apples and sell them,\" said the tree."
+  },
+  {
+   "type": "p",
+   "text": "Later he said, \"I need a house.\" \"Cut my branches and build one,\" said the tree."
+  },
+  {
+   "type": "p",
+   "text": "Years passed. \"I want a boat,\" he said. \"Take my trunk.\""
+  },
+  {
+   "type": "p",
+   "text": "Now the tree was only a stump. The old man sat on it and the tree was happy."
+  },
+  {
+   "type": "p",
+   "text": "\"I have nothing to give,\" said the tree. \"You have given me everything,\" said the man."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ped ne ladke ko kya-kya diya?",
+    "Ladka bada hokar kya maangta raha?",
+    "Ped kab khush hua?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Thank you tree",
+   "text": "Apne ilaake ke 3 ped decide karo aur batao wo kya-kya dete hain. Ek ped ke liye \"thank you\" card banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "giving",
+    "tree",
+    "shade",
+    "grateful"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The tree gave the boy its ___",
+       "options": [
+        "apples",
+        "shoes",
+        "books"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The boy made a boat with the tree's ___",
+       "options": [
+        "trunk",
+        "leaves",
+        "apples"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "In the end the tree was a ___",
+       "options": [
+        "stump",
+        "flower",
+        "seed"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What did the boy do in the tree's shade?",
+       "a": "He played and slept."
+      },
+      {
+       "q": "What is the message of the story?",
+       "a": "Trees give without asking - be grateful."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write a thank-you letter to a tree. 5 lines.",
+       "a": "Apne shabdon me likho: A tree loved a little boy. Every day the boy came to play, ate its apples and slept in its shade. The boy grew up. \"I need money,\" he said. \"Take my apples and sell them,\" said the tree."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ped bina kuch maange dete rehte hain - humein bhi dena seekhna chahiye."
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 10,
+  "chapterTitle": "Rassakashi (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Rassakashi (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rassakashi (Kahani) - kahani | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "p",
+   "text": "Rassakashi (tug of war) - ekta (unity) ki jou (strength)."
+  },
+  {
+   "type": "p",
+   "text": "Dono team ki shakti aur sahyog."
+  },
+  {
+   "type": "p",
+   "text": "Milkaskar kaam karne se jeet milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Khel me niyam aur safai (fair play)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: ekta, sahyog aur khel."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Rassakashi",
+     "tug of war"
+    ],
+    [
+     "Ekta",
+     "unity"
+    ],
+    [
+     "Sahyog",
+     "cooperation"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rassakashi me kaun jeeta?",
+    "Ekta se kya hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tug of war",
+   "text": "Rassi lekar khel khelo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rassakashi",
+    "ekta",
+    "sahyog",
+    "khel"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rassakashi me kya chahiye?",
+       "options": [
+        "ekta",
+        "gussa",
+        "dhan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Khel me kya zaroori?",
+       "options": [
+        "niyam",
+        "shor",
+        "jhagda"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ekta ka matlab likho.",
+       "a": "Milkaskar."
+      },
+      {
+       "q": "Ek team khel ka naam likho.",
+       "a": "Kabaddi, football."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 4 line me likho.",
+       "a": "Saar: Rassakashi (tug of war) - ekta (unity) ki jou (strength). Dono team ki shakti aur sahyog."
+      },
+      {
+       "q": "Ekta par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Doston ke saath rassakashi khelo aur likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: khel wale answers me niyam likho."
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 2,
+  "chapterTitle": "IT 402: Electronic Spreadsheet (Advanced)",
+  "level": "secondary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "IT 402: Electronic Spreadsheet (Advanced)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "IT 402: Electronic Spreadsheet (Advanced) (Information Technology (IT 402)) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Cell reference - relative, absolute ($A$1), mixed."
+  },
+  {
+   "type": "p",
+   "text": "Functions - VLOOKUP, HLOOKUP, IF, SUMIF, COUNTIF."
+  },
+  {
+   "type": "p",
+   "text": "Consolidating aur linking sheets."
+  },
+  {
+   "type": "p",
+   "text": "Sort, filter aur conditional formatting."
+  },
+  {
+   "type": "p",
+   "text": "Macro se dohraya jaane wala kaam automatic."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Function",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "VLOOKUP",
+     "line me dhoondhna"
+    ],
+    [
+     "SUMIF",
+     "shart se jod"
+    ],
+    [
+     "Macro",
+     "automatic kaam"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "VLOOKUP ka kaam?",
+    "Macro kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Lookup demo",
+   "text": "Table se VLOOKUP ke saath marks nikalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vlookup",
+    "macro",
+    "consolidate",
+    "reference"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "IT 402: Electronic Spreadsheet (Advanced) ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Cell reference - relative, absolute ($A$1), mixed",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Electronic Spreadsheet (Advanced) se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "IT 402: Electronic Spreadsheet (Advanced) ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Functions - VLOOKUP, HLOOKUP, IF, SUMIF, COUNTIF",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "IT 402: Electronic Spreadsheet (Advanced) ke bare me ek line likho.",
+       "a": "Cell reference - relative, absolute ($A$1), mixed"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: vlookup"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "IT 402: Electronic Spreadsheet (Advanced) par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

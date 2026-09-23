@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Sanskrit",
+  "chapterNo": 4,
+  "chapterTitle": "Na Labhyate Chet Amlam Drakshaphalam (Kahani)",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Na Labhyate Chet Amlam Drakshaphalam (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Na Labhyate Chet Amlam Drakshaphalam (Kahani) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Kahani: lomdi aur angoor (draksha-phalam) ka paath."
+  },
+  {
+   "type": "p",
+   "text": "Lomdi angoor na pa saki to boli - khatte hain."
+  },
+  {
+   "type": "p",
+   "text": "Na milne par bura kehna galat hai."
+  },
+  {
+   "type": "p",
+   "text": "Shabd - amlam (khatta), phalam (fal), labhyate (milta hai)."
+  },
+  {
+   "type": "p",
+   "text": "Kahani se seekh - satya bolna."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: niti, satya aur prayas."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "amla",
+     "khatta"
+    ],
+    [
+     "phalam",
+     "fal"
+    ],
+    [
+     "labhyate",
+     "milta hai"
+    ],
+    [
+     "chet",
+     "agar"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Amla\" ka arth?",
+    "Lomdi ne kya kaha?",
+    "Kahani ki seekh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Story retell",
+   "text": "Kahani 5 Sanskrit vakya me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "amlam",
+    "phalam",
+    "labhyate",
+    "satya"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "amlam ka matlab kya hai?",
+       "options": [
+        "amla - khatta",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me kriya (verb) kaun hoti hai?",
+       "options": [
+        "Kahani: lomdi aur angoor (draksha-phalam) ka paath",
+        "sangya",
+        "sarvanam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Kahani: lomdi aur angoor (draksha-phalam) ka paath. Lomdi angoor na pa saki to boli - khatte hain."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Kahani: lomdi aur angoor (draksha-phalam) ka paath. Lomdi angoor na pa saki to boli - khatte hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5-6 line me likho.",
+       "a": "Saar: Kahani: lomdi aur angoor (draksha-phalam) ka paath. Lomdi angoor na pa saki to boli - khatte hain."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Kahani: lomdi aur angoor (draksha-phalam) ka paath. Lomdi angoor na pa saki to boli - khatte hain."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ka ant apne shabdon me likho."
+  }
+ ]
+}

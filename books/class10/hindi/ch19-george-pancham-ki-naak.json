@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 19,
+  "chapterTitle": "George Pancham ki Naak (Kahani - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "George Pancham ki Naak (Kahani - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "George Pancham ki Naak (Kahani - Kritika) - kahani | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Kamleshwar ki kahani - vyang aur samajik aakrosh."
+  },
+  {
+   "type": "p",
+   "text": "Netaji aur murti (statue) ke rajneeti ka vyang."
+  },
+  {
+   "type": "p",
+   "text": "Samasyaon se bhaagne ki manovritti."
+  },
+  {
+   "type": "p",
+   "text": "Vyang (satire) ki tez dhaar."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me chust (crisp) aur halka-halka vyang."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: rajneeti, vyang aur samajik chinta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Vyang",
+     "satire"
+    ],
+    [
+     "Aakrosh",
+     "anger"
+    ],
+    [
+     "Manovritti",
+     "attitude"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kahani ka vyang kis par?",
+    "Naak ka kya pratik?",
+    "Bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Satire write",
+   "text": "Ek samajik samasya par vyang likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "george pancham",
+    "naak",
+    "vyang",
+    "rajneeti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Kamleshwar ki kahani - vyang aur samajik aakrosh",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Netaji aur murti (statue) ke rajneeti ka vyang",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Kamleshwar ki kahani - vyang aur samajik aakrosh. Netaji aur murti (statue) ke rajneeti ka vyang."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Kamleshwar ki kahani - vyang aur samajik aakrosh. Netaji aur murti (statue) ke rajneeti ka vyang."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Kamleshwar ki kahani - vyang aur samajik aakrosh. Netaji aur murti (statue) ke rajneeti ka vyang."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: vyang ka lakshya likhna zaroori hai - warna marks kam."
+  }
+ ]
+}

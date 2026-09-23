@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 12,
+  "chapterTitle": "Kaidi aur Kokila (Kavita)",
+  "level": "secondary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Kaidi aur Kokila (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kaidi aur Kokila (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Jail me kaidi (prisoner) aur kokila (cuckoo) ka samvad."
+  },
+  {
+   "type": "p",
+   "text": "Swatantrata ka dukh aur aakash ki chah."
+  },
+  {
+   "type": "p",
+   "text": "Pinjre aur kaide ki tulna (comparison)."
+  },
+  {
+   "type": "p",
+   "text": "Kavi ka desh prem aur balidan."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me karuna aur veerta."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: swatantrata, dukh aur desh prem."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Kaidi",
+     "prisoner"
+    ],
+    [
+     "Kokila",
+     "cuckoo"
+    ],
+    [
+     "Tulna",
+     "comparison"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kaidi kya dekh raha hai?",
+    "Kokila ka kya pratik?",
+    "Kavita ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Freedom talk",
+   "text": "Swatantrata ka mahatva 5 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kaidi",
+    "kokila",
+    "azaadi",
+    "karuna"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Jail me kaidi (prisoner) aur kokila (cuckoo) ka samvad",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Swatantrata ka dukh aur aakash ki chah",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Jail me kaidi (prisoner) aur kokila (cuckoo) ka samvad. Swatantrata ka dukh aur aakash ki chah."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Jail me kaidi (prisoner) aur kokila (cuckoo) ka samvad. Swatantrata ka dukh aur aakash ki chah."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Jail me kaidi (prisoner) aur kokila (cuckoo) ka samvad. Swatantrata ka dukh aur aakash ki chah."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: pratik (symbol) pehchan kar likho."
+  }
+ ]
+}

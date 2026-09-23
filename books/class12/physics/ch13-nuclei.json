@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 13,
+  "chapterTitle": "Nuclei",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Nuclei",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nuclei - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Kendra (nucleus) = proton + neutron; tvaran kramank (atomic number) Z aur dravya sankhya (mass) A."
+  },
+  {
+   "type": "p",
+   "text": "Kendra ki trijya R = R0 A^(1/3); R0 = 1.2 x 10^-15 m."
+  },
+  {
+   "type": "p",
+   "text": "Dravya vikriti (mass defect) aur bandhan urja (binding energy) - E = delta m c^2."
+  },
+  {
+   "type": "p",
+   "text": "Prati-nucleon bandhan urja sabse zyada iron (Fe-56) ke paas - nuclear stability."
+  },
+  {
+   "type": "p",
+   "text": "Vibhajan (fission): bhaari kendra toot-ta hai; urja nikalta hai (U-235)."
+  },
+  {
+   "type": "p",
+   "text": "Sanlagan (fusion): halke kendra judte hain (sooraj me hydrogen fusion)."
+  },
+  {
+   "type": "p",
+   "text": "Radio-aktiv (radioactive) kshaya ka niyam: N = N0 e^(-lambda t); ardha-ayush (half life)."
+  },
+  {
+   "type": "p",
+   "text": "Alpha, beta aur gamma kshaya ke gun aur unka bhedan shakti."
+  },
+  {
+   "type": "p",
+   "text": "Upyog aur savdhani: bijli (reactor), dawa, carbon dating aur radiation safety."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Kendra trijya",
+     "R0 A^(1/3)"
+    ],
+    [
+     "Kshaya",
+     "N = N0 e^(-lambda t)"
+    ],
+    [
+     "Ardha-ayush",
+     "t1/2 = 0.693/lambda"
+    ],
+    [
+     "Bandhan urja",
+     "delta m c^2"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Fission aur fusion me farak?",
+    "Half life kya hai?",
+    "Bandhan urja ka sutra likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Half life demo",
+   "text": "Ek kaagaz ko baar-baar aadha kaato (4 baar) - kitna bacha? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nuclei"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Nucleus me proton ke saath?",
+       "options": [
+        "neutron",
+        "electron",
+        "photon"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Iron ke paas bandhan urja?",
+       "options": [
+        "sabse zyada",
+        "kam",
+        "zero"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sooraj me kaunsi kriya?",
+       "options": [
+        "fusion",
+        "fission",
+        "combustion"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "t1/2 = ?",
+       "options": [
+        "0.693/lambda",
+        "lambda/0.693",
+        "2 lambda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gamma ki bhedan shakti?",
+       "options": [
+        "sabse zyada",
+        "kam",
+        "zero"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Mass defect kya hai?",
+       "a": "Dravya aur kendra ke bhaar ka antar."
+      },
+      {
+       "q": "Carbon dating kya batati hai?",
+       "a": "Puraane jeevon ki umar."
+      },
+      {
+       "q": "Radiation se bachav ke 2 tarike.",
+       "a": "Seesa (lead) ki dhaal, doori aur samay kam."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "8 MeV par nucleon bandhan urja ka matlab samjhao.",
+       "a": "Nucleon nikalne ke liye 8 MeV chahiye."
+      },
+      {
+       "q": "Aadha-ayush 5 saal ho to 20 saal me kitna bachega?",
+       "a": "20/5 = 4 half lives -> N0/16."
+      },
+      {
+       "q": "Nuclear reactor ke 3 mukhya bhaag likho.",
+       "a": "Fuel, moderator, control rod."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Nuclear energy ke fayde aur nuksaan likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: half life aur bandhan urja ke numerical - pakke karo."
+  }
+ ]
+}

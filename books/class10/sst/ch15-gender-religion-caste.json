@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 15,
+  "chapterTitle": "Gender, Religion and Caste",
+  "level": "senior"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Gender, Religion and Caste",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part C - Democratic Politics"
+  },
+  {
+   "type": "p",
+   "text": "Samaj me bhedbhav hai - ling (gender), dharm aur jati ke aadhar par."
+  },
+  {
+   "type": "p",
+   "text": "Ling bhedbhav: ladkiyon ko shiksha aur kaam me kam mauka; ghar ka kaam unka \"kartavya\" maana jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Mahilaon ka raajnitik pratinidhitva kam hai - panchayat me 1/3 (kuch rajyaon me 50%) seat reserved."
+  },
+  {
+   "type": "p",
+   "text": "Dharm ke aadhar par rajneeti tab khatarnak hoti hai jab ek dharm ko doosre par thopa jaaye (communalism)."
+  },
+  {
+   "type": "p",
+   "text": "Secularism (dharamnirapekshta) - Bharat me sarkar kisi ek dharm ka paksh nahi leti."
+  },
+  {
+   "type": "p",
+   "text": "Jati (caste) ka asar: vote bank, shaadi, aur naukri me bhedbhav."
+  },
+  {
+   "type": "p",
+   "text": "Samadhan: shiksha, kanoon (Equal Remuneration Act, 1976), aur jagrukta."
+  },
+  {
+   "type": "p",
+   "text": "Loktantra me har nagrik ko samman mile - yahi samvidhan ka vaada hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhedbhav",
+    "Udaharan",
+    "Kanoon/Upay"
+   ],
+   "rows": [
+    [
+     "Ling",
+     "kam tankhwah",
+     "Equal Remuneration Act"
+    ],
+    [
+     "Dharm",
+     "dange",
+     "Secularism"
+    ],
+    [
+     "Jati",
+     "shadi me bhedbhav",
+     "Shiksha aur jaagrukta"
+    ]
+   ],
+   "widths": [
+    130,
+    170,
+    193
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ling bhedbhav ka ek udaharan do.",
+    "Secularism kya hai?",
+    "Jati ka rajneeti par asar likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Equality survey",
+   "text": "Apne aas-paas dekho - 5 jagah jahan mahilaon ka pratinidhitva ho (panchayat, school committee). Likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ling bhedbhav",
+    "securalism",
+    "jati",
+    "pratinidhitva"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Panchayat me mahilaon ka reservation?",
+       "options": [
+        "1/3",
+        "1/2",
+        "1/4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Secularism ka matlab?",
+       "options": [
+        "dharamnirapeksh",
+        "ek dharm",
+        "do dharm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Equal Remuneration Act kab?",
+       "options": [
+        "1976",
+        "1950",
+        "1991"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Communalism kya hai?",
+       "options": [
+        "dharm ke naam par rajneeti",
+        "shiksha",
+        "jati"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Mahilaon ke adhikar ka ek kanoon likho.",
+       "a": "Equal Remuneration Act, 1976."
+      },
+      {
+       "q": "Casteism ke 2 asar likho.",
+       "a": "Bhedbhav aur vote bank."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ling bhedbhav ke 5 kaaran likho aur samadhan batao.",
+       "a": "Shiksha, parampara, tankhwah, suraksha, jaagrukta."
+      },
+      {
+       "q": "Secularism Bharat me kaise kaam karta hai - 5 line.",
+       "a": "Koi rajya dharm nahi; sab dharmon ko samman."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: ling-dharm-jati - teenon ke udaharan aur kanoon yaad rakho."
+  }
+ ]
+}

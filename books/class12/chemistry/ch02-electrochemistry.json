@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 2,
+  "chapterTitle": "Electrochemistry",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Electrochemistry",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Electrochemistry - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut-rasayan (electrochemistry): rasiyan aur bijli ka sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Chapad (conductor) ke prakar: dhatviya aur vidyut apghanatmak (electrolytic)."
+  },
+  {
+   "type": "p",
+   "text": "Faraday ke vidyut-apghanan (electrolysis) ke niyam - dhaara x samay = aavesh."
+  },
+  {
+   "type": "p",
+   "text": "Galvani cell aur elektrode vibhav (electrode potential) ka bhav."
+  },
+  {
+   "type": "p",
+   "text": "Nernst samikaran: E = E0 - (0.059/n) log Q (298 K par)."
+  },
+  {
+   "type": "p",
+   "text": "EMF (vidyut chalit bal) aur Gibbs urja: delta G = -n F E(cell)."
+  },
+  {
+   "type": "p",
+   "text": "Chaalakta (conductivity) aur molar chaalakta; Kohlrausch ka niyam."
+  },
+  {
+   "type": "p",
+   "text": "Battery aur fuel cell: dry cell, lead storage, H2-O2 fuel cell."
+  },
+  {
+   "type": "p",
+   "text": "Snran (corrosion) aur usse bachav - galvanization, painting, cathodic protection."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Nernst",
+     "E = E0 - (0.059/n) log Q"
+    ],
+    [
+     "Gibbs",
+     "dG = -nFE"
+    ],
+    [
+     "Faraday",
+     "Q = It = nF"
+    ],
+    [
+     "1 F",
+     "96500 C"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nernst samikaran likho.",
+    "EMF aur Gibbs urja ka sambandh?",
+    "Corrosion se kaise bachein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Coin electrolysis",
+   "text": "Namak ke paani me 9 V battery se 2 taar daalo - kya dikhta hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "electrochemistry"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1 F kitna coulomb?",
+       "options": [
+        "96500",
+        "1000",
+        "9.65"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nernst samikaran me 298 K par?",
+       "options": [
+        "0.059/n",
+        "n/0.059",
+        "RT"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "dG = ?",
+       "options": [
+        "-nFE",
+        "nFE",
+        "FE"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lead storage battery me?",
+       "options": [
+        "H2SO4",
+        "HCl",
+        "NaOH"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Galvanization me?",
+       "options": [
+        "zinc ki parat",
+        "paint",
+        "plastic"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Electrode potential kya hai?",
+       "a": "Electrode par vibhav ka vikas."
+      },
+      {
+       "q": "Fuel cell ka fayda.",
+       "a": "Paryavaran-friendly, high efficiency."
+      },
+      {
+       "q": "Salt bridge ka kaam.",
+       "a": "Ion ka bahav aur circuit pura karna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "2 A dhaara 30 minute - aavesh q nikaalo.",
+       "a": "Q = 2 x 1800 = 3600 C."
+      },
+      {
+       "q": "E0(cell) = 1.1 V, n = 2 - delta G nikaalo.",
+       "a": "dG = -2 x 96500 x 1.1 = -212 kJ/mol."
+      },
+      {
+       "q": "Kohlrausch ka niyam likho aur ek udaharan do.",
+       "a": "Lambd0 = nu+ Lambd+ + nu- Lambd-."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Mobile ki battery charge hone me kya hota hai - 4 line.",
+       "a": "Electrolysis aur ion ka bahav."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Nernst, dG = -nFE aur Faraday ke niyam - board me zaroori."
+  }
+ ]
+}

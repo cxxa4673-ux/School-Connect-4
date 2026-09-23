@@ -1,0 +1,221 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 11,
+  "chapterTitle": "Reproduction: How Life Continues",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Reproduction: How Life Continues",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek se do - jeevan ki nirantarta."
+  },
+  {
+   "type": "p",
+   "text": "Prajanan (reproduction) se jeev apni santaan banate hain - isse prajatiyaan (species) zinda rehti hain."
+  },
+  {
+   "type": "p",
+   "text": "Asexual: binary fission (Amoeba), budding (yeast), fragmentation, spore formation, vegetative propagation."
+  },
+  {
+   "type": "p",
+   "text": "Sexual: do gamete milte hain - sperm aur egg; fertilisation ke baad zygote banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Paudhon me: pushp (flower) prajanan ka ang hai - stamen (purush), pistil (stri), pollination, fertilisation, phal aur beej."
+  },
+  {
+   "type": "p",
+   "text": "Manav me: purush janan tantra (testis, vas deferens) aur stree janan tantra (ovary, fallopian tube, uterus)."
+  },
+  {
+   "type": "p",
+   "text": "Antahsrav (puberty) me sharir me badlav - hormones se; yeh samay safai aur samman ka hai."
+  },
+  {
+   "type": "p",
+   "text": "Family planning aur reproductive health - jab chhota parivar ho to maa ki sehat bhi achhi rehti hai."
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: asexual ke prakar, flower ka diagram, aur pollination ke prakar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Udaharan",
+    "Tarika"
+   ],
+   "rows": [
+    [
+     "Binary fission",
+     "Amoeba",
+     "do hisson me"
+    ],
+    [
+     "Budding",
+     "Yeast",
+     "dana"
+    ],
+    [
+     "Vegetative",
+     "Aalu",
+     "aankh se"
+    ],
+    [
+     "Sexual",
+     "Manav",
+     "sperm + egg"
+    ]
+   ],
+   "widths": [
+    150,
+    130,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Asexual ke 3 prakar likho.",
+    "Pollination kya hai?",
+    "Fertilisation kahan hoti hai (paudhe me)?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Flower study",
+   "text": "Ek phool (gudhal/hibiscus) kholo aur stamen, pistil aur ovary dhoondho. Chitra banao aur label karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "prajanan",
+    "pollination",
+    "fertilisation",
+    "zygote",
+    "puberty"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Amoeba me prajanan?",
+       "options": [
+        "binary fission",
+        "budding",
+        "spore"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Yeast me?",
+       "options": [
+        "budding",
+        "fission",
+        "sexual"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Beej se kya banta hai?",
+       "options": [
+        "naya paudha",
+        "phool",
+        "phal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sperm aur egg ka milap?",
+       "options": [
+        "fertilisation",
+        "pollination",
+        "budding"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Puberty me badlav kis se?",
+       "options": [
+        "hormones",
+        "hawa",
+        "khana"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Pollination ke 2 prakar likho.",
+       "a": "Sw-pollination aur cross-pollination."
+      },
+      {
+       "q": "Vegetative propagation ka ek udaharan.",
+       "a": "Aalu ke kande se naya paudha."
+      },
+      {
+       "q": "Zygote se kya banta hai?",
+       "a": "Embryo."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Phool ke 4 bhaag likho aur kaam batao.",
+       "a": "Sepals - raksha; petals - akarshan; stamen - pollen; pistil - egg."
+      },
+      {
+       "q": "Asexual ke 5 tarike udaharan ke saath likho.",
+       "a": "Fission (Amoeba), budding (yeast), fragmentation (Planaria), spore (Rhizopus), vegetative (aalu)."
+      },
+      {
+       "q": "Reproductive health ke 4 niyam likho.",
+       "a": "Safai, santulit khaana, sahi jaankari, samman."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek kisan ek hi aalu ke kande se kaee paudhe ugaata hai. Kaun sa prajanan? 3 line likho.",
+       "a": "Vegetative propagation (asexual) - santaan maa jaise hi hoti hai."
+      },
+      {
+       "q": "Kyun beej se ugne wale paudhe zyada mazboot hote hain? 4 line likho.",
+       "a": "Sexual reproduction me do maa-baap ke gun milte hain - variation se rog se ladne ki shakti badhti hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Prajanan se prajati zinda rehti hai - aur variation se mazboot hoti hai."
+  }
+ ]
+}

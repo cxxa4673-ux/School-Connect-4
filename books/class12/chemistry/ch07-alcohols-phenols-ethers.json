@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 7,
+  "chapterTitle": "Alcohols, Phenols and Ethers",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Alcohols, Phenols and Ethers",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Alcohols, Phenols and Ethers - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Alcohol (R-OH), phenol (Ar-OH), ether (R-O-R') - oxygen wale kriya-sheel group."
+  },
+  {
+   "type": "p",
+   "text": "Nomenclature: ethanol, propan-2-ol, phenol, methoxyethane."
+  },
+  {
+   "type": "p",
+   "text": "Banane ke tarike: alkene se hydration, haloalkane se, aur carbonyl se reduction."
+  },
+  {
+   "type": "p",
+   "text": "Alcohol ke gun: H-bond ke karan uchch kvaank; paani me ghol."
+  },
+  {
+   "type": "p",
+   "text": "Phenol ka rang aur aml (acidic) - resonance ke karan H+ dena."
+  },
+  {
+   "type": "p",
+   "text": "Kriyaayein: Lucas test, oxidation (primary -> aldehyde -> acid), esterification."
+  },
+  {
+   "type": "p",
+   "text": "Phenol ki kriyaayein: electrophilic substitution (bromination, nitration), Reimer-Tiemann."
+  },
+  {
+   "type": "p",
+   "text": "Ether ke gun: kam kvaank, kam kriya-sheel, solvent ke roop me."
+  },
+  {
+   "type": "p",
+   "text": "Williamson synthesis se ether banta hai (SN2)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: dawa (aspirin), antiseptic (phenyl), spirit, aur solvent."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Padarth",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Alcohol",
+     "H-bond, high bp"
+    ],
+    [
+     "Phenol",
+     "acidic"
+    ],
+    [
+     "Ether",
+     "inert solvent"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Alcohol ka kvaank zyada kyun?",
+    "Phenol acidic kyun?",
+    "Lucas test kya batata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fermentation",
+   "text": "Gud/cheeni ke ghol me yeast daal kar 1 din rakh do - kya hota hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "alcohols, phenols and ethers"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Phenol acidic kyun?",
+       "options": [
+        "resonance-stabilised ion",
+        "H-bond",
+        "bp"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Primary alcohol oxidation se?",
+       "options": [
+        "aldehyde",
+        "ketone",
+        "ether"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ether ka upyog?",
+       "options": [
+        "solvent",
+        "dawa",
+        "fuel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lucas test ka reagent?",
+       "options": [
+        "ZnCl2 + HCl",
+        "NaOH",
+        "H2SO4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ethanol ka formula?",
+       "options": [
+        "C2H5OH",
+        "CH3OH",
+        "C3H7OH"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Esterification kya hai?",
+       "a": "Acid + alcohol -> ester + paani."
+      },
+      {
+       "q": "Phenol ka ek upyog.",
+       "a": "Antiseptic (Phenyl)."
+      },
+      {
+       "q": "Spirit ka matlab likho.",
+       "a": "Ethanol ka 95% ghol."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Primary, secondary aur tertiary alcohol ke oxidation ke utpad likho.",
+       "a": "Aldehyde, ketone, kuch nahi."
+      },
+      {
+       "q": "Williamson synthesis likho aur samjhao (5 line).",
+       "a": "R-X + R'O-Na+ -> R-O-R'."
+      },
+      {
+       "q": "Alcohol aur phenol me 4 farak likho.",
+       "a": "Aliphatic vs aromatic, reactivity, acidity."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me 3 alcohol wali cheezein likho (sanitizer, perfume).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: phenol ki acidity aur oxidation ke utpad - board me poochha jaata hai."
+  }
+ ]
+}

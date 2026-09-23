@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "School Subjects",
+  "chapterNo": 9,
+  "chapterTitle": "Physical Education (Sharirik Shiksha)",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Physical Education (Sharirik Shiksha)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Physical Education (Sharirik Shiksha) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Sharirik shiksha - swasth sharir aur chetna ka vikas."
+  },
+  {
+   "type": "p",
+   "text": "Badalte taur-tarike (changing trends) - khel aur fitness ka badhta mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Olympic khelon ka itihaas aur moto (Citius, Altius, Fortius)."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ke rashtriya khel aur puraskar (Khel Ratna, Arjuna)."
+  },
+  {
+   "type": "p",
+   "text": "Yoga - ashtanga, aasan, pranayam aur labh."
+  },
+  {
+   "type": "p",
+   "text": "Sharirik shiksha me vyavsay (career): coach, teacher, physio."
+  },
+  {
+   "type": "p",
+   "text": "Dhyan (meditation) aur mansik swasthya."
+  },
+  {
+   "type": "p",
+   "text": "Aahar (diet) aur poshan - kheladi ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Khel me niyam aur sportspersonship (fair play)."
+  },
+  {
+   "type": "p",
+   "text": "Vyayam ke prakar: aerobic, anaerobic, stretching."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aasan",
+    "Labh"
+   ],
+   "rows": [
+    [
+     "Vajrasana",
+     "pachan"
+    ],
+    [
+     "Bhujangasana",
+     "reer ki haddi"
+    ],
+    [
+     "Pranayam",
+     "saans aur mann"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Olympic ka moto kya hai?",
+    "Yoga ke 3 labh likho.",
+    "Aerobic aur anaerobic me farak?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fitness plan",
+   "text": "Saptah ka vyayam plan banao - roz 20 minute."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "physical education (sharirik shiksha)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Olympic moto?",
+       "options": [
+        "Citius Altius Fortius",
+        "Fast High",
+        "Run Jump"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pranayam se?",
+       "options": [
+        "saans aur mann",
+        "paisa",
+        "kaam"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aerobic vyayam?",
+       "options": [
+        "tez chalan-daud",
+        "bhaar uthana",
+        "sona"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Arjuna award kis liye?",
+       "options": [
+        "khel",
+        "padhai",
+        "bijli"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bhujangasana ka labh?",
+       "options": [
+        "reer ki haddi",
+        "pachan",
+        "neend"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Fitness ka matlab likho.",
+       "a": "Swasth sharir aur mann."
+      },
+      {
+       "q": "Vyayam se pehle warm-up kyun?",
+       "a": "Chot se bachav."
+      },
+      {
+       "q": "Kheladi ka aahar kaisa?",
+       "a": "Protein, carbohydrate, paani."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Yoga ke 4 labh likho.",
+       "a": "Lachilapan, shaant, saans, ekagrata."
+      },
+      {
+       "q": "Olympic ke bare me 5 line likho.",
+       "a": "Praacheen Greece se aadhunik khel."
+      },
+      {
+       "q": "Swasth rehne ke 5 niyam likho.",
+       "a": "Vyayam, neend, paani, aahar, safai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek hafte ka vyayam chart banao (10 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Exam tip: aasan ka naam, labh aur vidhi - teenon likho."
+  }
+ ]
+}

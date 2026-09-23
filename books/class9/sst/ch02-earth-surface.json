@@ -1,0 +1,186 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 2,
+  "chapterTitle": "Shaping of the Earth's Surface",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Shaping of the Earth's Surface",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Prithvi ki satah kaise bani - bhukhamp se pahad tak!"
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ke andar ki garmi (antarjany bal) aur bahar ki shaktiyan (bahirjany) milkar satah ko badalti hain."
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ki teen parat: crust (chhalka), mantle aur core (kendra)."
+  },
+  {
+   "type": "p",
+   "text": "Plate tectonic siddhant: prithvi ki satah kaee bade plate se bani hai jo dheere-dheere hilte hain."
+  },
+  {
+   "type": "p",
+   "text": "Plate ke milne par pahad bante hain (Himalaya), alag hone par daraar aur naya samundar banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Bhukhamp (earthquake) tab aata hai jab plate takrate hain aur energii nikalti hai; richter scale par maapa jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Apruvani (weathering) aur apghatan (erosion): hawa, paani, barf aur nadiyaan chattanon ko todti hain."
+  },
+  {
+   "type": "p",
+   "text": "Nadi ghati (V), glaisher U-ghati, hawa se dune, lehron se samudra tat - sab isi ke parinam hain."
+  },
+  {
+   "type": "p",
+   "text": "Aapda: bhukhamp, bhuskhalan (landslide), avalanche, GLOF aur dhool-toofan - inke liye taiyari zaroori."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bal",
+    "Kaam",
+    "Parinam"
+   ],
+   "rows": [
+    [
+     "Antarjany",
+     "plate ka hilna",
+     "pahad, bhukhamp"
+    ],
+    [
+     "Bahirjany",
+     "nadi, hawa, barf",
+     "ghati, dune, mitti"
+    ],
+    [
+     "Aapda",
+     "tabahi",
+     "bhuskhalan, GLOF"
+    ]
+   ],
+   "widths": [
+    150,
+    160,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Prithvi ki teen parat likho.",
+    "Bhukhamp kaise aata hai?",
+    "Weathering aur erosion me farak likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Map work",
+   "text": "Bharat ka bhukamp (seismic) naksha dekho - kaun se chetre high risk me hain? 5 rajya likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "plate tectonics",
+    "bhukhamp",
+    "weathering",
+    "erosion",
+    "GLOF"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Prithvi ka kendra kaisa hai?",
+       "options": [
+        "garam",
+        "thanda",
+        "khali"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Himalaya kaise bana?",
+       "options": [
+        "plate takraav",
+        "nadi",
+        "hawa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Richter scale kis liye?",
+       "options": [
+        "bhukhamp",
+        "barish",
+        "taapman"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "U-ghati kis se?",
+       "options": [
+        "glaisher",
+        "nadi",
+        "hawa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Weathering kya hai?",
+       "a": "Chattano ka tootna (wahi jagah, tanpaan ke bina)."
+      },
+      {
+       "q": "Delta kaise banta hai?",
+       "a": "Nadi ke kan samundar me jama hone se."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Bhukhamp se bachav ke 5 upay likho.",
+       "a": "Pakka ghar, bharkam furniture, drill, emergency kit, kholi jagah."
+      },
+      {
+       "q": "Plates ke 3 prakar ke seema likho (convergent, divergent, transform).",
+       "a": "Milna, alag hona, sarakna."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Prithvi ki satah hamesha badalti rehti hai - aapda ke liye taiyar raho."
+  }
+ ]
+}

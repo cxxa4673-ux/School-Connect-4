@@ -1,0 +1,180 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 10,
+  "chapterTitle": "In the Kingdom of Fools | The King and the Guru",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "In the Kingdom of Fools | The King and the Guru",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 10"
+  },
+  {
+   "type": "lead",
+   "text": "Murkhon ka rajya - ek mazedaar lok-katha."
+  },
+  {
+   "type": "p",
+   "text": "Ek rajya me raja aur uske mantri murkh the - unke ajeeb aadesh chalte hain."
+  },
+  {
+   "type": "p",
+   "text": "Raja ne aadesh diya: din me sab soyein aur raat me kaam karein."
+  },
+  {
+   "type": "p",
+   "text": "Ek guru aur unka chela us rajya me aate hain aur unhe rok kar theek kar dete hain."
+  },
+  {
+   "type": "p",
+   "text": "Dhokhe se unhe saza di jaati hai, par guru apni buddhi se bach jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Mool bhav: murkhon ka rajya tab tak chalta hai jab tak sabra aur buddhi kaam na aaye."
+  },
+  {
+   "type": "p",
+   "text": "Language focus: exclamation, direct speech and time order words."
+  },
+  {
+   "type": "p",
+   "text": "Sabak: niyam ajeeb ho to soch samajh kar chalna chahiye."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "kingdom",
+     "rajya"
+    ],
+    [
+     "fool",
+     "murkh"
+    ],
+    [
+     "order",
+     "aadesh"
+    ],
+    [
+     "guru",
+     "adhyapak"
+    ],
+    [
+     "punishment",
+     "saza"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Raja ka ajeeb aadesh kya tha?",
+    "Guru ne buddhi kaise dikhayi?",
+    "Kahani me mazaa kahan hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Think and write",
+   "text": "Ek aisa niyam likho jo tumhe ajeeb lagta hai aur uske badalne ka sujhav do."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kingdom",
+    "fool",
+    "order",
+    "wisdom",
+    "punishment"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Raja ne kya aadesh diya?",
+       "options": [
+        "raat me kaam",
+        "sab ko khelna",
+        "sab ko sona"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Guru kaisa tha?",
+       "options": [
+        "samajhdar",
+        "darpok",
+        "murkh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka sabak?",
+       "options": [
+        "buddhi se kaam",
+        "krodh",
+        "bhagdaud"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Fool\" ka matlab likho.",
+       "a": "Murkh."
+      },
+      {
+       "q": "Rajya ka niyam kyun ajeeb tha?",
+       "a": "Kaam ke samay ka ulta tha."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Guru aur chele ka samvaad likho (6 line, direct speech me).",
+       "a": "guru ka arth: adhyapak."
+      },
+      {
+       "q": "Murkh raja ki nishaniyan likho (4 line).",
+       "a": "Apne shabdon me likho: Ek rajya me raja aur uske mantri murkh the - unke ajeeb aadesh chalte hain. Raja ne aadesh diya: din me sab soyein aur raat me kaam karein."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Buddhi aur sabra - do sabse bade hathiyar."
+  }
+ ]
+}

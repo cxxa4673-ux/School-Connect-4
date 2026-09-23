@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 8,
+  "chapterTitle": "Hornbill Poems: A Photograph, The Laburnum Top, The Voice of the Rain, Childhood, Father to Son",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Hornbill Poems: A Photograph, The Laburnum Top, The Voice of the Rain, Childhood, Father to Son",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Poems"
+  },
+  {
+   "type": "p",
+   "text": "\"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain."
+  },
+  {
+   "type": "p",
+   "text": "\"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai - jeevan ka sanket."
+  },
+  {
+   "type": "p",
+   "text": "\"The Voice of the Rain\" (Walt Whitman): barish ki awaaz kavi ko batati hai - main sookhi dharti ki beti hoon."
+  },
+  {
+   "type": "p",
+   "text": "\"Childhood\" (Markus Natten): bachpan kab gaya - kya 11 saal ya 12 saal par?"
+  },
+  {
+   "type": "p",
+   "text": "\"Father to Son\" (Elizabeth Jennings): pita aur putra ke beech doori aur samajhne ki koshish."
+  },
+  {
+   "type": "p",
+   "text": "Sab kavitaon me bhaav (emotion), chitr (imagery) aur pratik (symbol) hain."
+  },
+  {
+   "type": "p",
+   "text": "Poem me rhyme, repetition aur metaphor ka istemal - poochha jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"symbolism aur theme\" ke sawaal aate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavita",
+    "Mool bhav"
+   ],
+   "rows": [
+    [
+     "A Photograph",
+     "yaadein aur khalish"
+    ],
+    [
+     "The Laburnum Top",
+     "jeevan aur chah"
+    ],
+    [
+     "Voice of the Rain",
+     "prakriti ka chakra"
+    ],
+    [
+     "Childhood",
+     "bachpan ki khoj"
+    ],
+    [
+     "Father to Son",
+     "doori aur pyaar"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"A Photograph\" ka mool bhav?",
+    "Laburnum ka ped kaisa hai?",
+    "Barish khud ko kya kehti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Poem reading",
+   "text": "Ek kavita zor se padho aur uspar 5 line likho - kya mehsoos hua."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "hornbill poems: a photograph, the laburnum top, the voice of the rain, childhood, father to son"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"A Photograph\" ke kavi?",
+       "options": [
+        "Shirley Toulson",
+        "Ted Hughes",
+        "Whitman"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"The Laburnum Top\" me kaun sa pakshi?",
+       "options": [
+        "goldfinch",
+        "crow",
+        "parrot"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Barish kis ki beti hai?",
+       "options": [
+        "dharti",
+        "aasman",
+        "sagar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"Childhood\" ka vishay?",
+       "options": [
+        "bachpan ki khoj",
+        "khel",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"Father to Son\" ka vishay?",
+       "options": [
+        "pita-putra ki doori",
+        "yuddh",
+        "vyapar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"A Photograph\" me kavi kya yaad karti hain?",
+       "a": "Apni maa aur samudra-tat ki chhuttiyan."
+      },
+      {
+       "q": "Goldfinch ka aana kis baat ka pratik?",
+       "a": "Jeevan aur khushi ka."
+      },
+      {
+       "q": "Barish ka kaam kya hai?",
+       "a": "Dharti ko jeevan dena, aur punah aana."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kisi ek kavita ka saar 100 shabdon me likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      },
+      {
+       "q": "Kavitaon me pratik (symbol) ka mahatva likho.",
+       "a": "Chhote chinh me bade bhaav."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apni ek 4-line kavita likho (bachpan ya pita par).",
+       "a": "Apne shabdon me likho: \"A Photograph\" (Shirley Toulson): purani tasveer dekh kar kavi maa ko yaad karti hain - maa ab nahi hain. \"The Laburnum Top\" (Ted Hughes): laburnum ke ped par ek sauns (goldfinch) aata hai - jeevan ka sanket."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: paanch poems ke kavi aur mool bhav - table bana kar yaad karo."
+  }
+ ]
+}

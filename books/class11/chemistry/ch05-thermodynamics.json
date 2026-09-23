@@ -1,0 +1,219 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 5,
+  "chapterTitle": "Thermodynamics (Chemistry)",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Thermodynamics (Chemistry)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Thermodynamics (Chemistry) - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik ooshma-gati vigyan: urja ka badlav rasayanik kriyaon me."
+  },
+  {
+   "type": "p",
+   "text": "Nikaay (system) aur parivesh (surroundings); khula, band aur vigyat (isolated) nikaay."
+  },
+  {
+   "type": "p",
+   "text": "Antarik urja (U) aur enthalpi (H = U + PV)."
+  },
+  {
+   "type": "p",
+   "text": "Pehla niyam: delta U = q + w; kriyaon me chinh (sign) ke niyam."
+  },
+  {
+   "type": "p",
+   "text": "Bhathi-kalap (exothermic) kriya me ooshma nikalta hai (delta H rinatmak); bhathi-shosh (endothermic) me lagta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishesh ooshma aur mol ooshma; kalorimitri se maap."
+  },
+  {
+   "type": "p",
+   "text": "Hess ka niyam: kul enthalpi badlav raaste par nirbhar nahi - path independent."
+  },
+  {
+   "type": "p",
+   "text": "Bandh enthapi (bond enthalpy) se kriya ki delta H nikaalna."
+  },
+  {
+   "type": "p",
+   "text": "Entropy (S): bekhoyi (disorder) ka maap - randomness badhne par delta S dhanatmak."
+  },
+  {
+   "type": "p",
+   "text": "Gibbs urja: delta G = delta H - T delta S; delta G rinatmak = sphoort (spontaneous)."
+  },
+  {
+   "type": "p",
+   "text": "Santulan (equilibrium) par delta G = 0; isse K aur delta G ka sambandh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Pehla niyam",
+     "delta U = q + w"
+    ],
+    [
+     "Enthalpi",
+     "H = U + P V"
+    ],
+    [
+     "Gibbs urja",
+     "delta G = delta H - T delta S"
+    ],
+    [
+     "Sphoort kriya",
+     "delta G < 0"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pehla niyam likho.",
+    "Exothermic aur endothermic me farak?",
+    "delta G ka matlab kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Hot or cold",
+   "text": "Ek gilas me sirka (vinegar) aur baking soda daalo - taap chhoo kar dekho. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "thermodynamics (chemistry)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pehla niyam?",
+       "options": [
+        "delta U = q + w",
+        "delta S = q/T",
+        "P V = nRT"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sphoort kriya me delta G?",
+       "options": [
+        "rinatmak",
+        "dhanatmak",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Entropy kis baat ka maap?",
+       "options": [
+        "bekhoyi",
+        "taap",
+        "dabav"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hess ka niyam kis par?",
+       "options": [
+        "enthalpi",
+        "entropy",
+        "dabav"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Exothermic me delta H?",
+       "options": [
+        "rinatmak",
+        "dhanatmak",
+        "0"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Nikaay aur parivesh kya hai?",
+       "a": "System = padarth ka bhaag; baaki sab surroundings."
+      },
+      {
+       "q": "H = U + PV kyun likha jaata hai?",
+       "a": "Kyunki dabav-aayatan kaam alag karte hain."
+      },
+      {
+       "q": "Entropy badhne wale 2 udaharan.",
+       "a": "Barf ka pighalna; gas ka failna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek kriya me delta H = -50 kJ aur delta S = +100 J/K hai 300 K par - delta G nikaalo.",
+       "a": "delta G = -50000 - 300(100) = -80000 J = -80 kJ (sphoort)."
+      },
+      {
+       "q": "Hess ke niyam ka ek udaharan likho.",
+       "a": "CO2 banne ka poora rasta - ek hi delta H."
+      },
+      {
+       "q": "Sign convention samjhao (q aur w ke chinh).",
+       "a": "System par kaam +, system dwara -; ooshma nikalne par q - ."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Bhathi-kalap kriya ke 2 udaharan likho.",
+       "a": "Lakdi jalna, sans leshna (respiration)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: delta G = delta H - T delta S ka use + sign convention - numerical me pakke."
+  }
+ ]
+}

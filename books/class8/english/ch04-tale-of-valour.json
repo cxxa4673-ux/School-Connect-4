@@ -1,0 +1,171 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "A Tale of Valour: Major Somnath Sharma",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "A Tale of Valour: Major Somnath Sharma",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 2 - Values and Dispositions"
+  },
+  {
+   "type": "p",
+   "text": "1947 me Jammu-Kashmir ki badlabh (thandi) pathar (pahadiyon) par history ki sabse badi veerta ki kahani likhi gayi."
+  },
+  {
+   "type": "p",
+   "text": "Major Somnath Sharma, Indian Army ke 4th Kumaon Regiment me the - haath tootne ke baad bhi duty me wapas aa gaye the."
+  },
+  {
+   "type": "p",
+   "text": "3 November 1947, Badgam me unki company (troop) ko phansaya gaya. 500 hamlawar, saamne sirf kuch kuch sau sipahi."
+  },
+  {
+   "type": "p",
+   "text": "Martyr se pehle unhone field me wireless par kaha - \"Mera haath toota hai, par main pichhe nahi hatunga.\""
+  },
+  {
+   "type": "p",
+   "text": "Unhone goli chalate rehna aur apne sipahion ko himmat di; sirf apne saathiyon ke liye zameen bachayi."
+  },
+  {
+   "type": "p",
+   "text": "Major Somnath Sharma ki shaheedi me desh ko pehla Param Vir Chakra mila (maranottar)."
+  },
+  {
+   "type": "p",
+   "text": "Unki veerta ka sabak - desh prem sirf bhashan nahi, kartavya ka poora karna hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "valour",
+     "veerta, bahaduri"
+    ],
+    [
+     "Param Vir Chakra",
+     "sabse bada vikram chakra"
+    ],
+    [
+     "martyr",
+     "shaheed"
+    ],
+    [
+     "posthumous",
+     "maranottar"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Major Somnath Sharma kaun se regiment me the?",
+    "Unka aakhri sandesh kya tha?",
+    "Param Vir Chakra kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Letter to a soldier",
+   "text": "Ek sipahi ko dhanyavaad ka patra likho - 6 line. Uska naam ya unka kaam mention karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "valour",
+    "martyrs",
+    "Param Vir Chakra",
+    "kartavya"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Major Somnath Sharma ka regiment?",
+       "options": [
+        "Kumaon",
+        "Rajputana",
+        "Sikh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Unhe kaun sa award mila?",
+       "options": [
+        "Param Vir Chakra",
+        "Vir Chakra",
+        "Ashoka Chakra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Yeh ghatna kis saal?",
+       "options": [
+        "1947",
+        "1962",
+        "1971"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Valour\" ka matlab likho.",
+       "a": "Veerta, bahaduri."
+      },
+      {
+       "q": "\"Main pichhe nahi hatunga\" - kisne kaha?",
+       "a": "Major Somnath Sharma."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Veerta ke 4 gun likho jo Major Sahab me the.",
+       "a": "Himmat, kartavya-nishtha, netritva, desh prem."
+      },
+      {
+       "q": "Ek veer ki kahani likho jo tumne sune ho (10 line).",
+       "a": "Apne shabdon me likho: 1947 me Jammu-Kashmir ki badlabh (thandi) pathar (pahadiyon) par history ki sabse badi veerta ki kahani likhi gayi. Major Somnath Sharma, Indian Army ke 4th Kumaon Regiment me the - haath tootne ke baad bhi duty me wapas aa gaye the."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Real hero wo hai jo kartavya nibhaate waqt na hilta hai."
+  }
+ ]
+}

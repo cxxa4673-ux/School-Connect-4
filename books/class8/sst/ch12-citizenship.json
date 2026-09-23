@@ -1,0 +1,173 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Social Science",
+  "chapterNo": 12,
+  "chapterTitle": "Citizenship: Rights and Duties",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Citizenship: Rights and Duties",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nagrik ke adhikaar aur kartavya - dono saath!"
+  },
+  {
+   "type": "p",
+   "text": "Nagrik (citizen) wo hota hai jo desh ka poora sadasya hai - uske paas adhikaar aur kartavya dono hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ka nagrikta: janm, mata-pita ke aadhar par ya naturalisation se - kuch shartein hoti hain."
+  },
+  {
+   "type": "p",
+   "text": "Mool adhikaar (Fundamental Rights): samanata (14), swatantrata (19), shoshan ke viruddh (23-24), dharm ki swatantrata (25), sanskritik-shiksha (29-30), samvaidhanik upchar (32)."
+  },
+  {
+   "type": "p",
+   "text": "Mool kartavya (Fundamental Duties) 1976 me jode gaye - 11 kartavya (51A): samvidhan ka samman, rashtriya dhwaj-rashtragaan, samanata, paryavaran ki raksha."
+  },
+  {
+   "type": "p",
+   "text": "Har adhikaar ke saath zimmedari aati hai - jaise bolne ki swatantrata par doosre ka samman."
+  },
+  {
+   "type": "p",
+   "text": "Sakriya nagrik: vote dena, kanoon maanna, lagaan bharna, safai rakhna, paani-bijli bachaana, madad karna."
+  },
+  {
+   "type": "p",
+   "text": "Nagrik ka sherni: neta banna, sawaal poochna, samajik kaam karna, jankari ka adhikaar (RTI) ka istemaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mool adhikaar",
+    "Article",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Samanata",
+     "14",
+     "sab saman"
+    ],
+    [
+     "Swatantrata",
+     "19",
+     "bolne ki azadi"
+    ],
+    [
+     "Shiksha",
+     "21A",
+     "6-14 saal muft shiksha"
+    ],
+    [
+     "Upchar",
+     "32",
+     "adalat jaana"
+    ]
+   ],
+   "widths": [
+    160,
+    110,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mool adhikaar ke 3 naam likho.",
+    "Mool kartavya kab jode gaye?",
+    "RTI kis liye use hoti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rights and duties chart",
+   "text": "10 cheezein likho. Har cheez ke saamne likho - adhikaar hai ya kartavya. Colour se alag karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nagrik",
+    "mool adhikaar",
+    "mool kartavya",
+    "RTI"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Article 19 kis bare me?",
+       "options": [
+        "swatantrata",
+        "samanata",
+        "shiksha"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mool kartavya kitne hain?",
+       "options": [
+        "11",
+        "6",
+        "10"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "RTI ka matlab?",
+       "options": [
+        "jankari ka adhikaar",
+        "voter list",
+        "ration card"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek adhikaar aur uska ek kartavya likho.",
+       "a": "Bolne ki swatantrata - doosre ko sunna."
+      },
+      {
+       "q": "Nagrik aur ghair-nagrik me ek farak likho.",
+       "a": "Nagrik ko vote ka adhikaar hai, ghair-nagrik ko nahi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek \"achhe nagrik\" ke 5 gun likho.",
+       "a": "Imandari, vote dena, safai, madad, kanoon ka samman."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Adhikaar aur kartavya ek hi sikke ke do pehlu hain."
+  }
+ ]
+}

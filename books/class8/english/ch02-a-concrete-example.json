@@ -1,0 +1,171 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "A Concrete Example",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "A Concrete Example",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 1 - Wit and Wisdom"
+  },
+  {
+   "type": "p",
+   "text": "Yeh kahani ek engineer aur ek mazdoor ke rishte ki hai - jahan sirf padhai nahi, tajurba bhi bolta hai."
+  },
+  {
+   "type": "p",
+   "text": "Ek naya engineer sheher ke pul ka kaam dekhte aaya. Usne sabko bataya - \"Mere design ke hisaab se yeh pul sabse mazboot banega.\""
+  },
+  {
+   "type": "p",
+   "text": "Ek boodha mazdoor Rahim chacha kaam karte waqt bola - \"Babuji, poora din dhoop me kaam karo, ek baar cement ka hisaab bagal me dekho.\""
+  },
+  {
+   "type": "p",
+   "text": "Kuch dinon baad dekha gaya ki cement ki ek bag ki nami se kaam kamzor pad raha tha - bag geela ho gaya tha."
+  },
+  {
+   "type": "p",
+   "text": "Engineer ne maafi maangi aur Rahim chacha ko apne saath tarikh (team) me rakha."
+  },
+  {
+   "type": "p",
+   "text": "Usne seekha - \"Khaooshta hisaab (concrete example)\" sab kuch nahi hota; zameeni tajurba bhi zaroori hai."
+  },
+  {
+   "type": "p",
+   "text": "Yehi sabak aage chalkar us engineer ki pehchaan ban gaya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "engineer",
+     "abhiyanta"
+    ],
+    [
+     "concrete",
+     "simaid, osa (thos)"
+    ],
+    [
+     "tajurba",
+     "experience"
+    ],
+    [
+     "team",
+     "tarikh, sangathan"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Engineer ko kya galti hui thi?",
+    "Rahim chacha ne kya bataya?",
+    "Engineer ne kya sikha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Talk to elders",
+   "text": "Apne ghar me kisi badon se unke kaam ka ek tajurba poochho aur 6 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "engineer",
+    "concrete",
+    "tajurba",
+    "sabak"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rahim chacha ka kaam kya tha?",
+       "options": [
+        "mazdoori",
+        "padhai",
+        "dukaan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Galti kya thi?",
+       "options": [
+        "cement geeli thi",
+        "pul chhota tha",
+        "kaam nahi tha"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Engineer ne kya kiya?",
+       "options": [
+        "maafi maangi",
+        "kaam chhod diya",
+        "kuch nahi bola"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Tajurba\" ka angrezi shabd kya hai?",
+       "a": "Experience."
+      },
+      {
+       "q": "Engineer ne chacha ko kya diya?",
+       "a": "Apni team me jagah."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Kitaab aur tajurba dono zaroori hain\" - 5 line likho.",
+       "a": "tajurba ka arth: experience."
+      },
+      {
+       "q": "Apni ek galti aur usse mili seekh likho.",
+       "a": "Apne shabdon me likho: Yeh kahani ek engineer aur ek mazdoor ke rishte ki hai - jahan sirf padhai nahi, tajurba bhi bolta hai. Ek naya engineer sheher ke pul ka kaam dekhte aaya. Usne sabko bataya - \"Mere design ke hisaab se yeh pul sabse mazboot banega.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Padhai + tajurba = kaamyaabi."
+  }
+ ]
+}

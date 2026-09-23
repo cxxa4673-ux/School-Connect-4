@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Sanskrit",
+  "chapterNo": 9,
+  "chapterTitle": "Annad Bhavanti Bhutani (Anna)",
+  "level": "middle"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Annad Bhavanti Bhutani (Anna)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Annad Bhavanti Bhutani (Anna) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Annad bhavanti bhutani\" - anna se prani jeevit hain."
+  },
+  {
+   "type": "p",
+   "text": "Anna (anaj) jeevan ka aadhar hai."
+  },
+  {
+   "type": "p",
+   "text": "Barish se anna - parjanyat annam."
+  },
+  {
+   "type": "p",
+   "text": "Anna ka apman na karo - annadata ko samman."
+  },
+  {
+   "type": "p",
+   "text": "Kisan ka shram samman ke yogya."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: anna, kisan aur sanrakshan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "annad",
+     "anna se"
+    ],
+    [
+     "bhavanti",
+     "hote hain"
+    ],
+    [
+     "bhutani",
+     "prani"
+    ],
+    [
+     "parjanyat",
+     "barish se"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Prani kisse jeevit hain?",
+    "Anna kaise ugta hai?",
+    "Kisan ka samman kyun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "No waste",
+   "text": "Aaj thaali me anna nahi chhoda - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "annam",
+    "bhutani",
+    "karshakah",
+    "parjanyah"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "annam ka matlab kya hai?",
+       "options": [
+        "\"Annad bhavanti bhutani\" - anna se prani jeevit hain",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me kriya (verb) kaun hoti hai?",
+       "options": [
+        "Anna (anaj) jeevan ka aadhar hai",
+        "sangya",
+        "sarvanam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Annad bhavanti bhutani\" - anna se prani jeevit hain. Anna (anaj) jeevan ka aadhar hai."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Annad bhavanti bhutani\" - anna se prani jeevit hain. Anna (anaj) jeevan ka aadhar hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5-6 line me likho.",
+       "a": "Saar: \"Annad bhavanti bhutani\" - anna se prani jeevit hain. Anna (anaj) jeevan ka aadhar hai."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Annad bhavanti bhutani\" - anna se prani jeevit hain. Anna (anaj) jeevan ka aadhar hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: shlok ka kram yaad karo - poora shlok likho."
+  }
+ ]
+}

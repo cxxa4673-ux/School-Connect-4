@@ -1,0 +1,148 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 12,
+  "chapterTitle": "The Milkman's Cow",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "The Milkman's Cow",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Doodh wale ki gaay school ke gate par ruk gayi - ab kaun nikalega?"
+  },
+  {
+   "type": "p",
+   "text": "Mohan the milkman had a big cow called Lakshmi."
+  },
+  {
+   "type": "p",
+   "text": "One day Lakshmi walked into the school gate and stopped near the playground."
+  },
+  {
+   "type": "p",
+   "text": "Children shouted and waved sticks, but the cow did not move."
+  },
+  {
+   "type": "p",
+   "text": "The teacher said, \"Do not shout. Animals get scared.\""
+  },
+  {
+   "type": "p",
+   "text": "Rita went slowly to the cow with a green leaf and some water."
+  },
+  {
+   "type": "p",
+   "text": "Lakshmi ate the leaf, drank the water and walked out calmly."
+  },
+  {
+   "type": "p",
+   "text": "\"She was only thirsty!\" said Rita. Everyone clapped."
+  },
+  {
+   "type": "p",
+   "text": "Mohan thanked the children and said sorry for the trouble."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-pets-farm.jpg",
+   "caption": "Ghar ke janvar - gaay, bakri aur murge.",
+   "frac": 0.86
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Gaay ka naam kya tha?",
+    "Shor karne se gaay kyun nahi hili?",
+    "Rita ne kya kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Be kind",
+   "text": "Ek din kisi bhookhe-pyaase janwar ko paani ya khana do (bade ke saath). Kaisa laga - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "milkman",
+    "cow",
+    "thirsty",
+    "kindness"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The cow was called ___",
+       "options": [
+        "Lakshmi",
+        "Ganga",
+        "Rita"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The cow came out after ___",
+       "options": [
+        "eating a leaf and drinking water",
+        "loud shouts",
+        "a stick"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who helped the cow calmly?",
+       "options": [
+        "Rita",
+        "Mohan",
+        "the peon"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why did the cow not move?",
+       "a": "She was thirsty and the noise scared her."
+      },
+      {
+       "q": "What is the lesson of the story?",
+       "a": "Kindness works better than shouting."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 5 lines on how we should treat street animals.",
+       "a": "Apne shabdon me likho: Mohan the milkman had a big cow called Lakshmi. One day Lakshmi walked into the school gate and stopped near the playground."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Janwar ki zarurat samjho - shor se kuch nahi hota."
+  }
+ ]
+}

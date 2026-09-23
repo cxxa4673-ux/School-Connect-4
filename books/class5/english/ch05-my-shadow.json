@@ -1,0 +1,143 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "My Shadow",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "My Shadow",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mera ek saathi hai jo hamesha mere saath chalta hai - mera saya!"
+  },
+  {
+   "type": "p",
+   "text": "I have a little shadow that goes in and out with me,"
+  },
+  {
+   "type": "p",
+   "text": "and what can be the use of him is more than I can see."
+  },
+  {
+   "type": "p",
+   "text": "He is very, very like me from the heels up to the head,"
+  },
+  {
+   "type": "p",
+   "text": "and I see him jump before me when I jump into my bed."
+  },
+  {
+   "type": "p",
+   "text": "The funniest thing about him is the way he likes to grow -"
+  },
+  {
+   "type": "p",
+   "text": "sometimes he shoots up tall, and sometimes he is so low!"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "shadow - saya",
+    "heels - edi",
+    "shoots up - tezi se badhna",
+    "low - neeche"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Subah aur shaam me saya kaisa lagta hai?",
+    "Saya chhota-bada kyun lagta hai?",
+    "Tumhari saya tumhare jaisi kyun lagti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shadow play",
+   "text": "Dhoop me apni saya dekho - subah, dopahar aur shaam me uski lambai kaise badalti hai, likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "shadow",
+    "light",
+    "sun",
+    "lambai (length)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The shadow goes in and out with ___",
+       "options": [
+        "me",
+        "the dog",
+        "the sun"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sometimes the shadow grows very ___",
+       "options": [
+        "tall",
+        "short",
+        "thin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A shadow is made when light is ___",
+       "options": [
+        "blocked",
+        "bright",
+        "cold"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "When is our shadow the shortest?",
+       "a": "At noon."
+      },
+      {
+       "q": "Why does the shadow copy us?",
+       "a": "Because it is made by our body blocking light."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 4 lines about where your shadow goes in a day.",
+       "a": "Apne shabdon me likho: I have a little shadow that goes in and out with me, and what can be the use of him is more than I can see."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Saya roshni se banta hai - dhoop me khelo aur apni saya dekho."
+  }
+ ]
+}

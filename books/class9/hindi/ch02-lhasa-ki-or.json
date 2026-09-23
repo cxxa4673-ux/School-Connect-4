@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 2,
+  "chapterTitle": "Lhasa ki Or (Yatra-vritant)",
+  "level": "secondary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Lhasa ki Or (Yatra-vritant)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Lhasa ki Or (Yatra-vritant) - yatra-vritant | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Rahul Sankrityayan ka Tibet yatra ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Pahad, barf aur unchai ka safar."
+  },
+  {
+   "type": "p",
+   "text": "Alag sanskriti, bhasha aur log."
+  },
+  {
+   "type": "p",
+   "text": "Safar me mushkilein aur anubhav."
+  },
+  {
+   "type": "p",
+   "text": "Yatra se sahanshilta (patience) aur gyaan."
+  },
+  {
+   "type": "p",
+   "text": "Bharat-Tibet ke sambandh aur itihaas."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: yatra, sahanshilta aur vividhata."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Yatra",
+     "journey"
+    ],
+    [
+     "Vritant",
+     "account"
+    ],
+    [
+     "Sahanshilta",
+     "patience"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lhasa kahan hai?",
+    "Raste me kya mushkilein aayi?",
+    "Lekhak ki bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Travel map",
+   "text": "Apni yatra ka naksha banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lhasa",
+    "tibet",
+    "yatra",
+    "pahad"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Rahul Sankrityayan ka Tibet yatra ka varnan",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Pahad, barf aur unchai ka safar",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Rahul Sankrityayan ka Tibet yatra ka varnan. Pahad, barf aur unchai ka safar."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Rahul Sankrityayan ka Tibet yatra ka varnan. Pahad, barf aur unchai ka safar."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Rahul Sankrityayan ka Tibet yatra ka varnan. Pahad, barf aur unchai ka safar."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: yatra-vritant me sthaan aur samay likho."
+  }
+ ]
+}

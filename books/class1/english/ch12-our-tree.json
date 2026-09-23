@@ -1,0 +1,159 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "English",
+  "chapterNo": 12,
+  "chapterTitle": "Our Tree",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Our Tree",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ped hamare dost hain. Ye kavita ped ki baat karti hai."
+  },
+  {
+   "type": "p",
+   "text": "A tree gives us shade,"
+  },
+  {
+   "type": "p",
+   "text": "a tree gives us fruit."
+  },
+  {
+   "type": "p",
+   "text": "A tree gives us wood"
+  },
+  {
+   "type": "p",
+   "text": "and a lovely cool seat."
+  },
+  {
+   "type": "p",
+   "text": "Birds live in it,"
+  },
+  {
+   "type": "p",
+   "text": "squirrels too."
+  },
+  {
+   "type": "p",
+   "text": "Let us plant a tree"
+  },
+  {
+   "type": "p",
+   "text": "for me and you."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ped humein kya-kya deta hai?",
+    "Ped me kaun rehta hai?",
+    "Ek ped lagane se kya faayda hai?"
+   ]
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "tree (ped)",
+    "shade (chhaya)",
+    "fruit",
+    "wood",
+    "squirrel (gilahri)",
+    "plant (lagana)"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Grammar time - singular aur plural"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "one tree, two trees",
+    "one bird, three birds",
+    "aiyse aage: one flower, many flowers"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ek paudha lagao",
+   "text": "Ghar ya school me ek chhota paudha lagao. Roz paani do aur bolo: \"Grow, little plant, grow!\""
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi jawab chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "A tree gives us ___",
+       "options": [
+        "shade",
+        "sugar",
+        "milk"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Which animal lives in a tree?",
+       "options": [
+        "squirrel",
+        "cow",
+        "fish"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "We get ___ from trees.",
+       "options": [
+        "wood",
+        "iron",
+        "plastic"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why is a tree called our friend?",
+       "a": "It gives us shade, fruit, wood and clean air."
+      },
+      {
+       "q": "What should we do if we cut a tree?",
+       "a": "We should plant two new trees."
+      }
+     ]
+    },
+    {
+     "name": "C. Likho",
+     "items": [
+      {
+       "q": "Write two things we get from trees.",
+       "a": "Fruit and wood (also shade, paper)."
+      },
+      {
+       "q": "Complete: Birds live in the ___.",
+       "a": "Birds live in the tree."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ped mat kaato - lagao. Har saal ek ped lagane ka vaada karo."
+  }
+ ]
+}

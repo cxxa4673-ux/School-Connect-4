@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Sanskrit",
+  "chapterNo": 4,
+  "chapterTitle": "Aham Pratah Uttishthami (Dincharya)",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Aham Pratah Uttishthami (Dincharya)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aham Pratah Uttishthami (Dincharya) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Pratah (subah) uthna - \"aham pratah uttishthami\"."
+  },
+  {
+   "type": "p",
+   "text": "Dantadhavanam (daant saaf) karomi."
+  },
+  {
+   "type": "p",
+   "text": "Snanam (snan) karomi, bhojanam (bhojan) khanami."
+  },
+  {
+   "type": "p",
+   "text": "Vidyalam (school) gachchhami."
+  },
+  {
+   "type": "p",
+   "text": "Ratri (raat) shayanam karomi."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: dincharya aur kriya (verbs)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "pratah",
+     "subah"
+    ],
+    [
+     "uttishthami",
+     "uthna"
+    ],
+    [
+     "gachchhami",
+     "jaana"
+    ],
+    [
+     "karomi",
+     "karna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Subah uthne ko Sanskrit me kya kehte hain?",
+    "Dincharya me kya-kya hota hai?",
+    "Ek vakya likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My day",
+   "text": "Apni dincharya 5 Sanskrit vakya me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "pratah",
+    "uttishthami",
+    "gachchhami",
+    "bhojanam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "pratah ka matlab kya hai?",
+       "options": [
+        "pratah - subah",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me karta (subject) kaun hota hai?",
+       "options": [
+        "Pratah (subah) uthna - \"aham pratah uttishthami\"",
+        "kriya",
+        "karm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Pratah (subah) uthna - \"aham pratah uttishthami\". Dantadhavanam (daant saaf) karomi."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Pratah (subah) uthna - \"aham pratah uttishthami\". Dantadhavanam (daant saaf) karomi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5 line me likho.",
+       "a": "Saar: Pratah (subah) uthna - \"aham pratah uttishthami\". Dantadhavanam (daant saaf) karomi."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Pratah (subah) uthna - \"aham pratah uttishthami\". Dantadhavanam (daant saaf) karomi."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath ko zor se padho aur rikord karo.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: apni dincharya Sanskrit me bolne ka abhyas karo."
+  }
+ ]
+}

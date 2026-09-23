@@ -1,0 +1,31 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "tagline": "Class 11 Mathematics - NCERT base par apni writing, formula tables, solved examples aur board tips",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class11/maths/ch01-sets.json",
+  "/home/user/School-Connect-4/books/class11/maths/ch02-relations-functions.json",
+  "/home/user/School-Connect-4/books/class11/maths/ch03-trigonometric-functions.json",
+  "/home/user/School-Connect-4/books/class11/maths/ch04-induction.json",
+  "/home/user/School-Connect-4/books/class11/maths/ch05-complex-numbers.json",
+  "/home/user/School-Connect-4/books/class11/maths/ch06-linear-inequalities.json",
+  "/home/user/School-Connect-4/books/class11/maths/ch07-permutations-combinations.json",
+  "/home/user/School-Connect-4/books/class11/maths/ch08-binomial-theorem.json",
+  "/home/user/School-Connect-4/books/class11/maths/ch09-sequences-series.json",
+  "/home/user/School-Connect-4/books/class11/maths/ch10-straight-lines.json",
+  "/home/user/School-Connect-4/books/class11/maths/ch11-conic-sections.json",
+  "/home/user/School-Connect-4/books/class11/maths/ch12-3d-geometry.json",
+  "/home/user/School-Connect-4/books/class11/maths/ch13-limits-derivatives.json",
+  "/home/user/School-Connect-4/books/class11/maths/ch14-mathematical-reasoning.json",
+  "/home/user/School-Connect-4/books/class11/maths/ch15-statistics.json",
+  "/home/user/School-Connect-4/books/class11/maths/ch16-probability.json"
+ ],
+ "coverArt": "books/assets/senior-maths-board.jpg",
+ "howToUse": "Har chapter me pehle concept padho, formula box yaad karo, phir solved examples khud dohrao. Board tips wale box revision ke liye alag register me likho. Answer key chapter ke ant me hai."
+}

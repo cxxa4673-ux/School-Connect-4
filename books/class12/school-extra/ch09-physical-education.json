@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 9,
+  "chapterTitle": "Physical Education (Sharirik Shiksha)",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Physical Education (Sharirik Shiksha)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Physical Education (Sharirik Shiksha) - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "p",
+   "text": "Khel me niyojan (planning) - kaaryakram banana."
+  },
+  {
+   "type": "p",
+   "text": "Khel aur poshan (sports nutrition) - macro aur micro poshak tatva."
+  },
+  {
+   "type": "p",
+   "text": "Yoga aur jeevan shaili - aasan aur unke labh."
+  },
+  {
+   "type": "p",
+   "text": "Divyang (CWSN) bachchon ke liye sharirik shiksha."
+  },
+  {
+   "type": "p",
+   "text": "Khel me mahilaayein (women in sports) - chunautiyaan aur avsar."
+  },
+  {
+   "type": "p",
+   "text": "Bachchon ke liye khel - growth aur development."
+  },
+  {
+   "type": "p",
+   "text": "Parikshan aur maap (test & measurement) - fitness test."
+  },
+  {
+   "type": "p",
+   "text": "Physiology aur chot (injuries) - first aid aur punarvas (rehabilitation)."
+  },
+  {
+   "type": "p",
+   "text": "Khel me manovigyan - focus, anxiety aur motivation."
+  },
+  {
+   "type": "p",
+   "text": "Prashikshan (training) ke siddhant - load, rest aur recovery."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Baat"
+   ],
+   "rows": [
+    [
+     "Nutrition",
+     "protein, carb, fat"
+    ],
+    [
+     "Yoga",
+     "aasan aur pranayam"
+    ],
+    [
+     "Injury",
+     "ice, rest, support"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Yoga ke 3 labh likho.",
+    "Sports nutrition me protein ka kaam?",
+    "Injury par pehla kadam?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Yoga chart",
+   "text": "5 aasan ke naam aur labh likho - roz practice karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "physical education (sharirik shiksha)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "First aid me pehla kadam?",
+       "options": [
+        "rest aur ice",
+        "daud",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Protein ka kaam?",
+       "options": [
+        "muscle banane",
+        "urja",
+        "paani"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Yoga se?",
+       "options": [
+        "lachilapan",
+        "bhaar",
+        "paise"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fitness test kis liye?",
+       "options": [
+        "saharsh",
+        "paisa",
+        "khel nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Prashikshan me?",
+       "options": [
+        "load aur rest",
+        "sirf load",
+        "sirf rest"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Warm-up kyun zaroori?",
+       "a": "Chot se bachav aur taiyari."
+      },
+      {
+       "q": "Aahar me 3 poshak tatva likho.",
+       "a": "Carbohydrate, protein, fat."
+      },
+      {
+       "q": "Motivation kya hai?",
+       "a": "Kaam karne ki andar ki shakti."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Khel me niyojan ke 4 kadam likho.",
+       "a": "Uddeshya, karyakram, karyanvayan, mulyankan."
+      },
+      {
+       "q": "Divyang bachchon ke liye 4 khel likho.",
+       "a": "Adapted khel aur inclusive practice."
+      },
+      {
+       "q": "Injury ke 3 prakar aur unke ilaaj likho.",
+       "a": "Sprain, strain, fracture."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek hafte ka khel-yoga plan banao (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: yoga ke aasan, nutrition aur injury - teenon board me poochhe jaate hain."
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 10,
+  "chapterTitle": "The Yellow Butterfly",
+  "level": "primary"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "The Yellow Butterfly",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek peeli titli udti aayi - phool se phool tak, rangon ki duniya!"
+  },
+  {
+   "type": "p",
+   "text": "A yellow butterfly flew into Sonu’s garden."
+  },
+  {
+   "type": "p",
+   "text": "It sat on a marigold, then on a rose, then on a white jasmine."
+  },
+  {
+   "type": "p",
+   "text": "\"Where do you live?\" asked Sonu."
+  },
+  {
+   "type": "p",
+   "text": "The butterfly flew to a small green bush - and on it were tiny round eggs!"
+  },
+  {
+   "type": "p",
+   "text": "\"So this is your home,\" said Sonu."
+  },
+  {
+   "type": "p",
+   "text": "He did not touch the eggs. He only watered the bush every day."
+  },
+  {
+   "type": "p",
+   "text": "After some days small green caterpillars came out."
+  },
+  {
+   "type": "p",
+   "text": "Then one day Sonu saw three new yellow butterflies flying in his garden."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-butterfly-bee.jpg",
+   "caption": "Titali aur madhumakkhi - phoolon ke paas.",
+   "frac": 0.86
+  },
+  {
+   "type": "table",
+   "head": [
+    "Stage",
+    "What you see"
+   ],
+   "rows": [
+    [
+     "Egg",
+     "chhota gol daana"
+    ],
+    [
+     "Caterpillar",
+     "hara lamba keeda"
+    ],
+    [
+     "Pupa",
+     "chhota sargosh"
+    ],
+    [
+     "Butterfly",
+     "rangeen pankh"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Titli ne kin-kis phoolon par baithi?",
+    "Titli ka ghar kahan tha?",
+    "Sonu ne kya kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Butterfly life",
+   "text": "Kagaz par 4 chitra banao - egg, caterpillar, pupa, butterfly. Sahi kram me chipkao aur naam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "butterfly",
+    "garden",
+    "egg",
+    "caterpillar",
+    "cocoon (pupa)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The butterfly was ___",
+       "options": [
+        "yellow",
+        "red",
+        "black"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Where were the eggs?",
+       "options": [
+        "on a small bush",
+        "under the ground",
+        "in a pot"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What came out of the eggs?",
+       "options": [
+        "caterpillars",
+        "birds",
+        "flowers"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Name two flowers from the story.",
+       "a": "Marigold and rose (also jasmine)."
+      },
+      {
+       "q": "Why did Sonu not touch the eggs?",
+       "a": "So that they would grow into butterflies safely."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write the stages of a butterfly in order.",
+       "a": "Egg -> caterpillar -> pupa -> butterfly."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Titli ko pakadna nahi - uska ghar uske bagiche me hai."
+  }
+ ]
+}

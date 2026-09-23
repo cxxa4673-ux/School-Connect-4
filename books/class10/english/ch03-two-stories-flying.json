@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "Two Stories about Flying",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Two Stories about Flying",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Prose 3"
+  },
+  {
+   "type": "p",
+   "text": "Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara."
+  },
+  {
+   "type": "p",
+   "text": "Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya."
+  },
+  {
+   "type": "p",
+   "text": "Kahani 2 - \"Black Aeroplane\": ek pilot raat me badalon ke beech fas gaya tha."
+  },
+  {
+   "type": "p",
+   "text": "Ek kaala hawai jahaaz usko raasta dikhane laga - usne pairi (fuel) ki kami ke baad bhi ground tak pahunchaya."
+  },
+  {
+   "type": "p",
+   "text": "Control room me kisi ne kaala jahaaz nahi dekha - pilot ke liye wo \"bhagwan ka farishta\" tha."
+  },
+  {
+   "type": "p",
+   "text": "Dono kahaniyan himmat aur vishwas ki baat karti hain - dar ke aage udaan."
+  },
+  {
+   "type": "p",
+   "text": "Sabak: kisi ek ki madad se aage badhne ki himmat milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Board me yeh kahani \"courage, trust aur mystery\" ke liye khasiyaad hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kahani",
+    "Nayak",
+    "Sabak"
+   ],
+   "rows": [
+    [
+     "His First Flight",
+     "seagull",
+     "pehla kadam hi udaan"
+    ],
+    [
+     "Black Aeroplane",
+     "pilot",
+     "vishwas aur madad"
+    ]
+   ],
+   "widths": [
+    170,
+    130,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Seagull udne se kyun darta tha?",
+    "Kaale hawai jahaaz ne kya kiya?",
+    "Dono kahaniyon ka saanjha sabak kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "First try",
+   "text": "Aisi ek cheez likho jo pehli baar karne me dar lagta hai (cycle, stage, talaash). Use kaise kaabu karoge - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "courage",
+    "trust",
+    "mystery",
+    "flight"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Seagull kis tarah ka pakshi?",
+       "options": [
+        "samudri",
+        "pahaadi",
+        "tota"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pilot kis waqt udd raha tha?",
+       "options": [
+        "raat",
+        "subah",
+        "dopahar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaale jahaaz ko kisne dekha?",
+       "options": [
+        "sirf pilot",
+        "sab",
+        "kisi ne nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pairi (eendhan) ka matlab?",
+       "options": [
+        "fuel",
+        "paani",
+        "khana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dono kahani ka vishay?",
+       "options": [
+        "himmat",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Maa pakshi ne kya kiya?",
+       "a": "Beta udne ko kaha / uske saamne khana lekar udi."
+      },
+      {
+       "q": "Black Aeroplane ka doosra naam?",
+       "a": "The Mystery of the Black Aeroplane."
+      },
+      {
+       "q": "Pilot ke liye kaala jahaaz kaun tha?",
+       "a": "Ek anjaani madadgar."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Himmat hi safalta ki pehli seedhi\" - 100 shabdon me likho.",
+       "a": "Dar ko kaabu karna, pehla kadam lena, prayas karna."
+      },
+      {
+       "q": "Seagull ki udaan ki kahani apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara. Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Kya tumhe kabhi bina maange madad mili? 5 line likho.",
+       "a": "Apne shabdon me likho: Kahani 1 - \"His First Flight\": ek nojawan samudri pakshi (seagull) udna nahi chahta tha; keval bhookh ne ubhaara. Maa pakshi ne use dekh kar udne ko kaha - usne himmat kiya aur ud gaya."
+      },
+      {
+       "q": "\"Vishwas\" par 4 line likho.",
+       "a": "Apne-aap par aur doosron par vishwas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: dono kahaniyan ek saath padho - comparison sawaal aata hai."
+  }
+ ]
+}

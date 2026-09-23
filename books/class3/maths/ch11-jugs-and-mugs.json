@@ -1,0 +1,156 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Mathematics",
+  "chapterNo": 11,
+  "chapterTitle": "Jugs and Mugs",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Jugs and Mugs",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Balti, mug, glass, bottle - kaun kitna paani rakhta hai?"
+  },
+  {
+   "type": "p",
+   "text": "Paani, doodh aur tel litre (l) aur millilitre (ml) me naapte hain. 1 l = 1000 ml."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bartan",
+    "Kapasiti"
+   ],
+   "rows": [
+    [
+     "Chammach",
+     "5 ml"
+    ],
+    [
+     "Chhota glass",
+     "200 ml"
+    ],
+    [
+     "Mug",
+     "300 ml"
+    ],
+    [
+     "Bottle",
+     "1 litre"
+    ],
+    [
+     "Balti",
+     "10 litre"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "4 mug milkar kitna paani?",
+    "2 litre me kitne ml?",
+    "Kitne glass se 1 litre bharega (200 ml ke)?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Paani ka hisaab",
+   "text": "Ek bottle me 1 litre paani bharo. Chhote glass se naapo - kitne glass bhare? Likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "litre",
+    "millilitre",
+    "kapasiti",
+    "aadha (half)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "1 litre = ___ ml",
+       "options": [
+        "100",
+        "500",
+        "1000"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Sabse zyada paani kahan?",
+       "options": [
+        "glass",
+        "mug",
+        "balti"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Aadha litre = ___ ml",
+       "options": [
+        "250",
+        "500",
+        "750"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "3 litre me kitne ml?",
+       "a": "3000 ml."
+      },
+      {
+       "q": "2 litre doodh me 250 ml ke kitne glass bharenge?",
+       "a": "8 glass."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek balti me 10 litre paani hai. 4 litre use ho gaya. Kitna bacha?",
+       "a": "10 - 4 = 6 litre."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek din me tum kitna paani peete ho? Litre me likho.",
+       "a": "Jaise 5 glass x 200 ml = 1 litre."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Paani bachao - ek boond bhi keemti hai."
+  }
+ ]
+}

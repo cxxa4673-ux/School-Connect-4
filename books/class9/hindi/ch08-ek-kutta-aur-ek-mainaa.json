@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 8,
+  "chapterTitle": "Ek Kutta aur Ek Maina (Kavita)",
+  "level": "secondary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Ek Kutta aur Ek Maina (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek Kutta aur Ek Maina (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Jaanvaron me bhi bhaav aur jealousi."
+  },
+  {
+   "type": "p",
+   "text": "Maanav aur pashu ke sambandh par vyang."
+  },
+  {
+   "type": "p",
+   "text": "Kavita me hasya (humour) aur karuna ka mel."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: jaanvar, bhaav aur vyang."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-cat-dog.jpg",
+   "caption": "Billi aur kutta - saath khelte hue.",
+   "frac": 0.74
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Maina",
+     "myna"
+    ],
+    [
+     "Vyang",
+     "satire"
+    ],
+    [
+     "Bhaav",
+     "emotion"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kutta aur maina me kya hua?",
+    "Kavita ka vishay?",
+    "Vyang kahan hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pets talk",
+   "text": "Apne paas ke jaanvar ka varnan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kutta",
+    "maina",
+    "bhaav",
+    "vyang"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Jaanvaron me bhi bhaav aur jealousi",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan. Jaanvaron me bhi bhaav aur jealousi."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan. Jaanvaron me bhi bhaav aur jealousi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Kutta aur maina (myna) ke aapas ke vyavhaar ka varnan. Jaanvaron me bhi bhaav aur jealousi."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ke patra ka naqsh (sketch) likho."
+  }
+ ]
+}

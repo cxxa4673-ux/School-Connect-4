@@ -1,0 +1,30 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Mathematics",
+  "tagline": "Ginti se guna tak - chitra, khel aur kahani wale sawaalon ke saath (Maths-Magic 2 ke adhyay)",
+  "level": "primary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class2/maths/ch01-what-is-long-what-is-round.json",
+  "/home/user/School-Connect-4/books/class2/maths/ch02-counting-in-groups.json",
+  "/home/user/School-Connect-4/books/class2/maths/ch03-how-much-can-you-carry.json",
+  "/home/user/School-Connect-4/books/class2/maths/ch04-counting-in-tens.json",
+  "/home/user/School-Connect-4/books/class2/maths/ch05-patterns.json",
+  "/home/user/School-Connect-4/books/class2/maths/ch06-footprints.json",
+  "/home/user/School-Connect-4/books/class2/maths/ch07-jugs-and-mugs.json",
+  "/home/user/School-Connect-4/books/class2/maths/ch08-tens-and-ones.json",
+  "/home/user/School-Connect-4/books/class2/maths/ch09-my-funday.json",
+  "/home/user/School-Connect-4/books/class2/maths/ch10-add-our-points.json",
+  "/home/user/School-Connect-4/books/class2/maths/ch11-lines-and-lines.json",
+  "/home/user/School-Connect-4/books/class2/maths/ch12-give-and-take.json",
+  "/home/user/School-Connect-4/books/class2/maths/ch13-the-longest-step.json",
+  "/home/user/School-Connect-4/books/class2/maths/ch14-birds-come-birds-go.json",
+  "/home/user/School-Connect-4/books/class2/maths/ch15-how-many-times.json"
+ ],
+ "coverArt": "books/assets/class1-maths-shapes-cover.jpg",
+ "howToUse": "Har chapter me pehle \"Socho aur batao\" (muh se), phir \"Abhyas\" (likhne ke liye). Bachche ko chitra dekhne do aur ungli se ginne do - jaldi jawaab na do. Har chapter ke ant me answer key hai; pehle bachche se koshish karwao."
+}

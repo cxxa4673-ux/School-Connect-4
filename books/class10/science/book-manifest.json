@@ -1,0 +1,28 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Science",
+  "tagline": "Board exam ke liye - NCERT 10 Science ke 13 adhyayon par apni writing, solved examples aur board tips ke saath",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class10/science/ch01-chemical-reactions.json",
+  "/home/user/School-Connect-4/books/class10/science/ch02-acids-bases-salts.json",
+  "/home/user/School-Connect-4/books/class10/science/ch03-metals-non-metals.json",
+  "/home/user/School-Connect-4/books/class10/science/ch04-carbon-compounds.json",
+  "/home/user/School-Connect-4/books/class10/science/ch05-life-processes.json",
+  "/home/user/School-Connect-4/books/class10/science/ch06-control-coordination.json",
+  "/home/user/School-Connect-4/books/class10/science/ch07-how-organisms-reproduce.json",
+  "/home/user/School-Connect-4/books/class10/science/ch08-heredity.json",
+  "/home/user/School-Connect-4/books/class10/science/ch09-light-reflection-refraction.json",
+  "/home/user/School-Connect-4/books/class10/science/ch10-human-eye.json",
+  "/home/user/School-Connect-4/books/class10/science/ch11-electricity.json",
+  "/home/user/School-Connect-4/books/class10/science/ch12-magnetic-effects.json",
+  "/home/user/School-Connect-4/books/class10/science/ch13-our-environment.json"
+ ],
+ "coverArt": "books/assets/class10-science-ch01-cover.jpg",
+ "howToUse": "Har chapter me: (1) adhyay padho, (2) \"Socho aur batao\" muh se karo, (3) solved example khud dobara karo, (4) Abhyas likho aur answer key se jaanch karo. Board tip ke boxes alag register me likho - revision aasan hoga."
+}

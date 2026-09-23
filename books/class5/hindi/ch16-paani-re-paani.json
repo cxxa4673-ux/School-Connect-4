@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "Hindi",
+  "chapterNo": 16,
+  "chapterTitle": "Paani Re Paani (Kavita)",
+  "level": "middle"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Paani Re Paani (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Paani Re Paani (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Kavita paani (water) ko pukarti hai - paani re paani."
+  },
+  {
+   "type": "p",
+   "text": "Paani ki upyogita: peena, kheti, safai, bijli."
+  },
+  {
+   "type": "p",
+   "text": "Paani ki kami (scarcity) aur jal sanrakshan."
+  },
+  {
+   "type": "p",
+   "text": "Boond-boond se sagar - bachat ka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Pada paani (rainwater) ka sangrah (harvesting)."
+  },
+  {
+   "type": "p",
+   "text": "Nadi, talab aur borewell - jal srot."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: paani bachao, jeevan bachao."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Sanrakshan",
+     "bachana"
+    ],
+    [
+     "Sangrah",
+     "jama karna"
+    ],
+    [
+     "Srot",
+     "source"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Paani ke 4 upyog likho?",
+    "Paani bachane ke 2 tarike?",
+    "Barish ka paani kaise bachayein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Water vow",
+   "text": "Paani bachane ka 1 niyam likho aur usi din se apnao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "paani",
+    "sanrakshan",
+    "sangrah",
+    "nadi",
+    "boond"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paani kis kaam aata hai?",
+       "options": [
+        "peene aur kheti",
+        "sirf khel",
+        "sirf naach"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paani bachane ka tarika?",
+       "options": [
+        "nal band",
+        "khula chhod dena",
+        "behne dena"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sangrah ka matlab?",
+       "options": [
+        "jama",
+        "behna",
+        "khatm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Jal sanrakshan ka matlab likho.",
+       "a": "Paani bachana."
+      },
+      {
+       "q": "Rainwater harvesting kya hai?",
+       "a": "Barish ka paani jama karna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paani bachane ke 5 upay likho.",
+       "a": "Apne shabdon me likho: Kavita paani (water) ko pukarti hai - paani re paani. Paani ki upyogita: peena, kheti, safai, bijli."
+      },
+      {
+       "q": "Kavita ka saar 5 line me likho.",
+       "a": "Saar: Kavita paani (water) ko pukarti hai - paani re paani. Paani ki upyogita: peena, kheti, safai, bijli."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek din me kitna paani bachaya - likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: sanket-waakya (slogan) likhna aasan marks hai."
+  }
+ ]
+}

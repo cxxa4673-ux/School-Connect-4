@@ -1,0 +1,219 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 1,
+  "chapterTitle": "Some Basic Concepts of Chemistry",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Some Basic Concepts of Chemistry",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Some Basic Concepts of Chemistry - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "p",
+   "text": "Rasayan vigyan (chemistry) padarth (matter) ke gun, banaavat aur badlav ka adhyayan hai."
+  },
+  {
+   "type": "p",
+   "text": "Padarth ke 3 avastha: thos, drav, gais; inhe bhaotik (physical) aur rasayanik (chemical) gun se pehchaan te hain."
+  },
+  {
+   "type": "p",
+   "text": "Tatv (element), yogik (compound) aur mishran (mixture) me farak - yogik nishchit anupat (fixed ratio) me judta hai."
+  },
+  {
+   "type": "p",
+   "text": "Dalton ka parmanu (atomic) siddhant: poore (whole) sankhya anupat me judte hain."
+  },
+  {
+   "type": "p",
+   "text": "Paramanu bhaar (atomic mass) carbon-12 ke 1/12 ke roop me napa jaata hai; amu me 1 u = 1.66 x 10^-24 g."
+  },
+  {
+   "type": "p",
+   "text": "Mol: 6.022 x 10^23 (Avogadro sankhya) kan (particles) ka samooh - mol bhaar (molar mass) g/mol me."
+  },
+  {
+   "type": "p",
+   "text": "Mol ganit: mole = diya gaya bhaar / mol bhaar = kan / Avogadro sankhya = aayatan/22.4 L (STP)."
+  },
+  {
+   "type": "p",
+   "text": "Pratishat (percentage) sanrachna: tatv ka bhaar / yogik ka mol bhaar x 100."
+  },
+  {
+   "type": "p",
+   "text": "Moolanupat (empirical) sutra - sabse saral anupat; anupatak (molecular) sutra - asli anupat (n x empirical)."
+  },
+  {
+   "type": "p",
+   "text": "Ekagrata (concentration): molarity (mol/L), molality (mol/kg), mole fraction aur mass percent."
+  },
+  {
+   "type": "p",
+   "text": "Sarthak ankh (significant figures) aur rasayanik hisaab me unke niyam."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Mole",
+     "bhaar / mol bhaar"
+    ],
+    [
+     "Mol bhaar",
+     "sum of atomic masses"
+    ],
+    [
+     "Molarity",
+     "mole solute / litre solution"
+    ],
+    [
+     "Molality",
+     "mole solute / kg solvent"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mol ka matlab kya hai?",
+    "Molarity aur molality me farak?",
+    "Empirical aur molecular sutra me farak?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kitchen mole",
+   "text": "Ek chamach cheeni (sucrose, 342 g/mol) ka bhaar andaza karo aur mol nikaalo. 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "some basic concepts of chemistry"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Avogadro sankhya?",
+       "options": [
+        "6.022 x 10^23",
+        "3.14 x 10^23",
+        "9.8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mol bhaar ka unit?",
+       "options": [
+        "g/mol",
+        "g/L",
+        "mol"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "STP par 1 mol gais ka aayatan?",
+       "options": [
+        "22.4 L",
+        "11.2 L",
+        "1 L"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Molarity ka unit?",
+       "options": [
+        "mol/L",
+        "mol/kg",
+        "g/mol"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pani ka mol bhaar?",
+       "options": [
+        "18 g/mol",
+        "16",
+        "2"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Tatv aur yogik me farak likho.",
+       "a": "Tatv ek prakar ka paramanu; yogik do ya adhik tatv nishchit anupat me."
+      },
+      {
+       "q": "Empirical sutra kya hai?",
+       "a": "Sabse saral poorn sankhya anupat."
+      },
+      {
+       "q": "Dalton ka siddhant likho.",
+       "a": "Padarth chhote avibhajya kanon se bana hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "18 g paani me kitne mol aur kitne anu hote hain?",
+       "a": "1 mol = 6.022 x 10^23 anu."
+      },
+      {
+       "q": "Ek yogik me C 40%, H 6.7%, O 53.3% hai - empirical sutra nikaalo.",
+       "a": "Mole anupat 1:2:1 -> CH2O."
+      },
+      {
+       "q": "Molarity ka sutra likho aur 0.5 mol NaCl ko 250 mL me ghoulne par molarity nikaalo.",
+       "a": "M = 0.5/0.25 = 2 M."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Rasayan vigyan ke 4 upyog likho (dawa, kheti, plastic, saaf paani).",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: mole, molarity aur empirical sutra ke numerical - Class 11 ka aadhar."
+  }
+ ]
+}

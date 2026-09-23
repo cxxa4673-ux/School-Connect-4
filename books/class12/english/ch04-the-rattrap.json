@@ -1,0 +1,203 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "The Rattrap",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "The Rattrap",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Flamingo - Prose 4"
+  },
+  {
+   "type": "p",
+   "text": "Selma Lagerlof ki kahani - ek pedlar (phiriwala) rattrap (chuhedani) bechta hai."
+  },
+  {
+   "type": "p",
+   "text": "Pedlar duniya ko ek bada rattrap samajh ta hai - jaal jisme sab phans jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Wo chor ki tarah sone ke sikke chura leta hai - raat ko galti se zameendar ke ghar."
+  },
+  {
+   "type": "p",
+   "text": "Edla Willmansson (beti) uski izzat karti hai - usse bhai ki tarah."
+  },
+  {
+   "type": "p",
+   "text": "Pedlar ne chori ki baat maani - par Edla ne phir bhi usse rakha."
+  },
+  {
+   "type": "p",
+   "text": "Ant me pedlar ne sone ki sikke wapas kar diye - imaandaari ki jeet."
+  },
+  {
+   "type": "p",
+   "text": "Edla ka vishwas pedlar ko achha insaan bana deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: daya, vishwas aur imaandaar hone ka badlav."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"character aur transformation\" par sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Pedlar",
+     "shak wala, badla"
+    ],
+    [
+     "Edla",
+     "dayalu"
+    ],
+    [
+     "Firon (father)",
+     "sakht"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pedlar duniya ko kya samajhta hai?",
+    "Edla ne kya kiya?",
+    "Ant kaisa hua?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Trust test",
+   "text": "Kisi dost ko chhoti zimmedari do - 5 line likho, kaisa laga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the rattrap"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kahani ke lekhak?",
+       "options": [
+        "Selma Lagerlof",
+        "Daudet",
+        "Anees Jung"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pedlar kya bechta hai?",
+       "options": [
+        "rattrap",
+        "joote",
+        "kapde"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sikka kaun chura leta hai?",
+       "options": [
+        "pedlar",
+        "Edla",
+        "father"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Edla ne usse kya kaha?",
+       "options": [
+        "bhai",
+        "naukar",
+        "chor"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ant me pedlar ne kya kiya?",
+       "options": [
+        "sikka wapas",
+        "bhaag gaya",
+        "jhooth bola"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Rattrap\" ka pratik (symbol) kya hai?",
+       "a": "Duniya ka jaal - tras aur faisle."
+      },
+      {
+       "q": "Edla ka charitran likho.",
+       "a": "Pyaar, vishwas aur samman."
+      },
+      {
+       "q": "Pedlar ne kyun wapas kiya?",
+       "a": "Vishwas ne usse badal diya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Pedlar ka badlav kaise hua - 100 shabd me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "\"Daya se sudhar\" - kahani se sabit karo.",
+       "a": "Edla ka vyavhaar."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Kisi ko dusre mauka dene ka anubhav likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: pedlar ka transformation aur Edla ki bhumika - 5 mark me poochha jaata hai."
+  }
+ ]
+}

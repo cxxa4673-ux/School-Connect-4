@@ -1,0 +1,168 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Science",
+  "chapterNo": 11,
+  "chapterTitle": "Keeping Time with the Skies",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Keeping Time with the Skies",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Suraj, chaand aur tare - samay kaise naapte hain!"
+  },
+  {
+   "type": "p",
+   "text": "Pahle log suraj ki sthiti se samay jaanate the - subah, dopahar, shaam."
+  },
+  {
+   "type": "p",
+   "text": "Day and night: prithvi apne aksh par 24 ghante me ghoomti hai (rotation)."
+  },
+  {
+   "type": "p",
+   "text": "Saal: prithvi suraj ke charon taraf 365 din 6 ghante me chakkar lagati hai (revolution)."
+  },
+  {
+   "type": "p",
+   "text": "Chaand ke phases: amavasya se purnima tak 29-30 din ka maheena - chaandramaas."
+  },
+  {
+   "type": "p",
+   "text": "Sundial (soorya ghadi) ki chhaya se samay; aaj pendulum clock, quartz clock aur atomic clock."
+  },
+  {
+   "type": "p",
+   "text": "Leap year: har 4 saal me ek din jodte hain (6 ghante x 4 = 24 ghante)."
+  },
+  {
+   "type": "p",
+   "text": "Time zone: prithvi 24 zones me bati; Bharat ka IST (UTC + 5:30)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samay ki ikai",
+    "Aadhar"
+   ],
+   "rows": [
+    [
+     "Din",
+     "prithvi ka ek rotation"
+    ],
+    [
+     "Maheena",
+     "chaand ka cycle"
+    ],
+    [
+     "Saal",
+     "suraj ke charon taraf ek chakkar"
+    ],
+    [
+     "Leap year",
+     "har 4 saal"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Din aur raat kaise hote hain?",
+    "Leap year kya hai?",
+    "Bharat ka time zone kaun sa hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sun clock",
+   "text": "Ek kaagaz par ek keel khadi karo aur har ghante uski chhaya ka nishaan lagao. 6 ghante ka record banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rotation",
+    "revolution",
+    "leap year",
+    "time zone",
+    "sundial"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Prithvi apne aksh par kitne ghante me ghoomti hai?",
+       "options": [
+        "24",
+        "365",
+        "12"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Leap year kitne din ka?",
+       "options": [
+        "366",
+        "365",
+        "360"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat ka time zone?",
+       "options": [
+        "IST",
+        "GMT",
+        "EST"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Revolution kitne din me hoti hai?",
+       "a": "365 din 6 ghante."
+      },
+      {
+       "q": "Sundial kya hai?",
+       "a": "Chhaya se samay batane wali ghadi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Chaand ke phases ka 4 step likho (amavasya se purnima tak).",
+       "a": "Amavasya - shukla paksh - purnima - krishna paksh."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Aakash hi hamari pehli ghadi thi."
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Hindi",
+  "chapterNo": 12,
+  "chapterTitle": "Muhavare aur Lokoktiyan",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Muhavare aur Lokoktiyan",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Muhavare aur Lokoktiyan - vyakaran | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Muhavare - lakshanik arth wale vakyaansh."
+  },
+  {
+   "type": "p",
+   "text": "Lokoktiyan - anubhav se bani kahavatein."
+  },
+  {
+   "type": "p",
+   "text": "Muhavare aur lokokti me farak."
+  },
+  {
+   "type": "p",
+   "text": "Paryayvachi, vilom aur anekarthi shabd."
+  },
+  {
+   "type": "p",
+   "text": "Shabd-shakti se bhasha sundar banti hai."
+  },
+  {
+   "type": "p",
+   "text": "Abhyas: 15 muhavare aur 10 lokoktiyan likho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Muhavara",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Aankh ka tara",
+     "bahut pyaara"
+    ],
+    [
+     "Haath-paav phat jaana",
+     "darr jaana"
+    ],
+    [
+     "Nau-do-gyarah",
+     "bhaag jaana"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Muhavara kya hai?",
+    "Lokokti ka udaharan do.",
+    "Paryayvachi kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Idiom hunt",
+   "text": "Ek lokokti ka chitr banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "muhavara",
+    "lokokti",
+    "paryayvachi",
+    "vilom"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Muhavare - lakshanik arth wale vakyaansh",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Lokoktiyan - anubhav se bani kahavatein",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Muhavare - lakshanik arth wale vakyaansh. Lokoktiyan - anubhav se bani kahavatein."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Muhavare - lakshanik arth wale vakyaansh. Lokoktiyan - anubhav se bani kahavatein."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Muhavare - lakshanik arth wale vakyaansh. Lokoktiyan - anubhav se bani kahavatein."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: muhavare vaakya me use karke likho."
+  }
+ ]
+}

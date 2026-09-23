@@ -1,0 +1,217 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Science",
+  "chapterNo": 7,
+  "chapterTitle": "How do Organisms Reproduce?",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "How do Organisms Reproduce?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek se do, do se chaar - jeevan aage badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Prajanan (reproduction): ashaiya (asexual - ek jeev se) aur laingik (sexual - do gamete se)."
+  },
+  {
+   "type": "p",
+   "text": "Asexual ke prakar: binaaj(n) viyojan (amoeba me binary fission), niroop buddin (yeast me budding), khanda (planaria), spore (Rhizopus), punarutpadan (Hydra), uparjanan (vegetative propagation - potato ke aankh)."
+  },
+  {
+   "type": "p",
+   "text": "Shukraanuo (sperm) purush se, andanuo (egg) stree se; unka milap = nourit (fertilisation) -> zygote -> bhroon (embryo)."
+  },
+  {
+   "type": "p",
+   "text": "Manav me purush janan tantra: vrishan (testis), shukraana (vas deferens), shishn; stree janan tantra: andashay (ovary), fallopian tube, garbhashay (uterus)."
+  },
+  {
+   "type": "p",
+   "text": "Antahsrav (puberty) me badan me kaee badlav - hormones ke karan."
+  },
+  {
+   "type": "p",
+   "text": "Garbh-nirodhak (contraception): condom, goli, loop, surgery; isse jansankhya aur bimari se bachav."
+  },
+  {
+   "type": "p",
+   "text": "Yeh chapter \"reproductive health\" ka bhi hai - safai, sahi jaankari aur samman."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prakar",
+    "Udaharan",
+    "Kaise"
+   ],
+   "rows": [
+    [
+     "Binary fission",
+     "Amoeba",
+     "do hisson me"
+    ],
+    [
+     "Budding",
+     "Yeast",
+     "dana banta hai"
+    ],
+    [
+     "Spore",
+     "Rhizopus",
+     "sporangium"
+    ],
+    [
+     "Vegetative",
+     "Potato",
+     "aankh se"
+    ]
+   ],
+   "widths": [
+    160,
+    140,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Asexual aur sexual reproduction me 2 farak likho.",
+    "Fertilisation kahan hoti hai (manav me)?",
+    "Contraception ke 2 tarike likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Yeast budding",
+   "text": "Cheeni aur garam paani me yeast daalo - 20 minute baad microscope/pane se dekho (bade lens). Kya dikha?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "asexual",
+    "sexual",
+    "fertilisation",
+    "zygote",
+    "contraception"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Amoeba kis se badhta hai?",
+       "options": [
+        "binary fission",
+        "budding",
+        "spore"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fertilisation manav me kahan?",
+       "options": [
+        "fallopian tube",
+        "uterus",
+        "ovary"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Yeast me prajanan ka tarika?",
+       "options": [
+        "budding",
+        "fission",
+        "spore"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Garbhashay kya hai?",
+       "options": [
+        "uterus",
+        "ovary",
+        "testis"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Condom kya karta hai?",
+       "options": [
+        "shukranu rokta hai",
+        "hormone deta hai",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Vegetative propagation ke 2 udaharan likho.",
+       "a": "Potato, sugarcane."
+      },
+      {
+       "q": "Zygote se kya banta hai?",
+       "a": "Embryo."
+      },
+      {
+       "q": "Reproductive health ke 2 niyam likho.",
+       "a": "Safai, sahi jaankari."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Asexual prajanan ke 5 tarike udaharan ke saath likho.",
+       "a": "Fission - Amoeba; Budding - Yeast; Fragmentation - Planaria; Spore - Rhizopus; Vegetative - Potato."
+      },
+      {
+       "q": "Manav stree janan tantra ke 4 ang likho aur kaam batao.",
+       "a": "Ovary - egg; fallopian tube - fertilisation; uterus - baby badhta hai; vagina - janm ka marg."
+      },
+      {
+       "q": "Contraception kyun zaroori hai - 4 point likho.",
+       "a": "Jansankhya niyantran, maa ki sehat, bimari se bachav, sikhsha-padhai ka samay."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek kisan aalu ke kande se naya paudha ugaata hai. Yeh kaun sa prajanan hai? 3 line likho.",
+       "a": "Vegetative propagation (asexual) - kande ki aankh se naya paudha."
+      },
+      {
+       "q": "Kyun HIV jaise rog se bachne ke liye jaankari zaroori hai?",
+       "a": "Sahi jaankari se bachav aur samman bana rehta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: reproductive health ke sawaal me \"sahi jaankari + samman\" likhna mat bhoolo."
+  }
+ ]
+}

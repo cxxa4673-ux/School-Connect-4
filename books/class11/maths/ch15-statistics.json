@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 15,
+  "chapterTitle": "Statistics",
+  "level": "senior"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Statistics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Statistics - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Aankde (data) ka sankalan aur vargikaran (grouping) - varg (class) aur aavritti (frequency)."
+  },
+  {
+   "type": "p",
+   "text": "Madhya (mean) = sum f x / sum f."
+  },
+  {
+   "type": "p",
+   "text": "Madhya sthit (median) - beech ka maan; vargit aankdon me madhya varg."
+  },
+  {
+   "type": "p",
+   "text": "Bahulak (mode) - sabse zyada baar aane wala maan."
+  },
+  {
+   "type": "p",
+   "text": "Prasar (range) = adhiktam - nyuntam maan."
+  },
+  {
+   "type": "p",
+   "text": "Madhya vichalan (mean deviation) = sum |x - mean| / n."
+  },
+  {
+   "type": "p",
+   "text": "Prasaran (variance) = sum (x - mean)^2 / n; manak vichalan (SD) = sqrt(variance)."
+  },
+  {
+   "type": "p",
+   "text": "Chaal gunank (coefficient of variation) = (SD / mean) x 100 - tulna ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Do samoohon ki tulna me CV behtar hai (kyunki yeh anupat hai)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: khel ka score, mausam ka data aur pariksha ka result vishleshan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Mean",
+     "sum f x / sum f"
+    ],
+    [
+     "Variance",
+     "sum (x - mean)^2 / n"
+    ],
+    [
+     "SD",
+     "sqrt(variance)"
+    ],
+    [
+     "CV",
+     "(SD/mean) x 100"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mean aur median me farak likho.",
+    "Variance ka sutra likho.",
+    "CV kya batata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class data",
+   "text": "Apni class me 10 bachchon ke joote (shoe) ka size poochho - mean aur mode nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "statistics"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Aankde 2, 4, 6, 8 ka mean?",
+       "options": [
+        "5",
+        "4",
+        "6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "SD kis ka vargmul hai?",
+       "options": [
+        "variance",
+        "mean",
+        "mode"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mode kya hai?",
+       "options": [
+        "sabse zyada baar",
+        "beech ka",
+        "ausat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "CV ka sutra?",
+       "options": [
+        "(SD/mean) x 100",
+        "SD x mean",
+        "mean/SD"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Range = ?",
+       "options": [
+        "max - min",
+        "max + min",
+        "mean"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Median ka matlab likho.",
+       "a": "Aankdon ke beech ka maan."
+      },
+      {
+       "q": "Aankde 5, 5, 6, 7, 9 ka mode?",
+       "a": "5."
+      },
+      {
+       "q": "Variance ka unit?",
+       "a": "Aankdon ke unit ka varg."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Aankde 4, 6, 8, 10, 12 ka mean, variance aur SD nikaalo.",
+       "a": "Mean 8; variance 8; SD = 2.83."
+      },
+      {
+       "q": "Do class ke score ka CV nikaal kar batao kiska falg (spread) zyada hai.",
+       "a": "CV = SD/mean x 100 se tulna."
+      },
+      {
+       "q": "Vargit aankdon me mean nikaalne ka tarika likho.",
+       "a": "Mid-value x frequency ka jod / kul frequency."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apni class ke 10 doston ki unchai naapo aur mean, median nikaalo.",
+       "a": "Mean ka arth: sum f x / sum f."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: mean, variance, SD, CV - chaaron ke sutra ek saath yaad karo."
+  }
+ ]
+}

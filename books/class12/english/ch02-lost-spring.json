@@ -1,0 +1,203 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "Lost Spring",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Lost Spring",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Flamingo - Prose 2"
+  },
+  {
+   "type": "p",
+   "text": "Anees Jung ki rachna - gareeb bachchon ki \"khoi hui basant (spring)\"."
+  },
+  {
+   "type": "p",
+   "text": "Saheb - Seemapuri ka kachra bazaar; joote (shoes) ka sapna."
+  },
+  {
+   "type": "p",
+   "text": "Mukesh - Firozabad me 20,000 bachche kaanch (glass) ki bhatti me."
+  },
+  {
+   "type": "p",
+   "text": "Kaanch ki bhatti me kaam se bachche andhe ho jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Bachpan aur padhai ka haq chhin jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Sapne aur majboori (compulsion) ka takraav."
+  },
+  {
+   "type": "p",
+   "text": "Lekhika bachchon ke jeene ki koshish ka varnan karti hain."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bachpan ki chori, gareebi ka chakra, aur samajik badlav ki zaroorat."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"poverty aur child labour\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Sapna"
+   ],
+   "rows": [
+    [
+     "Saheb",
+     "school jaana"
+    ],
+    [
+     "Mukesh",
+     "car mechanic banna"
+    ],
+    [
+     "Bachche",
+     "bachpan"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Saheb kahan rehta tha?",
+    "Mukesh ka sapna kya tha?",
+    "Kahani ka vishay?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Recycle plan",
+   "text": "Ghar ka 3 kachra (paper, plastic, organic) alag karo - 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lost spring"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhika kaun?",
+       "options": [
+        "Anees Jung",
+        "Daudet",
+        "Tagore"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Saheb kya dhoondhta tha?",
+       "options": [
+        "joote",
+        "kitab",
+        "khana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mukesh ka gaon?",
+       "options": [
+        "Firozabad",
+        "Seemapuri",
+        "Delhi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mukesh kya banna chahta tha?",
+       "options": [
+        "car mechanic",
+        "daktar",
+        "adhyaapak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "bachpan aur gareebi",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Lost spring\" ka matlab likho.",
+       "a": "Khoi hui basant - bachpan ka khona."
+      },
+      {
+       "q": "Kaanch ki bhatti ke do nuksaan.",
+       "a": "Aankhon ka nash, saans ki bimari."
+      },
+      {
+       "q": "Seemapuri kaisa ilaaka?",
+       "a": "Gareeb basti, kachre ka dhanda."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Saheb aur Mukesh ki zindagi me farak likho (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Bachpan ki chori ke 3 kaaran likho.",
+       "a": "Gareebi, niraksharta, samaj."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek din apne ghar ka kachra alag karo - 4 line likho.",
+       "a": "Swachhata aur punahchakran."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Mukesh aur Saheb ka comparison - board me 5 mark ka sawaal."
+  }
+ ]
+}

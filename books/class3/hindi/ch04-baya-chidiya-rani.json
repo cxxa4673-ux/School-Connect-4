@@ -1,0 +1,158 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Hindi",
+  "chapterNo": 4,
+  "chapterTitle": "Baya Hamari Chidiya Rani! (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Baya Hamari Chidiya Rani! (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Baya Hamari Chidiya Rani! (Kavita) - kavita | padho, samjho aur abhyas karo."
+  },
+  {
+   "type": "p",
+   "text": "Baya (weaver bird) apna ghoensla (nest) banati hai."
+  },
+  {
+   "type": "p",
+   "text": "Baya ka ghoensla buna hua (woven) aur majboot (strong)."
+  },
+  {
+   "type": "p",
+   "text": "Chidiya ka mehnat - chonch se tinke uthana."
+  },
+  {
+   "type": "p",
+   "text": "Pakshiyon ka ghar aur hamari zimmedari."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: mehnat, kalaa aur paryavaran."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Baya",
+     "weaver bird"
+    ],
+    [
+     "Ghoensla",
+     "nest"
+    ],
+    [
+     "Majboot",
+     "strong"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Baya ka ghoensla kaisa hota hai?",
+    "Ghoensla banane me kya lagta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Nest sketch",
+   "text": "Ek ghoensla ka chitr banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "baya",
+    "chidiya",
+    "ghoensla",
+    "tinka"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Baya kis se ghoensla banati hai?",
+       "options": [
+        "tinke aur ghaas",
+        "mitti",
+        "patthar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Baya ka ghoensla kaisa?",
+       "options": [
+        "buna hua",
+        "kapde ka",
+        "miti ka"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Pakshiyon ka ghar kya kehlata hai?",
+       "a": "Ghoensla."
+      },
+      {
+       "q": "Ek pakshi ka naam likho.",
+       "a": "Baya, koyal, kabootar."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kavita ka saar 4 line me likho.",
+       "a": "Saar: Baya (weaver bird) apna ghoensla (nest) banati hai. Baya ka ghoensla buna hua (woven) aur majboot (strong)."
+      },
+      {
+       "q": "Baya ke ghoensla par 4 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ped par ghoensla dekho aur uska chitr banao.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: pakshiyon ke naam aur unke ghar likho."
+  }
+ ]
+}

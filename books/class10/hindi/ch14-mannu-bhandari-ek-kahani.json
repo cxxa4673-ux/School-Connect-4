@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 14,
+  "chapterTitle": "Mannu Bhandari - Ek Kahani Yah Bhi",
+  "level": "secondary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Mannu Bhandari - Ek Kahani Yah Bhi",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mannu Bhandari - Ek Kahani Yah Bhi - kahani | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Mannu Bhandari ki kahani - stri ke anubhav."
+  },
+  {
+   "type": "p",
+   "text": "Vivah aur parivar me nayi bahu ki sthiti."
+  },
+  {
+   "type": "p",
+   "text": "Stri ki asmita (identity) aur sapne."
+  },
+  {
+   "type": "p",
+   "text": "Samajik apekshaon (expectations) ka dabaav."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me satya aur narmi."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: stri-vimarsh, parivar aur samaj."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Asmita",
+     "identity"
+    ],
+    [
+     "Apeksha",
+     "expectation"
+    ],
+    [
+     "Dabaav",
+     "pressure"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kahani ka vishay kya hai?",
+    "Bahu ki sthiti kaisi thi?",
+    "Kahani ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Respect talk",
+   "text": "Ghar me sabki raay ka samman par 4 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mannu bhandari",
+    "stri",
+    "parivar",
+    "asmita"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Mannu Bhandari ki kahani - stri ke anubhav",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Vivah aur parivar me nayi bahu ki sthiti",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Mannu Bhandari ki kahani - stri ke anubhav. Vivah aur parivar me nayi bahu ki sthiti."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Mannu Bhandari ki kahani - stri ke anubhav. Vivah aur parivar me nayi bahu ki sthiti."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Mannu Bhandari ki kahani - stri ke anubhav. Vivah aur parivar me nayi bahu ki sthiti."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: stri-vimarsh wale prashn me aaj ke sandarbh bhi jodo."
+  }
+ ]
+}

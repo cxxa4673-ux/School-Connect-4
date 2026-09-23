@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Hindi",
+  "chapterNo": 4,
+  "chapterTitle": "Haridwar (Patra)",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Haridwar (Patra)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Haridwar (Patra) - patra | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Haridwar - Ganga tat par basa teerth sthal."
+  },
+  {
+   "type": "p",
+   "text": "Har ki Pauri, Ganga aarti aur snan ka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Kumbh mela aur teerthyatra."
+  },
+  {
+   "type": "p",
+   "text": "Patra (letter) ke roop me yatra ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Teerth sthal aur swachhata ka sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: teerth, sanskriti aur patra lekhan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Teerth",
+     "holy place"
+    ],
+    [
+     "Aarti",
+     "worship ritual"
+    ],
+    [
+     "Teerthyatra",
+     "pilgrimage"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Haridwar kahan hai?",
+    "Ganga aarti kaisi hoti hai?",
+    "Patra ki bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pilgrimage note",
+   "text": "Apni yatra ka patra-rup likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "haridwar",
+    "ganga",
+    "teerth",
+    "patra"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Haridwar - Ganga tat par basa teerth sthal",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Har ki Pauri, Ganga aarti aur snan ka mahatva",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Haridwar - Ganga tat par basa teerth sthal. Har ki Pauri, Ganga aarti aur snan ka mahatva."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Haridwar - Ganga tat par basa teerth sthal. Har ki Pauri, Ganga aarti aur snan ka mahatva."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Haridwar - Ganga tat par basa teerth sthal. Har ki Pauri, Ganga aarti aur snan ka mahatva."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: patra me sthaan, samay aur anubhav likho."
+  }
+ ]
+}

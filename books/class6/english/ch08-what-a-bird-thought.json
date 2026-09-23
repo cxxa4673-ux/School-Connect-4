@@ -1,0 +1,169 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 8,
+  "chapterTitle": "What a Bird Thought",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "What a Bird Thought",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 3 - Nurturing Nature"
+  },
+  {
+   "type": "lead",
+   "text": "Kavita - chhoti chidiya ki soch."
+  },
+  {
+   "type": "p",
+   "text": "\"I lived first in a little house,\nAnd lived there very well.\""
+  },
+  {
+   "type": "p",
+   "text": "Chidiya apne ande se nikli - usne socha duniya ande jitni badi hai."
+  },
+  {
+   "type": "p",
+   "text": "Phir ghosla dekha - \"Duniya ghosle jitni hai.\" Phir ud kar aakash dekha - \"Arre, duniya bahut badi hai!\""
+  },
+  {
+   "type": "p",
+   "text": "Har baar uski soch badli - kyunki usne nayi cheez dekhi."
+  },
+  {
+   "type": "p",
+   "text": "Kavita ka saar: jaise-jaise hum dekhte hain, hamari samajh badhti hai."
+  },
+  {
+   "type": "p",
+   "text": "Padhai bhi aisi hi hai - jitna padho, utni duniya khulti hai."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-parrot-peacock.jpg",
+   "caption": "Tota aur mor - rangeen pakshi.",
+   "frac": 0.74
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavya shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "nest",
+     "ghosla"
+    ],
+    [
+     "sky",
+     "aakash"
+    ],
+    [
+     "discover",
+     "khojna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chidiya ne pehle kya dekha?",
+    "Uski soch kaise badli?",
+    "Kavita ka saar kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "New view",
+   "text": "Ek jagah se doosri jagah jaao aur 5 nayi cheezein dekho. Likho jo pehle nahi dikhti thi."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nest",
+    "sky",
+    "discover",
+    "learn"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chidiya pehle kahan thi?",
+       "options": [
+        "ande me",
+        "ghosle me",
+        "aakash me"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Usne kya socha?",
+       "options": [
+        "duniya bahut badi hai",
+        "duniya chhoti hai",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita ka saar?",
+       "options": [
+        "sekhne se duniya khulti hai",
+        "udna achha hai",
+        "ghosla sudharo"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Nest\" ka matlab likho.",
+       "a": "Ghosla."
+      },
+      {
+       "q": "Chidiya ne kitni baar apni soch badli? ",
+       "a": "Har nayi cheez dekhne par."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Nayi cheez seekhne se soch badalti hai\" - 5 line likho.",
+       "a": "Apne shabdon me likho: \"I lived first in a little house,\nAnd lived there very well.\" Chidiya apne ande se nikli - usne socha duniya ande jitni badi hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Seekhna hi duniya ko bada karta hai."
+  }
+ ]
+}

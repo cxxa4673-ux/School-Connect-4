@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 10,
+  "chapterTitle": "Vector Algebra",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Vector Algebra",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vector Algebra - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "p",
+   "text": "Sadish (vector) - magnitude aur disha dono; aadish (scalar) me sirf magnitude."
+  },
+  {
+   "type": "p",
+   "text": "Vectors ke prakar: shunya, ekank (unit), saman (equal), samrekhi (collinear)."
+  },
+  {
+   "type": "p",
+   "text": "Sadish ka jod (triangle aur parallelogram niyam)."
+  },
+  {
+   "type": "p",
+   "text": "Ghatak (components): a = a1 i + a2 j + a3 k."
+  },
+  {
+   "type": "p",
+   "text": "Disha-kosain (direction cosines) - l, m, n; l^2 + m^2 + n^2 = 1."
+  },
+  {
+   "type": "p",
+   "text": "Bindu gunan (dot product): a.b = |a||b| cos theta; kaam W = F.d."
+  },
+  {
+   "type": "p",
+   "text": "Cross gunan (a x b) = |a||b| sin theta n; area nikaalne me."
+  },
+  {
+   "type": "p",
+   "text": "Do vectors lambavat (perpendicular) ho to a.b = 0; samrekhi ho to a x b = 0."
+  },
+  {
+   "type": "p",
+   "text": "Sadish ka prayog: geometry (area, volume) aur physics (force, velocity)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gunan",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Dot",
+     "|a||b| cos theta"
+    ],
+    [
+     "Cross",
+     "|a||b| sin theta"
+    ],
+    [
+     "Unit vector",
+     "a/|a|"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dot aur cross me farak?",
+    "Perpendicular hone ka test?",
+    "Direction cosines ka gun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Vector walk",
+   "text": "Ghar se school tak ki disha aur doori ko vector banao (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vector algebra"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Perpendicular ho to?",
+       "options": [
+        "a.b = 0",
+        "a.b = 1",
+        "axb = 0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Unit vector?",
+       "options": [
+        "a/|a|",
+        "|a|a",
+        "a^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "l^2 + m^2 + n^2 = ?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cross product ka natija?",
+       "options": [
+        "vector",
+        "scalar",
+        "number"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dot product ka natija?",
+       "options": [
+        "scalar",
+        "vector",
+        "area"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Collinear vectors ka test.",
+       "a": "a = k b ya a x b = 0."
+      },
+      {
+       "q": "Work ka sutra vector me.",
+       "a": "W = F . d."
+      },
+      {
+       "q": "Direction cosines kya hain?",
+       "a": "Vector ke kon ke cosine."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "a = 2i + 3j, b = i - j - dot aur cross nikaalo.",
+       "a": "a.b = -1; a x b = -5k."
+      },
+      {
+       "q": "|a| nikaalo jab a = 3i + 4j.",
+       "a": "5."
+      },
+      {
+       "q": "Do vectors ka area (parallelogram) nikaalo.",
+       "a": "|a x b|."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek cricket ball ki chaal (speed + disha) ko vector me likho. 4 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: dot/cross ke numerical aur direction cosines - board me pakke."
+  }
+ ]
+}

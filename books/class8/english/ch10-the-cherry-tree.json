@@ -1,0 +1,171 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "English",
+  "chapterNo": 10,
+  "chapterTitle": "The Cherry Tree",
+  "level": "middle"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "The Cherry Tree",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 4 - Environment"
+  },
+  {
+   "type": "p",
+   "text": "Rakesh ke ghar ke aangan me ek chhoti cherry ki guthli (seed) giri thi - usne use hata diya."
+  },
+  {
+   "type": "p",
+   "text": "Kuch din baad wahan ek chhota paudha nikla - titli (butterfly) uspar baithi, aur usne use hataane ka irada badal diya."
+  },
+  {
+   "type": "p",
+   "text": "Baap ne kaha - \"Yeh cherry ka paudha hai. Iski dekh-bhal kar, ek din yeh phool dega.\""
+  },
+  {
+   "type": "p",
+   "text": "Rakesh roz paani deta, kanta (thorns) hataata, aur uske paas apne school ki baatein karta."
+  },
+  {
+   "type": "p",
+   "text": "Sardi me patte qurbaan (giri) hue; Rakesh roya. Baap ne kaha - \"Yeh marna nahi, aaram hai.\""
+  },
+  {
+   "type": "p",
+   "text": "Agle saal phool phoote - gulabi-gulabi. Rakesh ne kaha - \"Yeh phool meri mehnat ka sabse acha inaam hai.\""
+  },
+  {
+   "type": "p",
+   "text": "Aaj bhi wahi tree gaon me khada hai - sabak: sangharsh ke baad hi phool aate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "germinate",
+     "paudhe ka ugna"
+    ],
+    [
+     "bark",
+     "chhaal"
+    ],
+    [
+     "season",
+     "maunsam"
+    ],
+    [
+     "patience",
+     "sabar"
+    ]
+   ],
+   "widths": [
+    160,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rakesh paudhe ko kata kyun nahi?",
+    "Sardi me patte kyun gire?",
+    "Rakesh ne phool ko kya kaha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Plant a seed",
+   "text": "Ek guthli (rajma/chana) geele kapde me 4 din rakho. Roz dekho aur likho kya badla."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "seed",
+    "germinate",
+    "patience",
+    "sabak"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kis paudhe ki baat hai?",
+       "options": [
+        "cherry",
+        "aam",
+        "neem"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sardi me patte kyun gire?",
+       "options": [
+        "aaram ke liye",
+        "bimari se",
+        "kisi ne tode"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Agle saal kya hua?",
+       "options": [
+        "phool khile",
+        "ped sookha",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Patience\" ka matlab likho.",
+       "a": "Sabar."
+      },
+      {
+       "q": "Rakesh ne roz kya kiya?",
+       "a": "Paani diya, kante hataaye, baatein ki."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ped lagane ke 4 fayde likho.",
+       "a": "Saaya, oxygen, phal, mitti bachav."
+      },
+      {
+       "q": "\"Sangharsh ke baad phool\" - 5 line likho.",
+       "a": "Apne shabdon me likho: Rakesh ke ghar ke aangan me ek chhoti cherry ki guthli (seed) giri thi - usne use hata diya. Kuch din baad wahan ek chhota paudha nikla - titli (butterfly) uspar baithi, aur usne use hataane ka irada badal diya."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sabr aur seva se hi paudha bada hota hai."
+  }
+ ]
+}

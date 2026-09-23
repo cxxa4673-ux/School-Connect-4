@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 13,
+  "chapterTitle": "Power Sharing",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Power Sharing",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part C - Democratic Politics"
+  },
+  {
+   "type": "p",
+   "text": "Loktantra me satta baantni padti hai - warna ek samooh sab kuch apne paas rakh lega."
+  },
+  {
+   "type": "p",
+   "text": "Belgium me duniya ka sabse achha udaharan hai - vidhayika me Dutch aur French dono ki barabar bhaagidari."
+  },
+  {
+   "type": "p",
+   "text": "Sri Lanka me bahusankhyak (majority) ne Tamil ko nazarandaz kiya - aur yuddh ki sthiti bani."
+  },
+  {
+   "type": "p",
+   "text": "Power sharing ke prakar: vidhayika ke sthar par, sarkar ke angon me, samajik samoohon me aur raajnitik dalon me."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me union list, state list aur concurrent list - dono sarkaron ke paas adhikar."
+  },
+  {
+   "type": "p",
+   "text": "Panchayat raaj (73rd amendment) se gaon ko satta mili."
+  },
+  {
+   "type": "p",
+   "text": "Satta baantne se santulan, samman aur loktantra majboot hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Judge (nyaypalika) ki swatantrya bhi power sharing hi hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Desh",
+    "Vyavastha",
+    "Parinam"
+   ],
+   "rows": [
+    [
+     "Belgium",
+     "saman bhaagidari",
+     "shanti"
+    ],
+    [
+     "Sri Lanka",
+     "bahusankhyak raj",
+     "yuddh"
+    ],
+    [
+     "Bharat",
+     "sanghvad (federal)",
+     "ekta"
+    ]
+   ],
+   "widths": [
+    130,
+    170,
+    193
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Power sharing kya hai?",
+    "Belgium ka udaharan kyun achha hai?",
+    "Panchayat raaj se kya hua?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "School sharing",
+   "text": "Apne school me satta kaise batti hai - monitor, teacher, principal? Chart banao aur 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "power sharing",
+    "federalism",
+    "panchayat",
+    "samooh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Belgium me kitni bhashaein?",
+       "options": [
+        "Dutch aur French",
+        "sirf French",
+        "sirf English"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sri Lanka me kis ki satta?",
+       "options": [
+        "Sinhala bahusankhyak",
+        "Tamil",
+        "English"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Panchayat raaj ka amendment?",
+       "options": [
+        "73rd",
+        "42nd",
+        "44th"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Power sharing se?",
+       "options": [
+        "santulan",
+        "yuddh",
+        "pradushan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Power sharing ke 2 prakar likho.",
+       "a": "Vidhayika ke sthar par aur samajik samoohon me."
+      },
+      {
+       "q": "Concurrent list me kya aata hai?",
+       "a": "Dono sarkar ke saanjhe adhikar."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Belgium aur Sri Lanka ki tulna karo (6 line).",
+       "a": "Belgium me sharing se shanti; Sri Lanka me majortytarianism se yuddh."
+      },
+      {
+       "q": "Bharat me power sharing ke 4 udaharan likho.",
+       "a": "Federal, panchayat, alag dal, nyaypalika."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Belgium vs Sri Lanka - tulna wala sawaal zaroor aata hai."
+  }
+ ]
+}

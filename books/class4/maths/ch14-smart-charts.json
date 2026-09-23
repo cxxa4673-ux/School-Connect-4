@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "Mathematics",
+  "chapterNo": 14,
+  "chapterTitle": "Smart Charts",
+  "level": "primary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Smart Charts",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chart se ek nazar me pata chalta hai - kaun aage hai!"
+  },
+  {
+   "type": "p",
+   "text": "Aankde (data) ko table me likhne se turant samajh aata hai."
+  },
+  {
+   "type": "p",
+   "text": "Tally marks se ginti aasan hoti hai: 4 seedhi lakeerein, 5th tirchi (iiii/)."
+  },
+  {
+   "type": "p",
+   "text": "Bar chart me lambai se compare karte hain - sabse lambi patti sabse zyada."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pasandida phal",
+    "Bachche"
+   ],
+   "rows": [
+    [
+     "Aam",
+     "12"
+    ],
+    [
+     "Kela",
+     "8"
+    ],
+    [
+     "Seb",
+     "6"
+    ],
+    [
+     "Angoor",
+     "4"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kaun sa phal sabse zyada bachchon ko pasand hai?",
+    "Tally marks se ginti kyun aasan hai?",
+    "Chart ka faayda kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class chart",
+   "text": "Apni class se poochho - pasandida rang kaunsa hai? Table banao aur bar chart banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aankde (data)",
+    "chart",
+    "tally marks",
+    "compare"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sabse lambi bar kya batati hai?",
+       "options": [
+        "sabse zyada",
+        "sabse kam",
+        "barabar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tally me 5 kaise likhte hain?",
+       "options": [
+        "iiii/",
+        "iiiii",
+        "v"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Data ka matlab?",
+       "options": [
+        "jama ki hui jaankari",
+        "khel",
+        "kahani"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Table aur chart me kya farak hai?",
+       "a": "Table me number, chart me shakal me dikhate hain."
+      },
+      {
+       "q": "Survey kya hota hai?",
+       "a": "Logon se poochh kar jaankari jama karna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne 10 dost se unka pasandida khel poochho aur tally table banao.",
+       "a": "Apne shabdon me likho: Aankde (data) ko table me likhne se turant samajh aata hai. Tally marks se ginti aasan hoti hai: 4 seedhi lakeerein, 5th tirchi (iiii/)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chart banane se sach turant dikh jaata hai."
+  }
+ ]
+}

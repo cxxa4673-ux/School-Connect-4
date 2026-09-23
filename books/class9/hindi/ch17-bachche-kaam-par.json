@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 17,
+  "chapterTitle": "Bachche Kaam par ja Rahe Hain (Kavita)",
+  "level": "secondary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Bachche Kaam par ja Rahe Hain (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bachche Kaam par ja Rahe Hain (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Rajesh Joshi ki kavita - bachpan aur shram (labour)."
+  },
+  {
+   "type": "p",
+   "text": "Baal majdoori (child labour) ki samasya."
+  },
+  {
+   "type": "p",
+   "text": "Bachchon ke sapne aur unki majboori."
+  },
+  {
+   "type": "p",
+   "text": "Samaj aur sarkar ki zimmedari."
+  },
+  {
+   "type": "p",
+   "text": "Kavi ka vyang aur karuna."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bal adhikar, shiksha aur samajik chinta."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Shram",
+     "labour"
+    ],
+    [
+     "Majboori",
+     "helplessness"
+    ],
+    [
+     "Adhikar",
+     "right"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bachche kaam par kyun jate hain?",
+    "Kavi ki chintaa kya hai?",
+    "Iska hal kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rights list",
+   "text": "Bachchon ke 5 adhikar likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bachche",
+    "kaam",
+    "shiksha",
+    "adhikar"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Rajesh Joshi ki kavita - bachpan aur shram (labour)",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Baal majdoori (child labour) ki samasya",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Rajesh Joshi ki kavita - bachpan aur shram (labour). Baal majdoori (child labour) ki samasya."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Rajesh Joshi ki kavita - bachpan aur shram (labour). Baal majdoori (child labour) ki samasya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Rajesh Joshi ki kavita - bachpan aur shram (labour). Baal majdoori (child labour) ki samasya."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: samajik samasya wale answers me hal bhi likho."
+  }
+ ]
+}

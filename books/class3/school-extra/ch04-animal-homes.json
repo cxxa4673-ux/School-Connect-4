@@ -1,0 +1,166 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 4,
+  "chapterTitle": "Animal Homes",
+  "level": "primary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Animal Homes",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Animal Homes (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Har jaanvar ka apna ghar hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Sher-kutte biraa (den) me, chidiya ghoensle me."
+  },
+  {
+   "type": "p",
+   "text": "Machhli paani me, mendhak talab me."
+  },
+  {
+   "type": "p",
+   "text": "Chuha bil (hole) me rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Jaanvaron ke ghar ko kharab na karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jaanvar",
+    "Ghar"
+   ],
+   "rows": [
+    [
+     "Chidiya",
+     "ghoensla"
+    ],
+    [
+     "Sher",
+     "biraa"
+    ],
+    [
+     "Machhli",
+     "paani"
+    ],
+    [
+     "Chuha",
+     "bil"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chidiya ka ghar kya?",
+    "Machhli kahan rehti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Animal homes",
+   "text": "5 jaanvar aur unke ghar likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ghoensla",
+    "biraa",
+    "bil",
+    "talab"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Animal Homes ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Har jaanvar ka apna ghar hota hai",
+        "Ye baat paath me nahi aati",
+        "Iska Animal Homes se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Animal Homes ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Sher-kutte biraa (den) me, chidiya ghoensle me",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Animal Homes ke bare me ek line likho.",
+       "a": "Har jaanvar ka apna ghar hota hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: ghoensla"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Animal Homes par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 6,
+  "chapterTitle": "How Forces Affect Motion",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "How Forces Affect Motion",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bal, jadatva aur Newton ke teen niyam."
+  },
+  {
+   "type": "p",
+   "text": "Bal (force) dhakka ya khinchav hai - unit newton (N)."
+  },
+  {
+   "type": "p",
+   "text": "Newton ka pehla niyam (jadatva ka niyam): koi vastu apni avastha nahi badalti jab tak koi asantulit bal na lage."
+  },
+  {
+   "type": "p",
+   "text": "Newton ka doosra niyam: F = ma - bal se tvaran paida hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Newton ka teesra niyam: har kriya ki barabar aur viprit pratikriya hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Bal ke prakar: santulit (net bal 0) aur asantulit (net bal != 0)."
+  },
+  {
+   "type": "p",
+   "text": "Sanveg (momentum) p = mv; bal = sanveg me badlav / samay."
+  },
+  {
+   "type": "p",
+   "text": "Ghar me: rassi kheench, geeda dhakka, cycle ka brake - sab Newton ke niyam."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "2 kg vastu par 10 N bal lagta hai. Tvaran nikaalo.",
+   "text": "F = ma -> a = F/m = 10/2 = 5 m/s^2."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Niyam",
+    "Kahani",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Pehla",
+     "jadatva",
+     "bas ruk jaaye to hum aage jhukte hain"
+    ],
+    [
+     "Doosra",
+     "F = ma",
+     "bhaari geeda dhakna mushkil"
+    ],
+    [
+     "Teesra",
+     "action-reaction",
+     "nauka chhodne par peeche"
+    ]
+   ],
+   "widths": [
+    120,
+    130,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Newton ke teen niyam likho.",
+    "F = ma me har akshar ka matlab?",
+    "Santulit bal ka net bal kitna?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Inertia trick",
+   "text": "Ek glass ke oopar card aur uspar sikka rakho. Card ko tez jhatke se kheencho - sikka glass me gir jayega. Kyun?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bal",
+    "jadatva",
+    "Newton ke niyam",
+    "sanveg",
+    "tvaran"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bal ki unit?",
+       "options": [
+        "newton",
+        "joule",
+        "watt"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "F = ?",
+       "options": [
+        "ma",
+        "mv",
+        "m/a"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Teesra niyam kehta hai?",
+       "options": [
+        "action = reaction",
+        "F = ma",
+        "v = u + at"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanveg ka formula?",
+       "options": [
+        "mv",
+        "ma",
+        "mgh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bas achanak ruk jaaye to hum?",
+       "options": [
+        "aage jhukte hain",
+        "peeche",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "5 kg vastu par 20 N bal - tvaran?",
+       "a": "4 m/s^2."
+      },
+      {
+       "q": "Rocket kyun upar jaata hai?",
+       "a": "Gas neeche ki taraf nikalta hai - pratikriya me rocket upar."
+      },
+      {
+       "q": "Santulit bal ka udaharan do.",
+       "a": "Rassi kheench (tug of war) barabar - koi nahi hila."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Newton ke 3 niyam udaharan ke saath likho.",
+       "a": "Jadatva (rukna/mudna), F = ma (geeda), action-reaction (nauka/rocket)."
+      },
+      {
+       "q": "Ek 1000 kg ki gadi 2 m/s^2 se tvarit karne ke liye kitna bal chahiye?",
+       "a": "F = ma = 2000 N."
+      },
+      {
+       "q": "Sanveg aur bal ka sambandh likho aur udaharan do.",
+       "a": "F = (mv - mu)/t; cricket me ball ko rokna - sanveg badla."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek bachcha deewar par zor lagata hai par hilta nahi. Kya bal laga? Haan/na aur kaaran.",
+       "a": "Haan bal laga, par deewar ka pratikriya bal bhi lagta hai - net bal 0."
+      },
+      {
+       "q": "Kyun helmet pehanna zaroori hai? Newton ke niyam se samjhao.",
+       "a": "Achanak rukne par jadatva se sir aage jhukta hai; helmet samay badhakar bal kam karta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Newton ke 3 niyam - gati ke teen stambh."
+  }
+ ]
+}

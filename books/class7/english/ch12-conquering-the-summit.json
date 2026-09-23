@@ -1,0 +1,138 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "English",
+  "chapterNo": 12,
+  "chapterTitle": "Conquering the Summit (Unit 4)",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Conquering the Summit (Unit 4)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Pahad ki choti par - mehnat, tapasya aur team spirit!"
+  },
+  {
+   "type": "p",
+   "text": "Tenzing Norgay was born in a mountain village near Everest. He carried loads for climbers as a boy."
+  },
+  {
+   "type": "p",
+   "text": "He trained for years - climbing, carrying, and learning to read the mountain's weather."
+  },
+  {
+   "type": "p",
+   "text": "In 1953, he and Edmund Hillary set out with a big team. They climbed slowly, step by step, taking turns."
+  },
+  {
+   "type": "p",
+   "text": "Near the top, the snow was deep and the wind was cruel. They shared oxygen and kept each other going."
+  },
+  {
+   "type": "p",
+   "text": "On 29 May 1953 they reached the summit - the highest point on Earth."
+  },
+  {
+   "type": "p",
+   "text": "Tenzing said, \"We climbed together. The mountain taught us patience.\""
+  },
+  {
+   "type": "p",
+   "text": "Later he started a mountaineering institute so that young Indians could learn climbing."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tenzing bachpan me kya karte the?",
+    "Choti par kaise pahunche?",
+    "Unhone pahad se kya seekha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Climb your summit",
+   "text": "Apna ek \"summit\" chuno (jaise 10 km daud, ek kitaab, ek hunar). 4-step plan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "summit",
+    "patience",
+    "teamwork",
+    "training"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Tenzing and Hillary reached the summit on ___",
+       "options": [
+        "29 May 1953",
+        "15 August 1947",
+        "1 June 1960"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "As a boy Tenzing carried ___ for climbers.",
+       "options": [
+        "loads",
+        "ropes",
+        "tents"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "He said the mountain taught them ___",
+       "options": [
+        "patience",
+        "speed",
+        "silence"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why was teamwork important on Everest?",
+       "a": "They shared oxygen and helped each other climb step by step."
+      },
+      {
+       "q": "What did Tenzing do after climbing?",
+       "a": "Started a mountaineering institute."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 5 lines on what qualities a climber needs.",
+       "a": "Apne shabdon me likho: Tenzing Norgay was born in a mountain village near Everest. He carried loads for climbers as a boy. He trained for years - climbing, carrying, and learning to read the mountain's weather."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Badi choti bade kadam nahi, lagatar kadam maangti hai."
+  }
+ ]
+}

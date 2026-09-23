@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 8,
+  "chapterTitle": "Application of Integrals",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Application of Integrals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Application of Integrals - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "p",
+   "text": "Curve ke neeche ka kshetrafal (area) - integral se."
+  },
+  {
+   "type": "p",
+   "text": "X-axis ke upar ka area = int y dx."
+  },
+  {
+   "type": "p",
+   "text": "Do curves ke beech ka area = int (upper - lower) dx."
+  },
+  {
+   "type": "p",
+   "text": "Kshetrafal nikaalne ka tarika: graph banao, seemayein (limits) dhoondho."
+  },
+  {
+   "type": "p",
+   "text": "Simple curves: y = x^2, y^2 = 4ax, x^2 + y^2 = r^2 (circle), ellipse."
+  },
+  {
+   "type": "p",
+   "text": "Circle ka area integral se nikaalna (pi r^2 verify)."
+  },
+  {
+   "type": "p",
+   "text": "Parv (parabola) aur rekha ke beech ka area."
+  },
+  {
+   "type": "p",
+   "text": "Ellipse ka area = pi a b."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bhoomi (land) ka kshetrafal, design aur physics me."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakar",
+    "Kshetrafal"
+   ],
+   "rows": [
+    [
+     "Circle",
+     "pi r^2"
+    ],
+    [
+     "Ellipse",
+     "pi a b"
+    ],
+    [
+     "Do curve",
+     "int (y1 - y2) dx"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Area nikaalne ka tarika kya hai?",
+    "Ellipse ka area ka sutra?",
+    "Upper curve kaise chunein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Graph area",
+   "text": "Graph paper par y = x^2 0 se 2 tak banao aur squares gin kar area nikalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "application of integrals"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Circle ka area?",
+       "options": [
+        "pi r^2",
+        "2 pi r",
+        "pi r"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ellipse ka area?",
+       "options": [
+        "pi a b",
+        "2 pi ab",
+        "a b"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Do curves ke beech ka area?",
+       "options": [
+        "int (y1 - y2)",
+        "int y1 + y2",
+        "int y1 y2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "X-axis ke upar area?",
+       "options": [
+        "int y dx",
+        "int x dy",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Area ka unit?",
+       "options": [
+        "square units",
+        "units",
+        "cubic"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Limits kaise dhoondhein?",
+       "a": "Curves ke intersection se."
+      },
+      {
+       "q": "Circle ka area integral se likho.",
+       "a": "int -r se r sqrt(r^2 - x^2) dx = pi r^2."
+      },
+      {
+       "q": "Graph kyun zaroori hai?",
+       "a": "Sahi curve aur area pehchaan ne ke liye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "y = x^2 aur x = 2 ke beech x-axis ke saath area nikaalo.",
+       "a": "8/3 square units."
+      },
+      {
+       "q": "y = x^2 aur y = x ke beech ka area nikaalo.",
+       "a": "1/6 square units."
+      },
+      {
+       "q": "Ellipse x^2/9 + y^2/4 = 1 ka area nikaalo.",
+       "a": "pi x 3 x 2 = 6 pi."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne kamre ka area naapo - aayat aur varg me likho (5 line).",
+       "a": "Apne shabdon me likho: Curve ke neeche ka kshetrafal (area) - integral se. X-axis ke upar ka area = int y dx."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: graph banao aur limits likho - area wale sawaal me marks yahin milte hain."
+  }
+ ]
+}

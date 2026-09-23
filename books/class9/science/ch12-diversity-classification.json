@@ -1,0 +1,221 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 12,
+  "chapterTitle": "Patterns in Life: Diversity and Classification",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Patterns in Life: Diversity and Classification",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Duniya ke jeevon ka parichay - vargikaran ke kanoon."
+  },
+  {
+   "type": "p",
+   "text": "Jeev vividhta (biodiversity) ka matlab - duniya me jeevon ke prakar bahut zyada hain."
+  },
+  {
+   "type": "p",
+   "text": "Vargikaran (classification) se padhna aasan hota hai - saman gun wale ek saath."
+  },
+  {
+   "type": "p",
+   "text": "Aaj ka vargikaran: kingdom, phylum, class, order, family, genus, species."
+  },
+  {
+   "type": "p",
+   "text": "Paanch kingdom (Whittaker): Monera, Protista, Fungi, Plantae, Animalia."
+  },
+  {
+   "type": "p",
+   "text": "Paanch rajya ke udaharan: bacteria (Monera), Amoeba (Protista), mushroom (Fungi), paudhe (Plantae), jantu (Animalia)."
+  },
+  {
+   "type": "p",
+   "text": "Kul naamon ka tarika: do-naam paddhati (binomial nomenclature) - Homo sapiens, Mangifera indica."
+  },
+  {
+   "type": "p",
+   "text": "Sanrakshan (conservation): forest, wildlife sanctuary, national park aur biosphere reserve - jeev vividhta bachane ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Bharat duniya ke 17 \"mega-diverse\" deshon me shamil hai - isliye sanrakshan zaroori."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kingdom",
+    "Udaharan",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Monera",
+     "bacteria",
+     "nucleus nahi"
+    ],
+    [
+     "Protista",
+     "Amoeba",
+     "ek cell"
+    ],
+    [
+     "Fungi",
+     "mushroom",
+     "khud khana nahi banate"
+    ],
+    [
+     "Plantae",
+     "neem",
+     "photosynthesis"
+    ]
+   ],
+   "widths": [
+    150,
+    140,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vargikaran ke 5 starr likho.",
+    "Binomial nomenclature kya hai?",
+    "Biodiversity kyun zaroori hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Diversity walk",
+   "text": "Apne aas-paas 20 jeev (paudhe aur jantu) ki list banao aur unhe kingdom ke hisaab se alag karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vividhta",
+    "vargikaran",
+    "binomial",
+    "kingdom",
+    "sanrakshan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Nucleus kis kingdom me nahi?",
+       "options": [
+        "Monera",
+        "Protista",
+        "Fungi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mushroom kis kingdom me?",
+       "options": [
+        "Fungi",
+        "Plantae",
+        "Animalia"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Homo sapiens kya hai?",
+       "options": [
+        "do-naam paddhati",
+        "kingdom",
+        "family"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Biodiversity ka matlab?",
+       "options": [
+        "jeev vividhta",
+        "ek hi jeev",
+        "paryavaran"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanrakshan ka ek tarika?",
+       "options": [
+        "national park",
+        "jangal kaatna",
+        "shikar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Vargikaran ke 3 fayde likho.",
+       "a": "Padhna aasan, tulna aasan, samajh aasan."
+      },
+      {
+       "q": "Ek Protista ka udaharan do.",
+       "a": "Amoeba ya Euglena."
+      },
+      {
+       "q": "Binomial nomenclature ke do naam likho.",
+       "a": "Genus aur species."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paanch kingdom likho aur ek-ek udaharan do.",
+       "a": "Monera - bacteria; Protista - Amoeba; Fungi - mushroom; Plantae - neem; Animalia - manav."
+      },
+      {
+       "q": "Bharat ki jeev vividhta ke 5 karan likho.",
+       "a": "Alag jalvayu, pahad-maidan-samundar, jungle, nadiyaan, sanrakshit chetre."
+      },
+      {
+       "q": "Jeev vividhta bachane ke 5 tarike likho.",
+       "a": "Sanrakshit chetre, ped lagana, shikar par rok, prachar, pradushan kam."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek jeev 2 naam se jaana jaata hai - \"Mangifera indica\". Kaun sa jeev?",
+       "a": "Aam (mango)."
+      },
+      {
+       "q": "Kyun vargikaran ke bina jeev vigyan padhna mushkil hai - 4 line likho.",
+       "a": "Laakhon prajatiyaan hain; naam aur gun ke hisaab se baant kar padhna aasan hota hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Vividhta hi zindagi ki khoobsurti hai - bachao."
+  }
+ ]
+}

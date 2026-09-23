@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "Nelson Mandela: Long Walk to Freedom",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Nelson Mandela: Long Walk to Freedom",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Prose 2"
+  },
+  {
+   "type": "p",
+   "text": "10 May 1994 - Nelson Mandela ne South Africa ke pehle loktantrik (democratic) rashtrapati ke roop me shapath li."
+  },
+  {
+   "type": "p",
+   "text": "Samaroh me duniya ke 140 deshon ke neta aaye - \"rainbow gathering\" ban gayi."
+  },
+  {
+   "type": "p",
+   "text": "Mandela ko 27 saal jail me guzaar-ne pade - azaadi lene ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Jail me bhi usne virodh kiya - par apne logo ke saath samman se pesh aaya."
+  },
+  {
+   "type": "p",
+   "text": "Usne kaha - \"Freedom is indivisible\" - kisi ki azaadi chhinna to sabki azaadi khatre me hai."
+  },
+  {
+   "type": "p",
+   "text": "Apartheid (rang-bhed) kanoon ne kala logon ko adhikar se vaanchit rakha."
+  },
+  {
+   "type": "p",
+   "text": "Mandela ne seekha - sahsi (brave) wo nahi jo darrta nahi, balki wo jo darr ka samna karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Uska sandesh - nafrat se nafrat nahi miti; barabar (equality) se milegi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prashn",
+    "Mandela ka vichaar"
+   ],
+   "rows": [
+    [
+     "Azaadi",
+     "sabke liye hi azaadi"
+    ],
+    [
+     "Sahsi",
+     "darr ka samna karna"
+    ],
+    [
+     "Virodh",
+     "shanti aur samman ke saath"
+    ],
+    [
+     "Baandari",
+     "vishwas ki taakat"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mandela kitne saal jail me rahe?",
+    "\"Freedom is indivisible\" ka matlab kya hai?",
+    "Apartheid kya tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Freedom list",
+   "text": "Apni 5 azaadiyan likho (padhna, khelna, bolna) aur batao - kya sab bachchon ko yeh milti hain?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "apartheid",
+    "equality",
+    "freedom",
+    "bravery",
+    "rainbow gathering"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Mandela ka desh?",
+       "options": [
+        "South Africa",
+        "Zimbabwe",
+        "Kenya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shapath kab li?",
+       "options": [
+        "10 May 1994",
+        "1990",
+        "1996"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jail me kitne saal?",
+       "options": [
+        "27",
+        "17",
+        "37"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Apartheid ka matlab?",
+       "options": [
+        "rang-bhed",
+        "loktantra",
+        "vishwas"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Uski prerna kaun tha?",
+       "options": [
+        "sab azaadi ke sipahi",
+        "sirf parivar",
+        "sena"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Rainbow gathering kya thi?",
+       "a": "Duniya bhar ke netaon ka samaroh."
+      },
+      {
+       "q": "Mandela ki do sabse badi adhikar cheezein?",
+       "a": "Parivar aur desh ke log."
+      },
+      {
+       "q": "Sahsi ka Mandela ka matlab?",
+       "a": "Jeet ke liye darr ka samna karna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Mandela ke jeevan se seekh li gayi 3 baatein likho - 100 shabdon me.",
+       "a": "Samman, samanata, sahasi virodh."
+      },
+      {
+       "q": "\"Freedom is indivisible\" par anuchhed likho.",
+       "a": "Sabki azaadi judi hai; ek ki azaadi chhinni to sabki chhinni."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Kisi ek azaadi sipahi ka naam likho aur unka yogdan batao.",
+       "a": "Mahatma Gandhi, Subhash Chandra Bose, Bhagat Singh (India); Martin Luther King (USA)."
+      },
+      {
+       "q": "Loktantra me \"deshbhakti (patriotism)\" kya hai?",
+       "a": "Nafrat me kuchh nahi likha; desh ke saare logon ka vikas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: long walk to freedom ka mool bhav = equality aur samman."
+  }
+ ]
+}

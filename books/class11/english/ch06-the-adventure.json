@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 6,
+  "chapterTitle": "The Adventure",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "The Adventure",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Prose 6"
+  },
+  {
+   "type": "p",
+   "text": "Jayant Narlikar ki vigyan-katha (science fiction) - Professor Gaitonde ki kahani."
+  },
+  {
+   "type": "p",
+   "text": "Gaitonde ek itihaas ke vaigyanik hain - Mumbai se Pune jaate hue accident hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Hosh aane par wo ek aisi duniya me hain jahan itihaas alag hai - Maratha rajya vijay hua."
+  },
+  {
+   "type": "p",
+   "text": "Wahan ke log \"Bharat\" ka itihaas doosri tarah likhte hain - aur wo usme mahatvapurn hai."
+  },
+  {
+   "type": "p",
+   "text": "Gaitonde ko samajh aata hai - yeh parallel universe (samanantar duniya) hai."
+  },
+  {
+   "type": "p",
+   "text": "Theory: kai samanantar duniya ho sakti hain - kisi ek ghatna ke alag parinaam."
+  },
+  {
+   "type": "p",
+   "text": "Gaitonde wapas aa jaate hain par itihaas ke baare me sochte hain."
+  },
+  {
+   "type": "p",
+   "text": "Katha batati hai - vigyan, itihaas aur kalpana ka sangam."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bindu",
+    "Vivaran"
+   ],
+   "rows": [
+    [
+     "Lekhak",
+     "Jayant Narlikar"
+    ],
+    [
+     "Vishay",
+     "parallel universe"
+    ],
+    [
+     "Nayak",
+     "Professor Gaitonde"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Gaitonde kaun the?",
+    "Parallel universe kya hai?",
+    "Katha ka mool bhav?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "What if",
+   "text": "Ek \"kya hota agar...\" likho (jaise: agar koi aavishkar na hota) - 6 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the adventure"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhak kaun?",
+       "options": [
+        "Jayant Narlikar",
+        "Ruskin Bond",
+        "Nani Palkhivala"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaitonde kya the?",
+       "options": [
+        "vaigyanik",
+        "kheladi",
+        "chitrakar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "parallel universe",
+        "yuddh",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaitonde ko kahan hosh aaya?",
+       "options": [
+        "doosri duniya",
+        "ghar",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Katha ka prakar?",
+       "options": [
+        "science fiction",
+        "romance",
+        "hasya"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Parallel universe ka matlab?",
+       "a": "Samanantar duniya jahan ghatnayein alag hui hain."
+      },
+      {
+       "q": "Gaitonde ko kaun sa itihaas mila?",
+       "a": "Jahan Maratha rajya vijayi tha."
+      },
+      {
+       "q": "Narlikar ka yogdan?",
+       "a": "Vigyan-katha aur astrophysics."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Itihaas ek rekha nahi, kai sambhavnayein hain\" - 100 shabdon me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Vigyan-katha (science fiction) ka mahatva likho.",
+       "a": "Kalpana se vigyan ko nayi disha."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apni ek vigyan-katha (5 line) likho.",
+       "a": "Apne shabdon me likho: Jayant Narlikar ki vigyan-katha (science fiction) - Professor Gaitonde ki kahani. Gaitonde ek itihaas ke vaigyanik hain - Mumbai se Pune jaate hue accident hote hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: parallel universe aur Gaitonde ke anubhav - 5 mark me aata hai."
+  }
+ ]
+}

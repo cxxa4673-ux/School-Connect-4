@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "School Subjects",
+  "chapterNo": 3,
+  "chapterTitle": "Economics (Arthashastra)",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Economics (Arthashastra)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Economics (Arthashastra) - Class 11 me kya padhta hai, board/exam me kaise poochha jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Arthashastra - sadhano (resources) ka seemit hona aur chunav."
+  },
+  {
+   "type": "p",
+   "text": "Micro economics - vyakti, parivar aur firm ke faisle."
+  },
+  {
+   "type": "p",
+   "text": "Macro economics - desh ki kul aay, mehngai, rojgar."
+  },
+  {
+   "type": "p",
+   "text": "Mangi (demand) aur poori (supply) - keemat ka niyam."
+  },
+  {
+   "type": "p",
+   "text": "Santanulan (equilibrium) - jahan mangi = poori."
+  },
+  {
+   "type": "p",
+   "text": "Lachilapan (elasticity) - mangi keemat par kitni badalti hai."
+  },
+  {
+   "type": "p",
+   "text": "Laghutam (utility) - upbhokta ka santosh; diminishing utility ka niyam."
+  },
+  {
+   "type": "p",
+   "text": "Utpadan ke sadhan: bhoomi, shram, poonji, udyami."
+  },
+  {
+   "type": "p",
+   "text": "Aankde (data) aur statistics - Class 11 me sankhyiki bhi."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki arthavyavastha - krishi, udyog, seva."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Demand",
+     "kitna kharidenge"
+    ],
+    [
+     "Supply",
+     "kitna bechenge"
+    ],
+    [
+     "Elasticity",
+     "kitna badlega"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Micro aur macro me farak?",
+    "Demand ka niyam likho.",
+    "Elasticity kya batati hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Price survey",
+   "text": "Saptah me 3 sabzi ki keemat likho - pattern banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "economics (arthashastra)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Demand ka niyam?",
+       "options": [
+        "keemat badhe to mangi ghate",
+        "mangi badhe",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Equilibrium kab?",
+       "options": [
+        "demand = supply",
+        "demand > supply",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Macro kis ke bare me?",
+       "options": [
+        "desh ki kul aay",
+        "ek vyakti",
+        "ek firm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sadhano ka seemit hona?",
+       "options": [
+        "central problem",
+        "koi problem nahi",
+        "sirf ameeri"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Utility ka matlab?",
+       "options": [
+        "santosh",
+        "keemat",
+        "kharach"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Arthashastra ki 3 kendriya samashyayein likho.",
+       "a": "Kya, kaise, kiske liye utpadan."
+      },
+      {
+       "q": "Opportunity cost kya hai?",
+       "a": "Ek chunav chhodne ki keemat."
+      },
+      {
+       "q": "Statistics ka ek upyog.",
+       "a": "Aankde samajhna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Demand ke 3 nirdharak (determinants) likho.",
+       "a": "Keemat, aay, swad."
+      },
+      {
+       "q": "Sadhano ke aavantan (allocation) ka mudda samjhao (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Ek mahine ka pocket money ka budget banao aur bachat likho.",
+       "a": "Apne shabdon me likho: Arthashastra - sadhano (resources) ka seemit hona aur chunav. Micro economics - vyakti, parivar aur firm ke faisle."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Mandi me 3 sabzi ki keemat likho - kis din badli? 5 line.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Exam tip: definition + diagram + example - teen likhne par poore marks."
+  }
+ ]
+}

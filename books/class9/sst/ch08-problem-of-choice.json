@@ -1,0 +1,180 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 8,
+  "chapterTitle": "Building Blocks in Economics: The Problem of Choice",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Building Blocks in Economics: The Problem of Choice",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Zaroorat anant, srot simit - isliye chunna padta hai!"
+  },
+  {
+   "type": "p",
+   "text": "Arthashastra wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti."
+  },
+  {
+   "type": "p",
+   "text": "Avsar lagat (opportunity cost): ek cheez chunne par doosri chhodni padti hai - us chhode hue ka maan."
+  },
+  {
+   "type": "p",
+   "text": "Teen bade sawaal: kya utpadan karein? kaise utpadan karein? kiske liye utpadan karein?"
+  },
+  {
+   "type": "p",
+   "text": "Arthik vyavastha ke prakar: bazaar (market) vyavastha, kendriya niyojit (planned) aur mishrit (mixed) - Bharat mixed hai."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me mishrit vyavastha hai - sarkar aur niji kshetra dono kaam karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Sankalan (budget) se parivar apna paisa baantta hai - yahi chhota arthashastra hai."
+  },
+  {
+   "type": "p",
+   "text": "Kar (tax), subsidy aur yojnaon se sarkar samajik nyay laati hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sawaal",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Kya utpadan karein",
+     "gehoon ya karkhana"
+    ],
+    [
+     "Kaise utpadan karein",
+     "mashin ya mazdoor"
+    ],
+    [
+     "Kiske liye",
+     "sabke liye ya amiron ke liye"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Simit srot ka matlab kya hai?",
+    "Avsar lagat kya hai?",
+    "Bharat ki arthik vyavastha kaun si hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Spend wisely",
+   "text": "Maan lo tumhe 200 rupaye mile. 5 cheezein chuno aur likho ki kaun si chhodi aur kyun (opportunity cost)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "arthashastra",
+    "simit srot",
+    "avsar lagat",
+    "mishrit vyavastha"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Arthashastra ki jad?",
+       "options": [
+        "simit srot",
+        "paisa",
+        "kar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat ki vyavastha?",
+       "options": [
+        "mishrit",
+        "bazaar",
+        "niyojit"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chhodi hui cheez ka maan?",
+       "options": [
+        "avsar lagat",
+        "mirgi",
+        "subsidy"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kya utpadan karein - yeh?",
+       "options": [
+        "mukhya sawaal",
+        "gair-zaroori",
+        "kar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Subsidy kya hai?",
+       "a": "Sarkar ki madad (ghati daam par)."
+      },
+      {
+       "q": "Mixed economy ka matlab?",
+       "a": "Sarkar aur niji kshetra dono saath."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Teen mukhya arthik sawaal likho aur udaharan do.",
+       "a": "Kya-kaise-kiske liye utpadan."
+      },
+      {
+       "q": "Ek parivar ka budget banao (3000 rupaye) aur batao kya chhoda aur kyun.",
+       "a": "Apne shabdon me likho: Arthashastra wo vishay hai jo batata hai ki log simit srot se apni zarooratein kaise poori karte hain. Simit srot (scarcity) hi arthashastra ki jad hai - isliye har cheez nahi mil sakti."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chunav karna hi economics hai - kyunki srot simit hai."
+  }
+ ]
+}

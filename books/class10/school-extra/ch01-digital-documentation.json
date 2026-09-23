@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 1,
+  "chapterTitle": "IT 402: Digital Documentation (Advanced)",
+  "level": "secondary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "IT 402: Digital Documentation (Advanced)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "IT 402: Digital Documentation (Advanced) (Information Technology (IT 402)) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Document ko style aur template se professional banao."
+  },
+  {
+   "type": "p",
+   "text": "Table of contents, index aur footnote lagao."
+  },
+  {
+   "type": "p",
+   "text": "Mail merge se ek hi patra kai logon ko."
+  },
+  {
+   "type": "p",
+   "text": "Track changes aur comments se review."
+  },
+  {
+   "type": "p",
+   "text": "Document ko PDF me export karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Feature",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "TOC",
+     "suchi"
+    ],
+    [
+     "Mail merge",
+     "ek se anek"
+    ],
+    [
+     "Track changes",
+     "review"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mail merge ke fayde?",
+    "Template kya hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mail merge",
+   "text": "10 students ko ek hi patra banao mail merge se."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "template",
+    "mail merge",
+    "toc",
+    "export"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "IT 402: Digital Documentation (Advanced) ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Document ko style aur template se professional banao",
+        "Ye baat paath me nahi aati",
+        "Iska IT 402: Digital Documentation (Advanced) se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "IT 402: Digital Documentation (Advanced) ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Table of contents, index aur footnote lagao",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "IT 402: Digital Documentation (Advanced) ke bare me ek line likho.",
+       "a": "Document ko style aur template se professional banao"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: template"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "IT 402: Digital Documentation (Advanced) par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

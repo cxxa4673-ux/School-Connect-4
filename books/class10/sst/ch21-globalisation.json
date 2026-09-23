@@ -1,0 +1,177 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 21,
+  "chapterTitle": "Globalisation and the Indian Economy",
+  "level": "senior"
+ },
+ "chapterNo": 21,
+ "chapterTitle": "Globalisation and the Indian Economy",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part D - Economics"
+  },
+  {
+   "type": "p",
+   "text": "Globalisation matlab deshon ke beech vyapar aur nivesh ka judna - duniya ek bazaar ban gayi."
+  },
+  {
+   "type": "p",
+   "text": "MNC (multinational corporation) apna kaam kaee deshon me failati hai - sasta shram aur bazaar dhoondhkar."
+  },
+  {
+   "type": "p",
+   "text": "1991 me Bharat ne udarikaran (LPG - liberalisation, privatisation, globalisation) apnaya."
+  },
+  {
+   "type": "p",
+   "text": "Fayde: nayi technology, sasta saamaan, naye rozgaar, aur videshi nivesh."
+  },
+  {
+   "type": "p",
+   "text": "Nuksaan: chhote udyog par daba, kaam me asuraksha, aur saanskrtik prabhav."
+  },
+  {
+   "type": "p",
+   "text": "WTO deshon ke vyapar ke niyam banata hai - par amir deshon ka daba bhi hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me IT, pharma aur auto-parts ne global bazaar me jagah banayi."
+  },
+  {
+   "type": "p",
+   "text": "Santulan: vyapar kholo par local udyog aur mazdoor ki raksha karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Paksh",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Fayda",
+     "sasta mobile, IT jobs"
+    ],
+    [
+     "Nuksaan",
+     "chhote udyog band, asuraksha"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Globalisation kya hai?",
+    "MNC kya karti hai?",
+    "LPG ke 3 ang likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Global brand",
+   "text": "Apne ghar ke 5 videshi brand aur 5 bharatiya brand likho. Kaun sa behter lagta hai aur kyun?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "globalisation",
+    "MNC",
+    "WTO",
+    "LPG",
+    "nivesh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "MNC ka matlab?",
+       "options": [
+        "multinational",
+        "municipal",
+        "mandi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me udarikaran kab?",
+       "options": [
+        "1991",
+        "1950",
+        "2005"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "WTO kya karta hai?",
+       "options": [
+        "vyapar niyam",
+        "sena",
+        "chunav"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Globalisation ka fayda?",
+       "options": [
+        "nayi technology",
+        "karyak",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek MNC ka naam likho.",
+       "a": "Coca-Cola, Toyota, Infosys (bharatiya bhi)."
+      },
+      {
+       "q": "Local udyog ko kya khatra hai?",
+       "a": "Videshi saste maal se muqabla."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Globalisation ke 3 fayde aur 3 nuksaan likho.",
+       "a": "Nuksaan ka arth: chhote udyog band, asuraksha."
+      },
+      {
+       "q": "Bharat ko globalisation se kaise faayda uthana chahiye - 5 line.",
+       "a": "Skill, technology, export, local brand, mazdoor suraksha."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: globalisation ke fayde-nuksaan wala sawaal board me aata hai."
+  }
+ ]
+}

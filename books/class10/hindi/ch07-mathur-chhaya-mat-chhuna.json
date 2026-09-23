@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 7,
+  "chapterTitle": "Girija Kumar Mathur - Chhaya Mat Chhuna",
+  "level": "secondary"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Girija Kumar Mathur - Chhaya Mat Chhuna",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Girija Kumar Mathur - Chhaya Mat Chhuna - kavita | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Mathur ki kavita - chhaya ko chhune ki manahi."
+  },
+  {
+   "type": "p",
+   "text": "Smriti (memory) aur dukh ka sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Bhoot (past) ko pakadne ki koshish ka vyang."
+  },
+  {
+   "type": "p",
+   "text": "Aaj me jine ka sandesh."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me pratik aur gambhirta."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: smriti, jeevan darshan aur vyang."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Chhaya",
+     "shadow"
+    ],
+    [
+     "Smriti",
+     "memory"
+    ],
+    [
+     "Pratik",
+     "symbol"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chhaya ka kya pratik?",
+    "Kavi kya manahi karte hain?",
+    "Kavita ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Now habit",
+   "text": "Aaj ke 3 achhe kaam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chhaya",
+    "smriti",
+    "jeevan",
+    "vyang"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Mathur ki kavita - chhaya ko chhune ki manahi",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Smriti (memory) aur dukh ka sambandh",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Mathur ki kavita - chhaya ko chhune ki manahi. Smriti (memory) aur dukh ka sambandh."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Mathur ki kavita - chhaya ko chhune ki manahi. Smriti (memory) aur dukh ka sambandh."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Mathur ki kavita - chhaya ko chhune ki manahi. Smriti (memory) aur dukh ka sambandh."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: \"pratik\" aur \"sandesh\" wale prashn board me common hain."
+  }
+ ]
+}

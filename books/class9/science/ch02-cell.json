@@ -1,0 +1,213 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 2,
+  "chapterTitle": "Cell: The Building Block of Life",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Cell: The Building Block of Life",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Itni chhoti ki aankh se na dikhe - par poori zindagi isi se."
+  },
+  {
+   "type": "p",
+   "text": "Cell jeevan ki sabse chhoti ikai hai - sab jeev ek ya zyada cellon se bane hain."
+  },
+  {
+   "type": "p",
+   "text": "Cell theory: sab jeev cellon se bane hain; naya cell purane cell se hi banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Cell ke bhaag: cell membrane (chunavi parda), cytoplasm (jelly), nucleus (nirdesh kendra), mitochondria (oorja), ribosome (protein), vacuole (bhandar), chloroplast (paudhon me)."
+  },
+  {
+   "type": "p",
+   "text": "Prokaryotic cell me nucleus nahi hota (bacteria); eukaryotic cell me nucleus hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Paudha cell me cell wall aur chloroplast hote hain; jantu cell me nahi."
+  },
+  {
+   "type": "p",
+   "text": "Nucleus me chromosome hote hain jinme DNA hota hai - yahi gun aur nirdesh rakhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Cell ka aakar kaam ke hisaab se hota hai: nerve cell lamba, RBC gool, muscle cell stretchayman."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Kaam",
+    "Paudha/Jantu"
+   ],
+   "rows": [
+    [
+     "Cell membrane",
+     "andar-bahar niyantran",
+     "dono"
+    ],
+    [
+     "Mitochondria",
+     "oorja (ATP)",
+     "dono"
+    ],
+    [
+     "Chloroplast",
+     "photosynthesis",
+     "sirf paudha"
+    ],
+    [
+     "Cell wall",
+     "aakar aur raksha",
+     "sirf paudha"
+    ]
+   ],
+   "widths": [
+    160,
+    160,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Cell ke 4 bhaag likho.",
+    "Mitochondria ka kaam kya hai?",
+    "Paudha aur jantu cell me 2 farak likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Onion peel",
+   "text": "Pyaz ka chilka utaar kar slide par rakho (methyl blue ki ek boond) aur microscope me dekho. Cell wall aur nucleus dikhega."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "cell",
+    "nucleus",
+    "cytoplasm",
+    "mitochondria",
+    "chloroplast"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Nirdesh kendra?",
+       "options": [
+        "nucleus",
+        "cytoplasm",
+        "vacuole"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Oorja banta hai?",
+       "options": [
+        "mitochondria",
+        "ribosome",
+        "nucleus"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cell wall kahan?",
+       "options": [
+        "paudha cell",
+        "jantu cell",
+        "dono"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "DNA kahan hota hai?",
+       "options": [
+        "chromosome",
+        "cytoplasm",
+        "vacuole"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Prokaryotic cell me?",
+       "options": [
+        "nucleus nahi",
+        "dono",
+        "do nucleus"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Cell theory likho.",
+       "a": "Sab jeev cellon se bane hain aur naya cell purane se banta hai."
+      },
+      {
+       "q": "Ribosome kya banata hai?",
+       "a": "Protein."
+      },
+      {
+       "q": "Ek cell jiska aakar kaam se juda ho.",
+       "a": "Nerve cell - lamba signal bhejne ke liye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paudha cell ka labelled diagram banao aur 5 bhaag likho.",
+       "a": "Cell wall, cell membrane, cytoplasm, nucleus, chloroplast - labels ke saath."
+      },
+      {
+       "q": "Cell ke 5 bhaag aur unke kaam likho.",
+       "a": "Membrane - niyantran; cytoplasm - reactions; nucleus - nirdesh; mitochondria - oorja; vacuole - bhandar."
+      },
+      {
+       "q": "Kyun cell ko \"jeevan ki ikai\" kehte hain - 5 line likho.",
+       "a": "Kyunki jeevan ke sab kaam cell me hote hain - poshan, shwasan, vruddhi, janan."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek pathar aur ek patta - dono me cell hain? Kaaran likho.",
+       "a": "Patte me cell hain (jeevit); pathar nirjeev hai - usme cell nahi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Cell chhoti hai par poora kaam isi me hota hai."
+  }
+ ]
+}

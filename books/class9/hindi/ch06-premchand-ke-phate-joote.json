@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 6,
+  "chapterTitle": "Premchand ke Phate Joote (Vyang)",
+  "level": "secondary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Premchand ke Phate Joote (Vyang)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Premchand ke Phate Joote (Vyang) - vyang | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Harishankar Parsai ka vyang (satire) - \"phate joote\"."
+  },
+  {
+   "type": "p",
+   "text": "Premchand ki saadgi (simplicity) par tippani."
+  },
+  {
+   "type": "p",
+   "text": "Samaj me dikhawa (show off) ka vyang."
+  },
+  {
+   "type": "p",
+   "text": "Sahityakar ka jeevan aur samman."
+  },
+  {
+   "type": "p",
+   "text": "Vyang se samaj ki kamzoriyan ubharti hain."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: vyang, saadgi aur samajik drishti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Vyang",
+     "satire"
+    ],
+    [
+     "Saadgi",
+     "simplicity"
+    ],
+    [
+     "Dikhawa",
+     "show off"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Phate joote kis baat ka pratik?",
+    "Parsai ka vyang kis par?",
+    "Saadgi ka mahatva?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Simplicity",
+   "text": "Apni 3 cheezein likho jinse tumhe pyaar hai (purani)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vyang",
+    "parsai",
+    "saadgi",
+    "premchand"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Harishankar Parsai ka vyang (satire) - \"phate joote\"",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Premchand ki saadgi (simplicity) par tippani",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Harishankar Parsai ka vyang (satire) - \"phate joote\". Premchand ki saadgi (simplicity) par tippani."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Harishankar Parsai ka vyang (satire) - \"phate joote\". Premchand ki saadgi (simplicity) par tippani."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Harishankar Parsai ka vyang (satire) - \"phate joote\". Premchand ki saadgi (simplicity) par tippani."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: vyang wale answers me hasya aur seekh dono likho."
+  }
+ ]
+}

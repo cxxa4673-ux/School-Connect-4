@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Hindi",
+  "chapterNo": 12,
+  "chapterTitle": "Rachna: Patra, Anuchchhed aur Kahani Lekhan",
+  "level": "middle"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Rachna: Patra, Anuchchhed aur Kahani Lekhan",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rachna: Patra, Anuchchhed aur Kahani Lekhan - rachna | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Patra likhne ka format - aupcharik aur anaupcharik."
+  },
+  {
+   "type": "p",
+   "text": "Anuchchhed - bhumika, vishay, upasanghar."
+  },
+  {
+   "type": "p",
+   "text": "Kahani lekhan - patra, ghatna, ant aur seekh."
+  },
+  {
+   "type": "p",
+   "text": "Suchna (notice) aur nivedan (application)."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha shuddh aur vartani (spelling) sahi."
+  },
+  {
+   "type": "p",
+   "text": "Abhyas: 1 patra, 1 anuchchhed aur 1 kahani likho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Lekhan",
+    "Hissa"
+   ],
+   "rows": [
+    [
+     "Patra",
+     "pata, sambodhan, vishay"
+    ],
+    [
+     "Anuchchhed",
+     "bhumika, vishay, ant"
+    ],
+    [
+     "Kahani",
+     "patra, ghatna, seekh"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Patra ke kitne hisse?",
+    "Anuchchhed me kya likhna?",
+    "Kahani ka ant kaisa?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Letter writing",
+   "text": "Ek aupcharik patra likho aur sudhaar karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "patra",
+    "anuchchhed",
+    "kahani",
+    "vartani"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Patra me pehle kya likhte hain?",
+       "options": [
+        "pata aur sambodhan",
+        "ant",
+        "seekh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anuchchhed me ant me?",
+       "options": [
+        "upasanghar",
+        "pata",
+        "naam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Aupcharik patra kya hai?",
+       "a": "Adhikari ko likha patra."
+      },
+      {
+       "q": "Anuchchhed ka matlab likho.",
+       "a": "Ek vishay par gaddyaansh."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek patra likho (8 line).",
+       "a": "Patra ka arth: pata, sambodhan, vishay."
+      },
+      {
+       "q": "\"Paryavaran ki raksha\" par 8 line ka anuchchhed likho.",
+       "a": "Anuchchhed ka arth: bhumika, vishay, ant."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek chhoti kahani likho (8 line).",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: patra ke hisse aur format yaad karo - poore marks."
+  }
+ ]
+}

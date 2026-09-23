@@ -1,0 +1,30 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "English",
+  "tagline": "Poorvi 7 ke themes par apni writing - learning, humour, discovery, adventure aur bravehearts",
+  "level": "middle",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class7/english/ch01-day-the-river-spoke.json",
+  "/home/user/School-Connect-4/books/class7/english/ch02-try-again.json",
+  "/home/user/School-Connect-4/books/class7/english/ch03-three-days-to-see.json",
+  "/home/user/School-Connect-4/books/class7/english/ch04-dr-dolittle.json",
+  "/home/user/School-Connect-4/books/class7/english/ch05-a-funny-man.json",
+  "/home/user/School-Connect-4/books/class7/english/ch06-say-the-right-thing.json",
+  "/home/user/School-Connect-4/books/class7/english/ch07-brothers-invention.json",
+  "/home/user/School-Connect-4/books/class7/english/ch08-paper-boats.json",
+  "/home/user/School-Connect-4/books/class7/english/ch09-north-south-east-west.json",
+  "/home/user/School-Connect-4/books/class7/english/ch10-the-tunnel.json",
+  "/home/user/School-Connect-4/books/class7/english/ch11-travel.json",
+  "/home/user/School-Connect-4/books/class7/english/ch12-conquering-the-summit.json",
+  "/home/user/School-Connect-4/books/class7/english/ch13-homage-to-brave-soldiers.json",
+  "/home/user/School-Connect-4/books/class7/english/ch14-my-dear-soldiers.json",
+  "/home/user/School-Connect-4/books/class7/english/ch15-rani-abbakka.json"
+ ],
+ "coverArt": "books/assets/class1-english-cover.jpg",
+ "howToUse": "Pehle kahani/kavita padho, phir New words samjho, phir Socho-batao muh se karo. Abhyas me likhne ki practice hai; answer key chapter ke ant me hai."
+}

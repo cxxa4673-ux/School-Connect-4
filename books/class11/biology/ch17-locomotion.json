@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 17,
+  "chapterTitle": "Locomotion and Movement",
+  "level": "senior"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Locomotion and Movement",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Locomotion and Movement - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Gati (movement) - koshika, uttak aur ang ke sthar par; gaman (locomotion) - ek sthaan se doosre."
+  },
+  {
+   "type": "p",
+   "text": "Ashi (skeleton) - asthi (bone), upastiy (cartilage), ligaament aur tendon."
+  },
+  {
+   "type": "p",
+   "text": "Ashi ke 2 bhaag: akshiya (axial - khopdi, merudand, pasli) aur upangiya (appendicular - haath-paanv)."
+  },
+  {
+   "type": "p",
+   "text": "Asthi ke prakar: lambi, chhoti, chapati, aniyamit."
+  },
+  {
+   "type": "p",
+   "text": "Manspeshi (muscle) - striated (voluntary), smooth, cardiac."
+  },
+  {
+   "type": "p",
+   "text": "Muscle ke sankuchan (contraction) ka sliding filament theory - actin aur myosin."
+  },
+  {
+   "type": "p",
+   "text": "Jood (joints): hinj (hinge), goman (ball and socket), dhari (pivot) - aur unke examples."
+  },
+  {
+   "type": "p",
+   "text": "Asthi rog: osteoporosis (asthi kamzor), arthritis, gout."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jood",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Hinge",
+     "kuhni (elbow)"
+    ],
+    [
+     "Ball and socket",
+     "kandha (shoulder)"
+    ],
+    [
+     "Pivot",
+     "gardan"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Axial aur appendicular me farak?",
+    "Muscle contraction ka theory likho.",
+    "Jood ke prakar likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Joint count",
+   "text": "Apne haath ke jood gino aur naam likho (ungli, kalai, kuhni)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "locomotion and movement"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kuhni ka jood?",
+       "options": [
+        "hinge",
+        "pivot",
+        "ball and socket"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kul ashiyan kitni?",
+       "options": [
+        "206",
+        "106",
+        "306"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Muscle contraction me kaun?",
+       "options": [
+        "actin aur myosin",
+        "calcium aur iron",
+        "collagen"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Osteoporosis me?",
+       "options": [
+        "asthi khokhli",
+        "jood dard",
+        "manspeshi dard"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kandha ka jood?",
+       "options": [
+        "ball and socket",
+        "hinge",
+        "pivot"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ashi ke 2 bhaag likho.",
+       "a": "Axial aur appendicular skeleton."
+      },
+      {
+       "q": "Tendon aur ligament me farak.",
+       "a": "Tendon - manspeshi se haddi; ligament - haddi se haddi."
+      },
+      {
+       "q": "Smooth muscle kahan?",
+       "a": "Aant aur rakt-vahika me."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Manav ashi ke mukhya bhaag likho (6 line).",
+       "a": "Khopdi, merudand, pasli, haath, paanv, peedvi."
+      },
+      {
+       "q": "Muscle contraction ka sliding filament theory samjhao.",
+       "a": "Actin myosin par sarki, calcium se trigger."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne sharir ke 5 jood chhu kar batao aur naam likho.",
+       "a": "Apne shabdon me likho: Gati (movement) - koshika, uttak aur ang ke sthar par; gaman (locomotion) - ek sthaan se doosre. Ashi (skeleton) - asthi (bone), upastiy (cartilage), ligaament aur tendon."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: jood ke prakar aur asthi ki sankhya 206 - yaad rakho."
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 17,
+  "chapterTitle": "Physical Education: Team Games and Rules",
+  "level": "secondary"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Physical Education: Team Games and Rules",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Physical Education: Team Games and Rules (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Khel ke prakar - invasion, net, striking, target."
+  },
+  {
+   "type": "p",
+   "text": "Cricket, hockey, football ke main rules."
+  },
+  {
+   "type": "p",
+   "text": "Volleyball aur basketball me rotation aur scoring."
+  },
+  {
+   "type": "p",
+   "text": "Fair play aur sportsmanship."
+  },
+  {
+   "type": "p",
+   "text": "Umpire/referee ka samman karna."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Khel",
+    "Khiladi"
+   ],
+   "rows": [
+    [
+     "Football",
+     "11"
+    ],
+    [
+     "Basketball",
+     "5"
+    ],
+    [
+     "Volleyball",
+     "6"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Striking game ka udaharan?",
+    "Sportsmanship kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Make a court",
+   "text": "Ek khel ka court diagram banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "invasion",
+    "rotation",
+    "sportsmanship",
+    "scoring"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Physical Education: Team Games and Rules ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Khel ke prakar - invasion, net, striking, target",
+        "Ye baat paath me nahi aati",
+        "Iska Physical Education: Team Games and Rules se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Physical Education: Team Games and Rules ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Cricket, hockey, football ke main rules",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Physical Education: Team Games and Rules ke bare me ek line likho.",
+       "a": "Khel ke prakar - invasion, net, striking, target"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: invasion"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Physical Education: Team Games and Rules par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 3,
+  "chapterTitle": "Classification of Elements and Periodicity in Properties",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Classification of Elements and Periodicity in Properties",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Classification of Elements and Periodicity in Properties - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "p",
+   "text": "Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha."
+  },
+  {
+   "type": "p",
+   "text": "Modern aavart sarni (periodic table) parmanu kramank (atomic number) par - Moseley ke kaam se."
+  },
+  {
+   "type": "p",
+   "text": "Saata (periods) 7 aur samooh (groups) 18; p-block, s-block, d-block aur f-block me baant."
+  },
+  {
+   "type": "p",
+   "text": "Aavart gun (periodic properties): parmanu trijya, ayanan (ionisation) enthalpi, electron gain enthalpi, vidyut-rinata."
+  },
+  {
+   "type": "p",
+   "text": "Parmanu trijya: jaate-jaate (left se right) ghatti hai, niche badhti hai."
+  },
+  {
+   "type": "p",
+   "text": "Ayanan urja: jaate-jaate badhti, niche ghatti hai - helium sabse zyada."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut-rinata (electronegativity): fluorine sabse zyada (4.0)."
+  },
+  {
+   "type": "p",
+   "text": "Dhatu (metal), adhatu (non-metal) aur up-dhatu (metalloid) ke gun."
+  },
+  {
+   "type": "p",
+   "text": "Aavart pravrittiyaan: oksaid ki prakriti, hydride, aur hydroxide ki khasiyat."
+  },
+  {
+   "type": "p",
+   "text": "Anomaly (vilakshan vyaavhaar): d-block me trijya ka bada badlav nahi; lanthanide sanvahan (contraction)."
+  },
+  {
+   "type": "p",
+   "text": "Practical upyog: sulfur, chlorine, argon, aur metalloid silicon ke roop."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Gun",
+    "Left se right",
+    "Upar se neeche"
+   ],
+   "rows": [
+    [
+     "Parmanu trijya",
+     "ghatti",
+     "badhti"
+    ],
+    [
+     "Ayanan urja",
+     "badhti",
+     "ghatti"
+    ],
+    [
+     "Vidyut-rinata",
+     "badhti",
+     "ghatti"
+    ]
+   ],
+   "widths": [
+    180,
+    150,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mendeleev ke aavart niyam likho.",
+    "Parmanu trijya ka trend kya hai?",
+    "Metalloid ke 2 naam likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Periodic hunt",
+   "text": "Aavart sarni se 5 tatv chuno jo hamare jeevan me kaam aate hain - naam aur upyog likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "classification of elements and periodicity in properties"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Modern table kis par?",
+       "options": [
+        "parmanu kramank",
+        "bhaar",
+        "rang"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse zyada vidyut-rinata?",
+       "options": [
+        "fluorine",
+        "oxygen",
+        "sodium"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Group 18 me kaun?",
+       "options": [
+        "noble gas",
+        "dhatu",
+        "adhatu"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parmanu trijya niche?",
+       "options": [
+        "badhti",
+        "ghatti",
+        "sthir"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Silicon kaisa?",
+       "options": [
+        "metalloid",
+        "dhatu",
+        "adhatu"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ayanan urja ka matlab likho.",
+       "a": "Electron nikalne ke liye chahiye urja."
+      },
+      {
+       "q": "Noble gas ka ek gun likho.",
+       "a": "Bahut kam rasayanik kriya."
+      },
+      {
+       "q": "Lanthanide sanvahan kya hai?",
+       "a": "f-orbital ke kam parde (shielding) se trijya ka thoda ghatna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Parmanu trijya ka trend kyun hota hai - samjhao.",
+       "a": "Nucleus ka charge badhne se electron paas khinchta hai."
+      },
+      {
+       "q": "Kisi ek period ke 4 tatv likho aur unka dhatu/adhatu gun batao.",
+       "a": "Na (dhatu), Mg (dhatu), Al (dhatu), Si (metalloid), Cl (adhatu)."
+      },
+      {
+       "q": "Aavart sarni ka 2 upyog likho.",
+       "a": "Gun ka andaza, naye tatv ke gun."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Aavart sarni ki ek chhoti copy banao (3 period tak).",
+       "a": "Apne shabdon me likho: Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha. Modern aavart sarni (periodic table) parmanu kramank (atomic number) par - Moseley ke kaam se."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen trend (trijya, ayanan, vidyut-rinata) aur unke kaaran - pakke."
+  }
+ ]
+}

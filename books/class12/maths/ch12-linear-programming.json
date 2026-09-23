@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 12,
+  "chapterTitle": "Linear Programming",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Linear Programming",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Linear Programming - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "p",
+   "text": "Rekhik pranayan (linear programming) - sabse kam/sabse zyada ka ganit."
+  },
+  {
+   "type": "p",
+   "text": "Uddeshya falan (objective function) Z = ax + by - maximise/minimise."
+  },
+  {
+   "type": "p",
+   "text": "Badha (constraints) - x >= 0, y >= 0 aur anya shartein."
+  },
+  {
+   "type": "p",
+   "text": "Sambhavy kshetra (feasible region) - sabhi badhaone ka samanya hissa."
+  },
+  {
+   "type": "p",
+   "text": "Gun: sabse achha hal sambhavy kshetra ke kone (corner) par milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Hal karne ke kadam: badha likho, graph banao, konon ke nirdeshank dhoondho, Z nikaalo, chuno."
+  },
+  {
+   "type": "p",
+   "text": "Feasible aur infeasible kshetra me farak."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: kharch kam karna, labh badhana, aahaar ka plan."
+  },
+  {
+   "type": "p",
+   "text": "Rekhik pranayan ka itihaas - Dantzig ka simplex method."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Objective",
+     "Z jise best karna hai"
+    ],
+    [
+     "Constraints",
+     "shartein"
+    ],
+    [
+     "Feasible",
+     "sabhi shartein poori karne wala area"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Objective function kya hai?",
+    "Feasible region kaha milta hai?",
+    "Optimum kahan milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Budget plan",
+   "text": "Apne 100 rupaye ke pocket money ka plan banao - sabse zyada fayda kaise?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "linear programming"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Optimum solution kahan?",
+       "options": [
+        "corner points",
+        "beech me",
+        "bahar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Z = 3x + 2y kis prakar ki falan?",
+       "options": [
+        "objective",
+        "constraint",
+        "infeasible"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Feasible region kya hai?",
+       "options": [
+        "shartein poori karne wala kshetra",
+        "koi kshetra nahi",
+        "poora graph"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "x >= 0 ka matlab?",
+       "options": [
+        "pehla quadrant",
+        "doosra",
+        "teesra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "LP me badha kaise likhte hain?",
+       "options": [
+        "inequalities",
+        "equations",
+        "graph"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Corner point ka mahatva kyun?",
+       "a": "Sabse achha hal wahin milta hai."
+      },
+      {
+       "q": "Infeasible kya hai?",
+       "a": "Jahan koi sambhavy hal nahi."
+      },
+      {
+       "q": "LP ka ek upyog likho.",
+       "a": "Sabse kam kharch me khaana chunna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Z = 3x + 2y ko x + y <= 4, x, y >= 0 me maximise karo.",
+       "a": "Z = 12 at (4,0)."
+      },
+      {
+       "q": "Ek dukaan 2 vastuon par labh deti hai - LP banao aur hal karo.",
+       "a": "Apne shabdon me likho: Rekhik pranayan (linear programming) - sabse kam/sabse zyada ka ganit. Uddeshya falan (objective function) Z = ax + by - maximise/minimise."
+      },
+      {
+       "q": "Feasible region ke 3 konon par Z nikaalo - sabse bada chuno.",
+       "a": "Feasible ka arth: sabhi shartein poori karne wala area."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne mahine ka kharch (khana, travel) ka LP banao - kam kaise karein? 5 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: graph aur corner points - dono likhne par hi poore marks milte hain."
+  }
+ ]
+}

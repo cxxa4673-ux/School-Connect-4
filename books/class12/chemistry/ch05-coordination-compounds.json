@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 5,
+  "chapterTitle": "Coordination Compounds",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Coordination Compounds",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Coordination Compounds - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Sanyojan (coordination) compound - dhatu kendra aur ligand ke aas-paas."
+  },
+  {
+   "type": "p",
+   "text": "Ligand aur unke prakar: unidentate, bidentate, polydentate (EDTA)."
+  },
+  {
+   "type": "p",
+   "text": "Sanyojan sankhya (coordination number) - kendra ke aas-paas ligand ki sankhya."
+  },
+  {
+   "type": "p",
+   "text": "Werner ka siddhant - prathmik aur dvitiyak sanujji."
+  },
+  {
+   "type": "p",
+   "text": "Nomenclature (naamkaran) ke niyam - ligand pehle, phir metal, oxidation Roman me."
+  },
+  {
+   "type": "p",
+   "text": "IUPAC naam: [Cu(NH3)4]SO4 = tetraamminecopper(II) sulphate."
+  },
+  {
+   "type": "p",
+   "text": "Rang aur chumbakatva - crystal field theory (CFT) aur spectrochemical shreni."
+  },
+  {
+   "type": "p",
+   "text": "Isomerism: cis-trans, ionisation, ligand, coordination."
+  },
+  {
+   "type": "p",
+   "text": "Chelate (chelate) aur unka upyog: chlorophyll, haemoglobin, vitamin B12."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: dawa (cis-platin), photography, metal extraction aur hard water test."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ligand",
+    "Danta (teeth)"
+   ],
+   "rows": [
+    [
+     "NH3",
+     "1"
+    ],
+    [
+     "en",
+     "2"
+    ],
+    [
+     "EDTA",
+     "6"
+    ],
+    [
+     "Cl-",
+     "1"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ligand kya hai?",
+    "CFT kya samjhata hai?",
+    "Chelate ka udaharan?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Complex hunt",
+   "text": "Ghar/khana me 3 dhatu dhoondho - kaunse complex banate hain? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "coordination compounds"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "EDTA kitne dentate?",
+       "options": [
+        "6",
+        "2",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "[Cu(NH3)4]SO4 ka naam?",
+       "options": [
+        "tetraamminecopper(II) sulphate",
+        "copper ammine",
+        "ammine sulphate"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cis-platin ka upyog?",
+       "options": [
+        "cancer dawa",
+        "khaad",
+        "rang"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Haemoglobin me kaun sa metal?",
+       "options": [
+        "Fe",
+        "Cu",
+        "Mg"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bidentate ligand ka udaharan?",
+       "options": [
+        "en",
+        "NH3",
+        "Cl"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sanyojan sankhya kya hai?",
+       "a": "Kendra ke aas ligand ki sankhya."
+      },
+      {
+       "q": "Chlorophyll me kaun sa metal?",
+       "a": "Magnesium (Mg)."
+      },
+      {
+       "q": "CFT ka matlab likho.",
+       "a": "Crystal field theory - d-orbital ka vibhajan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "[Fe(CN)6]^4- ka IUPAC naam likho.",
+       "a": "Hexacyanoferrate(II)."
+      },
+      {
+       "q": "Cis-trans isomerism ka udaharan do.",
+       "a": "[Pt(NH3)2Cl2] cis aur trans."
+      },
+      {
+       "q": "Coordination compound ke 3 upyog likho.",
+       "a": "Dawa, hard water test, metal extraction."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Vitamin B12 me kaun sa metal - dhoondho aur likho (3 line).",
+       "a": "Cobalt (Co)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: IUPAC naamkaran aur CFT - dono board me mahatvapurn hain."
+  }
+ ]
+}

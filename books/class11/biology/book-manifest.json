@@ -1,0 +1,34 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "tagline": "Class 11 Biology - NCERT base par apni writing, tables, board tips aur answer key",
+  "level": "senior",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class11/biology/ch01-living-world.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch02-biological-classification.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch03-plant-kingdom.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch04-animal-kingdom.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch05-morphology-plants.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch06-anatomy-plants.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch07-animal-tissues.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch08-cell-unit.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch09-biomolecules.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch10-cell-cycle.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch11-photosynthesis.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch12-respiration-plants.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch13-plant-growth.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch14-breathing.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch15-body-fluids.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch16-excretion.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch17-locomotion.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch18-neural-control.json",
+  "/home/user/School-Connect-4/books/class11/biology/ch19-chemical-coordination.json"
+ ],
+ "coverArt": "books/assets/senior-science-lab.jpg",
+ "howToUse": "Har chapter me pehle concept padho, phir table yaad karo, phir \"Socho aur batao\" muh se karo. Diagram wale sawaalon ke liye khud aakar banao - board me diagram ka mark milta hai."
+}

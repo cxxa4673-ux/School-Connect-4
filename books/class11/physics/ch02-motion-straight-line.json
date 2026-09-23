@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 2,
+  "chapterTitle": "Motion in a Straight Line",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Motion in a Straight Line",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Motion in a Straight Line - concept + numerical, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle."
+  },
+  {
+   "type": "p",
+   "text": "Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector)."
+  },
+  {
+   "type": "p",
+   "text": "Chaal (speed) = duri / samay; veg (velocity) = visthapan / samay."
+  },
+  {
+   "type": "p",
+   "text": "Ausat veg = kul visthapan / kul samay; tatkalik (instantaneous) veg = chhote samay me veg."
+  },
+  {
+   "type": "p",
+   "text": "Tvaran (acceleration) = veg me badlav / samay. Yadi veg ghat rahi ho to tvaran rit (opposite) me hota hai (retardation)."
+  },
+  {
+   "type": "p",
+   "text": "Ek samaan tvaran ke samikaran: v = u + at; s = ut + (1/2)at^2; v^2 = u^2 + 2as."
+  },
+  {
+   "type": "p",
+   "text": "Swatantra patan (free fall): tvaran g (9.8 m/s^2) - niche ki taraf."
+  },
+  {
+   "type": "p",
+   "text": "Graaf: veg-samay graaf ki dhalan (slope) = tvaran; sthaan-samay graaf ki dhalan = veg; graaf ke neeche ka kshetrafal = duri."
+  },
+  {
+   "type": "p",
+   "text": "Vardhatmak dhalan (increasing slope) = tvaran; rit dhalan = mandan."
+  },
+  {
+   "type": "p",
+   "text": "Chaar graaf seekho: sthir veg (seedhi rekha), sthir tvaran (parabola), nirantar mandan, vaapas aana (do-disha yaatra)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samikaran",
+    "Kahan kaam aata hai"
+   ],
+   "rows": [
+    [
+     "v = u + at",
+     "veg nikaalna"
+    ],
+    [
+     "s = ut + 1/2 at^2",
+     "duri nikaalna"
+    ],
+    [
+     "v^2 = u^2 + 2as",
+     "jab samay na ho"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Duri aur visthapan me farak likho.",
+    "Sthir veg ka graaf kaisa hota hai?",
+    "Free fall me tvaran kitna hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Walking speed",
+   "text": "10 m ki doori chalo aur samay naapo. Apni ausat chaal m/s me nikaalo - 3 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "motion in a straight line"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Visthapan kaisa rashi?",
+       "options": [
+        "vector",
+        "scalar",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "v = u + at me a kya?",
+       "options": [
+        "tvaran",
+        "duri",
+        "samay"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Free fall me tvaran?",
+       "options": [
+        "9.8 m/s^2",
+        "0",
+        "19.6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Stheen (velocity-time) graaf ki dhalan?",
+       "options": [
+        "tvaran",
+        "veg",
+        "duri"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Graaf ke neeche ka kshetrafal?",
+       "options": [
+        "duri",
+        "tvaran",
+        "samay"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Visthapan 0 ho sakta hai jab duri na ho?",
+       "a": "Nahi - duri 0 ho to visthapan bhi 0."
+      },
+      {
+       "q": "Ausat veg ka sutra likho.",
+       "a": "Visthapan / samay."
+      },
+      {
+       "q": "Retardation kya hai?",
+       "a": "Veg ka ghatna - tvaran rit me."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek car 20 m/s se chalti hai aur 5 s me ruk jaati hai - mandan nikaalo.",
+       "a": "a = (0 - 20)/5 = -4 m/s^2 (mandan 4 m/s^2)."
+      },
+      {
+       "q": "Ek gend 20 m/s se upar uchhaali gayi - kitni unchai tak jaayegi? (g = 10 m/s^2)",
+       "a": "h = u^2/2g = 400/20 = 20 m."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Car ka veg-samay graaf banao jisme 0-5 s tvaran aur 5-10 s sthir veg ho.",
+       "a": "Apne shabdon me likho: Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle. Duri (distance) aur visthapan (displacement): duri poora rasta hai (scalar), visthapan seedha antar hai (vector)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen samikaran (v, s, v^2) aur graaf ki dhalan - har numerical me kaam aate hain."
+  }
+ ]
+}

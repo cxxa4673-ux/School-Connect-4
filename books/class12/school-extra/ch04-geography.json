@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 4,
+  "chapterTitle": "Geography (Bhugol)",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Geography (Bhugol)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Geography (Bhugol) - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "p",
+   "text": "Manav bhugol (human geography) - manav aur paryavaran ka sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya (population) - ghanatva, vitaran aur vriddhi."
+  },
+  {
+   "type": "p",
+   "text": "Pravasan (migration): push aur pull kaarak."
+  },
+  {
+   "type": "p",
+   "text": "Manav vikas (human development) - shiksha, swasthya, aay."
+  },
+  {
+   "type": "p",
+   "text": "Aarthik gatividhiyaan: prathmik (kheti), dvitiyak (udyog), tritiyak (seva)."
+  },
+  {
+   "type": "p",
+   "text": "Parivahan (transport) aur sanchar (communication) ke sadhan."
+  },
+  {
+   "type": "p",
+   "text": "Antarrashtriya vyapar (international trade) aur bazaar."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ke log - bhasha, dharm, jati ki vividhata."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me shaharikaran aur mahangai ke mudde."
+  },
+  {
+   "type": "p",
+   "text": "Nakshon (maps) se sankhyiki (data) padhna."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kshetra",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Primary",
+     "kheti, machhli"
+    ],
+    [
+     "Secondary",
+     "factory"
+    ],
+    [
+     "Tertiary",
+     "bank, hospital"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Push aur pull factor kya hain?",
+    "Prathmik aur dvitiyak gatividhi me farak?",
+    "Human development kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Population chart",
+   "text": "Apne mohalle ke 10 gharon ke log ginte karo - ghanatva nikalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "geography (bhugol)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Primary activity?",
+       "options": [
+        "kheti",
+        "factory",
+        "bank"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Push factor ka udaharan?",
+       "options": [
+        "gareebi",
+        "naukri",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Human development me?",
+       "options": [
+        "shiksha, swasthya, aay",
+        "sirf aay",
+        "sirf kheti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tertiary activity?",
+       "options": [
+        "seva",
+        "kheti",
+        "khanan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me bhashayein?",
+       "options": [
+        "anek",
+        "ek",
+        "do"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Population density ka matlab likho.",
+       "a": "Prati varg km me log."
+      },
+      {
+       "q": "Migration ke 2 prakar.",
+       "a": "Antarrashtriya aur antarraajya."
+      },
+      {
+       "q": "Trade ka matlab likho.",
+       "a": "Vastuon ka kharid-bikri deshon ke beech."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Push aur pull kaarako ke 4 udaharan likho.",
+       "a": "Apne shabdon me likho: Manav bhugol (human geography) - manav aur paryavaran ka sambandh. Jansankhya (population) - ghanatva, vitaran aur vriddhi."
+      },
+      {
+       "q": "Aarthik gatividhiyon ke 3 kshetra likho.",
+       "a": "Primary, secondary, tertiary."
+      },
+      {
+       "q": "Bharat ke shaharikaran ke 3 prabhav likho.",
+       "a": "Bheed, pollution, rojgar."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne shahar ka ek naksha banao - 5 jagah likho.",
+       "a": "Apne shabdon me likho: Manav bhugol (human geography) - manav aur paryavaran ka sambandh. Jansankhya (population) - ghanatva, vitaran aur vriddhi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: map aur data-based sawaal - dono practice karo."
+  }
+ ]
+}

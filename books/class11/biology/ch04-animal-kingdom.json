@@ -1,0 +1,203 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 4,
+  "chapterTitle": "Animal Kingdom",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Animal Kingdom",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Animal Kingdom - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Animal vargikaran ka aadhar: koshika ki sankhya, koshika-sthariya (tissue), shaariy (coelom), bhaag."
+  },
+  {
+   "type": "p",
+   "text": "Porifera (sponge) se lekar Chordata tak kram me vargikaran."
+  },
+  {
+   "type": "p",
+   "text": "Coelenterata (jellyfish), Ctenophora, Platyhelminthes (flatworm), Aschelminthes (roundworm)."
+  },
+  {
+   "type": "p",
+   "text": "Annelida (kainchua), Arthropoda (sabse bada sangh - keede, makkhi), Mollusca (snaayil), Echinodermata (starfish)."
+  },
+  {
+   "type": "p",
+   "text": "Hemichordata, Chordata: Protochordata, Vertebrata (machhli, mendhak, sarisrap, pakshi, stanapayi)."
+  },
+  {
+   "type": "p",
+   "text": "Vertebrata ke 5 varga: Pisces, Amphibia, Reptilia, Aves, Mammalia."
+  },
+  {
+   "type": "p",
+   "text": "Symmetry (kram-rachana), khokhle (body cavity) aur bhaag (segments) ke naam sahi likho."
+  },
+  {
+   "type": "p",
+   "text": "Animal kingdom ka manav jeevan me mahatva (khaana, dawa, paryavaran)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sangh",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Arthropoda",
+     "keede, makkhi, jhinga"
+    ],
+    [
+     "Annelida",
+     "kainchua"
+    ],
+    [
+     "Mollusca",
+     "snaayil, octopus"
+    ],
+    [
+     "Chordata",
+     "machhli, pakshi, manushya"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Arthropoda sabse bada sangh kyun?",
+    "Vertebrata ke 5 varga likho.",
+    "Coelom kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Animal chart",
+   "text": "Kisi ek sangh ka chhota chart banao - 5 jaanwar aur unke gun."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "animal kingdom"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kainchua kis sangh me?",
+       "options": [
+        "Annelida",
+        "Mollusca",
+        "Arthropoda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Starfish kis sangh me?",
+       "options": [
+        "Echinodermata",
+        "Mollusca",
+        "Annelida"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse bada animal sangh?",
+       "options": [
+        "Arthropoda",
+        "Mollusca",
+        "Chordata"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Manushya kis varga me?",
+       "options": [
+        "Mammalia",
+        "Aves",
+        "Reptilia"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sponge kis sangh me?",
+       "options": [
+        "Porifera",
+        "Coelenterata",
+        "Annelida"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Vertebrata ke 5 varga likho.",
+       "a": "Pisces, Amphibia, Reptilia, Aves, Mammalia."
+      },
+      {
+       "q": "Coelom kya hai?",
+       "a": "Shareer ke andar ki khokhli jagah."
+      },
+      {
+       "q": "Arthropoda ke 2 gun likho.",
+       "a": "Jude hue pair (jointed legs), kitin kavach."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Animal kingdom ke vargikaran ka aadhar 5 bindu me likho.",
+       "a": "Koshika, tissue, coelom, symmetry, bhaag."
+      },
+      {
+       "q": "Machhli, mendhak, sarisrap, pakshi aur stanapayi me 5 farak likho.",
+       "a": "Shaans, tva, ank (eggs), hriday kaksh, tanap."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne kshetra ke 5 jaanwar likho aur unka sangh batao.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Arthropods/Annelida/Mollusca/Chordata ke udaharan - yaad rakho."
+  }
+ ]
+}

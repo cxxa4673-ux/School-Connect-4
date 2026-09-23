@@ -1,0 +1,184 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 6,
+  "chapterTitle": "Democracy",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Democracy",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Janata ka raj - loktantra ke arth aur adhaar!"
+  },
+  {
+   "type": "p",
+   "text": "Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Khaas baatein: janata ki bhaagidari, samanata, swatantrata, niyam ka shasan aur jawabdehi."
+  },
+  {
+   "type": "p",
+   "text": "Prakar: pratykch (direct - Switzerland me kuch) aur apratyakch (representative - Bharat)."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ki loktantra ki jadein: prachin sabha (Vaishali), Buddha aur Jain vichar, panchayat parampara."
+  },
+  {
+   "type": "p",
+   "text": "Samvidhan (1950) ne saman matadhikar, mool adhikaar aur swatantra chunav diye."
+  },
+  {
+   "type": "p",
+   "text": "Chunav, dal (party), swatantra nyaypalika aur swatantra media - yeh char stambh hain."
+  },
+  {
+   "type": "p",
+   "text": "Loktantra ki chunautiyaan: amiri-garibi ka antar, bhedbhav, bhrashtachar, aur fake news."
+  },
+  {
+   "type": "p",
+   "text": "Loktantra sudharta hai jab nagrik jagne - vote, sawaal aur samman ke saath."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Stambh",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Chunav",
+     "pratinidhi chunna"
+    ],
+    [
+     "Dal",
+     "vichaar aur ummedwar"
+    ],
+    [
+     "Adalat",
+     "insaaf"
+    ],
+    [
+     "Media",
+     "jaankari aur nigrani"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Loktantra ke 3 gun likho.",
+    "Direct aur representative loktantra me farak likho.",
+    "Loktantra ke 4 stambh likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class democracy",
+   "text": "Class ka \"mantri mandal\" chuno - 5 minatr, ek chunav, aur 3 kaam tay karo. Saptah bhar kaam karo aur jaancho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "loktantra",
+    "matadhikar",
+    "pratinidhi",
+    "samvidhan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bharat me loktantra kab shuru?",
+       "options": [
+        "1950",
+        "1947",
+        "1935"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Direct democracy ka udaharan?",
+       "options": [
+        "Switzerland",
+        "Bharat",
+        "China"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Loktantra ka 4th stambh?",
+       "options": [
+        "media",
+        "police",
+        "fauj"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vaishali kis liye prasiddh?",
+       "options": [
+        "sabha",
+        "kila",
+        "mandir"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Election Commission ka kaam likho.",
+       "a": "Chunav karana aur unhe nishpaksh rakhna."
+      },
+      {
+       "q": "Loktantra me jawabdehi kyun zaroori?",
+       "a": "Isse sarkar janta ke prati jawaabdeh rehti hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Loktantra aur gair-loktantra me 5 farak likho.",
+       "a": "Apne shabdon me likho: Loktantra (democracy) me shasan janta ke chune hue pratinidhi karte hain. Khaas baatein: janata ki bhaagidari, samanata, swatantrata, niyam ka shasan aur jawabdehi."
+      },
+      {
+       "q": "Loktantra ki 4 chunautiyaan likho aur unka samadhan batao.",
+       "a": "Bhedbhav - shiksha; bhrashtachar - jaankari; garibi - yojana; fake news - sahi jaankari."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Loktantra janta ki bhaagidari se hi zinda rehti hai."
+  }
+ ]
+}

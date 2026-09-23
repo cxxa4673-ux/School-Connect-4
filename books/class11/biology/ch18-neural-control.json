@@ -1,0 +1,203 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 18,
+  "chapterTitle": "Neural Control and Coordination",
+  "level": "senior"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Neural Control and Coordination",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Neural Control and Coordination - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Tantrika tantra (nervous system) - sandesh bhejna aur niyantran."
+  },
+  {
+   "type": "p",
+   "text": "Neuron ki banaavat: koshika kaya, dendrite, axon, myelin sheath, synapse."
+  },
+  {
+   "type": "p",
+   "text": "Tantrika tantra ke bhaag: kendra (brain + spinal cord) aur periferi."
+  },
+  {
+   "type": "p",
+   "text": "Mastishk (brain) ke bhaag: cerebrum (sochna), cerebellum (santulan), medulla (shaans), thalamus, hypothalamus."
+  },
+  {
+   "type": "p",
+   "text": "Mastishk ke 3 aavran (meninges) aur CSF - raksha."
+  },
+  {
+   "type": "p",
+   "text": "Rsaa (reflex action) aur reflex arc - turant kriya spine se."
+  },
+  {
+   "type": "p",
+   "text": "Sandesh ka parivahan: vidyut-sanket (electrical) aur rasayanik (neurotransmitter)."
+  },
+  {
+   "type": "p",
+   "text": "Snaayu (nerve) ke prakar: sensory, motor aur mixed - aur autonomic (sympathetic/parasympathetic)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaag",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Cerebrum",
+     "soch aur ichchha"
+    ],
+    [
+     "Cerebellum",
+     "santulan"
+    ],
+    [
+     "Medulla",
+     "shaans aur hriday"
+    ],
+    [
+     "Hypothalamus",
+     "bhookh aur taap"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Neuron ke bhaag likho.",
+    "Reflex action kya hai?",
+    "Cerebellum ka kaam?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Reflex test",
+   "text": "Halke se hath hatheli par chhu kar dekho - ungliyan apne aap mudi? 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "neural control and coordination"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Santulan ka kendra?",
+       "options": [
+        "cerebellum",
+        "cerebrum",
+        "medulla"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shaans ka niyantran?",
+       "options": [
+        "medulla",
+        "thalamus",
+        "cerebrum"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Neuron ka lamha (long) bhaag?",
+       "options": [
+        "axon",
+        "dendrite",
+        "kaya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Reflex action kahan se?",
+       "options": [
+        "spinal cord",
+        "cerebrum",
+        "cerebellum"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "CSF ka kaam?",
+       "options": [
+        "shock se raksha",
+        "shaans",
+        "pachan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Nervous system ke 2 bhaag likho.",
+       "a": "Central aur peripheral."
+      },
+      {
+       "q": "Neurotransmitter kya hai?",
+       "a": "Rasayan jo synapse par sandesh pahunchata hai."
+      },
+      {
+       "q": "Sympathetic aur parasympathetic me farak.",
+       "a": "Emergency aur aaram ke liye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Mastishk ke bhaag aur unke kaam likho (6 line).",
+       "a": "Cerebrum, cerebellum, medulla, thalamus."
+      },
+      {
+       "q": "Reflex arc ka varnan karo.",
+       "a": "Receptor, sensory neuron, spinal cord, motor neuron, effector."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Andhere se akele nikalna - kis ang ne kaam kiya? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: mastishk ke bhaag aur reflex arc - diagram ke saath yaad karo."
+  }
+ ]
+}

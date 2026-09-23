@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Relations and Functions",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Relations and Functions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Relations and Functions - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Kaartiy gunan (cartesian product) A x B = sab kram-sahit jode (a, b)."
+  },
+  {
+   "type": "p",
+   "text": "Sambandh (relation) A x B ka upasamooh hai - R = {(a, b) : niyam}."
+  },
+  {
+   "type": "p",
+   "text": "Sambandh ke prakar: svararthi (reflexive), sammit (symmetric), sankraman (transitive) - teenon ho to tulyata (equivalence)."
+  },
+  {
+   "type": "p",
+   "text": "Phalan (function) ek vishesh sambandh - har x ke liye keval ek y."
+  },
+  {
+   "type": "p",
+   "text": "Phalan ke prakar: ekek (one-one) aur aneko (onto)."
+  },
+  {
+   "type": "p",
+   "text": "Praant (domain) = x ke sambhav maan; parisr (range) = y ke prapt maan."
+  },
+  {
+   "type": "p",
+   "text": "Nitya (constant), tul (identity), bahupad (polynomial), parimey aur vargmul phalan."
+  },
+  {
+   "type": "p",
+   "text": "Sankshep (composite) phalan: (f o g)(x) = f(g(x))."
+  },
+  {
+   "type": "p",
+   "text": "Ulta (inverse) phalan: f^-1 tabhi jab f ekek aur onto ho."
+  },
+  {
+   "type": "p",
+   "text": "Phalan ke graaf aur unke aakar (parabola, rekha, vritt) pehchaano."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bhaav (rate) ka sambandh, kharch aur aay, fasal aur paani."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sambandh ka prakar",
+    "Shart"
+   ],
+   "rows": [
+    [
+     "Svararthi (reflexive)",
+     "(a, a)  in  R"
+    ],
+    [
+     "Sammit (symmetric)",
+     "(a, b)  in  R to (b, a)  in  R"
+    ],
+    [
+     "Sankraman (transitive)",
+     "(a, b), (b, c)  in  R to (a, c)  in  R"
+    ]
+   ],
+   "widths": [
+    220,
+    263
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Function kya hai?",
+    "One-one aur onto me farak?",
+    "Inverse function kab milta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Relation hunt",
+   "text": "Apne parivar ke naam lo aur \"bhai-behen\" ka sambandh likho. Kya yeh sankraman hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "relations and functions"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "R = {(1,2),(2,3)} kis prakar?",
+       "options": [
+        "sankraman",
+        "svararthi",
+        "sammit"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "f(x) = x^2 ka praant (real)?",
+       "options": [
+        "sab real",
+        "sirf dhanatmak",
+        "sirf 0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "(f o g)(x) = ?",
+       "options": [
+        "f(g(x))",
+        "g(f(x))",
+        "f(x) g(x)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ekek phalan me har y ke liye?",
+       "options": [
+        "max ek x",
+        "do x",
+        "koi x nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Identity phalan?",
+       "options": [
+        "f(x) = x",
+        "f(x) = 1",
+        "f(x) = 0"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Domain aur range me farak likho.",
+       "a": "Domain = input, range = output."
+      },
+      {
+       "q": "A x B me kitne jode jab n(A) = 3, n(B) = 2?",
+       "a": "6 jode."
+      },
+      {
+       "q": "Tulyata sambandh ke liye kaunse 3 gun chahiye?",
+       "a": "Reflexive, symmetric, transitive."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "f(x) = 2x + 1 aur g(x) = x^2 ho to (f o g)(2) aur (g o f)(2) nikaalo.",
+       "a": "f(g(2)) = f(4) = 9; g(f(2)) = g(5) = 25."
+      },
+      {
+       "q": "Batao ki f(x) = 3x - 4 ekek aur onto hai (R se R me) - inverse bhi nikaalo.",
+       "a": "f^-1(y) = (y + 4)/3."
+      },
+      {
+       "q": "Ek sambandh ka udaharan do jo sammit ho par sankraman nahi.",
+       "a": "R = {(1,2),(2,1),(3,4)}."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "f(x) = x^3 ka graaf banao.",
+       "a": "Apne shabdon me likho: Kaartiy gunan (cartesian product) A x B = sab kram-sahit jode (a, b). Sambandh (relation) A x B ka upasamooh hai - R = {(a, b) : niyam}."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: tulyata ke 3 gun + composite function ka numerical - pakke karo."
+  }
+ ]
+}

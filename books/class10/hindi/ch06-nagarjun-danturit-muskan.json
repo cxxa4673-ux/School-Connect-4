@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 6,
+  "chapterTitle": "Nagarjun - Yah Danturit Muskan aur Fasal",
+  "level": "secondary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Nagarjun - Yah Danturit Muskan aur Fasal",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nagarjun - Yah Danturit Muskan aur Fasal - kavita | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Nagarjun ki kavitayein - bachche ki muskan aur fasal."
+  },
+  {
+   "type": "p",
+   "text": "\"Danturit muskan\" - masoom muskan ka chitr."
+  },
+  {
+   "type": "p",
+   "text": "\"Fasal\" - kisan ka sangharsh aur anna."
+  },
+  {
+   "type": "p",
+   "text": "Janvadi (people-oriented) kavita ka swar."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me saralata aur chitran."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bachpan, kisan aur samaj."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Danturit",
+     "toothy"
+    ],
+    [
+     "Fasal",
+     "crop"
+    ],
+    [
+     "Janvadi",
+     "people oriented"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Muskan ka varnan kaisa hai?",
+    "Fasal ka kya pratik?",
+    "Nagarjun ki bhasha kaisi?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Smile watch",
+   "text": "Bachche ki muskan dekh kar likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nagarjun",
+    "muskan",
+    "fasal",
+    "kisan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Nagarjun ki kavitayein - bachche ki muskan aur fasal",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "\"Danturit muskan\" - masoom muskan ka chitr",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Nagarjun ki kavitayein - bachche ki muskan aur fasal. \"Danturit muskan\" - masoom muskan ka chitr."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Nagarjun ki kavitayein - bachche ki muskan aur fasal. \"Danturit muskan\" - masoom muskan ka chitr."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Nagarjun ki kavitayein - bachche ki muskan aur fasal. \"Danturit muskan\" - masoom muskan ka chitr."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: kavita ka pratik aur sandesh alag likho."
+  }
+ ]
+}

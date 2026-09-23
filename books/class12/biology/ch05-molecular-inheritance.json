@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 5,
+  "chapterTitle": "Molecular Basis of Inheritance",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Molecular Basis of Inheritance",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Molecular Basis of Inheritance - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "p",
+   "text": "Anuvanshikta ka aadhar DNA; DNA ek polymer - nucleotide se banta."
+  },
+  {
+   "type": "p",
+   "text": "DNA ka dhanch (Watson-Crick): double helix, antiparallel, base pairing A-T aur G-C."
+  },
+  {
+   "type": "p",
+   "text": "DNA ka aakar 2 nm chauda; ek chakkar me 10 base pair."
+  },
+  {
+   "type": "p",
+   "text": "DNA ki dvitva-kriya (replication) - semi-conservative."
+  },
+  {
+   "type": "p",
+   "text": "DNA se RNA (transcription) - RNA polymerase; promoter aur terminator."
+  },
+  {
+   "type": "p",
+   "text": "Genetic code - triplet, 64 codons, AUG start aur UAA/UAG/UGA stop."
+  },
+  {
+   "type": "p",
+   "text": "Translation (protein synthesis) - ribosome aur tRNA."
+  },
+  {
+   "type": "p",
+   "text": "Gene regulation - lac operon ka udaharan."
+  },
+  {
+   "type": "p",
+   "text": "Human Genome Project (HGP) - goal aur natije."
+  },
+  {
+   "type": "p",
+   "text": "DNA fingerprinting - khoj aur adalat me upyog."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kriya",
+    "Natija"
+   ],
+   "rows": [
+    [
+     "Replication",
+     "DNA se DNA"
+    ],
+    [
+     "Transcription",
+     "DNA se RNA"
+    ],
+    [
+     "Translation",
+     "RNA se protein"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "DNA aur RNA me farak?",
+    "Genetic code kya hai?",
+    "DNA fingerprinting kaise kaam karti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Code breaker",
+   "text": "DNA ka ek tukda likho (A-T-G-C) aur uska mRNA aur protein banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "molecular basis of inheritance"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Base pairing me A ke saath?",
+       "options": [
+        "T",
+        "G",
+        "C"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "DNA replication kaisi?",
+       "options": [
+        "semi-conservative",
+        "conservative",
+        "random"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Start codon?",
+       "options": [
+        "AUG",
+        "UAA",
+        "GUA"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Codon me kitne base?",
+       "options": [
+        "3",
+        "2",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "DNA fingerprinting kis me?",
+       "options": [
+        "adalat",
+        "cooking",
+        "farming"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Transcription kya hai?",
+       "a": "DNA se mRNA banna."
+      },
+      {
+       "q": "lac operon ka kaam.",
+       "a": "Lactose ke liye gene ka control."
+      },
+      {
+       "q": "Stop codons kaun se?",
+       "a": "UAA, UAG, UGA."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "DNA ka double helix dhanch samjhao (6 line).",
+       "a": "Antiparallel, H-bonds, base pairing."
+      },
+      {
+       "q": "Central dogma likho aur samjhao.",
+       "a": "DNA -> RNA -> Protein."
+      },
+      {
+       "q": "HGP ke 3 mahatvapurn natije likho.",
+       "a": "Genome size, gene count, repeats."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "DNA test ki ek sachchi ghatna ka naam likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: replication, transcription aur translation - teenon ka table banao."
+  }
+ ]
+}

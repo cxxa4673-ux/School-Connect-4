@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 10,
+  "chapterTitle": "Thermal Properties of Matter",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Thermal Properties of Matter",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Thermal Properties of Matter - concept + numerical, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Taap (temperature) aur ooshma (heat) alag hain - taap kinetik urja ka maap, ooshma urja ka."
+  },
+  {
+   "type": "p",
+   "text": "Taap ke 3 skel: Celsius, Fahrenheit, Kelvin; K = C + 273.15."
+  },
+  {
+   "type": "p",
+   "text": "Praman (thermal expansion): lambai L = L0(1 + alpha delta T); aayatan V = V0(1 + gamma delta T); gamma = 3 alpha."
+  },
+  {
+   "type": "p",
+   "text": "Pani ka vyatirek (anomalous) vistar 4°C par ghanatva adhiktam - isliye talab me paani 4°C par rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Ooshma dhairya (heat capacity) S = m s; vishesh ooshma (specific heat) s = Q/(m delta T)."
+  },
+  {
+   "type": "p",
+   "text": "Pani ka specific heat sabse zyada - isliye gaadi ka radiator me paani."
+  },
+  {
+   "type": "p",
+   "text": "Galti (change of state): pighalna (latent heat of fusion) aur ubalna (latent heat of vaporisation)."
+  },
+  {
+   "type": "p",
+   "text": "Baf (steam) me zyada urja hoti hai - isliye baf se jalan zyada hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Ooshma sanchalan (conduction, convection, radiation): conduction thos me, convection drav me, radiation bina maddhyam."
+  },
+  {
+   "type": "p",
+   "text": "Kirchhoff, Newton ke thanda hone ke niyam: thanda hone ki dar (rate) taap antar par nirbhar."
+  },
+  {
+   "type": "p",
+   "text": "Stefan ka niyam: viksarit urja E = sigma T^4 - bhautik (black body) se."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Vistar",
+     "L = L0 (1 + alpha delta T)"
+    ],
+    [
+     "Vishesh ooshma",
+     "Q = m s delta T"
+    ],
+    [
+     "Latent ooshma",
+     "Q = m L"
+    ],
+    [
+     "Stefan niyam",
+     "E = sigma T^4"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Taap aur ooshma me farak likho.",
+    "Latent ooshma kya hai?",
+    "Stefan ka niyam likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cooling test",
+   "text": "Ek gilas garm paani me taap lega (thermometer/andaza) har 2 minute - 10 minute tak. Graaf banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "thermal properties of matter"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "K = C + ?",
+       "options": [
+        "273.15",
+        "100",
+        "32"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pani ka specific heat?",
+       "options": [
+        "sabse zyada",
+        "kam",
+        "zero"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Boiling me ooshma kahan lagti hai?",
+       "options": [
+        "latent",
+        "sensitive",
+        "kinetic"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Conduction kahan?",
+       "options": [
+        "thos",
+        "drav",
+        "vaccum"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Stefan niyam me ghaat?",
+       "options": [
+        "4",
+        "2",
+        "3"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Anomalous vistar kya hai?",
+       "a": "Pani 4°C par sabse ghana."
+      },
+      {
+       "q": "Baf se jalan kyun zyada?",
+       "a": "Latent ooshma chhupi hoti hai."
+      },
+      {
+       "q": "Bhautik (black body) kya hai?",
+       "a": "Jo poori ooshma sookh le."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "2 kg paani ko 20°C se 80°C karne me kitni ooshma chahiye (s = 4200 J/kg°C)?",
+       "a": "Q = 2 x 4200 x 60 = 504000 J."
+      },
+      {
+       "q": "Ooshma sanchalan ke 3 tarike likho aur ek-ek udaharan do.",
+       "a": "Conduction - loha; convection - hawa; radiation - sooraj."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Sardi me ooni kapde garmi kyun rakhte hain - 4 line likho.",
+       "a": "Hawa ko phansa kar conduction rokta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Q = ms delta T aur Q = mL ke numerical + taap badalna - pakke."
+  }
+ ]
+}

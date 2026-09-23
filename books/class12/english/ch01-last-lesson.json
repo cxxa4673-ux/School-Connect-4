@@ -1,0 +1,203 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "The Last Lesson",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "The Last Lesson",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Flamingo - Prose 1"
+  },
+  {
+   "type": "p",
+   "text": "Alphonse Daudet ki kahani - Franco-Prussian yuddh ke baad Alsace-Lorraine par Germany ka kabza."
+  },
+  {
+   "type": "p",
+   "text": "Franz school jaate hue darta hai - M. Hamel ne participle ke bare me poochha tha."
+  },
+  {
+   "type": "p",
+   "text": "School me ajeeb shanti - bachche shaant, gaon ke bade log peeche baithe hain."
+  },
+  {
+   "type": "p",
+   "text": "M. Hamel ne bataya - aaj French ki aakhri paath (last lesson) hai."
+  },
+  {
+   "type": "p",
+   "text": "Franz ko apni laparwahi (carelessness) par pachhtava hota hai."
+  },
+  {
+   "type": "p",
+   "text": "M. Hamel ne kaha - apni bhasha ko pakad kar rakho, yeh azaadi ki kunji hai."
+  },
+  {
+   "type": "p",
+   "text": "Aakhir me M. Hamel ne blackboard par likha: \"Vive La France!\""
+  },
+  {
+   "type": "p",
+   "text": "Kahani bhasha, rashtriyata aur pachhtaave ki bhaavna dikhati hai."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"Franz ka badlav aur M. Hamel ka charitran\" par sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Franz",
+     "laparwahi se pachtava"
+    ],
+    [
+     "M. Hamel",
+     "deshbhakt adhyaapak"
+    ],
+    [
+     "Gaon ke log",
+     "samman aur dukh"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Franz school kyun nahi jaana chahta tha?",
+    "M. Hamel ne kya kaha?",
+    "Kahani ka mool bhav?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Language diary",
+   "text": "Apni maatrubhasha ke 5 shabd likho jinhe tum roz bolte ho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the last lesson"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kahani ke lekhak?",
+       "options": [
+        "Alphonse Daudet",
+        "Anees Jung",
+        "Selma Lagerlof"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaunsi bhasha ki paath?",
+       "options": [
+        "French",
+        "German",
+        "English"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Alvida me M. Hamel ne likha?",
+       "options": [
+        "Vive La France",
+        "Au revoir",
+        "Merci"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Franz ka bhaav?",
+       "options": [
+        "pachtava",
+        "khushi",
+        "gussa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "bhasha aur rashtriyata",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "M. Hamel kaisa adhyaapak tha?",
+       "a": "Sakht par samarpit (dedicated)."
+      },
+      {
+       "q": "Franz ne discipline ke bare me kya seekha?",
+       "a": "Apni bhasha aur padhai ka mahatva."
+      },
+      {
+       "q": "\"Bhasha azaadi ki kunji\" ka matlab?",
+       "a": "Bhasha bachao to pehchaan bachegi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Franz ke pachtave ka varnan likho (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "M. Hamel ke aakhri paath ka sandesh likho.",
+       "a": "Bhasha aur desh se pyaar."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apni maatrubhasha me 3 kahavatein likho.",
+       "a": "Apne kshetra ka udaharan likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Franz aur M. Hamel ka charitran - 5-6 mark me poochha jaata hai."
+  }
+ ]
+}

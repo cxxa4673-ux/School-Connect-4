@@ -1,0 +1,221 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Science",
+  "chapterNo": 10,
+  "chapterTitle": "The Human Eye and the Colourful World",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "The Human Eye and the Colourful World",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aankh ka camera, indradhanush aur taro ka jhilmil."
+  },
+  {
+   "type": "p",
+   "text": "Aankh ke bhaag: cornea (praksh andar), iris (putli ka aakar), lens (focus), retina (pratibimb), optic nerve (signal brain tak)."
+  },
+  {
+   "type": "p",
+   "text": "Cornea se lens tak praksh apvartit hota hai; lens ki focus doori badalne ki khamta - samanvayan (accommodation)."
+  },
+  {
+   "type": "p",
+   "text": "Dosh: myopia (paas dikhta hai, door nahi - avatal/concave lens), hypermetropia (door dikhta hai, paas nahi - convex lens), presbyopia (umar ke saath)."
+  },
+  {
+   "type": "p",
+   "text": "Prakash ka vikiran (dispersion): safed praksh prism se guzarne par 7 rangon me bat jaata hai (VIBGYOR)."
+  },
+  {
+   "type": "p",
+   "text": "Vayumandal ka apvartan: taaron ka jhilmil (scintillation), suraj ka pehle dikhna (advanced sunrise) aur der tak dikhna."
+  },
+  {
+   "type": "p",
+   "text": "Aakash ka neela rang - chhote kan (molecules) neeli roshni ko zyada phailate hain (Rayleigh scattering)."
+  },
+  {
+   "type": "p",
+   "text": "Khatra: suraj ko seedha dekhna nahi, welder ka chashma, aur soorya grahan (solar eclipse) me surakshit tarika use karo."
+  },
+  {
+   "type": "p",
+   "text": "Tyndall effect se dhool/smoke me praksh ka rasta dikhta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Dosh",
+    "Kami",
+    "Lens"
+   ],
+   "rows": [
+    [
+     "Myopia",
+     "door dikhna",
+     "concave"
+    ],
+    [
+     "Hypermetropia",
+     "paas dikhna",
+     "convex"
+    ],
+    [
+     "Presbyopia",
+     "dono (umar)",
+     "bifocal"
+    ],
+    [
+     "Astigmatism",
+     "silindar",
+     "cylindrical"
+    ]
+   ],
+   "widths": [
+    150,
+    160,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aankh ke 4 bhaag likho.",
+    "Myopia ka karan aur ilaaj likho.",
+    "Aakash neela kyun dikhta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rainbow",
+   "text": "Paani me sheesha rakh kar dhoop me rang banao. Ya CD par praksh daal kar rang dekho - kaun kaun se rang?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "cornea",
+    "accommodation",
+    "dispersion",
+    "scattering",
+    "Tyndall"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Myopia me kaun sa lens?",
+       "options": [
+        "concave",
+        "convex",
+        "bifocal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Safed praksh ka 7 rang me batna?",
+       "options": [
+        "dispersion",
+        "reflection",
+        "scattering"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aakash neela kyun?",
+       "options": [
+        "chhote kan neela phailate hain",
+        "paani",
+        "dhool"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Presbyopia kya hai?",
+       "options": [
+        "umar se nazar kamzor",
+        "aankh ka rang",
+        "aankh ka dard"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Taare jhilmil kyun karte hain?",
+       "options": [
+        "vayumandal ka apvartan",
+        "praksh kam",
+        "aankh kamzor"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Aankh me pratibimb kahan banta hai?",
+       "a": "Retina par."
+      },
+      {
+       "q": "Tyndall effect ka ek udaharan likho.",
+       "a": "Dhoop me dhool ka raasta dikhna."
+      },
+      {
+       "q": "Hypermetropia ka ilaaj likho.",
+       "a": "Convex lens ka chashma."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Aankh ke 5 bhaag aur unke kaam likho.",
+       "a": "Cornea - praksh andar; iris - putli; lens - focus; retina - image; optic nerve - signal."
+      },
+      {
+       "q": "Vikiran (dispersion) kya hai? Indradhanush kaise banta hai - 5 line likho.",
+       "a": "Safed praksh ka 7 rang me batna; paani ki boond me refraction + internal reflection se rainbow."
+      },
+      {
+       "q": "Sooraj pehle dikhta hai aur der tak dikhta hai - kaaran likho.",
+       "a": "Vayumandal ka apvartan - praksh mudta hai, isliye sooraj kshitiij ke pehle upar dikhta hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek vyakti 50 cm se door saaf nahi dekh sakta. Uska dosh aur lens batao.",
+       "a": "Myopia - concave lens (f = -50 cm)."
+      },
+      {
+       "q": "Kyun suraj grahan me nangi aankh se dekhna khatarnak hai?",
+       "a": "Tez praksh retina ko jalata hai - surakshit chashma use karo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: eye defects ki table + dispersion diagram - 3 mark ka favourite."
+  }
+ ]
+}

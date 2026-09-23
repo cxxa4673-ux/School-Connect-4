@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 6,
+  "chapterTitle": "Water and Air",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Water and Air",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Water and Air (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Paani aur hawaa jeevan ke liye zaroori hain."
+  },
+  {
+   "type": "p",
+   "text": "Hawa (air) me oxygen hoti hai - saans ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Paani peene, dhone aur kheti ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Ganda paani bimari deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Paani bachao - ek din khatam ho sakta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Zaroorat",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Paani",
+     "peena, kheti"
+    ],
+    [
+     "Hawa",
+     "saans lena"
+    ],
+    [
+     "Suraj",
+     "roshni, garmi"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Hawa ke bina kya hoga?",
+    "Paani bachane ke 2 tarike?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Water habit",
+   "text": "Nal khula na chodo - 1 din abhyas karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "paani",
+    "hawa",
+    "oxygen",
+    "safai"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Water and Air ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Paani aur hawaa jeevan ke liye zaroori hain",
+        "Ye baat paath me nahi aati",
+        "Iska Water and Air se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Water and Air ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Hawa (air) me oxygen hoti hai - saans ke liye",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Water and Air ke bare me ek line likho.",
+       "a": "Paani aur hawaa jeevan ke liye zaroori hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: paani"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Water and Air par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

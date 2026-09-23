@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 13,
+  "chapterTitle": "Biodiversity and Conservation",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Biodiversity and Conservation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Biodiversity and Conservation - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "p",
+   "text": "Jaiv-vividhata (biodiversity) - jeev ke prakar, gene aur ecosystem ki vividhata."
+  },
+  {
+   "type": "p",
+   "text": "Bharat mega-diverse desh - 2.4% dharti par 8% kilk (species)."
+  },
+  {
+   "type": "p",
+   "text": "Prakritik pattern: latitudinal aur altitudinal gradient - ameeri me zyada prakar."
+  },
+  {
+   "type": "p",
+   "text": "Kilk-vinash (extinction) - jaati ke khatm hone ke kaaran."
+  },
+  {
+   "type": "p",
+   "text": "Kilk-vinash ke kaaran: aawas ka nash, ati-shikar, pradushan, aakraman."
+  },
+  {
+   "type": "p",
+   "text": "Kilkon ka labh: khana, dawa, paryavaran santulan."
+  },
+  {
+   "type": "p",
+   "text": "Sanrakshan ke tarike: in-situ (national park, biosphere reserve) aur ex-situ (zoo, seed bank)."
+  },
+  {
+   "type": "p",
+   "text": "Hotspots - 34 hotspots, Bharat me 4 (Western Ghats, Himalaya, Indo-Burma, Sundaland/Nicobar)."
+  },
+  {
+   "type": "p",
+   "text": "Ramsar sthal (wetlands) aur unka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Hum sab mil kar bacha sakte hain - chhote kadam bade badlav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanrakshan",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "In-situ",
+     "national park, biosphere"
+    ],
+    [
+     "Ex-situ",
+     "zoo, seed bank"
+    ],
+    [
+     "Hotspot",
+     "Western Ghats"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Biodiversity kya hai?",
+    "In-situ aur ex-situ me farak?",
+    "Kilk-vinash ke kaaran likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bio survey",
+   "text": "Apne ghar ke aas-paas 10 jeev (paudhe/jaanvar) likho - 1 hafte me."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biodiversity and conservation"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Hotspots kitne?",
+       "options": [
+        "34",
+        "20",
+        "50"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me hotspots?",
+       "options": [
+        "4",
+        "2",
+        "8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "In-situ ka udaharan?",
+       "options": [
+        "national park",
+        "zoo",
+        "seed bank"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Diversity ka star?",
+       "options": [
+        "gene, species, ecosystem",
+        "sirf gene",
+        "sirf ecosystem"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kilkon ka nash - bada kaaran?",
+       "options": [
+        "aawas ka nash",
+        "barish",
+        "hawa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Species-area sambandh likho.",
+       "a": "Bada area -> zyada species (curve)."
+      },
+      {
+       "q": "Ex-situ ke 2 udaharan.",
+       "a": "Zoo, botanical garden."
+      },
+      {
+       "q": "Bharat ke 2 hotspot ke naam likho.",
+       "a": "Western Ghats, Himalaya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Biodiversity ke 3 star likho aur 3 labh likho.",
+       "a": "Apne shabdon me likho: Jaiv-vividhata (biodiversity) - jeev ke prakar, gene aur ecosystem ki vividhata. Bharat mega-diverse desh - 2.4% dharti par 8% kilk (species)."
+      },
+      {
+       "q": "Kilk-vinash ke 4 kaaran likho.",
+       "a": "Habitat loss, over-exploitation, pollution, invasion."
+      },
+      {
+       "q": "In-situ aur ex-situ me farak likho (5 line).",
+       "a": "In-situ ka arth: national park, biosphere."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne kshetra ke 3 paudhe/jaanvar likho jo kam ho rahe hain - 5 line.",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: hotspots, in-situ/ex-situ aur extinction ke kaaran - teenon yaad karo."
+  }
+ ]
+}

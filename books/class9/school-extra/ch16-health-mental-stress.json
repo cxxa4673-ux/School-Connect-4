@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 16,
+  "chapterTitle": "Health: Mental Health and Stress Management",
+  "level": "secondary"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Health: Mental Health and Stress Management",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Health: Mental Health and Stress Management (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Mansik swasthya - bhaavna aur soch ka santulan."
+  },
+  {
+   "type": "p",
+   "text": "Stress ke kaaran - pariksha, apeksha, social media."
+  },
+  {
+   "type": "p",
+   "text": "Tareeke - deep breathing, vyayam, journaling."
+  },
+  {
+   "type": "p",
+   "text": "Baat karna - dost, maa-papa, counsellor."
+  },
+  {
+   "type": "p",
+   "text": "Depression ke lakshan par turant madad lo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaaran",
+    "Upay"
+   ],
+   "rows": [
+    [
+     "Pariksha",
+     "plan"
+    ],
+    [
+     "Social media",
+     "screen time"
+    ],
+    [
+     "Akelapan",
+     "baat karo"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Stress ke 3 kaaran?",
+    "Counsellor kab milna chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mood journal",
+   "text": "5 din apna mood aur kaaran likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "stress",
+    "journaling",
+    "counsellor",
+    "lakshan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Health: Mental Health and Stress Management ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Mansik swasthya - bhaavna aur soch ka santulan",
+        "Ye baat paath me nahi aati",
+        "Iska Health: Mental Health and Stress Management se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Health: Mental Health and Stress Management ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Stress ke kaaran - pariksha, apeksha, social media",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Health: Mental Health and Stress Management ke bare me ek line likho.",
+       "a": "Mansik swasthya - bhaavna aur soch ka santulan"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: stress"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Health: Mental Health and Stress Management par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

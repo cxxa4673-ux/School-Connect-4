@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Sanskrit",
+  "chapterNo": 2,
+  "chapterTitle": "Nityam Pibamah Subhashitarasam (Subhashit)",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Nityam Pibamah Subhashitarasam (Subhashit)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nityam Pibamah Subhashitarasam (Subhashit) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Subhashitarasam\" - achhi baaton ka ras."
+  },
+  {
+   "type": "p",
+   "text": "Subhashit chhote pad me badi seekh dete hain."
+  },
+  {
+   "type": "p",
+   "text": "Nityam (roz) subhashit padhne se buddhi badhti hai."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha - saral aur madhur."
+  },
+  {
+   "type": "p",
+   "text": "Shabd - nityam (roz), rasam (ras), pibamah (peeyein)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: niti aur bhasha saundarya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "nityam",
+     "roz"
+    ],
+    [
+     "pibamah",
+     "peeyein"
+    ],
+    [
+     "rasam",
+     "ras"
+    ],
+    [
+     "subhashitam",
+     "achhi baat"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Nityam\" ka arth?",
+    "Subhashit se kya milta hai?",
+    "Ek subhashit likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Subhashit diary",
+   "text": "Roz ek subhashit likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nityam",
+    "subhashitam",
+    "rasam",
+    "buddhih"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "nityam ka matlab kya hai?",
+       "options": [
+        "nityam - roz",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me kriya (verb) kaun hoti hai?",
+       "options": [
+        "\"Subhashitarasam\" - achhi baaton ka ras",
+        "sangya",
+        "sarvanam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Subhashitarasam\" - achhi baaton ka ras. Subhashit chhote pad me badi seekh dete hain."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Subhashitarasam\" - achhi baaton ka ras. Subhashit chhote pad me badi seekh dete hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5-6 line me likho.",
+       "a": "Saar: \"Subhashitarasam\" - achhi baaton ka ras. Subhashit chhote pad me badi seekh dete hain."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Subhashitarasam\" - achhi baaton ka ras. Subhashit chhote pad me badi seekh dete hain."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz ek subhashit likho - 1 mahine me 30 yaad."
+  }
+ ]
+}

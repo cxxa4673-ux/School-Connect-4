@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 10,
+  "chapterTitle": "Wave Optics",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Wave Optics",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Wave Optics - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Prakash ki tarang prakriti (wave nature) - Huygens ka siddhant."
+  },
+  {
+   "type": "p",
+   "text": "Vyatikaran (interference) - tarang milne se chamak aur andhera; sagat (coherent) srot chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Yang ka dvi-shirachhidra (double slit) pramey: fringe chaudai beta = lambda D / d."
+  },
+  {
+   "type": "p",
+   "text": "Vivartan (diffraction) - chhoti chhidra/kinare se tarang ka mudna."
+  },
+  {
+   "type": "p",
+   "text": "Vivartan me madhya adhiktam (central maximum) chauda hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Dhruvak (polarisation) - tarang ke kampan ki disha; Malus ka niyam I = I0 cos^2 theta."
+  },
+  {
+   "type": "p",
+   "text": "Brewster ka niyam: tan theta_p = n."
+  },
+  {
+   "type": "p",
+   "text": "Prakash ka rang wavelength par nirbhar; interference se rang dikhte hain (sabun ka bulbula)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: CD/DVD, anti-reflective coating aur holography."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Fringe chaudai",
+     "beta = lambda D / d"
+    ],
+    [
+     "Malus niyam",
+     "I = I0 cos^2 theta"
+    ],
+    [
+     "Brewster",
+     "tan theta_p = n"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Interference kya hai?",
+    "Fringe chaudai ka sutra likho.",
+    "Polarisation kya dikhata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bubble colours",
+   "text": "Sabun ke bulbule ki taraf dhoop me dekho - rang likho (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "wave optics"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Fringe chaudai?",
+       "options": [
+        "lambda D/d",
+        "lambda d/D",
+        "dD/lambda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Polarisation kis tarang me?",
+       "options": [
+        "transverse",
+        "longitudinal",
+        "dono"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Diffraction kya batati hai?",
+       "options": [
+        "tarang prakriti",
+        "kan prakriti",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Malus niyam?",
+       "options": [
+        "I = I0 cos^2 theta",
+        "I = I0 sin theta",
+        "I = I0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabun ke bulbule me rang kyun?",
+       "options": [
+        "interference",
+        "diffraction",
+        "reflection"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sagat srot kya hai?",
+       "a": "Ek hi aavritti aur sthir kalaantar wale srot."
+      },
+      {
+       "q": "Vivartan ka udaharan.",
+       "a": "CD par rang, kinare par jhalak."
+      },
+      {
+       "q": "Polaroid kya karta hai?",
+       "a": "Ek disha ki roshni rok deta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "600 nm ki roshni, D = 1 m, d = 0.5 mm - fringe chaudai nikaalo.",
+       "a": "beta = 600e-9 x 1 / 0.5e-3 = 1.2 mm."
+      },
+      {
+       "q": "Interference aur diffraction me 4 farak likho.",
+       "a": "Srot, fringe ka aakar, chaudai."
+      },
+      {
+       "q": "CD par rang kyun dikhte hain - 5 line likho.",
+       "a": "Diffraction grating ka kaam."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Dhoop me chashme (polaroid) kis liye - 4 line.",
+       "a": "Chamak (glare) kam karta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: fringe chaudai ka numerical aur polarisation - dono aa sakte hain."
+  }
+ ]
+}

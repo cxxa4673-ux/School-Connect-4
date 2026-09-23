@@ -1,0 +1,28 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Hindi",
+  "tagline": "Class 6 Hindi (Malhar 6) - 11 paath + 2 pathan samagri, saral bhasha me bhav-arth aur abhyas ke saath",
+  "level": "middle",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class6/hindi/ch01-matribhumi.json",
+  "/home/user/School-Connect-4/books/class6/hindi/ch02-gol.json",
+  "/home/user/School-Connect-4/books/class6/hindi/ch03-pehli-boond.json",
+  "/home/user/School-Connect-4/books/class6/hindi/ch04-haar-ki-jeet.json",
+  "/home/user/School-Connect-4/books/class6/hindi/ch05-rahim-ke-dohe.json",
+  "/home/user/School-Connect-4/books/class6/hindi/ch06-meri-maa.json",
+  "/home/user/School-Connect-4/books/class6/hindi/ch07-jalate-chalo.json",
+  "/home/user/School-Connect-4/books/class6/hindi/ch08-sattriya-bihu.json",
+  "/home/user/School-Connect-4/books/class6/hindi/ch09-maiya-main-nahin.json",
+  "/home/user/School-Connect-4/books/class6/hindi/ch10-pariksha.json",
+  "/home/user/School-Connect-4/books/class6/hindi/ch11-ped-ki-baat.json",
+  "/home/user/School-Connect-4/books/class6/hindi/ch12-pathan-samagri-1.json",
+  "/home/user/School-Connect-4/books/class6/hindi/ch13-aao-bachcho.json"
+ ],
+ "coverArt": "books/assets/hindi-middle-cover.jpg",
+ "howToUse": "Paath padho, kathin shabd ka arth likho, phir uttar apne shabdon me likho. Kavita ko bhaav ke saath padho."
+}

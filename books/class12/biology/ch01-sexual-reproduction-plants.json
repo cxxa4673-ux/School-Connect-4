@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 1,
+  "chapterTitle": "Sexual Reproduction in Flowering Plants",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Sexual Reproduction in Flowering Plants",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sexual Reproduction in Flowering Plants - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "p",
+   "text": "Phool (flower) - prajanan (reproduction) ka ang; chaturang (four whorls): calyx, corolla, androecium, gynoecium."
+  },
+  {
+   "type": "p",
+   "text": "Purush (male) bhag: pumnishch (stamen) - paragkosh (anther) aur dandi."
+  },
+  {
+   "type": "p",
+   "text": "Stree (female) bhag: andpad (pistil) - vartikagr (stigma), vartika (style), beejandashay (ovary)."
+  },
+  {
+   "type": "p",
+   "text": "Paragkosh me sukshm-kon (microspore) se parag-kon (pollen grain) banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Beejandashay me beejanda (ovule) - bhurntthali (embryo sac) banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Paragann (pollination) ke prakar: swayamparagann (self) aur parparagann (cross)."
+  },
+  {
+   "type": "p",
+   "text": "Paragann ke madhyam: hawa, paani, keede (insects), pakshi."
+  },
+  {
+   "type": "p",
+   "text": "Dvigun-pravan (double fertilisation) - ek shukranu beejanda se, doosra kendra se."
+  },
+  {
+   "type": "p",
+   "text": "Beej (seed) aur phal (fruit) ka banna; bhurntthali se apushpi (apomixis) bhi."
+  },
+  {
+   "type": "p",
+   "text": "Apushpi, parthenocarpy aur polyembryony - board me theory sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhag",
+    "Kagaz (part)"
+   ],
+   "rows": [
+    [
+     "Androecium",
+     "stamen"
+    ],
+    [
+     "Gynoecium",
+     "pistil"
+    ],
+    [
+     "Calyx",
+     "sepal"
+    ],
+    [
+     "Corolla",
+     "petal"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Flower ke chaturang likho.",
+    "Double fertilisation kya hai?",
+    "Self aur cross pollination me farak?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Flower study",
+   "text": "Ek phool lo, uske petals, stamens, pistil alag karo - 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sexual reproduction in flowering plants"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Male ang?",
+       "options": [
+        "stamen",
+        "pistil",
+        "sepal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Female ang?",
+       "options": [
+        "pistil",
+        "stamen",
+        "petal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Embryo sac kahan?",
+       "options": [
+        "ovule",
+        "anther",
+        "stem"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Apomixis kya hai?",
+       "options": [
+        "beej bina nishchechan",
+        "paragann",
+        "fruit banna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Double fertilisation me?",
+       "options": [
+        "ek shukranu beejanda, ek kendra",
+        "dono beejanda",
+        "koi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Paragann ka matlab likho.",
+       "a": "Paragkosh se vartikagr tak pollen pahunchana."
+      },
+      {
+       "q": "Beej ka bhag likho.",
+       "a": "Bhurntthali, beej-kosh, beej-chol."
+      },
+      {
+       "q": "Parthenocarpy ka udaharan.",
+       "a": "Kela (banana) - beej bina phal."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Phool ke bhagon ko diagram se samjhao (6 line).",
+       "a": "Apne shabdon me likho: Phool (flower) - prajanan (reproduction) ka ang; chaturang (four whorls): calyx, corolla, androecium, gynoecium. Purush (male) bhag: pumnishch (stamen) - paragkosh (anther) aur dandi."
+      },
+      {
+       "q": "Double fertilisation ki ghatnayein likho.",
+       "a": "Pollen tube, shukranu, zygote, endosperm."
+      },
+      {
+       "q": "Parparagann ke 3 udaharan likho.",
+       "a": "Makkai (wind), lotus (water), sunflower (insect)."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne ghar ke phool ke ang dikhao aur likho (5 line).",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: flower ka diagram aur double fertilisation - 3 mark me pakka."
+  }
+ ]
+}

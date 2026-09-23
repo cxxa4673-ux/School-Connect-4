@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 1,
+  "chapterTitle": "IT Basics: Computer System and Peripherals",
+  "level": "secondary"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "IT Basics: Computer System and Peripherals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "IT Basics: Computer System and Peripherals (Information Technology) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Computer system - input, process, output, storage."
+  },
+  {
+   "type": "p",
+   "text": "CPU, memory aur storage ka sanyojan (combination)."
+  },
+  {
+   "type": "p",
+   "text": "Peripherals - printer, scanner, projector, speaker."
+  },
+  {
+   "type": "p",
+   "text": "Plug and play device - seedha jur jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Device driver - hardware ko chalane wala software."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Device",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Scanner",
+     "input"
+    ],
+    [
+     "Printer",
+     "output"
+    ],
+    [
+     "HDD",
+     "storage"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Peripheral ka udaharan?",
+    "Device driver ka kaam?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Device table",
+   "text": "8 devices ko unke kaam ke saath likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "peripheral",
+    "cpu",
+    "driver",
+    "storage"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "IT Basics: Computer System and Peripherals ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Computer system - input, process, output, storage",
+        "Ye baat paath me nahi aati",
+        "Iska IT Basics: Computer System and Peripherals se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "IT Basics: Computer System and Peripherals ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "CPU, memory aur storage ka sanyojan (combination)",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "IT Basics: Computer System and Peripherals ke bare me ek line likho.",
+       "a": "Computer system - input, process, output, storage"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: peripheral"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "IT Basics: Computer System and Peripherals par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

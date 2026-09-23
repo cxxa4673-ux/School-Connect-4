@@ -1,0 +1,217 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 8,
+  "chapterTitle": "Journey Inside the Atom",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Journey Inside the Atom",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Atom ke andar - electron, proton aur neutron."
+  },
+  {
+   "type": "p",
+   "text": "Atom padarth ki sabse chhoti ikai hai jo rasayanik abhikriya me bhaag leta hai."
+  },
+  {
+   "type": "p",
+   "text": "Atom ke andar: proton (dhan), neutron (udaseen) nucleus me aur electron (rin) bahar chakkar lagate hain."
+  },
+  {
+   "type": "p",
+   "text": "Parmanu sankhya (Z) = protonon ki sankhya; dravyaman sankhya (A) = proton + neutron."
+  },
+  {
+   "type": "p",
+   "text": "Bohr ka model: electron nishchit kakshaon (shells) me chalte hain - K, L, M, N."
+  },
+  {
+   "type": "p",
+   "text": "Valence electron sabse bahari kaksha ke electron hote hain - inhi se bond banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Isotope: same proton, alag neutron (H, D, T); isobar: same dravyaman sankhya."
+  },
+  {
+   "type": "p",
+   "text": "Rutherford ka gold foil experiment se nucleus ki khoj hui; Chadwick ne neutron khoja."
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: electron distribution likhna, valence electron nikaalna, isotope ke upyog."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kan",
+    "Aavesh",
+    "Kahan"
+   ],
+   "rows": [
+    [
+     "Proton",
+     "+1",
+     "nucleus"
+    ],
+    [
+     "Neutron",
+     "0",
+     "nucleus"
+    ],
+    [
+     "Electron",
+     "-1",
+     "kaksha me"
+    ]
+   ],
+   "widths": [
+    140,
+    120,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Atom ke 3 kan likho.",
+    "Valence electron kya hai?",
+    "Isotope ka ek udaharan do."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shell filling",
+   "text": "Carbon (Z = 6), Oxygen (Z = 8) aur Sodium (Z = 11) ke electron distribution sheet par likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "atom",
+    "proton",
+    "neutron",
+    "electron",
+    "isotope",
+    "valence"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Proton ka aavesh?",
+       "options": [
+        "+1",
+        "0",
+        "-1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nucleus me kaun?",
+       "options": [
+        "proton aur neutron",
+        "sirf electron",
+        "sirf proton"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Na (Z = 11) me valence electron?",
+       "options": [
+        "1",
+        "2",
+        "3"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Isotope me kya same?",
+       "options": [
+        "proton",
+        "neutron",
+        "dravyaman"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Electron kahan?",
+       "options": [
+        "kaksha me",
+        "nucleus me",
+        "bahar hi nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Oxygen (Z = 8) ka distribution likho.",
+       "a": "2, 6."
+      },
+      {
+       "q": "Valence electron ka matlab kya hai?",
+       "a": "Sabse bahari kaksha ke electron."
+      },
+      {
+       "q": "Ek isobar ka udaharan do.",
+       "a": "Argon-40 aur Calcium-40."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Bohr ka model 5 line me likho.",
+       "a": "Electron nucleus ke charon taraf nishchit kakshaon me chalte hain; har kaksha me nishchit sankhya."
+      },
+      {
+       "q": "Isotope ke 3 upyog likho.",
+       "a": "Cancer ke ilaaj me (cobalt-60), carbon dating, aur nuclear fuel."
+      },
+      {
+       "q": "Sodium (11) ka electron distribution likho aur valence electron batao.",
+       "a": "2, 8, 1 -> valence electron 1."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek element me 17 proton aur 18 neutron hain. Parmanu sankhya aur dravyaman sankhya likho.",
+       "a": "Z = 17, A = 35."
+      },
+      {
+       "q": "Kyun noble gas abhikriya nahi karte? 3 line likho.",
+       "a": "Unki valence kaksha poori hoti hai - isliye sthir rehte hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Atom ka chhota pura structure - kakshaon me likhna seekho."
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "The Magic Garden",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "The Magic Garden",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek bagicha jisme phool bolte hain? Nahi - bolti hai bacchon ki mehnat!"
+  },
+  {
+   "type": "p",
+   "text": "Once there was a garden behind a school. It was dry and dusty."
+  },
+  {
+   "type": "p",
+   "text": "The children said, \"Let us make it green!\""
+  },
+  {
+   "type": "p",
+   "text": "They dug the soil, pulled out weeds and planted seeds."
+  },
+  {
+   "type": "p",
+   "text": "They watered the plants every morning and kept a fence."
+  },
+  {
+   "type": "p",
+   "text": "Slowly the garden turned green. Flowers bloomed - yellow, pink and red."
+  },
+  {
+   "type": "p",
+   "text": "Butterflies and bees came. Birds built nests in the small tree."
+  },
+  {
+   "type": "p",
+   "text": "\"This is a magic garden!\" said the children."
+  },
+  {
+   "type": "p",
+   "text": "\"No,\" said the teacher. \"It is your love and work that made the magic.\""
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/scene-garden.jpg",
+   "caption": "School ki bagiya me paudhe sinchna.",
+   "frac": 0.86
+  },
+  {
+   "type": "table",
+   "head": [
+    "Word",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "garden",
+     "bagicha"
+    ],
+    [
+     "bloom",
+     "khilna"
+    ],
+    [
+     "weeds",
+     "ghaas-phoos"
+    ],
+    [
+     "fence",
+     "baad"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bagecha pehle kaisa tha?",
+    "Bachchon ne kya-kya kiya?",
+    "Teacher ne kya kaha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Our garden",
+   "text": "Class me ya ghar me ek chhota paudha lagao. Roz paani do aur 10 din tak badhta dekho. \"Garden diary\" banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "garden",
+    "soil",
+    "seed",
+    "bloom",
+    "magic"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The garden was first ___",
+       "options": [
+        "dry and dusty",
+        "green",
+        "wet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who planted the seeds?",
+       "options": [
+        "the children",
+        "the birds",
+        "the bees"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The real magic was the children’s ___",
+       "options": [
+        "love and work",
+        "money",
+        "toys"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What came to the garden after the flowers bloomed?",
+       "a": "Butterflies and bees."
+      },
+      {
+       "q": "Why did the children keep a fence?",
+       "a": "To protect the plants."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write three steps to make a dry place green.",
+       "a": "Dig the soil; plant seeds; water them daily."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Mehnat se hi \"jaadu\" hota hai - kuch bhi apne aap nahi usta."
+  }
+ ]
+}

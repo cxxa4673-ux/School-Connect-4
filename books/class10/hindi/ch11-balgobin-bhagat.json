@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 11,
+  "chapterTitle": "Ramvriksha Benipuri - Balgobin Bhagat",
+  "level": "secondary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Ramvriksha Benipuri - Balgobin Bhagat",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ramvriksha Benipuri - Balgobin Bhagat - kahani | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Benipuri ki kahani - Balgobin Bhagat."
+  },
+  {
+   "type": "p",
+   "text": "Gaon ka samaj aur swatantrata ke baad ke badlav."
+  },
+  {
+   "type": "p",
+   "text": "Satya aur sangharsh ka charitra."
+  },
+  {
+   "type": "p",
+   "text": "Vyakti ka dridh nishchay (firm resolve)."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me sahajata aur praan."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: charitra, sangharsh aur samaj."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bhagat",
+     "devotee"
+    ],
+    [
+     "Nishchay",
+     "resolve"
+    ],
+    [
+     "Sangharsh",
+     "struggle"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Balgobin kaun tha?",
+    "Uska sangharsh kya tha?",
+    "Charitra ki visheshata?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Character sketch",
+   "text": "Ek vyakti ka charitra 5 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "balgobin",
+    "charitra",
+    "gaon",
+    "sangharsh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Benipuri ki kahani - Balgobin Bhagat",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Gaon ka samaj aur swatantrata ke baad ke badlav",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Benipuri ki kahani - Balgobin Bhagat. Gaon ka samaj aur swatantrata ke baad ke badlav."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Benipuri ki kahani - Balgobin Bhagat. Gaon ka samaj aur swatantrata ke baad ke badlav."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Benipuri ki kahani - Balgobin Bhagat. Gaon ka samaj aur swatantrata ke baad ke badlav."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: charitra-chitran wale prashn me gun aur udaharan likho."
+  }
+ ]
+}

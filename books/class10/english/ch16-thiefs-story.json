@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 16,
+  "chapterTitle": "The Thief's Story",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "The Thief's Story",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Footprints without Feet - 2"
+  },
+  {
+   "type": "p",
+   "text": "Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila."
+  },
+  {
+   "type": "p",
+   "text": "Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya."
+  },
+  {
+   "type": "p",
+   "text": "Ladka Anil ki nayi-kayi sikhayi hui baat (naya note pehchaanna) shuru kar chuka tha."
+  },
+  {
+   "type": "p",
+   "text": "Ek raat usne Anil ke paise chura liye - station ki taraf bhaga."
+  },
+  {
+   "type": "p",
+   "text": "Train ke samne usne socha - Anil ka vishwas aur uska vyavhaar."
+  },
+  {
+   "type": "p",
+   "text": "Usne paise wapas rakhe - anjaan dost ko bhi bola \"aaj Anil ko paisai ki khabar nahi\"."
+  },
+  {
+   "type": "p",
+   "text": "Subah Anil ne usko 50 rupee ka naya note diya - pyaar se. Ladke ne seekha - imaandaari."
+  },
+  {
+   "type": "p",
+   "text": "Kahani batati hai - vishwas (trust) se chor bhi badal jaata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mod",
+    "Ladke ka faisla"
+   ],
+   "rows": [
+    [
+     "Chori se pehle",
+     "lalach"
+    ],
+    [
+     "Chori ke baad",
+     "soch"
+    ],
+    [
+     "Wapas jaane par",
+     "imaandaari"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ladka kaun tha?",
+    "Anil ne uske liye kya kiya?",
+    "Ant me ladke ne kya kiya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Trust talk",
+   "text": "Kisi ne tumhe kaam dekar bharosa dikhaya - likho (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "trust",
+    "honesty",
+    "redemption",
+    "kindness"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ladke ki umar?",
+       "options": [
+        "15",
+        "10",
+        "18"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anil kya sikha raha tha?",
+       "options": [
+        "padhai aur kaam",
+        "chori",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ladke ne paise kahan rakhe?",
+       "options": [
+        "wapas",
+        "gaayab",
+        "bazaar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anil ne kya diya?",
+       "options": [
+        "50 rupaye",
+        "100 rupaye",
+        "kitaab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka sandesh?",
+       "options": [
+        "vishwas badal deta hai",
+        "chori achhi",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Chori karte samay ladka kyun ruka?",
+       "a": "Anil ke vishwas aur pyaar ki yaad aayi."
+      },
+      {
+       "q": "Anil kaisa vyakti tha?",
+       "a": "Saral, dayalu, bharosemand."
+      },
+      {
+       "q": "\"Redemption\" ka matlab?",
+       "a": "Sudhaar / galti se wapas achhe raaste par."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ladke ke mann ki uljhan (dilemma) ka varnan 100 shabdon me likho.",
+       "a": "Lalach vs imaandaari."
+      },
+      {
+       "q": "\"Vishwas\" par 6 line likho.",
+       "a": "Trust se rishta mazboot hota hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Chori karna kyun galat hai - 5 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Agar tum Anil hote to kya karte - 5 line.",
+       "a": "Apne shabdon me likho: Ek 15 saal ka ladka chor tha - anil naam ke ek sajjan se mila. Anil ne use kaam sikhane ka vada kiya - padhai aur khaana diya."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: thief ke mann ka badlav - kahani ka mool bhav."
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 3,
+  "chapterTitle": "Festivals of India",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Festivals of India",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Festivals of India (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me anek tyohaar manaye jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Diwali, Holi, Rakshabandhan - Hindu tyohaar."
+  },
+  {
+   "type": "p",
+   "text": "Id, Christmas, Gurupurab - doosre tyohaar."
+  },
+  {
+   "type": "p",
+   "text": "Holi me rang, Diwali me deepak."
+  },
+  {
+   "type": "p",
+   "text": "Tyohaar aapas me pyaar badhate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tyohaar",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Diwali",
+     "deepak"
+    ],
+    [
+     "Holi",
+     "rang"
+    ],
+    [
+     "Id",
+     "namaz"
+    ],
+    [
+     "Christmas",
+     "santa"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhara pasandida tyohaar?",
+    "Tyohaar me kya karte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Festival card",
+   "text": "Ek tyohaar ka card banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "diwali",
+    "holi",
+    "id",
+    "christmas"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Festivals of India ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Bharat me anek tyohaar manaye jaate hain",
+        "Ye baat paath me nahi aati",
+        "Iska Festivals of India se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Festivals of India ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Diwali, Holi, Rakshabandhan - Hindu tyohaar",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Festivals of India ke bare me ek line likho.",
+       "a": "Bharat me anek tyohaar manaye jaate hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: diwali"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Festivals of India par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

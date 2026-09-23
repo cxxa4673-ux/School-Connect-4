@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 20,
+  "chapterTitle": "Saana-Saana Haath Jodi (Yatra-vritant - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Saana-Saana Haath Jodi (Yatra-vritant - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Saana-Saana Haath Jodi (Yatra-vritant - Kritika) - yatra-vritant | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Madhu Kankariya ka yatra-vritant - Bastar ki yatra."
+  },
+  {
+   "type": "p",
+   "text": "Adivasi jeevan aur unki sanskriti."
+  },
+  {
+   "type": "p",
+   "text": "Vikas (development) aur visthapan (displacement)."
+  },
+  {
+   "type": "p",
+   "text": "Prakriti aur parampara ka samman."
+  },
+  {
+   "type": "p",
+   "text": "Lekhika ki samvedansheel (sensitive) drishti."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: adivasi, vikas aur manav adhikar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Adivasi",
+     "tribal"
+    ],
+    [
+     "Visthapan",
+     "displacement"
+    ],
+    [
+     "Samvedansheel",
+     "sensitive"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lekhika ne kya dekha?",
+    "Vikas ka kya asar?",
+    "Adivasi sanskriti kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tribal talk",
+   "text": "Kisi adivasi samaj ki 4 baatein likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bastar",
+    "adivasi",
+    "vikas",
+    "sanskriti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Madhu Kankariya ka yatra-vritant - Bastar ki yatra",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Adivasi jeevan aur unki sanskriti",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Madhu Kankariya ka yatra-vritant - Bastar ki yatra. Adivasi jeevan aur unki sanskriti."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Madhu Kankariya ka yatra-vritant - Bastar ki yatra. Adivasi jeevan aur unki sanskriti."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Madhu Kankariya ka yatra-vritant - Bastar ki yatra. Adivasi jeevan aur unki sanskriti."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: yatra-vritant me sthaan, log aur anubhav - teeno likho."
+  }
+ ]
+}

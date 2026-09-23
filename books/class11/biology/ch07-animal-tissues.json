@@ -1,0 +1,203 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 7,
+  "chapterTitle": "Structural Organisation in Animals",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Structural Organisation in Animals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Structural Organisation in Animals - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Jaanwaron me 4 mool uttak: upkalay (epithelial), sanyojak (connective), manspeshi (muscular), tantrika (nervous)."
+  },
+  {
+   "type": "p",
+   "text": "Epithelial uttak: saral, shtariy (stratified) - raksha, shoshan (absorption), sraav (secretion)."
+  },
+  {
+   "type": "p",
+   "text": "Sanyojak uttak: kasth (bone), upastiy (cartilage), rakt (blood), vasa (adipose)."
+  },
+  {
+   "type": "p",
+   "text": "Manspeshi uttak: rekhadar (striated), chikna (smooth), hriday (cardiac)."
+  },
+  {
+   "type": "p",
+   "text": "Tantrika uttak: neuron - tantu (dendrite), aayu (axon), synapse."
+  },
+  {
+   "type": "p",
+   "text": "Kainchua (earthworm) ka adhyayan - shareer ke bhaag, kheti me upyog."
+  },
+  {
+   "type": "p",
+   "text": "Mendhak (frog) ka adhyayan - shaans, hriday, pachan tantra."
+  },
+  {
+   "type": "p",
+   "text": "Jaivik tantra (organ system) - ek saath milkar kaam karte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Uttak",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Epithelial",
+     "tva (skin)"
+    ],
+    [
+     "Connective",
+     "rakt, asthi"
+    ],
+    [
+     "Muscular",
+     "manspeshi"
+    ],
+    [
+     "Nervous",
+     "neuron"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chaar mool uttak ke naam likho.",
+    "Rakt kaunsa uttak hai?",
+    "Cardiac muscle ki khaas baat?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pulse check",
+   "text": "Apni kalai par naadi (pulse) dekho - 1 minute me kitni baar? 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "structural organisation in animals"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rakt kaunsa uttak?",
+       "options": [
+        "sanyojak",
+        "upkalay",
+        "manspeshi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kainchua ke kitne bhaag?",
+       "options": [
+        "bahut (segments)",
+        "2",
+        "5"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cardiac muscle kahan?",
+       "options": [
+        "hriday",
+        "aant",
+        "tva"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Neuron ka kaam?",
+       "options": [
+        "sandesh bhejna",
+        "raksha",
+        "khaana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cartilage kya deta hai?",
+       "options": [
+        "sahayata aur lachilapan",
+        "rakt",
+        "urja"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Epithelial uttak ka kaam likho.",
+       "a": "Raksha, shoshan, sraav."
+      },
+      {
+       "q": "Striated muscle ka ek gun likho.",
+       "a": "Ichchha se chalta hai (voluntary)."
+      },
+      {
+       "q": "Kainchua kheti me kaise madad karta hai?",
+       "a": "Mitti ko urod (porous) aur upjaoo banata hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Jaanwaron ke 4 uttak aur unka kaam likho.",
+       "a": "Epithelial, connective, muscular, nervous."
+      },
+      {
+       "q": "Kainchua ka shaaririk varnan 6 line me likho.",
+       "a": "Segments, clitellum, setae."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Manav shareer ke 5 tantra likho aur kaam batao.",
+       "a": "Pachan, shaans, hriday-vahika, tantrika, asthi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chaar uttak + unke udaharan - sabse zyada poochha jaata hai."
+  }
+ ]
+}

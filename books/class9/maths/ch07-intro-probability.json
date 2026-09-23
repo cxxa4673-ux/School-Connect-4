@@ -1,0 +1,210 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "The Mathematics of Maybe: Introduction to Probability",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "The Mathematics of Maybe: Introduction to Probability",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sambhavna - kitne chances? Ganit se jaancho."
+  },
+  {
+   "type": "p",
+   "text": "Probability (sambhavna) kisi ghatna ke hone ke chances batati hai."
+  },
+  {
+   "type": "p",
+   "text": "Roop: P(E) = anukool parinaam / kul parinaam."
+  },
+  {
+   "type": "p",
+   "text": "Range: 0 <= P(E) <= 1. P(E) = 0 matlab asambhav, P(E) = 1 matlab nishchit."
+  },
+  {
+   "type": "p",
+   "text": "P(E) + P(not E) = 1."
+  },
+  {
+   "type": "p",
+   "text": "Coin: P(head) = 1/2; dice: har number 1/6; cards: 52 me 4 suit."
+  },
+  {
+   "type": "p",
+   "text": "Experimental probability = kitni baar ghati / kitni baar prayog (yeh theoretical se thoda alag ho sakti hai)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: mausam ki bhavishyavani, cricket me chances, bima (insurance) aur dawa ka test."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Prayog",
+    "Kul parinaam"
+   ],
+   "rows": [
+    [
+     "Ek sikka",
+     "2 (H, T)"
+    ],
+    [
+     "Ek paasa",
+     "6"
+    ],
+    [
+     "Do paase",
+     "36"
+    ],
+    [
+     "Taash",
+     "52"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Probability ki range likho.",
+    "P(E) + P(not E) = ?",
+    "Ek dice par 6 aane ki sambhavna?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dice 50 times",
+   "text": "Ek paasa 50 baar uchhaalo aur har number ki baar likho. Experimental probability nikaalo aur 1/6 se tulo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "probability",
+    "event",
+    "outcome",
+    "experiment"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ek sikka - P(tail)?",
+       "options": [
+        "1/2",
+        "1",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dice par 4 aane ki sambhavna?",
+       "options": [
+        "1/6",
+        "1/4",
+        "4/6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "P(E) = 1 ka matlab?",
+       "options": [
+        "nishchit",
+        "asambhav",
+        "mushkil"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Taash me 52 me se heart?",
+       "options": [
+        "13",
+        "26",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "P(E) + P(not E)?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do sikke ke kul parinaam likho.",
+       "a": "4 (HH, HT, TH, TT)."
+      },
+      {
+       "q": "Dice par 7 ki sambhavna?",
+       "a": "0 (asambhav)."
+      },
+      {
+       "q": "Ek thaili me 3 laal aur 2 neeli gend - P(laal)?",
+       "a": "3/5."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek thaili me 5 laal, 4 neeli aur 1 hari gend hai - har rang ki sambhavna nikaalo.",
+       "a": "P(laal) = 1/2, P(neeli) = 2/5, P(hari) = 1/10."
+      },
+      {
+       "q": "Do sikke uchhaalne par kam se kam ek head ki sambhavna?",
+       "a": "3/4."
+      },
+      {
+       "q": "Experimental aur theoretical probability me 4 farak likho.",
+       "a": "Prayogatmak - asli ginti se; theoretical - soch se (assumption par)."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek factory ke 500 bulb me 25 kharab nikle. Kharab bulb ki sambhavna nikaalo.",
+       "a": "25/500 = 1/20."
+      },
+      {
+       "q": "Mausam vibhag 70% barish batata hai - iska matlab kya hai?",
+       "a": "70% chance barish hone ka (ya 100 me 70 baar aisa hua)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Probability 0 se 1 ke beech - chance ki bhasha."
+  }
+ ]
+}

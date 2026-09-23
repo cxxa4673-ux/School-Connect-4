@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 11,
+  "chapterTitle": "Ranga's Marriage",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Ranga's Marriage",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Snapshots - 3"
+  },
+  {
+   "type": "p",
+   "text": "Masti Venkatesha Iyengar ki kahani - Hosahalli gaon ki."
+  },
+  {
+   "type": "p",
+   "text": "Ranga ek padha-likha yuva - usne shaadi ke liye apni pasand ki baat kahi."
+  },
+  {
+   "type": "p",
+   "text": "Lekhak ne ek yojana banayi - Ratna ko Ranga ke saamne laaya."
+  },
+  {
+   "type": "p",
+   "text": "Ratna ko \"Ranga ki pasand\" bataya gaya - Ranga ka mann badla."
+  },
+  {
+   "type": "p",
+   "text": "Lekhak ne gaon ke shastri ki madad li - \"shubh\" muhurat ka bahana."
+  },
+  {
+   "type": "p",
+   "text": "Ranga aur Ratna ki shaadi ho gayi - dono khush."
+  },
+  {
+   "type": "p",
+   "text": "Kahani hasya aur gaon ke jeevan ka sundar varnan karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"narration aur humour\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Ranga",
+     "padha-likha yuva"
+    ],
+    [
+     "Ratna",
+     "sundar aur saral"
+    ],
+    [
+     "Lekhak",
+     "chanakya jaisa"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ranga kaun tha?",
+    "Lekhak ne kya yojana banayi?",
+    "Kahani ka humour kahan hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Matchmaker",
+   "text": "Apne parivar me hue kisi \"match\" ki kahani likho (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "ranga's marriage"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kahani ka lekhak?",
+       "options": [
+        "Masti Venkatesha Iyengar",
+        "Marga Minco",
+        "Saroyan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gaon ka naam?",
+       "options": [
+        "Hosahalli",
+        "Hasanpur",
+        "Ramgarh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak ne kya kiya?",
+       "options": [
+        "shaadi karayi",
+        "chori ki",
+        "padhaya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ratna kaun thi?",
+       "options": [
+        "ladki",
+        "gaon ki",
+        "dost"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka bhav?",
+       "options": [
+        "humour aur goan jeevan",
+        "dukh",
+        "yuddh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ranga ki shaadi ke baare me kya sochta tha?",
+       "a": "Apni pasand se shaadi."
+      },
+      {
+       "q": "Shastri ne kya kaha?",
+       "a": "Shubh muhurat ka bahana."
+      },
+      {
+       "q": "Gaon ke jeevan ka varnan likho.",
+       "a": "Saral, pyaar bhara, haseen."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Lekhak ki yojana ka varnan 100 shabdon me likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      },
+      {
+       "q": "Humour kaise paida hua - 6 line likho.",
+       "a": "Khabar failne se, shastri ke jhoot."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne gaon/mohalle ki ek shaadi ki rasm likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Ranga ki shaadi ki kahani ka humour - varnan wala sawaal."
+  }
+ ]
+}

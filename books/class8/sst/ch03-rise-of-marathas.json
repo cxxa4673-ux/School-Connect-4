@@ -1,0 +1,168 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Social Science",
+  "chapterNo": 3,
+  "chapterTitle": "The Rise of the Marathas",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "The Rise of the Marathas",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Shivaji Maharaj - himmat aur soojh-boojh ki kahani!"
+  },
+  {
+   "type": "p",
+   "text": "17ve sadi me Maharashtra me Maratha shakti ubhri - Shivaji Maharaj ne 1674 me Chhatrapati ka raajya sthapit kiya."
+  },
+  {
+   "type": "p",
+   "text": "Shivaji ke paas chhota par tez sainya, pahadi kile aur ganimi yuddh (guerrilla) ki takneek thi."
+  },
+  {
+   "type": "p",
+   "text": "Unke asht-pradhan (aath mantri) mandal me Peshwa, Amatya, Sachiv, Senapati shamil the."
+  },
+  {
+   "type": "p",
+   "text": "Shivaji ki neetiyan: kisanon se insaaf, bhasha lok-bhasha (Marathi) me kaam, dharmik sahanubhuti."
+  },
+  {
+   "type": "p",
+   "text": "Shivaji ke baad Peshwaon ka daur aaya - Bajirao I ne 1720 se 1740 tak Maratha shakti phailai."
+  },
+  {
+   "type": "p",
+   "text": "Maratha raajya Gujarat, Malwa, Bundelkhand, Odisha tak phaila."
+  },
+  {
+   "type": "p",
+   "text": "1761 me Panipat ke teesre yudh me Maratha haare, par unki rajkiya soch logon ke dil me rehti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vyapam",
+    "Neta",
+    "Varsh"
+   ],
+   "rows": [
+    [
+     "Raajya sthapna",
+     "Shivaji",
+     "1674"
+    ],
+    [
+     "Peshwa daur",
+     "Bajirao I",
+     "1720-1740"
+    ],
+    [
+     "Panipat 2",
+     "Maratha vs Mughal",
+     "1761"
+    ]
+   ],
+   "widths": [
+    180,
+    160,
+    143
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Shivaji ke asht-pradhan me kaun-kaun the?",
+    "Ganimi yuddh kya hota hai?",
+    "Peshwa kaun the?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Fort sketch",
+   "text": "Ek pahadi kila ka nakshe banao - kinare, khidki, paani ki vyavastha, bhaag-dwaar. Kaise bachaav hota tha?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "Maratha",
+    "Chhatrapati",
+    "asht-pradhan",
+    "guerrilla yudh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Shivaji ne raajya kab sthapit kiya?",
+       "options": [
+        "1674",
+        "1526",
+        "1707"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Asht-pradhan me kitne mantri?",
+       "options": [
+        "8",
+        "10",
+        "6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Panipat 3 kab hua?",
+       "options": [
+        "1761",
+        "1526",
+        "1556"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Maratha sainya ki 2 khaas baat likho.",
+       "a": "Pahadi kila aur ganimi yuddh."
+      },
+      {
+       "q": "Bajirao I ka daur kab tha?",
+       "a": "1720-1740."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Shivaji sirf raja nahi, achhe shasak bhi the\" - 5 line me sabit karo.",
+       "a": "Apne shabdon me likho: 17ve sadi me Maharashtra me Maratha shakti ubhri - Shivaji Maharaj ne 1674 me Chhatrapati ka raajya sthapit kiya. Shivaji ke paas chhota par tez sainya, pahadi kile aur ganimi yuddh (guerrilla) ki takneek thi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chhota par sabal - himmat aur soojh-boojh se raajya banta hai."
+  }
+ ]
+}

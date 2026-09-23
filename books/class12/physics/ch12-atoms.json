@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 12,
+  "chapterTitle": "Atoms",
+  "level": "senior"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "Atoms",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Atoms - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak."
+  },
+  {
+   "type": "p",
+   "text": "Rutherford model ki kamiyan - electron gir jayega (instability) aur spectrum."
+  },
+  {
+   "type": "p",
+   "text": "Bohr ka model: sthir kakshaayein (stationary orbits); urja ka quantization."
+  },
+  {
+   "type": "p",
+   "text": "Kakhya ki trijya r_n = n^2 x 0.53 angstrom (hydrogen)."
+  },
+  {
+   "type": "p",
+   "text": "Urja: E_n = -13.6/n^2 eV."
+  },
+  {
+   "type": "p",
+   "text": "Hydrogen spectrum ki shreniyaan: Lyman (UV), Balmer (visible), Paschen (IR)."
+  },
+  {
+   "type": "p",
+   "text": "Foton ka utsarg (emission) aur avshoshan (absorption) - spectrum me rekhaayein."
+  },
+  {
+   "type": "p",
+   "text": "De Broglie aur Bohr model ka mel - tarang aur kan dono."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: laser, atomic clock aur spectroscopy."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shreni",
+    "Kshetra"
+   ],
+   "rows": [
+    [
+     "Lyman",
+     "ultraviolet"
+    ],
+    [
+     "Balmer",
+     "visible"
+    ],
+    [
+     "Paschen",
+     "infrared"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bohr ke model ki 2 shartein likho.",
+    "Balmer shreni kahan?",
+    "Hydrogen ki ionisation urja?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Spectrum look",
+   "text": "Neon bulb aur sodium lamp ki roshni ka rang likho (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "atoms"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Hydrogen ka E1?",
+       "options": [
+        "-13.6 eV",
+        "-3.4 eV",
+        "13.6 eV"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Balmer shreni kis me?",
+       "options": [
+        "visible",
+        "UV",
+        "IR"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "n = 2 ki trijya (approx)?",
+       "options": [
+        "2.12 angstrom",
+        "0.53",
+        "5"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rutherford ne kya dhoondha?",
+       "options": [
+        "nucleus",
+        "electron",
+        "photon"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ionisation urja?",
+       "options": [
+        "13.6 eV",
+        "3.4",
+        "27.2"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Spectrum kya dikhata hai?",
+       "a": "Atom ke urja sthar."
+      },
+      {
+       "q": "Sthir kaksha kya hai?",
+       "a": "Jahan electron urja nahi nikalta (no radiation)."
+      },
+      {
+       "q": "Lyman shreni ka kshetra likho.",
+       "a": "Ultraviolet."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "n = 1 se n = 3 jaane ke liye urja nikaalo.",
+       "a": "E = -1.51 - (-13.6) = 12.09 eV."
+      },
+      {
+       "q": "Bohr ke model se hydrogen ki pehli trijya nikaalo.",
+       "a": "r = 0.53 angstrom."
+      },
+      {
+       "q": "Balmer shreni ki pehli 3 rekhaon ka varnan likho.",
+       "a": "H-alpha, H-beta, H-gamma."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Laser ke 2 upyog likho - 3 line.",
+       "a": "Surgery, bar code scanner."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: E_n = -13.6/n^2 aur spectrum shreniyaan - bahut poochha jaata hai."
+  }
+ ]
+}

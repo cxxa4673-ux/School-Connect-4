@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Hindi",
+  "chapterNo": 11,
+  "chapterTitle": "Vyakaran: Sandhi, Samas, Kaal aur Vachya",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Vyakaran: Sandhi, Samas, Kaal aur Vachya",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vyakaran: Sandhi, Samas, Kaal aur Vachya - vyakaran | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Sandhi - svar sandhi, vyanjan sandhi, visarg sandhi."
+  },
+  {
+   "type": "p",
+   "text": "Samas - tatpurush, dwandwa, bahuvrihi, dwigu."
+  },
+  {
+   "type": "p",
+   "text": "Kaal - vartaman, bhootkaal, bhavishy."
+  },
+  {
+   "type": "p",
+   "text": "Vachya - karta, karm aur bhav vachya."
+  },
+  {
+   "type": "p",
+   "text": "Karak aur vibhakti ka prayog."
+  },
+  {
+   "type": "p",
+   "text": "Abhyas: 10 sandhi, 5 samas aur 5 kaal me vaakya likho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vyakaran",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Sandhi",
+     "surya + uday = suryoday"
+    ],
+    [
+     "Samas",
+     "neel-kamal"
+    ],
+    [
+     "Vachya",
+     "main ja raha hoon"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sandhi ke prakar likho?",
+    "Samas ka matlab?",
+    "Vachya kitne prakar?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Grammar drill",
+   "text": "Roz 5 sandhi likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sandhi",
+    "samas",
+    "kaal",
+    "vachya"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Sandhi - svar sandhi, vyanjan sandhi, visarg sandhi",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Samas - tatpurush, dwandwa, bahuvrihi, dwigu",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Sandhi - svar sandhi, vyanjan sandhi, visarg sandhi. Samas - tatpurush, dwandwa, bahuvrihi, dwigu."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Sandhi - svar sandhi, vyanjan sandhi, visarg sandhi. Samas - tatpurush, dwandwa, bahuvrihi, dwigu."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Sandhi - svar sandhi, vyanjan sandhi, visarg sandhi. Samas - tatpurush, dwandwa, bahuvrihi, dwigu."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: vyakaran ke udaharan likh kar yaad karo."
+  }
+ ]
+}

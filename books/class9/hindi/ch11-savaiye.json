@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 11,
+  "chapterTitle": "Savaiye (Raskhan)",
+  "level": "secondary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Savaiye (Raskhan)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Savaiye (Raskhan) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Ras khan ke savaiye - Krishna bhakti ka shikhar."
+  },
+  {
+   "type": "p",
+   "text": "Braj bhasha ki mithaas aur bhava-bhare pad."
+  },
+  {
+   "type": "p",
+   "text": "Krishna ke roop aur leela ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Savaiya chhand ka parichay."
+  },
+  {
+   "type": "p",
+   "text": "Bhakti me prem aur samarpan."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bhakti, bhasha aur chhand."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Savaiya",
+     "a metre"
+    ],
+    [
+     "Leela",
+     "divine play"
+    ],
+    [
+     "Samarpan",
+     "surrender"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ras khan ki bhakti kaisi?",
+    "Savaiya chhand kya hai?",
+    "Kavita ka bhav?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bhakti pad",
+   "text": "Ek bhakti geet suno aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "raskhan",
+    "savaiya",
+    "krishna",
+    "bhakti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Ras khan ke savaiye - Krishna bhakti ka shikhar",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Braj bhasha ki mithaas aur bhava-bhare pad",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Ras khan ke savaiye - Krishna bhakti ka shikhar. Braj bhasha ki mithaas aur bhava-bhare pad."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: chhand ka naam yaad karo - board me aata hai."
+  }
+ ]
+}

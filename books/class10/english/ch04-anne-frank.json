@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 4,
+  "chapterTitle": "From the Diary of Anne Frank",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "From the Diary of Anne Frank",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Prose 4"
+  },
+  {
+   "type": "p",
+   "text": "Anne Frank ek 13 saal ki Yahudi ladki thi jo Netherlands me rehti thi."
+  },
+  {
+   "type": "p",
+   "text": "Nazi (Hitler) ke atyachar se bachne ke liye uske parivar ne ek chhipi hui jagah (Secret Annexe) me jaa kar rehna shuru kiya."
+  },
+  {
+   "type": "p",
+   "text": "Anne ko ek diary mili - usne usko \"Kitty\" naam diya aur roz likhne lagi."
+  },
+  {
+   "type": "p",
+   "text": "Usne likha - \"Paper ink se zyada sabra (patience) rakhta hai.\""
+  },
+  {
+   "type": "p",
+   "text": "Diary me usne apne parivar, Mr. Dussel, aur apne sapne likhe."
+  },
+  {
+   "type": "p",
+   "text": "Anne ne likha ki wo likhne se apne vichaar saaf kar sakti hai."
+  },
+  {
+   "type": "p",
+   "text": "Uska sandesh - manushya andar se bhala hai, chaahe bahar kitna bhi andhera ho."
+  },
+  {
+   "type": "p",
+   "text": "1944 me unhe pakad liya gaya; Anne ki diary duniya bhar me padhi jaati hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vishay",
+    "Anne ka vichaar"
+   ],
+   "rows": [
+    [
+     "Diary",
+     "ek saccha dost"
+    ],
+    [
+     "Likhaai",
+     "vichaar saaf hote hain"
+    ],
+    [
+     "Yahud",
+     "atyachar sahana"
+    ],
+    [
+     "Aasha",
+     "manushya bhala hai"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Anne ko diary kyun di gayi?",
+    "Anne ne diary ka kya naam rakha?",
+    "Uska ek sandesh likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My diary",
+   "text": "Apna ek chhota diary page likho (5 line) - aaj ki sabse achhi aur sabse mushkil baat."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "diary",
+    "war",
+    "hope",
+    "Nazi",
+    "courage"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Anne kaise din me rehti thi?",
+       "options": [
+        "chhipi hui jagah",
+        "school",
+        "khet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Diary ka naam?",
+       "options": [
+        "Kitty",
+        "Anna",
+        "Rose"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anne kitne saal ki thi?",
+       "options": [
+        "13",
+        "10",
+        "16"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anne ke parivar ke dharm?",
+       "options": [
+        "Yahudi",
+        "Hindi",
+        "Isai"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Anne ka vishwas?",
+       "options": [
+        "manushya bhala hai",
+        "sab bura hai",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Paper has more patience than people\" ka matlab?",
+       "a": "Diary sunne wali hai - kabhi katti nahi."
+      },
+      {
+       "q": "Anne ke parivar ko kyun chhupna pada?",
+       "a": "Nazi atyachar se."
+      },
+      {
+       "q": "Diary kis bhasha me likhi?",
+       "a": "Dutch."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Anne Frank ke jeevan se hum kya seekh sakte hain - 100 shabdon me.",
+       "a": "Himmat, aasha, likhne ki shakti, manavta."
+      },
+      {
+       "q": "Is chapter ka saar apne shabdon me likho.",
+       "a": "Saar: Anne Frank ek 13 saal ki Yahudi ladki thi jo Netherlands me rehti thi. Nazi (Hitler) ke atyachar se bachne ke liye uske parivar ne ek chhipi hui jagah (Secret Annexe) me jaa kar rehna shuru kiya."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Yuddh bachchon ke jeevan ko kaise badalta hai - 5 line likho.",
+       "a": "Apne shabdon me likho: Anne Frank ek 13 saal ki Yahudi ladki thi jo Netherlands me rehti thi. Nazi (Hitler) ke atyachar se bachne ke liye uske parivar ne ek chhipi hui jagah (Secret Annexe) me jaa kar rehna shuru kiya."
+      },
+      {
+       "q": "Anne ki diary aaj bhi padhi jaati hai - kyun?",
+       "a": "Sachchi bhavna aur aasha ke liye."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Anne Frank me diary ka mahatva aur sandesh - dono likho."
+  }
+ ]
+}

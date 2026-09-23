@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "English",
+  "chapterNo": 11,
+  "chapterTitle": "The Winner",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "The Winner",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 4 - Sports and Wellness"
+  },
+  {
+   "type": "p",
+   "text": "Do bhai-behen - Asha aur Aman - daud (race) me bhaag liye."
+  },
+  {
+   "type": "p",
+   "text": "Asha tez daudi par race ke beech me usne dekha ki Aman gir gaya."
+  },
+  {
+   "type": "p",
+   "text": "Woh ruk gayi, bhai ko uthaya aur dono ne saath daud kar finish ki."
+  },
+  {
+   "type": "p",
+   "text": "Log bole - \"Tum jeet sakti thi!\" Asha ne kaha - \"Haan, par saath jeetna achha lagta hai.\""
+  },
+  {
+   "type": "p",
+   "text": "Referee ne Asha ko \"true winner\" ka medal diya."
+  },
+  {
+   "type": "p",
+   "text": "Sabak: saath jeetne wali jeet sabse badi hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "race",
+     "daud"
+    ],
+    [
+     "finish line",
+     "antim rekha"
+    ],
+    [
+     "true winner",
+     "asli vijeta"
+    ],
+    [
+     "support",
+     "saath dena"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Asha ne kya dekha?",
+    "Usne kya kiya?",
+    "Medal kis ko mila?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Team game",
+   "text": "Class me ek team game khelo jisme sabko bhaag lena ho (relay). Sab ka samay jodo - team ka record banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "race",
+    "finish",
+    "support",
+    "winner"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Race me kaun gira?",
+       "options": [
+        "Aman",
+        "Asha",
+        "referee"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Asha ne kya kiya?",
+       "options": [
+        "saath daudi",
+        "chhod diya",
+        "tez daudi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabak?",
+       "options": [
+        "saath jeetna",
+        "akela jeetna",
+        "haarna"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Asha ne kya kaha?",
+       "a": "Saath jeetna achha lagta hai."
+      },
+      {
+       "q": "Referee ne kya diya?",
+       "a": "Medal (true winner)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Team spirit\" ka matlab kya hai - 5 line likho.",
+       "a": "Apne shabdon me likho: Do bhai-behen - Asha aur Aman - daud (race) me bhaag liye. Asha tez daudi par race ke beech me usne dekha ki Aman gir gaya."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Saath jeetna - sabse achhi jeet."
+  }
+ ]
+}

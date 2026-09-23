@@ -1,0 +1,223 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Chemistry",
+  "chapterNo": 2,
+  "chapterTitle": "Structure of Atom",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Structure of Atom",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Structure of Atom - concept, formula aur board pattern me sawaal."
+  },
+  {
+   "type": "p",
+   "text": "Dalton se Rutherford tak - parmanu ke andar electron, proton aur neutron ki khoj hui."
+  },
+  {
+   "type": "p",
+   "text": "Electron: J.J. Thomson (1897), e/m -1.76 x 10^8 C/g; Millikan ki tel ki boond se charge 1.602 x 10^-19 C."
+  },
+  {
+   "type": "p",
+   "text": "Proton: Goldstein (1886) aur Rutherford; neutron: Chadwick (1932)."
+  },
+  {
+   "type": "p",
+   "text": "Rutherford ka alpha-scattering pramey: parmanu ka bahut chhota kendra (nucleus) dhanatmak, baaki khaali."
+  },
+  {
+   "type": "p",
+   "text": "Bohr ka model: electron keval nishchit urja kach (shell) me chalte hain; urja ka oochna ya nichli kach me aana."
+  },
+  {
+   "type": "p",
+   "text": "Bohr ke aavart kaal, chakra ki trijya aur urja ke sutra; hydrogen ke liye energy levels negative."
+  },
+  {
+   "type": "p",
+   "text": "Parimanik (quantum) sankhyein: n (kach), l (upkach), m (disha), s (chakra)."
+  },
+  {
+   "type": "p",
+   "text": "Orbital: 1s, 2s, 2p, 3s... Aufbau siddhant ke hisaab se injan (filling) hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Hund ke niyam: ek hi upkach me pehle alag-alag orbital me single electron bharo."
+  },
+  {
+   "type": "p",
+   "text": "Paul ka apvarg (exclusion) siddhant: 4 parimanik sankhya ek jaisi nahi ho sakti - 2 electron ek orbital me."
+  },
+  {
+   "type": "p",
+   "text": "Heisenberg ka anishchitata (uncertainty) siddhant: sthiti aur samveg dono sateek nahi - orbital ki soch achhi."
+  },
+  {
+   "type": "p",
+   "text": "Electronic vinyas (configuration) aur aavart sarni (periodic table) ka sambandh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Parimanik sankhya",
+    "Kya batati hai"
+   ],
+   "rows": [
+    [
+     "n",
+     "kach (shell) aur aakar"
+    ],
+    [
+     "l",
+     "upkach (s, p, d)"
+    ],
+    [
+     "m",
+     "orbital ki disha"
+    ],
+    [
+     "s",
+     "chakra (+1/2, -1/2)"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rutherford ke model ki 2 kamiyan likho.",
+    "Hund ka niyam kya hai?",
+    "Orbital aur orbit me farak?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Spectrum fun",
+   "text": "Ek prism ya CD se sooraj ki roshni ka rang dekho - kis-kis rang ki patti banti hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "structure of atom"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Neutron kisne khoja?",
+       "options": [
+        "Chadwick",
+        "Bohr",
+        "Dalton"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2p me l ka maan?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ek orbital me max electron?",
+       "options": [
+        "2",
+        "6",
+        "8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Heisenberg siddhant?",
+       "options": [
+        "anishchitata",
+        "apvarg",
+        "Aufbau"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "s-orbital ka aakar?",
+       "options": [
+        "gol",
+        "dumbbell",
+        "chaturbhuj"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Bohr ka pahla siddhant likho.",
+       "a": "Electron keval nishchit urja kach me chalte hain."
+      },
+      {
+       "q": "Aufbau siddhant kya kehta hai?",
+       "a": "Kam urja wala orbital pehle bharta hai."
+      },
+      {
+       "q": "Pauli siddhant likho.",
+       "a": "Do electron ki chaaron sankhya same nahi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Bohr model ki 2 upabdhiyaan aur 2 seemayein likho.",
+       "a": "Hydrogen ka spectrum samjhaya; par bahu-electron aur Zeeman prabhav nahi."
+      },
+      {
+       "q": "Na (11) aur Cl (17) ka electronic vinyas likho.",
+       "a": "Na: 2,8,1; Cl: 2,8,7."
+      },
+      {
+       "q": "n = 2 ke liye kitne orbital aur kitne electron?",
+       "a": "4 orbital (2s + 3 p) -> 8 electron."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Atom ka diagram banao aur bhaag ka naam likho.",
+       "a": "Nucleus, electron, kach."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: parimanik sankhya aur electronic vinyas - chemistry ka pehla adhyay."
+  }
+ ]
+}

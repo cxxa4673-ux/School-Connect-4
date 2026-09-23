@@ -1,0 +1,224 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Mathematics",
+  "chapterNo": 5,
+  "chapterTitle": "Arithmetic Progressions",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Arithmetic Progressions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ek hi antar, badhti shreni - AP ka hisaab."
+  },
+  {
+   "type": "p",
+   "text": "AP me har agle pad aur pichhle pad ka antar (saarv antar, d) sama rehta hai - jaise 3, 7, 11, 15..."
+  },
+  {
+   "type": "p",
+   "text": "nth pad: an = a + (n - 1)d."
+  },
+  {
+   "type": "p",
+   "text": "n pado ka jod: Sn = n/2 [2a + (n - 1)d] = n/2 (a + l), jahan l = antim pad."
+  },
+  {
+   "type": "p",
+   "text": "Padon ka jod aur antar: Sn - S(n-1) = an."
+  },
+  {
+   "type": "p",
+   "text": "Shabd samasyaein: bachat, seat arrangement, mazdoori ke din, aur seedhi ki seedhiyaan."
+  },
+  {
+   "type": "p",
+   "text": "Diagram tip: AP ka graaf binduon ki seedhi line banata hai."
+  },
+  {
+   "type": "p",
+   "text": "Board favourite: kaun sa pad kitna, kitne padon ka jod, aur \"kya yeh AP hai?\" - 3 mark ke sawaal."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "AP 5, 8, 11, ... ka 15va pad aur 15 pado ka jod nikaalo.",
+   "text": "a = 5, d = 3; a15 = 5 + 14x3 = 47; S15 = 15/2 (5 + 47) = 15 x 26 = 390."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "nth pad",
+     "an = a + (n-1)d"
+    ],
+    [
+     "Jod",
+     "Sn = n/2 [2a + (n-1)d]"
+    ],
+    [
+     "Antim pad",
+     "an = a + (n-1)d"
+    ],
+    [
+     "Saarv antar",
+     "d = a2 - a1"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "AP ki pehchaan kya hai?",
+    "an ka sutra likho.",
+    "Sn ka sutra likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "AP banao",
+   "text": "Apne jeb-kharch se ek AP banao (roz 5 rupaye badhao). 10 din ka jod nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "samanantar shreni",
+    "saarv antar",
+    "nth pad",
+    "pado ka jod"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "AP 2, 5, 8 ka d?",
+       "options": [
+        "3",
+        "2",
+        "5"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "a10 jab a = 1, d = 2?",
+       "options": [
+        "19",
+        "21",
+        "20"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1+2+...+10 ka jod?",
+       "options": [
+        "55",
+        "45",
+        "100"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "AP ka graaf?",
+       "options": [
+        "seedhi line ke bindu",
+        "parabola",
+        "vritt"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sn = ?",
+       "options": [
+        "n/2[2a+(n-1)d]",
+        "n(a+d)",
+        "an^2"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "AP ka 5th pad: a = 3, d = 4.",
+       "a": "19."
+      },
+      {
+       "q": "AP 7, 13, 19 me 10va pad?",
+       "a": "61."
+      },
+      {
+       "q": "Kya 2, 4, 8, 16 AP hai?",
+       "a": "Nahi - antar badal jaata hai."
+      },
+      {
+       "q": "n pado ka jod 1 se 100 tak?",
+       "a": "5050."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "AP 10, 7, 4, ... ka 30va pad aur 30 pado ka jod nikaalo.",
+       "a": "a = 10, d = -3; a30 = 10 + 29(-3) = -77; S30 = 15(10 - 77) = -1005."
+      },
+      {
+       "q": "Kitne pado ka jod 3 + 6 + 9 + ... = 165 hoga?",
+       "a": "3n(n+1)/2 = 165 -> n(n+1) = 110 -> n = 10."
+      },
+      {
+       "q": "Ek seedhi ki pehli seedhi 25 cm aur antim 45 cm; 11 seedhiyaan - kul lambai?",
+       "a": "AP: a = 25, d = 2, n = 11; S11 = 11/2 (25 + 45) = 385 cm."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek company pehle saal 5000 cycle banati hai aur har saal 200 badhati hai. 10 saal me kul kitni?",
+       "a": "a = 5000, d = 200, n = 10; S10 = 5(10000 + 1800) = 59000."
+      },
+      {
+       "q": "Rahim ne 100 rupaye se bachat shuru ki aur har mahine 50 badhaye. 24 mahine me kul?",
+       "a": "AP: a = 100, d = 50, n = 24; S24 = 12(200 + 1150) = 16200."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: AP me a aur d pehle likho - aadhe sawaal wahin hal ho jaate hain."
+  }
+ ]
+}

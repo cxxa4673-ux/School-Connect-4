@@ -1,0 +1,35 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "tagline": "Kahaniyan, kavitayein, naye shabd aur grammar - Marigold-3 ke themes par apni writing",
+  "level": "primary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class3/english/ch01-good-morning.json",
+  "/home/user/School-Connect-4/books/class3/english/ch02-the-magic-garden.json",
+  "/home/user/School-Connect-4/books/class3/english/ch03-bird-talk.json",
+  "/home/user/School-Connect-4/books/class3/english/ch04-nina-and-the-baby-sparrows.json",
+  "/home/user/School-Connect-4/books/class3/english/ch05-little-by-little.json",
+  "/home/user/School-Connect-4/books/class3/english/ch06-the-enormous-turnip.json",
+  "/home/user/School-Connect-4/books/class3/english/ch07-sea-song.json",
+  "/home/user/School-Connect-4/books/class3/english/ch08-a-little-fish-story.json",
+  "/home/user/School-Connect-4/books/class3/english/ch09-the-balloon-man.json",
+  "/home/user/School-Connect-4/books/class3/english/ch10-the-yellow-butterfly.json",
+  "/home/user/School-Connect-4/books/class3/english/ch11-trains.json",
+  "/home/user/School-Connect-4/books/class3/english/ch12-the-story-of-the-road.json",
+  "/home/user/School-Connect-4/books/class3/english/ch13-puppy-and-i.json",
+  "/home/user/School-Connect-4/books/class3/english/ch14-little-tiger-big-tiger.json",
+  "/home/user/School-Connect-4/books/class3/english/ch15-whats-in-the-mailbox.json",
+  "/home/user/School-Connect-4/books/class3/english/ch16-my-silly-sister.json",
+  "/home/user/School-Connect-4/books/class3/english/ch17-dont-tell.json",
+  "/home/user/School-Connect-4/books/class3/english/ch18-he-is-my-brother.json",
+  "/home/user/School-Connect-4/books/class3/english/ch19-how-creatures-move.json",
+  "/home/user/School-Connect-4/books/class3/english/ch20-the-ship-of-the-desert.json"
+ ],
+ "coverArt": "books/assets/class1-english-cover.jpg",
+ "howToUse": "Har chapter me passage/poem pehle sunao, phir padhwao. \"New words\" roz dohrao. Questions muh se, phir likhkar. Answer key chapter ke ant me hai."
+}

@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 5,
+  "chapterTitle": "Continuity and Differentiability",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Continuity and Differentiability",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Continuity and Differentiability - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "p",
+   "text": "Sattatya (continuity) - graph me break na ho; left limit = right limit = f(a)."
+  },
+  {
+   "type": "p",
+   "text": "Vibhedyata (differentiability) - derivative ka hona."
+  },
+  {
+   "type": "p",
+   "text": "Har differentiable function continuous hota hai, par ulta zaroori nahi."
+  },
+  {
+   "type": "p",
+   "text": "Chain niyam (chain rule): dy/dx = dy/du x du/dx."
+  },
+  {
+   "type": "p",
+   "text": "Logarithmic differentiation - f(x)^g(x) ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Implicit aur parametric falan ka derivative."
+  },
+  {
+   "type": "p",
+   "text": "Vyutkram (inverse) trig falan ka derivative yaad rakho."
+  },
+  {
+   "type": "p",
+   "text": "Roll's aur Lagrange's mean value theorem - board me statement aur verify."
+  },
+  {
+   "type": "p",
+   "text": "Second order derivative aur uska matlab (acceleration, curvature)."
+  },
+  {
+   "type": "p",
+   "text": "Derivative ke upyog: rate of change, tangent, approximation."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Falan",
+    "Derivative"
+   ],
+   "rows": [
+    [
+     "sin x",
+     "cos x"
+    ],
+    [
+     "sin^-1 x",
+     "1/sqrt(1-x^2)"
+    ],
+    [
+     "ln x",
+     "1/x"
+    ],
+    [
+     "tan^-1 x",
+     "1/(1+x^2)"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Continuity aur differentiability me farak?",
+    "Chain niyam likho.",
+    "MVT kya kehta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Slope hunt",
+   "text": "Apne ghar ki seedhi (staircase) ka slope naapo - rise/run likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "continuity and differentiability"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "sin^-1 x ka derivative?",
+       "options": [
+        "1/sqrt(1-x^2)",
+        "cos x",
+        "-1/sqrt(1-x^2)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chain niyam?",
+       "options": [
+        "dy/du x du/dx",
+        "dy/dx + du/dx",
+        "dy du"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Differentiable to?",
+       "options": [
+        "continuous",
+        "discontinuous",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "ln x ka derivative?",
+       "options": [
+        "1/x",
+        "x",
+        "e^x"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "MVT kis par?",
+       "options": [
+        "continuous + differentiable",
+        "sirf continuous",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Continuity ki 3 shartein likho.",
+       "a": "f(a) defined, limit exist, dono barabar."
+      },
+      {
+       "q": "Roll's theorem ki shart likho.",
+       "a": "f(a) = f(b) aur continuous + differentiable."
+      },
+      {
+       "q": "Logarithmic differentiation kab use karein?",
+       "a": "Jab base aur ghaat dono variable ho."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "y = (x^2 + 1)^3 ka derivative nikaalo.",
+       "a": "dy/dx = 6x(x^2+1)^2."
+      },
+      {
+       "q": "y = x^x ka derivative nikaalo.",
+       "a": "dy/dx = x^x (1 + ln x)."
+      },
+      {
+       "q": "Lagrange MVT ko f(x) = x^2 par [0,2] me verify karo.",
+       "a": "c = 1 milega."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Kisi sadak ki dhalan (slope) ko derivative se samjhao - 4 line.",
+       "a": "dy/dx = slope."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chain rule, log differentiation aur MVT verify - board me zaroori."
+  }
+ ]
+}

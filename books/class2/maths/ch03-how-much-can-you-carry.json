@@ -1,0 +1,169 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "How Much Can You Carry?",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "How Much Can You Carry?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Haathi bhaari bojh utha leta hai, chuha nahi. Chalo dekhein kaun kitna uthaa sakta hai."
+  },
+  {
+   "type": "p",
+   "text": "Bhaar (weight) ka matlab hai cheez kitni bhaari hai. Halki cheez aasani se uthai jaati hai, bhaari nahi."
+  },
+  {
+   "type": "objects",
+   "shape": "mango",
+   "count": 4,
+   "caption": "4 aam halke hain - tum aasani se utha logey.",
+   "perRow": 4
+  },
+  {
+   "type": "h2",
+   "text": "1. Kaun kitna utha sakta hai?"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaun",
+    "Kya utha sakta hai",
+    "Kya nahi"
+   ],
+   "rows": [
+    [
+     "Chhota baccha",
+     "ek kitaab, ek gubbara",
+     "bhaari bag"
+    ],
+    [
+     "Bada bhai",
+     "do kitaabein, paani ki bottle",
+     "almirah"
+    ],
+    [
+     "Papa",
+     "bhaari bag, gas cylinder",
+     "poori gaadi"
+    ],
+    [
+     "Haathi",
+     "bade tane",
+     "nahi pata"
+    ]
+   ],
+   "widths": [
+    140,
+    200,
+    143
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tum apna school bag uthaa sakte ho? Kitna bhaari lagta hai?",
+    "Ghar me sabse bhaari cheez kaun si hai?",
+    "Do halki cheezein batao."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bhaar ka andaaza",
+   "text": "Apne bag ko ek haath se uthao. Phir dost ka bag uthao. Kaun bhaari hai? Bina taul, sirf haath se batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bhaar (weight)",
+    "halka (light)",
+    "bhaari (heavy)",
+    "uthana (to lift)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kaun sabse bhaari cheez utha sakta hai?",
+       "options": [
+        "chhota baccha",
+        "papa",
+        "chuha"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Ek gubbara kaisa hota hai?",
+       "options": [
+        "bhaari",
+        "halka",
+        "mazboot"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "School bag me kya hota hai?",
+       "options": [
+        "kitaabein",
+        "pahaad",
+        "gaadi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Bhaari cheez uthane me kya lagta hai?",
+       "a": "Zyada taakat / zor."
+      },
+      {
+       "q": "Do bhaari cheezein batao.",
+       "a": "Gas cylinder, almirah."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kaun zyada utha sakta hai - bhai ya chhota baccha? Kyun?",
+       "a": "Bada bhai, kyunki wo zyada taakatwar hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek halki aur ek bhaari cheez likho jo ek jaisi dikhti hain.",
+       "a": "Rui bhaari nahi (halki) aur lohe ka box bhaari - dono bade ho sakte hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har cheez ki apni taakat hoti hai - chhota hokar bhi kaam ho jaata hai."
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 22,
+  "chapterTitle": "Consumer Rights",
+  "level": "senior"
+ },
+ "chapterNo": 22,
+ "chapterTitle": "Consumer Rights",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part D - Economics"
+  },
+  {
+   "type": "p",
+   "text": "Upbhokta (consumer) wo hai jo cheez khareedta hai - uske paas adhikar hain."
+  },
+  {
+   "type": "p",
+   "text": "Shoshan (exploitation): ghatiya maal, galat daam, milaawat (adulteration), aur jhuthe vade."
+  },
+  {
+   "type": "p",
+   "text": "Upbhokta ke 6 adhikar: suraksha, jaankari, chunav, sunwai (hearing), shikayat, aur shiksha."
+  },
+  {
+   "type": "p",
+   "text": "Hakka-e-hukook (right to redress): nuksaan ka muavza milna."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me kanoon: Consumer Protection Act 2019; consumer court (jila, rajya, rashtriya)."
+  },
+  {
+   "type": "p",
+   "text": "ISI, AGMARK aur Hallmark jaise chinh (marks) - quality ki pehchaan."
+  },
+  {
+   "type": "p",
+   "text": "Shikayat: 1800-11-4000 (helpline) ya online portal."
+  },
+  {
+   "type": "p",
+   "text": "Jaagruk upbhokta hi sahi bazaar chalata hai - bill maango, labe padho, shikayat karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Adhikar",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "Suraksha",
+     "nuksaan se bachav"
+    ],
+    [
+     "Jaankari",
+     "sahi soochna"
+    ],
+    [
+     "Chunav",
+     "kya khareedna"
+    ],
+    [
+     "Sunwai",
+     "shikayat suni jaaye"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Upbhokta ke 3 adhikar likho.",
+    "Consumer court ke 3 sthar likho.",
+    "ISI chinh kya batata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Label check",
+   "text": "Apne ghar ke ek packet ka label padho - banane ki tareekh, weight, MRP, aur mark likho. 5 line me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "upbhokta",
+    "shoshan",
+    "shikayat",
+    "ISI",
+    "consumer court"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Consumer Protection Act kab?",
+       "options": [
+        "2019",
+        "1986",
+        "2005"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "ISI chinh kis liye?",
+       "options": [
+        "quality",
+        "daam",
+        "weight"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shikayat kahan?",
+       "options": [
+        "consumer court",
+        "thane",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Milaawat matlab?",
+       "options": [
+        "ghatiya milana",
+        "sasta",
+        "mehnga"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Upbhokta ka ek adhikar likho.",
+       "a": "Jaankari ka adhikar."
+      },
+      {
+       "q": "Bill kyun maangna chahiye?",
+       "a": "Shikayat aur suraksha ke liye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Upbhokta ke 6 adhikar likho.",
+       "a": "Suraksha, jaankari, chunav, sunwai, shikayat, shiksha."
+      },
+      {
+       "q": "Ek jaagruk upbhokta kaise bane - 5 line.",
+       "a": "Label padhna, bill maangna, shikayat karna, taulna, jaankari lena."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: 6 adhikar aur teen court ke sthar - yaad rakho."
+  }
+ ]
+}

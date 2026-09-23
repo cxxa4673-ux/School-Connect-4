@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Social Science",
+  "chapterNo": 5,
+  "chapterTitle": "India, a Home to Many",
+  "level": "middle"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "India, a Home to Many",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bharat me sainkdon samuday, bhasha aur parampara - sabka ghar!"
+  },
+  {
+   "type": "p",
+   "text": "Bharat me 700 se zyada janjatiyan (tribes) aur sainkdon bhashaayein hain - jaise Gond, Bhil, Santhal, Toda, Jarawa."
+  },
+  {
+   "type": "p",
+   "text": "Adivasi samuday jungle, pahar aur tat ke paas rehte hain. Unki kala, nritya (Chhau, Gussadi), dharma aur bhasha alag hain."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha ke prakar: Indo-Aryan (Hindi, Bangla), Dravid (Tamil, Telugu), Austro-Asiatic (Santhali), Tibeto-Burman."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ka samvidhaan sabhi bhasha, dharm aur sanskriti ka aadar karta hai (Article 29-30)."
+  },
+  {
+   "type": "p",
+   "text": "Alag hote hue bhi humein jodne wale cheez: lok kathayein, mela, tyohaar aur ek saajha itihaas."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Samuday",
+    "Kshetra",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Gond",
+     "Madhya Bharat",
+     "Gondi bhasha, chitrakala"
+    ],
+    [
+     "Santhal",
+     "Jharkhand-Bengal",
+     "Santhali bhasha"
+    ],
+    [
+     "Toda",
+     "Nilgiri",
+     "bamboo ghar"
+    ],
+    [
+     "Bhil",
+     "Rajasthan-Gujarat",
+     "lok nritya"
+    ]
+   ],
+   "widths": [
+    140,
+    160,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Janjati kya hoti hai?",
+    "Adivasi samuday kahan rehte hain?",
+    "Bharat me kitni bhashayein hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Language count",
+   "text": "Apne class me kitni alag bhasha bolne wale bachche hain - unke ghar ki bhasha likho aur gino."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "janjati (tribe)",
+    "adivasi",
+    "bhasha (language)",
+    "sanskriti"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bharat me kitni janjatiyan hain (lagbhag)?",
+       "options": [
+        "700 se zyada",
+        "50",
+        "10"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Santhali bhasha kis samuday ki hai?",
+       "options": [
+        "Santhal",
+        "Gond",
+        "Toda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Toda samuday kahan rehta hai?",
+       "options": [
+        "Nilgiri",
+        "Delhi",
+        "Assam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do janjati ke naam likho.",
+       "a": "Gond aur Bhil."
+      },
+      {
+       "q": "Bhasha ke 3 parivar ke naam likho.",
+       "a": "Indo-Aryan, Dravid, Tibeto-Burman."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne ilaake ke kisi samuday/parampara ke baare me 5 line likho.",
+       "a": "Apne shabdon me likho: Bharat me 700 se zyada janjatiyan (tribes) aur sainkdon bhashaayein hain - jaise Gond, Bhil, Santhal, Toda, Jarawa. Adivasi samuday jungle, pahar aur tat ke paas rehte hain. Unki kala, nritya (Chhau, Gussadi), dharma aur bhasha alag hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Alag-alag bhasha aur reet - par ek hi desh."
+  }
+ ]
+}

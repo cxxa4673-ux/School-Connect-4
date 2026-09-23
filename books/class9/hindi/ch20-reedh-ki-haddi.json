@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 20,
+  "chapterTitle": "Reedh ki Haddi (Ekanki - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Reedh ki Haddi (Ekanki - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Reedh ki Haddi (Ekanki - Kritika) - ekanki | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Jagdish Chandra Mathur ki ekanki - dahej (dowry) ki samasya."
+  },
+  {
+   "type": "p",
+   "text": "Ladki ki shiksha aur swatantrata."
+  },
+  {
+   "type": "p",
+   "text": "Samajik kuriti (social evil) par vyang."
+  },
+  {
+   "type": "p",
+   "text": "Patra ke samvad aur natak ka andaaz."
+  },
+  {
+   "type": "p",
+   "text": "Ekanki ka ant aur sandesh."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: samajik sudhar, dahej aur natak kala."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Ekanki",
+     "one-act play"
+    ],
+    [
+     "Dahej",
+     "dowry"
+    ],
+    [
+     "Kuriti",
+     "evil practice"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ekanki ka vishay kya hai?",
+    "Dahej kyun bura hai?",
+    "Patra ka samvad kaisa hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Anti-dowry pledge",
+   "text": "Dahej na lene ka sankalp likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dahej",
+    "ekanki",
+    "shiksha",
+    "sudhar"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Jagdish Chandra Mathur ki ekanki - dahej (dowry) ki samasya",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Ladki ki shiksha aur swatantrata",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Jagdish Chandra Mathur ki ekanki - dahej (dowry) ki samasya. Ladki ki shiksha aur swatantrata."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Jagdish Chandra Mathur ki ekanki - dahej (dowry) ki samasya. Ladki ki shiksha aur swatantrata."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Jagdish Chandra Mathur ki ekanki - dahej (dowry) ki samasya. Ladki ki shiksha aur swatantrata."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: ekanki ke patra aur unke sambandh likho."
+  }
+ ]
+}

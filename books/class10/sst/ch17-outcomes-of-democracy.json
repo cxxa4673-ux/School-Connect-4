@@ -1,0 +1,184 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 17,
+  "chapterTitle": "Outcomes of Democracy",
+  "level": "senior"
+ },
+ "chapterNo": 17,
+ "chapterTitle": "Outcomes of Democracy",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part C - Democratic Politics"
+  },
+  {
+   "type": "p",
+   "text": "Loktantra ka faisla logon par hota hai - isliye hum uska nateeja (outcome) dekhna chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Loktantra me sarkar jawabdeh hoti hai, faisle ki prakriya khuli hoti hai, aur nagrikon ko samman milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Arthik vikas me loktantra gair-loktantra se peeche nahi - par garibi aur beth (inequality) ghatana zaroori hai."
+  },
+  {
+   "type": "p",
+   "text": "Loktantra me samajik vividhta ka samman hota hai aur vivaad shanti se suljhate hain."
+  },
+  {
+   "type": "p",
+   "text": "Kamzori: der se faisla, bhuashtachar, aur vote bank ki rajneeti."
+  },
+  {
+   "type": "p",
+   "text": "Loktantra ki safalta ke liye shiksha, jaankari aur nagrik ki bhaagidari chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Loktantra ki madad se hi bhedbhav kam hota hai - jaise adhikaron aur aarakshan ke zariye."
+  },
+  {
+   "type": "p",
+   "text": "Loktantra ek \"behtar sarkar ka tay\" nahi - wo ek bhavishya hai jise hum banate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Achhayi",
+    "Kamzori"
+   ],
+   "rows": [
+    [
+     "Jawabdehi",
+     "der se faisla"
+    ],
+    [
+     "Samman",
+     "bhuashtachar"
+    ],
+    [
+     "Khula faisla",
+     "vote bank"
+    ],
+    [
+     "Vivaad sulajhna",
+     "garibi"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Loktantra ki 2 achhayi likho.",
+    "Loktantra ki 2 kamzori likho.",
+    "Safalta ke liye kya chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Report card",
+   "text": "Apne mohalle ke kaam ka \"report card\" banao - sadak, paani, safai, school. 5 line me likho kya sudhaarna hai."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "outcome",
+    "jawabdehi",
+    "paardarshita",
+    "samajik nyay"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Loktantra me faisla kaise?",
+       "options": [
+        "khula aur bahas se",
+        "raja se",
+        "fauj se"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Loktantra ki kamzori?",
+       "options": [
+        "bhuashtachar",
+        "samanata",
+        "samman"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Garibi ghatane ke liye?",
+       "options": [
+        "niti aur yojana",
+        "vote bank",
+        "sena"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Loktantra ka aadhar?",
+       "options": [
+        "nagrik ki bhaagidari",
+        "fauj",
+        "raja"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Jawabdehi ka matlab likho.",
+       "a": "Sarkar janta ke prati jawaabdeh."
+      },
+      {
+       "q": "Samajik vividhta kya hai?",
+       "a": "Alag-alag samooh ka saath hona."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Loktantra ke 5 nateeje likho.",
+       "a": "Jawabdehi, samman, khula faisla, vivaad ka samadhan, samajik vividhta."
+      },
+      {
+       "q": "Loktantra ki kamzori aur samadhan - 6 line.",
+       "a": "Kanoon, jaankari, bhaagidari, shiksha."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: \"outcomes of democracy\" me achhayi-kamzori ki tulna likho."
+  }
+ ]
+}

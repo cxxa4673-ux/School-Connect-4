@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 18,
+  "chapterTitle": "Mata ka Aanchal (Kahani - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Mata ka Aanchal (Kahani - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mata ka Aanchal (Kahani - Kritika) - kahani | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Shivpujan Sahay ki kahani - maa ka aanchal."
+  },
+  {
+   "type": "p",
+   "text": "Maa ka pyar aur bachche ki masoomiyat."
+  },
+  {
+   "type": "p",
+   "text": "Gaon ka jeevan aur mahaul."
+  },
+  {
+   "type": "p",
+   "text": "Karuna aur hasya ka mel."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me sahajata aur lokjiivan."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: mamta, bachpan aur parivar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Aanchal",
+     "mothers shawl/cover"
+    ],
+    [
+     "Mamta",
+     "love"
+    ],
+    [
+     "Lokjiivan",
+     "folk life"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kahani ka vishay?",
+    "Maa ka pyar kaise dikha?",
+    "Bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mom talk",
+   "text": "Maa ke liye 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "maa",
+    "aanchal",
+    "mamta",
+    "gaon"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Shivpujan Sahay ki kahani - maa ka aanchal",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Maa ka pyar aur bachche ki masoomiyat",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Shivpujan Sahay ki kahani - maa ka aanchal. Maa ka pyar aur bachche ki masoomiyat."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Shivpujan Sahay ki kahani - maa ka aanchal. Maa ka pyar aur bachche ki masoomiyat."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Shivpujan Sahay ki kahani - maa ka aanchal. Maa ka pyar aur bachche ki masoomiyat."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: kahani ka saar likhte samay ghatnakram (sequence) rakho."
+  }
+ ]
+}

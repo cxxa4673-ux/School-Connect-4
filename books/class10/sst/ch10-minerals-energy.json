@@ -1,0 +1,191 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 10,
+  "chapterTitle": "Minerals and Energy Resources",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Minerals and Energy Resources",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part B - Geography"
+  },
+  {
+   "type": "p",
+   "text": "Khanij (minerals) prithvi se milte hain - dhatvik (loha, taamba, bauxite) aur adhatvik (abhrak, chuna, koyal)."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me loha Jharkhand-Odisha-Chhattisgarh me, koyal Jharkhand-Bengal me, bauxite Odisha me."
+  },
+  {
+   "type": "p",
+   "text": "Khanij ka nikalna: khula (open cast), surang (shaft) aur drilling - har tarika alag."
+  },
+  {
+   "type": "p",
+   "text": "Khanij khatm ho jaane wale (non-renewable) hain - isliye bachat aur recycling zaroori."
+  },
+  {
+   "type": "p",
+   "text": "Urja ke srot: parmpragat (koyal, petroleum, gas - khatm hone wale) aur naye (sooraj, hawa, jal, biogas, geothermal)."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me urja ki maang badh rahi hai - bijli ke liye koyal par nirbharta samasya hai."
+  },
+  {
+   "type": "p",
+   "text": "Saaf urja: solar panel, wind mill, small hydro aur biogas - paryavaran bachaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Urja bachat: LED, 5-star appliance, public transport aur solar water heater."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Srot",
+    "Prakar",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Koyal",
+     "parmpragat",
+     "bijli, ispat"
+    ],
+    [
+     "Suraj",
+     "naya (renewable)",
+     "solar panel"
+    ],
+    [
+     "Hawa",
+     "naya",
+     "wind mill"
+    ],
+    [
+     "Petroleum",
+     "parmpragat",
+     "petrol, diesel"
+    ]
+   ],
+   "widths": [
+    150,
+    160,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dhatvik aur adhatvik khanij me farak likho.",
+    "Naye urja srot ke 3 naam likho.",
+    "Urja bachane ke 2 tarike likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Solar audit",
+   "text": "Apne ghar me roz kitni bijli lagti hai (bulb/fan) - list banao. Ek solar panel kahan laga sakte ho?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "khanij",
+    "urja",
+    "renewable",
+    "solar",
+    "conservation"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Loha kahan milta hai?",
+       "options": [
+        "Jharkhand-Odisha",
+        "Kerala",
+        "Goa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Solar kis tarah ka srot?",
+       "options": [
+        "renewable",
+        "non-renewable",
+        "khanij"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Koyal kis liye?",
+       "options": [
+        "bijli",
+        "paani",
+        "khana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "LED kis liye?",
+       "options": [
+        "bijli bachat",
+        "roshni kam",
+        "rang"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Open cast mining kya hai?",
+       "a": "Upar ki mitti hata kar khanij nikalna."
+      },
+      {
+       "q": "Biogas kya hai?",
+       "a": "Gobar/kaachre se bani gas."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Khanij bachane ke 5 tarike likho.",
+       "a": "Dobara use (recycle), bachat, alternative, kanoon, jaagrukta."
+      },
+      {
+       "q": "Naye urja srot kyun zaroori hain - 5 line.",
+       "a": "Parmpragat srot khatm hone wale aur pradushit hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: khanij ke naam + urja ke srot - table banake yaad karo."
+  }
+ ]
+}

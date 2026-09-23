@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 9,
+  "chapterTitle": "Flamingo Poems: My Mother at Sixty-six, An Elementary School Classroom in a Slum, Keeping Quiet, A Thing of Beauty, A Roadside Stand, Aunt Jennifer's Tigers",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Flamingo Poems: My Mother at Sixty-six, An Elementary School Classroom in a Slum, Keeping Quiet, A Thing of Beauty, A Roadside Stand, Aunt Jennifer's Tigers",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Flamingo - Poems"
+  },
+  {
+   "type": "p",
+   "text": "\"My Mother at Sixty-six\" (Kamala Das) - maa ki badhti umar aur beti ka darr."
+  },
+  {
+   "type": "p",
+   "text": "\"An Elementary School Classroom in a Slum\" (Stephen Spender) - gareeb bachchon ki shaala aur unke sapne."
+  },
+  {
+   "type": "p",
+   "text": "\"Keeping Quiet\" (Pablo Neruda) - thodi shanti aur apne andar jhaankna."
+  },
+  {
+   "type": "p",
+   "text": "\"A Thing of Beauty\" (John Keats) - sundarta ke aage dukh dheere pad jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "\"A Roadside Stand\" (Robert Frost) - gareeb kisan ke sapne aur shahar ki udaseenta."
+  },
+  {
+   "type": "p",
+   "text": "\"Aunt Jennifer's Tigers\" (Adrienne Rich) - auraat ki azaadi aur purush-pradhan samaj."
+  },
+  {
+   "type": "p",
+   "text": "Sab kavitaon me bhaav, pratik (symbol) aur chhanda (rhyme) - board me yehi poochha jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Poem ke \"central idea\" 3 line me likhna seekho."
+  },
+  {
+   "type": "p",
+   "text": "Board me appreciation aur inference wale sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavita",
+    "Mool bhav"
+   ],
+   "rows": [
+    [
+     "My Mother",
+     "moh aur darr"
+    ],
+    [
+     "Slum",
+     "gareebi aur sapne"
+    ],
+    [
+     "Keeping Quiet",
+     "shanti aur ekta"
+    ],
+    [
+     "Thing of Beauty",
+     "sundarta"
+    ],
+    [
+     "Roadside Stand",
+     "kisan ka dukh"
+    ],
+    [
+     "Aunt Jennifer",
+     "aurat ki azaadi"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "\"Keeping Quiet\" me kavi kya chahta hai?",
+    "Keats sundarta ko kya kehte hain?",
+    "Aunt Jennifer ke tigers kya dikhate hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Poem audio",
+   "text": "Ek kavita zor se padho aur record karo - 5 line likho, kya mehsoos hua."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "flamingo poems: my mother at sixty-six, an elementary school classroom in a slum, keeping quiet, a thing of beauty, a roadside stand, aunt jennifer's tigers"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "\"My Mother at Sixty-six\" ke kavi?",
+       "options": [
+        "Kamala Das",
+        "Keats",
+        "Frost"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Slum ke bachche kahan rehte hain?",
+       "options": [
+        "jhuggi me",
+        "ghar me",
+        "school me"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Neruda kis kavita ke?",
+       "options": [
+        "Keeping Quiet",
+        "Thing of Beauty",
+        "Roadside"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Keats ka vishay?",
+       "options": [
+        "sundarta",
+        "yuddh",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aunt Jennifer ke tigers?",
+       "options": [
+        "azadi ke pratik",
+        "khel",
+        "jaanvar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"A Thing of Beauty\" ka saar likho.",
+       "a": "Sundarta sukhad hai, dukh kam karti hai."
+      },
+      {
+       "q": "Roadside stand wale kisan ki samashya.",
+       "a": "Gareebi aur shahar ka beparvahi."
+      },
+      {
+       "q": "Aunt Jennifer ka dukh kya hai?",
+       "a": "Patniva (purush) ka dabav aur bandhan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kisi ek kavita ka saar aur bhaav 100 shabd me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Kavitaon me pratik (symbol) ka mahatva likho.",
+       "a": "Chhote chinh, bade bhaav."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apni maa/pita par 4 line ki kavita likho.",
+       "a": "Apne shabdon me likho: \"My Mother at Sixty-six\" (Kamala Das) - maa ki badhti umar aur beti ka darr. \"An Elementary School Classroom in a Slum\" (Stephen Spender) - gareeb bachchon ki shaala aur unke sapne."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chhah kavitaon ke kavi aur theme - table bana kar yaad karo."
+  }
+ ]
+}

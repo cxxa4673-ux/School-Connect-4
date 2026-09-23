@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Sanskrit",
+  "chapterNo": 8,
+  "chapterTitle": "Buddhih Sarvarthasadhika (Buddhi)",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Buddhih Sarvarthasadhika (Buddhi)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Buddhih Sarvarthasadhika (Buddhi) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "\"Buddhih sarvarthasadhika\" - buddhi sab kaam sadh deti hai."
+  },
+  {
+   "type": "p",
+   "text": "Buddhi (wisdom) se badi samasya hal hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Bal (shakti) se badhkar buddhi kaam aati hai."
+  },
+  {
+   "type": "p",
+   "text": "Kahani: chatur vyakti apni buddhi se bachta hai."
+  },
+  {
+   "type": "p",
+   "text": "Abhyas: subhashit aur kahani ka mel."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: buddhi aur subhashit."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "buddhih",
+     "buddhi"
+    ],
+    [
+     "sarvartha",
+     "sab kaam"
+    ],
+    [
+     "sadhika",
+     "sadhne wali"
+    ],
+    [
+     "chaturah",
+     "chatur"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Subhashit ka arth likho?",
+    "Buddhi kis kaam aati hai?",
+    "Ek chatur vyakti ki kahani sunao?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Subhashit wall",
+   "text": "Ek subhashit likh kar chipkao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "buddhih",
+    "sarvartha",
+    "sadhika",
+    "subhashit"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "buddhih ka matlab kya hai?",
+       "options": [
+        "buddhih - buddhi",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me karta (subject) kaun hota hai?",
+       "options": [
+        "\"Buddhih sarvarthasadhika\" - buddhi sab kaam sadh deti hai",
+        "kriya",
+        "karm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: \"Buddhih sarvarthasadhika\" - buddhi sab kaam sadh deti hai. Buddhi (wisdom) se badi samasya hal hoti hai."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: \"Buddhih sarvarthasadhika\" - buddhi sab kaam sadh deti hai. Buddhi (wisdom) se badi samasya hal hoti hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5 line me likho.",
+       "a": "Saar: \"Buddhih sarvarthasadhika\" - buddhi sab kaam sadh deti hai. Buddhi (wisdom) se badi samasya hal hoti hai."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: \"Buddhih sarvarthasadhika\" - buddhi sab kaam sadh deti hai. Buddhi (wisdom) se badi samasya hal hoti hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath ko zor se padho aur rikord karo.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: subhashit yaad karo - pariksha me kaam aata hai."
+  }
+ ]
+}

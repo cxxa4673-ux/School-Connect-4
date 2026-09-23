@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 11,
+  "chapterTitle": "Photosynthesis in Higher Plants",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Photosynthesis in Higher Plants",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Photosynthesis in Higher Plants - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Prakash sanshleshan (photosynthesis): paani + CO2 + roshni -> glucose + O2."
+  },
+  {
+   "type": "p",
+   "text": "Patta (leaf) iska mukhya sthal (site); chloroplast me hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Klorofil-a mukhya varnak (pigment); sahayak: klorofil-b, carotenoid."
+  },
+  {
+   "type": "p",
+   "text": "Prakash abhikriya (light reaction): stroma ke thylakoid me - ATP aur NADPH bante hain."
+  },
+  {
+   "type": "p",
+   "text": "Andhkar abhikriya (dark reaction): Calvin chakra me CO2 ka nirupan - RuBisCO enzyme."
+  },
+  {
+   "type": "p",
+   "text": "C3 aur C4 podhe: C4 me Hatch-Slack pathway; C4 zyada kushal (efficient) garmi me."
+  },
+  {
+   "type": "p",
+   "text": "Prakash shaans (photorespiration) C3 podhon me nuksaan karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Photosynthesis ko prabhavit karne wale kaarak: roshni, CO2, temperature, paani."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Char an",
+    "Sthal",
+    "Utpad"
+   ],
+   "rows": [
+    [
+     "Light reaction",
+     "thylakoid",
+     "ATP + NADPH"
+    ],
+    [
+     "Dark reaction",
+     "stroma",
+     "sugar (glucose)"
+    ]
+   ],
+   "widths": [
+    170,
+    160,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Photosynthesis ka samikaran likho.",
+    "Calvin cycle kya hai?",
+    "C4 podhe C3 se behtar kyun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bubble watch",
+   "text": "Ek aquatic plant (hydrilla) paani me rakho aur dhoop me oxygen ke bubbles dekho. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "photosynthesis in higher plants"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Photosynthesis me gas liya jaata hai?",
+       "options": [
+        "CO2",
+        "O2",
+        "N2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mukhya varnak?",
+       "options": [
+        "chlorophyll-a",
+        "carotene",
+        "xanthophyll"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Calvin cycle kahan?",
+       "options": [
+        "stroma",
+        "thylakoid",
+        "mitochondria"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "RuBisCO kaam?",
+       "options": [
+        "CO2 nirupan",
+        "paani todna",
+        "ATP banana"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "C4 podhe ka udaharan?",
+       "options": [
+        "makka",
+        "gehoon",
+        "chana"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Photosynthesis ka mahatva likho.",
+       "a": "Khaana, oxygen, CO2 ka santulan."
+      },
+      {
+       "q": "Light reaction ke utpad likho.",
+       "a": "ATP aur NADPH."
+      },
+      {
+       "q": "Photorespiration kya hai?",
+       "a": "RuBisCO ka O2 ke saath kriya - urja barbaad."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Photosynthesis ki kriya 6 line me samjhao.",
+       "a": "Light aur dark reaction ka sambandh."
+      },
+      {
+       "q": "Photosynthesis ko prabhavit karne wale kaarak likho.",
+       "a": "Roshni, CO2, taap, paani, klorofil."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek patte ka starch test likho (bade ki madad se).",
+       "a": "Apne shabdon me likho: Prakash sanshleshan (photosynthesis): paani + CO2 + roshni -> glucose + O2. Patta (leaf) iska mukhya sthal (site); chloroplast me hota hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: light aur dark reaction ka sambandh + C3-C4 farak - dono important."
+  }
+ ]
+}

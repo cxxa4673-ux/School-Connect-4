@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 1,
+  "chapterTitle": "Electric Charges and Fields",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Electric Charges and Fields",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Electric Charges and Fields - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Do prakar ke aavesh (charges): dhanatmak aur rinatmak; samnaam (like) pratikarshit, vipreet aakarshit."
+  },
+  {
+   "type": "p",
+   "text": "Coulomb ka niyam: F = k q1 q2 / r^2; k = 9 x 10^9 N m^2/C^2."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut kshetra (electric field) E = F/q; bindu aavesh ke liye E = kq/r^2."
+  },
+  {
+   "type": "p",
+   "text": "Kshetra rekhaayein (field lines) - dhanatmak se nikal kar rinatmak me jaati hain, ek doosre ko nahi kaatti."
+  },
+  {
+   "type": "p",
+   "text": "Dvi-dhruv (dipole): do barabar aur vipreet aavesh - aaghoorn (torque) = pE sin theta."
+  },
+  {
+   "type": "p",
+   "text": "Gauss ka niyam: kul flux = q/epsilon0 - sammitata (symmetry) se kshetra nikaalna."
+  },
+  {
+   "type": "p",
+   "text": "Gauss ke upyog: anant chapati (sheet) E = sigma/2epsilon0, golaka (sphere) E = kq/r^2."
+  },
+  {
+   "type": "p",
+   "text": "Chapad (conductor) ke andar E = 0; bahar E = sigma/epsilon0."
+  },
+  {
+   "type": "p",
+   "text": "Aavesh sanrakshan (conservation of charge) aur Aaveshan (charging) ke tarike."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Unit"
+   ],
+   "rows": [
+    [
+     "Coulomb bal",
+     "k q1 q2/r^2",
+     "N"
+    ],
+    [
+     "Vidyut kshetra",
+     "F/q",
+     "N/C"
+    ],
+    [
+     "Flux",
+     "q/epsilon0",
+     "N m^2/C"
+    ]
+   ],
+   "widths": [
+    150,
+    180,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Coulomb niyam likho.",
+    "Gauss ka niyam kya hai?",
+    "Kshetra rekhaayein kaise hoti hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Static fun",
+   "text": "Ek gubbaare ko ragad kar deewar par chipkao aur kagaz ke tukde uthao - 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "electric charges and fields"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "k ka maan?",
+       "options": [
+        "9 x 10^9",
+        "6.67 x 10^-11",
+        "3.14"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gauss niyam me flux = ?",
+       "options": [
+        "q/epsilon0",
+        "q epsilon0",
+        "E A"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dipole ka torque?",
+       "options": [
+        "pE sin theta",
+        "pE",
+        "qE"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chapad ke andar E?",
+       "options": [
+        "0",
+        "max",
+        "sigma/epsilon0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Do barabar aavesh ke beech bal?",
+       "options": [
+        "pratikarshan",
+        "aakarshan",
+        "zero"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Aavesh ke gun likho.",
+       "a": "Sanrakshan, addition, quantization."
+      },
+      {
+       "q": "E aur V me sambandh likho.",
+       "a": "E = -dV/dr."
+      },
+      {
+       "q": "Epsilon0 ka maan likho.",
+       "a": "8.85 x 10^-12 C^2/N m^2."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Do 2 microC aavesh 30 cm door hain - bal nikaalo (k = 9 x 10^9).",
+       "a": "F = 9e9 x 4e-12 / 0.09 = 0.4 N."
+      },
+      {
+       "q": "Gauss niyam se anant chapati ka kshetra nikaalo.",
+       "a": "E = sigma/2epsilon0."
+      },
+      {
+       "q": "Dipole ke akshiya bindu par E ka sutra likho.",
+       "a": "E = 2kp/r^3."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek gubbaare ko ragad kar baalon se chipkao - kyun? 4 line.",
+       "a": "Static aaveshan (charging by friction)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Coulomb, Gauss aur dipole ke sutra - teenon numerical me aate hain."
+  }
+ ]
+}

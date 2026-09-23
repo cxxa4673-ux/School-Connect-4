@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 8,
+  "chapterTitle": "Disaster Safety",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Disaster Safety",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Disaster Safety (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Aapda (disaster) kabhi bhi aa sakti hai - taiyari zaroori."
+  },
+  {
+   "type": "p",
+   "text": "Bhookamp (earthquake) me mazboot mez ke neeche chhupo."
+  },
+  {
+   "type": "p",
+   "text": "Aag lage to lift nahi, seedhiyan use karo."
+  },
+  {
+   "type": "p",
+   "text": "Baadh (flood) me unchi jagah jao."
+  },
+  {
+   "type": "p",
+   "text": "Emergency number 112 yaad rakho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aapda",
+    "Kya karo"
+   ],
+   "rows": [
+    [
+     "Bhookamp",
+     "mez ke neeche"
+    ],
+    [
+     "Aag",
+     "seedhiyan"
+    ],
+    [
+     "Baadh",
+     "unchi jagah"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bhookamp me kya karna?",
+    "Emergency number kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Safety drill",
+   "text": "Ghar me safety plan banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bhookamp",
+    "aag",
+    "baadh",
+    "emergency"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Disaster Safety ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Aapda (disaster) kabhi bhi aa sakti hai - taiyari zaroori",
+        "Ye baat paath me nahi aati",
+        "Iska Disaster Safety se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Disaster Safety ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Bhookamp (earthquake) me mazboot mez ke neeche chhupo",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Disaster Safety ke bare me ek line likho.",
+       "a": "Aapda (disaster) kabhi bhi aa sakti hai - taiyari zaroori"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: bhookamp"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Disaster Safety par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 9,
+  "chapterTitle": "Amines",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Amines",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Amines - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Amine - nitrogen wala organic base; R-NH2 (primary), R2NH (secondary), R3N (tertiary)."
+  },
+  {
+   "type": "p",
+   "text": "Nomenclature: methanamine, N-methylmethanamine, aniline."
+  },
+  {
+   "type": "p",
+   "text": "Banane ke tarike: haloalkane se (ammonia ke saath), nitro se reduction, aur nitrile se."
+  },
+  {
+   "type": "p",
+   "text": "Amine ki ksarakta (basic) - paani me OH- banana; aliphatic > aromatic."
+  },
+  {
+   "type": "p",
+   "text": "Kriyaayein: diazonium salt ka banna aur uske upyog."
+  },
+  {
+   "type": "p",
+   "text": "Carbylamine test (isonitrile) - primary amine ke liye khaas."
+  },
+  {
+   "type": "p",
+   "text": "Hinsberg reagent aur nitrous acid test se amine pehchaan."
+  },
+  {
+   "type": "p",
+   "text": "Diazonium salt se azo-dye, phenol, aur haloarene banana."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: dawa, dye, aur nylon jaisa polymer."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Amine",
+    "Basic ksarakta"
+   ],
+   "rows": [
+    [
+     "Aliphatic primary",
+     "sabse zyada"
+    ],
+    [
+     "Aromatic",
+     "kam"
+    ],
+    [
+     "Tertiary",
+     "madhyam"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Amine basic kyun?",
+    "Carbylamine test kya batata hai?",
+    "Diazonium salt ka upyog?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Smell test",
+   "text": "Machhli aur pakaye hue khaane ki gandh ka kaaran likho - amine (3 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "amines"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Aliphatic amine ka basic kram?",
+       "options": [
+        "2 > 1 > 3",
+        "1 > 2 > 3",
+        "3 > 2 > 1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Carbylamine test kis liye?",
+       "options": [
+        "primary amine",
+        "secondary",
+        "tertiary"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aniline ka formula?",
+       "options": [
+        "C6H5NH2",
+        "CH3NH2",
+        "C6H6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Diazonium salt se dye?",
+       "options": [
+        "azo-dye",
+        "paint",
+        "soap"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Amines ka upyog?",
+       "options": [
+        "dawa aur dye",
+        "fuel",
+        "glass"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Amine ka naamkaran ka niyam likho.",
+       "a": "Parent + -amine; N- substituent."
+      },
+      {
+       "q": "Nitrous acid test ka kaam.",
+       "a": "Primary amine se N2 gas."
+      },
+      {
+       "q": "Nylon me amine ka yogdan.",
+       "a": "Amide bond (peptide jaisa)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Amine ki basic ksarakta ka kram samjhao (5 line).",
+       "a": "Aliphatic > aromatic; resonance se aromatic kam basic."
+      },
+      {
+       "q": "Diazonium salt ke 3 upyog likho.",
+       "a": "Azo-dye, phenol, Sandmeyer."
+      },
+      {
+       "q": "Primary amine ke 3 test likho.",
+       "a": "Carbylamine, nitrous acid, Hinsberg."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek natural dye ka naam likho - 3 line.",
+       "a": "Indigo, henna."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: basic ksarakta ka kram aur amine ke tests - dono yaad rakho."
+  }
+ ]
+}

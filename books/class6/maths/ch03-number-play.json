@@ -1,0 +1,152 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "Number Play",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Number Play",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sankhyaon ke khel - jod, ghatav, guna aur tark!"
+  },
+  {
+   "type": "p",
+   "text": "Sankhyaon ko alag-alag tarike se khela ja sakta hai - digit ka jod, palindrom, magic square."
+  },
+  {
+   "type": "p",
+   "text": "Palindrom wahi number hota hai jo ulta padhne par bhi wahi rehta hai - jaise 121, 3443."
+  },
+  {
+   "type": "p",
+   "text": "Magic square me har row, column aur diagonal ka jod barabar hota hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Number",
+    "Ulta",
+    "Jod"
+   ],
+   "rows": [
+    [
+     "29",
+     "92",
+     "121 (palindrom)"
+    ],
+    [
+     "48",
+     "84",
+     "132"
+    ],
+    [
+     "156",
+     "651",
+     "807"
+    ]
+   ],
+   "widths": [
+    130,
+    130,
+    223
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Palindrom number kya hota hai?",
+    "29 + 92 = 121 - ye palindrom hai?",
+    "Magic square me kaun sa jod barabar hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Palindrome hunt",
+   "text": "5 numbers lo, unhe ulte se jodo. Dekho kitne steps me palindrom banta hai. Table banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "palindrom",
+    "digit",
+    "jod (sum)",
+    "magic square"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "121 kaisa number hai?",
+       "options": [
+        "palindrom",
+        "prime",
+        "odd"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "38 + 83 = ?",
+       "options": [
+        "121",
+        "111",
+        "131"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "99 + 99 = ?",
+       "options": [
+        "198",
+        "189",
+        "199"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do palindrom numbers likho (3 ank wale).",
+       "a": "121, 343."
+      },
+      {
+       "q": "Magic square me kya barabar hota hai?",
+       "a": "Har row, column aur diagonal ka jod."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "45 se shuru karke palindrome banane tak ke steps likho.",
+       "a": "45+54=99 (palindrom in 1 step)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sankhyaon se khelna seekho - maths mazedaar ban jaati hai."
+  }
+ ]
+}

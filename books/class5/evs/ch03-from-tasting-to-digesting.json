@@ -1,0 +1,159 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 3,
+  "chapterTitle": "From Tasting to Digesting",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "From Tasting to Digesting",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Khaana muh se pet tak - kitna safar karta hai!"
+  },
+  {
+   "type": "p",
+   "text": "Jeebh alag-alag swaad pehchaanti hai - mitha, namkeen, khatta, kadu."
+  },
+  {
+   "type": "p",
+   "text": "Daanton ke kaam se khaana chota hota hai aur laar (saliva) usko geela karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Phir khaana food pipe se hote hue pet (stomach) me jaata hai, wahan ras usse pachate hain."
+  },
+  {
+   "type": "p",
+   "text": "Pachne ke baad poshan khoon me chala jaata hai aur bacha hua hissa bahar nikalta hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ang",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Jeebh",
+     "swaad pehchanna"
+    ],
+    [
+     "Daant",
+     "khaana chabana"
+    ],
+    [
+     "Laar",
+     "khaana geela karna"
+    ],
+    [
+     "Pet",
+     "khaana pachana"
+    ],
+    [
+     "Antd",
+     "poshan lena"
+    ]
+   ],
+   "widths": [
+    130,
+    353
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Jeebh kitne swaad pehchaanti hai?",
+    "Khaana pet tak kaise pahunchta hai?",
+    "Bimaar hone par pachna kyun kharab hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Taste test",
+   "text": "Aankh band karke 4 cheezein chakho (gud, namak, nimbu, karela). Har cheez ka swaad likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "swaad (taste)",
+    "pachna (digest)",
+    "poshan (nutrition)",
+    "laar (saliva)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Khaana chabane ka kaam karta hai ___",
+       "options": [
+        "daant",
+        "khoon",
+        "pet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Khaana pet me jaata hai ___ ke zariye.",
+       "options": [
+        "food pipe",
+        "naak",
+        "khoon"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Poshan kahan se khoon me jaata hai?",
+       "options": [
+        "pachne ke baad",
+        "mooh me",
+        "naak se"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Jeebh ke kitne buniyadi swaad hote hain?",
+       "a": "Chaar - mitha, namkeen, khatta, kadu."
+      },
+      {
+       "q": "Dhyaan se chabane se kya faayda hai?",
+       "a": "Khaana aasani se pachta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek din ka apna khana likho aur batao wo pachne me kya kaam aayega.",
+       "a": "Apne shabdon me likho: Jeebh alag-alag swaad pehchaanti hai - mitha, namkeen, khatta, kadu. Daanton ke kaam se khaana chota hota hai aur laar (saliva) usko geela karti hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Dhyaan se chabao, samay par khao - pet theek rehta hai."
+  }
+ ]
+}

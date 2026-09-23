@@ -1,0 +1,190 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 6,
+  "chapterTitle": "Resources and Development",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Resources and Development",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part B - Geography"
+  },
+  {
+   "type": "p",
+   "text": "Resource wo cheez hai jo hamare kaam aati hai - mitti, paani, khanij, jungle aur manav shram."
+  },
+  {
+   "type": "p",
+   "text": "Prakar: navikarniya (renewable), anavikarniya (non-renewable), aur manav sansadhan (shram, kaushal)."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me mitti ke prakar: alluvial (upjaoo), black (kaali - kapas), red (laal), laterite, desert, mountain."
+  },
+  {
+   "type": "p",
+   "text": "Mitti ka ksharan (erosion) bada khatra hai - dhalan, barish aur galat kheti se hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Mitti sanrakshan: kontur jutai, teras kheti, vriksharopan, check dam aur strip farming."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me kheti ki katai (land under agriculture) kam ho rahi hai - shahar aur sadak ke karan."
+  },
+  {
+   "type": "p",
+   "text": "Vikas (development) ke liye srot ka sadupyog (sustainable use) zaroori hai."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me 2030 tak 33% forest cover ka lakshya hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mitti",
+    "Khaas",
+    "Kahan"
+   ],
+   "rows": [
+    [
+     "Alluvial",
+     "upjaoo",
+     "uttar maidan"
+    ],
+    [
+     "Black",
+     "kapas ke liye",
+     "Deccan"
+    ],
+    [
+     "Red",
+     "loha",
+     "dakshin-purab"
+    ],
+    [
+     "Laterite",
+     "chai-kaffee",
+     "Kerala, Karnataka"
+    ]
+   ],
+   "widths": [
+    150,
+    150,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Resource ke 3 prakar likho.",
+    "Mitti ka ksharan kaise hota hai?",
+    "Mitti sanrakshan ke 2 tarike likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Soil sample",
+   "text": "Do jagah ki mitti lo (garh aur school) - rang aur boondein dekho. 5 line me antar likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "resource",
+    "navikarniya",
+    "mitti ke prakar",
+    "sanrakshan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kaali mitti kis ke liye?",
+       "options": [
+        "kapas",
+        "chai",
+        "gehoon"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Laterite mitti me?",
+       "options": [
+        "chai",
+        "kapas",
+        "gadir"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Contour jutai kis liye?",
+       "options": [
+        "mitti bachav",
+        "paani",
+        "beej"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Forest cover ka lakshya?",
+       "options": [
+        "33%",
+        "50%",
+        "20%"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Renewable resource ka udaharan.",
+       "a": "Suraj ki roshni, hawa, paani."
+      },
+      {
+       "q": "Manav sansadhan kya hai?",
+       "a": "Logon ka shram aur kaushal."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Mitti sanrakshan ke 5 tarike likho.",
+       "a": "Contour jutai, teras, vriksharopan, check dam, strip farming."
+      },
+      {
+       "q": "Resource ka sadupyog kyun zaroori hai - 5 line.",
+       "a": "Aane wali peedhi ke liye bacha rakhna."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: mitti ke prakar + sanrakshan ki table banao."
+  }
+ ]
+}

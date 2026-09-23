@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 15,
+  "chapterTitle": "On the Face of It",
+  "level": "senior"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "On the Face of It",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Vistas - 6"
+  },
+  {
+   "type": "p",
+   "text": "Susan Hill ka natak - Derry (chehre par nishan) aur Mr. Lamb (aka pair)."
+  },
+  {
+   "type": "p",
+   "text": "Derry society se door - log usse dar kar door rehte hain."
+  },
+  {
+   "type": "p",
+   "text": "Mr. Lamb ki jhopdi - seb ke ped, makkhiyan aur ek ajeeb santosh."
+  },
+  {
+   "type": "p",
+   "text": "Mr. Lamb kehta hai - andar dekho, bahar nahi."
+  },
+  {
+   "type": "p",
+   "text": "Derry dhire-dhire khul jaata hai - nayi soch."
+  },
+  {
+   "type": "p",
+   "text": "Ant me Mr. Lamb ki maut (seedhi se gir kar) - Derry ka sabak."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sharirik kamzori se badhkar andar ki khoobi."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"disability aur samajik drishti\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Vishwas"
+   ],
+   "rows": [
+    [
+     "Derry",
+     "kadwa sach"
+    ],
+    [
+     "Lamb",
+     "sakaratmak soch"
+    ],
+    [
+     "Society",
+     "gair-zimmedar"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Derry kis baat se dukhi tha?",
+    "Mr. Lamb ka kya sandesh?",
+    "Natak da ka ant kaisa?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Empathy walk",
+   "text": "Ek din kisi divyang ki zaroorat samjho aur madad karo - 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "on the face of it"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Natak ke lekhak?",
+       "options": [
+        "Susan Hill",
+        "Updike",
+        "Buck"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Derry ke chehre par?",
+       "options": [
+        "nishan",
+        "rang",
+        "chot"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mr. Lamb ke paas?",
+       "options": [
+        "seb ka ped",
+        "car",
+        "bada ghar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lamb ne kya kaha?",
+       "options": [
+        "andar dekho",
+        "bahar dekho",
+        "gussa karo"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vishay?",
+       "options": [
+        "andar ki khoobi",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Derry society se door kyun?",
+       "a": "Log usse alag samajhte hain."
+      },
+      {
+       "q": "Mr. Lamb ka charitran likho.",
+       "a": "Sakaratmak, samvedanshil, himmat wala."
+      },
+      {
+       "q": "Natak ka ant kaisa?",
+       "a": "Lamb ki maut, Derry ka badlav."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Bahar se nahi, andar se dekho\" - samjhao (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Samaj ko divyangon ke prati kaisa hona chahiye?",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek divyang vyakti ki sachchi kahani likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Derry ka badlav aur Mr. Lamb ka sandesh - 5 mark."
+  }
+ ]
+}

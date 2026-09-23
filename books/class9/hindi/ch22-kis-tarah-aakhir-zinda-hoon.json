@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 22,
+  "chapterTitle": "Kis Tarah Aakhir Zinda Hoon (Kavita - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 22,
+ "chapterTitle": "Kis Tarah Aakhir Zinda Hoon (Kavita - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kis Tarah Aakhir Zinda Hoon (Kavita - Kritika) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Aadhunik kavita - sahitya aur jeevan ka sangharsh."
+  },
+  {
+   "type": "p",
+   "text": "Kavi ki atm-chintaa (introspection)."
+  },
+  {
+   "type": "p",
+   "text": "Sahitya se vyakti ka rishta."
+  },
+  {
+   "type": "p",
+   "text": "Samasyaon ke beech bhi aasha (hope)."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me pratik aur bimb (imagery)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: jeevan darshan, sangharsh aur aasha."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Atm-chintaa",
+     "introspection"
+    ],
+    [
+     "Pratik",
+     "symbol"
+    ],
+    [
+     "Aasha",
+     "hope"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavi ka sawaal kya hai?",
+    "Sahitya se kya milta hai?",
+    "Kavita ka bhav?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Hope note",
+   "text": "Apni ek aasha likho jo mushkil me saath de."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "jeevan",
+    "sahitya",
+    "aasha",
+    "chintan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Aadhunik kavita - sahitya aur jeevan ka sangharsh",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Kavi ki atm-chintaa (introspection)",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Aadhunik kavita - sahitya aur jeevan ka sangharsh. Kavi ki atm-chintaa (introspection)."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Aadhunik kavita - sahitya aur jeevan ka sangharsh. Kavi ki atm-chintaa (introspection)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Aadhunik kavita - sahitya aur jeevan ka sangharsh. Kavi ki atm-chintaa (introspection)."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kavita ka aakhiri bindu likh kar saar banao."
+  }
+ ]
+}

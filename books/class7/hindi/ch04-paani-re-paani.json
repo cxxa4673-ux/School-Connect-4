@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Hindi",
+  "chapterNo": 4,
+  "chapterTitle": "Paani Re Paani (Nibandh)",
+  "level": "middle"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Paani Re Paani (Nibandh)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Paani Re Paani (Nibandh) - nibandh | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Paani ke bina jeevan sambhav nahi."
+  },
+  {
+   "type": "p",
+   "text": "Paani ke srot - nadi, talab, kuan, barish."
+  },
+  {
+   "type": "p",
+   "text": "Paani ki kami aur pradushan."
+  },
+  {
+   "type": "p",
+   "text": "Rajasthan ke tanke - jal sangrah ki parampara."
+  },
+  {
+   "type": "p",
+   "text": "Boond-boond bachao; drip sinchai se kam paani."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: jal sanrakshan aur samajik zimmedari."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Sangrah",
+     "jama karna"
+    ],
+    [
+     "Srot",
+     "source"
+    ],
+    [
+     "Sinchai",
+     "irrigation"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Paani ke 4 srot likho.",
+    "Tanke ka kya kaam?",
+    "Paani bachane ke 3 upay?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Water measure",
+   "text": "Ek mug se ghar me kitna paani lagta hai - socho aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "paani",
+    "srot",
+    "sanrakshan",
+    "sinchai"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paani ke bina?",
+       "options": [
+        "jeevan nahi",
+        "sab theek",
+        "kheti achhi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Drip sinchai se?",
+       "options": [
+        "paani kam lagta",
+        "zyada lagta",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sangrah ka matlab likho.",
+       "a": "Jama karna."
+      },
+      {
+       "q": "Tanke kis kaam aate hain?",
+       "a": "Barish ka paani jama karna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paani bachane ke 5 upay likho.",
+       "a": "Apne shabdon me likho: Paani ke bina jeevan sambhav nahi. Paani ke srot - nadi, talab, kuan, barish."
+      },
+      {
+       "q": "Paani ke bina jeevan par 5 line likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek hafte apne ghar ka paani ka istemal likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: ank (numbers) ke saath likho - answers prabhavi hote hain."
+  }
+ ]
+}

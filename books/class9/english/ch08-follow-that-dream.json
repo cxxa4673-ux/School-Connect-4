@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 8,
+  "chapterTitle": "Follow That Dream | Believe in Yourself",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Follow That Dream | Believe in Yourself",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 8"
+  },
+  {
+   "type": "p",
+   "text": "Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi."
+  },
+  {
+   "type": "p",
+   "text": "Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya."
+  },
+  {
+   "type": "p",
+   "text": "Kuch log hansa karte - \"Tum nahi kar paoge.\" Usne kaha - \"Main koshish karta rahunga.\""
+  },
+  {
+   "type": "p",
+   "text": "Chaar saal baad wo scholarship se college pahuncha - aur aage chalkar adhyapak bana."
+  },
+  {
+   "type": "p",
+   "text": "Usne seekha - sabse bada sahara apna vishwas hota hai."
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"Believe in Yourself\": Andar ki awaaz suno, baar baar koshish karo; girna bura nahi - uthna zaroori hai. Saar: khud par vishwas rakho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "perseverance",
+     "zidd, lagatar koshish"
+    ],
+    [
+     "self-belief",
+     "atm-vishwas"
+    ],
+    [
+     "believe",
+     "vishwas karna"
+    ],
+    [
+     "goal",
+     "lakshya"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rakesh ka sapna kya tha?",
+    "Logon ne kya kaha?",
+    "Kavita ka saar kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Goal card",
+   "text": "Apna 1 mahine ka lakshya likho aur roz ka chhota kadam likho. 5 din tak follow karo aur likho kya hua."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dream",
+    "self-belief",
+    "perseverance",
+    "goal"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rakesh kya banna chahta tha?",
+       "options": [
+        "engineer",
+        "daktar",
+        "shikshak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fees ke liye usne kya kiya?",
+       "options": [
+        "dukaan par kaam",
+        "chhod diya",
+        "udhaar liya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita ka saar?",
+       "options": [
+        "atm-vishwas",
+        "paisa",
+        "naseeb"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Perseverance\" ka matlab likho.",
+       "a": "Lagatar koshish, zidd."
+      },
+      {
+       "q": "Rakesh aage adhyapak kaise bana?",
+       "a": "Mehnat aur padhai se."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Girna bura nahi, uthna zaroori\" - 5 line likho.",
+       "a": "Apne shabdon me likho: Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi. Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya."
+      },
+      {
+       "q": "Apni 8 line ki \"Khud par vishwas\" kavita likho.",
+       "a": "Apne shabdon me likho: Ek ladka Rakesh bade shahar me sapna lekar aaya - engineer banna tha, par fees nahi thi. Usne dukaan par kaam kiya, raat me padhai ki, aur har din ek naya sawaal hal kiya."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Khud par vishwas - sabse bada sahara."
+  }
+ ]
+}

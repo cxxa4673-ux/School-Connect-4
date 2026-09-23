@@ -1,0 +1,143 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 20,
+  "chapterTitle": "Drop by Drop",
+  "level": "primary"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Drop by Drop",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Boond-boond se sagar banta hai - aur boond-boond bachane se desh!"
+  },
+  {
+   "type": "p",
+   "text": "Paani bahut zaroori hai par bahut kam milta hai. Hum aise tarike apna sakte hain jinse paani bache - baalti se nahana, tap band rakhna, barsaat ka paani jama karna."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Galat tarika",
+    "Sahi tarika"
+   ],
+   "rows": [
+    [
+     "Brush karte waqt tap khula",
+     "Glass me paani lekar brush karo"
+    ],
+    [
+     "Booring (boring) ke paani se nahana",
+     "Baalti se naana"
+    ],
+    [
+     "Baarish ka paani behna",
+     "Chhat ka paani jama karna"
+    ],
+    [
+     "Pipe ka leakage",
+     "turant theek karwana"
+    ]
+   ],
+   "widths": [
+    230,
+    223
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Paani bachane ke 4 tarike batao.",
+    "Baarish ka paani kaise jama karte hain?",
+    "Paani kam ho jaye to kya hoga?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Boond ginti",
+   "text": "Ek din tap band rakho aur note karo ki kitne litre paani bacha. Doosre din normal rakho. Farak likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "paani (water)",
+    "bachat (saving)",
+    "barsaat (rain)",
+    "leakage"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Brush karte waqt kya karna chahiye?",
+       "options": [
+        "tap band",
+        "tap khula",
+        "paani chhodna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Paani bachane ka ek tarika:",
+       "options": [
+        "baalti se nahana",
+        "boring ke paani se nahana",
+        "pipe chhodna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Baarish ka paani jama karna kya hai?",
+       "options": [
+        "paani bachana",
+        "paani barbaad karna",
+        "kuch nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Paani bachane ka ek tarika likho.",
+       "a": "Tap band rakhna / baalti se nahana."
+      },
+      {
+       "q": "Kya paani kabhi khatam ho sakta hai?",
+       "a": "Haan, isliye bachana zaroori hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Agar tumhare school me paani kam ho jaye to kya karoge? 3 line likho.",
+       "a": "Apne shabdon me likho: Paani bahut zaroori hai par bahut kam milta hai. Hum aise tarike apna sakte hain jinse paani bache - baalti se nahana, tap band rakhna, barsaat ka paani jama karna."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har boond bachao - boond-boond se hi sagar bachta hai."
+  }
+ ]
+}

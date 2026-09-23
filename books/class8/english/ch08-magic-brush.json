@@ -1,0 +1,171 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "English",
+  "chapterNo": 8,
+  "chapterTitle": "The Magic Brush of Dreams",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "The Magic Brush of Dreams",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 3 - Mystery and Magic"
+  },
+  {
+   "type": "p",
+   "text": "Ek chhote gaon me ek ladki Meera rehti thi, jo deewaron par koi bhi cheez bana kar jaan daal deti thi - par kitaabon me kamzor thi."
+  },
+  {
+   "type": "p",
+   "text": "Ek din usse ek purani chitrakar (painter) ki brush mili - usse jo bhi banao, wo ek pal ke liye sajiv ho jaata."
+  },
+  {
+   "type": "p",
+   "text": "Meera ne phool banaye - ghar phoolon se bhar gaya; khushbu se maa ki thakan chali gayi."
+  },
+  {
+   "type": "p",
+   "text": "Par jab usne khana banaya, to kuch der me hi gayab ho gaya - usne samjha, jadu karne ke liye sirf sapne nahi, samay (time) aur kaam bhi chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Phir Meera ne apne gaon ka bazar banaya - jisme har cheez apne aap nahi hoti thi, par logon ne khud mehnat karke banaya."
+  },
+  {
+   "type": "p",
+   "text": "Saal bhar baad uska naam gaon ke bade chitrakar me gaya."
+  },
+  {
+   "type": "p",
+   "text": "Sabak: asli jadu kala aur mehnat ka mel hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "magic",
+     "jadu"
+    ],
+    [
+     "brush",
+     "chitrakar ki kunjee (brush)"
+    ],
+    [
+     "imagination",
+     "kalpana"
+    ],
+    [
+     "effort",
+     "mehnat"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Meera ki khaas baat kya thi?",
+    "Jadu ki brush ka nuksaan kya tha?",
+    "Aakhir me Meera ne kya seekha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Story magic",
+   "text": "Apne ek sapne ke bare me 10 line ki kahani likho, jisme ek jadu bhi ho aur ek mehnat bhi."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "imagination",
+    "magic",
+    "mehnat",
+    "kala"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Meera kya banati achhi thi?",
+       "options": [
+        "chitra",
+        "khana",
+        "kapde"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jadu ki brush se banayi cheez?",
+       "options": [
+        "kuch der me gayab",
+        "sada rehti",
+        "kharab hoti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka sabak?",
+       "options": [
+        "kala + mehnat",
+        "sirf jadu",
+        "sirf naseeb"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Meera ki kamzori kya thi?",
+       "a": "Kitaabon me kamzor thi."
+      },
+      {
+       "q": "Usne gaon me kya banaya?",
+       "a": "Ek bazar."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apni pasand ke ek chitrakar/lekhak ke bare me 6 line likho.",
+       "a": "Apne shabdon me likho: Ek chhote gaon me ek ladki Meera rehti thi, jo deewaron par koi bhi cheez bana kar jaan daal deti thi - par kitaabon me kamzor thi. Ek din usse ek purani chitrakar (painter) ki brush mili - usse jo bhi banao, wo ek pal ke liye sajiv ho jaata."
+      },
+      {
+       "q": "\"Kalpana badi cheez hai\" - 5 line me likho.",
+       "a": "Apne shabdon me likho: Ek chhote gaon me ek ladki Meera rehti thi, jo deewaron par koi bhi cheez bana kar jaan daal deti thi - par kitaabon me kamzor thi. Ek din usse ek purani chitrakar (painter) ki brush mili - usse jo bhi banao, wo ek pal ke liye sajiv ho jaata."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kalpana se shuru, mehnat se poora."
+  }
+ ]
+}

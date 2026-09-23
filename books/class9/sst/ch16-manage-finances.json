@@ -1,0 +1,195 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 16,
+  "chapterTitle": "Smart Ways to Manage Your Finances",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Smart Ways to Manage Your Finances",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Paisa samajhdaari se - bachat, budget aur nivesh!"
+  },
+  {
+   "type": "p",
+   "text": "Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai."
+  },
+  {
+   "type": "p",
+   "text": "Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return."
+  },
+  {
+   "type": "p",
+   "text": "Budget: aay ko khaarchon me baantna - zaroorat (need) pehle, phir ichha (want)."
+  },
+  {
+   "type": "p",
+   "text": "Bachat (saving) rozana thoda-thoda karke badi hoti hai - \"chhota chhota paisa bada ban jaata hai\"."
+  },
+  {
+   "type": "p",
+   "text": "Bank me khata (account): bachat khata, recurring deposit (RD), fixed deposit (FD)."
+  },
+  {
+   "type": "p",
+   "text": "Nivesh (investment): FD, SIP (mutual fund), sarkari yojana, aur PPF - jokhim aur labh dekho."
+  },
+  {
+   "type": "p",
+   "text": "UDHAAR (loan) lete waqt byaaj (interest) dekho - byaaj ke saath paisa wapas karna padta hai."
+  },
+  {
+   "type": "p",
+   "text": "Digital suraksha: OTP kisi ko na batao, ashleel link par click na karo, PIN gupt rakho."
+  },
+  {
+   "type": "p",
+   "text": "Yojana: Jan Dhan khata, Atal Pension Yojana, aur sukanya samriddhi - sab ghar ki bachat ke liye."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Matlab",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Aay",
+     "jo milta hai",
+     "tankhwah"
+    ],
+    [
+     "Kharch",
+     "jo kharch hota hai",
+     "khana, kirya"
+    ],
+    [
+     "Bachat",
+     "jo bacha",
+     "50 rupaye roz"
+    ],
+    [
+     "Nivesh",
+     "bachat ko badhana",
+     "FD, SIP"
+    ]
+   ],
+   "widths": [
+    140,
+    160,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aay ke 3 srot likho.",
+    "Budget kyun zaroori hai?",
+    "Loan lete waqt kya dekhna chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My budget",
+   "text": "Apna maasik kharch likho (jeb kharch). 100 rupaye me se 20 bachane ka plan banao - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aay",
+    "kharch",
+    "bachat",
+    "nivesh",
+    "budget"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bachat ka matlab?",
+       "options": [
+        "paisa bachana",
+        "paisa kharch",
+        "udhaar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "FD kis tarah ka?",
+       "options": [
+        "nivesh",
+        "kharch",
+        "karz"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "OTP kisko batana?",
+       "options": [
+        "kisi ko nahi",
+        "dost",
+        "dukandar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Atal Pension Yojana kis liye?",
+       "options": [
+        "budhape ki aay",
+        "school",
+        "kheti"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Need aur want me farak likho.",
+       "a": "Zaroori (need) aur ichha (want)."
+      },
+      {
+       "q": "SIP kya hai?",
+       "a": "Har mahine thoda nivesh (systematic investment plan)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek mahine ka budget banao (3000 rupaye) aur 5 line me likho kya bachaya.",
+       "a": "Apne shabdon me likho: Paisa (money) hamare kaam ka madhyam hai - yahi se hamare paas khareedne ki taakat aati hai. Aay (income) ke teen srot: kaam ki tankhwah, vyapar ka labh aur nivesh se mila return."
+      },
+      {
+       "q": "Digital paisa surakshit rakhne ke 5 niyam likho.",
+       "a": "OTP gupt, PIN gupt, sahi app, link na kholo, bank ko batao."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Chhoti bachat hi badi daulat banati hai."
+  }
+ ]
+}

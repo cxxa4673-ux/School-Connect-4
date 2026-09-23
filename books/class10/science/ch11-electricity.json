@@ -1,0 +1,219 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Science",
+  "chapterNo": 11,
+  "chapterTitle": "Electricity",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Electricity",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Charge, current aur Ohm ke niyam - numericals ka adda."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut aavesh (charge) ka unit coulomb (C); current (I) = charge/samay - unit ampere (A)."
+  },
+  {
+   "type": "p",
+   "text": "Ohm ka niyam: V = I x R (samyog taapman par) - V in volt, I in ampere, R in ohm."
+  },
+  {
+   "type": "p",
+   "text": "Pratirodh (R) badhne wale kaarak: lambai (l zyada - R zyada), chaurai (A zyada - R kam), padarth aur taapman."
+  },
+  {
+   "type": "p",
+   "text": "Shreni (series) me: R = R1 + R2 + R3; dhaara (current) same, voltage bat jaata hai."
+  },
+  {
+   "type": "p",
+   "text": "Samanantar (parallel) me: 1/R = 1/R1 + 1/R2 + ...; voltage same, current bat jaata hai - ghar me parallel hi lagta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut oorja aur shakti: P = V x I = I^2 R = V^2/R; H = I^2 R t (joule)."
+  },
+  {
+   "type": "p",
+   "text": "Bijli ka bill unit me hota hai: 1 unit (kWh) = 1 kW x 1 ghanta = 3.6 x 10^6 J."
+  },
+  {
+   "type": "p",
+   "text": "Numerical tip: pehle saare maan same unit me lo (mA -> A, minute -> second), phir sutra me rakho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanyojan",
+    "Pratirodh",
+    "Current",
+    "Voltage"
+   ],
+   "rows": [
+    [
+     "Shreni",
+     "R = R1 + R2",
+     "same",
+     "bat jaata hai"
+    ],
+    [
+     "Samanantar",
+     "1/R = 1/R1 + 1/R2",
+     "bat jaata hai",
+     "same"
+    ]
+   ],
+   "widths": [
+    130,
+    180,
+    100,
+    123
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ohm ka niyam likho.",
+    "Ghar me samantar sanyojan kyun use hota hai?",
+    "1 kWh kitne joule hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Circuit banana",
+   "text": "Ek torch ki battery, bulb aur taar se circuit banao. Phir do bulb shreni aur samantar me jodo - kaun sa zyada chamakta hai?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "current",
+    "pratirodh",
+    "Ohm ka niyam",
+    "shakti",
+    "kWh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ohm ka niyam?",
+       "options": [
+        "V = IR",
+        "V = I/R",
+        "I = VR"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Series me current?",
+       "options": [
+        "same",
+        "bat jaata hai",
+        "zero"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "P = ?",
+       "options": [
+        "VI",
+        "V/I",
+        "I/V"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1 unit = ?",
+       "options": [
+        "3.6 x 10^6 J",
+        "1000 J",
+        "1 J"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "R kis par nirbhar karta hai?",
+       "options": [
+        "lambai-chaurai-padarth",
+        "rang",
+        "aakar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do 4 ohm ka shreni pratirodh kya hoga?",
+       "a": "8 ohm."
+      },
+      {
+       "q": "Do 4 ohm ka samantar pratirodh?",
+       "a": "2 ohm."
+      },
+      {
+       "q": "Ek bulb 100 W 220 V par - current kitna?",
+       "a": "I = P/V = 100/220 lagbhag 0.45 A."
+      },
+      {
+       "q": "Vidyut shakti kya hai?",
+       "a": "Oorja ke khapat ki dar - watt me."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek circuit me 3 ohm, 4 ohm aur 5 ohm shreni me hain aur 12 V battery lagi hai. Current nikaalo.",
+       "a": "R = 12 ohm; I = V/R = 1 A."
+      },
+      {
+       "q": "5 ohm aur 10 ohm samantar me, 15 V battery - kul current aur har branch ka current nikaalo.",
+       "a": "R = 3.33 ohm; I = 4.5 A; branches: 3 A aur 1.5 A."
+      },
+      {
+       "q": "Vidyut oorja aur bill ke bare me 5 line likho (formula ke saath).",
+       "a": "P = VI; unit kWh; 10 bulbs x 60 W, 5 ghante = 3 kWh per day."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek ghar me 5 bulbs (40 W) 6 ghante aur 1 fridge (200 W) 24 ghante chalta hai. Roz ka unit nikaalo.",
+       "a": "Bulb: 5x40x6 = 1200 Wh = 1.2 kWh; fridge: 200x24 = 4800 Wh = 4.8 kWh; total = 6 kWh (6 units)."
+      },
+      {
+       "q": "Kyun mota taar patle taar se kam garam hota hai?",
+       "a": "Mote taar ka pratirodh kam hota hai, isliye H = I^2 R t kam garmi paida karta hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: numericals me formula + unit + steps likho - marks steps par milte hain."
+  }
+ ]
+}

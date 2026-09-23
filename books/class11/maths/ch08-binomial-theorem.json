@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 8,
+  "chapterTitle": "Binomial Theorem",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Binomial Theorem",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Binomial Theorem - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Dvipad (binomial) pramey: (a + b)^n ka vistar n + 1 padon me hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Saamaanya pad (general term): T(r+1) = nCr a^(n-r) b^r."
+  },
+  {
+   "type": "p",
+   "text": "Binomiy gunank (coefficient): nC0, nC1, ..., nCn."
+  },
+  {
+   "type": "p",
+   "text": "Madhya pad: n sam (even) ho to ek madhya pad; n visham ho to do madhya pad."
+  },
+  {
+   "type": "p",
+   "text": "Vistar me padon ki sankhya n + 1 hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Sab gunankon ka jod = 2^n (a = b = 1 rakh kar)."
+  },
+  {
+   "type": "p",
+   "text": "Visham aur sam padon ka jod bhi a = 1, b = -1 se milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Kisi vishesh ghaat (power) ka gunank nikaalne ke liye T(r+1) ka sutra use karo."
+  },
+  {
+   "type": "p",
+   "text": "Bade ghaat ke liye Pascal ka tribhuj (triangle) ya nCr ka hisaab."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: (1.01)^5 jaise aankde (numbers) ka andaza, aur probability me binomial distribution."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Vistar",
+     "(a + b)^n = Sum nCr a^(n-r) b^r"
+    ],
+    [
+     "General term",
+     "T(r+1) = nCr a^(n-r) b^r"
+    ],
+    [
+     "Gunankon ka jod",
+     "2^n"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "(a + b)^n me kitne pad hote hain?",
+    "General term ka sutra likho.",
+    "Gunankon ka jod kitna?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pascal triangle",
+   "text": "Pascal ka tribhuj 6 panktiyon tak banao aur gunank likho. 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "binomial theorem"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "(a + b)^5 me kitne pad?",
+       "options": [
+        "6",
+        "5",
+        "7"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "T(r+1) ka sutra?",
+       "options": [
+        "nCr a^(n-r) b^r",
+        "nPr a^r",
+        "nCr a^n"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gunankon ka jod?",
+       "options": [
+        "2^n",
+        "n^2",
+        "n!"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "n = 4 ke liye madhya pad ka index?",
+       "options": [
+        "3rd",
+        "2nd",
+        "4th"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "(1 + x)^3 ka vistar?",
+       "options": [
+        "1 + 3x + 3x^2 + x^3",
+        "1 + x^3",
+        "1 + 3x"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Binomiy pramey likho.",
+       "a": "(a + b)^n = Sum nCr a^(n-r) b^r."
+      },
+      {
+       "q": "nC2 ka maan n = 6 ke liye?",
+       "a": "15."
+      },
+      {
+       "q": "Do madhya pad kab hote hain?",
+       "a": "Jab n visham ho."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "(2x + 3)^4 ka vistar likho.",
+       "a": "16x^4 + 96x^3 + 216x^2 + 216x + 81."
+      },
+      {
+       "q": "(1 + x)^10 me x^6 ka gunank nikaalo.",
+       "a": "10C6 = 210."
+      },
+      {
+       "q": "Siddh karo nC0 + nC1 + ... + nCn = 2^n.",
+       "a": "a = b = 1 rakh kar."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "(1.01)^5 ka lagbhag maan nikaalo binomiy pramey se.",
+       "a": "lagbhag 1.051."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: general term T(r+1) aur madhya pad - dono ke sawaal aate hain."
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "Madam Rides the Bus",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Madam Rides the Bus",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Prose 7"
+  },
+  {
+   "type": "p",
+   "text": "Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi."
+  },
+  {
+   "type": "p",
+   "text": "Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi."
+  },
+  {
+   "type": "p",
+   "text": "Bus me usne duniya dekhi - khete, nadi, pahaad, aur musafiron ki baatein."
+  },
+  {
+   "type": "p",
+   "text": "Ek budhi aurat ne usse \"Madam\" kaha - Valli ko bura laga."
+  },
+  {
+   "type": "p",
+   "text": "Wapas aate hue dekha - ek gauv (cow) bus ke aage aakar mar gaya. Uska mann udaas ho gaya."
+  },
+  {
+   "type": "p",
+   "text": "Valli ghar pahunchi aur maa ko kuchh nahi bataya."
+  },
+  {
+   "type": "p",
+   "text": "Kahani batati hai - bachche ki pehli azaadi aur anubhav ki keemat."
+  },
+  {
+   "type": "p",
+   "text": "Yeh chapter board me \"growing up aur curiosity\" ke liye padha jaata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Valli ka bhav"
+   ],
+   "rows": [
+    [
+     "Bus me chadhna",
+     "khushi"
+    ],
+    [
+     "Duniya dekhna",
+     "hairani"
+    ],
+    [
+     "\"Madam\" sunna",
+     "gussa"
+    ],
+    [
+     "Gauv ki maut",
+     "dukh"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Valli ki icchha kya thi?",
+    "Usne paise kaise jama kiye?",
+    "Ant me wo udaas kyun hui?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "First trip",
+   "text": "Apni pehli bus/rail yatra yaad karo aur 6 line me likho - kya dekha, kya mehsoos hua."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "curiosity",
+    "journey",
+    "freedom",
+    "sensitivity"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Valli ki umar?",
+       "options": [
+        "8",
+        "5",
+        "12"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Usne kya jama kiya?",
+       "options": [
+        "kiraya",
+        "mithai",
+        "kitaab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Budhi aurat ne kya kaha?",
+       "options": [
+        "Madam",
+        "Mem sahab",
+        "Didi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Raste me kya mara?",
+       "options": [
+        "gauv",
+        "kutta",
+        "bail"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Valli ki maa ko bataya?",
+       "options": [
+        "nahi",
+        "haan",
+        "aadha"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Valli ne apna plan kaise banaya?",
+       "a": "Paise jama, samay tay, bus ka rasta jaan liya."
+      },
+      {
+       "q": "Conductor ne kya kaha?",
+       "a": "Ticket diya aur madad ki."
+      },
+      {
+       "q": "Valli ki sabse badi seekh?",
+       "a": "Duniya dekhne ki khushi aur dukh dono."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Valli ka charitran 100 shabdon me likho.",
+       "a": "Sirf (clever), himmat waali, curious, sensitive."
+      },
+      {
+       "q": "\"Bachche ki pehli azaadi\" par 6 line likho.",
+       "a": "Apne shabdon me likho: Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi. Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Bachche ko akela safar karne dena chahiye ya nahi - 5 line.",
+       "a": "Apne shabdon me likho: Valli ek 8 saal ki ladki thi - uski sabse badi icchha bus me safar karne ki thi. Usne bus ka kiraya jama kiya, samay tay kiya, aur ek din chhupkar bus me chadh gayi."
+      },
+      {
+       "q": "Curiosity kya hai? Ek udaharan do.",
+       "a": "Nayi cheez jaanne ki chah."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Valli ke charitran ke gun likhna na bhoolo."
+  }
+ ]
+}

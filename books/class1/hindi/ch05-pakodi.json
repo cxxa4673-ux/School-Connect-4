@@ -1,0 +1,158 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 5,
+  "chapterTitle": "Pakodi (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Pakodi (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Pakodi (Kavita) - kavita | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "p",
+   "text": "Pakodi (fritter) banane ka mazedaar varnan."
+  },
+  {
+   "type": "p",
+   "text": "Besan, pyaz aur masale - swaad."
+  },
+  {
+   "type": "p",
+   "text": "Rasoi me khushbu (aroma) phailti hai."
+  },
+  {
+   "type": "p",
+   "text": "Bachche garm pakodi khaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: khana, swaad aur khushi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Pakodi",
+     "fritter"
+    ],
+    [
+     "Besan",
+     "gram flour"
+    ],
+    [
+     "Khushbu",
+     "smell"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Pakodi kis se banti hai?",
+    "Garm pakodi kaisi lagti hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cook help",
+   "text": "Rasoi me Pakodi banane me madad karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "pakodi",
+    "besan",
+    "rasoi",
+    "swaad"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Pakodi (fritter) banane ka mazedaar varnan. Besan, pyaz aur masale - swaad."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Pakodi (fritter) banane ka mazedaar varnan. Besan, pyaz aur masale - swaad."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Pakodi (fritter) banane ka mazedaar varnan. Besan, pyaz aur masale - swaad."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: khane ki cheezon ke naam likh kar yaad karo."
+  }
+ ]
+}

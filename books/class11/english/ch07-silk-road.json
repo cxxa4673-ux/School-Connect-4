@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "Silk Road",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Silk Road",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Prose 7"
+  },
+  {
+   "type": "p",
+   "text": "Lekhak Nick Middleton silk road (raisham marg) ki yatra karte hain - Tibet se Ladakh."
+  },
+  {
+   "type": "p",
+   "text": "Raasta bahut mushkil tha - thand, unchai aur khaali ilaake."
+  },
+  {
+   "type": "p",
+   "text": "Wo ek Tsetan ke saath SUV me safar karte hain - Lhamo Latso jheel dekhne."
+  },
+  {
+   "type": "p",
+   "text": "Raste me bhojan, aaram aur sthaaniya logon se milna."
+  },
+  {
+   "type": "p",
+   "text": "Hor (high altitude sickness) - lekhak bimaar ho gaye, ilaaj ke liye bhi gaye."
+  },
+  {
+   "type": "p",
+   "text": "Ladakh ke log, unka bhojan, aur Sanskriti ka varnan."
+  },
+  {
+   "type": "p",
+   "text": "Yatra se lekhak ne seekha - sahanshilta (tolerance) aur sabra."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"travelogue aur varnan\" ka sawaal aata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pravas",
+    "Anubhav"
+   ],
+   "rows": [
+    [
+     "Tibet",
+     "unchai aur thand"
+    ],
+    [
+     "Lhamo Latso",
+     "jheel dekhna"
+    ],
+    [
+     "Ladakh",
+     "log aur Sanskriti"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lekhak kaun hai?",
+    "Yatra kis raaste ki thi?",
+    "High altitude sickness kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Travel diary",
+   "text": "Apni pichhli yatra ka ek din likho (6 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "silk road"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhak kaun?",
+       "options": [
+        "Nick Middleton",
+        "Narlikar",
+        "Khushwant Singh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaun sa jheel dekha?",
+       "options": [
+        "Lhamo Latso",
+        "Pangong",
+        "Chilka"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak ko kya hua?",
+       "options": [
+        "high altitude sickness",
+        "bukhar",
+        "sardi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ladakh ka bhojan?",
+       "options": [
+        "thukpa/momos",
+        "idli",
+        "dosa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Yatra ka mool bhav?",
+       "options": [
+        "sabait aur siksha",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Tsetan kaun tha?",
+       "a": "Gaadi chalane wala saathi."
+      },
+      {
+       "q": "High altitude sickness ke lakshan?",
+       "a": "Sar dard, ulti, thakan."
+      },
+      {
+       "q": "Ladakh ki khasiyatein likho.",
+       "a": "Pahaad, vihara, momos, thukpa."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Lekhak ki yatra ka varnan 100 shabdon me likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      },
+      {
+       "q": "Ek yatra se hum kya seekhte hain - 6 line.",
+       "a": "Sabra, naye log, sahanshilta."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apni kisi yatra (5 line) likho - kya seekha?",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: silk road ki yatra ke anubhav - varnan wala sawaal."
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 15,
+  "chapterTitle": "I am the Music Man",
+  "level": "primary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "I am the Music Man",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Dhol, bansi, manjira - chalo music man ke saath bajaate hain!"
+  },
+  {
+   "type": "p",
+   "text": "I am the music man,"
+  },
+  {
+   "type": "p",
+   "text": "I come from far away."
+  },
+  {
+   "type": "p",
+   "text": "I can play the drum - dum, dum, dum!"
+  },
+  {
+   "type": "p",
+   "text": "I can play the flute - tu, tu, tu!"
+  },
+  {
+   "type": "p",
+   "text": "I can play the jingles - ting, ting, ting!"
+  },
+  {
+   "type": "p",
+   "text": "What can you play, my little friend?"
+  },
+  {
+   "type": "p",
+   "text": "Come and play along with me,"
+  },
+  {
+   "type": "p",
+   "text": "and we will make a happy band!"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Instrument",
+    "Sound"
+   ],
+   "rows": [
+    [
+     "drum (dhol)",
+     "dum dum"
+    ],
+    [
+     "flute (bansi)",
+     "tu tu"
+    ],
+    [
+     "manjira",
+     "ting ting"
+    ],
+    [
+     "ghungroo",
+     "chan chan"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Music man kaun kaun se instrument bajaata hai?",
+    "Tum kaun sa instrument baja sakte ho?",
+    "Bina instrument ke hum kya kar sakte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Class band",
+   "text": "Class ko chhote groups me baanto - dhol, bansi, manjira. Ek gaana gaao aur apne instrument ki awaaz nikalo. Dekho kitna mazedaar lagta hai!"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "music",
+    "drum (dhol)",
+    "flute (bansi)",
+    "sound (awaaz)",
+    "play"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The drum makes the sound ___",
+       "options": [
+        "dum dum",
+        "tu tu",
+        "ting ting"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The flute makes the sound ___",
+       "options": [
+        "tu tu",
+        "dum dum",
+        "chan chan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The jingles make the sound ___",
+       "options": [
+        "ting ting",
+        "vroom",
+        "moo"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Name two musical instruments.",
+       "a": "Drum and flute."
+      },
+      {
+       "q": "Who does the music man invite?",
+       "a": "His little friend (the children)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write two lines about a song you like.",
+       "a": "Apne shabdon me likho: I am the music man, I come from far away."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sangeet se dimaag shaant aur khush hota hai - roz thoda gaao."
+  }
+ ]
+}

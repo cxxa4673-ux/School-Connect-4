@@ -1,0 +1,170 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "Give and Take",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Give and Take",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Do sau padhne ke liye 100 + 100 - aao jodna aur ghatana karein!"
+  },
+  {
+   "type": "p",
+   "text": "Jod aur ghatav me pehle ikai, phir dahai, phir sau jodo ya ghatao. Carry aur borrow dhyaan se likho."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "245 + 132 = 377 (2+1=3 sau, 4+3=7 dahai, 5+2=7 ikai)",
+    "378 + 156: 8+6=14 -> 4 likho, 1 carry; 7+5+1=13 -> 3 likho, 1 carry; 3+1+1=5 -> 534",
+    "560 - 127: 0 me se 7 nahi nikalta -> borrow karo; jawaab 433"
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jod",
+    "Jawaab",
+    "Ghatav",
+    "Jawaab"
+   ],
+   "rows": [
+    [
+     "132 + 45",
+     "177",
+     "132 - 45",
+     "87"
+    ],
+    [
+     "250 + 250",
+     "500",
+     "500 - 250",
+     "250"
+    ],
+    [
+     "999 + 1",
+     "1000",
+     "1000 - 1",
+     "999"
+    ]
+   ],
+   "widths": [
+    140,
+    100,
+    140,
+    103
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "456 + 234 kitna hoga?",
+    "700 - 350 kitna hai?",
+    "Carry kis kaam aata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dukan hisaab",
+   "text": "Ghar ke samaan ki list banao (chawal, tel, namak). Unke daam jodo. Phir 500 rupaye de kar kitna bachega, likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "jod (addition)",
+    "ghatav (subtraction)",
+    "carry",
+    "borrow"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "245 + 132 = ?",
+       "options": [
+        "377",
+        "367",
+        "387"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "700 - 350 = ?",
+       "options": [
+        "450",
+        "350",
+        "300"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "378 + 156 = ?",
+       "options": [
+        "524",
+        "534",
+        "544"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "450 + 275 = ___",
+       "a": "725"
+      },
+      {
+       "q": "900 - 456 = ___",
+       "a": "444"
+      },
+      {
+       "q": "699 + 1 = ___",
+       "a": "700"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek dukan me 654 laddoo the. 289 bik gaye. Kitne bache?",
+       "a": "654 - 289 = 365 laddoo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Aise do number banao jinka jod 1000 ho.",
+       "a": "Jaise 250 + 750 ya 600 + 400."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Ikai, dahai, sau - isi kram me jodo ya ghatao."
+  }
+ ]
+}

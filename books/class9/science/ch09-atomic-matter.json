@@ -1,0 +1,227 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 9,
+  "chapterTitle": "Atomic Foundation of Matter",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Atomic Foundation of Matter",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kan, mol aur santulan - rasayan ka ganit."
+  },
+  {
+   "type": "p",
+   "text": "Padarth kan se bana hai; atom, molecule aur ion kan ke prakar hain."
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik samikaran me santulan zaroori hai - dravyaman sanrakshan niyam."
+  },
+  {
+   "type": "p",
+   "text": "Mol: 6.022 x 10^23 kan (Avogadro sankhya) - ek mol = gram me dravyaman sankhya."
+  },
+  {
+   "type": "p",
+   "text": "Mol sankhya = diya hua dravyaman / molar dravyaman."
+  },
+  {
+   "type": "p",
+   "text": "Molar dravyaman = sabhi parmanuon ka dravyaman jod (unit g/mol)."
+  },
+  {
+   "type": "p",
+   "text": "Rasayanik sutra: aavesh aur dravyaman ko mila kar formula banao (jaise Al2O3)."
+  },
+  {
+   "type": "p",
+   "text": "Numerical tip: pehle molar mass nikaalo, phir mol, phir kan ki sankhya."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "18 g paani me kitne mol aur kitne molecule hain?",
+   "text": "Molar mass H2O = 18 g/mol; mol = 18/18 = 1; molecule = 6.022 x 10^23."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Padarth",
+    "Formula",
+    "Molar mass"
+   ],
+   "rows": [
+    [
+     "Paani",
+     "H2O",
+     "18 g/mol"
+    ],
+    [
+     "Carbon dioxide",
+     "CO2",
+     "44 g/mol"
+    ],
+    [
+     "Namak",
+     "NaCl",
+     "58.5 g/mol"
+    ],
+    [
+     "Oxygen",
+     "O2",
+     "32 g/mol"
+    ]
+   ],
+   "widths": [
+    160,
+    130,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Avogadro sankhya kitni hai?",
+    "Mol kaise nikaalte hain?",
+    "Dravyaman sanrakshan niyam likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Molar mass",
+   "text": "CO2, CaCO3 aur NaOH ka molar mass khud nikaalo (periodic table se)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mol",
+    "Avogadro sankhya",
+    "molar mass",
+    "santulan",
+    "ion"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Avogadro sankhya?",
+       "options": [
+        "6.022 x 10^23",
+        "3.14",
+        "9.8"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "18 g paani me mol?",
+       "options": [
+        "1",
+        "2",
+        "18"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "CO2 ka molar mass?",
+       "options": [
+        "44",
+        "28",
+        "12"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dravyaman sanrakshan niyam?",
+       "options": [
+        "dravyaman same rehta hai",
+        "badal jaata hai",
+        "gayab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "NaCl ka molar mass?",
+       "options": [
+        "58.5",
+        "23",
+        "35.5"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek mol oxygen me kitne molecule?",
+       "a": "6.022 x 10^23."
+      },
+      {
+       "q": "44 g CO2 me mol?",
+       "a": "1 mol."
+      },
+      {
+       "q": "Molar mass ka unit?",
+       "a": "g/mol."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Na atom (Z = 11) aur Cl (Z = 17) ke aavesh batao aur formula likho.",
+       "a": "Na+ aur Cl- -> NaCl."
+      },
+      {
+       "q": "36 g paani me mol aur molecule nikaalo.",
+       "a": "2 mol; 1.2044 x 10^24 molecules."
+      },
+      {
+       "q": "Rasayanik sutra banane ke 3 step likho (molecular compound).",
+       "a": "Symbol, valency, phir cross-over se formula."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek dukaan 2 kg namak becha. Kitne mol NaCl?",
+       "a": "2000/58.5 lagbhag 34.2 mol."
+      },
+      {
+       "q": "Kyun mol concept zaroori hai - 4 line likho.",
+       "a": "Jab itne chhote kan hote hain to ginti mushkil hai; mol se ginti aur dravyaman jodna aasan hota hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Mol concept - chemistry ka sabse bada shortcut."
+  }
+ ]
+}

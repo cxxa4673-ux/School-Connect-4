@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 6,
+  "chapterTitle": "System of Particles and Rotational Motion",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "System of Particles and Rotational Motion",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "System of Particles and Rotational Motion - concept + numerical, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Kendra (centre of mass) - jahan saara mass ek bindu par maana ja sakta hai."
+  },
+  {
+   "type": "p",
+   "text": "Ghumav (rotational) gati me konik veg (omega), konik tvaran (alpha) aur torque kaam karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Torque = r x F = I alpha (ghurn niyam)."
+  },
+  {
+   "type": "p",
+   "text": "Jaedta ka ghurn (moment of inertia) I = Sum m r^2 - mass aur doori par nirbhar."
+  },
+  {
+   "type": "p",
+   "text": "Yaad rakhne yogya I: chhadi (rod) kendra se (1/12)ML^2; disk (1/2)MR^2; ring MR^2; sphere (2/5)MR^2."
+  },
+  {
+   "type": "p",
+   "text": "Konik samveg (angular momentum) L = I omega; bahri torque 0 ho to L sthir."
+  },
+  {
+   "type": "p",
+   "text": "Ghurn gati ki samikaran: omega = omega0 + alpha t; theta = omega0 t + 1/2 alpha t^2; omega^2 = omega0^2 + 2 alpha theta."
+  },
+  {
+   "type": "p",
+   "text": "Ghurn gati ki urja KE = (1/2) I omega^2 - rolling me KE(total) = 1/2 mv^2 + 1/2 I omega^2."
+  },
+  {
+   "type": "p",
+   "text": "Rolling bina saraek (without slipping): v = omega r."
+  },
+  {
+   "type": "p",
+   "text": "Practical: chakri (flywheel), pankha, pahiye, aur ballet dancer ki mudra - sab konik samveg sanrakshan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vastu",
+    "I (moment of inertia)"
+   ],
+   "rows": [
+    [
+     "Chhadi (kendra se)",
+     "(1/12) M L^2"
+    ],
+    [
+     "Ring (vyas)",
+     "M R^2"
+    ],
+    [
+     "Disk",
+     "(1/2) M R^2"
+    ],
+    [
+     "Sphere",
+     "(2/5) M R^2"
+    ]
+   ],
+   "widths": [
+    220,
+    263
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Torque ka sutra likho.",
+    "Konik samveg sanrakshan ka ek udaharan do.",
+    "Rolling me kul urja kaise likhte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Spin test",
+   "text": "Ek sikkay aur ek ring (dhakkan) ko dhaal par giro - kaun tez rolling karta hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "system of particles and rotational motion"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Torque = ?",
+       "options": [
+        "I alpha",
+        "ma",
+        "mv"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ring ka I?",
+       "options": [
+        "M R^2",
+        "(1/2)MR^2",
+        "(2/5)MR^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Konik samveg?",
+       "options": [
+        "I omega",
+        "mv",
+        "F t"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rolling me v aur omega ka sambandh?",
+       "options": [
+        "v = omega r",
+        "v = omega/r",
+        "v = r/omega"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghurn gati ki KE?",
+       "options": [
+        "1/2 I omega^2",
+        "1/2 mv^2",
+        "I omega"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Kendra ka matlab kya hai?",
+       "a": "Jahan kul mass kendrit maana jaaye."
+      },
+      {
+       "q": "Konik tvaran ka sutra likho.",
+       "a": "alpha = (omega - omega0)/t."
+      },
+      {
+       "q": "Disk ka I kyun ring se kam hai?",
+       "a": "Mass kendra ke paas hota hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek 2 kg ki disk (r = 0.5 m) 4 rad/s se ghoom rahi hai - konik samveg aur urja nikaalo.",
+       "a": "I = 0.25 kg m^2; L = 1 kg m^2/s; KE = 2 J."
+      },
+      {
+       "q": "Ballet dancer apni bahein kyun sametta hai - samjhao.",
+       "a": "I ghatta hai to omega badhta hai (L sthir)."
+      },
+      {
+       "q": "Pahiye ka moment of inertia ka practical mahatva likho.",
+       "a": "Ghurn aasan, kam urja."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Cycle ka pahiya aur ring ka I tulna karo - 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: I ki table + torque-tvaran samikaran - numerical me har baar."
+  }
+ ]
+}

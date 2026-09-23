@@ -1,0 +1,166 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 8,
+  "chapterTitle": "My School",
+  "level": "primary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "My School",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "My School (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "School me padhai aur khel dono hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Teacher padhate hain, hum seekhte hain."
+  },
+  {
+   "type": "p",
+   "text": "Class me shanti rakho - sunna zaroori."
+  },
+  {
+   "type": "p",
+   "text": "School ke saaman ki dekhbhal karo."
+  },
+  {
+   "type": "p",
+   "text": "Dost banao aur milkar khelo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sthaan",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Class",
+     "padhai"
+    ],
+    [
+     "Ground",
+     "khel"
+    ],
+    [
+     "Library",
+     "kitab"
+    ],
+    [
+     "Bagh",
+     "ped"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "School me kya-kya hota hai?",
+    "Class me kaise rehna chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "School tour",
+   "text": "School ke 5 sthaan likho (class, ground, library)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "school",
+    "teacher",
+    "class",
+    "dost"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "My School ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "School me padhai aur khel dono hote hain",
+        "Ye baat paath me nahi aati",
+        "Iska My School se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "My School ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Teacher padhate hain, hum seekhte hain",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "My School ke bare me ek line likho.",
+       "a": "School me padhai aur khel dono hote hain"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: school"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "My School par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 5,
+  "chapterTitle": "Complex Numbers and Quadratic Equations",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Complex Numbers and Quadratic Equations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Complex Numbers and Quadratic Equations - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Complex sankhya z = a + ib; a vaastavik (real), b kaalpnik (imaginary) bhaag."
+  },
+  {
+   "type": "p",
+   "text": "i^2 = -1; i ki ghat ka chakra: i, -1, -i, 1."
+  },
+  {
+   "type": "p",
+   "text": "Do complex sankhya barabar hote hain jab dono bhaag barabar ho."
+  },
+  {
+   "type": "p",
+   "text": "Sanhyoj (conjugate) z = a - ib; gunanphal z z = a^2 + b^2 (vaastavik)."
+  },
+  {
+   "type": "p",
+   "text": "Modulus |z| = sqrt(a^2 + b^2) - Argand samooh (plane) me doori."
+  },
+  {
+   "type": "p",
+   "text": "Jod, ghata, guna aur bhaag (denominator ka conjugate se guna)."
+  },
+  {
+   "type": "p",
+   "text": "Dvighat (quadratic) samikaran ax^2 + bx + c = 0 ka vivaachak D = b^2 - 4ac."
+  },
+  {
+   "type": "p",
+   "text": "D > 0 - do vaastavik shunyak; D = 0 - do barabar shunyak; D < 0 - complex shunyak."
+  },
+  {
+   "type": "p",
+   "text": "Mool (roots) ka sutra: x = (-b +/- sqrt(D)) / 2a."
+  },
+  {
+   "type": "p",
+   "text": "Mool aur gunank (coefficients) ka sambandh: jod = -b/a, guna = c/a."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bijli ke circuit, tarang (wave) aur vibration ke ganit me."
+  },
+  {
+   "type": "table",
+   "head": [
+    "D = b^2 - 4ac",
+    "Mool ka prakar"
+   ],
+   "rows": [
+    [
+     "D > 0",
+     "do vaastavik aur alag"
+    ],
+    [
+     "D = 0",
+     "do barabar vaastavik"
+    ],
+    [
+     "D < 0",
+     "complex sanhyoj"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "i^2 kitna hota hai?",
+    "Discriminant kya batata hai?",
+    "Modulus ka sutra likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Complex art",
+   "text": "Argand samooh par 4 complex sankhya plot karo aur unka aakar dekho. 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "complex numbers and quadratic equations"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "i^2 = ?",
+       "options": [
+        "-1",
+        "1",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "|3 + 4i| = ?",
+       "options": [
+        "5",
+        "7",
+        "25"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "D = 0 ho to mool?",
+       "options": [
+        "barabar",
+        "alag",
+        "complex"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "z = 2 - 3i ka conjugate?",
+       "options": [
+        "2 + 3i",
+        "2 - 3i",
+        "-2 + 3i"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mool ka jod?",
+       "options": [
+        "-b/a",
+        "c/a",
+        "-c/a"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Complex sankhya ka udaharan do.",
+       "a": "3 + 4i."
+      },
+      {
+       "q": "x^2 + 1 = 0 ke mool likho.",
+       "a": "x = +/- i."
+      },
+      {
+       "q": "Mool ka gunanphal likho.",
+       "a": "c/a."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "(2 + 3i)(1 - 4i) ka maan nikaalo.",
+       "a": "14 - 5i."
+      },
+      {
+       "q": "x^2 - 5x + 6 = 0 ke mool nikaalo aur unka jod batao.",
+       "a": "2 aur 3; jod 5."
+      },
+      {
+       "q": "x^2 + x + 1 = 0 ke mool nikaalo.",
+       "a": "D = -3 -> x = (-1 +/- i sqrt3)/2."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Argand samooh me 3 + 4i ko plot karo.",
+       "a": "Apne shabdon me likho: Complex sankhya z = a + ib; a vaastavik (real), b kaalpnik (imaginary) bhaag. i^2 = -1; i ki ghat ka chakra: i, -1, -i, 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: D ke teen sthitiyan aur modulus ke numerical - bahut common."
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 20,
+  "chapterTitle": "Money and Credit",
+  "level": "senior"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Money and Credit",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part D - Economics"
+  },
+  {
+   "type": "p",
+   "text": "Paisa (money) khareedne ka madhyam hai - barter (vaastu vinimay) ki samasya door karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Paisa ke prakar: sikke, note, aur bank deposit (cheque/UPI se bheja ja sakta hai)."
+  },
+  {
+   "type": "p",
+   "text": "Bank khata (account) se paisa jama (deposit) hota hai aur loan (credit) milta hai."
+  },
+  {
+   "type": "p",
+   "text": "Credit (karz) se aay badhti hai - par karz ke jaal me phasna bhi aasan hai."
+  },
+  {
+   "type": "p",
+   "text": "Do tarah ka karz: formal (bank, cooperative) aur informal (mahajan, seth)."
+  },
+  {
+   "type": "p",
+   "text": "Formal karz sasta hai (kam byaaj) aur kanoon ke under; informal karz me zyada byaaj aur shoshan."
+  },
+  {
+   "type": "p",
+   "text": "SHG (self-help groups) - jaise mahila samooh - chhota loan dekar madad karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me Jan Dhan khata, UPI aur mobile banking - paisa aasan ho gaya."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Karz",
+    "Byaaj",
+    "Suraksha"
+   ],
+   "rows": [
+    [
+     "Formal",
+     "kam",
+     "kanoon"
+    ],
+    [
+     "Informal",
+     "zyada",
+     "koi nahi"
+    ]
+   ],
+   "widths": [
+    140,
+    130,
+    213
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Barter ki samasya kya thi?",
+    "Formal aur informal karz me farak likho.",
+    "SHG kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Loan check",
+   "text": "Do case likho - ek kisan bank se loan leta hai, doosra mahajan se. 5 line me likho kis par kya asar hoga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "money",
+    "credit",
+    "formal",
+    "informal",
+    "SHG"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Paisa kis liye?",
+       "options": [
+        "khareedna",
+        "khelna",
+        "padhna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Formal karz kahan se?",
+       "options": [
+        "bank",
+        "mahajan",
+        "dost"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "SHG ka matlab?",
+       "options": [
+        "self-help group",
+        "school",
+        "bank"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Informal karz me?",
+       "options": [
+        "zyada byaaj",
+        "kam byaaj",
+        "koi byaaj nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Barter kya hai?",
+       "a": "Vaastu ke badle vaastu."
+      },
+      {
+       "q": "UPI kya karta hai?",
+       "a": "Mobile se paisa bhejna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Formal aur informal karz ke 4 farak likho.",
+       "a": "Byaaj, kanoon, suraksha, sharton."
+      },
+      {
+       "q": "Credit ki zaroorat aur khatra - 6 line.",
+       "a": "Beej-mashin ke liye zaroori, par karz jaal khatarnak."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: formal-informal karz ki tulna - 5 mark me aa sakta hai."
+  }
+ ]
+}

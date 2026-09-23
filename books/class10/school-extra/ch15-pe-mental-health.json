@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 15,
+  "chapterTitle": "Health & PE: Mental Health and Wellbeing",
+  "level": "secondary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Health & PE: Mental Health and Wellbeing",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Health & PE: Mental Health and Wellbeing (Health & PE) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Mansik swasthya - bhaav, soch aur vyavhaar ka santulan."
+  },
+  {
+   "type": "p",
+   "text": "Stress ke sanket - neend, bhookh aur mood badalna."
+  },
+  {
+   "type": "p",
+   "text": "Upay - vyayam, journal, dhyan aur baat-cheet."
+  },
+  {
+   "type": "p",
+   "text": "Cyber-bullying se bachav aur report."
+  },
+  {
+   "type": "p",
+   "text": "Madad maangna kamzori nahi, samajhdari hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanket",
+    "Upay"
+   ],
+   "rows": [
+    [
+     "Neend kam",
+     "screen time kam"
+    ],
+    [
+     "Chidchidapan",
+     "vyayam"
+    ],
+    [
+     "Udaasi",
+     "baat karo"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Stress ke 3 sanket?",
+    "Madad kahan se lein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Wellbeing plan",
+   "text": "Apna 7 din ka wellbeing plan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mental health",
+    "stress",
+    "journal",
+    "bullying"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Health & PE: Mental Health and Wellbeing ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Mansik swasthya - bhaav, soch aur vyavhaar ka santulan",
+        "Ye baat paath me nahi aati",
+        "Iska Health & PE: Mental Health and Wellbeing se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Health & PE: Mental Health and Wellbeing ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Stress ke sanket - neend, bhookh aur mood badalna",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Health & PE: Mental Health and Wellbeing ke bare me ek line likho.",
+       "a": "Mansik swasthya - bhaav, soch aur vyavhaar ka santulan"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: mental health"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Health & PE: Mental Health and Wellbeing par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

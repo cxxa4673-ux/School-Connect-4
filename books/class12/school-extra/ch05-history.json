@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 5,
+  "chapterTitle": "History (Itihaas)",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "History (Itihaas)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "History (Itihaas) - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "p",
+   "text": "Themes in Indian History - Bharat ke itihaas ke 3 hisse."
+  },
+  {
+   "type": "p",
+   "text": "Harappan sabhyata - nagar, vyapar, likhawat aur sanrakshan."
+  },
+  {
+   "type": "p",
+   "text": "Mauryan aur Gupta kaal - shasan, kanoon aur sanskriti."
+  },
+  {
+   "type": "p",
+   "text": "Mughal darbar - Akbar ki niti, sansthayein aur kala."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me upniveshvad (colonialism) aur Company ka raaj."
+  },
+  {
+   "type": "p",
+   "text": "1857 ka vidroh aur uske parinaam."
+  },
+  {
+   "type": "p",
+   "text": "Rashtriya aandolan (national movement) - Gandhi, Nehru, Subhash."
+  },
+  {
+   "type": "p",
+   "text": "Vibhajan (Partition) aur uski smritiyan."
+  },
+  {
+   "type": "p",
+   "text": "Samvidhan (Constitution) ka nirmaan - mool bhav aur tayaari."
+  },
+  {
+   "type": "p",
+   "text": "Itihaas ke srot (sources): abhilekh, vidhi-patrak, smritiyan aur mahaabhaarat."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kaal",
+    "Vishay"
+   ],
+   "rows": [
+    [
+     "Harappan",
+     "nagar sabhyata"
+    ],
+    [
+     "Maurya",
+     "pehla samrajya"
+    ],
+    [
+     "Aadhunik",
+     "aandolan aur samvidhan"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Harappan sabhyata ki 2 visheshata?",
+    "1857 vidroh ke kaaran?",
+    "Samvidhan ne kya badla?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Local history",
+   "text": "Apne kshetra ki 2 purani cheezein likho jo itihaas batati hain."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "history (itihaas)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Harappan sabhyata ki visheshata?",
+       "options": [
+        "nagar aur likhawat",
+        "yuddh",
+        "kheti nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1857 vidroh?",
+       "options": [
+        "sipahi vidroh",
+        "andolan",
+        "yuddh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gandhi ka pehla andolan?",
+       "options": [
+        "Champaran",
+        "Dandi",
+        "Quit India"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vibhajan kab?",
+       "options": [
+        "1947",
+        "1857",
+        "1919"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samvidhan kab lagu?",
+       "options": [
+        "1950",
+        "1947",
+        "1942"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Srot kya hain?",
+       "a": "Abhilekh, sikke, smritiyan."
+      },
+      {
+       "q": "Akbar ki niti ka ek udaharan.",
+       "a": "Sulah-kul aur mansabdari."
+      },
+      {
+       "q": "Mauryan raajya ki 2 visheshata.",
+       "a": "Kendra-shashan, adhyaksh praja ki suraksha."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Harappan sabhyata ke 4 pramaan likho.",
+       "a": "Seal, likhawat, ghar, vyapar."
+      },
+      {
+       "q": "Rashtriya aandolan ke 3 charan likho.",
+       "a": "1919-34, 1935-42, 1942-47."
+      },
+      {
+       "q": "Samvidhan ke nirmaan me Ambedkar ka yogdan likho.",
+       "a": "Draft committee ke adhyaksh."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne kshetra ka ek itihaas srot (purani cheez) likho (5 line).",
+       "a": "Apne aas-paas dekh kar likho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: ghatna ke saath saal (date) likho - itihaas me dates ke marks hote hain."
+  }
+ ]
+}

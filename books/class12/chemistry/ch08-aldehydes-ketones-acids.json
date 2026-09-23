@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Chemistry",
+  "chapterNo": 8,
+  "chapterTitle": "Aldehydes, Ketones and Carboxylic Acids",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Aldehydes, Ketones and Carboxylic Acids",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Aldehydes, Ketones and Carboxylic Acids - board pattern: concept + equation + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Carbonyl group (C=O) - aldehyde me ek taraf H, ketone me dono taraf R."
+  },
+  {
+   "type": "p",
+   "text": "Nomenclature: methanal (formaldehyde), ethanal, propanone (acetone), ethanoic acid."
+  },
+  {
+   "type": "p",
+   "text": "Banane ke tarike: alcohol ka oxidation, ozonolysis, aur Rosenmund reduction."
+  },
+  {
+   "type": "p",
+   "text": "Carbonyl ka nucleophilic addition - HCN, NaHSO3, alcohol se addition."
+  },
+  {
+   "type": "p",
+   "text": "Aldehyde aur ketone me farak ke test: Tollens, Fehling, Benedict, aur iodoform."
+  },
+  {
+   "type": "p",
+   "text": "Aldol condensation aur Cannizzaro reaction."
+  },
+  {
+   "type": "p",
+   "text": "Carboxylic acid (R-COOH) - aml gun; banane ke tarike."
+  },
+  {
+   "type": "p",
+   "text": "Aml ke gun: acidity, esterification, decarboxylation."
+  },
+  {
+   "type": "p",
+   "text": "Ester ka upyog: phal (fruit) ki khushbu, flavour aur solvent."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: formaldehyde (preservative), acetone (solvent), vinegar (acetic acid)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Test",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Tollens",
+     "aldehyde detect"
+    ],
+    [
+     "Fehling",
+     "aldehyde detect"
+    ],
+    [
+     "Iodoform",
+     "CH3CO- detect"
+    ],
+    [
+     "NaHCO3",
+     "acid detect"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aldehyde aur ketone me farak?",
+    "Aldol condensation kya hai?",
+    "Vinegar kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Aldol idea",
+   "text": "Pakaye hue khaane me khushbu (vanilla) wali cheez dhoondho - ester ka kaam."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "aldehydes, ketones and carboxylic acids"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Tollens test kis liye?",
+       "options": [
+        "aldehyde",
+        "ketone",
+        "ether"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Acetone ka formula?",
+       "options": [
+        "CH3COCH3",
+        "CH3CHO",
+        "CH3COOH"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vinegar me kaun sa aml?",
+       "options": [
+        "acetic acid",
+        "citric",
+        "HCl"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Aldol condensation me?",
+       "options": [
+        "alpha-H",
+        "beta-H",
+        "koi H nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Formaldehyde ka upyog?",
+       "options": [
+        "preservative",
+        "fuel",
+        "dye"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ester ki khushbu ka udaharan.",
+       "a": "Banana, pineapple (fruit ester)."
+      },
+      {
+       "q": "Fehling solution ka rang?",
+       "a": "Neela; aldehyde se laal."
+      },
+      {
+       "q": "Carboxylic acid acidic kyun?",
+       "a": "Resonance-stabilised carboxylate ion."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Tollens aur Fehling test me farak likho (5 line).",
+       "a": "Reagent, sensitivity, product."
+      },
+      {
+       "q": "Aldol condensation ka samikaran likho.",
+       "a": "2 CH3CHO -> CH3CH(OH)CH2CHO."
+      },
+      {
+       "q": "Carboxylic acid ke 3 upyog likho.",
+       "a": "Vinegar, ester, dawa."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me vinegar aur imli ka kaam likho - 4 line.",
+       "a": "Acid ka swad aur preservation."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Tollens/Fehling/iodoform tests aur aldol - board me zaroori."
+  }
+ ]
+}

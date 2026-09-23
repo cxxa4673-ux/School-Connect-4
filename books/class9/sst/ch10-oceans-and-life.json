@@ -1,0 +1,185 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 10,
+  "chapterTitle": "Oceans and Life",
+  "level": "senior"
+ },
+ "chapterNo": 10,
+ "chapterTitle": "Oceans and Life",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Samundar - duniya ka sabse bada jeevan kendra!"
+  },
+  {
+   "type": "p",
+   "text": "Prithvi ki 71% satah samundar hai; Panch mahasagar: Pacific (sabse bada), Atlantic, Indian, Arctic, Southern."
+  },
+  {
+   "type": "p",
+   "text": "Samudra ki gehrai me alag-alag kshetra: shelf, slope, abyssal plain aur trench (sabse gehra)."
+  },
+  {
+   "type": "p",
+   "text": "Samudra ka taapman upar garam aur neeche thanda; lavaniya (salinity) alag-alag hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Samundar se milta hai: machhli, namak, khanij, oil, aur oxygen."
+  },
+  {
+   "type": "p",
+   "text": "Samudra ki dhaarayein (currents) mausam ko badalti hain - garam dhaara aur thandi dhaara."
+  },
+  {
+   "type": "p",
+   "text": "Samudra pradushan: plastic, oil spill aur tezabikaran (acidification) - jeevon ko khatra."
+  },
+  {
+   "type": "p",
+   "text": "Samudra sanrakshan: plastic kam, sahi machhli (over-fishing rokna), aur samudri sanrakshit chetre."
+  },
+  {
+   "type": "p",
+   "text": "Bharat ke tat: Gujarat, Maharashtra, Goa, Karnataka, Kerala, Tamil Nadu, Andhra, Odisha, Bengal - machhli pakadna rozgaar hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Mahasagar",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Pacific",
+     "sabse bada aur gehra"
+    ],
+    [
+     "Atlantic",
+     "vyapar ke raste"
+    ],
+    [
+     "Indian",
+     "Bharat ke charon taraf"
+    ],
+    [
+     "Arctic",
+     "sabse thanda"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kitne mahasagar hain?",
+    "Samudra se kya-kya milta hai?",
+    "Samudra pradushan ke 2 kaaran likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Ocean map",
+   "text": "Duniya ke naksha par 5 mahasagar aur 3 bade bandargah ke naam likho (Bharat ke 2 bandargah bhi)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mahasagar",
+    "currents",
+    "salinity",
+    "pradushan",
+    "sanrakshan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sabse bada mahasagar?",
+       "options": [
+        "Pacific",
+        "Atlantic",
+        "Arctic"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samudra ki satah ka hissa?",
+       "options": [
+        "71%",
+        "50%",
+        "29%"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samudri pradushan?",
+       "options": [
+        "plastic",
+        "hawa",
+        "mitti"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Trench kya hai?",
+       "options": [
+        "gehri jagah",
+        "pahad",
+        "kinara"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Salinity kya hai?",
+       "a": "Paani me namak ki matra."
+      },
+      {
+       "q": "Samudri dhaarayein kya karti hain?",
+       "a": "Mausam aur taapman ko prabhavit karti hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Samudra ke mahatva ke 5 point likho.",
+       "a": "Machhli, namak, khanij, mausam, oxygen."
+      },
+      {
+       "q": "Samudra bachane ke 5 tarike likho.",
+       "a": "Plastic kam, sahi machhli, saafai, sanrakshit chetre, pradushan rokna."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Samundar jeevan ka srot hai - saaf rakho."
+  }
+ ]
+}

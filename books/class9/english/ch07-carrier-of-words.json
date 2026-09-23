@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 7,
+  "chapterTitle": "Carrier of Words | Words",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Carrier of Words | Words",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 7"
+  },
+  {
+   "type": "p",
+   "text": "Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha."
+  },
+  {
+   "type": "p",
+   "text": "Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati."
+  },
+  {
+   "type": "p",
+   "text": "Daakiya ne khud unke bete ko chitthi likhi - \"Aapki maa roz aapka naam leti hai.\""
+  },
+  {
+   "type": "p",
+   "text": "Kuch dinon me bete ka patra aaya - maa ki aankhen bhar aayin. Daakiya ne seekha - shabd jodte hain."
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"Words\": Shabd chhote hote hain par unmein badi taakat hoti hai - koi shabd zakhm deta hai, koi jeevan bacha leta hai. Saar: shabdon ka samman karo."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "postman",
+     "daakiya"
+    ],
+    [
+     "carrier",
+     "pahunchane wala"
+    ],
+    [
+     "message",
+     "sandesh"
+    ],
+    [
+     "power of words",
+     "shabdon ki taakat"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Daakiya ka kaam kya tha?",
+    "Usne kya kiya?",
+    "Poem ka saar kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Letter day",
+   "text": "Apne kisi door ke rishtedaar ko ek chitthi likho - 8 line. Usme ek achhi baat zaroor likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "message",
+    "letters",
+    "power of words",
+    "kindness"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Daakiya kis gaon me jaata tha?",
+       "options": [
+        "12 ghar",
+        "5 ghar",
+        "1 ghar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Usne kya likha?",
+       "options": [
+        "bete ko chitthi",
+        "kitaab",
+        "kavita"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shabdon me kya hoti hai?",
+       "options": [
+        "taakat",
+        "rang",
+        "bojh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Carrier\" ka matlab likho.",
+       "a": "Pahunchane wala."
+      },
+      {
+       "q": "Shabd kaise madad karte hain?",
+       "a": "Achhe shabd himmat dete hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kisi ko likhe gaye achhe shabdon ka asar - 5 line likho.",
+       "a": "Apne shabdon me likho: Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha. Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati."
+      },
+      {
+       "q": "\"Shabd ki taakat\" par apni 4 line likho.",
+       "a": "Apne shabdon me likho: Ek daakiya (postman) Roz gaon ke 12 gharon me chitthi (letters) pahunchata tha. Ek din usne dekha ki ek boodhi maa apne bete ki chitthi ka intezar karti hai - par koi chitthi nahi aati."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Shabd chote - taakat badi."
+  }
+ ]
+}

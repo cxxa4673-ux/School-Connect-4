@@ -1,0 +1,161 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Mathematics",
+  "chapterNo": 14,
+  "chapterTitle": "Constructions and Tilings",
+  "level": "middle"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Constructions and Tilings",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Scale, compass aur tiles - aakar banane ka hunar!"
+  },
+  {
+   "type": "p",
+   "text": "Construction ke auzaar: scale, compass, protractor, pencil."
+  },
+  {
+   "type": "p",
+   "text": "Triangle banane ke liye kam se kam 3 naap chahiye (SSS, SAS, ASA ya RHS)."
+  },
+  {
+   "type": "p",
+   "text": "Tiling (vaijanti) matlab bina khaali jagah chhode aakar se farsh sajana - jaise square, hexagon ke tiles."
+  },
+  {
+   "type": "p",
+   "text": "Har tile ke konon ka jod 360° hona chahiye, warna jagah bachegi."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakar",
+    "Tiling mumkin?",
+    "Kyun"
+   ],
+   "rows": [
+    [
+     "Square",
+     "haan",
+     "4 x 90° = 360°"
+    ],
+    [
+     "Equilateral triangle",
+     "haan",
+     "6 x 60° = 360°"
+    ],
+    [
+     "Regular pentagon",
+     "nahi",
+     "108° se 360 nahi banta"
+    ],
+    [
+     "Regular hexagon",
+     "haan",
+     "3 x 120° = 360°"
+    ]
+   ],
+   "widths": [
+    150,
+    130,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tiling ke liye kone ka jod kitna chahiye?",
+    "Pentagon se farsh kyun nahi bhar sakte?",
+    "Triangle banane ke liye kitne naap chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tile design",
+   "text": "Kagaz par ek tiling design banao - square, triangle ya hexagon se. Rang bharo aur pattern dikhao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "construction",
+    "tiling (vaijanti)",
+    "compass",
+    "protractor"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Tiling me kono ka jod?",
+       "options": [
+        "360°",
+        "180°",
+        "90°"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaunsa regular aakar tiling nahi karta?",
+       "options": [
+        "pentagon",
+        "hexagon",
+        "square"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Triangle banane ke liye kam se kam kitne naap?",
+       "options": [
+        "3",
+        "1",
+        "2"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do aakar likho jinse tiling hoti hai.",
+       "a": "Square aur hexagon."
+      },
+      {
+       "q": "Hexagon ke ek kone ka naap?",
+       "a": "120°."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kagaz par ek tiling pattern banao aur likho usme kaun sa aakar use kiya.",
+       "a": "Apne shabdon me likho: Construction ke auzaar: scale, compass, protractor, pencil. Triangle banane ke liye kam se kam 3 naap chahiye (SSS, SAS, ASA ya RHS)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Kono ka jod 360° ho to farsh bina gap bharta hai."
+  }
+ ]
+}

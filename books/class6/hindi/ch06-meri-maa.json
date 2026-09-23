@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Hindi",
+  "chapterNo": 6,
+  "chapterTitle": "Meri Maa (Aatmkatha)",
+  "level": "middle"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Meri Maa (Aatmkatha)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Meri Maa (Aatmkatha) - aatmkatha | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Lekhak apni maa ke sneha ka varnan karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Maa ka tyag aur parishram."
+  },
+  {
+   "type": "p",
+   "text": "Maa ki shiksha aur sanskar."
+  },
+  {
+   "type": "p",
+   "text": "Aatmkatha ki bhasha - pratham purush me."
+  },
+  {
+   "type": "p",
+   "text": "Maa ke sapne aur bachche ki zimmedari."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: mamta aur kritagyata (gratitude)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Aatmkatha",
+     "apni kahani"
+    ],
+    [
+     "Sneha",
+     "pyaar"
+    ],
+    [
+     "Kritagyata",
+     "dhanyavaad bhav"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lekhak ki maa kaisi thi?",
+    "Maa ka tyag likho?",
+    "Sanskar kya hote hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mom card",
+   "text": "Maa ke liye ek card banao aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "maa",
+    "mamta",
+    "tyag",
+    "sanskar"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Aatmkatha kis purush me?",
+       "options": [
+        "pratham",
+        "dvitiya",
+        "tritiya"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Maa ka pyaar kaisa?",
+       "options": [
+        "nishchhal",
+        "kam",
+        "dikhawa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sneha ka matlab likho.",
+       "a": "Pyaar."
+      },
+      {
+       "q": "Ek sanskar likho.",
+       "a": "Bado ka samman."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apni maa ke bare me 6 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Maa ke tyag ka varnan 5 line me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Maa ko ek chitthi likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: aatmkatha me \"main\" ka prayog karo."
+  }
+ ]
+}

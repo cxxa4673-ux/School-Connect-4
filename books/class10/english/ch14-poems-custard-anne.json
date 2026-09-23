@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 14,
+  "chapterTitle": "Poems: The Tale of Custard the Dragon, For Anne Gregory",
+  "level": "senior"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Poems: The Tale of Custard the Dragon, For Anne Gregory",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Poems"
+  },
+  {
+   "type": "p",
+   "text": "\"The Tale of Custard the Dragon\" - Ogden Nash: ek billi Belinda ke paas ek dragon \"Custard\" tha."
+  },
+  {
+   "type": "p",
+   "text": "Custard bada darpok (coward) tha - sab usse mazaak karte the."
+  },
+  {
+   "type": "p",
+   "text": "Din me chor (pirate) aaya - sab chhip gaye, par Custard ne bahaduri dikhayi."
+  },
+  {
+   "type": "p",
+   "text": "Sabse darpok dikhne wala hi sabse bahadur nikla - yeh kahani ka sabak hai."
+  },
+  {
+   "type": "p",
+   "text": "\"For Anne Gregory\" - W.B. Yeats: ek ladki Anne apne baal (hair) ke rang par charcha karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Kavi kehte hain - koi insaan \"baalon ke rang\" se pyaar nahi kar sakta, sirf tumse."
+  },
+  {
+   "type": "p",
+   "text": "Sandesh: asli sundarta andar ki baat hai, bahari rang nahi."
+  },
+  {
+   "type": "p",
+   "text": "Dono poems \"dikhawa aur sacchai\" par hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kavita",
+    "Patra",
+    "Sandesh"
+   ],
+   "rows": [
+    [
+     "Custard",
+     "dragon",
+     "bahaduri chhupi hoti hai"
+    ],
+    [
+     "For Anne Gregory",
+     "Anne",
+     "sundarta andar ki"
+    ]
+   ],
+   "widths": [
+    190,
+    130,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Custard kaisa tha?",
+    "Chor aane par kya hua?",
+    "Anne Gregory ki kavita ka sandesh kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Hero in disguise",
+   "text": "Apne aas ke kisi shaant vyakti ki ek bahaduri likho (5 line)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "courage",
+    "appearance",
+    "beauty",
+    "humour"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Custard kaun tha?",
+       "options": [
+        "dragon",
+        "billi",
+        "chor"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Custard kaisa tha?",
+       "options": [
+        "darpok",
+        "bahadur",
+        "chhota"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavita ka lekhak?",
+       "options": [
+        "Ogden Nash",
+        "Yeats",
+        "Frost"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"For Anne Gregory\" me charcha kis par?",
+       "options": [
+        "baalon ke rang",
+        "paisa",
+        "school"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sandesh?",
+       "options": [
+        "andar ki sundarta",
+        "bahari rang",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Chor kaise aaya?",
+       "a": "Pirate bankar, talwar ke saath."
+      },
+      {
+       "q": "Custard ne kya kiya?",
+       "a": "Ghar (pirate) par hamla kiya aur use khaya."
+      },
+      {
+       "q": "Anne ka mansha?",
+       "a": "Woh chahti thi ki usse baalon ke rang ke liye na dekha jaaye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Dikhne me chhota/bada koi mayne nahi - andar ki baat mayne rakhti hai\" - 100 shabdon me likho.",
+       "a": "Apne shabdon me likho: \"The Tale of Custard the Dragon\" - Ogden Nash: ek billi Belinda ke paas ek dragon \"Custard\" tha. Custard bada darpok (coward) tha - sab usse mazaak karte the."
+      },
+      {
+       "q": "Dono kavitaon ki tulna karo - 6 line.",
+       "a": "Dikhawa vs sacchai; humar aur sandesh."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne kisi dost ki chhupi hui khoobi likho - 4 line.",
+       "a": "Apne shabdon me likho: \"The Tale of Custard the Dragon\" - Ogden Nash: ek billi Belinda ke paas ek dragon \"Custard\" tha. Custard bada darpok (coward) tha - sab usse mazaak karte the."
+      },
+      {
+       "q": "Hasya kavita padhne ka kya maza hai - 3 line.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Custard ka double meaning - \"coward\" par bahadur."
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 3,
+  "chapterTitle": "Current Electricity",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Current Electricity",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Current Electricity - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta."
+  },
+  {
+   "type": "p",
+   "text": "Ohm ka niyam: V = IR (sthir taap par); R = rho L / A."
+  },
+  {
+   "type": "p",
+   "text": "Pratirodh (resistivity) padarth par nirbhar; taap badhne par dhatu ka rho badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Pratirodh ke sanyojan: shreni R = R1 + R2; samantar 1/R = 1/R1 + 1/R2."
+  },
+  {
+   "type": "p",
+   "text": "Kirchhoff ke niyam: sanrakshan (junction) aur volta chakra (loop) - kramsh."
+  },
+  {
+   "type": "p",
+   "text": "Wheatstone seet (bridge) santulit ho to P/Q = R/S."
+  },
+  {
+   "type": "p",
+   "text": "Potentiometer se EMF aur antar pratiridh (internal resistance) naapna."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut urja aur shakti: P = VI = I^2 R = V^2/R; bijli ka bill kWh me."
+  },
+  {
+   "type": "p",
+   "text": "Taap prabhav (heating effect) aur upyog: heater, bulb, fuse."
+  },
+  {
+   "type": "p",
+   "text": "Drift veg aur pratiridh ka sambandh - v_d = I / (n A e)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Ohm niyam",
+     "V = I R"
+    ],
+    [
+     "Pratirodh",
+     "rho L / A"
+    ],
+    [
+     "Shakti",
+     "V I = I^2 R"
+    ],
+    [
+     "Shreni R",
+     "R1 + R2"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Ohm ka niyam likho.",
+    "Kirchhoff ke niyam likho.",
+    "Wheatstone seet kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Series-parallel",
+   "text": "Torch ki do battery (shreni) aur ek - kya farak dikhta hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "current electricity"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Ohm niyam?",
+       "options": [
+        "V = IR",
+        "V = I/R",
+        "I = VR"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Shakti ka sutra?",
+       "options": [
+        "I^2 R",
+        "IR^2",
+        "V^2 I"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kirchhoff ka niyam kis par?",
+       "options": [
+        "aavesh aur urja",
+        "dravyman",
+        "bal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Potentiometer kis liye?",
+       "options": [
+        "EMF naapna",
+        "dhaara",
+        "taap"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1 kWh = ?",
+       "options": [
+        "3.6 x 10^6 J",
+        "1000 J",
+        "3600 J"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Drift veg kya hai?",
+       "a": "Electron ka ausat veg jisse dhaara banti hai."
+      },
+      {
+       "q": "Fuse kyun lagta hai?",
+       "a": "Adhik dhaara par pighal kar circuit tod de."
+      },
+      {
+       "q": "R ka unit aur symbol likho.",
+       "a": "Ohm (omega)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "3 ohm aur 6 ohm samantar me ho to saman R nikaalo.",
+       "a": "1/R = 1/3 + 1/6 -> R = 2 ohm."
+      },
+      {
+       "q": "Ek bulb 100 W, 220 V par chalta hai - dhaara nikaalo.",
+       "a": "I = P/V = 0.45 A."
+      },
+      {
+       "q": "Wheatstone seet ka santulan ka niyam likho aur ek udaharan do.",
+       "a": "P/Q = R/S."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar ke bijli bill ka 1 mahine ka hisaab likho (unit x rate).",
+       "a": "Apne shabdon me likho: Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta. Ohm ka niyam: V = IR (sthir taap par); R = rho L / A."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Ohm niyam, R ke sanyojan aur shakti ke numerical - har saal."
+  }
+ ]
+}

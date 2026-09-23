@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Physics",
+  "chapterNo": 6,
+  "chapterTitle": "Electromagnetic Induction",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Electromagnetic Induction",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Electromagnetic Induction - board pattern: concept + formula + numerical."
+  },
+  {
+   "type": "p",
+   "text": "Vidyut-chumbakiya preran (induction): badalte chumbakiya flux se EMF paida hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Faraday ke niyam: e = -d(flux)/dt; Lenz ka niyam rit (opposing) disha batata hai."
+  },
+  {
+   "type": "p",
+   "text": "Flux (phi) = B A cos theta; ek Weber = 1 T m^2."
+  },
+  {
+   "type": "p",
+   "text": "Gati (motional) EMF: e = B v L."
+  },
+  {
+   "type": "p",
+   "text": "Swapr (self) preran: e = -L dI/dt; inductance ka unit henry."
+  },
+  {
+   "type": "p",
+   "text": "Paraspar (mutual) preran: ek coil me dhaara badalne se doosri coil me EMF."
+  },
+  {
+   "type": "p",
+   "text": "Urja bhandar: U = (1/2) L I^2."
+  },
+  {
+   "type": "p",
+   "text": "AC generator aur DC generator - kaam ka tarika."
+  },
+  {
+   "type": "p",
+   "text": "Eddy currents aur unke upyog (induction heating) aur bachav (lamination)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Faraday niyam",
+     "e = -d flux/dt"
+    ],
+    [
+     "Motional EMF",
+     "B v L"
+    ],
+    [
+     "Self EMF",
+     "e = -L dI/dt"
+    ],
+    [
+     "Inductor urja",
+     "(1/2) L I^2"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Faraday ke niyam likho.",
+    "Lenz ka niyam kya kehta hai?",
+    "Eddy current kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Induction demo",
+   "text": "Ek chumb ko coil ke andar-peeche hilao (torch/tester ke saath) - kya hota hai? 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "electromagnetic induction"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Faraday ka niyam?",
+       "options": [
+        "e = -d flux/dt",
+        "V = IR",
+        "F = ma"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Inductance ka unit?",
+       "options": [
+        "henry",
+        "tesla",
+        "weber"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lenz ka niyam kis se juda?",
+       "options": [
+        "urja sanrakshan",
+        "dhaara",
+        "taap"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Motional EMF?",
+       "options": [
+        "B v L",
+        "B v/L",
+        "BL/v"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Eddy current ka upyog?",
+       "options": [
+        "induction heating",
+        "cooling",
+        "lighting"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Flux ka matlab likho.",
+       "a": "Kshetra rekhaon ki sankhya jo kshetrafal se guzarti hai."
+      },
+      {
+       "q": "AC aur DC generator me farak.",
+       "a": "AC me EMF disha badalti hai; DC me nahi (commutator)."
+      },
+      {
+       "q": "Lamination kyun?",
+       "a": "Eddy current kam karne ke liye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "0.2 m^2 ke loop me B 0.5 T se 0.1 T 0.1 s me badalta hai - EMF nikaalo.",
+       "a": "e = (0.2 x 0.4)/0.1 = 0.8 V."
+      },
+      {
+       "q": "Motional EMF ka sutra se samjhao ki generator kaise kaam karta hai.",
+       "a": "Coil ghoomti hai, flux badalta hai, EMF paida hoti hai."
+      },
+      {
+       "q": "Self aur mutual induction me 4 farak likho.",
+       "a": "Ek coil vs do coil, L vs M."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Metal detector kaise kaam karta hai - 4 line likho.",
+       "a": "Eddy current se."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Faraday ka niyam aur motional EMF - numerical me pakka sawaal."
+  }
+ ]
+}

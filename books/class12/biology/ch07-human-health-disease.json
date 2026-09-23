@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 7,
+  "chapterTitle": "Human Health and Disease",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Human Health and Disease",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Human Health and Disease - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "p",
+   "text": "Swasthya - shaaririk aur mansik santulan."
+  },
+  {
+   "type": "p",
+   "text": "Rog ke prakar: sankramak (infectious) aur asankramak."
+  },
+  {
+   "type": "p",
+   "text": "Sankramak rog ke kaaran: bacteria, virus, fungi, protozoa, helminth."
+  },
+  {
+   "type": "p",
+   "text": "Rog ke udaharan: malaria (Plasmodium), typhoid (bacteria), AIDS (HIV), dengue (virus)."
+  },
+  {
+   "type": "p",
+   "text": "Rog pratirodhak (immunity) - janmaj (innate) aur arjit (acquired)."
+  },
+  {
+   "type": "p",
+   "text": "Antibody aur antigen ka kaam; vaccine ka siddhant."
+  },
+  {
+   "type": "p",
+   "text": "AIDS - HIV se, CD4 cell ka nash; bachav ke upay."
+  },
+  {
+   "type": "p",
+   "text": "Cancer - uncontrolled cell division; kaaran aur ilaaj."
+  },
+  {
+   "type": "p",
+   "text": "Nasha (drug/alcohol) ke dushparinaam aur bachav."
+  },
+  {
+   "type": "p",
+   "text": "Rokna hi sabse achha ilaaj - swachhata, tika (vaccine), aur sahi aahar."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rog",
+    "Kaaran"
+   ],
+   "rows": [
+    [
+     "Malaria",
+     "Plasmodium (machhar)"
+    ],
+    [
+     "Typhoid",
+     "Salmonella"
+    ],
+    [
+     "Dengue",
+     "virus (Aedes)"
+    ],
+    [
+     "AIDS",
+     "HIV"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Immunity ke prakar likho.",
+    "Vaccine kaise kaam karta hai?",
+    "AIDS ka kaaran kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Health pledge",
+   "text": "Apne liye 3 sawasthya niyam likho (neend, aahar, vyayam)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "human health and disease"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Malaria kis se?",
+       "options": [
+        "Plasmodium",
+        "virus",
+        "fungus"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "HIV attack karta hai?",
+       "options": [
+        "CD4 cells",
+        "RBC",
+        "bone"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vaccine me hota hai?",
+       "options": [
+        "attenuated antigen",
+        "antibody",
+        "sugar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cancer me?",
+       "options": [
+        "uncontrolled division",
+        "no division",
+        "slow division"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dengue kis machhar se?",
+       "options": [
+        "Aedes",
+        "Anopheles",
+        "Culex"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Antibody kya hai?",
+       "a": "Protein jo antigen se ladta hai."
+      },
+      {
+       "q": "Innate immunity kya hai?",
+       "a": "Janm se mili suraksha."
+      },
+      {
+       "q": "Swachhata se kaunse rog rukte hain?",
+       "a": "Typhoid, diarrhoea, trachoma."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Immunity ke prakar aur unke 3 udaharan likho.",
+       "a": "Innate, acquired (active/passive)."
+      },
+      {
+       "q": "AIDS ke 3 bachav ke upay likho.",
+       "a": "Safe practices, sanitized needles, screening."
+      },
+      {
+       "q": "Cancer ke 3 kaaran likho.",
+       "a": "Carcinogens, radiation, genetic."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek swasthya-sankalp likho (5 line) - kya karoge aur kya nahi?",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: rog-kaaran ki table aur immunity - dono yaad rakho."
+  }
+ ]
+}

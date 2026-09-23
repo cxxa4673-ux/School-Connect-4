@@ -1,0 +1,222 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Science",
+  "chapterNo": 1,
+  "chapterTitle": "Exploring: Entering the World of Secondary Science",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "Exploring: Entering the World of Secondary Science",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Secondary science me swagat - ab hum kaise sochte hain, wahi seekhenge."
+  },
+  {
+   "type": "p",
+   "text": "Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence)."
+  },
+  {
+   "type": "p",
+   "text": "Hypothesis wo andaaza hai jise test kiya ja sakta hai; theory wo explanation hai jo kaee baar test ho chuki ho; law wo niyam jo hamesha sahi paaya gaya ho."
+  },
+  {
+   "type": "p",
+   "text": "Mapan (measurement) ke liye SI units aur yantra zaroori hain - scale, balance, thermometer, stopwatch."
+  },
+  {
+   "type": "p",
+   "text": "Vaigyanik vidhi (scientific method): nirikshan -> sawaal -> hypothesis -> experiment -> data -> nateeja -> dobara jaanch."
+  },
+  {
+   "type": "p",
+   "text": "Safety first: lab me goggles, apron, aur teacher ki anumati se hi koi prayog karo."
+  },
+  {
+   "type": "p",
+   "text": "Science ki teen shakhaayein yahan juri hain: physics (gati, bal, oorja), chemistry (padarth, mixture, atam), biology (cell, jeevan, vividhta)."
+  },
+  {
+   "type": "p",
+   "text": "Aage ke chapters me hum in teenon ko alag-alag aur saath me padhenge."
+  },
+  {
+   "type": "h2",
+   "text": "Vaigyanik vidhi ka ek udaharan"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Nirikshan: paudha khidki ke paas tez badhta hai.",
+    "Hypothesis: roshni badhne se paudhe ki vruddhi tez hoti hai.",
+    "Experiment: do paudhe - ek roshni me, ek andhere me, baaki sab samaan.",
+    "Data: 10 din me unchai naapo.",
+    "Nateeja: roshni wala paudha zyada badha - hypothesis sahi."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "SI unit",
+    "Yantra"
+   ],
+   "rows": [
+    [
+     "Lambai",
+     "meter",
+     "scale/tape"
+    ],
+    [
+     "Dravyaman",
+     "kilogram",
+     "taraju"
+    ],
+    [
+     "Samay",
+     "second",
+     "stopwatch"
+    ],
+    [
+     "Taapman",
+     "kelvin",
+     "thermometer"
+    ]
+   ],
+   "widths": [
+    150,
+    150,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vaigyanik vidhi ke 4 step likho.",
+    "Hypothesis aur theory me kya farak hai?",
+    "Lab me suraksha ke 3 niyam likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Measure it",
+   "text": "Apni pencil, kitaab aur kamre ki lambai scale/tape se naapo aur SI unit me likho (m, cm, mm)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "observation",
+    "hypothesis",
+    "SI unit",
+    "scientific method"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lambai ki SI unit?",
+       "options": [
+        "meter",
+        "kilogram",
+        "second"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Test karne layak andaaza?",
+       "options": [
+        "hypothesis",
+        "law",
+        "theory"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lab me pehna chahiye?",
+       "options": [
+        "apron aur goggles",
+        "chappal",
+        "topi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samay naapne ka yantra?",
+       "options": [
+        "stopwatch",
+        "scale",
+        "balance"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Science ka pehla kadam?",
+       "options": [
+        "nirikshan",
+        "nateeja",
+        "sidhant"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Theory kya hoti hai?",
+       "a": "Bahut baar test ki gayi explanation."
+      },
+      {
+       "q": "Kaun si rashi kilogram me naapte hain?",
+       "a": "Dravyaman."
+      },
+      {
+       "q": "Variable kya hai?",
+       "a": "Wo cheez jo experiment me badalti hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apna ek chhota experiment design karo: sawaal, hypothesis, tarika aur nateeja likho.",
+       "a": "Apne shabdon me likho: Science ka matlab hai: dekhna (observation), poochhna (question), pariksha karna (experiment), aur sabit karna (evidence). Hypothesis wo andaaza hai jise test kiya ja sakta hai; theory wo explanation hai jo kaee baar test ho chuki ho; law wo niyam jo hamesha sahi paaya gaya ho."
+      },
+      {
+       "q": "Kyun baar-baar test karna zaroori hai - 5 line likho.",
+       "a": "Isse nateeja pakka hota hai, galti pakdi jaati hai, aur doosre bhi jaanch sakte hain."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek bachcha kehta hai \"ped raat me saans lete hain\". Isse kaise test karoge?",
+       "a": "Do paudhe - din aur raat me CO2/O2 naapo (ya patta test), baaki conditions same rakho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Science ka tareeka: dekho - poochho - test karo - sabit karo."
+  }
+ ]
+}

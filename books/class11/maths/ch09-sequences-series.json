@@ -1,0 +1,216 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 9,
+  "chapterTitle": "Sequences and Series",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Sequences and Series",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sequences and Series - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Anukram (sequence) sankhyaon ka kram hai; shreni (series) unka jod hai."
+  },
+  {
+   "type": "p",
+   "text": "Samantar shreni (AP): a, a + d, a + 2d, ...; nth pad an = a + (n - 1)d."
+  },
+  {
+   "type": "p",
+   "text": "AP ka jod: Sn = n/2 [2a + (n - 1)d] = n/2 (a + l)."
+  },
+  {
+   "type": "p",
+   "text": "Gunanantar shreni (GP): a, ar, ar^2, ...; nth pad an = a r^(n-1)."
+  },
+  {
+   "type": "p",
+   "text": "GP ka jod: Sn = a(r^n - 1)/(r - 1), r != 1 ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Anant (infinite) GP ka jod: S = a/(1 - r) jab |r| < 1."
+  },
+  {
+   "type": "p",
+   "text": "AP aur GP ka ausat (mean): AP me 2b = a + c; GP me b^2 = ac."
+  },
+  {
+   "type": "p",
+   "text": "Samantar (harmonic) shreni: jinke vyutkram AP me hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Vishesh jod: 1 + 2 + ... + n = n(n+1)/2; 1^2 + ... + n^2 = n(n+1)(2n+1)/6."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bachat yojana, seedhi ke pod, aur fasal ka utpadan badhna."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shreni",
+    "nth pad",
+    "Jod"
+   ],
+   "rows": [
+    [
+     "AP",
+     "a + (n-1)d",
+     "n/2 [2a + (n-1)d]"
+    ],
+    [
+     "GP",
+     "a r^(n-1)",
+     "a(r^n - 1)/(r - 1)"
+    ],
+    [
+     "Infinite GP (|r|<1)",
+     "-",
+     "a/(1 - r)"
+    ]
+   ],
+   "widths": [
+    200,
+    150,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "AP aur GP me farak likho.",
+    "Infinite GP ka jod kab hota hai?",
+    "1 + 2 + ... + n ka sutra likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Saving chain",
+   "text": "Apni bachat ka AP banao (pehla mahina 200, har mahine 50 badhao) - 6 mahine ka jod nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sequences and series"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "AP 3, 7, 11 ka d?",
+       "options": [
+        "4",
+        "3",
+        "7"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "GP 2, 6, 18 ka r?",
+       "options": [
+        "3",
+        "2",
+        "6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Infinite GP ka jod?",
+       "options": [
+        "a/(1-r)",
+        "a r",
+        "a + r"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1^2 + 2^2 + 3^2 = ?",
+       "options": [
+        "14",
+        "9",
+        "12"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "AP ka 10va pad (a = 2, d = 3)?",
+       "options": [
+        "29",
+        "32",
+        "30"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "AP ka ausat ka sambandh likho.",
+       "a": "2b = a + c."
+      },
+      {
+       "q": "GP ke 4th pad ka sutra likho.",
+       "a": "ar^3."
+      },
+      {
+       "q": "1 + 3 + 5 + ... + 19 ka jod?",
+       "a": "10 visham sankhyaon ka jod = 100."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "AP 5, 9, 13, ... ka 20va pad aur 20 padon ka jod nikaalo.",
+       "a": "a20 = 5 + 19 x 4 = 81; S20 = 20/2 (5 + 81) = 860."
+      },
+      {
+       "q": "Infinite GP 8 + 4 + 2 + ... ka jod nikaalo.",
+       "a": "a = 8, r = 1/2 -> 16."
+      },
+      {
+       "q": "Kis AP me 3rd pad 7 aur 7th pad 19 hai - AP nikaalo.",
+       "a": "d = 3, a = 1 -> 1, 4, 7, ..."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek parivar har mahine 500 rupaye bachata hai aur har mahine 100 badhata hai - 12 mahine ka jod?",
+       "a": "AP: 600 + 700 + ... + 1700 = 13800."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: AP-GP ke sutra + infinite GP ki shart |r| < 1 - yaad rakho."
+  }
+ ]
+}

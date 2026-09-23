@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 15,
+  "chapterTitle": "Megh Aaye (Kavita)",
+  "level": "secondary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Megh Aaye (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Megh Aaye (Kavita) - kavita | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Sarveshwar Dayal Saxena ki kavita - badal (clouds) ka aana."
+  },
+  {
+   "type": "p",
+   "text": "Barish se pehle ka mahaul aur khushi."
+  },
+  {
+   "type": "p",
+   "text": "Badal ka manushya ke roop me varnan (personification)."
+  },
+  {
+   "type": "p",
+   "text": "Prakriti ka jeevan se sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me hasya aur chanchalata (playfulness)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: prakriti, barish aur vyanjan (personification)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Megh",
+     "cloud"
+    ],
+    [
+     "Manavikaran",
+     "personification"
+    ],
+    [
+     "Mahaul",
+     "atmosphere"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Megh kaise aate hain?",
+    "Manavikaran kahan hai?",
+    "Kavita ka bhav?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cloud watch",
+   "text": "Badal dekh kar unka aakaar likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "megh",
+    "barish",
+    "prakriti",
+    "alankar"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Sarveshwar Dayal Saxena ki kavita - badal (clouds) ka aana",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Barish se pehle ka mahaul aur khushi",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Sarveshwar Dayal Saxena ki kavita - badal (clouds) ka aana. Barish se pehle ka mahaul aur khushi."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Sarveshwar Dayal Saxena ki kavita - badal (clouds) ka aana. Barish se pehle ka mahaul aur khushi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Sarveshwar Dayal Saxena ki kavita - badal (clouds) ka aana. Barish se pehle ka mahaul aur khushi."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: alankar (literary device) ka naam likho."
+  }
+ ]
+}

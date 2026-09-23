@@ -1,0 +1,149 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "EVS",
+  "chapterNo": 19,
+  "chapterTitle": "Our Friends — Animals",
+  "level": "primary"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "Our Friends — Animals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Machhli, kutta, billi, gaay - sab humare dost! Unki madad aur dekhbhal karo."
+  },
+  {
+   "type": "p",
+   "text": "Janwar humare kaam aate hain - gaay doodh deti hai, kutta ghar ki rakhwali karta hai, machhli gale ka paani saaf rakhti hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Janwar",
+    "Humare liye",
+    "Hum unke liye"
+   ],
+   "rows": [
+    [
+     "Gaay",
+     "doodh",
+     "ghaas-paani, ghar"
+    ],
+    [
+     "Kutta",
+     "rakhwali, dosti",
+     "khana, pyaar, tahlana"
+    ],
+    [
+     "Billi",
+     "chuhe pakadna",
+     "doodh, narm jagah"
+    ],
+    [
+     "Machhli",
+     "sehatmand paani",
+     "saaf paani, khana"
+    ]
+   ],
+   "widths": [
+    120,
+    170,
+    193
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tumhare ghar me kaun sa janwar hai?",
+    "Janwar humari kaise madad karte hai?",
+    "Janwaron ke saath kaisa rawayya karna chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pyaar ka din",
+   "text": "Apne aas-paas ke jaanwar ke liye ek din ki zimmedari lo - paani, khana. Bade ki madad se karo aur likho kya kiya."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "janwar (animal)",
+    "dekhbhal (care)",
+    "zimmedari (responsibility)",
+    "dost (friend)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Doodh kaun deti hai?",
+       "options": [
+        "gaay",
+        "kutta",
+        "billi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ghar ki rakhwali kaun karta hai?",
+       "options": [
+        "kutta",
+        "gaay",
+        "machhli"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Janwaron ke saath kaisa rawayya?",
+       "options": [
+        "pyaar bhara",
+        "marta",
+        "chilla kar"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do janwar batao jo humare kaam aate hain.",
+       "a": "Gaay aur kutta."
+      },
+      {
+       "q": "Billi kya pakadti hai?",
+       "a": "Chuhe."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne paltu jaanwar ya kisi jaanwar ke baare me 4 line likho.",
+       "a": "Apne shabdon me likho: Janwar humare kaam aate hain - gaay doodh deti hai, kutta ghar ki rakhwali karta hai, machhli gale ka paani saaf rakhti hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Janwar bol nahi sakte - unki dekhbhal humari zimmedari hai."
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "English",
+  "chapterNo": 6,
+  "chapterTitle": "Poets and Pancakes",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Poets and Pancakes",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Flamingo - Prose 6"
+  },
+  {
+   "type": "p",
+   "text": "Asokamitran ki Gemini Studios ke anubhav par rachna."
+  },
+  {
+   "type": "p",
+   "text": "Gemini Studios - Chennai ka bada film studio; makeup boy se writer tak."
+  },
+  {
+   "type": "p",
+   "text": "Pancakes ka wahi makeup - har artist par lagta tha."
+  },
+  {
+   "type": "p",
+   "text": "Sahitya (poetry) me ruchi - Subbu (adhikari), aur kavi ki bhent."
+  },
+  {
+   "type": "p",
+   "text": "Subbu ki kriyatmakta (creativity) aur uski poetry."
+  },
+  {
+   "type": "p",
+   "text": "Lawley - British officer ke pita ka kissa; khiladi banna."
+  },
+  {
+   "type": "p",
+   "text": "MRA (Moral Re-Armament) ka daora aur studio me uski vibhinnata."
+  },
+  {
+   "type": "p",
+   "text": "Bhavna: film studio ka aantar bhaav, aur kavi ki aankh se dekha sansar."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"humour aur anubhav\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Lekhak",
+     "naukar se writer"
+    ],
+    [
+     "Subbu",
+     "creative assistant"
+    ],
+    [
+     "Pancake",
+     "makeup lepa"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Gemini Studios kis liye?",
+    "Subbu kaun tha?",
+    "Rachna me humour kahan hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Crew list",
+   "text": "Ek film banane me 5 tarah ke kaam likho (director, cameraman, etc.)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "poets and pancakes"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lekhak kaun?",
+       "options": [
+        "Asokamitran",
+        "Fischer",
+        "Daudet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Studio kahan?",
+       "options": [
+        "Madras (Chennai)",
+        "Mumbai",
+        "Delhi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Pancake kya tha?",
+       "options": [
+        "makeup",
+        "khana",
+        "kapda"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Subbu ki visheshata?",
+       "options": [
+        "creativity",
+        "gussa",
+        "aalsi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rachna ka vishay?",
+       "options": [
+        "studio ka jeevan",
+        "yuddh",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Pancake ka upyog kyun?",
+       "a": "Chehre ka rang daalna."
+      },
+      {
+       "q": "Subbu kaisa insaan tha?",
+       "a": "Creative, milansaar, kushal."
+      },
+      {
+       "q": "Lawley ka kissa likho.",
+       "a": "British, cricket ka shaukeen."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Gemini Studios ke mahaul ka varnan likho (100 shabd).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Humour ke 3 udaharan rachna se likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek film ke peeche ka kaam likho (5 line) - kaun kaun kaam karta hai?",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: studio ka varnan aur Subbu ka charitran - 5 mark me."
+  }
+ ]
+}

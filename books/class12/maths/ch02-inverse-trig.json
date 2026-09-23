@@ -1,0 +1,212 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 2,
+  "chapterTitle": "Inverse Trigonometric Functions",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Inverse Trigonometric Functions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Inverse Trigonometric Functions - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "p",
+   "text": "Sin, cos, tan ke inverse falan - sin^-1 x, cos^-1 x, tan^-1 x."
+  },
+  {
+   "type": "p",
+   "text": "Principal value branch - output ka mukhya antar (range) fix rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "sin^-1 x ka domain [-1, 1], range [-pi/2, pi/2]."
+  },
+  {
+   "type": "p",
+   "text": "cos^-1 x ka domain [-1, 1], range [0, pi]."
+  },
+  {
+   "type": "p",
+   "text": "tan^-1 x ka domain R, range (-pi/2, pi/2)."
+  },
+  {
+   "type": "p",
+   "text": "Mukhya sarvasamikayein (identities): sin^-1 x + cos^-1 x = pi/2."
+  },
+  {
+   "type": "p",
+   "text": "tan^-1 x + tan^-1 y = tan^-1 ((x+y)/(1-xy)) jab xy < 1."
+  },
+  {
+   "type": "p",
+   "text": "2 tan^-1 x = tan^-1 (2x/(1-x^2))."
+  },
+  {
+   "type": "p",
+   "text": "Graphs yaad rakho - kaunsi rekha par kaunsa branch hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Falan",
+    "Domain",
+    "Range"
+   ],
+   "rows": [
+    [
+     "sin^-1",
+     "[-1,1]",
+     "[-pi/2, pi/2]"
+    ],
+    [
+     "cos^-1",
+     "[-1,1]",
+     "[0, pi]"
+    ],
+    [
+     "tan^-1",
+     "R",
+     "(-pi/2, pi/2)"
+    ]
+   ],
+   "widths": [
+    150,
+    180,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Principal value kya hai?",
+    "sin^-1 x + cos^-1 x = ?",
+    "tan^-1 x + tan^-1 y ka sutra?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Angle hunt",
+   "text": "Apne ghar me 3 jagah 45°, 90° ka angle dhoondho - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "inverse trigonometric functions"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "sin^-1 x + cos^-1 x?",
+       "options": [
+        "pi/2",
+        "pi",
+        "0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "tan^-1 x + tan^-1 y ka sutra?",
+       "options": [
+        "tan^-1 ((x+y)/(1-xy))",
+        "tan^-1 (x+y)",
+        "tan^-1 xy"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "cos^-1 ka range?",
+       "options": [
+        "[0, pi]",
+        "[-pi/2, pi/2]",
+        "R"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "sin^-1 (1) ka maan?",
+       "options": [
+        "pi/2",
+        "pi",
+        "1"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2 tan^-1 x = ?",
+       "options": [
+        "tan^-1 (2x/(1-x^2))",
+        "2x",
+        "tan x"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Principal branch kyun chahiye?",
+       "a": "Inverse ek-aik ho, isliye."
+      },
+      {
+       "q": "cos^-1 (-x) ka matlab.",
+       "a": "pi - cos^-1 x."
+      },
+      {
+       "q": "tan^-1 1 + tan^-1 1 ka maan.",
+       "a": "pi/2."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "sin^-1 (1/2) + cos^-1 (1/2) nikaalo.",
+       "a": "pi/6 + pi/3 = pi/2."
+      },
+      {
+       "q": "tan^-1 1/2 + tan^-1 1/3 nikaalo.",
+       "a": "tan^-1 (5/6 / 5/6) = tan^-1 1 = pi/4."
+      },
+      {
+       "q": "sin^-1 x = 2 cos^-1 x ho to x nikaalo.",
+       "a": "x = sin(2 cos^-1 x) se x = 1/2."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek 30° ka angle banao (kaagaz se) aur uska sin, cos likho.",
+       "a": "sin 30 = 1/2, cos 30 = sqrt3/2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: identities yaad rakho - sirf formula se 2-3 mark aa jaate hain."
+  }
+ ]
+}

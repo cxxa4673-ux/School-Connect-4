@@ -1,0 +1,184 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 16,
+  "chapterTitle": "Political Parties",
+  "level": "senior"
+ },
+ "chapterNo": 16,
+ "chapterTitle": "Political Parties",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part C - Democratic Politics"
+  },
+  {
+   "type": "p",
+   "text": "Rajnitik dal (political party) logon ka samooh hai jo chunav lada kar satta paana chahta hai."
+  },
+  {
+   "type": "p",
+   "text": "Dal ke kaam: niti (policy) banana, ummedwar chunna, kanoon banane me madad, sarkar chalana, aur virodh karna."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me kaee dal hain - rashtriya (national) aur rajya (state) dal."
+  },
+  {
+   "type": "p",
+   "text": "Dal ka prakar: ek-dal, do-dal aur bahu-dal vyavastha; Bharat me bahu-dal vyavastha hai."
+  },
+  {
+   "type": "p",
+   "text": "Dal ki chunautiyaan: andar ki loktantra, paisa-shakti, aur parivar-vad (dynasty)."
+  },
+  {
+   "type": "p",
+   "text": "Kanoon: dal ko nirvachan aayog me register hona padta hai; khaata (audit) aur aay ka batana zaroori."
+  },
+  {
+   "type": "p",
+   "text": "Achhe dal ke gun: logon ki bhaagidari, paardarshita, aur imaandaari."
+  },
+  {
+   "type": "p",
+   "text": "Dal ke bina loktantra chal nahi sakta - par sudhar zaroori hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Dal ke kaam",
+    "Udaharan"
+   ],
+   "rows": [
+    [
+     "Niti banana",
+     "shiksha niti"
+    ],
+    [
+     "Ummedwar",
+     "chunav ladna"
+    ],
+    [
+     "Virodh",
+     "sarkar se sawaal"
+    ],
+    [
+     "Sarkar chalana",
+     "mantri mandal"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dal ke 3 kaam likho.",
+    "Dal ki 2 chunautiyaan likho.",
+    "Achhe dal ke 2 gun likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dal poster",
+   "text": "Ek kalpnik dal banao - naam, chinh, 3 vaade. Poster banao aur 6 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "rajnitik dal",
+    "chunav",
+    "virodh",
+    "paardarshita"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Dal ke 3 kaam likho?",
+       "options": [
+        "niti, ummedwar, sarkar",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Bharat me kaun si vyavastha?",
+       "options": [
+        "bahu-dal",
+        "ek-dal",
+        "do-dal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dal ko kahan register karna padta hai?",
+       "options": [
+        "nirvachan aayog",
+        "adalat",
+        "sansad"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parivar-vad kya hai?",
+       "options": [
+        "ek parivar ka raaj",
+        "chunav",
+        "niti"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Vipaksh ka kaam kya hai?",
+       "a": "Sarkar se sawaal poochhna aur virodh karna."
+      },
+      {
+       "q": "Dal ko audited account kyun dena padta hai?",
+       "a": "Paardarshita ke liye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Rajnitik dal ke 5 kaam likho.",
+       "a": "Niti, ummedwar, kanoon, sarkar, virodh."
+      },
+      {
+       "q": "Dal me sudhar ke 5 upay likho.",
+       "a": "Andar ki loktantra, paisa seema, aay batana, mahila reservation, paardarshita."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: dal ke kaam + chunautiyaan - dono likhna."
+  }
+ ]
+}

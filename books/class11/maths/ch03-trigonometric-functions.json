@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "Trigonometric Functions",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Trigonometric Functions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Trigonometric Functions - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Kona (angle) radian aur degree me; 180° = pi radian."
+  },
+  {
+   "type": "p",
+   "text": "Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot."
+  },
+  {
+   "type": "p",
+   "text": "Chakra (unit circle) se kisi bhi kone ke trigonometrik phalan define hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Mool teenon: sin^2(theta) + cos^2(theta) = 1; 1 + tan^2 = sec^2; 1 + cot^2 = cosec^2."
+  },
+  {
+   "type": "p",
+   "text": "Yog aur antar ke sutra: sin(A + B), cos(A - B), tan(A + B)."
+  },
+  {
+   "type": "p",
+   "text": "Do-gun (double) aur aadhe (half) kone ke sutra: sin 2A = 2 sin A cos A; cos 2A = cos^2 A - sin^2 A."
+  },
+  {
+   "type": "p",
+   "text": "Trigonometric samikaran ke samanya hal: sin theta = sin alpha -> theta = n pi + (-1)^n alpha."
+  },
+  {
+   "type": "p",
+   "text": "Sine aur cosine ka graaf - aayam 1, tatkalamb 2 pi."
+  },
+  {
+   "type": "p",
+   "text": "Ghat (period) aur samanta (even-odd) gun: cos even, sin odd."
+  },
+  {
+   "type": "p",
+   "text": "Rozana upyog: imarat ki unchai, pahaad, samudri jahaz, aur survey."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sutra",
+    "Roop"
+   ],
+   "rows": [
+    [
+     "Sin^2 + Cos^2",
+     "= 1"
+    ],
+    [
+     "Sin 2A",
+     "= 2 sin A cos A"
+    ],
+    [
+     "Cos 2A",
+     "= cos^2 A - sin^2 A"
+    ],
+    [
+     "Tan(A + B)",
+     "= (tan A + tan B)/(1 - tan A tan B)"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "180° kitne radian?",
+    "Sin^2 + cos^2 ka maan?",
+    "Sin 2A ka sutra likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Height hunt",
+   "text": "Apne school ke gate se ek unchai (flag pole) ka kona andaza karo - tan se unchai nikaalo. 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "trigonometric functions"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "180° = ?",
+       "options": [
+        "pi radian",
+        "2 pi",
+        "pi/2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "sin^2 + cos^2?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "sin 2A = ?",
+       "options": [
+        "2 sin A cos A",
+        "sin A + cos A",
+        "cos^2 A"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "tan theta ka period?",
+       "options": [
+        "pi",
+        "2 pi",
+        "pi/2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "cos ka graaf kaisa?",
+       "options": [
+        "even",
+        "odd",
+        "na even na odd"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Radian aur degree ka sambandh likho.",
+       "a": "180° = pi radian."
+      },
+      {
+       "q": "1 + tan^2 theta = ?",
+       "a": "sec^2 theta."
+      },
+      {
+       "q": "sin 90° aur cos 0° ka maan?",
+       "a": "Dono 1."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Agar sin theta = 3/5 ho to cos theta aur tan theta nikaalo (pratham chaturth me).",
+       "a": "cos = 4/5, tan = 3/4."
+      },
+      {
+       "q": "sin 75° ka maan nikaalo.",
+       "a": "sin(45 + 30) = (sqrt6 + sqrt2)/4 lagbhag 0.966."
+      },
+      {
+       "q": "Ek 30 m unchai ke mubarak (tower) ka shikhar 60° par dikhta hai kitni door se? ",
+       "a": "tan 60 = 30/d -> d = 30/sqrt3 = 10 sqrt3 lagbhag 17.3 m."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Sin aur cos ka graaf ek saath banao.",
+       "a": "Apne shabdon me likho: Kona (angle) radian aur degree me; 180° = pi radian. Sin, cos, tan ke anupat samkon triangle se - aur unke vyutkram (reciprocal): cosec, sec, cot."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: teen mool identity aur 2A ke sutra - trigonometry ki reedh."
+  }
+ ]
+}

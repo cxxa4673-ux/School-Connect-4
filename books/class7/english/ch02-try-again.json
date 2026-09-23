@@ -1,0 +1,143 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "Try Again (Unit 1)",
+  "level": "middle"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Try Again (Unit 1)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Girne se bura kuch nahi - na uthna hi sabse bura hai!"
+  },
+  {
+   "type": "p",
+   "text": "If at first you do not win,"
+  },
+  {
+   "type": "p",
+   "text": "take a breath and try again."
+  },
+  {
+   "type": "p",
+   "text": "Every fall is not a wall,"
+  },
+  {
+   "type": "p",
+   "text": "every stumble not a fall."
+  },
+  {
+   "type": "p",
+   "text": "Little steps will take you far,"
+  },
+  {
+   "type": "p",
+   "text": "keep on trying - that is how you are."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "stumble - thokar khana",
+    "win - jeetna",
+    "steps - kadam",
+    "try - koshish"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavita kya sikhlaati hai?",
+    "Har girna bura kyun nahi hai?",
+    "Tum kaun si cheez try kar rahe ho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Two-week goal",
+   "text": "Ek lakshya chuno (cycle, swimming, sum, shabd) aur roz 15 minute practice karo. Hafte ke ant me likho kya sudhra."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "perseverance",
+    "effort",
+    "goal",
+    "practice"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The poem asks us to ___ after a fall.",
+       "options": [
+        "try again",
+        "stop",
+        "cry"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Little ___ will take you far.",
+       "options": [
+        "steps",
+        "jumps",
+        "days"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A stumble is not a ___",
+       "options": [
+        "fall",
+        "path",
+        "goal"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "What should we do if we do not win at first?",
+       "a": "Take a breath and try again."
+      },
+      {
+       "q": "What is the central idea of the poem?",
+       "a": "Keep trying and never give up."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 4 lines about a time you tried again and improved.",
+       "a": "Apne shabdon me likho: If at first you do not win, take a breath and try again."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Koshish karna band karna hi asli haar hai."
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "English",
+  "chapterNo": 2,
+  "chapterTitle": "Wonderful Waste!",
+  "level": "primary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Wonderful Waste!",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sabzi ke chhilke phenkne ki cheez nahi - unse banta hai garam-agarum avial!"
+  },
+  {
+   "type": "p",
+   "text": "In a royal kitchen, the cook threw away peels of vegetables."
+  },
+  {
+   "type": "p",
+   "text": "The old grandmother said, \"Do not throw them. Bring them to me.\""
+  },
+  {
+   "type": "p",
+   "text": "She washed the peels, cut them fine and added coconut, green chilli, curry leaves and a little oil."
+  },
+  {
+   "type": "p",
+   "text": "She cooked the dish slowly and served it hot with rice."
+  },
+  {
+   "type": "p",
+   "text": "The king tasted it and asked, \"What is this wonderful dish?\""
+  },
+  {
+   "type": "p",
+   "text": "\"It is a waste, Maharaj,\" said the grandmother and smiled."
+  },
+  {
+   "type": "p",
+   "text": "From that day the palace never threw away good vegetable peels again."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Chhilka / part",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Aalu ke chhilke",
+     "tikki, sabzi"
+    ],
+    [
+     "Kheere ke chhilke",
+     "raita"
+    ],
+    [
+     "Kele ka tana",
+     "sabzi"
+    ],
+    [
+     "Palak ke danthal",
+     "dal me"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rasoia ne kya phenk diya?",
+    "Dadi ne un chhilkon ka kya banaya?",
+    "Khaana barbaad karne se kya nuksan hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "No-waste recipe",
+   "text": "Ghar me 3 cheezein dhoondo jo log phenk dete hain par khaayi ja sakti hain. Unke upyog likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "waste - barbaadi",
+    "peel - chhilka",
+    "leftover - bacha hua",
+    "taste - swaad"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The dish was made from ___",
+       "options": [
+        "vegetable peels",
+        "fruits",
+        "bread"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The dish was named ___",
+       "options": [
+        "avial",
+        "biryani",
+        "kheer"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who suggested cooking the peels?",
+       "options": [
+        "the grandmother",
+        "the king",
+        "the cook"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Why should we not waste food?",
+       "a": "Many people go hungry; food takes hard work to grow."
+      },
+      {
+       "q": "Name two peels that can be cooked.",
+       "a": "Potato peel and banana stem."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write 4 lines on how you can stop wasting food at home.",
+       "a": "Apne shabdon me likho: In a royal kitchen, the cook threw away peels of vegetables. The old grandmother said, \"Do not throw them. Bring them to me.\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Khaana aur paisa - dono barbaad na karo."
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Mathematics",
+  "chapterNo": 15,
+  "chapterTitle": "How Many Times?",
+  "level": "primary"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "How Many Times?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chaar jodi moze me kitne moze? 2 x 4 = 8. Guna seekho!"
+  },
+  {
+   "type": "p",
+   "text": "Guna baar-baar jodne ka chhota tarika hai. 2 + 2 + 2 = 6 aur 2 x 3 = 6 - dono ka jawaab ek hi."
+  },
+  {
+   "type": "objects",
+   "shape": "ball",
+   "count": 10,
+   "caption": "2-2 ke jhund: 2, 4, 6, 8, 10. Ye 2 ka table hai.",
+   "perRow": 5
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jod",
+    "Guna",
+    "Table"
+   ],
+   "rows": [
+    [
+     "2",
+     "2 x 1",
+     "2"
+    ],
+    [
+     "2 + 2",
+     "2 x 2",
+     "4"
+    ],
+    [
+     "2 + 2 + 2",
+     "2 x 3",
+     "6"
+    ],
+    [
+     "2 + 2 + 2 + 2",
+     "2 x 4",
+     "8"
+    ],
+    [
+     "2 + 2 + 2 + 2 + 2",
+     "2 x 5",
+     "10"
+    ]
+   ],
+   "widths": [
+    160,
+    160,
+    163
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "1. Table yaad karo"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "2 ka table: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20",
+    "5 ka table: 5, 10, 15, 20, 25, 30",
+    "10 ka table: 10, 20, 30, 40, 50"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "2 x 6 kitna hai?",
+    "5 x 4 kitna hai?",
+    "Kya 3 x 2 aur 2 x 3 ka jawaab same hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Table clap",
+   "text": "Class mil kar 5 ka table taali bajate huye bolo: 5, 10 (clap), 15, 20 (clap)... Maza aayega aur yaad bhi hoga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "guna (multiplication)",
+    "table",
+    "jhund",
+    "x ka chinh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "2 x 7 = ?",
+       "options": [
+        "12",
+        "14",
+        "16"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "5 x 3 = ?",
+       "options": [
+        "8",
+        "15",
+        "20"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "3 x 4 ka matlab?",
+       "options": [
+        "3 + 4",
+        "4 + 4 + 4",
+        "3 + 3"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "4 x 2 = ___",
+       "a": "8"
+      },
+      {
+       "q": "10 x 3 = ___",
+       "a": "30"
+      },
+      {
+       "q": "5 x 6 = ___",
+       "a": "30"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek table par 4 kursi hai. 6 table par kitni kursi?",
+       "a": "6 x 4 = 24 kursi."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me 6 plate hain, har plate par 3 roti. Kul kitni roti?",
+       "a": "6 x 3 = 18 roti."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Guna = baar-baar jodna. Table yaad ho to ganit aasan."
+  }
+ ]
+}

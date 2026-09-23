@@ -1,0 +1,191 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Social Science",
+  "chapterNo": 5,
+  "chapterTitle": "State and Society up to 1000 CE",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "State and Society up to 1000 CE",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rajya, dharm aur samaj - Janpada se Rajputon tak!"
+  },
+  {
+   "type": "p",
+   "text": "6ve sadi BCE ke aas-paas mahajanapadas bane - Magadha sabse shaktishali."
+  },
+  {
+   "type": "p",
+   "text": "Maurya samrajya (321 BCE) - Chandragupta Maurya, Chanakya (Kautilya) aur Arthashastra; Ashoka ka dhamma."
+  },
+  {
+   "type": "p",
+   "text": "Ashoka ke stambh aur shilalekh (edicts) - samajik aur dharmik sandesh."
+  },
+  {
+   "type": "p",
+   "text": "Gupta daur (4th-6th sadi CE) - vigyan, kala aur saahitya ka swarn yug; Aryabhatta, Kalidasa."
+  },
+  {
+   "type": "p",
+   "text": "Dakshin Bharat me Chola, Pallava, Chalukya - mandir kala aur samudri vyapar."
+  },
+  {
+   "type": "p",
+   "text": "Rajput raajvansh (8ve-12ve sadi) - kila, samanta (feudal) vyavastha aur kala."
+  },
+  {
+   "type": "p",
+   "text": "Samaj me varna vyavastha thi; vyapari, kisan, shilpi aur shudra - sab apne kaam me lage the."
+  },
+  {
+   "type": "p",
+   "text": "Mandir, vihar aur vishwavidyalaya (Nalanda) gyaan ke kendra the."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Daur",
+    "Shasak",
+    "Khaas kaam"
+   ],
+   "rows": [
+    [
+     "Maurya",
+     "Chandragupta, Ashoka",
+     "Arthashastra, dhamma"
+    ],
+    [
+     "Gupta",
+     "Samudragupta, Chandragupta II",
+     "vigyan-kala"
+    ],
+    [
+     "Chola",
+     "Rajaraja, Rajendra",
+     "mandir, samudri vyapar"
+    ],
+    [
+     "Rajput",
+     "Prithviraj Chauhan",
+     "kile, kala"
+    ]
+   ],
+   "widths": [
+    130,
+    200,
+    143
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Maurya samrajya ke 2 shasak likho.",
+    "Ashoka ka dhamma kya tha?",
+    "Nalanda ka mahatva kya tha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Edict reading",
+   "text": "Ashoka ke ek shilalekh ka saral matlab likho (jaise \"sab jeevon par daya\"). Kaun sa sandesh aaj bhi kaam ka hai?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mahajanapada",
+    "Maurya",
+    "Gupta",
+    "Chola",
+    "dhamma"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Arthashastra kisne likhi?",
+       "options": [
+        "Kautilya",
+        "Ashoka",
+        "Kalidasa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Swarn yug kis daur ka?",
+       "options": [
+        "Gupta",
+        "Maurya",
+        "Rajput"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nalanda kya tha?",
+       "options": [
+        "vishwavidyalaya",
+        "kila",
+        "bandargah"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chola kahan ke shasak?",
+       "options": [
+        "dakshin Bharat",
+        "uttar Bharat",
+        "pashchim"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ashoka ke stambh par kya likha hai?",
+       "a": "Shilalekh/dhamma ke sandesh."
+      },
+      {
+       "q": "Rajaraja Chola ne kya banwaya?",
+       "a": "Brihadeeswarar mandir, Thanjavur."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Maurya aur Gupta daur ke 4-4 yogdaan likho.",
+       "a": "Maurya ka arth: Chandragupta, Ashoka."
+      },
+      {
+       "q": "Prachin Bharat me samaj ke 4 samooh likho aur unke kaam.",
+       "a": "Brahmin, kshatriya, vaishya, shudra - kaam ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Rajya badalte rahe, parampara chalti rahi."
+  }
+ ]
+}

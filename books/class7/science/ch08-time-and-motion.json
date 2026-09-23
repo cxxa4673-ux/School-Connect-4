@@ -1,0 +1,155 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Science",
+  "chapterNo": 8,
+  "chapterTitle": "Measurement of Time and Motion",
+  "level": "middle"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Measurement of Time and Motion",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ghadi ka tik-tik aur gaadi ki chaal - samay aur gati!"
+  },
+  {
+   "type": "p",
+   "text": "Purane log samay naapne ke liye sooraj, chhaya, paani-ghadi (water clock) aur ret-ghadi ka istemaal karte the."
+  },
+  {
+   "type": "p",
+   "text": "Aaj pendulum clock, quartz clock aur atomic clock use hoti hain - atomic clock sabse sashakt (accurate) hai."
+  },
+  {
+   "type": "p",
+   "text": "Gati (motion) me doori aur samay ka rishta hota hai: chaal (speed) = doori / samay."
+  },
+  {
+   "type": "p",
+   "text": "Uniform motion me chaal barabar rehti hai; non-uniform me badalti hai."
+  },
+  {
+   "type": "p",
+   "text": "Doori ke grap (distance-time graph) se chaal nikal sakte hain - tez gaadi ki grap tezi se upar jaati hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ikaai",
+    "Sanket"
+   ],
+   "rows": [
+    [
+     "Second",
+     "s"
+    ],
+    [
+     "Metre per second",
+     "m/s"
+    ],
+    [
+     "Kilometre per hour",
+     "km/h"
+    ]
+   ],
+   "widths": [
+    200,
+    283
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Purane samay me samay kaise naapte the?",
+    "Chaal ka formula kya hai?",
+    "Uniform aur non-uniform motion me farak batao."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My speed",
+   "text": "Apni class ki lambai naapo. 10 baar chal kar samay lo aur apni chaal (m/s) nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "samay (time)",
+    "gati (motion)",
+    "chaal (speed)",
+    "grap (graph)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chaal ka formula?",
+       "options": [
+        "doori/samay",
+        "samay/doori",
+        "doori x samay"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sabse sashakt ghadi?",
+       "options": [
+        "atomic",
+        "pendulum",
+        "sooraj"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1 km/h = kitna m/s (lagbhag)?",
+       "options": [
+        "0.28",
+        "3.6",
+        "1"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek cycle 300 m 60 second me chalti hai. Chaal batao.",
+       "a": "5 m/s."
+      },
+      {
+       "q": "Uniform motion ka udaharan do.",
+       "a": "Sadak par samaan chaal se chalna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek gaadi 2 ghante me 90 km chalti hai. Uski chaal km/h me batao aur m/s me badlo.",
+       "a": "45 km/h = 12.5 m/s."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Doori aur samay pata ho to chaal khud nikal aati hai."
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "English",
+  "chapterNo": 19,
+  "chapterTitle": "Strange Talk",
+  "level": "primary"
+ },
+ "chapterNo": 19,
+ "chapterTitle": "Strange Talk",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chidiya kya kehti hai? Kutta kya? Har janwar ki apni bhasha hai!"
+  },
+  {
+   "type": "p",
+   "text": "\"Quack!\" says the duck upon the pond,"
+  },
+  {
+   "type": "p",
+   "text": "\"Moo!\" says the cow behind the barn,"
+  },
+  {
+   "type": "p",
+   "text": "\"Buzz!\" says the bee on the flower,"
+  },
+  {
+   "type": "p",
+   "text": "\"Chirp!\" says the bird on the tree."
+  },
+  {
+   "type": "p",
+   "text": "\"Hiss!\" says the snake in the grass,"
+  },
+  {
+   "type": "p",
+   "text": "\"Neigh!\" says the horse running fast."
+  },
+  {
+   "type": "p",
+   "text": "All these sounds are strange to me -"
+  },
+  {
+   "type": "p",
+   "text": "but each one has a meaning, you see!"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Animal",
+    "Sound"
+   ],
+   "rows": [
+    [
+     "duck",
+     "quack"
+    ],
+    [
+     "cow",
+     "moo"
+    ],
+    [
+     "bee",
+     "buzz"
+    ],
+    [
+     "bird",
+     "chirp"
+    ],
+    [
+     "snake",
+     "hiss"
+    ],
+    [
+     "horse",
+     "neigh"
+    ]
+   ],
+   "widths": [
+    160,
+    160,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Batakh ki awaaz kaisi hoti hai?",
+    "Kaun \"buzz\" karta hai?",
+    "Tumhare ghar ke paas kaun sa janwar hai? Uski awaaz kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sound game",
+   "text": "Aankh band karo. Teacher ek janwar ki awaaz nikalega - tum bolo kaun sa janwar hai. 5 baar khelo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "strange (anokha)",
+    "sound (awaaz)",
+    "quack",
+    "moo",
+    "buzz",
+    "hiss"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The duck says ___",
+       "options": [
+        "quack",
+        "moo",
+        "hiss"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Which animal says \"buzz\"?",
+       "options": [
+        "bee",
+        "cow",
+        "horse"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The snake says ___",
+       "options": [
+        "hiss",
+        "neigh",
+        "chirp"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Write two animals and their sounds.",
+       "a": "Cow - moo; bird - chirp."
+      },
+      {
+       "q": "Why are these sounds strange to the poet?",
+       "a": "Because they are the sounds of animals, not people."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write a line about your favourite animal and its sound.",
+       "a": "Apne shabdon me likho: \"Quack!\" says the duck upon the pond, \"Moo!\" says the cow behind the barn,"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Har janwar ki apni bhasha hoti hai - sunkar pehchaano."
+  }
+ ]
+}

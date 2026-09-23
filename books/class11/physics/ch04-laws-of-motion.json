@@ -1,0 +1,216 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 4,
+  "chapterTitle": "Laws of Motion",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Laws of Motion",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Laws of Motion - concept + numerical, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Newton ka pehla niyam (jaedta / inertia): vastu apni avastha nahi badalti jab tak bahri bal na lage."
+  },
+  {
+   "type": "p",
+   "text": "Doosra niyam: F = ma; bal, tvaran ki disha me lagta hai; a = F / m."
+  },
+  {
+   "type": "p",
+   "text": "Teesra niyam: har kriya (action) ka barabar aur ulta pratikriya (reaction) hota hai - par dono alag vastuon par lagte hain."
+  },
+  {
+   "type": "p",
+   "text": "Samveg (momentum) p = mv; doosra niyam ka asli roop: F = dp/dt."
+  },
+  {
+   "type": "p",
+   "text": "Samveg sanrakshan (conservation of momentum): bahri bal 0 ho to kul samveg sthir - rocket, bandook ki pichhaat (recoil)."
+  },
+  {
+   "type": "p",
+   "text": "Gharshap (friction): rukh (opposing) bal; ragadee (static) > saraek (kinetic). Gharshap gunank (mu) surface par nirbhar karta hai."
+  },
+  {
+   "type": "p",
+   "text": "Vritt gati ke liye aavashyak kendraabhimukhi bal: F = mv^2/r (road friction ya rassi ka tension)."
+  },
+  {
+   "type": "p",
+   "text": "Raste par mod (banking) - theta = tan^-1(v^2/rg) se tez ghumne me suraksha."
+  },
+  {
+   "type": "p",
+   "text": "Impulse = bal x samay = samveg me badlav - chhote bal se lamba samay, ya bada bal se chhota samay."
+  },
+  {
+   "type": "p",
+   "text": "Weight aur mass: mass kg me (sthir), weight newton me (sthaan ke hisaab se badalta hai)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Niyam",
+    "Sutra",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Pehla (jaedta)",
+     "v = sthir",
+     "seat belt, bus ka jhatka"
+    ],
+    [
+     "Doosra",
+     "F = dp/dt = ma",
+     "numerical"
+    ],
+    [
+     "Teesra",
+     "F12 = -F21",
+     "rocket, chalna"
+    ]
+   ],
+   "widths": [
+    180,
+    150,
+    163
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Teenon niyam ke ek-ek udaharan do.",
+    "Samveg sanrakshan kahan kaam aata hai?",
+    "Impulse kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Friction test",
+   "text": "Ek kitaab ko miz par dhakelne ki koshish karo - kaun sa surface aasan laga? 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "laws of motion"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "F = ma kaunsa niyam?",
+       "options": [
+        "doosra",
+        "pehla",
+        "teesra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Samveg ka sutra?",
+       "options": [
+        "mv",
+        "ma",
+        "F/t"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gharshap kaisa bal?",
+       "options": [
+        "rukh (opposing)",
+        "sahayak",
+        "kendra"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Impulse = ?",
+       "options": [
+        "F x t",
+        "m x v",
+        "F/t"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Raste ka mod (banking) kis liye?",
+       "options": [
+        "surakshit mudna",
+        "tez chalna",
+        "rukhna"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Jaedta ka ek udaharan do.",
+       "a": "Bus rukne par aage jhukna."
+      },
+      {
+       "q": "Weight aur mass me farak?",
+       "a": "Mass sthir, weight g par nirbhar."
+      },
+      {
+       "q": "Gharshap ke 2 prakar likho.",
+       "a": "Ragadee (static) aur saraek (kinetic)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "5 kg ki vastu par 20 N bal lagta hai - tvaran nikaalo; 4 s me veg kitni hogi?",
+       "a": "a = 4 m/s^2; v = at = 16 m/s."
+      },
+      {
+       "q": "Rocket kailase udta hai - teesre niyam se samjhao.",
+       "a": "Gas niche, rocket upar - pratikriya."
+      },
+      {
+       "q": "Ek 1000 kg car 20 m/s se 50 m ki khadi (radius) par mudti hai - aavashyak bal nikaalo.",
+       "a": "F = mv^2/r = 1000 x 400/50 = 8000 N."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Seat belt kyun pehnna chahiye - 4 line likho.",
+       "a": "Jaedta se bachav, samveg me turant badlav rokna."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: F = ma aur momentum wale numerical + teesre niyam ka udaharan - pakke karo."
+  }
+ ]
+}

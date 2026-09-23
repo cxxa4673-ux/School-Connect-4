@@ -1,0 +1,159 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 13,
+  "chapterTitle": "Sarveshwar Dayal Saxena - Manaviya Karuna ki Divya Chamak",
+  "level": "secondary"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Sarveshwar Dayal Saxena - Manaviya Karuna ki Divya Chamak",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sarveshwar Dayal Saxena - Manaviya Karuna ki Divya Chamak - nibandh | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Nibandh - manaviya karuna (human compassion) ki chamak."
+  },
+  {
+   "type": "p",
+   "text": "Dukh aur sahyog me manushyata."
+  },
+  {
+   "type": "p",
+   "text": "Samajik samvedana (sensitivity) ka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me narmi aur gehraai."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: karuna, manavta aur samvedana."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Karuna",
+     "compassion"
+    ],
+    [
+     "Samvedana",
+     "sensitivity"
+    ],
+    [
+     "Manavta",
+     "humanity"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Nibandh ka vishay kya hai?",
+    "Karuna ke udaharan?",
+    "Bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kindness act",
+   "text": "Aaj ek nirbal ki madad karo aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "karuna",
+    "manavta",
+    "samvedana",
+    "nibandh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Nibandh - manaviya karuna (human compassion) ki chamak",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Dukh aur sahyog me manushyata",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Nibandh - manaviya karuna (human compassion) ki chamak. Dukh aur sahyog me manushyata."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Nibandh - manaviya karuna (human compassion) ki chamak. Dukh aur sahyog me manushyata."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Nibandh - manaviya karuna (human compassion) ki chamak. Dukh aur sahyog me manushyata."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: nibandh ka saar aur mool bhav likho."
+  }
+ ]
+}

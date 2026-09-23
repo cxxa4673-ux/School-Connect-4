@@ -1,0 +1,35 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "tagline": "Class 5 School Subjects - GK, Computer aur Drawing (20 units)",
+  "level": "primary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class5/school-extra/ch01-continents-oceans.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch02-indian-geography.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch03-inventions-discoveries.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch04-sports-games.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch05-freedom-fighters.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch06-our-government.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch07-health-nutrition.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch08-environment-pollution.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch09-operating-system.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch10-ms-word-basics.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch11-spreadsheet-basics.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch12-internet-search.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch13-email-basics.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch14-cyber-safety-rules.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch15-sketching-basics.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch16-perspective-drawing.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch17-portrait-drawing.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch18-poster-environment.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch19-best-out-of-waste.json",
+  "/home/user/School-Connect-4/books/class5/school-extra/ch20-folk-art.json"
+ ],
+ "coverArt": "books/assets/school-extra-cover.jpg",
+ "howToUse": "Har unit padho, ghar par abhyas karo, phir abhyas ke prashn likho."
+}

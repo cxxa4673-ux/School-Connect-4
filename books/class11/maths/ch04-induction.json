@@ -1,0 +1,203 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 4,
+  "chapterTitle": "Principle of Mathematical Induction",
+  "level": "senior"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Principle of Mathematical Induction",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Principle of Mathematical Induction - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Ganitiy aagman (induction) se sabhi prakritik sankhyaon ke liye satya ka pramaan hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Pehla charan: kathan (statement) n = 1 ke liye satya dikhao."
+  },
+  {
+   "type": "p",
+   "text": "Doosra charan: n = k ke liye satya maano aur n = k + 1 ke liye satya siddh karo."
+  },
+  {
+   "type": "p",
+   "text": "Pehla charan base case hai, doosra induction step."
+  },
+  {
+   "type": "p",
+   "text": "Udaharan: 1 + 2 + ... + n = n(n + 1)/2 - induction se siddh."
+  },
+  {
+   "type": "p",
+   "text": "Doosra udaharan: 2^n > n - induction se siddh."
+  },
+  {
+   "type": "p",
+   "text": "Teesra: n^3 + 2n, 3 se vibhajya (divisible) hai."
+  },
+  {
+   "type": "p",
+   "text": "Nishkarsh (conclusion): kathan sab n  in  N ke liye satya hai."
+  },
+  {
+   "type": "p",
+   "text": "Galti se bacho - base case chhoda to poora pramaan kamzor."
+  },
+  {
+   "type": "p",
+   "text": "Induction ka upyog: shrinkhala (series), vibhajyata (divisibility) aur asamikaran me."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Charan",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "1. Base case",
+     "n = 1 ke liye satya dikhao"
+    ],
+    [
+     "2. Inductive step",
+     "n = k maankar n = k + 1 siddh karo"
+    ]
+   ],
+   "widths": [
+    190,
+    293
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Induction ke do charan likho.",
+    "Pehla charan chhoda to kya hoga?",
+    "Induction kahan kaam aata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Pattern proof",
+   "text": "Induction se dikhao ki pehle n visham (odd) sankhyaon ka jod n^2 hota hai - 3 udaharan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "principle of mathematical induction"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Pehla charan?",
+       "options": [
+        "base case",
+        "induction step",
+        "nishkarsh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1 + 2 + ... + n = ?",
+       "options": [
+        "n(n+1)/2",
+        "n^2",
+        "2n"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Induction kis par lagu?",
+       "options": [
+        "sab n  in  N",
+        "sirf n = 1",
+        "sirf aseemit"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Base case ke liye n = ?",
+       "options": [
+        "1",
+        "0",
+        "2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "n^3 + 2n kis se vibhajya?",
+       "options": [
+        "3",
+        "2",
+        "5"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Induction step me kya maana jaata hai?",
+       "a": "n = k ke liye satya."
+      },
+      {
+       "q": "2^n > n kis n ke liye satya?",
+       "a": "Sab prakritik n ke liye."
+      },
+      {
+       "q": "Nishkarsh ka kya matlab?",
+       "a": "Kathan sabhi n ke liye satya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Induction se siddh karo: 1 + 3 + 5 + ... + (2n - 1) = n^2.",
+       "a": "Base n = 1: 1 = 1. Step: k tak maan kar (k+1) wala jod kar nikalta hai (k+1)^2."
+      },
+      {
+       "q": "Induction se siddh karo: 1 + 2 + ... + n = n(n + 1)/2.",
+       "a": "Step me k(k+1)/2 + (k+1) = (k+1)(k+2)/2."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek kathan likho jo n = 1 par satya ho par sabhi n ke liye nahi.",
+       "a": "Jaise n^2 + n + 41 - n = 41 par nahi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: induction me do charan likhna zaroori - warna marks katte hain."
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 5,
+  "chapterTitle": "Nirala - Utsah aur At Nahi Rahi Hai",
+  "level": "secondary"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "Nirala - Utsah aur At Nahi Rahi Hai",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Nirala - Utsah aur At Nahi Rahi Hai - kavita | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Nirala ki do kavitayein - utsah aur virah."
+  },
+  {
+   "type": "p",
+   "text": "\"Utsah\" - yuvaon ko aage badhne ki prerna."
+  },
+  {
+   "type": "p",
+   "text": "\"At Nahi Rahi Hai\" - prakriti ka saundarya aur viyog."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me shakti aur naye prayog."
+  },
+  {
+   "type": "p",
+   "text": "Chhayavad aur viprav (rebel) kavi ka swar."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: prerna, prakriti aur bhav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Utsah",
+     "zeal"
+    ],
+    [
+     "Viyog",
+     "separation"
+    ],
+    [
+     "Viplavi",
+     "revolutionary"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavi yuvaon ko kya kehta hai?",
+    "Prakriti ka varnan kaisa?",
+    "Nirala ki bhasha kaisi?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Zeal diary",
+   "text": "Apni 3 urja wali baatein likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nirala",
+    "utsah",
+    "prakriti",
+    "prerna"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Nirala ki do kavitayein - utsah aur virah",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "\"Utsah\" - yuvaon ko aage badhne ki prerna",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Nirala ki do kavitayein - utsah aur virah. \"Utsah\" - yuvaon ko aage badhne ki prerna."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Nirala ki do kavitayein - utsah aur virah. \"Utsah\" - yuvaon ko aage badhne ki prerna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Nirala ki do kavitayein - utsah aur virah. \"Utsah\" - yuvaon ko aage badhne ki prerna."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Nirala ko \"viplavi kavi\" kehte hain - likhna na bhoolo."
+  }
+ ]
+}

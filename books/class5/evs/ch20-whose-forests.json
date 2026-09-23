@@ -1,0 +1,155 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 5",
+  "subject": "EVS",
+  "chapterNo": 20,
+  "chapterTitle": "Whose Forests?",
+  "level": "primary"
+ },
+ "chapterNo": 20,
+ "chapterTitle": "Whose Forests?",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Jangal kiska hai - sarkar ka, jaanwaron ka, ya sabka?"
+  },
+  {
+   "type": "p",
+   "text": "Jangal me ped, jaanwar, chidiya aur insaan rehte hain. Adivasi log jangal me saikdon saal se rehte aaye hain."
+  },
+  {
+   "type": "p",
+   "text": "Jangal se unhe khana, lakdi, jaddi-buti, madhu aur chhaya milti hai."
+  },
+  {
+   "type": "p",
+   "text": "Par bahut se jangal kaat kar sadak aur karkhane bane. Isse jaanwar bina ghar ke reh jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Aaj jangal bachane ke liye kanoon hain, aur adivasi samuday bhi jangal ki raksha karte hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jangal deta hai",
+    "Kaun use karta hai"
+   ],
+   "rows": [
+    [
+     "Lakdi",
+     "ghar/bhatti"
+    ],
+    [
+     "Madhu, fal",
+     "adivasi log"
+    ],
+    [
+     "Jaddi-buti",
+     "dawa"
+    ],
+    [
+     "Chhaya, oxygen",
+     "sab"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Jangal me kaun-kaun rehta hai?",
+    "Jangal se kya-kya milta hai?",
+    "Jangal kaatne se kya hota hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Tree count",
+   "text": "Apne school/ilaake me 10 ped gino aur unke naam likho. Ek naya paudha lagao aur uska naam rakho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "jangal (forest)",
+    "adivasi",
+    "raksha (protection)",
+    "oxygen"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Jangal kis ka hai?",
+       "options": [
+        "sab ka",
+        "sirf sarkar",
+        "kisi ka nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jangal kaatne se kya hota hai?",
+       "options": [
+        "janwar bina ghar",
+        "zyada paani",
+        "thand"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jangal se dawa milti hai?",
+       "options": [
+        "haan",
+        "nahi",
+        "kabhi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Jangal ke 3 faayde likho.",
+       "a": "Oxygen, barsaat, lakdi/fal."
+      },
+      {
+       "q": "Jangal bachane ke liye kya kar sakte hain?",
+       "a": "Ped katao mat, naya lagao, kanoon ki madad lo."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "\"Ped lagao\" campaign ka plan 4 line me likho.",
+       "a": "Apne shabdon me likho: Jangal me ped, jaanwar, chidiya aur insaan rehte hain. Adivasi log jangal me saikdon saal se rehte aaye hain. Jangal se unhe khana, lakdi, jaddi-buti, madhu aur chhaya milti hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jangal sabka hai - humari zindagi usse judi hai."
+  }
+ ]
+}

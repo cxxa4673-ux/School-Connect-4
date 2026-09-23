@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "The Browning Version",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "The Browning Version",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Hornbill - Play"
+  },
+  {
+   "type": "p",
+   "text": "Ek natak (play) - Terence Rattigan ka; ek school ke adhyaapak Mr. Crocker-Harris ki kahani."
+  },
+  {
+   "type": "p",
+   "text": "Crocker-Harris sakht (strict), sust par imaandar adhyaapak hain - bachche unse darte hain."
+  },
+  {
+   "type": "p",
+   "text": "Unka health kharab hai aur wo school chhod rahe hain."
+  },
+  {
+   "type": "p",
+   "text": "Vidyarthi Taplow unke baare me bura bolta hai - unki copy kharab likhne ki baat."
+  },
+  {
+   "type": "p",
+   "text": "Mrs. Crocker-Harris ka vyavhaar pati (husband) se thanda hai - woodni (Millie) unhe neecha dikhati hai."
+  },
+  {
+   "type": "p",
+   "text": "Taplow unhe \"Agamemnon\" ki translation ka gift deta hai - Crocker-Harris bhaavuk (emotional) ho jaate hain."
+  },
+  {
+   "type": "p",
+   "text": "Natak dikhata hai - insaan ki andar ki khoobi aur samman ki bhookh."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"character and sympathy\" par sawaal aata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Khaas baat"
+   ],
+   "rows": [
+    [
+     "Crocker-Harris",
+     "sakht par imaandar"
+    ],
+    [
+     "Taplow",
+     "darta par samvedanshil"
+    ],
+    [
+     "Mrs. Crocker-Harris",
+     "thanda vyavhaar"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Crocker-Harris kaisa adhyaapak tha?",
+    "Taplow ne kya gift diya?",
+    "Natak ka mool bhav kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Teacher tribute",
+   "text": "Apne kisi pasandida adhyaapak ke liye 6 line ka thank-you note likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "the browning version"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Natak ke lekhak?",
+       "options": [
+        "Terence Rattigan",
+        "Chekhov",
+        "Shakespeare"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Crocker-Harris ka vyavhaar?",
+       "options": [
+        "sakht par imaandar",
+        "mazedaar",
+        "lachaar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Taplow ne kya diya?",
+       "options": [
+        "Agamemnon ki translation",
+        "phool",
+        "kitab"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kis bhasha ka natak?",
+       "options": [
+        "Greek (Agamemnon)",
+        "Hindi",
+        "French"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Natak ka bhav?",
+       "options": [
+        "samman aur daya",
+        "humor",
+        "yuddh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Crocker-Harris kis school me?",
+       "a": "Ek English public school me."
+      },
+      {
+       "q": "Taplow kis class me?",
+       "a": "Lower fifth me."
+      },
+      {
+       "q": "Mrs. Harris ka naam?",
+       "a": "Millie."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Crocker-Harris ka charitran 100 shabdon me likho.",
+       "a": "Sakht, imaandar, akela, samman ki chah."
+      },
+      {
+       "q": "Taplow ke gift ka mahatva samjhao.",
+       "a": "Chhota tohfa bada bhaav."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek achhe adhyaapak ke 5 gun likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Crocker-Harris ka charitran aur Taplow ka bhaav - 5 mark me."
+  }
+ ]
+}

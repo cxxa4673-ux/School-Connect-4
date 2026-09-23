@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 9,
+  "chapterTitle": "Mangalesh Dabral - Sangatkar",
+  "level": "secondary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Mangalesh Dabral - Sangatkar",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mangalesh Dabral - Sangatkar - kavita | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Dabral ki kavita - sangatkar (accompanist) ki bhumika."
+  },
+  {
+   "type": "p",
+   "text": "Pramukh (main) ke saath chhote sah-yogi ka yogdan."
+  },
+  {
+   "type": "p",
+   "text": "Sangat ka mahatva aur samman."
+  },
+  {
+   "type": "p",
+   "text": "Samaj me chhote vyakti ki bhumika."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me saadgi aur pratik."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: sangh, samman aur samaj."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Sangatkar",
+     "accompanist"
+    ],
+    [
+     "Bhumika",
+     "role"
+    ],
+    [
+     "Yogdan",
+     "contribution"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sangatkar kaun hota hai?",
+    "Uska yogdan kya hai?",
+    "Kavita ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Team role",
+   "text": "Team me chhote yogdan ki list banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sangatkar",
+    "sangh",
+    "samman",
+    "samaj"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Dabral ki kavita - sangatkar (accompanist) ki bhumika",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Pramukh (main) ke saath chhote sah-yogi ka yogdan",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Dabral ki kavita - sangatkar (accompanist) ki bhumika. Pramukh (main) ke saath chhote sah-yogi ka yogdan."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: sangatkar ka pratik likhna zaroori hai."
+  }
+ ]
+}

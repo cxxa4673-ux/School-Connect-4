@@ -1,0 +1,38 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "tagline": "Class 1 Hindi (Rimjhim 1) - 23 paath (kavita aur kahani), aasan bhasha aur abhyas",
+  "level": "primary",
+  "author": "School-Connect Book Studio",
+  "edition": "First edition"
+ },
+ "chapters": [
+  "/home/user/School-Connect-4/books/class1/hindi/ch01-jhula.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch02-aam-ki-kahani.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch03-aam-ki-tokri.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch04-patte-hi-patte.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch05-pakodi.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch06-chhuk-chhuk-gaadi.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch07-rasoi-ghar.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch08-chuho-myau.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch09-bandar-gilahari.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch10-pagdi.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch11-patang.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch12-gend-balla.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch13-bandar-khet.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch14-ek-budhiya.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch15-main-bhi.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch16-lalu-pilu.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch17-chakai-chakdum.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch18-chhoti-ka-kamal.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch19-chaar-chane.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch20-bhagdad.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch21-halim-chaand.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch22-hathi-challam.json",
+  "/home/user/School-Connect-4/books/class1/hindi/ch23-saat-poochh-chuha.json"
+ ],
+ "coverArt": "books/assets/hindi-cover.jpg",
+ "howToUse": "Har paath ko zor se padho, naye shabd likho, phir sawaalon ke uttar muh se bolo aur likho."
+}

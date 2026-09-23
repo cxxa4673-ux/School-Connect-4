@@ -1,0 +1,206 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 15,
+  "chapterTitle": "A Triumph of Surgery",
+  "level": "senior"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "A Triumph of Surgery",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Footprints without Feet - 1"
+  },
+  {
+   "type": "p",
+   "text": "Mrs. Pumphrey ek ameer (rich) aurat thi jise apne kutte (Tricki) se prem tha."
+  },
+  {
+   "type": "p",
+   "text": "Tricki ko zyada khilaane se wo mota ho gaya - chalna-phirna mushkil ho gaya."
+  },
+  {
+   "type": "p",
+   "text": "Mr. Herriot (daktar) ne kaha - \"Bilkul nahi khilaao, sirf paani do.\""
+  },
+  {
+   "type": "p",
+   "text": "Mrs. Pumphrey ko yeh sun kar bura laga - par usne daktar ki baat maani."
+  },
+  {
+   "type": "p",
+   "text": "Teen din tak Tricki ko bhookha rakha gaya - wo patla aur phurtila ho gaya."
+  },
+  {
+   "type": "p",
+   "text": "Mr. Herriot ne ise \"triumph of surgery\" kaha - asli dawa \"khana band\" thi."
+  },
+  {
+   "type": "p",
+   "text": "Kahani hansi ke saath seekh deti hai - pyaar me bhi limit zaroori hai."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"theme of over-indulgence\" poochha jaata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ghatna",
+    "Asar"
+   ],
+   "rows": [
+    [
+     "Zyada khilana",
+     "Tricki mota aur sust"
+    ],
+    [
+     "Daktar ki salaah",
+     "khana band"
+    ],
+    [
+     "3 din baad",
+     "Tricki patla aur chust"
+    ]
+   ],
+   "widths": [
+    180,
+    303
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Tricki kaisa ho gaya tha?",
+    "Daktar ne kya kaha?",
+    "\"Triumph of surgery\" ka matlab kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Healthy pet",
+   "text": "Apne kisi paaltu jaanwar ya dost ke khaane ka ek din ka chart banao - 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "over-indulgence",
+    "care",
+    "health",
+    "humour"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Tricki kaun tha?",
+       "options": [
+        "kutta",
+        "billi",
+        "gilli"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mrs. Pumphrey kaun thi?",
+       "options": [
+        "ameer aurat",
+        "daktar",
+        "adhyapika"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Daktar ne kya kaha?",
+       "options": [
+        "khana band",
+        "dawa",
+        "tehalna"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tricki 3 din me kaisa?",
+       "options": [
+        "patla aur phurtila",
+        "aur mota",
+        "bimar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka vishay?",
+       "options": [
+        "pyaar me limit",
+        "vyapar",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Tricki sust kyun ho gaya?",
+       "a": "Zyada khaane se mota ho gaya."
+      },
+      {
+       "q": "Mr. Herriot kaun tha?",
+       "a": "Veterinary daktar."
+      },
+      {
+       "q": "\"Triumph\" ka matlab?",
+       "a": "Badi jeet."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Mrs. Pumphrey ka pyaar aur galti - 100 shabdon me likho.",
+       "a": "Pyaar achha par hadh se zyada khilana galat."
+      },
+      {
+       "q": "\"Pyaar me bhi samajhdari zaroori hai\" - 6 line.",
+       "a": "Apne shabdon me likho: Mrs. Pumphrey ek ameer (rich) aurat thi jise apne kutte (Tricki) se prem tha. Tricki ko zyada khilaane se wo mota ho gaya - chalna-phirna mushkil ho gaya."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Janwaron ke khaane ka dhyan kaise rakhein - 5 line.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      },
+      {
+       "q": "Apne paaltu jaanwar ke liye pyaar dikhao - 4 line.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Tricki ki haalat ka kaaran - over-feeding - yaad rakho."
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 4,
+  "chapterTitle": "Jaishankar Prasad - Aatmkathya",
+  "level": "secondary"
+ },
+ "chapterNo": 4,
+ "chapterTitle": "Jaishankar Prasad - Aatmkathya",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Jaishankar Prasad - Aatmkathya - kavita | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Prasad ki kavita - atm-kathan (self statement)."
+  },
+  {
+   "type": "p",
+   "text": "Kavi ka virakt (detached) bhav aur dukh."
+  },
+  {
+   "type": "p",
+   "text": "Chhayavad (romanticism) ki visheshata."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me bhavukata (emotion) aur chitran."
+  },
+  {
+   "type": "p",
+   "text": "Kavi ka samaj se rishta."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: chhayavad, atm-chintan aur kala."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Aatmkathya",
+     "self narrative"
+    ],
+    [
+     "Chhayavad",
+     "romanticism"
+    ],
+    [
+     "Virakt",
+     "detached"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kavi ka bhav kaisa hai?",
+    "Chhayavad ki visheshata?",
+    "Kavita ka vishay?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Self intro",
+   "text": "Apne bare me 4 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "prasad",
+    "aatmkathya",
+    "chhayavad",
+    "virakt"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Prasad ki kavita - atm-kathan (self statement)",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Kavi ka virakt (detached) bhav aur dukh",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Prasad ki kavita - atm-kathan (self statement). Kavi ka virakt (detached) bhav aur dukh."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Prasad ki kavita - atm-kathan (self statement). Kavi ka virakt (detached) bhav aur dukh."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Prasad ki kavita - atm-kathan (self statement). Kavi ka virakt (detached) bhav aur dukh."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chhayavad ke 4 kavi yaad karo - Prasad, Nirala, Pant, Mahadevi."
+  }
+ ]
+}

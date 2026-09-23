@@ -1,0 +1,199 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "English",
+  "chapterNo": 13,
+  "chapterTitle": "Mother's Day",
+  "level": "senior"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Mother's Day",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Snapshots - 5 (Play)"
+  },
+  {
+   "type": "p",
+   "text": "J.B. Priestley ka ek-hank play - Mrs. Pearson apne parivar ki \"naukar\" jaisi zindagi jeeti hain."
+  },
+  {
+   "type": "p",
+   "text": "Pati aur bachche unka kaam karte rahte hain, unhe samman nahi dete."
+  },
+  {
+   "type": "p",
+   "text": "Mrs. Fitzgerald (padosan) Mrs. Pearson ka vyavhaar badal deti hai - personality swap."
+  },
+  {
+   "type": "p",
+   "text": "Mrs. Pearson ab sateek (assertive) ho jaati hai - kaam khoon (refuse) karti hai."
+  },
+  {
+   "type": "p",
+   "text": "Parivar hairaan hota hai - ab wo unka samman karne lagte hain."
+  },
+  {
+   "type": "p",
+   "text": "Play batata hai - ghar ke kaam ka samman aur mahilaon ka yogdan."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"social message aur satire\" ka sawaal."
+  },
+  {
+   "type": "p",
+   "text": "Ant me Mrs. Pearson phir se normal ho jaati hai - par parivar ka vyavhaar badal jaata hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Patra",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Mrs. Pearson",
+     "mehnati maa"
+    ],
+    [
+     "Mrs. Fitzgerald",
+     "tez padosan"
+    ],
+    [
+     "Parivar",
+     "badlta vyavhaar"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mrs. Pearson ki samashya kya thi?",
+    "Fitzgerald ne kya kiya?",
+    "Natak ka sandesh?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Help at home",
+   "text": "Ek hafte tak roz ek ghar ka kaam khud karo aur likho - kaisa laga."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mother's day"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Natak ke lekhak?",
+       "options": [
+        "J.B. Priestley",
+        "Chekhov",
+        "Rattigan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mrs. Pearson kaisi thi?",
+       "options": [
+        "mehnati par shant",
+        "aalsi",
+        "tej"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fitzgerald kis se judi?",
+       "options": [
+        "padosan",
+        "behen",
+        "maa"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Natak ka vishay?",
+       "options": [
+        "ghar ke kaam ka samman",
+        "yuddh",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Parivar ka vyavhaar?",
+       "options": [
+        "badla",
+        "same raha",
+        "kharab hua"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Personality swap ka matlab?",
+       "a": "vyavhaar ka badal jaana."
+      },
+      {
+       "q": "Mrs. Pearson ne kya karna band kiya?",
+       "a": "Poore din kaam karna."
+      },
+      {
+       "q": "Natak ka sandesh likho.",
+       "a": "Ghar ke kaam aur maa ka samman zaroori."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ghar ke kaam ka mahatva 100 shabdon me likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Parivar ke vyavhaar me badlav kaise aaya - 6 line.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apni maa ke 5 kaam likho jinhe hum aksar bhool jaate hain.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: natak ka sandesh aur Mrs. Pearson ka charitran - 5 mark."
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 23,
+  "chapterTitle": "Computer Rules",
+  "level": "primary"
+ },
+ "chapterNo": 23,
+ "chapterTitle": "Computer Rules",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Computer Rules (Computer) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Computer ko ek baar me ek hi vyakti chaalaye."
+  },
+  {
+   "type": "p",
+   "text": "Screen se door baithe - aankh safe."
+  },
+  {
+   "type": "p",
+   "text": "Bijli ke taar se door raho."
+  },
+  {
+   "type": "p",
+   "text": "Kaam ke baad computer band karo."
+  },
+  {
+   "type": "p",
+   "text": "Kaam ke baad haath dhokar aankhein aaram do."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Niyam",
+    "Kyun"
+   ],
+   "rows": [
+    [
+     "Door baithe",
+     "aankh"
+    ],
+    [
+     "Ek vyakti",
+     "dhyan"
+    ],
+    [
+     "Band karo",
+     "suraksha"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Aankhon ki dekhbhal kaise karein?",
+    "Computer band kyun karte hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Rule poster",
+   "text": "Computer rules ka poster banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "niyam",
+    "suraksha",
+    "aankh",
+    "band"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Computer Rules ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Computer ko ek baar me ek hi vyakti chaalaye",
+        "Ye baat paath me nahi aati",
+        "Iska Computer Rules se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Computer Rules ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Screen se door baithe - aankh safe",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Computer Rules ke bare me ek line likho.",
+       "a": "Computer ko ek baar me ek hi vyakti chaalaye"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: niyam"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Computer Rules par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

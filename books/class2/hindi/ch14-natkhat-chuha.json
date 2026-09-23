@@ -1,0 +1,164 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "chapterNo": 14,
+  "chapterTitle": "Natkhat Chuha (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Natkhat Chuha (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Natkhat Chuha (Kahani) - kahani | padho, samjho aur maza karo."
+  },
+  {
+   "type": "p",
+   "text": "Natkhat (naughty) chuhe ki shararat."
+  },
+  {
+   "type": "p",
+   "text": "Chuha khaana kha jaata hai - billi ko chakma deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Buddhi (cleverness) se bachta hai."
+  },
+  {
+   "type": "p",
+   "text": "Kahani me hasya aur shararat."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: buddhi, shararat aur hasya."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-lion-mouse.jpg",
+   "caption": "Sher aur chhota chuha - dono achhe dost ban gaye.",
+   "frac": 0.86
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Natkhat",
+     "naughty"
+    ],
+    [
+     "Shararat",
+     "mischief"
+    ],
+    [
+     "Buddhi",
+     "cleverness"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Chuha kya shararat karta hai?",
+    "Billi ka kya hua?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Mouse maze",
+   "text": "Kaagaz par chuhe ke liye rasta banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "chuha",
+    "natkhat",
+    "billi",
+    "shararat"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Chuha kaisa hai?",
+       "options": [
+        "natkhat",
+        "sust",
+        "sharmila"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chuha kis se bachta hai?",
+       "options": [
+        "buddhi se",
+        "shakti se",
+        "rone se"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Natkhat ka matlab likho.",
+       "a": "Shararti."
+      },
+      {
+       "q": "Chuhe ka dushman kaun?",
+       "a": "Billi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 3 line me likho.",
+       "a": "Saar: Natkhat (naughty) chuhe ki shararat. Chuha khaana kha jaata hai - billi ko chakma deta hai."
+      },
+      {
+       "q": "Chuhe ki ek shararat likho.",
+       "a": "Shararat ka arth: mischief."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek chuha ka chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: jaanvaron ki kahani me unki aadat likho."
+  }
+ ]
+}

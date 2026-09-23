@@ -8480,7 +8480,7 @@ const buildRevisionWeek = (weakTopics: string[], targetExam: string) => {
 // configured this answers `{ok:false, reason:'no-provider'}` and the UI tells the
 // user so, instead of inventing content for a topic it has never seen.
 type AiCard = { front: string; back: string; formula?: string; difficulty?: string };
-type AiMindNode = { label: string; children?: AiMindNode[] };
+type AiMindNode = { label: string; note?: string; children?: AiMindNode[] };
 
 const clampInt = (v: any, min: number, max: number, fallback: number) => {
   const n = Number.parseInt(String(v ?? ''), 10);
@@ -8504,11 +8504,19 @@ const normaliseStudyContent = (parsed: Record<string, any>) => {
   const walk = (nodes: any, depth: number): AiMindNode[] => {
     if (!Array.isArray(nodes) || depth > 3) return [];
     return nodes
-      .slice(0, depth === 1 ? 8 : 6)
+      .slice(0, depth === 1 ? 10 : 6)
       .map((n: any) => {
-        const label = sanitizeString(typeof n === 'string' ? n : n?.label ?? n?.title, 80);
-        const children = walk(typeof n === 'object' ? n?.children : undefined, depth + 1);
-        return label ? { label, ...(children.length ? { children } : {}) } : null;
+        const asObject = typeof n === 'object' && n ? n : {};
+        const label = sanitizeString(typeof n === 'string' ? n : asObject.label ?? asObject.title, 90);
+        // A printed revision map keeps the formula / one-line reason right under
+        // the branch label. The model may send it as note, formula or detail;
+        // whatever arrives is normalised into `note` and rendered as the chip's
+        // second line.
+        const note = sanitizeString(asObject.note ?? asObject.formula ?? asObject.detail, 160);
+        const children = walk(typeof n === 'object' ? asObject.children : undefined, depth + 1);
+        return label
+          ? { label, ...(note ? { note } : {}), ...(children.length ? { children } : {}) }
+          : null;
       })
       .filter(Boolean) as AiMindNode[];
   };
@@ -8552,10 +8560,14 @@ Topic: "${topic}".${baseBlock}
 Return ONLY valid JSON:
 {
   "flashcards": [ ${count} items: { "front": "exam-style question", "back": "precise answer in <=60 words", "formula": "optional one-line equation", "difficulty": "High Yield" | "Frequently Asked" | "Tricky Concept" } ],
-  "mindmap": { "title": "${topic}", "nodes": [ { "label": "sub-topic (<=30 chars)", "children": [ { "label": "...", "children": [ { "label": "..." } ] } ] } ] }
+  "mindmap": { "title": "${topic}", "nodes": [ { "label": "topic branch (<=45 chars)", "note": "exact formula or one-line reason", "children": [ { "label": "...", "note": "..." } ] } ] }
 }
-Rules: 5-8 first-level mind-map branches, at most 3 children per branch, every label must be a real
-${subject} concept from the ${examType} syllabus (formulae, laws, named reactions, theorems) — never filler like "Introduction".`;
+MIND-MAP SHAPE — build a printed chapter revision poster, not a table of contents:
+- 8-10 first-level branches; 3-6 children per branch; at most one further level (never deeper than 3 levels).
+- Every branch is a real ${subject} topic from the ${examType} syllabus: definitions, laws/theorems, formulae with their conditions, graphs and what their slope/area means, named reactions with reagents, exceptions and exam traps.
+- At least two branches must carry the exact formula in "note" — plain text only, no LaTeX, no $ signs, no markdown. Write "v = u + at", "eta = 1 - T2/T1", "beta = lambda D / d".
+- Keep one branch for special cases / boundary conditions and one for the traps students actually lose marks on.
+- Labels must be wording a student can recall in an exam — never "Introduction", "Basics", "Conclusion" or "Add detail here".`;
 
     // One call through the text chain (Groq -> NVIDIA -> Gemini -> free.ai by default): every
     // provider gets the same JSON prompt, the first answer that parses into

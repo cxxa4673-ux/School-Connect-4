@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 9,
+  "chapterTitle": "Biotechnology: Principles and Processes",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Biotechnology: Principles and Processes",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Biotechnology: Principles and Processes - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "p",
+   "text": "Jaiv praudyogiki (biotechnology) - jeevon se upyogi cheez banana."
+  },
+  {
+   "type": "p",
+   "text": "Do mukhya tarike: traditional (fermentation) aur modern (rDNA)."
+  },
+  {
+   "type": "p",
+   "text": "Tool: restriction enzyme (kainchi) - DNA ko nishchit jagah kaatna."
+  },
+  {
+   "type": "p",
+   "text": "Palindrome (ulam) sequence aur sticky ends."
+  },
+  {
+   "type": "p",
+   "text": "Vector (vahan) - plasmid, bacteriophage; gene ko cell me pahunchana."
+  },
+  {
+   "type": "p",
+   "text": "Recombinant DNA (rDNA) - gene ko jodna."
+  },
+  {
+   "type": "p",
+   "text": "PCR (polymerase chain reaction) - DNA ki nakal; dna ka amplification."
+  },
+  {
+   "type": "p",
+   "text": "Gel electrophoresis - DNA ke tukdon ko alag karna."
+  },
+  {
+   "type": "p",
+   "text": "Bioreactor aur downstream processing - bade paymane par utpad."
+  },
+  {
+   "type": "p",
+   "text": "Board me \"steps of rDNA technology\" ka sawaal."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Auzaar",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Restriction enzyme",
+     "DNA kaatna"
+    ],
+    [
+     "Vector",
+     "gene pahunchana"
+    ],
+    [
+     "PCR",
+     "DNA badhana"
+    ],
+    [
+     "Gel electrophoresis",
+     "DNA alag karna"
+    ]
+   ],
+   "widths": [
+    190,
+    293
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "rDNA technology ke 4 kadam likho.",
+    "PCR kya hai?",
+    "Restriction enzyme ka kaam?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "DNA print",
+   "text": "Ek kaagaz par apna DNA sequence banao (A-T-G-C) palindromic banane ki koshish karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biotechnology: principles and processes"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "DNA kaatne wala enzyme?",
+       "options": [
+        "restriction",
+        "ligase",
+        "polymerase"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "PCR me?",
+       "options": [
+        "DNA amplify",
+        "protein",
+        "sugar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vector ka udaharan?",
+       "options": [
+        "plasmid",
+        "gel",
+        "buffer"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sticky ends kise?",
+       "options": [
+        "restriction enzyme",
+        "gel",
+        "stain"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gel electrophoresis kis liye?",
+       "options": [
+        "DNA alag",
+        "stain",
+        "heat"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ligase ka kaam likho.",
+       "a": "DNA ke tukdon ko jodna."
+      },
+      {
+       "q": "Palindromic sequence kya hai?",
+       "a": "Dono taraf same padhne wala DNA."
+      },
+      {
+       "q": "Bioreactor kya hai?",
+       "a": "Bade paimane par culture ka bartan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "rDNA technology ke 3 mukhya kadam likho.",
+       "a": "Isolation, insertion, transformation."
+      },
+      {
+       "q": "PCR ki 3 steps likho.",
+       "a": "Denaturation, annealing, extension."
+      },
+      {
+       "q": "Gel electrophoresis ki vidhi samjhao (5 line).",
+       "a": "DNA -ve charge se anode taraf."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Insulin banane me biotech ka yogdan likho (5 line).",
+       "a": "Human insulin E. coli se."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: rDNA steps, PCR aur gel electrophoresis - likhne me aasaan marks."
+  }
+ ]
+}

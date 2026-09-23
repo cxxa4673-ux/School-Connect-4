@@ -1,0 +1,151 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "EVS",
+  "chapterNo": 25,
+  "chapterTitle": "Spicy Riddles",
+  "level": "primary"
+ },
+ "chapterNo": 25,
+ "chapterTitle": "Spicy Riddles",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Kaun si cheez kaali hai par khane me laal? Mirch! Chalo paheliyan bujho."
+  },
+  {
+   "type": "p",
+   "text": "Masale khaane ka swaad badhate hain. Haldi, mirch, dhaniya, jeera, adrak - sab rasoi me hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Kuch masale dawa me bhi kaam aate hain - jaise haldi ghaav par, adrak khansi me."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Masala",
+    "Kaisa hai"
+   ],
+   "rows": [
+    [
+     "Haldi",
+     "peela rang, ghaav me lagta hai"
+    ],
+    [
+     "Mirch",
+     "tez swaad"
+    ],
+    [
+     "Jeera",
+     "chhota, khushboo wala"
+    ],
+    [
+     "Dhaniya",
+     "gol daana"
+    ],
+    [
+     "Adrak",
+     "khansi me kaam aata hai"
+    ]
+   ],
+   "widths": [
+    140,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Masale kya kaam aate hain?",
+    "Haldi kis rang ki hoti hai?",
+    "Kaun sa masala dawa me bhi kaam aata hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Masala dhoondo",
+   "text": "Ghar ki rasoi me 6 masale dhoondo aur naam likho. Ek ko haath me le kar khushboo sungho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "masala (spice)",
+    "swaad (taste)",
+    "khushboo (smell)",
+    "dawa (medicine)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Haldi ka rang kaisa hota hai?",
+       "options": [
+        "peela",
+        "kaala",
+        "hara"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kaun sa masala khansi me kaam aata hai?",
+       "options": [
+        "adrak",
+        "namak",
+        "cheeni"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Masale khaane me kya badhate hain?",
+       "options": [
+        "swaad",
+        "rang",
+        "paani"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do masale ke naam likho.",
+       "a": "Haldi aur jeera."
+      },
+      {
+       "q": "Masala khaane ko kharab hone se kaise bachata hai?",
+       "a": "Usme aise gun hote hain jo bacteria ko rok dete hain (preservative)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apni rasoi ke 5 masale likho aur unka ek-ek kaam batao.",
+       "a": "Apne shabdon me likho: Masale khaane ka swaad badhate hain. Haldi, mirch, dhaniya, jeera, adrak - sab rasoi me hote hain. Kuch masale dawa me bhi kaam aate hain - jaise haldi ghaav par, adrak khansi me."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Masale thoda-thoda - zyada mirch se pet kharab hota hai."
+  }
+ ]
+}

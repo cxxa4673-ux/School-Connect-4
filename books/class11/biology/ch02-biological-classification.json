@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Biology",
+  "chapterNo": 2,
+  "chapterTitle": "Biological Classification",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Biological Classification",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Biological Classification - NCERT base, apni writing, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Whittaker ke 5 jagat: Monera, Protista, Fungi, Plantae, Animalia."
+  },
+  {
+   "type": "p",
+   "text": "Monera (bacteria): prokariyotik - kendrak (nucleus) nahi; prakar: archaebacteria aur eubacteria."
+  },
+  {
+   "type": "p",
+   "text": "Protista: ek-koshiki (unicellular) yukaryot - amoeba, paramecium, euglena."
+  },
+  {
+   "type": "p",
+   "text": "Fungi: saprophyte ya parasite; dhaage (hyphae) se bane - ascomycetes, basidiomycetes, deuteromycetes."
+  },
+  {
+   "type": "p",
+   "text": "Lichens (fungi + algae ka sahabhar) aur mycorrhiza (fungi + root)."
+  },
+  {
+   "type": "p",
+   "text": "Virus: jeev aur nirjeev ke beech - keval protein coat aur nucleic acid; HIV, TMV."
+  },
+  {
+   "type": "p",
+   "text": "Viroids (sirf RNA) aur prions (protein) - rog ke kaaran."
+  },
+  {
+   "type": "p",
+   "text": "Jagat Plantae aur Animalia ka parichay."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Jagat",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Monera",
+     "prokaryote"
+    ],
+    [
+     "Protista",
+     "unicellular eukaryote"
+    ],
+    [
+     "Fungi",
+     "saprophyte"
+    ],
+    [
+     "Plantae",
+     "photosynthesis"
+    ],
+    [
+     "Animalia",
+     "holozoic"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "5 jagat ke naam likho.",
+    "Virus jeev hai ya nahi - kyun?",
+    "Lichen kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Microbe hunt",
+   "text": "Dahi, achar, bread me kaun jaivik karya ho raha hai - likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biological classification"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bacteria kis jagat me?",
+       "options": [
+        "Monera",
+        "Protista",
+        "Fungi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lichen me kaun-kaun?",
+       "options": [
+        "fungi + algae",
+        "fungi + root",
+        "algae + plant"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Virus me kya hota hai?",
+       "options": [
+        "protein coat + nucleic acid",
+        "nucleus",
+        "cytoplasm"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kapasi (mushroom) kis me?",
+       "options": [
+        "Fungi",
+        "Protista",
+        "Monera"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Viroids me sirf?",
+       "options": [
+        "RNA",
+        "DNA",
+        "protein"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Prokaryote aur eukaryote me farak likho.",
+       "a": "Nucleus ki maujoodgi."
+      },
+      {
+       "q": "Mycorrhiza ka fayda likho.",
+       "a": "Podhe ko khanij aur paani."
+      },
+      {
+       "q": "Prions kya hain?",
+       "a": "Sanakrmak protein - rog ke kaaran."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paanch jagat ka vargikaran Whittaker ne kyun kiya - 6 line likho.",
+       "a": "Koshika prakar, poshan (nutrition) aur shareer ke aadhar par."
+      },
+      {
+       "q": "Fungi ke 3 varga likho aur ek-ek example do.",
+       "a": "Ascomycetes (yeast), Basidiomycetes (mushroom), Deuteromycetes (alternaria)."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Rog failaane wale 3 suchkramu (microbes) ke naam likho.",
+       "a": "Virus (COVID/Flu), bacteria (TB), fungi (ringworm)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: 5 jagat aur virus/viroid/prion ka farak - dono likho."
+  }
+ ]
+}

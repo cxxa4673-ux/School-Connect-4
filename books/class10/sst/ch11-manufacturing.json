@@ -1,0 +1,191 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 11,
+  "chapterTitle": "Manufacturing Industries",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Manufacturing Industries",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part B - Geography"
+  },
+  {
+   "type": "p",
+   "text": "Vinirman (manufacturing) kachcha maal ko tayyar maal me badalta hai - jaise kapas se kapda, loha se machine."
+  },
+  {
+   "type": "p",
+   "text": "Vinirman krishi se behtar hai - isse rozgaar, vyapar aur vikas badhta hai."
+  },
+  {
+   "type": "p",
+   "text": "Sthaan (location) ke kaarak: kachcha maal, bijli, paani, sadaq, bazaar aur shram."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me udyog: loha-ispat (Jamshedpur, Bhilai), sutti kapda (Mumbai, Ahmedabad), patsan (Kolkata), cheeni (UP, Maharashtra), information technology (Bengaluru, Hyderabad)."
+  },
+  {
+   "type": "p",
+   "text": "Pradushan: hawa, paani, dhuaan aur dhwani - udyog se paryavaran par asar."
+  },
+  {
+   "type": "p",
+   "text": "Bachav: scrubber, water treatment plant, aur NTPC jaisa \"green\" udyog."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me MSME aur \"Make in India\" se udyog badh rahe hain."
+  },
+  {
+   "type": "p",
+   "text": "IT aur pharma Bharat ke naye udyog - sabse tez badhne wale kshetra."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Udyog",
+    "Kahan",
+    "Kya"
+   ],
+   "rows": [
+    [
+     "Loha-ispat",
+     "Jamshedpur, Bhilai",
+     "rail, auzaar"
+    ],
+    [
+     "Sutti kapda",
+     "Mumbai, Ahmedabad",
+     "kapde"
+    ],
+    [
+     "IT",
+     "Bengaluru, Hyderabad",
+     "software"
+    ],
+    [
+     "Cheeni",
+     "UP, Maharashtra",
+     "chini"
+    ]
+   ],
+   "widths": [
+    150,
+    190,
+    143
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Vinirman ke 2 fayde likho.",
+    "Udyog ke sthaan ke 3 kaarak likho.",
+    "Pradushan rokne ke 2 tarike likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Factory trail",
+   "text": "Apne ghar ka koi ek tayyar saamaan lo (soap, shirt) aur uske banne ke 5 kadam likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "vinirman",
+    "pradushan",
+    "MSME",
+    "IT",
+    "location"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "IT ka kendra?",
+       "options": [
+        "Bengaluru",
+        "Kanpur",
+        "Surat"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sutti kapda kis sheher me?",
+       "options": [
+        "Mumbai",
+        "Bhilai",
+        "Kolkata"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Scrubber kya rokta hai?",
+       "options": [
+        "hawa pradushan",
+        "paani",
+        "dhwani"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "MSME ka matlab?",
+       "options": [
+        "chhote udyog",
+        "bade udyog",
+        "kheti"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Udyog ke sthaan ke 2 kaarak likho.",
+       "a": "Kachcha maal aur bazaar."
+      },
+      {
+       "q": "Pradushan ke 3 prakar likho.",
+       "a": "Hawa, paani, dhwani."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Udyog se hone wale pradushan aur unke samadhan likho (5 line).",
+       "a": "Scrubber, treatment plant, tree belt, waste management."
+      },
+      {
+       "q": "\"Make in India\" ka udyog par kya asar hai - 5 line.",
+       "a": "Bharat me udyog badhna, rozgaar, technology."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: udyog ke kendra aur pradushan ke upay yaad rakho."
+  }
+ ]
+}

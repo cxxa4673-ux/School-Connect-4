@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Sanskrit",
+  "chapterNo": 11,
+  "chapterTitle": "Dvipeshu Ramyah Dvipah Andamanah (Andaman)",
+  "level": "middle"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Dvipeshu Ramyah Dvipah Andamanah (Andaman)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Dvipeshu Ramyah Dvipah Andamanah (Andaman) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Andaman-Nikobar dweep - sundar aur ramniya."
+  },
+  {
+   "type": "p",
+   "text": "Dweep par samudra, jangal aur jeev."
+  },
+  {
+   "type": "p",
+   "text": "Paryatan (tourism) se log aate hain."
+  },
+  {
+   "type": "p",
+   "text": "Dweep ki raksha aur paryavaran."
+  },
+  {
+   "type": "p",
+   "text": "Shabd - dvipah (dweep), ramyah (sundar), samudrah (samudra)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: bhoogol, prakriti aur yatra."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "dvipah",
+     "dweep"
+    ],
+    [
+     "ramyah",
+     "sundar"
+    ],
+    [
+     "samudrah",
+     "samudra"
+    ],
+    [
+     "vanani",
+     "jangal"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Andaman kya hai?",
+    "Dweep par kya-kya hai?",
+    "Paryavaran ki raksha kaise karein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Island map",
+   "text": "Bharat ke 3 dweep likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dvipah",
+    "samudrah",
+    "ramyah",
+    "vanani"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "dvipah ka matlab kya hai?",
+       "options": [
+        "dvipah - dweep",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me kriya (verb) kaun hoti hai?",
+       "options": [
+        "Andaman-Nikobar dweep - sundar aur ramniya",
+        "sangya",
+        "sarvanam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Andaman-Nikobar dweep - sundar aur ramniya. Dweep par samudra, jangal aur jeev."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Andaman-Nikobar dweep - sundar aur ramniya. Dweep par samudra, jangal aur jeev."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5-6 line me likho.",
+       "a": "Saar: Andaman-Nikobar dweep - sundar aur ramniya. Dweep par samudra, jangal aur jeev."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Andaman-Nikobar dweep - sundar aur ramniya. Dweep par samudra, jangal aur jeev."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: bhoogol ke shabd Sanskrit me yaad karo."
+  }
+ ]
+}

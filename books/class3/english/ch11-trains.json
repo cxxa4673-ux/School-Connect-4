@@ -1,0 +1,143 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 11,
+  "chapterTitle": "Trains",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Trains",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Chhuk-chhuk karti rail, pahad, nadi, khet - sab dekhte hue jaati hai!"
+  },
+  {
+   "type": "p",
+   "text": "Over the mountains, over the plains,"
+  },
+  {
+   "type": "p",
+   "text": "the train moves on with a chuk-chuk-chuk."
+  },
+  {
+   "type": "p",
+   "text": "It crosses the river on a long steel bridge,"
+  },
+  {
+   "type": "p",
+   "text": "it climbs up the hill with a huff and a puff."
+  },
+  {
+   "type": "p",
+   "text": "I see the fields, I see the cows,"
+  },
+  {
+   "type": "p",
+   "text": "I see the trees racing past my eyes."
+  },
+  {
+   "type": "p",
+   "text": "All night long the wheels go round -"
+  },
+  {
+   "type": "p",
+   "text": "what a wonderful, wonderful sound!"
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Train kahan-kahan se guzarti hai?",
+    "Train ki awaaz kaisi hai?",
+    "Bachche ko safar me kya-kya dikhta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Train window game",
+   "text": "Agar tum train me ho, 10 cheezein likho jo khidki se dikhein. Jo sabse pehle dekhi, usko pehle likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "train",
+    "mountain",
+    "bridge",
+    "field",
+    "wheel"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The train crosses the river on a ___ bridge.",
+       "options": [
+        "steel",
+        "paper",
+        "wood"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The train moves with a sound of ___",
+       "options": [
+        "chuk-chuk",
+        "tring-tring",
+        "moo-moo"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What races past the poet’s eyes?",
+       "options": [
+        "trees",
+        "cars",
+        "clouds"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Write two things the poet sees from the train.",
+       "a": "Fields and cows."
+      },
+      {
+       "q": "Where does the train climb?",
+       "a": "Up the hill."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write about a train journey you have taken or wish to take.",
+       "a": "Apne shabdon me likho: Over the mountains, over the plains, the train moves on with a chuk-chuk-chuk."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Safar me khidki ke bahar dekho - duniya kitni badi hai!"
+  }
+ ]
+}

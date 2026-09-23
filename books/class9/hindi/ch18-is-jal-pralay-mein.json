@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Hindi",
+  "chapterNo": 18,
+  "chapterTitle": "Is Jal Pralay Mein (Nibandh - Kritika)",
+  "level": "secondary"
+ },
+ "chapterNo": 18,
+ "chapterTitle": "Is Jal Pralay Mein (Nibandh - Kritika)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Is Jal Pralay Mein (Nibandh - Kritika) - nibandh | bhav-arth, shabd aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav."
+  },
+  {
+   "type": "p",
+   "text": "Nadi, baadh (flood) aur kisan ka jeevan."
+  },
+  {
+   "type": "p",
+   "text": "Sahitya ka samaj se rishta."
+  },
+  {
+   "type": "p",
+   "text": "Lekhak ki saadgi aur satya-nishtha."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: samaj, sahitya aur sangharsh."
+  },
+  {
+   "type": "image",
+   "path": "books/assets/illus/an-fish-water.jpg",
+   "caption": "Talab me machhli, kachhua aur mendhak.",
+   "frac": 0.74
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Pralay",
+     "flood/disaster"
+    ],
+    [
+     "Nishtha",
+     "dedication"
+    ],
+    [
+     "Sangharsh",
+     "struggle"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lekhak ka vishay kya hai?",
+    "Sahitya aur samaj ka rishta?",
+    "Renu ki bhasha kaisi hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Social note",
+   "text": "Apne kshetra ki ek samasya likho aur hal."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "samaj",
+    "sahitya",
+    "kisan",
+    "sangharsh"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lekhak/kavi ka sandesh?",
+       "options": [
+        "Nadi, baadh (flood) aur kisan ka jeevan",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav. Nadi, baadh (flood) aur kisan ka jeevan."
+      },
+      {
+       "q": "Paath ka ek pramukh bindu likho.",
+       "a": "Apne shabdon me likho: Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav. Nadi, baadh (flood) aur kisan ka jeevan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Phanishwar Nath Renu ka nibandh - 1960s ke samajik badlav. Nadi, baadh (flood) aur kisan ka jeevan."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna anubhav ya vichaar likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: nibandh ka mool bindu pehle likho."
+  }
+ ]
+}

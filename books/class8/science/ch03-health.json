@@ -1,0 +1,173 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Science",
+  "chapterNo": 3,
+  "chapterTitle": "Health: The Ultimate Treasure",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Health: The Ultimate Treasure",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Achhi sehat - sabse badi daulat!"
+  },
+  {
+   "type": "p",
+   "text": "Sehat ka matlab sirf bimari na hona nahi - sharir aur mann dono ka swasth hona."
+  },
+  {
+   "type": "p",
+   "text": "Santulit aahar (balanced diet): anaj, dal, doodh, sabzi, phal - sab chahiye."
+  },
+  {
+   "type": "p",
+   "text": "Nutrients: carbohydrate (oorja), protein (badhna), fat (bhandar), vitamins aur minerals (suraksha), paani aur fibre."
+  },
+  {
+   "type": "p",
+   "text": "Defficiency bimariyan: vitamin A ki kami se raat me nahi dikhta, C se sarkari, D se haddi kamzor, iron se khoon ki kami, iodine se ghengha."
+  },
+  {
+   "type": "p",
+   "text": "Healthy rehne ke liye: roz khelo, 8 ghante sowo, safai rakho, hare sabzi-phal khao."
+  },
+  {
+   "type": "p",
+   "text": "Mann ki sehat bhi zaroori - doston se baat karo, khush raho, tension share karo."
+  },
+  {
+   "type": "p",
+   "text": "Tamaku, gutkha, nasha - in se door raho; ye sehat ki dushman hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Vitamin/Mineral",
+    "Kami se bimari",
+    "Khaane me"
+   ],
+   "rows": [
+    [
+     "Vitamin A",
+     "raat me dhundhla dikhna",
+     "gajar, papita"
+    ],
+    [
+     "Vitamin C",
+     "khoon aa jaana, sarkari",
+     "amla, santra"
+    ],
+    [
+     "Vitamin D",
+     "haddi kamzor",
+     "dhoop, doodh"
+    ],
+    [
+     "Iron",
+     "khoon ki kami",
+     "palak, gud"
+    ]
+   ],
+   "widths": [
+    150,
+    180,
+    153
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Balanced diet kya hota hai?",
+    "Vitamin C ki kami se kya hota hai?",
+    "Mann ki sehat kaise rakhni chahiye?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "My thali",
+   "text": "Apne ek din ka khaana likho. Kya usme anaj, dal, sabzi, ful, doodh sab hai? Kami likho aur sudhaaro."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "santulit aahar",
+    "deficiency bimari",
+    "swasthya",
+    "immunity"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Raat me dhundhla dikhna kis ki kami se?",
+       "options": [
+        "Vitamin A",
+        "Vitamin C",
+        "Iron"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Haddi mazboot karne ke liye?",
+       "options": [
+        "Vitamin D + calcium",
+        "cheeni",
+        "namak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ek healthy aadat?",
+       "options": [
+        "roz khelna",
+        "der tak mobile",
+        "zunk food"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Defficiency bimari ka matlab kya hai?",
+       "a": "Nutrient ki kami se hone wali bimari."
+      },
+      {
+       "q": "Do nutrients ke naam likho.",
+       "a": "Carbohydrate aur protein."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apna ek din ka santulit aahar chart banao (nashta, dopahar, raat).",
+       "a": "Apne shabdon me likho: Sehat ka matlab sirf bimari na hona nahi - sharir aur mann dono ka swasth hona. Santulit aahar (balanced diet): anaj, dal, doodh, sabzi, phal - sab chahiye."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sehat sabse badi daulat hai - aaj se dhyan do."
+  }
+ ]
+}

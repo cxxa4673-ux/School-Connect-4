@@ -1,0 +1,165 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Social Science",
+  "chapterNo": 3,
+  "chapterTitle": "Landforms and Life",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Landforms and Life",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Pahad, maidan, registan aur samudra-tat - har jagah ki zindagi alag!"
+  },
+  {
+   "type": "p",
+   "text": "Dharti ki satah par alag-alag bhoomi-aakar (landforms) hote hain: pahad, pallela (plateau), maidan (plain), marusthal (desert), tat (coast) aur ghati (valley)."
+  },
+  {
+   "type": "p",
+   "text": "Pahad unchale aur thande hote hain; wahan step kheti, pashupalan aur phal-bagiche hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Maidan samtal aur upjaau hote hain - isliye wahan zyada log rehte hain aur kheti hoti hai."
+  },
+  {
+   "type": "p",
+   "text": "Marusthal me baal (sand) aur kam paani hota hai; wahan oont, cactus aur khaajur jaise jeev hain."
+  },
+  {
+   "type": "p",
+   "text": "Samudra-tat par machhli-pakad, bandargah aur namak banaana hota hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhoomi-aakar",
+    "Khaas baat",
+    "Zindagi"
+   ],
+   "rows": [
+    [
+     "Pahad",
+     "uncha, thanda",
+     "step kheti, pashupalan"
+    ],
+    [
+     "Maidan",
+     "samtal, upjaau",
+     "kheti, sheher"
+    ],
+    [
+     "Marusthal",
+     "sookha, garam",
+     "oont, khaajur"
+    ],
+    [
+     "Tat",
+     "samundar kinara",
+     "machhli, bandargah"
+    ]
+   ],
+   "widths": [
+    140,
+    160,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Char bhoomi-aakar ke naam likho.",
+    "Maidan me zyada log kyun rehte hain?",
+    "Marusthal me kaun se paudhe hote hain?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Landform model",
+   "text": "Mitti aur patthar se apne ilaake ka ek bhoomi-aakar model banao (pahad/maidan/tat). Photo khinch kar dikhao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bhoomi-aakar (landform)",
+    "marusthal (desert)",
+    "ghati (valley)",
+    "tat (coast)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Step kheti kahan hoti hai?",
+       "options": [
+        "pahad",
+        "maidan",
+        "samundar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Oont kahan rehta hai?",
+       "options": [
+        "marusthal",
+        "pahad",
+        "jangal"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Maidan kaisa hota hai?",
+       "options": [
+        "samtal",
+        "uncha",
+        "gehra"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Do bhoomi-aakar likho jo tumhare rajya me hain.",
+       "a": "Apne shabdon me likho: Dharti ki satah par alag-alag bhoomi-aakar (landforms) hote hain: pahad, pallela (plateau), maidan (plain), marusthal (desert), tat (coast) aur ghati (valley). Pahad unchale aur thande hote hain; wahan step kheti, pashupalan aur phal-bagiche hote hain."
+      },
+      {
+       "q": "Tat par kaun sa kaam hota hai?",
+       "a": "Machhli pakadna, bandargah, namak banana."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne ilaake ka bhoomi-aakar likho aur batao wahan log kya kaam karte hain - 4 line.",
+       "a": "Apne shabdon me likho: Dharti ki satah par alag-alag bhoomi-aakar (landforms) hote hain: pahad, pallela (plateau), maidan (plain), marusthal (desert), tat (coast) aur ghati (valley). Pahad unchale aur thande hote hain; wahan step kheti, pashupalan aur phal-bagiche hote hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bhoomi ka aakar batata hai ki wahan zindagi kaisi hogi."
+  }
+ ]
+}

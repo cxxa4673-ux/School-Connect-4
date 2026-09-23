@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 2,
+  "chapterTitle": "Tulsidas - Ram-Lakshman-Parshuram Samvad",
+  "level": "secondary"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Tulsidas - Ram-Lakshman-Parshuram Samvad",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Tulsidas - Ram-Lakshman-Parshuram Samvad - samvad | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad."
+  },
+  {
+   "type": "p",
+   "text": "Parshuram ka krodh aur Ram ka dhairya."
+  },
+  {
+   "type": "p",
+   "text": "Vinamrata (humility) aur veerta ka mel."
+  },
+  {
+   "type": "p",
+   "text": "Awadhi bhasha aur doha-chaupai."
+  },
+  {
+   "type": "p",
+   "text": "Ram ka charitra - maryada purushottam."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: itihas, charitra aur bhakti."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Samvad",
+     "dialogue"
+    ],
+    [
+     "Krodh",
+     "anger"
+    ],
+    [
+     "Maryada",
+     "dignity"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Parshuram kyun krodhit the?",
+    "Ram ne kaise jawab diya?",
+    "Chhand ka naam?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dialogue act",
+   "text": "2 dost ke beech samvad likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "tulsidas",
+    "ram",
+    "parshuram",
+    "awadhi"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka...",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Parshuram ka krodh aur Ram ka dhairya",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad. Parshuram ka krodh aur Ram ka dhairya."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad. Parshuram ka krodh aur Ram ka dhairya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Tulsidas ke Ramcharitmanas se Ram-Lakshman aur Parshuram ka samvad. Parshuram ka krodh aur Ram ka dhairya."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: chhand (doha-chaupai) aur bhasha (Awadhi) likho."
+  }
+ ]
+}

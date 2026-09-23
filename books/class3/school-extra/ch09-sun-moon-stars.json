@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 9,
+  "chapterTitle": "Sun, Moon and Stars",
+  "level": "primary"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Sun, Moon and Stars",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sun, Moon and Stars (GK) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Suraj din me roshni aur garmi deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Chaand raat me chamakta hai - roshni suraj se."
+  },
+  {
+   "type": "p",
+   "text": "Taare (stars) raat me chamakte hain - bade suraj."
+  },
+  {
+   "type": "p",
+   "text": "Din-raat prithvi ke ghoomne se hote hain."
+  },
+  {
+   "type": "p",
+   "text": "Aakash anant (infinite) hai - socho aur poochho."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cheez",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "Suraj",
+     "roshni, garmi"
+    ],
+    [
+     "Chaand",
+     "prithvi ka chaand"
+    ],
+    [
+     "Taare",
+     "chamakne wale suraj"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Din-raat kaise hote hain?",
+    "Chaand ki roshni kahan se aati hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Sky watch",
+   "text": "Raat me 10 taare gino aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "suraj",
+    "chaand",
+    "taara",
+    "aakash"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sun, Moon and Stars ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Suraj din me roshni aur garmi deta hai",
+        "Ye baat paath me nahi aati",
+        "Iska Sun, Moon and Stars se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sun, Moon and Stars ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Chaand raat me chamakta hai - roshni suraj se",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Sun, Moon and Stars ke bare me ek line likho.",
+       "a": "Suraj din me roshni aur garmi deta hai"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: suraj"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Sun, Moon and Stars par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

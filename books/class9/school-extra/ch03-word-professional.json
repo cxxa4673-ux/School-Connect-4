@@ -1,0 +1,162 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "School Subjects (GK, Computer, Art, Health)",
+  "chapterNo": 3,
+  "chapterTitle": "Word Processing: Professional Documents",
+  "level": "secondary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Word Processing: Professional Documents",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Word Processing: Professional Documents (Information Technology) - padho, samjho, karo."
+  },
+  {
+   "type": "p",
+   "text": "Letter, report, resume aur notice banana."
+  },
+  {
+   "type": "p",
+   "text": "Styles aur theme se ek jaisa format."
+  },
+  {
+   "type": "p",
+   "text": "Table of contents (TOC) automatic banti hai."
+  },
+  {
+   "type": "p",
+   "text": "Track changes aur comments se sudhaar."
+  },
+  {
+   "type": "p",
+   "text": "Save as PDF aur print layout."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Document",
+    "Feature"
+   ],
+   "rows": [
+    [
+     "Report",
+     "TOC, headings"
+    ],
+    [
+     "Resume",
+     "table, style"
+    ],
+    [
+     "Notice",
+     "alignment"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "TOC kaise banti hai?",
+    "Track changes ka fayda?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Make a resume",
+   "text": "Apna ek page ka resume banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "styles",
+    "toc",
+    "track changes",
+    "resume"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Word Processing: Professional Documents ke bare me kaun sa kathan sahi hai?",
+       "options": [
+        "Letter, report, resume aur notice banana",
+        "Ye baat paath me nahi aati",
+        "Iska Word Processing: Professional Documents se koi sambandh nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Word Processing: Professional Documents ke bare me kaun si baat yaad rakhni chahiye?",
+       "options": [
+        "Styles aur theme se ek jaisa format",
+        "Koi baat yaad rakhne layak nahi",
+        "Sirf khelne ke liye padhna hai"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Word Processing: Professional Documents ke bare me ek line likho.",
+       "a": "Letter, report, resume aur notice banana"
+      },
+      {
+       "q": "Is paath ka ek naya shabd likho aur uska arth batao.",
+       "a": "Ek zaroori shabd: styles"
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Word Processing: Professional Documents par 5 line likho - kya, kaise aur kyun.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      },
+      {
+       "q": "Is vishay ka apne jeevan me kahan upyog hota hai? 4 line likho.",
+       "a": "Vyavharik upay likho - 3-4 bindu."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ghar me iska abhyas karo aur likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      },
+      {
+       "q": "Apne parivar ko is paath ki 2 baat batao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz 10 minute is vishay par kaam karo - achhi aadat ban jayegi."
+  }
+ ]
+}

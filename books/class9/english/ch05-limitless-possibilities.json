@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 5,
+  "chapterTitle": "The World of Limitless Possibilities | Nine Gold Medals",
+  "level": "senior"
+ },
+ "chapterNo": 5,
+ "chapterTitle": "The World of Limitless Possibilities | Nine Gold Medals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 5"
+  },
+  {
+   "type": "p",
+   "text": "Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara."
+  },
+  {
+   "type": "p",
+   "text": "Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\""
+  },
+  {
+   "type": "p",
+   "text": "Adhyapak ne usse bada sapna dekhna sikhaya - \"Tum scientist ban sakti ho.\""
+  },
+  {
+   "type": "p",
+   "text": "Sapna ne kadi mehnat ki, scholarship mili, aur wo ISRO me scientist ban gayi."
+  },
+  {
+   "type": "p",
+   "text": "Sabak: sapne ki koi had (limit) nahi hoti - par zidd aur mehnat chahiye."
+  },
+  {
+   "type": "p",
+   "text": "POEM - \"Nine Gold Medals\": Ek daud me ek khiladi gira; baaki sab ruk gaye, usko uthaya, aur saath daud kar finish ki - sabne meda jeeta. Kavita ka saar: jeet se bada hai saath."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "limitless",
+     "anant, behad"
+    ],
+    [
+     "possibility",
+     "sambhavna"
+    ],
+    [
+     "scholarship",
+     "chhatravritti"
+    ],
+    [
+     "sportsmanship",
+     "khel-bhavna"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sapna ne kya banaya?",
+    "Usne kya seekha?",
+    "Poem ka saar kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dream map",
+   "text": "Apna ek bada sapna likho. Uske liye 5 chhote kadam likho (jo aaj se kar sakte ho)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "dream",
+    "possibility",
+    "hard work",
+    "sportsmanship"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sapna ne kya banaya?",
+       "options": [
+        "chhota telescope",
+        "radio",
+        "computer"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sapna aage kya bani?",
+       "options": [
+        "scientist",
+        "teacher",
+        "kisan"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Poem ka saar?",
+       "options": [
+        "saath jeetna",
+        "akela jeetna",
+        "medal"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Limitless\" ka matlab likho.",
+       "a": "Jiski koi had nahi."
+      },
+      {
+       "q": "Kyun doosre khiladi ruk gaye?",
+       "a": "Gira hua saathi dekh kar madad karne."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Apne sapne ke bare me 8 line likho aur 3 koshish likho.",
+       "a": "Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\""
+      },
+      {
+       "q": "\"Saath jeetna\" par 5 line likho.",
+       "a": "Apne shabdon me likho: Ek gaon ki ladki Sapna ne apne school ki sabse choti chhat par ek chhota telescope banaya - do kaanch aur ek pitaara. Usne roop (sky) dekha, tare gine, aur sawaal poochhne shuru kiye - \"Suraj itna door kaise hai?\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sapne badi soch se - mehnat se poore."
+  }
+ ]
+}

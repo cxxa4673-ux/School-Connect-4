@@ -1,0 +1,186 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Social Science",
+  "chapterNo": 7,
+  "chapterTitle": "Forest and Wildlife Resources",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Forest and Wildlife Resources",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Part B - Geography"
+  },
+  {
+   "type": "p",
+   "text": "Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur jeevon ka ghar."
+  },
+  {
+   "type": "p",
+   "text": "Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me hai."
+  },
+  {
+   "type": "p",
+   "text": "Khatra: jangal katai, shikar, pradushan, aur shehron ka failao."
+  },
+  {
+   "type": "p",
+   "text": "Sanrakshit chetre: national park, wildlife sanctuary, biosphere reserve aur tiger reserve."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me 100+ national parks aur 500+ sanctuaries hain (Project Tiger 1973 se)."
+  },
+  {
+   "type": "p",
+   "text": "Forest Rights Act (2006) vanvasiyon ke adhikar deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Samudayik van prabandhan (joint forest management) me gaon wale jungle ki raksha karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Hum sab ka kartavya: ped lagana, kachra na phenkna, aur shikar ka virodh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanrakshan",
+    "Udaharan",
+    "Khaas"
+   ],
+   "rows": [
+    [
+     "National park",
+     "Jim Corbett",
+     "sabse purana (1936)"
+    ],
+    [
+     "Sanctuary",
+     "Bharatpur",
+     "pakshiyon ke liye"
+    ],
+    [
+     "Biosphere",
+     "Nilgiri",
+     "sab jeev"
+    ]
+   ],
+   "widths": [
+    150,
+    160,
+    173
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Biodiversity kya hai?",
+    "Project Tiger kab shuru hua?",
+    "Forest Rights Act kya deta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bird list",
+   "text": "Apne aas-paas 10 pakshi jeev likho aur batao wo kis mausam me dikhte hain (sthaniya/pravasi)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "biodiversity",
+    "sanctuary",
+    "Project Tiger",
+    "vanvasi",
+    "sanrakshan"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sabse purana national park?",
+       "options": [
+        "Jim Corbett",
+        "Kanha",
+        "Gir"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Project Tiger kab?",
+       "options": [
+        "1973",
+        "1950",
+        "2006"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Forest Rights Act kab?",
+       "options": [
+        "2006",
+        "1973",
+        "1991"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Gir kis liye prasiddh?",
+       "options": [
+        "sher (lion)",
+        "tiger",
+        "hathi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek sanrakshit chetra ka naam likho.",
+       "a": "Kaziranga (rhino ke liye)."
+      },
+      {
+       "q": "Jangal katai ke 2 asar likho.",
+       "a": "Barish kam, mitti ksharan."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Vanjeev sanrakshan ke 5 tarike likho.",
+       "a": "Sanctuary, kanoon, jaagrukta, samudayik prabandhan, plastic kam."
+      },
+      {
+       "q": "Vanvasiyon ke jeevan aur jungle ka sambandh - 6 line.",
+       "a": "Apne shabdon me likho: Jungle aur vanjeev (wildlife) hamare paryavaran ka aadhar hain - oxygen, barish, aur jeevon ka ghar. Biodiversity: duniya ke jeevon ki vividhta - Bharat world ke 17 \"mega-diverse\" deshon me hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: national park/sanctuary ke naam aur Project Tiger - yaad rakeh."
+  }
+ ]
+}

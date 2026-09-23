@@ -1,0 +1,231 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 8,
+  "chapterTitle": "Predicting What Comes Next: Sequences and Progressions",
+  "level": "senior"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Predicting What Comes Next: Sequences and Progressions",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Anukram aur shreni - agla number kaun?"
+  },
+  {
+   "type": "p",
+   "text": "Anukram (sequence) sankhyaon ki suchi hai jisme kram (order) ka matlab hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Samaan antar wali shreni = AP (arithmetic progression); jaise 3, 7, 11, 15 (d = 4)."
+  },
+  {
+   "type": "p",
+   "text": "AP ka nth pad: an = a + (n - 1)d."
+  },
+  {
+   "type": "p",
+   "text": "n pado ka jod: Sn = n/2 [2a + (n - 1)d] ya n/2 (a + l)."
+  },
+  {
+   "type": "p",
+   "text": "Guna-antar (geometric progression, GP): har pad pichhle ko ek hi sankhya se guna karta hai - 2, 6, 18 (r = 3)."
+  },
+  {
+   "type": "p",
+   "text": "Varg sankhyaon ka anukram: 1, 4, 9, 16 - antar badalta hai (1, 3, 5, 7) - yeh AP nahi."
+  },
+  {
+   "type": "p",
+   "text": "Pattern dhoondhna ganit ki asli taakat hai - agla pad, padon ka jod aur niyam nikaalna."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: bachat yojana, seedhi ke podon ka ghera, aur population growth."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "AP 5, 9, 13, ... ka 10va pad nikaalo.",
+   "text": "a = 5, d = 4; a10 = 5 + 9x4 = 41."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Anukram",
+    "Prakar",
+    "Niyam"
+   ],
+   "rows": [
+    [
+     "2, 4, 6, 8",
+     "AP (d = 2)",
+     "an = 2n"
+    ],
+    [
+     "3, 9, 27",
+     "GP (r = 3)",
+     "an = 3^n"
+    ],
+    [
+     "1, 4, 9, 16",
+     "varg",
+     "an = n^2"
+    ],
+    [
+     "1, 1, 2, 3, 5",
+     "Fibonacci",
+     "an = a(n-1) + a(n-2)"
+    ]
+   ],
+   "widths": [
+    150,
+    140,
+    193
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "AP aur GP me farak likho.",
+    "AP ke nth pad ka sutra likho.",
+    "Fibonacci anukram ke agle 3 pad likho (1,1,2,3,5,...)."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Save smart",
+   "text": "Ek parivar har mahine 100 rupaye se bachat shuru karta hai aur har mahine 50 badhata hai. 12 mahine me kul bachat nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sequence",
+    "AP",
+    "GP",
+    "Fibonacci",
+    "sum"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "AP 2, 5, 8 ka d?",
+       "options": [
+        "3",
+        "2",
+        "5"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "an = a + (n-1)d me d kya?",
+       "options": [
+        "saarv antar",
+        "aadhaar",
+        "jod"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "AP 1, 2, 3, ... ke 100 pad ka jod?",
+       "options": [
+        "5050",
+        "5000",
+        "100"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "GP 2, 4, 8 ka r?",
+       "options": [
+        "2",
+        "1",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fibonacci ka agla: 1,1,2,3,5,?",
+       "options": [
+        "8",
+        "6",
+        "7"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "AP 10, 20, 30 ka 5th pad?",
+       "a": "50."
+      },
+      {
+       "q": "1 + 3 + 5 + 7 + 9 ka jod?",
+       "a": "25."
+      },
+      {
+       "q": "Kya 3, 6, 12 AP hai?",
+       "a": "Nahi - GP hai (r = 2)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "AP 7, 11, 15, ... ka 15va pad aur 15 pado ka jod nikaalo.",
+       "a": "a15 = 7 + 14x4 = 63; S15 = 15/2 (7 + 63) = 525."
+      },
+      {
+       "q": "Kitne pado ka jod 3 + 6 + 9 + ... = 45 hoga?",
+       "a": "3n(n+1)/2 = 45 -> n(n+1) = 30 -> n = 5."
+      },
+      {
+       "q": "Ek 4 m unchai ke bor (well) ke liye 10 paudhe lagane hain - 1 m ke antar par. Kul doori tay karo.",
+       "a": "0+1+...+9 = 45 m."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek cycle wala 1 km pehle din, 3 km doosre din, 5 km teesre din chalta hai. 10 din me kul?",
+       "a": "AP: a = 1, d = 2, n = 10; S10 = 10/2 (2 + 18) = 100 km."
+      },
+      {
+       "q": "Kyun progreshn pattern samajhna kaam ka hai - 4 line likho.",
+       "a": "Bhavishyavani ke liye - bachat, fasal, aur population ka andaza."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Pattern pehchaano - ganit khud jawaab de dega."
+  }
+ ]
+}

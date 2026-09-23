@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 3,
+  "chapterTitle": "Reproductive Health",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Reproductive Health",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Reproductive Health - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "p",
+   "text": "Prajanan swasthya - shaaririk, mansik aur samajik swasthya."
+  },
+  {
+   "type": "p",
+   "text": "Jansankhya vriddhi (population growth) - vishv me sabse bada mudda."
+  },
+  {
+   "type": "p",
+   "text": "Parivar kalyan (family planning) ke tarike: goli, condom, IUD, nasbandi."
+  },
+  {
+   "type": "p",
+   "text": "MTP (medical termination of pregnancy) - kanoon aur suraksha."
+  },
+  {
+   "type": "p",
+   "text": "STD/RTI - surakshit sambandh aur jaanch ka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Napunsakta (infertility) aur ilaaj: IVF, ZIFT, GIFT, IUI."
+  },
+  {
+   "type": "p",
+   "text": "ART (assisted reproductive technology) - test tube baby aur surrogacy."
+  },
+  {
+   "type": "p",
+   "text": "Kishoravastha (adolescence) me badlav aur shaikshik jaankari."
+  },
+  {
+   "type": "p",
+   "text": "Ling bhed-bhav (gender issue) aur samajik jaagrukta."
+  },
+  {
+   "type": "p",
+   "text": "Sahi jaankari, sahi samay par - bimari se bachav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tarika",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Condom",
+     "garbhdharan rokna aur STD se bachav"
+    ],
+    [
+     "IVF",
+     "test tube baby"
+    ],
+    [
+     "MTP",
+     "pregnancy samapt karna"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Family planning ke 3 tarike likho.",
+    "IVF kya hai?",
+    "STD se kaise bachein?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Health fact",
+   "text": "Ek poster banau: \"Sahi jaankari, surakshit jeevan\" - 5 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "reproductive health"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Condom kya rokta hai?",
+       "options": [
+        "garbhdharan",
+        "hormone",
+        "doodh"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Test tube baby me?",
+       "options": [
+        "IVF",
+        "IUI",
+        "MTP"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "IUD ka doosra naam?",
+       "options": [
+        "loop",
+        "chip",
+        "gel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "STD ka matlab?",
+       "options": [
+        "sexually transmitted disease",
+        "skin disease",
+        "heart disease"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "ART ka ek udaharan?",
+       "options": [
+        "ZIFT",
+        "X-ray",
+        "ECG"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Reproductive health kya hai?",
+       "a": "Prajanan se juda poora swasthya."
+      },
+      {
+       "q": "Surrogacy kya hai?",
+       "a": "Doosri mahila bachche ko janm de."
+      },
+      {
+       "q": "Lactational amenorrhea ka matlab.",
+       "a": "Doodh pilane ke samay periods rukna."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Family planning ke 4 tarike likho aur samjhao.",
+       "a": "Apne shabdon me likho: Prajanan swasthya - shaaririk, mansik aur samajik swasthya. Jansankhya vriddhi (population growth) - vishv me sabse bada mudda."
+      },
+      {
+       "q": "ART ke 3 tarike likho.",
+       "a": "IVF, ZIFT, GIFT."
+      },
+      {
+       "q": "Kishoravastha me swasthya ki 3 batein likho.",
+       "a": "Santulit aahaar, vyayam, sahi jaankari."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Sahi jaankari phailane ke 3 tarike likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: family planning aur ART - board me 3 mark ke sawaal."
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "English",
+  "chapterNo": 1,
+  "chapterTitle": "A Letter to God",
+  "level": "senior"
+ },
+ "chapterNo": 1,
+ "chapterTitle": "A Letter to God",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "First Flight - Prose 1"
+  },
+  {
+   "type": "p",
+   "text": "Lencho ek mehnati kisan tha - uski fasal pak chuki thi, bas baarish ki zaroorat thi."
+  },
+  {
+   "type": "p",
+   "text": "Baarish aayi, par wo toofan bankar aayi - poori fasal tabah ho gayi."
+  },
+  {
+   "type": "p",
+   "text": "Lencho ke paas khaane ke liye kuch nahi bacha - par usko apne \"bhagwan par vishwas\" tha."
+  },
+  {
+   "type": "p",
+   "text": "Usne bhagwan ko chitthi likhi - 100 peso maangne ke liye. Patra par \"God\" likha aur daakiye ko diya."
+  },
+  {
+   "type": "p",
+   "text": "Post office ke karmchariyon ne yeh chitthi padhi - wo hairan rah gaye."
+  },
+  {
+   "type": "p",
+   "text": "Sab ne mil kar 70 peso jama kiye aur wapas Lencho ko bheja."
+  },
+  {
+   "type": "p",
+   "text": "Lencho ne paisa gina - 70 hi the. Usne kaha, \"Bhagwan galti nahi karte, bache 30 peso daakiya ne chura liye.\""
+  },
+  {
+   "type": "p",
+   "text": "Kahani batati hai - aastha (faith) kabhi nahi tootti, aur imaandaari bhi zaroori hai."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Bhaav",
+    "Varnan"
+   ],
+   "rows": [
+    [
+     "Aastha",
+     "bhagwan par adig vishwas"
+    ],
+    [
+     "Saralta",
+     "chitthi likhna - God ko address"
+    ],
+    [
+     "Irony",
+     "imaandar par chor ka ilzaam"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Lencho ne bhagwan ko chitthi kyun likhi?",
+    "Post office ke logon ne kya kiya?",
+    "Lencho ne daakiye par ilzaam kyun lagaya?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Faith talk",
+   "text": "Apni zindagi ki ek ghadi likho jab tumhe kisi ki madad bina maange mili. 5 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "faith",
+    "hope",
+    "honesty",
+    "irony",
+    "Lencho"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Lencho ka pesha kya tha?",
+       "options": [
+        "kisan",
+        "daakiya",
+        "adhyapak"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Lencho ne kitne peso maange?",
+       "options": [
+        "100",
+        "70",
+        "50"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Karmchariyon ne kitna bheja?",
+       "options": [
+        "70",
+        "100",
+        "30"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chitthi par kya likha tha?",
+       "options": [
+        "God",
+        "Lencho",
+        "Postmaster"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka mool bhav?",
+       "options": [
+        "aastha aur irony",
+        "paisa",
+        "mehnat"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Lencho ki fasal kaise tabah hui?",
+       "a": "Toofani baarish se."
+      },
+      {
+       "q": "Lencho ka bhagwan par vishwas kaisa tha?",
+       "a": "Andha aur adig (unbreakable) vishwas."
+      },
+      {
+       "q": "Postmaster ne kya kiya?",
+       "a": "Chanda jama karke chitthi ka jawaab bheja."
+      },
+      {
+       "q": "Yeh kahani kaunsi irony dikhati hai?",
+       "a": "Lencho ne imaandar logon par chor ka ilzaam lagaya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Lencho ka charitran 100 shabdon me likho - mehnat, aastha aur saralta ke saath.",
+       "a": "Kisan, mehnati, bhagwan par vishwas, saral, gusse me ilzaam."
+      },
+      {
+       "q": "\"Aastha\" par ek anuchhed likho - Lencho ke vishwas se seekh lete hue.",
+       "a": "Aastha andar ki shakti hai; mushkil me sahara deti hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Yeh kahani kahaan ki hai?",
+       "a": "Latin America (Mexico jaisa) - sookhe kshetra."
+      },
+      {
+       "q": "Irony (vyang) kya hai? Is kahani me ek udaharan do.",
+       "a": "Jab vachan se ulta arth nikle - daakiye par chor ka ilzaam."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: Lencho ki aastha aur ant ki irony - 5 mark ka favourite sawaal."
+  }
+ ]
+}

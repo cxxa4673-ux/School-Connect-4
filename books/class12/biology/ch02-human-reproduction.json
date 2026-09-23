@@ -1,0 +1,215 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Biology",
+  "chapterNo": 2,
+  "chapterTitle": "Human Reproduction",
+  "level": "senior"
+ },
+ "chapterNo": 2,
+ "chapterTitle": "Human Reproduction",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Human Reproduction - board pattern: concept + diagram + short answer."
+  },
+  {
+   "type": "p",
+   "text": "Manav prajanan - ling (sexual) vidhi se."
+  },
+  {
+   "type": "p",
+   "text": "Purush prajanan tantra: vrishan (testes), epiditymis, vas deferens, shukra-granthi."
+  },
+  {
+   "type": "p",
+   "text": "Stree prajanan tantra: andashay (ovary), dala (fallopian tube), garbhashay (uterus), yoni."
+  },
+  {
+   "type": "p",
+   "text": "Shukranu (sperm) ka dhanch - head, middle, tail; and (egg) bada hota hai."
+  },
+  {
+   "type": "p",
+   "text": "Prakritik chakra (menstrual cycle) - 28 din; ovulation 14ve din ke aas-paas."
+  },
+  {
+   "type": "p",
+   "text": "Nishchechan (fertilisation) - dala me hota hai; zygote banta hai."
+  },
+  {
+   "type": "p",
+   "text": "Bhurntthali ka vikas (implantation) garbhashay me."
+  },
+  {
+   "type": "p",
+   "text": "Garbh (placenta) - maa aur bachche ka jodne wala ang."
+  },
+  {
+   "type": "p",
+   "text": "Prasav (birth) ke 3 charan: dialama (dilation), prasav, aur apkarsh."
+  },
+  {
+   "type": "p",
+   "text": "Stan-pan (lactation) aur colostrum (pehla doodh) - rog-pratirodhak."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ang",
+    "Kaam"
+   ],
+   "rows": [
+    [
+     "Testes",
+     "sperm aur testosterone"
+    ],
+    [
+     "Ovary",
+     "egg aur hormone"
+    ],
+    [
+     "Uterus",
+     "garbh ka ghar"
+    ],
+    [
+     "Placenta",
+     "poshan aur gas exchange"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Purush aur stree ke gamete me farak?",
+    "Menstrual cycle ka kya kaam?",
+    "Placenta kya karta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Cycle chart",
+   "text": "28 din ka menstrual cycle chart banao - teen charan likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "human reproduction"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Sperm kahan banta hai?",
+       "options": [
+        "testes",
+        "ovary",
+        "uterus"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Fertilisation kahan?",
+       "options": [
+        "fallopian tube",
+        "uterus",
+        "ovary"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Placenta ka kaam?",
+       "options": [
+        "poshan",
+        "gamete",
+        "blood"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Colostrum me kya?",
+       "options": [
+        "antibody",
+        "fat",
+        "sugar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ovulation kab?",
+       "options": [
+        "14ve din",
+        "1ve din",
+        "28ve din"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Menstrual cycle kya batata hai?",
+       "a": "Pregnancy ke liye taiyari."
+      },
+      {
+       "q": "Zygote aur embryo me farak.",
+       "a": "Zygote ek cell; embryo kai cell."
+      },
+      {
+       "q": "Lactation ka mahatva.",
+       "a": "Bachche ko poshan aur immunity."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Human female reproductive system ke ang likho.",
+       "a": "Ovary, tube, uterus, cervix, vagina."
+      },
+      {
+       "q": "Placenta ki 3 bhumika likho.",
+       "a": "Poshan, gas exchange, waste nikalna."
+      },
+      {
+       "q": "Menstrual cycle ke 3 charan likho.",
+       "a": "Follicular, ovulation, luteal."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Maa aur bacche ke rishte par 5 line likho.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: diagram aur hormone ka naam - dono likho, poore marks milenge."
+  }
+ ]
+}

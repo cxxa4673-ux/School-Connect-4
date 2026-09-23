@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 7",
+  "subject": "Sanskrit",
+  "chapterNo": 3,
+  "chapterTitle": "Mitraya Namah (Mitrata)",
+  "level": "middle"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Mitraya Namah (Mitrata)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Mitraya Namah (Mitrata) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Mitra (friend) ko namaskar - mitrata ka paath."
+  },
+  {
+   "type": "p",
+   "text": "Sachcha mitra mushkil me saath deta hai."
+  },
+  {
+   "type": "p",
+   "text": "Mitra praapti (dost milna) bhagya ki baat."
+  },
+  {
+   "type": "p",
+   "text": "Shabd - mitram (dost), snehah (pyaar), vishvasah (trust)."
+  },
+  {
+   "type": "p",
+   "text": "Samvad ke roop me paath."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: mitrata aur vishvas."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "mitram",
+     "dost"
+    ],
+    [
+     "namah",
+     "namaskar"
+    ],
+    [
+     "snehah",
+     "pyaar"
+    ],
+    [
+     "vishvasah",
+     "bharosa"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Mitra ko Sanskrit me kya kehte hain?",
+    "Sachcha mitra kaisa hota hai?",
+    "Samvad likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Friend letter",
+   "text": "Mitra ko 3 line ka Sanskrit patra likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "mitram",
+    "snehah",
+    "vishvasah",
+    "mitrata"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "mitram ka matlab kya hai?",
+       "options": [
+        "mitram - dost",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me kriya (verb) kaun hoti hai?",
+       "options": [
+        "Mitra (friend) ko namaskar - mitrata ka paath",
+        "sangya",
+        "sarvanam"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Mitra (friend) ko namaskar - mitrata ka paath. Sachcha mitra mushkil me saath deta hai."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Mitra (friend) ko namaskar - mitrata ka paath. Sachcha mitra mushkil me saath deta hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5-6 line me likho.",
+       "a": "Saar: Mitra (friend) ko namaskar - mitrata ka paath. Sachcha mitra mushkil me saath deta hai."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Mitra (friend) ko namaskar - mitrata ka paath. Sachcha mitra mushkil me saath deta hai."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: mitra ko Sanskrit me namaskar likho."
+  }
+ ]
+}

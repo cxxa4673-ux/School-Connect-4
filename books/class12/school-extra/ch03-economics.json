@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "School Subjects",
+  "chapterNo": 3,
+  "chapterTitle": "Economics (Arthashastra)",
+  "level": "senior"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Economics (Arthashastra)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Economics (Arthashastra) - Class 12 board pattern: shabd, udaharan aur exam tip."
+  },
+  {
+   "type": "p",
+   "text": "Sthool arthashastra (macroeconomics) - desh ki kul aay, rojgar aur mehngai."
+  },
+  {
+   "type": "p",
+   "text": "Rashtriya aay (national income) - GDP, GNP, NNP aur per capita aay."
+  },
+  {
+   "type": "p",
+   "text": "Paisa aur banking - Reserve Bank ke kaam, credit creation."
+  },
+  {
+   "type": "p",
+   "text": "Aay nirdharan (income determination) - mangi aur nivesh ka guna-karak (multiplier)."
+  },
+  {
+   "type": "p",
+   "text": "Rajkiya budget - aay, vyay, ghaate (deficit) ke prakar."
+  },
+  {
+   "type": "p",
+   "text": "Khuli arthavyavastha (open economy) - import, export, videshi veem (exchange rate)."
+  },
+  {
+   "type": "p",
+   "text": "Bharatiya arthik vikas - 1991 ka udarikaran (liberalisation)."
+  },
+  {
+   "type": "p",
+   "text": "Gareebi, rojgar aur manav vikas ke sanket (indicators)."
+  },
+  {
+   "type": "p",
+   "text": "Bharat me krishi, udyog aur seva kshetra ka yogdan."
+  },
+  {
+   "type": "p",
+   "text": "Sthai vikas (sustainable development) aur paryavaran."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sankalp",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "GDP",
+     "desh me utpadan"
+    ],
+    [
+     "Inflation",
+     "mehngai"
+    ],
+    [
+     "Budget",
+     "sarkar ki aay-vyay"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "GDP kya hai?",
+    "RBI ke 2 kaam likho.",
+    "Udarikaran kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family budget",
+   "text": "Ek mahine ka parivar budget banao - bachat kaise badhegi?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "economics (arthashastra)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "GDP ka matlab?",
+       "options": [
+        "Gross Domestic Product",
+        "Great Development Plan",
+        "Global Data"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "RBI kya karta hai?",
+       "options": [
+        "central bank",
+        "tax",
+        "khel"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Budget ka matlab?",
+       "options": [
+        "sarkar ki aay-vyay",
+        "vyapar",
+        "karz"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Inflation ka matlab?",
+       "options": [
+        "mehngai",
+        "sasta",
+        "sthir"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1991 me kya hua?",
+       "options": [
+        "udarikaran",
+        "aazaadi",
+        "yuddh"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "National income ka matlab likho.",
+       "a": "Desh ki kul aay."
+      },
+      {
+       "q": "Fiscal deficit kya hai.",
+       "a": "Kul vyay minus kul aay (karz chhod kar)."
+      },
+      {
+       "q": "Manav vikas ka ek sanket likho.",
+       "a": "HDI - shiksha, swasthya, aay."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "GDP, GNP aur NNP me farak likho.",
+       "a": "GDP ka arth: desh me utpadan."
+      },
+      {
+       "q": "RBI ke 4 kaam likho.",
+       "a": "Note issue, bank ka bank, credit control, videshi veem."
+      },
+      {
+       "q": "Bharat ke vikas ki 3 chunautiyan likho.",
+       "a": "Gareebi, berozgari, pradushan."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne parivar ki mahine ki aay-vyay likho (5 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: GDP aur budget ke numerical - definition ke saath likho."
+  }
+ ]
+}

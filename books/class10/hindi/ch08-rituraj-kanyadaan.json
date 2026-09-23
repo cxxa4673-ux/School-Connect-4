@@ -1,0 +1,159 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 10",
+  "subject": "Hindi",
+  "chapterNo": 8,
+  "chapterTitle": "Rituraj - Kanyadaan",
+  "level": "secondary"
+ },
+ "chapterNo": 8,
+ "chapterTitle": "Rituraj - Kanyadaan",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Rituraj - Kanyadaan - kavita | bhav-arth, shabd aur board-style abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Rituraj ki kavita - kanyadaan aur vivah ki bhaavna."
+  },
+  {
+   "type": "p",
+   "text": "Pita ki bhaavna aur beti ka bhavishya."
+  },
+  {
+   "type": "p",
+   "text": "Samajik riti (custom) ka chitr."
+  },
+  {
+   "type": "p",
+   "text": "Bhasha me mamta aur karuna."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: parivar, riti aur bhaav."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Kanyadaan",
+     "giving away daughter"
+    ],
+    [
+     "Mamta",
+     "affection"
+    ],
+    [
+     "Riti",
+     "custom"
+    ]
+   ],
+   "widths": [
+    160,
+    323
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kanyadaan ka kya arth?",
+    "Pita ki bhaavna likho?",
+    "Kavita ka vishay?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Family talk",
+   "text": "Apne parivar ki bhaavna par 4 line likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "kanyadaan",
+    "pita",
+    "beti",
+    "bhaav"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Is paath ka mool vishay?",
+       "options": [
+        "Rituraj ki kavita - kanyadaan aur vivah ki bhaavna",
+        "khel",
+        "vyapar"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kavi/lekhak ka sandesh?",
+       "options": [
+        "Pita ki bhaavna aur beti ka bhavishya",
+        "maza",
+        "dhan"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Rituraj ki kavita - kanyadaan aur vivah ki bhaavna. Pita ki bhaavna aur beti ka bhavishya."
+      },
+      {
+       "q": "Patra/kavi ka naam likho.",
+       "a": "Apne shabdon me likho: Rituraj ki kavita - kanyadaan aur vivah ki bhaavna. Pita ki bhaavna aur beti ka bhavishya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6-8 line me likho.",
+       "a": "Saar: Rituraj ki kavita - kanyadaan aur vivah ki bhaavna. Pita ki bhaavna aur beti ka bhavishya."
+      },
+      {
+       "q": "Ise aaj ke samaj se jodo (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Is vishay par apna vichaar likho (4 line).",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: bhaav wale prashn me \"karuna ras\" likho."
+  }
+ ]
+}

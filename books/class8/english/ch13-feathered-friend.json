@@ -1,0 +1,171 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "English",
+  "chapterNo": 13,
+  "chapterTitle": "Feathered Friend",
+  "level": "middle"
+ },
+ "chapterNo": 13,
+ "chapterTitle": "Feathered Friend",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 5 - Science and Curiosity"
+  },
+  {
+   "type": "p",
+   "text": "Class 6B me ek tota (parrot) aake baith gaya - bachchon ne use \"Mitthu\" naam diya."
+  },
+  {
+   "type": "p",
+   "text": "Mitthu kuch bolta tha - \"Doodh piyo, padho, khelo.\" Bachche usse roz baatein karte."
+  },
+  {
+   "type": "p",
+   "text": "Din bhar Mitthu class me rehta, par ek din ek bachche ne use pinjre me band kar diya - \"Sundar to lagta hai.\""
+  },
+  {
+   "type": "p",
+   "text": "Mitthu ne khaana-paani chhod diya, aur chup ho gaya. Class ki teacher Sunita madam ne kaha - \"Khushi chhheen kar kabhi khushi nahi milti.\""
+  },
+  {
+   "type": "p",
+   "text": "Bachchon ne pinjra khola. Mitthu ud kar aam ke ped par gaya, phir wapas aake unhi ke paas baith gaya."
+  },
+  {
+   "type": "p",
+   "text": "Ab Mitthu azaad tha - par roz class me aata, bachchon ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Sabak: panchhi azaadi me hi geet gaate hain."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "feathered",
+     "pankh wala"
+    ],
+    [
+     "cage",
+     "pinjra"
+    ],
+    [
+     "freedom",
+     "azaadi"
+    ],
+    [
+     "wildlife",
+     "jangli jeev"
+    ]
+   ],
+   "widths": [
+    160,
+    343
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bachchon ne tote ka naam kya rakha?",
+    "Mitthu chup kyun ho gaya?",
+    "Teacher ne kya kaha?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Bird watch",
+   "text": "Apne ghar ya school ke paas 5 pakshi dekh kar unke naam/rakt (rang) likho. Ek ka chitra banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "feathered friend",
+    "cage",
+    "freedom",
+    "wildlife"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Tota kis class me aaya?",
+       "options": [
+        "6B",
+        "5A",
+        "7C"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mitthu ne khaana kyun chhoda?",
+       "options": [
+        "pinjre me band tha",
+        "bimar tha",
+        "bhookha nahi tha"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Teacher ka naam?",
+       "options": [
+        "Sunita",
+        "Rekha",
+        "Meena"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Pakshiyon ko pinjre me rakhna achha kyun nahi?",
+       "a": "Wo azaadi me khush rehte hain."
+      },
+      {
+       "q": "Ek pakshi ka naam likho jo ghar ke paas dikhta hai.",
+       "a": "Kauwa / gauraiya / kabootar."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Pakshiyon ki madad ke 4 tarike likho.",
+       "a": "Daane rakho, paani rakho, ped lagao, pinjra mat banao."
+      },
+      {
+       "q": "Apna ek paltu jeev ka anubhav 6 line me likho.",
+       "a": "Apne shabdon me likho: Class 6B me ek tota (parrot) aake baith gaya - bachchon ne use \"Mitthu\" naam diya. Mitthu kuch bolta tha - \"Doodh piyo, padho, khelo.\" Bachche usse roz baatein karte."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Azaadi har jeev ka adhikaar hai."
+  }
+ ]
+}

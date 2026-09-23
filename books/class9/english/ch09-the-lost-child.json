@@ -1,0 +1,180 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "English",
+  "chapterNo": 9,
+  "chapterTitle": "The Lost Child | A Day in the Fair",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "The Lost Child | A Day in the Fair",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Unit 9"
+  },
+  {
+   "type": "lead",
+   "text": "Mela me kho jaane wale bachche ki kahani - Mulk Raj Anand."
+  },
+  {
+   "type": "p",
+   "text": "Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya."
+  },
+  {
+   "type": "p",
+   "text": "Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain."
+  },
+  {
+   "type": "p",
+   "text": "Bheed me wo apne maa-baap se alag ho jaata hai - usse darr aur rona aata hai."
+  },
+  {
+   "type": "p",
+   "text": "Ek dayalu aadmi usse poochhta hai: kya chahiye? Wo ab gubbare aur mithaai bhool chuka hai."
+  },
+  {
+   "type": "p",
+   "text": "Mool bhav: suraksha aur maa-baap ka pyaar har cheez se badhkar hai."
+  },
+  {
+   "type": "p",
+   "text": "Language focus: simple past tense, \"he wanted\", \"he had lost\"."
+  },
+  {
+   "type": "p",
+   "text": "Hamein bheed me savdhani rakhni chahiye aur bade ki baat maanni chahiye."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Matlab"
+   ],
+   "rows": [
+    [
+     "fair",
+     "mela"
+    ],
+    [
+     "crowd",
+     "bheed"
+    ],
+    [
+     "lost",
+     "kho jaana"
+    ],
+    [
+     "stranger",
+     "ajnabi"
+    ],
+    [
+     "safe",
+     "surakshit"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Bachcha mela me kya-kya maangta tha?",
+    "Kho jaane par uski halat kaisi hui?",
+    "Kahani ka sandesh kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Safety list",
+   "text": "Bheed wale sthaan par kho na jaane ke liye 5 niyam likho aur apne parivar ko batao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "lost",
+    "crowd",
+    "stranger",
+    "safety",
+    "comfort"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Bachcha kahan kho gaya?",
+       "options": [
+        "mela",
+        "school",
+        "mandir"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kho jaane par usne kya kiya?",
+       "options": [
+        "rona",
+        "muskurana",
+        "sona"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kahani ka sandesh?",
+       "options": [
+        "suraksha aur pyaar",
+        "mithaai",
+        "khel"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "\"Fair\" ka matlab likho.",
+       "a": "Mela."
+      },
+      {
+       "q": "Dayalu aadmi ne kya kiya?",
+       "a": "Madad ki, khaana/lakh khilauna offer kiya."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Bachche ki bhaavna kaise badalti hai - 6 line likho.",
+       "a": "Apne shabdon me likho: Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya. Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain."
+      },
+      {
+       "q": "Is kahani se kya seekh milti hai - 5 line likho.",
+       "a": "Apne shabdon me likho: Ek bachcha apne maa-baap ke saath mela dekhta hai - uski aankhon me sab kuch naya. Bachcha barf ki gola, gubbare aur mithaai maangta hai, par maa-baap mana kar dete hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Bheed me bade ka haath pakde rakho - suraksha pehle."
+  }
+ ]
+}

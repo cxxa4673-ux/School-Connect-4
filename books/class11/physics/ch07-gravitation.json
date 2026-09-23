@@ -1,0 +1,221 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Physics",
+  "chapterNo": 7,
+  "chapterTitle": "Gravitation",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Gravitation",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Gravitation - concept + numerical, board pattern me."
+  },
+  {
+   "type": "p",
+   "text": "Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2."
+  },
+  {
+   "type": "p",
+   "text": "Gravitation bal hamesha aakarshan (attractive) hota hai aur \"dairgye ke varg\" (inverse square) par nirbhar."
+  },
+  {
+   "type": "p",
+   "text": "Gravitation tvaran g = GM/R^2; dharti par 9.8 m/s^2, chand par lagbhag 1.6 m/s^2."
+  },
+  {
+   "type": "p",
+   "text": "g unchai (h) par ghatta hai: g_h = g (1 - 2h/R); gehrai (depth) par bhi ghatta hai."
+  },
+  {
+   "type": "p",
+   "text": "Kepler ke 3 niyam: (1) orbits elliptic, (2) barabar samay me barabar kshetrafal, (3) T^2 ~ a^3."
+  },
+  {
+   "type": "p",
+   "text": "Palan (escape) veg v_e = sqrt(2GM/R) = 11.2 km/s dharti ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Upgrah (satellite) ki orbital chaal v = sqrt(GM/r); geosthir (geostationary) upgrah 24 ghante me pura chakkar."
+  },
+  {
+   "type": "p",
+   "text": "Upgrah ki ku (total) urja rinatmak (negative) hoti hai - isi liye bandha rehta hai."
+  },
+  {
+   "type": "p",
+   "text": "Bhare (weightlessness) ka anubhav orbit me - free fall ki haalat."
+  },
+  {
+   "type": "p",
+   "text": "Practical: GPS, mausam upgrah, TV telecast - sab isi niyam par."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Maaryaad (value)"
+   ],
+   "rows": [
+    [
+     "Gravitation bal",
+     "G m1 m2 / r^2",
+     "aakarshan"
+    ],
+    [
+     "g (dharti)",
+     "GM/R^2",
+     "9.8 m/s^2"
+    ],
+    [
+     "Palan veg",
+     "sqrt(2gR)",
+     "11.2 km/s"
+    ],
+    [
+     "Orbital veg",
+     "sqrt(GM/r)",
+     "7.9 km/s (naya)"
+    ]
+   ],
+   "widths": [
+    170,
+    180,
+    133
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kepler ke 3 niyam likho.",
+    "Palan veg kya hai?",
+    "Geosthir upgrah kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Jump measure",
+   "text": "Apni unchai uchhal note karo. Chand par kitni hoti? h ~ 1/g. 4 line."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "gravitation"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "G ka maan?",
+       "options": [
+        "6.67 x 10^-11",
+        "9.8",
+        "3.14"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Dharti par g?",
+       "options": [
+        "9.8 m/s^2",
+        "1.6",
+        "11.2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kepler ka teesra niyam?",
+       "options": [
+        "T^2 ~ a^3",
+        "F = ma",
+        "v = u + at"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Palan veg?",
+       "options": [
+        "11.2 km/s",
+        "7.9 km/s",
+        "9.8 km/s"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Geosthir upgrah ka samay?",
+       "options": [
+        "24 ghante",
+        "12",
+        "48"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Gravitation bal kaisa bal hai?",
+       "a": "Aakarshan (attractive)."
+      },
+      {
+       "q": "Unchai par g kyun ghatta hai?",
+       "a": "Doori r badhne se."
+      },
+      {
+       "q": "Upgrah ki kul urja rinatmak kyun?",
+       "a": "Bandha rehne ke liye."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Dharti par palan veg ka sutra se maan nikaalo (M = 6 x 10^24 kg, R = 6.4 x 10^6 m).",
+       "a": "v = 11.2 km/s (lagbhag)."
+      },
+      {
+       "q": "Kepler ke doosre niyam se samjhao ki upgrah ki chaal badalti kyun hai.",
+       "a": "Kendra ke paas tez, door dheemi."
+      },
+      {
+       "q": "Upgrah ke upyog 5 likho.",
+       "a": "Mausam, GPS, TV, internet, vaigyanik adhyayan."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Chand par hamara bhaar kam kyun hota hai - 4 line likho.",
+       "a": "g kam hai, mass wahi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: g ka maan, palan veg aur Kepler ke niyam - sabse zyada poochhe jaate hain."
+  }
+ ]
+}

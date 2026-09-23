@@ -1,0 +1,163 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 8",
+  "subject": "Sanskrit",
+  "chapterNo": 15,
+  "chapterTitle": "Shabda-Dhatu-Rupa aur Anuvad Abhyas",
+  "level": "middle"
+ },
+ "chapterNo": 15,
+ "chapterTitle": "Shabda-Dhatu-Rupa aur Anuvad Abhyas",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Shabda-Dhatu-Rupa aur Anuvad Abhyas - shabd-arth, subhashit aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Shabdarupa - balaka, balikah, phalam ke roop."
+  },
+  {
+   "type": "p",
+   "text": "Dhaturupa - path (padhna), kri (karna), gam (jaana)."
+  },
+  {
+   "type": "p",
+   "text": "Vibhakti - prathama se saptami."
+  },
+  {
+   "type": "p",
+   "text": "Anuvad - Hindi se Sanskrit aur Sanskrit se Hindi."
+  },
+  {
+   "type": "p",
+   "text": "Udaharan: aham pathami, tvam kridasi, sah likhati."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: rupa, dhatu aur anuvad."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Dhatu",
+    "Roop"
+   ],
+   "rows": [
+    [
+     "path",
+     "pathami - main padhta hoon"
+    ],
+    [
+     "kri",
+     "karomi - main karta hoon"
+    ],
+    [
+     "gam",
+     "gachchhami - main jata hoon"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Dhatu kya hai?",
+    "Vibhakti kitni hoti hain?",
+    "5 vakya anuvad karo?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Translate 5",
+   "text": "5 vakya Sanskrit me anuvad karo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "shabdarupam",
+    "dhaturupam",
+    "anuvadah",
+    "vibhaktih"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "shabdarupam ka matlab kya hai?",
+       "options": [
+        "Shabdarupa - balaka, balikah, phalam ke roop",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanskrit me kriya aam taur par kahan aati hai?",
+       "options": [
+        "aant me",
+        "shuru me",
+        "beech me"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Shabdarupa - balaka, balikah, phalam ke roop. Dhaturupa - path (padhna), kri (karna), gam (jaana)."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "kri ka arth: karomi - main karta hoon."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 6 line me likho.",
+       "a": "Saar: Shabdarupa - balaka, balikah, phalam ke roop. Dhaturupa - path (padhna), kri (karna), gam (jaana)."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Shabdarupa - balaka, balikah, phalam ke roop. Dhaturupa - path (padhna), kri (karna), gam (jaana)."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath zor se padho aur apne shabdon me sunao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: roz ek dhatu ke 3 roop likho."
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 2",
+  "subject": "Hindi",
+  "chapterNo": 6,
+  "chapterTitle": "Bahut Hua (Kahani)",
+  "level": "primary"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Bahut Hua (Kahani)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Bahut Hua (Kahani) - kahani | padho, samjho aur maza karo."
+  },
+  {
+   "type": "p",
+   "text": "\"Bahut hua\" - ab bas, ye kehna bhi zaroori."
+  },
+  {
+   "type": "p",
+   "text": "Zyada (excess) kuch bhi achha nahi."
+  },
+  {
+   "type": "p",
+   "text": "Shor (noise) aur shanti ka mahatva."
+  },
+  {
+   "type": "p",
+   "text": "Sanyam (control) aur santulan (balance)."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: santulan aur samajh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Bahut",
+     "too much"
+    ],
+    [
+     "Sanyam",
+     "control"
+    ],
+    [
+     "Shanti",
+     "peace"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Kab \"bahut hua\" kehna chahiye?",
+    "Sanyam kya hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Quiet time",
+   "text": "10 minute shanti se baitho aur likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "bahut",
+    "sanyam",
+    "shanti",
+    "bas"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Zyada cheez kaisi hoti hai?",
+       "options": [
+        "buri",
+        "achhi",
+        "zaroori"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sanyam ka matlab?",
+       "options": [
+        "control",
+        "gussa",
+        "shor"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Shanti ka matlab likho.",
+       "a": "Sukoon."
+      },
+      {
+       "q": "Kab tum \"bas\" kehte ho?",
+       "a": "Apne shabdon me likho: \"Bahut hua\" - ab bas, ye kehna bhi zaroori. Zyada (excess) kuch bhi achha nahi."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Kahani ka saar 3 line me likho.",
+       "a": "Saar: \"Bahut hua\" - ab bas, ye kehna bhi zaroori. Zyada (excess) kuch bhi achha nahi."
+      },
+      {
+       "q": "Sanyam ke 2 fayde likho.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek din zyada TV/mobile nahi dekh kar likho kaisa laga.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: kahani ke patra ki bhaavna likho."
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 6,
+  "chapterTitle": "Measuring Space: Perimeter and Area",
+  "level": "senior"
+ },
+ "chapterNo": 6,
+ "chapterTitle": "Measuring Space: Perimeter and Area",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ghere ki lambai aur andar ki jagah."
+  },
+  {
+   "type": "p",
+   "text": "Parimap (perimeter) matlab kisi aakar ke kinare ki kul lambai."
+  },
+  {
+   "type": "p",
+   "text": "Kshetrafal (area) matlab aakar ke andar ki jagah - square unit me."
+  },
+  {
+   "type": "p",
+   "text": "Aayat ka area = l x b; parimap = 2(l + b). Varg = bhuja^2, 4 x bhuja."
+  },
+  {
+   "type": "p",
+   "text": "Triangle ka area = (1/2) x aadhar x unchai; Heron ka sutra teen bhujaon se: s = (a+b+c)/2, area = sqrt(s(s-a)(s-b)(s-c))."
+  },
+  {
+   "type": "p",
+   "text": "Samantar chaturbhuj = aadhar x unchai; trapejaaium = (1/2)(a+b)h."
+  },
+  {
+   "type": "p",
+   "text": "Vritt ka area = pi r^2; ring (annulus) ka area = pi (R^2 - r^2)."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: farsh par tiles, khet me beej, deewar par paint, aur plot ka daam."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "14 cm bhuja ke varg ka area aur parimap nikaalo.",
+   "text": "Area = 14^2 = 196 cm^2; parimap = 4 x 14 = 56 cm."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakar",
+    "Parimap",
+    "Area"
+   ],
+   "rows": [
+    [
+     "Varg",
+     "4a",
+     "a^2"
+    ],
+    [
+     "Aayat",
+     "2(l+b)",
+     "l x b"
+    ],
+    [
+     "Triangle",
+     "a+b+c",
+     "(1/2)bh"
+    ],
+    [
+     "Vritt",
+     "2 pi r",
+     "pi r^2"
+    ]
+   ],
+   "widths": [
+    130,
+    130,
+    183
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Parimap aur area me farak likho.",
+    "Heron ka sutra kab use karte hain?",
+    "Vritt ka area ka sutra likho."
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Room maths",
+   "text": "Apne kamre ki lambai aur chaurai naapo. Area aur parimap nikaalo. 25 cm x 25 cm tile se kitne lagege?"
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "parimap",
+    "kshetrafal",
+    "Heron",
+    "area",
+    "tiles"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "12 cm x 5 cm aayat ka area?",
+       "options": [
+        "60",
+        "34",
+        "17"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Varg ka parimap (a = 9)?",
+       "options": [
+        "36",
+        "81",
+        "18"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Triangle ka area (b = 10, h = 6)?",
+       "options": [
+        "30",
+        "60",
+        "16"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "7 cm trijya ke vritt ka area?",
+       "options": [
+        "154",
+        "44",
+        "49"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Heron sutra me s?",
+       "options": [
+        "(a+b+c)/2",
+        "a+b+c",
+        "abc"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "20 m x 15 m khet ka area?",
+       "a": "300 m^2."
+      },
+      {
+       "q": "Varg ka area 49 - bhuja?",
+       "a": "7."
+      },
+      {
+       "q": "Heron me a=3,b=4,c=5 to s?",
+       "a": "6."
+      },
+      {
+       "q": "Ring ka area ka sutra likho.",
+       "a": "pi (R^2 - r^2)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek triangle ki bhujaayein 13, 14, 15 hain - Heron sutra se area nikaalo.",
+       "a": "s = 21; area = sqrt(21x8x7x6) = 84."
+      },
+      {
+       "q": "Ek 10 m x 8 m kamre me 2 m x 2 m ke tile lagane hain - kitne chahiye?",
+       "a": "80/4 = 20 tiles."
+      },
+      {
+       "q": "Vishrit rekha (fencing) ke liye khet ka parimap (25 m x 18 m) nikaalo.",
+       "a": "86 m."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek aayat ka parimap 40 m hai aur lambai chaurai se 4 m zyada. Maap nikaalo.",
+       "a": "l + b = 20; l = b + 4 -> b = 8, l = 12."
+      },
+      {
+       "q": "Kyun khet me beej ki matra area se tay hoti hai - 3 line likho.",
+       "a": "Beej har square meter me nishchit matra me boya jaata hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Perimeter = bahar ka ghera; Area = andar ki jagah."
+  }
+ ]
+}

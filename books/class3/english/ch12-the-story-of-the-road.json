@@ -1,0 +1,143 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 3",
+  "subject": "English",
+  "chapterNo": 12,
+  "chapterTitle": "The Story of the Road",
+  "level": "primary"
+ },
+ "chapterNo": 12,
+ "chapterTitle": "The Story of the Road",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Sadak bhi thakti hai! Chalo uski din bhar ki kahani suno."
+  },
+  {
+   "type": "p",
+   "text": "Early in the morning, the road was cool and quiet."
+  },
+  {
+   "type": "p",
+   "text": "Then came the milkman on his cycle - tring tring!"
+  },
+  {
+   "type": "p",
+   "text": "Children walked to school with bags and water bottles."
+  },
+  {
+   "type": "p",
+   "text": "Buses, autos and cars came. The road became busy and hot."
+  },
+  {
+   "type": "p",
+   "text": "A street sweeper swept the corners clean."
+  },
+  {
+   "type": "p",
+   "text": "In the afternoon the road rested for a while."
+  },
+  {
+   "type": "p",
+   "text": "In the evening, people came for a walk. A dog ran after a ball."
+  },
+  {
+   "type": "p",
+   "text": "At night, the street light shone alone. The road went to sleep."
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Subah sabse pehle sadak par kaun aaya?",
+    "Sadak bhaari kab hui?",
+    "Raat me sadak kaisi thi?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Road watch",
+   "text": "School ke gate par 5 minute baitho aur gino: kitne cycle, auto, car, bus, paidal log nikle? Table banao."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "road",
+    "milkman",
+    "busy",
+    "sweeper",
+    "sleep"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Who came first on the road?",
+       "options": [
+        "the milkman",
+        "a car",
+        "the dog"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who swept the corners?",
+       "options": [
+        "the street sweeper",
+        "the driver",
+        "the dog"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "At night the road went to ___",
+       "options": [
+        "sleep",
+        "school",
+        "work"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "When was the road quiet?",
+       "a": "Early in the morning and at night."
+      },
+      {
+       "q": "Write two vehicles from the story.",
+       "a": "Bus and auto (also car, cycle)."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write three safety rules for walking on the road.",
+       "a": "Walk on the footpath; look both ways; hold an adult’s hand."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Sadak sabki hai - safai rakho, niyam maano."
+  }
+ ]
+}

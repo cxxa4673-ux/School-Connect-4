@@ -1,0 +1,158 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Hindi",
+  "chapterNo": 11,
+  "chapterTitle": "Patang (Kavita)",
+  "level": "primary"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Patang (Kavita)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Patang (Kavita) - kavita | padho, samjho aur khush ho jao."
+  },
+  {
+   "type": "p",
+   "text": "Patang (kite) aasman me udti hai."
+  },
+  {
+   "type": "p",
+   "text": "Dori (string) se patang control me rehti hai."
+  },
+  {
+   "type": "p",
+   "text": "Hawa (wind) patang ko upar le jaati hai."
+  },
+  {
+   "type": "p",
+   "text": "Bachche chhat par patang udate hain - aanand."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: khel, hawa aur aakash."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Shabd",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "Patang",
+     "kite"
+    ],
+    [
+     "Dori",
+     "string"
+    ],
+    [
+     "Hawa",
+     "wind"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Patang kaise udti hai?",
+    "Patang ko kaun rokta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Kite drawing",
+   "text": "Ek patang banao aur rang bharo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "patang",
+    "dori",
+    "hawa",
+    "aakash"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Kavita/kahani ka vishay?",
+       "options": [
+        "aanand",
+        "bura",
+        "kuch nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is paath me kya seekha?",
+       "options": [
+        "achhi baat",
+        "gussa",
+        "paisa"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Nam likh kar likho.",
+       "a": "Apne shabdon me likho: Patang (kite) aasman me udti hai. Dori (string) se patang control me rehti hai."
+      },
+      {
+       "q": "Ek vaakya apne shabdon me likho.",
+       "a": "Apne shabdon me likho: Patang (kite) aasman me udti hai. Dori (string) se patang control me rehti hai."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 2 line me likho.",
+       "a": "Saar: Patang (kite) aasman me udti hai. Dori (string) se patang control me rehti hai."
+      },
+      {
+       "q": "Ek chitr banao aur likho.",
+       "a": "Kalpana se likho - apna naya vichaar jodo."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne ghar me is tarah ki cheez dikhao.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: aakash me dikhne wali cheezein likho."
+  }
+ ]
+}

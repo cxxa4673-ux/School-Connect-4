@@ -1,0 +1,188 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 9",
+  "subject": "Mathematics",
+  "chapterNo": 9,
+  "chapterTitle": "Quadrilaterals and Their Properties",
+  "level": "senior"
+ },
+ "chapterNo": 9,
+ "chapterTitle": "Quadrilaterals and Their Properties",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Char bhujaon wali band aakriti - quadrilateral aur uske khaas roop."
+  },
+  {
+   "type": "p",
+   "text": "Quadrilateral ke char bhuja, char shirsh (vertices) aur char kon hote hain; konon ka jod 360 degree."
+  },
+  {
+   "type": "p",
+   "text": "Samantar chaturbhuj (parallelogram): sammukh bhujayein barabar aur samantar."
+  },
+  {
+   "type": "p",
+   "text": "Aayat (rectangle): char samkon; varg (square): char samkon + char barabar bhujayein."
+  },
+  {
+   "type": "p",
+   "text": "Samasan chaturbhuj (rhombus): char barabar bhujayein; samantar bhujaon ka jod 180 degree."
+  },
+  {
+   "type": "p",
+   "text": "Trapiziyam: ek jodi samantar bhujayein; samdwandwa (kite) me do jodi barabar bhujayein."
+  },
+  {
+   "type": "p",
+   "text": "Diagonal ke gun: samantar chaturbhuj ke diagonal ek doosre ko samdvibhajit karte hain."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: tiling, frame banana, nakshe me khet ka area nikaalna."
+  },
+  {
+   "type": "h2",
+   "text": "Solved example"
+  },
+  {
+   "type": "box",
+   "kind": "question",
+   "title": "Ek samantar chaturbhuj me ek kon 70 degree hai - baaki kon nikaalo.",
+   "text": "Sammukh kon barabar: 70, 70. Baaki do = (360 - 140)/2 = 110 degree each."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Aakriti",
+    "Vishesh",
+    "Diagonal"
+   ],
+   "rows": [
+    [
+     "Parallelogram",
+     "sammukh bhuja saman",
+     "samdvibhajit"
+    ],
+    [
+     "Rhombus",
+     "char bhuja saman",
+     "samkon par milte"
+    ],
+    [
+     "Rectangle",
+     "char samkon",
+     "barabar"
+    ],
+    [
+     "Square",
+     "sab saman",
+     "barabar + samkon"
+    ]
+   ],
+   "widths": [
+    150,
+    200,
+    133
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Quadrilateral ke konon ka jod?",
+    "Rhombus aur square me farak?",
+    "Trapiziyam ki vishesh pehchaan?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Shape hunt",
+   "text": "Ghar me 5 chaturbhuj aakritiyan dhoondo aur unka naam likho (kitabein, darwaza, tile)."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "quadrilateral",
+    "parallelogram",
+    "rhombus",
+    "trapezium",
+    "diagonal"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Quadrilateral ke konon ka jod?",
+       "options": [
+        "360",
+        "180",
+        "270"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Kis chaturbhuj ke char kon samkon?",
+       "options": [
+        "rectangle",
+        "rhombus",
+        "kite"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Jiski ek jodi samantar ho?",
+       "options": [
+        "trapezium",
+        "square",
+        "rectangle"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Square aur rhombus me ek samanta likho.",
+       "a": "Dono me char bhujayein barabar."
+      },
+      {
+       "q": "Parallelogram ke sammukh kon kaisa hota hai?",
+       "a": "Barabar."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Samantar chaturbhuj ke do kon 110 aur 70 hain - baaki nikaalo.",
+       "a": "110 aur 70 (sammukh barabar)."
+      },
+      {
+       "q": "Square ko rectangle aur rhombus dono kyun kehte hain?",
+       "a": "Char samkon (rectangle) aur char barabar bhujayein (rhombus)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Aakriti ka naam dekh kar gun yaad karo - formula khud ban jayega."
+  }
+ ]
+}

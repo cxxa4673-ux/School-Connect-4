@@ -1,0 +1,143 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 4",
+  "subject": "English",
+  "chapterNo": 3,
+  "chapterTitle": "Noses",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Noses",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Soonghne wali naak - sabse anokhi cheez!"
+  },
+  {
+   "type": "p",
+   "text": "I know a busy little nose"
+  },
+  {
+   "type": "p",
+   "text": "that never stops and always goes."
+  },
+  {
+   "type": "p",
+   "text": "It sniffs the dal, it sniffs the rose,"
+  },
+  {
+   "type": "p",
+   "text": "it knows the smell of drying clothes."
+  },
+  {
+   "type": "p",
+   "text": "A nose for flowers, a nose for rain,"
+  },
+  {
+   "type": "p",
+   "text": "a nose to smell the coming train."
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "sniff - soonghna",
+    "rose - gulab",
+    "always - hamesha",
+    "train - railgaadi"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Naak ka kaam kya hai?",
+    "Kaun-kaun si cheezein soongh kar tum pehchaante ho?",
+    "Naak na hoti to kya mushkil hoti?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Smell test",
+   "text": "Aankh band karke 5 cheezein soongho (sabun, nimbu, phudina, mitti, phool) aur pehchaano."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "nose",
+    "smell",
+    "sniff",
+    "flower"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "The nose in the poem is ___",
+       "options": [
+        "busy",
+        "lazy",
+        "sleepy"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "It can smell the ___",
+       "options": [
+        "rose",
+        "stone",
+        "song"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "With a nose we can ___",
+       "options": [
+        "smell",
+        "see",
+        "hear"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Name two things the nose smells.",
+       "a": "Dal and rose / rain and clothes."
+      },
+      {
+       "q": "Which sense organ is the nose?",
+       "a": "The organ of smell."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Write about one smell you like and one you do not like. 3 lines.",
+       "a": "Apne shabdon me likho: I know a busy little nose that never stops and always goes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Naak saaf rakho - rumal se saaf karo."
+  }
+ ]
+}

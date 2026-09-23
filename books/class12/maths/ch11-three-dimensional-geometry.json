@@ -1,0 +1,207 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 11,
+  "chapterTitle": "Three Dimensional Geometry",
+  "level": "senior"
+ },
+ "chapterNo": 11,
+ "chapterTitle": "Three Dimensional Geometry",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Three Dimensional Geometry - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "p",
+   "text": "Bindu ke nirdeshank (coordinates): (x, y, z)."
+  },
+  {
+   "type": "p",
+   "text": "Do binduon ke beech doori = sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2)."
+  },
+  {
+   "type": "p",
+   "text": "Rekha ki disha-kosain aur samikaran: (x-x1)/a = (y-y1)/b = (z-z1)/c."
+  },
+  {
+   "type": "p",
+   "text": "Do rekhayein: samantar, lambavat ya pratichchhedi."
+  },
+  {
+   "type": "p",
+   "text": "Samaanantar (plane) ka samikaran: ax + by + cz = d."
+  },
+  {
+   "type": "p",
+   "text": "Plane ka abhilamb (normal) vector (a, b, c)."
+  },
+  {
+   "type": "p",
+   "text": "Do samtalon ke beech ka kon aur doori."
+  },
+  {
+   "type": "p",
+   "text": "Rekha aur samtal ke beech ka kon."
+  },
+  {
+   "type": "p",
+   "text": "Bindu se samtal ki doori = |ax1 + by1 + cz1 - d| / sqrt(a^2 + b^2 + c^2)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra"
+   ],
+   "rows": [
+    [
+     "Rekha",
+     "(x-x1)/a = (y-y1)/b"
+    ],
+    [
+     "Plane",
+     "ax + by + cz = d"
+    ],
+    [
+     "Doori",
+     "|ax1+by1+cz1-d|/|n|"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Rekha ka samikaran likho.",
+    "Plane ka normal kya hai?",
+    "Bindu se samtal ki doori ka sutra?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Room coordinates",
+   "text": "Apne kamre ke ek kone ko origin maan kar 3 cheezon ke coordinates likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "three dimensional geometry"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "Rekha ka samikaran?",
+       "options": [
+        "(x-x1)/a = (y-y1)/b",
+        "x + y = z",
+        "ax + by = c"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Plane ka normal?",
+       "options": [
+        "(a,b,c)",
+        "(x,y,z)",
+        "(0,0,0)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Do rekhayein lambavat jab?",
+       "options": [
+        "a1a2 + b1b2 + c1c2 = 0",
+        "= 1",
+        "cross = 0"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Doori ka sutra?",
+       "options": [
+        "|ax1+by1+cz1-d|/|n|",
+        "ax1+by1",
+        "|n|"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Origin se plane ki doori?",
+       "options": [
+        "|d|/|n|",
+        "d",
+        "0"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Direction ratios kya hain?",
+       "a": "Rekha ki disha ke numbers."
+      },
+      {
+       "q": "Samantar rekhayein ka test.",
+       "a": "Direction ratios anupat me."
+      },
+      {
+       "q": "Samtal aur rekh ka kon kaise?",
+       "a": "sin theta = |a.l + b.m + c.n|/..."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "(1,2,3) aur (4,6,9) ke beech doori nikaalo.",
+       "a": "sqrt(9+16+36) = sqrt61."
+      },
+      {
+       "q": "Rekha (x-1)/2 = (y+2)/3 = z/4 aur plane 2x + 3y + 4z = 5 samantar hain?",
+       "a": "Haan, direction = normal."
+      },
+      {
+       "q": "Bindu (1,1,1) se plane x + y + z = 6 ki doori nikaalo.",
+       "a": "|3-6|/sqrt3 = sqrt3."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne kamre ke corner ka (x, y, z) soch kar likho (5 line).",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: rekhayein aur samtal - samikaran aur kon ke sawaal aate hain."
+  }
+ ]
+}

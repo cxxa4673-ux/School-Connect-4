@@ -1,0 +1,216 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 11",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "Permutations and Combinations",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Permutations and Combinations",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Permutations and Combinations - concept, formula aur solved examples ke saath."
+  },
+  {
+   "type": "p",
+   "text": "Ganit (counting) ka mool siddhant: agar ek kaam m tareeke se aur doosra n se ho to dono m x n se."
+  },
+  {
+   "type": "p",
+   "text": "Kram-vinyas (permutation) me kram (order) mayne rakhta hai; samooh-chayan (combination) me nahi."
+  },
+  {
+   "type": "p",
+   "text": "Permutation: nPr = n! / (n - r)!; Combination: nCr = n! / (r! (n - r)!)."
+  },
+  {
+   "type": "p",
+   "text": "n! = n x (n - 1) x ... x 1; 0! = 1."
+  },
+  {
+   "type": "p",
+   "text": "nCr = nC(n - r) - samanta ka gun."
+  },
+  {
+   "type": "p",
+   "text": "nPr = nCr x r! - dono ka sambandh."
+  },
+  {
+   "type": "p",
+   "text": "Ek jaise (identical) vastuon ke permutation me n! / (p! q!) wala niyam."
+  },
+  {
+   "type": "p",
+   "text": "Vartul (circular) permutation: (n - 1)!."
+  },
+  {
+   "type": "p",
+   "text": "Do ghatnayein nirbhar (dependent) ho to ganit kam ho jaati hai."
+  },
+  {
+   "type": "p",
+   "text": "Upyog: seat arrangement, team chunna, password banana, lottery aur cricket team selection."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Rashi",
+    "Sutra",
+    "Kram"
+   ],
+   "rows": [
+    [
+     "nPr",
+     "n!/(n-r)!",
+     "mayne rakhta hai"
+    ],
+    [
+     "nCr",
+     "n!/(r!(n-r)!)",
+     "mayne nahi rakhta"
+    ],
+    [
+     "nPr",
+     "nCr x r!",
+     "sambandh"
+    ]
+   ],
+   "widths": [
+    150,
+    210,
+    143
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Permutation aur combination me farak likho.",
+    "0! kitna hota hai?",
+    "nCr = nC(n-r) kyun?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Seating puzzle",
+   "text": "Apne 5 doston ke beech 3 keejian (keys) kitne tareeke se baant sakte ho? Nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "permutations and combinations"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "5P2 = ?",
+       "options": [
+        "20",
+        "10",
+        "25"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "5C2 = ?",
+       "options": [
+        "10",
+        "20",
+        "15"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "0! = ?",
+       "options": [
+        "1",
+        "0",
+        "infinite"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Circular permutation ka sutra?",
+       "options": [
+        "(n-1)!",
+        "n!",
+        "n!/2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "ORDER mayne rakhta hai kis me?",
+       "options": [
+        "permutation",
+        "combination",
+        "dono nahi"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "nCr ka sutra likho.",
+       "a": "n!/(r!(n-r)!)."
+      },
+      {
+       "q": "Kitne tareeke se 3 kitaabein shelf par saja sakte hain?",
+       "a": "3! = 6."
+      },
+      {
+       "q": "4 log ke samooh se 2 chunne ke tareeke?",
+       "a": "4C2 = 6."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Ek team me 11 khiladi hain - captain aur vice-captain kitne tareeke se chun sakte hain?",
+       "a": "11P2 = 110."
+      },
+      {
+       "q": "8 logon me se 3 ki committee kitne tareeke se banegi?",
+       "a": "8C3 = 56."
+      },
+      {
+       "q": "5 swar (vowels) aur 4 vyanjan se 4 akshar ke kitne shabd? (swar 2)",
+       "a": "5C2 x 4C2 x 4! = 1440."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Apne naam ke aksharon ke kitne permutation ban sakte hain?",
+       "a": "Apne shabdon me likho: Ganit (counting) ka mool siddhant: agar ek kaam m tareeke se aur doosra n se ho to dono m x n se. Kram-vinyas (permutation) me kram (order) mayne rakhta hai; samooh-chayan (combination) me nahi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: nPr, nCr ke sutra aur \"order mayne rakhta hai ya nahi\" - yeh faisla karo pehle."
+  }
+ ]
+}

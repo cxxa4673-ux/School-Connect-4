@@ -1,0 +1,211 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 12",
+  "subject": "Mathematics",
+  "chapterNo": 7,
+  "chapterTitle": "Integrals",
+  "level": "senior"
+ },
+ "chapterNo": 7,
+ "chapterTitle": "Integrals",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Integrals - board pattern: formula + method + solved example."
+  },
+  {
+   "type": "p",
+   "text": "Sammelan (integration) - derivative ka ulata; ant-bhedak (antiderivative)."
+  },
+  {
+   "type": "p",
+   "text": "Pratisthapan (substitution) vidhi - u = g(x) rakh kar hum."
+  },
+  {
+   "type": "p",
+   "text": "Khandash (integration by parts): uv - integral u' v dx (ILATE niyam)."
+  },
+  {
+   "type": "p",
+   "text": "Aanshik bhinna (partial fractions) - rational falan ke liye."
+  },
+  {
+   "type": "p",
+   "text": "Khaas (special) integrals: 1/(a^2 + x^2), 1/sqrt(a^2 - x^2), aur unke roop."
+  },
+  {
+   "type": "p",
+   "text": "Nishchit sammelan (definite integral) - a se b tak; kshetrafal ke roop me."
+  },
+  {
+   "type": "p",
+   "text": "Nishchit sammelan ke gun: samuchay badalna, jod ke hisse."
+  },
+  {
+   "type": "p",
+   "text": "Gun ka prayog: even/odd falan ke liye sammelan aasaasan."
+  },
+  {
+   "type": "p",
+   "text": "Nishchit sammelan ko limit of sum se nikaalna (thoda mushkil)."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Falan",
+    "Sammelan"
+   ],
+   "rows": [
+    [
+     "x^n",
+     "x^(n+1)/(n+1) + C"
+    ],
+    [
+     "1/x",
+     "ln|x| + C"
+    ],
+    [
+     "e^x",
+     "e^x + C"
+    ],
+    [
+     "sin x",
+     "-cos x + C"
+    ]
+   ],
+   "widths": [
+    170,
+    313
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Integration by parts ka sutra?",
+    "ILATE kya hai?",
+    "Nishchit sammelan ka matlab?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Area idea",
+   "text": "Graph paper par y = x banao aur 0 se 2 tak kee area ginti se nikaalo."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "integrals"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "x^n ka sammelan?",
+       "options": [
+        "x^(n+1)/(n+1)",
+        "nx^(n-1)",
+        "x^n/n"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "1/x ka sammelan?",
+       "options": [
+        "ln|x|",
+        "x",
+        "1/x^2"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "By parts me?",
+       "options": [
+        "uv - int u' v",
+        "uv + int u'v",
+        "uv"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "e^x ka sammelan?",
+       "options": [
+        "e^x",
+        "xe^x",
+        "e^x/x"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nishchit sammelan kya deta hai?",
+       "options": [
+        "sankhya",
+        "falan",
+        "graph"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "ILATE ka matlab likho.",
+       "a": "Inverse, Log, Algebraic, Trig, Exponential - order."
+      },
+      {
+       "q": "Nishchit sammelan ka kshetrafal se sambandh.",
+       "a": "Curve ke neeche ka area."
+      },
+      {
+       "q": "+ C kyun likhte hain?",
+       "a": "Kyunki infinitely many antiderivatives hote hain."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Integral (2x + 3) dx nikaalo.",
+       "a": "x^2 + 3x + C."
+      },
+      {
+       "q": "Integral x e^x dx nikaalo.",
+       "a": "e^x (x - 1) + C."
+      },
+      {
+       "q": "Integral 0 se pi/2 sin x dx nikaalo.",
+       "a": "1."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Ek curve ke neeche ka area graph par dikhao - 4 line.",
+       "a": "Kaaran ke saath likho - 2-3 bindu do."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Board tip: substitution, by parts aur partial fractions - teenon ke sawaal pakke."
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 6",
+  "subject": "Sanskrit",
+  "chapterNo": 14,
+  "chapterTitle": "Maghavasya Priyam Angam (Sangya)",
+  "level": "middle"
+ },
+ "chapterNo": 14,
+ "chapterTitle": "Maghavasya Priyam Angam (Sangya)",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Maghavasya Priyam Angam (Sangya) - shabd-arth, vakya aur abhyas."
+  },
+  {
+   "type": "p",
+   "text": "Sangya (noun) aur uska roop paath me."
+  },
+  {
+   "type": "p",
+   "text": "Maghava (Indra) ka priya ang - paath ka vishay."
+  },
+  {
+   "type": "p",
+   "text": "Sangya ke saath ling aur vachan."
+  },
+  {
+   "type": "p",
+   "text": "Ek vachan - ek vyakti; bahu vachan - anek."
+  },
+  {
+   "type": "p",
+   "text": "Sangya aur sarvanam ka farak samjho."
+  },
+  {
+   "type": "p",
+   "text": "Vishay: vyakaran - sangya aur vachan."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Sanskrit",
+    "Arth"
+   ],
+   "rows": [
+    [
+     "sangya",
+     "naam"
+    ],
+    [
+     "vachan",
+     "number"
+    ],
+    [
+     "priyam",
+     "priya"
+    ],
+    [
+     "angam",
+     "ang"
+    ]
+   ],
+   "widths": [
+    150,
+    333
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "Sangya kya hai?",
+    "Vachan kitne prakar?",
+    "Ek sangya shabd likho?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Noun list",
+   "text": "10 sangya shabd Sanskrit me likho."
+  },
+  {
+   "type": "keywords",
+   "title": "Naye shabd",
+   "items": [
+    "sangya",
+    "vachan",
+    "ling",
+    "angam"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "sangya ka matlab kya hai?",
+       "options": [
+        "sangya - naam",
+        "galat",
+        "pata nahi"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Vakya me karta (subject) kaun hota hai?",
+       "options": [
+        "Sangya (noun) aur uska roop paath me",
+        "kriya",
+        "karm"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    {
+     "name": "B. Chhote jawab",
+     "items": [
+      {
+       "q": "Ek shabd ka arth likho.",
+       "a": "Apne shabdon me likho: Sangya (noun) aur uska roop paath me. Maghava (Indra) ka priya ang - paath ka vishay."
+      },
+      {
+       "q": "Ek vakya Sanskrit me likho.",
+       "a": "Apne shabdon me likho: Sangya (noun) aur uska roop paath me. Maghava (Indra) ka priya ang - paath ka vishay."
+      }
+     ]
+    },
+    {
+     "name": "C. Thode bade jawab",
+     "items": [
+      {
+       "q": "Paath ka saar 5 line me likho.",
+       "a": "Saar: Sangya (noun) aur uska roop paath me. Maghava (Indra) ka priya ang - paath ka vishay."
+      },
+      {
+       "q": "5 shabd arth ke saath likho.",
+       "a": "Apne shabdon me likho: Sangya (noun) aur uska roop paath me. Maghava (Indra) ka priya ang - paath ka vishay."
+      }
+     ]
+    },
+    {
+     "name": "D. Sochne wale sawaal",
+     "items": [
+      {
+       "q": "Paath ko zor se padho aur rikord karo.",
+       "a": "Apne anubhav ke anusaar likho - ek udaharan ke saath."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Abhyas tip: 10 sangya shabd likho - vachan ke saath."
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "book": {
+  "series": "School-Connect Books",
+  "classLabel": "Class 1",
+  "subject": "Mathematics",
+  "chapterNo": 3,
+  "chapterTitle": "Addition",
+  "level": "primary"
+ },
+ "chapterNo": 3,
+ "chapterTitle": "Addition",
+ "blocks": [
+  {
+   "type": "lead",
+   "text": "Ramu ke paas 2 aam the, Sita ne 1 aur diya. Ab kitne? Isko jodna kehte hain - addition."
+  },
+  {
+   "type": "p",
+   "text": "Jab hum do cheezon ko milate hain to jod (+) karte hain. Jaise 2 + 1 = 3. Jodne par cheezein badh jaati hain."
+  },
+  {
+   "type": "objects",
+   "shape": "mango",
+   "count": 2,
+   "caption": "Pehle 2 aam the..."
+  },
+  {
+   "type": "objects",
+   "shape": "mango",
+   "count": 1,
+   "caption": "...ab 1 aur aaya. Kul kitne? 2 + 1 = 3"
+  },
+  {
+   "type": "numberline",
+   "from": 0,
+   "to": 10,
+   "step": 1,
+   "caption": "Number line par jodna: 2 se shuru karo, 1 kadam aage badho - 3 par pahunch gaye!"
+  },
+  {
+   "type": "h2",
+   "text": "Jod ke kuch aur sawaal"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "3 + 2 = 5 (teen aur do, kul paanch)",
+    "4 + 4 = 8 (chaar aur chaar, kul aath)",
+    "5 + 0 = 5 (zero jodne se kuch nahi badalta)"
+   ]
+  },
+  {
+   "type": "qbox",
+   "title": "Socho aur batao",
+   "items": [
+    "2 + 3 kitna hota hai? Number line par dikhao.",
+    "Agar 5 me 1 aur jodein to kitna banega?",
+    "Zero jodne par number kyun wahi rehta hai?"
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "activity",
+   "title": "Dandi se jodna",
+   "text": "Apni pencil ke 3 dande lein, phir 2 aur rakhein. Ab sab ko gino. Tumne 3 + 2 kiya!"
+  },
+  {
+   "type": "keywords",
+   "items": [
+    "jod (addition)",
+    "+ ka chinh",
+    "kul (total)",
+    "badhna (more)"
+   ]
+  },
+  {
+   "type": "exercise",
+   "title": "Abhyas",
+   "sections": [
+    {
+     "name": "A. Sahi option chuno",
+     "type": "mcq",
+     "items": [
+      {
+       "q": "2 + 3 = ?",
+       "options": [
+        "4",
+        "5",
+        "6"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "4 + 1 = ?",
+       "options": [
+        "5",
+        "3",
+        "6"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "5 + 0 = ?",
+       "options": [
+        "0",
+        "5",
+        "6"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "name": "B. Jod karo",
+     "items": [
+      {
+       "q": "1 + 2 = ___",
+       "a": "3"
+      },
+      {
+       "q": "3 + 3 = ___",
+       "a": "6"
+      },
+      {
+       "q": "4 + 2 = ___",
+       "a": "6"
+      },
+      {
+       "q": "2 + 2 = ___",
+       "a": "4"
+      },
+      {
+       "q": "6 + 1 = ___",
+       "a": "7"
+      }
+     ]
+    },
+    {
+     "name": "C. Kahani wale sawaal",
+     "items": [
+      {
+       "q": "Ek ped par 3 chidiyaan thi. 2 aur aayi. Ab kitni chidiyaan hain?",
+       "a": "3 + 2 = 5 chidiyaan."
+      },
+      {
+       "q": "Tumhare paas 4 toffee hain. Mummy ne 1 aur di. Ab kitni hain?",
+       "a": "4 + 1 = 5 toffee."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "kind": "remember",
+   "title": "Yaad rakho",
+   "text": "Jodne par jawaab bada hota hai. Jodne ke liye number line par aage kadam badhao."
+  }
+ ]
+}
