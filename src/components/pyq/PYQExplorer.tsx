@@ -414,7 +414,7 @@ export const PYQExplorer: React.FC = () => {
 
   /* ------------------------------------------------------------ home */
   return (
-    <div className="space-y-5 max-w-7xl mx-auto pb-10">
+    <div className="space-y-4 max-w-7xl mx-auto pb-8">
       <PrepSyncNotice />
 
       {/* Honest first-use notice: the live bank is empty, so everything below
@@ -422,7 +422,7 @@ export const PYQExplorer: React.FC = () => {
       {questions.length === 0 && (
         <div
           role="status"
-          className="p-4 rounded-xl border border-blue-500/40 bg-blue-950/40 text-sm text-blue-200 space-y-1"
+          className="p-3 rounded-xl border border-blue-500/40 bg-blue-950/40 text-sm text-blue-200 space-y-1"
         >
           <p className="font-bold text-white">No questions available yet</p>
           <p className="text-xs text-slate-300">
@@ -438,7 +438,7 @@ export const PYQExplorer: React.FC = () => {
       )}
 
       {/* header */}
-      <div className="p-4 sm:p-5 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-3">
+      <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-2">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
@@ -523,7 +523,7 @@ export const PYQExplorer: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22 }}
-            className="space-y-6"
+            className="space-y-3"
           >
             {/* subject cards */}
             <section aria-label="Subjects" className="space-y-3">
@@ -538,7 +538,7 @@ export const PYQExplorer: React.FC = () => {
                           : 'border-slate-800 hover:border-blue-500/40'
                       }`}
                     >
-                      <div className="p-4 flex items-start justify-between gap-2">
+                      <div className="p-3 flex items-start justify-between gap-2">
                         <div className="flex items-start gap-3 min-w-0">
                           <span
                             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${subjectAccent[card.subject].chip}`}
@@ -670,9 +670,9 @@ export const PYQExplorer: React.FC = () => {
             {/* create your perfect test */}
             <section
               aria-label="Create your perfect test"
-              className="p-5 rounded-2xl border border-blue-500/30 bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950 shadow-lg"
+              className="p-3.5 rounded-xl border border-blue-500/30 bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950 shadow-lg"
             >
-              <div className="flex flex-col lg:flex-row gap-5 lg:items-center">
+              <div className="flex flex-col lg:flex-row gap-3 lg:items-center">
                 <div className="flex-1 space-y-3">
                   <h2 className="text-base font-bold text-white">
                     Create your perfect test
@@ -715,7 +715,7 @@ export const PYQExplorer: React.FC = () => {
             </section>
 
             {/* papers by year */}
-            <section aria-label="Papers by year" className="space-y-5">
+            <section aria-label="Papers by year" className="space-y-3">
               {yearSections.map((section) => (
                 <div key={section.year} className="space-y-3">
                   <div className="flex items-center gap-2.5">
@@ -794,7 +794,7 @@ export const PYQExplorer: React.FC = () => {
             {/* search + year select */}
             <div
               ref={streamRef}
-              className="p-4 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-3 scroll-mt-14"
+              className="p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-2 scroll-mt-14"
             >
               <div className="flex flex-col lg:flex-row gap-2">
                 <div className="relative flex-1">
@@ -857,7 +857,7 @@ export const PYQExplorer: React.FC = () => {
                     transition={{ duration: 0.18 }}
                     className="overflow-hidden"
                   >
-                    <div className="grid sm:grid-cols-2 gap-2 pt-1">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
                       <label className="text-xs text-slate-400">
                         Chapter
                         <select
@@ -991,7 +991,7 @@ export const PYQExplorer: React.FC = () => {
                 </p>
               </div>
             )}
-            <div className="space-y-4">
+            <div className="space-y-3">
               {filteredQuestions
                 .slice((safePage - 1) * 20, safePage * 20)
                 .map((q, idx) => (
@@ -1050,7 +1050,7 @@ export const PYQExplorer: React.FC = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 6 }}
               transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-              className="relative w-full max-w-md max-h-[85vh] overflow-y-auto custom-scrollbar rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-xl space-y-3"
+              className="relative w-full max-w-md max-h-[85vh] overflow-y-auto custom-scrollbar rounded-2xl border border-slate-700 bg-slate-900 p-4 shadow-xl space-y-2.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-sm font-bold text-white flex items-center gap-2">
@@ -1179,7 +1179,7 @@ export const PYQExplorer: React.FC = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 8 }}
               transition={{ type: 'spring', stiffness: 300, damping: 26 }}
-              className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto custom-scrollbar rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-xl"
+              className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto custom-scrollbar rounded-2xl border border-slate-700 bg-slate-900 p-4 shadow-xl"
             >
               <div className="flex items-center justify-between gap-2 mb-3">
                 <h2 className="text-sm font-bold text-white">

@@ -190,7 +190,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
   };
 
   return (
-    <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-4 hover:border-slate-700 transition">
+    <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-2.5 hover:border-slate-700 transition">
       {/* Question Metadata Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
         <div className="flex flex-wrap items-center gap-2">
@@ -401,7 +401,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
 
       {/* Solution & AI Explanation Box */}
       {showExp && (
-        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3 text-xs text-slate-300 animate-fadeIn">
+        <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs text-slate-300 animate-fadeIn">
           <div className="flex items-center justify-between border-b border-slate-800 pb-2">
             <span className="font-bold text-white uppercase tracking-wide flex items-center gap-1.5">
               <BookOpen className="w-3.5 h-3.5 text-blue-400" />

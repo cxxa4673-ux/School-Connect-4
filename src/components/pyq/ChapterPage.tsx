@@ -65,7 +65,7 @@ const tabBtn = (active: boolean) =>
 const tile =
   'rounded-lg border p-2 flex items-center gap-2';
 const radioCard = (selected: boolean) =>
-  `w-full text-left p-3.5 rounded-xl border transition flex items-center gap-3 ${
+  `w-full text-left p-3 rounded-xl border transition flex items-center gap-3 ${
     selected
       ? 'border-blue-500 bg-blue-950/40'
       : 'border-slate-700 bg-slate-900 hover:border-slate-600'
@@ -774,7 +774,7 @@ export const ChapterPage: React.FC<{
 
           {tab === 'mistakes' &&
             (mistakes.length === 0 ? (
-              <div className="p-10 rounded-xl border border-slate-800 bg-slate-900 text-center space-y-2">
+              <div className="p-6 rounded-xl border border-slate-800 bg-slate-900 text-center space-y-2">
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/30">
                   <Trophy
                     className="w-5 h-5 text-emerald-300"
@@ -800,7 +800,7 @@ export const ChapterPage: React.FC<{
 
           {tab === 'topics' && (
             <div className="space-y-3">
-              <div className="p-4 rounded-xl border border-slate-800 bg-slate-900 space-y-2.5">
+              <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-2.5">
                 <p className="text-xs font-bold uppercase tracking-wider text-blue-400">
                   Topics <span className="text-slate-400">{topicRows.length}</span>
                 </p>
@@ -876,7 +876,7 @@ export const ChapterPage: React.FC<{
                 })}
               </div>
               {activeTopic && (
-                <div className="p-4 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
+                <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
                   <h2 className="text-sm font-bold text-white">
                     {activeTopic.name}
                   </h2>
@@ -922,7 +922,7 @@ export const ChapterPage: React.FC<{
 
           {tab === 'mustdo' && (
             <div className="space-y-3">
-              <div className="p-4 rounded-xl border border-slate-800 bg-slate-900 space-y-2.5">
+              <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-2.5">
                 <p className="text-xs font-bold uppercase tracking-wider text-blue-400">
                   Must Do Qs{' '}
                   <span className="text-slate-400">
@@ -1000,7 +1000,7 @@ export const ChapterPage: React.FC<{
                 })}
               </div>
               {activeSet && (
-                <div className="p-4 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
+                <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
                   <h2 className="text-sm font-bold text-white">
                     {activeSet[0]} Important Questions
                   </h2>
@@ -1035,7 +1035,7 @@ export const ChapterPage: React.FC<{
           )}
 
           {tab === 'analytics' && (
-            <div className="p-4 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
+            <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-300">
                   <BarChart3 className="w-4 h-4" aria-hidden="true" />
@@ -1121,7 +1121,7 @@ export const ChapterPage: React.FC<{
 
           {tab === 'more' && (
             <div className="space-y-3">
-              <div className="p-4 rounded-xl border border-slate-800 bg-slate-900 space-y-2">
+              <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-2">
                 <p className="text-xs font-bold uppercase tracking-wider text-blue-400">
                   More
                 </p>
@@ -1200,7 +1200,7 @@ export const ChapterPage: React.FC<{
 
               {moreRow === 'bookmarks' && (
                 <div className="space-y-2.5">
-                  <div className="p-4 rounded-xl border border-slate-800 bg-slate-900 flex flex-wrap items-center gap-2">
+                  <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 flex flex-wrap items-center gap-2">
                     <Bookmark
                       className="w-4 h-4 text-blue-400"
                       aria-hidden="true"
@@ -1231,7 +1231,7 @@ export const ChapterPage: React.FC<{
                   {bookmarkedQs.map((q, i) => (
                     <div
                       key={q.id}
-                      className="p-4 rounded-xl border border-slate-800 bg-slate-900 space-y-2"
+                      className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-2"
                     >
                       <div className="flex items-start gap-3">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-blue-300">
@@ -1274,7 +1274,7 @@ export const ChapterPage: React.FC<{
               )}
 
               {moreRow === 'notes' && (
-                <div className="p-4 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
+                <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
                   <p className="text-sm font-bold text-white">Special Notes</p>
                   {noteRows.map((r) => {
                     const qid = r.id.split(':').pop() || '';
@@ -1357,7 +1357,7 @@ export const ChapterPage: React.FC<{
               )}
 
               {moreRow === 'stats' && (
-                <div className="p-4 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
+                <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
                   <p className="text-sm font-bold text-white">Statistics</p>
                   <div className="flex flex-wrap gap-2 text-[11px]">
                     <span className="rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-slate-300">
@@ -1428,7 +1428,7 @@ export const ChapterPage: React.FC<{
               transition={{ type: 'spring', stiffness: 320, damping: 32 }}
               className="relative ml-auto w-full max-w-md h-full bg-slate-950 border-l border-slate-700 flex flex-col"
             >
-              <div className="flex items-center gap-3 p-4 border-b border-slate-800">
+              <div className="flex items-center gap-3 px-3 py-2.5 border-b border-slate-800">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
                   <Filter className="w-4 h-4" aria-hidden="true" />
                 </span>
@@ -1446,7 +1446,7 @@ export const ChapterPage: React.FC<{
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
-              <div className="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-3">
+              <div className="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-2.5">
                 <SheetSection
                   title="Question Types"
                   icon={<List className="w-4 h-4" aria-hidden="true" />}
@@ -1535,7 +1535,7 @@ export const ChapterPage: React.FC<{
                   </div>
                 </div>
               </div>
-              <div className="p-4 border-t border-slate-800 flex items-center gap-2">
+              <div className="px-3 py-2.5 border-t border-slate-800 flex items-center gap-2">
                 <button
                   onClick={() => setDraft(EMPTY_FILTERS)}
                   className="flex-1 flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2.5 text-xs font-semibold text-slate-300 hover:border-slate-600 transition"
@@ -1581,7 +1581,7 @@ export const ChapterPage: React.FC<{
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
               className="relative w-full max-w-lg max-h-[88vh] overflow-y-auto custom-scrollbar rounded-t-2xl sm:rounded-2xl border border-slate-700 bg-slate-900"
             >
-              <div className="sticky top-0 z-10 flex items-center gap-3 p-4 border-b border-slate-800 bg-slate-900">
+              <div className="sticky top-0 z-10 flex items-center gap-3 px-3 py-2.5 border-b border-slate-800 bg-slate-900">
                 <button
                   onClick={() => setSessionOpen(false)}
                   className="p-2 rounded-lg text-slate-400 hover:text-white transition"
@@ -1601,7 +1601,7 @@ export const ChapterPage: React.FC<{
                   Practice Mode
                 </span>
               </div>
-              <div className="p-4 space-y-4">
+              <div className="p-3 space-y-3">
                 <div className="space-y-2">
                   <p className="flex items-center gap-1.5 text-sm font-bold text-white">
                     <ArrowDown
@@ -1726,7 +1726,7 @@ export const ChapterPage: React.FC<{
                   </p>
                 )}
               </div>
-              <div className="sticky bottom-0 p-4 border-t border-slate-800 bg-slate-900">
+              <div className="sticky bottom-0 px-3 py-2.5 border-t border-slate-800 bg-slate-900">
                 <button
                   onClick={confirmSession}
                   disabled={!ordered.length}

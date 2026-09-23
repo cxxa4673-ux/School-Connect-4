@@ -151,7 +151,7 @@ export const SubjectPage: React.FC<{
   const seriesEmpty = series.every((s) => s.count === 0);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {/* top tabs — centered like ExamGoal */}
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
         <button
@@ -361,7 +361,7 @@ export const SubjectPage: React.FC<{
             transition={{ duration: 0.18 }}
             className="space-y-3"
           >
-            <div className="p-4 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
+            <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-3">
               <div className="flex items-center gap-2">
                 <BarChart3 className="w-4 h-4 text-blue-400" aria-hidden="true" />
                 <h2 className="text-sm font-bold text-white">
