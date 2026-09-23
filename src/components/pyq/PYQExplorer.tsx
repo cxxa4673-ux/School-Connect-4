@@ -681,11 +681,11 @@ export const PYQExplorer: React.FC = () => {
                     Build a personalized practice session, exactly the way you
                     want.
                   </p>
-                  <div className="grid sm:grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                     {builderFeatures.map((f) => (
                       <div
                         key={f.title}
-                        className="flex items-start gap-2.5 rounded-lg border border-slate-700/70 bg-slate-900/60 p-2.5"
+                        className="flex items-start gap-2 rounded-lg border border-slate-700/70 bg-slate-900/60 p-2"
                       >
                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-blue-500/30 bg-blue-500/10 text-blue-300">
                           {f.icon}
