@@ -136,9 +136,6 @@ export const Sidebar: React.FC = () => {
     { id: 'forum', label: 'Discussion Forum', icon: MessagesSquare, badge: forumThreads.length > 0 ? forumThreads.length : 'Start one' },
   ];
 
-  // Note: no duplicate "Preparation Tracker" → dashboard entry here — two nav
-  // items pointing at the same view both highlighted as active at once and
-  // confused users about where they were.
   const studentToolsItems: NavItem[] = [
     { id: 'daily-goals', label: 'Daily Goals', icon: CheckSquare, badge: activeGoalsCount > 0 ? `${activeGoalsCount} Left` : 'Done', badgeColor: activeGoalsCount > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'analytics', label: 'Study Analytics', icon: BarChart3, badge: 'Heatmap', badgeColor: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' },

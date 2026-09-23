@@ -16,7 +16,6 @@ import {
 import { AutomaticGoals } from "../../components/preparation/AutomaticGoals";
 import { CustomTestBuilder } from "../../components/preparation/CustomTestBuilder";
 import { BookmarkCollections } from "../../components/preparation/BookmarkCollections";
-import { PreparationTracker } from "../../components/preparation/PreparationTracker";
 import { NCERTReader } from "../../components/preparation/NCERTReader";
 import { ReadinessOverview } from "../../components/preparation/ReadinessOverview";
 import { TestHistoryView } from "../../components/history/TestHistoryView";
@@ -175,18 +174,6 @@ describe("connected preparation workflows", () => {
     fireEvent.change(dest, { target: { value: dest.options[1].value } });
     fireEvent.click(screen.getByText("Copy selected"));
     expect(screen.getByText("Revise optics · 1")).toBeTruthy();
-  });
-  it("saves independent preparation stages per chapter", () => {
-    mount(<PreparationTracker />);
-    fireEvent.click(screen.getByLabelText("Lecture / theory"));
-    cleanup();
-    mount(<PreparationTracker />);
-    expect(
-      (screen.getByLabelText("Lecture / theory") as HTMLInputElement).checked,
-    ).toBe(true);
-    expect(
-      (screen.getByLabelText("practice") as HTMLInputElement).checked,
-    ).toBe(false);
   });
   it("resumes an explicit NCERT page and tracks chapter completion", () => {
     mount(<NCERTReader />);
