@@ -1,17 +1,19 @@
 import { usePreparation } from '../../context/PreparationContext';
-import {
-  questionStats,
-  ownAttempts,
-  questionHasKey,
-} from '../../lib/preparation';
-import {
-  field,
-  button,
-  secondary,
-  PrepSyncNotice,
-} from '../preparation/PrepUI';
+import { questionStats, ownAttempts } from '../../lib/preparation';
+import { field, button, secondary, PrepSyncNotice } from '../preparation/PrepUI';
 import { CustomTestBuilder } from '../preparation/CustomTestBuilder';
 import { TestSeriesList } from '../test-engine/TestSeriesList';
+import { SubjectPage } from './SubjectPage';
+import { ChapterPage } from './ChapterPage';
+import { QuestionCard } from './QuestionCard';
+import { mergeDemoQuestions } from '../../lib/pyqEnrich';
+import {
+  scopeKey,
+  resetAtFor,
+  latestVerdicts,
+  timeSpentSeconds,
+  formatDuration,
+} from '../../lib/pyqStats';
 import React, { useMemo, useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -21,21 +23,9 @@ import {
   StaggerItem,
 } from '../ui/animations';
 import { useApp } from '../../context/AppContext';
-import { Question, SubjectName } from '../../types';
-import {
-  explainQuestionAI,
-  QuestionExplanationResponse,
-} from '../../services/aiService';
-import { authorizedFetch, explainAuthFailure } from '../../services/serverAuth';
-import { serverDataPlaneAvailable } from '../../lib/config';
-import { RichText } from '../../utils/mathRenderer';
-import { AiAnswerBody } from '../../utils/richBlocks';
+import { SubjectName } from '../../types';
 import {
   Search,
-  CircleCheck as CheckCircle2,
-  Circle as XCircle,
-  Bookmark,
-  Sparkles,
   BookOpen,
   CalendarDays,
   Clock,
@@ -43,6 +33,7 @@ import {
   FlaskConical,
   Sigma,
   Leaf,
+  Cpu,
   X,
   BarChart3,
   MoreHorizontal,
@@ -50,52 +41,50 @@ import {
   ListChecks,
   Timer,
   Save,
-  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  XCircle,
+  Target,
+  RotateCcw,
 } from 'lucide-react';
 
 /* ExamGoal-style PYQ home -------------------------------------------------- *
- * Structure mirrors room.examgoal.com, painted with this app's own theme
- * tokens (slate surfaces, blue primary, tinted accent chips) so the
- * light-mode remap in index.css keeps working for free:
- *   1. "Subjects & Papers | Mock Tests" tabs
- *   2. subject cards (icon, years span, statistics icon + ⋯ menu)
- *   3. chapter rows for the picked subject
- *   4. "Create your perfect test" card → the real CustomTestBuilder
- *   5. papers grouped by year, each with Practice + Statistics
- *   6. search bar + year select (only years present in the bank)
- *   7. the question stream with the full practice flow
- * Animations use the shared ui/animations primitives (card lift, stagger). */
+ * Levels: home (subjects/papers/stream) → subject page → chapter page.
+ * Everything is painted with this app's theme tokens (slate surfaces, blue
+ * primary, tinted accent chips) so the light-mode remap keeps working. */
 
 const SUBJECTS: SubjectName[] = [
   'Physics',
   'Chemistry',
   'Mathematics',
   'Biology',
+  'Computer Science',
 ];
 
-const subjectAccent: Record<
-  SubjectName,
-  { chip: string; icon: React.ReactNode }
-> = {
-  Physics: {
-    chip: 'bg-sky-950/60 border-sky-500/30 text-sky-300',
-    icon: <Atom className="w-5 h-5" aria-hidden="true" />,
-  },
-  Chemistry: {
-    chip: 'bg-emerald-950/60 border-emerald-500/30 text-emerald-300',
-    icon: <FlaskConical className="w-5 h-5" aria-hidden="true" />,
-  },
-  Mathematics: {
-    chip: 'bg-violet-950/60 border-violet-500/30 text-violet-300',
-    icon: <Sigma className="w-5 h-5" aria-hidden="true" />,
-  },
-  Biology: {
-    chip: 'bg-rose-950/60 border-rose-500/30 text-rose-300',
-    icon: <Leaf className="w-5 h-5" aria-hidden="true" />,
-  },
-};
+const subjectAccent: Record<SubjectName, { chip: string; icon: React.ReactNode }> =
+  {
+    Physics: {
+      chip: 'bg-sky-950/60 border-sky-500/30 text-sky-300',
+      icon: <Atom className="w-5 h-5" aria-hidden="true" />,
+    },
+    Chemistry: {
+      chip: 'bg-emerald-950/60 border-emerald-500/30 text-emerald-300',
+      icon: <FlaskConical className="w-5 h-5" aria-hidden="true" />,
+    },
+    Mathematics: {
+      chip: 'bg-violet-950/60 border-violet-500/30 text-violet-300',
+      icon: <Sigma className="w-5 h-5" aria-hidden="true" />,
+    },
+    Biology: {
+      chip: 'bg-rose-950/60 border-rose-500/30 text-rose-300',
+      icon: <Leaf className="w-5 h-5" aria-hidden="true" />,
+    },
+    'Computer Science': {
+      chip: 'bg-cyan-950/60 border-cyan-500/30 text-cyan-300',
+      icon: <Cpu className="w-5 h-5" aria-hidden="true" />,
+    },
+  };
 
-/** Compact action buttons used on directory rows. */
 const rowPrimary =
   'shrink-0 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition';
 const rowGhost =
@@ -109,33 +98,16 @@ const statChip =
 const iconBtn =
   'p-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-400 hover:text-white hover:border-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition';
 
-interface Stats {
-  total: number;
-  attempted: number;
-  accuracy: number | null;
-  coverage: number;
-}
-interface ChapterEntry {
-  name: string;
-  questions: Question[];
-  topics: number;
-  years: string;
-  stats: Stats;
-}
 interface PaperEntry {
   label: string;
   shift?: string;
-  questions: Question[];
+  count: number;
   subjects: number;
 }
-interface YearSection {
-  year: number;
-  total: number;
-  papers: PaperEntry[];
-}
-type StatsTarget =
-  | { kind: 'subject'; subject: SubjectName; title: string }
-  | { kind: 'paper'; year: number; shift?: string; title: string };
+type Level =
+  | { t: 'home' }
+  | { t: 'subject'; subject: SubjectName }
+  | { t: 'chapter'; subject: SubjectName; chapter: string };
 
 const builderFeatures = [
   {
@@ -163,20 +135,19 @@ const builderFeatures = [
 export const PYQExplorer: React.FC = () => {
   const {
     questions,
-    toggleBookmark,
-    isBookmarked,
     currentUser,
     currentExam,
     testAttempts,
   } = useApp();
+  const { events, rows, put, startPractice } = usePreparation();
 
-  const { events, recordAnswer, startPractice } = usePreparation();
+  /** Live bank + the labelled demo subject (never merged into an empty bank
+   *  so the honest first-use empty state survives). */
+  const bank = useMemo(() => mergeDemoQuestions(questions), [questions]);
+
   const [chapter, setChapter] = useState(''),
     [topic, setTopic] = useState('');
   const [practiceError, setPracticeError] = useState('');
-  const [numericDrafts, setNumericDrafts] = useState<Record<string, string>>(
-    {},
-  );
   const [page, setPage] = useState(1);
   const [selectedSubject, setSelectedSubject] = useState<SubjectName | 'All'>(
     'All',
@@ -186,22 +157,16 @@ export const PYQExplorer: React.FC = () => {
   const [selectedShift, setSelectedShift] = useState<string>('');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
-  /** ExamGoal tabs: the PYQ directory vs the mock-test shelf. */
   const [tab, setTab] = useState<'subjects' | 'mocks'>('subjects');
+  const [level, setLevel] = useState<Level>({ t: 'home' });
   const [menuOpen, setMenuOpen] = useState<SubjectName | null>(null);
-  const [statsTarget, setStatsTarget] = useState<StatsTarget | null>(null);
+  const [statsTarget, setStatsTarget] = useState<SubjectName | null>(null);
   const [builderOpen, setBuilderOpen] = useState(false);
   const [moreFilters, setMoreFilters] = useState(false);
   const streamRef = useRef<HTMLDivElement | null>(null);
-  const chaptersRef = useRef<HTMLDivElement | null>(null);
-  /** Chapter chosen from a directory row while the subject pill also changes
-   *  — the subject-change effect below would otherwise wipe it. */
-  const pendingChapter = useRef<string | null>(null);
 
   useEffect(() => {
-    const next = pendingChapter.current;
-    pendingChapter.current = null;
-    setChapter(next ?? '');
+    setChapter('');
     setTopic('');
   }, [selectedExam, selectedSubject]);
   useEffect(() => {
@@ -237,92 +202,49 @@ export const PYQExplorer: React.FC = () => {
     setSelectedDifficulty('All');
   };
 
-  /** Jump down to a section (guarded: jsdom has no scrollIntoView). */
-  const scrollTo = (ref: React.RefObject<HTMLDivElement | null>) => {
-    ref.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
-  };
-  const browseSubject = (sub: SubjectName) => {
-    setSelectedSubject(sub);
-    setTab('subjects');
-    // wait a tick so the chapters section mounts before scrolling
-    setTimeout(() => scrollTo(chaptersRef), 60);
-  };
-  const openChapter = (sub: SubjectName, ch: string) => {
-    if (selectedSubject !== sub) {
-      pendingChapter.current = ch;
-      setSelectedSubject(sub);
-    } else {
-      setChapter(ch);
-    }
-    setTopic('');
-    setPage(1);
-    scrollTo(streamRef);
+  const scrollToStream = () => {
+    streamRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
   };
   const openPaper = (year: number, paper: PaperEntry) => {
     setSelectedYear(year);
     setSelectedShift(paper.shift ?? '');
     setPage(1);
-    scrollTo(streamRef);
+    scrollToStream();
   };
-  const runSelectionTest = (qs: Question[], label: string, minutes?: number) => {
+  const runSelectionTest = (count: number, label: string) => {
+    const qs = filteredQuestions;
+    if (!qs.length) return;
     try {
-      startPractice(qs.slice(0, 200), label, minutes);
+      startPractice(qs.slice(0, count), label);
     } catch (e) {
       setPracticeError((e as Error).message);
-      scrollTo(streamRef);
+      scrollToStream();
     }
   };
 
-  // User interaction state per question
-  const [userSelectedOptions, setUserSelectedOptions] = useState<{
-    [qId: string]: number;
-  }>({});
-  // Server-mode verdicts: Supabase questions arrive with the answer key
-  // stripped, so each self-check goes to POST /api/pyq/check instead of
-  // comparing against `undefined` (which showed every answer Incorrect).
-  const [serverChecks, setServerChecks] = useState<{
-    [qId: string]: {
-      isCorrect: boolean;
-      correctOptionIndex?: number;
-      explanation?: string;
-      error?: string;
-    };
-  }>({});
-  const [checkingId, setCheckingId] = useState<string | null>(null);
-  const [showExplanations, setShowExplanations] = useState<{
-    [qId: string]: boolean;
-  }>({});
-  const [aiExplanations, setAiExplanations] = useState<{
-    [qId: string]: QuestionExplanationResponse;
-  }>({});
-  const [loadingAiId, setLoadingAiId] = useState<string | null>(null);
-  /**
-   * Why the last "AI Step-by-Step Breakdown" failed, per question. It used to
-   * be console.error() only — the spinner stopped and the student got nothing,
-   * with no way to tell "no key configured" from "server unreachable".
-   */
-  const [aiErrors, setAiErrors] = useState<{ [qId: string]: string }>({});
+  const attempts = useMemo(
+    () => ownAttempts(testAttempts, currentUser.id),
+    [testAttempts, currentUser.id],
+  );
 
-  // Filter options come from the loaded questions — never a hardcoded ladder
-  // of years/exams that may not exist in the bank.
   const availableYears = useMemo(
     () =>
-      Array.from(new Set(questions.map((q) => q.year).filter(Boolean))).sort(
+      Array.from(new Set(bank.map((q) => q.year).filter(Boolean))).sort(
         (a, b) => b - a,
       ),
-    [questions],
+    [bank],
   );
   const availableExams = useMemo(
     () =>
       Array.from(
         new Set(
-          [currentExam, ...questions.map((q) => q.examType)].filter(Boolean),
+          [currentExam, ...bank.map((q) => q.examType)].filter(Boolean),
         ),
       ).sort(),
-    [questions, currentExam],
+    [bank, currentExam],
   );
 
-  const filteredQuestions = questions.filter((q) => {
+  const filteredQuestions = bank.filter((q) => {
     if (chapter && q.chapter !== chapter) return false;
     if (topic && q.topic !== topic) return false;
     if (selectedSubject !== 'All' && q.subject !== selectedSubject)
@@ -333,190 +255,26 @@ export const PYQExplorer: React.FC = () => {
     if (selectedDifficulty !== 'All' && q.difficulty !== selectedDifficulty)
       return false;
     if (searchQuery) {
-      const qText = (
-        q.questionText +
-        ' ' +
-        q.chapter +
-        ' ' +
-        q.topic
-      ).toLowerCase();
+      const qText = (q.questionText + ' ' + q.chapter + ' ' + q.topic).toLowerCase();
       if (!qText.includes(searchQuery.toLowerCase())) return false;
     }
     return true;
   });
 
-  const runServerCheck = async (q: Question, selectedOption?: number) => {
-    setCheckingId(q.id);
-    try {
-      // The question may already carry its key on-device (local/demo mode);
-      // the server is only the source of truth when this client does not have
-      // it. Prefer the local key — it can never 401. Without a selectedOption
-      // this is just a key reveal (no verdict yet), same as the server path.
-      if (questionHasKey(q)) {
-        const hasChoice = selectedOption !== undefined;
-        const isCorrect = !hasChoice
-          ? false
-          : q.questionType === 'numerical'
-            ? Math.abs(selectedOption - (q.numericalAnswer ?? 0)) <=
-              (q.numericalTolerance || 0)
-            : selectedOption === q.correctOptionIndex;
-        if (hasChoice) recordAnswer(q, selectedOption!, isCorrect);
-        setServerChecks((prev) => ({
-          ...prev,
-          [q.id]: {
-            isCorrect,
-            correctOptionIndex: q.correctOptionIndex,
-            explanation: q.explanation,
-          },
-        }));
-        setCheckingId((cur) => (cur === q.id ? null : cur));
-        return;
-      }
-      // /api/pyq/check needs a signed-in session AND a backend that holds the
-      // answer key. authorizedFetch() supplies whichever credential this login
-      // produced (Supabase JWT or the server's own app session) and retries once
-      // after a refresh — without it every check answered 401 and the student
-      // just saw "Answer check failed". `profile` is what lets it re-mint an
-      // app session when that is the credential in play.
-      const res = await authorizedFetch(
-        '/api/pyq/check',
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            questionId: q.id,
-            ...(q.questionType === 'numerical'
-              ? { numericalAnswer: selectedOption }
-              : { selectedOption }),
-          }),
-        },
-        { profile: currentUser as unknown as Record<string, unknown> },
-      );
-      const data = await res.json().catch(() => null);
-      if (data?.ok) {
-        if (selectedOption !== undefined)
-          recordAnswer(q, selectedOption, data.isCorrect === true);
-        setServerChecks((prev) => ({
-          ...prev,
-          [q.id]: {
-            isCorrect: data.isCorrect === true,
-            correctOptionIndex:
-              typeof data.correctOptionIndex === 'number'
-                ? data.correctOptionIndex
-                : undefined,
-            explanation:
-              typeof data.explanation === 'string'
-                ? data.explanation
-                : undefined,
-          },
-        }));
-      } else {
-        setServerChecks((prev) => ({
-          ...prev,
-          // explainAuthFailure (not the status-only authFailureMessage) because
-          // the parsed body is right here, and its `code` is what separates
-          // "your session died" from "this server cannot verify logins" —
-          // two different fixes for the student.
-          [q.id]: {
-            isCorrect: false,
-            error:
-              res.status === 401 || res.status === 403
-                ? explainAuthFailure(res.status, data)
-                : data?.message || `Answer check failed (HTTP ${res.status}).`,
-          },
-        }));
-      }
-    } catch {
-      setServerChecks((prev) => ({
-        ...prev,
-        [q.id]: {
-          isCorrect: false,
-          error: 'Could not reach the server. Check your connection and retry.',
-        },
-      }));
-    } finally {
-      setCheckingId((cur) => (cur === q.id ? null : cur));
-    }
-  };
-
-  const handleSelectOption = (q: Question, answer: number) => {
-    if (!Number.isFinite(answer)) return;
-    setUserSelectedOptions((prev) => ({ ...prev, [q.id]: answer }));
-    void runServerCheck(q, answer);
-  };
-
-  const handleToggleExplanation = (q: Question) => {
-    const opening = !showExplanations[q.id];
-    setShowExplanations((prev) => ({ ...prev, [q.id]: !prev[q.id] }));
-    // Opening the solution with no key yet (server mode, unanswered): fetch
-    // the key without a verdict so the solution box is not empty.
-    if (
-      opening &&
-      !questionHasKey(q) &&
-      serverDataPlaneAvailable() &&
-      !serverChecks[q.id] &&
-      checkingId !== q.id
-    ) {
-      void runServerCheck(q);
-    }
-  };
-
-  const handleFetchAIExplanation = async (q: Question) => {
-    if (aiExplanations[q.id]) {
-      handleToggleExplanation(q);
-      return;
-    }
-    setLoadingAiId(q.id);
-    setAiErrors((prev) => {
-      if (!prev[q.id]) return prev;
-      const next = { ...prev };
-      delete next[q.id];
-      return next;
-    });
-    try {
-      const res = await explainQuestionAI(
-        q.questionText,
-        q.options,
-        q.correctOptionIndex,
-        q.subject,
-        q.chapter,
-      );
-      setAiExplanations((prev) => ({ ...prev, [q.id]: res }));
-      setShowExplanations((prev) => ({ ...prev, [q.id]: true }));
-    } catch (e) {
-      console.error(e);
-      setAiErrors((prev) => ({
-        ...prev,
-        [q.id]: String((e as Error)?.message || e || 'unknown error'),
-      }));
-    } finally {
-      setLoadingAiId(null);
-    }
-  };
-
-  const attempts = useMemo(
-    () => ownAttempts(testAttempts, currentUser.id),
-    [testAttempts, currentUser.id],
-  );
-
-  /** Directory scope: exam + subject pill only. Chapter/year picks happen BY
-   *  clicking directory rows, so the directory must stay visible while the
-   *  stream below narrows. */
   const directoryQuestions = useMemo(
     () =>
-      questions.filter(
+      bank.filter(
         (q) =>
           (selectedExam === 'All' || q.examType === selectedExam) &&
           (selectedSubject === 'All' || q.subject === selectedSubject),
       ),
-    [questions, selectedExam, selectedSubject],
+    [bank, selectedExam, selectedSubject],
   );
 
-  /** Subject cards (ExamGoal "Subjects & Papers" shelf). */
   const subjectCards = useMemo(
     () =>
       SUBJECTS.map((subject) => {
-        const qs = questions.filter(
+        const qs = bank.filter(
           (q) =>
             q.subject === subject &&
             (selectedExam === 'All' || q.examType === selectedExam),
@@ -529,56 +287,29 @@ export const PYQExplorer: React.FC = () => {
           chapters: new Set(qs.map((q) => q.chapter)).size,
           lo: ys.length ? Math.min(...ys) : 0,
           hi: ys.length ? Math.max(...ys) : 0,
-          stats: questionStats(qs, events, attempts),
         };
       }).filter(Boolean) as {
-        subject: SubjectName;
-        total: number;
-        chapters: number;
-        lo: number;
-        hi: number;
-        stats: Stats;
-      }[],
-    [questions, selectedExam, events, attempts],
+    subject: SubjectName;
+    total: number;
+    chapters: number;
+    lo: number;
+    hi: number;
+  }[],
+    [bank, selectedExam],
   );
 
-  /** Chapter rows for the currently picked subject. */
-  const chapterEntries = useMemo(() => {
-    if (selectedSubject === 'All') return [] as ChapterEntry[];
-    const byChapter = new Map<string, Question[]>();
-    for (const q of directoryQuestions) {
-      const list = byChapter.get(q.chapter) ?? [];
-      list.push(q);
-      byChapter.set(q.chapter, list);
-    }
-    return [...byChapter.entries()]
-      .map(([name, cqs]) => {
-        const ys = cqs.map((q) => q.year).filter(Boolean);
-        const lo = ys.length ? Math.min(...ys) : 0;
-        const hi = ys.length ? Math.max(...ys) : 0;
-        return {
-          name,
-          questions: cqs,
-          topics: new Set(cqs.map((q) => q.topic).filter(Boolean)).size,
-          years: ys.length ? (lo === hi ? `${lo}` : `${lo}–${hi}`) : '',
-          stats: questionStats(cqs, events, attempts),
-        };
-      })
-      .sort((a, b) => a.name.localeCompare(b.name));
-  }, [directoryQuestions, selectedSubject, events, attempts]);
-
   const yearSections = useMemo(() => {
-    const byYear = new Map<number, Question[]>();
+    const byYear = new Map<number, typeof directoryQuestions>();
     for (const q of directoryQuestions) {
       if (!q.year) continue;
       const list = byYear.get(q.year) ?? [];
       list.push(q);
       byYear.set(q.year, list);
     }
-    const sections: YearSection[] = [...byYear.entries()]
+    return [...byYear.entries()]
       .sort((a, b) => b[0] - a[0])
       .map(([year, yqs]) => {
-        const byPaper = new Map<string, Question[]>();
+        const byPaper = new Map<string, typeof yqs>();
         for (const q of yqs) {
           const key = q.shiftOrSet || `${year} paper`;
           const list = byPaper.get(key) ?? [];
@@ -589,51 +320,41 @@ export const PYQExplorer: React.FC = () => {
           .map(([label, pqs]) => ({
             label,
             shift: pqs.some((q) => q.shiftOrSet) ? label : undefined,
-            questions: pqs,
+            count: pqs.length,
             subjects: new Set(pqs.map((q) => q.subject)).size,
           }))
           .sort((a, b) => a.label.localeCompare(b.label));
         return { year, total: yqs.length, papers };
       });
-    return sections;
   }, [directoryQuestions]);
 
-  /** Statistics modal payload: per-chapter for a subject, per-subject for a
-   *  paper — same honest numbers as the rest of the app (no invented data). */
+  /** ExamGoal statistics popover payload (subject scope, reset-aware). */
   const statsData = useMemo(() => {
     if (!statsTarget) return null;
-    const inExam = (q: Question) =>
-      selectedExam === 'All' || q.examType === selectedExam;
-    const qs =
-      statsTarget.kind === 'subject'
-        ? questions.filter((q) => q.subject === statsTarget.subject && inExam(q))
-        : questions.filter(
-            (q) =>
-              q.year === statsTarget.year &&
-              (statsTarget.shift ? (q.shiftOrSet || '') === statsTarget.shift : true) &&
-              inExam(q) &&
-              (selectedSubject === 'All' || q.subject === selectedSubject),
-          );
-    const byGroup = new Map<string, Question[]>();
-    for (const q of qs) {
-      const key =
-        statsTarget.kind === 'subject' ? q.chapter : (q.subject as string);
-      const list = byGroup.get(key) ?? [];
-      list.push(q);
-      byGroup.set(key, list);
-    }
-    const rows = [...byGroup.entries()]
-      .map(([name, gqs]) => ({ name, stats: questionStats(gqs, events, attempts) }))
-      .sort((a, b) => a.name.localeCompare(b.name));
+    const qs = bank.filter(
+      (q) =>
+        q.subject === statsTarget &&
+        (selectedExam === 'All' || q.examType === selectedExam),
+    );
+    const resetAt = resetAtFor(rows, scopeKey(['subject', statsTarget]));
+    const verdicts = latestVerdicts(qs, events, attempts, resetAt);
+    const correct = [...verdicts.values()].filter((v) => v.correct).length;
+    const wrong = verdicts.size - correct;
     return {
-      title: statsTarget.title,
-      overall: questionStats(qs, events, attempts),
-      rows,
-      groupLabel: statsTarget.kind === 'subject' ? 'Chapters' : 'Subjects',
+      subject: statsTarget,
+      total: qs.length,
+      correct,
+      wrong,
+      attempted: verdicts.size,
+      accuracy: verdicts.size
+        ? Math.round((correct / verdicts.size) * 100)
+        : null,
+      spent: timeSpentSeconds(qs, attempts, resetAt),
+      progress: qs.length ? Math.round((verdicts.size / qs.length) * 100) : 0,
     };
-  }, [statsTarget, questions, events, attempts, selectedExam, selectedSubject]);
+  }, [statsTarget, bank, selectedExam, rows, events, attempts]);
 
-  const scope = questions.filter(
+  const scope = bank.filter(
     (q) =>
       (selectedExam === 'All' || q.examType === selectedExam) &&
       (selectedSubject === 'All' || q.subject === selectedSubject),
@@ -641,26 +362,62 @@ export const PYQExplorer: React.FC = () => {
   const chapters = [...new Set(scope.map((q) => q.chapter))].sort();
   const topics = [
     ...new Set(
-      scope
-        .filter((q) => !chapter || q.chapter === chapter)
-        .map((q) => q.topic),
+      scope.filter((q) => !chapter || q.chapter === chapter).map((q) => q.topic),
     ),
   ]
     .filter(Boolean)
     .sort();
-  const stats = questionStats(
-    filteredQuestions,
-    events,
-    ownAttempts(testAttempts, currentUser.id),
-  );
+  const stats = questionStats(filteredQuestions, events, attempts);
   const maxPage = Math.max(1, Math.ceil(filteredQuestions.length / 20));
   const safePage = Math.min(page, maxPage);
 
+  /* ---------------------------------------------------- deeper levels */
+  if (level.t === 'subject') {
+    const subjectQs = bank.filter(
+      (q) =>
+        q.subject === level.subject &&
+        (selectedExam === 'All' || q.examType === selectedExam),
+    );
+    return (
+      <div className="max-w-7xl mx-auto pb-10">
+        <PrepSyncNotice />
+        <SubjectPage
+          subject={level.subject}
+          questions={subjectQs}
+          onBack={() => setLevel({ t: 'home' })}
+          onOpenChapter={(ch) =>
+            setLevel({ t: 'chapter', subject: level.subject, chapter: ch })
+          }
+        />
+      </div>
+    );
+  }
+  if (level.t === 'chapter') {
+    const chapterQs = bank.filter(
+      (q) =>
+        q.subject === level.subject &&
+        q.chapter === level.chapter &&
+        (selectedExam === 'All' || q.examType === selectedExam),
+    );
+    return (
+      <div className="max-w-7xl mx-auto pb-10">
+        <PrepSyncNotice />
+        <ChapterPage
+          subject={level.subject}
+          chapter={level.chapter}
+          questions={chapterQs}
+          onBack={() => setLevel({ t: 'subject', subject: level.subject })}
+        />
+      </div>
+    );
+  }
+
+  /* ------------------------------------------------------------ home */
   return (
     <div className="space-y-5 max-w-7xl mx-auto pb-10">
       <PrepSyncNotice />
 
-      {/* ---------------------------------------------------------- header */}
+      {/* header */}
       <div className="p-4 sm:p-5 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
@@ -692,7 +449,7 @@ export const PYQExplorer: React.FC = () => {
         </div>
       </div>
 
-      {/* ------------------------------------------- sticky tabs (ExamGoal) */}
+      {/* sticky tabs */}
       <div className="sticky top-0 z-20 -my-1 py-2 bg-slate-950/90 backdrop-blur border-b border-slate-800">
         <div
           role="tablist"
@@ -748,21 +505,20 @@ export const PYQExplorer: React.FC = () => {
             transition={{ duration: 0.22 }}
             className="space-y-6"
           >
-            {/* ------------------------------------------ subject cards */}
+            {/* subject cards */}
             <section aria-label="Subjects" className="space-y-3">
               <StaggerList className="grid gap-3 sm:grid-cols-2">
                 {subjectCards.map((card) => (
                   <StaggerItem key={card.subject}>
                     <AnimatedCard
                       lift={-4}
-                      className={`p-4 rounded-xl border bg-slate-900 shadow-sm cursor-pointer transition-colors ${
+                      className={`rounded-xl border bg-slate-900 shadow-sm overflow-hidden transition-colors ${
                         selectedSubject === card.subject
                           ? 'border-blue-500/60'
                           : 'border-slate-800 hover:border-blue-500/40'
                       }`}
-                      onClick={() => browseSubject(card.subject)}
                     >
-                      <div className="flex items-start justify-between gap-2">
+                      <div className="p-4 flex items-start justify-between gap-2">
                         <div className="flex items-start gap-3 min-w-0">
                           <span
                             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${subjectAccent[card.subject].chip}`}
@@ -792,14 +548,7 @@ export const PYQExplorer: React.FC = () => {
                           <button
                             className={iconBtn}
                             title={`${card.subject} statistics`}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setStatsTarget({
-                                kind: 'subject',
-                                subject: card.subject,
-                                title: `${card.subject} — statistics`,
-                              });
-                            }}
+                            onClick={() => setStatsTarget(card.subject)}
                           >
                             <BarChart3 className="w-4 h-4" aria-hidden="true" />
                           </button>
@@ -809,14 +558,13 @@ export const PYQExplorer: React.FC = () => {
                               aria-haspopup="menu"
                               aria-expanded={menuOpen === card.subject}
                               title={`${card.subject} menu`}
-                              onClick={(e) => {
-                                e.stopPropagation();
+                              onClick={() =>
                                 setMenuOpen(
                                   menuOpen === card.subject
                                     ? null
                                     : card.subject,
-                                );
-                              }}
+                                )
+                              }
                             >
                               <MoreHorizontal
                                 className="w-4 h-4"
@@ -830,10 +578,7 @@ export const PYQExplorer: React.FC = () => {
                                     tabIndex={-1}
                                     aria-label="Close menu"
                                     className="fixed inset-0 z-20 cursor-default"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setMenuOpen(null);
-                                    }}
+                                    onClick={() => setMenuOpen(null)}
                                   />
                                   <motion.div
                                     role="menu"
@@ -846,14 +591,9 @@ export const PYQExplorer: React.FC = () => {
                                     <button
                                       role="menuitem"
                                       className="w-full text-left px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800 flex items-center gap-2"
-                                      onClick={(e) => {
-                                        e.stopPropagation();
+                                      onClick={() => {
                                         setMenuOpen(null);
-                                        setStatsTarget({
-                                          kind: 'subject',
-                                          subject: card.subject,
-                                          title: `${card.subject} — statistics`,
-                                        });
+                                        setStatsTarget(card.subject);
                                       }}
                                     >
                                       <BarChart3
@@ -865,17 +605,19 @@ export const PYQExplorer: React.FC = () => {
                                     <button
                                       role="menuitem"
                                       className="w-full text-left px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800 flex items-center gap-2"
-                                      onClick={(e) => {
-                                        e.stopPropagation();
+                                      onClick={() => {
                                         setMenuOpen(null);
-                                        browseSubject(card.subject);
+                                        setLevel({
+                                          t: 'subject',
+                                          subject: card.subject,
+                                        });
                                       }}
                                     >
                                       <BookOpen
                                         className="w-3.5 h-3.5 text-blue-400"
                                         aria-hidden="true"
                                       />
-                                      Browse chapters
+                                      Explore chapters
                                     </button>
                                   </motion.div>
                                 </>
@@ -884,6 +626,15 @@ export const PYQExplorer: React.FC = () => {
                           </div>
                         </div>
                       </div>
+                      <button
+                        onClick={() =>
+                          setLevel({ t: 'subject', subject: card.subject })
+                        }
+                        className="w-full flex items-center justify-between gap-2 border-t border-slate-800 px-4 py-2.5 text-xs font-semibold text-blue-300 hover:bg-slate-850 transition"
+                      >
+                        Explore chapters
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </button>
                     </AnimatedCard>
                   </StaggerItem>
                 ))}
@@ -896,133 +647,7 @@ export const PYQExplorer: React.FC = () => {
               )}
             </section>
 
-            {/* ------------------------- chapters of the picked subject */}
-            <section
-              ref={chaptersRef}
-              aria-label="Chapters"
-              className="space-y-3 scroll-mt-14"
-            >
-              {selectedSubject === 'All' ? (
-                <div className="p-4 rounded-xl border border-dashed border-slate-700 bg-slate-900/60 text-xs text-slate-400 flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-blue-400" aria-hidden="true" />
-                  Pick a subject card above to browse its chapters — or jump
-                  straight to the papers and question stream below.
-                </div>
-              ) : (
-                <>
-                  <div className="flex items-center gap-2.5">
-                    <button
-                      className={rowGhost}
-                      onClick={() => setSelectedSubject('All')}
-                    >
-                      <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                      All subjects
-                    </button>
-                    <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${subjectAccent[selectedSubject as SubjectName].chip}`}
-                    >
-                      {subjectAccent[selectedSubject as SubjectName].icon}
-                    </span>
-                    <div>
-                      <h2 className="text-sm font-bold text-white">
-                        {selectedSubject} · chapters
-                      </h2>
-                      <p className="text-[11px] text-slate-400">
-                        {chapterEntries.length} chapters ·{' '}
-                        {directoryQuestions.length} questions
-                      </p>
-                    </div>
-                  </div>
-                  <StaggerList className="grid gap-2.5 md:grid-cols-2">
-                    {chapterEntries.map((ch) => (
-                      <StaggerItem key={ch.name}>
-                        <div className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900 p-3 hover:border-blue-500/40 hover:bg-slate-850 transition">
-                          <div className="min-w-0 flex-1">
-                            <button
-                              onClick={() =>
-                                openChapter(
-                                  selectedSubject as SubjectName,
-                                  ch.name,
-                                )
-                              }
-                              className="block w-full text-left truncate text-sm font-semibold text-slate-100 hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded transition"
-                              title={`Open ${ch.name} questions`}
-                            >
-                              {ch.name}
-                            </button>
-                            <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-400">
-                              <span>{ch.topics} topics</span>
-                              <span aria-hidden="true">·</span>
-                              <span>{ch.stats.total} Qs</span>
-                              {ch.years && (
-                                <>
-                                  <span aria-hidden="true">·</span>
-                                  <span className="font-mono">{ch.years}</span>
-                                </>
-                              )}
-                              <span aria-hidden="true">·</span>
-                              {ch.stats.accuracy === null ? (
-                                <span>not attempted yet</span>
-                              ) : (
-                                <span
-                                  className={`font-semibold ${
-                                    ch.stats.accuracy >= 70
-                                      ? 'text-emerald-300'
-                                      : ch.stats.accuracy >= 40
-                                        ? 'text-amber-300'
-                                        : 'text-rose-300'
-                                  }`}
-                                >
-                                  {ch.stats.accuracy}% accuracy
-                                </span>
-                              )}
-                            </div>
-                            <div
-                              className="mt-2 h-1 w-full rounded-full bg-slate-800 overflow-hidden"
-                              title={`${ch.stats.coverage}% covered`}
-                            >
-                              <div
-                                className="h-full rounded-full bg-blue-500"
-                                style={{ width: `${ch.stats.coverage}%` }}
-                              />
-                            </div>
-                          </div>
-                          <div className="flex shrink-0 items-center gap-1.5">
-                            <button
-                              className={rowGhost}
-                              title={`Timed test on ${ch.name}`}
-                              onClick={() =>
-                                runSelectionTest(
-                                  ch.questions,
-                                  `${ch.name} · chapter test`,
-                                  Math.max(10, ch.questions.length * 2),
-                                )
-                              }
-                            >
-                              <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                              Test
-                            </button>
-                            <button
-                              className={rowPrimary}
-                              onClick={() =>
-                                openChapter(
-                                  selectedSubject as SubjectName,
-                                  ch.name,
-                                )
-                              }
-                            >
-                              Practice
-                            </button>
-                          </div>
-                        </div>
-                      </StaggerItem>
-                    ))}
-                  </StaggerList>
-                </>
-              )}
-            </section>
-
-            {/* ------------------------- create your perfect test card */}
+            {/* create your perfect test */}
             <section
               aria-label="Create your perfect test"
               className="p-5 rounded-2xl border border-blue-500/30 bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950 shadow-lg"
@@ -1069,7 +694,7 @@ export const PYQExplorer: React.FC = () => {
               </div>
             </section>
 
-            {/* ------------------------------------ papers grouped by year */}
+            {/* papers by year */}
             <section aria-label="Papers by year" className="space-y-5">
               {yearSections.map((section) => (
                 <div key={section.year} className="space-y-3">
@@ -1102,7 +727,7 @@ export const PYQExplorer: React.FC = () => {
                             {paper.label}
                           </button>
                           <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-400">
-                            <span>{paper.questions.length} Qs</span>
+                            <span>{paper.count} Qs</span>
                             <span aria-hidden="true">·</span>
                             <span>
                               {paper.subjects}{' '}
@@ -1118,20 +743,18 @@ export const PYQExplorer: React.FC = () => {
                             </AnimatedButton>
                             <AnimatedButton
                               className={rowAmber}
-                              onClick={() =>
-                                setStatsTarget({
-                                  kind: 'paper',
-                                  year: section.year,
-                                  shift: paper.shift,
-                                  title: `${paper.label} — statistics`,
-                                })
-                              }
+                              onClick={() => {
+                                setSelectedYear(section.year);
+                                setSelectedShift(paper.shift ?? '');
+                                setStatsTarget(null);
+                                scrollToStream();
+                              }}
                             >
                               <BarChart3
                                 className="w-3.5 h-3.5"
                                 aria-hidden="true"
                               />
-                              Statistics
+                              View in stream
                             </AnimatedButton>
                           </div>
                         </AnimatedCard>
@@ -1148,7 +771,7 @@ export const PYQExplorer: React.FC = () => {
               )}
             </section>
 
-            {/* --------------------- search + year select (existing years) */}
+            {/* search + year select */}
             <div
               ref={streamRef}
               className="p-4 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-3 scroll-mt-14"
@@ -1171,9 +794,7 @@ export const PYQExplorer: React.FC = () => {
                     value={selectedYear}
                     onChange={(e) =>
                       setSelectedYear(
-                        e.target.value === 'All'
-                          ? 'All'
-                          : Number(e.target.value),
+                        e.target.value === 'All' ? 'All' : Number(e.target.value),
                       )
                     }
                     className={selectCls}
@@ -1312,7 +933,7 @@ export const PYQExplorer: React.FC = () => {
                   disabled={!filteredQuestions.length}
                   onClick={() =>
                     runSelectionTest(
-                      filteredQuestions,
+                      Math.min(filteredQuestions.length, 200),
                       `${chapter || selectedSubject} · ${topic || 'PYQ practice'}`,
                     )
                   }
@@ -1328,7 +949,7 @@ export const PYQExplorer: React.FC = () => {
               </div>
             </div>
 
-            {/* ------------------------------------------ question stream */}
+            {/* question stream */}
             {filteredQuestions.length === 0 && (
               <div
                 role="status"
@@ -1339,12 +960,12 @@ export const PYQExplorer: React.FC = () => {
                   aria-hidden="true"
                 />
                 <h2 className="font-bold text-white">
-                  {questions.length === 0
+                  {bank.length === 0
                     ? 'No questions available yet'
                     : 'No questions match your filters'}
                 </h2>
                 <p className="text-sm text-slate-400">
-                  {questions.length === 0
+                  {bank.length === 0
                     ? 'Questions will appear here when they are available. If a sync warning is shown, use its Retry action.'
                     : 'Try a different search term or clear the filters above to see more questions.'}
                 </p>
@@ -1353,325 +974,13 @@ export const PYQExplorer: React.FC = () => {
             <div className="space-y-4">
               {filteredQuestions
                 .slice((safePage - 1) * 20, safePage * 20)
-                .map((q, idx) => {
-                  const userChoice = userSelectedOptions[q.id];
-                  const hasAnswered = userChoice !== undefined;
-                  const keyKnown = questionHasKey(q);
-                  const check = serverChecks[q.id];
-                  const checking = checkingId === q.id;
-                  const effectiveCorrectIdx = keyKnown
-                    ? q.correctOptionIndex
-                    : check?.correctOptionIndex;
-                  const isCorrect =
-                    check && !check.error ? check.isCorrect : null;
-                  const explanation =
-                    (!keyKnown ? check?.explanation : undefined) ??
-                    q.explanation;
-                  const bookmarked = isBookmarked(q.id);
-                  const showExp = showExplanations[q.id];
-                  const aiExp = aiExplanations[q.id];
-
-                  return (
-                    <div
-                      key={q.id}
-                      className="p-5 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-4 hover:border-slate-700 transition"
-                    >
-                      {/* Question Metadata Bar */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-xs font-bold text-blue-400 font-mono">
-                            Q{(safePage - 1) * 20 + idx + 1}.
-                          </span>
-                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
-                            {q.examType} {q.year}
-                          </span>
-                          <span className="text-[11px] text-slate-400 font-mono hidden sm:inline">
-                            {q.shiftOrSet || `${q.year} Main`}
-                          </span>
-                          <span className="text-[11px] text-slate-400">•</span>
-                          <span className="text-[11px] text-slate-300 font-medium">
-                            {q.chapter}
-                          </span>
-                          <span className="text-[11px] text-slate-500 font-normal">
-                            ({q.topic})
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          <span
-                            className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${
-                              q.difficulty === 'Easy'
-                                ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
-                                : q.difficulty === 'Medium'
-                                  ? 'bg-amber-500/10 text-amber-300 border-amber-500/20'
-                                  : 'bg-rose-500/10 text-rose-300 border-rose-500/20'
-                            }`}
-                          >
-                            {q.difficulty}
-                          </span>
-
-                          <button
-                            onClick={() => toggleBookmark(q)}
-                            className={`p-1.5 rounded-lg border transition ${
-                              bookmarked
-                                ? 'bg-amber-500/20 border-amber-500/40 text-amber-300'
-                                : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'
-                            }`}
-                            title={
-                              bookmarked
-                                ? 'Remove Bookmark'
-                                : 'Bookmark Question'
-                            }
-                          >
-                            <Bookmark
-                              className={`w-3.5 h-3.5 ${bookmarked ? 'fill-amber-400' : ''}`}
-                            />
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Question Statement */}
-                      <div className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed select-text whitespace-pre-line">
-                        <RichText text={q.questionText} />
-                      </div>
-
-                      {q.questionType === 'numerical' && (
-                        <form
-                          className="flex flex-wrap items-end gap-2"
-                          onSubmit={(e) => {
-                            e.preventDefault();
-                            const draft = numericDrafts[q.id] || '';
-                            if (draft.trim())
-                              handleSelectOption(q, Number(draft));
-                          }}
-                        >
-                          <label className="text-sm text-slate-300">
-                            Numerical answer
-                            <input
-                              className={field}
-                              type="number"
-                              step="any"
-                              required
-                              value={numericDrafts[q.id] || ''}
-                              disabled={hasAnswered && !check?.error}
-                              onChange={(e) =>
-                                setNumericDrafts((prev) => ({
-                                  ...prev,
-                                  [q.id]: e.target.value,
-                                }))
-                              }
-                            />
-                          </label>
-                          <button
-                            className={button}
-                            disabled={checking || (hasAnswered && !check?.error)}
-                          >
-                            Check answer
-                          </button>
-                        </form>
-                      )}
-                      {/* Options Grid */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                        {(q.questionType === 'numerical' ? [] : q.options).map(
-                          (opt, optIdx) => {
-                            let optStyle =
-                              'bg-slate-800/70 border-slate-700 text-slate-200 hover:bg-slate-800 hover:border-slate-600';
-
-                            if (hasAnswered) {
-                              if (
-                                effectiveCorrectIdx !== undefined &&
-                                optIdx === effectiveCorrectIdx
-                              ) {
-                                optStyle =
-                                  'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-bold';
-                              } else if (optIdx === userChoice) {
-                                optStyle =
-                                  'bg-rose-950/60 border-rose-500 text-rose-200 font-bold';
-                              } else {
-                                optStyle =
-                                  'bg-slate-900 border-slate-800 text-slate-500 opacity-60';
-                              }
-                            }
-
-                            return (
-                              <button
-                                key={optIdx}
-                                disabled={
-                                  checking || (hasAnswered && !check?.error)
-                                }
-                                onClick={() => handleSelectOption(q, optIdx)}
-                                className={`p-3 rounded-lg border text-left text-xs transition flex items-start gap-2.5 ${optStyle}`}
-                              >
-                                <span className="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center text-[10px] font-mono shrink-0 font-bold">
-                                  {String.fromCharCode(65 + optIdx)}
-                                </span>
-                                <span className="flex-1 mt-0.5 leading-snug">
-                                  {opt}
-                                </span>
-                                {hasAnswered &&
-                                  effectiveCorrectIdx !== undefined &&
-                                  optIdx === effectiveCorrectIdx && (
-                                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                                  )}
-                                {hasAnswered &&
-                                  optIdx === userChoice &&
-                                  optIdx !== effectiveCorrectIdx && (
-                                    <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
-                                  )}
-                              </button>
-                            );
-                          },
-                        )}
-                      </div>
-
-                      {/* Answer Status & Explanation Action Buttons */}
-                      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
-                        <div className="flex items-center gap-2">
-                          {hasAnswered && (
-                            <div className="flex items-center gap-1.5 text-xs font-semibold">
-                              {checking && !check ? (
-                                <span className="text-slate-400 flex items-center gap-1">
-                                  Checking…
-                                </span>
-                              ) : check?.error ? (
-                                <span className="text-amber-300 flex items-center gap-1">
-                                  <XCircle className="w-4 h-4" /> {check.error}{' '}
-                                  <button
-                                    onClick={() =>
-                                      void runServerCheck(q, userChoice)
-                                    }
-                                    className="underline"
-                                  >
-                                    Retry answer check
-                                  </button>
-                                </span>
-                              ) : isCorrect === null ? (
-                                <span className="text-slate-400 flex items-center gap-1">
-                                  Checking…
-                                </span>
-                              ) : isCorrect ? (
-                                <span className="text-emerald-400 flex items-center gap-1">
-                                  <CheckCircle2 className="w-4 h-4" /> Correct
-                                  (+4 Marks)
-                                </span>
-                              ) : (
-                                <span className="text-rose-400 flex items-center gap-1">
-                                  <XCircle className="w-4 h-4" /> Incorrect (-1
-                                  Mark)
-                                </span>
-                              )}
-                            </div>
-                          )}
-                          {q.formulaUsed && (
-                            <span className="text-[11px] font-mono text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700">
-                              Formula: {q.formulaUsed}
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          <button
-                            onClick={() => handleFetchAIExplanation(q)}
-                            disabled={loadingAiId === q.id}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 text-xs font-semibold transition"
-                          >
-                            <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-                            <span>
-                              {loadingAiId === q.id
-                                ? 'Analyzing...'
-                                : aiErrors[q.id]
-                                  ? 'Retry AI Breakdown'
-                                  : 'AI Step-by-Step Breakdown'}
-                            </span>
-                          </button>
-
-                          <button
-                            onClick={() => handleToggleExplanation(q)}
-                            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium transition"
-                          >
-                            {showExp ? 'Hide Solution' : 'View Solution'}
-                          </button>
-                        </div>
-
-                        {aiErrors[q.id] && (
-                          <p
-                            role="alert"
-                            className="text-[11px] leading-relaxed text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2"
-                          >
-                            AI explanation nahi mila — {aiErrors[q.id]}
-                          </p>
-                        )}
-                      </div>
-
-                      {/* Solution & AI Explanation Box */}
-                      {showExp && (
-                        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3 text-xs text-slate-300 animate-fadeIn">
-                          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                            <span className="font-bold text-white uppercase tracking-wide flex items-center gap-1.5">
-                              <BookOpen className="w-3.5 h-3.5 text-blue-400" />
-                              Detailed Answer & Solution:
-                            </span>
-                            {effectiveCorrectIdx !== undefined ? (
-                              <span className="text-emerald-400 font-bold font-mono">
-                                Correct: Option{' '}
-                                {String.fromCharCode(65 + effectiveCorrectIdx)}{' '}
-                                ({q.options[effectiveCorrectIdx]})
-                              </span>
-                            ) : (
-                              <span className="text-amber-300 font-semibold">
-                                {checking
-                                  ? 'Fetching the answer key…'
-                                  : check?.error ||
-                                    'Answer key unavailable — answer the question above first.'}
-                              </span>
-                            )}
-                          </div>
-
-                          <div className="leading-relaxed font-sans text-slate-200">
-                            {explanation ? (
-                              // The shared AI-answer renderer, not a one-line <RichText>: a
-                              // written solution arrives with headings, steps and `$$` blocks,
-                              // and this panel was the surface still showing them raw.
-                              <AiAnswerBody text={explanation} tone="dark" />
-                            ) : (
-                              <span className="text-slate-400">
-                                No written solution is available for this
-                                question yet.
-                              </span>
-                            )}
-                          </div>
-
-                          {aiExp && (
-                            <div className="p-3 rounded-lg bg-blue-950/40 border border-blue-500/30 space-y-2 mt-3 text-xs">
-                              <div className="font-bold text-blue-300 flex items-center gap-1.5">
-                                <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-                                <span>
-                                  Connect AI Intuition & Shortcut Trick
-                                </span>
-                              </div>
-                              {aiExp.note && (
-                                <p className="text-[11px] text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded p-2">
-                                  {aiExp.note}
-                                </p>
-                              )}
-                              <p className="text-slate-300 font-medium">
-                                <RichText text={aiExp.intuition} />
-                              </p>
-                              <div className="text-amber-300 font-mono text-[11px] bg-slate-900 p-2 rounded border border-slate-800">
-                                <strong>Shortcut Trick:</strong>{' '}
-                                <RichText text={aiExp.shortcutTrick} />
-                              </div>
-                              <div className="text-rose-300 text-[11px]">
-                                <strong>Common Pitfall:</strong>{' '}
-                                <RichText text={aiExp.commonPitfall} />
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
+                .map((q, idx) => (
+                  <QuestionCard
+                    key={q.id}
+                    q={q}
+                    index={(safePage - 1) * 20 + idx + 1}
+                  />
+                ))}
             </div>
             {filteredQuestions.length > 0 && (
               <nav
@@ -1701,14 +1010,14 @@ export const PYQExplorer: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* ------------------------------------------ statistics modal */}
+      {/* ------------------------------- ExamGoal-style statistics modal */}
       <AnimatePresence>
         {statsData && (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
-            aria-label={statsData.title}
+            aria-label={`${statsData.subject} statistics`}
           >
             <button
               tabIndex={-1}
@@ -1721,12 +1030,16 @@ export const PYQExplorer: React.FC = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 6 }}
               transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-              className="relative w-full max-w-lg max-h-[85vh] overflow-y-auto custom-scrollbar rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-xl space-y-4"
+              className="relative w-full max-w-md max-h-[85vh] overflow-y-auto custom-scrollbar rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-xl space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                  <BarChart3 className="w-4 h-4 text-blue-400" aria-hidden="true" />
-                  {statsData.title}
+                  <span
+                    className={`flex h-8 w-8 items-center justify-center rounded-lg border ${subjectAccent[statsData.subject].chip}`}
+                  >
+                    {subjectAccent[statsData.subject].icon}
+                  </span>
+                  {statsData.subject}
                 </h2>
                 <button
                   className={iconBtn}
@@ -1736,67 +1049,97 @@ export const PYQExplorer: React.FC = () => {
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
-              <div className="flex flex-wrap gap-2 text-[11px]">
-                <span className={statChip}>{statsData.overall.total} Qs</span>
-                <span className={statChip}>
-                  {statsData.overall.attempted} attempted
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-slate-200">
+                  Overall Progress
                 </span>
-                <span className={statChip}>
-                  Accuracy:{' '}
-                  {statsData.overall.accuracy === null
-                    ? '—'
-                    : `${statsData.overall.accuracy}%`}
-                </span>
-                <span className={statChip}>
-                  {statsData.overall.coverage}% coverage
+                <span className="font-bold text-slate-100">
+                  {statsData.progress}%
                 </span>
               </div>
-              <div className="space-y-2">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  {statsData.groupLabel}
-                </p>
-                {statsData.rows.length === 0 && (
-                  <p className="text-xs text-slate-400">
-                    No questions in this scope yet.
-                  </p>
-                )}
-                {statsData.rows.map((row) => (
-                  <div
-                    key={row.name}
-                    className="rounded-lg border border-slate-800 bg-slate-950/60 p-2.5 space-y-1.5"
-                  >
-                    <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-slate-200 truncate">
-                        {row.name}
-                      </span>
-                      <span className="text-[11px] text-slate-400 shrink-0">
-                        {row.stats.attempted}/{row.stats.total} ·{' '}
-                        {row.stats.accuracy === null
-                          ? '—'
-                          : `${row.stats.accuracy}%`}
-                      </span>
-                    </div>
-                    <div className="h-1 w-full rounded-full bg-slate-800 overflow-hidden">
-                      <div
-                        className={`h-full rounded-full ${
-                          (row.stats.accuracy ?? 0) >= 70
-                            ? 'bg-emerald-500'
-                            : (row.stats.accuracy ?? 0) >= 40
-                              ? 'bg-amber-500'
-                              : 'bg-rose-500'
-                        }`}
-                        style={{ width: `${row.stats.coverage}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
+              <div className="h-2 w-full rounded-full bg-slate-800 overflow-hidden flex">
+                <div
+                  className="h-full bg-emerald-500"
+                  style={{
+                    width: `${
+                      statsData.total
+                        ? (statsData.correct / statsData.total) * 100
+                        : 0
+                    }%`,
+                  }}
+                />
+                <div
+                  className="h-full bg-rose-500"
+                  style={{
+                    width: `${
+                      statsData.total
+                        ? (statsData.wrong / statsData.total) * 100
+                        : 0
+                    }%`,
+                  }}
+                />
               </div>
+              <div className="grid gap-2">
+                <div className="flex items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-950/40 px-3 py-2.5">
+                  <span className="flex items-center gap-2 text-xs font-semibold text-emerald-300">
+                    <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                    Correct Answers
+                  </span>
+                  <span className="text-sm font-black text-emerald-200">
+                    {statsData.correct}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between rounded-lg border border-rose-500/30 bg-rose-950/40 px-3 py-2.5">
+                  <span className="flex items-center gap-2 text-xs font-semibold text-rose-300">
+                    <XCircle className="w-4 h-4" aria-hidden="true" />
+                    Wrong Answers
+                  </span>
+                  <span className="text-sm font-black text-rose-200">
+                    {statsData.wrong}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between rounded-lg border border-blue-500/30 bg-blue-950/40 px-3 py-2.5">
+                  <span className="flex items-center gap-2 text-xs font-semibold text-blue-300">
+                    <Target className="w-4 h-4" aria-hidden="true" />
+                    Accuracy Rate
+                  </span>
+                  <span className="text-sm font-black text-blue-200">
+                    {statsData.accuracy === null
+                      ? '—'
+                      : `${statsData.accuracy}%`}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between rounded-lg border border-blue-500/30 bg-blue-950/40 px-3 py-2.5">
+                  <span className="flex items-center gap-2 text-xs font-semibold text-blue-300">
+                    <Clock className="w-4 h-4" aria-hidden="true" />
+                    Time Spent
+                  </span>
+                  <span className="text-sm font-black text-blue-200">
+                    {formatDuration(statsData.spent)}
+                  </span>
+                </div>
+              </div>
+              <button
+                onClick={() =>
+                  put('reset', scopeKey(['subject', statsData.subject]), {
+                    at: new Date().toISOString(),
+                  })
+                }
+                className="w-full flex items-center justify-center gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2.5 text-xs font-bold text-rose-300 hover:bg-rose-500/20 transition"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                Reset Progress
+              </button>
+              <p className="rounded-lg border border-amber-500/40 bg-amber-950/40 px-3 py-2 text-[11px] text-amber-300">
+                Resetting subject progress will also reset all associated
+                chapters, topics, and buckets.
+              </p>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
 
-      {/* ------------------------------------ custom test builder modal */}
+      {/* builder modal */}
       <AnimatePresence>
         {builderOpen && (
           <div
