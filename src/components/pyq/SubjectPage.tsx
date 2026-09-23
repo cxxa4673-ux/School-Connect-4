@@ -151,12 +151,12 @@ export const SubjectPage: React.FC<{
   const seriesEmpty = series.every((s) => s.count === 0);
 
   return (
-    <div className="space-y-5">
-      {/* top tabs */}
-      <div className="flex items-center gap-2">
+    <div className="space-y-4">
+      {/* top tabs — centered like ExamGoal */}
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
         <button
           onClick={onBack}
-          className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-blue-500 hover:text-white transition"
+          className="justify-self-start flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-blue-500 hover:text-white transition"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           Subjects
@@ -191,6 +191,7 @@ export const SubjectPage: React.FC<{
             Analytics
           </button>
         </div>
+        <span aria-hidden="true" />
       </div>
 
       <AnimatePresence mode="wait">

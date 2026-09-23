@@ -63,7 +63,7 @@ const tabBtn = (active: boolean) =>
       : 'text-slate-400 hover:text-slate-200'
   }`;
 const tile =
-  'rounded-xl border p-3 flex items-center gap-3';
+  'rounded-lg border p-2 flex items-center gap-2';
 const radioCard = (selected: boolean) =>
   `w-full text-left p-3.5 rounded-xl border transition flex items-center gap-3 ${
     selected
@@ -328,18 +328,25 @@ export const ChapterPage: React.FC<{
 
   const FilterDrop: React.FC<{
     id: 'diff' | 'eval' | 'type';
+    label: string;
     icon: React.ReactNode;
     options: [string, number][];
     value: string[];
-  }> = ({ id, icon, options, value }) => (
+  }> = ({ id, label, icon, options, value }) => (
     <div className="relative">
       <button
-        className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs text-slate-300 hover:border-blue-500 transition"
+        className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-blue-500 transition"
         aria-haspopup="menu"
         aria-expanded={openDrop === id}
         onClick={() => setOpenDrop(openDrop === id ? '' : id)}
       >
         {icon}
+        {label}
+        {value.length > 0 && (
+          <span className="rounded bg-blue-500/20 px-1 text-[10px] font-bold text-blue-300">
+            {value.length}
+          </span>
+        )}
         <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
       </button>
       <AnimatePresence>
@@ -462,7 +469,7 @@ export const ChapterPage: React.FC<{
   );
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3">
       <button
         onClick={onBack}
         className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-blue-500 hover:text-white transition"
@@ -471,18 +478,49 @@ export const ChapterPage: React.FC<{
         {subject} chapters
       </button>
 
-      {/* header card */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 overflow-hidden">
-        <div className="p-4 sm:p-5 space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-lg sm:text-xl font-black text-white">
-              {chapter}
-            </h1>
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
-              {subject}
-            </span>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+      {/* section tabs — top of the page, centered, ExamGoal style */}
+      <div className="flex justify-center">
+        <div
+          role="tablist"
+          aria-label={`${chapter} sections`}
+          className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700 overflow-x-auto custom-scrollbar"
+        >
+          {(
+            [
+              ['all', 'All Questions'],
+              ['mistakes', 'Mistakes'],
+              ['topics', 'Topic Wise'],
+              ['mustdo', 'Must Do Qs'],
+              ['analytics', 'Analytics'],
+              ['more', 'More'],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              role="tab"
+              aria-selected={tab === id}
+              onClick={() => setTab(id)}
+              className={tabBtn(tab === id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* header card — title + chips left, actions right, one compact row */}
+      <div className="rounded-xl border border-slate-800 bg-slate-900 overflow-hidden">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-baseline gap-x-2">
+              <h1 className="text-base sm:text-lg font-black text-white">
+                {chapter}
+              </h1>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-blue-400">
+                {subject}
+              </span>
+            </div>
+            <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px]">
             <span className="flex items-center gap-1 rounded-md bg-slate-800 border border-slate-700 px-2 py-0.5 text-slate-300">
               <Target className="w-3 h-3" aria-hidden="true" />
               {questions.length} questions
@@ -492,11 +530,12 @@ export const ChapterPage: React.FC<{
               {yearCounts.length} years
             </span>
           </div>
-          <div className="grid sm:grid-cols-2 gap-2">
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               onClick={() => runTest(ordered, `${chapter} · test`)}
               disabled={!ordered.length}
-              className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-40 transition"
+              className="flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500 disabled:opacity-40 transition"
             >
               <FileText className="w-4 h-4" aria-hidden="true" />
               Take Test
@@ -507,7 +546,7 @@ export const ChapterPage: React.FC<{
                 setSessionOpen(true);
               }}
               disabled={!ordered.length}
-              className="flex items-center justify-center gap-2 rounded-lg border border-blue-500/50 bg-blue-500/10 px-4 py-2.5 text-sm font-semibold text-blue-300 hover:bg-blue-500/20 disabled:opacity-40 transition"
+              className="flex items-center gap-1.5 rounded-lg border border-blue-500/50 bg-blue-500/10 px-3 py-1.5 text-xs font-semibold text-blue-300 hover:bg-blue-500/20 disabled:opacity-40 transition"
             >
               <PlayCircle className="w-4 h-4" aria-hidden="true" />
               {hasSession ? 'Resume Practice Session' : 'Start Practice Session'}
@@ -515,12 +554,18 @@ export const ChapterPage: React.FC<{
           </div>
         </div>
 
-        {/* YOUR PROGRESS */}
-        <div className="border-t border-slate-800 p-4 sm:p-5 space-y-3">
-          <p className="text-xs font-bold uppercase tracking-wider text-blue-400">
-            Your Progress
-          </p>
-          <div className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700 w-fit overflow-x-auto custom-scrollbar">
+        {/* YOUR PROGRESS — label, year pills and reset share one row */}
+        <div className="border-t border-slate-800 px-3 py-2.5 space-y-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-blue-400">
+              Your Progress
+              <span
+                className="hidden sm:block h-px w-14 bg-slate-700"
+                aria-hidden="true"
+              />
+            </p>
+            <div className="ml-auto flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-1 bg-slate-800/80 p-0.5 rounded-lg border border-slate-700 overflow-x-auto custom-scrollbar">
             {(
               [
                 ['all', 'All years'],
@@ -533,7 +578,7 @@ export const ChapterPage: React.FC<{
                 key={label}
                 onClick={() => setRange(v)}
                 aria-pressed={range === v}
-                className={`px-3 py-1 rounded-md text-xs font-medium whitespace-nowrap transition ${
+                className={`px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition ${
                   range === v
                     ? 'bg-blue-600 text-white font-bold'
                     : 'text-slate-400 hover:text-slate-200'
@@ -541,62 +586,66 @@ export const ChapterPage: React.FC<{
               >
                 {label}
               </button>
-            ))}
+              ))}
+              </div>
+              <button
+                onClick={() =>
+                  put('reset', scope, { at: new Date().toISOString() })
+                }
+                className="flex items-center gap-1 text-[11px] font-semibold text-rose-300 hover:text-rose-200 transition"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                Reset Progress
+              </button>
+            </div>
           </div>
-          <button
-            onClick={() => put('reset', scope, { at: new Date().toISOString() })}
-            className="flex items-center gap-1.5 text-xs font-semibold text-rose-300 hover:text-rose-200 transition"
-          >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            Reset Progress
-          </button>
-          <div className="grid sm:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
             <div className={`${tile} bg-emerald-950/40 border-emerald-500/30`}>
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300">
                 <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
               </span>
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
                   Correct
                 </p>
-                <p className="text-lg font-black text-emerald-200">
+                <p className="text-base font-black text-emerald-200">
                   {correct}
                 </p>
               </div>
             </div>
             <div className={`${tile} bg-rose-950/40 border-rose-500/30`}>
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-rose-500/20 text-rose-300">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-500/20 text-rose-300">
                 <XCircle className="w-4 h-4" aria-hidden="true" />
               </span>
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-rose-300">
                   Wrong
                 </p>
-                <p className="text-lg font-black text-rose-200">{wrong}</p>
+                <p className="text-base font-black text-rose-200">{wrong}</p>
               </div>
             </div>
             <div className={`${tile} bg-blue-950/40 border-blue-500/30`}>
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-500/20 text-blue-300">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/20 text-blue-300">
                 <Target className="w-4 h-4" aria-hidden="true" />
               </span>
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-blue-300">
                   Accuracy
                 </p>
-                <p className="text-lg font-black text-blue-200">
+                <p className="text-base font-black text-blue-200">
                   {accuracy === null ? '—' : `${accuracy}%`}
                 </p>
               </div>
             </div>
             <div className={`${tile} bg-slate-800/60 border-slate-700`}>
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-700/60 text-slate-300">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-700/60 text-slate-300">
                 <Clock className="w-4 h-4" aria-hidden="true" />
               </span>
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
                   Time Spent
                 </p>
-                <p className="text-lg font-black text-slate-100">
+                <p className="text-base font-black text-slate-100">
                   {formatDuration(spent)}
                 </p>
               </div>
@@ -628,36 +677,7 @@ export const ChapterPage: React.FC<{
         </div>
       </div>
 
-      {/* tab row — normal page flow */}
-      <div className="pt-1">
-        <div
-          role="tablist"
-          aria-label={`${chapter} sections`}
-          className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700 overflow-x-auto custom-scrollbar"
-        >
-          {(
-            [
-              ['all', 'All Questions'],
-              ['mistakes', 'Mistakes'],
-              ['topics', 'Topics'],
-              ['mustdo', 'Must Do'],
-              ['analytics', 'Analytics'],
-              ['more', 'More'],
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              role="tab"
-              aria-selected={tab === id}
-              onClick={() => setTab(id)}
-              className={tabBtn(tab === id)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
-
+      {/* tab content */}
       <AnimatePresence mode="wait">
         <motion.div
           key={tab}
@@ -665,28 +685,31 @@ export const ChapterPage: React.FC<{
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.16 }}
-          className="space-y-4"
+          className="space-y-3"
         >
           {tab === 'all' && (
             <>
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-xs font-bold uppercase tracking-wider text-blue-400 mr-auto">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-blue-400 mr-auto">
                   Questions by Year
                 </p>
                 <FilterDrop
                   id="diff"
+                  label="Difficulty"
                   icon={<Gauge className="w-3.5 h-3.5" aria-hidden="true" />}
                   options={diffOptions}
                   value={applied.difficulty}
                 />
                 <FilterDrop
                   id="eval"
+                  label="Evaluation"
                   icon={<BarChart3 className="w-3.5 h-3.5" aria-hidden="true" />}
                   options={evalOptions}
                   value={applied.evaluation}
                 />
                 <FilterDrop
                   id="type"
+                  label="Question Types"
                   icon={<List className="w-3.5 h-3.5" aria-hidden="true" />}
                   options={typeOptions}
                   value={applied.type}
@@ -716,7 +739,7 @@ export const ChapterPage: React.FC<{
                       )
                     }
                     aria-expanded={openYears.includes(year)}
-                    className="w-full flex items-center justify-between gap-2 p-3.5 text-left hover:bg-slate-850 transition"
+                    className="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left hover:bg-slate-850 transition"
                   >
                     <span className="text-sm font-bold text-white">
                       {year}
