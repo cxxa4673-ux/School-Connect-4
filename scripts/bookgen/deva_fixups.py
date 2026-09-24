@@ -339,6 +339,11 @@ FIX.update({'pe': 'शारीरिक शिक्षा', 'ikaiyan': 'इक
             'information technology': 'सूचना तकनीक', 'art education': 'कला शिक्षा'})
 
 
+FIX.update({'sections': 'खंड', 'section': 'खंड', 'sectionss': 'खंडों', 'nishaniyan': 'निशानियाँ',
+            'nazara': 'नज़ारा', 'bindu': 'बिंदु', 'mudde': 'मुख्य बिंदु', 'doohrao': 'दोहराओ', 'doohraao': 'दोहराओ', 'dohrao': 'दोहराओ', 'dohraao': 'दोहराओ', 'dohra': 'दोहरा', 'doohrdo': 'दोहराओ', 'vise': 'वार', 'wise': 'वार', 'paath-wise': 'पाठ-वार',
+            'doohraao': 'दोहराओ', 'dohrao': 'दोहराओ', 'dohraao': 'दोहराओ', 'dohra': 'दोहरा', 'jaanch': 'जाँच'})
+
+
 def apply_fix(word, lang='hi'):
     """-> the curated Devanagari spelling, or None if we have no opinion."""
     key = str(word).lower().strip('’\'"“”')

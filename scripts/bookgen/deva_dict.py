@@ -1051,3 +1051,12 @@ PHRASES.update({
     'path-prashn': 'पाठ-प्रश्न',
     'case study': 'प्रकरण अध्ययन',
 })
+
+PHRASES.update({
+    'chapter-wise mudde': 'पाठ-वार मुख्य बिंदु',
+    'ek nazar me': 'एक नज़र में',
+    'board ki drishti se': 'बोर्ड की दृष्टि से',
+    'sample question paper (board pattern)': 'आदर्श प्रश्न-पत्र (बोर्ड पैटर्न)',
+    'a se e tak': 'अ से ङ तक',
+    'a se f tak': 'अ से फ़ तक',
+})
