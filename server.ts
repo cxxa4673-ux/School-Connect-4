@@ -1964,6 +1964,51 @@ app.get('/api/auth/google-check', googleCheckLimiter, async (req: Request, res: 
 // loadRuntimeConfig()) and fills in whatever the bundle is missing. Build-time
 // VITE_ values always win; this only fills gaps. NOTHING secret is served:
 // no service-role key, no EMAIL_API_KEY, no Twilio credentials.
+/** In-app NCERT textbook viewer: proxies the official ncert.nic.in PDFs so
+ *  books open inside School-Connect instead of bouncing to the NCERT site.
+ *  Strict allowlist: https://*.ncert.nic.in/textbook/pdf/*.pdf only. */
+const ncertBookLimiter = makeLimiter(
+  'rl:ncert-book',
+  60 * 1000,
+  60,
+  'Too many book requests. Please wait a minute and retry.',
+);
+app.get('/api/ncert/book', ncertBookLimiter, async (req: Request, res: Response) => {
+  const src = typeof req.query.src === 'string' ? req.query.src : '';
+  let url: URL;
+  try {
+    url = new URL(src);
+  } catch {
+    res.status(400).json({ error: 'Missing or malformed src.' });
+    return;
+  }
+  const hostOk =
+    url.protocol === 'https:' &&
+    (url.hostname === 'ncert.nic.in' || url.hostname.endsWith('.ncert.nic.in'));
+  if (!hostOk || !url.pathname.startsWith('/textbook/pdf/') || !url.pathname.endsWith('.pdf')) {
+    res.status(400).json({ error: 'Only official NCERT textbook PDFs can be proxied.' });
+    return;
+  }
+  try {
+    const upstream = await fetch(url.href, { redirect: 'follow' });
+    const ctype = upstream.headers.get('content-type') || '';
+    if (!upstream.ok || !ctype.includes('pdf')) {
+      res.status(502).json({
+        error: 'NCERT is not serving this file right now. Use the official catalog link.',
+      });
+      return;
+    }
+    const buf = Buffer.from(await upstream.arrayBuffer());
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    res.send(buf);
+  } catch {
+    res.status(502).json({
+      error: 'Could not reach NCERT right now. Use the official catalog link.',
+    });
+  }
+});
+
 app.get('/api/public-config', (_req: Request, res: Response) => {
   const supabaseUrl = (envValue('SUPABASE_URL') || envValue('VITE_SUPABASE_URL') || '')
     .trim()

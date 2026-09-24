@@ -16,7 +16,7 @@ import {
 import { AutomaticGoals } from "../../components/preparation/AutomaticGoals";
 import { CustomTestBuilder } from "../../components/preparation/CustomTestBuilder";
 import { BookmarkCollections } from "../../components/preparation/BookmarkCollections";
-import { NCERTReader } from "../../components/preparation/NCERTReader";
+import { NCERTHub } from "../../components/study/NCERTHub";
 import { ReadinessOverview } from "../../components/preparation/ReadinessOverview";
 import { TestHistoryView } from "../../components/history/TestHistoryView";
 import { StructuredSeries } from "../../components/preparation/StructuredSeries";
@@ -176,7 +176,8 @@ describe("connected preparation workflows", () => {
     expect(screen.getByText("Revise optics · 1")).toBeTruthy();
   });
   it("resumes an explicit NCERT page and tracks chapter completion", () => {
-    mount(<NCERTReader />);
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
     fireEvent.click(
       screen.getByRole("button", { name: /Physics XII · Part I\b/ }),
     );
@@ -191,7 +192,8 @@ describe("connected preparation workflows", () => {
     ).toContain("#page=9");
     fireEvent.click(screen.getByLabelText("Chapter read"));
     cleanup();
-    mount(<NCERTReader />);
+    mount(<NCERTHub />);
+    fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
     fireEvent.click(
       screen.getByRole("button", { name: /Physics XII · Part I\b/ }),
     );

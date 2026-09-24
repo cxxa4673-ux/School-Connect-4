@@ -1,6 +1,13 @@
-import { NCERTReader } from '../preparation/NCERTReader';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { usePreparation } from '../../context/PreparationContext';
+import { NCERT_BOOKS, ncertPdf } from '../../data/ncertBooks';
+import {
+  ncertClassesFor,
+  ncertSubjectsFor,
+  ncertProxySrc,
+} from '../../lib/ncertScope';
+import { field, button, secondary } from '../preparation/PrepUI';
 import { Sparkles, BookOpen, Search, X, CircleCheck as CheckCircle2, Bookmark } from 'lucide-react';
 
 type NcertSubject = 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology';
@@ -23,12 +30,54 @@ interface NCERTChapterData {
 }
 
 export const NCERTHub: React.FC = () => {
-  const { triggerAIQuickPrompt, launchAIFormulaSheet, ncertResources } = useApp();
+  const { triggerAIQuickPrompt, launchAIFormulaSheet, ncertResources, currentUser } = useApp();
 
-  const [selectedClass, setSelectedClass] = useState<'Class 12' | 'Class 11'>('Class 12');
-  const [selectedSubject, setSelectedSubject] = useState<NcertSubject>('Physics');
+  const classes = ncertClassesFor(currentUser);
+  const subjects = ncertSubjectsFor(currentUser);
+  const [selectedClass, setSelectedClass] = useState<number>(classes[0] ?? 12);
+  const [selectedSubject, setSelectedSubject] = useState<string>(
+    subjects[0] ?? 'Physics',
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [activeReadingChapter, setActiveReadingChapter] = useState<NCERTChapterData | null>(null);
+
+  /* merged textbook reader — books open in-app via the /api/ncert/book proxy */
+  const { rows, put } = usePreparation();
+  const [book, setBook] = useState('');
+  const [chapter, setChapter] = useState(1);
+  const [page, setPage] = useState(1);
+  const [showPdf, setShowPdf] = useState(false);
+  const [message, setMessage] = useState('');
+  const entry = NCERT_BOOKS.find((b) => b.id === book);
+  const url = ncertPdf(book, chapter);
+  const saved = rows.find(
+    (r) =>
+      r.kind === 'reading' &&
+      r.data.book === book &&
+      r.data.chapter === chapter,
+  );
+  const openBook = (id: string, ch?: number) => {
+    const history = rows
+      .filter((r) => r.kind === 'reading' && r.data.book === id)
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    const r = ch ? history.find((x) => x.data.chapter === ch) : history[0];
+    setBook(id);
+    setChapter(ch || Number(r?.data.chapter || 1));
+    setPage(Number(r?.data.page || 1));
+    setShowPdf(false);
+    setMessage('');
+  };
+  const savePosition = (completed: boolean) => {
+    if (!Number.isInteger(page) || page < 1 || page > 2000) {
+      setMessage('Enter a page from 1 to 2000.');
+      return;
+    }
+    put('reading', `${book}:${chapter}`, { book, chapter, page, completed });
+    setMessage('Reading position saved.');
+  };
+  const booksInView = NCERT_BOOKS.filter(
+    (b) => b.classLevel === selectedClass && b.subject === selectedSubject,
+  );
 
   const ncertChapters: NCERTChapterData[] = [
     // Class 12 Physics
@@ -343,7 +392,7 @@ export const NCERTHub: React.FC = () => {
   const allChapters = [...ncertChapters, ...fromContext];
 
   const filteredChapters = allChapters.filter((c) => {
-    if (c.classLevel !== selectedClass) return false;
+    if (c.classLevel !== `Class ${selectedClass}`) return false;
     if (c.subject !== selectedSubject) return false;
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
@@ -358,7 +407,6 @@ export const NCERTHub: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
-      <NCERTReader />
       {/* Header */}
       <div className="p-5 rounded-xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
@@ -385,32 +433,50 @@ export const NCERTHub: React.FC = () => {
         </button>
       </div>
 
-      {/* Select Class, Subject & Search */}
-      <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-semibold">
-            <button
-              onClick={() => setSelectedClass('Class 12')}
-              className={`px-3 py-1.5 rounded-lg transition ${
-                selectedClass === 'Class 12' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              Class 12 NCERT
-            </button>
-            <button
-              onClick={() => setSelectedClass('Class 11')}
-              className={`px-3 py-1.5 rounded-lg transition ${
-                selectedClass === 'Class 11' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              Class 11 NCERT
-            </button>
+      {/* One scope selector for books + highlights: syllabus classes, subjects, search */}
+      <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-sm">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-lg border border-slate-700 text-xs overflow-x-auto custom-scrollbar">
+            {classes.map((cl) => (
+              <button
+                key={cl}
+                onClick={() => {
+                  setSelectedClass(cl);
+                  setBook('');
+                }}
+                className={`px-3 py-1.5 rounded-lg transition whitespace-nowrap ${
+                  selectedClass === cl
+                    ? 'bg-emerald-600 text-white font-bold'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                Class {cl} NCERT
+              </button>
+            ))}
           </div>
-
-          <div className="relative w-full sm:w-64">
+          <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-lg border border-slate-700 text-xs overflow-x-auto custom-scrollbar">
+            {subjects.map((sub) => (
+              <button
+                key={sub}
+                onClick={() => {
+                  setSelectedSubject(sub);
+                  setBook('');
+                }}
+                className={`px-3 py-1 rounded-md transition whitespace-nowrap ${
+                  selectedSubject === sub
+                    ? 'bg-slate-700 text-emerald-300 font-bold'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {sub}
+              </button>
+            ))}
+          </div>
+          <div className="relative w-full sm:w-64 sm:ml-auto">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
+              aria-label="Search NCERT chapters"
               placeholder="Search NCERT chapters & traps..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -418,21 +484,137 @@ export const NCERTHub: React.FC = () => {
             />
           </div>
         </div>
-
-        <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-lg border border-slate-700 text-xs overflow-x-auto custom-scrollbar">
-          {(['Physics', 'Chemistry', 'Mathematics', 'Biology'] as const).map((sub) => (
-            <button
-              key={sub}
-              onClick={() => setSelectedSubject(sub)}
-              className={`px-3 py-1 rounded-md transition whitespace-nowrap ${
-                selectedSubject === sub ? 'bg-slate-700 text-emerald-300 font-bold' : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              {sub}
-            </button>
-          ))}
-        </div>
       </div>
+
+      {/* Textbook library + in-app reader (merged with the highlights below) */}
+      <div className="space-y-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          {booksInView.map((b) => {
+            const done = rows.filter(
+              (r) =>
+                r.kind === 'reading' &&
+                r.data.book === b.id &&
+                r.data.completed === true,
+            ).length;
+            return (
+              <button
+                key={b.id}
+                onClick={() => openBook(b.id)}
+                className={`p-3 text-left rounded-xl border transition ${
+                  book === b.id
+                    ? 'border-emerald-500 bg-emerald-950/30'
+                    : 'border-slate-800 bg-slate-900 hover:border-emerald-500/40'
+                }`}
+              >
+                <p className="text-[11px] text-emerald-400 font-bold uppercase tracking-wider">
+                  NCERT · Class {b.classLevel}
+                </p>
+                <h3 className="text-sm font-bold text-white my-1">{b.name}</h3>
+                <p className="text-[11px] text-slate-400">
+                  {done}/{b.chapters} chapters read · Open / resume →
+                </p>
+              </button>
+            );
+          })}
+          {booksInView.length === 0 && (
+            <div className="p-6 rounded-xl border border-slate-800 bg-slate-900 text-center text-sm text-slate-400 sm:col-span-2 lg:col-span-3 space-y-1">
+              <p>Is class ke NCERT book files abhi library me nahi hain.</p>
+              <a
+                className="text-emerald-300 underline"
+                href="https://ncert.nic.in/textbook.php"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Official NCERT catalog ↗
+              </a>
+            </div>
+          )}
+        </div>
+
+        {entry && url && (
+          <div className="p-3 rounded-xl border border-slate-800 bg-slate-900 space-y-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-sm font-bold text-white mr-auto">
+                {entry.name}
+              </h3>
+              <label className="flex gap-2 items-center text-xs text-slate-300">
+                <input
+                  type="checkbox"
+                  checked={saved?.data.completed === true}
+                  onChange={(e) => savePosition(e.target.checked)}
+                />
+                Chapter read
+              </label>
+            </div>
+            <div className="flex flex-wrap items-end gap-2">
+              <label className="text-xs text-slate-400">
+                Chapter file
+                <select
+                  className={field}
+                  value={chapter}
+                  onChange={(e) => openBook(book, Number(e.target.value))}
+                >
+                  {Array.from({ length: entry.chapters }, (_, i) => (
+                    <option key={i} value={i + 1}>
+                      File {i + 1}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="text-xs text-slate-400">
+                PDF page
+                <input
+                  className={field}
+                  type="number"
+                  min="1"
+                  max="2000"
+                  value={page}
+                  onChange={(e) => setPage(Number(e.target.value))}
+                />
+              </label>
+              <button
+                className={button}
+                onClick={() => {
+                  savePosition(saved?.data.completed === true);
+                  setShowPdf(true);
+                }}
+              >
+                Save & open reader
+              </button>
+              <a
+                className={secondary}
+                href={`${url}#page=${page}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Official PDF ↗
+              </a>
+            </div>
+            {message && (
+              <p role="status" className="text-xs text-emerald-300">
+                {message}
+              </p>
+            )}
+            {showPdf && (
+              <iframe
+                key={`${book}:${chapter}:${saved?.data.page || page}`}
+                title={`${entry.name} chapter file ${chapter}`}
+                src={ncertProxySrc(url, Number(saved?.data.page) || page)}
+                className="w-full h-[65vh] rounded-xl bg-white border border-slate-700"
+              />
+            )}
+            <p className="text-[11px] text-slate-500">
+              Book app ke andar hi khulti hai (official NCERT file server se
+              proxy hoti hai). Page number save karke agli baar wahin resume
+              karein; file numbering NCERT downloads ke anusar hai.
+            </p>
+          </div>
+        )}
+      </div>
+
+      <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+        Line-by-Line Highlights & Exemplars
+      </p>
 
       {/* Chapters Cards */}
       {filteredChapters.length === 0 ? (
