@@ -26,7 +26,7 @@ export const ALL_APP_VIEWS = [
   'test-result', 'ncert', 'syllabus', 'doubt-chat', 'chat', 'history', 'bookmarks',
   'daily-goals', 'tos', 'privacy', 'parent-mirror', 'parent-reports', 'parent-link',
   'parent-tests', 'teacher-portal', 'teacher-batches', 'teacher-create-question',
-  'teacher-create-test', 'teacher-doubts', 'teacher-marketplace', 'student-marketplace',
+  'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
   'institution-portal', 'institution-batches', 'institution-students',
   'institution-faculty', 'institution-tests', 'institution-settings', 'ai-tools',
   'mind-maps', 'analytics', 'friends', 'study-groups', 'forum',
@@ -66,7 +66,7 @@ export const ROLE_HOME: Record<UserRole, AppView> = {
 };
 
 const STUDENT_ONLY: AppView[] = [
-  'dashboard', 'study', 'revise', 'pyq', 'ncert', 'student-marketplace',
+  'dashboard', 'study', 'revise', 'pyq', 'ncert',
   'book-store',
   'bookmarks', 'daily-goals', 'ai-tools', 'mind-maps', 'analytics',
   'friends', 'study-groups',
@@ -110,6 +110,9 @@ export const VIEW_ROLES: Record<UserRole, AppView[]> = {
     'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
     // Apni book bechne/earning dekhne ke liye store pages (sidebar me bhi hain).
     'book-store', 'seller-panel',
+    // Library: teacher apne school ka material upload/manage karta hai (aur
+    // yahin se Book Store me bhi publish hota hai).
+    'ncert',
     ...TEST_VIEWS, ...SOCIAL_VIEWS, ...LEGAL_VIEWS, ...SHARED_TOOLS, 'syllabus',
   ],
   institution_admin: [
@@ -119,7 +122,7 @@ export const VIEW_ROLES: Record<UserRole, AppView[]> = {
     // Tests (the school's scheduled series) no. Scorecards + engine stay so
     // their own practice attempts still open.
     'pyq', 'history', 'test-result', 'cbt-engine', 'cbt-live',
-    'book-store', 'seller-panel',
+    'book-store', 'seller-panel', 'ncert',
     ...SOCIAL_VIEWS, ...LEGAL_VIEWS, 'ai-tools',
   ],
 };

@@ -64,7 +64,9 @@ describe('canRoleView — who may render what', () => {
       expect(canRoleView('parent', view), `parent should open ${view}`).toBe(true);
     }
     expect(canRoleView('parent', 'cbt-live'), 'a parent must not sit in the live exam engine').toBe(false);
-    expect(canRoleView('parent', 'student-marketplace')).toBe(false);
+    // Study (merged repo) aur Book Store student-side hain — parent ko nahi.
+    expect(canRoleView('parent', 'study')).toBe(false);
+    expect(canRoleView('parent', 'book-store')).toBe(false);
   });
 
   it('keeps the links each portal actually renders reachable for its own role', () => {
@@ -74,7 +76,8 @@ describe('canRoleView — who may render what', () => {
     expect(canRoleView('institution_admin', 'pyq')).toBe(true);
     expect(canRoleView('institution_admin', 'test-series')).toBe(false);
     expect(canRoleView('institution_admin', 'institution-settings')).toBe(true);
-    expect(canRoleView('institution_admin', 'student-marketplace')).toBe(false);
+    expect(canRoleView('institution_admin', 'study')).toBe(false);
+    expect(canRoleView('institution_admin', 'book-store')).toBe(true);
     // A teacher answering a doubt opens the test screens.
     expect(canRoleView('teacher', 'teacher-doubts')).toBe(true);
     expect(canRoleView('teacher', 'history')).toBe(true);

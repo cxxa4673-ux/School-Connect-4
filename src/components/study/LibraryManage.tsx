@@ -56,7 +56,7 @@ const emptyDraft = (classLevel: number): Draft => ({
  * Library ka upload/manage panel.
  *
  * Yahan se teacher/admin jo bhi daalta hai wahi `marketplaceItems` store me
- * jata hai — jo Study Repository, AI suggestions aur dashboard padhte hain.
+ * jata hai — jo Study page, AI suggestions aur dashboard padhte hain.
  * Isliye yahan ki ek entry poori website me dikhti hai; alag se kahin aur
  * upload karne ki zarurat nahi.
  */

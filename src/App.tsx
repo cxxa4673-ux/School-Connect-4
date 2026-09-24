@@ -85,9 +85,6 @@ const BookmarksView = lazy(() =>
 const DailyGoalsTracker = lazy(() =>
   import('./components/goals/DailyGoalsTracker').then((m) => ({ default: m.DailyGoalsTracker }))
 );
-const StudentMarketplaceView = lazy(() =>
-  import('./components/marketplace/StudentMarketplaceView').then((m) => ({ default: m.StudentMarketplaceView }))
-);
 const AITools = lazy(() => import('./components/ai/AITools').then((m) => ({ default: m.AITools })));
 const MindMapView = lazy(() => import('./components/mindmap/MindMapView').then((m) => ({ default: m.MindMapView })));
 const StudyAnalyticsView = lazy(() =>
@@ -179,8 +176,6 @@ const useActiveViewElement = (): React.ReactNode => {
       return <PYQExplorer />;
     case 'test-series':
       return <TestSeriesList />;
-    case 'student-marketplace':
-      return <StudentMarketplaceView />;
     case 'book-store':
       return <BookStore />;
     case 'seller-panel':

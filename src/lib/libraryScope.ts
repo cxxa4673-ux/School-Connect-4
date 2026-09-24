@@ -5,7 +5,7 @@ import { ncertClassesFor } from './ncertScope';
 /**
  * Library = ek hi jagah se sab study material.
  *
- * Yahan se likhi/gayi har cheez poore app me dikhti hai (Study Repository,
+ * Yahan se likhi/gayi har cheez poore app me dikhti hai (Study page,
  * AI suggestions, dashboard) kyunki sab usi `ResourceItem` store
  * (STUDY_REPOSITORY_ITEMS + marketplaceItems) ko padhte hain — Library sirf
  * usi store par class → subject → chapter ka naya nazariya hai.
@@ -115,7 +115,7 @@ export const LIBRARY_SHELVES = [
 ] as const;
 export type LibraryShelf = (typeof LIBRARY_SHELVES)[number];
 
-/** Shelf → contentType mapping (Study Repository wali categories hi yahan). */
+/** Shelf → contentType mapping (Study page wali categories hi yahan). */
 export const itemMatchesShelf = (item: ResourceItem, shelf: LibraryShelf): boolean => {
   switch (shelf) {
     case 'All':

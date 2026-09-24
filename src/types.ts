@@ -428,7 +428,7 @@ export interface ResourceItem {
   url?: string;
 
   /* ---- Library browse metadata -------------------------------------------
-   * Library is the single source of truth: yahi record Study Repository, AI
+   * Library is the single source of truth: yahi record Study page, AI
    * suggestions aur dashboard par bhi dikhta hai, isliye class/subject/
    * chapter yahin save hote hain (optional — purane rows chalte rahenge). */
   /** 'Class 11' / 'Class 12' — student apni class dekhta hai, teacher sab. */

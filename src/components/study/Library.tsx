@@ -63,7 +63,7 @@ const TYPE_CHIP: Record<string, string> = {
  *     class → subject → chapter → Books / Practice / Revision / Notes …
  *
  * Dono ek hi store (STUDY_REPOSITORY_ITEMS + marketplaceItems) padhte hain,
- * isliye yahan ki har cheez Study Repository aur baaki pages par bhi dikhti
+ * isliye yahan ki har cheez Study aur baaki pages par bhi dikhti
  * hai: ek jagah badlo to poore app me badalta hai.
  */
 export const Library: React.FC = () => {
@@ -72,7 +72,7 @@ export const Library: React.FC = () => {
   const focus = useMemo(() => takeLibraryFocus(), []);
   const [section, setSection] = useState<'ncert' | 'school'>(focus ? 'school' : 'ncert');
   // Ek hi store: bundled editorial content + teacher/admin uploads. Isi ko
-  // Study Repository bhi padhta hai — isliye yahan badlav poore app me dikhta
+  // Study page bhi padhta hai — isliye yahan badlav poore app me dikhta
   // hai. (Hook hamesha chalega, tab ke andar nahi.)
   const allItems = useMemo(() => {
     const authored = new Set(marketplaceItems.map((i) => i.id));
@@ -186,7 +186,7 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial }) =
             {managing ? 'Band karo' : 'Upload / manage material'}
           </button>
           <span className="text-[10px] text-slate-500">
-            Yahan daala gaya material Study Repository me bhi dikhta hai.
+            Yahan daala gaya material Study page me bhi dikhta hai.
           </span>
         </div>
       )}
@@ -433,7 +433,7 @@ const ItemSheet: React.FC<{
 
       <p className="text-[10px] text-slate-500 mt-3 flex items-center gap-1">
         <Upload className="w-3 h-3" />
-        Library se hi manage hota hai — yahan ki cheez Study Repository me bhi dikhti hai.
+        Library se hi manage hota hai — yahan ki cheez Study page me bhi dikhti hai.
       </p>
     </div>
   </div>

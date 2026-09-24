@@ -117,7 +117,7 @@ export const Sidebar: React.FC = () => {
     { id: 'syllabus', label: 'Syllabus Tracker', icon: MapPin, badge: syllabusBadge, badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'revise', label: 'Revise & Flashcards', icon: RotateCcw, badge: dueCount > 0 ? `${dueCount} due` : 'Up to date', badgeColor: dueCount > 0 ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'mind-maps', label: 'Mind Maps', icon: Network, badge: mindMaps.length > 0 ? mindMaps.length : undefined },
-    { id: 'study', label: 'Study', icon: BookOpen },
+    { id: 'study', label: 'Study', icon: BookOpen, badge: 'Guides + Meri Study', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     ...(seesPYQ(currentUser)
       ? [{ id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion, badge: (questions || []).length > 0 ? (questions || []).length : undefined, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' } as NavItem]
       : []),
@@ -128,7 +128,6 @@ export const Sidebar: React.FC = () => {
     { id: 'book-store', label: 'Book Store', icon: Store, badge: 'Books', badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30' },
     { id: 'history', label: 'My Tests History', icon: History, badge: totalAttempts },
     { id: 'bookmarks', label: 'Bookmark Questions', icon: Bookmark, badge: totalBookmarks },
-    { id: 'student-marketplace', label: 'Study Repository', icon: ShoppingBag, badge: 'New', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
   ];
 
   const studentCommunityItems: NavItem[] = [
@@ -173,6 +172,7 @@ export const Sidebar: React.FC = () => {
     { id: 'teacher-create-test', label: '+ Compose Test', icon: Timer },
     { id: 'test-series', label: 'Classroom Tests', icon: ListChecks, badge: 'Schedule & manage', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'teacher-marketplace', label: 'Content Marketplace', icon: ShoppingBag, badge: marketplaceBadge, badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'ncert', label: 'Library', icon: Library, badge: 'Upload / manage', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'seller-panel', label: 'Meri Books / Bikri', icon: BadgeIndianRupee, badge: 'Earning', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'book-store', label: 'Book Store', icon: Store },
     { id: 'study-groups', label: 'Study Groups', icon: Users, badge: studyGroups.length > 0 ? studyGroups.length : undefined },
@@ -189,6 +189,7 @@ export const Sidebar: React.FC = () => {
     { id: 'institution-tests', label: 'Campus CBT Exams & Ranks', icon: Award, badge: 'Sync', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'institution-settings', label: 'Exams & Classes', icon: Settings, badge: 'Edit', badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
     { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion, badge: 'Exam prep', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+    { id: 'ncert', label: 'Library', icon: Library, badge: 'Upload / manage', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'seller-panel', label: 'Meri Books / Bikri', icon: BadgeIndianRupee, badge: 'Earning', badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
     { id: 'book-store', label: 'Book Store', icon: Store },
     { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
