@@ -118,3 +118,15 @@ mila, aur usse is book-series me kya badla.
 - Isse badla: `board_pack.py` ka `80-four` pattern ab A me 18 MCQ + 2 assertion-reason leta hai,
   aur Mathematics ke packs me **"Prashn-patra ki banaawat (CBSE 2025-26)"** box jod diya gaya hai
   (khand, ank, up-prashn ka baant, internal choice, pi aur calculator ki baat).
+
+### 6. English Core (301), Class XII, 2025-26 — official paper (cbseacademic.nic.in)
+- **13 prashn, 80 ank, teen khand:** Khand A **Reading Skills 22 ank**, Khand B **Creative Writing
+  20 ank**, Khand C **Literature 38 ank**.
+- Prashn ke andar chhote bhaag (I, II, III...) hote hain; passage-based prashn me textual
+  evidence maanga jaata hai, aur likhne wale prashn (notice, letter, article) me shabd seema
+  aur format ke ank hote hain.
+- Class X (Language & Literature) bhi isi dhaanche me hai: Reading 20-22, Writing & Grammar 20,
+  Literature 40 ke aas-paas (class ke hisaab se).
+- Isse badla: `board_pack.py` me naya **`80-english`** pattern - Khand A Reading Skills (22 ank),
+  Khand B Creative Writing (20 ank), Khand C Literature (38 ank), kul 80 ank, aur har English
+  pack me **"Prashn-patra ki banaawat (CBSE 2025-26)"** box (khand, sub-parts, word limit).

@@ -56,6 +56,16 @@ PATTERNS = {
                    ('C', 'Laghu uttariya', 'short', 3, 7),
                    ('D', 'Deergh uttariya', 'long', 5, 3),
                    ('E', 'Strotaadharit (case-based) prashn', 'case', 4, 3)],
+    # CBSE 2025-26 English (Language & Literature X / Core XII): 80 marks in three
+    # sections - Reading Skills 22, Creative Writing 20, Literature 38.
+    '80-english': [('A', 'Reading Skills - Bahuvikalpiya prashn', 'mcq', 1, 8),
+                   ('A', 'Reading Skills - Ati laghu uttar', 'short', 2, 4),
+                   ('A', 'Reading Skills - Laghu uttar', 'short', 3, 2),
+                   ('B', 'Creative Writing - Rachnatmak lekhan', 'long', 5, 4),
+                   ('C', 'Literature - Bahuvikalpiya prashn', 'mcq', 1, 6),
+                   ('C', 'Literature - Ati laghu uttar', 'short', 2, 5),
+                   ('C', 'Literature - Laghu uttar', 'short', 3, 4),
+                   ('C', 'Literature - Deergh uttar', 'long', 5, 2)],
     # CBSE 2025-26 Physics/Chemistry/Biology (042 etc.): 33 questions, 70 marks
     # A = 12 MCQ + 4 assertion-reason, B = 5x2, C = 7x3, D = 2x4 case, E = 3x5
     '70-science': [('A', 'Bahuvikalpiya prashn (MCQ)', 'mcq', 1, 12),
@@ -150,6 +160,8 @@ def pattern_for(cn, subject):
         return PATTERNS['80-school'], 80
     if subject == 'maths':
         return PATTERNS['80-four'], 80
+    if subject == 'english':
+        return PATTERNS['80-english'], 80
     if subject == 'science':
         return PATTERNS['80-science'], 80
     return PATTERNS['80-school'], 80
@@ -385,6 +397,14 @@ def build_blocks(chapters, cn, subject, total_marks, pattern):
                                '(4 ank, up-prashn 1+1+2 ank ke). Andar hi vikalp (internal choice) B, C aur '
                                'D ke 2-2 prashnon me hai, aur Khand E ke saare 2-ank wale bhaagon me. '
                                'Jahan zaroori ho wahan pi = 22/7 lena hai, aur calculator ki anumati nahi hai.'})
+    if subject == 'english':
+        blocks.append({'type': 'box', 'kind': 'note', 'title': 'Prashn-patra ki banaawat (CBSE 2025-26)',
+                       'text': 'English ka paper teen khandon me hota hai - Khand A Reading Skills (22 ank), '
+                               'Khand B Creative Writing (20 ank) aur Khand C Literature (38 ank). Prashn-patra '
+                               'me ek-ek karke poochhe jaate hain aur unke chhote bhaag (I, II, III...) hote hain: '
+                               'dekhya gaya passage ke prashn, soochna/notice, patra (letter), lekh (article) '
+                               'jaise likhne wale kaam, aur paath-pustak ke prashn. Har uttar me shabd seema '
+                               '(word limit) ka dhyan rakho - seema se bahar likha uttar ank kata deta hai.'})
     if subject == 'science' and cn == 10:
         blocks.append({'type': 'box', 'kind': 'note', 'title': 'Prashn-patra ki banaawat (CBSE 2025-26)',
                        'text': 'Is paper me 39 prashn hote hain aur khand vishay ke hisaab se bante hain - '
