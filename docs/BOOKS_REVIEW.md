@@ -119,3 +119,25 @@ NCERT-style in-text sawaal + activity + naye shabd + abhyas A/B/C/D + "yaad rakh
 2. Har chapter me ek photo/illustration add karna (abhi diagram + table based hain).
 3. School ke naam/logo ke saath personalised cover.
 4. Answer-key alag booklet ke roop me (abhi chapter ke ant me hai).
+
+## 6. Board-exam build (latest full run)
+
+Poori series dobara bani hai — board POV, in-text questions, exam pack, topic-wise Vistaar
+aur textbook-depth layer ke saath:
+
+| Cheez | Kitna |
+|-------|-------|
+| Books | 69 (class 1-12) + 26 Devanagari edition |
+| Chapters | 1,136 + 20 board exam packs (bx99) |
+| Pages | 3,664 (PDF) |
+| Layout problems (qa_layout) | **0** |
+| Content problems (review_all) | **0** |
+| In-text questions (in-text boxes) | 3,442 sawaal, 771 chapters me |
+| Board chapters (9-12) | 359; assertion-reason 358, case-based 358, numericals 129 |
+| Vistaar (topic-wise samajh, PCMB 11-12) | 108 chapters, 690 topic |
+| Board exam packs | 20 (2 abhyas prashn-patra + marking scheme + revision sheet) |
+| Hand-authored board blocks | 304 chapters (focus / mistakes / formula / revision / pyq) |
+| Depth packs (full derivation + solved example) | class 12 Physics ch01-ch02 (aur aage badh rahe hain) |
+
+Sample pages: `docs/assets/samples/` me char page dekh sakte ho —
+board focus box, assertion-reason, Vistaar aur hal kiya hua prashn.
