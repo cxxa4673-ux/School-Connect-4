@@ -58,6 +58,8 @@ const RevisionHub = lazy(() =>
 );
 const NCERTHub = lazy(() => import('./components/study/NCERTHub').then((m) => ({ default: m.NCERTHub })));
 const Library = lazy(() => import('./components/study/Library').then((m) => ({ default: m.Library })));
+const BookStore = lazy(() => import('./components/store/BookStore').then((m) => ({ default: m.BookStore })));
+const SellerPanel = lazy(() => import('./components/store/SellerPanel').then((m) => ({ default: m.SellerPanel })));
 const PYQExplorer = lazy(() => import('./components/pyq/PYQExplorer').then((m) => ({ default: m.PYQExplorer })));
 const TestSeriesList = lazy(() =>
   import('./components/test-engine/TestSeriesList').then((m) => ({ default: m.TestSeriesList }))
@@ -179,6 +181,10 @@ const useActiveViewElement = (): React.ReactNode => {
       return <TestSeriesList />;
     case 'student-marketplace':
       return <StudentMarketplaceView />;
+    case 'book-store':
+      return <BookStore />;
+    case 'seller-panel':
+      return <SellerPanel />;
     case 'cbt-engine':
     case 'cbt-live':
       return <CBTTestEngine />;

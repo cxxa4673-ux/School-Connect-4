@@ -1,0 +1,236 @@
+/** @vitest-environment jsdom */
+import React from 'react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { BookStore } from '../BookStore';
+import { SellerPanel } from '../SellerPanel';
+import type { ResourceItem } from '../../../types';
+
+const state = vi.hoisted(() => ({
+  currentUser: {
+    id: 'stu-1',
+    name: 'Aarav',
+    role: 'student',
+    standardClass: 'Class 12',
+    institutionId: 'sch-1',
+    purchasedItems: [] as string[],
+  },
+  marketplaceItems: [] as ResourceItem[],
+  updateUserProfile: vi.fn(),
+  updateMarketplaceItem: vi.fn(),
+  setCurrentView: vi.fn(),
+}));
+
+vi.mock('../../../context/AppContext', () => ({ useApp: () => state }));
+
+const book = (patch: Partial<ResourceItem>): ResourceItem => ({
+  id: 'bk-1',
+  title: 'Organic Chemistry Deep Dive',
+  tag: 'Class 12 • Chemistry',
+  price: 'Free',
+  downloads: 0,
+  rating: 0,
+  authorName: 'Ravi Sir',
+  authorId: 'tea-1',
+  createdAt: '2026-09-24T00:00:00.000Z',
+  contentType: 'Book',
+  subject: 'Chemistry',
+  classLevel: 'Class 12',
+  url: 'https://example.com/book.pdf',
+  storeVisible: true,
+  approvalStatus: 'approved',
+  audience: 'global',
+  ...patch,
+});
+
+beforeEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+  state.updateUserProfile = vi.fn();
+  state.updateMarketplaceItem = vi.fn();
+  state.setCurrentView = vi.fn();
+  state.marketplaceItems = [book({})];
+});
+
+afterEach(cleanup);
+
+describe('Book Store browse', () => {
+  it('har book par FREE ya PAID badge dikhta hai', () => {
+    state.marketplaceItems = [
+      book({ id: 'free-1', title: 'Free notes' }),
+      book({ id: 'paid-1', title: 'Paid guide', price: '₹299' }),
+    ];
+    render(<BookStore />);
+    expect(screen.getByText('FREE')).toBeTruthy();
+    expect(screen.getByText('PAID · ₹299')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Kharido ₹299/ })).toBeTruthy();
+  });
+
+  it('class prefix se filter hota hai', () => {
+    state.marketplaceItems = [
+      book({ id: 'c12', title: 'Class 12 book' }),
+      book({ id: 'c9', title: 'Class 9 book', classLevel: 'Class 9' }),
+    ];
+    render(<BookStore />);
+    expect(screen.getByText('Class 12 book')).toBeTruthy();
+    expect(screen.getByText('Class 9 book')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Class 9' }));
+    expect(screen.queryByText('Class 12 book')).toBeNull();
+    expect(screen.getByText('Class 9 book')).toBeTruthy();
+  });
+
+  it('subject aur search filter chalte hain', () => {
+    state.marketplaceItems = [
+      book({ id: 'chem', title: 'Organic Chemistry Deep Dive' }),
+      book({ id: 'phy', title: 'Ray Optics Master Guide', subject: 'Physics' }),
+    ];
+    render(<BookStore />);
+    fireEvent.click(screen.getByRole('button', { name: 'Physics' }));
+    expect(screen.getByText('Ray Optics Master Guide')).toBeTruthy();
+    expect(screen.queryByText('Organic Chemistry Deep Dive')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sab subject' }));
+    fireEvent.change(screen.getByLabelText('Book Store me dhoondo'), {
+      target: { value: 'organic' },
+    });
+    expect(screen.getByText('Organic Chemistry Deep Dive')).toBeTruthy();
+    expect(screen.queryByText('Ray Optics Master Guide')).toBeNull();
+  });
+
+  it('store ke liye publish na hui cheez store me nahi dikhti (draft)', () => {
+    state.marketplaceItems = [
+      book({ id: 'draft-1', title: 'Adhuri listing', storeVisible: false, approvalStatus: 'draft' }),
+    ];
+    render(<BookStore />);
+    expect(screen.queryByText('Adhuri listing')).toBeNull();
+  });
+});
+
+describe('Free book lena aur paid book kharidna', () => {
+  it('free book turant mil jati hai aur Meri Study me chali jati hai', async () => {
+    render(<BookStore />);
+    fireEvent.click(screen.getByRole('button', { name: /Free me lo/ }));
+    await waitFor(() => expect(state.updateUserProfile).toHaveBeenCalled());
+    expect(state.updateUserProfile.mock.calls[0][0].purchasedItems).toContain('bk-1');
+    expect(screen.getByRole('status').textContent).toContain('Meri Study');
+    // Order localStorage me bhi likha gaya (offline/mock mode ka source of truth).
+    const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_stu-1') || '[]');
+    expect(saved[0].status).toBe('paid');
+    expect(saved[0].amountPaise).toBe(0);
+  });
+
+  it('paid book ka order pending rehta hai jab tak payment confirm na ho', async () => {
+    state.marketplaceItems = [book({ price: '₹299' })];
+    render(<BookStore />);
+    fireEvent.click(screen.getByRole('button', { name: /Kharido ₹299/ }));
+    await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/Payment confirm/));
+    const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_stu-1') || '[]');
+    expect(saved[0].status).toBe('pending');
+    expect(saved[0].amountPaise).toBe(29900);
+    // Pending order ka access nahi milta.
+    expect(state.updateUserProfile.mock.calls[0][0].purchasedItems).toEqual([]);
+    expect(screen.getByText('Payment pending')).toBeTruthy();
+  });
+});
+
+describe('Rating sirf kharidne wale ki', () => {
+  it('bina kharide rating form nahi khulta', () => {
+    render(<BookStore />);
+    fireEvent.click(screen.getByRole('button', { name: 'Dekho' }));
+    expect(screen.getByText('Rating wahi de sakta hai jisne ye book li ho.')).toBeTruthy();
+  });
+
+  it('kharidne ke baad rating bhej sakta hai aur average save hota hai', async () => {
+    state.marketplaceItems = [book({ price: '₹299' })];
+    render(<BookStore />);
+    fireEvent.click(screen.getByRole('button', { name: /Kharido/ }));
+    await waitFor(() =>
+      expect(localStorage.getItem('sc_store_orders_v1_stu-1')).toBeTruthy(),
+    );
+    // Seller ne payment confirm kar diya (offline settlement).
+    const orders = JSON.parse(localStorage.getItem('sc_store_orders_v1_stu-1') || '[]');
+    orders[0].status = 'paid';
+    localStorage.setItem('sc_store_orders_v1_stu-1', JSON.stringify(orders));
+    cleanup();
+    render(<BookStore />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Dekho' }));
+    fireEvent.click(screen.getByRole('button', { name: '5 star' }));
+    fireEvent.click(screen.getByRole('button', { name: /Rating bhejo/ }));
+    expect(state.updateMarketplaceItem).toHaveBeenCalledWith('bk-1', { rating: 5, totalRatings: 1 });
+  });
+});
+
+describe('Seller panel', () => {
+  it('teacher apni books, bikri aur kamai dekhta hai', async () => {
+    state.currentUser = {
+      ...state.currentUser,
+      id: 'tea-1',
+      name: 'Ravi Sir',
+      role: 'teacher',
+    } as never;
+    state.marketplaceItems = [book({ id: 'mine', authorId: 'tea-1', price: '₹299' })];
+    localStorage.setItem(
+      'sc_store_orders_v1_seller',
+      JSON.stringify([
+        {
+          id: 'o1',
+          itemId: 'mine',
+          itemTitle: 'Organic Chemistry Deep Dive',
+          buyerId: 'stu-1',
+          buyerName: 'Aarav',
+          sellerId: 'tea-1',
+          amountPaise: 29900,
+          currency: 'INR',
+          status: 'paid',
+          gateway: 'manual',
+          platformFeePaise: 4485,
+          sellerEarningPaise: 25415,
+          createdAt: '2026-09-24T00:00:00.000Z',
+          updatedAt: '2026-09-24T00:00:00.000Z',
+        },
+      ]),
+    );
+    render(<SellerPanel />);
+    expect(screen.getByText('Meri Books / Bikri')).toBeTruthy();
+    expect(screen.getByText('₹254.15')).toBeTruthy(); // net earning (25415 paise)
+    expect(screen.getByText('Organic Chemistry Deep Dive')).toBeTruthy();
+    expect(screen.getByText(/1 bik gayi/)).toBeTruthy();
+  });
+
+  it('pending payment par "Payment received" se order paid ho jata hai', async () => {
+    state.currentUser = {
+      ...state.currentUser,
+      id: 'tea-1',
+      name: 'Ravi Sir',
+      role: 'teacher',
+    } as never;
+    localStorage.setItem(
+      'sc_store_orders_v1_seller',
+      JSON.stringify([
+        {
+          id: 'o2',
+          itemId: 'mine',
+          itemTitle: 'Paid guide',
+          buyerId: 'stu-1',
+          buyerName: 'Aarav',
+          sellerId: 'tea-1',
+          amountPaise: 10000,
+          currency: 'INR',
+          status: 'pending',
+          gateway: 'manual',
+          platformFeePaise: 1500,
+          sellerEarningPaise: 8500,
+          createdAt: '2026-09-24T00:00:00.000Z',
+          updatedAt: '2026-09-24T00:00:00.000Z',
+        },
+      ]),
+    );
+    render(<SellerPanel />);
+    fireEvent.click(screen.getByRole('button', { name: 'Payment received' }));
+    await waitFor(() => expect(screen.getByRole('status')).toBeTruthy());
+    const saved = JSON.parse(localStorage.getItem('sc_store_orders_v1_seller') || '[]');
+    expect(saved[0].status).toBe('paid');
+  });
+});

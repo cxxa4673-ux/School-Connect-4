@@ -3,6 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { ResourceItem, SubjectName } from '../../types';
 import { ncertChaptersFor } from '../../data/ncertBooks';
 import { isLibraryStaff } from '../../lib/libraryScope';
+import { publishChecklist } from '../../lib/storeScope';
 import { Pencil, Plus, Trash2, X, CheckCircle2, AlertTriangle } from 'lucide-react';
 
 const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
@@ -30,6 +31,10 @@ type Draft = {
   description: string;
   url: string;
   audience: 'school' | 'global';
+  /** Book Store ke liye: 'Free' ya '₹299'. */
+  price: string;
+  /** true = Book Store (global) me sabko dikhegi/bikegi. */
+  publishToStore: boolean;
 };
 
 const emptyDraft = (classLevel: number): Draft => ({
@@ -43,6 +48,8 @@ const emptyDraft = (classLevel: number): Draft => ({
   description: '',
   url: '',
   audience: 'school',
+  price: 'Free',
+  publishToStore: false,
 });
 
 /**
@@ -94,6 +101,26 @@ export const LibraryManage: React.FC = () => {
       return;
     }
     const chapter = (draft.chapter === '__custom' ? draft.customChapter : draft.chapter).trim();
+
+    // Book Store me publish karne se pehle auto-checklist — adhuri listing nahi jati.
+    const asStoreItem = {
+      title,
+      contentType: draft.contentType,
+      subject: draft.subject,
+      classLevel: `Class ${draft.classLevel}`,
+      description: draft.description,
+      url: draft.url,
+      price: draft.price,
+      authorName: currentUser.name,
+    };
+    const check = draft.publishToStore
+      ? publishChecklist(asStoreItem as never)
+      : { ok: false, problems: [] as string[] };
+    if (draft.publishToStore && !check.ok) {
+      setMsg({ kind: 'err', text: `Store ke liye theek karo: ${check.problems.join(' ')}` });
+      return;
+    }
+
     const payload = {
       title,
       contentType: draft.contentType,
@@ -102,8 +129,16 @@ export const LibraryManage: React.FC = () => {
       chapter: chapter || undefined,
       description: draft.description.trim() || undefined,
       url: draft.url.trim() || undefined,
-      audience: isAdmin ? draft.audience : ('school' as const),
-      schoolId: isAdmin && draft.audience === 'global' ? undefined : currentUser.institutionId,
+      // Store global hota hai — publish karne par audience khud 'global' ho jati hai.
+      audience: draft.publishToStore ? ('global' as const) : isAdmin ? draft.audience : ('school' as const),
+      schoolId:
+        draft.publishToStore || (isAdmin && draft.audience === 'global')
+          ? undefined
+          : currentUser.institutionId,
+      price: draft.price.trim() || 'Free',
+      storeVisible: draft.publishToStore,
+      approvalStatus: draft.publishToStore ? ('approved' as const) : ('draft' as const),
+      sellerId: currentUser.id,
     };
 
     if (draft.id) {
@@ -113,7 +148,6 @@ export const LibraryManage: React.FC = () => {
       addMarketplaceItem({
         id: `lib_${Date.now()}`,
         tag: `Class ${draft.classLevel} • ${draft.subject}`,
-        price: 'Free',
         downloads: 0,
         rating: 0,
         authorName: currentUser.name || 'Teacher',
@@ -121,7 +155,12 @@ export const LibraryManage: React.FC = () => {
         createdAt: new Date().toISOString(),
         ...payload,
       } as ResourceItem);
-      setMsg({ kind: 'ok', text: `"${title}" Library me publish ho gaya.` });
+      setMsg({
+        kind: 'ok',
+        text: draft.publishToStore
+          ? `"${title}" Book Store me publish ho gayi — sabko dikhegi (${draft.price.trim() || 'Free'}).`
+          : `"${title}" Library me publish ho gaya.`,
+      });
     }
     setDraft(emptyDraft(draft.classLevel));
   };
@@ -140,6 +179,8 @@ export const LibraryManage: React.FC = () => {
       description: item.description || '',
       url: item.url || '',
       audience: item.audience === 'global' ? 'global' : 'school',
+      price: item.price || 'Free',
+      publishToStore: item.storeVisible === true,
     });
     setMsg(null);
   };
@@ -287,6 +328,37 @@ export const LibraryManage: React.FC = () => {
           ))}
         </div>
       )}
+
+      {/* Book Store (team ne bola: koi bhi apni book bech sake) */}
+      <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-3 space-y-2">
+        <label className="flex items-center gap-2 text-[11px] text-amber-200 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={draft.publishToStore}
+            onChange={(e) => setDraft({ ...draft, publishToStore: e.target.checked })}
+            className="accent-amber-500"
+          />
+          Book Store me publish karo (sabko dikhegi — free ya paid)
+        </label>
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            value={draft.price}
+            onChange={(e) => setDraft({ ...draft, price: e.target.value })}
+            placeholder="Free ya 299"
+            aria-label="Book ka price"
+            className="w-28 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
+          />
+          <span className="text-[10px] text-slate-400">
+            'Free' likho ya ₹ me daam. NCERT material free hi rahega.
+          </span>
+        </div>
+        {draft.publishToStore && (
+          <ul className="text-[10px] text-slate-400 space-y-0.5">
+            <li>• Checklist: naam, type, subject, class, valid PDF link — sab bhara ho.</li>
+            <li>• Paid book par aapka naam dikhega (rating sirf kharidne wale dete hain).</li>
+          </ul>
+        )}
+      </div>
 
       <div className="flex items-center gap-2">
         <button

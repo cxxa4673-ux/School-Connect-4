@@ -71,6 +71,13 @@ ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS chapter_number integer;
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS audience text DEFAULT 'global';
 ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS school_id text;
 
+-- Book Store (2026-09-24): global visibility + publish checklist + rating count.
+-- Purane rows safe: kuch bhi nullable/default hai.
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS total_ratings integer DEFAULT 0;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS store_visible boolean DEFAULT false;
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS approval_status text DEFAULT 'draft';
+ALTER TABLE marketplace_items ADD COLUMN IF NOT EXISTS seller_id text;
+
 ALTER TABLE marketplace_items ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "mi_select_auth" ON marketplace_items;

@@ -229,5 +229,84 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
     },
   );
 
+  // ------------------------------------------------- seller marks payment paid
+  // Manual/offline (UPI, cash) settlement: order ko 'paid' karna ek aisa kaam
+  // hai jo buyer apne aap nahi kar sakta, warna bina paise ke access mil jata.
+  // Isliye ye server par hota hai: caller us item ka seller hona chahiye.
+  router.post(
+    '/store/orders/mark-paid',
+    requireAuth,
+    limiter,
+    async (req: Request, res: Response) => {
+      const url = (env('SUPABASE_URL') || env('VITE_SUPABASE_URL') || '').replace(/\/$/, '');
+      const key = env('SUPABASE_SERVICE_ROLE_KEY');
+      if (!url || !key) {
+        return res.status(503).json({
+          ok: false,
+          error: 'service_unavailable',
+          // User-facing copy: koi env-var naam ya vendor naam nahi (devTextHidden sweep).
+          message:
+            'Payment confirm karne ki suvidha abhi server par on nahi hai — admin se kehna padega.',
+        });
+      }
+
+      const orderId = String((req.body || {}).orderId || '').trim();
+      const callerId = String(
+        (req as Request & { user?: { id?: string } }).user?.id || '',
+      ).trim();
+      if (!orderId || !callerId) {
+        return res.status(400).json({ ok: false, error: 'missing_order_or_user' });
+      }
+
+      const headers = { apikey: key, Authorization: `Bearer ${key}` };
+      const select = async (path: string) => {
+        const r = await fetch(`${url}/rest/v1/${path}`, { headers });
+        if (!r.ok) return null;
+        const rows = (await r.json().catch(() => [])) as Record<string, unknown>[];
+        return Array.isArray(rows) ? rows : null;
+      };
+
+      const orders = await select(
+        `store_orders?id=eq.${encodeURIComponent(orderId)}&select=id,item_id,seller_id,status`,
+      );
+      const order = orders?.[0];
+      if (!order) {
+        return res.status(404).json({ ok: false, error: 'order_not_found' });
+      }
+      // Seller sirf apni book ka order confirm kar sakta hai (ya jo already
+      // seller_id usi ka ho).
+      if (String(order.seller_id || '') !== callerId) {
+        const items = await select(
+          `marketplace_items?id=eq.${encodeURIComponent(String(order.item_id || ''))}&select=id,author_id`,
+        );
+        const authorId = String(items?.[0]?.author_id || '');
+        if (authorId !== callerId) {
+          return res.status(403).json({ ok: false, error: 'not_your_book' });
+        }
+      }
+
+      const update = await fetch(
+        `${url}/rest/v1/store_orders?id=eq.${encodeURIComponent(orderId)}`,
+        {
+          method: 'PATCH',
+          headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({
+            status: 'paid',
+            gateway: String((req.body || {}).gateway || 'manual'),
+            updated_at: new Date().toISOString(),
+          }),
+        },
+      );
+      if (!update.ok) {
+        return res.status(502).json({
+          ok: false,
+          error: 'update_failed',
+          message: `Cloud save accept nahi hua (HTTP ${update.status}) — dobara try karo.`,
+        });
+      }
+      return res.json({ ok: true, orderId, status: 'paid' });
+    },
+  );
+
   return router;
 };

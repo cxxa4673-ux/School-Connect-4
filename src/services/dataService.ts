@@ -236,6 +236,8 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     // Library browse metadata (class → subject → chapter, school scoping)
     'subject', 'description', 'topics', 'sections', 'isBundled',
     'classLevel', 'chapter', 'chapterNumber', 'audience', 'schoolId',
+    // Book Store metadata (global visibility, publish checklist, rating count)
+    'totalRatings', 'storeVisible', 'approvalStatus', 'sellerId',
   ],
   exams: ['id', 'label', 'createdAt'],
   classes: ['id', 'label', 'createdAt'],

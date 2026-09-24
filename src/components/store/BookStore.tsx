@@ -1,0 +1,616 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { useApp } from '../../context/AppContext';
+import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
+import {
+  filterStoreItems,
+  listedStoreItems,
+  storeBadge,
+  storeClassOptions,
+  storeSubjectOptions,
+} from '../../lib/storeScope';
+import {
+  buildReview,
+  canReview,
+  createOrder,
+  entitledItemIds,
+  loadOrders,
+  loadReviews,
+  ownsItem,
+  pendingOrderFor,
+  ratingForItem,
+  saveOrders,
+  saveReviews,
+  updateOrderStatus,
+} from '../../services/storeService';
+import {
+  formatPrice,
+  parsePriceToPaise,
+  type StoreItem,
+  type StoreOrder,
+  type StoreReview,
+} from '../../types.store';
+import { StaggerItem, StaggerList } from '../ui/animations';
+import {
+  BookOpen,
+  Search,
+  Star,
+  ShoppingCart,
+  CheckCircle2,
+  Clock,
+  X,
+  Store,
+  Loader2,
+} from 'lucide-react';
+
+/**
+ * Book Store — koi bhi teacher/apni book bech sake.
+ *
+ * Library (school material) se alag: yahan **sab** books hain (global), free
+ * ya paid. Kharidne/le lene par wahi item "Meri Study" (Study page) me chala
+ * jata hai — Library ek hi base rehti hai.
+ *
+ * Payment: gateway configured ho to wahi checkout khulta hai; warna manual
+ * (offline) flow — order `pending` rehta hai aur seller apne panel se
+ * "Payment received" mark karta hai.
+ */
+export const BookStore: React.FC = () => {
+  const { currentUser, marketplaceItems, setCurrentView, updateUserProfile, updateMarketplaceItem } =
+    useApp();
+
+  const [classLevel, setClassLevel] = useState<number | 'all'>('all');
+  const [subject, setSubject] = useState<string>('all');
+  const [query, setQuery] = useState('');
+  const [orders, setOrders] = useState<StoreOrder[]>(() => loadOrders(currentUser?.id || 'guest'));
+  const [reviews, setReviews] = useState<StoreReview[]>(() => loadReviews(currentUser?.id || 'guest'));
+  const [openItem, setOpenItem] = useState<StoreItem | null>(null);
+  const [busyItemId, setBusyItemId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string>('');
+  const [stars, setStars] = useState(0);
+  const [reviewText, setReviewText] = useState('');
+
+  useEffect(() => {
+    setOrders(loadOrders(currentUser?.id || 'guest'));
+    setReviews(loadReviews(currentUser?.id || 'guest'));
+  }, [currentUser?.id]);
+
+  const allItems = useMemo<StoreItem[]>(() => {
+    const authored = Array.isArray(marketplaceItems) ? marketplaceItems : [];
+    const authoredIds = new Set(authored.map((i) => i.id));
+    return [
+      ...STUDY_REPOSITORY_ITEMS.filter((i) => !authoredIds.has(i.id)),
+      ...authored,
+    ].map((i) => i as StoreItem);
+  }, [marketplaceItems]);
+
+  const listed = useMemo(() => listedStoreItems(allItems), [allItems]);
+  const classOptions = useMemo(() => storeClassOptions(listed), [listed]);
+  const subjectOptions = useMemo(() => storeSubjectOptions(listed), [listed]);
+  const visible = useMemo(
+    () => filterStoreItems(listed, { classLevel, subject, query }),
+    [listed, classLevel, subject, query],
+  );
+
+  const ownedIds = useMemo(() => entitledItemIds(orders), [orders]);
+  const isOwned = (item: StoreItem) => ownsItem(orders, item.id) || item.isBundled === true;
+
+  const ratingOf = (item: StoreItem) => {
+    const fromReviews = ratingForItem(reviews, item.id);
+    if (fromReviews.count > 0) return fromReviews;
+    return { rating: Number(item.rating) || 0, count: item.totalRatings || 0 };
+  };
+
+  /** "Free me lo" / "Kharido" — order banao aur access do. */
+  const handleGet = async (item: StoreItem) => {
+    if (!currentUser?.id) return;
+    setBusyItemId(item.id);
+    setNotice('');
+    try {
+      const { order, checkout } = await createOrder(
+        {
+          itemId: item.id,
+          itemTitle: item.title,
+          buyerId: currentUser.id,
+          buyerName: currentUser.name || 'Student',
+          buyerEmail: currentUser.email,
+          sellerId: item.authorId || item.sellerId || 'school-connect',
+          amountPaise: parsePriceToPaise(item.price),
+        },
+        new Date().toISOString(),
+      );
+
+      // Gateway ka checkout (Razorpay) — gateway configured hone par.
+      if (checkout && String(checkout.provider) === 'razorpay') {
+        const launched = launchGatewayCheckout(checkout.payload, async (payload) => {
+          const verified = await verifyThroughServer(payload);
+          const next = updateOrderStatus(
+            [...orders, order],
+            order.id,
+            verified.ok ? 'paid' : 'failed',
+            new Date().toISOString(),
+            { gatewayPaymentId: verified.paymentId },
+          );
+          commitOrders(next);
+          setNotice(
+            verified.ok
+              ? `Ho gaya! "${item.title}" ab Meri Study me hai.`
+              : `Payment verify nahi ho paya: ${verified.error || 'try again'}`,
+          );
+        });
+        if (!launched) {
+          commitOrders([...orders, order]);
+          setNotice(
+            `Payment window khul nahi payi. Order book ho gaya hai (${item.title}) — seller payment confirm karega.`,
+          );
+        } else {
+          commitOrders([...orders, order]);
+        }
+      } else {
+        const next = [...orders, order];
+        commitOrders(next);
+        setNotice(
+          order.status === 'paid'
+            ? `Le liya! "${item.title}" ab Meri Study me hai.`
+            : `Order ho gaya: "${item.title}". Payment confirm hone par access mil jayega.`,
+        );
+      }
+    } catch (err) {
+      setNotice(
+        err instanceof Error && err.message
+          ? `Kuch gadbad hui: ${err.message}`
+          : 'Kuch gadbad hui. Dobara try karo.',
+      );
+    } finally {
+      setBusyItemId(null);
+    }
+  };
+
+  /** Order list save karo; paid hone par item Meri Study (library) me chala jata hai. */
+  const commitOrders = (next: StoreOrder[]) => {
+    setOrders(next);
+    saveOrders(currentUser?.id || 'guest', next);
+    const owned = entitledItemIds(next);
+    const merged = Array.from(new Set([...(currentUser?.purchasedItems || []), ...owned]));
+    updateUserProfile({ purchasedItems: merged });
+  };
+
+  const submitReview = (item: StoreItem) => {
+    const order = orders.find((o) => o.itemId === item.id && o.status === 'paid');
+    if (!order || stars < 1) return;
+    const review = buildReview(order, stars, reviewText, new Date().toISOString());
+    const next = [...reviews, review];
+    setReviews(next);
+    saveReviews(currentUser?.id || 'guest', next);
+    const agg = ratingForItem(next, item.id);
+    updateMarketplaceItem(item.id, { rating: agg.rating, totalRatings: agg.count });
+    setStars(0);
+    setReviewText('');
+    setNotice('Rating de di — dhanyavaad!');
+  };
+
+  const activeOrderFor = (item: StoreItem) =>
+    ownedIds.includes(item.id) ? null : pendingOrderFor(orders, item.id);
+
+  const openDetail = (item: StoreItem) => {
+    setOpenItem(item);
+    setStars(0);
+    setReviewText('');
+  };
+
+  return (
+    <div className="max-w-7xl mx-auto pb-10 space-y-4">
+      {/* Header */}
+      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-2">
+            <span className="grid place-items-center w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30">
+              <Store className="w-4.5 h-4.5 text-amber-300" aria-hidden="true" />
+            </span>
+            <div>
+              <h1 className="text-lg font-bold text-slate-100">Book Store</h1>
+              <p className="text-[11px] text-slate-400">
+                Har teacher ki book — free ya paid. Kharidne par Meri Study me.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setCurrentView('study' as never)}
+            className="ml-auto text-[11px] font-semibold text-emerald-300 hover:text-emerald-200 transition"
+          >
+            Meri Study me jao ↗
+          </button>
+        </div>
+
+        {/* Filters: class → subject → search */}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Chip active={classLevel === 'all'} onClick={() => setClassLevel('all')}>
+              Sab class
+            </Chip>
+            {classOptions.map((c) => (
+              <Chip key={c} active={classLevel === c} onClick={() => setClassLevel(c)}>
+                Class {c}
+              </Chip>
+            ))}
+          </div>
+          <div className="relative ml-auto">
+            <Search
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500"
+              aria-hidden="true"
+            />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Book ya teacher dhoondo"
+              aria-label="Book Store me dhoondo"
+              className="w-52 pl-8 pr-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+            />
+          </div>
+        </div>
+
+        {subjectOptions.length > 0 && (
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <Chip active={subject === 'all'} onClick={() => setSubject('all')}>
+              Sab subject
+            </Chip>
+            {subjectOptions.map((s) => (
+              <Chip key={s} active={subject === s} onClick={() => setSubject(s)}>
+                {s}
+              </Chip>
+            ))}
+          </div>
+        )}
+
+        <p className="mt-2 text-[11px] text-slate-400">
+          {visible.length} material{visible.length === 1 ? '' : 's'} · {ownedIds.length} aapke paas
+        </p>
+      </div>
+
+      <AnimatePresence>
+        {notice && (
+          <motion.div
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200"
+            role="status"
+          >
+            {notice}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Cards */}
+      {visible.length === 0 ? (
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-8 text-center">
+          <p className="text-sm text-slate-300">Is filter me kuch nahi mila.</p>
+          <p className="mt-1 text-[11px] text-slate-500">
+            Teacher/admin Library me apni book publish kar sakte hain.
+          </p>
+        </div>
+      ) : (
+        <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {visible.map((item) => {
+            const badge = storeBadge(item);
+            const rating = ratingOf(item);
+            const owned = isOwned(item);
+            const pending = activeOrderFor(item);
+            return (
+              <StaggerItem key={item.id}>
+                <motion.article
+                  whileHover={{ y: -3 }}
+                  className="relative h-full rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5 flex flex-col"
+                >
+                  {/* Ribbon / badge */}
+                  <span
+                    className={`absolute -top-2 left-3 px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                      badge.kind === 'free'
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                        : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                    }`}
+                  >
+                    {badge.label}
+                  </span>
+
+                  <div className="flex items-start gap-2 mt-2">
+                    <span className="grid place-items-center w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 shrink-0">
+                      <BookOpen className="w-4 h-4 text-slate-300" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-semibold text-slate-100 leading-snug line-clamp-2">
+                        {item.title}
+                      </h3>
+                      <p className="mt-0.5 text-[11px] text-slate-400 truncate">
+                        {item.authorName || 'School Connect'} · {item.subject || 'General'}
+                        {item.classLevel ? ` · ${item.classLevel}` : ''}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-2 flex items-center gap-2 text-[11px] text-slate-400">
+                    <span className="flex items-center gap-1 text-amber-300">
+                      <Star className="w-3 h-3 fill-amber-300" aria-hidden="true" />
+                      {rating.rating > 0 ? rating.rating.toFixed(1) : 'New'}
+                    </span>
+                    {rating.count > 0 && <span>({rating.count})</span>}
+                    <span className="text-slate-600">·</span>
+                    <span>{item.contentType}</span>
+                  </div>
+
+                  <div className="mt-auto pt-3 flex items-center gap-2">
+                    {owned ? (
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
+                        <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        Aapke paas hai
+                      </span>
+                    ) : pending ? (
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300">
+                        <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                        Payment pending
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => void handleGet(item)}
+                        disabled={busyItemId === item.id}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition disabled:opacity-60 ${
+                          badge.kind === 'free'
+                            ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
+                            : 'bg-amber-600 hover:bg-amber-500 text-white'
+                        }`}
+                      >
+                        {busyItemId === item.id ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <ShoppingCart className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
+                        {badge.kind === 'free' ? 'Free me lo' : `Kharido ${formatPrice(item.price)}`}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => openDetail(item)}
+                      className="ml-auto text-[11px] font-semibold text-slate-300 hover:text-white transition"
+                    >
+                      Dekho
+                    </button>
+                  </div>
+                </motion.article>
+              </StaggerItem>
+            );
+          })}
+        </StaggerList>
+      )}
+
+      {/* Detail sheet */}
+      <AnimatePresence>
+        {openItem && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto"
+            onClick={() => setOpenItem(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 12 }}
+              onClick={(e) => e.stopPropagation()}
+              className="mx-auto max-w-xl rounded-2xl border border-slate-800 bg-slate-900 p-4"
+              role="dialog"
+              aria-label={openItem.title}
+            >
+              <div className="flex items-start gap-2">
+                <div>
+                  <span
+                    className={`inline-block px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                      storeBadge(openItem).kind === 'free'
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                        : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                    }`}
+                  >
+                    {storeBadge(openItem).label}
+                  </span>
+                  <h2 className="mt-1.5 text-base font-bold text-slate-100">{openItem.title}</h2>
+                  <p className="mt-0.5 text-[11px] text-slate-400">
+                    {openItem.authorName || 'School Connect'} · {openItem.subject || 'General'}
+                    {openItem.classLevel ? ` · ${openItem.classLevel}` : ''} · {openItem.contentType}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setOpenItem(null)}
+                  aria-label="Band karo"
+                  className="ml-auto p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              {openItem.description && (
+                <p className="mt-3 text-xs text-slate-300 leading-relaxed">{openItem.description}</p>
+              )}
+
+              {/* Rating — sirf kharidne wala de sakta hai */}
+              <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/40 p-3">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                  Rating
+                </p>
+                {isOwned(openItem) && canReview(orders, reviews, openItem.id, currentUser?.id || '') ? (
+                  <div className="mt-2 space-y-2">
+                    <div className="flex items-center gap-1">
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <button
+                          key={n}
+                          type="button"
+                          onClick={() => setStars(n)}
+                          aria-label={`${n} star`}
+                          aria-pressed={stars === n}
+                          className="p-0.5"
+                        >
+                          <Star
+                            className={`w-5 h-5 ${
+                              n <= stars ? 'text-amber-300 fill-amber-300' : 'text-slate-600'
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                    <input
+                      value={reviewText}
+                      onChange={(e) => setReviewText(e.target.value)}
+                      placeholder="Kaisi lagi? (optional)"
+                      aria-label="Review likho"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => submitReview(openItem)}
+                      disabled={stars < 1}
+                      className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold disabled:opacity-50"
+                    >
+                      Rating bhejo
+                    </button>
+                  </div>
+                ) : (
+                  <p className="mt-1.5 text-[11px] text-slate-400">
+                    {isOwned(openItem)
+                      ? 'Aapki rating darj ho chuki hai — dhanyavaad!'
+                      : 'Rating wahi de sakta hai jisne ye book li ho.'}
+                  </p>
+                )}
+                <p className="mt-2 text-[11px] text-amber-200">
+                  {(() => {
+                    const r = ratingOf(openItem);
+                    return r.count > 0
+                      ? `${r.rating.toFixed(1)} / 5 · ${r.count} rating`
+                      : 'Abhi koi rating nahi — pehle padhne wale ki raah dekho.';
+                  })()}
+                </p>
+              </div>
+
+              <div className="mt-4 flex items-center gap-2">
+                {isOwned(openItem) ? (
+                  <a
+                    href={openItem.url || undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
+                  >
+                    Kholo ↗
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => void handleGet(openItem)}
+                    className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold"
+                  >
+                    {storeBadge(openItem).kind === 'free'
+                      ? 'Free me lo'
+                      : `Kharido ${formatPrice(openItem.price)}`}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setOpenItem(null)}
+                  className="px-3 py-1.5 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold"
+                >
+                  Band karo
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+/* --------------------------------------------------------------- helpers */
+
+const Chip: React.FC<{ active: boolean; onClick: () => void; children: React.ReactNode }> = ({
+  active,
+  onClick,
+  children,
+}) => (
+  <button
+    type="button"
+    onClick={onClick}
+    aria-pressed={active}
+    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${
+      active
+        ? 'bg-blue-600 border-blue-500 text-white'
+        : 'bg-slate-800/70 border-slate-700 text-slate-300 hover:text-white'
+    }`}
+  >
+    {children}
+  </button>
+);
+
+/**
+ * Gateway checkout — abhi Razorpay ke script se. Script load na ho (ya gateway
+ * configured na ho) to `false` return hota hai aur manual (offline) flow
+ * chalta hai, taaki book bikna kabhi rukega na.
+ */
+type RazorpayHandlerResponse = {
+  razorpay_payment_id?: string;
+  razorpay_order_id?: string;
+  razorpay_signature?: string;
+};
+
+const loadRazorpayScript = (): Promise<boolean> =>
+  new Promise((resolve) => {
+    const w = window as unknown as { Razorpay?: unknown };
+    if (w.Razorpay) return resolve(true);
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+
+const launchGatewayCheckout = (
+  payload: Record<string, unknown>,
+  onDone: (response: RazorpayHandlerResponse) => void,
+): boolean => {
+  const w = window as unknown as {
+    Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
+  };
+  if (!w.Razorpay) {
+    void loadRazorpayScript().then((ok) => {
+      if (ok) launchGatewayCheckout(payload, onDone);
+    });
+    return false;
+  }
+  const checkout = new w.Razorpay({
+    ...payload,
+    handler: (response: RazorpayHandlerResponse) => onDone(response),
+    theme: { color: '#2563eb' },
+  });
+  checkout.open();
+  return true;
+};
+
+const verifyThroughServer = async (
+  payload: unknown,
+): Promise<{ ok: boolean; paymentId?: string; error?: string }> => {
+  try {
+    const res = await fetch('/api/payments/razorpay/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      ok?: boolean;
+      paymentId?: string;
+      error?: string;
+      message?: string;
+    };
+    return { ok: Boolean(data.ok), paymentId: data.paymentId, error: data.error || data.message };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : 'verify failed' };
+  }
+};

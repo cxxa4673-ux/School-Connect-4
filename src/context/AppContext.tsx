@@ -177,6 +177,9 @@ export type AppView =
   | 'teacher-doubts'
   | 'teacher-marketplace'
   | 'student-marketplace'
+  // Book Store: students sab books browse karte hain; staff apni bikri dekhte hain.
+  | 'book-store'
+  | 'seller-panel'
   | 'institution-portal'
   | 'institution-batches'
   | 'institution-students'

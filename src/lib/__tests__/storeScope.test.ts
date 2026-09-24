@@ -1,0 +1,136 @@
+/** @vitest-environment jsdom */
+import { describe, expect, it } from 'vitest';
+import {
+  filterStoreItems,
+  isStoreListed,
+  listedStoreItems,
+  publishChecklist,
+  publishedFlags,
+  storeBadge,
+  storeClassOptions,
+  storeSubjectOptions,
+} from '../storeScope';
+import type { StoreItem } from '../../types.store';
+
+const item = (patch: Partial<StoreItem>): StoreItem => ({
+  id: 'x',
+  title: 'Organic Chemistry Deep Dive',
+  tag: 'Class 12',
+  price: 'Free',
+  downloads: 0,
+  rating: 0,
+  authorName: 'Ravi Sir',
+  authorId: 'tea-1',
+  createdAt: '2026-09-24T00:00:00.000Z',
+  contentType: 'Book',
+  subject: 'Chemistry',
+  classLevel: 'Class 12',
+  url: 'https://example.com/book.pdf',
+  storeVisible: true,
+  approvalStatus: 'approved',
+  audience: 'global',
+  ...patch,
+});
+
+describe('store listing rules', () => {
+  it('sirf published (storeVisible) items list hote hain', () => {
+    expect(isStoreListed(item({}))).toBe(true);
+    expect(isStoreListed(item({ storeVisible: false, approvalStatus: 'draft' }))).toBe(false);
+    expect(isStoreListed(item({ approvalStatus: 'rejected' }))).toBe(false);
+  });
+
+  it('bundled editorial material store me nahi jata (wo Library me rehta hai)', () => {
+    expect(isStoreListed(item({ isBundled: true, storeVisible: false }))).toBe(false);
+    expect(listedStoreItems([item({ id: 'a' }), item({ id: 'b', storeVisible: false })])).toHaveLength(1);
+  });
+});
+
+describe('filters', () => {
+  const items = [
+    item({ id: 'c12chem', classLevel: 'Class 12', subject: 'Chemistry' }),
+    item({ id: 'c9phy', classLevel: 'Class 9', subject: 'Physics', title: 'Ray Optics Guide' }),
+    item({ id: 'noclass', classLevel: undefined, subject: 'Chemistry', title: 'General Chemistry Notes' }),
+  ];
+
+  it('class chips 6–12 hamesha dete hain (items se aage)', () => {
+    const classes = storeClassOptions(items);
+    expect(classes).toEqual([6, 7, 8, 9, 10, 11, 12]);
+  });
+
+  it('subject options items se aate hain', () => {
+    expect(storeSubjectOptions(items)).toEqual(['Chemistry', 'Physics']);
+  });
+
+  it('class filter ke saath class-na-bataye items bhi rehte hain', () => {
+    const out = filterStoreItems(items, { classLevel: 12, subject: 'all' });
+    expect(out.map((i) => i.id).sort()).toEqual(['c12chem', 'noclass']);
+  });
+
+  it('subject + search dono lagte hain', () => {
+    expect(filterStoreItems(items, { classLevel: 'all', subject: 'Physics' }).map((i) => i.id)).toEqual(['c9phy']);
+    expect(
+      filterStoreItems(items, { classLevel: 'all', subject: 'all', query: 'organic' }).map((i) => i.id),
+    ).toEqual(['c12chem']);
+    expect(
+      filterStoreItems(items, { classLevel: 'all', subject: 'all', query: 'quantum tunnelling' }),
+    ).toEqual([]);
+    expect(
+      filterStoreItems(items, { classLevel: 'all', subject: 'all', query: 'ray optics' }).map((i) => i.id),
+    ).toEqual(['c9phy']);
+  });
+});
+
+describe('badge: FREE ya PAID · ₹', () => {
+  it('free aur paid alag dikhte hain', () => {
+    expect(storeBadge({ price: 'Free' })).toEqual({ kind: 'free', label: 'FREE', priceLabel: 'Free' });
+    const paid = storeBadge({ price: '₹299' });
+    expect(paid.kind).toBe('paid');
+    expect(paid.label).toBe('PAID · ₹299');
+  });
+});
+
+describe('publish checklist (moderation queue nahi — bas publish ke waqt check)', () => {
+  const good = {
+    title: 'Organic Chemistry Deep Dive',
+    contentType: 'Book' as const,
+    subject: 'Chemistry' as const,
+    classLevel: 'Class 12',
+    url: 'https://example.com/book.pdf',
+    price: 'Free',
+    authorName: 'Ravi Sir',
+  };
+
+  it('poori listing pass hoti hai', () => {
+    expect(publishChecklist(good)).toEqual({ ok: true, problems: [] });
+  });
+
+  it('adhuri listing ke problems batate hain', () => {
+    const check = publishChecklist({ ...good, title: 'X', subject: '' as never, url: 'drive' });
+    expect(check.ok).toBe(false);
+    expect(check.problems.join(' ')).toMatch(/naam/);
+    expect(check.problems.join(' ')).toMatch(/Subject/);
+    expect(check.problems.join(' ')).toMatch(/link/);
+  });
+
+  it('NCERT material paid nahi ho sakta (wo free hai)', () => {
+    const check = publishChecklist({ ...good, title: 'NCERT Physics Class 12', price: '₹299' });
+    expect(check.ok).toBe(false);
+    expect(check.problems.join(' ')).toMatch(/NCERT/);
+    // Free rakhne par chal jata hai.
+    expect(publishChecklist({ ...good, title: 'NCERT Physics Class 12', price: 'Free' }).ok).toBe(true);
+  });
+
+  it('paid book par naam likhna zaroori hai', () => {
+    const check = publishChecklist({ ...good, price: '₹99', authorName: '' });
+    expect(check.ok).toBe(false);
+    expect(check.problems.join(' ')).toMatch(/naam/);
+  });
+
+  it('publishedFlags checklist ke hisaab se decide hote hain', () => {
+    expect(publishedFlags(good)).toEqual({ storeVisible: true, approvalStatus: 'approved' });
+    expect(publishedFlags({ ...good, url: '' })).toEqual({
+      storeVisible: false,
+      approvalStatus: 'draft',
+    });
+  });
+});

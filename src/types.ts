@@ -441,6 +441,16 @@ export interface ResourceItem {
   audience?: 'school' | 'global';
   /** Owning school (school uploads ko dusre school ke bachon se chhupata hai). */
   schoolId?: string;
+  /** Kitne logon ne rating di (avg `rating` me hota hai). */
+  totalRatings?: number;
+
+  /* ---- Book Store metadata ----------------------------------------------- */
+  /** true = Book Store (global) me sabko dikhega — free ya paid. */
+  storeVisible?: boolean;
+  /** Publish checklist pass hui to 'approved'; warna 'draft'. */
+  approvalStatus?: 'draft' | 'approved' | 'rejected';
+  /** Kabhi school book bhi bik sakti ho — tab seller ka id yahan rehta hai. */
+  sellerId?: string;
 }
 
 export interface AIChatMessage {

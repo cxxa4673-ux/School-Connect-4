@@ -103,9 +103,21 @@ export const parsePriceToPaise = (price?: string | number | null): number => {
   return Math.round(num * 100);
 };
 
+/**
+ * Item ka price label. String ('₹299' / 'Free') ya **paise** (number) dono chalte
+ * hain. Paise ko seedha label me badalna ho (earning, refund) to `formatPaise`.
+ */
 export const formatPrice = (price?: string | number | null): string => {
   const paise = parsePriceToPaise(price);
-  return paise === 0 ? 'Free' : `₹${Math.round(paise / 100)}`;
+  return paise === 0 ? 'Free' : formatPaise(paise);
+};
+
+/** Paise → '₹254.15' (paise ho to), warna '₹254'. */
+export const formatPaise = (paise: number): string => {
+  const value = Number.isFinite(paise) ? paise / 100 : 0;
+  const rounded = Math.round(value * 100) / 100;
+  const text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
+  return `₹${text}`;
 };
 
 export const isFreeItem = (item: Pick<ResourceItem, 'price'>): boolean =>

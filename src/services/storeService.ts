@@ -49,9 +49,22 @@ const writeCache = <T>(key: string, uid: string, rows: T[]): void => {
 
 export const loadOrders = (uid: string): StoreOrder[] => readCache(orderKey(uid), uid);
 
-export const saveOrders = (uid: string, rows: StoreOrder[]): void => {
+/**
+ * Order list save karo. Cloud write me sirf **apne** (buyer) orders jate hain —
+ * RLS insert sirf buyer ko deta hai, aur seller ke order uske buyer ne banaye
+ * hote hain. Seller ki taraf ka status change server endpoint se hota hai
+ * (`/api/store/orders/mark-paid`), isliye `cloud: false` pass hota hai.
+ */
+export const saveOrders = (
+  uid: string,
+  rows: StoreOrder[],
+  opts: { cloud?: boolean } = {},
+): void => {
   writeCache(orderKey(uid), uid, rows);
-  void upsertCollection('storeOrders', rows as unknown as Record<string, unknown>[]);
+  if (opts.cloud === false) return;
+  const mine = rows.filter((o) => o.buyerId === uid);
+  if (mine.length === 0) return;
+  void upsertCollection('storeOrders', mine as unknown as Record<string, unknown>[]);
 };
 
 export const fetchOrders = async (): Promise<StoreOrder[]> => {

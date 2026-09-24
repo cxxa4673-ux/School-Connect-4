@@ -1,0 +1,268 @@
+import React, { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
+import { useApp } from '../../context/AppContext';
+import {
+  computeSellerStats,
+  fetchOrders,
+  fetchReviews,
+  loadOrders,
+  loadReviews,
+  ratingForItem,
+  saveOrders,
+  sellerOrders,
+  updateOrderStatus,
+} from '../../services/storeService';
+import { storeBadge, listedStoreItems } from '../../lib/storeScope';
+import { formatPaise, formatPrice, type StoreItem, type StoreOrder } from '../../types.store';
+import { StaggerItem, StaggerList } from '../ui/animations';
+import {
+  BadgeIndianRupee,
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  Star,
+  TrendingUp,
+  Inbox,
+} from 'lucide-react';
+
+/**
+ * Seller panel — teacher/admin apni books ki bikri, rating aur earning dekhte
+ * hain. Manual (offline) payment par yahin se "Payment received" mark hota hai.
+ */
+export const SellerPanel: React.FC = () => {
+  const { currentUser, marketplaceItems, setCurrentView } = useApp();
+  const sellerId = currentUser?.id || '';
+  const now = new Date().toISOString();
+
+  const [orders, setOrders] = useState<StoreOrder[]>(() => loadOrders('seller'));
+  const [reviews, setReviews] = useState(() => loadReviews('seller'));
+  const [refreshed, setRefreshed] = useState(false);
+  const [notice, setNotice] = useState('');
+
+  // Cloud se taaza orders/reviews (Supabase) — mil na mile, local se chalta hai.
+  React.useEffect(() => {
+    let alive = true;
+    void (async () => {
+      const [remoteOrders, remoteReviews] = await Promise.all([fetchOrders(), fetchReviews()]);
+      if (!alive) return;
+      if (remoteOrders.length > 0) setOrders(remoteOrders);
+      if (remoteReviews.length > 0) setReviews(remoteReviews);
+      setRefreshed(true);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [sellerId]);
+
+  const allItems = useMemo<StoreItem[]>(
+    () => (Array.isArray(marketplaceItems) ? marketplaceItems : []).map((i) => i as StoreItem),
+    [marketplaceItems],
+  );
+  const myBooks = useMemo(
+    () => allItems.filter((i) => (i.authorId || i.sellerId) === sellerId),
+    [allItems, sellerId],
+  );
+  const myListed = useMemo(() => listedStoreItems(myBooks), [myBooks]);
+  const myOrders = useMemo(() => sellerOrders(orders, sellerId), [orders, sellerId]);
+  const pending = myOrders.filter((o) => o.status === 'pending' || o.status === 'created');
+  const stats = useMemo(
+    () => computeSellerStats(orders, reviews, sellerId),
+    [orders, reviews, sellerId],
+  );
+
+  /** Offline/UPI payment aane par seller khud confirm karta hai. */
+  const markPaid = (order: StoreOrder) => {
+    const next = updateOrderStatus(orders, order.id, 'paid', now, { gateway: 'manual' });
+    setOrders(next);
+    // Local cache + server endpoint (cloud write server par hota hai, kyunki
+    // seller apne buyer ke order ko RLS ke through update nahi kar sakta).
+    saveOrders('seller', next, { cloud: false });
+    void fetch('/api/store/orders/mark-paid', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderId: order.id, gateway: 'manual' }),
+    }).catch(() => undefined);
+    setNotice(`"${order.itemTitle}" ka payment mark ho gaya — student ko access mil gaya.`);
+  };
+
+  return (
+    <div className="max-w-7xl mx-auto pb-10 space-y-4">
+      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-2">
+            <span className="grid place-items-center w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30">
+              <BadgeIndianRupee className="w-4.5 h-4.5 text-blue-300" aria-hidden="true" />
+            </span>
+            <div>
+              <h1 className="text-lg font-bold text-slate-100">Meri Books / Bikri</h1>
+              <p className="text-[11px] text-slate-400">
+                Aapki publish ki hui books, unki bikri, rating aur earning.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setCurrentView('ncert' as never)}
+            className="ml-auto px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
+          >
+            Nayi book publish karo
+          </button>
+        </div>
+
+        {/* Stats */}
+        <div className="mt-3 grid grid-cols-2 lg:grid-cols-4 gap-2">
+          <Stat
+            icon={<TrendingUp className="w-4 h-4 text-emerald-300" aria-hidden="true" />}
+            label="Kul bikri"
+            value={formatPaise(stats.grossPaise)}
+            hint={`${stats.paidOrders} orders`}
+          />
+          <Stat
+            icon={<BadgeIndianRupee className="w-4 h-4 text-blue-300" aria-hidden="true" />}
+            label="Aapki kamai"
+            value={formatPaise(stats.netPaise)}
+            hint={`platform fee ${formatPaise(stats.platformFeePaise)}`}
+          />
+          <Stat
+            icon={<BookOpen className="w-4 h-4 text-amber-300" aria-hidden="true" />}
+            label="Books"
+            value={`${myListed.length}`}
+            hint={`${myBooks.length - myListed.length} draft`}
+          />
+          <Stat
+            icon={<Star className="w-4 h-4 text-amber-300" aria-hidden="true" />}
+            label="Rating"
+            value={stats.ratingCount > 0 ? `${stats.avgRating.toFixed(1)}/5` : 'New'}
+            hint={`${stats.ratingCount} rating`}
+          />
+        </div>
+        {refreshed && (
+          <p className="mt-2 text-[11px] text-slate-500">
+            {myOrders.length === 0
+              ? 'Abhi koi order nahi aaya. (Cloud sync on hone par orders yahin dikhenge.)'
+              : 'Cloud se taaza kiya gaya.'}
+          </p>
+        )}
+      </div>
+
+      {notice && (
+        <motion.p
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          role="status"
+          className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200"
+        >
+          {notice}
+        </motion.p>
+      )}
+
+      {/* Pending payments — seller confirm karta hai */}
+      <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
+        <h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+          <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+          Payment pending ({pending.length})
+        </h2>
+        {pending.length === 0 ? (
+          <p className="mt-2 text-[11px] text-slate-500">Sab clear hai — koi payment pending nahi.</p>
+        ) : (
+          <ul className="mt-2 space-y-2">
+            {pending.map((o) => (
+              <li
+                key={o.id}
+                className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2"
+              >
+                <span className="text-xs text-slate-200">{o.itemTitle}</span>
+                <span className="text-[11px] text-slate-400">
+                  {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => markPaid(o)}
+                  className="ml-auto px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold"
+                >
+                  Payment received
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {/* Meri books */}
+      <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
+        <h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-blue-300">
+          <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+          Meri books ({myBooks.length})
+        </h2>
+        {myBooks.length === 0 ? (
+          <p className="mt-2 text-[11px] text-slate-500">
+            Abhi kuch publish nahi kiya — Library → “Upload / manage material” se apni book daalo.
+          </p>
+        ) : (
+          <StaggerList className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {myBooks.map((item) => {
+              const badge = storeBadge(item);
+              const rating = ratingForItem(reviews, item.id);
+              const sold = myOrders.filter((o) => o.itemId === item.id && o.status === 'paid').length;
+              return (
+                <StaggerItem key={item.id}>
+                  <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-3">
+                    <div className="flex items-start gap-2">
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-slate-100 line-clamp-2">{item.title}</p>
+                        <p className="mt-0.5 text-[11px] text-slate-400">
+                          {item.subject || 'General'} · {item.classLevel || '—'} · {item.contentType}
+                        </p>
+                      </div>
+                      <span
+                        className={`ml-auto shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                          badge.kind === 'free'
+                            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                            : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                        }`}
+                      >
+                        {badge.label}
+                      </span>
+                    </div>
+                    <p className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+                      <span className="inline-flex items-center gap-1">
+                        <CheckCircle2 className="w-3 h-3 text-emerald-300" aria-hidden="true" />
+                        {sold} bik gayi
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-amber-300">
+                        <Star className="w-3 h-3 fill-amber-300" aria-hidden="true" />
+                        {rating.count > 0 ? `${rating.rating.toFixed(1)} (${rating.count})` : 'New'}
+                      </span>
+                      {item.storeVisible === false && (
+                        <span className="inline-flex items-center gap-1 text-slate-500">
+                          <Inbox className="w-3 h-3" aria-hidden="true" />
+                          Sirf school library me
+                        </span>
+                      )}
+                    </p>
+                  </div>
+                </StaggerItem>
+              );
+            })}
+          </StaggerList>
+        )}
+      </section>
+    </div>
+  );
+};
+
+const Stat: React.FC<{
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+  hint?: string;
+}> = ({ icon, label, value, hint }) => (
+  <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-3">
+    <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
+      {icon}
+      {label}
+    </p>
+    <p className="mt-1 text-base font-bold text-slate-100">{value}</p>
+    {hint && <p className="text-[10px] text-slate-500">{hint}</p>}
+  </div>
+);
