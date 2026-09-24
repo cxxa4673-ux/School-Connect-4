@@ -36,9 +36,16 @@
     [
      "A",
      "Bahuvikalpiya prashn (MCQ)",
-     "16",
+     "12",
      "1",
-     "16"
+     "12"
+    ],
+    [
+     "A",
+     "Abhikathan aur kaaran",
+     "4",
+     "1",
+     "4"
     ],
     [
      "B",
@@ -91,6 +98,18 @@
    "text": "Poora prashn-patra 70 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
   },
   {
+   "type": "box",
+   "kind": "note",
+   "title": "Prashn-patra ki banaawat (CBSE 2025-26)",
+   "text": "Kul 33 prashn, 70 ank. Khand A me 12 MCQ aur 4 assertion-reason (1 ank), Khand B me 5 prashn (2 ank), Khand C me 7 prashn (3 ank), Khand D me 2 strotaadharit prashn (4 ank) aur Khand E me 3 deergh uttariya prashn (5 ank). Andar hi vikalp (internal choice) B ke 2, C ke 1 aur E ke teenon prashnon me milta hai. Calculator ki anumati nahi hoti."
+  },
+  {
+   "type": "box",
+   "kind": "note",
+   "title": "Paper par diye jane wale sthirank",
+   "text": "CBSE paper ke pehle page par ye values milti hain: c = 3 x 10^8 m/s, e = 1.6 x 10^-19 C, me = 9.1 x 10^-31 kg, mp = 1.7 x 10^-27 kg, mu0 = 4 pi x 10^-7 T m/A, h = 6.63 x 10^-34 J s, epsilon0 = 8.854 x 10^-12 C^2/N m^2, Avogadro = 6.023 x 10^23. Inhe ratne ki zaroorat nahi - paper par mil jaate hain, par kahan lagana hai woh aana chahiye."
+  },
+  {
    "type": "h2",
    "text": "Abhyas prashn-patra 1"
   },
@@ -103,7 +122,7 @@
    "title": "Prashn-patra 1",
    "sections": [
     {
-     "name": "A. Bahuvikalpiya prashn (MCQ) (16 x 1 = 16 ank)",
+     "name": "A. Bahuvikalpiya prashn (MCQ) (12 x 1 = 12 ank)",
      "type": "mcq",
      "items": [
       {
@@ -201,38 +220,52 @@
         "rho v",
         "F v"
        ]
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (ii) (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Ooshma gati-vigyan (thermodynamics) - urja ka badlav aur kaam ka sambandh.\nKaaran (R): Samtapman (isothermal): PV = constant.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "F = ma kaunsa niyam?",
+       "q": "Abhikathan (A): Ek-anviya: 3 (translation), dvyanviya: 5, tryanviya: 6; f = 3 + rotation ke ansh.\nKaaran (R): Har swatantrata ke ansh ko (1/2)kT urja milti hai; Kul U = (f/2)nRT - isliye Cv = (f/2)R.",
        "options": [
-        "doosra",
-        "pehla",
-        "teesra"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "K = C + ?",
+       "q": "Abhikathan (A): Newton ka gravitation niyam: F = G m1 m2 / r^2; G = 6.67 x 10^-11 N m^2/kg^2.\nKaaran (R): 24 ghante ka aavartan, prithvi ke ghoomne ki disha me, unchai ~35,786 km - isse satellite TV aur mausam ke prashn hote hain.",
        "options": [
-        "273.15",
-        "100",
-        "32"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Carnot kshamta?",
+       "q": "Abhikathan (A): Anupraasthik (transverse) me kanp kiran ke lambvat (rope, light); anupraasthik (longitudinal) me kanp kiran ke samaanantar (sound in air).\nKaaran (R): Hawa me 343 m/s (0 C par 331 m/s); thos me sabse tez, gas me sabse dheemi - isliye patthar ki patri par train ki aahat door se pehle sunai deti hai.",
        "options": [
-        "1 - T2/T1",
-        "T1/T2",
-        "1 + T2/T1"
-       ]
-      },
-      {
-       "q": "Samshiti me sthir?",
-       "options": [
-        "taap",
-        "dabav",
-        "aayatan"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       }
      ]
     },
@@ -362,6 +395,8 @@
     "Q10. (?)    [1]",
     "Q11. (?)    [1]",
     "Q12. (?)    [1]",
+    "",
+    "A. Abhikathan aur kaaran",
     "Q13. (?)    [1]",
     "Q14. (?)    [1]",
     "Q15. (?)    [1]",
@@ -414,7 +449,7 @@
    "title": "Prashn-patra 2",
    "sections": [
     {
-     "name": "A. Bahuvikalpiya prashn (MCQ) (16 x 1 = 16 ank)",
+     "name": "A. Bahuvikalpiya prashn (MCQ) (12 x 1 = 12 ank)",
      "type": "mcq",
      "items": [
       {
@@ -512,38 +547,52 @@
         "F = ma",
         "P V = nRT"
        ]
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (ii) (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): W = F s cos theta; bal aur displacement ke beech 90 ho to karya shunya; 180 ho to karya rinatmak.\nKaaran (R): KE = (1/2)mv^2; karya-energy pramey: kul karya = KE me parivartan - gharshann wale prashn me sabse zyada use hota hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "G ka maan?",
+       "q": "Abhikathan (A): A vector ko x, y (aur z) ghatakon me todo: A_x = A cos theta, A_y = A sin theta; components se jodna aasan hota hai.\nKaaran (R): Chaal constant, par disha badalti hai - isliye acceleration hota hai: a_c = v^2/r, kendra ki or.",
        "options": [
-        "6.67 x 10^-11",
-        "9.8",
-        "3.14"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "SHM me tvaran?",
+       "q": "Abhikathan (A): Gati (motion) tab kehte hain jab waqt ke saath vastu ka sthaan (position) badle.\nKaaran (R): a = dv/dt; velocity-time graaf ki dhaal acceleration deti hai; area displacement deta hai.",
        "options": [
-        "-omega^2 x",
-        "omega x",
-        "g"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "KE ka sutra?",
+       "q": "Abhikathan (A): Taap ke 3 skel: Celsius, Fahrenheit, Kelvin; K = C + 273.15.\nKaaran (R): Pani ka vyatirek (anomalous) vistar 4°C par ghanatva adhiktam - isliye talab me paani 4°C par rehta hai.",
        "options": [
-        "1/2 m v^2",
-        "mgh",
-        "Fv"
-       ]
-      },
-      {
-       "q": "1 HP = ?",
-       "options": [
-        "746 W",
-        "1000 W",
-        "500 W"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       }
      ]
     },
@@ -670,6 +719,8 @@
     "Q10. (?)    [1]",
     "Q11. (?)    [1]",
     "Q12. (?)    [1]",
+    "",
+    "A. Abhikathan aur kaaran",
     "Q13. (?)    [1]",
     "Q14. (?)    [1]",
     "Q15. (?)    [1]",

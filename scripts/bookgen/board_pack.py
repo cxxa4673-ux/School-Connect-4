@@ -53,7 +53,10 @@ PATTERNS = {
                    ('C', 'Laghu uttariya', 'short', 3, 7),
                    ('D', 'Deergh uttariya', 'long', 5, 3),
                    ('E', 'Strotaadharit (case-based) prashn', 'case', 4, 3)],
-    '70-science': [('A', 'Bahuvikalpiya prashn (MCQ)', 'mcq', 1, 16),
+    # CBSE 2025-26 Physics/Chemistry/Biology (042 etc.): 33 questions, 70 marks
+    # A = 12 MCQ + 4 assertion-reason, B = 5x2, C = 7x3, D = 2x4 case, E = 3x5
+    '70-science': [('A', 'Bahuvikalpiya prashn (MCQ)', 'mcq', 1, 12),
+                   ('A', 'Abhikathan aur kaaran', 'ar', 1, 4),
                    ('B', 'Ati laghu uttariya', 'short', 2, 5),
                    ('C', 'Laghu uttariya', 'short', 3, 7),
                    ('D', 'Strotaadharit (case-based) prashn', 'case', 4, 2),
@@ -290,6 +293,26 @@ def build_blocks(chapters, cn, subject, total_marks, pattern):
                    'text': 'Poora prashn-patra %d ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, '
                            'prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. '
                            'Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai.' % total_marks})
+    if subject == 'science' and cn == 10:
+        blocks.append({'type': 'box', 'kind': 'note', 'title': 'Prashn-patra ki banaawat (CBSE 2025-26)',
+                       'text': 'Is paper me 39 prashn hote hain aur khand vishay ke hisaab se bante hain - '
+                               'Khand A jeev vigyan (Biology), Khand B rasayan (Chemistry), Khand C bhauthik '
+                               '(Physics). Har khand me MCQ aur assertion-reason wale prashn aate hain, aur '
+                               'kuch prashnon me andar hi vikalp (internal choice) milta hai - sirf ek karna hota hai.'})
+    if subject in ('physics', 'chemistry', 'biology') and cn in (11, 12):
+        blocks.append({'type': 'box', 'kind': 'note', 'title': 'Prashn-patra ki banaawat (CBSE 2025-26)',
+                       'text': 'Kul 33 prashn, 70 ank. Khand A me 12 MCQ aur 4 assertion-reason (1 ank), '
+                               'Khand B me 5 prashn (2 ank), Khand C me 7 prashn (3 ank), Khand D me 2 '
+                               'strotaadharit prashn (4 ank) aur Khand E me 3 deergh uttariya prashn (5 ank). '
+                               'Andar hi vikalp (internal choice) B ke 2, C ke 1 aur E ke teenon prashnon me '
+                               'milta hai. Calculator ki anumati nahi hoti.'})
+        blocks.append({'type': 'box', 'kind': 'note', 'title': 'Paper par diye jane wale sthirank',
+                       'text': 'CBSE paper ke pehle page par ye values milti hain: c = 3 x 10^8 m/s, '
+                               'e = 1.6 x 10^-19 C, me = 9.1 x 10^-31 kg, mp = 1.7 x 10^-27 kg, '
+                               'mu0 = 4 pi x 10^-7 T m/A, h = 6.63 x 10^-34 J s, '
+                               'epsilon0 = 8.854 x 10^-12 C^2/N m^2, Avogadro = 6.023 x 10^23. '
+                               'Inhe ratne ki zaroorat nahi - paper par mil jaate hain, par kahan lagana hai '
+                               'woh aana chahiye.'})
 
     for pi, seed in ((1, 101), (2, 202)):
         sections = build_paper(chapters, pattern, seed)

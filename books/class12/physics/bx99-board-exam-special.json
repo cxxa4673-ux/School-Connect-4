@@ -36,9 +36,16 @@
     [
      "A",
      "Bahuvikalpiya prashn (MCQ)",
-     "16",
+     "12",
      "1",
-     "16"
+     "12"
+    ],
+    [
+     "A",
+     "Abhikathan aur kaaran",
+     "4",
+     "1",
+     "4"
     ],
     [
      "B",
@@ -91,6 +98,18 @@
    "text": "Poora prashn-patra 70 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
   },
   {
+   "type": "box",
+   "kind": "note",
+   "title": "Prashn-patra ki banaawat (CBSE 2025-26)",
+   "text": "Kul 33 prashn, 70 ank. Khand A me 12 MCQ aur 4 assertion-reason (1 ank), Khand B me 5 prashn (2 ank), Khand C me 7 prashn (3 ank), Khand D me 2 strotaadharit prashn (4 ank) aur Khand E me 3 deergh uttariya prashn (5 ank). Andar hi vikalp (internal choice) B ke 2, C ke 1 aur E ke teenon prashnon me milta hai. Calculator ki anumati nahi hoti."
+  },
+  {
+   "type": "box",
+   "kind": "note",
+   "title": "Paper par diye jane wale sthirank",
+   "text": "CBSE paper ke pehle page par ye values milti hain: c = 3 x 10^8 m/s, e = 1.6 x 10^-19 C, me = 9.1 x 10^-31 kg, mp = 1.7 x 10^-27 kg, mu0 = 4 pi x 10^-7 T m/A, h = 6.63 x 10^-34 J s, epsilon0 = 8.854 x 10^-12 C^2/N m^2, Avogadro = 6.023 x 10^23. Inhe ratne ki zaroorat nahi - paper par mil jaate hain, par kahan lagana hai woh aana chahiye."
+  },
+  {
    "type": "h2",
    "text": "Abhyas prashn-patra 1"
   },
@@ -103,7 +122,7 @@
    "title": "Prashn-patra 1",
    "sections": [
     {
-     "name": "A. Bahuvikalpiya prashn (MCQ) (16 x 1 = 16 ank)",
+     "name": "A. Bahuvikalpiya prashn (MCQ) (12 x 1 = 12 ank)",
      "type": "mcq",
      "items": [
       {
@@ -201,38 +220,52 @@
         "1/v - 1/u = 1/f",
         "v = u"
        ]
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (ii) (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Prakash-vidyut prabhav (photoelectric effect) - dhaatu par roshni se electron nikalna.\nKaaran (R): Alpha kank patli sone ki foil par - zyada kank seedha, kuch bade kone par vaapas: isse pata chala ki kendra chhota, ghan aur dhanatmak hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "B ka sutra lamba taar?",
+       "q": "Abhikathan (A): Rutherford ka alpha-particle pramey - kendra chhota aur dhanatmak.\nKaaran (R): Sangalan (fusion): halke nucleus jurte hain (sooraj ki urja).",
        "options": [
-        "mu0 I/2pi r",
-        "mu0 nI",
-        "BIL"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Fringe chaudai?",
+       "q": "Abhikathan (A): Pravartti (alternating) dhaara ka maan aur disha samay ke saath badalti hai - I = I0 sin(omega t).\nKaaran (R): Prabhavi (step-up/down) transformer: V_s/V_p = N_s/N_p = I_p/I_s; ideal me 100% kshamta, aadhunik me kuch loss (core eddy + copper).",
        "options": [
-        "lambda D/d",
-        "lambda d/D",
-        "dD/lambda"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Photoelectric me kya nikalta hai?",
+       "q": "Abhikathan (A): Padarth ke prakar: chapad (conductor), ardhchapad (semiconductor), viddhutrodhi (insulator).\nKaaran (R): p-type: trivalent (B, Al) - hole (electron ki khaali jagah) bahut.",
        "options": [
-        "electron",
-        "proton",
-        "neutron"
-       ]
-      },
-      {
-       "q": "De Broglie lambda?",
-       "options": [
-        "h/mv",
-        "mv/h",
-        "h/m"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       }
      ]
     },
@@ -359,6 +392,8 @@
     "Q10. (?)    [1]",
     "Q11. (?)    [1]",
     "Q12. (?)    [1]",
+    "",
+    "A. Abhikathan aur kaaran",
     "Q13. (?)    [1]",
     "Q14. (?)    [1]",
     "Q15. (?)    [1]",
@@ -410,7 +445,7 @@
    "title": "Prashn-patra 2",
    "sections": [
     {
-     "name": "A. Bahuvikalpiya prashn (MCQ) (16 x 1 = 16 ank)",
+     "name": "A. Bahuvikalpiya prashn (MCQ) (12 x 1 = 12 ank)",
      "type": "mcq",
      "items": [
       {
@@ -508,38 +543,52 @@
         "mv",
         "qE"
        ]
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (ii) (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Har chumbak me uttar-dakshin dhruv; chumbakiya dvitiya m = q_m x 2l; B ki rekhaayein bahar N se S ki or, andar S se N.\nKaaran (R): dA = 0 - chumbakiya ekdhruvi (monopole) nahi hote, isliye B ki rekhaayein band hoti hain.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "I_rms = ?",
+       "q": "Abhikathan (A): Vidyut dhaara (current) I = Q/t; dhara ka chinh electron ke bahav ke ulta.\nKaaran (R): Santan stithi: P/Q = R/S; isi se unknown pratirodh naapa jata hai; metre bridge iska vyavhaarik roop hai - zero point se R nikala jata hai.",
        "options": [
-        "I0/sqrt2",
-        "I0 sqrt2",
-        "I0/2"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Nucleus me proton ke saath?",
+       "q": "Abhikathan (A): Vidyut vibhav (potential) V = W/q; bindu aavesh ke liye V = kq/r - scalar rashi.\nKaaran (R): Shreni me q samaan, C_eq ka ulta joda; samantar me V samaan, C jodte hain - urja U = (1/2)CV^2 = (1/2)Q^2/C.",
        "options": [
-        "neutron",
-        "electron",
-        "photon"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Dharti ka chumb kis disha?",
+       "q": "Abhikathan (A): Prakash ki tarang prakriti (wave nature) - Huygens ka siddhant.\nKaaran (R): Upyog: CD/DVD, anti-reflective coating aur holography.",
        "options": [
-        "bhaugolik uttar ke paas",
-        "dakshin",
-        "purab"
-       ]
-      },
-      {
-       "q": "MRI me kya use hota hai?",
-       "options": [
-        "strong magnet",
-        "X-ray",
-        "laser"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       }
      ]
     },
@@ -666,6 +715,8 @@
     "Q10. (?)    [1]",
     "Q11. (?)    [1]",
     "Q12. (?)    [1]",
+    "",
+    "A. Abhikathan aur kaaran",
     "Q13. (?)    [1]",
     "Q14. (?)    [1]",
     "Q15. (?)    [1]",

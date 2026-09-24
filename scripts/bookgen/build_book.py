@@ -41,6 +41,7 @@ bookgen.BOX_STYLES.update({
     'keywords': {'fill': (0.94, 0.97, 1.0), 'stroke': (0.20, 0.52, 0.72), 'title': (0.10, 0.33, 0.50)},
     'remember': {'fill': (0.96, 0.98, 0.93), 'stroke': (0.45, 0.62, 0.20), 'title': (0.28, 0.40, 0.10)},
     'fun': {'fill': (1.0, 0.95, 0.97), 'stroke': (0.85, 0.35, 0.55), 'title': (0.62, 0.18, 0.36)},
+    'note': {'fill': (0.97, 0.97, 0.94), 'stroke': (0.55, 0.55, 0.45), 'title': (0.36, 0.36, 0.28)},
 })
 
 SHAPES = ('ball', 'apple', 'star', 'flower', 'kite', 'leaf', 'pencil', 'mango')

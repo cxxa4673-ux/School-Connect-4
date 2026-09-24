@@ -36,9 +36,16 @@
     [
      "A",
      "Bahuvikalpiya prashn (MCQ)",
-     "16",
+     "12",
      "1",
-     "16"
+     "12"
+    ],
+    [
+     "A",
+     "Abhikathan aur kaaran",
+     "4",
+     "1",
+     "4"
     ],
     [
      "B",
@@ -91,6 +98,18 @@
    "text": "Poora prashn-patra 70 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
   },
   {
+   "type": "box",
+   "kind": "note",
+   "title": "Prashn-patra ki banaawat (CBSE 2025-26)",
+   "text": "Kul 33 prashn, 70 ank. Khand A me 12 MCQ aur 4 assertion-reason (1 ank), Khand B me 5 prashn (2 ank), Khand C me 7 prashn (3 ank), Khand D me 2 strotaadharit prashn (4 ank) aur Khand E me 3 deergh uttariya prashn (5 ank). Andar hi vikalp (internal choice) B ke 2, C ke 1 aur E ke teenon prashnon me milta hai. Calculator ki anumati nahi hoti."
+  },
+  {
+   "type": "box",
+   "kind": "note",
+   "title": "Paper par diye jane wale sthirank",
+   "text": "CBSE paper ke pehle page par ye values milti hain: c = 3 x 10^8 m/s, e = 1.6 x 10^-19 C, me = 9.1 x 10^-31 kg, mp = 1.7 x 10^-27 kg, mu0 = 4 pi x 10^-7 T m/A, h = 6.63 x 10^-34 J s, epsilon0 = 8.854 x 10^-12 C^2/N m^2, Avogadro = 6.023 x 10^23. Inhe ratne ki zaroorat nahi - paper par mil jaate hain, par kahan lagana hai woh aana chahiye."
+  },
+  {
    "type": "h2",
    "text": "Abhyas prashn-patra 1"
   },
@@ -103,7 +122,7 @@
    "title": "Prashn-patra 1",
    "sections": [
     {
-     "name": "A. Bahuvikalpiya prashn (MCQ) (16 x 1 = 16 ank)",
+     "name": "A. Bahuvikalpiya prashn (MCQ) (12 x 1 = 12 ank)",
      "type": "mcq",
      "items": [
       {
@@ -201,38 +220,52 @@
         "1:1",
         "9:3:3:1"
        ]
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (ii) (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Jeev ka anukulan (adaptation) - registan, pahad, samudra me.\nKaaran (R): Shikari ki sankhya shikar ke saath chakra (cycle) me badalti hai; isse paryavaran santulan banta hai.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Bt cotton me?",
+       "q": "Abhikathan (A): Prajanan swasthya - shaaririk, mansik aur samajik swasthya.\nKaaran (R): HIV se immunity kamzoor; charan (window period, positive, AIDS); bachav: safe sex, sterile syringe, tested blood.",
        "options": [
-        "Bt toxin gene",
-        "vitamin",
-        "hormone"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Mutualism ka udaharan?",
+       "q": "Abhikathan (A): Components: abhiotic (hawa, paani, mitti) aur biotic (paudhe, jaanvar, microbes).\nKaaran (R): Vann (forest), ghass-sthal (grassland), marusthal (desert), jaleeya (aquatic) aur manav-nirmit (crop field) - har ek ki apni visheshata.",
        "options": [
-        "lichen",
-        "ghas aur bakri",
-        "amla aur keeda"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Parasitism ka udaharan?",
+       "q": "Abhikathan (A): Rog ke prakar: sankramak (infectious) aur asankramak.\nKaaran (R): Sankramak rog ke kaaran: bacteria, virus, fungi, protozoa, helminth.",
        "options": [
-        "cuscuta",
-        "lichen",
-        "mycorrhiza"
-       ]
-      },
-      {
-       "q": "Population ghanatva ka matlab?",
-       "options": [
-        "per area jeev",
-        "total jeev",
-        "weight"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       }
      ]
     },
@@ -359,6 +392,8 @@
     "Q10. (?)    [1]",
     "Q11. (?)    [1]",
     "Q12. (?)    [1]",
+    "",
+    "A. Abhikathan aur kaaran",
     "Q13. (?)    [1]",
     "Q14. (?)    [1]",
     "Q15. (?)    [1]",
@@ -410,7 +445,7 @@
    "title": "Prashn-patra 2",
    "sections": [
     {
-     "name": "A. Bahuvikalpiya prashn (MCQ) (16 x 1 = 16 ank)",
+     "name": "A. Bahuvikalpiya prashn (MCQ) (12 x 1 = 12 ank)",
      "type": "mcq",
      "items": [
       {
@@ -508,38 +543,52 @@
         "virus",
         "fungus"
        ]
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (ii) (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Anuvanshikta ka aadhar DNA; DNA ek polymer - nucleotide se banta.\nKaaran (R): Do helix, base pair A-T aur G-C (hydrogen bond se judte); 10 base pair per chakkar, 3.4 nm pitch; anti-parallel strands - board me chitra.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Hotspots kitne?",
+       "q": "Abhikathan (A): Prajanan swasthya - shaaririk, mansik aur samajik swasthya.\nKaaran (R): HIV se immunity kamzoor; charan (window period, positive, AIDS); bachav: safe sex, sterile syringe, tested blood.",
        "options": [
-        "34",
-        "20",
-        "50"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "DNA replication kaisi?",
+       "q": "Abhikathan (A): Jaiv praudyogiki (biotechnology) - jeevon se upyogi cheez banana.\nKaaran (R): coli me do chain (A aur B) alag-alag banakar jodkar human insulin banaya - diabetes ke ilaaj me kranti.",
        "options": [
-        "semi-conservative",
-        "conservative",
-        "random"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Start codon?",
+       "q": "Abhikathan (A): Phool (flower) - prajanan (reproduction) ka ang; chaturang (four whorls): calyx, corolla, androecium, gynoecium.\nKaaran (R): Swayamparagann (self) aur parparagann (cross); hawa (anemophily), paani, keet (entomophily) - sabhi ka varnan table me likhna aasan.",
        "options": [
-        "AUG",
-        "UAA",
-        "GUA"
-       ]
-      },
-      {
-       "q": "Codon me kitne base?",
-       "options": [
-        "3",
-        "2",
-        "4"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       }
      ]
     },
@@ -666,6 +715,8 @@
     "Q10. (?)    [1]",
     "Q11. (?)    [1]",
     "Q12. (?)    [1]",
+    "",
+    "A. Abhikathan aur kaaran",
     "Q13. (?)    [1]",
     "Q14. (?)    [1]",
     "Q15. (?)    [1]",

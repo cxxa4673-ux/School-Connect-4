@@ -36,9 +36,16 @@
     [
      "A",
      "Bahuvikalpiya prashn (MCQ)",
-     "16",
+     "12",
      "1",
-     "16"
+     "12"
+    ],
+    [
+     "A",
+     "Abhikathan aur kaaran",
+     "4",
+     "1",
+     "4"
     ],
     [
      "B",
@@ -91,6 +98,18 @@
    "text": "Poora prashn-patra 70 ank ka hai. Har khand ke prashn ka uttar alag-alag page par likho, prashn ke saamne likhe ank ke hisaab se hi likho - jitna ank, utne bindu. Sankhyatmak prashn me sutra, value aur SI unit - teenon likhna zaroori hai."
   },
   {
+   "type": "box",
+   "kind": "note",
+   "title": "Prashn-patra ki banaawat (CBSE 2025-26)",
+   "text": "Kul 33 prashn, 70 ank. Khand A me 12 MCQ aur 4 assertion-reason (1 ank), Khand B me 5 prashn (2 ank), Khand C me 7 prashn (3 ank), Khand D me 2 strotaadharit prashn (4 ank) aur Khand E me 3 deergh uttariya prashn (5 ank). Andar hi vikalp (internal choice) B ke 2, C ke 1 aur E ke teenon prashnon me milta hai. Calculator ki anumati nahi hoti."
+  },
+  {
+   "type": "box",
+   "kind": "note",
+   "title": "Paper par diye jane wale sthirank",
+   "text": "CBSE paper ke pehle page par ye values milti hain: c = 3 x 10^8 m/s, e = 1.6 x 10^-19 C, me = 9.1 x 10^-31 kg, mp = 1.7 x 10^-27 kg, mu0 = 4 pi x 10^-7 T m/A, h = 6.63 x 10^-34 J s, epsilon0 = 8.854 x 10^-12 C^2/N m^2, Avogadro = 6.023 x 10^23. Inhe ratne ki zaroorat nahi - paper par mil jaate hain, par kahan lagana hai woh aana chahiye."
+  },
+  {
    "type": "h2",
    "text": "Abhyas prashn-patra 1"
   },
@@ -103,7 +122,7 @@
    "title": "Prashn-patra 1",
    "sections": [
     {
-     "name": "A. Bahuvikalpiya prashn (MCQ) (16 x 1 = 16 ank)",
+     "name": "A. Bahuvikalpiya prashn (MCQ) (12 x 1 = 12 ank)",
      "type": "mcq",
      "items": [
       {
@@ -201,38 +220,52 @@
         "alag",
         "rukti"
        ]
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (ii) (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): KMnO4 aur K2Cr2O7 - do pramukh oksidran aabhaas (acidic medium me).\nKaaran (R): Jisme oxidation sankhya badalti hai; oxidation (electron nikalna) aur reduction (electron lena) dono saath - isliye \"redox\".",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "H2O2 ka vyaavhaar?",
+       "q": "Abhikathan (A): IUPAC naamkaran ke niyam - sabse lambi shrinkhala chuno aur number do.\nKaaran (R): Karbon 4 aabandh banata hai aur lambi zanjeerein (catenation) - isliye crore lakh organic yogik (compounds) hote hain.",
        "options": [
-        "dono (oxidant + reductant)",
-        "sirf oxidant",
-        "sirf reductant"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Homologous me antar?",
+       "q": "Abhikathan (A): Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha.\nKaaran (R): Ionisation enthalpy: pehla electron nikalne ki urja - daayein badhti, neeche ghatti.",
        "options": [
-        "CH2",
-        "O2",
-        "H2O"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Chromatography kis liye?",
+       "q": "Abhikathan (A): Tel ki bundh par electron aavesh - isse electron ka aavesh (1.6 x 10^-19 C) tay hua; proton ka dravyaman electron se 1836 guna.\nKaaran (R): Kendra chhoti aur dhanatmak; par electron ke ghoomne se urja nikalna (radioactive kshaya) - isliye model tikaa nahi, aage Bohr aaya.",
        "options": [
-        "shudhikaran",
-        "jodna",
-        "jalana"
-       ]
-      },
-      {
-       "q": "Addlition kriya kis me?",
-       "options": [
-        "alkene",
-        "alkane",
-        "arene"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       }
      ]
     },
@@ -359,6 +392,8 @@
     "Q10. (?)    [1]",
     "Q11. (?)    [1]",
     "Q12. (?)    [1]",
+    "",
+    "A. Abhikathan aur kaaran",
     "Q13. (?)    [1]",
     "Q14. (?)    [1]",
     "Q15. (?)    [1]",
@@ -410,7 +445,7 @@
    "title": "Prashn-patra 2",
    "sections": [
     {
-     "name": "A. Bahuvikalpiya prashn (MCQ) (16 x 1 = 16 ank)",
+     "name": "A. Bahuvikalpiya prashn (MCQ) (12 x 1 = 12 ank)",
      "type": "mcq",
      "items": [
       {
@@ -508,38 +543,52 @@
         "ghatti",
         "sthir"
        ]
+      }
+     ]
+    },
+    {
+     "name": "A. Abhikathan aur kaaran (ii) (4 x 1 = 4 ank)",
+     "type": "ar",
+     "items": [
+      {
+       "q": "Abhikathan (A): Mendeleev ne tatvon ko paramanu bhaar ke hisaab se sajaya - par hydrogen ke sthaan par vivaad tha.\nKaaran (R): Ionisation enthalpy: pehla electron nikalne ki urja - daayein badhti, neeche ghatti.",
+       "options": [
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Silicon kaisa?",
+       "q": "Abhikathan (A): Nikaay par ushma aa kar dhaatmik (q +), nikaay se jaaye to rinatmak (q -); nikaay par karya ho to + (w +).\nKaaran (R): Kul enthalpy parivartan rasta par nirbhar nahi, keval prarambhik aur antim stithi par - isliye palat (reverse) karne par chinh badalta hai.",
        "options": [
-        "metalloid",
-        "dhatu",
-        "adhatu"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Sphoort kriya me delta G?",
+       "q": "Abhikathan (A): Rasayan vigyan (chemistry) padarth (matter) ke gun, banaavat aur badlav ka adhyayan hai.\nKaaran (R): Sarthak ankh (significant figures) aur rasayanik hisaab me unke niyam.",
        "options": [
-        "rinatmak",
-        "dhanatmak",
-        "0"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       },
       {
-       "q": "Entropy kis baat ka maap?",
+       "q": "Abhikathan (A): Hydrocarbon = karbon + hydrogen; prakar: alkane, alkene, alkyne aur arene.\nKaaran (R): Sanyukta (saturated): substitution abhikriya (halogenation) sunlight me; combustion se urja; free radical mechanism.",
        "options": [
-        "bekhoyi",
-        "taap",
-        "dabav"
-       ]
-      },
-      {
-       "q": "Hess ka niyam kis par?",
-       "options": [
-        "enthalpi",
-        "entropy",
-        "dabav"
-       ]
+        "Dono sahi hain aur R, A ki sahi vyakhya hai",
+        "Dono sahi hain, par R, A ki vyakhya nahi hai",
+        "A sahi hai, R galat hai",
+        "A galat hai, R sahi hai"
+       ],
+       "type": "ar"
       }
      ]
     },
@@ -666,6 +715,8 @@
     "Q10. (?)    [1]",
     "Q11. (?)    [1]",
     "Q12. (?)    [1]",
+    "",
+    "A. Abhikathan aur kaaran",
     "Q13. (?)    [1]",
     "Q14. (?)    [1]",
     "Q15. (?)    [1]",
